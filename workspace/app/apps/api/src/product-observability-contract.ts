@@ -1,6 +1,26 @@
 export const productObservabilityPath='/internal/forge/observability';
 export const productObservabilityAudience='orbit-forge-observability';
 export const productObservabilitySchema='orbit-observability-source/1';
+export type RuntimeResourceSample={source:'node-api-process';observedAt:string;rssBytes:number;heapUsedBytes:number;heapTotalBytes:number;externalBytes:number;cpuUserMicros:number;cpuSystemMicros:number;uptimeSeconds:number};
+type ResourceScope={cardId?:unknown;runId?:unknown;boardId?:unknown;cardScope?:unknown;component?:unknown;agent?:unknown;model?:unknown;operationMode?:unknown;subsystem?:unknown};
+
+/** A process-wide gauge cannot be attributed to a selected Card or component. */
+export function globalRuntimeResourceScope(scope:ResourceScope):boolean{
+  return [scope.cardId,scope.runId,scope.boardId,scope.cardScope,scope.component,scope.agent,scope.model,scope.operationMode,scope.subsystem].every(value=>value===undefined||value===null);
+}
+
+export function captureRuntimeResources(scope:ResourceScope):RuntimeResourceSample|null{
+  if(!globalRuntimeResourceScope(scope))return null;
+  const memory=process.memoryUsage(),cpu=process.cpuUsage();
+  return {source:'node-api-process',observedAt:new Date().toISOString(),rssBytes:memory.rss,heapUsedBytes:memory.heapUsed,heapTotalBytes:memory.heapTotal,externalBytes:memory.external,cpuUserMicros:cpu.user,cpuSystemMicros:cpu.system,uptimeSeconds:Math.floor(process.uptime())};
+}
+
+export function normalizeRuntimeResources(value:unknown):RuntimeResourceSample|null{
+  if(!value||typeof value!=='object'||Array.isArray(value))return null;
+  const row=value as Record<string,unknown>,measurements=['rssBytes','heapUsedBytes','heapTotalBytes','externalBytes','cpuUserMicros','cpuSystemMicros','uptimeSeconds'] as const;
+  if(row.source!=='node-api-process'||typeof row.observedAt!=='string'||row.observedAt.length>40||!Number.isFinite(Date.parse(row.observedAt))||Object.keys(row).length!==measurements.length+2||measurements.some(key=>typeof row[key]!=='number'||!Number.isSafeInteger(row[key])||Number(row[key])<0)||Number(row.heapUsedBytes)>Number(row.heapTotalBytes))return null;
+  return {source:'node-api-process',observedAt:row.observedAt,rssBytes:Number(row.rssBytes),heapUsedBytes:Number(row.heapUsedBytes),heapTotalBytes:Number(row.heapTotalBytes),externalBytes:Number(row.externalBytes),cpuUserMicros:Number(row.cpuUserMicros),cpuSystemMicros:Number(row.cpuSystemMicros),uptimeSeconds:Number(row.uptimeSeconds)};
+}
 const observabilityComponents=['orchestrator','recovery','arp','router','budget','operational_agents','prompt_engine','marketplace','delivery','gate','context-bridge','context-compiler','card_dependencies','card_succession','tools','independent_validation','lexical','graph','knowledge_record_host','memory','discovery_journal','discovery_review','dsr','semantic','psr','kr','oke','da'];
 export function isObservabilityComponent(value:unknown):value is string{return typeof value==='string'&&observabilityComponents.includes(value)}
 export const observabilitySubsystems={

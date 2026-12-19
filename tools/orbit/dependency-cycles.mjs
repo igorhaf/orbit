@@ -165,3 +165,20 @@ export function responsibilityLayer(path){
   if(/^(?:tools\/orbit|scripts)\//.test(path))return {layer:'engineering',authority:'development-tool-source'};
   return null;
 }
+
+/** Explicit type declarations/imports have no executable layer dependency. */
+export function explicitTypeOnlyModule(ts,filename,text){
+  if(!/\.[cm]?tsx?$/.test(filename))return false;
+  const source=ts.createSourceFile(filename,text,ts.ScriptTarget.Latest,true);
+  const isTypeDeclaration=statement=>ts.isTypeAliasDeclaration(statement)||ts.isInterfaceDeclaration(statement);
+  if(source.parseDiagnostics.length||!source.statements.some(isTypeDeclaration))return false;
+  return source.statements.every(statement=>{
+    if(isTypeDeclaration(statement)||ts.isEmptyStatement(statement))return true;
+    if(ts.isImportDeclaration(statement)){
+      const clause=statement.importClause,bindings=clause?.namedBindings;
+      return clause?.isTypeOnly===true||!clause?.name&&!!bindings&&ts.isNamedImports(bindings)&&bindings.elements.length>0&&bindings.elements.every(item=>item.isTypeOnly);
+    }
+    if(ts.isExportDeclaration(statement))return statement.isTypeOnly||!!statement.exportClause&&ts.isNamedExports(statement.exportClause)&&statement.exportClause.elements.every(item=>item.isTypeOnly);
+    return false;
+  });
+}

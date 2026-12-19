@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T01:11:29.912816+00:00",
+  "baselineCommit": "dbd61f7e5f5f0f2fa7a1957fec07180bac272f14",
+  "sharedObservabilityVersion": "1.0.32",
+  "globalScope": {
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "firstSample": {
+      "forge": {
+        "source": "node-api-process",
+        "observedAt": "2026-12-19T01:10:07.281Z",
+        "rssBytes": 121335808,
+        "heapUsedBytes": 42532320,
+        "heapTotalBytes": 45940736,
+        "externalBytes": 20334353,
+        "cpuUserMicros": 1958793,
+        "cpuSystemMicros": 154961,
+        "uptimeSeconds": 195
+      },
+      "workspace": {
+        "source": "node-api-process",
+        "observedAt": "2026-12-19T01:10:07.520Z",
+        "rssBytes": 128704512,
+        "heapUsedBytes": 46995304,
+        "heapTotalBytes": 52219904,
+        "externalBytes": 21547703,
+        "cpuUserMicros": 2373813,
+        "cpuSystemMicros": 136161,
+        "uptimeSeconds": 168
+      },
+      "rumo": {
+        "source": "node-api-process",
+        "observedAt": "2026-12-19T01:10:07.485Z",
+        "rssBytes": 170745856,
+        "heapUsedBytes": 77992336,
+        "heapTotalBytes": 80531456,
+        "externalBytes": 21360922,
+        "cpuUserMicros": 2111698,
+        "cpuSystemMicros": 150178,
+        "uptimeSeconds": 115
+      },
+      "gastro-oceanica": {
+        "source": "node-api-process",
+        "observedAt": "2026-12-19T01:10:07.470Z",
+        "rssBytes": 147329024,
+        "heapUsedBytes": 41050416,
+        "heapTotalBytes": 77631488,
+        "externalBytes": 19935395,
+        "cpuUserMicros": 1474846,
+        "cpuSystemMicros": 83729,
+        "uptimeSeconds": 66
+      }
+    },
+    "secondSample": {
+      "forge": {
+        "source": "node-api-process",
+        "observedAt": "2026-12-19T01:10:42.293Z",
+        "rssBytes": 137101312,
+        "heapUsedBytes": 44178576,
+        "heapTotalBytes": 48705536,
+        "externalBytes": 21509914,
+        "cpuUserMicros": 2216121,
+        "cpuSystemMicros": 173197,
+        "uptimeSeconds": 230
+      },
+      "workspace": {
+        "source": "node-api-process",
+        "observedAt": "2026-12-19T01:10:42.371Z",
+        "rssBytes": 141377536,
+        "heapUsedBytes": 46513472,
+        "heapTotalBytes": 50003968,
+        "externalBytes": 21613578,
+        "cpuUserMicros": 2894687,
+        "cpuSystemMicros": 154508,
+        "uptimeSeconds": 203
+      },
+      "rumo": {
+        "source": "node-api-process",
+        "observedAt": "2026-12-19T01:10:42.336Z",
+        "rssBytes": 172449792,
+        "heapUsedBytes": 78468152,
+        "heapTotalBytes": 80793600,
+        "externalBytes": 21494703,
+        "cpuUserMicros": 2169078,
+        "cpuSystemMicros": 161277,
+        "uptimeSeconds": 150
+      },
+      "gastro-oceanica": {
+        "source": "node-api-process",
+        "observedAt": "2026-12-19T01:10:42.329Z",
+        "rssBytes": 147329024,
+        "heapUsedBytes": 41756408,
+        "heapTotalBytes": 77631488,
+        "externalBytes": 20005896,
+        "cpuUserMicros": 1492047,
+        "cpuSystemMicros": 89017,
+        "uptimeSeconds": 101
+      }
+    },
+    "cpuRates": [
+      {
+        "product": "forge",
+        "cpuPercent": 0.7870558665600367,
+        "from": "2026-12-19T01:10:07.281Z",
+        "to": "2026-12-19T01:10:42.293Z"
+      },
+      {
+        "product": "workspace",
+        "cpuPercent": 1.5472181572982124,
+        "from": "2026-12-19T01:10:07.520Z",
+        "to": "2026-12-19T01:10:42.371Z"
+      },
+      {
+        "product": "rumo",
+        "cpuPercent": 0.19649077501362944,
+        "from": "2026-12-19T01:10:07.485Z",
+        "to": "2026-12-19T01:10:42.336Z"
+      },
+      {
+        "product": "gastro-oceanica",
+        "cpuPercent": 0.0645141857196133,
+        "from": "2026-12-19T01:10:07.470Z",
+        "to": "2026-12-19T01:10:42.329Z"
+      }
+    ],
+    "boundaries": {
+      "filteredComponentResourceCount": 0,
+      "productOnlyKeys": [
+        "rumo"
+      ]
+    }
+  },
+  "connectionRates": [
+    {
+      "product": "workspace",
+      "edge": "cc>manifest",
+      "operations": 16,
+      "knownBytes": 0,
+      "bytes": null,
+      "operationsPerHour": 0.6666666666666666,
+      "observedBytesPerHour": null
+    },
+    {
+      "product": "workspace",
+      "edge": "ce>cc",
+      "operations": 16,
+      "knownBytes": 16,
+      "bytes": 807166,
+      "operationsPerHour": 0.6666666666666666,
+      "observedBytesPerHour": 33631.916666666664
+    },
+    {
+      "product": "workspace",
+      "edge": "bridge>mcp",
+      "operations": 2,
+      "knownBytes": 2,
+      "bytes": 3606,
+      "operationsPerHour": 0.08333333333333333,
+      "observedBytesPerHour": 150.25
+    },
+    {
+      "product": "workspace",
+      "edge": "cc>orchestrator",
+      "operations": 3,
+      "knownBytes": 3,
+      "bytes": 178004,
+      "operationsPerHour": 0.125,
+      "observedBytesPerHour": 7416.833333333333
+    },
+    {
+      "product": "workspace",
+      "edge": "manifest>bridge",
+      "operations": 3,
+      "knownBytes": 0,
+      "bytes": null,
+      "operationsPerHour": 0.125,
+      "observedBytesPerHour": null
+    },
+    {
+      "product": "workspace",
+      "edge": "orchestrator>codex",
+      "operations": 3,
+      "knownBytes": 3,
+      "bytes": 179093,
+      "operationsPerHour": 0.125,
+      "observedBytesPerHour": 7462.208333333333
+    },
+    {
+      "product": "workspace",
+      "edge": "graph>ce",
+      "operations": 10,
+      "knownBytes": 10,
+      "bytes": 62486,
+      "operationsPerHour": 0.4166666666666667,
+      "observedBytesPerHour": 2603.5833333333335
+    }
+  ],
+  "limits": [
+    "Memory and CPU are observed Node API process counters; they exclude child process RSS and other host processes.",
+    "CPU percent uses deltas between continuous process samples and may exceed 100% on multiple cores. First sample, process restart or invalid time/delta keeps the rate unavailable.",
+    "Connection rates are averages over the 24-hour requested window. Byte rates include only measured traffic and retain null without observed bytes.",
+    "Global samples never accompany scoped Card, run, board, component, agent, model, operation mode or subsystem filters.",
+    "These process gauges are live reads; no new persisted time-series retention store was introduced."
+  ],
+  "validation": {
+    "forgePostgres": {
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rumoMarketplace": {
+      "passed": 1,
+      "failed": 0
+    },
+    "workspaceMetrics": {
+      "passed": 8,
+      "failed": 0
+    },
+    "apiTypecheck": {
+      "dev": "passed",
+      "prod": "passed",
+      "rumo": "passed",
+      "gastro-oceanica": "passed"
+    },
+    "workspaceWebTypecheck": "passed",
+    "sharedCheck": "passed",
+    "liveGlobalSources": "4/4 available",
+    "serviceHealth": "4/4 API healthy following sequential reload",
+    "paidProviderCalls": 0,
+    "recoveredIssues": [
+      "Legacy metric-less signed source lacked new optional resource field in one return path, caught by Forge typecheck and corrected.",
+      "Rumo initial health wait expired during startup compilation; it became healthy without a second restart."
+    ]
+  },
+  "desiredState": {
+    "specification": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V7.json",
+    "authority": "approved",
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "promotionReady": false,
+    "discrepancies": 0,
+    "actions": 0,
+    "observabilityEvidence": {
+      "status": "available",
+      "observedAt": "2026-12-19T01:15:33.328Z",
+      "hours": 24,
+      "sources": [
+        {
+          "runtime": "dev",
+          "source": "forge",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T01:15:33.328Z"
+        },
+        {
+          "runtime": "prod",
+          "source": "workspaceNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T01:15:33.328Z"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "source": "gastroNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T01:15:33.328Z"
+        },
+        {
+          "runtime": "rumo",
+          "source": "rumoNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T01:15:33.328Z"
+        }
+      ]
+    }
+  },
+  "relatedRoleReview": {
+    "path": "Data Doc/GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json",
+    "sha256": "9667ad33119ac9faf275ad00e5cdb5fe3381843b7de323339821c0f51737ea18",
+    "toolingTests": {
+      "passed": 24,
+      "failed": 0
+    },
+    "sourceSites": 1495,
+    "distinctSources": 453,
+    "registry": {
+      "status": "passed",
+      "source": "Workspace HTTP /architecture-registry.json",
+      "sha256": "d779e7ba7fbb5cf2706e81c6861dfef4e0caa639bc405fdba90460aa682a0176",
+      "nodes": 125,
+      "relations": 247,
+      "views": 25,
+      "classified": 2573
+    }
+  }
+}

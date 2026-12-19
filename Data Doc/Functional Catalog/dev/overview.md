@@ -1,6 +1,6 @@
 # Catálogo funcional · dev
 
-Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.176. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.177. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/dev/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -516,7 +516,7 @@ A promoção de uma descoberta de execução exige política editorial vigente, 
 
 ### observabilidade-trafego-conexoes
 
-Forge agrega observações de conexão a partir dos recibos persistidos, preservando os filtros autorizados e as medições ausentes. Recebe metadados das fontes assinadas e rejeita conexões não reconhecidas ou duplicadas; os corpos da execução não cruzam a fronteira de observabilidade. Fontes packages/orbit-observability/src/contract.ts:382; forge/app/apps/api/src/architecture-observability.ts:167.
+Forge agrega observações de conexão a partir dos recibos persistidos, preservando os filtros autorizados e as medições ausentes. Recebe metadados das fontes assinadas e rejeita conexões não reconhecidas ou duplicadas; os corpos da execução não cruzam a fronteira de observabilidade. As fontes assinadas fornecem recursos atuais dos processos de API somente no escopo global. O painel calcula CPU entre amostras contínuas e taxas médias por conexão na janela solicitada. Fontes packages/orbit-observability/src/contract.ts:382; forge/app/apps/api/src/architecture-observability.ts:167.
 
 ### recuperacao-semantica-autorizada
 
@@ -548,7 +548,7 @@ O catálogo de agentes de desenvolvimento usa documentos estáticos autorizados,
 
 ### ferramentas-locais-deterministicas
 
-O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação e templates. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário aponta cópias equivalentes. Fontes packages/orbit-core/src/plugins/local-tools.plugin.ts:4; packages/orbit-core/src/execution/local-tool-contract.ts:15; packages/orbit-core/src/execution/local-tool-executor.ts:33; packages/orbit-core/src/execution/execution.service.ts:1048; forge/app/apps/api/src/architecture-operations.ts:61.
+O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação e templates. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas e cópias equivalentes. Fontes packages/orbit-core/src/plugins/local-tools.plugin.ts:4; packages/orbit-core/src/execution/local-tool-contract.ts:15; packages/orbit-core/src/execution/local-tool-executor.ts:33; packages/orbit-core/src/execution/execution.service.ts:1048; forge/app/apps/api/src/architecture-operations.ts:61.
 
 ### memoria-operacional-versionada
 

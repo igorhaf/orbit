@@ -1,6 +1,6 @@
 import { impactObservation, observationActor, observeArchitecture } from './architecture-observation.mjs';
 import { analyzeStructuralDiff } from './diff-analysis.mjs';
-import { auditDependencyCycles,responsibilityLayer } from './dependency-cycles.mjs';
+import { auditDependencyCycles,responsibilityLayer,explicitTypeOnlyModule } from './dependency-cycles.mjs';
 import { inspectDomainModelImpact } from './domain-model.mjs';
 import { readFileSync, existsSync, readdirSync, statSync, lstatSync, realpathSync, mkdirSync, writeFileSync, renameSync } from 'node:fs';
 import { resolve, relative, dirname, extname, join, sep } from 'node:path';
@@ -108,6 +108,7 @@ function publicDeclarations(ts,file,content){
  * Reuse parsing in the same observation across identical shared projections. */
 function importScanner(root, knownPaths, collectDeclarations=false) {
   const ts=parser(root), parsed=new Map(),digests=new Map(),declarationCache=new Map(),declarationsByFile=new Map();
+  const typeOnlyCache=new Map();
   let files=0,reused=0;
   return {
     inspect(file){
@@ -128,6 +129,16 @@ function importScanner(root, knownPaths, collectDeclarations=false) {
       return imports.map(specifier=>({specifier,to:resolveImport(file,specifier,root,knownPaths)}));
     },
     digest(file){return digests.get(file);},
+    explicitTypeOnly(file){
+      const digest=digests.get(file);if(!digest)return false;
+      const key=digest+':'+extname(file);
+      if(!typeOnlyCache.has(key)){
+        const content=readFileSync(file,'utf8');
+        if(createHash('sha256').update(content).digest('hex')!==digest)throw new Error(`Source changed during role inspection: ${slash(relative(root,file))}`);
+        typeOnlyCache.set(key,explicitTypeOnlyModule(ts,file,content));
+      }
+      return typeOnlyCache.get(key);
+    },
     declarations(file){return declarationsByFile.get(file)||[];},
     declarationCounts(){return {files:declarationsByFile.size,parsed:declarationCache.size};},
     fingerprint(){return createHash('sha256').update(JSON.stringify([...digests].map(([file,digest])=>[slash(relative(root,file)),digest]).sort(([a],[b])=>a.localeCompare(b)))).digest('hex');},
@@ -900,13 +911,36 @@ export function dependencyInventory(root,config,{runtime,path,details=false,proj
     duplicateSources.get(key).copies.push({runtime:runtime.id,path:file});
   }
   const duplicateCandidates=[...duplicateSources.values()].filter(group=>group.copies.length>1).sort((a,b)=>b.copies.length-a.copies.length||a.relativePath.localeCompare(b.relativePath));
+  const canonical=path=>{
+    const source=canonicalForTarget.get(path);
+    return source&&scan.digest(resolve(root,path))&&scan.digest(resolve(root,path))===scan.digest(resolve(root,source))?source:path;
+  };
+  const reviewGroups=new Map(),reviewByPath=new Map();
+  let unobservedRoles=0;
+  for(const node of nodes.values()){
+    const source=canonical(node.path),role=responsibilityLayer(source)??(scan.explicitTypeOnly(resolve(root,source))?{layer:'declarations',authority:'explicit-type-module'}:null);
+    if(role){node.responsibilityLayer=role;continue;}
+    if(!scan.digest(resolve(root,node.path))){unobservedRoles++;continue;}
+    const group=reviewGroups.get(source)||{source,sites:[],owners:new Set(),incoming:0,outgoing:0};
+    group.sites.push(node.path);group.owners.add(node.owner);reviewGroups.set(source,group);reviewByPath.set(node.path,group);
+  }
+  for(const edge of edges){
+    if(edge.kind!=='import'&&edge.kind!=='projected-import')continue;
+    const from=reviewByPath.get(edge.from),to=reviewByPath.get(edge.to);
+    if(from&&from!==to)from.outgoing++;
+    if(to&&to!==from)to.incoming++;
+  }
+  const roleReview=[...reviewGroups.values()].map(group=>({...group,sites:group.sites.sort(),owners:[...group.owners].sort()})).sort((a,b)=>b.owners.length-a.owners.length||(b.incoming+b.outgoing)-(a.incoming+a.outgoing)||a.source.localeCompare(b.source));
   const result={schemaVersion:1,operation:'dependency-inventory',readOnly:true,runtime:runtime||'all',scan:scan.counts(),sourceFingerprint:scan.fingerprint(),nodes:nodes.size,edges:edges.length,edgeCounts,layerEdges:aggregate(grouped),ownerEdges:aggregate(ownerGroups),unresolvedLocalCount:unresolvedAfterProjection.length,resolvedThroughProjection,outsideProjectCount:boundaries.length,pluginCatalogsOmitted,externalImports:Object.fromEntries([...external.entries()].sort(([a],[b])=>a.localeCompare(b))),limitations:['Static import references and declared plugin dependencies; computed imports, database and remote runtime interactions require separate evidence.','Layer labels reflect observed file paths. Only declared modules are identified as domain, application, ports or adapters.']};
   result.duplicateCandidates={groups:duplicateCandidates.length,repeatedSites:duplicateCandidates.reduce((total,group)=>total+group.copies.length-1,0),...(details?{candidates:duplicateCandidates}:{}),basis:'same relative path and source text SHA-256, excluded existing projections; compatibility still requires review'};
+  result.responsibilityReview={sourceSites:reviewByPath.size,distinctSources:roleReview.length,unobservedNodes:unobservedRoles,avoidedDuplicateReviews:reviewByPath.size-roleReview.length,...(details?{groups:roleReview}:{}),basis:'unclassified source nodes; identical declared projections grouped for one responsibility review'};
   if(path){
     const file=slash(relative(root,resolve(root,path)));
     if(!nodes.has(file))throw new Error('Requested path is outside the inventoried source graph.');
     const outgoing=edges.filter(edge=>edge.from===file),incoming=edges.filter(edge=>edge.to===file);
     result.neighborhood={node:nodes.get(file),outgoing:outgoing.slice(0,100),incoming:incoming.slice(0,100),outgoingCount:outgoing.length,incomingCount:incoming.length,publicDeclarations:scan.declarations(resolve(root,file)).slice(0,100),pluginContracts:pluginContracts.filter(contract=>contract.path===file||contract.canonicalSource===file).slice(0,20),unresolved:unresolvedAfterProjection.filter(edge=>edge.from===file).slice(0,100),duplicateCopies:duplicateCandidates.find(group=>group.copies.some(copy=>copy.path===file))?.copies.filter(copy=>copy.path!==file)??[]};
+    const review=reviewByPath.get(file);
+    if(review)result.neighborhood.responsibilityReview={...review,sites:review.sites.slice(0,20),owners:[...review.owners].sort()};
   }
   if(architecture){
     result.contractInventory={
@@ -957,14 +991,6 @@ export function dependencyInventory(root,config,{runtime,path,details=false,proj
     }));
   }
   if(cycles||architecture||verifyCycles||verifyBoundaries){
-    const canonical=path=>{
-      const source=canonicalForTarget.get(path);
-      return source&&scan.digest(resolve(root,path))&&scan.digest(resolve(root,path))===scan.digest(resolve(root,source))?source:path;
-    };
-    for(const node of nodes.values()){
-      const role=responsibilityLayer(canonical(node.path));
-      if(role)node.responsibilityLayer=role;
-    }
     result.cycleAudit=auditDependencyCycles(root,parser(root),nodes,edges,canonical);
     if(verifyCycles)result.cycleGate=result.cycleAudit.sourceGraph.cycles===0?'passed':'failed';
     if(verifyBoundaries)result.boundaryGate=result.cycleAudit.layerViolations.length===0?'passed':'failed';

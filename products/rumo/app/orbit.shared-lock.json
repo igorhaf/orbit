@@ -4,8 +4,8 @@
   "packages": [
     {
       "id": "@orbit/core-source",
-      "version": "1.19.176",
-      "integrity": "3fb5bb26950bfa3ebf850e41a7301c37f22a9e8a859f8c534d25dd4e898c72b2",
+      "version": "1.19.177",
+      "integrity": "f0ed7592fdcb6103998f64ebed33dfb5486ec40113010f39e68ae3d70559d6a4",
       "files": {
         "apps/api/dev-watch-core.mjs": "19fc30df0e15b61ab3b6986bab67bfa8ba7fcef1c0ee89bc587eabef68275aba",
         "apps/api/sql/migrations/318_private_service_nonces.sql": "99e6d7c29c919b12a6bcee85bfec36dda5592ae2b9c3c3e555150758496fc167",
@@ -434,7 +434,7 @@
         "apps/api/src/execution/host-adapters.ts": "880c708241cb23a2d41500dace966efce31eb784e5dac1d9c1db807b68900ce8",
         "apps/api/src/execution/host-operations.ts": "ab6c5c83987cdb8a9f436d658807314302c7378973f7712947c9428bd83cb10b",
         "apps/api/src/execution/local-tool-contract.ts": "6fe8a16d0dbd325b62663c7935962edaa034253f0033365e5d9fcca58a291310",
-        "apps/api/src/execution/local-tool-executor.ts": "6948d53260989a2d2cb34975fd0634edc2ffdce816228189837390e29db2ae91",
+        "apps/api/src/execution/local-tool-executor.ts": "1e11d3c1231d27ad5db856857e28e0e6bbb07020bd93baac6115c956e067a17d",
         "apps/api/src/plugins/local-tools.plugin.ts": "2515ed40731a6d3d039bd1d45d045feebaab2cd0b95390a489eb5cd95553f728",
         "apps/api/src/execution/local-tool-executor.spec.ts": "756bddd71e4b9f71cc24e411b450fc0d7227209af4b9aad7d199c90b3cfef5c5",
         "apps/api/src/generate-web-push-keys.ts": "42dbfd35273b84abf5929564a3d2eff5e23556917bcacff9f7bbb5777a4adf4f",
@@ -639,11 +639,11 @@
     },
     {
       "id": "@orbit/observability-source",
-      "version": "1.0.31",
-      "integrity": "bdbab58dc03b21ed944451f2ac9c5c299e274a6c1f368c1ccf207ec215bf3def",
+      "version": "1.0.32",
+      "integrity": "7452e7f1a5fab3582970ff97d17c37bc90daa70bdb79ceeb36e5a3865bef835e",
       "files": {
-        "apps/api/src/product-observability-contract.ts": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
-        "apps/api/src/product-native-observability.ts": "696077f3854e6d908e28a3f841341aa55b0ab0b3d47da6e3750ce5c15ebf6852"
+        "apps/api/src/product-observability-contract.ts": "2b6f15b873f3de2882948322a26b9860b709f9d5936685ffce92fd7629f4cc0a",
+        "apps/api/src/product-native-observability.ts": "81b85a4cdc9c221cfb876ed07ac035f9ec11fccc0ae520247e7438dd7bf324a0"
       }
     },
     {

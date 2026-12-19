@@ -1,5 +1,5 @@
 import type {QueryResultRow} from 'pg';
-import {contextTransferEventsSql,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,budgetWindowCtes,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,recoveryEventsSql,modelCostReceiptsCtes,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
+import {captureRuntimeResources,type RuntimeResourceSample,contextTransferEventsSql,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,budgetWindowCtes,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,modelBudgetEventsSql,recoveryEventsSql,modelCostReceiptsCtes,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
 
 export type SourceProduct='rumo'|'gastro-oceanica';
 export type SourceFilters={cardId?:string;runId?:string;component?:string;agent?:string;model?:string;hours:number;cardScope?:string[];operationMode?:ObservabilityOperationMode;subsystem?:ObservabilitySubsystem};
@@ -8,7 +8,7 @@ export type SourceEvent={id:string;component:string;phase:string;status:string;c
 export type SourceMetric={product:SourceProduct;component:string;bucket:string;events:number;failures:number;knownDurations:number;averageDurationMs:number|null;budget?:BudgetWindowMetric};
 
 /** Optional product adapter. Only fixed metadata columns cross the signed service boundary. */
-export async function productNativeSnapshot(db:ReadDb,product:SourceProduct,filters:SourceFilters):Promise<{events:SourceEvent[];metrics:SourceMetric[];connections:ConnectionWindowMetric[];modelCostReceipts:unknown[]}>{
+export async function productNativeSnapshot(db:ReadDb,product:SourceProduct,filters:SourceFilters):Promise<{events:SourceEvent[];metrics:SourceMetric[];connections:ConnectionWindowMetric[];modelCostReceipts:unknown[];runtimeResource?:RuntimeResourceSample}>{
   const {cardId=null,runId=null,component=null,agent=null,model=null,hours,cardScope=null,operationMode=null,subsystem=null}=filters;
   const discoveryAvailability=product==='rumo'&&(!component||component==='discovery_review')?(await db.query<{available:boolean;publication_available:boolean}>(discoveryReviewAvailabilitySql))[0]:undefined;
   const includeDiscoveryReview=discoveryAvailability?.available===true;
@@ -77,5 +77,5 @@ export async function productNativeSnapshot(db:ReadDb,product:SourceProduct,filt
       ${connectionWindowSelect},
       (SELECT COALESCE(jsonb_agg(to_jsonb(cost) ORDER BY "observedAt" DESC,"eventId" DESC),'[]'::jsonb) FROM (SELECT * FROM model_cost_receipts ORDER BY "observedAt" DESC,"eventId" DESC LIMIT 100) cost) AS "modelCostReceipts"
   `,[cardId,runId,component,agent,model,hours,product,cardScope,operationMode,subsystem?observabilitySubsystems[subsystem]:null]);
-  const snapshot=rows[0];return snapshot?{...snapshot,connections:snapshot.connections??[],modelCostReceipts:snapshot.modelCostReceipts??[]}:{events:[],metrics:[],connections:[],modelCostReceipts:[]};
+  const snapshot=rows[0],runtimeResource=captureRuntimeResources(filters);return {...(snapshot?{...snapshot,connections:snapshot.connections??[],modelCostReceipts:snapshot.modelCostReceipts??[]}:{events:[],metrics:[],connections:[],modelCostReceipts:[]}),...(runtimeResource?{runtimeResource}:{})};
 }

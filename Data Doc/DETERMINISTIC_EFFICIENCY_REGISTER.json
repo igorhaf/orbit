@@ -411,6 +411,17 @@
       "evidence": [
         "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "unclassified-layer-review-sites",
+      "scope": "Fontes sem papel identificado agrupadas pelas projeções canônicas com hashes iguais no inventário arquitetural vigente. Exclui os 32 nós sem texto observado.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 1495,
+      "after": 453,
+      "evidence": [
+        "Data Doc/GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json"
+      ]
     }
   ]
 }

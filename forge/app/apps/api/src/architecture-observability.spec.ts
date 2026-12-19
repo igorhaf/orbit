@@ -2,10 +2,30 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type {Db} from './db';
 import {architectureSnapshot,mergeProductSnapshots,mergeWorkspaceNativeSnapshot} from './architecture-observability';
-import {normalizeModelCostReceipt} from './product-observability-contract';
+import {captureRuntimeResources,normalizeRuntimeResources,normalizeModelCostReceipt} from './product-observability-contract';
 
 const event={id:'forge:1',component:'orchestrator',phase:'queued',status:'queued',card_id:null,run_id:null,project_id:null,card_revision:1,agent:null,model:null,effort:null,observed_at:'2026-12-17T10:00:00.000Z',duration_ms:null,attempt:null,exit_code:null,step_id:null,product:'forge'};
 const metric={product:'forge',component:'orchestrator',bucket:'2026-12-17T10:00:00.000Z',events:123,failures:2,knownDurations:20,averageDurationMs:50};
+
+test('runtime resource samples are bounded, process-wide, and unavailable for filtered scopes',async()=>{
+  const sample=captureRuntimeResources({});assert.ok(sample);assert.ok(sample.rssBytes>0);
+  assert.deepEqual(normalizeRuntimeResources(sample),sample);
+  assert.equal(normalizeRuntimeResources({...sample,secret:'private'}),null);
+  assert.equal(normalizeRuntimeResources({...sample,cpuUserMicros:-1}),null);
+  assert.equal(captureRuntimeResources({cardScope:[]}),null);
+  assert.equal(captureRuntimeResources({component:'budget'}),null);
+  const db={query:async()=>[{events:[],metrics:[]}]} as unknown as Db;
+  const local=await architectureSnapshot(db,null,null,{hours:24});
+  const source={schema:'orbit-observability-source/1',product:'workspace',events:[],metrics:[],runtimeResource:sample};
+  const merged=mergeProductSnapshots(local,{workspace:source});
+  assert.ok(merged.runtimeResources.forge?.rssBytes);
+  assert.deepEqual(merged.runtimeResources.workspace,sample);
+  assert.equal(merged.runtimeResources.rumo,null);
+  const filtered=await architectureSnapshot(db,null,null,{hours:24,component:'budget'});
+  assert.deepEqual(mergeProductSnapshots(filtered,{workspace:source}).runtimeResources,{});
+  const product=await architectureSnapshot(db,null,null,{hours:24,product:'workspace'});
+  assert.deepEqual(mergeProductSnapshots(product,{workspace:{...source,runtimeResource:{...sample,extra:true}}}).runtimeResources,{workspace:null});
+});
 
 test('recibos do roteador preservam estimativa conhecida e desconhecida sem atribuir moeda',()=>{
   const base={eventId:'workspace_model_routing:00000000-0000-4000-8000-000000000001',product:'workspace',cardId:'00000000-0000-4000-8000-000000000002',runId:'00000000-0000-4000-8000-000000000001',model:'modelo',observedAt:'2026-12-17T10:00:00.000Z'};

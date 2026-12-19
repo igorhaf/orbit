@@ -119,3 +119,20 @@ export function connectionWindow(metrics:readonly ConnectionMetric[]){
  }
  return [...grouped.values()].map(row=>({...row,series:row.series.sort((a,b)=>a.bucket.localeCompare(b.bucket))}));
 }
+
+/** Average rate across the requested observation window, including quiet hours. */
+export function connectionRatePerHour(value:number|null,hours:number|undefined):number|null{
+ if(value===null||hours===undefined||!Number.isFinite(hours)||hours<=0)return null;
+ return value/hours;
+}
+
+type CpuSample={observedAt:string;cpuUserMicros:number;cpuSystemMicros:number;uptimeSeconds:number};
+/** CPU percentage across logical cores, only for continuous process samples. */
+export function runtimeCpuPercent(previous:CpuSample|null|undefined,current:CpuSample|null|undefined):number|null{
+ if(!previous||!current)return null;
+ const elapsed=Date.parse(current.observedAt)-Date.parse(previous.observedAt);
+ const uptime=(current.uptimeSeconds-previous.uptimeSeconds)*1000;
+ const user=current.cpuUserMicros-previous.cpuUserMicros,system=current.cpuSystemMicros-previous.cpuSystemMicros;
+ if(!Number.isFinite(elapsed)||elapsed<=0||uptime<0||Math.abs(uptime-elapsed)>2000||user<0||system<0)return null;
+ return (user+system)/(elapsed*1000)*100;
+}

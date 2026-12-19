@@ -61,6 +61,10 @@ test('dependency inventory finds repeated source sites without counting register
   assert.equal(inventory.duplicateCandidates.groups,1);assert.equal(inventory.duplicateCandidates.repeatedSites,1);
   assert.equal(inventory.duplicateCandidates.candidates[0].relativePath,repeated);
   assert.deepEqual(inventory.neighborhood.duplicateCopies,[{runtime:'prod',path:`${prod.app}/${repeated}`}]);
+  assert.equal(inventory.responsibilityReview.avoidedDuplicateReviews,2);
+  const group=inventory.responsibilityReview.groups.find(row=>row.source==='packages/shared/src/mapped.ts');
+  assert.equal(group.sites.length,3);
+  assert.equal(inventory.neighborhood.responsibilityReview.source,`${dev.app}/${repeated}`);
   assert.equal(dependencyInventory(root,config,{projectRoot:join(root,dev.app)}).duplicateCandidates.groups,0);
 });
 
@@ -326,6 +330,8 @@ test('architecture inventory records exported declarations, literal route contra
   const architecture=[{id:'sample',ownership:{source:file},contracts:[api+'/src/other.ts',api+'/sql/migrations/001_records.sql']},{id:'broad',ownership:{source:api+'/src'}},{id:'policy',ownership:{source:api+'/src/other.ts'}},{id:'policy-alias',ownership:{source:api+'/src/other.ts'}}];
   const inventory=dependencyInventory(root,{runtimes:[dev]},{architecture,details:true,verifyBoundaries:true});
   assert.deepEqual(inventory.nodeInventory.find(node=>node.path===api+'/sql/migrations/001_records.sql').responsibilityLayer,{layer:'infrastructure',authority:'database-migration-source'});
+  assert.deepEqual(inventory.nodeInventory.find(node=>node.path===api+'/src/other.ts').responsibilityLayer,{layer:'declarations',authority:'explicit-type-module'});
+  assert.equal(inventory.nodeInventory.find(node=>node.path===file).responsibilityLayer,undefined,'a module with runtime implementation remains eligible for review');
   const observed=inventory.components.sample.publicContracts;
   assert.equal(observed.types,2);
   assert.equal(observed.routes,2);

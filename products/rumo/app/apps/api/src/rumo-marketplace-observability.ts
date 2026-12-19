@@ -64,5 +64,6 @@ export async function rumoNativeSnapshot(db: Db, filters: SourceFilters): Promis
     metrics: [...base.metrics, ...extra.metrics],
     connections: base.connections,
     modelCostReceipts: base.modelCostReceipts,
+    ...(base.runtimeResource?{runtimeResource:base.runtimeResource}:{}),
   };
 }

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "dev",
   "directory": "Data Doc/Functional Catalog/dev",
-  "sourceCommit": "ea4ab36be50e7bbd8c4b49525b700d179e5734c2",
-  "coreSourceVersion": "1.19.176",
+  "sourceCommit": "dbd61f7e5f5f0f2fa7a1957fec07180bac272f14",
+  "coreSourceVersion": "1.19.177",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -10353,18 +10353,18 @@
       "pluginIds": [
         "cards"
       ],
-      "statement": "Forge agrega observações de conexão a partir dos recibos persistidos, preservando os filtros autorizados e as medições ausentes. Recebe metadados das fontes assinadas e rejeita conexões não reconhecidas ou duplicadas; os corpos da execução não cruzam a fronteira de observabilidade.",
+      "statement": "Forge agrega observações de conexão a partir dos recibos persistidos, preservando os filtros autorizados e as medições ausentes. Recebe metadados das fontes assinadas e rejeita conexões não reconhecidas ou duplicadas; os corpos da execução não cruzam a fronteira de observabilidade. As fontes assinadas fornecem recursos atuais dos processos de API somente no escopo global. O painel calcula CPU entre amostras contínuas e taxas médias por conexão na janela solicitada.",
       "sources": [
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 382,
-          "sha256": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+          "sha256": "2b6f15b873f3de2882948322a26b9860b709f9d5936685ffce92fd7629f4cc0a",
           "status": "current"
         },
         {
           "path": "forge/app/apps/api/src/architecture-observability.ts",
           "line": 167,
-          "sha256": "ec6258cb40959ea413999edbe7a25a315b0d135dbb0aa54c2c6d0bdab12e8477",
+          "sha256": "62291855cca6d6e816cea8917afe5850a24c843d83e90445c82c19e6eac53419",
           "status": "current"
         }
       ],
@@ -10561,7 +10561,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 103,
-          "sha256": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+          "sha256": "2b6f15b873f3de2882948322a26b9860b709f9d5936685ffce92fd7629f4cc0a",
           "status": "current"
         }
       ],
@@ -10620,7 +10620,7 @@
         "local-tools",
         "filesystem"
       ],
-      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação e templates. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário aponta cópias equivalentes.",
+      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação e templates. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas e cópias equivalentes.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
@@ -10637,7 +10637,7 @@
         {
           "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
           "line": 33,
-          "sha256": "6948d53260989a2d2cb34975fd0634edc2ffdce816228189837390e29db2ae91",
+          "sha256": "1e11d3c1231d27ad5db856857e28e0e6bbb07020bd93baac6115c956e067a17d",
           "status": "current"
         },
         {
@@ -10728,6 +10728,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "bd4c4caa60ccc030b5ae741a1198a4133a639f17e16351016008630d4607b011",
-  "capturedAt": "2026-12-19T00:49:52.337Z"
+  "fingerprint": "f27c5ccddc7322751a2c41fe83efc4cd18d40631310f011f22f954ea41418bf5",
+  "capturedAt": "2026-12-19T01:17:54.827Z"
 }

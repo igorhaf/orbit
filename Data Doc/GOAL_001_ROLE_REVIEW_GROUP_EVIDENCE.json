@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T01:16:12.097163+00:00",
+  "baselineCommit": "dbd61f7e5f5f0f2fa7a1957fec07180bac272f14",
+  "coreVersion": "1.19.177",
+  "sourceFingerprint": "a06c9b0ef1a6dd3ac5dab81c7feacc4f3428d57954c9d3d8430568ee448d7f02",
+  "architectureNodes": 4100,
+  "coverage": {
+    "classified": 2573,
+    "unclassified": 1527,
+    "roles": {
+      "infrastructure": 769,
+      "ports": 115,
+      "domain": 75,
+      "declarations": 50,
+      "application": 55,
+      "adapters": 70,
+      "api": 21,
+      "test": 779,
+      "presentation": 567,
+      "engineering": 72
+    },
+    "authorities": {
+      "reviewed-source-role": 378,
+      "explicit-type-module": 23,
+      "controller-entrypoint": 21,
+      "typescript-declaration": 27,
+      "test-source-convention": 779,
+      "framework-view-source": 567,
+      "development-tool-source": 72,
+      "database-migration-source": 706
+    }
+  },
+  "review": {
+    "sourceSites": 1495,
+    "distinctSources": 453,
+    "unobservedNodes": 32,
+    "avoidedDuplicateReviews": 1042,
+    "basis": "unclassified source nodes; identical declared projections grouped for one responsibility review"
+  },
+  "broker": {
+    "durationMs": 3199,
+    "resultBytes": 1390,
+    "reviewed": {
+      "source": "packages/orbit-core/src/plugins/external-project-spider/web-workflow.ts",
+      "sites": [
+        "forge/app/apps/api/src/plugins/external-project-spider/web-workflow.ts",
+        "packages/orbit-core/src/plugins/external-project-spider/web-workflow.ts",
+        "products/rumo/app/apps/api/src/plugins/external-project-spider/web-workflow.ts"
+      ],
+      "owners": [
+        "@orbit/core-source",
+        "dev",
+        "rumo"
+      ],
+      "incoming": 0,
+      "outgoing": 3
+    }
+  },
+  "validation": {
+    "tooling": {
+      "passed": 24,
+      "failed": 0
+    },
+    "forgeTypecheck": "passed",
+    "cycleGate": "passed",
+    "boundaryGate": "passed",
+    "sharedCheck": "passed"
+  },
+  "limitations": [
+    "Grouping is by existing byte-identical projection only; undeclared equal copies remain separate candidates.",
+    "The 453 distinct source bodies still require responsibility review, and 32 graph nodes are not observed source text.",
+    "23 explicit type-only modules were classified as declarations, without assigning business or infrastructure roles to mixed implementations.",
+    "The count is a review-site reduction, not a measured token saving."
+  ],
+  "registry": {
+    "status": "passed",
+    "source": "Workspace HTTP /architecture-registry.json",
+    "sha256": "d779e7ba7fbb5cf2706e81c6861dfef4e0caa639bc405fdba90460aa682a0176",
+    "nodes": 125,
+    "relations": 247,
+    "views": 25,
+    "classified": 2573
+  }
+}

@@ -243,6 +243,8 @@ export const validationGroups = [
  [['dsr','psr','projection','oam'], 'GOAL_001_DSR_CURRENT_RELEASE_EVIDENCE.json'],
  [['budget','router','orchestrator','projection','core','ui','plugins','tools','diff'], 'GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json'],
  [['mdd','diff','pce','tools','telemetry','metrics','oam'], 'GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json'],
+ [['telemetry','metrics','oam','forge','workspace','rumo','gastro'], 'GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json'],
+ [['architecture','core','diff','pce','tools','structural_view'], 'GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json'],
  [['tools','adapters','forge','workspace','telemetry','metrics','oam'], 'GOAL_001_LOCAL_TOOL_EVIDENCE.json'],
  [['memory','cc','compactor','mdd','tools','git','gate','workspace','forge'], 'GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json'],
  [['architecture','structural_view','operational_view','oam','control'], 'GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json'],

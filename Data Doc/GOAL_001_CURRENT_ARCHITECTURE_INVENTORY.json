@@ -8,7 +8,7 @@
     "parsed": 777,
     "reused": 1778
   },
-  "sourceFingerprint": "8385518708b1d93b0bc3e84eb3361bd25dbaf0ac15dd3de7c9468f03a257ab0e",
+  "sourceFingerprint": "a06c9b0ef1a6dd3ac5dab81c7feacc4f3428d57954c9d3d8430568ee448d7f02",
   "nodes": 4100,
   "edges": 9984,
   "edgeCounts": {
@@ -694,12 +694,19 @@
     "repeatedSites": 44,
     "basis": "same relative path and source text SHA-256, excluded existing projections; compatibility still requires review"
   },
+  "responsibilityReview": {
+    "sourceSites": 1495,
+    "distinctSources": 453,
+    "unobservedNodes": 32,
+    "avoidedDuplicateReviews": 1042,
+    "basis": "unclassified source nodes; identical declared projections grouped for one responsibility review"
+  },
   "contractInventory": {
     "declarationScan": {
       "files": 2555,
       "parsed": 777
     },
-    "declarations": 12128,
+    "declarations": 12151,
     "routes": 2335,
     "unresolvedRoutePaths": 0,
     "schemaDeclarations": 3336,
@@ -3541,8 +3548,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2427,
-        "types": 572,
+        "declarations": 2431,
+        "types": 573,
         "routes": 485,
         "schemaDeclarations": 771,
         "plugins": 70,
@@ -3807,8 +3814,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2455,
-        "types": 582,
+        "declarations": 2461,
+        "types": 583,
         "routes": 500,
         "schemaDeclarations": 770,
         "plugins": 58,
@@ -4978,8 +4985,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2177,
-        "types": 581,
+        "declarations": 2181,
+        "types": 582,
         "routes": 316,
         "schemaDeclarations": 182,
         "plugins": 212,
@@ -12938,31 +12945,31 @@
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "diagnosePlugins",
-            "line": 395
+            "line": 406
           },
           {
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "catalogRuntime",
-            "line": 461
+            "line": 472
           },
           {
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "buildCatalog",
-            "line": 535
+            "line": 546
           },
           {
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "analyzeImpact",
-            "line": 572
+            "line": 583
           },
           {
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "execute",
-            "line": 696
+            "line": 707
           }
         ],
         "routeSample": [],
@@ -14221,8 +14228,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 47,
-        "types": 9,
+        "declarations": 51,
+        "types": 10,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0,
@@ -14249,13 +14256,13 @@
             "file": "forge/app/apps/api/src/architecture-observability.ts",
             "kind": "function",
             "name": "mergeProductSnapshots",
-            "line": 198
+            "line": 201
           },
           {
             "file": "forge/app/apps/api/src/architecture-observability.ts",
             "kind": "function",
             "name": "mergeWorkspaceNativeSnapshot",
-            "line": 221
+            "line": 226
           }
         ],
         "routeSample": [],
@@ -15009,8 +15016,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2369,
-        "types": 559,
+        "declarations": 2373,
+        "types": 560,
         "routes": 490,
         "schemaDeclarations": 763,
         "plugins": 58,
@@ -15263,8 +15270,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2536,
-        "types": 601,
+        "declarations": 2540,
+        "types": 602,
         "routes": 544,
         "schemaDeclarations": 847,
         "plugins": 62,
@@ -17233,8 +17240,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1999,
-        "types": 459,
+        "declarations": 2003,
+        "types": 460,
         "routes": 500,
         "schemaDeclarations": 0,
         "plugins": 58,
@@ -17478,8 +17485,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1949,
-        "types": 442,
+        "declarations": 1953,
+        "types": 443,
         "routes": 490,
         "schemaDeclarations": 0,
         "plugins": 58,
@@ -17840,8 +17847,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2020,
-        "types": 456,
+        "declarations": 2024,
+        "types": 457,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 73,
@@ -19621,8 +19628,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 57,
-        "types": 12,
+        "declarations": 61,
+        "types": 13,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0,
@@ -20168,8 +20175,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2049,
-        "types": 462,
+        "declarations": 2057,
+        "types": 464,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 70,
@@ -20444,13 +20451,13 @@
             "file": "forge/app/apps/api/src/architecture-observability.ts",
             "kind": "function",
             "name": "mergeProductSnapshots",
-            "line": 198
+            "line": 201
           },
           {
             "file": "forge/app/apps/api/src/architecture-observability.ts",
             "kind": "function",
             "name": "mergeWorkspaceNativeSnapshot",
-            "line": 221
+            "line": 226
           }
         ],
         "routeSample": [],
@@ -20554,7 +20561,7 @@
             "file": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
             "kind": "function",
             "name": "ArchitectureRegistryPanel",
-            "line": 28
+            "line": 29
           }
         ],
         "routeSample": [],
@@ -24487,22 +24494,23 @@
       "reusedAnalyses": 0
     },
     "responsibilityCoverage": {
-      "classified": 2550,
-      "unclassified": 1550,
+      "classified": 2573,
+      "unclassified": 1527,
       "roles": {
         "infrastructure": 769,
         "ports": 115,
         "domain": 75,
+        "declarations": 50,
         "application": 55,
         "adapters": 70,
         "api": 21,
-        "declarations": 27,
         "test": 779,
         "presentation": 567,
         "engineering": 72
       },
       "authorities": {
         "reviewed-source-role": 378,
+        "explicit-type-module": 23,
         "controller-entrypoint": 21,
         "typescript-declaration": 27,
         "test-source-convention": 779,
@@ -24520,15 +24528,14 @@
   "cycleGate": "passed",
   "boundaryGate": "passed",
   "ok": true,
-  "capturedAt": "2026-12-19T00:56:49.551515+00:00",
-  "baseline": "ea4ab36be50e7bbd8c4b49525b700d179e5734c2",
+  "capturedAt": "2026-12-19T01:16:55.985703+00:00",
+  "baseline": "dbd61f7e5f5f0f2fa7a1957fec07180bac272f14",
   "validation": {
     "cycleGate": "passed",
     "boundaryGate": "passed",
     "sharedProjection": "passed",
-    "pluginCompatibility": "passed",
-    "stageEvidence": "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json",
-    "layerFixture": "19 passed, 0 failed"
+    "toolingTests": "24 passed, 0 failed",
+    "reviewEvidence": "Data Doc/GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json"
   },
   "knownLimitations": [],
   "evidenceSources": [],

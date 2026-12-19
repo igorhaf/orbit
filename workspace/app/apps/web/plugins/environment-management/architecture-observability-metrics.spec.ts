@@ -61,11 +61,25 @@ test('PSR retains the latest observation instead of summing states or filling un
 });
 
 test('connection history conserves product boundaries and unknown bytes over all buckets',async()=>{
-  const {connectionWindow}=await import('./architecture-observability-metrics');
+  const {connectionWindow,connectionRatePerHour}=await import('./architecture-observability-metrics');
   const first={product:'workspace',edge:'ce>cc',bucket:'2026-12-17T10:00:00Z',operations:2,knownBytes:1,bytes:90,knownItems:2,items:4};
   const second={...first,bucket:'2026-12-17T11:00:00Z',operations:1,knownBytes:0,bytes:null,knownItems:0,items:null};
   const rows=connectionWindow([second,{...second,product:'rumo'},first]);
   const workspace=rows.find(row=>row.product==='workspace')!;const rumo=rows.find(row=>row.product==='rumo')!;
   assert.equal(workspace.operations,3);assert.equal(workspace.knownBytes,1);assert.equal(workspace.bytes,90);assert.equal(workspace.items,4);
   assert.equal(workspace.series[0].bucket,first.bucket);assert.equal(rumo.bytes,null);assert.equal(rumo.knownBytes,0);
+  assert.equal(connectionRatePerHour(workspace.operations,24),0.125);
+  assert.equal(connectionRatePerHour(workspace.bytes,24),3.75);
+  assert.equal(connectionRatePerHour(rumo.bytes,24),null);
+  assert.equal(connectionRatePerHour(1,undefined),null);
+});
+
+test('CPU utilization requires continuous samples and preserves multi-core percentages',async()=>{
+  const {runtimeCpuPercent}=await import('./architecture-observability-metrics');
+  const first={observedAt:'2026-12-17T10:00:00Z',cpuUserMicros:1000000,cpuSystemMicros:500000,uptimeSeconds:60};
+  const next={observedAt:'2026-12-17T10:00:10Z',cpuUserMicros:14000000,cpuSystemMicros:2500000,uptimeSeconds:70};
+  assert.equal(runtimeCpuPercent(first,next),150);
+  assert.equal(runtimeCpuPercent(first,{...next,uptimeSeconds:1}),null);
+  assert.equal(runtimeCpuPercent(first,{...next,cpuUserMicros:2}),null);
+  assert.equal(runtimeCpuPercent(undefined,next),null);
 });
