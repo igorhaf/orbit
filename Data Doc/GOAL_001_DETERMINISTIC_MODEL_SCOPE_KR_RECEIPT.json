@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "results": [
+    {
+      "reference": "dev/forge-codex-mcp-execution",
+      "revision": 8,
+      "digest": "d574f622e60b8dc937f53155f0d06f0918e914075273b532834e3425babc40f7",
+      "path": "Data Doc/Knowledge Records/dev/forge-codex-mcp-execution/d574f622e60b8dc937f53155f0d06f0918e914075273b532834e3425babc40f7.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "dev/prompt-engine-reconciliation",
+      "revision": 10,
+      "digest": "573d46948427edb693e979a0ec1ca5e7132f6bedfb039aa9b8bc0720f1a76f57",
+      "path": "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/573d46948427edb693e979a0ec1ca5e7132f6bedfb039aa9b8bc0720f1a76f57.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/budget-window-observability",
+      "revision": 6,
+      "digest": "08616022b716a02715c25741876a47dcb4b11018b19cb814c4d90ee90774a286",
+      "path": "Data Doc/Knowledge Records/prod/budget-window-observability/08616022b716a02715c25741876a47dcb4b11018b19cb814c4d90ee90774a286.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/workspace-deterministic-execution",
+      "revision": 9,
+      "digest": "4c080b47f47dc2d21f1ef4321b23eb759be727f552c99f8b23a3a74db7241b74",
+      "path": "Data Doc/Knowledge Records/prod/workspace-deterministic-execution/4c080b47f47dc2d21f1ef4321b23eb759be727f552c99f8b23a3a74db7241b74.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/workspace-engineering-console",
+      "revision": 8,
+      "digest": "b5f653ca6ebc70d89ad8ff729b29b7bb6038b040a95d24316bb0de4cee35c64e",
+      "path": "Data Doc/Knowledge Records/prod/workspace-engineering-console/b5f653ca6ebc70d89ad8ff729b29b7bb6038b040a95d24316bb0de4cee35c64e.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 9,
+      "digest": "5ffcce2db6cd3ae8d4756dc1e3234497cd84749a99a55acfdb23cb2122ff7f38",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/5ffcce2db6cd3ae8d4756dc1e3234497cd84749a99a55acfdb23cb2122ff7f38.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 25,
+      "digest": "0d1e48f25ecdaae458c40ee2e7207349e5368eb8cc094326bc57d40919a19a0f",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/0d1e48f25ecdaae458c40ee2e7207349e5368eb8cc094326bc57d40919a19a0f.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/context-governance",
+      "revision": 17,
+      "digest": "4508ef89de69085049b9fc1e956284772ad45e376f1cf80e8587f985578ffc68",
+      "path": "Data Doc/Knowledge Records/shared/context-governance/4508ef89de69085049b9fc1e956284772ad45e376f1cf80e8587f985578ffc68.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-coverage-planning",
+      "revision": 8,
+      "digest": "92ba0eee9481f6d770878fe72ab85ff96536f78b44adc6622997077323e87946",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/92ba0eee9481f6d770878fe72ab85ff96536f78b44adc6622997077323e87946.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 25,
+      "digest": "18171d597a8563d5fe6eef00f64def9127da311860ab01a4bc1749467bc81f7c",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/18171d597a8563d5fe6eef00f64def9127da311860ab01a4bc1749467bc81f7c.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/integrated-execution-read",
+      "revision": 12,
+      "digest": "aa39fa06f0efb4a394be9daca79185fcdc19506ccac9ac407d0fb9ed95697543",
+      "path": "Data Doc/Knowledge Records/shared/integrated-execution-read/aa39fa06f0efb4a394be9daca79185fcdc19506ccac9ac407d0fb9ed95697543.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/integrated-run-result",
+      "revision": 8,
+      "digest": "5d41b4d1cf823c3af7608137d6cff9b7c244fa57de372a621c464239847843b1",
+      "path": "Data Doc/Knowledge Records/shared/integrated-run-result/5d41b4d1cf823c3af7608137d6cff9b7c244fa57de372a621c464239847843b1.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/knowledge-reconciliation",
+      "revision": 25,
+      "digest": "2ae9b60edc52c6a00aab3e55a28c7b9a4aafe736d378bd7b24503eb54653c845",
+      "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/2ae9b60edc52c6a00aab3e55a28c7b9a4aafe736d378bd7b24503eb54653c845.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/live-model-evals",
+      "revision": 8,
+      "digest": "25995a1aa91255ac629ad4359a23cf336eb35c8f74be11db1846c7f0edbe2b34",
+      "path": "Data Doc/Knowledge Records/shared/live-model-evals/25995a1aa91255ac629ad4359a23cf336eb35c8f74be11db1846c7f0edbe2b34.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/operational-memory",
+      "revision": 9,
+      "digest": "b677b847cbad926f0707681aa39c9b8a4b06c2b4364c15c1b26fea50524677e8",
+      "path": "Data Doc/Knowledge Records/shared/operational-memory/b677b847cbad926f0707681aa39c9b8a4b06c2b4364c15c1b26fea50524677e8.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/plugin-generation-template",
+      "revision": 5,
+      "digest": "5755ff3a5bb91e4acf2bc41356b401fe46c461784d9fee1831cf5f1cf3b99d9e",
+      "path": "Data Doc/Knowledge Records/shared/plugin-generation-template/5755ff3a5bb91e4acf2bc41356b401fe46c461784d9fee1831cf5f1cf3b99d9e.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/plugin-lifecycle-discovery",
+      "revision": 10,
+      "digest": "159708f4885d9b7f3881f89a94c6db7deef30cc7e2aa4897767498299aa4e754",
+      "path": "Data Doc/Knowledge Records/shared/plugin-lifecycle-discovery/159708f4885d9b7f3881f89a94c6db7deef30cc7e2aa4897767498299aa4e754.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/project-consistency",
+      "revision": 5,
+      "digest": "8f79509289fdae2ee0ebd8cfb93bf429d883e01879e486e03f0064021884f864",
+      "path": "Data Doc/Knowledge Records/shared/project-consistency/8f79509289fdae2ee0ebd8cfb93bf429d883e01879e486e03f0064021884f864.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/scaffold-inventory",
+      "revision": 18,
+      "digest": "d87a3cf0dbd67d65bb3178478039db4b4e1d5cbe826b670fcd1777e8119cc71c",
+      "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/d87a3cf0dbd67d65bb3178478039db4b4e1d5cbe826b670fcd1777e8119cc71c.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+      "revision": 12,
+      "digest": "8f573e4b845a809e288c26219dcb2bb9da85c912e629262155937e3d8e81022c",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/8f573e4b845a809e288c26219dcb2bb9da85c912e629262155937e3d8e81022c.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/structural-diff",
+      "revision": 8,
+      "digest": "99be95cb592229a0d21c19797c2bd6e8c7d31022651cd0a75f3e818b5b355f5a",
+      "path": "Data Doc/Knowledge Records/shared/structural-diff/99be95cb592229a0d21c19797c2bd6e8c7d31022651cd0a75f3e818b5b355f5a.json",
+      "status": "reviewed"
+    }
+  ],
+  "functionalCatalogs": [
+    {
+      "runtime": "dev",
+      "path": "Data Doc/Knowledge Records/dev/functional-catalog/28f0cbe1b25d37606df365cc9a41ba782d2261439a84f5a0dc6fd869e117382d.json",
+      "revision": 22,
+      "digest": "28f0cbe1b25d37606df365cc9a41ba782d2261439a84f5a0dc6fd869e117382d",
+      "sources": 77,
+      "context": 5
+    },
+    {
+      "runtime": "prod",
+      "path": "Data Doc/Knowledge Records/prod/functional-catalog/8fa330293924221e418c27ecdf3b9b97b58852e9d663784d64e788a57c5e1e66.json",
+      "revision": 22,
+      "digest": "8fa330293924221e418c27ecdf3b9b97b58852e9d663784d64e788a57c5e1e66",
+      "sources": 64,
+      "context": 5
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/4f43c3571c976eb463288f8fd884e7681eba49a00ea00b542a9f598ae666b937.json",
+      "revision": 21,
+      "digest": "4f43c3571c976eb463288f8fd884e7681eba49a00ea00b542a9f598ae666b937",
+      "sources": 26,
+      "context": 5
+    },
+    {
+      "runtime": "rumo",
+      "path": "Data Doc/Knowledge Records/rumo/functional-catalog/7b6f34ea71adb410befe531beffcb619d30c8324c87acf89072db002f7f8dcda.json",
+      "revision": 21,
+      "digest": "7b6f34ea71adb410befe531beffcb619d30c8324c87acf89072db002f7f8dcda",
+      "sources": 43,
+      "context": 5
+    }
+  ],
+  "currentRecords": 29,
+  "staleRecords": 0,
+  "catalogStaleRules": 0
+}

@@ -74,8 +74,9 @@ export async function captureFileScope(root:string,allowed:string[]){
     }
   }
   async function snapshot(){
+    const started=performance.now();
     await lease?.assertActive();
-    const files=new Map<string,Entry>();let bytes=0;
+    const files=new Map<string,Entry>();let bytes=0,hashedBytes=0,hashedFiles=0,retainedFiles=0;
     async function walk(directory:string){
       for(const entry of await readdir(directory,{withFileTypes:true})){
         const path=join(directory,entry.name),key=relative(root,path).split('\\').join('/');
@@ -90,12 +91,14 @@ export async function captureFileScope(root:string,allowed:string[]){
               // The coordinated path never restores unattributed writes. A digest
               // detects them without retaining every source body in server memory.
               const hash=createHash('sha256');
-              if(info.size<=1024*1024)hash.update(await handle.readFile());
-              else for await(const chunk of handle.createReadStream({autoClose:false}))hash.update(chunk);
+              if(info.size<=1024*1024){const body=await handle.readFile();hash.update(body);hashedBytes+=body.length;}
+              else for await(const chunk of handle.createReadStream({autoClose:false})){hash.update(chunk);hashedBytes+=chunk.length;}
+              hashedFiles++;
               files.set(key,{kind:'digest',hash:hash.digest('hex'),mode:info.mode});
             }else{
               if(bytes+info.size>100*1024*1024)throw new Error('Escopo de arquivos capturados excede 100 MB.');
               const body=await handle.readFile();bytes+=body.length;
+              retainedFiles++;
               if(bytes>100*1024*1024)throw new Error('Escopo de arquivos capturados excede 100 MB.');
               files.set(key,{kind:'file',body,mode:info.mode});
             }
@@ -104,11 +107,12 @@ export async function captureFileScope(root:string,allowed:string[]){
         }
       }
     }
-    await walk(root);await lease?.assertActive();return files;
+    await walk(root);await lease?.assertActive();
+    return {files,measurement:{durationMs:Math.round(performance.now()-started),hashedFiles,hashedBytes,retainedFiles,retainedBytes:bytes}};
   }
-  const before=await snapshot();
+  const baseline=await snapshot(),before=baseline.files;
   async function changes(){
-    const after=await snapshot();
+    const {files:after}=await snapshot();
     const changed=[...new Set([...before.keys(),...after.keys()])].filter(path=>{
       const a=before.get(path),b=after.get(path);
       return !a||!b||a.kind!==b.kind||(a.kind==='file'&&b.kind==='file'?a.mode!==b.mode||!a.body.equals(b.body):a.kind==='digest'&&b.kind==='digest'?a.mode!==b.mode||a.hash!==b.hash:a.kind==='link'&&b.kind==='link'&&a.target!==b.target);
@@ -136,8 +140,9 @@ export async function captureFileScope(root:string,allowed:string[]){
     throw new Error(`Alterações fora do escopo foram revertidas: ${unexpected.join(', ')}. A demanda precisa ser corrigida antes de concluir.`);
   };
   return Object.assign(verify,{evidence:async(maxBytes=32000)=>{
-    const after=await snapshot();
-    const artifact:{version:number;status:string;observation:string;truncated:boolean;files:unknown[]}={version:2,status:'available',observation:'shared_checkout_coordinated_snapshot_external_writes_not_excluded',truncated:false,files:[]};
+    const captured=await snapshot(),after=captured.files;
+    const artifact:{version:number;status:string;observation:string;truncated:boolean;files:unknown[];measurements?:{baseline:typeof baseline.measurement;result:typeof captured.measurement}}={version:2,status:'available',observation:'shared_checkout_coordinated_snapshot_external_writes_not_excluded',truncated:false,files:[],measurements:{baseline:baseline.measurement,result:captured.measurement}};
+    if(Buffer.byteLength(JSON.stringify(artifact))>maxBytes/2)delete artifact.measurements;
     const describe=(entry:Entry|undefined)=>entry?.kind==='file'?{sha256:createHash('sha256').update(entry.body).digest('hex'),bytes:entry.body.length,mode:entry.mode&0o7777,binary:evidenceText(entry.body)===null}:entry?{unavailable:true}:null;
     for(const path of [...scope].sort()){
       // Do not expose sensitive filenames or link targets, even as metadata.

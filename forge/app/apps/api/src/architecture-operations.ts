@@ -73,7 +73,9 @@ export const localToolReceiptsCte=`local_tool_receipts AS MATERIALIZED (
     AND o.item #>> '{value,durationMs}' ~ '^[0-9]{1,9}$' AND o.item #>> '{value,inputBytes}' ~ '^[0-9]{1,5}$' AND o.item #>> '{value,resultBytes}' ~ '^[0-9]{1,5}$'
 )`;
 export const localToolEventsSql=`SELECT id,'tools','local_tool_'||tool,CASE WHEN status='completed' THEN 'success' ELSE 'failed' END,card_id,run_id,project_id,card_revision,agent,NULL::text,NULL::text,finished_at,duration_ms,NULL::int,exit_code,NULL::uuid,product FROM local_tool_receipts`;
-const counterNames=[...new Set(Object.values(contracts).flatMap(phases=>Object.values(phases).flat())),'filesObserved','completeCaptures','truncatedCaptures','toolsExecuted','toolInputBytes','toolResultBytes','toolFailures'];
+const scopeCounters={durationMs:'scopeResultDurationMs',hashedFiles:'scopeResultHashedFiles',hashedBytes:'scopeResultHashedBytes',retainedFiles:'scopeResultRetainedFiles',retainedBytes:'scopeResultRetainedBytes'};
+const scopeCounterSql=Object.entries(scopeCounters).map(([key,name])=>`'${name}',r.output #> '{fileScopeEvidence,measurements,result,${key}}'`).join(',');
+const counterNames=[...new Set(Object.values(contracts).flatMap(phases=>Object.values(phases).flat())),'filesObserved','completeCaptures','truncatedCaptures','toolsExecuted','toolInputBytes','toolResultBytes','toolFailures',...Object.values(scopeCounters)];
 const counterSqlNames=counterNames.map(name=>`'${name}'`).join(',');
 export type OperationCounters=Record<string,{sum:number|null;known:number;latest:number|null;latestAt:string}>;
 /** Aggregate exact recorded counters per component and bucket; absent measurements remain null. */
@@ -81,7 +83,7 @@ export const operationWindowCtes=`operation_receipts AS (
   SELECT f.product,f.component,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,f.observed_at) AS bucket,f.observed_at,f.id,a.details->'counters' AS counters
   FROM filtered f JOIN delivery_audit a ON f.id=('forge_architecture:'||(a.details->>'eventId'))::text WHERE a.event='architecture.observation'
   UNION ALL
-  SELECT f.product,f.component,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,f.observed_at),f.observed_at,f.id,jsonb_build_object('filesObserved',jsonb_array_length(r.output #> '{fileScopeEvidence,files}'),'completeCaptures',CASE WHEN r.output #>> '{fileScopeEvidence,truncated}'='false' THEN 1 WHEN r.output #>> '{fileScopeEvidence,truncated}'='true' THEN 0 END,'truncatedCaptures',CASE WHEN r.output #>> '{fileScopeEvidence,truncated}'='true' THEN 1 WHEN r.output #>> '{fileScopeEvidence,truncated}'='false' THEN 0 END)
+  SELECT f.product,f.component,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,f.observed_at),f.observed_at,f.id,jsonb_build_object('filesObserved',jsonb_array_length(r.output #> '{fileScopeEvidence,files}'),'completeCaptures',CASE WHEN r.output #>> '{fileScopeEvidence,truncated}'='false' THEN 1 WHEN r.output #>> '{fileScopeEvidence,truncated}'='true' THEN 0 END,'truncatedCaptures',CASE WHEN r.output #>> '{fileScopeEvidence,truncated}'='true' THEN 1 WHEN r.output #>> '{fileScopeEvidence,truncated}'='false' THEN 0 END,${scopeCounterSql})
   FROM filtered f JOIN workspace_codex_runs r ON f.id=('workspace_diff:'||r.source_run_id)::text WHERE f.component='da' AND f.phase='diff_captured' AND jsonb_typeof(r.output #> '{fileScopeEvidence,files}')='array'
   UNION ALL
   SELECT f.product,f.component,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,f.observed_at),f.observed_at,f.id,jsonb_build_object('toolsExecuted',1,'toolFailures',CASE WHEN r.status='failed' THEN 1 ELSE 0 END,'toolInputBytes',r.input_bytes,'toolResultBytes',r.result_bytes)

@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { buildKnowledgeRecord, persistKnowledgeRecord } from './knowledge-reconciliation.mjs';
 import { catalogRuntime, diagnosePlugins, buildCatalog, analyzeImpact, dependencyInventory, execute } from './catalog.mjs';
+import { modeledPluginFiles } from './domain-model.mjs';
 
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'orbit-catalog-'));
@@ -23,6 +24,29 @@ function fixture(t) {
   };
   return { root, write, runtime };
 }
+
+test('a changed domain model selects the generated plugin and exposes provenance drift',t=>{
+  const {root,write,runtime}=fixture(t),dev=runtime(),prod=runtime('prod');
+  const path='Data Doc/model.json',directory=`${dev.app}/apps/api/src/plugins/modeled`,definition=`${directory}/definition.ts`;
+  const model={name:'Fixture',version:'1.0.0',records:{task:{label:'Task'}}};
+  const original=JSON.stringify(model),source={path,sha256:createHash('sha256').update(original).digest('hex'),version:model.version,recordKinds:['task']};
+  write(path,original);
+  for(const [file,value] of modeledPluginFiles('modeled',[],null,{version:'1.2.0',pluginApiVersion:1},null,{model,source}))write(`${directory}/${file}`,value);
+  write(`${dev.app}/apps/api/src/consumer.ts`,"import './plugins/modeled/definition';");
+  const config={runtimes:[dev,prod]};
+  const current=analyzeImpact(root,config,[path]);
+  assert.equal(current.modelImpact[0].status,'current');
+  assert.deepEqual(current.files,[path]);
+  assert.equal(current.runtimes.length,1);assert.equal(current.runtimes[0].id,'dev');
+  assert.ok(current.dependencyTrace.some(edge=>edge.from===path&&edge.to===definition&&edge.kinds.includes('domain-model-provenance')));
+  assert.ok(current.impactedFiles.includes(`${dev.app}/apps/api/src/consumer.ts`));
+  write(path,JSON.stringify({...model,version:'1.1.0'}));
+  write(definition,'export const changed=1;');
+  const changed=analyzeImpact(root,config,[path]);
+  assert.equal(changed.modelImpact[0].status,'review_required');
+  assert.deepEqual(changed.modelImpact[0].observations.filter(file=>file.status==='changed').map(file=>file.path),[path,definition]);
+  assert.equal(analyzeImpact(root,config,['Data Doc/unrelated.md']).modelImpact,undefined);
+});
 
 test('impact includes reviewed OKE dependencies and detects stale evidence without emitting statements',async t=>{
   const {root,write,runtime}=fixture(t),dev=runtime(),path='docs/rule.md',body='Current rule.';

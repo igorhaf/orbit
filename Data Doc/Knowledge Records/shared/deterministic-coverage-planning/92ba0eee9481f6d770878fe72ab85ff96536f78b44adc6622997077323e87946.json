@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "deterministic-coverage-planning",
+  "revision": 8,
+  "previousDigest": "e9e94af1e3fee7aa2c92b63790e82f61bb014d64204ab56cd69e2a6934aa99f0",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-19T00:34:10.676Z",
+  "contentHash": "31da8a9d2b4ec70bdede95d801f807c4e8e7788d23deced41fe15887dddf9a0f",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-model-coverage-scope-review-shared-deterministic-coverage-planning",
+    "mode": "implementation",
+    "reviewFingerprint": "7823c583c0928472636d39fc9e2bd3c1e7ee16e77ad5817ad157e5192cd47f06",
+    "reviewedAt": "2026-12-19T00:34:10.530Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "2791c7905b83388ee36c52b1887c63fc7c94be0e37b66f59e99629481ffff60d",
+    "requirementsHash": "a66f8281958117383aefcc60eb5ae0e3d6924d43e5f23ff6394022c5d157566c",
+    "acceptanceHash": "73aa0a485ad26b87dce7748b0381004350e18f141e0e093c39c358b3c61f5ad1",
+    "limitationsHash": "91fb22469236355fc5751240abe4aa548a06712d9fe02f3169ba99faa7772b5a",
+    "checks": [
+      {
+        "id": "fb0927e4-55bd-48cf-8501-2faf7289f482",
+        "evidenceHash": "868ce1c8580a9557f25ffc7e1c380ec592729d8a6bdf19955f17962b74f5d9a7",
+        "executedAt": "2026-12-19T00:34:10.525Z",
+        "sourceFingerprint": "c96f905aac2f4f362f432ef53f8b8f4e8920cd1a39231dfca987da83c0ffe2fd",
+        "status": "passed"
+      }
+    ],
+    "commit": "7ce46e1f22607bc6776c3c5cc3f45233a689d115",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "hash": "6fe8a16d0dbd325b62663c7935962edaa034253f0033365e5d9fcca58a291310",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/cli.mjs",
+      "hash": "6409fa2e57868022d792e5d92afe32ca7e55053d163046814d298e098ee829d6",
+      "previousHash": "111e21e2d27a5eb053a6fbb1ed257700fc818d432bddb43fe60098cea0706687",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/dependency-cycles.mjs",
+      "hash": "8b56d3b54de466d9db8fe3583e2d29c69ccd15cfff697b115766515175d41c24",
+      "previousHash": "f16058f5077df53eb06912b9e12e60afc72fba1771a90e47f3f739bfadeaed9d",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/plan.mjs",
+      "hash": "e0d07bb207ffe4010bc92e715006f21c425f8ab90c4fe69171e54fe704b56bfb",
+      "previousHash": "04dffcbfdffa88bcce8991996974e90f96169b4aa711a4ffb3d3fff87150d513",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/regression.mjs",
+      "hash": "4a2ec8e0c1e6fcbb334cb5737cbd2eb4686485b3bfe69880ea9d763ff97332af",
+      "previousHash": "4a2ec8e0c1e6fcbb334cb5737cbd2eb4686485b3bfe69880ea9d763ff97332af",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/workflow.mjs",
+      "hash": "a8db10e951f54669bb5cab4b5830b6fc11c9410352681b8d67e1f0a5af579408",
+      "previousHash": "c3768a1b46e5c3437c6f2ec5cdb978c99f94cf453676b19f6c20dd2b93605d84",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_AGENT_CATALOG_CHECKPOINT.json",
+      "hash": "7f9b672fc3659319cc76927fac3284ac048822bd79c68e13330afd0eba5ed1f9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+      "hash": "62c7ff36b27ce5c66843eba530eeae7e8e9d046efd3356584823172412c67343"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
+      "hash": "06c0da4138da9292a3c68425429f693fe8160b8f1cdd09db6711e2bbc8bec53e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json",
+      "hash": "7d5acd7f67d7cb1c8363deb1f656790f92f2b27062a45c28ced694ce08c3ff8b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json",
+      "hash": "865f7f1d421b7e7dabb18f21f6d5b29c50c3a6ea7548e239e079cfad7717c42d"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+      "hash": "13a4438c99a13641e4361bfd847d9e2a4d4a4732f8cff7208964b83fc0a22797"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+      "hash": "a65218f2f0271d605d2f64c953129429c7cd94ab4745d613fd5e5f93a57c67c3"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    }
+  ],
+  "statements": [
+    "O CLI agrupa requisitos por classificação revisada, preserva os identificadores, recalcula a cobertura e separa revisão humana de ações determinísticas. O workflow pode executar planejamento e eficiência somente leitura respeitando escopo. A regressão permanente fornece plano e recibos de testes sequenciais em ambiente PostgreSQL descartável.",
+    "A descoberta estrutural agora inclui o gate de ciclos e a classificação das arestas por fonte, reutilizando análises de projeções byte a byte. A seleção focal dos retestes conserva a evidência da regressão original.",
+    "A regressão preserva recibos por etapa e expõe somente identificadores limitados e saneados de testes falhos. O gate identifica dependências proibidas mesmo sem ciclo. O primeiro pipeline remoto executou 38 etapas aprovadas e uma falha de tooling, permitindo diagnóstico rastreável.",
+    "O planejamento de cobertura passou a ser uma ação estruturada do LTE autorizada, e sua execução remota no Card produziu resposta de cobertura sem modelo.",
+    "A classificação de camada usa revisão explícita, convenções de view/controller, testes e ferramentas; a fonte não classificada permanece visível. O CI com o último checkpoint publicado aprovou 39 etapas.",
+    "O planejamento de cobertura recebe escopo principal ou subetapas, conserva a autorização de leitura e processo e retorna contagens separadas. O broker confirmou 67 requisitos principais e 104 subetapas.",
+    "A revisão 7 (e9e94af1e3fee7aa2c92b63790e82f61bb014d64204ab56cd69e2a6934aa99f0) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "92ba0eee9481f6d770878fe72ab85ff96536f78b44adc6622997077323e87946"
+}

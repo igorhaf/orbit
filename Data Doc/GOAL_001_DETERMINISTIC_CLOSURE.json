@@ -42,5 +42,151 @@
       "batch": "delivery-evidence"
     }
   ],
-  "updatedAt": "2026-12-18T21:42:30.295132+00:00"
+  "updatedAt": "2026-12-19T00:25:09.837044+00:00",
+  "mainItems": [
+    {
+      "id": "1",
+      "title": "Missão integral",
+      "status": "PARCIAL",
+      "classification": "mixed",
+      "reason": "Agrega responsabilidades técnicas e integrações remanescentes.",
+      "remaining": "Fechar os requisitos parciais e o fluxo integrado sem confundir entrega de componentes com homologação integral."
+    },
+    {
+      "id": "4",
+      "title": "Arquitetura em camadas",
+      "status": "PARCIAL",
+      "classification": "mixed",
+      "reason": "Análise estática aproveitável, com interpretação de módulos mistos e refatoração contextual.",
+      "remaining": "Revisar 1.723 nós mistos ou ainda não classificados; as convenções não substituem revisão de responsabilidade. A auditoria não afirma desacoplamento integral."
+    },
+    {
+      "id": "9",
+      "title": "PCE",
+      "status": "PARCIAL",
+      "classification": "mixed",
+      "reason": "Rastreabilidade de dependências automatizável; conflitos semânticos requerem interpretação.",
+      "remaining": "Completar conflitos semânticos e versionamento seletivo de outras fontes contextuais e propagação entre demandas."
+    },
+    {
+      "id": "10",
+      "title": "DSR",
+      "status": "PARCIAL",
+      "classification": "external-semantic",
+      "reason": "Despacho corretivo exige divergência real autorizada; a última inspeção não encontrou uma.",
+      "remaining": "Aguardar discrepância real que exija despacho aprovado e preservar a separação entre estado desejado e declaração observada."
+    },
+    {
+      "id": "20",
+      "title": "Token Budget Manager",
+      "status": "PARCIAL",
+      "classification": "predominantly-deterministic",
+      "reason": "Contratos, contadores, limites e estados sem medição podem ser validados deterministicamente.",
+      "remaining": "Concluir política de orçamento por etapa e cobertura transversal das operações sem telemetria do provedor.",
+      "batch": "budget"
+    },
+    {
+      "id": "21",
+      "title": "Context Compactor",
+      "status": "PARCIAL",
+      "classification": "mixed",
+      "reason": "Compactação determinística já disponível; transformação semântica depende de necessidade observada.",
+      "remaining": "Conservar evidências de compactação quando um contexto exigir transformação semântica; não chamar modelo adicional quando o limite determinístico for suficiente."
+    },
+    {
+      "id": "32",
+      "title": "Diff Analyzer",
+      "status": "PARCIAL",
+      "classification": "mixed",
+      "reason": "Análise estática e diff determinísticos, comportamentos dinâmicos exigem interpretação.",
+      "remaining": "Completar interpretação semântica, dependências dinâmicas e efeitos comportamentais quando pertinentes; homologar promoção integral."
+    },
+    {
+      "id": "36",
+      "title": "Conciliação compartilhada",
+      "status": "PARCIAL",
+      "classification": "predominantly-deterministic",
+      "reason": "Conciliação de fontes, projeções e duplicações via hashes e testes.",
+      "remaining": "Reduzir wrappers e duplicações remanescentes e completar responsabilidades das camadas.",
+      "batch": "architecture"
+    },
+    {
+      "id": "42",
+      "title": "Telemetry Engine",
+      "status": "PARCIAL",
+      "classification": "predominantly-deterministic",
+      "reason": "Derivação de eventos, limites de retenção e agregação a partir de fontes reais.",
+      "remaining": "Completar cobertura de I/O, throughput por aresta, recursos/cache e retenção nos demais componentes.",
+      "batch": "observability"
+    },
+    {
+      "id": "43",
+      "title": "Métricas por componente",
+      "status": "PARCIAL",
+      "classification": "predominantly-deterministic",
+      "reason": "Contadores e relações instrumentadas por contratos e recibos verificáveis.",
+      "remaining": "Completar métricas nativas específicas dos demais componentes e relações.",
+      "batch": "observability"
+    },
+    {
+      "id": "46",
+      "title": "Prompt Engine",
+      "status": "PARCIAL",
+      "classification": "mixed",
+      "reason": "Extração de wrappers local e homologação externa MCP histórica.",
+      "remaining": "Homologar MCP externo histórico e completar extração de wrappers que ainda pertencem aos hosts."
+    },
+    {
+      "id": "48",
+      "title": "Práticas transversais",
+      "status": "PARCIAL",
+      "classification": "mixed",
+      "reason": "Contratos LLMOps e colaboradores requerem validação de trajetórias reais.",
+      "remaining": "Consolidar LLMOps e agentes colaboradores em fluxo integrado real."
+    },
+    {
+      "id": "49",
+      "title": "Produtos e plugins",
+      "status": "PARCIAL",
+      "classification": "external-semantic",
+      "reason": "Sessão OLX e dados Pluggy dependem de autenticação ou credenciais de serviços externos.",
+      "remaining": "Concluir as integrações externas ainda parciais nos respectivos contratos, como a sessão OLX dependente de CAPTCHA/2FA e os dados reais Pluggy dependentes das credenciais do provedor. Os catálogos e testes de fixture estão disponíveis."
+    },
+    {
+      "id": "53",
+      "title": "Documentação obrigatória",
+      "status": "PARCIAL",
+      "classification": "predominantly-deterministic",
+      "reason": "Revisões, hashes e reindexação trazem evidência local verificável.",
+      "remaining": "Selar revisão final e reindexar as fontes ao concluir as pendências.",
+      "batch": "delivery-evidence"
+    },
+    {
+      "id": "54",
+      "title": "Relatório principal",
+      "status": "PARCIAL",
+      "classification": "predominantly-deterministic",
+      "reason": "Resumo e relatório automatizáveis com evidências finais.",
+      "remaining": "Consolidar resumo final, validação visual por cenário e pendências finais.",
+      "batch": "delivery-evidence"
+    },
+    {
+      "id": "56",
+      "title": "Definition of Done",
+      "status": "PARCIAL",
+      "classification": "mixed",
+      "reason": "Aceitação integral depende do conjunto das pendências.",
+      "remaining": "Há requisitos essenciais ainda parciais e ausência de prova integral. Goal ativo."
+    },
+    {
+      "id": "57",
+      "title": "Saída final",
+      "status": "PARCIAL",
+      "classification": "predominantly-deterministic",
+      "reason": "Síntese final derivada dos resultados validados; depende das demais lacunas.",
+      "remaining": "Entregar síntese final após fechamento do Goal.",
+      "batch": "delivery-evidence"
+    }
+  ],
+  "mainAssessment": "Classificação da estratégia dos requisitos principais. Contagem por requisito, sem ponderação de esforço, sem previsão de token ou garantia de aceitação. Itens agregadores e de documentação dependem das demais entregas."
 }

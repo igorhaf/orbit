@@ -72,16 +72,18 @@ const completeStatuses = new Set(['VALIDADO', 'NÃO APLICÁVEL']);
 const coverageStatuses = new Set([...completeStatuses, 'IMPLEMENTADO', 'PARCIAL', 'NÃO IMPLEMENTADO', 'BLOQUEADO', 'LEGADO']);
 
 /** Queue reviewed classifications without treating a proposed strategy as acceptance evidence. */
-export function planCoverage(matrix, classification) {
-  const requirements = matrix?.subRequirements ?? matrix?.requirements;
-  if (!Array.isArray(requirements) || !requirements.length || requirements.length > 1000 || !Array.isArray(classification?.items)) throw new Error('Coverage planning requires a bounded requirements matrix and explicit classifications.');
+export function planCoverage(matrix, classification, scope='sub') {
+  if(!['main','sub'].includes(scope))throw new Error('Invalid coverage scope.');
+  const requirements = scope==='main'?matrix?.requirements:matrix?.subRequirements??matrix?.requirements;
+  const items=scope==='main'?classification?.mainItems:classification?.items;
+  if (!Array.isArray(requirements) || !requirements.length || requirements.length > 1000 || !Array.isArray(items)) throw new Error('Coverage planning requires a bounded requirements matrix and explicit classifications.');
   const rows = new Map();
   for (const row of requirements) {
     if (!row || typeof row.id !== 'string' || !row.id || rows.has(row.id) || typeof row.title !== 'string' || !coverageStatuses.has(row.status) || row.remaining != null && typeof row.remaining !== 'string') throw new Error('Invalid or duplicate coverage requirement.');
     rows.set(row.id, row);
   }
   const strategies = new Map();
-  for (const item of classification.items) {
+  for (const item of items) {
     if (!item || !rows.has(item.id) || strategies.has(item.id) || !coverageStrategies.includes(item.classification) || item.batch !== undefined && (typeof item.batch !== 'string' || !/^[a-z0-9][a-z0-9_-]{0,79}$/.test(item.batch))) throw new Error('Invalid, unknown or duplicate coverage classification.');
     strategies.set(item.id, item);
   }
@@ -102,7 +104,7 @@ export function planCoverage(matrix, classification) {
   const complete = requirements.length - pending.length;
   const validated = requirements.filter(item => item.status === 'VALIDADO').length;
   const percent = (part, total) => total ? Math.round(1000 * part / total) / 10 : 0;
-  return { schemaVersion: 1, operation: 'coverage-plan', readOnly: true, total: requirements.length, complete, pending: pending.length,
+  return { schemaVersion: 1, operation: 'coverage-plan', readOnly: true, scope:scope==='main'||!matrix.subRequirements?'main':'sub', total: requirements.length, complete, pending: pending.length,
     classifications: counts, validatedPercent: percent(validated, requirements.length), completionPercent: percent(complete, requirements.length),
     deterministicPendingPercent: percent(counts['predominantly-deterministic'], pending.length),
     conditionalCoveragePercent: percent(complete + counts['predominantly-deterministic'], requirements.length),
@@ -114,7 +116,8 @@ export function planCoverage(matrix, classification) {
 
 export async function execute(command, args, { root }) {
   if (args.includes('--coverage')) {
-    if (args.length !== 4 || args.filter(arg => arg === '--coverage').length !== 1 || args.filter(arg => arg === '--classification').length !== 1) throw new Error('Use plan --coverage <matrix.json> --classification <classification.json>.');
+    const scopeIndex=args.indexOf('--scope'),scope=scopeIndex<0?'sub':args[scopeIndex+1];
+    if (args.length !== (scopeIndex<0?4:6) || args.filter(arg => arg === '--coverage').length !== 1 || args.filter(arg => arg === '--classification').length !== 1 || args.filter(arg=>arg==='--scope').length>1 || !['main','sub'].includes(scope)) throw new Error('Use plan --coverage <matrix.json> --classification <classification.json> [--scope main|sub].');
     const coveragePath = args[args.indexOf('--coverage') + 1], classificationPath = args[args.indexOf('--classification') + 1];
     if (!coveragePath || !classificationPath || coveragePath.startsWith('--') || classificationPath.startsWith('--')) throw new Error('Both coverage and classification paths are required.');
     const read = path => {
@@ -125,7 +128,7 @@ export async function execute(command, args, { root }) {
     const coverage = read(coveragePath);
     const classification = read(classificationPath);
     if (classification.matrix && safePath(root, classification.matrix) !== safePath(root, coveragePath)) throw new Error('Classification belongs to another coverage matrix.');
-    return planCoverage(coverage, classification);
+    return planCoverage(coverage, classification, scope);
   }
   const index = args.indexOf('--spec');
   if (index < 0 || !args[index + 1]) throw new Error('Use plan --spec <relative-demand.json>. Estimates are supplied data, not measurements.');

@@ -59,7 +59,7 @@ if (command === 'help' || command === '--help') {
                                           Inspect a successful Workspace run or associate existing observed events
   evals compare --suite <file.json> --observations <file.json>  Evaluate recorded AI cases and comparable model results
   plan --spec <file.json>               Assess independent tasks, time and token estimates
-  plan --coverage <matrix.json> --classification <classification.json>  Group reviewed deterministic requirements and the review queue
+  plan --coverage <matrix.json> --classification <classification.json> [--scope main|sub] Group reviewed deterministic requirements
   check [--milestone] [--run]           Plan checks or run selected checks sequentially
   delivery init|check|evidence|report    Record a milestone and actual verification evidence
   integration inspect --milestone id --files path,... [--promotion --spec relative.json] [--write]

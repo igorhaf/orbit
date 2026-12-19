@@ -247,7 +247,7 @@ async function action(state, payload, context) {
   }
   if (spec.command==='plan') {
     if (!state.permissions.includes('filesystem.read')) throw failure('Coverage planning requires filesystem.read.', 'permission-denied');
-    if (spec.args.length!==4 || spec.args[0]!=='--coverage' || spec.args[2]!=='--classification') throw failure('Coverage planning requires two explicit JSON files.', 'invalid-action');
+    if ((spec.args.length!==4&&!(spec.args.length===6&&spec.args[4]==='--scope'&&['main','sub'].includes(spec.args[5]))) || spec.args[0]!=='--coverage' || spec.args[2]!=='--classification') throw failure('Coverage planning requires two explicit JSON files and an optional main/sub scope.', 'invalid-action');
     for (const path of [spec.args[1],spec.args[3]]) {
       if (!path.endsWith('.json')||ignored.test(path)||!pathWithin(state.projectPath,safePath(context.root,path))) throw failure('Coverage planning input is outside the authorized project.', 'scope-denied');
     }

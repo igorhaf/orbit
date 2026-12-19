@@ -127,11 +127,12 @@ export async function localDependencyInventory(input:PluginExecutionContext|unde
     return {sourceFingerprint:result.sourceFingerprint,scan:result.scan,node:neighborhood.node,outgoingCount:neighborhood.outgoingCount,incomingCount:neighborhood.incomingCount,outgoing:sample(neighborhood.outgoing,20),incoming:sample(neighborhood.incoming,20),publicDeclarations:sample(neighborhood.publicDeclarations,20),unresolved:sample(neighborhood.unresolved,20)};
   });
 }
-export async function localCoveragePlan(input:PluginExecutionContext|undefined,matrix:unknown,classification:unknown){
+export async function localCoveragePlan(input:PluginExecutionContext|undefined,matrix:unknown,classification:unknown,coverageScope?:unknown){
   const scope=authorizedToolContext(input,['filesystem.read','process.execute']);
-  return observedTool('coverage-plan',{matrix,classification},async onExit=>{
-    const result=await runOrbitCli(scope,['plan','--coverage',await cliPath(scope,matrix),'--classification',await cliPath(scope,classification)],onExit);
-    return {total:result.total,complete:result.complete,pending:result.pending,classifications:result.classifications,validatedPercent:result.validatedPercent,deterministicPendingPercent:result.deterministicPendingPercent,conditionalCoveragePercent:result.conditionalCoveragePercent,batches:sample(result.deterministicBatches,30),remaining:sample(result.pendingRequirements,40),reviewQueue:sample(result.reviewQueue,40)};
+  if(coverageScope!==undefined&&coverageScope!=='main'&&coverageScope!=='sub')throw new Error('Escopo de cobertura inválido.');
+  return observedTool('coverage-plan',{matrix,classification,...(coverageScope?{scope:coverageScope}:{})},async onExit=>{
+    const result=await runOrbitCli(scope,['plan','--coverage',await cliPath(scope,matrix),'--classification',await cliPath(scope,classification),...(coverageScope?['--scope',coverageScope]:[])],onExit);
+    return {scope:result.scope,total:result.total,complete:result.complete,pending:result.pending,classifications:result.classifications,validatedPercent:result.validatedPercent,deterministicPendingPercent:result.deterministicPendingPercent,conditionalCoveragePercent:result.conditionalCoveragePercent,batches:sample(result.deterministicBatches,30),remaining:sample(result.pendingRequirements,40),reviewQueue:sample(result.reviewQueue,40)};
   });
 }
 export async function localEfficiency(input:PluginExecutionContext|undefined,path:unknown){

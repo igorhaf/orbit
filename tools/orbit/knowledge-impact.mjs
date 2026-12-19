@@ -26,7 +26,7 @@ export function consistencyReport(records, impact, targets = []) {
     requested.delete(identity(target));
   }
   const evidence = impact ? { files: impact.files, impactedFiles: impact.impactedFiles,
-    dependencyTrace: impact.dependencyTrace, projectedFiles: impact.projectedFiles, structural: impact.structural } : null;
+    dependencyTrace: impact.dependencyTrace, projectedFiles: impact.projectedFiles, structural: impact.structural, ...(impact.modelImpact?{modelImpact:impact.modelImpact}:{}) } : null;
   return { schemaVersion: 1, operation: 'project-consistency', readOnly: true,
     impact: evidence, impactDigest: evidence ? createHash('sha256').update(JSON.stringify(evidence)).digest('hex') : null,
     knowledgeRecords: findings, summary: {

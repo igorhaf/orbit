@@ -37,6 +37,12 @@ test('coordinated scope snapshots hash large excluded sources and keep exact all
       owner=lease.owner;const scope=await captureFileScope(root,['allowed.txt']);
       await writeFile(join(root,'allowed.txt'),'after');assert.deepEqual(await scope(),['allowed.txt']);
       const evidence=await scope.evidence();assert.equal(evidence.files.length,1);
+      assert.equal(evidence.measurements?.baseline.hashedBytes,105*1024*1024);
+      assert.equal(evidence.measurements?.baseline.retainedBytes,6);
+      assert.equal(evidence.measurements?.result.hashedFiles,1);
+      assert.equal(evidence.measurements?.result.retainedFiles,1);
+      assert.equal(evidence.measurements?.result.retainedBytes,5);
+      assert.ok(Number.isInteger(evidence.measurements?.result.durationMs));
       await truncate(join(root,'large.bin'),104*1024*1024);await assert.rejects(scope,/Conflito de autoria/);
     }).then(()=>assert.fail('perda de autoria não pode concluir'),error=>assert.match(String(error),/Conflito de autoria/));
   }finally{if(owner)await rm(`/tmp/orbit-write-coordination-${process.getuid?.()}/${owner}.json`,{force:true});await rm(root,{recursive:true,force:true})}

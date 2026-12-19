@@ -75,6 +75,8 @@ test('permite ferramentas estruturadas remotas de leitura e rejeita execução d
   assert.deepEqual(validateWorkspaceRunInput(input),input);
   const model=snapshot({...input,integrations:[{plugin:'local-tools',action:'template-plan',config:{kind:'plugin',id:'modeled-task',model:'Data Doc/model.json'}}]});
   assert.deepEqual(validateWorkspaceRunInput(model),model);
+  const coverage=snapshot({...input,integrations:[{plugin:'local-tools',action:'coverage-plan',config:{matrix:'Data Doc/matrix.json',classification:'Data Doc/strategy.json',scope:'main'}}]});
+  assert.deepEqual(validateWorkspaceRunInput(coverage),coverage);
   for(const overrides of [
     {integrations:[{plugin:'local-tools',action:'template-plan',config:{kind:'plugin',id:'modeled-task',model:'../model.json'}}]},
     {integrations:[{plugin:'local-tools',action:'template-plan',config:{kind:'product',id:'modeled-task',model:'model.json'}}]},
@@ -83,6 +85,7 @@ test('permite ferramentas estruturadas remotas de leitura e rejeita execução d
     {integrations:[{plugin:'local-tools',action:'validation-run',config:{path:'README.md'}}]},
     {integrations:[{plugin:'local-tools',action:'git-status',config:{args:['--help']}}]},
     {integrations:[{plugin:'local-tools',action:'coverage-plan',config:{matrix:'../a',classification:'b'}}]},
+    {integrations:[{plugin:'local-tools',action:'coverage-plan',config:{matrix:'matrix.json',classification:'strategy.json',scope:'unknown'}}]},
   ])assert.throws(()=>validateWorkspaceRunInput(snapshot({...input,...overrides})),/Forge/);
 });
 

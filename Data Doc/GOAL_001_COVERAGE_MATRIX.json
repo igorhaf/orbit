@@ -2,10 +2,11 @@
   "schemaVersion": 1,
   "objective": "GOAL - 001 — Implementação, refatoração e conciliação arquitetural integral do Órbita",
   "originalSpecificationSha256": "e3f119cf59c194f82b0339bb6a40392f723f6d8e7fc0065b5b5bf836280f47",
-  "capturedAt": "2026-12-19T00:20:43.065080+00:00",
+  "capturedAt": "2026-12-19T00:35:55.250635+00:00",
   "git": {
     "branch": "main",
-    "baseline": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5"
+    "baseline": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "latestCheckpoint": "7ce46e1f22607bc6776c3c5cc3f45233a689d115"
   },
   "assessmentRule": "VALIDADO comprova o requisito no escopo descrito; PARCIAL conserva trabalho ou evidência insuficiente. Uma referência histórica de outra versão não constitui homologação do estado atual nem de todos os requisitos do componente. As linhas de seção e subseção não são pesos de esforço.",
   "requirements": [
@@ -44,7 +45,8 @@
         "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
         "Data Doc/GOAL_001_COMPONENT_RECONCILIATION.json",
         "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
-        "Data Doc/GOAL_001_CARDS_MODULAR_EVIDENCE.json"
+        "Data Doc/GOAL_001_CARDS_MODULAR_EVIDENCE.json",
+        "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json"
       ],
       "remaining": null,
       "components": []
@@ -333,7 +335,7 @@
       "id": "9",
       "title": "PCE",
       "status": "PARCIAL",
-      "scope": "Grafo de dependências, impacto transitivo, autorização e snapshot causal; GraphRAG de relações declaradas. Dependência obrigatória real e causalidade capturadas na execução integrada. Evidência DA estruturada com rastreabilidade causal disponível para conciliação de impacto. PCE cruza mudanças estruturais e grafo causal com os hashes atuais de registros revisados. Caso Model Router: 68 relações, 11 registros atingidos, três vigentes com revisão contextual e oito desatualizados. A seleção real do manifesto foi reconciliada deterministicamente após revisão KR vigente. O Workspace avançou somente Desenvolvimento de 1 para 2, preservou histórico, rejeitou conhecimento indisponível e retornou estado vigente após reaplicação.",
+      "scope": "Grafo de dependências, impacto transitivo, autorização e snapshot causal; GraphRAG de relações declaradas. Dependência obrigatória real e causalidade capturadas na execução integrada. Evidência DA estruturada com rastreabilidade causal disponível para conciliação de impacto. PCE cruza mudanças estruturais e grafo causal com os hashes atuais de registros revisados. Caso Model Router: 68 relações, 11 registros atingidos, três vigentes com revisão contextual e oito desatualizados. A seleção real do manifesto foi reconciliada deterministicamente após revisão KR vigente. O Workspace avançou somente Desenvolvimento de 1 para 2, preservou histórico, rejeitou conhecimento indisponível e retornou estado vigente após reaplicação. A proveniência dos modelos e as métricas de captura foram verificadas por ferramentas e fixtures locais.",
       "evidence": [
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
@@ -343,9 +345,10 @@
         "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
         "Data Doc/GOAL_001_PCE_DSR_RECONCILIATION.json",
         "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
-        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json"
+        "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json",
+        "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json"
       ],
-      "remaining": "Completar conflitos semânticos e versionamento seletivo de outras fontes contextuais e propagação entre demandas.",
+      "remaining": "Investigar conflitos semânticos, fontes contextuais sem manifesto de geração e propagação entre demandas. A relação de proveniência dos modelos declarativos já seleciona os artefatos e consumidores afetados.",
       "components": [
         "pce",
         "card_dependencies",
@@ -788,7 +791,7 @@
       "id": "32",
       "title": "Diff Analyzer",
       "status": "PARCIAL",
-      "scope": "DA compara baseline Git com fontes atuais por AST, símbolos, assinaturas públicas e rotas declaradas, implementações, riscos, migrações, projeções, grafo causal de importações/dependências e seleção de testes. Prova real 100 símbolos, 18 contratos alterados ou sob revisão, 98 implementações, 40 projeções, 75 arquivos impactados; OAM exibiu os contadores. Validation Engine executou seleção focal; Integration Gate consumiu recibo estrutural e aprovou candidato. PCE e DSR consomem a trilha de DA e correlacionam fontes revisadas com hashes atuais; Integration Gate reutiliza a análise de impacto na inspeção de promoção com contratos de conhecimento. O impacto e a validação reutilizam o relatório PCE de registros revisados. A prova real do candidato do gerador aprovou as duas verificações importadas, quatro registros vigentes e zero bloqueios, sem promoção.",
+      "scope": "DA compara baseline Git com fontes atuais por AST, símbolos, assinaturas públicas e rotas declaradas, implementações, riscos, migrações, projeções, grafo causal de importações/dependências e seleção de testes. Prova real 100 símbolos, 18 contratos alterados ou sob revisão, 98 implementações, 40 projeções, 75 arquivos impactados; OAM exibiu os contadores. Validation Engine executou seleção focal; Integration Gate consumiu recibo estrutural e aprovou candidato. PCE e DSR consomem a trilha de DA e correlacionam fontes revisadas com hashes atuais; Integration Gate reutiliza a análise de impacto na inspeção de promoção com contratos de conhecimento. O impacto e a validação reutilizam o relatório PCE de registros revisados. A prova real do candidato do gerador aprovou as duas verificações importadas, quatro registros vigentes e zero bloqueios, sem promoção. A proveniência dos modelos e as métricas de captura foram verificadas por ferramentas e fixtures locais.",
       "evidence": [
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATION_GATE_EVIDENCE.json",
@@ -802,9 +805,10 @@
         "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_SHARED_KR_RECEIPT.json",
         "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_RUNTIME_RECEIPT.json",
         "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_CHECK_RECEIPT.json",
-        "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_INTEGRATION_RECEIPT.json"
+        "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_INTEGRATION_RECEIPT.json",
+        "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json"
       ],
-      "remaining": "Completar interpretação semântica, dependências dinâmicas e efeitos comportamentais quando pertinentes; homologar promoção integral.",
+      "remaining": "Completar interpretação semântica, dependências dinâmicas e efeitos comportamentais quando pertinentes; homologar promoção integral. A seleção por modelagem declarativa já é determinística.",
       "components": [
         "diff"
       ]
@@ -1029,7 +1033,7 @@
       "id": "42",
       "title": "Telemetry Engine",
       "status": "PARCIAL",
-      "scope": "Telemetria persistida existente, coleta de quatro fontes, DSR com recibo autenticado, agregação e polling. A recuperação semântica passou a projetar metadados vinculados ao manifesto persistido. PSR emite fase de saúde observada com seis contadores limitados, preservando contratos históricos. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação. Eventos de recuperação correlacionados por run e produto; fixture OAM comprovou projeção de metadados de pai, especialista e intervenção sem diagnóstico privado. OAM recebeu eventos LTE reais de sucesso e falha, duração, bytes, código de saída quando observado e correlação por Card/run/produto.",
+      "scope": "Telemetria persistida existente, coleta de quatro fontes, DSR com recibo autenticado, agregação e polling. A recuperação semântica passou a projetar metadados vinculados ao manifesto persistido. PSR emite fase de saúde observada com seis contadores limitados, preservando contratos históricos. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação. Eventos de recuperação correlacionados por run e produto; fixture OAM comprovou projeção de metadados de pai, especialista e intervenção sem diagnóstico privado. OAM recebeu eventos LTE reais de sucesso e falha, duração, bytes, código de saída quando observado e correlação por Card/run/produto. A proveniência dos modelos e as métricas de captura foram verificadas por ferramentas e fixtures locais.",
       "evidence": [
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_BUDGET_WINDOW_METRICS_VALIDATION.json",
@@ -1043,9 +1047,10 @@
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
         "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json",
         "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
-        "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json"
+        "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+        "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json"
       ],
-      "remaining": "Completar cobertura de I/O, throughput por aresta, recursos/cache e retenção nos demais componentes.",
+      "remaining": "Completar cobertura de throughput, recursos/cache e retenção nos demais componentes. Capturas de escopo e ferramentas locais já possuem medidas específicas de I/O e duração.",
       "components": [
         "telemetry",
         "metrics"
@@ -1055,7 +1060,7 @@
       "id": "43",
       "title": "Métricas por componente",
       "status": "PARCIAL",
-      "scope": "Métricas próprias do DSR observadas no OAM: conciliação, divergências, convergência, lotes, encaminhamentos e duração. Demais métricas de execução e IA registradas conforme disponibilidade. O evento semântico é derivado do manifesto com estado da tentativa e modelo; confirmado em PostgreSQL isolado. Contadores específicos de PSR, KR, OKE e DA são mapeados no OAM com proveniência; DA real correlacionado ao run. Contadores de serviço, banco, migração, identidade Core, isolamento e cadastro consultados no navegador real. Dez contadores estruturais e de seleção DA consultados na interface real. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação. Eventos de recuperação correlacionados por run e produto; fixture OAM comprovou projeção de metadados de pai, especialista e intervenção sem diagnóstico privado. Contadores LTE próprios de quantidade, falhas, bytes de entrada/saída e códigos de saída consultados na observabilidade real.",
+      "scope": "Métricas próprias do DSR observadas no OAM: conciliação, divergências, convergência, lotes, encaminhamentos e duração. Demais métricas de execução e IA registradas conforme disponibilidade. O evento semântico é derivado do manifesto com estado da tentativa e modelo; confirmado em PostgreSQL isolado. Contadores específicos de PSR, KR, OKE e DA são mapeados no OAM com proveniência; DA real correlacionado ao run. Contadores de serviço, banco, migração, identidade Core, isolamento e cadastro consultados no navegador real. Dez contadores estruturais e de seleção DA consultados na interface real. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação. Eventos de recuperação correlacionados por run e produto; fixture OAM comprovou projeção de metadados de pai, especialista e intervenção sem diagnóstico privado. Contadores LTE próprios de quantidade, falhas, bytes de entrada/saída e códigos de saída consultados na observabilidade real. A proveniência dos modelos e as métricas de captura foram verificadas por ferramentas e fixtures locais.",
       "evidence": [
         "Data Doc/GOAL_001_BUDGET_WINDOW_METRICS_VALIDATION.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
@@ -1073,9 +1078,10 @@
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_GATE_RECEIPT.json",
         "Data Doc/GOAL_001_OBSERVABILITY_INSTRUMENTATION_MATRIX.json",
         "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
-        "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json"
+        "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+        "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json"
       ],
-      "remaining": "Completar métricas nativas específicas dos demais componentes e relações.",
+      "remaining": "Expandir métricas nativas aos demais componentes e relações. A agregação de captura final distingue recibos com medidas e históricos sem elas.",
       "components": [
         "metrics"
       ]
@@ -3051,16 +3057,18 @@
     {
       "id": "54.1",
       "title": "Resumo executivo",
-      "status": "PARCIAL",
-      "scope": "Histórico, baseline e marcos documentados.",
+      "status": "VALIDADO",
+      "scope": "Resumo executivo vigente inclui objetivo, baseline, entrega acumulada, refatorações, estado operacional, riscos e impedimentos rastreáveis.",
       "evidence": [
         "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
-        "Data Doc/ARCHITECTURE_DICTIONARY.md"
+        "Data Doc/ARCHITECTURE_DICTIONARY.md",
+        "Data Doc/GOAL_001_CI_PIPELINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json"
       ],
-      "remaining": "Atualizar síntese de estado final."
+      "remaining": null
     },
     {
       "id": "54.2",
@@ -3194,16 +3202,18 @@
     {
       "id": "54.10",
       "title": "Validação",
-      "status": "PARCIAL",
-      "scope": "Recibos por marco e testes de navegador.",
+      "status": "VALIDADO",
+      "scope": "Relatório consolida baseline, regressões, CI com recibos e artefato, validações de marcos e impedimentos, sem soma de execuções sobrepostas.",
       "evidence": [
         "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_BANK_VALIDATION.json",
-        "Data Doc/ARCHITECTURE_DICTIONARY.md"
+        "Data Doc/ARCHITECTURE_DICTIONARY.md",
+        "Data Doc/GOAL_001_CI_PIPELINE_EVIDENCE.json",
+        "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json"
       ],
-      "remaining": "Selar revisão final sem somar suites sobrepostas."
+      "remaining": null
     },
     {
       "id": "54.11",

@@ -1,6 +1,6 @@
 # Catálogo funcional · prod
 
-Identidade prod, contrato Core 1.0.1, fonte compartilhada 1.19.172. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade prod, contrato Core 1.0.1, fonte compartilhada 1.19.174. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/prod/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -352,7 +352,7 @@ O catálogo de agentes de desenvolvimento usa documentos estáticos autorizados,
 
 ### ferramentas-locais-deterministicas
 
-O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação e templates. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. Fontes packages/orbit-core/src/plugins/local-tools.plugin.ts:4; packages/orbit-core/src/execution/local-tool-contract.ts:15; packages/orbit-core/src/execution/local-tool-executor.ts:33; packages/orbit-core/src/execution/execution.service.ts:1048; workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts:92.
+O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação e templates. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. Fontes packages/orbit-core/src/plugins/local-tools.plugin.ts:4; packages/orbit-core/src/execution/local-tool-contract.ts:15; packages/orbit-core/src/execution/local-tool-executor.ts:33; packages/orbit-core/src/execution/execution.service.ts:1048; workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts:92.
 
 ### memoria-operacional-versionada
 
@@ -360,7 +360,7 @@ A compilação Codex recupera manifestos terminais de revisões anteriores do me
 
 ### modelo-dominio-declarativo
 
-A geração de plugin pode usar modelo JSON de registros com schemas, exemplos, estados e transições declaradas. A prévia oferece origem, versão e hash. O workflow exige escopo do modelo e vincula o hash à escrita; registro do plugin e permissões continuam sob autoridade do host. Fontes tools/orbit/domain-model.mjs:16; tools/orbit/generate.mjs:478; tools/orbit/workflow.mjs:261.
+A geração de plugin pode usar modelo JSON de registros com schemas, exemplos, estados e transições declaradas. A prévia oferece origem, versão e hash. O workflow exige escopo do modelo e vincula o hash à escrita; registro do plugin e permissões continuam sob autoridade do host. A análise de impacto identifica dependências dos artefatos de geração a partir do manifesto de proveniência e sinaliza divergências de hash para revisão. Fontes tools/orbit/domain-model.mjs:16; tools/orbit/generate.mjs:478; tools/orbit/workflow.mjs:261.
 
 ### edicao-modular-cards
 

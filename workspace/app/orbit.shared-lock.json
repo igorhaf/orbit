@@ -4,8 +4,8 @@
   "packages": [
     {
       "id": "@orbit/core-source",
-      "version": "1.19.172",
-      "integrity": "e7f49a92dc960d280c2f181e52fddde8e0e3eddad6e75913b196c61a044581c1",
+      "version": "1.19.174",
+      "integrity": "32a67198c02182d62e2223bd71c9f13d09e1f9531b046695fccc34f47f63b77b",
       "files": {
         "apps/api/dev-watch-core.mjs": "19fc30df0e15b61ab3b6986bab67bfa8ba7fcef1c0ee89bc587eabef68275aba",
         "apps/api/sql/migrations/318_private_service_nonces.sql": "99e6d7c29c919b12a6bcee85bfec36dda5592ae2b9c3c3e555150758496fc167",
@@ -185,7 +185,7 @@
         "apps/api/src/execution/execution.service.ts": "2e7a621c6b80864b9be86992af7aed60ed3a18e439f16d13fb82cff8bac2b765",
         "apps/api/src/execution/execution.spec.ts": "1434a3e209df44d3285f6ea56b551de405225c0ee3b384d506ae49bd570c4c8e",
         "apps/api/src/execution/file-scope.spec.ts": "2f42126992b6902d58a96a520e5fbad66172574c355d273322e81af881ba77d7",
-        "apps/api/src/execution/file-scope.ts": "e46a6ae5a2c3ea97edb41beb2d2b1b2672305903e99886dce9ad086feecb138a",
+        "apps/api/src/execution/file-scope.ts": "9e303ed1f6cadb479faa4f15e0a18b9839dc1a2d8236b9839814273b328446f0",
         "apps/api/src/execution/forge-run-contract.ts": "e0df82f913bb8f6aae7e3a43ccbfee6c60b92d546f8abb1cff7d8bbe4ef4d9e8",
         "apps/api/src/execution/forge-run-service-client.ts": "648b96f37a84641b72a8c1f97babcad59cef6e9cb564123532543a2eb1688a7e",
         "apps/api/src/execution/isolated-checkout.ts": "927eede859e9e7db9f0ed607f79fba19cedf50093021581d5ecbc452a4d4a538",
@@ -218,11 +218,11 @@
         "apps/api/src/execution/runtime-code-policy.ts": "2b3706e1fede5d9986bb3a5ba76f4631670f659e25e74b1be3d7263338d42ee8",
         "apps/api/src/execution/security.ts": "d6fe4235a651c8c4e857e5f3f03d38cd64560b48c5fc5f28e4f8ce93507e7f1f",
         "apps/api/src/execution/types.ts": "f80197e870db5f67f3a830b47fe8d2411b70def0103fdd330603c26a248bb38f",
-        "apps/api/src/execution/workspace-coordinator.spec.ts": "70955d96b11ebd37e3fd9590e025864b6d835dab926f27462503009f825f767f",
+        "apps/api/src/execution/workspace-coordinator.spec.ts": "ae67dfcc63681a211161c4dde8ee36fef062b0b748a185928fc218f2b00abd5d",
         "apps/api/src/execution/workspace-coordinator.ts": "6b3c44906fd54d7314bba9110aec4a64c94375fd3bd9a507c5e2a492d32d13de",
         "apps/api/src/execution/workspace-process.spec.ts": "0fdad05f27431938f0821616134107ca62ee9d520cb527ac536928c0f880c541",
         "apps/api/src/execution/workspace-process.ts": "684a344d132ed9601d8e2c0e0890e6499fe29a687a92ffe51a0549e59ce95f08",
-        "apps/api/src/execution/workspace-run-repository.spec.ts": "10914f06b57f02468004151d1f35659b8bb9845d6deed9749d7bcfd3c9ac5308",
+        "apps/api/src/execution/workspace-run-repository.spec.ts": "d5d36887a1c493bea788756a0997d7f5f58f3dedc03c13b1a6aa8b7394227103",
         "apps/api/src/execution/workspace-run-repository.ts": "6f663906ce726258d4d795485e2a704bb3c88af7e806597682c6fa83677039c4",
         "apps/api/src/execution/workspace-supervisor.py": "43f0654f656c762611c0d0df38ac5576d726c035e239858c9b19e08161dc51b7",
         "apps/api/src/git/draft.spec.ts": "5d3519a6cd6adf785dafcdc2f55115fb2eeb9dd89020a26cccea1f19840b8723",
@@ -430,9 +430,9 @@
         "apps/api/src/execution/discovery-journal-contract.ts": "9912d8dde36c853aa7aa017d70b7aa4e891d47e6123536424cc78dc4ad31b89b",
         "apps/api/src/execution/host-adapters.ts": "880c708241cb23a2d41500dace966efce31eb784e5dac1d9c1db807b68900ce8",
         "apps/api/src/execution/host-operations.ts": "ab6c5c83987cdb8a9f436d658807314302c7378973f7712947c9428bd83cb10b",
-        "apps/api/src/execution/local-tool-contract.ts": "9eaafb24978a8c38701b09d6a9061c6dcbc88b17a75e8b6c1acdff46a8017cc6",
-        "apps/api/src/execution/local-tool-executor.ts": "618d41f5ff8a579e705093468caff1332bf6c62bbe7528919667eeb00fc90a00",
-        "apps/api/src/plugins/local-tools.plugin.ts": "cf0741dd0f967738c6caf90fb51f76012ee2d12714379aa3401efc26f9df40b3",
+        "apps/api/src/execution/local-tool-contract.ts": "6fe8a16d0dbd325b62663c7935962edaa034253f0033365e5d9fcca58a291310",
+        "apps/api/src/execution/local-tool-executor.ts": "deea098877a3a6017055f62cb47f7d2722210c3f76fccd55270dd7c546ef62ad",
+        "apps/api/src/plugins/local-tools.plugin.ts": "2515ed40731a6d3d039bd1d45d045feebaab2cd0b95390a489eb5cd95553f728",
         "apps/api/src/execution/local-tool-executor.spec.ts": "756bddd71e4b9f71cc24e411b450fc0d7227209af4b9aad7d199c90b3cfef5c5"
       }
     },

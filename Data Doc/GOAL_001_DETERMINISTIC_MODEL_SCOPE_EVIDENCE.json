@@ -1,0 +1,380 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T00:32:51.307166+00:00",
+  "baselineCommit": "7ce46e1f22607bc6776c3c5cc3f45233a689d115",
+  "validation": {
+    "tooling": {
+      "passed": 36,
+      "failed": 0,
+      "skipped": 0
+    },
+    "coreForgeFocused": {
+      "passed": 39,
+      "failed": 0,
+      "skipped": 1,
+      "skipReason": "DATABASE_URL ausente no teste de concorrência; há validação PostgreSQL isolada anterior."
+    },
+    "forgeTypecheck": "passed",
+    "sharedCheck": "passed",
+    "postgresTelemetryFixture": "passed"
+  },
+  "coverageBroker": [
+    {
+      "schemaVersion": 1,
+      "tool": "coverage-plan",
+      "status": "completed",
+      "durationMs": 81,
+      "inputBytes": 130,
+      "resultBytes": 4627,
+      "exitCode": 0,
+      "data": {
+        "scope": "main",
+        "total": 67,
+        "complete": 50,
+        "pending": 17,
+        "classifications": {
+          "predominantly-deterministic": 7,
+          "mixed": 8,
+          "external-semantic": 2,
+          "unclassified": 0
+        },
+        "validatedPercent": 74.6,
+        "deterministicPendingPercent": 41.2,
+        "conditionalCoveragePercent": 85.1,
+        "batches": [
+          {
+            "id": "budget",
+            "requirements": [
+              "20"
+            ]
+          },
+          {
+            "id": "architecture",
+            "requirements": [
+              "36"
+            ]
+          },
+          {
+            "id": "observability",
+            "requirements": [
+              "42",
+              "43"
+            ]
+          },
+          {
+            "id": "delivery-evidence",
+            "requirements": [
+              "53",
+              "54",
+              "57"
+            ]
+          }
+        ],
+        "remaining": [
+          {
+            "id": "1",
+            "title": "Missão integral",
+            "status": "PARCIAL",
+            "remaining": "Fechar os requisitos parciais e o fluxo integrado sem confundir entrega de componentes com homologação integral.",
+            "classification": "mixed"
+          },
+          {
+            "id": "4",
+            "title": "Arquitetura em camadas",
+            "status": "PARCIAL",
+            "remaining": "Revisar 1.723 nós mistos ou ainda não classificados; as convenções não substituem revisão de responsabilidade. A auditoria não afirma desacoplamento integral.",
+            "classification": "mixed"
+          },
+          {
+            "id": "9",
+            "title": "PCE",
+            "status": "PARCIAL",
+            "remaining": "Completar conflitos semânticos e versionamento seletivo de outras fontes contextuais e propagação entre demandas.",
+            "classification": "mixed"
+          },
+          {
+            "id": "10",
+            "title": "DSR",
+            "status": "PARCIAL",
+            "remaining": "Aguardar discrepância real que exija despacho aprovado e preservar a separação entre estado desejado e declaração observada.",
+            "classification": "external-semantic"
+          },
+          {
+            "id": "20",
+            "title": "Token Budget Manager",
+            "status": "PARCIAL",
+            "remaining": "Concluir política de orçamento por etapa e cobertura transversal das operações sem telemetria do provedor.",
+            "classification": "predominantly-deterministic"
+          },
+          {
+            "id": "21",
+            "title": "Context Compactor",
+            "status": "PARCIAL",
+            "remaining": "Conservar evidências de compactação quando um contexto exigir transformação semântica; não chamar modelo adicional quando o limite determinístico for suficiente.",
+            "classification": "mixed"
+          },
+          {
+            "id": "32",
+            "title": "Diff Analyzer",
+            "status": "PARCIAL",
+            "remaining": "Completar interpretação semântica, dependências dinâmicas e efeitos comportamentais quando pertinentes; homologar promoção integral.",
+            "classification": "mixed"
+          },
+          {
+            "id": "36",
+            "title": "Conciliação compartilhada",
+            "status": "PARCIAL",
+            "remaining": "Reduzir wrappers e duplicações remanescentes e completar responsabilidades das camadas.",
+            "classification": "predominantly-deterministic"
+          },
+          {
+            "id": "42",
+            "title": "Telemetry Engine",
+            "status": "PARCIAL",
+            "remaining": "Completar cobertura de I/O, throughput por aresta, recursos/cache e retenção nos demais componentes.",
+            "classification": "predominantly-deterministic"
+          },
+          {
+            "id": "43",
+            "title": "Métricas por componente",
+            "status": "PARCIAL",
+            "remaining": "Completar métricas nativas específicas dos demais componentes e relações.",
+            "classification": "predominantly-deterministic"
+          },
+          {
+            "id": "46",
+            "title": "Prompt Engine",
+            "status": "PARCIAL",
+            "remaining": "Homologar MCP externo histórico e completar extração de wrappers que ainda pertencem aos hosts.",
+            "classification": "mixed"
+          },
+          {
+            "id": "48",
+            "title": "Práticas transversais",
+            "status": "PARCIAL",
+            "remaining": "Consolidar LLMOps e agentes colaboradores em fluxo integrado real.",
+            "classification": "mixed"
+          },
+          {
+            "id": "49",
+            "title": "Produtos e plugins",
+            "status": "PARCIAL",
+            "remaining": "Concluir as integrações externas ainda parciais nos respectivos contratos, como a sessão OLX dependente de CAPTCHA/2FA e os dados reais Pluggy dependentes das credenciais do provedor. Os catálogos e testes de fixture estão disponíveis.",
+            "classification": "external-semantic"
+          },
+          {
+            "id": "53",
+            "title": "Documentação obrigatória",
+            "status": "PARCIAL",
+            "remaining": "Selar revisão final e reindexar as fontes ao concluir as pendências.",
+            "classification": "predominantly-deterministic"
+          },
+          {
+            "id": "54",
+            "title": "Relatório principal",
+            "status": "PARCIAL",
+            "remaining": "Consolidar resumo final, validação visual por cenário e pendências finais.",
+            "classification": "predominantly-deterministic"
+          },
+          {
+            "id": "56",
+            "title": "Definition of Done",
+            "status": "PARCIAL",
+            "remaining": "Há requisitos essenciais ainda parciais e ausência de prova integral. Goal ativo.",
+            "classification": "mixed"
+          },
+          {
+            "id": "57",
+            "title": "Saída final",
+            "status": "PARCIAL",
+            "remaining": "Entregar síntese final após fechamento do Goal.",
+            "classification": "predominantly-deterministic"
+          }
+        ],
+        "reviewQueue": [
+          {
+            "id": "1",
+            "classification": "mixed"
+          },
+          {
+            "id": "4",
+            "classification": "mixed"
+          },
+          {
+            "id": "9",
+            "classification": "mixed"
+          },
+          {
+            "id": "10",
+            "classification": "external-semantic"
+          },
+          {
+            "id": "21",
+            "classification": "mixed"
+          },
+          {
+            "id": "32",
+            "classification": "mixed"
+          },
+          {
+            "id": "46",
+            "classification": "mixed"
+          },
+          {
+            "id": "48",
+            "classification": "mixed"
+          },
+          {
+            "id": "49",
+            "classification": "external-semantic"
+          },
+          {
+            "id": "56",
+            "classification": "mixed"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "tool": "coverage-plan",
+      "status": "completed",
+      "durationMs": 52,
+      "inputBytes": 129,
+      "resultBytes": 862,
+      "exitCode": 0,
+      "data": {
+        "scope": "sub",
+        "total": 104,
+        "complete": 101,
+        "pending": 3,
+        "classifications": {
+          "predominantly-deterministic": 3,
+          "mixed": 0,
+          "external-semantic": 0,
+          "unclassified": 0
+        },
+        "validatedPercent": 97.1,
+        "deterministicPendingPercent": 100,
+        "conditionalCoveragePercent": 100,
+        "batches": [
+          {
+            "id": "delivery-evidence",
+            "requirements": [
+              "54.1",
+              "54.10",
+              "54.12"
+            ]
+          }
+        ],
+        "remaining": [
+          {
+            "id": "54.1",
+            "title": "Resumo executivo",
+            "status": "PARCIAL",
+            "remaining": "Atualizar síntese de estado final.",
+            "classification": "predominantly-deterministic"
+          },
+          {
+            "id": "54.10",
+            "title": "Validação",
+            "status": "PARCIAL",
+            "remaining": "Selar revisão final sem somar suites sobrepostas.",
+            "classification": "predominantly-deterministic"
+          },
+          {
+            "id": "54.12",
+            "title": "Pendências",
+            "status": "PARCIAL",
+            "remaining": "Encerrar os itens solucionáveis antes de publicar lista final.",
+            "classification": "predominantly-deterministic"
+          }
+        ],
+        "reviewQueue": []
+      }
+    }
+  ],
+  "telemetry": {
+    "status": "passed",
+    "fixture": "isolated temporary PostgreSQL tables; rolled back; one historical receipt without measurements",
+    "counters": {
+      "filesObserved": {
+        "sum": 0,
+        "known": 2,
+        "latest": 0,
+        "latestAt": "2026-12-18T21:32:02.692272-03:00"
+      },
+      "completeCaptures": {
+        "sum": 2,
+        "known": 2,
+        "latest": 1,
+        "latestAt": "2026-12-18T21:32:02.692272-03:00"
+      },
+      "truncatedCaptures": {
+        "sum": 0,
+        "known": 2,
+        "latest": 0,
+        "latestAt": "2026-12-18T21:32:02.692272-03:00"
+      },
+      "scopeResultDurationMs": {
+        "sum": 14,
+        "known": 1,
+        "latest": null,
+        "latestAt": "2026-12-18T21:32:02.692272-03:00"
+      },
+      "scopeResultHashedBytes": {
+        "sum": 110100480,
+        "known": 1,
+        "latest": null,
+        "latestAt": "2026-12-18T21:32:02.692272-03:00"
+      },
+      "scopeResultHashedFiles": {
+        "sum": 1,
+        "known": 1,
+        "latest": null,
+        "latestAt": "2026-12-18T21:32:02.692272-03:00"
+      },
+      "scopeResultRetainedBytes": {
+        "sum": 5,
+        "known": 1,
+        "latest": null,
+        "latestAt": "2026-12-18T21:32:02.692272-03:00"
+      },
+      "scopeResultRetainedFiles": {
+        "sum": 1,
+        "known": 1,
+        "latest": null,
+        "latestAt": "2026-12-18T21:32:02.692272-03:00"
+      }
+    }
+  },
+  "domainModelProvenance": {
+    "validation": "catalog.test.mjs; fixture gerada e consumidores estáticos",
+    "selectedModel": "Data Doc/model.json",
+    "verified": [
+      "modelo atual e artefatos com hashes concordantes",
+      "alteração do modelo e de definition.ts identificadas separadamente",
+      "arquivos gerados e consumidor incluídos por relação explícita de proveniência",
+      "outro runtime e documento sem relação não selecionados"
+    ],
+    "limitations": [
+      "A propagação estática requer manifesto gerado íntegro e acessível.",
+      "Conflitos semânticos, artefatos não declarados e integração em runtime demandam validação específica."
+    ]
+  },
+  "scopeFixture": {
+    "source": "packages/orbit-core/src/execution/workspace-coordinator.spec.ts",
+    "hashedBytes": 110100480,
+    "retainedBefore": 6,
+    "retainedAfter": 5,
+    "sameScopeLegacyRetainedBytes": 110100485,
+    "coordinatedRetainedBytes": 5,
+    "unit": "bytes de conteúdo retido, não RSS de processo",
+    "validation": "O hash do arquivo de 105 MiB permite detectar alteração externa mesmo com apenas 5 bytes autorizados retidos na captura final."
+  },
+  "limitations": [
+    "As medições de captura são as de baseline e captura final de evidências; verificações intermediárias não são somadas.",
+    "Os recibos PostgreSQL são fixtures descartadas por rollback.",
+    "Nenhuma chamada adicional a modelo de IA foi necessária. Economia de tokens sem contrafactual medido."
+  ]
+}

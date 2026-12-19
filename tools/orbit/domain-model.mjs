@@ -1,7 +1,8 @@
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
-import {lstatSync,readFileSync} from 'node:fs';
-import {resolve} from 'node:path';
+import {lstatSync,readFileSync,readdirSync} from 'node:fs';
+import {resolve,relative,sep} from 'node:path';
+import {safePath} from './shared.mjs';
 
 const identifier=/^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/;
 const field=/^[a-z][a-z0-9_]{0,79}$/;
@@ -63,4 +64,41 @@ export function modeledPluginFiles(id,dependencies,parent,core,knowledge,domain)
   ]);
   files.set('generation.manifest.json',json({schemaVersion:1,generator:'orbit.generate.domain-plugin',source,coreCompatibility:compatibility,files:[...files].map(([path,value])=>({path,sha256:sha(value)}))}));
   return files;
+}
+
+const generatedFiles=['definition.ts','domain.model.json','contract.fixture.json','plugin.manifest.json','README.md'];
+const validHash=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
+
+/** Inspect declared generator provenance without executing or regenerating plugins. */
+export function inspectDomainModelImpact(root,config,files){
+  const selected=new Set(files),findings=[];
+  function read(path,limit){
+    const absolute=safePath(root,path),stat=lstatSync(absolute);
+    if(!stat.isFile()||stat.size>limit)throw new Error('Unavailable model evidence');
+    return readFileSync(absolute);
+  }
+  function observe(path,expected,limit){
+    try{return {path,status:sha(read(path,limit))===expected?'current':'changed'};}
+    catch(error){return {path,status:error.code==='ENOENT'?'missing':'unavailable'};}
+  }
+  for(const runtime of config.runtimes){
+    const pluginRoot=`${runtime.app}/apps/api/src/plugins`;
+    let entries;
+    try{entries=readdirSync(safePath(root,pluginRoot),{withFileTypes:true});}catch{continue;}
+    for(const entry of entries.filter(entry=>entry.isDirectory()).sort((a,b)=>a.name.localeCompare(b.name))){
+      const directory=`${pluginRoot}/${entry.name}`,manifest=`${directory}/generation.manifest.json`;
+      let data;
+      try{data=JSON.parse(read(manifest,65536));}catch{continue;}
+      if(!object(data)||data.generator!=='orbit.generate.domain-plugin')continue;
+      const source=data.source;
+      if(data.schemaVersion!==1||!source||typeof source.path!=='string'||!source.path.endsWith('.json')||!validHash(source.sha256)||!Array.isArray(data.files)||data.files.length!==generatedFiles.length||new Set(data.files.map(file=>file?.path)).size!==generatedFiles.length||data.files.some(file=>!generatedFiles.includes(file?.path)||!validHash(file.sha256)))continue;
+      let sourcePath;
+      try{sourcePath=relative(root,safePath(root,source.path)).split(sep).join('/');}catch{continue;}
+      const paths=[sourcePath,manifest,...generatedFiles.map(file=>`${directory}/${file}`)],causes=paths.filter(path=>selected.has(path));
+      if(!causes.length)continue;
+      const observations=[observe(sourcePath,source.sha256,65536),...data.files.map(file=>observe(`${directory}/${file.path}`,file.sha256,1024*1024))];
+      findings.push({runtime:runtime.id,plugin:entry.name,manifest,causes,paths,observations,status:observations.every(file=>file.status==='current')?'current':'review_required'});
+    }
+  }
+  return findings;
 }

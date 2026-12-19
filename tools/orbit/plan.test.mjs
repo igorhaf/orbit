@@ -65,6 +65,11 @@ test('internal workflow can plan read-only coverage within its authorized projec
   }
   const allowed=await action('allowed',['--coverage',matrixPath,'--classification',strategyPath]);
   assert.equal(allowed.result.ok,true);assert.deepEqual(allowed.result.changedFiles,[]);assert.equal(allowed.state.actions[0].status,'inspected');assert.equal(allowed.result.result.conditionalCoveragePercent,50);
+  writeFileSync(join(root,matrixPath),JSON.stringify({...coverage,requirements:[{id:'main',title:'Main requirement',status:'PARCIAL'}]}));
+  writeFileSync(join(root,strategyPath),JSON.stringify({...classification,matrix:matrixPath,mainItems:[{id:'main',classification:'predominantly-deterministic',batch:'checks'}]}));
+  const main=await action('main',['--coverage',matrixPath,'--classification',strategyPath,'--scope','main']);
+  assert.equal(main.result.ok,true,JSON.stringify(main.result));assert.equal(main.result.result.scope,'main');assert.equal(main.result.result.total,1);assert.equal(main.result.result.conditionalCoveragePercent,100);
+  assert.deepEqual(main.result.changedFiles,[]);
   const denied=await action('denied',['--coverage','outside.json','--classification',strategyPath]);
   assert.equal(denied.result.ok,false);assert.equal(denied.result.code,'scope-denied');
   const register='project/efficiency.json';
@@ -89,4 +94,14 @@ test('internal workflow can plan read-only coverage within its authorized projec
   const dependencyDenied=await action('dependencies-denied',['--dependencies','--path','outside.json'],'catalog',config);
   assert.equal(dependencyDenied.result.ok,false);assert.equal(dependencyDenied.result.code,'scope-denied');
 
+});
+
+
+test('main coverage strategy is distinct from the legacy sub-requirement count',()=>{
+ const matrix={...coverage,requirements:[{id:'1',title:'Entire goal',status:'PARCIAL',remaining:'Integrate'},{id:'2',title:'CI',status:'VALIDADO'}]};
+ const strategies={...classification,mainItems:[{id:'1',classification:'mixed'}]};
+ const main=planCoverage(matrix,strategies,'main'),sub=planCoverage(matrix,strategies,'sub');
+ assert.equal(main.scope,'main');assert.equal(main.total,2);assert.equal(main.validatedPercent,50);assert.equal(main.deterministicPendingPercent,0);
+ assert.equal(sub.scope,'sub');assert.equal(sub.total,4);assert.equal(sub.validatedPercent,25);
+ assert.throws(()=>planCoverage(matrix,classification,'main'),/explicit classifications/);
 });

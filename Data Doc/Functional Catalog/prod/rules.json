@@ -92,7 +92,7 @@
         {
           "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
           "line": 15,
-          "sha256": "9eaafb24978a8c38701b09d6a9061c6dcbc88b17a75e8b6c1acdff46a8017cc6"
+          "sha256": "6fe8a16d0dbd325b62663c7935962edaa034253f0033365e5d9fcca58a291310"
         },
         {
           "path": "packages/orbit-core/src/execution/forge-run-contract.ts",
@@ -422,22 +422,22 @@
         "local-tools",
         "filesystem"
       ],
-      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação e templates. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável.",
+      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação e templates. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
           "line": 4,
-          "sha256": "cf0741dd0f967738c6caf90fb51f76012ee2d12714379aa3401efc26f9df40b3"
+          "sha256": "2515ed40731a6d3d039bd1d45d045feebaab2cd0b95390a489eb5cd95553f728"
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
           "line": 15,
-          "sha256": "9eaafb24978a8c38701b09d6a9061c6dcbc88b17a75e8b6c1acdff46a8017cc6"
+          "sha256": "6fe8a16d0dbd325b62663c7935962edaa034253f0033365e5d9fcca58a291310"
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
           "line": 33,
-          "sha256": "618d41f5ff8a579e705093468caff1332bf6c62bbe7528919667eeb00fc90a00"
+          "sha256": "deea098877a3a6017055f62cb47f7d2722210c3f76fccd55270dd7c546ef62ad"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
@@ -447,7 +447,7 @@
         {
           "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "line": 92,
-          "sha256": "b05a0a1611bf3507e3e02dbc4f6ad83da26da5d4b8d3f09f4f5e4b6caf286b2e"
+          "sha256": "0be5f52cb593430f1959d6ee604bb1ca3d21b8b5ddcd935b157eee714685af14"
         }
       ]
     },
@@ -475,12 +475,12 @@
       "pluginIds": [
         "local-tools"
       ],
-      "statement": "A geração de plugin pode usar modelo JSON de registros com schemas, exemplos, estados e transições declaradas. A prévia oferece origem, versão e hash. O workflow exige escopo do modelo e vincula o hash à escrita; registro do plugin e permissões continuam sob autoridade do host.",
+      "statement": "A geração de plugin pode usar modelo JSON de registros com schemas, exemplos, estados e transições declaradas. A prévia oferece origem, versão e hash. O workflow exige escopo do modelo e vincula o hash à escrita; registro do plugin e permissões continuam sob autoridade do host. A análise de impacto identifica dependências dos artefatos de geração a partir do manifesto de proveniência e sinaliza divergências de hash para revisão.",
       "sources": [
         {
           "path": "tools/orbit/domain-model.mjs",
           "line": 16,
-          "sha256": "a49cba54d8075f5410c84b7ed9342a036787a3d59823f5492cb239453a30efbe"
+          "sha256": "1bbb0535776cb253cf4b673e338f370251b3998099da56f6b7c3e41b0e8f8fb0"
         },
         {
           "path": "tools/orbit/generate.mjs",
@@ -490,7 +490,7 @@
         {
           "path": "tools/orbit/workflow.mjs",
           "line": 261,
-          "sha256": "4be2239094447aaff79274adadc9b8d5af29dcd5b90fa5df4efbb820fef524ea"
+          "sha256": "a8db10e951f54669bb5cab4b5830b6fc11c9410352681b8d67e1f0a5af579408"
         }
       ]
     },

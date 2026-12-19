@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "prod",
+  "key": "budget-window-observability",
+  "revision": 6,
+  "previousDigest": "a2c6ebf571cac284e6c26bd63f11036a6d3e053d4b9efca559d7672bd86bd505",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-19T00:34:07.923Z",
+  "contentHash": "b251d9c88bc75a282b61850f2f9127fce155a8f32a7b2c29db33d3df0d45ac19",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "goal001-model-coverage-scope-review-prod-budget-window-observability",
+    "mode": "implementation",
+    "reviewFingerprint": "bc433dabea4f731bb4631731dd8bdc1e3e096a5f0d8213d5c0d7a5e83fa5be29",
+    "reviewedAt": "2026-12-19T00:34:07.790Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "2791c7905b83388ee36c52b1887c63fc7c94be0e37b66f59e99629481ffff60d",
+    "requirementsHash": "271632a770fd843b2ae2fa649825acce1a0c6767fc61957f2aa84f9d61dc5f0d",
+    "acceptanceHash": "73aa0a485ad26b87dce7748b0381004350e18f141e0e093c39c358b3c61f5ad1",
+    "limitationsHash": "91fb22469236355fc5751240abe4aa548a06712d9fe02f3169ba99faa7772b5a",
+    "checks": [
+      {
+        "id": "71879da6-ceb8-4f31-8be7-15a56ac2edb4",
+        "evidenceHash": "dc4ee9ea6b4e55f6779b138455f5d76a154caf53ffab0a6d866ed0e04036a9df",
+        "executedAt": "2026-12-19T00:34:07.786Z",
+        "sourceFingerprint": "07a467eb65953ea23369901166ffbf5d494275cfd7a73c635aa9f68f8b8d6cf9",
+        "status": "passed"
+      }
+    ],
+    "commit": "7ce46e1f22607bc6776c3c5cc3f45233a689d115",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "hash": "6fe8a16d0dbd325b62663c7935962edaa034253f0033365e5d9fcca58a291310",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/model-router.ts",
+      "hash": "aeb36ea2c02617346525159dbdc41e25416f1a798f0b92812e2f6600db5f6c7c",
+      "previousHash": "aeb36ea2c02617346525159dbdc41e25416f1a798f0b92812e2f6600db5f6c7c",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/operational-memory.ts",
+      "hash": "bc2378193eb76b9cce457e74c0a2005faaa785ef1d6d12a561268a18eedd7ce6",
+      "previousHash": "bc2378193eb76b9cce457e74c0a2005faaa785ef1d6d12a561268a18eedd7ce6",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "previousHash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+      "hash": "598cc8ea9d7b9380697df26744acf96d77ff540f760ea133f637ba2067b31efc",
+      "previousHash": "598cc8ea9d7b9380697df26744acf96d77ff540f760ea133f637ba2067b31efc",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+      "hash": "a65469c0fc2eb0ce3013fbaa628671d4024a882429ff235657fa8c76ec1cb7b2",
+      "previousHash": "a65469c0fc2eb0ce3013fbaa628671d4024a882429ff235657fa8c76ec1cb7b2",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
+      "hash": "0be5f52cb593430f1959d6ee604bb1ca3d21b8b5ddcd935b157eee714685af14",
+      "previousHash": "d1c159ca6e1989cd2aa7480025ba15c01c90050f74099eb7dff7ab7ce7f97a13",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+      "hash": "62c7ff36b27ce5c66843eba530eeae7e8e9d046efd3356584823172412c67343"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
+      "hash": "06c0da4138da9292a3c68425429f693fe8160b8f1cdd09db6711e2bbc8bec53e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json",
+      "hash": "7d5acd7f67d7cb1c8363deb1f656790f92f2b27062a45c28ced694ce08c3ff8b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+      "hash": "13a4438c99a13641e4361bfd847d9e2a4d4a4732f8cff7208964b83fc0a22797"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    }
+  ],
+  "statements": [
+    "Workspace consulta agregados de orçamento, estimativas, medições conhecidas, ausências e bloqueios através da fronteira assinada. As métricas e os eventos de recuperação conservam filtros de Card, execução, produto e janela. A projeção atual foi recompilada e as quatro origens responderam; valores monetários desconhecidos continuam desconhecidos.",
+    "O catálogo de opções de modelo dispõe de uma porta pública independente de provedor; OAM apresenta também contadores arquiteturais de ciclos e responsabilidades. As medições históricas de janela permanecem vinculadas aos seus recibos.",
+    "A telemetria registra as operações locais sem modelo, com duração, bytes e códigos de saída observados. Os contadores LTE são separados dos tokens e custos efetivos.",
+    "O run real registrou 32.159 tokens observados, sendo 32.103 de entrada e 56 de saída. Duas tentativas anteriores sem medição mantiveram o acumulado da revisão parcial. A prova não representa comparação de economia em tokens.",
+    "O planejamento de cobertura recebe escopo principal ou subetapas, conserva a autorização de leitura e processo e retorna contagens separadas. O broker confirmou 67 requisitos principais e 104 subetapas. O painel tem rótulos de métricas específicas para captura final do escopo, e a agregação SQL distingue medições disponíveis de recibos históricos sem os campos.",
+    "A revisão 5 (a2c6ebf571cac284e6c26bd63f11036a6d3e053d4b9efca559d7672bd86bd505) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "08616022b716a02715c25741876a47dcb4b11018b19cb814c4d90ee90774a286"
+}

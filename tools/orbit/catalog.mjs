@@ -1,6 +1,7 @@
 import { impactObservation, observationActor, observeArchitecture } from './architecture-observation.mjs';
 import { analyzeStructuralDiff } from './diff-analysis.mjs';
 import { auditDependencyCycles,responsibilityLayer } from './dependency-cycles.mjs';
+import { inspectDomainModelImpact } from './domain-model.mjs';
 import { readFileSync, existsSync, readdirSync, statSync, lstatSync, realpathSync, mkdirSync, writeFileSync, renameSync } from 'node:fs';
 import { resolve, relative, dirname, extname, join, sep } from 'node:path';
 import { createRequire } from 'node:module';
@@ -575,6 +576,7 @@ export function analyzeImpact(root, config, inputFiles, {reference} = {}) {
   for(const pkg of config.sharedPackages||[])for(const mapping of pkg.files||[])for(const runtime of config.runtimes)if(!mapping.runtimes||mapping.runtimes.includes(runtime.id))knownPaths.add(slash(join(runtime.app,mapping.target)));
   const structural = reference === undefined ? undefined : analyzeStructuralDiff(root, files, parser(root), reference);
   const structuralReceipt = structural ? {structural} : {};
+  const modelImpact=inspectDomainModelImpact(root,config,files);
   const toolingTests = changed => {
     const sources=walk(resolve(root,'tools/orbit'),path=>/\.[cm]?[jt]sx?$/.test(path));
     const all=sources.filter(path=>/\.test\.mjs$/.test(path)).map(path=>slash(relative(root,path))).sort();
@@ -598,7 +600,7 @@ export function analyzeImpact(root, config, inputFiles, {reference} = {}) {
     return [...selected].sort();
   };
   const passive = path => /^(?:docs\/|Data Doc\/|tools\/orbit\/|README|MONOREPO|AGENTS\.md)/.test(path);
-  if (files.every(passive)) {
+  if (files.every(passive)&&!modelImpact.length) {
     const checks = [];
     if (files.length && existsSync(resolve(root, 'scripts/verify-plugin-compatibility.mjs'))) checks.push(check('plugin-compatibility', '.', ['node', 'scripts/verify-plugin-compatibility.mjs'], 'Common plugin contracts must remain compatible across runtimes.'));
     const tests = toolingTests(files);
@@ -610,6 +612,7 @@ export function analyzeImpact(root, config, inputFiles, {reference} = {}) {
     if(!reverse.has(from))reverse.set(from,new Set());reverse.get(from).add(to);
     const key=`${from}\0${to}`;if(!edgeKinds.has(key))edgeKinds.set(key,new Set());edgeKinds.get(key).add(kind);
   }
+  for(const model of modelImpact)for(const from of model.causes)for(const to of model.paths)if(from!==to)addEdge(from,to,'domain-model-provenance');
   for (const runtime of config.runtimes) sourceFiles.push(...walk(resolve(root, runtime.app, 'apps'), path => /\.[cm]?[jt]sx?$/.test(path)));
   for (const shared of config.sharedPackages || []) {
     const sharedPath = shared.path || shared.source || shared.root;
@@ -652,6 +655,7 @@ export function analyzeImpact(root, config, inputFiles, {reference} = {}) {
   }
   const unknown = files.filter(path => !config.runtimes.some(runtime => path.startsWith(`${runtime.app}/`))
     && !sharedRoots.some(base => path.startsWith(`${base}/`))
+    && !modelImpact.some(model=>model.paths.includes(path))
     && !/^(?:docs\/|Data Doc\/|tools\/orbit\/|scripts\/verify-plugin-compatibility\.mjs$|README|MONOREPO|AGENTS\.md)/.test(path));
   const runtimes = [], checks = [], testSelection={unit:[],integration:[],browser:[],tooling:[]};
   const sourcePaths=unique(sourceFiles.map(path=>slash(relative(root,path))));
@@ -686,7 +690,7 @@ export function analyzeImpact(root, config, inputFiles, {reference} = {}) {
   }
   const toolTests = toolingTests(files);testSelection.tooling=toolTests;
   if (files.some(path => /^(?:tools\/orbit\/|orbit\.workspace\.json|package\.json)/.test(path)) && toolTests.length) checks.push(check('orbit-tooling', '.', ['node', '--test', '--test-concurrency=1', ...toolTests], 'Development tooling changed.', { timeout: 900_000, env: { ORBIT_TEST_RUNTIME: 'dev' } }));
-  return { files, impactedFiles: [...impacted].sort(), runtimes, checks, ...structuralReceipt, projectedFiles, dependencyTrace, importScan:scanImports.counts(), testSelection, unknownFiles: unknown, conservative: unknown.length > 0 || runtimes.some(runtime=>runtime.conservative), requiresMilestone: files.length > 0, notes: ['Checks are recommendations only; no process is executed.', 'Existing card write_scope and post_execution_checks remain mandatory.', 'The milestone broadens functional and integration coverage; service lifecycle and browser execution follow project authorization rules.'] };
+  return { files, impactedFiles: [...impacted].sort(), runtimes, checks, ...structuralReceipt, ...(modelImpact.length?{modelImpact}:{}), projectedFiles, dependencyTrace, importScan:scanImports.counts(), testSelection, unknownFiles: unknown, conservative: unknown.length > 0 || runtimes.some(runtime=>runtime.conservative), requiresMilestone: files.length > 0, notes: ['Checks are recommendations only; no process is executed.', 'Existing card write_scope and post_execution_checks remain mandatory.', 'The milestone broadens functional and integration coverage; service lifecycle and browser execution follow project authorization rules.'] };
 }
 
 export async function execute(command, args, context) {

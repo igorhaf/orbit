@@ -389,6 +389,17 @@
       "evidence": [
         "Data Doc/GOAL_001_CARDS_MODULAR_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "coordinated-snapshot-content-retention",
+      "scope": "105 MiB fora do escopo e arquivo autorizado de 5 bytes, captura final de uma fixture coordenada; quantidade de conteúdo mantido por mapa",
+      "unit": "bytes",
+      "basis": "deterministic-count",
+      "before": 110100485,
+      "after": 5,
+      "evidence": [
+        "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json"
+      ]
     }
   ]
 }
