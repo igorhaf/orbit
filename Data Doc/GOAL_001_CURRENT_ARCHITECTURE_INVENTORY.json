@@ -8,11 +8,11 @@
     "parsed": 778,
     "reused": 1781
   },
-  "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e",
+  "sourceFingerprint": "6a844ce626d4a311c9efed8529a11f10c30ef69e18c378848e7c6b7bae71580c",
   "nodes": 4108,
-  "edges": 10019,
+  "edges": 10024,
   "edgeCounts": {
-    "import": 6965,
+    "import": 6970,
     "projection": 2497,
     "projected-import": 377,
     "plugin-dependency": 180
@@ -124,7 +124,7 @@
       "from": "plugins",
       "to": "api",
       "kind": "import",
-      "count": 478
+      "count": 482
     },
     {
       "from": "plugins",
@@ -190,7 +190,7 @@
       "from": "plugins",
       "to": "shared",
       "kind": "import",
-      "count": 71
+      "count": 72
     },
     {
       "from": "plugins",
@@ -324,7 +324,7 @@
       "from": "@orbit/core-source",
       "to": "@orbit/core-source",
       "kind": "import",
-      "count": 804
+      "count": 805
     },
     {
       "from": "@orbit/core-source",
@@ -456,7 +456,7 @@
       "from": "dev",
       "to": "dev",
       "kind": "import",
-      "count": 1507
+      "count": 1508
     },
     {
       "from": "dev",
@@ -498,7 +498,7 @@
       "from": "gastro-oceanica",
       "to": "gastro-oceanica",
       "kind": "import",
-      "count": 1427
+      "count": 1428
     },
     {
       "from": "gastro-oceanica",
@@ -558,7 +558,7 @@
       "from": "prod",
       "to": "prod",
       "kind": "import",
-      "count": 1489
+      "count": 1490
     },
     {
       "from": "prod",
@@ -600,7 +600,7 @@
       "from": "rumo",
       "to": "rumo",
       "kind": "import",
-      "count": 1556
+      "count": 1557
     },
     {
       "from": "rumo",
@@ -651,7 +651,7 @@
     "node:async_hooks": 15,
     "node:buffer": 5,
     "node:child_process": 85,
-    "node:crypto": 382,
+    "node:crypto": 387,
     "node:dns": 13,
     "node:fs": 338,
     "node:http": 16,
@@ -710,7 +710,7 @@
       "files": 2559,
       "parsed": 778
     },
-    "declarations": 12166,
+    "declarations": 12176,
     "routes": 2335,
     "unresolvedRoutePaths": 0,
     "schemaDeclarations": 3340,
@@ -728,7 +728,7 @@
       "files": 419,
       "outgoing": 117,
       "incoming": 1661,
-      "internal": 804,
+      "internal": 805,
       "outgoingSample": [
         {
           "from": "packages/orbit-core/src/access/access-engine.ts",
@@ -1022,8 +1022,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1576,
-        "types": 390,
+        "declarations": 1578,
+        "types": 391,
         "routes": 300,
         "schemaDeclarations": 0,
         "plugins": 200,
@@ -3619,7 +3619,7 @@
       "files": 840,
       "outgoing": 638,
       "incoming": 57,
-      "internal": 1566,
+      "internal": 1567,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/core-version.json",
@@ -3697,8 +3697,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2434,
-        "types": 574,
+        "declarations": 2436,
+        "types": 575,
         "routes": 485,
         "schemaDeclarations": 772,
         "plugins": 70,
@@ -3885,7 +3885,7 @@
       "files": 851,
       "outgoing": 620,
       "incoming": 51,
-      "internal": 1525,
+      "internal": 1526,
       "outgoingSample": [
         {
           "from": "workspace/app/apps/api/core-version.json",
@@ -3963,8 +3963,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2464,
-        "types": 584,
+        "declarations": 2466,
+        "types": 585,
         "routes": 500,
         "schemaDeclarations": 771,
         "plugins": 58,
@@ -4159,7 +4159,7 @@
     "plugin_sdk": {
       "source": "packages/orbit-core/src/plugins",
       "files": 87,
-      "outgoing": 141,
+      "outgoing": 142,
       "incoming": 368,
       "internal": 64,
       "outgoingSample": [
@@ -4230,7 +4230,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 47,
+          "count": 48,
           "sample": [
             {
               "from": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
@@ -4801,7 +4801,7 @@
       "files": 661,
       "outgoing": 207,
       "incoming": 2504,
-      "internal": 1042,
+      "internal": 1043,
       "outgoingSample": [
         {
           "from": "packages/orbit-cards/src/card-types-base.ts",
@@ -5134,8 +5134,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2184,
-        "types": 583,
+        "declarations": 2186,
+        "types": 584,
         "routes": 316,
         "schemaDeclarations": 183,
         "plugins": 212,
@@ -15104,7 +15104,7 @@
       "files": 818,
       "outgoing": 603,
       "incoming": 50,
-      "internal": 1467,
+      "internal": 1468,
       "outgoingSample": [
         {
           "from": "products/gastro-oceanica/app/apps/api/core-version.json",
@@ -15182,8 +15182,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2375,
-        "types": 561,
+        "declarations": 2377,
+        "types": 562,
         "routes": 490,
         "schemaDeclarations": 763,
         "plugins": 58,
@@ -15358,7 +15358,7 @@
       "files": 866,
       "outgoing": 636,
       "incoming": 52,
-      "internal": 1601,
+      "internal": 1602,
       "outgoingSample": [
         {
           "from": "products/rumo/app/apps/api/core-version.json",
@@ -15436,8 +15436,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2543,
-        "types": 603,
+        "declarations": 2545,
+        "types": 604,
         "routes": 544,
         "schemaDeclarations": 848,
         "plugins": 62,
@@ -16048,7 +16048,7 @@
     "external": {
       "source": "forge/app/apps/api/src/plugins",
       "files": 149,
-      "outgoing": 314,
+      "outgoing": 315,
       "incoming": 129,
       "internal": 163,
       "outgoingSample": [
@@ -16119,7 +16119,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 95,
+          "count": 96,
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
@@ -17328,7 +17328,7 @@
       "files": 471,
       "outgoing": 439,
       "incoming": 31,
-      "internal": 1119,
+      "internal": 1120,
       "outgoingSample": [
         {
           "from": "workspace/app/apps/api/src/access/access-contract.spec.ts",
@@ -17406,8 +17406,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2006,
-        "types": 461,
+        "declarations": 2008,
+        "types": 462,
         "routes": 500,
         "schemaDeclarations": 0,
         "plugins": 58,
@@ -17573,7 +17573,7 @@
       "files": 462,
       "outgoing": 436,
       "incoming": 45,
-      "internal": 1098,
+      "internal": 1099,
       "outgoingSample": [
         {
           "from": "products/gastro-oceanica/app/apps/api/src/access/access-contract.spec.ts",
@@ -17651,8 +17651,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1955,
-        "types": 444,
+        "declarations": 1957,
+        "types": 445,
         "routes": 490,
         "schemaDeclarations": 0,
         "plugins": 58,
@@ -17935,7 +17935,7 @@
       "files": 490,
       "outgoing": 451,
       "incoming": 37,
-      "internal": 1212,
+      "internal": 1213,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -18013,8 +18013,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2027,
-        "types": 458,
+        "declarations": 2029,
+        "types": 459,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 73,
@@ -20275,7 +20275,7 @@
       "files": 490,
       "outgoing": 451,
       "incoming": 37,
-      "internal": 1212,
+      "internal": 1213,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -20353,8 +20353,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2060,
-        "types": 465,
+        "declarations": 2062,
+        "types": 466,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 70,
@@ -24706,14 +24706,14 @@
   "cycleGate": "passed",
   "boundaryGate": "passed",
   "ok": true,
-  "capturedAt": "2026-12-19T02:09:05.074742+00:00",
-  "baseline": "d1a5fccf3400c84dd4909db12fb4175963adf6ef",
+  "capturedAt": "2026-12-19T02:17:55.184561+00:00",
+  "baseline": "1a3e146d4974346510e644eac3cfa760014cc5d8",
   "validation": {
     "cycleGate": "passed",
     "boundaryGate": "passed",
     "sharedProjection": "passed",
     "pluginCompatibility": "passed",
-    "assistanceBudget": "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json"
+    "documentPolicy": "Data Doc/GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json"
   },
   "knownLimitations": [
     "Destinos calculados precisam de confirmação; carregadores indiretos e efeitos de execução não são inferidos."

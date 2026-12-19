@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "rumo",
   "directory": "Data Doc/Functional Catalog/rumo",
-  "sourceCommit": "d1a5fccf3400c84dd4909db12fb4175963adf6ef",
-  "coreSourceVersion": "1.19.182",
+  "sourceCommit": "1a3e146d4974346510e644eac3cfa760014cc5d8",
+  "coreSourceVersion": "1.19.185",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -6045,7 +6045,7 @@
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
           "line": 171,
-          "sha256": "34987e02a23f692d23184a05230bddbd39231aeec4263b3c102fe8211ef91d9d",
+          "sha256": "1a682578469245c55e033d49f70baea95cbe1d44294b6e901883f4d4d4b2954b",
           "status": "current"
         },
         {
@@ -6068,8 +6068,37 @@
         }
       ],
       "status": "current"
+    },
+    {
+      "id": "contexto-documental-olx",
+      "pluginIds": [
+        "ai",
+        "rumo-olx"
+      ],
+      "statement": "Os rascunhos e diagnósticos documentais do OLX selecionam regras assistivas pertinentes da versão revisada do contrato e registram a origem e o conteúdo entregue por hash. A mudança do contrato restabelece automaticamente a política integral. As demais rotas preservam o contrato completo.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/orbit-architecture-prompt.ts",
+          "line": 87,
+          "sha256": "7efc9692ceec462eec4d733c7d29ec342f11cb2222f4247e4e64e0d7b605371c",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+          "line": 172,
+          "sha256": "1a682578469245c55e033d49f70baea95cbe1d44294b6e901883f4d4d4b2954b",
+          "status": "current"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts",
+          "line": 19,
+          "sha256": "5e792ccd10338086e3afbbbb2bfd2b46c12ca9ce319db5556f4d0b6fc1c876df",
+          "status": "current"
+        }
+      ],
+      "status": "current"
     }
   ],
-  "fingerprint": "8e25fb7fe1dba8b24a77a674c55f2863a594609ab456f0724b2bd668c1b30ceb",
-  "capturedAt": "2026-12-19T02:08:14.386Z"
+  "fingerprint": "ce13dc8523f9816d6414af3681bf2668333bc15b5a00cf86787d9d3630e36ef7",
+  "capturedAt": "2026-12-19T02:17:17.458Z"
 }

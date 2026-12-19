@@ -6,6 +6,7 @@ import { HttpException } from '@nestjs/common';
 import { orbitContextRuntime } from '../../orbit-architecture';
 import { aiCodeAssistanceUnavailableMessage, canUseAiCodeDevelopment, canExecuteCodeLocally } from '../../execution/runtime-code-policy';
 import { CodexAiService, UNTRUSTED_TEXT_TOOL_ARGS, parseCodexProviderUsage, type AiActivityEvent } from './codex-provider';
+import {assistanceArchitecturePolicy,orbitArchitecturePrompt} from '../../orbit-architecture-prompt';
 
 test('provider usage requires a complete valid turn and does not double count cached input', () => {
   const event=(type:string,usage:unknown)=>JSON.stringify({type,usage});
@@ -174,6 +175,46 @@ test('assistance applies stage budgets before dispatch and records cumulative ob
     if(previousPolicy===undefined)delete process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET;else process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET=previousPolicy;
     if(previousReserve===undefined)delete process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE;else process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE=previousReserve;
   }
+});
+
+test('document assistance selects only reviewed policy for the explicit Rumo scope',()=>{
+  const selected=assistanceArchitecturePolicy('rumo',true,'product-document');
+  if(selected.sourceSha256!=='695846f6aeeddd43981deff5418701ce6685f055cfb0679611d12a59facb7d65'){
+    assert.equal(selected.kind,'full');assert.equal(selected.text,orbitArchitecturePrompt);return;
+  }
+  assert.equal(selected.kind,'product-document');
+  assert.ok(selected.deliveredBytes<selected.fullBytes);
+  for(const prefix of ['Conteúdo público obtido','Use a API autenticada','Capacidades de IA por produto:','IA assistiva por feature:','Terminologia:','Nome visível:','Plugins de descoberta externa']){
+    const canonical=orbitArchitecturePrompt.split('\n').find(line=>line.startsWith(prefix));
+    assert.ok(canonical&&selected.text.includes(canonical));
+  }
+  assert.equal(assistanceArchitecturePolicy('forge',true,'product-document').text,orbitArchitecturePrompt);
+  assert.equal(assistanceArchitecturePolicy('rumo',false,'product-document').text,orbitArchitecturePrompt);
+  assert.equal(assistanceArchitecturePolicy('rumo',true).text,orbitArchitecturePrompt);
+});
+
+test('document policy bytes match the envelope delivered to the simulated provider',async t=>{
+  if(String(orbitContextRuntime)!=='rumo')return t.skip('The explicit reduced document policy is only active in Rumo.');
+  if(assistanceArchitecturePolicy('rumo',true,'product-document').sourceSha256!=='695846f6aeeddd43981deff5418701ce6685f055cfb0679611d12a59facb7d65')return t.skip('The changed canonical policy is delivered in full until the document scope is reviewed.');
+  const directory=await mkdtemp(join(process.cwd(),'.codex-document-policy-'));
+  const executable=join(directory,'codex'),previous=process.env.CODEX_BIN;
+  try{
+    await writeFile(executable,`#!/usr/bin/env node\nconst fs=require('node:fs');const args=process.argv.slice(2);const text=fs.readFileSync(0,'utf8');fs.writeFileSync(require('path').join(__dirname,'prompt.txt'),text);fs.writeFileSync(args[args.indexOf('--output-last-message')+1],'Rascunho fixture');process.stdout.write(JSON.stringify({type:'turn.completed',usage:{input_tokens:100,cached_input_tokens:0,output_tokens:10}})+'\\n');`,{mode:0o700});
+    process.env.CODEX_BIN=executable;
+    const service=new CodexAiService(),events:AiActivityEvent[]=[];
+    (service as unknown as {codexHome:()=>Promise<string>}).codexHome=async()=>directory;
+    service.setActivitySink(event=>{events.push(event);});
+    const instruction='Crie um rascunho usando os fatos autorizados: mesa de madeira.';
+    const actor={actorId:'actor',kind:'plugin' as const,title:'Rascunho de anúncio',sensitiveContent:true};
+    assert.equal(await service.completeUntrustedText(instruction,undefined,undefined,actor),'Rascunho fixture');
+    const full=await readFile(join(directory,'prompt.txt'),'utf8');
+    assert.equal(full,`${orbitArchitecturePrompt}\n\n${instruction}`);
+    assert.equal(await service.completeUntrustedText(instruction,undefined,undefined,actor,[],'product-document'),'Rascunho fixture');
+    const reduced=await readFile(join(directory,'prompt.txt'),'utf8');
+    const receipt=events.at(-1)?.budgetReceipt;
+    assert.equal(reduced,`${assistanceArchitecturePolicy('rumo',true,'product-document').text}\n\n${instruction}`);
+    assert.equal(receipt?.policy.kind,'product-document');assert.equal(receipt?.inputEstimate,Buffer.byteLength(reduced));assert.ok(Buffer.byteLength(reduced)<Buffer.byteLength(full));
+  }finally{if(previous===undefined)delete process.env.CODEX_BIN;else process.env.CODEX_BIN=previous;await rm(directory,{recursive:true,force:true});}
 });
 
 

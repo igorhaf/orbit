@@ -277,7 +277,7 @@
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
           "line": 171,
-          "sha256": "34987e02a23f692d23184a05230bddbd39231aeec4263b3c102fe8211ef91d9d"
+          "sha256": "1a682578469245c55e033d49f70baea95cbe1d44294b6e901883f4d4d4b2954b"
         },
         {
           "path": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
@@ -293,6 +293,31 @@
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 54,
           "sha256": "fb1629bb4bb37f16d5c58204dd7ee1006f7c08045b8aa4dd7c7bb87c57b6a6a0"
+        }
+      ]
+    },
+    {
+      "id": "contexto-documental-olx",
+      "pluginIds": [
+        "ai",
+        "rumo-olx"
+      ],
+      "statement": "Os rascunhos e diagnósticos documentais do OLX selecionam regras assistivas pertinentes da versão revisada do contrato e registram a origem e o conteúdo entregue por hash. A mudança do contrato restabelece automaticamente a política integral. As demais rotas preservam o contrato completo.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/orbit-architecture-prompt.ts",
+          "line": 87,
+          "sha256": "7efc9692ceec462eec4d733c7d29ec342f11cb2222f4247e4e64e0d7b605371c"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+          "line": 172,
+          "sha256": "1a682578469245c55e033d49f70baea95cbe1d44294b6e901883f4d4d4b2954b"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts",
+          "line": 19,
+          "sha256": "5e792ccd10338086e3afbbbb2bfd2b46c12ca9ce319db5556f4d0b6fc1c876df"
         }
       ]
     }

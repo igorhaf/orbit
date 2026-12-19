@@ -523,7 +523,7 @@
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
           "line": 171,
-          "sha256": "34987e02a23f692d23184a05230bddbd39231aeec4263b3c102fe8211ef91d9d"
+          "sha256": "1a682578469245c55e033d49f70baea95cbe1d44294b6e901883f4d4d4b2954b"
         },
         {
           "path": "packages/orbit-core/src/plugins/ai/activity-repository.ts",

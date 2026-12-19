@@ -466,6 +466,17 @@
       "evidence": [
         "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "rumo-olx-document-policy-envelope-bytes",
+      "scope": "Mesmo pedido de rascunho documental (62 bytes) transmitido ao provedor simulado, política integral e seleção revisada de regras canônicas aplicáveis ao Rumo OLX.",
+      "unit": "bytes",
+      "basis": "observed-count",
+      "before": 39901,
+      "after": 4056,
+      "evidence": [
+        "Data Doc/GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json"
+      ]
     }
   ]
 }

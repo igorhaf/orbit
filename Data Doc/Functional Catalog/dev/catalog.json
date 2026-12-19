@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "dev",
   "directory": "Data Doc/Functional Catalog/dev",
-  "sourceCommit": "d1a5fccf3400c84dd4909db12fb4175963adf6ef",
-  "coreSourceVersion": "1.19.182",
+  "sourceCommit": "1a3e146d4974346510e644eac3cfa760014cc5d8",
+  "coreSourceVersion": "1.19.185",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -10766,7 +10766,7 @@
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
           "line": 171,
-          "sha256": "34987e02a23f692d23184a05230bddbd39231aeec4263b3c102fe8211ef91d9d",
+          "sha256": "1a682578469245c55e033d49f70baea95cbe1d44294b6e901883f4d4d4b2954b",
           "status": "current"
         },
         {
@@ -10791,6 +10791,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "c0b9863a794bb2f416c8e58ddc3566b341142ac78bd27802c3b5755247db2346",
-  "capturedAt": "2026-12-19T02:08:14.297Z"
+  "fingerprint": "ba617ff7faa71cacbd7c0cc258aa83a479d0d9161519ec000c62d0a5e31c2bcf",
+  "capturedAt": "2026-12-19T02:17:17.143Z"
 }

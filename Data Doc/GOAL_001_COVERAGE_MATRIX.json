@@ -618,11 +618,12 @@
       "id": "21",
       "title": "Context Compactor",
       "status": "PARCIAL",
-      "scope": "Redução determinística incorporada ao compilador com métricas e regras obrigatórias. O run real teve 19 blocos incluídos, estimativa compilada 52.398 diante de 90.000 disponíveis e nenhuma redução adicional de contexto necessária. Recuperação lexical limita deterministicamente corpora volumosos antes do ranking.",
+      "scope": "Redução determinística incorporada ao compilador com métricas e regras obrigatórias. O run real teve 19 blocos incluídos, estimativa compilada 52.398 diante de 90.000 disponíveis e nenhuma redução adicional de contexto necessária. Recuperação lexical limita deterministicamente corpora volumosos antes do ranking. Rumo OLX usa seleção determinística de sete parágrafos do contrato canônico para rascunhos e diagnóstico documental, com hash da versão revisada, retorno automático ao texto integral quando a fonte muda e recibo de bytes e hashes. A prova de entrega reduziu o mesmo envelope de 39.901 para 4.056 bytes (89,83%), sem medir tokens faturados.",
       "evidence": [
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
-        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json"
+        "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
+        "Data Doc/GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json"
       ],
       "remaining": "Conservar evidências de compactação quando um contexto exigir transformação semântica; não chamar modelo adicional quando o limite determinístico for suficiente.",
       "components": [

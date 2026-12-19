@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T02:20:23.950361+00:00",
+  "reviewedRecords": [
+    {
+      "reference": "dev/prompt-engine-reconciliation",
+      "revision": 15,
+      "digest": "a7882f2f7c48b7a247e220bb32d9dac6671611fe9ce6ff90ec079f25c4fc0078",
+      "path": "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/a7882f2f7c48b7a247e220bb32d9dac6671611fe9ce6ff90ec079f25c4fc0078.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "rumo/card-prompt-policy",
+      "revision": 8,
+      "digest": "dab328530ad6b8a12194e19968b797b3206bdb675ecc00c947d3a0319558c60b",
+      "path": "Data Doc/Knowledge Records/rumo/card-prompt-policy/dab328530ad6b8a12194e19968b797b3206bdb675ecc00c947d3a0319558c60b.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 16,
+      "digest": "60933aa8b2838ca6ed741a7c9123bfa8920fbfe8333a22dba486c679c7ffe93d",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/60933aa8b2838ca6ed741a7c9123bfa8920fbfe8333a22dba486c679c7ffe93d.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 33,
+      "digest": "adf86b8dd16d8e7d0e1ce1ec39765254f0e22f650e96843c223952ed44f9fa8a",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/adf86b8dd16d8e7d0e1ce1ec39765254f0e22f650e96843c223952ed44f9fa8a.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 33,
+      "digest": "56b4c59343d7dc5c119ed2c791649de71679cc49b91d66476f745fbcb603f9f2",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/56b4c59343d7dc5c119ed2c791649de71679cc49b91d66476f745fbcb603f9f2.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/knowledge-reconciliation",
+      "revision": 32,
+      "digest": "9fcf278f096b2d28dc9be66c5ec7e50bf972e891c05c0feb8a857fbd990c005e",
+      "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/9fcf278f096b2d28dc9be66c5ec7e50bf972e891c05c0feb8a857fbd990c005e.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/scaffold-inventory",
+      "revision": 24,
+      "digest": "f3afa7d5d6597b77c45130c80a600dc0dfd929f0f068f0159f6a5df3336c5c79",
+      "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/f3afa7d5d6597b77c45130c80a600dc0dfd929f0f068f0159f6a5df3336c5c79.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+      "revision": 19,
+      "digest": "a97b79d32726c5f3291d9f9ccc2ba7650f3bcb6be5dd7bfe5d16d5ab4591403f",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/a97b79d32726c5f3291d9f9ccc2ba7650f3bcb6be5dd7bfe5d16d5ab4591403f.json",
+      "status": "reviewed"
+    }
+  ],
+  "functionalCatalogs": [
+    {
+      "runtime": "dev",
+      "path": "Data Doc/Knowledge Records/dev/functional-catalog/5e069f005b5e3b056f9afec8bab6aebbdd22b809d6b1a62e9dd59fb6f715cbcd.json",
+      "revision": 28,
+      "digest": "5e069f005b5e3b056f9afec8bab6aebbdd22b809d6b1a62e9dd59fb6f715cbcd",
+      "sources": 80,
+      "context": 5
+    },
+    {
+      "runtime": "prod",
+      "path": "Data Doc/Knowledge Records/prod/functional-catalog/1b6d5e077b907b22440bb96fe20a2c73a6102427a3c71c0512fedcdb41914b5e.json",
+      "revision": 28,
+      "digest": "1b6d5e077b907b22440bb96fe20a2c73a6102427a3c71c0512fedcdb41914b5e",
+      "sources": 67,
+      "context": 5
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/119ef07dd735b55ac7a6c928fffd69cd4790549bd59c20fb1fc33fe9a6d077ad.json",
+      "revision": 27,
+      "digest": "119ef07dd735b55ac7a6c928fffd69cd4790549bd59c20fb1fc33fe9a6d077ad",
+      "sources": 26,
+      "context": 5
+    },
+    {
+      "runtime": "rumo",
+      "path": "Data Doc/Knowledge Records/rumo/functional-catalog/cf10e8a1a123d6934078b67dc6c9e43f8ac74f0bd04e367678f547adcae27fd2.json",
+      "revision": 27,
+      "digest": "cf10e8a1a123d6934078b67dc6c9e43f8ac74f0bd04e367678f547adcae27fd2",
+      "sources": 49,
+      "context": 5
+    }
+  ],
+  "currentRecords": 29,
+  "staleRecords": 0,
+  "finalPlan": {
+    "schemaVersion": 1,
+    "operation": "knowledge-review-plan",
+    "readOnly": true,
+    "summary": {
+      "current": 29,
+      "stale": 0,
+      "sourceReferences": 0,
+      "uniqueReviewGroups": 0,
+      "avoidedRepeatedSourceReviews": 0,
+      "unavailableGroups": 0
+    },
+    "groups": [],
+    "records": [],
+    "groupsTruncated": false,
+    "recordsTruncated": false,
+    "limitations": [
+      "groups identify equivalent source changes; each affected knowledge record still requires review",
+      "missing or unavailable sources do not authorize reconciliation"
+    ],
+    "scope": "all",
+    "observations": {
+      "sourceChecks": 1080,
+      "uniqueSourceObservations": 396,
+      "reusedSourceObservations": 684,
+      "scopeRejected": 0
+    }
+  },
+  "registryKnowledge": {
+    "schemaVersion": 1,
+    "operation": "architecture-knowledge-review",
+    "knowledge": {
+      "status": "current",
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 33,
+      "digest": "adf86b8dd16d8e7d0e1ce1ec39765254f0e22f650e96843c223952ed44f9fa8a",
+      "recordHash": "eff2a44976e3960403f3c298bd992cc091b7b7b86ab7cf1da03ddd5a9cccc472",
+      "sources": [
+        {
+          "path": "tools/orbit/architecture/registry.mjs",
+          "sha256": "f2c4a3b1c4820e9c2bc86dd439b140f6bed26669cb86e77677bfc06478fb1909"
+        },
+        {
+          "path": "tools/orbit/architecture/component-metadata.mjs",
+          "sha256": "c5a58ec93712e376365fbef5c054978bc0f962787dcc616f522928f29b013b17"
+        }
+      ],
+      "authority": "delivery-review-receipt"
+    },
+    "projectionHash": "1e0d9513d3394a2f26e0cfdd4dc6da438d482437664d04453cf55df741858e7e",
+    "components": 125,
+    "relations": 247,
+    "views": 25
+  }
+}

@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto';
+
 export const orbitArchitecturePrompt = `CONTRATO OBRIGATÓRIO DE ARQUITETURA ORBIT (versão 1):
 O inventário entre ambientes usa identidade HMAC read-only para GET /plugins, restrita a loopback e à audiência exata do runtime, sem sessão do usuário; segredo externo ausente falha fechado.
 O projeto Orbit é a referência de arquitetura de quadros e orquestração. Consulte sua implementação atual e o contrato da API antes de criar estruturas. Não invente campos, formulários, estados, componentes ou recursos do produto. Não reproduza interfaces antigas.
@@ -59,3 +61,32 @@ Plugins de descoberta externa têm fonte de verdade no Forge. O plugin base spid
 `;
 
 // O contrato é deliberadamente independente da identidade e dos adaptadores HTTP do host.
+
+const policyHash=(text:string)=>createHash('sha256').update(text,'utf8').digest('hex');
+const fullPolicyHash=policyHash(orbitArchitecturePrompt);
+// A seleção foi revisada contra esta versão integral. Se qualquer regra mudar,
+// a assistência volta automaticamente ao contrato integral até nova revisão.
+const reviewedDocumentPolicyHash='695846f6aeeddd43981deff5418701ce6685f055cfb0679611d12a59facb7d65';
+const documentPolicyPrefixes=[
+  'Conteúdo público obtido por spiders ou navegadores',
+  'Use a API autenticada e seu contrato',
+  'Capacidades de IA por produto:',
+  'IA assistiva por feature:',
+  'Terminologia:',
+  'Nome visível:',
+  'Plugins de descoberta externa têm fonte de verdade',
+];
+const documentPolicyLines=orbitArchitecturePrompt.split('\n').filter(line=>documentPolicyPrefixes.some(prefix=>line.startsWith(prefix)));
+const documentPolicy=fullPolicyHash===reviewedDocumentPolicyHash&&documentPolicyLines.length===documentPolicyPrefixes.length
+  ? ['CONTRATO DE ARQUITETURA ORBIT — regras aplicáveis à assistência documental de produto. Produza somente o rascunho solicitado, sem executar operações.',...documentPolicyLines].join('\n')
+  : null;
+const fullPolicyBytes=Buffer.byteLength(orbitArchitecturePrompt);
+const documentPolicyHash=documentPolicy?policyHash(documentPolicy):fullPolicyHash;
+const documentPolicyBytes=documentPolicy?Buffer.byteLength(documentPolicy):fullPolicyBytes;
+export type AssistancePolicyScope='product-document';
+export function assistanceArchitecturePolicy(runtime:string,untrusted:boolean,scope?:AssistancePolicyScope){
+  if(runtime==='rumo'&&untrusted&&scope==='product-document'&&documentPolicy){
+    return {text:documentPolicy,kind:'product-document' as const,sourceSha256:fullPolicyHash,deliveredSha256:documentPolicyHash,fullBytes:fullPolicyBytes,deliveredBytes:documentPolicyBytes};
+  }
+  return {text:orbitArchitecturePrompt,kind:'full' as const,sourceSha256:fullPolicyHash,deliveredSha256:fullPolicyHash,fullBytes:fullPolicyBytes,deliveredBytes:fullPolicyBytes};
+}

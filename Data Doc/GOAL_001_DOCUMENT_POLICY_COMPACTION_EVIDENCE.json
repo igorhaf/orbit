@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T02:16:21.887498+00:00",
+  "baselineCommit": "1a3e146d4974346510e644eac3cfa760014cc5d8",
+  "coreVersion": "1.19.185",
+  "measurement": {
+    "policy": {
+      "kind": "product-document",
+      "sourceSha256": "695846f6aeeddd43981deff5418701ce6685f055cfb0679611d12a59facb7d65",
+      "deliveredSha256": "d39fea7658f7538d08d7742cfd8c21fd55252316ebe33f50246066d7d0fd47ff",
+      "fullBytes": 39837,
+      "deliveredBytes": 3992
+    },
+    "fullEnvelopeBytes": 39901,
+    "compactEnvelopeBytes": 4056,
+    "reductionPercent": 89.83,
+    "fullEnvelopeSha256": "6aa6df084428cf51ae625555061c3b5cd39af70654f63d9297c6dd288530174f",
+    "compactEnvelopeSha256": "927a82143b4f4512f6c039c37a150ac5e774cc160c94e7b55c88be7288f09734",
+    "instructionBytes": 62,
+    "fixtureProvider": "simulated"
+  },
+  "scope": [
+    "Rumo OLX: rascunho de anúncio",
+    "Rumo OLX: sugestão de resposta",
+    "Rumo OLX: diagnóstico de operação"
+  ],
+  "validation": {
+    "forgeTests": {
+      "passed": 21,
+      "skipped": 2,
+      "failed": 0
+    },
+    "rumoTests": {
+      "passed": 18,
+      "skipped": 0,
+      "failed": 0
+    },
+    "sharedCheck": "passed",
+    "pluginCompatibility": "passed",
+    "initialTypecheck": "A comparação de tipos literais no teste compartilhado foi corrigida. Os quatro typechecks finais foram aprovados.",
+    "typechecks": [
+      "forge",
+      "workspace",
+      "rumo",
+      "gastro-oceanica"
+    ]
+  },
+  "limitations": [
+    "A redução mantém sete parágrafos canônicos pertinentes, selecionados de forma determinística e registrados por hash. O perfil exige autorização do host Rumo, entrada documental não confiável e seleção explícita pelo subplugin OLX. A mudança do hash canônico faz voltar ao contrato integral. O provedor simulado verificou a igualdade dos envelopes e retornou saída sintética; isso não mede qualidade ou tokens reais de um modelo. Demais assistências e fluxos de engenharia permanecem com o contrato integral."
+  ],
+  "desiredState": {
+    "desiredSource": "GOAL - 001; sucessão da especificação aprovada V10, mantidos os requisitos de portas e telemetria, atualização canônica da política documental de assistência.",
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "psrStatus": "NOT_VERIFIED",
+    "promotionReady": false,
+    "observabilityEvidence": {
+      "status": "available",
+      "observedAt": "2026-12-19T02:18:14.247Z",
+      "hours": 24,
+      "sources": [
+        {
+          "runtime": "dev",
+          "source": "forge",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T02:18:14.247Z"
+        },
+        {
+          "runtime": "prod",
+          "source": "workspaceNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T02:18:14.247Z"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "source": "gastroNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T02:18:14.247Z"
+        },
+        {
+          "runtime": "rumo",
+          "source": "rumoNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T02:18:14.247Z"
+        }
+      ]
+    },
+    "discrepancies": [],
+    "actions": []
+  },
+  "registryServedSha256": "1e0d9513d3394a2f26e0cfdd4dc6da438d482437664d04453cf55df741858e7e",
+  "functionalCatalogs": [
+    {
+      "runtime": "dev",
+      "fingerprint": "ba617ff7faa71cacbd7c0cc258aa83a479d0d9161519ec000c62d0a5e31c2bcf",
+      "capturedAt": "2026-12-19T02:17:17.143Z",
+      "plugins": 63,
+      "reviewedRules": 19,
+      "staleRules": 0,
+      "chunks": 188,
+      "overviewBytes": 52296,
+      "sourceHashesVerified": 122
+    },
+    {
+      "runtime": "prod",
+      "fingerprint": "f423689ca468d200203b376173b38677a519945653d93ffb559af1379d417bca",
+      "capturedAt": "2026-12-19T02:17:17.216Z",
+      "plugins": 36,
+      "reviewedRules": 20,
+      "staleRules": 0,
+      "chunks": 136,
+      "overviewBytes": 37762,
+      "sourceHashesVerified": 104
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "fingerprint": "33b6cc565787a0670fd6422114b0c4fcb770cae7b858b6f5859bd12bfaa69090",
+      "capturedAt": "2026-12-19T02:17:17.363Z",
+      "plugins": 31,
+      "reviewedRules": 8,
+      "staleRules": 0,
+      "chunks": 119,
+      "overviewBytes": 36905,
+      "sourceHashesVerified": 50
+    },
+    {
+      "runtime": "rumo",
+      "fingerprint": "ce13dc8523f9816d6414af3681bf2668333bc15b5a00cf86787d9d3630e36ef7",
+      "capturedAt": "2026-12-19T02:17:17.458Z",
+      "plugins": 37,
+      "reviewedRules": 13,
+      "staleRules": 0,
+      "chunks": 124,
+      "overviewBytes": 31642,
+      "sourceHashesVerified": 75
+    }
+  ]
+}
