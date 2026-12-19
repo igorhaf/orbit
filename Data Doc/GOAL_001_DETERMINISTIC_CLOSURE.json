@@ -42,7 +42,7 @@
       "batch": "delivery-evidence"
     }
   ],
-  "updatedAt": "2026-12-19T07:09:56.959476+00:00",
+  "updatedAt": "2026-12-19T07:28:20.088435+00:00",
   "mainItems": [
     {
       "id": "1",
@@ -98,8 +98,8 @@
       "title": "Diff Analyzer",
       "status": "PARCIAL",
       "classification": "mixed",
-      "reason": "Análise estática e diff determinísticos, comportamentos dinâmicos exigem interpretação.",
-      "remaining": "Interpretar efeitos de comportamento complexos ainda não classificados ou comprovados e homologar a promoção integral. A análise por constructos, rastreabilidade de símbolos e riscos, impacto PCE e métricas DA estão verificados."
+      "reason": "Análise estática e diff determinísticos, comportamentos dinâmicos exigem interpretação. Partições de domínio e análise de guardas são determinísticas; interpretações de efeitos externos ou complexos ficam na fila explicitamente agrupada.",
+      "remaining": "Investigar efeitos complexos fora do domínio das provas e homologar promoção integral. A fila de revisão por símbolo agrupa projeções idênticas, e as provas determinísticas e o OAM têm evidências reais."
     },
     {
       "id": "36",

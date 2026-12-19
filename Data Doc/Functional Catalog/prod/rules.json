@@ -437,7 +437,7 @@
         "local-tools",
         "filesystem"
       ],
-      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação, templates e revisão do conhecimento. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas, cópias equivalentes e fontes desatualizadas do OKE, com hashes e resultados limitados. O OAM agrega bytes efetivamente lidos por inspeção de arquivo e contagens de fontes analisadas ou reaproveitadas em inventários de dependências e planos de revisão OKE, somente a partir de recibos válidos do escopo filtrado. O PSR registra o ciclo de vida de plugins com contadores de elegibilidade, instalação e alinhamento dos ambientes, apresentados no OAM federado. Comandos Git e CLI registram CPU, pico RSS e operações de I/O por recibo quando há medição Linux; o OAM totaliza CPU e conserva o maior pico.",
+      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação, templates e revisão do conhecimento. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas, cópias equivalentes e fontes desatualizadas do OKE, com hashes e resultados limitados. O OAM agrega bytes efetivamente lidos por inspeção de arquivo e contagens de fontes analisadas ou reaproveitadas em inventários de dependências e planos de revisão OKE, somente a partir de recibos válidos do escopo filtrado. O PSR registra o ciclo de vida de plugins com contadores de elegibilidade, instalação e alinhamento dos ambientes, apresentados no OAM federado. Comandos Git e CLI registram CPU, pico RSS e operações de I/O por recibo quando há medição Linux; o OAM totaliza CPU e conserva o maior pico. O planejamento de validação retorna contagens de provas e fila semântica deduplicada e limitada; as interpretações fora do domínio comprovado requerem revisão.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
@@ -452,7 +452,7 @@
         {
           "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
           "line": 34,
-          "sha256": "84dd555dc4ef7fa6b1a5098cef89abb18b4c49fca99461bcb1282de344533a6a"
+          "sha256": "e73207610ce82f63aab093aa88a43d45e3f59a9ed1f3b38d706d6bf641ede94e"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
@@ -462,12 +462,17 @@
         {
           "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "line": 98,
-          "sha256": "cb1059e21c105cb1032cd652eeb06405bdb04a0fb662869d1ed93ce3b08b665a"
+          "sha256": "0025ba52d64698122dc130e97b04cfbc4070780e7c1255a2f38e6f266cd69440"
         },
         {
           "path": "packages/orbit-core/src/execution/process-resource-contract.ts",
           "line": 5,
           "sha256": "af420a9fa15e7651e05c3067fd024296ec0e59bf99ace95a31efe851cc5898f1"
+        },
+        {
+          "path": "tools/orbit/predicate-diff.mjs",
+          "line": 1,
+          "sha256": "8273e265263025e2b2436aa23ecd2c1ec12f89724184ad21124da975cd4ab770"
         }
       ]
     },

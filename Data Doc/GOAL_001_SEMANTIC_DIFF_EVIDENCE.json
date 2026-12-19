@@ -1,0 +1,1730 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T07:28:20.088435+00:00",
+  "baseline": "e778742b11e59657226c9e257c20ba07082162ae",
+  "coreVersion": "1.19.207",
+  "implementation": [
+    "Interpretador limitado de AST para parâmetros primitivos explícitos e uniões literais, sem executar o código analisado. Compara retornos puros usando partições de valores booleanos, numéricos e string; inclui NaN, infinitos e números IEEE-754 adjacentes; efeitos: equivalente, expansão, restrição, misto ou mudança de retorno literal.",
+    "Expressões de guarda e retorno com comparação de operando único podem produzir prova local condicionada ao valor avaliado. Efeitos laterais, alcance e comportamento completo continuam sujeitos à análise.",
+    "Limites de 4096 células por comparação e 250000 células por análise, sem tentativa semântica automática fora da gramática. Casos complexos mantêm motivo, categorias estruturais e linhas de fonte; nenhum valor literal ou expressão é publicado.",
+    "Pares Git canônico/projeção com hashes e extensão iguais são analisados uma vez; a fila reúne símbolos equivalentes sem apagar caminhos nem reduzir o escopo das verificações.",
+    "CLI impact, PCE e Integration Gate consomem análise ampliada, OAM usa a fase semantic_impact_analyzed e ferramenta validation-plan entrega plano compacto com até oito entradas de revisão."
+  ],
+  "historicalSample": {
+    "base": "8397d95403e345ea74fae7fcd8836c0f926754e1",
+    "current": "e778742b11e59657226c9e257c20ba07082162ae",
+    "scope": "Fontes TypeScript compartilhadas Core, Prompts e Observability modificadas desde a baseline; testes excluídos, projeções selecionadas pelo manifesto atual. A versão candidata atual contém também alterações locais do executor de ferramenta.",
+    "status": "analyzed",
+    "fileCount": 177,
+    "summary": {
+      "analyzedFiles": 177,
+      "unavailableFiles": 0,
+      "changedSymbols": 1126,
+      "contractChanges": 556,
+      "implementationChanges": 1047,
+      "behavioralChanges": 683,
+      "behaviorUnclassified": 364,
+      "behaviorCategories": {
+        "conditions": 394,
+        "returns": 433,
+        "errors": 109,
+        "calls": 491,
+        "assignments": 584,
+        "asyncControl": 222
+      },
+      "migrations": 0,
+      "semanticAnalysis": {
+        "proved": 5,
+        "equivalent": 0,
+        "expanded": 0,
+        "narrowed": 0,
+        "mixed": 0,
+        "outputChanged": 5,
+        "reviewRequired": 1042,
+        "guardProofs": 5,
+        "partitionCases": 25,
+        "evaluatedCases": 5,
+        "reviewGroups": 221,
+        "avoidedReviews": 821,
+        "parsedPairs": 37,
+        "reusedPairs": 140
+      }
+    },
+    "filePairs": [
+      {
+        "path": "forge/app/apps/api/src/execution/codex-executor.ts",
+        "baselineHash": "7594123eb4f9ee7230ee129ae8eaf060a4ffc721016408b54f69ae1cc3668785",
+        "currentHash": "eee3d4a822f2aa8d3e5d3d4fd9d551be75526679d1b6da7e4939b15939149234",
+        "symbols": 2
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/context-builder.ts",
+        "baselineHash": "09d0c23b0210ac3b499d9fee809d137af0f62ef5338ee9571220c9a87793c5f2",
+        "currentHash": "2f040e3bdc471c93421107e4093e4659e133ebdcdc9095a45aa8b35c48309122",
+        "symbols": 2
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/context-compactor.ts",
+        "baselineHash": null,
+        "currentHash": "b3f92498f19bf770ec76f27029d5ad88702b42ebb97297d2d7c1599f2b0dce54",
+        "symbols": 17
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/context-compiler.ts",
+        "baselineHash": "53b986bd7755fa16615b3d667575e577b766ae04c977473a83ff9ddf581ff5fa",
+        "currentHash": "8b52725f182ce3f38c92a1878fdba7bc1c27c767afbb596c6410aba984c71698",
+        "symbols": 5
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/context-runtime.ts",
+        "baselineHash": "d6220825fb0fa3463b680a5b773bfb0b694797998c368befc88c3f49d4f63c75",
+        "currentHash": "fde6452cde8088a97499956b8fa8de353c666078e75058ccb3872c400c670b80",
+        "symbols": 2
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/development-policy.ts",
+        "baselineHash": "33faf4636ebcce6fbb28566f498b5b97cce96790f97d62e105a00997045464c2",
+        "currentHash": "f48f46ab98a352f806acb600e4491a4ef15681de0c88474ccfcb312aa7452c9c",
+        "symbols": 1
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/execution.service.ts",
+        "baselineHash": "088460129a39ac3103d1a3af69bc5b2741bb39fe6e97a81668ad2a127658ecca",
+        "currentHash": "25de1d81227d0524ce9ae6f7167778fe7c5c7e173eb0b9a87fec524cc450d4fb",
+        "symbols": 10
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/knowledge-bridge.ts",
+        "baselineHash": "b38c2d0711fdce90374fbc19416fde05f260586610bb3b45a0057aa334d7becb",
+        "currentHash": "211fd4876e2198e7ad928d7862cdb7bde0f081db6f29cd026271293f99686ff2",
+        "symbols": 2
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/knowledge-consistency.ts",
+        "baselineHash": "cd4079ebd98cea3bffd5252708f7dcb5f02a0f083358e1718269d8425db5e6d7",
+        "currentHash": "e1e5bd0108cadc85f08e03a6ae75824a7abdef2a0d07ee7e42cc462ce49dc13e",
+        "symbols": 7
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/knowledge-host.ts",
+        "baselineHash": "4b47099404c264cdbd4394b764f447e05018854aea9107c3b75c4daa6a0ee4da",
+        "currentHash": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647",
+        "symbols": 6
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/knowledge-observations.ts",
+        "baselineHash": null,
+        "currentHash": "31aed491ca9486d1a77c2db96ad28e3592ba0f196c859e046c96de280be97333",
+        "symbols": 3
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/knowledge-record-host.ts",
+        "baselineHash": "650d5b3d26bdac065753faa7383773a26bf000ae1d0a265e1882e90cf9528133",
+        "currentHash": "c134da95854aa77e592d8a0cca6df83bcb5cf9b39334cbb446fd30cf3d71d6a7",
+        "symbols": 4
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
+        "baselineHash": "149f7ffb61929909061ceff08fff2c5838e1996a74766219bd7729a485ee4867",
+        "currentHash": "abb8621277286fd29d1a491f88c6a6fb1c6380bf488227e841efd19d135dd390",
+        "symbols": 2
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/knowledge-semantic-advisory.ts",
+        "baselineHash": null,
+        "currentHash": "89f2a0cb67bbddc824f5d6c6f589c6e563f080440e95ac56a496e71f7fd750fa",
+        "symbols": 6
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/knowledge-semantic-port.ts",
+        "baselineHash": null,
+        "currentHash": "2653f6ede49eb18cce6c88e15ce893e9ecc29632fa3f0a03eec1f76493e704f1",
+        "symbols": 4
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/knowledge-semantics.ts",
+        "baselineHash": null,
+        "currentHash": "293fe75413a7a59fcaecc97c192d73d27d16981feaee9262b0b24eea023a410b",
+        "symbols": 16
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/local-tool-contract.ts",
+        "baselineHash": "2b85bcfa1fc0bdc21b2f6adb525d2e141e00aedba62c85d48311d82219541b84",
+        "currentHash": "3bd3ea36d1d9406c2cfc61ae2edf786e6fb46ee8fd7161f4106c735c1d969edb",
+        "symbols": 3
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/local-tool-executor.ts",
+        "baselineHash": "842371d6f266526ca79e97ab999435669f5b1d1a56e602883c79e27a27f2b715",
+        "currentHash": "e73207610ce82f63aab093aa88a43d45e3f59a9ed1f3b38d706d6bf641ede94e",
+        "symbols": 6
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/managed-process.ts",
+        "baselineHash": "f28f177805cb041fd12f77d69eb9912d8d451cc68889d2a4c6d4249eb8ed564d",
+        "currentHash": "5000558dca19889cdc9dd54f4c0c25c4d479c0b5af8daca9246c417fc489ed64",
+        "symbols": 4
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/operational-memory.ts",
+        "baselineHash": "bc2378193eb76b9cce457e74c0a2005faaa785ef1d6d12a561268a18eedd7ce6",
+        "currentHash": "beaceb2f517809dd454a5ba2cb5524e8716b0d0881a79c8a6f0ea4db2f14b8d9",
+        "symbols": 1
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/process-resource-contract.ts",
+        "baselineHash": null,
+        "currentHash": "af420a9fa15e7651e05c3067fd024296ec0e59bf99ace95a31efe851cc5898f1",
+        "symbols": 4
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/project-registry.ts",
+        "baselineHash": "5a14e374909cc27dfeb07d02e5e1b789fe926d54d6fbc6ed6242f47af96119f4",
+        "currentHash": "247cbe8c5ac4f254215e79a346db297e78a79cd35ebd10631530054de5a30c36",
+        "symbols": 5
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/prompt-run-mode.ts",
+        "baselineHash": "f8fb39a18ee074836f2ef44cf71b0e889191efb4daf17a6a85ac50df92933cf0",
+        "currentHash": "6be29855eb46337ed95d40dd41001e3fb21116ca7a8d3e4af3a4fa3594243006",
+        "symbols": 1
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/runtime-code-policy.ts",
+        "baselineHash": "8b42469ade156e15035845365c3e3823881b3bfbf3051b5762330d1f2f660bd1",
+        "currentHash": "d41ef0a18a20da0378a32c39247f70d0775f40ef38452bfbb70f2f3c663a01f4",
+        "symbols": 1
+      },
+      {
+        "path": "forge/app/apps/api/src/execution/token-budget.ts",
+        "baselineHash": "d093721e9b82403643853088fea56e2936107cb2c9c20659331aee6e55a1aefc",
+        "currentHash": "cdf2a07a824cfd607e48bc05591406791a485b4e125f19e86e66f20e1f317e8d",
+        "symbols": 2
+      },
+      {
+        "path": "forge/app/apps/api/src/orbit-architecture-prompt.ts",
+        "baselineHash": "7efc9692ceec462eec4d733c7d29ec342f11cb2222f4247e4e64e0d7b605371c",
+        "currentHash": "ac2e51acf9c87a34adeacea50762bb923610f4fce51598e1325b6715278463da",
+        "symbols": 2
+      },
+      {
+        "path": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
+        "baselineHash": "a23b48866de6971a732b74d63877f9c31997a4a2e5c841607259a97bf5e66d7b",
+        "currentHash": "8624b2e1be26826db0abe3aa753ab11aa0dfd3ebedd8385c703e40ddebd68ebd",
+        "symbols": 7
+      },
+      {
+        "path": "forge/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
+        "baselineHash": "79076394801a9934db1df144bee830131ed54885fb0e3bd5103e714ae515374e",
+        "currentHash": "77dcc00256ca5b055c0e09835eeeb6a9f83490a87e67ee493ecdbfa5d9ed7c12",
+        "symbols": 3
+      },
+      {
+        "path": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+        "baselineHash": null,
+        "currentHash": "cc60d4da2743908fa22529734b2bb0d3165e0ceaf6bfe98e66359948779149ef",
+        "symbols": 11
+      },
+      {
+        "path": "forge/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
+        "baselineHash": null,
+        "currentHash": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd",
+        "symbols": 8
+      },
+      {
+        "path": "forge/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
+        "baselineHash": "6e5388399242dd89ebec890abb8c5e38bb1dcb2669057d61cb7dedab1a8dcd92",
+        "currentHash": "70a419bd4a72b5f6df9c26cfa403f04d7b12494239b225c3069ef13f0d8bebc7",
+        "symbols": 1
+      },
+      {
+        "path": "forge/app/apps/api/src/plugins/prompts/card-prompt-policy.ts",
+        "baselineHash": "9dfea88121eccd7818c3ed2cc0e28de2ed19f40eed906b465e6f51333d5b9ae9",
+        "currentHash": "5b1a8fd690e48f02db22519acf94cdfc536e55fea2be03045c0aa9b23b0e3458",
+        "symbols": 3
+      },
+      {
+        "path": "forge/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+        "baselineHash": null,
+        "currentHash": "b43fed7bef77759d7f78d1a70d406bd3a08b7750886665679a8e70dd453cb93a",
+        "symbols": 24
+      },
+      {
+        "path": "forge/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+        "baselineHash": null,
+        "currentHash": "87e0bcc82f237a197815b9eff3eaf50d4928f4ac47cc849cbcd4d499a28a83b4",
+        "symbols": 8
+      },
+      {
+        "path": "forge/app/apps/api/src/product-observability-contract.ts",
+        "baselineHash": "51f81296dbe53d984935a8432d8870b88924ec5088072678169d5740941935ef",
+        "currentHash": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041",
+        "symbols": 26
+      },
+      {
+        "path": "forge/app/apps/api/src/runtime-resource-history.ts",
+        "baselineHash": null,
+        "currentHash": "5f94c5508cc35dfbe4730674410c194894415e74e7fbfbd6585c900b93a40729",
+        "symbols": 27
+      },
+      {
+        "path": "packages/orbit-core/src/execution/codex-executor.ts",
+        "baselineHash": "7594123eb4f9ee7230ee129ae8eaf060a4ffc721016408b54f69ae1cc3668785",
+        "currentHash": "eee3d4a822f2aa8d3e5d3d4fd9d551be75526679d1b6da7e4939b15939149234",
+        "symbols": 2
+      },
+      {
+        "path": "packages/orbit-core/src/execution/context-builder.ts",
+        "baselineHash": "09d0c23b0210ac3b499d9fee809d137af0f62ef5338ee9571220c9a87793c5f2",
+        "currentHash": "2f040e3bdc471c93421107e4093e4659e133ebdcdc9095a45aa8b35c48309122",
+        "symbols": 2
+      },
+      {
+        "path": "packages/orbit-core/src/execution/context-compactor.ts",
+        "baselineHash": null,
+        "currentHash": "b3f92498f19bf770ec76f27029d5ad88702b42ebb97297d2d7c1599f2b0dce54",
+        "symbols": 17
+      },
+      {
+        "path": "packages/orbit-core/src/execution/context-compiler.ts",
+        "baselineHash": "53b986bd7755fa16615b3d667575e577b766ae04c977473a83ff9ddf581ff5fa",
+        "currentHash": "8b52725f182ce3f38c92a1878fdba7bc1c27c767afbb596c6410aba984c71698",
+        "symbols": 5
+      },
+      {
+        "path": "packages/orbit-core/src/execution/context-runtime.ts",
+        "baselineHash": "d6220825fb0fa3463b680a5b773bfb0b694797998c368befc88c3f49d4f63c75",
+        "currentHash": "fde6452cde8088a97499956b8fa8de353c666078e75058ccb3872c400c670b80",
+        "symbols": 2
+      },
+      {
+        "path": "packages/orbit-core/src/execution/development-policy.ts",
+        "baselineHash": "33faf4636ebcce6fbb28566f498b5b97cce96790f97d62e105a00997045464c2",
+        "currentHash": "f48f46ab98a352f806acb600e4491a4ef15681de0c88474ccfcb312aa7452c9c",
+        "symbols": 1
+      },
+      {
+        "path": "packages/orbit-core/src/execution/execution.service.ts",
+        "baselineHash": "088460129a39ac3103d1a3af69bc5b2741bb39fe6e97a81668ad2a127658ecca",
+        "currentHash": "25de1d81227d0524ce9ae6f7167778fe7c5c7e173eb0b9a87fec524cc450d4fb",
+        "symbols": 10
+      },
+      {
+        "path": "packages/orbit-core/src/execution/knowledge-bridge.ts",
+        "baselineHash": "b38c2d0711fdce90374fbc19416fde05f260586610bb3b45a0057aa334d7becb",
+        "currentHash": "211fd4876e2198e7ad928d7862cdb7bde0f081db6f29cd026271293f99686ff2",
+        "symbols": 2
+      },
+      {
+        "path": "packages/orbit-core/src/execution/knowledge-consistency.ts",
+        "baselineHash": "cd4079ebd98cea3bffd5252708f7dcb5f02a0f083358e1718269d8425db5e6d7",
+        "currentHash": "e1e5bd0108cadc85f08e03a6ae75824a7abdef2a0d07ee7e42cc462ce49dc13e",
+        "symbols": 7
+      },
+      {
+        "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+        "baselineHash": "4b47099404c264cdbd4394b764f447e05018854aea9107c3b75c4daa6a0ee4da",
+        "currentHash": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647",
+        "symbols": 6
+      },
+      {
+        "path": "packages/orbit-core/src/execution/knowledge-observations.ts",
+        "baselineHash": null,
+        "currentHash": "31aed491ca9486d1a77c2db96ad28e3592ba0f196c859e046c96de280be97333",
+        "symbols": 3
+      },
+      {
+        "path": "packages/orbit-core/src/execution/knowledge-record-host.ts",
+        "baselineHash": "650d5b3d26bdac065753faa7383773a26bf000ae1d0a265e1882e90cf9528133",
+        "currentHash": "c134da95854aa77e592d8a0cca6df83bcb5cf9b39334cbb446fd30cf3d71d6a7",
+        "symbols": 4
+      },
+      {
+        "path": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+        "baselineHash": "149f7ffb61929909061ceff08fff2c5838e1996a74766219bd7729a485ee4867",
+        "currentHash": "abb8621277286fd29d1a491f88c6a6fb1c6380bf488227e841efd19d135dd390",
+        "symbols": 2
+      },
+      {
+        "path": "packages/orbit-core/src/execution/knowledge-semantic-advisory.ts",
+        "baselineHash": null,
+        "currentHash": "89f2a0cb67bbddc824f5d6c6f589c6e563f080440e95ac56a496e71f7fd750fa",
+        "symbols": 6
+      },
+      {
+        "path": "packages/orbit-core/src/execution/knowledge-semantic-port.ts",
+        "baselineHash": null,
+        "currentHash": "2653f6ede49eb18cce6c88e15ce893e9ecc29632fa3f0a03eec1f76493e704f1",
+        "symbols": 4
+      },
+      {
+        "path": "packages/orbit-core/src/execution/knowledge-semantics.ts",
+        "baselineHash": null,
+        "currentHash": "293fe75413a7a59fcaecc97c192d73d27d16981feaee9262b0b24eea023a410b",
+        "symbols": 16
+      },
+      {
+        "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+        "baselineHash": "2b85bcfa1fc0bdc21b2f6adb525d2e141e00aedba62c85d48311d82219541b84",
+        "currentHash": "3bd3ea36d1d9406c2cfc61ae2edf786e6fb46ee8fd7161f4106c735c1d969edb",
+        "symbols": 3
+      },
+      {
+        "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
+        "baselineHash": "842371d6f266526ca79e97ab999435669f5b1d1a56e602883c79e27a27f2b715",
+        "currentHash": "e73207610ce82f63aab093aa88a43d45e3f59a9ed1f3b38d706d6bf641ede94e",
+        "symbols": 6
+      },
+      {
+        "path": "packages/orbit-core/src/execution/managed-process.ts",
+        "baselineHash": "f28f177805cb041fd12f77d69eb9912d8d451cc68889d2a4c6d4249eb8ed564d",
+        "currentHash": "5000558dca19889cdc9dd54f4c0c25c4d479c0b5af8daca9246c417fc489ed64",
+        "symbols": 4
+      },
+      {
+        "path": "packages/orbit-core/src/execution/operational-memory.ts",
+        "baselineHash": "bc2378193eb76b9cce457e74c0a2005faaa785ef1d6d12a561268a18eedd7ce6",
+        "currentHash": "beaceb2f517809dd454a5ba2cb5524e8716b0d0881a79c8a6f0ea4db2f14b8d9",
+        "symbols": 1
+      },
+      {
+        "path": "packages/orbit-core/src/execution/process-resource-contract.ts",
+        "baselineHash": null,
+        "currentHash": "af420a9fa15e7651e05c3067fd024296ec0e59bf99ace95a31efe851cc5898f1",
+        "symbols": 4
+      },
+      {
+        "path": "packages/orbit-core/src/execution/project-registry.ts",
+        "baselineHash": "5a14e374909cc27dfeb07d02e5e1b789fe926d54d6fbc6ed6242f47af96119f4",
+        "currentHash": "247cbe8c5ac4f254215e79a346db297e78a79cd35ebd10631530054de5a30c36",
+        "symbols": 5
+      },
+      {
+        "path": "packages/orbit-core/src/execution/prompt-run-mode.ts",
+        "baselineHash": "f8fb39a18ee074836f2ef44cf71b0e889191efb4daf17a6a85ac50df92933cf0",
+        "currentHash": "6be29855eb46337ed95d40dd41001e3fb21116ca7a8d3e4af3a4fa3594243006",
+        "symbols": 1
+      },
+      {
+        "path": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+        "baselineHash": "8b42469ade156e15035845365c3e3823881b3bfbf3051b5762330d1f2f660bd1",
+        "currentHash": "d41ef0a18a20da0378a32c39247f70d0775f40ef38452bfbb70f2f3c663a01f4",
+        "symbols": 1
+      },
+      {
+        "path": "packages/orbit-core/src/execution/token-budget.ts",
+        "baselineHash": "d093721e9b82403643853088fea56e2936107cb2c9c20659331aee6e55a1aefc",
+        "currentHash": "cdf2a07a824cfd607e48bc05591406791a485b4e125f19e86e66f20e1f317e8d",
+        "symbols": 2
+      },
+      {
+        "path": "packages/orbit-core/src/orbit-architecture-prompt.ts",
+        "baselineHash": "7efc9692ceec462eec4d733c7d29ec342f11cb2222f4247e4e64e0d7b605371c",
+        "currentHash": "ac2e51acf9c87a34adeacea50762bb923610f4fce51598e1325b6715278463da",
+        "symbols": 2
+      },
+      {
+        "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+        "baselineHash": "a23b48866de6971a732b74d63877f9c31997a4a2e5c841607259a97bf5e66d7b",
+        "currentHash": "8624b2e1be26826db0abe3aa753ab11aa0dfd3ebedd8385c703e40ddebd68ebd",
+        "symbols": 7
+      },
+      {
+        "path": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
+        "baselineHash": "79076394801a9934db1df144bee830131ed54885fb0e3bd5103e714ae515374e",
+        "currentHash": "77dcc00256ca5b055c0e09835eeeb6a9f83490a87e67ee493ecdbfa5d9ed7c12",
+        "symbols": 3
+      },
+      {
+        "path": "packages/orbit-observability/src/contract.ts",
+        "baselineHash": "51f81296dbe53d984935a8432d8870b88924ec5088072678169d5740941935ef",
+        "currentHash": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041",
+        "symbols": 26
+      },
+      {
+        "path": "packages/orbit-observability/src/product-native-observability.ts",
+        "baselineHash": "2f152712a12e479fb95b48af6f2c5c2dd96bbf46ba6b347a778e46e07a918c11",
+        "currentHash": "36f683ecee41860518ac84861769ff821d64f2253f5808a102511120aa7c6854",
+        "symbols": 3
+      },
+      {
+        "path": "packages/orbit-observability/src/runtime-resource-history.ts",
+        "baselineHash": null,
+        "currentHash": "5f94c5508cc35dfbe4730674410c194894415e74e7fbfbd6585c900b93a40729",
+        "symbols": 27
+      },
+      {
+        "path": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+        "baselineHash": null,
+        "currentHash": "cc60d4da2743908fa22529734b2bb0d3165e0ceaf6bfe98e66359948779149ef",
+        "symbols": 11
+      },
+      {
+        "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
+        "baselineHash": null,
+        "currentHash": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd",
+        "symbols": 8
+      },
+      {
+        "path": "packages/orbit-prompts/src/card-prompt-material.ts",
+        "baselineHash": "6e5388399242dd89ebec890abb8c5e38bb1dcb2669057d61cb7dedab1a8dcd92",
+        "currentHash": "70a419bd4a72b5f6df9c26cfa403f04d7b12494239b225c3069ef13f0d8bebc7",
+        "symbols": 1
+      },
+      {
+        "path": "packages/orbit-prompts/src/card-prompt-policy.ts",
+        "baselineHash": "9dfea88121eccd7818c3ed2cc0e28de2ed19f40eed906b465e6f51333d5b9ae9",
+        "currentHash": "5b1a8fd690e48f02db22519acf94cdfc536e55fea2be03045c0aa9b23b0e3458",
+        "symbols": 3
+      },
+      {
+        "path": "packages/orbit-prompts/src/card-prompt-queue.ts",
+        "baselineHash": null,
+        "currentHash": "b43fed7bef77759d7f78d1a70d406bd3a08b7750886665679a8e70dd453cb93a",
+        "symbols": 24
+      },
+      {
+        "path": "packages/orbit-prompts/src/card-prompt-store.ts",
+        "baselineHash": null,
+        "currentHash": "87e0bcc82f237a197815b9eff3eaf50d4928f4ac47cc849cbcd4d499a28a83b4",
+        "symbols": 8
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/codex-executor.ts",
+        "baselineHash": "7594123eb4f9ee7230ee129ae8eaf060a4ffc721016408b54f69ae1cc3668785",
+        "currentHash": "eee3d4a822f2aa8d3e5d3d4fd9d551be75526679d1b6da7e4939b15939149234",
+        "symbols": 2
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/context-builder.ts",
+        "baselineHash": "09d0c23b0210ac3b499d9fee809d137af0f62ef5338ee9571220c9a87793c5f2",
+        "currentHash": "2f040e3bdc471c93421107e4093e4659e133ebdcdc9095a45aa8b35c48309122",
+        "symbols": 2
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/context-compactor.ts",
+        "baselineHash": null,
+        "currentHash": "b3f92498f19bf770ec76f27029d5ad88702b42ebb97297d2d7c1599f2b0dce54",
+        "symbols": 17
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/context-compiler.ts",
+        "baselineHash": "53b986bd7755fa16615b3d667575e577b766ae04c977473a83ff9ddf581ff5fa",
+        "currentHash": "8b52725f182ce3f38c92a1878fdba7bc1c27c767afbb596c6410aba984c71698",
+        "symbols": 5
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/context-runtime.ts",
+        "baselineHash": "d6220825fb0fa3463b680a5b773bfb0b694797998c368befc88c3f49d4f63c75",
+        "currentHash": "fde6452cde8088a97499956b8fa8de353c666078e75058ccb3872c400c670b80",
+        "symbols": 2
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/development-policy.ts",
+        "baselineHash": "33faf4636ebcce6fbb28566f498b5b97cce96790f97d62e105a00997045464c2",
+        "currentHash": "f48f46ab98a352f806acb600e4491a4ef15681de0c88474ccfcb312aa7452c9c",
+        "symbols": 1
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts",
+        "baselineHash": "088460129a39ac3103d1a3af69bc5b2741bb39fe6e97a81668ad2a127658ecca",
+        "currentHash": "25de1d81227d0524ce9ae6f7167778fe7c5c7e173eb0b9a87fec524cc450d4fb",
+        "symbols": 10
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-bridge.ts",
+        "baselineHash": "b38c2d0711fdce90374fbc19416fde05f260586610bb3b45a0057aa334d7becb",
+        "currentHash": "211fd4876e2198e7ad928d7862cdb7bde0f081db6f29cd026271293f99686ff2",
+        "symbols": 2
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-consistency.ts",
+        "baselineHash": "cd4079ebd98cea3bffd5252708f7dcb5f02a0f083358e1718269d8425db5e6d7",
+        "currentHash": "e1e5bd0108cadc85f08e03a6ae75824a7abdef2a0d07ee7e42cc462ce49dc13e",
+        "symbols": 7
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.ts",
+        "baselineHash": "4b47099404c264cdbd4394b764f447e05018854aea9107c3b75c4daa6a0ee4da",
+        "currentHash": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647",
+        "symbols": 6
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-observations.ts",
+        "baselineHash": null,
+        "currentHash": "31aed491ca9486d1a77c2db96ad28e3592ba0f196c859e046c96de280be97333",
+        "symbols": 3
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-record-host.ts",
+        "baselineHash": "650d5b3d26bdac065753faa7383773a26bf000ae1d0a265e1882e90cf9528133",
+        "currentHash": "c134da95854aa77e592d8a0cca6df83bcb5cf9b39334cbb446fd30cf3d71d6a7",
+        "symbols": 4
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-retrieval.ts",
+        "baselineHash": "149f7ffb61929909061ceff08fff2c5838e1996a74766219bd7729a485ee4867",
+        "currentHash": "abb8621277286fd29d1a491f88c6a6fb1c6380bf488227e841efd19d135dd390",
+        "symbols": 2
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-semantic-advisory.ts",
+        "baselineHash": null,
+        "currentHash": "89f2a0cb67bbddc824f5d6c6f589c6e563f080440e95ac56a496e71f7fd750fa",
+        "symbols": 6
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-semantic-port.ts",
+        "baselineHash": null,
+        "currentHash": "2653f6ede49eb18cce6c88e15ce893e9ecc29632fa3f0a03eec1f76493e704f1",
+        "symbols": 4
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-semantics.ts",
+        "baselineHash": null,
+        "currentHash": "293fe75413a7a59fcaecc97c192d73d27d16981feaee9262b0b24eea023a410b",
+        "symbols": 16
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-contract.ts",
+        "baselineHash": "2b85bcfa1fc0bdc21b2f6adb525d2e141e00aedba62c85d48311d82219541b84",
+        "currentHash": "3bd3ea36d1d9406c2cfc61ae2edf786e6fb46ee8fd7161f4106c735c1d969edb",
+        "symbols": 3
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-executor.ts",
+        "baselineHash": "842371d6f266526ca79e97ab999435669f5b1d1a56e602883c79e27a27f2b715",
+        "currentHash": "e73207610ce82f63aab093aa88a43d45e3f59a9ed1f3b38d706d6bf641ede94e",
+        "symbols": 6
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/managed-process.ts",
+        "baselineHash": "f28f177805cb041fd12f77d69eb9912d8d451cc68889d2a4c6d4249eb8ed564d",
+        "currentHash": "5000558dca19889cdc9dd54f4c0c25c4d479c0b5af8daca9246c417fc489ed64",
+        "symbols": 4
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/operational-memory.ts",
+        "baselineHash": "bc2378193eb76b9cce457e74c0a2005faaa785ef1d6d12a561268a18eedd7ce6",
+        "currentHash": "beaceb2f517809dd454a5ba2cb5524e8716b0d0881a79c8a6f0ea4db2f14b8d9",
+        "symbols": 1
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/process-resource-contract.ts",
+        "baselineHash": null,
+        "currentHash": "af420a9fa15e7651e05c3067fd024296ec0e59bf99ace95a31efe851cc5898f1",
+        "symbols": 4
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/project-registry.ts",
+        "baselineHash": "5a14e374909cc27dfeb07d02e5e1b789fe926d54d6fbc6ed6242f47af96119f4",
+        "currentHash": "247cbe8c5ac4f254215e79a346db297e78a79cd35ebd10631530054de5a30c36",
+        "symbols": 5
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/prompt-run-mode.ts",
+        "baselineHash": "f8fb39a18ee074836f2ef44cf71b0e889191efb4daf17a6a85ac50df92933cf0",
+        "currentHash": "6be29855eb46337ed95d40dd41001e3fb21116ca7a8d3e4af3a4fa3594243006",
+        "symbols": 1
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/runtime-code-policy.ts",
+        "baselineHash": "8b42469ade156e15035845365c3e3823881b3bfbf3051b5762330d1f2f660bd1",
+        "currentHash": "d41ef0a18a20da0378a32c39247f70d0775f40ef38452bfbb70f2f3c663a01f4",
+        "symbols": 1
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/token-budget.ts",
+        "baselineHash": "d093721e9b82403643853088fea56e2936107cb2c9c20659331aee6e55a1aefc",
+        "currentHash": "cdf2a07a824cfd607e48bc05591406791a485b4e125f19e86e66f20e1f317e8d",
+        "symbols": 2
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/orbit-architecture-prompt.ts",
+        "baselineHash": "7efc9692ceec462eec4d733c7d29ec342f11cb2222f4247e4e64e0d7b605371c",
+        "currentHash": "ac2e51acf9c87a34adeacea50762bb923610f4fce51598e1325b6715278463da",
+        "symbols": 2
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/plugins/ai/codex-provider.ts",
+        "baselineHash": "a23b48866de6971a732b74d63877f9c31997a4a2e5c841607259a97bf5e66d7b",
+        "currentHash": "8624b2e1be26826db0abe3aa753ab11aa0dfd3ebedd8385c703e40ddebd68ebd",
+        "symbols": 7
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
+        "baselineHash": "79076394801a9934db1df144bee830131ed54885fb0e3bd5103e714ae515374e",
+        "currentHash": "77dcc00256ca5b055c0e09835eeeb6a9f83490a87e67ee493ecdbfa5d9ed7c12",
+        "symbols": 3
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
+        "baselineHash": null,
+        "currentHash": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd",
+        "symbols": 8
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
+        "baselineHash": "6e5388399242dd89ebec890abb8c5e38bb1dcb2669057d61cb7dedab1a8dcd92",
+        "currentHash": "70a419bd4a72b5f6df9c26cfa403f04d7b12494239b225c3069ef13f0d8bebc7",
+        "symbols": 1
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+        "baselineHash": null,
+        "currentHash": "87e0bcc82f237a197815b9eff3eaf50d4928f4ac47cc849cbcd4d499a28a83b4",
+        "symbols": 8
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/product-native-observability.ts",
+        "baselineHash": "2f152712a12e479fb95b48af6f2c5c2dd96bbf46ba6b347a778e46e07a918c11",
+        "currentHash": "36f683ecee41860518ac84861769ff821d64f2253f5808a102511120aa7c6854",
+        "symbols": 3
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
+        "baselineHash": "51f81296dbe53d984935a8432d8870b88924ec5088072678169d5740941935ef",
+        "currentHash": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041",
+        "symbols": 26
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/runtime-resource-history.ts",
+        "baselineHash": null,
+        "currentHash": "5f94c5508cc35dfbe4730674410c194894415e74e7fbfbd6585c900b93a40729",
+        "symbols": 27
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/codex-executor.ts",
+        "baselineHash": "7594123eb4f9ee7230ee129ae8eaf060a4ffc721016408b54f69ae1cc3668785",
+        "currentHash": "eee3d4a822f2aa8d3e5d3d4fd9d551be75526679d1b6da7e4939b15939149234",
+        "symbols": 2
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/context-builder.ts",
+        "baselineHash": "09d0c23b0210ac3b499d9fee809d137af0f62ef5338ee9571220c9a87793c5f2",
+        "currentHash": "2f040e3bdc471c93421107e4093e4659e133ebdcdc9095a45aa8b35c48309122",
+        "symbols": 2
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/context-compactor.ts",
+        "baselineHash": null,
+        "currentHash": "b3f92498f19bf770ec76f27029d5ad88702b42ebb97297d2d7c1599f2b0dce54",
+        "symbols": 17
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/context-compiler.ts",
+        "baselineHash": "53b986bd7755fa16615b3d667575e577b766ae04c977473a83ff9ddf581ff5fa",
+        "currentHash": "8b52725f182ce3f38c92a1878fdba7bc1c27c767afbb596c6410aba984c71698",
+        "symbols": 5
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/context-runtime.ts",
+        "baselineHash": "d6220825fb0fa3463b680a5b773bfb0b694797998c368befc88c3f49d4f63c75",
+        "currentHash": "fde6452cde8088a97499956b8fa8de353c666078e75058ccb3872c400c670b80",
+        "symbols": 2
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/development-policy.ts",
+        "baselineHash": "33faf4636ebcce6fbb28566f498b5b97cce96790f97d62e105a00997045464c2",
+        "currentHash": "f48f46ab98a352f806acb600e4491a4ef15681de0c88474ccfcb312aa7452c9c",
+        "symbols": 1
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/execution.service.ts",
+        "baselineHash": "088460129a39ac3103d1a3af69bc5b2741bb39fe6e97a81668ad2a127658ecca",
+        "currentHash": "25de1d81227d0524ce9ae6f7167778fe7c5c7e173eb0b9a87fec524cc450d4fb",
+        "symbols": 10
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/knowledge-bridge.ts",
+        "baselineHash": "b38c2d0711fdce90374fbc19416fde05f260586610bb3b45a0057aa334d7becb",
+        "currentHash": "211fd4876e2198e7ad928d7862cdb7bde0f081db6f29cd026271293f99686ff2",
+        "symbols": 2
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/knowledge-consistency.ts",
+        "baselineHash": "cd4079ebd98cea3bffd5252708f7dcb5f02a0f083358e1718269d8425db5e6d7",
+        "currentHash": "e1e5bd0108cadc85f08e03a6ae75824a7abdef2a0d07ee7e42cc462ce49dc13e",
+        "symbols": 7
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
+        "baselineHash": "4b47099404c264cdbd4394b764f447e05018854aea9107c3b75c4daa6a0ee4da",
+        "currentHash": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647",
+        "symbols": 6
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/knowledge-observations.ts",
+        "baselineHash": null,
+        "currentHash": "31aed491ca9486d1a77c2db96ad28e3592ba0f196c859e046c96de280be97333",
+        "symbols": 3
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/knowledge-record-host.ts",
+        "baselineHash": "650d5b3d26bdac065753faa7383773a26bf000ae1d0a265e1882e90cf9528133",
+        "currentHash": "c134da95854aa77e592d8a0cca6df83bcb5cf9b39334cbb446fd30cf3d71d6a7",
+        "symbols": 4
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/knowledge-retrieval.ts",
+        "baselineHash": "149f7ffb61929909061ceff08fff2c5838e1996a74766219bd7729a485ee4867",
+        "currentHash": "abb8621277286fd29d1a491f88c6a6fb1c6380bf488227e841efd19d135dd390",
+        "symbols": 2
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/knowledge-semantic-advisory.ts",
+        "baselineHash": null,
+        "currentHash": "89f2a0cb67bbddc824f5d6c6f589c6e563f080440e95ac56a496e71f7fd750fa",
+        "symbols": 6
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/knowledge-semantic-port.ts",
+        "baselineHash": null,
+        "currentHash": "2653f6ede49eb18cce6c88e15ce893e9ecc29632fa3f0a03eec1f76493e704f1",
+        "symbols": 4
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/knowledge-semantics.ts",
+        "baselineHash": null,
+        "currentHash": "293fe75413a7a59fcaecc97c192d73d27d16981feaee9262b0b24eea023a410b",
+        "symbols": 16
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/local-tool-contract.ts",
+        "baselineHash": "2b85bcfa1fc0bdc21b2f6adb525d2e141e00aedba62c85d48311d82219541b84",
+        "currentHash": "3bd3ea36d1d9406c2cfc61ae2edf786e6fb46ee8fd7161f4106c735c1d969edb",
+        "symbols": 3
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/local-tool-executor.ts",
+        "baselineHash": "842371d6f266526ca79e97ab999435669f5b1d1a56e602883c79e27a27f2b715",
+        "currentHash": "e73207610ce82f63aab093aa88a43d45e3f59a9ed1f3b38d706d6bf641ede94e",
+        "symbols": 6
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/managed-process.ts",
+        "baselineHash": "f28f177805cb041fd12f77d69eb9912d8d451cc68889d2a4c6d4249eb8ed564d",
+        "currentHash": "5000558dca19889cdc9dd54f4c0c25c4d479c0b5af8daca9246c417fc489ed64",
+        "symbols": 4
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/operational-memory.ts",
+        "baselineHash": "bc2378193eb76b9cce457e74c0a2005faaa785ef1d6d12a561268a18eedd7ce6",
+        "currentHash": "beaceb2f517809dd454a5ba2cb5524e8716b0d0881a79c8a6f0ea4db2f14b8d9",
+        "symbols": 1
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/process-resource-contract.ts",
+        "baselineHash": null,
+        "currentHash": "af420a9fa15e7651e05c3067fd024296ec0e59bf99ace95a31efe851cc5898f1",
+        "symbols": 4
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/project-registry.ts",
+        "baselineHash": "5a14e374909cc27dfeb07d02e5e1b789fe926d54d6fbc6ed6242f47af96119f4",
+        "currentHash": "247cbe8c5ac4f254215e79a346db297e78a79cd35ebd10631530054de5a30c36",
+        "symbols": 5
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/prompt-run-mode.ts",
+        "baselineHash": "f8fb39a18ee074836f2ef44cf71b0e889191efb4daf17a6a85ac50df92933cf0",
+        "currentHash": "6be29855eb46337ed95d40dd41001e3fb21116ca7a8d3e4af3a4fa3594243006",
+        "symbols": 1
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/runtime-code-policy.ts",
+        "baselineHash": "8b42469ade156e15035845365c3e3823881b3bfbf3051b5762330d1f2f660bd1",
+        "currentHash": "d41ef0a18a20da0378a32c39247f70d0775f40ef38452bfbb70f2f3c663a01f4",
+        "symbols": 1
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/token-budget.ts",
+        "baselineHash": "d093721e9b82403643853088fea56e2936107cb2c9c20659331aee6e55a1aefc",
+        "currentHash": "cdf2a07a824cfd607e48bc05591406791a485b4e125f19e86e66f20e1f317e8d",
+        "symbols": 2
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/orbit-architecture-prompt.ts",
+        "baselineHash": "7efc9692ceec462eec4d733c7d29ec342f11cb2222f4247e4e64e0d7b605371c",
+        "currentHash": "ac2e51acf9c87a34adeacea50762bb923610f4fce51598e1325b6715278463da",
+        "symbols": 2
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
+        "baselineHash": "a23b48866de6971a732b74d63877f9c31997a4a2e5c841607259a97bf5e66d7b",
+        "currentHash": "8624b2e1be26826db0abe3aa753ab11aa0dfd3ebedd8385c703e40ddebd68ebd",
+        "symbols": 7
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
+        "baselineHash": "79076394801a9934db1df144bee830131ed54885fb0e3bd5103e714ae515374e",
+        "currentHash": "77dcc00256ca5b055c0e09835eeeb6a9f83490a87e67ee493ecdbfa5d9ed7c12",
+        "symbols": 3
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
+        "baselineHash": null,
+        "currentHash": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd",
+        "symbols": 8
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
+        "baselineHash": "6e5388399242dd89ebec890abb8c5e38bb1dcb2669057d61cb7dedab1a8dcd92",
+        "currentHash": "70a419bd4a72b5f6df9c26cfa403f04d7b12494239b225c3069ef13f0d8bebc7",
+        "symbols": 1
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-policy.ts",
+        "baselineHash": "9dfea88121eccd7818c3ed2cc0e28de2ed19f40eed906b465e6f51333d5b9ae9",
+        "currentHash": "5b1a8fd690e48f02db22519acf94cdfc536e55fea2be03045c0aa9b23b0e3458",
+        "symbols": 3
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+        "baselineHash": null,
+        "currentHash": "b43fed7bef77759d7f78d1a70d406bd3a08b7750886665679a8e70dd453cb93a",
+        "symbols": 24
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+        "baselineHash": null,
+        "currentHash": "87e0bcc82f237a197815b9eff3eaf50d4928f4ac47cc849cbcd4d499a28a83b4",
+        "symbols": 8
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/product-native-observability.ts",
+        "baselineHash": "2f152712a12e479fb95b48af6f2c5c2dd96bbf46ba6b347a778e46e07a918c11",
+        "currentHash": "36f683ecee41860518ac84861769ff821d64f2253f5808a102511120aa7c6854",
+        "symbols": 3
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/product-observability-contract.ts",
+        "baselineHash": "51f81296dbe53d984935a8432d8870b88924ec5088072678169d5740941935ef",
+        "currentHash": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041",
+        "symbols": 26
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/runtime-resource-history.ts",
+        "baselineHash": null,
+        "currentHash": "5f94c5508cc35dfbe4730674410c194894415e74e7fbfbd6585c900b93a40729",
+        "symbols": 27
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/codex-executor.ts",
+        "baselineHash": "7594123eb4f9ee7230ee129ae8eaf060a4ffc721016408b54f69ae1cc3668785",
+        "currentHash": "eee3d4a822f2aa8d3e5d3d4fd9d551be75526679d1b6da7e4939b15939149234",
+        "symbols": 2
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/context-builder.ts",
+        "baselineHash": "09d0c23b0210ac3b499d9fee809d137af0f62ef5338ee9571220c9a87793c5f2",
+        "currentHash": "2f040e3bdc471c93421107e4093e4659e133ebdcdc9095a45aa8b35c48309122",
+        "symbols": 2
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/context-compactor.ts",
+        "baselineHash": null,
+        "currentHash": "b3f92498f19bf770ec76f27029d5ad88702b42ebb97297d2d7c1599f2b0dce54",
+        "symbols": 17
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/context-compiler.ts",
+        "baselineHash": "53b986bd7755fa16615b3d667575e577b766ae04c977473a83ff9ddf581ff5fa",
+        "currentHash": "8b52725f182ce3f38c92a1878fdba7bc1c27c767afbb596c6410aba984c71698",
+        "symbols": 5
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/context-runtime.ts",
+        "baselineHash": "d6220825fb0fa3463b680a5b773bfb0b694797998c368befc88c3f49d4f63c75",
+        "currentHash": "fde6452cde8088a97499956b8fa8de353c666078e75058ccb3872c400c670b80",
+        "symbols": 2
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/development-policy.ts",
+        "baselineHash": "33faf4636ebcce6fbb28566f498b5b97cce96790f97d62e105a00997045464c2",
+        "currentHash": "f48f46ab98a352f806acb600e4491a4ef15681de0c88474ccfcb312aa7452c9c",
+        "symbols": 1
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/execution.service.ts",
+        "baselineHash": "088460129a39ac3103d1a3af69bc5b2741bb39fe6e97a81668ad2a127658ecca",
+        "currentHash": "25de1d81227d0524ce9ae6f7167778fe7c5c7e173eb0b9a87fec524cc450d4fb",
+        "symbols": 10
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/knowledge-bridge.ts",
+        "baselineHash": "b38c2d0711fdce90374fbc19416fde05f260586610bb3b45a0057aa334d7becb",
+        "currentHash": "211fd4876e2198e7ad928d7862cdb7bde0f081db6f29cd026271293f99686ff2",
+        "symbols": 2
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/knowledge-consistency.ts",
+        "baselineHash": "cd4079ebd98cea3bffd5252708f7dcb5f02a0f083358e1718269d8425db5e6d7",
+        "currentHash": "e1e5bd0108cadc85f08e03a6ae75824a7abdef2a0d07ee7e42cc462ce49dc13e",
+        "symbols": 7
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/knowledge-host.ts",
+        "baselineHash": "4b47099404c264cdbd4394b764f447e05018854aea9107c3b75c4daa6a0ee4da",
+        "currentHash": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647",
+        "symbols": 6
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/knowledge-observations.ts",
+        "baselineHash": null,
+        "currentHash": "31aed491ca9486d1a77c2db96ad28e3592ba0f196c859e046c96de280be97333",
+        "symbols": 3
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/knowledge-record-host.ts",
+        "baselineHash": "650d5b3d26bdac065753faa7383773a26bf000ae1d0a265e1882e90cf9528133",
+        "currentHash": "c134da95854aa77e592d8a0cca6df83bcb5cf9b39334cbb446fd30cf3d71d6a7",
+        "symbols": 4
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/knowledge-retrieval.ts",
+        "baselineHash": "149f7ffb61929909061ceff08fff2c5838e1996a74766219bd7729a485ee4867",
+        "currentHash": "abb8621277286fd29d1a491f88c6a6fb1c6380bf488227e841efd19d135dd390",
+        "symbols": 2
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/knowledge-semantic-advisory.ts",
+        "baselineHash": null,
+        "currentHash": "89f2a0cb67bbddc824f5d6c6f589c6e563f080440e95ac56a496e71f7fd750fa",
+        "symbols": 6
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/knowledge-semantic-port.ts",
+        "baselineHash": null,
+        "currentHash": "2653f6ede49eb18cce6c88e15ce893e9ecc29632fa3f0a03eec1f76493e704f1",
+        "symbols": 4
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/knowledge-semantics.ts",
+        "baselineHash": null,
+        "currentHash": "293fe75413a7a59fcaecc97c192d73d27d16981feaee9262b0b24eea023a410b",
+        "symbols": 16
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/local-tool-contract.ts",
+        "baselineHash": "2b85bcfa1fc0bdc21b2f6adb525d2e141e00aedba62c85d48311d82219541b84",
+        "currentHash": "3bd3ea36d1d9406c2cfc61ae2edf786e6fb46ee8fd7161f4106c735c1d969edb",
+        "symbols": 3
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/local-tool-executor.ts",
+        "baselineHash": "842371d6f266526ca79e97ab999435669f5b1d1a56e602883c79e27a27f2b715",
+        "currentHash": "e73207610ce82f63aab093aa88a43d45e3f59a9ed1f3b38d706d6bf641ede94e",
+        "symbols": 6
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/managed-process.ts",
+        "baselineHash": "f28f177805cb041fd12f77d69eb9912d8d451cc68889d2a4c6d4249eb8ed564d",
+        "currentHash": "5000558dca19889cdc9dd54f4c0c25c4d479c0b5af8daca9246c417fc489ed64",
+        "symbols": 4
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/operational-memory.ts",
+        "baselineHash": "bc2378193eb76b9cce457e74c0a2005faaa785ef1d6d12a561268a18eedd7ce6",
+        "currentHash": "beaceb2f517809dd454a5ba2cb5524e8716b0d0881a79c8a6f0ea4db2f14b8d9",
+        "symbols": 1
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/process-resource-contract.ts",
+        "baselineHash": null,
+        "currentHash": "af420a9fa15e7651e05c3067fd024296ec0e59bf99ace95a31efe851cc5898f1",
+        "symbols": 4
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/project-registry.ts",
+        "baselineHash": "5a14e374909cc27dfeb07d02e5e1b789fe926d54d6fbc6ed6242f47af96119f4",
+        "currentHash": "247cbe8c5ac4f254215e79a346db297e78a79cd35ebd10631530054de5a30c36",
+        "symbols": 5
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/prompt-run-mode.ts",
+        "baselineHash": "f8fb39a18ee074836f2ef44cf71b0e889191efb4daf17a6a85ac50df92933cf0",
+        "currentHash": "6be29855eb46337ed95d40dd41001e3fb21116ca7a8d3e4af3a4fa3594243006",
+        "symbols": 1
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/runtime-code-policy.ts",
+        "baselineHash": "8b42469ade156e15035845365c3e3823881b3bfbf3051b5762330d1f2f660bd1",
+        "currentHash": "d41ef0a18a20da0378a32c39247f70d0775f40ef38452bfbb70f2f3c663a01f4",
+        "symbols": 1
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/token-budget.ts",
+        "baselineHash": "d093721e9b82403643853088fea56e2936107cb2c9c20659331aee6e55a1aefc",
+        "currentHash": "cdf2a07a824cfd607e48bc05591406791a485b4e125f19e86e66f20e1f317e8d",
+        "symbols": 2
+      },
+      {
+        "path": "workspace/app/apps/api/src/orbit-architecture-prompt.ts",
+        "baselineHash": "7efc9692ceec462eec4d733c7d29ec342f11cb2222f4247e4e64e0d7b605371c",
+        "currentHash": "ac2e51acf9c87a34adeacea50762bb923610f4fce51598e1325b6715278463da",
+        "symbols": 2
+      },
+      {
+        "path": "workspace/app/apps/api/src/plugins/ai/codex-provider.ts",
+        "baselineHash": "a23b48866de6971a732b74d63877f9c31997a4a2e5c841607259a97bf5e66d7b",
+        "currentHash": "8624b2e1be26826db0abe3aa753ab11aa0dfd3ebedd8385c703e40ddebd68ebd",
+        "symbols": 7
+      },
+      {
+        "path": "workspace/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
+        "baselineHash": "79076394801a9934db1df144bee830131ed54885fb0e3bd5103e714ae515374e",
+        "currentHash": "77dcc00256ca5b055c0e09835eeeb6a9f83490a87e67ee493ecdbfa5d9ed7c12",
+        "symbols": 3
+      },
+      {
+        "path": "workspace/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
+        "baselineHash": null,
+        "currentHash": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd",
+        "symbols": 8
+      },
+      {
+        "path": "workspace/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
+        "baselineHash": "6e5388399242dd89ebec890abb8c5e38bb1dcb2669057d61cb7dedab1a8dcd92",
+        "currentHash": "70a419bd4a72b5f6df9c26cfa403f04d7b12494239b225c3069ef13f0d8bebc7",
+        "symbols": 1
+      },
+      {
+        "path": "workspace/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+        "baselineHash": null,
+        "currentHash": "b43fed7bef77759d7f78d1a70d406bd3a08b7750886665679a8e70dd453cb93a",
+        "symbols": 24
+      },
+      {
+        "path": "workspace/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+        "baselineHash": null,
+        "currentHash": "87e0bcc82f237a197815b9eff3eaf50d4928f4ac47cc849cbcd4d499a28a83b4",
+        "symbols": 8
+      },
+      {
+        "path": "workspace/app/apps/api/src/product-observability-contract.ts",
+        "baselineHash": "51f81296dbe53d984935a8432d8870b88924ec5088072678169d5740941935ef",
+        "currentHash": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041",
+        "symbols": 26
+      },
+      {
+        "path": "workspace/app/apps/api/src/runtime-resource-history.ts",
+        "baselineHash": null,
+        "currentHash": "5f94c5508cc35dfbe4730674410c194894415e74e7fbfbd6585c900b93a40729",
+        "symbols": 27
+      }
+    ],
+    "proofExamples": [
+      {
+        "path": "forge/app/apps/api/src/execution/prompt-run-mode.ts",
+        "symbol": "promptRunMultipleAgents",
+        "semantic": {
+          "status": "review_required",
+          "reason": "unsupported-primitive-expression",
+          "guards": [
+            {
+              "status": "proved",
+              "scope": "return-comparison-evaluated-operand",
+              "effect": "narrowed",
+              "cases": 3,
+              "changedCases": 1,
+              "falseToTrue": 0,
+              "trueToFalse": 1,
+              "operandDomain": "all-strict-equality-values",
+              "beforeLine": 17,
+              "afterLine": 17
+            }
+          ]
+        }
+      },
+      {
+        "path": "forge/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
+        "symbol": "cardDelegationGuidance",
+        "semantic": {
+          "status": "proved",
+          "scope": "pure-return-primitive-domain",
+          "effect": "output_changed",
+          "cases": 2,
+          "changedCases": 1
+        }
+      },
+      {
+        "path": "packages/orbit-core/src/execution/prompt-run-mode.ts",
+        "symbol": "promptRunMultipleAgents",
+        "semantic": {
+          "status": "review_required",
+          "reason": "unsupported-primitive-expression",
+          "guards": [
+            {
+              "status": "proved",
+              "scope": "return-comparison-evaluated-operand",
+              "effect": "narrowed",
+              "cases": 3,
+              "changedCases": 1,
+              "falseToTrue": 0,
+              "trueToFalse": 1,
+              "operandDomain": "all-strict-equality-values",
+              "beforeLine": 17,
+              "afterLine": 17
+            }
+          ]
+        }
+      },
+      {
+        "path": "packages/orbit-prompts/src/card-prompt-material.ts",
+        "symbol": "cardDelegationGuidance",
+        "semantic": {
+          "status": "proved",
+          "scope": "pure-return-primitive-domain",
+          "effect": "output_changed",
+          "cases": 2,
+          "changedCases": 1
+        }
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/execution/prompt-run-mode.ts",
+        "symbol": "promptRunMultipleAgents",
+        "semantic": {
+          "status": "review_required",
+          "reason": "unsupported-primitive-expression",
+          "guards": [
+            {
+              "status": "proved",
+              "scope": "return-comparison-evaluated-operand",
+              "effect": "narrowed",
+              "cases": 3,
+              "changedCases": 1,
+              "falseToTrue": 0,
+              "trueToFalse": 1,
+              "operandDomain": "all-strict-equality-values",
+              "beforeLine": 17,
+              "afterLine": 17
+            }
+          ]
+        }
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
+        "symbol": "cardDelegationGuidance",
+        "semantic": {
+          "status": "proved",
+          "scope": "pure-return-primitive-domain",
+          "effect": "output_changed",
+          "cases": 2,
+          "changedCases": 1
+        }
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/execution/prompt-run-mode.ts",
+        "symbol": "promptRunMultipleAgents",
+        "semantic": {
+          "status": "review_required",
+          "reason": "unsupported-primitive-expression",
+          "guards": [
+            {
+              "status": "proved",
+              "scope": "return-comparison-evaluated-operand",
+              "effect": "narrowed",
+              "cases": 3,
+              "changedCases": 1,
+              "falseToTrue": 0,
+              "trueToFalse": 1,
+              "operandDomain": "all-strict-equality-values",
+              "beforeLine": 17,
+              "afterLine": 17
+            }
+          ]
+        }
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
+        "symbol": "cardDelegationGuidance",
+        "semantic": {
+          "status": "proved",
+          "scope": "pure-return-primitive-domain",
+          "effect": "output_changed",
+          "cases": 2,
+          "changedCases": 1
+        }
+      },
+      {
+        "path": "workspace/app/apps/api/src/execution/prompt-run-mode.ts",
+        "symbol": "promptRunMultipleAgents",
+        "semantic": {
+          "status": "review_required",
+          "reason": "unsupported-primitive-expression",
+          "guards": [
+            {
+              "status": "proved",
+              "scope": "return-comparison-evaluated-operand",
+              "effect": "narrowed",
+              "cases": 3,
+              "changedCases": 1,
+              "falseToTrue": 0,
+              "trueToFalse": 1,
+              "operandDomain": "all-strict-equality-values",
+              "beforeLine": 17,
+              "afterLine": 17
+            }
+          ]
+        }
+      },
+      {
+        "path": "workspace/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
+        "symbol": "cardDelegationGuidance",
+        "semantic": {
+          "status": "proved",
+          "scope": "pure-return-primitive-domain",
+          "effect": "output_changed",
+          "cases": 2,
+          "changedCases": 1
+        }
+      }
+    ],
+    "limitations": [
+      "Primitive-domain proofs cover pure supported return expressions and independently identified guards; guard reachability and other function effects require review.",
+      "Partition counts are equivalence cells, not production traffic or estimates of impact frequency. Unavailable or unsupported implementations and non-code changes require domain-specific validation.",
+      "Contract and functional validation remain independent of a semantic proof."
+    ]
+  },
+  "live": {
+    "files": [
+      "forge/app/apps/api/src/execution/prompt-run-mode.ts",
+      "forge/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
+      "packages/orbit-core/src/execution/prompt-run-mode.ts",
+      "packages/orbit-prompts/src/card-prompt-material.ts",
+      "products/gastro-oceanica/app/apps/api/src/execution/prompt-run-mode.ts",
+      "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
+      "products/rumo/app/apps/api/src/execution/prompt-run-mode.ts",
+      "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
+      "workspace/app/apps/api/src/execution/prompt-run-mode.ts",
+      "workspace/app/apps/api/src/plugins/prompts/card-prompt-material.ts"
+    ],
+    "semanticAnalysis": {
+      "proved": 5,
+      "equivalent": 0,
+      "expanded": 0,
+      "narrowed": 0,
+      "mixed": 0,
+      "outputChanged": 5,
+      "reviewRequired": 5,
+      "guardProofs": 5,
+      "partitionCases": 25,
+      "evaluatedCases": 5,
+      "reviewGroups": 1,
+      "avoidedReviews": 4,
+      "parsedPairs": 2,
+      "reusedPairs": 8
+    },
+    "telemetry": {
+      "status": "recorded",
+      "eventId": "ff590012-9cb1-4287-b8d7-7edcb5f1279b",
+      "observation": {
+        "schemaVersion": 1,
+        "eventId": "ff590012-9cb1-4287-b8d7-7edcb5f1279b",
+        "durationMs": 3007,
+        "component": "da",
+        "phase": "semantic_impact_analyzed",
+        "status": "recorded",
+        "runtimeId": null,
+        "referenceHash": "c04847514c185de8acf0f0cf0c719b1aa3546781dfd3e9485c8a55a9a3c6293a",
+        "counters": {
+          "changedFiles": 10,
+          "impactedFiles": 44,
+          "affectedRuntimes": 4,
+          "affectedPluginReferences": 0,
+          "recommendedChecks": 9,
+          "unknownFiles": 0,
+          "changedSymbols": 10,
+          "contractChanges": 0,
+          "implementationChanges": 10,
+          "structuralUnavailable": 0,
+          "changedMigrations": 0,
+          "projectedFiles": 12,
+          "unitTests": 15,
+          "integrationTests": 1,
+          "browserTests": 0,
+          "toolingTests": 0,
+          "classifiedBehaviorChanges": 10,
+          "unclassifiedBehaviorChanges": 0,
+          "conditionChanges": 5,
+          "returnChanges": 10,
+          "errorHandlingChanges": 0,
+          "callChanges": 0,
+          "assignmentChanges": 0,
+          "asyncControlChanges": 0,
+          "semanticResolvedSymbols": 5,
+          "semanticEquivalentSymbols": 0,
+          "semanticChangedSymbols": 5,
+          "semanticReviewRequired": 5,
+          "semanticGuardProofs": 5,
+          "semanticPartitionCases": 25,
+          "semanticEvaluatedCases": 5,
+          "semanticReviewGroups": 1,
+          "semanticAvoidedReviews": 4,
+          "structuralPairsParsed": 2,
+          "structuralPairsReused": 8
+        }
+      }
+    },
+    "knowledgeImpact": {
+      "status": "observed",
+      "impactDigest": "d8377a735e211092cc86c2fdcae2c571f7ced94298ec638ad4dc67988ff2fb15",
+      "summary": {
+        "selected": 0,
+        "current": 3,
+        "stale": 1,
+        "missing": 0,
+        "requiresReview": 4
+      }
+    },
+    "workspaceRead": {
+      "http": 200,
+      "status": "available",
+      "event": {
+        "id": "forge_architecture:ff590012-9cb1-4287-b8d7-7edcb5f1279b",
+        "phase": "semantic_impact_analyzed",
+        "status": "recorded"
+      },
+      "metrics": {
+        "semanticGuardProofs": {
+          "sum": 5,
+          "known": 1
+        },
+        "semanticReviewGroups": {
+          "sum": 1,
+          "known": 1
+        },
+        "structuralPairsParsed": {
+          "sum": 2,
+          "known": 1
+        },
+        "structuralPairsReused": {
+          "sum": 8,
+          "known": 1
+        },
+        "semanticAvoidedReviews": {
+          "sum": 4,
+          "known": 1
+        },
+        "semanticChangedSymbols": {
+          "sum": 5,
+          "known": 1
+        },
+        "semanticEvaluatedCases": {
+          "sum": 5,
+          "known": 1
+        },
+        "semanticPartitionCases": {
+          "sum": 25,
+          "known": 1
+        },
+        "semanticReviewRequired": {
+          "sum": 5,
+          "known": 1
+        },
+        "semanticResolvedSymbols": {
+          "sum": 5,
+          "known": 1
+        },
+        "semanticEquivalentSymbols": {
+          "sum": 0,
+          "known": 1
+        }
+      }
+    }
+  },
+  "toolReceipt": {
+    "tool": "validation-plan",
+    "status": "completed",
+    "exitCode": 0,
+    "resultBytes": 2701,
+    "resources": {
+      "source": "linux-command-rusage",
+      "userCpuMs": 3200,
+      "systemCpuMs": 310,
+      "peakRssKiB": 215400,
+      "filesystemInputs": 0,
+      "filesystemOutputs": 0
+    },
+    "semanticAnalysis": {
+      "proved": 0,
+      "equivalent": 0,
+      "expanded": 0,
+      "narrowed": 0,
+      "mixed": 0,
+      "outputChanged": 0,
+      "reviewRequired": 17,
+      "guardProofs": 0,
+      "partitionCases": 0,
+      "evaluatedCases": 0,
+      "reviewGroups": 17,
+      "avoidedReviews": 0,
+      "parsedPairs": 1,
+      "reusedPairs": 0
+    },
+    "reviewGroups": 17,
+    "returnedReviewEntries": 8,
+    "truncated": true,
+    "checkCount": 2
+  },
+  "validation": {
+    "coreGate": "passed",
+    "coreUnitPassed": 576,
+    "coreUnitSkipped": 4,
+    "hostContractPassed": 9,
+    "toolingPassed": 44,
+    "forgeOamContractPassed": 4,
+    "productPromptTestsPassed": 49,
+    "focusedFailures": 0,
+    "forgeApiTypeAndLint": "passed",
+    "workspaceWebTypeAndLint": "passed",
+    "sharedProjection": "passed",
+    "apiTypeAndLint": [
+      "dev",
+      "prod",
+      "rumo",
+      "gastro-oceanica"
+    ],
+    "dsr": {
+      "schemaVersion": 1,
+      "operation": "desired-state-reconciliation",
+      "readOnly": true,
+      "written": false,
+      "authority": "approved",
+      "desiredSource": "GOAL - 001; sucessão da especificação aprovada V24, com análise semântica de diffs limitada e testes de colaboração atualizados.",
+      "psrGit": {
+        "head": "e778742b11e59657226c9e257c20ba07082162ae",
+        "branch": "main",
+        "workingTreeChangeCount": 50
+      },
+      "state": "DESIRED_CHECKS_ALIGNED",
+      "independentDesiredState": true,
+      "psrStatus": "WARN",
+      "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "runtimeHealth": {
+        "status": "aligned",
+        "scope": [
+          "dev",
+          "prod",
+          "gastro-oceanica",
+          "rumo"
+        ],
+        "authority": "local-http-authenticated-catalog-lifecycle-read-only-db"
+      },
+      "observabilityEvidence": {
+        "status": "available",
+        "observedAt": "2026-12-19T07:29:13.833Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T07:29:13.833Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T07:29:13.833Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T07:29:13.833Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T07:29:13.833Z"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "actions": [],
+      "actionOrder": [],
+      "actionGraphStatus": "ACYCLIC",
+      "limitations": [
+        "live-state-not-fully-verified",
+        "catalog-excludes-hidden-plugins",
+        "automatic-actions-require-a-verified-write-plan",
+        "other-actions-require-independent-review"
+      ]
+    },
+    "architectureInventory": {
+      "cycleGate": "passed",
+      "boundaryGate": "passed",
+      "projectionFlows": 25
+    },
+    "functionalCatalogs": [
+      {
+        "runtime": "dev",
+        "observedAt": "2026-12-19T07:29:06.732Z",
+        "fingerprint": "046d10fe2483a3d597f8b4f1f8225e422992bc74e39c524ea51ea23e524b1c58",
+        "plugins": 63,
+        "active": 45,
+        "recordKinds": 18,
+        "actions": 73,
+        "reviewedRules": 23,
+        "staleRules": 0,
+        "overviewBytes": 57905,
+        "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "prod",
+        "observedAt": "2026-12-19T07:29:06.988Z",
+        "fingerprint": "b7c22e7b9662b78e236e04894f11a4b2c49432326c5eb341447480c7569ee9df",
+        "plugins": 36,
+        "active": 36,
+        "recordKinds": 18,
+        "actions": 12,
+        "reviewedRules": 23,
+        "staleRules": 0,
+        "overviewBytes": 42359,
+        "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/prod/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "rumo",
+        "observedAt": "2026-12-19T07:29:07.225Z",
+        "fingerprint": "48122650faf332613a189d4f1ffd89ff8a35118ad4755985e2299d8c93d1d2e0",
+        "plugins": 37,
+        "active": 37,
+        "recordKinds": 18,
+        "actions": 2,
+        "reviewedRules": 14,
+        "staleRules": 0,
+        "overviewBytes": 32366,
+        "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/rumo/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "observedAt": "2026-12-19T07:29:07.466Z",
+        "fingerprint": "56a50d4ab1f4512aa2c069321b2670382f5b69c64ec12f5d74dfb0cef1d3e2ae",
+        "plugins": 31,
+        "active": 31,
+        "recordKinds": 35,
+        "actions": 1,
+        "reviewedRules": 8,
+        "staleRules": 0,
+        "overviewBytes": 36905,
+        "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+        "reused": false
+      }
+    ]
+  },
+  "priorCI": {
+    "commit": "0509c06372ce9a93e7c7610277a7e9035aa767a8",
+    "workflowRunId": 50457030649,
+    "receiptArtifact": 17298020496,
+    "failedSteps": [
+      "dev-unit",
+      "prod-unit",
+      "rumo-unit",
+      "gastro-oceanica-unit"
+    ],
+    "stepCount": 39,
+    "correction": "Suites locais passaram após exigir colaboração optativa, preservação da preferência explícita na fila, ausência de delegação nativa e desativação de multi_agent e multi_agent_v2. CI do novo commit ainda pendente."
+  },
+  "efficiency": {
+    "parsedPairs": {
+      "before": 177,
+      "after": 37,
+      "reused": 140,
+      "reductionPercent": 79.1
+    },
+    "reviewGroups": {
+      "before": 1042,
+      "after": 221,
+      "avoided": 821,
+      "reductionPercent": 78.79
+    },
+    "partitionCells": {
+      "before": 25,
+      "after": 5,
+      "reductionPercent": 80
+    },
+    "basis": "Contagens determinísticas em arquivos reais e projeções exatas. Não medem tokens faturados ou tempo. Os 221 grupos continuam sujeitos à interpretação, ainda que alguns tenham prova de guarda."
+  },
+  "limitations": [
+    "Provas restritas à gramática suportada e ao domínio declarado ou valor único avaliado. Não comprovam efeitos laterais, invariantes complexas, contratos externos ou equivalência global de programa.",
+    "A fila de revisão semântica mantém as implementações que exigem análise independente. A homologação integral da promoção e as demais lacunas da matriz permanecem abertas.",
+    "Células de partição não são frequência de ocorrência de entradas em operação."
+  ],
+  "sources": [
+    {
+      "path": "tools/orbit/predicate-diff.mjs",
+      "sha256": "8273e265263025e2b2436aa23ecd2c1ec12f89724184ad21124da975cd4ab770"
+    },
+    {
+      "path": "tools/orbit/diff-analysis.mjs",
+      "sha256": "0fee4833aa2abcf3e0276c60bab6ee2f50c121850995929474c8c57a10991440"
+    },
+    {
+      "path": "tools/orbit/diff-analysis.test.mjs",
+      "sha256": "3795a321b7366a2eb6618c5e02da7cc2b54dd0dfde7883da977ea26986c20cc0"
+    },
+    {
+      "path": "tools/orbit/verify.mjs",
+      "sha256": "da6b24f7671e9860832c5658caad8176290eefb473c57c8c471fd8ddd846fa31"
+    },
+    {
+      "path": "tools/orbit/architecture-observation.mjs",
+      "sha256": "95874e471865efc99458328a0074755ade2eed7893d5955aecff5e4f6c8c2aac"
+    },
+    {
+      "path": "tools/orbit/architecture-observation.test.mjs",
+      "sha256": "238dd2f91085738d53dada51d122b03262e412ed62542042231564ef213a3180"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-operations.ts",
+      "sha256": "29ed9455af6e6d66178a764970e52fb23bd2c174516b90a3cf5567bbb41f31d8"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-operations.spec.ts",
+      "sha256": "f7662c6f3d58e90e3788900afdc0b7de3f1163cb438c9668f654f18b87ff2379"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
+      "sha256": "0025ba52d64698122dc130e97b04cfbc4070780e7c1255a2f38e6f266cd69440"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
+      "sha256": "e73207610ce82f63aab093aa88a43d45e3f59a9ed1f3b38d706d6bf641ede94e"
+    },
+    {
+      "path": "tools/orbit/architecture/component-metadata.mjs",
+      "sha256": "b03a498dcb6ff805f427c4247a85f330312886658ceebc2f3ae96a8aa1d27c61"
+    },
+    {
+      "path": "forge/app/apps/api/src/prompt-question.spec.ts",
+      "sha256": "969558d94347279c0e13f9ad6b72fcebe81e69fd880b24d2862988facc3730d5"
+    },
+    {
+      "path": "workspace/app/apps/api/src/prompt-question.spec.ts",
+      "sha256": "198cfeb5e47a00f134ced0999a6c84775e43cc0f9e5cdf683c21d5c09f0b93fd"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/prompt-question.spec.ts",
+      "sha256": "0d9a6245b068e74e23e9b1142f47de7e4d38ba7eb52d0b5f863dc284855e1de0"
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/prompt-question.spec.ts",
+      "sha256": "0d9a6245b068e74e23e9b1142f47de7e4d38ba7eb52d0b5f863dc284855e1de0"
+    }
+  ]
+}

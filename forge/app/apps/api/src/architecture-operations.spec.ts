@@ -40,4 +40,7 @@ test('DA structural phase validates bounded counts while preserving previous rec
  assert.deepEqual(validateArchitectureObservation(behavioral),behavioral);
  assert.throws(()=>validateArchitectureObservation({...behavioral,counters:{...behavioral.counters,conditionChanges:2}}));
  assert.throws(()=>validateArchitectureObservation({...behavioral,counters:{...behavioral.counters,unclassifiedBehaviorChanges:2}}));
+ const semantic={...behavioral,phase:'semantic_impact_analyzed',counters:{...behavioral.counters,semanticResolvedSymbols:1,semanticEquivalentSymbols:0,semanticChangedSymbols:1,semanticReviewRequired:1,semanticGuardProofs:1,semanticPartitionCases:8,semanticEvaluatedCases:8,semanticReviewGroups:1,semanticAvoidedReviews:0,structuralPairsParsed:2,structuralPairsReused:0}};
+ assert.deepEqual(validateArchitectureObservation(semantic),semantic);
+ for(const changes of [{semanticReviewRequired:2},{semanticEquivalentSymbols:1},{semanticAvoidedReviews:1},{semanticEvaluatedCases:9},{structuralPairsReused:1}])assert.throws(()=>validateArchitectureObservation({...semantic,counters:{...semantic.counters,...changes}}));
 });

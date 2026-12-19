@@ -24,11 +24,12 @@ test('question protocol rejects incomplete, empty and non-final blocks',()=>{
   assert.match(questionGuidance(true),/permite continuar/);
 });
 
-test('prompt-run multi-agent mode defaults on, can be disabled, and remains off for comments and legacy resumes',()=>{
-  assert.equal(promptRunMultipleAgents({}),true);
+test('prompt-run registered collaboration is opt-in, preserves the captured choice and remains off for comments and legacy resumes',()=>{
+  assert.equal(promptRunMultipleAgents({}),false);
   assert.equal(promptRunMultipleAgents({multiple_agents:true}),true);
   assert.equal(promptRunMultipleAgents({multiple_agents:false}),false);
-  assert.equal(promptRunMultipleAgents({}, {comment_id:'comment'} as never),false);
+  assert.equal(promptRunMultipleAgents({multiple_agents:true}, {comment_id:'comment'} as never),false);
+  assert.equal(promptRunMultipleAgents({multiple_agents:false}, undefined, {multiple_agents:true}),true);
   assert.equal(promptRunMultipleAgents({}, undefined, {multiple_agents:false}),false);
   assert.equal(promptRunMultipleAgents({}, undefined, {}),false);
 });

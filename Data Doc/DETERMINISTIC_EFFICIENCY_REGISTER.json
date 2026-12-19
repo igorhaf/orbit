@@ -642,6 +642,39 @@
       "evidence": [
         "Data Doc/GOAL_001_COMMAND_RESOURCE_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "semantic-diff-unique-source-pairs",
+      "scope": "177 arquivos TypeScript reais modificados desde 8397d95, incluindo cópias projetadas; AST e interpretação de pares de bytes idênticos reaproveitados.",
+      "unit": "source observations",
+      "basis": "deterministic-count",
+      "before": 177,
+      "after": 37,
+      "evidence": [
+        "Data Doc/GOAL_001_SEMANTIC_DIFF_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "semantic-diff-projection-review-groups",
+      "scope": "Implementações não comprovadas agrupadas por par de hashes, extensão e símbolo. Os 221 grupos restantes ainda requerem interpretação de efeitos.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 1042,
+      "after": 221,
+      "evidence": [
+        "Data Doc/GOAL_001_SEMANTIC_DIFF_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "semantic-diff-unique-partition-cells",
+      "scope": "Células de partição das provas reais na amostra histórica, reaproveitando a prova das cópias byte a byte.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 25,
+      "after": 5,
+      "evidence": [
+        "Data Doc/GOAL_001_SEMANTIC_DIFF_EVIDENCE.json"
+      ]
     }
   ]
 }

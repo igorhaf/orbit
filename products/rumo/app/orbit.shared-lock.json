@@ -4,8 +4,8 @@
   "packages": [
     {
       "id": "@orbit/core-source",
-      "version": "1.19.206",
-      "integrity": "f671509b9bb64f3aec02d9af745f8117b8ee8e32e3624073ea5f262353d9ceab",
+      "version": "1.19.207",
+      "integrity": "372d5a3367b3d6587b37c3fdd56f1991cf604fce3b774727076bc676044a89a9",
       "files": {
         "apps/api/dev-watch-core.mjs": "19fc30df0e15b61ab3b6986bab67bfa8ba7fcef1c0ee89bc587eabef68275aba",
         "apps/api/sql/migrations/318_private_service_nonces.sql": "99e6d7c29c919b12a6bcee85bfec36dda5592ae2b9c3c3e555150758496fc167",
@@ -446,7 +446,7 @@
         "apps/api/src/execution/host-adapters.ts": "880c708241cb23a2d41500dace966efce31eb784e5dac1d9c1db807b68900ce8",
         "apps/api/src/execution/host-operations.ts": "ab6c5c83987cdb8a9f436d658807314302c7378973f7712947c9428bd83cb10b",
         "apps/api/src/execution/local-tool-contract.ts": "3bd3ea36d1d9406c2cfc61ae2edf786e6fb46ee8fd7161f4106c735c1d969edb",
-        "apps/api/src/execution/local-tool-executor.ts": "84dd555dc4ef7fa6b1a5098cef89abb18b4c49fca99461bcb1282de344533a6a",
+        "apps/api/src/execution/local-tool-executor.ts": "e73207610ce82f63aab093aa88a43d45e3f59a9ed1f3b38d706d6bf641ede94e",
         "apps/api/src/plugins/local-tools.plugin.ts": "48d5744fbe831ce597f97baa2e5b3c32119fb093906a669c27bf7c6a308f9feb",
         "apps/api/src/execution/local-tool-executor.spec.ts": "23351eafdc07d26672429871c82069b06649c1a494a29edf4993f4287c15fe58",
         "apps/api/src/generate-web-push-keys.ts": "42dbfd35273b84abf5929564a3d2eff5e23556917bcacff9f7bbb5777a4adf4f",

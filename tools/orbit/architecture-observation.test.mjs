@@ -41,3 +41,9 @@ test('DA emits the behavioral phase with bounded category counts when structural
  const result=impactObservation({files:['a.ts'],impactedFiles:['a.ts'],runtimes:[],checks:[],unknownFiles:[],conservative:false,projectedFiles:[],testSelection:{unit:[],integration:[],browser:[],tooling:[]},structural:{status:'analyzed',summary:{changedSymbols:2,contractChanges:0,implementationChanges:2,unavailableFiles:0,migrations:0,behavioralChanges:1,behaviorUnclassified:1,behaviorCategories:{conditions:1,returns:0,errors:0,calls:1,assignments:0,asyncControl:0}}}});
  assert.equal(result.phase,'behavioral_impact_analyzed');assert.equal(result.counters.conditionChanges,1);assert.equal(result.counters.unclassifiedBehaviorChanges,1);
 });
+
+
+test('DA semantic observation counts exact proof coverage and unique evaluations without review contents',()=>{
+ const result=impactObservation({files:['a.ts','b.ts'],impactedFiles:['a.ts','b.ts'],runtimes:[],checks:[],unknownFiles:[],conservative:false,projectedFiles:[],testSelection:{unit:[],integration:[],browser:[],tooling:[]},structural:{status:'analyzed',summary:{changedSymbols:4,contractChanges:0,implementationChanges:4,unavailableFiles:0,migrations:0,behavioralChanges:4,behaviorUnclassified:0,behaviorCategories:{conditions:4,returns:2,errors:0,calls:2,assignments:0,asyncControl:0},semanticAnalysis:{proved:2,equivalent:0,expanded:2,narrowed:0,mixed:0,outputChanged:0,reviewRequired:2,guardProofs:0,partitionCases:8,evaluatedCases:4,reviewGroups:1,avoidedReviews:1,parsedPairs:1,reusedPairs:1}},semanticReview:{entries:[{symbol:'privateFixtureSymbol'}]}}});
+ assert.equal(result.phase,'semantic_impact_analyzed');assert.equal(result.counters.semanticResolvedSymbols,2);assert.equal(result.counters.semanticEvaluatedCases,4);assert.equal(result.counters.semanticAvoidedReviews,1);assert.doesNotMatch(JSON.stringify(result),/privateFixtureSymbol/);
+});

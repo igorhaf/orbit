@@ -34,7 +34,7 @@ if (command === 'help' || command === '--help') {
   core refresh-scaffold [--write]         Refresh the existing scaffold candidate's source hashes and versions
   regression [--run] [--only tooling|core|products|web|supplemental] [--runtime id]
                                           Regressão versionada com PostgreSQL descartável e recibos locais
-  impact [--files path,...] [--base ref] Compare structural Git changes, affected files, symbols and tests
+  impact [--files path,...] [--base ref] Compare Git structure, bounded semantic effects, affected symbols and tests
   pce inspect --files path,... [--base ref] Inspect reviewed knowledge affected by structural changes
   shared audit                           Find identical sources and preserved differences
   shared check [--runtime id]            Verify versioned source projections

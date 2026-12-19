@@ -2,6 +2,10 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { lstatSync, readFileSync } from 'node:fs';
 import { safePath } from './shared.mjs';
+import { predicateProfile, comparePredicateProfiles } from './predicate-diff.mjs';
+
+// Keep private ASTs out of the exported summaries and defer interpretation until a symbol changes.
+const predicateSources = new WeakMap();
 
 const hash = value => createHash('sha256').update(value).digest('hex');
 const code = /\.[cm]?[jt]sx?$/i;
@@ -9,6 +13,7 @@ const sensitive = /(?:^|\/)(?:\.git|node_modules|\.next[^/]*|dist|data|backups?|
 const documentation = /(?:\.md$|^Data Doc\/|^docs\/)/i;
 const maxFile = 2_000_000;
 const maxBytes = 64_000_000;
+const semanticCaseBudget = 250_000;
 const safeSymbol = value => typeof value === 'string' && /^[\p{L}_$][\p{L}\p{N}_$]*$/u.test(value) ? value : '<computed>';
 
 function git(root, args, input) {
@@ -89,9 +94,12 @@ export function sourceSymbols(ts, path, text) {
   const decorators=node=>ts.canHaveDecorators(node)?(ts.getDecorators(node)||[]).map(item=>{const expression=ts.isCallExpression(item.expression)?item.expression.expression:item.expression;return ts.isIdentifier(expression)?expression.text:ts.isPropertyAccessExpression(expression)?expression.name.text:null;}):[];
   function add(name,kind,node,exported,signature,implementation,implicitContract=false,contractSurface=exported?'module-export':null,behaviorNode) {
     const key=`${kind}:${name}`;
-    const value=symbols.get(key)||{name,kind,exported:false,contractSurface:null,implicitContract:false,signatures:[],implementations:[],lines:[],behavior:Object.fromEntries(behaviorCategories.map(category=>[category,[]]))};
+    const value=symbols.get(key)||{name,kind,exported:false,contractSurface:null,implicitContract:false,signatures:[],implementations:[],lines:[],endLines:[],predicateNodes:[],behavior:Object.fromEntries(behaviorCategories.map(category=>[category,[]]))};
     value.exported ||= exported;value.contractSurface ||= contractSurface;value.implicitContract ||= implicitContract;
-    value.signatures.push(signature);value.implementations.push(implementation);const observed=behaviorNodes(ts,behaviorNode,print);for(const category of behaviorCategories)value.behavior[category].push(...observed[category]);value.lines.push(tree.getLineAndCharacterOfPosition(node.getStart(tree)).line+1);symbols.set(key,value);
+    value.signatures.push(signature);value.implementations.push(implementation);const observed=behaviorNodes(ts,behaviorNode,print);for(const category of behaviorCategories)value.behavior[category].push(...observed[category]);value.lines.push(tree.getLineAndCharacterOfPosition(node.getStart(tree)).line+1);value.endLines.push(tree.getLineAndCharacterOfPosition(node.getEnd()).line+1);
+    const candidate=ts.isVariableDeclaration(node)?node.initializer:node;
+    if(candidate&&(ts.isFunctionDeclaration(candidate)||ts.isMethodDeclaration(candidate)||ts.isArrowFunction(candidate)||ts.isFunctionExpression(candidate))&&candidate.body)value.predicateNodes.push(candidate);
+    symbols.set(key,value);
   }
   const signature = node => [prints(node.modifiers),prints(node.typeParameters),prints(node.parameters),print(node.type),print(node.questionToken),print(node.asteriskToken)];
   for (const node of tree.statements) {
@@ -122,10 +130,14 @@ export function sourceSymbols(ts, path, text) {
     const reexport=ts.isExportDeclaration(node)||ts.isExportAssignment(node);
     add(reexport?'module.exports':ts.isImportDeclaration(node)?'module.imports':'module.statements','module',node,reexport,reexport?print(node):'',ts.isExportAssignment(node)?print(node.expression):reexport?'':print(node),false,undefined,ts.isExportAssignment(node)?node.expression:reexport?undefined:node);
   }
-  return new Map([...symbols].map(([key,value])=>[key,{name:value.name,kind:value.kind,exported:value.exported,contractSurface:value.contractSurface,implicitContract:value.implicitContract,signature:hash(JSON.stringify(value.signatures)),implementation:hash(JSON.stringify(value.implementations)),lines:value.lines,behavior:Object.fromEntries(behaviorCategories.map(category=>[category,{count:value.behavior[category].length,hash:hash(JSON.stringify(value.behavior[category]))}]))}]));
+  return new Map([...symbols].map(([key,value])=>{
+    const summary={name:value.name,kind:value.kind,exported:value.exported,contractSurface:value.contractSurface,implicitContract:value.implicitContract,signature:hash(JSON.stringify(value.signatures)),implementation:hash(JSON.stringify(value.implementations)),lines:value.lines,endLines:value.endLines,behavior:Object.fromEntries(behaviorCategories.map(category=>[category,{count:value.behavior[category].length,hash:hash(JSON.stringify(value.behavior[category]))}]))};
+    if(value.predicateNodes.length===1)predicateSources.set(summary,()=>predicateProfile(ts,value.predicateNodes[0],tree,print));
+    return [key,summary];
+  }));
 }
 
-function diffSymbols(before,after) {
+function diffSymbols(before,after,budget) {
   if(!before||!after)return null;
   const changes=[];
   for(const key of [...new Set([...before.keys(),...after.keys()])].sort()){
@@ -134,8 +146,9 @@ function diffSymbols(before,after) {
     const signatureChanged=!a||!b||a.signature!==b.signature||a.exported!==b.exported||a.contractSurface!==b.contractSurface;
     const implementationChanged=!a||!b||a.implementation!==b.implementation;
     const behavior=implementationChanged?behaviorChanges(a,b):[];
+    const semantic=implementationChanged?(a&&b?comparePredicateProfiles(predicateSources.get(a)?.(),predicateSources.get(b)?.(),budget):{status:'review_required',reason:'declaration-added-or-removed'}):undefined;
     changes.push({name:symbol.name,kind:symbol.kind,change:!a?'added':!b?'removed':'modified',exported:Boolean(a?.exported||b?.exported),signatureChanged,implementationChanged,
-      contractSurface:b?.contractSurface??a?.contractSurface??null,contractChanged:Boolean(a?.contractSurface||b?.contractSurface)&&signatureChanged,contractRequiresReview:Boolean(a?.implicitContract||b?.implicitContract)&&implementationChanged,beforeLines:a?.lines??[],afterLines:b?.lines??[],behavior,behaviorStatus:implementationChanged?(behavior.length?'classified':'unclassified'):'unchanged'});
+      contractSurface:b?.contractSurface??a?.contractSurface??null,contractChanged:Boolean(a?.contractSurface||b?.contractSurface)&&signatureChanged,contractRequiresReview:Boolean(a?.implicitContract||b?.implicitContract)&&implementationChanged,beforeLines:a?.lines??[],afterLines:b?.lines??[],beforeEndLines:a?.endLines??[],afterEndLines:b?.endLines??[],behavior,...(semantic?{semantic}:{}),behaviorStatus:implementationChanged?(behavior.length?'classified':'unclassified'):'unchanged'});
   }
   return changes;
 }
@@ -169,6 +182,7 @@ export function analyzeStructuralDiff(root, files, ts, reference='HEAD') {
   }
   let blobs;
   try{blobs=readBlobs(root,[...new Map(selected.map(item=>[item.id,item])).values()]);}catch{return {schemaVersion:1,status:'unavailable',reason:'git-blob-read-failed',base:commit,files:rows,summary:null};}
+  const parsedPairs=new Map(),budget={remaining:semanticCaseBudget};let reusedPairs=0;
   for(const {path,kind,entry,after} of pending){
     const before=entry?blobs.get(entry.id):null;
     const baselineHash=before?hash(before):null,currentHash=after?hash(after):null;
@@ -176,9 +190,12 @@ export function analyzeStructuralDiff(root, files, ts, reference='HEAD') {
     const row={path,kind,change,baselineHash,currentHash,status:'analyzed',symbols:[],risks:[]};
     if(change!=='unchanged'){
       if(kind==='code'){
-        const symbols=diffSymbols(before?sourceSymbols(ts,path,before.toString('utf8')):new Map(),after?sourceSymbols(ts,path,after.toString('utf8')):new Map());
+        const pairKey=JSON.stringify([path.match(/\.[^.]+$/)?.[0],baselineHash,currentHash]);
+        let symbols=parsedPairs.get(pairKey);
+        if(parsedPairs.has(pairKey))reusedPairs++;
+        else{symbols=diffSymbols(before?sourceSymbols(ts,path,before.toString('utf8')):new Map(),after?sourceSymbols(ts,path,after.toString('utf8')):new Map(),budget);parsedPairs.set(pairKey,symbols);}
         if(symbols===null){row.status='unavailable';row.reason='source-parse-failed';}
-        else{row.symbols=symbols;if(symbols.some(s=>s.contractChanged||s.contractRequiresReview))row.risks.push('public-contract-review');if(symbols.some(s=>s.implementationChanged))row.risks.push('behavior-review');if(symbols.some(s=>s.behaviorStatus==='unclassified'))row.risks.push('behavior-unclassified');}
+        else{row.symbols=symbols;if(symbols.some(s=>s.contractChanged||s.contractRequiresReview))row.risks.push('public-contract-review');if(symbols.some(s=>s.implementationChanged))row.risks.push('behavior-review');if(symbols.some(s=>s.behaviorStatus==='unclassified'))row.risks.push('behavior-unclassified');if(symbols.some(s=>s.semantic?.status==='review_required'))row.risks.push('semantic-review-required');}
       }else if(kind==='migration')row.risks.push(change==='added'?'migration-review':'applied-migration-ledger-review');
       else row.risks.push('configuration-contract-review');
     }
@@ -186,5 +203,23 @@ export function analyzeStructuralDiff(root, files, ts, reference='HEAD') {
   }
   rows.sort((a,b)=>a.path.localeCompare(b.path));const symbols=rows.flatMap(row=>row.symbols||[]);
   const summary={analyzedFiles:rows.filter(row=>row.status==='analyzed').length,unavailableFiles:rows.filter(row=>row.status==='unavailable').length,changedSymbols:symbols.length,contractChanges:symbols.filter(symbol=>symbol.contractChanged||symbol.contractRequiresReview).length,implementationChanges:symbols.filter(symbol=>symbol.implementationChanged).length,behavioralChanges:symbols.filter(symbol=>symbol.behaviorStatus==='classified').length,behaviorUnclassified:symbols.filter(symbol=>symbol.behaviorStatus==='unclassified').length,behaviorCategories:Object.fromEntries(behaviorCategories.map(category=>[category,symbols.filter(symbol=>symbol.behavior.some(change=>change.category===category)).length])),migrations:rows.filter(row=>row.kind==='migration'&&row.change&&row.change!=='unchanged').length};
-  return {schemaVersion:1,status:summary.unavailableFiles?'partial':'analyzed',base:commit,authority:'git-baseline-and-source-ast',files:rows,summary,limitations:['Behavior categories describe changed AST constructs, with uncertain effects requiring review and functional validation.','Non-code changes require domain-specific validation.']};
+  const semantic=symbols.filter(symbol=>symbol.semantic).map(symbol=>symbol.semantic),proved=semantic.filter(item=>item.status==='proved'),guards=semantic.flatMap(item=>item.guards??[]);
+  const review=reviewPlan(rows);
+  summary.semanticAnalysis={proved:proved.length,equivalent:proved.filter(item=>item.effect==='equivalent').length,expanded:proved.filter(item=>item.effect==='expanded').length,narrowed:proved.filter(item=>item.effect==='narrowed').length,mixed:proved.filter(item=>item.effect==='mixed').length,outputChanged:proved.filter(item=>item.effect==='output_changed').length,reviewRequired:semantic.length-proved.length,guardProofs:guards.length,partitionCases:[...proved,...guards].reduce((sum,item)=>sum+item.cases,0),evaluatedCases:semanticCaseBudget-budget.remaining,reviewGroups:review.groups,avoidedReviews:review.avoidedReviews,parsedPairs:parsedPairs.size,reusedPairs};
+  return {schemaVersion:1,status:summary.unavailableFiles?'partial':'analyzed',base:commit,authority:'git-baseline-and-source-ast',files:rows,summary,semanticReview:review,limitations:['Primitive-domain proofs cover pure supported return expressions and independently identified guards; guard reachability and other function effects require review.','Partition counts are equivalence cells, not production traffic or estimates of impact frequency. Unavailable or unsupported implementations and non-code changes require domain-specific validation.','Contract and functional validation remain independent of a semantic proof.']};
+}
+
+/** Exact projected copies share one review entry. Every file and symbol remains in the full report. */
+function reviewPlan(rows){
+  const groups=new Map();let total=0;
+  for(const row of rows)for(const symbol of row.symbols??[]){
+    if(symbol.semantic?.status!=='review_required')continue;
+    total++;
+    const key=JSON.stringify([row.path.match(/\.[^.]+$/)?.[0],row.baselineHash,row.currentHash,symbol.kind,symbol.name]);
+    const existing=groups.get(key);
+    if(existing){existing.paths.push(row.path);continue;}
+    groups.set(key,{paths:[row.path],symbol:symbol.name,kind:symbol.kind,reason:symbol.semantic.reason,behavior:symbol.behavior.map(change=>change.category),beforeLines:symbol.beforeLines,beforeEndLines:symbol.beforeEndLines,afterLines:symbol.afterLines,afterEndLines:symbol.afterEndLines,...(symbol.semantic.guards?{guardProofs:symbol.semantic.guards.length}:{})});
+  }
+  const entries=[...groups.values()].slice(0,24).map(entry=>({...entry,pathCount:entry.paths.length,paths:entry.paths.slice(0,5),beforeLines:entry.beforeLines.slice(0,5),beforeEndLines:entry.beforeEndLines.slice(0,5),afterLines:entry.afterLines.slice(0,5),afterEndLines:entry.afterEndLines.slice(0,5)}));
+  return {groups:groups.size,reviewRequired:total,avoidedReviews:total-groups.size,entries,truncated:groups.size>entries.length};
 }

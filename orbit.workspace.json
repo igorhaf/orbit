@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.206",
+      "version": "1.19.207",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -7276,6 +7276,59 @@
         {
           "path": "packages/orbit-cards/src/cards-dependencies.ts",
           "sha256": "6028d21893a5ffda2e14841e6e1641feb89f2e1d13373d39cb9fba294f5d4b3b"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/prompt-question.spec.ts",
+      "reason": "As suítes cobrem o contrato de perguntas com casos locais específicos. Workspace exercita o despacho remoto e rejeições pertinentes ao autorun. Forge, Rumo e Gastro exercitam o ciclo de perguntas e regras de fluxo local. Material comum e seleção têm testes próprios projetados. A colaboração registrada é optativa e preservada na fila; os testes locais exigem a desativação explícita dos dois recursos de delegação nativa do Codex. Workspace mantém a autorização remota.",
+      "recordedAt": "2026-12-19T07:27:02.332384+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "969558d94347279c0e13f9ad6b72fcebe81e69fd880b24d2862988facc3730d5",
+          "role": "Ciclo local de execução técnica"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "0d9a6245b068e74e23e9b1142f47de7e4d38ba7eb52d0b5f863dc284855e1de0",
+          "role": "Ciclo local de assistência"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "198cfeb5e47a00f134ced0999a6c84775e43cc0f9e5cdf683c21d5c09f0b93fd",
+          "role": "Coordenação e autorização remota"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "0d9a6245b068e74e23e9b1142f47de7e4d38ba7eb52d0b5f863dc284855e1de0",
+          "role": "Ciclo local de assistência"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-material.spec.ts",
+          "sha256": "a95d771718a27b32c810d69a085b1a2f9c98960bb26fee2f6625cc45dfa1a3d7"
+        },
+        {
+          "path": "packages/orbit-prompts/src/agent-selection.spec.ts",
+          "sha256": "a5bdcb89a8dcc704ea44ec3cb1a84bce693350c00c581eeae3d4617186a4faf5"
+        },
+        {
+          "path": "Data Doc/GOAL_001_AGENT_AND_UI_RECONCILIATION_EVIDENCE.json",
+          "sha256": "ae7baca3de67351148cbbd0c58cff2d6b114b95d511c23bd9b3ba812f53c8680"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/prompt-run-mode.ts",
+          "sha256": "6be29855eb46337ed95d40dd41001e3fb21116ca7a8d3e4af3a4fa3594243006"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+          "sha256": "d41ef0a18a20da0378a32c39247f70d0775f40ef38452bfbb70f2f3c663a01f4"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
+          "sha256": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd"
         }
       ]
     }

@@ -35,11 +35,12 @@ test('question protocol rejects incomplete, empty and non-final blocks',()=>{
   assert.match(questionGuidance(true),/permite continuar/);
 });
 
-test('prompt-run multi-agent mode defaults on, can be disabled, and remains off for comments and legacy resumes',()=>{
-  assert.equal(promptRunMultipleAgents({}),true);
+test('prompt-run registered collaboration is opt-in, preserves the captured choice and remains off for comments and legacy resumes',()=>{
+  assert.equal(promptRunMultipleAgents({}),false);
   assert.equal(promptRunMultipleAgents({multiple_agents:true}),true);
   assert.equal(promptRunMultipleAgents({multiple_agents:false}),false);
-  assert.equal(promptRunMultipleAgents({}, {comment_id:'comment'} as never),false);
+  assert.equal(promptRunMultipleAgents({multiple_agents:true}, {comment_id:'comment'} as never),false);
+  assert.equal(promptRunMultipleAgents({multiple_agents:false}, undefined, {multiple_agents:true}),true);
   assert.equal(promptRunMultipleAgents({}, undefined, {multiple_agents:false}),false);
   assert.equal(promptRunMultipleAgents({}, undefined, {}),false);
 });
@@ -99,20 +100,20 @@ test('Questionar uses read only on the first turn, skips completion checks while
   }
 });
 
-test('Codex CLI only receives multi_agent when the execution setting is enabled',async()=>{
+test('Codex CLI explicitly disables both native multi-agent capabilities regardless of collaboration opt-in',async()=>{
   const directory=await mkdtemp(join(tmpdir(),'orbit-multiple-agents-test-'));
   const executable=join(directory,'codex.mjs');
   const oldBin=process.env.CODEX_BIN,oldOrbitHome=process.env.ORBIT_CODEX_HOME;
   try{
     await writeFile(executable,`#!/usr/bin/env node\nimport {writeFile} from 'node:fs/promises';\nconst a=process.argv.slice(2);\nconst tools=['shell_tool','unified_exec','code_mode','code_mode_tool_search','code_mode_host'];
 const restricted=tools.every(name=>{for(let i=a.indexOf('--disable');i>=0;i=a.indexOf('--disable',i+2))if(a[i+1]===name)return true;return false});
-await writeFile(a[a.indexOf('--output-last-message')+1],(a.includes('--enable')&&a[a.indexOf('--enable')+1]==='multi_agent'?'enabled':'disabled')+':'+(restricted?'restricted':'unrestricted'));\n`);
+const disabled=['multi_agent','multi_agent_v2'].every(name=>a.some((arg,index)=>arg==='--disable'&&a[index+1]===name));\nconst enabled=a.some((arg,index)=>arg==='--enable'&&['multi_agent','multi_agent_v2'].includes(a[index+1]));\nawait writeFile(a[a.indexOf('--output-last-message')+1],(disabled&&!enabled?'disabled':'invalid')+':'+(restricted?'restricted':'unrestricted'));\n`);
     await chmod(executable,0o755);process.env.CODEX_BIN=executable;process.env.ORBIT_CODEX_HOME=directory;
     const codex=new CodexAiService();Object.assign(codex,{codexHome:async()=>directory});
     const enabled=await guardedCodex(directory,()=>codex.execute('Implementar',directory,'gpt-6-luna','medium',undefined,null,undefined,undefined,'bypass',[],undefined,[],false,true));
     const disabled=await guardedCodex(directory,()=>codex.execute('Implementar',directory,'gpt-6-luna','medium',undefined,null,undefined,undefined,'bypass',[],undefined,[],false,false));
     const toolsRestricted=!canUseAiCodeDevelopment(orbitContextRuntime);
-    assert.equal(enabled.output,`enabled:${toolsRestricted?'restricted':'unrestricted'}`);
+    assert.equal(enabled.output,`disabled:${toolsRestricted?'restricted':'unrestricted'}`);
     assert.equal(disabled.output,`disabled:${toolsRestricted?'restricted':'unrestricted'}`);
   }finally{
     if(oldBin===undefined)delete process.env.CODEX_BIN;else process.env.CODEX_BIN=oldBin;
@@ -155,7 +156,7 @@ test('prompt queue persists the selected multi-agent mode, releases locks, and r
   const service=new PromptSessionsService(db as never,{cardBoard:async()=> 'board',notify:async()=>{},record:async()=>{}} as never,{isAvailable:()=>true,execute:async(...args:unknown[])=>{modes.push(String(args[8]));agentModes.push(Boolean(args[13]));calls++;if(calls===2)assert.equal(args[5],'saved-session');return {output:calls===1?question:'Concluído',sessionId:'saved-session',fileChanges:[],activities:[]};}} as never,{promptProgress:(_board:string,_card:string,event:{status:string})=>{if(event.status!=='queued'||events[events.length-1]!=='queued')events.push(event.status);pending.get(event.status)?.();}} as never);
   Object.assign(service,{traceContextAvailable:()=>false,quota:async()=>{},localPath:async()=>workspace,queuePaused:async()=>false,descriptionImages:async()=>[]});
   const waiting=until('waiting_answer');
-  const first=await service.execute('card','user');
+  const first=await service.execute('card','user',{multiple_agents:true});
   await waiting;
   // Finally releases both advisory lock clients after publishing the event.
   await new Promise(resolve=>setImmediate(resolve));
@@ -170,7 +171,7 @@ test('prompt queue persists the selected multi-agent mode, releases locks, and r
   const resumed=(accepted[0] as PromiseFulfilledResult<Awaited<ReturnType<PromptSessionsService['answerRun']>>>).value;
   assert.equal(resumed.id,first.id);assert.equal(resumed.status,'queued');
   await success;
-  assert.deepEqual(modes,['planning','bypass']);assert.deepEqual(agentModes,[true,true]);assert.equal(multipleAgents,true);assert.equal(status,'success');
+  assert.deepEqual(modes,['planning','bypass']);assert.deepEqual(agentModes,[false,false]);assert.equal(multipleAgents,true);assert.equal(status,'success');
   await assert.rejects(()=>service.answerRun('card',runId,'user',{answer:'Sim novamente'}),statusIs(409));
   assert.deepEqual(events,['queued','running','waiting_answer','queued','running','success']);
 });

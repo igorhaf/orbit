@@ -4,15 +4,15 @@
   "readOnly": true,
   "runtime": "all",
   "scan": {
-    "files": 2622,
-    "parsed": 793,
+    "files": 2623,
+    "parsed": 794,
     "reused": 1829
   },
-  "sourceFingerprint": "ef376913c30f7599aa2a88eb6dd280900018e071aec943e35fe9e3ebc8bd7949",
-  "nodes": 4202,
-  "edges": 10441,
+  "sourceFingerprint": "44541b55908988c64ff856da8b8a87b7b278c3bdfbf755374e3cc0270e429376",
+  "nodes": 4203,
+  "edges": 10442,
   "edgeCounts": {
-    "import": 7274,
+    "import": 7275,
     "configured-module": 5,
     "projection": 2569,
     "projected-import": 413,
@@ -77,7 +77,7 @@
       "from": "engineering",
       "to": "engineering",
       "kind": "import",
-      "count": 106
+      "count": 107
     },
     {
       "from": "engineering",
@@ -583,7 +583,7 @@
       "from": "Orbit CLI",
       "to": "Orbit CLI",
       "kind": "import",
-      "count": 104
+      "count": 105
     },
     {
       "from": "Orbit CLI",
@@ -8417,10 +8417,10 @@
   },
   "contractInventory": {
     "declarationScan": {
-      "files": 2622,
-      "parsed": 793
+      "files": 2623,
+      "parsed": 794
     },
-    "declarations": 12505,
+    "declarations": 12507,
     "routes": 2335,
     "unresolvedRoutePaths": 0,
     "schemaDeclarations": 3370,
@@ -9304,49 +9304,49 @@
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "type",
           "name": "ArchitectureObservation",
-          "line": 22
+          "line": 23
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "function",
           "name": "validateArchitectureObservation",
-          "line": 25
+          "line": 26
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "function",
           "name": "recordArchitectureObservation",
-          "line": 46
+          "line": 55
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "function",
           "name": "architectureOperationEventsSql",
-          "line": 66
+          "line": 75
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "variable",
           "name": "localToolReceiptsCte",
-          "line": 94
+          "line": 103
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "variable",
           "name": "localToolEventsSql",
-          "line": 108
+          "line": 117
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "type",
           "name": "OperationCounters",
-          "line": 113
+          "line": 122
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "variable",
           "name": "operationWindowCtes",
-          "line": 115
+          "line": 124
         },
         {
           "file": "forge/app/apps/api/src/architecture-run-link.ts",
@@ -14243,7 +14243,7 @@
           "file": "forge/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localTemplatePlan",
-          "line": 173
+          "line": 175
         },
         {
           "file": "forge/app/apps/api/src/execution/managed-process.ts",
@@ -30849,7 +30849,7 @@
           "file": "packages/orbit-core/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localTemplatePlan",
-          "line": 173
+          "line": 175
         },
         {
           "file": "packages/orbit-core/src/execution/managed-process.ts",
@@ -44310,7 +44310,7 @@
           "file": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localTemplatePlan",
-          "line": 173
+          "line": 175
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/managed-process.ts",
@@ -59901,7 +59901,7 @@
           "file": "products/rumo/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localTemplatePlan",
-          "line": 173
+          "line": 175
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/managed-process.ts",
@@ -70982,7 +70982,7 @@
           "file": "tools/orbit/architecture-observation.mjs",
           "kind": "function",
           "name": "observeArchitecture",
-          "line": 77
+          "line": 79
         },
         {
           "file": "tools/orbit/architecture-run.mjs",
@@ -71036,13 +71036,13 @@
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "telemetryBindings",
-          "line": 287
+          "line": 288
         },
         {
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "fundamentalRules",
-          "line": 294
+          "line": 295
         },
         {
           "file": "tools/orbit/architecture/registry.mjs",
@@ -71258,13 +71258,13 @@
           "file": "tools/orbit/diff-analysis.mjs",
           "kind": "function",
           "name": "sourceSymbols",
-          "line": 78
+          "line": 83
         },
         {
           "file": "tools/orbit/diff-analysis.mjs",
           "kind": "function",
           "name": "analyzeStructuralDiff",
-          "line": 152
+          "line": 165
         },
         {
           "file": "tools/orbit/domain-model.mjs",
@@ -71703,6 +71703,18 @@
           "kind": "function",
           "name": "withPersistedPluginOverrides",
           "line": 215
+        },
+        {
+          "file": "tools/orbit/predicate-diff.mjs",
+          "kind": "function",
+          "name": "predicateProfile",
+          "line": 147
+        },
+        {
+          "file": "tools/orbit/predicate-diff.mjs",
+          "kind": "function",
+          "name": "comparePredicateProfiles",
+          "line": 218
         },
         {
           "file": "tools/orbit/preflight.mjs",
@@ -77636,7 +77648,7 @@
           "file": "workspace/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localTemplatePlan",
-          "line": 173
+          "line": 175
         },
         {
           "file": "workspace/app/apps/api/src/execution/managed-process.ts",
@@ -129471,10 +129483,16 @@
     "diff": {
       "source": "tools/orbit/diff-analysis.mjs",
       "files": 1,
-      "outgoing": 1,
+      "outgoing": 2,
       "incoming": 1,
       "internal": 0,
       "outgoingSample": [
+        {
+          "from": "tools/orbit/diff-analysis.mjs",
+          "to": "tools/orbit/predicate-diff.mjs",
+          "kind": "import",
+          "specifier": "./predicate-diff.mjs"
+        },
         {
           "from": "tools/orbit/diff-analysis.mjs",
           "to": "tools/orbit/shared.mjs",
@@ -129507,9 +129525,9 @@
           ]
         }
       ],
-      "unmappedDependencies": 0,
+      "unmappedDependencies": 1,
       "publicContracts": {
-        "declarations": 14,
+        "declarations": 23,
         "types": 0,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -141190,7 +141208,7 @@
       "reusedAnalyses": 0
     },
     "responsibilityCoverage": {
-      "classified": 2658,
+      "classified": 2659,
       "unclassified": 1544,
       "roles": {
         "infrastructure": 788,
@@ -141202,7 +141220,7 @@
         "api": 21,
         "test": 800,
         "presentation": 577,
-        "engineering": 73
+        "engineering": 74
       },
       "authorities": {
         "reviewed-source-role": 417,
@@ -141212,7 +141230,7 @@
         "typescript-declaration": 27,
         "test-source-convention": 800,
         "framework-view-source": 567,
-        "development-tool-source": 73,
+        "development-tool-source": 74,
         "database-migration-source": 720
       }
     },
@@ -155210,6 +155228,15 @@
     },
     {
       "path": "tools/orbit/dev-db-cutover/r8-inspect-dev.mjs",
+      "owner": "Orbit CLI",
+      "layer": "engineering",
+      "responsibilityLayer": {
+        "layer": "engineering",
+        "authority": "development-tool-source"
+      }
+    },
+    {
+      "path": "tools/orbit/predicate-diff.mjs",
       "owner": "Orbit CLI",
       "layer": "engineering",
       "responsibilityLayer": {
@@ -206790,6 +206817,12 @@
     },
     {
       "from": "tools/orbit/diff-analysis.mjs",
+      "to": "tools/orbit/predicate-diff.mjs",
+      "kind": "import",
+      "specifier": "./predicate-diff.mjs"
+    },
+    {
+      "from": "tools/orbit/diff-analysis.mjs",
       "to": "tools/orbit/shared.mjs",
       "kind": "import",
       "specifier": "./shared.mjs"
@@ -234899,5 +234932,5 @@
     }
   ],
   "unresolvedLocal": [],
-  "capturedAt": "2026-12-19T07:10:45.534239+00:00"
+  "capturedAt": "2026-12-19T07:29:05.928062+00:00"
 }

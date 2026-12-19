@@ -167,7 +167,9 @@ export async function localValidation(input:PluginExecutionContext|undefined,pat
     if(execute&&!scope.writeScope?.length)throw new Error('Validação executável requer escopo de escrita autorizado.');
     const result=await runOrbitCli(scope,['check','--files',file,...(execute?['--run']:[])],onExit,execute?300000:30000);
     const checks=sample(result.checks,50).map((check:Record<string,unknown>)=>({id:check.id,cwd:check.cwd,status:check.status,evidence:check.evidence,evidenceHash:check.evidenceHash,elapsedMs:check.elapsedMs}));
-    return {ok:result.ok,verificationStatus:result.verificationStatus,checks,checkCount:Array.isArray(result.checks)?result.checks.length:0};
+    const review=result.semanticReview as {groups:number;reviewRequired:number;avoidedReviews:number;entries:unknown[];truncated:boolean}|null|undefined;
+    const semantic=(result.structural as {semanticAnalysis?:unknown}|null|undefined)?.semanticAnalysis;
+    return {ok:result.ok,verificationStatus:result.verificationStatus,checks,checkCount:Array.isArray(result.checks)?result.checks.length:0,...(semantic?{semanticAnalysis:semantic}:{}),...(review?{semanticReview:{groups:review.groups,reviewRequired:review.reviewRequired,avoidedReviews:review.avoidedReviews,entries:sample(review.entries,8),truncated:review.truncated||review.entries.length>8}}:{})};
   });
 }
 export async function localTemplatePlan(input:PluginExecutionContext|undefined,kind:unknown,id:unknown,model?:unknown){

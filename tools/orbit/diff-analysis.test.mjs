@@ -40,3 +40,70 @@ test('behavior review distinguishes condition, calls, assignments and error hand
  const result=analyzeStructuralDiff(root,['feature.ts'],ts),symbol=result.files[0].symbols.find(row=>row.name==='run');
  assert.equal(symbol.behaviorStatus,'classified');assert.deepEqual(new Set(symbol.behavior.map(change=>change.category)),new Set(['conditions','returns','errors','calls','assignments','asyncControl']));assert.equal(result.summary.behavioralChanges,1);assert.equal(result.summary.behaviorUnclassified,0);assert.equal(result.summary.behaviorCategories.conditions,1);assert.doesNotMatch(JSON.stringify(result),/private-before|private-after/);
 });
+
+test('primitive partitions prove precise return effects and guard changes, with complex effects retained for review',t=>{
+ const root=mkdtempSync(resolve(tmpdir(),'orbit-predicate-diff-'));t.after(()=>rmSync(root,{recursive:true,force:true}));
+ const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});git('init','--quiet');
+ const before=`
+ export function access(n:number):boolean { return n > 10; }
+ export function same(flag:boolean):boolean { if(flag)return true; return false; }
+ export function finite(role:'private-fixture-a'|'private-fixture-b') { return role==='private-fixture-a'; }
+ export function nan(n:number){return !(n<0);}
+ export function value(flag:boolean){return flag?'private-before':'unchanged';}
+ export function guarded(n:number){if(n>10)throw new Error('private-error');return save(n);}
+ export function opaque(n:number){if(check(n))return true;return save(n);}
+ export function cross(a:number,b:number){return a<b;}
+ export function adjacent(n:number){return n>1;}
+ `;
+ const after=`
+ export function access(n:number):boolean { return n >= 10; }
+ export function same(flag:boolean):boolean { return flag; }
+ export function finite(role:'private-fixture-a'|'private-fixture-b') { return role==='private-fixture-b'; }
+ export function nan(n:number){return n>=0;}
+ export function value(flag:boolean){return flag?'private-after':'unchanged';}
+ export function guarded(n:number){if(n>=10)throw new Error('private-error');return save(n);}
+ export function opaque(n:number){if(check(n+1))return true;return save(n);}
+ export function cross(a:number,b:number){return a<=b;}
+ export function adjacent(n:number){return n>=1.0000000000000002;}
+ `;
+ const write=text=>{writeFileSync(resolve(root,'feature.ts'),text);writeFileSync(resolve(root,'projected.ts'),text);};
+ write(before);git('add','.');git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','baseline');write(after);
+ const result=analyzeStructuralDiff(root,['feature.ts','projected.ts'],ts);
+ const find=name=>result.files[0].symbols.find(s=>s.name===name).semantic;
+ assert.deepEqual([find('access').effect,find('access').changedCases],['expanded',1]);
+ assert.equal(find('same').effect,'equivalent');assert.equal(find('finite').effect,'mixed');
+ assert.deepEqual([find('nan').effect,find('nan').changedCases],['narrowed',1]);
+ assert.equal(find('value').effect,'output_changed');assert.equal(find('adjacent').effect,'equivalent');
+ assert.equal(find('guarded').status,'review_required');assert.equal(find('guarded').guards[0].effect,'expanded');
+ assert.equal(find('opaque').status,'review_required');assert.equal(find('opaque').guards,undefined);
+ assert.equal(find('cross').status,'review_required');
+ assert.equal(result.summary.semanticAnalysis.proved,12);assert.equal(result.summary.semanticAnalysis.reviewRequired,6);
+ assert.equal(result.summary.semanticAnalysis.guardProofs,2);assert.equal(result.summary.semanticAnalysis.parsedPairs,1);assert.equal(result.summary.semanticAnalysis.reusedPairs,1);
+ assert.equal(result.semanticReview.groups,3);assert.equal(result.semanticReview.avoidedReviews,3);assert.ok(result.semanticReview.entries.every(entry=>entry.pathCount===2));
+ assert.doesNotMatch(JSON.stringify(result),/private-fixture|private-before|private-after|private-error/);
+});
+
+test('primitive comparison abstains on changed parameter domains, effectful branches and oversized partitions',t=>{
+ const root=mkdtempSync(resolve(tmpdir(),'orbit-predicate-limit-'));t.after(()=>rmSync(root,{recursive:true,force:true}));
+ const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});git('init','--quiet');
+ const path=resolve(root,'feature.ts');const names=['a','b','c','d'];
+ const many=operator=>`function large(${names.map(n=>`${n}:number`).join(',')}){return ${names.flatMap(n=>[1,2,3,4].map(v=>`(${n}${operator}${v})`)).join('||')}}`;
+ writeFileSync(path,`${many('>')}\nfunction domain(a:'x'|'y'){return a==='x'}\nfunction changedGuard(a:number){if(a>0)return save(a);return false}`);
+ git('add','.');git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','baseline');
+ writeFileSync(path,`${many('>=')}\nfunction domain(a:'x'|'z'){return a==='x'||a==='z'}\nfunction changedGuard(a:number){if(a>=0)return other(a);return false}`);
+ const result=analyzeStructuralDiff(root,['feature.ts'],ts);const find=name=>result.files[0].symbols.find(s=>s.name===name).semantic;
+ assert.equal(find('large').reason,'partition-limit');assert.equal(find('domain').reason,'parameter-domain-changed');assert.equal(find('changedGuard').guards,undefined);
+ assert.equal(result.summary.semanticAnalysis.reviewRequired,3);
+});
+
+test('single evaluated operand comparisons give scoped evidence without claiming full object or call behavior',t=>{
+ const root=mkdtempSync(resolve(tmpdir(),'orbit-operand-proof-'));t.after(()=>rmSync(root,{recursive:true,force:true}));
+ const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});git('init','--quiet');const path=resolve(root,'feature.ts');
+ writeFileSync(path,"function guard(record:unknown){if(readStatus(record)==='private-old')return finish();return wait()}\nfunction returnCheck(record:unknown){return readStatus(record)!=='private-old'}\nfunction unrelated(record:unknown){return readStatus(record)==='private-old'}");
+ git('add','.');git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','baseline');
+ writeFileSync(path,"function guard(record:unknown){if(readStatus(record)==='private-new')return finish();return wait()}\nfunction returnCheck(record:unknown){return readStatus(record)!=='private-new'}\nfunction unrelated(record:unknown){return differentStatus(record)==='private-new'}");
+ const result=analyzeStructuralDiff(root,['feature.ts'],ts);const find=name=>result.files[0].symbols.find(s=>s.name===name).semantic;
+ assert.equal(find('guard').status,'review_required');assert.equal(find('guard').guards[0].scope,'guard-comparison-evaluated-operand');assert.equal(find('guard').guards[0].effect,'mixed');assert.equal(find('guard').guards[0].operandDomain,'all-strict-equality-values');
+ assert.equal(find('returnCheck').status,'review_required');assert.equal(find('returnCheck').guards[0].scope,'return-comparison-evaluated-operand');assert.equal(find('unrelated').guards,undefined);
+ assert.doesNotMatch(JSON.stringify(result),/private-old|private-new|readStatus\(record\)/);
+});
