@@ -309,7 +309,7 @@ for (const environment of environments) {
   }
 }
 try {
-  const policyPath = resolve(root, 'packages/orbit-core/src/execution/runtime-code-policy.ts');
+  const policyPath = resolve(root, 'packages/orbit-core/src/domain/runtime-capabilities.ts');
   const policy = readFileSync(policyPath, 'utf8');
   const runtimeSet = policy.match(/const CODE_DEVELOPMENT_RUNTIME_IDS\s*=\s*new Set\(\[([^\]]*)\]\)/);
   const pluginSet = policy.match(/const CODE_DEVELOPMENT_PLUGIN_IDS\s*=\s*new Set\(\[([^\]]*)\]\)/);

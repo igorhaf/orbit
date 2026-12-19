@@ -8,7 +8,7 @@
     "parsed": 782,
     "reused": 1789
   },
-  "sourceFingerprint": "3799bc62853e0902a614f664225dd99db5c9f0b0a92bbc889755f5a2eb008dd7",
+  "sourceFingerprint": "bce5b7b93978a02b17667ab71a746ba01b67afdc8e6c5215b80b21520be29c68",
   "nodes": 4120,
   "edges": 10059,
   "edgeCounts": {
@@ -138671,7 +138671,7 @@
   "cycleGate": "passed",
   "boundaryGate": "passed",
   "ok": true,
-  "capturedAt": "2026-12-19T03:02:26.995891+00:00",
+  "capturedAt": "2026-12-19T03:16:31.513531+00:00",
   "baseline": "bbfc0ad8afeacb27e0d0ff7980367cb3e2e484b5",
   "validation": {
     "cycleGate": "passed",
@@ -138680,7 +138680,8 @@
     "pluginCompatibility": "passed",
     "domainPolicy": "Data Doc/GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json",
     "forgeLint": "passed",
-    "toolResourceObservation": "passed"
+    "toolResourceObservation": "passed",
+    "fullCoreGate": "passed"
   },
   "knownLimitations": [
     "As arestas de módulos configurados representam possíveis destinos. Carregadores indiretos e efeitos semânticos exigem evidência própria. Responsabilidades mistas permanecem sob revisão."
