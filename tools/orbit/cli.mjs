@@ -6,11 +6,15 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const [command = 'help', ...args] = process.argv.slice(2);
 const modules = {
-  catalog: './catalog.mjs', impact: './catalog.mjs', generate: './generate.mjs', migrate: './generate.mjs', reconcile: './reconcile.mjs', core: './core-environment.mjs',
-  knowledge: './knowledge.mjs', metrics: './knowledge.mjs', delivery: './knowledge.mjs',
-  preflight: './preflight.mjs', shared: './shared.mjs', plan: './plan.mjs', check: './verify.mjs', verify: './verify.mjs', observability: './observability.mjs', embeddings: './local-embeddings.mjs', 'architecture-run': './architecture-run.mjs',
-  pce: './consistency.mjs', dsr: './desired-state.mjs', evals: './evals.mjs',
-  integration: './integration-gate.mjs', workflow: './workflow.mjs', regression: './regression.mjs',
+  catalog: () => import('./catalog.mjs'), impact: () => import('./catalog.mjs'),
+  generate: () => import('./generate.mjs'), migrate: () => import('./generate.mjs'),
+  reconcile: () => import('./reconcile.mjs'), core: () => import('./core-environment.mjs'),
+  knowledge: () => import('./knowledge.mjs'), metrics: () => import('./knowledge.mjs'), delivery: () => import('./knowledge.mjs'),
+  preflight: () => import('./preflight.mjs'), shared: () => import('./shared.mjs'), plan: () => import('./plan.mjs'),
+  check: () => import('./verify.mjs'), verify: () => import('./verify.mjs'), observability: () => import('./observability.mjs'),
+  embeddings: () => import('./local-embeddings.mjs'), 'architecture-run': () => import('./architecture-run.mjs'),
+  pce: () => import('./consistency.mjs'), dsr: () => import('./desired-state.mjs'), evals: () => import('./evals.mjs'),
+  integration: () => import('./integration-gate.mjs'), workflow: () => import('./workflow.mjs'), regression: () => import('./regression.mjs'),
 };
 
 if (command === 'help' || command === '--help') {
@@ -76,9 +80,9 @@ See docs/acceleration/README.md. Generators and migrations preview changes by de
 `);
 } else {
   try {
-    if (!modules[command]) throw new Error(`Unknown command: ${command}. Use help.`);
+    if (!Object.hasOwn(modules, command)) throw new Error(`Unknown command: ${command}. Use help.`);
     const config = loadWorkspaceConfig(root);
-    const { execute, formatText } = await import(modules[command]);
+    const { execute, formatText } = await modules[command]();
     const result = await execute(command, args, { root, config });
     console.log(command === 'preflight' && !args.includes('--summary') && !args.includes('--state') && args[args.indexOf('--format') + 1] === 'text' && formatText ? formatText(result) : JSON.stringify(result, null, 2));
     if (result?.ok === false || (result?.check && result.check.status !== 'passed')) process.exitCode = 1;

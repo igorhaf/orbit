@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T01:47:56.017966+00:00",
+  "baselineCommit": "82d46f066e87175a21511c75c6daa5069b939ff0",
+  "dispatch": {
+    "commands": 23,
+    "uniqueTargets": 18,
+    "equivalent": true,
+    "literalEdgesBefore": 1,
+    "literalEdgesAfter": 19,
+    "destinations": [
+      "./architecture-run.mjs",
+      "./catalog.mjs",
+      "./consistency.mjs",
+      "./core-environment.mjs",
+      "./desired-state.mjs",
+      "./evals.mjs",
+      "./generate.mjs",
+      "./integration-gate.mjs",
+      "./knowledge.mjs",
+      "./local-embeddings.mjs",
+      "./observability.mjs",
+      "./plan.mjs",
+      "./preflight.mjs",
+      "./reconcile.mjs",
+      "./regression.mjs",
+      "./shared.mjs",
+      "./verify.mjs",
+      "./workflow.mjs"
+    ]
+  },
+  "beforeGraph": {
+    "edges": 9984,
+    "literalImports": 6936
+  },
+  "afterGraph": {
+    "nodes": 4100,
+    "edges": 10002,
+    "literalImports": 6954,
+    "computedModuleReview": {
+      "count": 2,
+      "files": 1,
+      "sites": [
+        {
+          "from": "tools/orbit/runtime-health.mjs",
+          "kind": "require",
+          "line": 62,
+          "column": 60
+        },
+        {
+          "from": "tools/orbit/runtime-health.mjs",
+          "kind": "require",
+          "line": 91,
+          "column": 30
+        }
+      ]
+    },
+    "cycleGate": "passed",
+    "boundaryGate": "passed",
+    "classified": 2573
+  },
+  "impact": {
+    "toolingTestsSelected": 52,
+    "computedModuleReview": {
+      "scannedTooling": true,
+      "scannedRuntimeSources": false,
+      "count": 68,
+      "truncated": false
+    }
+  },
+  "broker": {
+    "durationMs": 6541,
+    "resultBytes": 1236,
+    "review": {
+      "count": 2,
+      "sites": [
+        {
+          "from": "tools/orbit/runtime-health.mjs",
+          "kind": "require",
+          "line": 62,
+          "column": 60
+        },
+        {
+          "from": "tools/orbit/runtime-health.mjs",
+          "kind": "require",
+          "line": 91,
+          "column": 30
+        }
+      ],
+      "truncated": false
+    }
+  },
+  "registry": {
+    "servedMatchesFile": true,
+    "sha256": "52c2f5fe18e2ed9b83fb52a9dc13f67b80689db8879e54b83f4137a43925e58e",
+    "components": 125,
+    "views": 25,
+    "computedModuleReview": {
+      "count": 2,
+      "files": 1
+    }
+  },
+  "reviewPreparation": {
+    "current": 14,
+    "stale": 15,
+    "sourceReferences": 33,
+    "uniqueReviewGroups": 17,
+    "avoidedRepeatedSourceReviews": 16,
+    "unavailableGroups": 0
+  },
+  "functionalCatalogs": [
+    {
+      "runtime": "dev",
+      "observedAt": "2026-12-19T01:47:18.394Z",
+      "fingerprint": "70a85a35401cbbd6cc052b89d7effea0e045cd6f56fe41d9895ab7d04a4b6eea",
+      "plugins": 63,
+      "active": 45,
+      "recordKinds": 18,
+      "actions": 73,
+      "reviewedRules": 18,
+      "staleRules": 0,
+      "overviewBytes": 46128,
+      "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "prod",
+      "observedAt": "2026-12-19T01:47:18.411Z",
+      "fingerprint": "a834e8cab3087f475424d1176b3c819b3aa163a88a10f6e6e4ac225d6bed1c14",
+      "plugins": 36,
+      "active": 36,
+      "recordKinds": 18,
+      "actions": 12,
+      "reviewedRules": 19,
+      "staleRules": 0,
+      "overviewBytes": 33908,
+      "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/prod/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "observedAt": "2026-12-19T01:47:18.440Z",
+      "fingerprint": "cbcbe51856f2a1daea8c201978191f2c744c9fa39dcd0431c4d0231c77b803a5",
+      "plugins": 31,
+      "active": 31,
+      "recordKinds": 35,
+      "actions": 1,
+      "reviewedRules": 8,
+      "staleRules": 0,
+      "overviewBytes": 33355,
+      "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "rumo",
+      "observedAt": "2026-12-19T01:47:18.457Z",
+      "fingerprint": "21b683636685b85c13a32a7cfe8afffc0e40562a9c302e494fcef76caa81512b",
+      "plugins": 37,
+      "active": 37,
+      "recordKinds": 18,
+      "actions": 2,
+      "reviewedRules": 11,
+      "staleRules": 0,
+      "overviewBytes": 26710,
+      "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/rumo/overview.md",
+      "reused": false
+    }
+  ],
+  "validation": {
+    "catalogTests": {
+      "passed": 20,
+      "failed": 0
+    },
+    "coreToolTests": {
+      "passed": 3,
+      "failed": 0
+    },
+    "forgeTypecheck": "passed",
+    "workspaceTypecheck": "passed",
+    "sharedCheck": "passed",
+    "pluginCompatibility": "passed",
+    "registryProjection": "passed"
+  },
+  "limitations": [
+    "A observação sintática não resolve destinos calculados nem carregadores indiretos. Os dois pontos não associados a testes são chamadas require(safePath(...)) no runtime-health, dependentes do caminho autorizado. A seleção de testes por importação é conservadora, porém efeitos semânticos e interações externas exigem evidência própria.",
+    "Os 18 destinos da tabela do CLI passaram de mapeamento manual a arestas literais, preservando 23 comandos. Não houve medição de tokens efetivos."
+  ]
+}

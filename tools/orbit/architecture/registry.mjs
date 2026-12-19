@@ -228,5 +228,5 @@ export const nodes=Object.fromEntries(entries.map(([id,label,status,evidence])=>
 
 // Ownership hierarchy is an inventory relationship, not a runtime dependency.
 const audit=codeDependencies.cycleAudit;
-const dependencyAudit=audit?{sourceFingerprint:codeDependencies.sourceFingerprint,evidence:inventoryReference,sourceCycles:audit.sourceGraph.cycles,eagerCycles:audit.eagerGraph.cycles,layerViolations:audit.layerViolations.length,responsibilityCoverage:audit.responsibilityCoverage}:null;
+const dependencyAudit=audit?{sourceFingerprint:codeDependencies.sourceFingerprint,evidence:inventoryReference,sourceCycles:audit.sourceGraph.cycles,eagerCycles:audit.eagerGraph.cycles,layerViolations:audit.layerViolations.length,responsibilityCoverage:audit.responsibilityCoverage,computedModuleReview:codeDependencies.computedModuleReview??null}:null;
 export const registry={schema:'orbit-architecture-registry/1',generatedFrom:'curated-source-evidence',nodes:Object.values(nodes),relations,views,dependencyAudit};

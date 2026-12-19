@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T01:52:04.724775+00:00",
+  "reviewedRecords": [
+    {
+      "reference": "prod/budget-window-observability",
+      "revision": 9,
+      "digest": "defe2d1a0b05084ecb3d16f9396a91d07e092efddd0ee8ceb7331db5e4a35287",
+      "path": "Data Doc/Knowledge Records/prod/budget-window-observability/defe2d1a0b05084ecb3d16f9396a91d07e092efddd0ee8ceb7331db5e4a35287.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/workspace-engineering-console",
+      "revision": 12,
+      "digest": "f575d35105d3bec6470cc7eb0bcf7d25de88236e3b3a9fac76e972c3da56d061",
+      "path": "Data Doc/Knowledge Records/prod/workspace-engineering-console/f575d35105d3bec6470cc7eb0bcf7d25de88236e3b3a9fac76e972c3da56d061.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 14,
+      "digest": "6b2b8dd1fe02050519574a926617ebdff64b50b8230c2672eba1e2f4ec0a7e2e",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/6b2b8dd1fe02050519574a926617ebdff64b50b8230c2672eba1e2f4ec0a7e2e.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 30,
+      "digest": "04a0babb9a2b4a8cecb0d64fdfe97d4f11faef528e420e8ade91c0ba0fc59cdb",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/04a0babb9a2b4a8cecb0d64fdfe97d4f11faef528e420e8ade91c0ba0fc59cdb.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-coverage-planning",
+      "revision": 12,
+      "digest": "849f8e4608fbc0d61aeb40049172d548d985442c12ac16eac3df1ce8d9f4c71f",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/849f8e4608fbc0d61aeb40049172d548d985442c12ac16eac3df1ce8d9f4c71f.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 30,
+      "digest": "a5c94162c1fa675f525fdc24301ab36c876fa29d0d940b037337ca4809d5db41",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/a5c94162c1fa675f525fdc24301ab36c876fa29d0d940b037337ca4809d5db41.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/knowledge-reconciliation",
+      "revision": 30,
+      "digest": "c75ed6b080962a170abc6cbddd30fda92c0454760ab46182b3e860162111ac38",
+      "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/c75ed6b080962a170abc6cbddd30fda92c0454760ab46182b3e860162111ac38.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/operational-memory",
+      "revision": 14,
+      "digest": "d68b038cef0a9a0697ba713ae206c59c22c0ef0cf1e1a57742fe29fbccf6814e",
+      "path": "Data Doc/Knowledge Records/shared/operational-memory/d68b038cef0a9a0697ba713ae206c59c22c0ef0cf1e1a57742fe29fbccf6814e.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/scaffold-inventory",
+      "revision": 22,
+      "digest": "ccb5e89fc956ec81d9539888820b057bf10580e0f29e8362220289059ca19dd5",
+      "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/ccb5e89fc956ec81d9539888820b057bf10580e0f29e8362220289059ca19dd5.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+      "revision": 17,
+      "digest": "a708bef34f29ee36650b025856e13650ae584c7501763bb8a6e81aa83c90add7",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/a708bef34f29ee36650b025856e13650ae584c7501763bb8a6e81aa83c90add7.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/structural-diff",
+      "revision": 13,
+      "digest": "9ebe010262f2bdf211c1c6937061ad8a59e986804faf0ab84663c6cd0aaf6292",
+      "path": "Data Doc/Knowledge Records/shared/structural-diff/9ebe010262f2bdf211c1c6937061ad8a59e986804faf0ab84663c6cd0aaf6292.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 31,
+      "digest": "5673dd27f538b0e4861f20855c895787088b7ea0604f0741fb7fc68e3cafda4a",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/5673dd27f538b0e4861f20855c895787088b7ea0604f0741fb7fc68e3cafda4a.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 31,
+      "digest": "95a927956e93c5c63940f11be4516517126148feb773580810d61e4b54b3d240",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/95a927956e93c5c63940f11be4516517126148feb773580810d61e4b54b3d240.json",
+      "status": "reviewed"
+    }
+  ],
+  "functionalCatalogs": [
+    {
+      "runtime": "dev",
+      "path": "Data Doc/Knowledge Records/dev/functional-catalog/b090882b7957d07d8a47ad34ae26456396cecc4b2a6b0f484acee76d494e90e9.json",
+      "revision": 26,
+      "digest": "b090882b7957d07d8a47ad34ae26456396cecc4b2a6b0f484acee76d494e90e9",
+      "sources": 77,
+      "context": 5
+    },
+    {
+      "runtime": "prod",
+      "path": "Data Doc/Knowledge Records/prod/functional-catalog/eae42c62a8e14dd3078f0c3bf6934a17eda1e415ae8d2bdcb147dc5c2963ed11.json",
+      "revision": 26,
+      "digest": "eae42c62a8e14dd3078f0c3bf6934a17eda1e415ae8d2bdcb147dc5c2963ed11",
+      "sources": 64,
+      "context": 5
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/ecaf319c2648fa58022904e140a310d8743a9abda4706c097479e5a2a2e7b906.json",
+      "revision": 25,
+      "digest": "ecaf319c2648fa58022904e140a310d8743a9abda4706c097479e5a2a2e7b906",
+      "sources": 26,
+      "context": 5
+    },
+    {
+      "runtime": "rumo",
+      "path": "Data Doc/Knowledge Records/rumo/functional-catalog/34ef7110ca099e27eab984abc9c5a4774cc7d79148b1b654dad9fa36732ce224.json",
+      "revision": 25,
+      "digest": "34ef7110ca099e27eab984abc9c5a4774cc7d79148b1b654dad9fa36732ce224",
+      "sources": 43,
+      "context": 5
+    }
+  ],
+  "currentRecords": 29,
+  "staleRecords": 0,
+  "uniqueReviewedReferences": 15,
+  "reviewRevisions": 17,
+  "routePreservationEvidence": "Data Doc/GOAL_001_FUNCTIONAL_ROUTE_PRESERVATION_EVIDENCE.json",
+  "finalPlan": {
+    "schemaVersion": 1,
+    "operation": "knowledge-review-plan",
+    "readOnly": true,
+    "summary": {
+      "current": 29,
+      "stale": 0,
+      "sourceReferences": 0,
+      "uniqueReviewGroups": 0,
+      "avoidedRepeatedSourceReviews": 0,
+      "unavailableGroups": 0
+    },
+    "groups": [],
+    "records": [],
+    "groupsTruncated": false,
+    "recordsTruncated": false,
+    "limitations": [
+      "groups identify equivalent source changes; each affected knowledge record still requires review",
+      "missing or unavailable sources do not authorize reconciliation"
+    ],
+    "scope": "all",
+    "observations": {
+      "sourceChecks": 1043,
+      "uniqueSourceObservations": 390,
+      "reusedSourceObservations": 653,
+      "scopeRejected": 0
+    }
+  },
+  "registryKnowledge": {
+    "schemaVersion": 1,
+    "operation": "architecture-knowledge-review",
+    "knowledge": {
+      "status": "current",
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 31,
+      "digest": "5673dd27f538b0e4861f20855c895787088b7ea0604f0741fb7fc68e3cafda4a",
+      "recordHash": "9216757153413df0bdf2c8972a630a6cfcec52175542cf8abf723e7dd3d88220",
+      "sources": [
+        {
+          "path": "tools/orbit/architecture/registry.mjs",
+          "sha256": "f2c4a3b1c4820e9c2bc86dd439b140f6bed26669cb86e77677bfc06478fb1909"
+        },
+        {
+          "path": "tools/orbit/architecture/component-metadata.mjs",
+          "sha256": "908b4623f025c8aee5e2a5ccefda186c91b788d2344046f25068b37c8f62d0dd"
+        }
+      ],
+      "authority": "delivery-review-receipt"
+    },
+    "projectionHash": "09a0906dcfed165666059be0398468e9d6d0d51878319969bfb8df4f39090058",
+    "components": 125,
+    "relations": 247,
+    "views": 25
+  },
+  "servedRegistrySha256": "09a0906dcfed165666059be0398468e9d6d0d51878319969bfb8df4f39090058",
+  "desiredState": {
+    "desiredSource": "GOAL - 001; sucessão da especificação aprovada V8, preservando requisitos de portas e telemetria, atualização da projeção canônica do Core para as evidências de dependências calculadas.",
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "psrStatus": "NOT_VERIFIED",
+    "promotionReady": false,
+    "observabilityEvidence": {
+      "status": "available",
+      "observedAt": "2026-12-19T01:51:26.804Z",
+      "hours": 24,
+      "sources": [
+        {
+          "runtime": "dev",
+          "source": "forge",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T01:51:26.804Z"
+        },
+        {
+          "runtime": "prod",
+          "source": "workspaceNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T01:51:26.804Z"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "source": "gastroNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T01:51:26.804Z"
+        },
+        {
+          "runtime": "rumo",
+          "source": "rumoNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T01:51:26.804Z"
+        }
+      ]
+    },
+    "discrepancies": [],
+    "actions": [],
+    "actionGraphStatus": "ACYCLIC"
+  },
+  "coverage": {
+    "sections": 67,
+    "sectionStatus": {
+      "VALIDADO": 54,
+      "IMPLEMENTADO": 0,
+      "PARCIAL": 13,
+      "NÃO IMPLEMENTADO": 0,
+      "BLOQUEADO": 0,
+      "LEGADO": 0,
+      "NÃO APLICÁVEL": 0
+    },
+    "subRequirements": 104,
+    "subRequirementStatus": {
+      "VALIDADO": 104,
+      "IMPLEMENTADO": 0,
+      "PARCIAL": 0,
+      "NÃO IMPLEMENTADO": 0,
+      "BLOQUEADO": 0,
+      "LEGADO": 0,
+      "NÃO APLICÁVEL": 0
+    },
+    "integratedSteps": 22,
+    "integratedStatus": {
+      "VALIDADO": 22,
+      "IMPLEMENTADO": 0,
+      "PARCIAL": 0,
+      "NÃO IMPLEMENTADO": 0,
+      "BLOQUEADO": 0,
+      "LEGADO": 0,
+      "NÃO APLICÁVEL": 0
+    }
+  }
+}

@@ -801,7 +801,7 @@
       "id": "32",
       "title": "Diff Analyzer",
       "status": "PARCIAL",
-      "scope": "DA compara baseline Git com fontes atuais por AST, símbolos, assinaturas públicas e rotas declaradas, implementações, riscos, migrações, projeções, grafo causal de importações/dependências e seleção de testes. Prova real 100 símbolos, 18 contratos alterados ou sob revisão, 98 implementações, 40 projeções, 75 arquivos impactados; OAM exibiu os contadores. Validation Engine executou seleção focal; Integration Gate consumiu recibo estrutural e aprovou candidato. PCE e DSR consomem a trilha de DA e correlacionam fontes revisadas com hashes atuais; Integration Gate reutiliza a análise de impacto na inspeção de promoção com contratos de conhecimento. O impacto e a validação reutilizam o relatório PCE de registros revisados. A prova real do candidato do gerador aprovou as duas verificações importadas, quatro registros vigentes e zero bloqueios, sem promoção. A proveniência dos modelos e as métricas de captura foram verificadas por ferramentas e fixtures locais.",
+      "scope": "DA compara baseline Git com fontes atuais por AST, símbolos, assinaturas públicas e rotas declaradas, implementações, riscos, migrações, projeções, grafo causal de importações/dependências e seleção de testes. Prova real 100 símbolos, 18 contratos alterados ou sob revisão, 98 implementações, 40 projeções, 75 arquivos impactados; OAM exibiu os contadores. Validation Engine executou seleção focal; Integration Gate consumiu recibo estrutural e aprovou candidato. PCE e DSR consomem a trilha de DA e correlacionam fontes revisadas com hashes atuais; Integration Gate reutiliza a análise de impacto na inspeção de promoção com contratos de conhecimento. O impacto e a validação reutilizam o relatório PCE de registros revisados. A prova real do candidato do gerador aprovou as duas verificações importadas, quatro registros vigentes e zero bloqueios, sem promoção. A proveniência dos modelos e as métricas de captura foram verificadas por ferramentas e fixtures locais. A análise local agora registra chamadas de módulo com destino calculado, sem executar código, e expõe os pontos de revisão no broker e registro arquitetural. Os 23 comandos do CLI conservam os mesmos 18 módulos, todos com importações lazy literais observáveis.",
       "evidence": [
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATION_GATE_EVIDENCE.json",
@@ -816,9 +816,10 @@
         "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_RUNTIME_RECEIPT.json",
         "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_CHECK_RECEIPT.json",
         "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_INTEGRATION_RECEIPT.json",
-        "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json"
+        "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json",
+        "Data Doc/GOAL_001_COMPUTED_DEPENDENCY_EVIDENCE.json"
       ],
-      "remaining": "Completar interpretação semântica, dependências dinâmicas e efeitos comportamentais quando pertinentes; homologar promoção integral. A seleção por modelagem declarativa já é determinística.",
+      "remaining": "Completar interpretação semântica e efeitos comportamentais quando pertinentes; dois carregamentos calculados no runtime-health exigem confirmação de destino conforme a raiz autorizada. Homologar promoção integral.",
       "components": [
         "diff"
       ]

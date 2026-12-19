@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T01:50:40.626611+00:00",
+  "baselineCommit": "82d46f066e87175a21511c75c6daa5069b939ff0",
+  "issue": "A renovação sem --routes removia a matriz de rotas do catálogo derivado. A primeira tentativa constatou a ausência e foi corrigida antes de publicar.",
+  "correction": "Usar a referência existente do catálogo quando a opção de rota é omitida. A matriz passa novamente pela validação normal de observadoRoutes.",
+  "catalogs": [
+    {
+      "runtime": "dev",
+      "catalog": "Data Doc/Functional Catalog/dev/catalog.json",
+      "routes": {
+        "path": "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_ROUTE_DELTA.json",
+        "sha256": "aee3016cd9eeecd744e293962cef36cf591c1e2927fbd221006ee39812651a8b",
+        "baseline": "Data Doc/GOAL_001_ROUTE_POLICY_DEV.json",
+        "baselineSha256": "022f618ecf4a0f7c7cc7263f231bd621e513ed5aaea2225e879b3d2b5990d7d9",
+        "observedAt": "2026-12-18T18:37:38.082Z",
+        "authority": "reviewed-mounted-route-observation",
+        "mountedMethods": 645,
+        "specializations": 2019
+      },
+      "routeAssociationsUnchanged": true,
+      "catalogSha256": "c530d501621d5398de5965739bfcfe043786f2694b271b1f8f4e0343d850a5a1"
+    },
+    {
+      "runtime": "prod",
+      "catalog": "Data Doc/Functional Catalog/prod/catalog.json",
+      "routes": {
+        "path": "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_ROUTE_DELTA.json",
+        "sha256": "aee3016cd9eeecd744e293962cef36cf591c1e2927fbd221006ee39812651a8b",
+        "baseline": "Data Doc/GOAL_001_ROUTE_POLICY_PROD.json",
+        "baselineSha256": "d743e440a82a8630f12535c561ec903a4021fe47be6eea21a11acd917ab52cdc",
+        "observedAt": "2026-12-18T18:37:38.082Z",
+        "authority": "reviewed-mounted-route-observation",
+        "mountedMethods": 681,
+        "specializations": 1488
+      },
+      "routeAssociationsUnchanged": true,
+      "catalogSha256": "055b07f779e764ee023bd11fd44f3cb5ebb7183b2730b2709bd1aa8c1d1a1e40"
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "catalog": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+      "routes": {
+        "path": "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_ROUTE_DELTA.json",
+        "sha256": "aee3016cd9eeecd744e293962cef36cf591c1e2927fbd221006ee39812651a8b",
+        "baseline": "Data Doc/GOAL_001_ROUTE_POLICY_GASTRO.json",
+        "baselineSha256": "bbeeff9d3714c3744446b6d10eb9d8ab0535b248e16d60455d00e0da0d7a530b",
+        "observedAt": "2026-12-18T18:37:38.082Z",
+        "authority": "reviewed-mounted-route-observation",
+        "mountedMethods": 629,
+        "specializations": 1386
+      },
+      "routeAssociationsUnchanged": true,
+      "catalogSha256": "7c1dfdabf4fcef0357332e37ef0e866f4a8de4dae020d954b88494f64285645e"
+    },
+    {
+      "runtime": "rumo",
+      "catalog": "Data Doc/Functional Catalog/rumo/catalog.json",
+      "routes": {
+        "path": "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_ROUTE_DELTA.json",
+        "sha256": "aee3016cd9eeecd744e293962cef36cf591c1e2927fbd221006ee39812651a8b",
+        "baseline": "Data Doc/GOAL_001_ROUTE_POLICY_RUMO.json",
+        "baselineSha256": "e281e8035b950f53b7cad1a0f64051f25302091d21eb23d872f7b7922f9291bc",
+        "observedAt": "2026-12-18T18:37:38.082Z",
+        "authority": "reviewed-mounted-route-observation",
+        "mountedMethods": 723,
+        "specializations": 1572
+      },
+      "routeAssociationsUnchanged": true,
+      "catalogSha256": "3460f3d087e292944278eee197a9efffa7700227538d4c07de27186a5c2b57b3"
+    }
+  ],
+  "repeat": {
+    "operation": "functional-catalog",
+    "written": true,
+    "observations": [
+      {
+        "runtime": "dev",
+        "observedAt": "2026-12-19T01:49:39.824Z",
+        "fingerprint": "08b2278a5e09c1afb0fbb375905d11670456bfcfce461d58970230c846921c34",
+        "plugins": 63,
+        "active": 45,
+        "recordKinds": 18,
+        "actions": 73,
+        "reviewedRules": 18,
+        "staleRules": 0,
+        "overviewBytes": 51712,
+        "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+        "reused": true
+      },
+      {
+        "runtime": "prod",
+        "observedAt": "2026-12-19T01:49:39.866Z",
+        "fingerprint": "71fd33c3c3b8efb5ced057393b183e331dae59c71a2490e4dd9fa42941401ea2",
+        "plugins": 36,
+        "active": 36,
+        "recordKinds": 18,
+        "actions": 12,
+        "reviewedRules": 19,
+        "staleRules": 0,
+        "overviewBytes": 37178,
+        "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/prod/overview.md",
+        "reused": true
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "observedAt": "2026-12-19T01:49:39.895Z",
+        "fingerprint": "34ea34a921d4584c2a0736abe675a18a5328e1493133600abfad38730199ca94",
+        "plugins": 31,
+        "active": 31,
+        "recordKinds": 35,
+        "actions": 1,
+        "reviewedRules": 8,
+        "staleRules": 0,
+        "overviewBytes": 36905,
+        "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+        "reused": true
+      },
+      {
+        "runtime": "rumo",
+        "observedAt": "2026-12-19T01:49:39.922Z",
+        "fingerprint": "e8b26e2cb2cda3a1da817e21634aacbf06d95c5d9eeffedf6693c37d6c091b51",
+        "plugins": 37,
+        "active": 37,
+        "recordKinds": 18,
+        "actions": 2,
+        "reviewedRules": 11,
+        "staleRules": 0,
+        "overviewBytes": 30542,
+        "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/rumo/overview.md",
+        "reused": true
+      }
+    ],
+    "sourceEvidence": {
+      "references": 336,
+      "uniqueReads": 161
+    },
+    "authority": "signed-local-api-and-source-hashes"
+  },
+  "verification": {
+    "operation": "functional-catalog-verification",
+    "readOnly": true,
+    "ok": true,
+    "observations": [
+      {
+        "runtime": "dev",
+        "fingerprint": "08b2278a5e09c1afb0fbb375905d11670456bfcfce461d58970230c846921c34",
+        "capturedAt": "2026-12-19T01:49:39.422Z",
+        "plugins": 63,
+        "reviewedRules": 18,
+        "staleRules": 0,
+        "chunks": 186,
+        "overviewBytes": 51712,
+        "sourceHashesVerified": 118
+      },
+      {
+        "runtime": "prod",
+        "fingerprint": "71fd33c3c3b8efb5ced057393b183e331dae59c71a2490e4dd9fa42941401ea2",
+        "capturedAt": "2026-12-19T01:49:39.457Z",
+        "plugins": 36,
+        "reviewedRules": 19,
+        "staleRules": 0,
+        "chunks": 134,
+        "overviewBytes": 37178,
+        "sourceHashesVerified": 100
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "fingerprint": "34ea34a921d4584c2a0736abe675a18a5328e1493133600abfad38730199ca94",
+        "capturedAt": "2026-12-19T01:49:39.488Z",
+        "plugins": 31,
+        "reviewedRules": 8,
+        "staleRules": 0,
+        "chunks": 119,
+        "overviewBytes": 36905,
+        "sourceHashesVerified": 50
+      },
+      {
+        "runtime": "rumo",
+        "fingerprint": "e8b26e2cb2cda3a1da817e21634aacbf06d95c5d9eeffedf6693c37d6c091b51",
+        "capturedAt": "2026-12-19T01:49:39.516Z",
+        "plugins": 37,
+        "reviewedRules": 11,
+        "staleRules": 0,
+        "chunks": 120,
+        "overviewBytes": 30542,
+        "sourceHashesVerified": 68
+      }
+    ],
+    "sourceEvidence": {
+      "references": 336,
+      "uniqueReads": 161
+    }
+  },
+  "sourceSha256": "cd40ac63b92bbc2dd35080bda585d604a6e03677581e81bcf45af967bddda11a"
+}

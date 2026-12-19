@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "prod",
   "directory": "Data Doc/Functional Catalog/prod",
-  "sourceCommit": "beb9c660c48a82d81ef4338cea9de965cb66b1d2",
-  "coreSourceVersion": "1.19.179",
+  "sourceCommit": "82d46f066e87175a21511c75c6daa5069b939ff0",
+  "coreSourceVersion": "1.19.180",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -5784,7 +5784,7 @@
         {
           "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
           "line": 67,
-          "sha256": "b334efadb554807de8c6d75983aff1ea0aa2e99a31f5cff4ab5df814eb5dc790",
+          "sha256": "775abc9b8deff1f5cde68b875baaea295b5216de6fe831616a655018714085fe",
           "status": "current"
         }
       ],
@@ -6057,7 +6057,7 @@
         {
           "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
           "line": 33,
-          "sha256": "88a36e7e372185242c7f1eec5171a6230a7595f20dc45757963da3f249450abb",
+          "sha256": "2f8e464ba3bb086a8f477e691edf7cabb00b8c1a01abcd6effcf4d163534cf93",
           "status": "current"
         },
         {
@@ -6148,6 +6148,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "908327a9fdc3abdc0a55b705ccdf93c3e36747ace5936fc6be3517acd251066b",
-  "capturedAt": "2026-12-19T01:32:57.564Z"
+  "fingerprint": "71fd33c3c3b8efb5ced057393b183e331dae59c71a2490e4dd9fa42941401ea2",
+  "capturedAt": "2026-12-19T01:49:39.457Z"
 }

@@ -68,6 +68,27 @@ test('dependency inventory finds repeated source sites without counting register
   assert.equal(dependencyInventory(root,config,{projectRoot:join(root,dev.app)}).duplicateCandidates.groups,0);
 });
 
+test('literal lazy imports select downstream tests and computed loads remain explicit review sites',t=>{
+  const {root,write,runtime}=fixture(t),dev=runtime(),base=`${dev.app}/apps/api/src`;
+  const target=`${base}/target.ts`,loader=`${base}/loader.ts`;
+  write(target,'export const target=1;');
+  write(loader,["export const lazy=()=>import('./target');",'export const unknown=(path:string)=>import(/* load */ path);',"export const other=(path:string)=>require(path);",'export const permission=(access:any)=>access.require("permission");'].join('\n'));
+  write(`${base}/loader.spec.ts`,"import './loader';");
+  const config={runtimes:[dev]};
+  const inventory=dependencyInventory(root,config,{path:loader,details:true});
+  assert.ok(inventory.neighborhood.outgoing.some(edge=>edge.to===target&&edge.kind==='import'));
+  assert.deepEqual(inventory.neighborhood.computedModuleReview.sites.map(({kind,line})=>({kind,line})),[{kind:'import',line:2},{kind:'require',line:3}]);
+  assert.equal(inventory.computedModuleReview.count,2);
+  const impact=analyzeImpact(root,config,[target]);
+  assert.ok(impact.impactedFiles.includes(`${base}/loader.spec.ts`));
+  assert.equal(impact.computedModuleReview.count,2);
+  write('tools/orbit/lazy.mjs',"export const lazy=()=>import('./target.mjs');");
+  write('tools/orbit/target.mjs','export const target=1;');
+  write('tools/orbit/lazy.test.mjs',"import './lazy.mjs';");
+  write('tools/orbit/unrelated.test.mjs','export {};');
+  assert.deepEqual(analyzeImpact(root,config,['tools/orbit/target.mjs']).testSelection.tooling,['tools/orbit/lazy.test.mjs']);
+});
+
 test('impact includes reviewed OKE dependencies and detects stale evidence without emitting statements',async t=>{
   const {root,write,runtime}=fixture(t),dev=runtime(),path='docs/rule.md',body='Current rule.';
   const context={root,config:{runtimes:[dev],sharedPackages:[]}};

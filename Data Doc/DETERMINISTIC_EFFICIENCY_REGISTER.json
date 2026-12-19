@@ -444,6 +444,17 @@
       "evidence": [
         "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "cli-computed-dispatch-target-review",
+      "scope": "Destinos distintos da tabela de 23 comandos que escapavam às arestas de importação literais e exigiam mapeamento manual, com equivalência da tabela preservada.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 18,
+      "after": 0,
+      "evidence": [
+        "Data Doc/GOAL_001_COMPUTED_DEPENDENCY_EVIDENCE.json"
+      ]
     }
   ]
 }

@@ -203,7 +203,7 @@
         {
           "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
           "line": 67,
-          "sha256": "b334efadb554807de8c6d75983aff1ea0aa2e99a31f5cff4ab5df814eb5dc790"
+          "sha256": "775abc9b8deff1f5cde68b875baaea295b5216de6fe831616a655018714085fe"
         }
       ]
     },
@@ -437,7 +437,7 @@
         {
           "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
           "line": 33,
-          "sha256": "88a36e7e372185242c7f1eec5171a6230a7595f20dc45757963da3f249450abb"
+          "sha256": "2f8e464ba3bb086a8f477e691edf7cabb00b8c1a01abcd6effcf4d163534cf93"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",

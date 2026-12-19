@@ -161,13 +161,15 @@ export async function captureFunctionalCatalog(context,staticCatalog,{runtimeId,
     if(!response.ok)throw new Error(`Signed functional inventory ${runtime.id}: HTTP ${response.status}.`);
     const known=staticCatalog.runtimes.find(item=>item.id===runtime.id),observed=await response.json();
     const plugins=joinFunctionalDefinitions(root,runtime,known,observed,sourceCache);
-    const directory=recordContract.functionalCatalogDirectory(runtime.id),routes=observedRoutes(root,routeEvidence,runtime.id);
+    const directory=recordContract.functionalCatalogDirectory(runtime.id);
+    const catalogPath=`${directory}/catalog.json`,overviewPath=`${directory}/overview.md`;
+    const current=existsSync(safePath(root,catalogPath))?JSON.parse(readFileSync(safePath(root,catalogPath),'utf8')):null;
+    const routes=observedRoutes(root,routeEvidence??current?.routes?.path,runtime.id);
     for(const plugin of plugins)plugin.routePolicies=routes?[...(routes.pluginRoutes.get(plugin.id)?.values()||[])]:[];
     const rules=reviewedRules(root,runtime.id,directory,sourceCache);
     const body={schemaVersion:1,runtime:runtime.id,directory,sourceCommit:head,coreSourceVersion,coreApi:observed.runtime.core,
       authority:'signed-runtime-catalog-and-source-declarations',routes:routes?.evidence??null,coreRouteFamilies:routes?.coreRouteFamilies??[],plugins,rules};
-    const fingerprint=digest(json(body)),catalogPath=`${directory}/catalog.json`,overviewPath=`${directory}/overview.md`;
-    const current=existsSync(safePath(root,catalogPath))?JSON.parse(readFileSync(safePath(root,catalogPath),'utf8')):null;
+    const fingerprint=digest(json(body));
     const catalog={...body,fingerprint,capturedAt:current?.fingerprint===fingerprint?current.capturedAt:new Date().toISOString()};
     const overview=renderFunctionalOverview(catalog),content=JSON.stringify(catalog,null,2)+'\n';
     const reused=existsSync(safePath(root,overviewPath))&&readFileSync(safePath(root,overviewPath),'utf8')===overview&&existsSync(safePath(root,catalogPath))&&readFileSync(safePath(root,catalogPath),'utf8')===content;

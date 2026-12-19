@@ -8,11 +8,11 @@
     "parsed": 777,
     "reused": 1778
   },
-  "sourceFingerprint": "a4bea56d4dd4f05b0cdfa846b9a2be21277850eacee94d321bd4ae42fc975917",
+  "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7",
   "nodes": 4100,
-  "edges": 9984,
+  "edges": 10002,
   "edgeCounts": {
-    "import": 6936,
+    "import": 6954,
     "projection": 2491,
     "projected-import": 377,
     "plugin-dependency": 180
@@ -58,7 +58,7 @@
       "from": "engineering",
       "to": "engineering",
       "kind": "import",
-      "count": 86
+      "count": 104
     },
     {
       "from": "engineering",
@@ -522,7 +522,7 @@
       "from": "Orbit CLI",
       "to": "Orbit CLI",
       "kind": "import",
-      "count": 84
+      "count": 102
     },
     {
       "from": "prod",
@@ -616,6 +616,10 @@
     }
   ],
   "unresolvedLocalCount": 0,
+  "computedModuleReview": {
+    "count": 2,
+    "files": 1
+  },
   "resolvedThroughProjection": 224,
   "outsideProjectCount": 0,
   "pluginCatalogsOmitted": [],
@@ -686,7 +690,7 @@
     "yaml": 10
   },
   "limitations": [
-    "Static import references and declared plugin dependencies; computed imports, database and remote runtime interactions require separate evidence.",
+    "Literal import references and declared plugin dependencies; syntactically computed import/require locations are reported without inferred targets. Indirect loaders, database and remote runtime interactions require separate evidence.",
     "Layer labels reflect observed file paths. Only declared modules are identified as domain, application, ports or adapters."
   ],
   "duplicateCandidates": {
@@ -1451,20 +1455,151 @@
     "cli": {
       "source": "tools/orbit/cli.mjs",
       "files": 1,
-      "outgoing": 1,
+      "outgoing": 19,
       "incoming": 0,
       "internal": 0,
       "outgoingSample": [
         {
           "from": "tools/orbit/cli.mjs",
-          "to": "tools/orbit/workspace-config.mjs",
+          "to": "tools/orbit/architecture-run.mjs",
           "kind": "import",
-          "specifier": "./workspace-config.mjs"
+          "specifier": "./architecture-run.mjs"
+        },
+        {
+          "from": "tools/orbit/cli.mjs",
+          "to": "tools/orbit/catalog.mjs",
+          "kind": "import",
+          "specifier": "./catalog.mjs"
+        },
+        {
+          "from": "tools/orbit/cli.mjs",
+          "to": "tools/orbit/consistency.mjs",
+          "kind": "import",
+          "specifier": "./consistency.mjs"
+        },
+        {
+          "from": "tools/orbit/cli.mjs",
+          "to": "tools/orbit/core-environment.mjs",
+          "kind": "import",
+          "specifier": "./core-environment.mjs"
+        },
+        {
+          "from": "tools/orbit/cli.mjs",
+          "to": "tools/orbit/desired-state.mjs",
+          "kind": "import",
+          "specifier": "./desired-state.mjs"
         }
       ],
       "incomingSample": [],
-      "componentDependencies": [],
-      "unmappedDependencies": 1,
+      "componentDependencies": [
+        {
+          "kind": "import",
+          "componentIds": [
+            "dsr"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "tools/orbit/cli.mjs",
+              "to": "tools/orbit/desired-state.mjs",
+              "kind": "import",
+              "specifier": "./desired-state.mjs"
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
+            "evals"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "tools/orbit/cli.mjs",
+              "to": "tools/orbit/evals.mjs",
+              "kind": "import",
+              "specifier": "./evals.mjs"
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
+            "independent_validation",
+            "tests_evidence"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "tools/orbit/cli.mjs",
+              "to": "tools/orbit/verify.mjs",
+              "kind": "import",
+              "specifier": "./verify.mjs"
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
+            "oke"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "tools/orbit/cli.mjs",
+              "to": "tools/orbit/knowledge.mjs",
+              "kind": "import",
+              "specifier": "./knowledge.mjs"
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
+            "projection"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "tools/orbit/cli.mjs",
+              "to": "tools/orbit/shared.mjs",
+              "kind": "import",
+              "specifier": "./shared.mjs"
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
+            "psr"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "tools/orbit/cli.mjs",
+              "to": "tools/orbit/preflight.mjs",
+              "kind": "import",
+              "specifier": "./preflight.mjs"
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
+            "validation"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "tools/orbit/cli.mjs",
+              "to": "tools/orbit/core-environment.mjs",
+              "kind": "import",
+              "specifier": "./core-environment.mjs"
+            }
+          ]
+        }
+      ],
+      "unmappedDependencies": 12,
       "publicContracts": {
         "declarations": 6,
         "types": 0,
@@ -2643,7 +2778,7 @@
       "source": "tools/orbit/core-environment.mjs",
       "files": 1,
       "outgoing": 2,
-      "incoming": 0,
+      "incoming": 1,
       "internal": 0,
       "outgoingSample": [
         {
@@ -2659,7 +2794,14 @@
           "specifier": "./core-scaffold.mjs"
         }
       ],
-      "incomingSample": [],
+      "incomingSample": [
+        {
+          "from": "tools/orbit/cli.mjs",
+          "to": "tools/orbit/core-environment.mjs",
+          "kind": "import",
+          "specifier": "./core-environment.mjs"
+        }
+      ],
       "componentDependencies": [],
       "unmappedDependencies": 2,
       "publicContracts": {
@@ -2709,7 +2851,7 @@
       "source": "tools/orbit/evals.mjs",
       "files": 1,
       "outgoing": 1,
-      "incoming": 0,
+      "incoming": 1,
       "internal": 0,
       "outgoingSample": [
         {
@@ -2719,7 +2861,14 @@
           "specifier": "./shared.mjs"
         }
       ],
-      "incomingSample": [],
+      "incomingSample": [
+        {
+          "from": "tools/orbit/cli.mjs",
+          "to": "tools/orbit/evals.mjs",
+          "kind": "import",
+          "specifier": "./evals.mjs"
+        }
+      ],
       "componentDependencies": [
         {
           "kind": "import",
@@ -3329,7 +3478,7 @@
       "source": "tools/orbit/shared.mjs",
       "files": 1,
       "outgoing": 0,
-      "incoming": 17,
+      "incoming": 18,
       "internal": 0,
       "outgoingSample": [],
       "incomingSample": [
@@ -3346,6 +3495,12 @@
           "specifier": "../shared.mjs"
         },
         {
+          "from": "tools/orbit/cli.mjs",
+          "to": "tools/orbit/shared.mjs",
+          "kind": "import",
+          "specifier": "./shared.mjs"
+        },
+        {
           "from": "tools/orbit/desired-state.mjs",
           "to": "tools/orbit/shared.mjs",
           "kind": "import",
@@ -3353,12 +3508,6 @@
         },
         {
           "from": "tools/orbit/diff-analysis.mjs",
-          "to": "tools/orbit/shared.mjs",
-          "kind": "import",
-          "specifier": "./shared.mjs"
-        },
-        {
-          "from": "tools/orbit/domain-model.mjs",
           "to": "tools/orbit/shared.mjs",
           "kind": "import",
           "specifier": "./shared.mjs"
@@ -6148,7 +6297,7 @@
       "source": "tools/orbit/preflight.mjs",
       "files": 1,
       "outgoing": 7,
-      "incoming": 2,
+      "incoming": 3,
       "internal": 0,
       "outgoingSample": [
         {
@@ -6183,6 +6332,12 @@
         }
       ],
       "incomingSample": [
+        {
+          "from": "tools/orbit/cli.mjs",
+          "to": "tools/orbit/preflight.mjs",
+          "kind": "import",
+          "specifier": "./preflight.mjs"
+        },
         {
           "from": "tools/orbit/desired-state.mjs",
           "to": "tools/orbit/preflight.mjs",
@@ -6341,7 +6496,7 @@
       "source": "tools/orbit/desired-state.mjs",
       "files": 1,
       "outgoing": 6,
-      "incoming": 1,
+      "incoming": 2,
       "internal": 0,
       "outgoingSample": [
         {
@@ -6376,6 +6531,12 @@
         }
       ],
       "incomingSample": [
+        {
+          "from": "tools/orbit/cli.mjs",
+          "to": "tools/orbit/desired-state.mjs",
+          "kind": "import",
+          "specifier": "./desired-state.mjs"
+        },
         {
           "from": "tools/orbit/integration-gate.mjs",
           "to": "tools/orbit/desired-state.mjs",
@@ -12944,31 +13105,31 @@
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "diagnosePlugins",
-            "line": 406
+            "line": 431
           },
           {
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "catalogRuntime",
-            "line": 472
+            "line": 497
           },
           {
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "buildCatalog",
-            "line": 546
+            "line": 571
           },
           {
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "analyzeImpact",
-            "line": 583
+            "line": 608
           },
           {
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "execute",
-            "line": 707
+            "line": 733
           }
         ],
         "routeSample": [],
@@ -13924,7 +14085,7 @@
       "source": "tools/orbit/knowledge.mjs",
       "files": 1,
       "outgoing": 7,
-      "incoming": 4,
+      "incoming": 5,
       "internal": 0,
       "outgoingSample": [
         {
@@ -13959,6 +14120,12 @@
         }
       ],
       "incomingSample": [
+        {
+          "from": "tools/orbit/cli.mjs",
+          "to": "tools/orbit/knowledge.mjs",
+          "kind": "import",
+          "specifier": "./knowledge.mjs"
+        },
         {
           "from": "tools/orbit/consistency.mjs",
           "to": "tools/orbit/knowledge.mjs",
@@ -19406,7 +19573,7 @@
       "source": "tools/orbit/verify.mjs",
       "files": 1,
       "outgoing": 3,
-      "incoming": 2,
+      "incoming": 3,
       "internal": 0,
       "outgoingSample": [
         {
@@ -19429,6 +19596,12 @@
         }
       ],
       "incomingSample": [
+        {
+          "from": "tools/orbit/cli.mjs",
+          "to": "tools/orbit/verify.mjs",
+          "kind": "import",
+          "specifier": "./verify.mjs"
+        },
         {
           "from": "tools/orbit/integration-gate.mjs",
           "to": "tools/orbit/verify.mjs",
@@ -19754,7 +19927,7 @@
       "source": "tools/orbit/verify.mjs",
       "files": 1,
       "outgoing": 3,
-      "incoming": 2,
+      "incoming": 3,
       "internal": 0,
       "outgoingSample": [
         {
@@ -19777,6 +19950,12 @@
         }
       ],
       "incomingSample": [
+        {
+          "from": "tools/orbit/cli.mjs",
+          "to": "tools/orbit/verify.mjs",
+          "kind": "import",
+          "specifier": "./verify.mjs"
+        },
         {
           "from": "tools/orbit/integration-gate.mjs",
           "to": "tools/orbit/verify.mjs",
@@ -24527,16 +24706,18 @@
   "cycleGate": "passed",
   "boundaryGate": "passed",
   "ok": true,
-  "capturedAt": "2026-12-19T01:33:23.677276+00:00",
-  "baseline": "beb9c660c48a82d81ef4338cea9de965cb66b1d2",
+  "baseline": "82d46f066e87175a21511c75c6daa5069b939ff0",
   "validation": {
     "cycleGate": "passed",
     "boundaryGate": "passed",
     "sharedProjection": "passed",
     "pluginCompatibility": "passed",
-    "reviewPlanner": "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json"
+    "computedModuleReview": "Data Doc/GOAL_001_COMPUTED_DEPENDENCY_EVIDENCE.json"
   },
-  "knownLimitations": [],
+  "knownLimitations": [
+    "Destinos calculados precisam de confirmação; carregadores indiretos e efeitos de execução não são inferidos."
+  ],
   "evidenceSources": [],
+  "capturedAt": "2026-12-19T01:51:19.774785+00:00",
   "parseReductionPercent": 69.59
 }
