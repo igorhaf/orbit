@@ -167,6 +167,7 @@ export const contractReferences = {
  pcr:['packages/orbit-core/src/execution/project-registry.ts','packages/orbit-core/src/execution/knowledge-host.ts','packages/orbit-core/src/execution/context-manifest.ts'],
  ce:['packages/orbit-core/src/execution/context-builder.ts'],
  cc:['packages/orbit-core/src/execution/context-compiler.ts'],
+ compactor:['packages/orbit-core/src/execution/context-compactor.ts','packages/orbit-core/src/execution/context-compiler.ts','packages/orbit-observability/src/contract.ts'],
  semantic:['packages/orbit-core/src/execution/knowledge-host.ts','packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts','packages/orbit-core/src/plugins/ai/embeddings.ts','packages/orbit-core/sql/migrations/326_embedding_model_identity.sql','tools/orbit/local-embeddings.mjs'],
  context_graph:['packages/orbit-core/src/execution/knowledge-graph.ts','packages/orbit-core/src/execution/knowledge-record-contract.js','packages/orbit-core/src/execution/knowledge-host.ts','tools/orbit/knowledge.mjs'],
  graph:['packages/orbit-core/src/execution/knowledge-graph.ts','packages/orbit-core/src/execution/knowledge-retrieval.ts','packages/orbit-core/src/execution/knowledge-bridge.ts'],
@@ -244,6 +245,7 @@ export const validationGroups = [
  [['budget','router','orchestrator','projection','core','ui','plugins','tools','diff'], 'GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json'],
  [['budget','telemetry','oam','core','rumo','workspace','forge'], 'GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json'],
  [['compactor','budget','rumo','olx','core'], 'GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json'],
+ [['compactor','cc','telemetry','metrics','oam','forge','workspace'], 'GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json'],
  [['budget','telemetry','oam','forge','prompt_engine'], 'GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json'],
  [['diff','psr','oam','tools','core'], 'GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json'],
  [['core','ui','projection','arp','router'], 'GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json'],
@@ -272,7 +274,7 @@ export const validationGroups = [
 // indicates instrumentation exists; an empty result does not prove an operation occurred.
 export const telemetryBindings = {
  discovery_journal:['discovery_journal'], discovery_review:['discovery_review'],
- psr:['psr'], dsr:['dsr'], kr:['kr'], oke:['oke'], diff:['da'], orchestrator:['orchestrator'], controlled_recovery:['recovery'], arp:['arp'], router:['router'], budget:['budget'], operational_agents:['operational_agents'], prompt_engine:['prompt_engine'], olx:['marketplace'], delivery:['delivery'], gate:['gate'], bridge:['context-bridge'], cc:['context-compiler'], card_dependencies:['card_dependencies'], dependency_snapshot:['card_dependencies'], card_succession:['card_succession'], tools:['tools'], independent_validation:['independent_validation'], lexical:['lexical'], semantic:['semantic'], graph:['graph'], knowledge_record_host:['knowledge_record_host'], memory:['memory'],
+ psr:['psr'], dsr:['dsr'], kr:['kr'], oke:['oke'], diff:['da'], orchestrator:['orchestrator'], controlled_recovery:['recovery'], arp:['arp'], router:['router'], budget:['budget'], operational_agents:['operational_agents'], prompt_engine:['prompt_engine'], olx:['marketplace'], delivery:['delivery'], gate:['gate'], bridge:['context-bridge'], cc:['context-compiler'], compactor:['compactor'], card_dependencies:['card_dependencies'], dependency_snapshot:['card_dependencies'], card_succession:['card_succession'], tools:['tools'], independent_validation:['independent_validation'], lexical:['lexical'], semantic:['semantic'], graph:['graph'], knowledge_record_host:['knowledge_record_host'], memory:['memory'],
 };
 
 // Inherited architectural invariants from the approved Goal. Keep them distinct

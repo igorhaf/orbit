@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "objective": "GOAL - 001 — Implementação, refatoração e conciliação arquitetural integral do Órbita",
   "originalSpecificationSha256": "e3f119cf59c194f82b0339bb6a40392f723f6d8e7fc0065b5b5bf836280f47",
-  "capturedAt": "2026-12-19T01:33:44.375281+00:00",
+  "capturedAt": "2026-12-19T03:50:46.475780+00:00",
   "git": {
     "branch": "main",
     "baseline": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
-    "latestCheckpoint": "beb9c660c48a82d81ef4338cea9de965cb66b1d2"
+    "latestCheckpoint": "42ffd32737bc6d42040cd473a052baa0de73924b"
   },
   "assessmentRule": "VALIDADO comprova o requisito no escopo descrito; PARCIAL conserva trabalho ou evidência insuficiente. Uma referência histórica de outra versão não constitui homologação do estado atual nem de todos os requisitos do componente. As linhas de seção e subseção não são pesos de esforço.",
   "requirements": [
@@ -620,15 +620,16 @@
     {
       "id": "21",
       "title": "Context Compactor",
-      "status": "PARCIAL",
-      "scope": "Redução determinística incorporada ao compilador com métricas e regras obrigatórias. O run real teve 19 blocos incluídos, estimativa compilada 52.398 diante de 90.000 disponíveis e nenhuma redução adicional de contexto necessária. Recuperação lexical limita deterministicamente corpora volumosos antes do ranking. Rumo OLX usa seleção determinística de sete parágrafos do contrato canônico para rascunhos e diagnóstico documental, com hash da versão revisada, retorno automático ao texto integral quando a fonte muda e recibo de bytes e hashes. A prova de entrega reduziu o mesmo envelope de 39.901 para 4.056 bytes (89,83%), sem medir tokens faturados.",
+      "status": "VALIDADO",
+      "scope": "Redução determinística incorporada ao compilador com métricas e regras obrigatórias. O run real teve 19 blocos incluídos, estimativa compilada 52.398 diante de 90.000 disponíveis e nenhuma redução adicional de contexto necessária. Recuperação lexical limita deterministicamente corpora volumosos antes do ranking. Rumo OLX usa seleção determinística de sete parágrafos do contrato canônico para rascunhos e diagnóstico documental, com hash da versão revisada, retorno automático ao texto integral quando a fonte muda e recibo de bytes e hashes. A prova de entrega reduziu o mesmo envelope de 39.901 para 4.056 bytes (89,83%), sem medir tokens faturados. O compactor realiza recortes literais lexicais e, quando necessários e autorizados, ranking semântico de parágrafos com posições e hashes. A prova real com E5 local reduziu o bloco de 955 a 181 bytes estimados, preservou regras e outras seleções e reaplicou o manifesto sem chamadas adicionais. Os contadores do manifesto persistido confirmaram uma seleção semântica no OAM, enquanto a consulta real aos quatro produtos registrou os históricos sem redução adicional.",
       "evidence": [
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
-        "Data Doc/GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json"
+        "Data Doc/GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json"
       ],
-      "remaining": "Conservar evidências de compactação quando um contexto exigir transformação semântica; não chamar modelo adicional quando o limite determinístico for suficiente.",
+      "remaining": null,
       "components": [
         "compactor"
       ]
@@ -1053,7 +1054,7 @@
       "id": "42",
       "title": "Telemetry Engine",
       "status": "PARCIAL",
-      "scope": "Telemetria persistida existente, coleta de quatro fontes, DSR com recibo autenticado, agregação e polling. A recuperação semântica passou a projetar metadados vinculados ao manifesto persistido. PSR emite fase de saúde observada com seis contadores limitados, preservando contratos históricos. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação. Eventos de recuperação correlacionados por run e produto; fixture OAM comprovou projeção de metadados de pai, especialista e intervenção sem diagnóstico privado. OAM recebeu eventos LTE reais de sucesso e falha, duração, bytes, código de saída quando observado e correlação por Card/run/produto. A proveniência dos modelos e as métricas de captura foram verificadas por ferramentas e fixtures locais. Os quatro processos Node de API fornecem amostras reais de recursos e as conexões com recibos exibem taxas médias na janela. O OAM integrou sete contadores de leitura e reutilização de fontes a partir dos recibos das ferramentas locais, com 621 bytes de arquivos lidos em três inspeções, 5.298 análises reaproveitadas de 7.626 e 622 observações reaproveitadas de 1.009 na janela real de 720 horas.",
+      "scope": "Telemetria persistida existente, coleta de quatro fontes, DSR com recibo autenticado, agregação e polling. A recuperação semântica passou a projetar metadados vinculados ao manifesto persistido. PSR emite fase de saúde observada com seis contadores limitados, preservando contratos históricos. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação. Eventos de recuperação correlacionados por run e produto; fixture OAM comprovou projeção de metadados de pai, especialista e intervenção sem diagnóstico privado. OAM recebeu eventos LTE reais de sucesso e falha, duração, bytes, código de saída quando observado e correlação por Card/run/produto. A proveniência dos modelos e as métricas de captura foram verificadas por ferramentas e fixtures locais. Os quatro processos Node de API fornecem amostras reais de recursos e as conexões com recibos exibem taxas médias na janela. O OAM integrou sete contadores de leitura e reutilização de fontes a partir dos recibos das ferramentas locais, com 621 bytes de arquivos lidos em três inspeções, 5.298 análises reaproveitadas de 7.626 e 622 observações reaproveitadas de 1.009 na janela real de 720 horas. O CP possui eventos próprios e oito contadores de volume e método derivados dos manifestos persistidos, com validação de escopo, normalização das fontes federadas e prova OAM real.",
       "evidence": [
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_BUDGET_WINDOW_METRICS_VALIDATION.json",
@@ -1071,7 +1072,8 @@
         "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json",
-        "Data Doc/GOAL_001_TOOL_RESOURCE_OBSERVATION_EVIDENCE.json"
+        "Data Doc/GOAL_001_TOOL_RESOURCE_OBSERVATION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json"
       ],
       "remaining": "Completar retenção e cobertura de I/O, recursos por operação, cache e componentes não instrumentados. Recursos globais dos quatro processos e taxas por conexão já estão observados no OAM.",
       "components": [
@@ -1083,7 +1085,7 @@
       "id": "43",
       "title": "Métricas por componente",
       "status": "PARCIAL",
-      "scope": "Métricas próprias do DSR observadas no OAM: conciliação, divergências, convergência, lotes, encaminhamentos e duração. Demais métricas de execução e IA registradas conforme disponibilidade. O evento semântico é derivado do manifesto com estado da tentativa e modelo; confirmado em PostgreSQL isolado. Contadores específicos de PSR, KR, OKE e DA são mapeados no OAM com proveniência; DA real correlacionado ao run. Contadores de serviço, banco, migração, identidade Core, isolamento e cadastro consultados no navegador real. Dez contadores estruturais e de seleção DA consultados na interface real. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação. Eventos de recuperação correlacionados por run e produto; fixture OAM comprovou projeção de metadados de pai, especialista e intervenção sem diagnóstico privado. Contadores LTE próprios de quantidade, falhas, bytes de entrada/saída e códigos de saída consultados na observabilidade real. A proveniência dos modelos e as métricas de captura foram verificadas por ferramentas e fixtures locais. Os quatro processos Node de API fornecem amostras reais de recursos e as conexões com recibos exibem taxas médias na janela. O OAM integrou sete contadores de leitura e reutilização de fontes a partir dos recibos das ferramentas locais, com 621 bytes de arquivos lidos em três inspeções, 5.298 análises reaproveitadas de 7.626 e 622 observações reaproveitadas de 1.009 na janela real de 720 horas.",
+      "scope": "Métricas próprias do DSR observadas no OAM: conciliação, divergências, convergência, lotes, encaminhamentos e duração. Demais métricas de execução e IA registradas conforme disponibilidade. O evento semântico é derivado do manifesto com estado da tentativa e modelo; confirmado em PostgreSQL isolado. Contadores específicos de PSR, KR, OKE e DA são mapeados no OAM com proveniência; DA real correlacionado ao run. Contadores de serviço, banco, migração, identidade Core, isolamento e cadastro consultados no navegador real. Dez contadores estruturais e de seleção DA consultados na interface real. Comparador determinístico de economia com contagens verificáveis, cenários explícitos e ação somente leitura no workflow interno. Registro cumulativo comprova novas contagens determinísticas de leituras de documentos e consultas de Cards. Registro cumulativo de eficiência e eventos de descobertas correlacionados ao Card, sem texto privado. OAM apresenta medições de nove relações, histórico de componentes e verificação determinística de cobertura pelo CLI. As lacunas e fontes originais são registradas na matriz de instrumentação. Eventos de recuperação correlacionados por run e produto; fixture OAM comprovou projeção de metadados de pai, especialista e intervenção sem diagnóstico privado. Contadores LTE próprios de quantidade, falhas, bytes de entrada/saída e códigos de saída consultados na observabilidade real. A proveniência dos modelos e as métricas de captura foram verificadas por ferramentas e fixtures locais. Os quatro processos Node de API fornecem amostras reais de recursos e as conexões com recibos exibem taxas médias na janela. O OAM integrou sete contadores de leitura e reutilização de fontes a partir dos recibos das ferramentas locais, com 621 bytes de arquivos lidos em três inspeções, 5.298 análises reaproveitadas de 7.626 e 622 observações reaproveitadas de 1.009 na janela real de 720 horas. O CP possui eventos próprios e oito contadores de volume e método derivados dos manifestos persistidos, com validação de escopo, normalização das fontes federadas e prova OAM real.",
       "evidence": [
         "Data Doc/GOAL_001_BUDGET_WINDOW_METRICS_VALIDATION.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
@@ -1104,7 +1106,8 @@
         "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
         "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
-        "Data Doc/GOAL_001_TOOL_RESOURCE_OBSERVATION_EVIDENCE.json"
+        "Data Doc/GOAL_001_TOOL_RESOURCE_OBSERVATION_EVIDENCE.json",
+        "Data Doc/GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json"
       ],
       "remaining": "Expandir métricas nativas aos componentes ainda sem fontes específicas. O painel apresenta recursos globais e taxas médias por relação observada, sem atribuir medidas globais a demandas filtradas.",
       "components": [

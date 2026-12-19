@@ -4,15 +4,15 @@
   "matrix": "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
   "assessment": "Classificação de estratégia para fechamento de sub-requisitos, não estimativa ponderada de esforço nem garantia de consumo de tokens. A revisão técnica ainda é necessária nos itens determinísticos; resultados somente serão validados por evidência real. As seções principais podem conter outras condições que não se reduzem aos sub-requisitos.",
   "totalSubRequirements": 104,
-  "alreadyValidated": 101,
-  "remaining": 3,
+  "alreadyValidated": 104,
+  "remaining": 0,
   "counts": {
-    "predominantly-deterministic": 3,
+    "predominantly-deterministic": 0,
     "external-semantic": 0,
     "mixed": 0
   },
-  "remainingDeterministicPercent": 100.0,
-  "conditionalValidatedPercent": 100.0,
+  "remainingDeterministicPercent": 0,
+  "conditionalValidatedPercent": 100,
   "items": [
     {
       "id": "54.1",
@@ -42,7 +42,7 @@
       "batch": "delivery-evidence"
     }
   ],
-  "updatedAt": "2026-12-19T00:25:09.837044+00:00",
+  "updatedAt": "2026-12-19T03:50:46.475780+00:00",
   "mainItems": [
     {
       "id": "1",
@@ -88,10 +88,10 @@
     {
       "id": "21",
       "title": "Context Compactor",
-      "status": "PARCIAL",
+      "status": "VALIDADO",
       "classification": "mixed",
-      "reason": "Compactação determinística já disponível; transformação semântica depende de necessidade observada.",
-      "remaining": "Conservar evidências de compactação quando um contexto exigir transformação semântica; não chamar modelo adicional quando o limite determinístico for suficiente."
+      "reason": "Prova local real de compactação semântica, replay sem chamadas adicionais, preservação de regras e telemetria persistida.",
+      "remaining": null
     },
     {
       "id": "32",

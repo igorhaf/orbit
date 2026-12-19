@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "reviewedRecords": [
+    {
+      "reference": "dev/forge-codex-mcp-execution",
+      "revision": 15,
+      "digest": "745edfc3ea2827bc881d968de9057e51c69d8e098a52d608cc6c381c753eac3f",
+      "path": "Data Doc/Knowledge Records/dev/forge-codex-mcp-execution/745edfc3ea2827bc881d968de9057e51c69d8e098a52d608cc6c381c753eac3f.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "dev/prompt-engine-reconciliation",
+      "revision": 20,
+      "digest": "7bd5000435a491094d103345de388325ce74d1823b8013862b46ffcd45c20fcf",
+      "path": "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/7bd5000435a491094d103345de388325ce74d1823b8013862b46ffcd45c20fcf.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "dev/runtime-integration-gate",
+      "revision": 8,
+      "digest": "ed24cdfa2f4593af8639994d282906060f70a651607cca931de64a87238b7586",
+      "path": "Data Doc/Knowledge Records/dev/runtime-integration-gate/ed24cdfa2f4593af8639994d282906060f70a651607cca931de64a87238b7586.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/budget-window-observability",
+      "revision": 15,
+      "digest": "a13fa7a58f444a7094221d8d5ba52cda2c9a1829137db20e2b1b46c82899ee17",
+      "path": "Data Doc/Knowledge Records/prod/budget-window-observability/a13fa7a58f444a7094221d8d5ba52cda2c9a1829137db20e2b1b46c82899ee17.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/workspace-deterministic-execution",
+      "revision": 16,
+      "digest": "25d721acd79eb183262527743354d0fa51df525355470988f4d1f6b5365a2e21",
+      "path": "Data Doc/Knowledge Records/prod/workspace-deterministic-execution/25d721acd79eb183262527743354d0fa51df525355470988f4d1f6b5365a2e21.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/workspace-engineering-console",
+      "revision": 16,
+      "digest": "be8360b3a766e5a1efb377c9a59ad7d797115df9989f10faf77a5c732400d9f8",
+      "path": "Data Doc/Knowledge Records/prod/workspace-engineering-console/be8360b3a766e5a1efb377c9a59ad7d797115df9989f10faf77a5c732400d9f8.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "rumo/card-prompt-policy",
+      "revision": 10,
+      "digest": "f4bfee1db2e70e4a900b71f58e3572f74ab746fda86b36c01012a16b8d2b5ba0",
+      "path": "Data Doc/Knowledge Records/rumo/card-prompt-policy/f4bfee1db2e70e4a900b71f58e3572f74ab746fda86b36c01012a16b8d2b5ba0.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 20,
+      "digest": "e2fdd31e319f191c5f8fd33920e43f4120164f7248fe7965e96f7b8b06c77aaf",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/e2fdd31e319f191c5f8fd33920e43f4120164f7248fe7965e96f7b8b06c77aaf.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 38,
+      "digest": "c9ac53a73e8717502762cd738137c65ec254fd765a8f0fc304aa53d71f73e5e6",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/c9ac53a73e8717502762cd738137c65ec254fd765a8f0fc304aa53d71f73e5e6.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/context-governance",
+      "revision": 22,
+      "digest": "4ba43222322395c79f040d1840cce30b4d0f9869a3df974cabc31ee0ec401267",
+      "path": "Data Doc/Knowledge Records/shared/context-governance/4ba43222322395c79f040d1840cce30b4d0f9869a3df974cabc31ee0ec401267.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-coverage-planning",
+      "revision": 14,
+      "digest": "a4e2b2f89f4d4eeb79b59d29b467716864dc244fe1316f9d1e446beb735842fe",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/a4e2b2f89f4d4eeb79b59d29b467716864dc244fe1316f9d1e446beb735842fe.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 39,
+      "digest": "fa6c483f680104abe3be1cf01c354057ff81e169a4c4584cecdf389d23ac87cc",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/fa6c483f680104abe3be1cf01c354057ff81e169a4c4584cecdf389d23ac87cc.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/integrated-execution-read",
+      "revision": 17,
+      "digest": "c68cc119ca746ca3c57bcd2083e5f18e0a3e789e8633d456655de469c429b89f",
+      "path": "Data Doc/Knowledge Records/shared/integrated-execution-read/c68cc119ca746ca3c57bcd2083e5f18e0a3e789e8633d456655de469c429b89f.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/integrated-run-result",
+      "revision": 12,
+      "digest": "ded5e88f61020dad2eb573b00e7f838f9fd7340957fa257259c4dcce97912f59",
+      "path": "Data Doc/Knowledge Records/shared/integrated-run-result/ded5e88f61020dad2eb573b00e7f838f9fd7340957fa257259c4dcce97912f59.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/knowledge-reconciliation",
+      "revision": 37,
+      "digest": "63e2659a788e2d17236f7b74cbab8f2b86888cdd688a3c248dfb206f07c1f28d",
+      "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/63e2659a788e2d17236f7b74cbab8f2b86888cdd688a3c248dfb206f07c1f28d.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/live-model-evals",
+      "revision": 15,
+      "digest": "4fced15b130d06c2acd02c79f7244e88f5df19140c7357e0f95ae6e98820b904",
+      "path": "Data Doc/Knowledge Records/shared/live-model-evals/4fced15b130d06c2acd02c79f7244e88f5df19140c7357e0f95ae6e98820b904.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/operational-memory",
+      "revision": 18,
+      "digest": "174992552d32733c3f7647ca211c6aca12bf629395754a71b3997ac87b9510dd",
+      "path": "Data Doc/Knowledge Records/shared/operational-memory/174992552d32733c3f7647ca211c6aca12bf629395754a71b3997ac87b9510dd.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/plugin-lifecycle-discovery",
+      "revision": 14,
+      "digest": "a02284455b8f8e9fc2563b35a2493a3bb5397421b34e7a0ba738ef17acfc4c1c",
+      "path": "Data Doc/Knowledge Records/shared/plugin-lifecycle-discovery/a02284455b8f8e9fc2563b35a2493a3bb5397421b34e7a0ba738ef17acfc4c1c.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/scaffold-inventory",
+      "revision": 29,
+      "digest": "d2aad5f75b05aa6c038101ac5410e0f3de842d8fd0a2aa362a1a90babdb643b7",
+      "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/d2aad5f75b05aa6c038101ac5410e0f3de842d8fd0a2aa362a1a90babdb643b7.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+      "revision": 24,
+      "digest": "3e3442f371685ec0375fbf1a667bb2e417dad441e6d35d8ea66a34203d9d88ba",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/3e3442f371685ec0375fbf1a667bb2e417dad441e6d35d8ea66a34203d9d88ba.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/structural-diff",
+      "revision": 16,
+      "digest": "21ebd1547c5dd5ab79c3cef9137b2d729bac0ce4df120cc1b261bb6bb633c1fb",
+      "path": "Data Doc/Knowledge Records/shared/structural-diff/21ebd1547c5dd5ab79c3cef9137b2d729bac0ce4df120cc1b261bb6bb633c1fb.json",
+      "status": "reviewed"
+    }
+  ],
+  "functionalCatalogs": [
+    {
+      "runtime": "dev",
+      "path": "Data Doc/Knowledge Records/dev/functional-catalog/cb4d641100af39f40836278bd5372269f295ab38c27105cfca009cd56ab93216.json",
+      "revision": 35,
+      "digest": "cb4d641100af39f40836278bd5372269f295ab38c27105cfca009cd56ab93216",
+      "sources": 86,
+      "context": 5
+    },
+    {
+      "runtime": "prod",
+      "path": "Data Doc/Knowledge Records/prod/functional-catalog/e8116b6092d6d4637f40d928559c3a3d8d327f55a84ea4d368de419e420f9857.json",
+      "revision": 34,
+      "digest": "e8116b6092d6d4637f40d928559c3a3d8d327f55a84ea4d368de419e420f9857",
+      "sources": 72,
+      "context": 5
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/a7f7416bdddd776f4e0b00063ff6fc8b422862d5ac26d852a404c6823dbc6aa8.json",
+      "revision": 33,
+      "digest": "a7f7416bdddd776f4e0b00063ff6fc8b422862d5ac26d852a404c6823dbc6aa8",
+      "sources": 26,
+      "context": 5
+    },
+    {
+      "runtime": "rumo",
+      "path": "Data Doc/Knowledge Records/rumo/functional-catalog/3cdb158d01c68c583788f4acbb343b6ad849e96cd501b0354d654aeb46813e3f.json",
+      "revision": 33,
+      "digest": "3cdb158d01c68c583788f4acbb343b6ad849e96cd501b0354d654aeb46813e3f",
+      "sources": 49,
+      "context": 5
+    }
+  ],
+  "currentRecords": 29,
+  "staleRecords": 0,
+  "reviewPlan": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  },
+  "registryKnowledge": {
+    "status": "current",
+    "reference": "shared/architecture-registry-and-scaffold",
+    "revision": 38,
+    "digest": "c9ac53a73e8717502762cd738137c65ec254fd765a8f0fc304aa53d71f73e5e6",
+    "recordHash": "94f76afe8475441d37ebfc61fb656786f1d6217360b2c3bdab7c26f09674cfbe",
+    "sources": [
+      {
+        "path": "tools/orbit/architecture/registry.mjs",
+        "sha256": "9bc29abaef6f01cbdc29d6a96581bf3b24cfa73372a8e1027ab4b17bc26efe3d"
+      },
+      {
+        "path": "tools/orbit/architecture/component-metadata.mjs",
+        "sha256": "1c9f074c71a983244d27a302ffed9793285899d8abbf03802f1224940eeb8a8d"
+      }
+    ],
+    "authority": "delivery-review-receipt"
+  },
+  "registryServed": {
+    "http": 200,
+    "views": 25,
+    "compactor": "implemented",
+    "instrumentation": [
+      "compactor"
+    ],
+    "sha256": "daed9176ca9ca9686213d7d323ab5ddd79ce0a45314ec6d703b57532452b8795"
+  },
+  "coveragePlan": {
+    "schemaVersion": 1,
+    "operation": "coverage-plan",
+    "readOnly": true,
+    "scope": "main",
+    "total": 67,
+    "complete": 55,
+    "pending": 12,
+    "classifications": {
+      "predominantly-deterministic": 4,
+      "mixed": 7,
+      "external-semantic": 1,
+      "unclassified": 0
+    },
+    "validatedPercent": 82.1,
+    "completionPercent": 82.1,
+    "deterministicPendingPercent": 33.3,
+    "conditionalCoveragePercent": 88.1,
+    "deterministicBatches": [
+      {
+        "id": "budget",
+        "requirements": [
+          "20"
+        ]
+      },
+      {
+        "id": "observability",
+        "requirements": [
+          "42",
+          "43"
+        ]
+      },
+      {
+        "id": "delivery-evidence",
+        "requirements": [
+          "57"
+        ]
+      }
+    ],
+    "reviewQueue": [
+      {
+        "id": "1",
+        "classification": "mixed"
+      },
+      {
+        "id": "4",
+        "classification": "mixed"
+      },
+      {
+        "id": "9",
+        "classification": "mixed"
+      },
+      {
+        "id": "32",
+        "classification": "mixed"
+      },
+      {
+        "id": "46",
+        "classification": "mixed"
+      },
+      {
+        "id": "48",
+        "classification": "mixed"
+      },
+      {
+        "id": "49",
+        "classification": "external-semantic"
+      },
+      {
+        "id": "56",
+        "classification": "mixed"
+      }
+    ],
+    "pendingRequirements": [
+      {
+        "id": "1",
+        "title": "Missão integral",
+        "status": "PARCIAL",
+        "remaining": "Fechar os requisitos parciais e o fluxo integrado sem confundir entrega de componentes com homologação integral.",
+        "classification": "mixed"
+      },
+      {
+        "id": "4",
+        "title": "Arquitetura em camadas",
+        "status": "PARCIAL",
+        "remaining": "Dos 1.522 nós sem papel identificado, 1.490 fontes observadas agrupam-se em 453 fontes distintas; 32 nós sem texto observado. Fachadas de compatibilidade, adaptadores HTTP e serviços mistos ainda requerem conciliação.",
+        "classification": "mixed"
+      },
+      {
+        "id": "9",
+        "title": "PCE",
+        "status": "PARCIAL",
+        "remaining": "Interpretar conflitos semânticos e identificar equivalência entre afirmações textualmente diferentes quando houver evidência suficiente. A propagação MDD, plano OKE e versionamento seletivo de equivalência exata estão operacionais.",
+        "classification": "mixed"
+      },
+      {
+        "id": "20",
+        "title": "Token Budget Manager",
+        "status": "PARCIAL",
+        "remaining": "Homologar medição e interrupção de um turno interativo real do provedor e escalonamento transversal. O orçamento técnico, prompts, assistência genérica, planejamento interativo e agentes operacionais já dispõem de controle por etapa e recibos persistidos.",
+        "classification": "predominantly-deterministic"
+      },
+      {
+        "id": "32",
+        "title": "Diff Analyzer",
+        "status": "PARCIAL",
+        "remaining": "Completar interpretação semântica de efeitos comportamentais e homologar promoção integral. Os dois pontos calculados observados agora têm destinos candidatos por configuração; carregadores indiretos e efetiva execução exigem evidências próprias.",
+        "classification": "mixed"
+      },
+      {
+        "id": "42",
+        "title": "Telemetry Engine",
+        "status": "PARCIAL",
+        "remaining": "Completar retenção e cobertura de I/O, recursos por operação, cache e componentes não instrumentados. Recursos globais dos quatro processos e taxas por conexão já estão observados no OAM.",
+        "classification": "predominantly-deterministic"
+      },
+      {
+        "id": "43",
+        "title": "Métricas por componente",
+        "status": "PARCIAL",
+        "remaining": "Expandir métricas nativas aos componentes ainda sem fontes específicas. O painel apresenta recursos globais e taxas médias por relação observada, sem atribuir medidas globais a demandas filtradas.",
+        "classification": "predominantly-deterministic"
+      },
+      {
+        "id": "46",
+        "title": "Prompt Engine",
+        "status": "PARCIAL",
+        "remaining": "Homologar MCP externo histórico e completar extração de wrappers que ainda pertencem aos hosts.",
+        "classification": "mixed"
+      },
+      {
+        "id": "48",
+        "title": "Práticas transversais",
+        "status": "PARCIAL",
+        "remaining": "Consolidar LLMOps e agentes colaboradores em fluxo integrado real.",
+        "classification": "mixed"
+      },
+      {
+        "id": "49",
+        "title": "Produtos e plugins",
+        "status": "PARCIAL",
+        "remaining": "Concluir as integrações externas ainda parciais nos respectivos contratos, como a sessão OLX dependente de CAPTCHA/2FA e os dados reais Pluggy dependentes das credenciais do provedor. Os catálogos e testes de fixture estão disponíveis.",
+        "classification": "external-semantic"
+      },
+      {
+        "id": "56",
+        "title": "Definition of Done",
+        "status": "PARCIAL",
+        "remaining": "Há requisitos essenciais ainda parciais e ausência de prova integral. Goal ativo.",
+        "classification": "mixed"
+      },
+      {
+        "id": "57",
+        "title": "Saída final",
+        "status": "PARCIAL",
+        "remaining": "Entregar síntese final após fechamento do Goal.",
+        "classification": "predominantly-deterministic"
+      }
+    ],
+    "resolvedSinceClassification": [
+      "10",
+      "21",
+      "36",
+      "53",
+      "54"
+    ],
+    "measuredTokenSavings": null,
+    "limitations": [
+      "Classifications are reviewed inputs, not inferred permissions or proof of completion.",
+      "Technical verification and acceptance remain required for each item."
+    ]
+  },
+  "efficiencyRegisterCheck": "passed",
+  "limitHandling": "A revisão histórica de eficiência manteve o recibo anterior de gate de inventário na cadeia de versões enquanto o conjunto atual de referências continua limitado a 100."
+}

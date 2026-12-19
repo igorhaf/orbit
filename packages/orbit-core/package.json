@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.189",
+  "version": "1.19.191",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -617,6 +617,10 @@
       {
         "source": "src/execution/context-compiler-host.ts",
         "target": "apps/api/src/execution/context-compiler-host.ts"
+      },
+      {
+        "source": "src/execution/context-compactor.ts",
+        "target": "apps/api/src/execution/context-compactor.ts"
       },
       {
         "source": "src/execution/context-compiler.spec.ts",

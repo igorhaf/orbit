@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "authority": "approved",
+  "source": "GOAL - 001; sucessão da especificação aprovada V15, incluindo compactação lexical e semântica e telemetria persistida no OAM.",
+  "sharedPackages": [
+    {
+      "id": "@orbit/core-source",
+      "version": "1.19.191"
+    },
+    {
+      "id": "@orbit/ui-source",
+      "version": "1.4.160"
+    },
+    {
+      "id": "@orbit/cards-source",
+      "version": "1.2.21"
+    },
+    {
+      "id": "@orbit/observability-source",
+      "version": "1.0.37"
+    },
+    {
+      "id": "@orbit/prompts-source",
+      "version": "1.0.21"
+    }
+  ],
+  "runtimes": [
+    {
+      "id": "dev",
+      "telemetry": {
+        "sourceAvailable": true,
+        "metricsAvailable": true
+      },
+      "webPort": 3001,
+      "apiPort": 4001
+    },
+    {
+      "id": "prod",
+      "telemetry": {
+        "sourceAvailable": true,
+        "metricsAvailable": true
+      },
+      "webPort": 3000,
+      "apiPort": 4000
+    },
+    {
+      "id": "rumo",
+      "telemetry": {
+        "sourceAvailable": true,
+        "metricsAvailable": true
+      },
+      "webPort": 3012,
+      "apiPort": 4012
+    },
+    {
+      "id": "gastro-oceanica",
+      "telemetry": {
+        "sourceAvailable": true,
+        "metricsAvailable": true
+      },
+      "webPort": 3011,
+      "apiPort": 4011
+    }
+  ]
+}

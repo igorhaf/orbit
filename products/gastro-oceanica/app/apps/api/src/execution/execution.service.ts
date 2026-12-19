@@ -7,6 +7,7 @@ import {HistoricalKnowledgeUnavailable} from './knowledge-record-host';
 import {historicalKnowledgeRequest} from './knowledge-history-contract';
 import {compareKnowledgeSelection,knowledgeComparisonBaselines,priorKnowledgeReview,reviewedKnowledgeProvenance} from './knowledge-consistency';
 import {contextRetentionPolicy} from './context-retention';
+import {contextCompactionForManifest} from './context-compactor';
 import type {KnowledgeRetrievalPolicy} from './knowledge-retrieval';
 import {cardContextBridgePolicyFromHost,contextBridgePolicyForManifest,bridgeConfiguration,openContextBridge,type ContextBridgeExecutorHandle} from './context-bridge-host';
 import {ContextManifestRepository,compareContextManifest,ContextManifest,createContextManifest,hashContextText,hashContextValue,assertContextManifestIntegrity,type ContextObject} from './context-manifest';
@@ -345,10 +346,10 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     }catch(error){await client.query('ROLLBACK').catch(()=>undefined);throw error}finally{await client.query('SELECT pg_advisory_unlock(hashtext($1))',[id]).catch(()=>undefined);client.release()}
     if(changed){const board=await this.db.one<{board_id:string}>('SELECT board_id FROM lists WHERE id=(SELECT list_id FROM cards WHERE id=$1)',[local.card_id]);if(board)this.events.boardChanged(board.board_id,'orbit')}
   }
-  private async resolved(config:ExecutionConfig,card:{id:string;title:string;description:string;card_revision?:number;workspace_id?:string},user:string,compilerPolicy?:ContextCompilerPolicy|null,knowledgePolicy?:KnowledgeRetrievalPolicy|null,memorySelection?:ReturnType<typeof operationalMemorySelection>,semanticSelection?:ReturnType<typeof semanticSelectionForManifest>){
+  private async resolved(config:ExecutionConfig,card:{id:string;title:string;description:string;card_revision?:number;workspace_id?:string},user:string,compilerPolicy?:ContextCompilerPolicy|null,knowledgePolicy?:KnowledgeRetrievalPolicy|null,memorySelection?:ReturnType<typeof operationalMemorySelection>,semanticSelection?:ReturnType<typeof semanticSelectionForManifest>,compactionSelection?:ReturnType<typeof contextCompactionForManifest>){
     if(!config.project_id)throw new Error('Selecione um projeto.');
     const project=await this.projects.get(config.project_id,user);
-    const context=await this.context.build(project,config,card,user,{workspaceId:card.workspace_id,compilerPolicy,knowledgePolicy,memorySelection,semanticSelection});
+    const context=await this.context.build(project,config,card,user,{workspaceId:card.workspace_id,compilerPolicy,knowledgePolicy,memorySelection,semanticSelection,compactionSelection});
     config.executor=context.executor;
     const executor=this.executors.get(context.executor),action=executor.actions.find(x=>x.id===config.action);
     if(!action)throw new Error('Ação não registrada para este executor.');
@@ -403,7 +404,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     const identity=record.manifest.identity;
     if(identity.runtimeId!==orbitContextRuntime||identity.projectId!==sourceProjectId||identity.cardId!==sourceCardId||identity.actorId!==actorId||identity.cardRevision!==payload.cardRevision||identity.workspaceId!==(card.workspace_id??null))throw new HttpException('Manifesto fora do escopo atual.',403);
     const compilerPolicy=compilerPolicyForManifest(record.manifest);
-    const resolved=await this.resolved(config,card,actorId,compilerPolicy,knowledgePolicyForManifest(record.manifest),operationalMemorySelection(record.manifest),semanticSelectionForManifest(record.manifest));
+    const resolved=await this.resolved(config,card,actorId,compilerPolicy,knowledgePolicyForManifest(record.manifest),operationalMemorySelection(record.manifest),semanticSelectionForManifest(record.manifest),contextCompactionForManifest(record.manifest));
     if(hashContextText(resolved.context.prompt)!==promptHash||record.manifest.material.promptHash!==promptHash)throw new HttpException('O contexto compilado mudou desde a captura.',409);
     const observed=await this.preparedContextManifest(sourceRunId,resolved.project,resolved.context,config,card,actorId,undefined,undefined,record.manifest);
     if(compareContextManifest(record.manifest,currentContext(observed)).status!=='compatible')throw new HttpException('As fontes do contexto mudaram; gere uma nova execução.',409);
@@ -473,7 +474,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     const card=await this.card(id,user);let config:ExecutionConfig;
     try{
       config=validateConfig(input);
-      if(config.enabled)await this.resolved(config,{...card,description:''},user,undefined,undefined,undefined,null);
+      if(config.enabled)await this.resolved(config,{...card,description:''},user,undefined,undefined,undefined,null,null);
       else if(config.project_id){const project=await this.projects.get(config.project_id,user);await safePath(project.root,config.working_directory,'directory')}
     }catch(error){throw new HttpException({message:redact((error as Error).message)},400)}
     const client=await this.db.pool.connect();try{
@@ -523,7 +524,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         const facet=await readDevelopmentSnapshot(this.db,card.id);
         if(!run.input.development_facet || !facet)throw new Error('Snapshot de Desenvolvimento indisponível.');
         const technicalCard={...card,title:redact(card.title),description:developmentDemand(facet)};
-        const config=revalidateExecutionConfiguration(await this.config(run.card_id),run.input.config,record.manifest),resolved=await this.resolved(config,technicalCard,user,compilerPolicyForManifest(record.manifest),knowledgePolicyForManifest(record.manifest),operationalMemorySelection(record.manifest),semanticSelectionForManifest(record.manifest));
+        const config=revalidateExecutionConfiguration(await this.config(run.card_id),run.input.config,record.manifest),resolved=await this.resolved(config,technicalCard,user,compilerPolicyForManifest(record.manifest),knowledgePolicyForManifest(record.manifest),operationalMemorySelection(record.manifest),semanticSelectionForManifest(record.manifest),contextCompactionForManifest(record.manifest));
         const observed=await this.preparedContextManifest(id,project,resolved.context,config,card,user,run.input.checkout_request,undefined,record.manifest);
         live=compareContextManifest(record.manifest,currentContext(observed));
       }else{
@@ -659,7 +660,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       if(recovery?.strategy==='model_escalation'&&modelRouting?.strategy!=='capacity_escalation')throw new HttpException({code:'recovery_model_unavailable',message:'Nenhum modelo autorizado com capacidade comprovadamente superior foi selecionado.'},409);
       if(recoveryPolicy&&hashContextValue(projectRecoveryPolicy(prepared.project.config))!==hashContextValue(recoveryPolicy))throw new Error('A política de recuperação mudou durante a preparação.');
       preparedManifest=await this.preparedContextManifest('pending',prepared.project,prepared.context,config,card,user,checkoutRequest,technicalBefore,undefined,agentResolution,modelRouting,tokenBudget,hashContextValue(initialConfig),recovery);
-      const checked=await this.resolved(config,technicalCard,user,undefined,undefined,operationalMemorySelection(preparedManifest),semanticSelectionForManifest(preparedManifest));
+      const checked=await this.resolved(config,technicalCard,user,undefined,undefined,operationalMemorySelection(preparedManifest),semanticSelectionForManifest(preparedManifest),contextCompactionForManifest(preparedManifest));
       const confirmed=await this.preparedContextManifest('pending',checked.project,checked.context,config,card,user,checkoutRequest,undefined,undefined,agentResolution,modelRouting,tokenBudget,hashContextValue(initialConfig),recovery);
       if(compareContextManifest(preparedManifest,currentContext(confirmed)).status!=='compatible')throw new Error('O contexto mudou durante a preparação; reconciliação necessária.');
       if(checkoutRequest)await validateIsolationRequest({...prepared.project,workspace_id:card.workspace_id},checkoutRequest);
@@ -773,7 +774,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       catch(error){if(contextRecord)await this.contextManifests.observe(contextRecord.id,{phase:'started',compatibility:{status:'changed',changes:['compilation:policy'],reasons:['A política de compilação do host mudou ou foi desativada.']}});throw error;}
       try{knowledgePolicy=knowledgePolicyForManifest(contextRecord?.manifest??null);}
       catch(error){if(contextRecord)await this.contextManifests.observe(contextRecord.id,{phase:'started',compatibility:{status:'changed',changes:['knowledge:policy'],reasons:['A política capturada de recuperação mudou ou foi desativada.']}});throw error;}
-      const resolved=await this.resolved(run.input.config,capturedCard,run.user_id,compilerPolicy,knowledgePolicy,operationalMemorySelection(contextRecord?.manifest),semanticSelectionForManifest(contextRecord?.manifest));
+      const resolved=await this.resolved(run.input.config,capturedCard,run.user_id,compilerPolicy,knowledgePolicy,operationalMemorySelection(contextRecord?.manifest),semanticSelectionForManifest(contextRecord?.manifest),contextCompactionForManifest(contextRecord?.manifest));
       let {project,context}=resolved;const executor=resolved.executor;
       const checkoutRequest=run.input.checkout_request;
       if(checkoutRequest){
@@ -795,7 +796,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         const authorized=await this.projects.get(project.id,run.user_id);
         if(authorized.root!==(project.authorizationRoot||project.root))throw new Error('A raiz autorizada do projeto mudou durante a espera.');
         const selectedProject=project.authorizationRoot?{...authorized,authorizationRoot:authorized.root,root:project.root,resourcesRoot:project.resourcesRoot}:authorized;
-        context=await this.context.build(selectedProject,run.input.config,capturedCard,run.user_id,{workspaceId:card.workspace_id,compilerPolicy:compilerPolicyForManifest(contextRecord?.manifest??null),knowledgePolicy:knowledgePolicyForManifest(contextRecord?.manifest??null),memorySelection:operationalMemorySelection(contextRecord?.manifest),semanticSelection:semanticSelectionForManifest(contextRecord?.manifest)});
+        context=await this.context.build(selectedProject,run.input.config,capturedCard,run.user_id,{workspaceId:card.workspace_id,compilerPolicy:compilerPolicyForManifest(contextRecord?.manifest??null),knowledgePolicy:knowledgePolicyForManifest(contextRecord?.manifest??null),memorySelection:operationalMemorySelection(contextRecord?.manifest),semanticSelection:semanticSelectionForManifest(contextRecord?.manifest),compactionSelection:contextCompactionForManifest(contextRecord?.manifest)});
         const activeCard=await this.card(run.card_id,run.user_id);
         if(activeCard.card_revision!==run.card_revision||activeCard.workspace_id!==card.workspace_id)throw new Error('A demanda ou workspace mudou antes da entrega do contexto.');
         const observed=await this.preparedContextManifest(run.id,project,context,run.input.config,capturedCard,run.user_id,checkoutRequest,undefined,contextRecord.manifest);
@@ -844,7 +845,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         const currentConfig=revalidateExecutionConfiguration(await this.config(run.card_id),run.input.config,contextRecord.manifest);
         const facet=await readDevelopmentSnapshot(this.db,run.card_id);
         assertDevelopmentSnapshot(facet,capturedFacet.revision,capturedFacet);
-        const observed=await this.context.build(currentProject,currentConfig,{...activeCard,title:redact(activeCard.title),description:developmentDemand(facet)},run.user_id,{workspaceId:activeCard.workspace_id,compilerPolicy:compilerPolicyForManifest(contextRecord.manifest),knowledgePolicy:knowledgePolicyForManifest(contextRecord.manifest),memorySelection:operationalMemorySelection(contextRecord.manifest),semanticSelection:semanticSelectionForManifest(contextRecord.manifest)});
+        const observed=await this.context.build(currentProject,currentConfig,{...activeCard,title:redact(activeCard.title),description:developmentDemand(facet)},run.user_id,{workspaceId:activeCard.workspace_id,compilerPolicy:compilerPolicyForManifest(contextRecord.manifest),knowledgePolicy:knowledgePolicyForManifest(contextRecord.manifest),memorySelection:operationalMemorySelection(contextRecord.manifest),semanticSelection:semanticSelectionForManifest(contextRecord.manifest),compactionSelection:contextCompactionForManifest(contextRecord.manifest)});
         return this.preparedContextManifest(run.id,currentProject,observed,currentConfig,activeCard,run.user_id,checkoutRequest,undefined,contextRecord.manifest);
       });
       await lease.assertActive();
@@ -858,7 +859,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         }},async(checkout,lease)=>{
           const original=project;
           project={...original,authorizationRoot:original.root,root:checkout.root,resourcesRoot:resolve(checkout.root,relative(original.root,original.resourcesRoot))};
-          context=await this.context.build(project,run.input.config,capturedCard,run.user_id,{workspaceId:card.workspace_id,compilerPolicy:compilerPolicyForManifest(contextRecord?.manifest??null),knowledgePolicy:knowledgePolicyForManifest(contextRecord?.manifest??null),memorySelection:operationalMemorySelection(contextRecord?.manifest),semanticSelection:semanticSelectionForManifest(contextRecord?.manifest)});
+          context=await this.context.build(project,run.input.config,capturedCard,run.user_id,{workspaceId:card.workspace_id,compilerPolicy:compilerPolicyForManifest(contextRecord?.manifest??null),knowledgePolicy:knowledgePolicyForManifest(contextRecord?.manifest??null),memorySelection:operationalMemorySelection(contextRecord?.manifest),semanticSelection:semanticSelectionForManifest(contextRecord?.manifest),compactionSelection:contextCompactionForManifest(contextRecord?.manifest)});
           await withIsolatedExecution({runId:run.id,queue:'card_runs',root:checkout.root,baseCommit:checkoutRequest.baseCommit,cardRevision:run.card_revision??null},()=>executeProtected(lease));
         });
       }else{

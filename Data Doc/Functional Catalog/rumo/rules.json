@@ -215,7 +215,7 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 213,
-          "sha256": "686ee8c3e33132ddfa2c63d221c09e396b41b5e24bcc2d100fd2dedf5b520621"
+          "sha256": "e2b5642c57ae726eb691864dfc9303b7cec6810ef40dbb06c1a9d426a676967b"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
@@ -292,7 +292,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 54,
-          "sha256": "51f81296dbe53d984935a8432d8870b88924ec5088072678169d5740941935ef"
+          "sha256": "cf19c30f3473e318034399f2e1ae319fe0b673a337ada45d900095f3a110bba4"
         }
       ]
     },

@@ -21,11 +21,11 @@ export function normalizeRuntimeResources(value:unknown):RuntimeResourceSample|n
   if(row.source!=='node-api-process'||typeof row.observedAt!=='string'||row.observedAt.length>40||!Number.isFinite(Date.parse(row.observedAt))||Object.keys(row).length!==measurements.length+2||measurements.some(key=>typeof row[key]!=='number'||!Number.isSafeInteger(row[key])||Number(row[key])<0)||Number(row.heapUsedBytes)>Number(row.heapTotalBytes))return null;
   return {source:'node-api-process',observedAt:row.observedAt,rssBytes:Number(row.rssBytes),heapUsedBytes:Number(row.heapUsedBytes),heapTotalBytes:Number(row.heapTotalBytes),externalBytes:Number(row.externalBytes),cpuUserMicros:Number(row.cpuUserMicros),cpuSystemMicros:Number(row.cpuSystemMicros),uptimeSeconds:Number(row.uptimeSeconds)};
 }
-const observabilityComponents=['orchestrator','recovery','arp','router','budget','operational_agents','prompt_engine','marketplace','delivery','gate','context-bridge','context-compiler','card_dependencies','card_succession','tools','independent_validation','lexical','graph','knowledge_record_host','memory','discovery_journal','discovery_review','dsr','semantic','psr','kr','oke','da'];
+const observabilityComponents=['orchestrator','recovery','arp','router','budget','operational_agents','prompt_engine','marketplace','delivery','gate','context-bridge','context-compiler','compactor','card_dependencies','card_succession','tools','independent_validation','lexical','graph','knowledge_record_host','memory','discovery_journal','discovery_review','dsr','semantic','psr','kr','oke','da'];
 export function isObservabilityComponent(value:unknown):value is string{return typeof value==='string'&&observabilityComponents.includes(value)}
 export const observabilitySubsystems={
   execution:['orchestrator','recovery','arp','router','budget','operational_agents','prompt_engine','tools','independent_validation','card_dependencies','card_succession'],
-  knowledge:['context-bridge','context-compiler','lexical','semantic','graph','memory','discovery_journal','discovery_review','kr','oke','knowledge_record_host'],
+  knowledge:['context-bridge','context-compiler','compactor','lexical','semantic','graph','memory','discovery_journal','discovery_review','kr','oke','knowledge_record_host'],
   reconciliation:['delivery','gate','psr','dsr','da'],
   marketplace:['marketplace'],
 } as const;
@@ -400,6 +400,12 @@ export function contextTransferEventsSql(source:'forge'|'workspace'|'product'){
   return `SELECT (${prefix('compiler')}||m.id)::text,'context-compiler','compiled_manifest','ready',m.card_id,m.run_id,m.project_id,m.card_revision,${identity},m.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
     FROM context_run_manifests m ${principals('m')} WHERE m.created_at>=${since} AND m.manifest #>> '{configuration,contextCompilation,status}'='ready'
     UNION ALL
+    SELECT (${prefix('compactor')}||m.id)::text,'compactor',CASE WHEN m.manifest #> '{configuration,contextCompilation,compactions}' @> '[{"method":"semantic"}]'::jsonb THEN 'semantic_compaction'
+      WHEN m.manifest #> '{configuration,contextCompilation,compactions}' @> '[{"method":"lexical"}]'::jsonb THEN 'lexical_compaction'
+      WHEN m.manifest #>> '{configuration,contextCompilation,metrics,originalEligibleEstimatedTokens}' IS DISTINCT FROM m.manifest #>> '{configuration,contextCompilation,metrics,compiledEstimatedTokens}' THEN 'deterministic_compaction' ELSE 'no_compaction' END,'recorded',m.card_id,m.run_id,m.project_id,m.card_revision,${identity},m.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
+    FROM context_run_manifests m ${principals('m')} WHERE m.created_at>=${since} AND m.manifest #>> '{configuration,contextCompilation,status}'='ready' AND m.manifest #>> '{configuration,contextCompilation,metrics,estimator}'='utf8-bytes-upper-bound/1'
+      AND m.manifest #>> '{configuration,contextCompilation,metrics,originalEligibleEstimatedTokens}' ~ '^[0-9]{1,9}$' AND m.manifest #>> '{configuration,contextCompilation,metrics,compiledEstimatedTokens}' ~ '^[0-9]{1,9}$'
+    UNION ALL
     SELECT (${prefix('delivery')}||v.id)::text,'context-compiler','adapter_delivery',v.status,m.card_id,m.run_id,m.project_id,m.card_revision,${identity},v.observed_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
     FROM context_manifest_verifications v JOIN context_run_manifests m ON m.id=v.manifest_id ${principals('m')} WHERE v.phase='delivered' AND v.observed_at>=${since}
     UNION ALL
@@ -408,6 +414,49 @@ export function contextTransferEventsSql(source:'forge'|'workspace'|'product'){
     UNION ALL
     SELECT (${prefix('lexical')}||m.id)::text,'lexical','retrieval_'||(m.manifest #>> '{configuration,knowledgeRetrieval,status}'),m.manifest #>> '{configuration,knowledgeRetrieval,status}',m.card_id,m.run_id,m.project_id,m.card_revision,${identity},m.created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
     FROM context_run_manifests m ${principals('m')} WHERE m.created_at>=${since} AND m.manifest #>> '{configuration,knowledgeRetrieval,status}' IN ('matched','no_match','insufficient_corpus')`;
+}
+
+const compactionCounterNames=['compactionOriginalEstimatedBytes','compactionDeliveredEstimatedBytes','compactionSavedEstimatedBytes','compactionLexicalBlocks','compactionSemanticBlocks','compactionSemanticAttempts','compactionExcerptOriginalEstimatedBytes','compactionExcerptDeliveredEstimatedBytes'] as const;
+export type CompactionCounters=Record<string,{sum:number|null;known:number;latest:number|null;latestAt:string}>;
+export function normalizeCompactionCounters(raw:unknown,events:number):CompactionCounters|null{
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+  const value=raw as Record<string,unknown>,result:CompactionCounters={};
+  const keys=Object.keys(value);if(keys.length!==compactionCounterNames.length||keys.some(key=>!compactionCounterNames.includes(key as typeof compactionCounterNames[number])))return null;
+  const count=(item:unknown):item is number=>typeof item==='number'&&Number.isSafeInteger(item)&&item>=0;
+  for(const key of compactionCounterNames){
+    const item=value[key] as Record<string,unknown>|undefined;
+    if(!item||typeof item!=='object'||Array.isArray(item)||!count(item.known)||item.known>events||typeof item.latestAt!=='string'||!Number.isFinite(Date.parse(item.latestAt))||item.sum!==null&&!count(item.sum)||item.latest!==null&&!count(item.latest)||item.known===0&&item.sum!==null||item.known>0&&item.sum===null||item.latest!==null&&(item.known===0||item.sum===null||Number(item.latest)>Number(item.sum)))return null;
+    result[key]={sum:item.sum as number|null,known:item.known,latest:item.latest as number|null,latestAt:item.latestAt};
+  }
+  return result;
+}
+
+/** Measurements are estimated UTF-8 volumes from the sealed compilation, never
+ * provider-billed tokens. The filtered event set is the authority for scope. */
+export function compactionWindowCtes(){
+ const integer=(value:string)=>`CASE WHEN (${value}) ~ '^[0-9]{1,9}$' THEN (${value})::bigint END`;
+ const id=`CASE WHEN right(f.id,36) ~* '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' THEN right(f.id,36)::uuid END`;
+ const metrics="m.manifest #> '{configuration,contextCompilation,metrics}'";
+ const compactions="m.manifest #> '{configuration,contextCompilation,compactions}'";
+ const decisions="m.manifest #> '{configuration,contextCompilation,decisions}'";
+ const original=integer(`${metrics}->>'originalEligibleEstimatedTokens'`),delivered=integer(`${metrics}->>'compiledEstimatedTokens'`);
+ const excerptOriginal=integer("d.value->>'originalEstimatedTokens'"),excerptDelivered=integer("d.value->>'deliveredEstimatedTokens'");
+ return `compaction_receipts AS (
+    SELECT f.product,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,f.observed_at) bucket,f.id,f.observed_at,
+      ${original} AS original_bytes,${delivered} AS delivered_bytes,
+      (SELECT count(*) FROM jsonb_array_elements(CASE WHEN jsonb_typeof(${compactions})='array' THEN ${compactions} ELSE '[]'::jsonb END) value WHERE value->>'method'='lexical') AS lexical_blocks,
+      (SELECT count(*) FROM jsonb_array_elements(CASE WHEN jsonb_typeof(${compactions})='array' THEN ${compactions} ELSE '[]'::jsonb END) value WHERE value->>'method'='semantic') AS semantic_blocks,
+      CASE WHEN m.manifest #>> '{configuration,contextCompaction,semantic,status}' IN ('matched','no_match','unavailable','provider_error') THEN 1 ELSE 0 END AS semantic_attempts,
+      excerpts.original_bytes AS excerpt_original,excerpts.delivered_bytes AS excerpt_delivered
+    FROM filtered f JOIN context_run_manifests m ON m.id=${id}
+    CROSS JOIN LATERAL (SELECT sum(${excerptOriginal}) AS original_bytes,sum(${excerptDelivered}) AS delivered_bytes FROM jsonb_array_elements(CASE WHEN jsonb_typeof(${decisions})='array' THEN ${decisions} ELSE '[]'::jsonb END) d(value) WHERE d.value->>'state'='partial' AND d.value->>'reason' IN ('lexical_documentary_compaction','semantic_documentary_compaction') AND ${excerptOriginal}>=${excerptDelivered}) excerpts
+    WHERE f.component='compactor' AND ${metrics}->>'estimator'='utf8-bytes-upper-bound/1'
+ ), compaction_counter_values AS (
+   SELECT product,bucket,id,observed_at,entry.key,entry.value FROM compaction_receipts
+   CROSS JOIN LATERAL (VALUES ('compactionOriginalEstimatedBytes',original_bytes),('compactionDeliveredEstimatedBytes',delivered_bytes),('compactionSavedEstimatedBytes',CASE WHEN original_bytes>=delivered_bytes THEN original_bytes-delivered_bytes END),('compactionLexicalBlocks',lexical_blocks),('compactionSemanticBlocks',semantic_blocks),('compactionSemanticAttempts',semantic_attempts::bigint),('compactionExcerptOriginalEstimatedBytes',excerpt_original),('compactionExcerptDeliveredEstimatedBytes',excerpt_delivered)) entry(key,value)
+ ), compaction_counter_sums AS (
+   SELECT product,bucket,key,jsonb_build_object('sum',sum(value),'known',count(value)::int,'latest',(array_agg(value ORDER BY observed_at DESC,id DESC))[1],'latestAt',max(observed_at)) AS metric FROM compaction_counter_values GROUP BY product,bucket,key
+ ), compaction_buckets AS (SELECT product,bucket,jsonb_object_agg(key,metric) counters FROM compaction_counter_sums GROUP BY product,bucket)`;
 }
 
 /** Scope is inherited from the filtered OAM event set. The UUID suffix links

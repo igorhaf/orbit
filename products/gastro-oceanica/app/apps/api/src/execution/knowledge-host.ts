@@ -245,12 +245,12 @@ export function semanticSelectionForManifest(manifest:ContextManifest|null|undef
  if(!captured||typeof captured!=='object'||Array.isArray(captured)||captured.schemaVersion!==1||!embeddingModelKnown(captured.model))throw new Error('Captura semântica inválida.');
  return captured as unknown as SemanticSelection;
 }
-export function semanticRanker(db:Pick<DatabasePort,'query'>,scope:ContextManifestIdentity,signal?:AbortSignal):SemanticRanker{
+export function semanticRanker(db:Pick<DatabasePort,'query'>,scope:ContextManifestIdentity,signal?:AbortSignal,purpose:'retrieval'|'compaction'='retrieval'):SemanticRanker{
  const embeddings=new OrbitEmbeddingsService(),service=new OrbitKnowledgeRetrievalService(db,embeddings);
  return {model:embeddings.descriptor.id,rank:async(query,candidates)=>{
   if(!scope.workspaceId||!service.isAvailable())return null;
   const text=redactContext(query).trim().slice(0,8000);if(!text)return [];
-  const ranked=await service.rank({workspaceId:scope.workspaceId,pluginId:'project-context',collectionId:hashContextValue({runtime:scope.runtimeId,project:scope.projectId,actor:scope.actorId})},text,candidates.map(candidate=>({key:candidate.id,text:redactContext(candidate.text),value:candidate.id})),6,signal);
+  const ranked=await service.rank({workspaceId:scope.workspaceId,pluginId:'project-context',collectionId:hashContextValue({runtime:scope.runtimeId,project:scope.projectId,actor:scope.actorId,...(purpose==='compaction'?{purpose}: {})})},text,candidates.map(candidate=>({key:candidate.id,text:redactContext(candidate.text),value:candidate.id})),6,signal);
   return ranked.map(row=>({id:row.value,score:Math.min(1,Math.max(0,row.score))}));
  }};
 }
@@ -278,7 +278,7 @@ export async function prepareProjectKnowledge(options:KnowledgeHostOptions&{scop
  }});
  await revalidateKnowledgeCandidates(host,catalog);
  const inputs=knowledgeCompileInputs(result);
- return {...inputs,result,metadata:{...knowledgeRetrievalMetadata(result),catalogPolicyHash:catalog.policyHash,catalogHash:catalog.catalogHash} as ContextObject};
+ return {...inputs,result,semanticSourceIds:catalog.semanticSourceIds??[],metadata:{...knowledgeRetrievalMetadata(result),catalogPolicyHash:catalog.policyHash,catalogHash:catalog.catalogHash} as ContextObject};
 }
 
 export class KnowledgeGraphSourceUnavailable extends Error {}

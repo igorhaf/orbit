@@ -49,7 +49,7 @@ const entries = [
   ['arp','Agent Resolution Pipeline','partial','packages/orbit-core/src/execution/agent-resolution.ts'],
   ['router','Model Router','partial','packages/orbit-core/src/execution/model-router.ts'],
   ['budget','Token Budget Manager','implemented','packages/orbit-core/src/execution/token-budget.ts'],
-  ['compactor','Context Compactor','partial','forge/app/apps/api/src/execution/context-compiler.ts'],
+  ['compactor','Context Compactor','implemented','forge/app/apps/api/src/execution/context-compactor.ts'],
   ['orchestrator','Execution Orchestrator','partial','packages/orbit-core/src/execution/execution.service.ts'],
   ['prompt_engine','Prompt Engine','partial','forge/app/apps/api/src/plugins/ai/prompt-sessions.ts'],
   ['delivery','Delivery Pipeline','partial','forge/app/apps/api/src/delivery/runner.ts'],

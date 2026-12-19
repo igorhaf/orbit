@@ -4,8 +4,8 @@
   "packages": [
     {
       "id": "@orbit/core-source",
-      "version": "1.19.189",
-      "integrity": "0f9e8872900fa73cb94714ebbf158e8de6e4bfc0109418b9e08a63a5111f5394",
+      "version": "1.19.191",
+      "integrity": "9baf4836d59ed6683194698b655634a86a937178fd25a75c59aa6431b31c820e",
       "files": {
         "apps/api/dev-watch-core.mjs": "19fc30df0e15b61ab3b6986bab67bfa8ba7fcef1c0ee89bc587eabef68275aba",
         "apps/api/sql/migrations/318_private_service_nonces.sql": "99e6d7c29c919b12a6bcee85bfec36dda5592ae2b9c3c3e555150758496fc167",
@@ -147,13 +147,14 @@
         "apps/api/src/execution/context-bridge-repository.ts": "d48f88c9758fc39945a19f54626ee4d0b2e8ae6fc111e0877b89c15055c096ce",
         "apps/api/src/execution/context-bridge.spec.ts": "1f80cc86cf20884a794771470fdccd37d09f5462d94fa80eae583a98a02d2af9",
         "apps/api/src/execution/context-bridge.ts": "c19e1ad33ac0b1545436f935224af0d0876e7d94870d79546fb32d61628d348e",
-        "apps/api/src/execution/context-builder.ts": "09d0c23b0210ac3b499d9fee809d137af0f62ef5338ee9571220c9a87793c5f2",
+        "apps/api/src/execution/context-builder.ts": "9dd75f9b23991200f313958caeab520efe1c064d7eeb3ad36ba90b528011daca",
         "apps/api/src/execution/operational-memory.ts": "bc2378193eb76b9cce457e74c0a2005faaa785ef1d6d12a561268a18eedd7ce6",
         "apps/api/src/execution/operational-memory.spec.ts": "b28e0f5ee35e2d22bbe0f6e6c6f59e70883fb0ce72f95c03fae5a3d2de3d0ecf",
         "apps/api/src/execution/context-compiler-host.spec.ts": "bbca9bead2dcdb191a00065bc33856ade33a755eddd5c00c2cefae3119e33c93",
         "apps/api/src/execution/context-compiler-host.ts": "7afa18f251e83848e6ec032485854d867840fd8e0027eb0742850ea60d2d9810",
-        "apps/api/src/execution/context-compiler.spec.ts": "d2f0a743dcd5fc518fa5c76856b272d5615b4b0db944fe866f36bf5a069d74b4",
-        "apps/api/src/execution/context-compiler.ts": "53b986bd7755fa16615b3d667575e577b766ae04c977473a83ff9ddf581ff5fa",
+        "apps/api/src/execution/context-compactor.ts": "b3f92498f19bf770ec76f27029d5ad88702b42ebb97297d2d7c1599f2b0dce54",
+        "apps/api/src/execution/context-compiler.spec.ts": "d620b155dec7ac94b39fd9761c90e2cb8da38cc99e7f52a0d958eaee068146ac",
+        "apps/api/src/execution/context-compiler.ts": "8b52725f182ce3f38c92a1878fdba7bc1c27c767afbb596c6410aba984c71698",
         "apps/api/src/execution/context-delivery.spec.ts": "4c722bdd2162a3c664c747e4bbda41398b9625413ca731c98d7adb5cc98466af",
         "apps/api/src/execution/context-delivery.ts": "dedd24ad8a1fa3921ae3f0699744892700cd1ed52a527a5d6ec12d71090ee6aa",
         "apps/api/src/execution/context-manifest.spec.ts": "e63a92f1e4bbcb07e0cf1d013c3d3ab4d1380eac9c481f08a932766153086a05",
@@ -183,7 +184,7 @@
         "apps/api/src/execution/execution.controller.spec.ts": "7f8eadaaf8da52750b12d6a7eb8d9906525070f96ae68ad7c9ac307837d5e91d",
         "apps/api/src/execution/execution.controller.ts": "32f80d5a4ff9b32a2fa1f17547b4f4537c4b6c2ca46f2aaf77f260828e704dc6",
         "apps/api/src/execution/execution.integration.spec.ts": "9641cab079ae8687460113206ea1b60721918e140528882bd78d52bca3d2f36d",
-        "apps/api/src/execution/execution.service.ts": "7b335f1f4cf701165dfc80522923fce7bf5cb22a872cc1138da4a35766ff3a20",
+        "apps/api/src/execution/execution.service.ts": "ec8ef01404ff1a20e52403f59d6a17258b4b4d7413356dba8db65b7bf341befe",
         "apps/api/src/execution/execution.spec.ts": "1434a3e209df44d3285f6ea56b551de405225c0ee3b384d506ae49bd570c4c8e",
         "apps/api/src/execution/file-scope.spec.ts": "2f42126992b6902d58a96a520e5fbad66172574c355d273322e81af881ba77d7",
         "apps/api/src/execution/file-scope.ts": "9e303ed1f6cadb479faa4f15e0a18b9839dc1a2d8236b9839814273b328446f0",
@@ -195,7 +196,7 @@
         "apps/api/src/execution/knowledge-bridge.spec.ts": "4dbd4de01593484c797af79c4158e412c45246904bcd377e1770162c3bf7326d",
         "apps/api/src/execution/knowledge-bridge.ts": "b38c2d0711fdce90374fbc19416fde05f260586610bb3b45a0057aa334d7becb",
         "apps/api/src/execution/knowledge-host.spec.ts": "56fca3325681877e1c5085df043a294ed1f0da965344ff51c41d69abb8b2d7b5",
-        "apps/api/src/execution/knowledge-host.ts": "686ee8c3e33132ddfa2c63d221c09e396b41b5e24bcc2d100fd2dedf5b520621",
+        "apps/api/src/execution/knowledge-host.ts": "e2b5642c57ae726eb691864dfc9303b7cec6810ef40dbb06c1a9d426a676967b",
         "apps/api/src/execution/knowledge-lexical-loader.ts": "9c0783976e9eb396d6b09ce91d5254ca057251fe4f3af29bcf3ff7eaea75aabc",
         "apps/api/src/execution/knowledge-lexical.d.ts": "ae5ba911e5e9ef5ce5b01da1e0bd5fa7a00365e28adb1ea6da9e77c1775040c5",
         "apps/api/src/execution/knowledge-lexical.js": "37b74548b46bddbff95cf2ca4443cd2d7145bde32576dead20782ec8fbbd7eee",
@@ -643,11 +644,11 @@
     },
     {
       "id": "@orbit/observability-source",
-      "version": "1.0.36",
-      "integrity": "7bfdbaa5d44892a4b832cf60e696faaf1ab76a4c941d0dfa419b86943c9ae61b",
+      "version": "1.0.37",
+      "integrity": "577080c4e5554cc6e1799a5212dd8020ec4ecf7db87a8a0a2e79a5a900f23cb5",
       "files": {
-        "apps/api/src/product-observability-contract.ts": "51f81296dbe53d984935a8432d8870b88924ec5088072678169d5740941935ef",
-        "apps/api/src/product-native-observability.ts": "2f152712a12e479fb95b48af6f2c5c2dd96bbf46ba6b347a778e46e07a918c11"
+        "apps/api/src/product-observability-contract.ts": "cf19c30f3473e318034399f2e1ae319fe0b673a337ada45d900095f3a110bba4",
+        "apps/api/src/product-native-observability.ts": "4fa8f8c3a775470a1b82ecd5a848eeb530513b58606ef8a8bdeae3968d78ffa3"
       }
     },
     {

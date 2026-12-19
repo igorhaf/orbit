@@ -521,6 +521,28 @@
       "evidence": [
         "Data Doc/GOAL_001_PCE_KNOWLEDGE_EQUIVALENCE_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "context-compactor-semantic-excerpt-volume",
+      "scope": "Mesmo bloco documental na prova real com modelo local, antes e após a compactação extrativa; estimativa em bytes UTF-8 do material renderizado.",
+      "unit": "bytes",
+      "basis": "deterministic-count",
+      "before": 955,
+      "after": 181,
+      "evidence": [
+        "Data Doc/GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "context-compactor-semantic-replay-requests",
+      "scope": "Reaplicação do mesmo manifesto, comparando as duas chamadas ao modelo local da captura com a ausência de novas chamadas no replay.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 2,
+      "after": 0,
+      "evidence": [
+        "Data Doc/GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json"
+      ]
     }
   ]
 }

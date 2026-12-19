@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.189",
+      "version": "1.19.191",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -670,6 +670,10 @@
         {
           "source": "src/execution/context-compiler-host.ts",
           "target": "apps/api/src/execution/context-compiler-host.ts"
+        },
+        {
+          "source": "src/execution/context-compactor.ts",
+          "target": "apps/api/src/execution/context-compactor.ts"
         },
         {
           "source": "src/execution/context-compiler.spec.ts",
@@ -2787,7 +2791,7 @@
     {
       "id": "@orbit/observability-source",
       "path": "packages/orbit-observability",
-      "version": "1.0.36",
+      "version": "1.0.37",
       "files": [
         {
           "source": "src/contract.ts",

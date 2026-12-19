@@ -4,17 +4,17 @@
   "readOnly": true,
   "runtime": "all",
   "scan": {
-    "files": 2571,
-    "parsed": 782,
-    "reused": 1789
+    "files": 2576,
+    "parsed": 783,
+    "reused": 1793
   },
-  "sourceFingerprint": "a57b911a9fb5ba5e231d882737c09541007d04a06c0166b9e3143493eea4ce6d",
-  "nodes": 4120,
-  "edges": 10069,
+  "sourceFingerprint": "a1e13f5fe3403bea6b67ce5e68f2871c9ec270103d43e013a7433925dbc34f9b",
+  "nodes": 4125,
+  "edges": 10103,
   "edgeCounts": {
-    "import": 7002,
+    "import": 7032,
     "configured-module": 5,
-    "projection": 2505,
+    "projection": 2509,
     "projected-import": 377,
     "plugin-dependency": 180
   },
@@ -107,13 +107,13 @@
       "from": "execution",
       "to": "execution",
       "kind": "import",
-      "count": 1481
+      "count": 1511
     },
     {
       "from": "execution",
       "to": "execution",
       "kind": "projection",
-      "count": 484
+      "count": 488
     },
     {
       "from": "execution",
@@ -361,7 +361,7 @@
       "from": "@orbit/core-source",
       "to": "@orbit/core-source",
       "kind": "import",
-      "count": 810
+      "count": 816
     },
     {
       "from": "@orbit/core-source",
@@ -469,7 +469,7 @@
       "from": "dev",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 445
+      "count": 446
     },
     {
       "from": "dev",
@@ -493,7 +493,7 @@
       "from": "dev",
       "to": "dev",
       "kind": "import",
-      "count": 1518
+      "count": 1524
     },
     {
       "from": "dev",
@@ -511,7 +511,7 @@
       "from": "gastro-oceanica",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 430
+      "count": 431
     },
     {
       "from": "gastro-oceanica",
@@ -535,7 +535,7 @@
       "from": "gastro-oceanica",
       "to": "gastro-oceanica",
       "kind": "import",
-      "count": 1433
+      "count": 1439
     },
     {
       "from": "gastro-oceanica",
@@ -595,7 +595,7 @@
       "from": "prod",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 431
+      "count": 432
     },
     {
       "from": "prod",
@@ -619,7 +619,7 @@
       "from": "prod",
       "to": "prod",
       "kind": "import",
-      "count": 1495
+      "count": 1501
     },
     {
       "from": "prod",
@@ -637,7 +637,7 @@
       "from": "rumo",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 441
+      "count": 442
     },
     {
       "from": "rumo",
@@ -661,7 +661,7 @@
       "from": "rumo",
       "to": "rumo",
       "kind": "import",
-      "count": 1562
+      "count": 1568
     },
     {
       "from": "rumo",
@@ -1597,6 +1597,25 @@
         "outgoing": 45
       },
       {
+        "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+        "sites": [
+          "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
+          "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+          "products/gastro-oceanica/app/apps/api/src/execution/knowledge-retrieval.ts",
+          "products/rumo/app/apps/api/src/execution/knowledge-retrieval.ts",
+          "workspace/app/apps/api/src/execution/knowledge-retrieval.ts"
+        ],
+        "owners": [
+          "@orbit/core-source",
+          "dev",
+          "gastro-oceanica",
+          "prod",
+          "rumo"
+        ],
+        "incoming": 34,
+        "outgoing": 20
+      },
+      {
         "source": "packages/orbit-core/src/plugins/notifications.ts",
         "sites": [
           "forge/app/apps/api/src/plugins/notifications.ts",
@@ -1709,25 +1728,6 @@
         ],
         "incoming": 9,
         "outgoing": 40
-      },
-      {
-        "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
-        "sites": [
-          "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
-          "packages/orbit-core/src/execution/knowledge-retrieval.ts",
-          "products/gastro-oceanica/app/apps/api/src/execution/knowledge-retrieval.ts",
-          "products/rumo/app/apps/api/src/execution/knowledge-retrieval.ts",
-          "workspace/app/apps/api/src/execution/knowledge-retrieval.ts"
-        ],
-        "owners": [
-          "@orbit/core-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 29,
-        "outgoing": 20
       },
       {
         "source": "packages/orbit-core/src/google/credentials.ts",
@@ -3250,6 +3250,25 @@
         "outgoing": 0
       },
       {
+        "source": "packages/orbit-core/src/execution/knowledge-lexical-loader.ts",
+        "sites": [
+          "forge/app/apps/api/src/execution/knowledge-lexical-loader.ts",
+          "packages/orbit-core/src/execution/knowledge-lexical-loader.ts",
+          "products/gastro-oceanica/app/apps/api/src/execution/knowledge-lexical-loader.ts",
+          "products/rumo/app/apps/api/src/execution/knowledge-lexical-loader.ts",
+          "workspace/app/apps/api/src/execution/knowledge-lexical-loader.ts"
+        ],
+        "owners": [
+          "@orbit/core-source",
+          "dev",
+          "gastro-oceanica",
+          "prod",
+          "rumo"
+        ],
+        "incoming": 15,
+        "outgoing": 5
+      },
+      {
         "source": "packages/orbit-core/src/mail/security.ts",
         "sites": [
           "forge/app/apps/api/src/mail/security.ts",
@@ -3723,25 +3742,6 @@
         ],
         "incoming": 5,
         "outgoing": 10
-      },
-      {
-        "source": "packages/orbit-core/src/execution/knowledge-lexical-loader.ts",
-        "sites": [
-          "forge/app/apps/api/src/execution/knowledge-lexical-loader.ts",
-          "packages/orbit-core/src/execution/knowledge-lexical-loader.ts",
-          "products/gastro-oceanica/app/apps/api/src/execution/knowledge-lexical-loader.ts",
-          "products/rumo/app/apps/api/src/execution/knowledge-lexical-loader.ts",
-          "workspace/app/apps/api/src/execution/knowledge-lexical-loader.ts"
-        ],
-        "owners": [
-          "@orbit/core-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 10,
-        "outgoing": 5
       },
       {
         "source": "packages/orbit-core/src/keyring-crypto.ts",
@@ -8316,10 +8316,10 @@
   },
   "contractInventory": {
     "declarationScan": {
-      "files": 2571,
-      "parsed": 782
+      "files": 2576,
+      "parsed": 783
     },
-    "declarations": 12219,
+    "declarations": 12259,
     "routes": 2335,
     "unresolvedRoutePaths": 0,
     "schemaDeclarations": 3340,
@@ -9191,13 +9191,13 @@
           "file": "forge/app/apps/api/src/architecture-observability.ts",
           "kind": "function",
           "name": "mergeProductSnapshots",
-          "line": 201
+          "line": 204
         },
         {
           "file": "forge/app/apps/api/src/architecture-observability.ts",
           "kind": "function",
           "name": "mergeWorkspaceNativeSnapshot",
-          "line": 226
+          "line": 229
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
@@ -11700,7 +11700,25 @@
           "file": "forge/app/apps/api/src/execution/context-builder.ts",
           "kind": "class",
           "name": "ContextBuilder",
-          "line": 16
+          "line": 18
+        },
+        {
+          "file": "forge/app/apps/api/src/execution/context-compactor.ts",
+          "kind": "type",
+          "name": "ContextCompactionCapture",
+          "line": 12
+        },
+        {
+          "file": "forge/app/apps/api/src/execution/context-compactor.ts",
+          "kind": "function",
+          "name": "contextCompactionForManifest",
+          "line": 17
+        },
+        {
+          "file": "forge/app/apps/api/src/execution/context-compactor.ts",
+          "kind": "function",
+          "name": "compileWithCompaction",
+          "line": 65
         },
         {
           "file": "forge/app/apps/api/src/execution/context-compiler-host.ts",
@@ -11741,62 +11759,74 @@
         {
           "file": "forge/app/apps/api/src/execution/context-compiler.ts",
           "kind": "type",
-          "name": "ContextCompilerInput",
+          "name": "ContextCompactionRange",
           "line": 20
         },
         {
           "file": "forge/app/apps/api/src/execution/context-compiler.ts",
           "kind": "type",
+          "name": "ContextCompactionChoice",
+          "line": 21
+        },
+        {
+          "file": "forge/app/apps/api/src/execution/context-compiler.ts",
+          "kind": "type",
+          "name": "ContextCompilerInput",
+          "line": 22
+        },
+        {
+          "file": "forge/app/apps/api/src/execution/context-compiler.ts",
+          "kind": "type",
           "name": "ContextCompilationDecision",
-          "line": 24
+          "line": 26
         },
         {
           "file": "forge/app/apps/api/src/execution/context-compiler.ts",
           "kind": "type",
           "name": "ContextCompilationSourceUsage",
-          "line": 29
+          "line": 31
         },
         {
           "file": "forge/app/apps/api/src/execution/context-compiler.ts",
           "kind": "type",
           "name": "ContextCompilationMetrics",
-          "line": 32
+          "line": 34
         },
         {
           "file": "forge/app/apps/api/src/execution/context-compiler.ts",
           "kind": "type",
           "name": "ContextCompilationResult",
-          "line": 40
+          "line": 42
         },
         {
           "file": "forge/app/apps/api/src/execution/context-compiler.ts",
           "kind": "class",
           "name": "ContextCompilerError",
-          "line": 47
+          "line": 49
         },
         {
           "file": "forge/app/apps/api/src/execution/context-compiler.ts",
           "kind": "function",
           "name": "defaultContextCompilerPolicy",
-          "line": 59
+          "line": 61
         },
         {
           "file": "forge/app/apps/api/src/execution/context-compiler.ts",
           "kind": "function",
           "name": "contextCompilerMaterialBudget",
-          "line": 74
+          "line": 76
         },
         {
           "file": "forge/app/apps/api/src/execution/context-compiler.ts",
           "kind": "function",
           "name": "compileContext",
-          "line": 105
+          "line": 107
         },
         {
           "file": "forge/app/apps/api/src/execution/context-compiler.ts",
           "kind": "function",
           "name": "compilationMetadata",
-          "line": 245
+          "line": 278
         },
         {
           "file": "forge/app/apps/api/src/execution/context-delivery.ts",
@@ -13092,25 +13122,25 @@
           "file": "forge/app/apps/api/src/execution/execution.service.ts",
           "kind": "function",
           "name": "matchesAuthorizedCardSnapshot",
-          "line": 84
+          "line": 85
         },
         {
           "file": "forge/app/apps/api/src/execution/execution.service.ts",
           "kind": "variable",
           "name": "EXECUTION_SNAPSHOT_CONTRIBUTORS",
-          "line": 90
+          "line": 91
         },
         {
           "file": "forge/app/apps/api/src/execution/execution.service.ts",
           "kind": "type",
           "name": "ExecutionSnapshotContributor",
-          "line": 91
+          "line": 92
         },
         {
           "file": "forge/app/apps/api/src/execution/execution.service.ts",
           "kind": "class",
           "name": "CardExecutionService",
-          "line": 93
+          "line": 94
         },
         {
           "file": "forge/app/apps/api/src/execution/executor-composition.ts",
@@ -20955,21 +20985,39 @@
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
+          "kind": "type",
+          "name": "CompactionCounters",
+          "line": 420
+        },
+        {
+          "file": "forge/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "normalizeCompactionCounters",
+          "line": 421
+        },
+        {
+          "file": "forge/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "compactionWindowCtes",
+          "line": 436
+        },
+        {
+          "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "connectionWindowCtes",
-          "line": 416
+          "line": 465
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionWindowSelect",
-          "line": 468
+          "line": 517
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeConnectionWindow",
-          "line": 472
+          "line": 521
         },
         {
           "file": "forge/app/apps/api/src/prompt-question.ts",
@@ -27898,7 +27946,25 @@
           "file": "packages/orbit-core/src/execution/context-builder.ts",
           "kind": "class",
           "name": "ContextBuilder",
-          "line": 16
+          "line": 18
+        },
+        {
+          "file": "packages/orbit-core/src/execution/context-compactor.ts",
+          "kind": "type",
+          "name": "ContextCompactionCapture",
+          "line": 12
+        },
+        {
+          "file": "packages/orbit-core/src/execution/context-compactor.ts",
+          "kind": "function",
+          "name": "contextCompactionForManifest",
+          "line": 17
+        },
+        {
+          "file": "packages/orbit-core/src/execution/context-compactor.ts",
+          "kind": "function",
+          "name": "compileWithCompaction",
+          "line": 65
         },
         {
           "file": "packages/orbit-core/src/execution/context-compiler-host.ts",
@@ -27939,62 +28005,74 @@
         {
           "file": "packages/orbit-core/src/execution/context-compiler.ts",
           "kind": "type",
-          "name": "ContextCompilerInput",
+          "name": "ContextCompactionRange",
           "line": 20
         },
         {
           "file": "packages/orbit-core/src/execution/context-compiler.ts",
           "kind": "type",
+          "name": "ContextCompactionChoice",
+          "line": 21
+        },
+        {
+          "file": "packages/orbit-core/src/execution/context-compiler.ts",
+          "kind": "type",
+          "name": "ContextCompilerInput",
+          "line": 22
+        },
+        {
+          "file": "packages/orbit-core/src/execution/context-compiler.ts",
+          "kind": "type",
           "name": "ContextCompilationDecision",
-          "line": 24
+          "line": 26
         },
         {
           "file": "packages/orbit-core/src/execution/context-compiler.ts",
           "kind": "type",
           "name": "ContextCompilationSourceUsage",
-          "line": 29
+          "line": 31
         },
         {
           "file": "packages/orbit-core/src/execution/context-compiler.ts",
           "kind": "type",
           "name": "ContextCompilationMetrics",
-          "line": 32
+          "line": 34
         },
         {
           "file": "packages/orbit-core/src/execution/context-compiler.ts",
           "kind": "type",
           "name": "ContextCompilationResult",
-          "line": 40
+          "line": 42
         },
         {
           "file": "packages/orbit-core/src/execution/context-compiler.ts",
           "kind": "class",
           "name": "ContextCompilerError",
-          "line": 47
+          "line": 49
         },
         {
           "file": "packages/orbit-core/src/execution/context-compiler.ts",
           "kind": "function",
           "name": "defaultContextCompilerPolicy",
-          "line": 59
+          "line": 61
         },
         {
           "file": "packages/orbit-core/src/execution/context-compiler.ts",
           "kind": "function",
           "name": "contextCompilerMaterialBudget",
-          "line": 74
+          "line": 76
         },
         {
           "file": "packages/orbit-core/src/execution/context-compiler.ts",
           "kind": "function",
           "name": "compileContext",
-          "line": 105
+          "line": 107
         },
         {
           "file": "packages/orbit-core/src/execution/context-compiler.ts",
           "kind": "function",
           "name": "compilationMetadata",
-          "line": 245
+          "line": 278
         },
         {
           "file": "packages/orbit-core/src/execution/context-delivery.ts",
@@ -29326,25 +29404,25 @@
           "file": "packages/orbit-core/src/execution/execution.service.ts",
           "kind": "function",
           "name": "matchesAuthorizedCardSnapshot",
-          "line": 84
+          "line": 85
         },
         {
           "file": "packages/orbit-core/src/execution/execution.service.ts",
           "kind": "variable",
           "name": "EXECUTION_SNAPSHOT_CONTRIBUTORS",
-          "line": 90
+          "line": 91
         },
         {
           "file": "packages/orbit-core/src/execution/execution.service.ts",
           "kind": "type",
           "name": "ExecutionSnapshotContributor",
-          "line": 91
+          "line": 92
         },
         {
           "file": "packages/orbit-core/src/execution/execution.service.ts",
           "kind": "class",
           "name": "CardExecutionService",
-          "line": 93
+          "line": 94
         },
         {
           "file": "packages/orbit-core/src/execution/executor-composition.ts",
@@ -35149,21 +35227,39 @@
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
+          "kind": "type",
+          "name": "CompactionCounters",
+          "line": 420
+        },
+        {
+          "file": "packages/orbit-observability/src/contract.ts",
+          "kind": "function",
+          "name": "normalizeCompactionCounters",
+          "line": 421
+        },
+        {
+          "file": "packages/orbit-observability/src/contract.ts",
+          "kind": "function",
+          "name": "compactionWindowCtes",
+          "line": 436
+        },
+        {
+          "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "connectionWindowCtes",
-          "line": 416
+          "line": 465
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "variable",
           "name": "connectionWindowSelect",
-          "line": 468
+          "line": 517
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "normalizeConnectionWindow",
-          "line": 472
+          "line": 521
         },
         {
           "file": "packages/orbit-observability/src/product-native-observability.ts",
@@ -41035,7 +41131,25 @@
           "file": "products/gastro-oceanica/app/apps/api/src/execution/context-builder.ts",
           "kind": "class",
           "name": "ContextBuilder",
-          "line": 16
+          "line": 18
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/execution/context-compactor.ts",
+          "kind": "type",
+          "name": "ContextCompactionCapture",
+          "line": 12
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/execution/context-compactor.ts",
+          "kind": "function",
+          "name": "contextCompactionForManifest",
+          "line": 17
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/execution/context-compactor.ts",
+          "kind": "function",
+          "name": "compileWithCompaction",
+          "line": 65
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/context-compiler-host.ts",
@@ -41076,62 +41190,74 @@
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/context-compiler.ts",
           "kind": "type",
-          "name": "ContextCompilerInput",
+          "name": "ContextCompactionRange",
           "line": 20
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/context-compiler.ts",
           "kind": "type",
+          "name": "ContextCompactionChoice",
+          "line": 21
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/execution/context-compiler.ts",
+          "kind": "type",
+          "name": "ContextCompilerInput",
+          "line": 22
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/execution/context-compiler.ts",
+          "kind": "type",
           "name": "ContextCompilationDecision",
-          "line": 24
+          "line": 26
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/context-compiler.ts",
           "kind": "type",
           "name": "ContextCompilationSourceUsage",
-          "line": 29
+          "line": 31
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/context-compiler.ts",
           "kind": "type",
           "name": "ContextCompilationMetrics",
-          "line": 32
+          "line": 34
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/context-compiler.ts",
           "kind": "type",
           "name": "ContextCompilationResult",
-          "line": 40
+          "line": 42
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/context-compiler.ts",
           "kind": "class",
           "name": "ContextCompilerError",
-          "line": 47
+          "line": 49
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/context-compiler.ts",
           "kind": "function",
           "name": "defaultContextCompilerPolicy",
-          "line": 59
+          "line": 61
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/context-compiler.ts",
           "kind": "function",
           "name": "contextCompilerMaterialBudget",
-          "line": 74
+          "line": 76
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/context-compiler.ts",
           "kind": "function",
           "name": "compileContext",
-          "line": 105
+          "line": 107
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/context-compiler.ts",
           "kind": "function",
           "name": "compilationMetadata",
-          "line": 245
+          "line": 278
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/context-delivery.ts",
@@ -42427,25 +42553,25 @@
           "file": "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts",
           "kind": "function",
           "name": "matchesAuthorizedCardSnapshot",
-          "line": 84
+          "line": 85
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts",
           "kind": "variable",
           "name": "EXECUTION_SNAPSHOT_CONTRIBUTORS",
-          "line": 90
+          "line": 91
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts",
           "kind": "type",
           "name": "ExecutionSnapshotContributor",
-          "line": 91
+          "line": 92
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts",
           "kind": "class",
           "name": "CardExecutionService",
-          "line": 93
+          "line": 94
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/executor-composition.ts",
@@ -50056,21 +50182,39 @@
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
+          "kind": "type",
+          "name": "CompactionCounters",
+          "line": 420
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "normalizeCompactionCounters",
+          "line": 421
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "compactionWindowCtes",
+          "line": 436
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "connectionWindowCtes",
-          "line": 416
+          "line": 465
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionWindowSelect",
-          "line": 468
+          "line": 517
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeConnectionWindow",
-          "line": 472
+          "line": 521
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/professional-profile-catalog.ts",
@@ -56326,7 +56470,25 @@
           "file": "products/rumo/app/apps/api/src/execution/context-builder.ts",
           "kind": "class",
           "name": "ContextBuilder",
-          "line": 16
+          "line": 18
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/execution/context-compactor.ts",
+          "kind": "type",
+          "name": "ContextCompactionCapture",
+          "line": 12
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/execution/context-compactor.ts",
+          "kind": "function",
+          "name": "contextCompactionForManifest",
+          "line": 17
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/execution/context-compactor.ts",
+          "kind": "function",
+          "name": "compileWithCompaction",
+          "line": 65
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/context-compiler-host.ts",
@@ -56367,62 +56529,74 @@
         {
           "file": "products/rumo/app/apps/api/src/execution/context-compiler.ts",
           "kind": "type",
-          "name": "ContextCompilerInput",
+          "name": "ContextCompactionRange",
           "line": 20
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/context-compiler.ts",
           "kind": "type",
+          "name": "ContextCompactionChoice",
+          "line": 21
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/execution/context-compiler.ts",
+          "kind": "type",
+          "name": "ContextCompilerInput",
+          "line": 22
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/execution/context-compiler.ts",
+          "kind": "type",
           "name": "ContextCompilationDecision",
-          "line": 24
+          "line": 26
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/context-compiler.ts",
           "kind": "type",
           "name": "ContextCompilationSourceUsage",
-          "line": 29
+          "line": 31
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/context-compiler.ts",
           "kind": "type",
           "name": "ContextCompilationMetrics",
-          "line": 32
+          "line": 34
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/context-compiler.ts",
           "kind": "type",
           "name": "ContextCompilationResult",
-          "line": 40
+          "line": 42
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/context-compiler.ts",
           "kind": "class",
           "name": "ContextCompilerError",
-          "line": 47
+          "line": 49
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/context-compiler.ts",
           "kind": "function",
           "name": "defaultContextCompilerPolicy",
-          "line": 59
+          "line": 61
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/context-compiler.ts",
           "kind": "function",
           "name": "contextCompilerMaterialBudget",
-          "line": 74
+          "line": 76
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/context-compiler.ts",
           "kind": "function",
           "name": "compileContext",
-          "line": 105
+          "line": 107
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/context-compiler.ts",
           "kind": "function",
           "name": "compilationMetadata",
-          "line": 245
+          "line": 278
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/context-delivery.ts",
@@ -57718,25 +57892,25 @@
           "file": "products/rumo/app/apps/api/src/execution/execution.service.ts",
           "kind": "function",
           "name": "matchesAuthorizedCardSnapshot",
-          "line": 84
+          "line": 85
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/execution.service.ts",
           "kind": "variable",
           "name": "EXECUTION_SNAPSHOT_CONTRIBUTORS",
-          "line": 90
+          "line": 91
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/execution.service.ts",
           "kind": "type",
           "name": "ExecutionSnapshotContributor",
-          "line": 91
+          "line": 92
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/execution.service.ts",
           "kind": "class",
           "name": "CardExecutionService",
-          "line": 93
+          "line": 94
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/executor-composition.ts",
@@ -66407,21 +66581,39 @@
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
+          "kind": "type",
+          "name": "CompactionCounters",
+          "line": 420
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "normalizeCompactionCounters",
+          "line": 421
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "compactionWindowCtes",
+          "line": 436
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "connectionWindowCtes",
-          "line": 416
+          "line": 465
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionWindowSelect",
-          "line": 468
+          "line": 517
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeConnectionWindow",
-          "line": 472
+          "line": 521
         },
         {
           "file": "products/rumo/app/apps/api/src/prompt-question.ts",
@@ -69567,19 +69759,19 @@
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "validationGroups",
-          "line": 199
+          "line": 200
         },
         {
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "telemetryBindings",
-          "line": 273
+          "line": 275
         },
         {
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "fundamentalRules",
-          "line": 280
+          "line": 282
         },
         {
           "file": "tools/orbit/architecture/registry.mjs",
@@ -73785,7 +73977,25 @@
           "file": "workspace/app/apps/api/src/execution/context-builder.ts",
           "kind": "class",
           "name": "ContextBuilder",
-          "line": 16
+          "line": 18
+        },
+        {
+          "file": "workspace/app/apps/api/src/execution/context-compactor.ts",
+          "kind": "type",
+          "name": "ContextCompactionCapture",
+          "line": 12
+        },
+        {
+          "file": "workspace/app/apps/api/src/execution/context-compactor.ts",
+          "kind": "function",
+          "name": "contextCompactionForManifest",
+          "line": 17
+        },
+        {
+          "file": "workspace/app/apps/api/src/execution/context-compactor.ts",
+          "kind": "function",
+          "name": "compileWithCompaction",
+          "line": 65
         },
         {
           "file": "workspace/app/apps/api/src/execution/context-compiler-host.ts",
@@ -73826,62 +74036,74 @@
         {
           "file": "workspace/app/apps/api/src/execution/context-compiler.ts",
           "kind": "type",
-          "name": "ContextCompilerInput",
+          "name": "ContextCompactionRange",
           "line": 20
         },
         {
           "file": "workspace/app/apps/api/src/execution/context-compiler.ts",
           "kind": "type",
+          "name": "ContextCompactionChoice",
+          "line": 21
+        },
+        {
+          "file": "workspace/app/apps/api/src/execution/context-compiler.ts",
+          "kind": "type",
+          "name": "ContextCompilerInput",
+          "line": 22
+        },
+        {
+          "file": "workspace/app/apps/api/src/execution/context-compiler.ts",
+          "kind": "type",
           "name": "ContextCompilationDecision",
-          "line": 24
+          "line": 26
         },
         {
           "file": "workspace/app/apps/api/src/execution/context-compiler.ts",
           "kind": "type",
           "name": "ContextCompilationSourceUsage",
-          "line": 29
+          "line": 31
         },
         {
           "file": "workspace/app/apps/api/src/execution/context-compiler.ts",
           "kind": "type",
           "name": "ContextCompilationMetrics",
-          "line": 32
+          "line": 34
         },
         {
           "file": "workspace/app/apps/api/src/execution/context-compiler.ts",
           "kind": "type",
           "name": "ContextCompilationResult",
-          "line": 40
+          "line": 42
         },
         {
           "file": "workspace/app/apps/api/src/execution/context-compiler.ts",
           "kind": "class",
           "name": "ContextCompilerError",
-          "line": 47
+          "line": 49
         },
         {
           "file": "workspace/app/apps/api/src/execution/context-compiler.ts",
           "kind": "function",
           "name": "defaultContextCompilerPolicy",
-          "line": 59
+          "line": 61
         },
         {
           "file": "workspace/app/apps/api/src/execution/context-compiler.ts",
           "kind": "function",
           "name": "contextCompilerMaterialBudget",
-          "line": 74
+          "line": 76
         },
         {
           "file": "workspace/app/apps/api/src/execution/context-compiler.ts",
           "kind": "function",
           "name": "compileContext",
-          "line": 105
+          "line": 107
         },
         {
           "file": "workspace/app/apps/api/src/execution/context-compiler.ts",
           "kind": "function",
           "name": "compilationMetadata",
-          "line": 245
+          "line": 278
         },
         {
           "file": "workspace/app/apps/api/src/execution/context-delivery.ts",
@@ -75099,25 +75321,25 @@
           "file": "workspace/app/apps/api/src/execution/execution.service.ts",
           "kind": "function",
           "name": "matchesAuthorizedCardSnapshot",
-          "line": 84
+          "line": 85
         },
         {
           "file": "workspace/app/apps/api/src/execution/execution.service.ts",
           "kind": "variable",
           "name": "EXECUTION_SNAPSHOT_CONTRIBUTORS",
-          "line": 90
+          "line": 91
         },
         {
           "file": "workspace/app/apps/api/src/execution/execution.service.ts",
           "kind": "type",
           "name": "ExecutionSnapshotContributor",
-          "line": 91
+          "line": 92
         },
         {
           "file": "workspace/app/apps/api/src/execution/execution.service.ts",
           "kind": "class",
           "name": "CardExecutionService",
-          "line": 93
+          "line": 94
         },
         {
           "file": "workspace/app/apps/api/src/execution/executor-composition.ts",
@@ -83076,21 +83298,39 @@
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
+          "kind": "type",
+          "name": "CompactionCounters",
+          "line": 420
+        },
+        {
+          "file": "workspace/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "normalizeCompactionCounters",
+          "line": 421
+        },
+        {
+          "file": "workspace/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "compactionWindowCtes",
+          "line": 436
+        },
+        {
+          "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "connectionWindowCtes",
-          "line": 416
+          "line": 465
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionWindowSelect",
-          "line": 468
+          "line": 517
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeConnectionWindow",
-          "line": 472
+          "line": 521
         },
         {
           "file": "workspace/app/apps/api/src/prompt-question.ts",
@@ -86090,31 +86330,31 @@
           "file": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "kind": "type",
           "name": "ConnectionMetric",
-          "line": 98
+          "line": 99
         },
         {
           "file": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "kind": "variable",
           "name": "connectionLabels",
-          "line": 99
+          "line": 100
         },
         {
           "file": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "kind": "function",
           "name": "connectionWindow",
-          "line": 110
+          "line": 111
         },
         {
           "file": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "kind": "function",
           "name": "connectionRatePerHour",
-          "line": 124
+          "line": 125
         },
         {
           "file": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "kind": "function",
           "name": "runtimeCpuPercent",
-          "line": 131
+          "line": 132
         },
         {
           "file": "workspace/app/apps/web/plugins/meta-whatsapp-assistant/MetaWhatsAppAssistantPanel.tsx",
@@ -114734,10 +114974,10 @@
   "components": {
     "core": {
       "source": "packages/orbit-core/src",
-      "files": 421,
+      "files": 422,
       "outgoing": 117,
-      "incoming": 1669,
-      "internal": 810,
+      "incoming": 1673,
+      "internal": 816,
       "outgoingSample": [
         {
           "from": "packages/orbit-core/src/access/access-engine.ts",
@@ -115031,8 +115271,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1585,
-        "types": 393,
+        "declarations": 1590,
+        "types": 396,
         "routes": 300,
         "schemaDeclarations": 0,
         "plugins": 200,
@@ -117625,10 +117865,10 @@
     },
     "dev": {
       "source": "forge/app",
-      "files": 843,
-      "outgoing": 640,
+      "files": 844,
+      "outgoing": 641,
       "incoming": 58,
-      "internal": 1577,
+      "internal": 1583,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/core-version.json",
@@ -117706,8 +117946,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2448,
-        "types": 577,
+        "declarations": 2456,
+        "types": 581,
         "routes": 485,
         "schemaDeclarations": 772,
         "plugins": 70,
@@ -117891,10 +118131,10 @@
     },
     "prod": {
       "source": "workspace/app",
-      "files": 853,
-      "outgoing": 622,
+      "files": 854,
+      "outgoing": 623,
       "incoming": 53,
-      "internal": 1531,
+      "internal": 1537,
       "outgoingSample": [
         {
           "from": "workspace/app/apps/api/core-version.json",
@@ -117972,8 +118212,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2473,
-        "types": 587,
+        "declarations": 2481,
+        "types": 591,
         "routes": 500,
         "schemaDeclarations": 771,
         "plugins": 58,
@@ -118807,10 +119047,10 @@
     },
     "plugins": {
       "source": "packages",
-      "files": 663,
+      "files": 664,
       "outgoing": 207,
-      "incoming": 2512,
-      "internal": 1048,
+      "incoming": 2516,
+      "internal": 1054,
       "outgoingSample": [
         {
           "from": "packages/orbit-cards/src/card-types-base.ts",
@@ -119143,8 +119383,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2193,
-        "types": 586,
+        "declarations": 2201,
+        "types": 590,
         "routes": 316,
         "schemaDeclarations": 183,
         "plugins": 212,
@@ -121769,7 +122009,7 @@
     "ce": {
       "source": "packages/orbit-core/src/execution/context-builder.ts",
       "files": 1,
-      "outgoing": 12,
+      "outgoing": 13,
       "incoming": 5,
       "internal": 0,
       "outgoingSample": [
@@ -121787,6 +122027,12 @@
         },
         {
           "from": "packages/orbit-core/src/execution/context-builder.ts",
+          "to": "packages/orbit-core/src/execution/context-compactor.ts",
+          "kind": "import",
+          "specifier": "./context-compactor"
+        },
+        {
+          "from": "packages/orbit-core/src/execution/context-builder.ts",
           "to": "packages/orbit-core/src/execution/context-compiler-host.ts",
           "kind": "import",
           "specifier": "./context-compiler-host"
@@ -121796,12 +122042,6 @@
           "to": "packages/orbit-core/src/execution/context-compiler.ts",
           "kind": "import",
           "specifier": "./context-compiler"
-        },
-        {
-          "from": "packages/orbit-core/src/execution/context-builder.ts",
-          "to": "packages/orbit-core/src/execution/context-manifest.ts",
-          "kind": "import",
-          "specifier": "./context-manifest"
         }
       ],
       "incomingSample": [
@@ -121838,7 +122078,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 6,
+          "count": 7,
           "sample": [
             {
               "from": "packages/orbit-core/src/execution/context-builder.ts",
@@ -121961,7 +122201,7 @@
             "file": "packages/orbit-core/src/execution/context-builder.ts",
             "kind": "class",
             "name": "ContextBuilder",
-            "line": 16
+            "line": 18
           }
         ],
         "routeSample": [],
@@ -121973,7 +122213,7 @@
       "source": "packages/orbit-core/src/execution/context-compiler.ts",
       "files": 1,
       "outgoing": 1,
-      "incoming": 14,
+      "incoming": 15,
       "internal": 0,
       "outgoingSample": [
         {
@@ -122008,7 +122248,7 @@
           "specifier": "./context-compiler"
         },
         {
-          "from": "packages/orbit-core/src/execution/context-compiler-host.ts",
+          "from": "packages/orbit-core/src/execution/context-compactor.ts",
           "to": "packages/orbit-core/src/execution/context-compiler.ts",
           "kind": "import",
           "specifier": "./context-compiler"
@@ -122033,8 +122273,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 14,
-        "types": 9,
+        "declarations": 16,
+        "types": 11,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0,
@@ -122066,7 +122306,7 @@
           {
             "file": "packages/orbit-core/src/execution/context-compiler.ts",
             "kind": "type",
-            "name": "ContextCompilerInput",
+            "name": "ContextCompactionRange",
             "line": 20
           }
         ],
@@ -122908,7 +123148,7 @@
       "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
       "files": 1,
       "outgoing": 4,
-      "incoming": 9,
+      "incoming": 10,
       "internal": 0,
       "outgoingSample": [
         {
@@ -122955,13 +123195,13 @@
           "specifier": "./knowledge-retrieval"
         },
         {
-          "from": "packages/orbit-core/src/execution/execution.service.ts",
+          "from": "packages/orbit-core/src/execution/context-compactor.ts",
           "to": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
           "kind": "import",
           "specifier": "./knowledge-retrieval"
         },
         {
-          "from": "packages/orbit-core/src/execution/knowledge-bridge.ts",
+          "from": "packages/orbit-core/src/execution/execution.service.ts",
           "to": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
           "kind": "import",
           "specifier": "./knowledge-retrieval"
@@ -123217,7 +123457,7 @@
       "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
       "files": 1,
       "outgoing": 4,
-      "incoming": 9,
+      "incoming": 10,
       "internal": 0,
       "outgoingSample": [
         {
@@ -123264,13 +123504,13 @@
           "specifier": "./knowledge-retrieval"
         },
         {
-          "from": "packages/orbit-core/src/execution/execution.service.ts",
+          "from": "packages/orbit-core/src/execution/context-compactor.ts",
           "to": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
           "kind": "import",
           "specifier": "./knowledge-retrieval"
         },
         {
-          "from": "packages/orbit-core/src/execution/knowledge-bridge.ts",
+          "from": "packages/orbit-core/src/execution/execution.service.ts",
           "to": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
           "kind": "import",
           "specifier": "./knowledge-retrieval"
@@ -123508,25 +123748,25 @@
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "function",
             "name": "matchesAuthorizedCardSnapshot",
-            "line": 84
+            "line": 85
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "variable",
             "name": "EXECUTION_SNAPSHOT_CONTRIBUTORS",
-            "line": 90
+            "line": 91
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "type",
             "name": "ExecutionSnapshotContributor",
-            "line": 91
+            "line": 92
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "class",
             "name": "CardExecutionService",
-            "line": 93
+            "line": 94
           }
         ],
         "routeSample": [
@@ -124086,7 +124326,7 @@
       "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
       "files": 1,
       "outgoing": 4,
-      "incoming": 9,
+      "incoming": 10,
       "internal": 0,
       "outgoingSample": [
         {
@@ -124133,13 +124373,13 @@
           "specifier": "./knowledge-retrieval"
         },
         {
-          "from": "packages/orbit-core/src/execution/execution.service.ts",
+          "from": "packages/orbit-core/src/execution/context-compactor.ts",
           "to": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
           "kind": "import",
           "specifier": "./knowledge-retrieval"
         },
         {
-          "from": "packages/orbit-core/src/execution/knowledge-bridge.ts",
+          "from": "packages/orbit-core/src/execution/execution.service.ts",
           "to": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
           "kind": "import",
           "specifier": "./knowledge-retrieval"
@@ -124257,7 +124497,7 @@
       "source": "packages/orbit-core/src/execution/context-manifest.ts",
       "files": 1,
       "outgoing": 0,
-      "incoming": 50,
+      "incoming": 51,
       "internal": 0,
       "outgoingSample": [],
       "incomingSample": [
@@ -125329,7 +125569,7 @@
       "source": "packages/orbit-core/src/execution/context-compiler.ts",
       "files": 1,
       "outgoing": 1,
-      "incoming": 14,
+      "incoming": 15,
       "internal": 0,
       "outgoingSample": [
         {
@@ -125364,7 +125604,7 @@
           "specifier": "./context-compiler"
         },
         {
-          "from": "packages/orbit-core/src/execution/context-compiler-host.ts",
+          "from": "packages/orbit-core/src/execution/context-compactor.ts",
           "to": "packages/orbit-core/src/execution/context-compiler.ts",
           "kind": "import",
           "specifier": "./context-compiler"
@@ -125389,8 +125629,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 14,
-        "types": 9,
+        "declarations": 16,
+        "types": 11,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0,
@@ -125422,7 +125662,7 @@
           {
             "file": "packages/orbit-core/src/execution/context-compiler.ts",
             "kind": "type",
-            "name": "ContextCompilerInput",
+            "name": "ContextCompactionRange",
             "line": 20
           }
         ],
@@ -125434,7 +125674,7 @@
     "orchestrator": {
       "source": "packages/orbit-core/src/execution/execution.service.ts",
       "files": 1,
-      "outgoing": 47,
+      "outgoing": 48,
       "incoming": 5,
       "internal": 0,
       "outgoingSample": [
@@ -125503,7 +125743,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 27,
+          "count": 28,
           "sample": [
             {
               "from": "packages/orbit-core/src/execution/execution.service.ts",
@@ -125833,25 +126073,25 @@
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "function",
             "name": "matchesAuthorizedCardSnapshot",
-            "line": 84
+            "line": 85
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "variable",
             "name": "EXECUTION_SNAPSHOT_CONTRIBUTORS",
-            "line": 90
+            "line": 91
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "type",
             "name": "ExecutionSnapshotContributor",
-            "line": 91
+            "line": 92
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "class",
             "name": "CardExecutionService",
-            "line": 93
+            "line": 94
           },
           {
             "file": "packages/orbit-core/src/execution/run-repository.ts",
@@ -128418,8 +128658,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 51,
-        "types": 10,
+        "declarations": 54,
+        "types": 11,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0,
@@ -128446,13 +128686,13 @@
             "file": "forge/app/apps/api/src/architecture-observability.ts",
             "kind": "function",
             "name": "mergeProductSnapshots",
-            "line": 201
+            "line": 204
           },
           {
             "file": "forge/app/apps/api/src/architecture-observability.ts",
             "kind": "function",
             "name": "mergeWorkspaceNativeSnapshot",
-            "line": 226
+            "line": 229
           }
         ],
         "routeSample": [],
@@ -129125,10 +129365,10 @@
     },
     "gastro": {
       "source": "products/gastro-oceanica/app",
-      "files": 820,
-      "outgoing": 605,
+      "files": 821,
+      "outgoing": 606,
       "incoming": 51,
-      "internal": 1473,
+      "internal": 1479,
       "outgoingSample": [
         {
           "from": "products/gastro-oceanica/app/apps/api/core-version.json",
@@ -129206,8 +129446,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2384,
-        "types": 564,
+        "declarations": 2392,
+        "types": 568,
         "routes": 490,
         "schemaDeclarations": 763,
         "plugins": 58,
@@ -129379,10 +129619,10 @@
     },
     "rumo": {
       "source": "products/rumo/app",
-      "files": 868,
-      "outgoing": 638,
+      "files": 869,
+      "outgoing": 639,
       "incoming": 53,
-      "internal": 1607,
+      "internal": 1613,
       "outgoingSample": [
         {
           "from": "products/rumo/app/apps/api/core-version.json",
@@ -129460,8 +129700,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2552,
-        "types": 606,
+        "declarations": 2560,
+        "types": 610,
         "routes": 544,
         "schemaDeclarations": 848,
         "plugins": 62,
@@ -131349,10 +131589,10 @@
     },
     "use_cases": {
       "source": "workspace/app/apps/api/src",
-      "files": 473,
-      "outgoing": 441,
+      "files": 474,
+      "outgoing": 442,
       "incoming": 33,
-      "internal": 1125,
+      "internal": 1131,
       "outgoingSample": [
         {
           "from": "workspace/app/apps/api/src/access/access-contract.spec.ts",
@@ -131430,8 +131670,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2015,
-        "types": 464,
+        "declarations": 2023,
+        "types": 468,
         "routes": 500,
         "schemaDeclarations": 0,
         "plugins": 58,
@@ -131440,25 +131680,25 @@
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "function",
             "name": "matchesAuthorizedCardSnapshot",
-            "line": 84
+            "line": 85
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "variable",
             "name": "EXECUTION_SNAPSHOT_CONTRIBUTORS",
-            "line": 90
+            "line": 91
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "type",
             "name": "ExecutionSnapshotContributor",
-            "line": 91
+            "line": 92
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "class",
             "name": "CardExecutionService",
-            "line": 93
+            "line": 94
           },
           {
             "file": "workspace/app/apps/api/src/access/access-engine.ts",
@@ -131594,10 +131834,10 @@
     },
     "domain": {
       "source": "products/gastro-oceanica/app/apps/api/src",
-      "files": 464,
-      "outgoing": 438,
+      "files": 465,
+      "outgoing": 439,
       "incoming": 46,
-      "internal": 1104,
+      "internal": 1110,
       "outgoingSample": [
         {
           "from": "products/gastro-oceanica/app/apps/api/src/access/access-contract.spec.ts",
@@ -131675,8 +131915,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1964,
-        "types": 447,
+        "declarations": 1972,
+        "types": 451,
         "routes": 490,
         "schemaDeclarations": 0,
         "plugins": 58,
@@ -131956,10 +132196,10 @@
     },
     "adapters": {
       "source": "forge/app/apps/api/src",
-      "files": 493,
-      "outgoing": 453,
+      "files": 494,
+      "outgoing": 454,
       "incoming": 38,
-      "internal": 1223,
+      "internal": 1229,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -132037,8 +132277,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2041,
-        "types": 461,
+        "declarations": 2049,
+        "types": 465,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 73,
@@ -132701,7 +132941,7 @@
     "prior_agent": {
       "source": "packages/orbit-core/src/execution/execution.service.ts",
       "files": 1,
-      "outgoing": 47,
+      "outgoing": 48,
       "incoming": 5,
       "internal": 0,
       "outgoingSample": [
@@ -132770,7 +133010,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 27,
+          "count": 28,
           "sample": [
             {
               "from": "packages/orbit-core/src/execution/execution.service.ts",
@@ -133100,25 +133340,25 @@
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "function",
             "name": "matchesAuthorizedCardSnapshot",
-            "line": 84
+            "line": 85
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "variable",
             "name": "EXECUTION_SNAPSHOT_CONTRIBUTORS",
-            "line": 90
+            "line": 91
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "type",
             "name": "ExecutionSnapshotContributor",
-            "line": 91
+            "line": 92
           },
           {
             "file": "packages/orbit-core/src/execution/execution.service.ts",
             "kind": "class",
             "name": "CardExecutionService",
-            "line": 93
+            "line": 94
           }
         ],
         "routeSample": [],
@@ -133824,8 +134064,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 61,
-        "types": 13,
+        "declarations": 64,
+        "types": 14,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0,
@@ -134296,10 +134536,10 @@
     },
     "monitored_components": {
       "source": "forge/app/apps/api/src",
-      "files": 493,
-      "outgoing": 453,
+      "files": 494,
+      "outgoing": 454,
       "incoming": 38,
-      "internal": 1223,
+      "internal": 1229,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -134377,8 +134617,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2074,
-        "types": 468,
+        "declarations": 2085,
+        "types": 473,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 70,
@@ -134653,13 +134893,13 @@
             "file": "forge/app/apps/api/src/architecture-observability.ts",
             "kind": "function",
             "name": "mergeProductSnapshots",
-            "line": 201
+            "line": 204
           },
           {
             "file": "forge/app/apps/api/src/architecture-observability.ts",
             "kind": "function",
             "name": "mergeWorkspaceNativeSnapshot",
-            "line": 226
+            "line": 229
           }
         ],
         "routeSample": [],
@@ -138696,14 +138936,14 @@
       "reusedAnalyses": 0
     },
     "responsibilityCoverage": {
-      "classified": 2598,
+      "classified": 2603,
       "unclassified": 1522,
       "roles": {
         "infrastructure": 773,
         "ports": 115,
         "domain": 85,
         "declarations": 50,
-        "application": 55,
+        "application": 60,
         "adapters": 70,
         "api": 21,
         "test": 779,
@@ -138711,7 +138951,7 @@
         "engineering": 73
       },
       "authorities": {
-        "reviewed-source-role": 388,
+        "reviewed-source-role": 393,
         "explicit-type-module": 23,
         "declared-directory": 10,
         "controller-entrypoint": 21,
@@ -138731,7 +138971,7 @@
   "cycleGate": "passed",
   "boundaryGate": "passed",
   "ok": true,
-  "capturedAt": "2026-12-19T03:25:49.268073+00:00",
+  "capturedAt": "2026-12-19T03:50:46.475780+00:00",
   "baseline": "bbfc0ad8afeacb27e0d0ff7980367cb3e2e484b5",
   "validation": {
     "cycleGate": "passed",
@@ -138742,7 +138982,8 @@
     "forgeLint": "passed",
     "toolResourceObservation": "passed",
     "fullCoreGate": "passed",
-    "pceKnowledgeEquivalence": "passed"
+    "pceKnowledgeEquivalence": "passed",
+    "contextCompactor": "passed"
   },
   "knownLimitations": [
     "As arestas de módulos configurados representam possíveis destinos. Carregadores indiretos e efeitos semânticos exigem evidência própria. Responsabilidades mistas permanecem sob revisão."
@@ -139676,7 +139917,21 @@
       }
     },
     {
+      "path": "forge/app/apps/api/src/execution/context-compactor.ts",
+      "owner": "dev",
+      "layer": "execution",
+      "responsibilityLayer": {
+        "layer": "application",
+        "authority": "reviewed-source-role"
+      }
+    },
+    {
       "path": "forge/app/apps/api/src/execution/operational-memory.ts",
+      "owner": "dev",
+      "layer": "execution"
+    },
+    {
+      "path": "forge/app/apps/api/src/execution/knowledge-lexical-loader.ts",
       "owner": "dev",
       "layer": "execution"
     },
@@ -139965,11 +140220,6 @@
       "path": "forge/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
       "owner": "dev",
       "layer": "plugins"
-    },
-    {
-      "path": "forge/app/apps/api/src/execution/knowledge-lexical-loader.ts",
-      "owner": "dev",
-      "layer": "execution"
     },
     {
       "path": "forge/app/apps/api/src/execution/knowledge-lexical.js",
@@ -143217,7 +143467,21 @@
       }
     },
     {
+      "path": "packages/orbit-core/src/execution/context-compactor.ts",
+      "owner": "@orbit/core-source",
+      "layer": "execution",
+      "responsibilityLayer": {
+        "layer": "application",
+        "authority": "reviewed-source-role"
+      }
+    },
+    {
       "path": "packages/orbit-core/src/execution/operational-memory.ts",
+      "owner": "@orbit/core-source",
+      "layer": "execution"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-lexical-loader.ts",
       "owner": "@orbit/core-source",
       "layer": "execution"
     },
@@ -143525,11 +143789,6 @@
       "path": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
       "owner": "@orbit/core-source",
       "layer": "plugins"
-    },
-    {
-      "path": "packages/orbit-core/src/execution/knowledge-lexical-loader.ts",
-      "owner": "@orbit/core-source",
-      "layer": "execution"
     },
     {
       "path": "packages/orbit-core/src/execution/knowledge-lexical.js",
@@ -146161,7 +146420,21 @@
       }
     },
     {
+      "path": "products/gastro-oceanica/app/apps/api/src/execution/context-compactor.ts",
+      "owner": "gastro-oceanica",
+      "layer": "execution",
+      "responsibilityLayer": {
+        "layer": "application",
+        "authority": "reviewed-source-role"
+      }
+    },
+    {
       "path": "products/gastro-oceanica/app/apps/api/src/execution/operational-memory.ts",
+      "owner": "gastro-oceanica",
+      "layer": "execution"
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-lexical-loader.ts",
       "owner": "gastro-oceanica",
       "layer": "execution"
     },
@@ -146464,11 +146737,6 @@
       "path": "products/gastro-oceanica/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
       "owner": "gastro-oceanica",
       "layer": "plugins"
-    },
-    {
-      "path": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-lexical-loader.ts",
-      "owner": "gastro-oceanica",
-      "layer": "execution"
     },
     {
       "path": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-lexical.js",
@@ -149473,7 +149741,21 @@
       }
     },
     {
+      "path": "products/rumo/app/apps/api/src/execution/context-compactor.ts",
+      "owner": "rumo",
+      "layer": "execution",
+      "responsibilityLayer": {
+        "layer": "application",
+        "authority": "reviewed-source-role"
+      }
+    },
+    {
       "path": "products/rumo/app/apps/api/src/execution/operational-memory.ts",
+      "owner": "rumo",
+      "layer": "execution"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/execution/knowledge-lexical-loader.ts",
       "owner": "rumo",
       "layer": "execution"
     },
@@ -149776,11 +150058,6 @@
       "path": "products/rumo/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
       "owner": "rumo",
       "layer": "plugins"
-    },
-    {
-      "path": "products/rumo/app/apps/api/src/execution/knowledge-lexical-loader.ts",
-      "owner": "rumo",
-      "layer": "execution"
     },
     {
       "path": "products/rumo/app/apps/api/src/execution/knowledge-lexical.js",
@@ -153436,7 +153713,21 @@
       }
     },
     {
+      "path": "workspace/app/apps/api/src/execution/context-compactor.ts",
+      "owner": "prod",
+      "layer": "execution",
+      "responsibilityLayer": {
+        "layer": "application",
+        "authority": "reviewed-source-role"
+      }
+    },
+    {
       "path": "workspace/app/apps/api/src/execution/operational-memory.ts",
+      "owner": "prod",
+      "layer": "execution"
+    },
+    {
+      "path": "workspace/app/apps/api/src/execution/knowledge-lexical-loader.ts",
       "owner": "prod",
       "layer": "execution"
     },
@@ -153714,11 +154005,6 @@
       "path": "workspace/app/apps/api/src/plugins/ai/knowledge-retrieval.ts",
       "owner": "prod",
       "layer": "plugins"
-    },
-    {
-      "path": "workspace/app/apps/api/src/execution/knowledge-lexical-loader.ts",
-      "owner": "prod",
-      "layer": "execution"
     },
     {
       "path": "workspace/app/apps/api/src/execution/knowledge-lexical.js",
@@ -171456,6 +171742,12 @@
     },
     {
       "from": "forge/app/apps/api/src/execution/context-builder.ts",
+      "to": "forge/app/apps/api/src/execution/context-compactor.ts",
+      "kind": "import",
+      "specifier": "./context-compactor"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/context-builder.ts",
       "to": "forge/app/apps/api/src/execution/context-compiler.ts",
       "kind": "import",
       "specifier": "./context-compiler"
@@ -171507,6 +171799,30 @@
       "to": "forge/app/apps/api/src/execution/types.ts",
       "kind": "import",
       "specifier": "./types"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/context-compactor.ts",
+      "to": "forge/app/apps/api/src/execution/context-compiler.ts",
+      "kind": "import",
+      "specifier": "./context-compiler"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/context-compactor.ts",
+      "to": "forge/app/apps/api/src/execution/context-manifest.ts",
+      "kind": "import",
+      "specifier": "./context-manifest"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/context-compactor.ts",
+      "to": "forge/app/apps/api/src/execution/knowledge-lexical-loader.ts",
+      "kind": "import",
+      "specifier": "./knowledge-lexical-loader"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/context-compactor.ts",
+      "to": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
+      "kind": "import",
+      "specifier": "./knowledge-retrieval"
     },
     {
       "from": "forge/app/apps/api/src/execution/context-compiler-host.ts",
@@ -172197,6 +172513,12 @@
       "to": "forge/app/apps/api/src/execution/context-builder.ts",
       "kind": "import",
       "specifier": "./context-builder"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/execution.service.ts",
+      "to": "forge/app/apps/api/src/execution/context-compactor.ts",
+      "kind": "import",
+      "specifier": "./context-compactor"
     },
     {
       "from": "forge/app/apps/api/src/execution/execution.service.ts",
@@ -180462,6 +180784,12 @@
     },
     {
       "from": "packages/orbit-core/src/execution/context-builder.ts",
+      "to": "packages/orbit-core/src/execution/context-compactor.ts",
+      "kind": "import",
+      "specifier": "./context-compactor"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/context-builder.ts",
       "to": "packages/orbit-core/src/execution/context-compiler.ts",
       "kind": "import",
       "specifier": "./context-compiler"
@@ -180513,6 +180841,30 @@
       "to": "packages/orbit-core/src/execution/types.ts",
       "kind": "import",
       "specifier": "./types"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/context-compactor.ts",
+      "to": "packages/orbit-core/src/execution/context-compiler.ts",
+      "kind": "import",
+      "specifier": "./context-compiler"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/context-compactor.ts",
+      "to": "packages/orbit-core/src/execution/context-manifest.ts",
+      "kind": "import",
+      "specifier": "./context-manifest"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/context-compactor.ts",
+      "to": "packages/orbit-core/src/execution/knowledge-lexical-loader.ts",
+      "kind": "import",
+      "specifier": "./knowledge-lexical-loader"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/context-compactor.ts",
+      "to": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+      "kind": "import",
+      "specifier": "./knowledge-retrieval"
     },
     {
       "from": "packages/orbit-core/src/execution/context-compiler-host.ts",
@@ -181209,6 +181561,12 @@
       "to": "packages/orbit-core/src/execution/context-builder.ts",
       "kind": "import",
       "specifier": "./context-builder"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/execution.service.ts",
+      "to": "packages/orbit-core/src/execution/context-compactor.ts",
+      "kind": "import",
+      "specifier": "./context-compactor"
     },
     {
       "from": "packages/orbit-core/src/execution/execution.service.ts",
@@ -185820,6 +186178,12 @@
     },
     {
       "from": "products/gastro-oceanica/app/apps/api/src/execution/context-builder.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/context-compactor.ts",
+      "kind": "import",
+      "specifier": "./context-compactor"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/context-builder.ts",
       "to": "products/gastro-oceanica/app/apps/api/src/execution/context-compiler.ts",
       "kind": "import",
       "specifier": "./context-compiler"
@@ -185871,6 +186235,30 @@
       "to": "products/gastro-oceanica/app/apps/api/src/execution/types.ts",
       "kind": "import",
       "specifier": "./types"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/context-compactor.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/context-compiler.ts",
+      "kind": "import",
+      "specifier": "./context-compiler"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/context-compactor.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/context-manifest.ts",
+      "kind": "import",
+      "specifier": "./context-manifest"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/context-compactor.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-lexical-loader.ts",
+      "kind": "import",
+      "specifier": "./knowledge-lexical-loader"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/context-compactor.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-retrieval.ts",
+      "kind": "import",
+      "specifier": "./knowledge-retrieval"
     },
     {
       "from": "products/gastro-oceanica/app/apps/api/src/execution/context-compiler-host.ts",
@@ -186561,6 +186949,12 @@
       "to": "products/gastro-oceanica/app/apps/api/src/execution/context-builder.ts",
       "kind": "import",
       "specifier": "./context-builder"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/context-compactor.ts",
+      "kind": "import",
+      "specifier": "./context-compactor"
     },
     {
       "from": "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts",
@@ -194340,6 +194734,12 @@
     },
     {
       "from": "products/rumo/app/apps/api/src/execution/context-builder.ts",
+      "to": "products/rumo/app/apps/api/src/execution/context-compactor.ts",
+      "kind": "import",
+      "specifier": "./context-compactor"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/context-builder.ts",
       "to": "products/rumo/app/apps/api/src/execution/context-compiler.ts",
       "kind": "import",
       "specifier": "./context-compiler"
@@ -194391,6 +194791,30 @@
       "to": "products/rumo/app/apps/api/src/execution/types.ts",
       "kind": "import",
       "specifier": "./types"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/context-compactor.ts",
+      "to": "products/rumo/app/apps/api/src/execution/context-compiler.ts",
+      "kind": "import",
+      "specifier": "./context-compiler"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/context-compactor.ts",
+      "to": "products/rumo/app/apps/api/src/execution/context-manifest.ts",
+      "kind": "import",
+      "specifier": "./context-manifest"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/context-compactor.ts",
+      "to": "products/rumo/app/apps/api/src/execution/knowledge-lexical-loader.ts",
+      "kind": "import",
+      "specifier": "./knowledge-lexical-loader"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/context-compactor.ts",
+      "to": "products/rumo/app/apps/api/src/execution/knowledge-retrieval.ts",
+      "kind": "import",
+      "specifier": "./knowledge-retrieval"
     },
     {
       "from": "products/rumo/app/apps/api/src/execution/context-compiler-host.ts",
@@ -195081,6 +195505,12 @@
       "to": "products/rumo/app/apps/api/src/execution/context-builder.ts",
       "kind": "import",
       "specifier": "./context-builder"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/execution.service.ts",
+      "to": "products/rumo/app/apps/api/src/execution/context-compactor.ts",
+      "kind": "import",
+      "specifier": "./context-compactor"
     },
     {
       "from": "products/rumo/app/apps/api/src/execution/execution.service.ts",
@@ -204420,6 +204850,12 @@
     },
     {
       "from": "workspace/app/apps/api/src/execution/context-builder.ts",
+      "to": "workspace/app/apps/api/src/execution/context-compactor.ts",
+      "kind": "import",
+      "specifier": "./context-compactor"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/context-builder.ts",
       "to": "workspace/app/apps/api/src/execution/context-compiler.ts",
       "kind": "import",
       "specifier": "./context-compiler"
@@ -204471,6 +204907,30 @@
       "to": "workspace/app/apps/api/src/execution/types.ts",
       "kind": "import",
       "specifier": "./types"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/context-compactor.ts",
+      "to": "workspace/app/apps/api/src/execution/context-compiler.ts",
+      "kind": "import",
+      "specifier": "./context-compiler"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/context-compactor.ts",
+      "to": "workspace/app/apps/api/src/execution/context-manifest.ts",
+      "kind": "import",
+      "specifier": "./context-manifest"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/context-compactor.ts",
+      "to": "workspace/app/apps/api/src/execution/knowledge-lexical-loader.ts",
+      "kind": "import",
+      "specifier": "./knowledge-lexical-loader"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/context-compactor.ts",
+      "to": "workspace/app/apps/api/src/execution/knowledge-retrieval.ts",
+      "kind": "import",
+      "specifier": "./knowledge-retrieval"
     },
     {
       "from": "workspace/app/apps/api/src/execution/context-compiler-host.ts",
@@ -205125,6 +205585,12 @@
       "to": "workspace/app/apps/api/src/execution/context-builder.ts",
       "kind": "import",
       "specifier": "./context-builder"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/execution.service.ts",
+      "to": "workspace/app/apps/api/src/execution/context-compactor.ts",
+      "kind": "import",
+      "specifier": "./context-compactor"
     },
     {
       "from": "workspace/app/apps/api/src/execution/execution.service.ts",
@@ -214659,6 +215125,26 @@
     {
       "from": "products/rumo/app/apps/api/src/execution/context-compiler-host.ts",
       "to": "packages/orbit-core/src/execution/context-compiler-host.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/context-compactor.ts",
+      "to": "packages/orbit-core/src/execution/context-compactor.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/context-compactor.ts",
+      "to": "packages/orbit-core/src/execution/context-compactor.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/context-compactor.ts",
+      "to": "packages/orbit-core/src/execution/context-compactor.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/context-compactor.ts",
+      "to": "packages/orbit-core/src/execution/context-compactor.ts",
       "kind": "projection"
     },
     {

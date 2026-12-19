@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "gastro-oceanica",
   "directory": "Data Doc/Functional Catalog/gastro-oceanica",
-  "sourceCommit": "730280dd7819fa6894cddd965fb043d0cc6a3508",
-  "coreSourceVersion": "1.19.189",
+  "sourceCommit": "42ffd32737bc6d42040cd473a052baa0de73924b",
+  "coreSourceVersion": "1.19.191",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -7282,7 +7282,7 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 213,
-          "sha256": "686ee8c3e33132ddfa2c63d221c09e396b41b5e24bcc2d100fd2dedf5b520621",
+          "sha256": "e2b5642c57ae726eb691864dfc9303b7cec6810ef40dbb06c1a9d426a676967b",
           "status": "current"
         },
         {
@@ -7317,6 +7317,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "435758db56788615a1a26d58af0897a47a777c330dec6fe0bfd83be13e88220e",
-  "capturedAt": "2026-12-19T03:22:48.819Z"
+  "fingerprint": "2711f9d1db4f07155a821259b51ebe6e33918c271fccbdc57ec4ac6d050654d1",
+  "capturedAt": "2026-12-19T03:47:51.760Z"
 }

@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T03:50:46.475780+00:00",
+  "baselineCommit": "42ffd32737bc6d42040cd473a052baa0de73924b",
+  "coreVersion": "1.19.191",
+  "observabilityVersion": "1.0.37",
+  "sourceEvidence": [
+    {
+      "path": "packages/orbit-core/src/execution/context-compactor.ts",
+      "sha256": "b3f92498f19bf770ec76f27029d5ad88702b42ebb97297d2d7c1599f2b0dce54"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-compiler.ts",
+      "sha256": "8b52725f182ce3f38c92a1878fdba7bc1c27c767afbb596c6410aba984c71698"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-builder.ts",
+      "sha256": "9dd75f9b23991200f313958caeab520efe1c064d7eeb3ad36ba90b528011daca"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+      "sha256": "e2b5642c57ae726eb691864dfc9303b7cec6810ef40dbb06c1a9d426a676967b"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "sha256": "ec8ef01404ff1a20e52403f59d6a17258b4b4d7413356dba8db65b7bf341befe"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-compiler.spec.ts",
+      "sha256": "d620b155dec7ac94b39fd9761c90e2cb8da38cc99e7f52a0d958eaee068146ac"
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "sha256": "cf19c30f3473e318034399f2e1ae319fe0b673a337ada45d900095f3a110bba4"
+    },
+    {
+      "path": "packages/orbit-observability/src/product-native-observability.ts",
+      "sha256": "4fa8f8c3a775470a1b82ecd5a848eeb530513b58606ef8a8bdeae3968d78ffa3"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.ts",
+      "sha256": "4decad7b216c376eb006e7d2e4607f7bcb418d58320e26e05db1ca2def2a266f"
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspace-native-observability.ts",
+      "sha256": "62b1cc5f2bbb0f83c5a936b3fe43f35afa6868018cea655758b0e39684dde07e"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.spec.ts",
+      "sha256": "ddff0ceaeeeeb73cc24bb972cb52470daca7d671e1d655453fb4f0f46e666797"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+      "sha256": "8d1f8958020bfc685c2918b0dd07d12994f0dee17e5b53955360d1601d9c3d92"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
+      "sha256": "e6f90c2c9d75d97930d1d4ee4f7024820ee92f0680b5472917115e27b0d4dd23"
+    }
+  ],
+  "policy": {
+    "algorithm": "orbit-context-compactor/1",
+    "order": [
+      "ordinary_compiler",
+      "lexical_exact_paragraphs",
+      "authorized_semantic_rank_for_remaining_fit"
+    ],
+    "scope": "optional project knowledge documents omitted for budget, with no other body delivered from the same source",
+    "authorization": "semantic source declared in project knowledge catalog, ai.read and host semantic opt-in; sources and project policy revalidated before and after rank",
+    "limits": {
+      "documents": 16,
+      "paragraphsPerDocument": 32,
+      "semanticCandidates": 16,
+      "rangesPerBlock": 6
+    },
+    "replay": "exact baseline and lexical fingerprints, query and eligible candidate hashes, model identity, source positions and hashes; no repeated classification",
+    "providerCache": "compaction-specific collection independent of the existing retrieval collection",
+    "preservation": "mandatory rules, dependencies, structured inputs and already delivered text preserved; extracted sections retain original text and order"
+  },
+  "localProviderProof": {
+    "status": "passed",
+    "model": "multilingual-e5-base-q8@d59ab9ac3405fabf723089ec5577010211014c99",
+    "localProvider": true,
+    "requests": 2,
+    "providerInputs": 12,
+    "replayAdditionalRequests": 0,
+    "selectedFragments": 1,
+    "originalEstimatedBytes": 955,
+    "deliveredEstimatedBytes": 181,
+    "cache": {
+      "count": 11,
+      "collections": 1
+    },
+    "lexicalAnchorSelected": true,
+    "sourceBodyPreserved": true,
+    "manifestReplay": true,
+    "oamPersistedManifestCounters": {
+      "compactionLexicalBlocks": {
+        "sum": 0,
+        "known": 1,
+        "latest": 0,
+        "latestAt": "2026-12-19T00:46:47.014618-03:00"
+      },
+      "compactionSemanticBlocks": {
+        "sum": 1,
+        "known": 1,
+        "latest": 1,
+        "latestAt": "2026-12-19T00:46:47.014618-03:00"
+      },
+      "compactionSemanticAttempts": {
+        "sum": 1,
+        "known": 1,
+        "latest": 1,
+        "latestAt": "2026-12-19T00:46:47.014618-03:00"
+      },
+      "compactionSavedEstimatedBytes": {
+        "sum": 1355,
+        "known": 1,
+        "latest": 1355,
+        "latestAt": "2026-12-19T00:46:47.014618-03:00"
+      },
+      "compactionOriginalEstimatedBytes": {
+        "sum": 42221,
+        "known": 1,
+        "latest": 42221,
+        "latestAt": "2026-12-19T00:46:47.014618-03:00"
+      },
+      "compactionDeliveredEstimatedBytes": {
+        "sum": 40866,
+        "known": 1,
+        "latest": 40866,
+        "latestAt": "2026-12-19T00:46:47.014618-03:00"
+      },
+      "compactionExcerptOriginalEstimatedBytes": {
+        "sum": 955,
+        "known": 1,
+        "latest": 955,
+        "latestAt": "2026-12-19T00:46:47.014618-03:00"
+      },
+      "compactionExcerptDeliveredEstimatedBytes": {
+        "sum": 181,
+        "known": 1,
+        "latest": 181,
+        "latestAt": "2026-12-19T00:46:47.014618-03:00"
+      }
+    }
+  },
+  "comparison": {
+    "unit": "UTF-8 rendered estimated bytes",
+    "basis": "deterministic-count",
+    "before": 955,
+    "after": 181,
+    "reductionPercent": 81.05,
+    "wholeCompilationBefore": 42221,
+    "wholeCompilationAfter": 40866,
+    "wholeReductionPercent": 3.21,
+    "providerBilledTokensMeasured": false
+  },
+  "liveOam": {
+    "http": 200,
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "windowHours": 720,
+    "metrics": {
+      "compactionOriginalEstimatedBytes": {
+        "sum": 855901,
+        "known": 17
+      },
+      "compactionDeliveredEstimatedBytes": {
+        "sum": 855901,
+        "known": 17
+      },
+      "compactionSavedEstimatedBytes": {
+        "sum": 0,
+        "known": 17
+      },
+      "compactionLexicalBlocks": {
+        "sum": 0,
+        "known": 17
+      },
+      "compactionSemanticBlocks": {
+        "sum": 0,
+        "known": 17
+      },
+      "compactionSemanticAttempts": {
+        "sum": 0,
+        "known": 17
+      },
+      "compactionExcerptOriginalEstimatedBytes": {
+        "sum": null,
+        "known": 0
+      },
+      "compactionExcerptDeliveredEstimatedBytes": {
+        "sum": null,
+        "known": 0
+      }
+    },
+    "compactorEventCount": 17
+  },
+  "validation": {
+    "compilerTests": {
+      "passed": 27,
+      "failed": 0
+    },
+    "postgresqlOamAndBudgetTests": {
+      "passed": 32,
+      "failed": 0,
+      "skipped": 2
+    },
+    "coreGate": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-architecture-cycles",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "coreTests": {
+      "passed": 568,
+      "failed": 0,
+      "skipped": 4
+    },
+    "scaffoldTests": {
+      "passed": 9,
+      "failed": 0
+    },
+    "typechecks": [
+      "forge-api",
+      "workspace-api",
+      "workspace-web",
+      "rumo-api",
+      "gastro-api-build"
+    ],
+    "lint": [
+      "forge-api-affected",
+      "workspace-web-affected",
+      "gastro-api-core-gate"
+    ],
+    "sharedProjection": "passed",
+    "functionalCatalogs": [
+      {
+        "runtime": "dev",
+        "observedAt": "2026-12-19T03:47:51.690Z",
+        "fingerprint": "2c718c42cadd345e07e97bdbcfa87b051c9d733bd3c1721d95d369360ae07e05",
+        "plugins": 63,
+        "active": 45,
+        "recordKinds": 18,
+        "actions": 73,
+        "reviewedRules": 22,
+        "staleRules": 0,
+        "overviewBytes": 54588,
+        "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "prod",
+        "observedAt": "2026-12-19T03:47:51.731Z",
+        "fingerprint": "e1502595499c32e01690419fcdf80bed8e4f2b0596cc7c19b2cf623e54060288",
+        "plugins": 36,
+        "active": 36,
+        "recordKinds": 18,
+        "actions": 12,
+        "reviewedRules": 22,
+        "staleRules": 0,
+        "overviewBytes": 39569,
+        "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/prod/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "observedAt": "2026-12-19T03:47:51.761Z",
+        "fingerprint": "2711f9d1db4f07155a821259b51ebe6e33918c271fccbdc57ec4ac6d050654d1",
+        "plugins": 31,
+        "active": 31,
+        "recordKinds": 35,
+        "actions": 1,
+        "reviewedRules": 8,
+        "staleRules": 0,
+        "overviewBytes": 36905,
+        "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "rumo",
+        "observedAt": "2026-12-19T03:47:51.792Z",
+        "fingerprint": "96208887d58418f79d6cc92cf73e5588d83ee7feec7659fe84b523558acc6f74",
+        "plugins": 37,
+        "active": 37,
+        "recordKinds": 18,
+        "actions": 2,
+        "reviewedRules": 13,
+        "staleRules": 0,
+        "overviewBytes": 31642,
+        "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/rumo/overview.md",
+        "reused": false
+      }
+    ],
+    "desiredState": {
+      "spec": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V16.json",
+      "psrStatus": "NOT_VERIFIED",
+      "promotionReady": false,
+      "discrepancies": [],
+      "actions": [],
+      "observabilityEvidence": {
+        "status": "available",
+        "observedAt": "2026-12-19T03:48:58.369Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T03:48:58.369Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T03:48:58.369Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T03:48:58.369Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T03:48:58.369Z"
+          }
+        ]
+      }
+    },
+    "architecture": {
+      "nodes": 4125,
+      "edges": 10103,
+      "cycleGate": "passed",
+      "boundaryGate": "passed"
+    }
+  },
+  "limitations": [
+    "A prova semântica usa o modelo local real e um projeto sintético em PostgreSQL descartável. A janela operacional consultada contém 17 manifestos históricos sem necessidade de reduzir material; o caso semântico está comprovado no manifesto persistido da fixture e suas consultas OAM.",
+    "A transformação é extrativa e mantém os trechos literais, sem gerar resumos ou aproximar regras canônicas. As contagens são bytes estimados de contexto, não tokens faturados.",
+    "A fonte semântica exige autorização explícita no projeto; quando indisponível, sem confiança ou sem espaço, o compilador conserva as seleções determinísticas. A promoção integral do PSR permanece não verificada."
+  ]
+}

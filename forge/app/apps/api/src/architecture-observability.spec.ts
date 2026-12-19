@@ -352,3 +352,28 @@ test('OAM aggregates observed file reads and reuse of local tool analyses withou
     assert.equal(denied.events.length,0);assert.equal(denied.metrics.length,0);
   }finally{await client.query('ROLLBACK');client.release();await pool.end();}
 });
+
+test('compaction telemetry retains estimates and method counts within the selected Card scope',{skip:!process.env.DATABASE_URL},async()=>{
+  const {Pool}=await import('pg'),{randomUUID}=await import('node:crypto');
+  const pool=new Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:3000}),client=await pool.connect();
+  try{
+    await client.query('BEGIN');await client.query('CREATE TEMP TABLE context_run_manifests ON COMMIT DROP AS SELECT * FROM public.context_run_manifests WHERE false');
+    const [card,foreign,project,run]=Array.from({length:4},()=>randomUUID());
+    const metadata=(before:number,after:number,method:'semantic'|'lexical'|null)=>({configuration:{contextCompilation:{status:'ready',metrics:{estimator:'utf8-bytes-upper-bound/1',originalEligibleEstimatedTokens:before,compiledEstimatedTokens:after},...(method?{compactions:[{method}],decisions:[{state:'partial',reason:`${method}_documentary_compaction`,originalEstimatedTokens:100,deliveredEstimatedTokens:30}]}:{})},...(method==='semantic'?{contextCompaction:{semantic:{status:'matched'}}}:{})},privateBody:'fixture-private-compaction'});
+    for(const [cardId,manifest] of [[card,metadata(955,181,'semantic')],[card,metadata(500,500,null)],[foreign,metadata(9999,1,'lexical')]] as const){
+      await client.query("INSERT INTO context_run_manifests(id,queue,run_id,card_id,project_id,card_revision,created_at,manifest) VALUES($1,'card_runs',$2,$3,$4,1,now(),$5)",[randomUUID(),run,cardId,project,manifest]);
+    }
+    const db={query:async(sql:string,params:unknown[]) => (await client.query(sql,params)).rows} as unknown as Db;
+    const snapshot=await architectureSnapshot(db,card,run,{hours:24,product:'forge',component:'compactor',cardScope:[card]});
+    assert.equal(snapshot.status,'available');assert.equal(snapshot.events.length,2);assert.deepEqual(snapshot.events.map(event=>event.phase).sort(),['no_compaction','semantic_compaction']);
+    const metric=snapshot.metrics.find(row=>row.component==='compactor')!;const counters=metric.operationCounters!;
+    assert.deepEqual([counters.compactionOriginalEstimatedBytes.sum,counters.compactionDeliveredEstimatedBytes.sum,counters.compactionSavedEstimatedBytes.sum],[1455,681,774]);
+    assert.deepEqual([counters.compactionSemanticBlocks.sum,counters.compactionLexicalBlocks.sum,counters.compactionSemanticAttempts.sum],[1,0,1]);
+    assert.deepEqual([counters.compactionExcerptOriginalEstimatedBytes.sum,counters.compactionExcerptDeliveredEstimatedBytes.sum,counters.compactionExcerptDeliveredEstimatedBytes.known],[100,30,1]);
+    assert.doesNotMatch(JSON.stringify(snapshot),/fixture-private-compaction/);
+    const remote={schema:'orbit-observability-source/1',product:'workspace',events:[],metrics:[{...metric,product:'workspace'}]};
+    const local=await architectureSnapshot(db,card,run,{hours:24,product:'workspace',component:'compactor',cardScope:[card]});
+    const merged=mergeProductSnapshots(local,{workspace:remote});assert.deepEqual(merged.metrics.find(row=>row.product==='workspace')?.operationCounters,counters);
+    const denied=await architectureSnapshot(db,card,run,{hours:24,product:'forge',component:'compactor',cardScope:[foreign]});assert.equal(denied.events.length,0);
+  }finally{await client.query('ROLLBACK');client.release();await pool.end();}
+});

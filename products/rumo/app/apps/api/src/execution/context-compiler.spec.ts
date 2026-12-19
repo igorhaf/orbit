@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import {compileWithCompaction,contextCompactionForManifest} from './context-compactor';
 import {hashContextText,type ContextSource} from './context-manifest';
 import {compileContext,compilationMetadata,contextCompilerMaterialBudget,defaultContextCompilerPolicy,type ContextCompilerInput,type ContextCompileBlock} from './context-compiler';
 
@@ -214,4 +215,46 @@ test('operational timestamps inside provenance do not change fingerprints or saf
   next.sources[0].provenance={observedAt:'2026-03-01',record:'stable'};
   assert.equal(result.fingerprint,compileContext(next).fingerprint);
   assert.equal(result.metrics.deduplicatedBlocks,1);
+});
+
+
+test('compactor fills only otherwise omitted knowledge with exact lexical paragraphs, without ranking when sufficient',async()=>{
+  const relevant='Comprovante fiscal deve ser arquivado com a nota e a data de emissão.';
+  const document=Array.from({length:6},(_,i)=>`Parágrafo ${i} sem relação com a demanda. ${'x'.repeat(100)}`).join('\n\n')+'\n\n'+relevant;
+  const selected=input([source('task'),source('optional',document,{type:'knowledge',origin:'project_document'}),source('retained','preserved')],[block('task','Required task',{required:true,section:'task'}),block('optional',document),block('retained','preserved')]);
+  selected.policy.budget.perResourceMaxEstimatedTokens=250;
+  const baseline=compileContext(selected);let ranks=0;
+  const ranker={model:'fixture',rank:async()=>{ranks++;return [];}};
+  const result=await compileWithCompaction(selected,'comprovante fiscal',{semanticSourceIds:new Set(['optional']),ranker});
+  assert.equal(ranks,0);assert.ok(result.capture);assert.equal(result.compilation.compactions?.[0].method,'lexical');assert.ok(result.compilation.text.includes(relevant));
+  assert.equal(result.compilation.decisions.find(x=>x.blockId==='retained')?.deliveredHash,baseline.decisions.find(x=>x.blockId==='retained')?.deliveredHash);
+  assert.ok(result.compilation.metrics.compiledEstimatedTokens<=result.compilation.metrics.availableEstimatedTokens);
+  const replay=await compileWithCompaction(selected,'comprovante fiscal',{captured:result.capture,semanticSourceIds:new Set(['optional']),ranker});assert.deepEqual(replay,result);assert.equal(ranks,0);
+});
+
+test('semantic compaction ranks authorized structural excerpts once, replays hashes, and rejects stale or unauthorized capture',async()=>{
+  const relevant='A guarda de recibos permite verificar despesas de uma organização.';
+  const document=Array.from({length:6},(_,i)=>`Trecho diverso ${i}. ${'w'.repeat(100)}`).join('\n\n')+'\n\n'+relevant;
+  const selected=input([source('task'),source('optional',document,{type:'knowledge',origin:'project_document'}),source('forbidden',document,{type:'knowledge',origin:'project_document'}),source('rule',document,{type:'rules',origin:'project_document',trust:'host_policy'})],[block('task','Required task',{required:true,section:'task'}),block('optional',document),block('forbidden',document),block('rule',document,{section:'rules',required:true})]);
+  selected.policy.budget.perResourceMaxEstimatedTokens=250;
+  let calls=0,authorizations=0;
+  const options={semanticSourceIds:new Set(['optional']),ranker:{model:'fixture',rank:async(_query:string,candidates:ReadonlyArray<{id:string;text:string}>)=>{calls++;assert.ok(candidates.every(c=>c.text!==''));const target=candidates.find(c=>c.text===relevant);assert.ok(target);return [{id:target.id,score:0.91}]}},authorizeSemantic:async(ids:string[])=>{authorizations++;assert.deepEqual(ids,['optional']);}};
+  const result=await compileWithCompaction(selected,'comprovação financeira',options);assert.equal(calls,1);assert.equal(authorizations,2);assert.ok(result.capture?.semantic);assert.equal(result.compilation.compactions?.[0].method,'semantic');
+  assert.ok(result.compilation.text.includes(relevant));assert.equal(result.compilation.decisions.find(x=>x.blockId==='forbidden')?.state,'omitted');assert.equal(result.compilation.decisions.find(x=>x.blockId==='rule')?.state,'included');
+  const replay=await compileWithCompaction(selected,'comprovação financeira',{...options,captured:result.capture});assert.deepEqual(replay,result);assert.equal(calls,1);
+  const legacy=await compileWithCompaction(selected,'comprovação financeira',{...options,captured:null});assert.deepEqual(legacy.compilation,compileContext(selected));assert.equal(calls,1);
+  await assert.rejects(()=>compileWithCompaction(selected,'outra demanda',{...options,captured:result.capture}),/baseline/);
+  await assert.rejects(()=>compileWithCompaction(selected,'comprovação financeira',{...options,captured:result.capture,semanticSourceIds:new Set()}),/autorização/);
+  await assert.rejects(()=>compileWithCompaction(selected,'comprovação financeira',{...options,captured:result.capture,ranker:{...options.ranker,model:'other'}}),/incompatível/);
+  assert.equal(calls,1);
+});
+
+test('compactor avoids semantic requests without spare capacity or with blocked mandatory material',async()=>{
+  const body='Sem termos coincidentes. '.repeat(80),selected=input([source('task'),source('optional',body,{type:'knowledge',origin:'project_document'})],[block('task','Task',{required:true,section:'task'}),block('optional',body)]);
+  selected.policy.budget.documentMaxEstimatedTokens=0;let calls=0;
+  const options={semanticSourceIds:new Set(['optional']),ranker:{model:'fixture',rank:async()=>{calls++;return []}}};
+  assert.deepEqual((await compileWithCompaction(selected,'inexistente',options)).compilation,compileContext(selected));
+  selected.policy.budget.maxEstimatedTokens=1;
+  assert.equal((await compileWithCompaction(selected,'inexistente',options)).compilation.status,'blocked');assert.equal(calls,0);
+  assert.equal(contextCompactionForManifest(null),null);
 });

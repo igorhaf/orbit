@@ -17,9 +17,11 @@ export type ContextCompilerBudget = {
   historyMaxEstimatedTokens:number;perResourceMaxEstimatedTokens:number;providerContextWindow?:number;
 };
 export type ContextCompilerPolicy = {schemaVersion:1;id:'orbit-context-compiler/1';budget:ContextCompilerBudget};
+export type ContextCompactionRange = {start:number;end:number;hash:string};
+export type ContextCompactionChoice = {blockId:string;originalHash:string;method:'lexical'|'semantic';ranges:ContextCompactionRange[]};
 export type ContextCompilerInput = {
   identity:ContextManifestIdentity;turn?:number;sources:ContextSource[];blocks:ContextCompileBlock[];
-  policy:ContextCompilerPolicy;git?:ContextObject|null;checkout?:ContextObject|null;
+  policy:ContextCompilerPolicy;git?:ContextObject|null;checkout?:ContextObject|null;compactionChoices?:ContextCompactionChoice[];
 };
 export type ContextCompilationDecision = {
   blockId:string;sourceIds:string[];state:'included'|'partial'|'omitted'|'deduplicated';reason:string;
@@ -41,7 +43,7 @@ export type ContextCompilationResult = {
   schemaVersion:1;status:'ready'|'blocked';identity:ContextManifestIdentity;turn:number;
   policy:ContextCompilerPolicy;text:string;compiledHash:string;fingerprint:string;
   sections:ContextSection[];absentSections:ContextSection[];decisions:ContextCompilationDecision[];
-  sourceUsage:ContextCompilationSourceUsage[];metrics:ContextCompilationMetrics;warnings:string[];blockers:string[];
+  sourceUsage:ContextCompilationSourceUsage[];metrics:ContextCompilationMetrics;warnings:string[];blockers:string[];compactions?:ContextCompactionChoice[];
 };
 
 export class ContextCompilerError extends Error {
@@ -214,6 +216,37 @@ export function compileContext(input:ContextCompilerInput):ContextCompilationRes
     }
     decide(block,'omitted',allowedOptional(originalCost)?'context_budget':'optional_resource_or_category_budget',null);
   }
+  // Additional excerpts fill remaining capacity after normal selection. They cannot
+  // remove, replace, or reprioritize any body already delivered by the compiler.
+  const compactions:ContextCompactionChoice[]=[];
+  const choices=selected.compactionChoices??[];
+  if(!Array.isArray(choices)||choices.length>16||choices.some(choice=>!choice||typeof choice.blockId!=='string')||new Set(choices.map(choice=>choice.blockId)).size!==choices.length)throw new ContextCompilerError('Plano de compactação inválido.');
+  const choiceById=new Map(choices.map(choice=>[choice.blockId,choice]));
+  for(const choice of choices){
+    const block=blocksById.get(choice.blockId),source=block?.sourceIds.length===1?sources.get(block.sourceIds[0]):undefined;
+    if(!block||!source||mandatory.has(block.id)||block.kind==='structured'||block.section!=='dependencies'||source.type!=='knowledge'||source.origin!=='project_document'||source.trust!=='documental'||choice.originalHash!==hashContextText(block.text)||!['lexical','semantic'].includes(choice.method)||!Array.isArray(choice.ranges)||!choice.ranges.length||choice.ranges.length>6)throw new ContextCompilerError('Material de compactação não autorizado.');
+    if(choice.ranges.some(range=>!range||typeof range!=='object'))throw new ContextCompilerError('Trechos de compactação inválidos.');
+    const sorted=[...choice.ranges].sort((a,b)=>a.start-b.start);
+    if(sorted.some((range,index)=>!Number.isSafeInteger(range.start)||!Number.isSafeInteger(range.end)||range.start<0||range.end<=range.start||range.end>block.text.length||index>0&&range.start<sorted[index-1].end||hashContextText(block.text.slice(range.start,range.end))!==range.hash))throw new ContextCompilerError('Trecho de compactação não corresponde ao material observado.');
+  }
+  for(const block of blocks){
+    const choice=choiceById.get(block.id),decision=decisionById.get(block.id)!;
+    if(!choice||decision.state!=='omitted'||!['context_budget','optional_resource_or_category_budget'].includes(decision.reason))continue;
+    let ranges:ContextCompactionRange[]=[],body='',cost=0;
+    for(const range of choice.ranges){
+      const orderedRanges=[...ranges,range].sort((a,b)=>a.start-b.start);
+      const candidate=orderedRanges.map(item=>block.text.slice(item.start,item.end)).join('\n\n[explicit excerpt boundary]\n\n');
+      const candidateCost=estimate(renderBlock(block,candidate,sources));
+      if(candidateCost>=decision.originalEstimatedTokens||candidateCost>budget.perResourceMaxEstimatedTokens||optionalDocuments+candidateCost>budget.documentMaxEstimatedTokens)continue;
+      const proposed=new Map(bodies);proposed.set(block.id,candidate);
+      if(estimate(render(blocks,proposed,sources))>available)continue;
+      ranges=orderedRanges;body=candidate;cost=candidateCost;
+    }
+    if(!ranges.length)continue;
+    bodies.set(block.id,body);optionalDocuments+=cost;
+    Object.assign(decision,{state:'partial',reason:`${choice.method}_documentary_compaction`,deliveredHash:hashContextText(body),deliveredEstimatedTokens:cost});
+    compactions.push({...choice,ranges});
+  }
   const compiledText=render(blocks,bodies,sources);
   if(estimate(compiledText)>available&&!blockers.includes('mandatory_material_exceeds_budget'))addBlocker('compiled_material_exceeds_budget');
   const sourceUsage:ContextCompilationSourceUsage[]=selected.sources.map(source=>{
@@ -234,8 +267,8 @@ export function compileContext(input:ContextCompilerInput):ContextCompilationRes
     originalSourceCount:selected.sources.length,includedSourceCount:sourceUsage.filter(source=>['included','partial','deduplicated'].includes(source.state)).length,
     omittedSourceCount:sourceUsage.filter(source=>source.state==='omitted').length,metadataOnlySourceCount:sourceUsage.filter(source=>source.state==='metadata_only').length,
   };
-  const fingerprint=hashContextValue({schemaVersion:1,contextFingerprint:contextSnapshot.fingerprint,turn,policy:selected.policy,decisions,sourceUsage,compiledHash:hashContextText(compiledText),warnings,blockers});
-  return {schemaVersion:1,status:blockers.length?'blocked':'ready',identity:selected.identity,turn,policy:selected.policy,text:compiledText,compiledHash:hashContextText(compiledText),fingerprint,sections,absentSections:sectionOrder.filter(section=>!sections.includes(section)),decisions,sourceUsage,metrics,warnings,blockers};
+  const fingerprint=hashContextValue({schemaVersion:1,contextFingerprint:contextSnapshot.fingerprint,turn,policy:selected.policy,decisions,sourceUsage,compiledHash:hashContextText(compiledText),warnings,blockers,...(compactions.length?{compactions}:{})});
+  return {schemaVersion:1,status:blockers.length?'blocked':'ready',identity:selected.identity,turn,policy:selected.policy,text:compiledText,compiledHash:hashContextText(compiledText),fingerprint,sections,absentSections:sectionOrder.filter(section=>!sections.includes(section)),decisions,sourceUsage,metrics,warnings,blockers,...(compactions.length?{compactions}:{})};
 }
 
 /** Additive metadata for configuration.contextCompilation in the immutable04

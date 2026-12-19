@@ -6,16 +6,18 @@ import {AgentRegistry,Project,ProjectRegistry,SkillRegistry,stringList,ContextSe
 import {ExecutionConfig} from './types';
 import {safePath,redact,redactContext} from './security';
 import {ContextSource,hashContextText,hashContextValue} from './context-manifest';
-import {compileContext,compilationMetadata,type ContextCompileBlock,type ContextCompilerPolicy} from './context-compiler';
+import {compilationMetadata,type ContextCompileBlock,type ContextCompilerPolicy} from './context-compiler';
 import {contextCompilerPolicyFromHost} from './context-compiler-host';
-import {knowledgePolicyFromHost,prepareProjectKnowledge,semanticSelectionForManifest} from './knowledge-host';
+import {compileWithCompaction,contextCompactionForManifest} from './context-compactor';
+import type {ContextCompilationResult} from './context-compiler';
+import {knowledgePolicyFromHost,prepareProjectKnowledge,semanticSelectionForManifest,semanticRanker} from './knowledge-host';
 import {type KnowledgeRetrievalPolicy,knowledgeRetrievalMetadata,mergeKnowledgeSources} from './knowledge-retrieval';
 import {orbitArchitecturePrompt} from '../orbit-architecture';
 import {operationalMemorySelection,retrieveOperationalMemory} from './operational-memory';
 
 export class ContextBuilder {
   constructor(private db:DatabasePort,private projects:ProjectRegistry){}
-  async build(project:Project,config:ExecutionConfig,card:{id:string;title:string;description:string;card_revision?:number;workspace_id?:string},user:string,scope:ContextSelectionScope&{compilerPolicy?:ContextCompilerPolicy|null;knowledgePolicy?:KnowledgeRetrievalPolicy|null;memorySelection?:ReturnType<typeof operationalMemorySelection>;semanticSelection?:ReturnType<typeof semanticSelectionForManifest>}={workspaceId:card.workspace_id}){
+  async build(project:Project,config:ExecutionConfig,card:{id:string;title:string;description:string;card_revision?:number;workspace_id?:string},user:string,scope:ContextSelectionScope&{compilerPolicy?:ContextCompilerPolicy|null;knowledgePolicy?:KnowledgeRetrievalPolicy|null;memorySelection?:ReturnType<typeof operationalMemorySelection>;semanticSelection?:ReturnType<typeof semanticSelectionForManifest>;compactionSelection?:ReturnType<typeof contextCompactionForManifest>}={workspaceId:card.workspace_id}){
     const compilerPolicy=scope.compilerPolicy===undefined?contextCompilerPolicyFromHost():scope.compilerPolicy;
     const knowledgePolicy=scope.knowledgePolicy===undefined?knowledgePolicyFromHost(compilerPolicy):scope.knowledgePolicy;
     const redactMaterial=compilerPolicy?redactContext:redact;
@@ -108,12 +110,24 @@ export class ContextBuilder {
     if(retrieval){mergeKnowledgeSources(sources,retrieval.sources);compileBlocks.push(...retrieval.blocks);}
     const configuration:Record<string,import('./context-manifest').ContextJson>={executionConfigHash:hashContextValue({...config,executor:resolvedExecutor}),projectConfigurationHash:hashContextValue(project.config),workingDirectory:config.working_directory,writeScope:config.context.write_scope??null,permissions:config.permissions,skills,rules,knowledge,...(omittedDefaultSkills.length?{omittedDefaultSkills}:{})};
     sources.push(this.projects.contextSource(project,user,scope,{id:'execution:configuration',type:'configuration',origin:'execution_configuration',resourceId:card.id,version:'1',contentHash:hashContextValue(configuration),availability:'available',required:true,selectionReason:'effective_execution_configuration',dependencies:[],trust:'observation'}));
-    let compilation:ReturnType<typeof compileContext>|undefined;
+    let compilation:ContextCompilationResult|undefined;
     if(compilerPolicy){
       const memory=resolvedExecutor==='codex'?await retrieveOperationalMemory(this.db,{...sources[0].scope,queue:'card_runs',runId:'pending',cardId:card.id,cardRevision:card.card_revision??null,executor:resolvedExecutor,executionType:'card_execution'},scope.memorySelection??null):null;
       if(memory){sources.push(...memory.sources);compileBlocks.push(...memory.blocks);configuration.operationalMemory=memory.metadata;}
       compileBlocks.push({id:'technical:execution',section:'technical',sourceIds:[...(sources.find(source=>source.id==='project:configuration')?.availability==='available'?['project:configuration']:[]),'execution:configuration'],text:JSON.stringify({runtimeId:sources[0].scope.runtimeId,projectId:project.id,workspaceId:sources[0].scope.workspaceId,executor:resolvedExecutor,permissions:config.permissions,writeScope:config.context.write_scope??null}),required:true,priority:'direct',kind:'structured'});
-      compilation=compileContext({identity:{...sources[0].scope,queue:'card_runs',runId:'pending',cardId:card.id,cardRevision:card.card_revision??null,executor:resolvedExecutor,executionType:'card_execution'},sources,blocks:compileBlocks,policy:compilerPolicy});
+      const identity={...sources[0].scope,queue:'card_runs' as const,runId:'pending',cardId:card.id,cardRevision:card.card_revision??null,executor:resolvedExecutor,executionType:'card_execution' as const};
+      const semanticIds=new Set(retrieval?.semanticSourceIds??[]);
+      const ranker=semanticIds.size&&process.env.ORBIT_KNOWLEDGE_SEMANTIC_ENABLED==='1'&&config.permissions.includes('ai.read')&&!retrieval?.result.semantic?semanticRanker(this.db,identity,undefined,'compaction'):undefined;
+      const compacted=await compileWithCompaction({identity,sources,blocks:compileBlocks,policy:compilerPolicy},redactMaterial(`${card.title}\n${card.description}`).trim().slice(0,8000),{
+        captured:scope.compactionSelection,semanticSourceIds:semanticIds,ranker,
+        authorizeSemantic:async ids=>{
+          const selected=sources.filter(source=>ids.includes(source.id)||source.id==='project:configuration');
+          const current=await this.projects.revalidateSelection(project,user,selected,scope);
+          if(current.length!==selected.length||current.some((source,index)=>source.availability!==selected[index].availability||source.contentHash!==selected[index].contentHash||source.provenance?.rawHash!==selected[index].provenance?.rawHash))throw new Error('A autorização ou a fonte de compactação mudou.');
+        },
+      });
+      compilation=compacted.compilation;
+      if(compacted.capture)configuration.contextCompaction=compacted.capture as unknown as import('./context-manifest').ContextJson;
       if(compilation.status!=='ready')throw new Error('O contexto obrigatório não cabe no orçamento de compilação; reconciliação necessária.');
       prompt=compilation.text;configuration.contextCompilation=compilationMetadata(compilation);
       if(retrieval)configuration.knowledgeRetrieval={...retrieval.metadata,...knowledgeRetrievalMetadata(retrieval.result,compilation)};
