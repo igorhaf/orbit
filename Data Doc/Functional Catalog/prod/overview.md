@@ -378,3 +378,7 @@ O PCE compara a seleção de conhecimento da execução com o registro vigente e
 
 O compilador conserva o material obrigatório e as seleções já entregues. O compactor preenche apenas a capacidade restante com parágrafos documentais opcionais, usando busca lexical antes de ranking semântico autorizado. A compactação reutiliza trechos literais com posições e hashes, conserva o recibo de seleção e reaplica a captura sem consulta externa adicional. O OAM registra métodos, tentativas e volumes estimados em bytes UTF-8, com escopo de Card e execução. Fontes packages/orbit-core/src/execution/context-compactor.ts:65; packages/orbit-core/src/execution/context-compiler.ts:219; packages/orbit-core/src/execution/context-builder.ts:121; packages/orbit-observability/src/contract.ts:499.
 
+### ciclo-transacional-de-prompts
+
+A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução. Fontes packages/orbit-prompts/src/card-prompt-store.ts:10; packages/orbit-prompts/src/card-prompt-store.ts:56; packages/orbit-prompts/src/card-prompt-execution.ts:79; packages/orbit-prompts/src/card-prompt-execution.ts:118.
+

@@ -609,6 +609,17 @@
       "evidence": [
         "Data Doc/GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "card-prompt-stream-burst-writes",
+      "scope": "101 fragmentos de saída de uma etapa de prompt. A implementação anterior agendava uma gravação de saída por fragmento, conforme fonte da baseline; a versão compartilhada registrou uma gravação no PostgreSQL descartável, preservando todos os eventos de streaming. Duas etapas reproduziram o resultado.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 101,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json"
+      ]
     }
   ]
 }

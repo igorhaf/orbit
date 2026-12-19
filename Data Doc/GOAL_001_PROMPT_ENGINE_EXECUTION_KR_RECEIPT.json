@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T05:58:36.485986+00:00",
+  "evidence": "Data Doc/GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json",
+  "reviewedRecords": [
+    {
+      "reference": "dev/prompt-engine-reconciliation",
+      "revision": 26,
+      "digest": "a3889670d2644904809c808178d805996872671e1cf1ff41d17d76fa5840ad38",
+      "path": "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/a3889670d2644904809c808178d805996872671e1cf1ff41d17d76fa5840ad38.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/workspace-engineering-console",
+      "revision": 21,
+      "digest": "38c140728a4f4b1263e6eef4451e58c95d85ce13d2ea771e71958fb8642153a3",
+      "path": "Data Doc/Knowledge Records/prod/workspace-engineering-console/38c140728a4f4b1263e6eef4451e58c95d85ce13d2ea771e71958fb8642153a3.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "rumo/card-prompt-policy",
+      "revision": 15,
+      "digest": "28f20e4222cde20da753066e3c4eec4b5f3c10f494a093f42b29f6d37d3c7d37",
+      "path": "Data Doc/Knowledge Records/rumo/card-prompt-policy/28f20e4222cde20da753066e3c4eec4b5f3c10f494a093f42b29f6d37d3c7d37.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 26,
+      "digest": "a5eb301369ad525e8db5182af09c376ed5688529b4288e873d2ac73ea576d58e",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/a5eb301369ad525e8db5182af09c376ed5688529b4288e873d2ac73ea576d58e.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 44,
+      "digest": "e27188a5d1688d7b14a8b3496e6d421c288818a728ce0c7a44d8229eb9a71b0a",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/e27188a5d1688d7b14a8b3496e6d421c288818a728ce0c7a44d8229eb9a71b0a.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+      "revision": 30,
+      "digest": "b24cd928188f991af62a7614cf30f676b44a450d7a17e7ae8d5c774403f3848d",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/b24cd928188f991af62a7614cf30f676b44a450d7a17e7ae8d5c774403f3848d.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 45,
+      "digest": "30080f109d6cb9f9bd8dba23f0322f4f91fbd78565f5ecf4fced5e9a5fe55880",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/30080f109d6cb9f9bd8dba23f0322f4f91fbd78565f5ecf4fced5e9a5fe55880.json",
+      "status": "reviewed"
+    }
+  ],
+  "functionalCatalogs": [
+    {
+      "runtime": "dev",
+      "path": "Data Doc/Knowledge Records/dev/functional-catalog/3f083c8e89f3163568dab9adcc93f80e31ac0d5a53543bd7a2d0f6c57dad82dc.json",
+      "revision": 41,
+      "digest": "3f083c8e89f3163568dab9adcc93f80e31ac0d5a53543bd7a2d0f6c57dad82dc",
+      "sources": 92,
+      "context": 5
+    },
+    {
+      "runtime": "prod",
+      "path": "Data Doc/Knowledge Records/prod/functional-catalog/06ab9e9691c6068533d25cbfbe45fdd4a812cb1e1b20ceebb837802a72a22d16.json",
+      "revision": 40,
+      "digest": "06ab9e9691c6068533d25cbfbe45fdd4a812cb1e1b20ceebb837802a72a22d16",
+      "sources": 78,
+      "context": 5
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/6ba06388d7f00ee12a2163b1d602664957b903abfe7fc13f6c6f46a7c41b213a.json",
+      "revision": 39,
+      "digest": "6ba06388d7f00ee12a2163b1d602664957b903abfe7fc13f6c6f46a7c41b213a",
+      "sources": 26,
+      "context": 5
+    },
+    {
+      "runtime": "rumo",
+      "path": "Data Doc/Knowledge Records/rumo/functional-catalog/88d92d1bac644840c1353931064a9c5d0ec8300fb5c58210741eabf7c055bedc.json",
+      "revision": 39,
+      "digest": "88d92d1bac644840c1353931064a9c5d0ec8300fb5c58210741eabf7c055bedc",
+      "sources": 51,
+      "context": 5
+    }
+  ],
+  "finalReview": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  }
+}

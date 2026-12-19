@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "runtime": "prod",
   "directory": "Data Doc/Functional Catalog/prod",
-  "sourceCommit": "c7ca14f1d62cbeacaa20358ad9958afb358f7f6e",
+  "sourceCommit": "d19b8c38d8e1c98a7cd32f126dbbf1b78bae834a",
   "coreSourceVersion": "1.19.197",
   "coreApi": {
     "version": "1.0.1",
@@ -6286,8 +6286,42 @@
         }
       ],
       "status": "current"
+    },
+    {
+      "id": "ciclo-transacional-de-prompts",
+      "pluginIds": [
+        "prompts"
+      ],
+      "statement": "A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução.",
+      "sources": [
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-store.ts",
+          "line": 10,
+          "sha256": "87e0bcc82f237a197815b9eff3eaf50d4928f4ac47cc849cbcd4d499a28a83b4",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-store.ts",
+          "line": 56,
+          "sha256": "87e0bcc82f237a197815b9eff3eaf50d4928f4ac47cc849cbcd4d499a28a83b4",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
+          "line": 79,
+          "sha256": "0a5cc8d1d051c87c54b198a504a0dd916b4047f475888108bf7d14af2a8f4571",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
+          "line": 118,
+          "sha256": "0a5cc8d1d051c87c54b198a504a0dd916b4047f475888108bf7d14af2a8f4571",
+          "status": "current"
+        }
+      ],
+      "status": "current"
     }
   ],
-  "fingerprint": "b644711734ffcb743ecd3a1c3f744158d93a3540452e8337f9d8aa6f6358f902",
-  "capturedAt": "2026-12-19T05:26:44.993Z"
+  "fingerprint": "70177a14b53badc8d47c1487242f88e3e29ca4cff13076d620b8f2c28185020b",
+  "capturedAt": "2026-12-19T05:53:47.481Z"
 }

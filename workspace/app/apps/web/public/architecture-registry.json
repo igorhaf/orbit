@@ -45,7 +45,7 @@
         "source": "packages/orbit-core/src",
         "files": 427,
         "outgoing": 117,
-        "incoming": 1695,
+        "incoming": 1715,
         "internal": 837,
         "outgoingSample": [
           {
@@ -351,8 +351,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [],
       "outgoing": [
@@ -637,8 +637,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [],
       "outgoing": [
@@ -848,8 +848,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [],
       "outgoing": [
@@ -1202,8 +1202,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "cli",
@@ -1625,8 +1625,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "products",
@@ -1917,8 +1917,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "core",
@@ -2061,8 +2061,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "forge",
@@ -2204,8 +2204,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "validation"
@@ -2499,8 +2499,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "workspace"
@@ -2785,8 +2785,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "scaffold",
@@ -2938,8 +2938,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "dsr",
@@ -3107,8 +3107,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "projection"
@@ -3173,10 +3173,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "forge/app",
-        "files": 855,
-        "outgoing": 652,
+        "files": 858,
+        "outgoing": 655,
         "incoming": 58,
-        "internal": 1612,
+        "internal": 1630,
         "outgoingSample": [
           {
             "from": "forge/app/apps/api/core-version.json",
@@ -3254,8 +3254,8 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2492,
-          "types": 597,
+          "declarations": 2501,
+          "types": 601,
           "routes": 485,
           "schemaDeclarations": 778,
           "plugins": 70,
@@ -3436,8 +3436,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "api_supervisor"
@@ -3496,10 +3496,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "workspace/app",
-        "files": 865,
-        "outgoing": 634,
+        "files": 868,
+        "outgoing": 637,
         "incoming": 53,
-        "internal": 1566,
+        "internal": 1584,
         "outgoingSample": [
           {
             "from": "workspace/app/apps/api/core-version.json",
@@ -3577,8 +3577,8 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2515,
-          "types": 606,
+          "declarations": 2524,
+          "types": 610,
           "routes": 500,
           "schemaDeclarations": 777,
           "plugins": 58,
@@ -3769,8 +3769,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "api_supervisor"
@@ -3837,7 +3837,7 @@
         "source": "packages/orbit-core/src/plugins",
         "files": 87,
         "outgoing": 142,
-        "incoming": 371,
+        "incoming": 372,
         "internal": 64,
         "outgoingSample": [
           {
@@ -4205,8 +4205,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "core"
@@ -4309,7 +4309,7 @@
           },
           {
             "id": "@orbit/prompts-source",
-            "version": "1.0.24"
+            "version": "1.0.30"
           }
         ]
       },
@@ -4326,10 +4326,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "packages",
-        "files": 675,
+        "files": 678,
         "outgoing": 207,
-        "incoming": 2558,
-        "internal": 1079,
+        "incoming": 2570,
+        "internal": 1099,
         "outgoingSample": [
           {
             "from": "packages/orbit-cards/src/card-types-base.ts",
@@ -4480,8 +4480,8 @@
         ],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2235,
-          "types": 605,
+          "declarations": 2244,
+          "types": 609,
           "routes": 316,
           "schemaDeclarations": 189,
           "plugins": 212,
@@ -4672,8 +4672,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "plugin_sdk"
@@ -4927,8 +4927,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "plugins"
@@ -5070,8 +5070,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "cards"
@@ -5260,8 +5260,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "cards",
@@ -5452,8 +5452,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "cards",
@@ -5786,8 +5786,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "cards"
@@ -5931,8 +5931,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "workspace_cards",
@@ -6113,8 +6113,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "cvm"
@@ -6298,8 +6298,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "psr",
@@ -6529,8 +6529,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "pce"
@@ -6829,8 +6829,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "cards"
@@ -7104,8 +7104,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "card_dependencies"
@@ -7356,8 +7356,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "cvm"
@@ -7427,7 +7427,7 @@
         "source": "packages/orbit-core/src/execution/project-registry.ts",
         "files": 1,
         "outgoing": 10,
-        "incoming": 19,
+        "incoming": 20,
         "internal": 0,
         "outgoingSample": [
           {
@@ -7589,8 +7589,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "card_dependencies",
@@ -7848,8 +7848,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "pcr",
@@ -7977,7 +7977,7 @@
         "source": "packages/orbit-core/src/execution/context-compiler.ts",
         "files": 1,
         "outgoing": 1,
-        "incoming": 15,
+        "incoming": 16,
         "internal": 0,
         "outgoingSample": [
           {
@@ -8070,8 +8070,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "ce",
@@ -8351,8 +8351,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "historical_manifest",
@@ -8536,8 +8536,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [],
       "outgoing": [
@@ -8608,7 +8608,7 @@
         "source": "packages/orbit-core/src/execution/discovery-journal-host.ts",
         "files": 1,
         "outgoing": 8,
-        "incoming": 5,
+        "incoming": 6,
         "internal": 0,
         "outgoingSample": [
           {
@@ -8655,17 +8655,24 @@
             "specifier": "./discovery-journal-host"
           },
           {
+            "from": "packages/orbit-prompts/src/card-prompt-execution.ts",
+            "to": "packages/orbit-core/src/execution/discovery-journal-host.ts",
+            "kind": "projected-import",
+            "specifier": "../../execution/discovery-journal-host",
+            "runtimes": [
+              "dev",
+              "gastro-oceanica",
+              "prod",
+              "rumo"
+            ]
+          },
+          {
             "from": "products/gastro-oceanica/app/apps/api/src/execution/discovery-journal-host.ts",
             "to": "packages/orbit-core/src/execution/discovery-journal-host.ts",
             "kind": "projection"
           },
           {
             "from": "products/rumo/app/apps/api/src/execution/discovery-journal-host.ts",
-            "to": "packages/orbit-core/src/execution/discovery-journal-host.ts",
-            "kind": "projection"
-          },
-          {
-            "from": "workspace/app/apps/api/src/execution/discovery-journal-host.ts",
             "to": "packages/orbit-core/src/execution/discovery-journal-host.ts",
             "kind": "projection"
           }
@@ -8768,8 +8775,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "manifest"
@@ -9064,8 +9071,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "discovery_journal"
@@ -9212,8 +9219,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "context_retention"
@@ -9444,8 +9451,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "index"
@@ -9684,8 +9691,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "context_retention",
@@ -9902,8 +9909,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "lexical",
@@ -10162,8 +10169,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "manifest",
@@ -10334,8 +10341,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "context_graph",
@@ -10620,8 +10627,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "pcr",
@@ -10816,8 +10823,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "context_graph"
@@ -11023,8 +11030,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "oke"
@@ -11095,7 +11102,7 @@
         "source": "packages/orbit-core/src/execution/context-manifest.ts",
         "files": 1,
         "outgoing": 0,
-        "incoming": 55,
+        "incoming": 56,
         "internal": 0,
         "outgoingSample": [],
         "incomingSample": [
@@ -11179,8 +11186,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "cc"
@@ -11407,8 +11414,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "manifest"
@@ -11594,8 +11601,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "bridge"
@@ -11665,7 +11672,7 @@
         "source": "packages/orbit-core/src/execution/project-registry.ts",
         "files": 1,
         "outgoing": 10,
-        "incoming": 19,
+        "incoming": 20,
         "internal": 0,
         "outgoingSample": [
           {
@@ -11827,8 +11834,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "arp",
@@ -12052,8 +12059,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "workspace_cards",
@@ -12270,8 +12277,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "arp",
@@ -12453,8 +12460,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "router"
@@ -12686,8 +12693,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "budget"
@@ -13043,8 +13050,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "dependency_snapshot",
@@ -13070,7 +13077,8 @@
         "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
         "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
         "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json",
-        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json"
+        "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
+        "Data Doc/GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json"
       ],
       "history": [
         {
@@ -13108,6 +13116,10 @@
         {
           "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json"
         }
       ],
       "instrumentation": {
@@ -13141,7 +13153,9 @@
       },
       "contracts": [
         "packages/orbit-prompts/src/operational-agents.ts",
-        "packages/orbit-prompts/src/card-prompt-queue.ts"
+        "packages/orbit-prompts/src/card-prompt-queue.ts",
+        "packages/orbit-prompts/src/card-prompt-store.ts",
+        "packages/orbit-prompts/src/card-prompt-execution.ts"
       ],
       "fundamentalRules": [
         "Subplugins dependem de contratos dos plugins base; a disponibilidade efetiva depende da instalação, ativação, dependências e política do host.",
@@ -13152,7 +13166,7 @@
       "codeDependencyEvidence": {
         "source": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
         "files": 1,
-        "outgoing": 41,
+        "outgoing": 39,
         "incoming": 4,
         "internal": 0,
         "outgoingSample": [
@@ -13225,14 +13239,14 @@
             "componentIds": [
               "core"
             ],
-            "count": 23
+            "count": 20
           },
           {
             "kind": "import",
             "componentIds": [
               "plugins"
             ],
-            "count": 4
+            "count": 6
           },
           {
             "kind": "import",
@@ -13277,13 +13291,6 @@
             "kind": "import",
             "componentIds": [
               "context_graph"
-            ],
-            "count": 1
-          },
-          {
-            "kind": "import",
-            "componentIds": [
-              "discovery_journal"
             ],
             "count": 1
           },
@@ -13341,8 +13348,8 @@
         ],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 26,
-          "types": 11,
+          "declarations": 35,
+          "types": 15,
           "routes": 0,
           "schemaDeclarations": 0,
           "plugins": 0,
@@ -13351,39 +13358,39 @@
               "file": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
               "kind": "reexport",
               "name": "promptRunMultipleAgents",
-              "line": 25
+              "line": 26
             },
             {
               "file": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
               "kind": "class",
               "name": "PromptSessionsService",
-              "line": 74
+              "line": 71
             },
             {
-              "file": "packages/orbit-prompts/src/card-prompt-queue.ts",
+              "file": "packages/orbit-prompts/src/card-prompt-execution.ts",
               "kind": "type",
-              "name": "CommentJob",
-              "line": 4
+              "name": "CardPromptExecutionHost",
+              "line": 24
             },
             {
-              "file": "packages/orbit-prompts/src/card-prompt-queue.ts",
+              "file": "packages/orbit-prompts/src/card-prompt-execution.ts",
               "kind": "type",
-              "name": "CommentReply",
-              "line": 5
+              "name": "CardPromptExecutionInput",
+              "line": 40
             },
             {
-              "file": "packages/orbit-prompts/src/card-prompt-queue.ts",
-              "kind": "variable",
-              "name": "commentPromptKeyPrefix",
-              "line": 6
+              "file": "packages/orbit-prompts/src/card-prompt-execution.ts",
+              "kind": "function",
+              "name": "createCardPromptStream",
+              "line": 79
             }
           ],
           "routeSample": [],
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [],
       "outgoing": [
@@ -13394,7 +13401,8 @@
         "Data Doc/GOAL_001_INTERACTIVE_CUMULATIVE_BUDGET_EVIDENCE.json",
         "Data Doc/GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json",
         "Data Doc/GOAL_001_PROMPT_MCP_VALIDATION.json",
-        "Data Doc/GOAL_001_PROMPT_QUEUE_EVIDENCE.json"
+        "Data Doc/GOAL_001_PROMPT_QUEUE_EVIDENCE.json",
+        "Data Doc/GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json"
       ],
       "history": [
         {
@@ -13420,6 +13428,10 @@
         {
           "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_PROMPT_QUEUE_EVIDENCE.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json"
         }
       ],
       "instrumentation": {
@@ -13567,8 +13579,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [],
       "outgoing": [
@@ -13825,8 +13837,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "orchestrator",
@@ -13839,7 +13851,8 @@
       ],
       "validationEvidence": [
         "Data Doc/GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json",
-        "Data Doc/GOAL_001_PROMPT_MCP_VALIDATION.json"
+        "Data Doc/GOAL_001_PROMPT_MCP_VALIDATION.json",
+        "Data Doc/GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json"
       ],
       "history": [
         {
@@ -13853,6 +13866,10 @@
         {
           "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_PROMPT_MCP_VALIDATION.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json"
         }
       ],
       "instrumentation": {
@@ -14204,8 +14221,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "codex",
@@ -14412,8 +14429,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "tools"
@@ -14550,8 +14567,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "mdd",
@@ -14798,8 +14815,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "pce",
@@ -15266,8 +15283,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "gate"
@@ -15432,8 +15449,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "workspace_cards",
@@ -15617,8 +15634,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "context_retention",
@@ -15826,8 +15843,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "knowledge_records"
@@ -16035,8 +16052,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "discovery_review",
@@ -16227,8 +16244,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "oke",
@@ -16456,8 +16473,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "forge",
@@ -16513,6 +16530,7 @@
         "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json",
         "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+        "Data Doc/GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json"
       ],
       "history": [
@@ -16607,6 +16625,10 @@
         {
           "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json"
         },
         {
           "kind": "delivery-evidence",
@@ -16771,8 +16793,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [],
       "outgoing": [
@@ -16900,8 +16922,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [],
       "outgoing": [
@@ -17057,8 +17079,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [],
       "outgoing": [
@@ -17214,8 +17236,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [],
       "outgoing": [
@@ -17383,8 +17405,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "telemetry",
@@ -17686,8 +17708,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "oam",
@@ -17758,10 +17780,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "products/gastro-oceanica/app",
-        "files": 830,
-        "outgoing": 615,
+        "files": 833,
+        "outgoing": 618,
         "incoming": 51,
-        "internal": 1504,
+        "internal": 1522,
         "outgoingSample": [
           {
             "from": "products/gastro-oceanica/app/apps/api/core-version.json",
@@ -17839,8 +17861,8 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2421,
-          "types": 581,
+          "declarations": 2430,
+          "types": 585,
           "routes": 490,
           "schemaDeclarations": 769,
           "plugins": 58,
@@ -18009,8 +18031,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "plugins",
@@ -18112,10 +18134,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "products/rumo/app",
-        "files": 880,
-        "outgoing": 650,
+        "files": 883,
+        "outgoing": 653,
         "incoming": 53,
-        "internal": 1641,
+        "internal": 1659,
         "outgoingSample": [
           {
             "from": "products/rumo/app/apps/api/core-version.json",
@@ -18193,8 +18215,8 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2594,
-          "types": 625,
+          "declarations": 2603,
+          "types": 629,
           "routes": 544,
           "schemaDeclarations": 854,
           "plugins": 62,
@@ -18385,8 +18407,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "plugins",
@@ -18736,8 +18758,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "plugins",
@@ -18884,8 +18906,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "forge",
@@ -18942,10 +18964,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "forge/app/apps/api/src/plugins",
-        "files": 152,
-        "outgoing": 320,
+        "files": 155,
+        "outgoing": 338,
         "incoming": 132,
-        "internal": 167,
+        "internal": 170,
         "outgoingSample": [
           {
             "from": "forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts",
@@ -19014,7 +19036,7 @@
             "componentIds": [
               "core"
             ],
-            "count": 98
+            "count": 110
           },
           {
             "kind": "import",
@@ -19043,6 +19065,14 @@
             "componentIds": [
               "manifest"
             ],
+            "count": 5
+          },
+          {
+            "kind": "import",
+            "componentIds": [
+              "agent_registry",
+              "pcr"
+            ],
             "count": 4
           },
           {
@@ -19064,8 +19094,7 @@
           {
             "kind": "import",
             "componentIds": [
-              "agent_registry",
-              "pcr"
+              "cc"
             ],
             "count": 3
           },
@@ -19075,13 +19104,6 @@
               "core"
             ],
             "count": 3
-          },
-          {
-            "kind": "import",
-            "componentIds": [
-              "cc"
-            ],
-            "count": 2
           },
           {
             "kind": "import",
@@ -19167,8 +19189,8 @@
         ],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 592,
-          "types": 133,
+          "declarations": 601,
+          "types": 137,
           "routes": 121,
           "schemaDeclarations": 0,
           "plugins": 52,
@@ -19318,8 +19340,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "tools",
@@ -19494,8 +19516,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [],
       "outgoing": [
@@ -19813,8 +19835,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "presentation"
@@ -19881,10 +19903,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "workspace/app/apps/api/src",
-        "files": 483,
-        "outgoing": 451,
+        "files": 486,
+        "outgoing": 454,
         "incoming": 33,
-        "internal": 1160,
+        "internal": 1178,
         "outgoingSample": [
           {
             "from": "workspace/app/apps/api/src/access/access-contract.spec.ts",
@@ -19962,8 +19984,8 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2057,
-          "types": 483,
+          "declarations": 2066,
+          "types": 487,
           "routes": 500,
           "schemaDeclarations": 0,
           "plugins": 58,
@@ -20123,8 +20145,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "api_layer"
@@ -20181,10 +20203,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "products/gastro-oceanica/app/apps/api/src",
-        "files": 472,
-        "outgoing": 446,
+        "files": 475,
+        "outgoing": 449,
         "incoming": 46,
-        "internal": 1135,
+        "internal": 1153,
         "outgoingSample": [
           {
             "from": "products/gastro-oceanica/app/apps/api/src/access/access-contract.spec.ts",
@@ -20262,8 +20284,8 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2001,
-          "types": 464,
+          "declarations": 2010,
+          "types": 468,
           "routes": 490,
           "schemaDeclarations": 0,
           "plugins": 58,
@@ -20401,8 +20423,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "use_cases"
@@ -20578,8 +20600,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "domain"
@@ -20638,10 +20660,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "forge/app/apps/api/src",
-        "files": 503,
-        "outgoing": 463,
+        "files": 506,
+        "outgoing": 466,
         "incoming": 38,
-        "internal": 1258,
+        "internal": 1276,
         "outgoingSample": [
           {
             "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -20719,8 +20741,8 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2085,
-          "types": 481,
+          "declarations": 2094,
+          "types": 485,
           "routes": 485,
           "schemaDeclarations": 0,
           "plugins": 73,
@@ -20870,8 +20892,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "ports"
@@ -21034,8 +21056,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "adapters"
@@ -21241,8 +21263,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [],
       "outgoing": [
@@ -21404,8 +21426,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [],
       "outgoing": [
@@ -21549,8 +21571,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [],
       "outgoing": [
@@ -21870,8 +21892,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [],
       "outgoing": [
@@ -22033,8 +22055,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [],
       "outgoing": [
@@ -22237,8 +22259,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "arp"
@@ -22440,8 +22462,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "agent_authorization"
@@ -22592,8 +22614,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "compactor"
@@ -22794,8 +22816,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "independent_validation"
@@ -22942,8 +22964,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [],
       "outgoing": [
@@ -23095,8 +23117,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [],
       "outgoing": [
@@ -23236,8 +23258,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "oke"
@@ -23411,8 +23433,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [],
       "outgoing": [
@@ -23468,10 +23490,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "forge/app/apps/api/src",
-        "files": 503,
-        "outgoing": 463,
+        "files": 506,
+        "outgoing": 466,
         "incoming": 38,
-        "internal": 1258,
+        "internal": 1276,
         "outgoingSample": [
           {
             "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -23549,8 +23571,8 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2127,
-          "types": 491,
+          "declarations": 2136,
+          "types": 495,
           "routes": 485,
           "schemaDeclarations": 0,
           "plugins": 70,
@@ -23700,8 +23722,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "core_events"
@@ -23871,8 +23893,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "telemetry"
@@ -23895,6 +23917,7 @@
         "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json",
         "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+        "Data Doc/GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json"
       ],
       "history": [
@@ -23957,6 +23980,10 @@
         {
           "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json"
         },
         {
           "kind": "delivery-evidence",
@@ -24080,8 +24107,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "oam"
@@ -24241,8 +24268,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "oam"
@@ -24525,8 +24552,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "plugins"
@@ -24710,8 +24737,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "plugins"
@@ -24918,8 +24945,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "plugins",
@@ -25217,8 +25244,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "plugins"
@@ -25425,8 +25452,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "rumo"
@@ -25609,8 +25636,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "rumo"
@@ -25956,8 +25983,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "rumo"
@@ -26133,8 +26160,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "rumo",
@@ -26325,8 +26352,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "rumo",
@@ -26375,7 +26402,7 @@
       "ownership": {
         "module": "@orbit/prompts-source",
         "source": "packages/orbit-prompts/src/operational-agents.ts",
-        "version": "1.0.24",
+        "version": "1.0.30",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -26569,8 +26596,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "workspace",
@@ -26779,8 +26806,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "operational_agents"
@@ -26894,8 +26921,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "operational_agents"
@@ -27113,8 +27140,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "rumo_marketplace"
@@ -27265,8 +27292,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "olx_controller"
@@ -27450,8 +27477,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "olx_ledger"
@@ -27599,8 +27626,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "olx_worker"
@@ -27749,8 +27776,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "olx_browser"
@@ -27872,8 +27899,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "olx_worker"
@@ -28020,8 +28047,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "olx_https"
@@ -28179,8 +28206,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "olx_controller"
@@ -28323,8 +28350,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "olx_controller"
@@ -28480,8 +28507,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "olx_chat"
@@ -28622,8 +28649,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T05:27:01.850166+00:00",
-        "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7"
+        "capturedAt": "2026-12-19T05:54:04.305010+00:00",
+        "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e"
       },
       "incoming": [
         "olx_webhook",
@@ -32943,14 +32970,14 @@
     }
   ],
   "dependencyAudit": {
-    "sourceFingerprint": "0dd9b37c9f5bc90714e42c6d963ba43eedda74e5b51217693cdbcf6b3e995bf7",
+    "sourceFingerprint": "1c8fa33e85416ebf06c6eca66eff1ceea9df74b083df0fa929e1220eeabb628e",
     "evidence": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json",
     "sourceCycles": 0,
     "eagerCycles": 0,
     "layerViolations": 0,
     "responsibilityCoverage": {
-      "classified": 2651,
-      "unclassified": 1527,
+      "classified": 2656,
+      "unclassified": 1537,
       "roles": {
         "infrastructure": 788,
         "ports": 120,
@@ -32959,7 +32986,7 @@
         "application": 64,
         "adapters": 75,
         "api": 21,
-        "test": 793,
+        "test": 798,
         "presentation": 577,
         "engineering": 73
       },
@@ -32969,7 +32996,7 @@
         "declared-directory": 10,
         "controller-entrypoint": 21,
         "typescript-declaration": 27,
-        "test-source-convention": 793,
+        "test-source-convention": 798,
         "framework-view-source": 567,
         "development-tool-source": 73,
         "database-migration-source": 720

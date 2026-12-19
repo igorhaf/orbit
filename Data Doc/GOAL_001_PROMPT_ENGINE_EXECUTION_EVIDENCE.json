@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T05:50:26.841458+00:00",
+  "baselineCommit": "d19b8c38d8e1c98a7cd32f126dbbf1b78bae834a",
+  "promptsVersion": "1.0.30",
+  "implementation": {
+    "worker": "packages/orbit-prompts/src/card-prompt-execution.ts",
+    "admissionStore": "packages/orbit-prompts/src/card-prompt-store.ts",
+    "runtimeHosts": [
+      {
+        "path": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+        "previousLines": 798,
+        "currentLines": 629
+      },
+      {
+        "path": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+        "previousLines": 822,
+        "currentLines": 651
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+        "previousLines": 725,
+        "currentLines": 558
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+        "previousLines": 779,
+        "currentLines": 609
+      }
+    ],
+    "hostPolicies": "Autorização, escolha de agente/modelo, compilação de contexto, política de projeto, efeitos de produto e configuração de Bridge permanecem no host; o plugin coordena a execução admitida. Workspace continua bloqueando execução física local em produção.",
+    "admission": "Transação com advisory lock por Card, idempotência da chave, revisão e checagens específicas de budget/agente, resposta vinculada ao autor e mesma revisão, manifesto capturado com a execução.",
+    "execution": "Fila FIFO, lease e isolamento compartilhados; revalidação do contexto antes de despacho, entrega ao provedor existente, histórico, streaming, perguntas, finalização, captura de descoberta, tratamento de falhas e cancelamento.",
+    "streaming": "Uma operação pendente por vez; snapshots agrupam saída, diffs e atividades sob worker_id e estado running. Eventos WebSocket não são agrupados. Heartbeat ativo na preparação; o provedor possui heartbeat durante a chamada.",
+    "safety": "Propriedade verificada imediatamente antes do provedor; fila pausada encerra após perda de ownership; conexões de lock são descartadas quando falham. Nova apresentação de runId à compilação registrada mantém correlação de recuperação."
+  },
+  "validation": {
+    "focused": {
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0
+    },
+    "postgresql": {
+      "database": "PostgreSQL 18 disposable socket with actual schema",
+      "admittedOnce": true,
+      "questionResumedSameRun": true,
+      "providerCallsSynthetic": 2,
+      "streamBursts": 2,
+      "streamFragmentsPerBurst": 101,
+      "streamWrites": 2,
+      "staleWorkerFenced": true,
+      "cancelledBeforeProvider": true,
+      "manifests": 2,
+      "events": [
+        "queued",
+        "queued",
+        "waiting_answer",
+        "queued",
+        "queued",
+        "success",
+        "queued"
+      ]
+    },
+    "typechecks": [
+      "forge-api",
+      "workspace-api",
+      "rumo-api",
+      "gastro-oceanica-api"
+    ],
+    "previousCi": {
+      "runId": 50449267784,
+      "commit": "d19b8c38d8e1c98a7cd32f126dbbf1b78bae834a",
+      "failedSteps": [
+        "dev-lint",
+        "prod-lint"
+      ],
+      "receiptSha256": "72dbaa73e33733ec66c5e933194919e2fa25144a4457d64f5bdc0391e44be416",
+      "localReproduction": "prefer-const para observationRunId no host de prompts. A execução compartilhada passa o runId como argumento explícito ao coletor, sem variável mutável."
+    },
+    "workerFixtures": {
+      "topLevelPassed": 15,
+      "failed": 0,
+      "nestedKnowledgeBridgePassed": 19,
+      "distinctScenarios": 33,
+      "provider": "simulated",
+      "typescriptEmissionUnchangedForV30": {
+        "previous": "1.0.29",
+        "current": "1.0.30",
+        "emittedJavaScriptEqual": true,
+        "sha256": "b855cfbb7c5ec457c2d4b163c7962472355a535df9e2ed9c64576f216be5dfda"
+      }
+    },
+    "localCompatibilityCorrection": "O primeiro gate do Gastro falhou porque o novo runner importava o tipo da fila de comentários opcional. O contrato estrutural mínimo eliminou a dependência; a versão 1.0.30 emite o mesmo JavaScript da 1.0.29 e o gate final passou.",
+    "coreGate": {
+      "status": "passed",
+      "unitPassed": 574,
+      "unitFailed": 0,
+      "unitSkipped": 4,
+      "hostContractPassed": 9
+    },
+    "lints": [
+      "forge-api",
+      "workspace-api",
+      "gastro-oceanica-api"
+    ],
+    "ownership": {
+      "reviewed": 46,
+      "pending": 0
+    },
+    "runtimeHealth": {
+      "status": "aligned",
+      "scope": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ],
+      "authority": "local-http-authenticated-catalog-read-only-db"
+    },
+    "databaseIsolation": {
+      "scope": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ],
+      "status": "distinct",
+      "observedCount": 4
+    },
+    "architecture": {
+      "cycleGate": "passed",
+      "boundaryGate": "passed",
+      "registrySha256": "22ffabe65ebfca4422976cd3afdebc1fd6af7dda19084696f3a01fedfcdabcd8",
+      "servedProjectionMatched": true,
+      "desiredState": "DESIRED_CHECKS_ALIGNED",
+      "discrepancies": [],
+      "sources": 4
+    },
+    "runtimeReload": "A primeira consulta durante a recompilação do Gastro apontou duas lacunas OAM. Após a inicialização do novo processo, nova consulta confirmou as quatro fontes e zero discrepâncias.",
+    "typecheckVersion": "1.0.30"
+  },
+  "limitations": [
+    "Os testes de provedor usam executores sintéticos, sem chamadas pagas ou cadastro externo.",
+    "A configuração nativa de multiagentes do Codex permanece compatível; a substituição por colaboradores lineares convocados pelo orquestrador, com catálogo e orçamento vinculados, requer conciliação adicional.",
+    "A compilação do material e regras de admissão específicas ainda pertencem às fachadas dos hosts. Homologação MCP externo histórico permanece pendente."
+  ]
+}

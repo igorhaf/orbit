@@ -1,3 +1,5 @@
+import {runCardPromptExecution} from '../prompts/card-prompt-execution';
+import {admitCardPrompt,cancelCardPrompt,pendingCardPromptAnswer} from '../prompts/card-prompt-store';
 import {CardPromptQueue,commentPromptRequestKey,commentPromptKeyPrefix,type CommentReply} from '../prompts/card-prompt-queue';
 import {newOperationalMemorySelection,operationalMemorySelection,retrieveOperationalMemory} from '../../execution/operational-memory';
 import {cardPromptUsageTracking,planCardPrompt,promptBudgetHistorySql,validatePromptModelCatalog} from '../prompts/card-prompt-policy';
@@ -11,31 +13,27 @@ import {isDeepStrictEqual} from 'node:util';
 import type {Project} from '../../execution/project-registry';
 import {cardChecklistPrompt,cardConversationPrompt,cardExecutionGuidance,cardImagesPrompt,cardSummaryInstruction,cardDelegationGuidance,buildCardPrompt} from '../prompts/card-prompt-material';
 import {discoveryConfiguration} from '../../execution/discovery-journal';
-import {captureExecutionDiscoveries} from '../../execution/discovery-journal-host';
 import {knowledgePolicyFromHost,knowledgePolicyForManifest,prepareProjectKnowledge,semanticSelectionForManifest,reviewedAgentKnowledge,withAgentKnowledgeSource} from '../../execution/knowledge-host';
 import {knowledgeRetrievalMetadata,mergeKnowledgeSources,type KnowledgeRetrievalPolicy} from '../../execution/knowledge-retrieval';
-import {contextBridgePolicyFromHost,contextBridgePolicyForManifest,bridgeConfiguration,openContextBridge,type ContextBridgeHostPolicy} from '../../execution/context-bridge-host';
+import {contextBridgePolicyFromHost,contextBridgePolicyForManifest,bridgeConfiguration,type ContextBridgeHostPolicy} from '../../execution/context-bridge-host';
 import {compileContext,compilationMetadata,type ContextCompilationDecision,type ContextCompileBlock,type ContextCompilerPolicy} from '../../execution/context-compiler';
 import {contextCompilerPolicyFromHost,compilerPolicyForManifest} from '../../execution/context-compiler-host';
 import {ContextManifestRepository,ContextSource,StoredContextManifest,compareContextManifest,hashContextValue,hashContextText} from '../../execution/context-manifest';
 import {contextTechnicalState} from '../../execution/context-technical-state';
-import {executionContextIdentity,manifestForExecution,observedContextSource,relevantPluginSources,currentContext,verifyRunContext,finalRunContext,contextJson} from '../../execution/context-runtime';
+import {executionContextIdentity,manifestForExecution,observedContextSource,relevantPluginSources,currentContext,contextJson} from '../../execution/context-runtime';
 import {PluginRegistry} from '../../execution/registries';
 import {promptRunMultipleAgents} from '../../execution/prompt-run-mode';
 export {promptRunMultipleAgents} from '../../execution/prompt-run-mode';
 import {orbitArchitecturePrompt,orbitContextRuntime} from '../../orbit-architecture';
 import {relative as relativeContextPath} from 'node:path';
-import {captureIsolationRequest,validateIsolationRequest,withIsolatedCheckout,IsolatedCheckoutRequest} from '../../execution/isolated-checkout';
-import {withIsolatedExecution} from '../../execution/isolated-execution-policy';
-import type {WorkspaceWriteLease} from '../../execution/workspace-coordinator';
-import {withWorkspaceWriteLease} from '../../execution/workspace-coordinator';
+import {captureIsolationRequest,validateIsolationRequest,IsolatedCheckoutRequest} from '../../execution/isolated-checkout';
 import {cardRevisionFreshnessSql} from '../../card-versions';
 import {CardLayoutsService} from '../../plugins/card-layouts';
 import { orbitDevelopmentGuidance } from '../../execution/development-policy';
 import { assertOrbitFields, orbitArchitecture } from '../../orbit-architecture';
-import { extractPromptQuestion, questionGuidance } from '../../prompt-question';
+import { questionGuidance } from '../../prompt-question';
 import {validateProjectChecks} from '../../execution/project-checks';
-import {redact,redactContext,redactFileChanges} from '../../execution/security';
+import {redact,redactContext} from '../../execution/security';
 import { enforceCodexQuota } from '../../codex-limits';
 import { HttpException, Inject, Injectable, OnModuleDestroy, OnModuleInit, Optional } from '@nestjs/common';
 import { access, mkdir, realpath, stat, readdir } from 'node:fs/promises';
@@ -50,7 +48,6 @@ import { Db } from '../../db';
 import { cardContextsPrompt, linkedCardContexts } from '../../card-contexts';
 import { FeaturesService } from '../../features';
 import { OrbitEvents } from '../../orbit-events';
-import { extractPromptSummary } from '../../prompt-result';
 import { diagnoseToolFailures, ToolCommandActivity } from '../../tool-diagnostics';
 import { ProjectRegistry, stringList } from '../../execution/project-registry';
 
@@ -313,20 +310,16 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
   }
   async cancelRun(cardId:string,runId:string,userId:string){
     const context=await this.card(cardId,userId);const id=uuid(runId,'Execução');
-    const cancelled=await this.db.one<{id:string}>("UPDATE card_ai_runs SET status='cancelled',error='Cancelado pelo usuário.',finished_at=now() WHERE id=$1 AND card_id=$2 AND status IN ('queued','waiting_answer') RETURNING id",[id,cardId]);
-    if(!cancelled){const run=await this.db.one('SELECT status FROM card_ai_runs WHERE id=$1 AND card_id=$2',[id,cardId]);if(!run)fail('Execução não encontrada.',404);fail('Somente execuções ainda na fila podem ser canceladas.',409);}
+    const cancelled=await cancelCardPrompt(this.db,cardId,id,fail);
     this.events.promptProgress(context.boardId,cardId,{runId:id,status:'cancelled',message:'Execução cancelada.'});
-    return {ok:true,status:'cancelled' as const};
+    return cancelled;
   }
   async answerRun(cardId:string,runId:string,userId:string,body:Payload){
     await this.card(cardId,userId);
     assertOrbitFields(body,orbitArchitecture.promptRunAnswer);
     const id=uuid(runId,'Execução');
-    if(typeof body.answer!=='string'||!body.answer.trim()||body.answer.trim().length>4000)return fail('Informe uma resposta de até 4000 caracteres.');
-    const run=await this.db.one<{id:string;user_id:string;project_id:string;model:string;effort:Effort;codex_session_id:string|null;output:string;multiple_agents:boolean;checkout_request?:IsolatedCheckoutRequest|null}>("SELECT id,user_id,project_id,model,effort,codex_session_id,output,multiple_agents,checkout_request FROM card_ai_runs WHERE id=$1 AND card_id=$2 AND status='waiting_answer'",[id,cardId]);
-    if(!run)return fail('A execução não está aguardando resposta.',409);
-    if(run.user_id!==userId)fail('Somente o autor da execução pode responder.',403);
-    return this.execute(cardId,userId,{instruction:body.answer.trim()},undefined,run);
+    const {instruction,run}=await pendingCardPromptAnswer(this.db,{cardId,runId:id,userId,answer:body.answer,reject:fail});
+    return this.execute(cardId,userId,{instruction},undefined,run);
   }
   async waitingAnswers(userId:string){
     return this.db.query(`SELECT r.id,r.card_id,l.board_id,c.title AS card_title,r.output,r.created_at
@@ -342,7 +335,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     const requestKey=commentReply?commentPromptRequestKey(commentReply.comment_id):body.request_key;
     if(requestKey!==undefined&&(typeof requestKey!=='string'||!requestKey||requestKey.length>150))fail('Chave de execução inválida.');
     if(!commentReply&&typeof requestKey==='string'&&requestKey.startsWith(commentPromptKeyPrefix))fail('Chave reservada para comentários.');
-    if(requestKey&&!resume){const previous=await this.db.one('SELECT id,project_id,model,effort,status FROM card_ai_runs WHERE card_id=$1 AND request_key=$2',[cardId,requestKey]);if(previous)return previous;}
+    if(requestKey&&!resume){const previous=await this.db.one('SELECT id,project_id,model,effort,status,multiple_agents FROM card_ai_runs WHERE card_id=$1 AND request_key=$2',[cardId,requestKey]);if(previous)return previous;}
     if(!this.codex.isAvailable())fail('O plugin de IA está desativado.',409);
     await this.layouts?.assertExecutionAllowed(cardId,userId);
     const selection=resolvePromptAgentSelection([
@@ -378,8 +371,6 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     if(requestedIsolation&&!card.workspace_id)fail('Workspace organizacional não identificado para este card.',409);
     const checkoutRequest: IsolatedCheckoutRequest|undefined=resume?.checkout_request|| (requestedIsolation?await captureIsolationRequest({id:currentProject.id,root:localPath,workspace_id:card.workspace_id}):undefined);
     if(resume&&body.workspace_mode==='isolated'&&!resume.checkout_request)fail('Uma sessão legada não pode trocar de checkout ao responder.',409);
-    let executionPath=localPath;
-    let deferForAnswer:(()=>void)|undefined;
     const instructionLimit=commentReply?5000:4000;
     const additional=body.instruction===undefined?'':typeof body.instruction==='string'&&body.instruction.trim().length<=instructionLimit?body.instruction.trim():fail('A instrução adicional é inválida.');
     const technicalBefore=traceEnabled?await contextTechnicalState(localPath,checkoutRequest):null;
@@ -394,7 +385,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
        WHERE c.card_id=$1 ORDER BY c.created_at ASC,c.id ASC`,[cardId]):[];
     const conversationPrompt=cardConversationPrompt(conversationRows,Boolean(commentReply));
     const initialCommentIsAlreadyInHistory=commentReply&&conversationRows.some(row=>row.body===additional);
-    let previousSessionId:string|null=null;let continuing=Boolean(resume?.codex_session_id);
+    let continuing=Boolean(resume?.codex_session_id);
     const executionGuidance=cardExecutionGuidance;
     const selectedLinkedCards=await linkedCardContexts(this.db,cardId,userId);
     const contextsPrompt=cardContextsPrompt(selectedLinkedCards);
@@ -483,8 +474,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
       try{return planCardPrompt({config:project.config,action,stage:resume?'prompt-resume':initialQuestion?'prompt-question':'prompt',model,catalog,material,writeScope:initialQuestion?[]:writeScope,compilerPolicy,previousRouting:previousRoute,previousAttempts,budgetEnabled:useBudget})}
       catch(error){return fail(errorMessage(error),409);}
     };
-    let observationRunId:string|undefined;
-    const collectContext=async(captured=false,approvedRoot?:string):Promise<{sources:ContextSource[];configuration:ReturnType<typeof contextJson>;assemblyPolicy:string;prompt:string}>=>{
+    const collectContext=async(captured=false,approvedRoot?:string,observationRunId?:string):Promise<{sources:ContextSource[];configuration:ReturnType<typeof contextJson>;assemblyPolicy:string;prompt:string}>=>{
       if(!this.projectRegistry||!this.pluginRegistry)throw new Error('Registries de contexto indisponíveis.');
       if(!this.pluginRegistry.isEnabled('prompts'))throw new Error('O plugin Prompts foi desativado durante a execução.');
       const registered=await this.projectRegistry.get(currentProject.id,userId);
@@ -590,193 +580,34 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
         if(resumeCompatibility.status!=='compatible'){await contextRepository.observe(contextRecord.id,{phase:'resume_rejected',compatibility:resumeCompatibility});fail('O contexto da pergunta mudou; a sessão não pode ser retomada silenciosamente.',409);}
       }
     }
-    const client=await this.db.pool.connect();let run:{id:string};
-    try{await client.query('BEGIN');await client.query('SELECT pg_advisory_xact_lock(hashtext($1))',[cardId]);
-      if(requestKey&&!resume){const previous=(await client.query('SELECT id,project_id,model,effort,status FROM card_ai_runs WHERE card_id=$1 AND request_key=$2',[cardId,requestKey])).rows[0];if(previous){await client.query('COMMIT');return previous;}}
-      const version=(await client.query<{card_revision:number}>('SELECT card_revision FROM cards WHERE id=$1 FOR SHARE',[cardId])).rows[0];
-      if(!version||version.card_revision!==card.card_revision)fail('O cartão mudou durante a preparação. Atualize e execute novamente.',409);
-      if(useBudget&&revisionBudgetHistory((await client.query<PriorBudgetAttempt>(promptBudgetHistorySql,budgetArgs)).rows).historyHash!==revisionBudgetHistory(previousAttempts).historyHash)fail('O histórico de orçamento mudou durante a preparação.',409);
-      if(principal&&!isDeepStrictEqual((await client.query<AgentHistory>(principalAgentHistorySql('pinned'),[cardId,card.card_revision])).rows[0]??null,pinnedAtPreparation))fail('A escolha do agente principal mudou durante a preparação.',409);
-      if(resume){
-        const resumed=(await client.query<{id:string}>("UPDATE card_ai_runs SET status='queued',prompt=$4,worker_id=$3,heartbeat_at=now(),output=NULL,error=NULL,finished_at=NULL WHERE id=$1 AND card_id=$2 AND user_id=$5 AND status='waiting_answer' AND card_revision=$6 RETURNING id",[resume.id,cardId,this.workerId,prompt,userId,card.card_revision])).rows[0];
-        if(!resumed)fail('A execução já foi respondida, cancelada ou pertence a uma revisão antiga. Atualize o cartão; cancele a pergunta antiga antes de executar novamente.',409);
-        run=resumed;
-      }else{
-        const waiting=(await client.query("SELECT id FROM card_ai_runs WHERE card_id=$1 AND status='waiting_answer' LIMIT 1",[cardId])).rows[0];
-        if(waiting)fail('Responda ou cancele a pergunta pendente na aba Execução.',409);
-        if(checkoutRequest||requestKey){
-          run=(await client.query<{id:string}>("INSERT INTO card_ai_runs(card_id,project_id,user_id,model,effort,prompt,source,worker_id,status,multiple_agents,card_revision,checkout_request,request_key) VALUES($1,$2,$3,$4,$5,$6,$7,$8,'queued',$9,$10,$11,$12) RETURNING id",[cardId,currentProject.id,userId,model,effort,prompt,commentReply?'comment':'description',this.workerId,multipleAgents,card.card_revision,checkoutRequest?JSON.stringify(checkoutRequest):null,requestKey??null])).rows[0];
-        }else{
-        run=(await client.query<{id:string}>("INSERT INTO card_ai_runs(card_id,project_id,user_id,model,effort,prompt,source,worker_id,status,multiple_agents,card_revision) VALUES($1,$2,$3,$4,$5,$6,$7,$8,'queued',$9,$10) RETURNING id",[cardId,currentProject.id,userId,model,effort,prompt,commentReply?'comment':'description',this.workerId,multipleAgents,card.card_revision])).rows[0];
-        }
-      }
-      if(traceEnabled&&preparedContext){
-        const manifest=manifestForExecution(identityFor(run!.id),preparedContext,technicalBefore!);
+    const admission=await admitCardPrompt(this.db,{
+      cardId,cardRevision:card.card_revision,projectId:currentProject.id,userId,workerId:this.workerId,
+      model:model as string,effort:effort as string,prompt,source:commentReply?'comment':'description',multipleAgents,
+      checkoutRequest,requestKey:typeof requestKey==='string'?requestKey:undefined,resume,reject:fail,
+      validate:async client=>{
+        if(useBudget&&revisionBudgetHistory((await client.query<PriorBudgetAttempt>(promptBudgetHistorySql,budgetArgs)).rows).historyHash!==revisionBudgetHistory(previousAttempts).historyHash)fail('O histórico de orçamento mudou durante a preparação.',409);
+        if(principal&&!isDeepStrictEqual((await client.query<AgentHistory>(principalAgentHistorySql('pinned'),[cardId,card.card_revision])).rows[0]??null,pinnedAtPreparation))fail('A escolha do agente principal mudou durante a preparação.',409);
+      },
+      capture:traceEnabled&&preparedContext?async(client,runId)=>{
+        const manifest=manifestForExecution(identityFor(runId),preparedContext!,technicalBefore!);
         contextRecord=await contextRepository.store(client,manifest,contextRecord?{parentId:contextRecord.id}:{});
-      }
-      await client.query('COMMIT');
-    }catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}
-    observationRunId=run!.id;
-    let coordinationWrites:Promise<unknown>=Promise.resolve();
-    const writeProtectionAbort=new AbortController();
-    const ownershipTimer=setInterval(()=>void this.db.one<{status:string;worker_id:string}>('SELECT status,worker_id FROM card_ai_runs WHERE id=$1',[run!.id]).then(row=>{if(!row||row.worker_id!==this.workerId||!['queued','running'].includes(row.status))writeProtectionAbort.abort();}).catch(()=>writeProtectionAbort.abort()),1000);
-    ownershipTimer.unref();
-    const queuedHeartbeat=setInterval(()=>void this.db.query("UPDATE card_ai_runs SET heartbeat_at=now() WHERE id=$1 AND worker_id=$2 AND status='queued'",[run!.id,this.workerId]).catch(()=>undefined),5_000);
-    queuedHeartbeat.unref();
-    this.events.promptProgress(context.boardId,cardId,{runId:run!.id,status:'queued',message:'Execução adicionada à fila.'});
-    void (async()=>{
-      const cardProtectionLost=()=>writeProtectionAbort.abort();
-      let cardClient:PoolClient|null=null;let cardLocked=false;const cardLockName=`orbit-ai-card:${cardId}`;
-      try {
-        while(true){
-          if(await this.queuePaused(userId)){await new Promise(resolveDelay=>setTimeout(resolveDelay,750));continue;}
-          const candidate=await this.db.pool.connect();candidate.on('error',cardProtectionLost);
-          const state=(await candidate.query<{status:string}>("SELECT status FROM card_ai_runs WHERE id=$1 AND worker_id=$2",[run!.id,this.workerId])).rows[0];
-          if(state?.status!=='queued'){candidate.removeListener('error',cardProtectionLost);candidate.release();return;}
-          const acquired=(await candidate.query<{locked:boolean}>('SELECT pg_try_advisory_lock(hashtext($1)::bigint) AS locked',[cardLockName])).rows[0]?.locked;
-          if(!acquired){candidate.removeListener('error',cardProtectionLost);candidate.release();await new Promise(resolveDelay=>setTimeout(resolveDelay,250));continue;}
-          const first=(await candidate.query<{id:string}>("SELECT id FROM card_ai_runs WHERE card_id=$1 AND status IN ('queued','waiting_answer') ORDER BY created_at,id LIMIT 1",[cardId])).rows[0];
-          if(first?.id===run!.id){cardClient=candidate;cardLocked=true;break;}
-          await candidate.query('SELECT pg_advisory_unlock(hashtext($1)::bigint)',[cardLockName]);candidate.removeListener('error',cardProtectionLost);candidate.release();
-          await new Promise(resolveDelay=>setTimeout(resolveDelay,250));
-        }
-        let finalizeWriteOutcome:(()=>Promise<void>)|undefined;
-        const executeProtected=async(lease:WorkspaceWriteLease)=>{
-        await coordinationWrites;await lease.assertActive();
-        if(checkoutRequest){const activeCard=await this.card(cardId,userId);if(activeCard.card.card_revision!==card.card_revision||activeCard.card.workspace_id!==card.workspace_id)throw new Error('A revisão ou workspace mudou durante a espera; reconciliação necessária antes de executar.');}
-        await this.db.query('UPDATE card_ai_runs SET write_coordination=write_coordination||$2::jsonb WHERE id=$1 AND worker_id=$3',[run!.id,JSON.stringify({phase:'active_workspace',owner:lease.owner,resource:lease.resource}),this.workerId]);
-
-        const previous=await this.db.one<{codex_session_id:string}>('SELECT codex_session_id FROM card_ai_runs WHERE card_id=$1 AND project_id=$2 AND id<>$3 AND codex_session_id IS NOT NULL AND checkout_request IS NULL AND card_revision=$4 ORDER BY started_at DESC,id DESC LIMIT 1',[cardId,currentProject.id,run!.id,card.card_revision]);
-        if(traceEnabled&&contextRecord&&!resume&&previous?.codex_session_id)await contextRepository.observe(contextRecord.id,{phase:'session_selection',compatibility:{status:'captured',changes:[],reasons:['Nova execução usa sessão nova: compatibilidade do histórico de outra execução não foi comprovada.']}});
-        previousSessionId=traceEnabled?(resume?.codex_session_id||null):checkoutRequest?(resume?.codex_session_id||null):(resume?.codex_session_id||previous?.codex_session_id||null);continuing=Boolean(previousSessionId);prompt=compilerPolicy?preparedContext!.prompt:redact(makePrompt());
-        while(await this.queuePaused(userId)){
-          const pending=await this.db.one<{status:string}>('SELECT status FROM card_ai_runs WHERE id=$1',[run!.id]);
-          if(pending?.status!=='queued'){if(checkoutRequest){writeProtectionAbort.abort();throw new Error('Execução isolada cancelada ou sem ownership antes de iniciar.');}return;}
-          await new Promise(resolveDelay=>setTimeout(resolveDelay,750));
-        }
-        const claimed=await this.db.one("UPDATE card_ai_runs SET status='running',prompt=$2,started_at=now(),heartbeat_at=now() WHERE id=$1 AND worker_id=$3 AND status='queued' RETURNING id",[run!.id,prompt,this.workerId]);
-        if(!claimed){
-          const state=await this.db.one<{status:string}>('SELECT status FROM card_ai_runs WHERE id=$1 AND worker_id=$2',[run!.id,this.workerId]);
-          if(!state||state.status==='cancelled'){if(checkoutRequest){writeProtectionAbort.abort();throw new Error('Execução isolada cancelada ou sem ownership antes de iniciar.');}return;}
-          throw new Error('A execução deixou de estar disponível na fila.');
-        }
-        let streamedOutput='';let outputWrite:Promise<unknown>=Promise.resolve();const fileChanges=new Map<string,{path:string;kind:'add'|'delete'|'update';additions:number;deletions:number;diff:string}>();const activities=new Map<string,{id:string;kind:'command';command:string;output:string;status:'running'|'completed'|'failed';exitCode?:number}>();
-        const progress=(message:string,output=false,replace=false,details?:{fileChanges?:Array<{path:string;kind:'add'|'delete'|'update'}>;activity?:{id:string;kind:'command';command:string;output:string;status:'running'|'completed'|'failed';exitCode?:number}})=>{
-          const safeMessage=redact(message);const safeActivity=details?.activity?{...details.activity,command:redact(details.activity.command),output:redact(details.activity.output)}:undefined;
-          if(output){streamedOutput=replace?safeMessage:streamedOutput+safeMessage;outputWrite=outputWrite.then(()=>this.db.query('UPDATE card_ai_runs SET output=$2 WHERE id=$1',[run!.id,streamedOutput])).catch(()=>undefined);}
-          if(details?.fileChanges){for(const change of details.fileChanges)fileChanges.set(change.path,{...change,additions:0,deletions:0,diff:''});outputWrite=outputWrite.then(()=>this.db.query('UPDATE card_ai_runs SET file_changes=$2 WHERE id=$1',[run!.id,JSON.stringify([...fileChanges.values()])])).catch(()=>undefined);}
-          if(safeActivity){activities.set(safeActivity.id,safeActivity);outputWrite=outputWrite.then(()=>this.db.query('UPDATE card_ai_runs SET activities=$2 WHERE id=$1',[run!.id,JSON.stringify([...activities.values()])])).catch(()=>undefined);}
-          void this.db.query("UPDATE card_ai_runs SET heartbeat_at=now() WHERE id=$1 AND worker_id=$2 AND status='running'",[run!.id,this.workerId]).catch(()=>undefined);
-          this.events.promptProgress(context.boardId,cardId,{runId:run!.id,status:'running',message:safeMessage,output,replace,files:details?.fileChanges?[...fileChanges.values()].map(({path,kind})=>({path,kind})):undefined,activity:safeActivity});
-        };
-        progress(`Iniciando ${model} com esforço ${effort}.`);
-        if(contextRecord){
-          const delivered=await collectContext(false,checkoutRequest?executionPath:undefined);
-          const observed=manifestForExecution(identityFor(run!.id),delivered,await contextTechnicalState(executionPath,checkoutRequest));
-          const verified=await verifyRunContext(contextRepository,contextRecord,observed,'started',{boundary:'codex_provider_execute_input',contextHash:observed.material.contextHash,promptHash:observed.material.promptHash,checkoutOwner:lease.owner});
-          if(verified.status!=='compatible')throw new Error('O contexto capturado mudou durante a espera; reconciliação necessária antes de executar.');
-          if(compilerPolicy){prompt=delivered.prompt;await this.db.query('UPDATE card_ai_runs SET prompt=$2 WHERE id=$1',[run!.id,prompt]);}
-        }
-        let activeBridge:Awaited<ReturnType<typeof openContextBridge>>|undefined;
-        if(contextRecord&&bridgePolicy){
-          const registeredBridgeProject=await this.projectRegistry!.get(currentProject.id,userId);
-          const bridgeProject=checkoutRequest?{...registeredBridgeProject,authorizationRoot:registeredBridgeProject.root,root:executionPath,resourcesRoot:resolve(executionPath,relativeContextPath(registeredBridgeProject.root,registeredBridgeProject.resourcesRoot))}:registeredBridgeProject;
-          activeBridge=await openContextBridge({db:this.db,projects:this.projectRegistry!,plugins:this.pluginRegistry!,record:contextRecord,project:bridgeProject,lease,workerId:this.workerId,signal:writeProtectionAbort.signal,card:async()=>(await this.card(cardId,userId)).card});
-        }
-        const result=await (async()=>{try{return await this.codex.execute(prompt,executionPath,model as string,effort as string,progress,previousSessionId,sessionId=>this.db.query('UPDATE card_ai_runs SET codex_session_id=$2 WHERE id=$1',[run!.id,sessionId]).then(()=>undefined),async()=>{
-          const active=await this.db.query<{id:string}>("UPDATE card_ai_runs SET heartbeat_at=now() WHERE id=$1 AND worker_id=$2 AND status='running' RETURNING id",[run!.id,this.workerId]);
-          return active.length>0;
-        },initialQuestion?'planning':questionMode?'bypass':card.ai_execution_mode==='planning'?'planning':'bypass',promptImages,initialQuestion?[]:writeScope,initialQuestion?[]:projectChecks,questionMode,multipleAgents,compilerPolicy&&contextRecord?{compiledHash:contextRecord.manifest.material.promptHash,policy:compilerPolicy,...(bridgePolicy?{dynamicContextBudgetBytes:bridgePolicy.limits.maxTotalBytes}:{}),onDelivery:receipt=>contextRepository.observe(contextRecord!.id,{phase:'delivered',compatibility:{status:'compatible',changes:[],reasons:['Material compilado verificado na fronteira do adaptador.']},delivery:receipt}).then(()=>undefined)}:undefined,activeBridge?.handle,cardPromptUsageTracking(this.db,contextRecord));
-        }finally{if(activeBridge)await activeBridge.close().catch(()=>console.error('Context Bridge close audit unavailable.'));}})();
-        if(contextRecord)await finalRunContext(contextRepository,contextRecord,async()=>manifestForExecution(identityFor(run!.id),await collectContext(false,checkoutRequest?executionPath:undefined),await contextTechnicalState(executionPath,checkoutRequest)),{boundary:'codex_provider_result',requestedSessionHash:previousSessionId?hashContextText(previousSessionId):null,resultSessionHash:result.sessionId?hashContextText(result.sessionId):null});
-        await this.quota();
-        for(const change of redactFileChanges(result.fileChanges))fileChanges.set(change.path,change);
-        for(const activity of result.activities)activities.set(activity.id,{...activity,command:redact(activity.command),output:redact(activity.output)});
-        await outputWrite;
-        const safeResultOutput=redact(result.output);
-        if(contextRecord?.manifest.configuration.discoveryJournal){try{
-          const registeredDiscoveryProject=await this.projectRegistry!.get(currentProject.id,userId);
-          const discoveryProject=checkoutRequest?{...registeredDiscoveryProject,authorizationRoot:registeredDiscoveryProject.root,root:executionPath,resourcesRoot:resolve(executionPath,relativeContextPath(registeredDiscoveryProject.root,registeredDiscoveryProject.resourcesRoot))}:registeredDiscoveryProject;
-          const captures=await captureExecutionDiscoveries({db:this.db,projects:this.projectRegistry!,record:contextRecord,project:discoveryProject,lease,workerId:this.workerId,signal:writeProtectionAbort.signal,output:result.output,authorizeCard:async()=>{await this.features.cardBoard(cardId,userId);return (await this.card(cardId,userId)).card;}});
-          this.events.promptProgress(context.boardId,cardId,{runId:run!.id,status:'running',message:'Discovery Journal: '+captures.map(c=>c.state).join(', ')});
-        }catch{console.error('Discovery capture unavailable; technical output preserved.');}}
-        await lease.assertActive();
-        if(questionMode&&extractPromptQuestion(safeResultOutput))deferForAnswer?.();
-        finalizeWriteOutcome=async()=>{
-        const question=questionMode?extractPromptQuestion(safeResultOutput):null;
-        if(initialQuestion&&!question)throw new Error('O modo Questionar não retornou uma pergunta válida. Tente novamente.');
-        if(question){
-          const waiting=await this.db.one("UPDATE card_ai_runs SET status='waiting_answer',output=$2,summary=NULL,codex_session_id=$3,file_changes=$4,activities=$5 WHERE id=$1 AND worker_id=$6 AND status='running' RETURNING id",[run!.id,question,result.sessionId,JSON.stringify([...fileChanges.values()]),JSON.stringify([...activities.values()]),this.workerId]);
-          if(waiting){
-            if(commentReply)await this.db.query("UPDATE card_ai_comment_jobs SET status='success',finished_at=now() WHERE comment_id=$1",[commentReply.comment_id]);
-            await this.features.notify(userId,context.boardId,cardId,'prompt_execution','Resposta necessária',question);
-            this.events.promptProgress(context.boardId,cardId,{runId:run!.id,status:'waiting_answer',message:'Aguardando resposta na fila de perguntas.'});
-          }
-          return;
-        }
-        const stillOwned=await this.db.one("SELECT 1 FROM card_ai_runs WHERE id=$1 AND worker_id=$2 AND status='running'",[run!.id,this.workerId]);
-        if(!stillOwned)return;
-        const promptResult=extractPromptSummary(safeResultOutput,summaryLineLimit);
-        if(commentReply){
-          const replyClient=await this.db.pool.connect();
-          try{
-            await replyClient.query('BEGIN');
-            const publishedSummary=promptResult.summary||'A execução foi concluída; consulte a aba Execução para ver os detalhes.';
-            const answer=(await replyClient.query<{id:string}>('INSERT INTO comments(card_id,author_id,author_label,body) VALUES($1,$2,$3,$4) RETURNING id',[cardId,userId,commentReply.authorLabel,publishedSummary])).rows[0];
-            const completed=(await replyClient.query("UPDATE card_ai_runs SET status=$2,output=$3,summary=$4,file_changes=$5,activities=$6,error=$7,codex_session_id=$8,suggested_commit_type=$9,suggested_commit_name=$10,suggested_commit_summary=$11,finished_at=now() WHERE id=$1 AND worker_id=$12 AND status='running' RETURNING id",[run!.id,'success',promptResult.output,promptResult.summary,JSON.stringify([...fileChanges.values()]),JSON.stringify([...activities.values()]),null,result.sessionId,promptResult.commit.type,promptResult.commit.name,promptResult.commit.summary,this.workerId])).rows;
-            if(!completed.length)throw new Error("A execução deixou de pertencer a este worker.");
-            await replyClient.query("UPDATE card_ai_comment_jobs SET status='success',answer_comment_id=$2,error=NULL,finished_at=now() WHERE comment_id=$1",[commentReply.comment_id,answer.id]);
-            await replyClient.query('COMMIT');
-          }catch(error){await replyClient.query('ROLLBACK');throw error}finally{replyClient.release()}
-          this.events.commentChanged(context.boardId,cardId);
-        }else{
-          const completed=await this.db.query("UPDATE card_ai_runs SET status=$2,output=$3,summary=$4,file_changes=$5,activities=$6,error=$7,codex_session_id=$8,suggested_commit_type=$9,suggested_commit_name=$10,suggested_commit_summary=$11,finished_at=now() WHERE id=$1 AND worker_id=$12 AND status='running' RETURNING id",[run!.id,'success',promptResult.output,promptResult.summary,JSON.stringify([...fileChanges.values()]),JSON.stringify([...activities.values()]),null,result.sessionId,promptResult.commit.type,promptResult.commit.name,promptResult.commit.summary,this.workerId]);
-          if(!completed.length)throw new Error("A execução deixou de pertencer a este worker.");
-          await this.features.record(userId,context.boardId,cardId,'prompt_execution',`${continuing?'continuou':'iniciou'} a conversa com ${model} em ${currentProject.name}`);
-        }
-        if(promptResult.impact&&this.layouts)await this.layouts.suggestAiImpact(cardId,userId,context.boardId,promptResult.impact);
-        await this.features.notify(userId,context.boardId,cardId,'prompt_execution','Prompt concluído',`O cartão “${card.title}” terminou de processar o prompt.`);
-        this.events.promptProgress(context.boardId,cardId,{runId:run!.id,status:'success',message:'Execução concluída.'});
-        };
-        };
-        if(checkoutRequest){
-          // Recheck authorization and organizational scope after waiting in the card FIFO.
-          const authorized=await this.db.one<{local_path:string}>('SELECT local_path FROM ai_projects WHERE id=$1 AND owner_id=$2',[currentProject.id,userId]);
-          const currentCard=await this.card(cardId,userId);
-          if(!authorized||await this.localPath(authorized.local_path)!==localPath||currentCard.card.workspace_id!==card.workspace_id)throw new Error('A autorização do projeto ou workspace mudou durante a espera.');
-          await withIsolatedCheckout(this.db,{queue:'card_ai_runs',authorizedProjectRoot:localPath,runId:run!.id,cardId,cardRevision:card.card_revision,projectId:currentProject.id,workspaceId:card.workspace_id,request:checkoutRequest,continuation:Boolean(resume),signal:writeProtectionAbort.signal,onState:phase=>{
-            coordinationWrites=coordinationWrites.then(()=>this.db.query('UPDATE card_ai_runs SET write_coordination=write_coordination||$2::jsonb WHERE id=$1 AND worker_id=$3',[run!.id,JSON.stringify({phase,mode:'isolated'}),this.workerId])).catch(()=>writeProtectionAbort.abort());
-            if(phase==='waiting_workspace')this.events.promptProgress(context.boardId,cardId,{runId:run!.id,status:'queued',message:'Aguardando preparação ou exclusividade da worktree isolada.'});
-          }},async(checkout,lease)=>{
-            executionPath=checkout.root;deferForAnswer=checkout.deferForAnswer;
-            await withIsolatedExecution({runId:run!.id,queue:'card_ai_runs',root:checkout.root,baseCommit:checkoutRequest.baseCommit,cardRevision:card.card_revision},()=>executeProtected(lease));
-          });
-        }else{
-        await withWorkspaceWriteLease(this.db,{queue:'card_ai_runs',runId:run!.id,cardId,projectId:currentProject.id,projectRoot:localPath,signal:writeProtectionAbort.signal,onState:phase=>{
-          coordinationWrites=coordinationWrites.then(()=>this.db.query('UPDATE card_ai_runs SET write_coordination=write_coordination||$2::jsonb WHERE id=$1 AND worker_id=$3',[run!.id,JSON.stringify({phase,projectRoot:localPath}),this.workerId])).catch(()=>writeProtectionAbort.abort());
-          if(phase==='waiting_workspace')this.events.promptProgress(context.boardId,cardId,{runId:run!.id,status:'queued',message:'Aguardando exclusividade física do workspace.'});
-        }},executeProtected);
-        }
-        await coordinationWrites;await finalizeWriteOutcome?.();
-      }
-      catch(error){
-        if(contextRecord)await finalRunContext(contextRepository,contextRecord,async()=>manifestForExecution(identityFor(run!.id),await collectContext(),await contextTechnicalState(localPath,checkoutRequest)));
-        const message=redact(errorMessage(error));
-        console.error('[PromptSessions] Execução falhou.',run!.id,message);
-        const failed=await this.db.one<{id:string}>("UPDATE card_ai_runs SET status='error',error=$2,finished_at=now() WHERE id=$1 AND worker_id=$3 AND status IN ('queued','running') RETURNING id",[run!.id,message,this.workerId]);
-        if(!failed)return;
-        if(commentReply){await this.db.query("UPDATE card_ai_comment_jobs SET status='error',error=$2,finished_at=now() WHERE comment_id=$1 AND answer_comment_id IS NULL",[commentReply.comment_id,message]);this.events.commentChanged(context.boardId,cardId);}
-        await this.features.notify(userId,context.boardId,cardId,'prompt_execution','Falha no prompt',message);
-        this.events.promptProgress(context.boardId,cardId,{runId:run!.id,status:'error',message});
-      }finally{
-        clearInterval(queuedHeartbeat);clearInterval(ownershipTimer);await coordinationWrites;
-        if(cardClient){
-          try{if(cardLocked)await cardClient.query('SELECT pg_advisory_unlock(hashtext($1)::bigint)',[cardLockName]);}
-          finally{cardClient.removeListener('error',cardProtectionLost);cardClient.release(true);}
-        }
-      }
-    })().catch(error=>console.error('Não foi possível finalizar a execução de prompt.',error));
-    return {id:run!.id,project_id:currentProject.id,model,effort,multiple_agents:multipleAgents,status:'queued' as const};
+      }:undefined,
+    });
+    if(admission.kind==='replayed')return admission.run;
+    const run={id:admission.id};
+    void runCardPromptExecution({
+      host:{db:this.db,workerId:this.workerId,codex:this.codex,events:this.events,features:this.features,
+        projectRegistry:this.projectRegistry,pluginRegistry:this.pluginRegistry,readCard:()=>this.card(cardId,userId),
+        queuePaused:()=>this.queuePaused(userId),quota:()=>this.quota(),localPath:value=>this.localPath(value),errorMessage,
+        suggestImpact:impact=>this.layouts?.suggestAiImpact(cardId,userId,context.boardId,impact)??Promise.resolve(),},
+      runId:run.id,userId,boardId:context.boardId,card,projectId:currentProject.id,projectName:currentProject.name,localPath,
+      model:model as string,effort:effort as string,multipleAgents,initialQuestion,questionMode,promptImages,writeScope,projectChecks,summaryLineLimit,checkoutRequest,commentReply,resume,
+      context:{traceEnabled,repository:contextRepository,record:contextRecord,compilerPolicy,bridgePolicy,collect:collectContext,identityFor,
+        preparePrompt:continued=>{continuing=continued;prompt=compilerPolicy?preparedContext!.prompt:redact(makePrompt());return prompt;},
+        setPrompt:value=>{prompt=value;}},
+      usageTracking:()=>cardPromptUsageTracking(this.db,contextRecord),
+    }).catch(error=>console.error('Não foi possível finalizar a execução de prompt.',error));
+    return {id:run.id,project_id:currentProject.id,model,effort,multiple_agents:multipleAgents,status:'queued' as const};
   }
   async autorunCardRevision(cardId:string,userId:string,revision:number){
     if(String(orbitContextRuntime)!=='prod')return {queued:false,reason:'unavailable'};

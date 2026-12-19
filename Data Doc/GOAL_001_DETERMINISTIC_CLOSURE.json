@@ -42,7 +42,7 @@
       "batch": "delivery-evidence"
     }
   ],
-  "updatedAt": "2026-12-19T05:29:13.630681+00:00",
+  "updatedAt": "2026-12-19T05:57:29.999985+00:00",
   "mainItems": [
     {
       "id": "1",
@@ -58,7 +58,7 @@
       "status": "PARCIAL",
       "classification": "mixed",
       "reason": "Análise estática aproveitável, com interpretação de módulos mistos e refatoração contextual.",
-      "remaining": "Dos 1527 nós sem papel identificado, 1495 fontes observadas agrupam-se em 454 fontes distintas; 32 nós sem texto observado. Fachadas de compatibilidade, adaptadores HTTP e serviços mistos ainda requerem conciliação."
+      "remaining": "Dos 1537 nós sem papel identificado, 1505 fontes observadas agrupam-se em 456 fontes distintas; 32 nós sem texto observado. Fachadas, adaptadores e módulos de aplicação/persistência mistos ainda requerem conciliação."
     },
     {
       "id": "9",
@@ -134,7 +134,7 @@
       "status": "PARCIAL",
       "classification": "mixed",
       "reason": "Extração de wrappers local e homologação externa MCP histórica.",
-      "remaining": "Homologar MCP externo histórico e extrair as demais rotinas de composição e execução que ainda pertencem aos hosts."
+      "remaining": "Homologar MCP externo histórico, concluir a unificação das partes de composição contextual e políticas de admissão dos hosts, e conciliar a colaboração linear registrada com o orquestrador."
     },
     {
       "id": "48",

@@ -2870,7 +2870,7 @@
     {
       "id": "@orbit/prompts-source",
       "path": "packages/orbit-prompts",
-      "version": "1.0.24",
+      "version": "1.0.30",
       "files": [
         {
           "source": "src/prompts.plugin.ts",
@@ -2954,6 +2954,18 @@
         {
           "source": "src/card-prompt-material.spec.ts",
           "target": "apps/api/src/plugins/prompts/card-prompt-material.spec.ts"
+        },
+        {
+          "source": "src/card-prompt-execution.ts",
+          "target": "apps/api/src/plugins/prompts/card-prompt-execution.ts"
+        },
+        {
+          "source": "src/card-prompt-execution.spec.ts",
+          "target": "apps/api/src/plugins/prompts/card-prompt-execution.spec.ts"
+        },
+        {
+          "source": "src/card-prompt-store.ts",
+          "target": "apps/api/src/plugins/prompts/card-prompt-store.ts"
         },
         {
           "source": "src/operational-agents.ts",
@@ -6977,6 +6989,63 @@
         {
           "path": "products/gastro-oceanica/app/apps/web/plugins/records/EncounterTimer.tsx",
           "sha256": "dabf2fb60f17f8789ae6b62c6d7b5094d63e8f422f9c4fb582d2c5b059bfa11c"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/ai/prompt-sessions.ts",
+      "reason": "As quatro fachadas de prompts delegam a admissão, resposta, cancelamento, coordenação e ciclo de execução ao plugin Prompts. Forge executa fisicamente; Workspace coordena remota e protege o host local; Rumo e Gastro conservam políticas de assistência e ativação específicas. A composição do contexto, autorização e efeitos de produto continuam nas fachadas.",
+      "recordedAt": "2026-12-19T05:50:54.058231+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Execução técnica local, autorun e impacto histórico",
+          "sha256": "9e852a6c8411dddd5963caf56ff833c3e3f588f12c73bf64cdb5a69df011823d"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Assistência local com trabalhadores desativados por configuração",
+          "sha256": "a261ff3316e8de081a76af2c7b8c7dc2792af2eac7dbecd69ae3e7eef5cde257"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação e vínculo de projeto, autorun remoto",
+          "sha256": "4f0e21250fe9771f61a1209dbf24786c27468bdbd89b1e236c243676b803e4f1"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Assistência local sem autorun",
+          "sha256": "ffff35064b6d66b8b992a3d56136ffc989e2c402101498d675030ed590eb03d2"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "9e852a6c8411dddd5963caf56ff833c3e3f588f12c73bf64cdb5a69df011823d"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "a261ff3316e8de081a76af2c7b8c7dc2792af2eac7dbecd69ae3e7eef5cde257"
+        },
+        {
+          "path": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "4f0e21250fe9771f61a1209dbf24786c27468bdbd89b1e236c243676b803e4f1"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "ffff35064b6d66b8b992a3d56136ffc989e2c402101498d675030ed590eb03d2"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
+          "sha256": "0a5cc8d1d051c87c54b198a504a0dd916b4047f475888108bf7d14af2a8f4571"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-store.ts",
+          "sha256": "87e0bcc82f237a197815b9eff3eaf50d4928f4ac47cc849cbcd4d499a28a83b4"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-execution.spec.ts",
+          "sha256": "60f65d90c563cf75e439663870b7726d749a6cf69d4c30a5a8037cfd3dcae478"
         }
       ]
     }
