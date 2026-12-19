@@ -1,3 +1,4 @@
+import {isProcessResourceReceipt,type ProcessResourceReceipt} from './process-resource-contract';
 import {isAbsolute} from 'node:path';
 import type {Integration} from './types';
 import type {PluginOutput} from '../plugins/contract';
@@ -29,7 +30,7 @@ export function remoteLocalToolPermissions(integration:Integration):string[]|nul
   if(!valid)return null;
   return integration.action==='inspect-file'?['filesystem.read']:['filesystem.read','process.execute'];
 }
-export type LocalToolResult={schemaVersion:1;tool:string;status:'completed';durationMs:number;inputBytes:number;resultBytes:number;exitCode:number|null;data:unknown};
+export type LocalToolResult={schemaVersion:1;tool:string;status:'completed';durationMs:number;inputBytes:number;resultBytes:number;exitCode:number|null;resources?:ProcessResourceReceipt;data:unknown};
 
 export type LocalToolFailureReceipt=Omit<LocalToolResult,'status'|'data'>&{status:'failed';data:null};
 export class LocalToolExecutionError extends Error{
@@ -42,6 +43,6 @@ export function localToolFailureOutput(error:unknown){
 
 export function verifyLocalToolReceipt(output:PluginOutput,action:string):LocalToolResult{
   const value=output?.value as LocalToolResult|undefined;
-  if(output?.type!=='local-tool'||output.label!==action||!value||value.schemaVersion!==1||value.tool!==action||value.status!=='completed'||value.exitCode!==null&&(!Number.isSafeInteger(value.exitCode)||value.exitCode<0||value.exitCode>255)||![value.durationMs,value.inputBytes,value.resultBytes].every(n=>Number.isSafeInteger(n)&&n>=0)||value.inputBytes>10000||value.resultBytes>32000||!value.data||typeof value.data!=='object'||Buffer.byteLength(JSON.stringify(value.data))!==value.resultBytes)throw new Error('Recibo da ferramenta local inválido.');
+  if(output?.type!=='local-tool'||output.label!==action||!value||value.schemaVersion!==1||value.tool!==action||value.status!=='completed'||value.exitCode!==null&&(!Number.isSafeInteger(value.exitCode)||value.exitCode<0||value.exitCode>255)||![value.durationMs,value.inputBytes,value.resultBytes].every(n=>Number.isSafeInteger(n)&&n>=0)||value.inputBytes>10000||value.resultBytes>32000||value.resources!==undefined&&(!isProcessResourceReceipt(value.resources)||action==='inspect-file'||value.exitCode===null)||!value.data||typeof value.data!=='object'||Buffer.byteLength(JSON.stringify(value.data))!==value.resultBytes)throw new Error('Recibo da ferramenta local inválido.');
   return value;
 }

@@ -5,6 +5,7 @@ import {dirname,relative,resolve} from 'node:path';
 import type {PluginExecutionContext,PluginOutput} from '../plugins/contract';
 import {LocalToolExecutionError,type LocalToolResult} from './local-tool-contract';
 import {assertIsolatedExecutionRoot,currentIsolatedExecution,isolatedProcessEnvironment} from './isolated-execution-policy';
+import type {ProcessResourceReceipt} from './process-resource-contract';
 import {runManagedProcess} from './managed-process';
 import {redact,redactContext,safePath} from './security';
 import {assertLocalCodeExecutionAllowed} from './runtime-code-policy';
@@ -30,18 +31,19 @@ function sanitizeToolData(value:unknown):unknown{
 }
 
 /** Conceal body contents; persist a bounded, redacted result and measured duration. */
-async function observedTool(tool:string,args:Record<string,unknown>,operation:(onExit:(code:number|null)=>void)=>Promise<unknown>):Promise<PluginOutput>{
-  const start=performance.now();let exitCode:number|null=null;
+type ToolExitObserver=(code:number|null,resources?:ProcessResourceReceipt)=>void;
+async function observedTool(tool:string,args:Record<string,unknown>,operation:(onExit:ToolExitObserver)=>Promise<unknown>):Promise<PluginOutput>{
+  const start=performance.now();let exitCode:number|null=null;let resources:ProcessResourceReceipt|undefined;
   const inputBytes=Buffer.byteLength(JSON.stringify(args));
   const duration=()=>Math.max(0,Math.round(performance.now()-start));
   try{
-    const data=await operation(code=>{exitCode=code});
+    const data=await operation((code,measurement)=>{exitCode=code;resources=measurement});
     const raw=JSON.stringify(sanitizeToolData(data));
     if(Buffer.byteLength(raw)>resultLimit)throw new Error('O resultado excede o limite estruturado da ferramenta.');
-    const value:LocalToolResult={schemaVersion:1,tool,status:'completed',durationMs:duration(),inputBytes,resultBytes:Buffer.byteLength(raw),exitCode,data:JSON.parse(raw)};
+    const value:LocalToolResult={schemaVersion:1,tool,status:'completed',durationMs:duration(),inputBytes,resultBytes:Buffer.byteLength(raw),exitCode,...(resources?{resources}:{}),data:JSON.parse(raw)};
     return {type:'local-tool',label:tool,value};
   }catch(error){
-    throw new LocalToolExecutionError(redact((error as Error).message),{schemaVersion:1,tool,status:'failed',durationMs:duration(),inputBytes,resultBytes:0,exitCode,data:null});
+    throw new LocalToolExecutionError(redact((error as Error).message),{schemaVersion:1,tool,status:'failed',durationMs:duration(),inputBytes,resultBytes:0,exitCode,...(resources?{resources}:{}),data:null});
   }
 }
 
@@ -60,11 +62,11 @@ export async function inspectLocalFile(input:PluginExecutionContext|undefined,pa
   });
 }
 
-async function gitRead(input:PluginExecutionContext,args:string[],onExit:(code:number|null)=>void){
+async function gitRead(input:PluginExecutionContext,args:string[],onExit:ToolExitObserver){
   await assertIsolatedExecutionRoot(input.projectRoot);
   const root=await realpath(input.projectRoot);
-  const result=await runManagedProcess('/usr/bin/git',['--no-optional-locks','--no-pager','-c','core.hooksPath=/dev/null','-c','core.fsmonitor=false','-c','core.untrackedCache=false','-c','diff.external=','-c','core.attributesFile=/dev/null','-C',root,...args],{cwd:currentWorkspaceWriteLease()?.resource||root,env:{...isolatedProcessEnvironment(),GIT_ATTR_NOSYSTEM:'1',GIT_LFS_SKIP_SMUDGE:'1'},signal:input.signal,timeoutMs:10000,maxOutputBytes:cliOutputLimit});
-  onExit(result.code);
+  const result=await runManagedProcess('/usr/bin/git',['--no-optional-locks','--no-pager','-c','core.hooksPath=/dev/null','-c','core.fsmonitor=false','-c','core.untrackedCache=false','-c','diff.external=','-c','core.attributesFile=/dev/null','-C',root,...args],{cwd:currentWorkspaceWriteLease()?.resource||root,env:{...isolatedProcessEnvironment(),GIT_ATTR_NOSYSTEM:'1',GIT_LFS_SKIP_SMUDGE:'1'},signal:input.signal,timeoutMs:10000,maxOutputBytes:cliOutputLimit,measureResources:true});
+  onExit(result.code,result.resources);
   if(Buffer.byteLength(result.stdout)>=cliOutputLimit)throw new Error('A saída Git excedeu o limite de captura.');
   if(result.code!==0)throw new Error('A inspeção Git falhou: '+redact(result.stderr).slice(-1000));
   return result.stdout;
@@ -103,10 +105,10 @@ async function cliPath(input:PluginExecutionContext,path:unknown){
   const file=await projectFile(input,path,1_000_000);
   return relative(await realpath(input.projectRoot),file).replaceAll('\\','/');
 }
-async function runOrbitCli(input:PluginExecutionContext,args:string[],onExit:(code:number|null)=>void,timeoutMs=30000){
+async function runOrbitCli(input:PluginExecutionContext,args:string[],onExit:ToolExitObserver,timeoutMs=30000){
   const {root,cli}=await orbitCliRoot(input);
-  const result=await runManagedProcess(process.execPath,[cli,...args],{cwd:root,env:{...isolatedProcessEnvironment(),PATH:`${dirname(process.execPath)}:/usr/bin:/bin`},signal:input.signal,timeoutMs,maxOutputBytes:cliOutputLimit});
-  onExit(result.code);
+  const result=await runManagedProcess(process.execPath,[cli,...args],{cwd:root,env:{...isolatedProcessEnvironment(),PATH:`${dirname(process.execPath)}:/usr/bin:/bin`},signal:input.signal,timeoutMs,maxOutputBytes:cliOutputLimit,measureResources:true});
+  onExit(result.code,result.resources);
   if(Buffer.byteLength(result.stdout)>=cliOutputLimit)throw new Error('A saída do CLI excedeu o limite de captura.');
   let data:Record<string,unknown>;
   try{data=JSON.parse(result.stdout)}catch{throw new Error('O CLI retornou uma resposta estruturada inválida.');}

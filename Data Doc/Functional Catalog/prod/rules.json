@@ -91,8 +91,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
-          "line": 15,
-          "sha256": "2b85bcfa1fc0bdc21b2f6adb525d2e141e00aedba62c85d48311d82219541b84"
+          "line": 16,
+          "sha256": "3bd3ea36d1d9406c2cfc61ae2edf786e6fb46ee8fd7161f4106c735c1d969edb"
         },
         {
           "path": "packages/orbit-core/src/execution/forge-run-contract.ts",
@@ -136,8 +136,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
-          "line": 185,
-          "sha256": "5a14e374909cc27dfeb07d02e5e1b789fe926d54d6fbc6ed6242f47af96119f4"
+          "line": 211,
+          "sha256": "247cbe8c5ac4f254215e79a346db297e78a79cd35ebd10631530054de5a30c36"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
@@ -203,7 +203,7 @@
         {
           "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
           "line": 68,
-          "sha256": "1f499d138a6c0d297b4d24ce7361391c23a2e97547ef4ee08dd6d918aa3d078e"
+          "sha256": "56c15539049eb75d749166be1a7d6d911974993a5e5008ffc145f1fc3ea6584a"
         }
       ]
     },
@@ -213,7 +213,7 @@
         "ai",
         "cards"
       ],
-      "statement": "A recuperação semântica local é opcional e exige ai.read, fonte documental expressamente declarada e ausência de resultado lexical/relacional. O provedor recusa similaridade ou margem insuficientes. O Bridge exige política semântica capturada e revalida a autorização do corpus; o replay preserva seleção e o cache é isolado por modelo e escopo. O trabalho de recuperação contextual registra contadores de cache lexical e vetorial, requisições, latência e volumes em recibo operacional separado da identidade determinística. As métricas distinguem ausência de medida e zero. O OAM preserva o modelo E5 versionado, filtros de demanda e retenção operacional de 30 dias.",
+      "statement": "A recuperação semântica local é opcional e exige ai.read, fonte documental expressamente declarada e ausência de resultado lexical/relacional. O provedor recusa similaridade ou margem insuficientes. O Bridge exige política semântica capturada e revalida a autorização do corpus; o replay preserva seleção e o cache é isolado por modelo e escopo. O trabalho de recuperação contextual registra contadores de cache lexical e vetorial, requisições, latência e volumes em recibo operacional separado da identidade determinística. As métricas distinguem ausência de medida e zero. O OAM preserva o modelo E5 versionado, filtros de demanda e retenção operacional de 30 dias. Referências de metadados de pacote declaradas compactam a lista de projeções e revalidam seu hash integral.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/ai/embeddings.ts",
@@ -244,6 +244,11 @@
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 419,
           "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/project-registry.ts",
+          "line": 52,
+          "sha256": "247cbe8c5ac4f254215e79a346db297e78a79cd35ebd10631530054de5a30c36"
         }
       ]
     },
@@ -396,8 +401,8 @@
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
-          "line": 141,
-          "sha256": "5a14e374909cc27dfeb07d02e5e1b789fe926d54d6fbc6ed6242f47af96119f4"
+          "line": 161,
+          "sha256": "247cbe8c5ac4f254215e79a346db297e78a79cd35ebd10631530054de5a30c36"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
@@ -412,7 +417,7 @@
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
           "line": 34,
-          "sha256": "5a14e374909cc27dfeb07d02e5e1b789fe926d54d6fbc6ed6242f47af96119f4"
+          "sha256": "247cbe8c5ac4f254215e79a346db297e78a79cd35ebd10631530054de5a30c36"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
@@ -432,7 +437,7 @@
         "local-tools",
         "filesystem"
       ],
-      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação, templates e revisão do conhecimento. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas, cópias equivalentes e fontes desatualizadas do OKE, com hashes e resultados limitados. O OAM agrega bytes efetivamente lidos por inspeção de arquivo e contagens de fontes analisadas ou reaproveitadas em inventários de dependências e planos de revisão OKE, somente a partir de recibos válidos do escopo filtrado. O PSR registra o ciclo de vida de plugins com contadores de elegibilidade, instalação e alinhamento dos ambientes, apresentados no OAM federado.",
+      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação, templates e revisão do conhecimento. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas, cópias equivalentes e fontes desatualizadas do OKE, com hashes e resultados limitados. O OAM agrega bytes efetivamente lidos por inspeção de arquivo e contagens de fontes analisadas ou reaproveitadas em inventários de dependências e planos de revisão OKE, somente a partir de recibos válidos do escopo filtrado. O PSR registra o ciclo de vida de plugins com contadores de elegibilidade, instalação e alinhamento dos ambientes, apresentados no OAM federado. Comandos Git e CLI registram CPU, pico RSS e operações de I/O por recibo quando há medição Linux; o OAM totaliza CPU e conserva o maior pico.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
@@ -441,13 +446,13 @@
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
-          "line": 15,
-          "sha256": "2b85bcfa1fc0bdc21b2f6adb525d2e141e00aedba62c85d48311d82219541b84"
+          "line": 16,
+          "sha256": "3bd3ea36d1d9406c2cfc61ae2edf786e6fb46ee8fd7161f4106c735c1d969edb"
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
-          "line": 33,
-          "sha256": "842371d6f266526ca79e97ab999435669f5b1d1a56e602883c79e27a27f2b715"
+          "line": 34,
+          "sha256": "84dd555dc4ef7fa6b1a5098cef89abb18b4c49fca99461bcb1282de344533a6a"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
@@ -456,8 +461,13 @@
         },
         {
           "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
-          "line": 97,
-          "sha256": "e8fef143f50629b4c7d6da283aae38fa69900badb547e26125c2da2bf5d26e7e"
+          "line": 98,
+          "sha256": "cb1059e21c105cb1032cd652eeb06405bdb04a0fb662869d1ed93ce3b08b665a"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/process-resource-contract.ts",
+          "line": 5,
+          "sha256": "af420a9fa15e7651e05c3067fd024296ec0e59bf99ace95a31efe851cc5898f1"
         }
       ]
     },
@@ -567,8 +577,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-record-host.ts",
-          "line": 117,
-          "sha256": "7de099ae294515858610206af8ee0f5c3089df364e2e62b58950d88be12e4f5e"
+          "line": 119,
+          "sha256": "c134da95854aa77e592d8a0cca6df83bcb5cf9b39334cbb446fd30cf3d71d6a7"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",

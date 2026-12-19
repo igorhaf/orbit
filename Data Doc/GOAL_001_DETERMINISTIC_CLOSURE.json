@@ -42,7 +42,7 @@
       "batch": "delivery-evidence"
     }
   ],
-  "updatedAt": "2026-12-19T06:53:38.736744+00:00",
+  "updatedAt": "2026-12-19T07:09:56.959476+00:00",
   "mainItems": [
     {
       "id": "1",
@@ -115,8 +115,8 @@
       "title": "Telemetry Engine",
       "status": "PARCIAL",
       "classification": "predominantly-deterministic",
-      "reason": "Derivação de eventos, limites de retenção e agregação a partir de fontes reais. O lote PSR agora observa e correlaciona o ciclo de vida de plugins com métricas reais federadas.",
-      "remaining": "Completar atribuição de recursos por operação, cobertura dos componentes não instrumentados e políticas de retenção das demais fontes. O cache de recuperação é observado.",
+      "reason": "Derivação de eventos, limites de retenção e agregação a partir de fontes reais. O lote PSR agora observa e correlaciona o ciclo de vida de plugins com métricas reais federadas. Recibos Linux reais de ferramentas Git/CLI e agregados OAM por execução foram comprovados.",
+      "remaining": "Expandir atribuição de recursos por operação aos demais componentes e provedores, cobertura das fontes ainda sem instrumentação específica e políticas de retenção remanescentes. Ferramentas locais Git/CLI já têm recibos reais por comando.",
       "batch": "observability"
     },
     {
@@ -124,8 +124,8 @@
       "title": "Métricas por componente",
       "status": "PARCIAL",
       "classification": "predominantly-deterministic",
-      "reason": "Contadores e relações instrumentadas por contratos e recibos verificáveis. O lote PSR agora observa e correlaciona o ciclo de vida de plugins com métricas reais federadas.",
-      "remaining": "Expandir métricas nativas dos componentes ainda sem fontes específicas e recursos por operação. Os recursos e cache do banco inteiro são observados globalmente nos quatro runtimes.",
+      "reason": "Contadores e relações instrumentadas por contratos e recibos verificáveis. O lote PSR agora observa e correlaciona o ciclo de vida de plugins com métricas reais federadas. Recibos Linux reais de ferramentas Git/CLI e agregados OAM por execução foram comprovados.",
+      "remaining": "Expandir métricas nativas e atribuição de recursos por operação aos demais componentes. Ferramentas locais têm medição real por comando, com escopo Card/run e pico agregado corretamente.",
       "batch": "observability"
     },
     {

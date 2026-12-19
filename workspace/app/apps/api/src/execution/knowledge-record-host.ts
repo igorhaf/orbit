@@ -33,11 +33,13 @@ export function assertFunctionalCatalogScope(path:string,runtime:string){
   if(scope!==undefined&&scope!==runtime)throw new Error('Catálogo funcional de outro produto ou escopo inválido.');
 }
 
-export async function readScopedKnowledgeResource(root:string,path:string,runtime:string){
+export async function readScopedKnowledgeResource(root:string,path:string,runtime:string,maxFileBytes=64_000){
   assertFunctionalCatalogScope(path,runtime);
-  const actual=await safePath(root,path);
+  const actual=await safePath(root,path,'file',maxFileBytes);
   assertFunctionalCatalogScope(actual,runtime);
-  return readFile(actual,'utf8');
+  const text=await readFile(actual,'utf8');
+  if(Buffer.byteLength(text)>maxFileBytes)throw new Error('Recurso excede o limite de leitura autorizado.');
+  return text;
 }
 
 function recordIdentity(reference: string, runtime: string) {

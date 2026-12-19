@@ -4,17 +4,17 @@
   "readOnly": true,
   "runtime": "all",
   "scan": {
-    "files": 2617,
-    "parsed": 792,
-    "reused": 1825
+    "files": 2622,
+    "parsed": 793,
+    "reused": 1829
   },
-  "sourceFingerprint": "7388fe6509774b9dc7c9473d5d19466f260a0b71869698372fc463dbd3c48845",
-  "nodes": 4197,
-  "edges": 10422,
+  "sourceFingerprint": "ef376913c30f7599aa2a88eb6dd280900018e071aec943e35fe9e3ebc8bd7949",
+  "nodes": 4202,
+  "edges": 10441,
   "edgeCounts": {
-    "import": 7259,
+    "import": 7274,
     "configured-module": 5,
-    "projection": 2565,
+    "projection": 2569,
     "projected-import": 413,
     "plugin-dependency": 180
   },
@@ -107,13 +107,13 @@
       "from": "execution",
       "to": "execution",
       "kind": "import",
-      "count": 1601
+      "count": 1616
     },
     {
       "from": "execution",
       "to": "execution",
       "kind": "projection",
-      "count": 508
+      "count": 512
     },
     {
       "from": "execution",
@@ -361,7 +361,7 @@
       "from": "@orbit/core-source",
       "to": "@orbit/core-source",
       "kind": "import",
-      "count": 838
+      "count": 841
     },
     {
       "from": "@orbit/core-source",
@@ -481,7 +481,7 @@
       "from": "dev",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 452
+      "count": 453
     },
     {
       "from": "dev",
@@ -505,7 +505,7 @@
       "from": "dev",
       "to": "dev",
       "kind": "import",
-      "count": 1588
+      "count": 1591
     },
     {
       "from": "dev",
@@ -523,7 +523,7 @@
       "from": "gastro-oceanica",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 437
+      "count": 438
     },
     {
       "from": "gastro-oceanica",
@@ -547,7 +547,7 @@
       "from": "gastro-oceanica",
       "to": "gastro-oceanica",
       "kind": "import",
-      "count": 1483
+      "count": 1486
     },
     {
       "from": "gastro-oceanica",
@@ -607,7 +607,7 @@
       "from": "prod",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 438
+      "count": 439
     },
     {
       "from": "prod",
@@ -631,7 +631,7 @@
       "from": "prod",
       "to": "prod",
       "kind": "import",
-      "count": 1549
+      "count": 1552
     },
     {
       "from": "prod",
@@ -649,7 +649,7 @@
       "from": "rumo",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 448
+      "count": 449
     },
     {
       "from": "rumo",
@@ -673,7 +673,7 @@
       "from": "rumo",
       "to": "rumo",
       "kind": "import",
-      "count": 1615
+      "count": 1618
     },
     {
       "from": "rumo",
@@ -777,13 +777,13 @@
     "node:child_process": 85,
     "node:crypto": 399,
     "node:dns": 13,
-    "node:fs": 343,
+    "node:fs": 353,
     "node:http": 16,
     "node:https": 16,
     "node:module": 26,
     "node:net": 33,
-    "node:os": 65,
-    "node:path": 292,
+    "node:os": 70,
+    "node:path": 297,
     "node:perf_hooks": 1,
     "node:readline": 7,
     "node:sqlite": 1,
@@ -1261,10 +1261,10 @@
     "basis": "same relative path and source text SHA-256, excluded existing projections; compatibility still requires review"
   },
   "responsibilityReview": {
-    "sourceSites": 1507,
-    "distinctSources": 457,
+    "sourceSites": 1512,
+    "distinctSources": 458,
     "unobservedNodes": 32,
-    "avoidedDuplicateReviews": 1050,
+    "avoidedDuplicateReviews": 1054,
     "groups": [
       {
         "source": "packages/orbit-ui/src/lib/api.ts",
@@ -3811,6 +3811,25 @@
         ],
         "incoming": 5,
         "outgoing": 10
+      },
+      {
+        "source": "packages/orbit-core/src/execution/process-resource-contract.ts",
+        "sites": [
+          "forge/app/apps/api/src/execution/process-resource-contract.ts",
+          "packages/orbit-core/src/execution/process-resource-contract.ts",
+          "products/gastro-oceanica/app/apps/api/src/execution/process-resource-contract.ts",
+          "products/rumo/app/apps/api/src/execution/process-resource-contract.ts",
+          "workspace/app/apps/api/src/execution/process-resource-contract.ts"
+        ],
+        "owners": [
+          "@orbit/core-source",
+          "dev",
+          "gastro-oceanica",
+          "prod",
+          "rumo"
+        ],
+        "incoming": 15,
+        "outgoing": 0
       },
       {
         "source": "packages/orbit-core/src/keyring-crypto.ts",
@@ -8398,10 +8417,10 @@
   },
   "contractInventory": {
     "declarationScan": {
-      "files": 2617,
-      "parsed": 792
+      "files": 2622,
+      "parsed": 793
     },
-    "declarations": 12490,
+    "declarations": 12505,
     "routes": 2335,
     "unresolvedRoutePaths": 0,
     "schemaDeclarations": 3370,
@@ -9309,25 +9328,25 @@
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "variable",
           "name": "localToolReceiptsCte",
-          "line": 84
+          "line": 94
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "variable",
           "name": "localToolEventsSql",
-          "line": 98
+          "line": 108
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "type",
           "name": "OperationCounters",
-          "line": 103
+          "line": 113
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "variable",
           "name": "operationWindowCtes",
-          "line": 105
+          "line": 115
         },
         {
           "file": "forge/app/apps/api/src/architecture-run-link.ts",
@@ -13930,37 +13949,37 @@
           "file": "forge/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "assertKnowledgeRecordReference",
-          "line": 49
+          "line": 51
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "readReviewedFunctionalCatalog",
-          "line": 80
+          "line": 82
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "readCurrentKnowledgeRecord",
-          "line": 117
+          "line": 119
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "class",
           "name": "HistoricalKnowledgeUnavailable",
-          "line": 151
+          "line": 153
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "searchHistoricalKnowledgeRecord",
-          "line": 154
+          "line": 156
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "assertCurrentKnowledgeRecordSource",
-          "line": 180
+          "line": 182
         },
         {
           "file": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
@@ -14122,127 +14141,127 @@
           "file": "forge/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "function",
           "name": "isIsolatedLocalTool",
-          "line": 6
+          "line": 7
         },
         {
           "file": "forge/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "function",
           "name": "isRemoteLocalToolAction",
-          "line": 10
-        },
-        {
-          "file": "forge/app/apps/api/src/execution/local-tool-contract.ts",
-          "kind": "function",
-          "name": "isRemoteReadPath",
           "line": 11
         },
         {
           "file": "forge/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "function",
+          "name": "isRemoteReadPath",
+          "line": 12
+        },
+        {
+          "file": "forge/app/apps/api/src/execution/local-tool-contract.ts",
+          "kind": "function",
           "name": "remoteLocalToolPermissions",
-          "line": 15
+          "line": 16
         },
         {
           "file": "forge/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "type",
           "name": "LocalToolResult",
-          "line": 32
+          "line": 33
         },
         {
           "file": "forge/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "type",
           "name": "LocalToolFailureReceipt",
-          "line": 34
+          "line": 35
         },
         {
           "file": "forge/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "class",
           "name": "LocalToolExecutionError",
-          "line": 35
+          "line": 36
         },
         {
           "file": "forge/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "function",
           "name": "localToolFailureOutput",
-          "line": 38
+          "line": 39
         },
         {
           "file": "forge/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "function",
           "name": "verifyLocalToolReceipt",
-          "line": 43
+          "line": 44
         },
         {
           "file": "forge/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "inspectLocalFile",
-          "line": 53
+          "line": 55
         },
         {
           "file": "forge/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "inspectGitStatus",
-          "line": 72
+          "line": 74
         },
         {
           "file": "forge/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "inspectGitDiff",
-          "line": 80
+          "line": 82
         },
         {
           "file": "forge/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localDependencyInventory",
-          "line": 122
+          "line": 124
         },
         {
           "file": "forge/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localCoveragePlan",
-          "line": 135
+          "line": 137
         },
         {
           "file": "forge/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localEfficiency",
-          "line": 143
+          "line": 145
         },
         {
           "file": "forge/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localKnowledgeReviewPlan",
-          "line": 150
+          "line": 152
         },
         {
           "file": "forge/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localValidation",
-          "line": 160
+          "line": 162
         },
         {
           "file": "forge/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localTemplatePlan",
-          "line": 171
+          "line": 173
         },
         {
           "file": "forge/app/apps/api/src/execution/managed-process.ts",
           "kind": "type",
           "name": "ManagedProcessResult",
-          "line": 5
+          "line": 10
         },
         {
           "file": "forge/app/apps/api/src/execution/managed-process.ts",
           "kind": "type",
           "name": "ManagedProcessOptions",
-          "line": 6
+          "line": 11
         },
         {
           "file": "forge/app/apps/api/src/execution/managed-process.ts",
           "kind": "function",
           "name": "runManagedProcess",
-          "line": 9
+          "line": 14
         },
         {
           "file": "forge/app/apps/api/src/execution/model-router.ts",
@@ -14335,6 +14354,24 @@
           "line": 5
         },
         {
+          "file": "forge/app/apps/api/src/execution/process-resource-contract.ts",
+          "kind": "type",
+          "name": "ProcessResourceReceipt",
+          "line": 5
+        },
+        {
+          "file": "forge/app/apps/api/src/execution/process-resource-contract.ts",
+          "kind": "function",
+          "name": "isProcessResourceReceipt",
+          "line": 15
+        },
+        {
+          "file": "forge/app/apps/api/src/execution/process-resource-contract.ts",
+          "kind": "function",
+          "name": "parseProcessResources",
+          "line": 23
+        },
+        {
           "file": "forge/app/apps/api/src/execution/project-checks.ts",
           "kind": "function",
           "name": "validateProjectChecks",
@@ -14386,55 +14423,55 @@
           "file": "forge/app/apps/api/src/execution/project-registry.ts",
           "kind": "type",
           "name": "Project",
-          "line": 48
+          "line": 68
         },
         {
           "file": "forge/app/apps/api/src/execution/project-registry.ts",
           "kind": "type",
           "name": "ContextSelectionScope",
-          "line": 49
+          "line": 69
         },
         {
           "file": "forge/app/apps/api/src/execution/project-registry.ts",
           "kind": "variable",
           "name": "PROJECT_KNOWLEDGE_PROVIDER",
-          "line": 50
+          "line": 70
         },
         {
           "file": "forge/app/apps/api/src/execution/project-registry.ts",
           "kind": "type",
           "name": "DemandKnowledgeIdentity",
-          "line": 51
+          "line": 71
         },
         {
           "file": "forge/app/apps/api/src/execution/project-registry.ts",
           "kind": "type",
           "name": "ProjectKnowledgeCapture",
-          "line": 52
+          "line": 72
         },
         {
           "file": "forge/app/apps/api/src/execution/project-registry.ts",
           "kind": "type",
           "name": "ProjectKnowledgeProvider",
-          "line": 58
+          "line": 78
         },
         {
           "file": "forge/app/apps/api/src/execution/project-registry.ts",
           "kind": "class",
           "name": "ProjectRegistry",
-          "line": 64
+          "line": 84
         },
         {
           "file": "forge/app/apps/api/src/execution/project-registry.ts",
           "kind": "class",
           "name": "AgentRegistry",
-          "line": 322
+          "line": 350
         },
         {
           "file": "forge/app/apps/api/src/execution/project-registry.ts",
           "kind": "class",
           "name": "SkillRegistry",
-          "line": 323
+          "line": 351
         },
         {
           "file": "forge/app/apps/api/src/execution/prompt-run-mode.ts",
@@ -30518,37 +30555,37 @@
           "file": "packages/orbit-core/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "assertKnowledgeRecordReference",
-          "line": 49
+          "line": 51
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "readReviewedFunctionalCatalog",
-          "line": 80
+          "line": 82
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "readCurrentKnowledgeRecord",
-          "line": 117
+          "line": 119
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-record-host.ts",
           "kind": "class",
           "name": "HistoricalKnowledgeUnavailable",
-          "line": 151
+          "line": 153
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "searchHistoricalKnowledgeRecord",
-          "line": 154
+          "line": 156
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "assertCurrentKnowledgeRecordSource",
-          "line": 180
+          "line": 182
         },
         {
           "file": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
@@ -30710,127 +30747,127 @@
           "file": "packages/orbit-core/src/execution/local-tool-contract.ts",
           "kind": "function",
           "name": "isIsolatedLocalTool",
-          "line": 6
+          "line": 7
         },
         {
           "file": "packages/orbit-core/src/execution/local-tool-contract.ts",
           "kind": "function",
           "name": "isRemoteLocalToolAction",
-          "line": 10
-        },
-        {
-          "file": "packages/orbit-core/src/execution/local-tool-contract.ts",
-          "kind": "function",
-          "name": "isRemoteReadPath",
           "line": 11
         },
         {
           "file": "packages/orbit-core/src/execution/local-tool-contract.ts",
           "kind": "function",
+          "name": "isRemoteReadPath",
+          "line": 12
+        },
+        {
+          "file": "packages/orbit-core/src/execution/local-tool-contract.ts",
+          "kind": "function",
           "name": "remoteLocalToolPermissions",
-          "line": 15
+          "line": 16
         },
         {
           "file": "packages/orbit-core/src/execution/local-tool-contract.ts",
           "kind": "type",
           "name": "LocalToolResult",
-          "line": 32
+          "line": 33
         },
         {
           "file": "packages/orbit-core/src/execution/local-tool-contract.ts",
           "kind": "type",
           "name": "LocalToolFailureReceipt",
-          "line": 34
+          "line": 35
         },
         {
           "file": "packages/orbit-core/src/execution/local-tool-contract.ts",
           "kind": "class",
           "name": "LocalToolExecutionError",
-          "line": 35
+          "line": 36
         },
         {
           "file": "packages/orbit-core/src/execution/local-tool-contract.ts",
           "kind": "function",
           "name": "localToolFailureOutput",
-          "line": 38
+          "line": 39
         },
         {
           "file": "packages/orbit-core/src/execution/local-tool-contract.ts",
           "kind": "function",
           "name": "verifyLocalToolReceipt",
-          "line": 43
+          "line": 44
         },
         {
           "file": "packages/orbit-core/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "inspectLocalFile",
-          "line": 53
+          "line": 55
         },
         {
           "file": "packages/orbit-core/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "inspectGitStatus",
-          "line": 72
+          "line": 74
         },
         {
           "file": "packages/orbit-core/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "inspectGitDiff",
-          "line": 80
+          "line": 82
         },
         {
           "file": "packages/orbit-core/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localDependencyInventory",
-          "line": 122
+          "line": 124
         },
         {
           "file": "packages/orbit-core/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localCoveragePlan",
-          "line": 135
+          "line": 137
         },
         {
           "file": "packages/orbit-core/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localEfficiency",
-          "line": 143
+          "line": 145
         },
         {
           "file": "packages/orbit-core/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localKnowledgeReviewPlan",
-          "line": 150
+          "line": 152
         },
         {
           "file": "packages/orbit-core/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localValidation",
-          "line": 160
+          "line": 162
         },
         {
           "file": "packages/orbit-core/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localTemplatePlan",
-          "line": 171
+          "line": 173
         },
         {
           "file": "packages/orbit-core/src/execution/managed-process.ts",
           "kind": "type",
           "name": "ManagedProcessResult",
-          "line": 5
+          "line": 10
         },
         {
           "file": "packages/orbit-core/src/execution/managed-process.ts",
           "kind": "type",
           "name": "ManagedProcessOptions",
-          "line": 6
+          "line": 11
         },
         {
           "file": "packages/orbit-core/src/execution/managed-process.ts",
           "kind": "function",
           "name": "runManagedProcess",
-          "line": 9
+          "line": 14
         },
         {
           "file": "packages/orbit-core/src/execution/model-router.ts",
@@ -30965,6 +31002,24 @@
           "line": 5
         },
         {
+          "file": "packages/orbit-core/src/execution/process-resource-contract.ts",
+          "kind": "type",
+          "name": "ProcessResourceReceipt",
+          "line": 5
+        },
+        {
+          "file": "packages/orbit-core/src/execution/process-resource-contract.ts",
+          "kind": "function",
+          "name": "isProcessResourceReceipt",
+          "line": 15
+        },
+        {
+          "file": "packages/orbit-core/src/execution/process-resource-contract.ts",
+          "kind": "function",
+          "name": "parseProcessResources",
+          "line": 23
+        },
+        {
           "file": "packages/orbit-core/src/execution/project-checks.ts",
           "kind": "function",
           "name": "validateProjectChecks",
@@ -31016,55 +31071,55 @@
           "file": "packages/orbit-core/src/execution/project-registry.ts",
           "kind": "type",
           "name": "Project",
-          "line": 48
+          "line": 68
         },
         {
           "file": "packages/orbit-core/src/execution/project-registry.ts",
           "kind": "type",
           "name": "ContextSelectionScope",
-          "line": 49
+          "line": 69
         },
         {
           "file": "packages/orbit-core/src/execution/project-registry.ts",
           "kind": "variable",
           "name": "PROJECT_KNOWLEDGE_PROVIDER",
-          "line": 50
+          "line": 70
         },
         {
           "file": "packages/orbit-core/src/execution/project-registry.ts",
           "kind": "type",
           "name": "DemandKnowledgeIdentity",
-          "line": 51
+          "line": 71
         },
         {
           "file": "packages/orbit-core/src/execution/project-registry.ts",
           "kind": "type",
           "name": "ProjectKnowledgeCapture",
-          "line": 52
+          "line": 72
         },
         {
           "file": "packages/orbit-core/src/execution/project-registry.ts",
           "kind": "type",
           "name": "ProjectKnowledgeProvider",
-          "line": 58
+          "line": 78
         },
         {
           "file": "packages/orbit-core/src/execution/project-registry.ts",
           "kind": "class",
           "name": "ProjectRegistry",
-          "line": 64
+          "line": 84
         },
         {
           "file": "packages/orbit-core/src/execution/project-registry.ts",
           "kind": "class",
           "name": "AgentRegistry",
-          "line": 322
+          "line": 350
         },
         {
           "file": "packages/orbit-core/src/execution/project-registry.ts",
           "kind": "class",
           "name": "SkillRegistry",
-          "line": 323
+          "line": 351
         },
         {
           "file": "packages/orbit-core/src/execution/prompt-run-mode.ts",
@@ -43961,37 +44016,37 @@
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "assertKnowledgeRecordReference",
-          "line": 49
+          "line": 51
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "readReviewedFunctionalCatalog",
-          "line": 80
+          "line": 82
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "readCurrentKnowledgeRecord",
-          "line": 117
+          "line": 119
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "class",
           "name": "HistoricalKnowledgeUnavailable",
-          "line": 151
+          "line": 153
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "searchHistoricalKnowledgeRecord",
-          "line": 154
+          "line": 156
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "assertCurrentKnowledgeRecordSource",
-          "line": 180
+          "line": 182
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-retrieval.ts",
@@ -44153,127 +44208,127 @@
           "file": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "function",
           "name": "isIsolatedLocalTool",
-          "line": 6
+          "line": 7
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "function",
           "name": "isRemoteLocalToolAction",
-          "line": 10
-        },
-        {
-          "file": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-contract.ts",
-          "kind": "function",
-          "name": "isRemoteReadPath",
           "line": 11
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "function",
+          "name": "isRemoteReadPath",
+          "line": 12
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-contract.ts",
+          "kind": "function",
           "name": "remoteLocalToolPermissions",
-          "line": 15
+          "line": 16
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "type",
           "name": "LocalToolResult",
-          "line": 32
+          "line": 33
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "type",
           "name": "LocalToolFailureReceipt",
-          "line": 34
+          "line": 35
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "class",
           "name": "LocalToolExecutionError",
-          "line": 35
+          "line": 36
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "function",
           "name": "localToolFailureOutput",
-          "line": 38
+          "line": 39
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "function",
           "name": "verifyLocalToolReceipt",
-          "line": 43
+          "line": 44
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "inspectLocalFile",
-          "line": 53
+          "line": 55
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "inspectGitStatus",
-          "line": 72
+          "line": 74
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "inspectGitDiff",
-          "line": 80
+          "line": 82
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localDependencyInventory",
-          "line": 122
+          "line": 124
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localCoveragePlan",
-          "line": 135
+          "line": 137
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localEfficiency",
-          "line": 143
+          "line": 145
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localKnowledgeReviewPlan",
-          "line": 150
+          "line": 152
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localValidation",
-          "line": 160
+          "line": 162
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localTemplatePlan",
-          "line": 171
+          "line": 173
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/managed-process.ts",
           "kind": "type",
           "name": "ManagedProcessResult",
-          "line": 5
+          "line": 10
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/managed-process.ts",
           "kind": "type",
           "name": "ManagedProcessOptions",
-          "line": 6
+          "line": 11
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/managed-process.ts",
           "kind": "function",
           "name": "runManagedProcess",
-          "line": 9
+          "line": 14
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/model-router.ts",
@@ -44366,6 +44421,24 @@
           "line": 5
         },
         {
+          "file": "products/gastro-oceanica/app/apps/api/src/execution/process-resource-contract.ts",
+          "kind": "type",
+          "name": "ProcessResourceReceipt",
+          "line": 5
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/execution/process-resource-contract.ts",
+          "kind": "function",
+          "name": "isProcessResourceReceipt",
+          "line": 15
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/execution/process-resource-contract.ts",
+          "kind": "function",
+          "name": "parseProcessResources",
+          "line": 23
+        },
+        {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/project-checks.ts",
           "kind": "function",
           "name": "validateProjectChecks",
@@ -44417,55 +44490,55 @@
           "file": "products/gastro-oceanica/app/apps/api/src/execution/project-registry.ts",
           "kind": "type",
           "name": "Project",
-          "line": 48
+          "line": 68
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/project-registry.ts",
           "kind": "type",
           "name": "ContextSelectionScope",
-          "line": 49
+          "line": 69
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/project-registry.ts",
           "kind": "variable",
           "name": "PROJECT_KNOWLEDGE_PROVIDER",
-          "line": 50
+          "line": 70
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/project-registry.ts",
           "kind": "type",
           "name": "DemandKnowledgeIdentity",
-          "line": 51
+          "line": 71
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/project-registry.ts",
           "kind": "type",
           "name": "ProjectKnowledgeCapture",
-          "line": 52
+          "line": 72
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/project-registry.ts",
           "kind": "type",
           "name": "ProjectKnowledgeProvider",
-          "line": 58
+          "line": 78
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/project-registry.ts",
           "kind": "class",
           "name": "ProjectRegistry",
-          "line": 64
+          "line": 84
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/project-registry.ts",
           "kind": "class",
           "name": "AgentRegistry",
-          "line": 322
+          "line": 350
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/project-registry.ts",
           "kind": "class",
           "name": "SkillRegistry",
-          "line": 323
+          "line": 351
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/prompt-run-mode.ts",
@@ -59534,37 +59607,37 @@
           "file": "products/rumo/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "assertKnowledgeRecordReference",
-          "line": 49
+          "line": 51
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "readReviewedFunctionalCatalog",
-          "line": 80
+          "line": 82
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "readCurrentKnowledgeRecord",
-          "line": 117
+          "line": 119
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "class",
           "name": "HistoricalKnowledgeUnavailable",
-          "line": 151
+          "line": 153
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "searchHistoricalKnowledgeRecord",
-          "line": 154
+          "line": 156
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "assertCurrentKnowledgeRecordSource",
-          "line": 180
+          "line": 182
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/knowledge-retrieval.ts",
@@ -59726,127 +59799,127 @@
           "file": "products/rumo/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "function",
           "name": "isIsolatedLocalTool",
-          "line": 6
+          "line": 7
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "function",
           "name": "isRemoteLocalToolAction",
-          "line": 10
-        },
-        {
-          "file": "products/rumo/app/apps/api/src/execution/local-tool-contract.ts",
-          "kind": "function",
-          "name": "isRemoteReadPath",
           "line": 11
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "function",
+          "name": "isRemoteReadPath",
+          "line": 12
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/execution/local-tool-contract.ts",
+          "kind": "function",
           "name": "remoteLocalToolPermissions",
-          "line": 15
+          "line": 16
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "type",
           "name": "LocalToolResult",
-          "line": 32
+          "line": 33
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "type",
           "name": "LocalToolFailureReceipt",
-          "line": 34
+          "line": 35
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "class",
           "name": "LocalToolExecutionError",
-          "line": 35
+          "line": 36
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "function",
           "name": "localToolFailureOutput",
-          "line": 38
+          "line": 39
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "function",
           "name": "verifyLocalToolReceipt",
-          "line": 43
+          "line": 44
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "inspectLocalFile",
-          "line": 53
+          "line": 55
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "inspectGitStatus",
-          "line": 72
+          "line": 74
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "inspectGitDiff",
-          "line": 80
+          "line": 82
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localDependencyInventory",
-          "line": 122
+          "line": 124
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localCoveragePlan",
-          "line": 135
+          "line": 137
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localEfficiency",
-          "line": 143
+          "line": 145
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localKnowledgeReviewPlan",
-          "line": 150
+          "line": 152
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localValidation",
-          "line": 160
+          "line": 162
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localTemplatePlan",
-          "line": 171
+          "line": 173
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/managed-process.ts",
           "kind": "type",
           "name": "ManagedProcessResult",
-          "line": 5
+          "line": 10
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/managed-process.ts",
           "kind": "type",
           "name": "ManagedProcessOptions",
-          "line": 6
+          "line": 11
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/managed-process.ts",
           "kind": "function",
           "name": "runManagedProcess",
-          "line": 9
+          "line": 14
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/model-router.ts",
@@ -59939,6 +60012,24 @@
           "line": 5
         },
         {
+          "file": "products/rumo/app/apps/api/src/execution/process-resource-contract.ts",
+          "kind": "type",
+          "name": "ProcessResourceReceipt",
+          "line": 5
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/execution/process-resource-contract.ts",
+          "kind": "function",
+          "name": "isProcessResourceReceipt",
+          "line": 15
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/execution/process-resource-contract.ts",
+          "kind": "function",
+          "name": "parseProcessResources",
+          "line": 23
+        },
+        {
           "file": "products/rumo/app/apps/api/src/execution/project-checks.ts",
           "kind": "function",
           "name": "validateProjectChecks",
@@ -59990,55 +60081,55 @@
           "file": "products/rumo/app/apps/api/src/execution/project-registry.ts",
           "kind": "type",
           "name": "Project",
-          "line": 48
+          "line": 68
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/project-registry.ts",
           "kind": "type",
           "name": "ContextSelectionScope",
-          "line": 49
+          "line": 69
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/project-registry.ts",
           "kind": "variable",
           "name": "PROJECT_KNOWLEDGE_PROVIDER",
-          "line": 50
+          "line": 70
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/project-registry.ts",
           "kind": "type",
           "name": "DemandKnowledgeIdentity",
-          "line": 51
+          "line": 71
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/project-registry.ts",
           "kind": "type",
           "name": "ProjectKnowledgeCapture",
-          "line": 52
+          "line": 72
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/project-registry.ts",
           "kind": "type",
           "name": "ProjectKnowledgeProvider",
-          "line": 58
+          "line": 78
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/project-registry.ts",
           "kind": "class",
           "name": "ProjectRegistry",
-          "line": 64
+          "line": 84
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/project-registry.ts",
           "kind": "class",
           "name": "AgentRegistry",
-          "line": 322
+          "line": 350
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/project-registry.ts",
           "kind": "class",
           "name": "SkillRegistry",
-          "line": 323
+          "line": 351
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/prompt-run-mode.ts",
@@ -70945,13 +71036,13 @@
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "telemetryBindings",
-          "line": 286
+          "line": 287
         },
         {
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "fundamentalRules",
-          "line": 293
+          "line": 294
         },
         {
           "file": "tools/orbit/architecture/registry.mjs",
@@ -77251,37 +77342,37 @@
           "file": "workspace/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "assertKnowledgeRecordReference",
-          "line": 49
+          "line": 51
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "readReviewedFunctionalCatalog",
-          "line": 80
+          "line": 82
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "readCurrentKnowledgeRecord",
-          "line": 117
+          "line": 119
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "class",
           "name": "HistoricalKnowledgeUnavailable",
-          "line": 151
+          "line": 153
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "searchHistoricalKnowledgeRecord",
-          "line": 154
+          "line": 156
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-record-host.ts",
           "kind": "function",
           "name": "assertCurrentKnowledgeRecordSource",
-          "line": 180
+          "line": 182
         },
         {
           "file": "workspace/app/apps/api/src/execution/knowledge-retrieval.ts",
@@ -77443,127 +77534,127 @@
           "file": "workspace/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "function",
           "name": "isIsolatedLocalTool",
-          "line": 6
+          "line": 7
         },
         {
           "file": "workspace/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "function",
           "name": "isRemoteLocalToolAction",
-          "line": 10
-        },
-        {
-          "file": "workspace/app/apps/api/src/execution/local-tool-contract.ts",
-          "kind": "function",
-          "name": "isRemoteReadPath",
           "line": 11
         },
         {
           "file": "workspace/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "function",
+          "name": "isRemoteReadPath",
+          "line": 12
+        },
+        {
+          "file": "workspace/app/apps/api/src/execution/local-tool-contract.ts",
+          "kind": "function",
           "name": "remoteLocalToolPermissions",
-          "line": 15
+          "line": 16
         },
         {
           "file": "workspace/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "type",
           "name": "LocalToolResult",
-          "line": 32
+          "line": 33
         },
         {
           "file": "workspace/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "type",
           "name": "LocalToolFailureReceipt",
-          "line": 34
+          "line": 35
         },
         {
           "file": "workspace/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "class",
           "name": "LocalToolExecutionError",
-          "line": 35
+          "line": 36
         },
         {
           "file": "workspace/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "function",
           "name": "localToolFailureOutput",
-          "line": 38
+          "line": 39
         },
         {
           "file": "workspace/app/apps/api/src/execution/local-tool-contract.ts",
           "kind": "function",
           "name": "verifyLocalToolReceipt",
-          "line": 43
+          "line": 44
         },
         {
           "file": "workspace/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "inspectLocalFile",
-          "line": 53
+          "line": 55
         },
         {
           "file": "workspace/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "inspectGitStatus",
-          "line": 72
+          "line": 74
         },
         {
           "file": "workspace/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "inspectGitDiff",
-          "line": 80
+          "line": 82
         },
         {
           "file": "workspace/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localDependencyInventory",
-          "line": 122
+          "line": 124
         },
         {
           "file": "workspace/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localCoveragePlan",
-          "line": 135
+          "line": 137
         },
         {
           "file": "workspace/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localEfficiency",
-          "line": 143
+          "line": 145
         },
         {
           "file": "workspace/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localKnowledgeReviewPlan",
-          "line": 150
+          "line": 152
         },
         {
           "file": "workspace/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localValidation",
-          "line": 160
+          "line": 162
         },
         {
           "file": "workspace/app/apps/api/src/execution/local-tool-executor.ts",
           "kind": "function",
           "name": "localTemplatePlan",
-          "line": 171
+          "line": 173
         },
         {
           "file": "workspace/app/apps/api/src/execution/managed-process.ts",
           "kind": "type",
           "name": "ManagedProcessResult",
-          "line": 5
+          "line": 10
         },
         {
           "file": "workspace/app/apps/api/src/execution/managed-process.ts",
           "kind": "type",
           "name": "ManagedProcessOptions",
-          "line": 6
+          "line": 11
         },
         {
           "file": "workspace/app/apps/api/src/execution/managed-process.ts",
           "kind": "function",
           "name": "runManagedProcess",
-          "line": 9
+          "line": 14
         },
         {
           "file": "workspace/app/apps/api/src/execution/model-router.ts",
@@ -77656,6 +77747,24 @@
           "line": 5
         },
         {
+          "file": "workspace/app/apps/api/src/execution/process-resource-contract.ts",
+          "kind": "type",
+          "name": "ProcessResourceReceipt",
+          "line": 5
+        },
+        {
+          "file": "workspace/app/apps/api/src/execution/process-resource-contract.ts",
+          "kind": "function",
+          "name": "isProcessResourceReceipt",
+          "line": 15
+        },
+        {
+          "file": "workspace/app/apps/api/src/execution/process-resource-contract.ts",
+          "kind": "function",
+          "name": "parseProcessResources",
+          "line": 23
+        },
+        {
           "file": "workspace/app/apps/api/src/execution/project-checks.ts",
           "kind": "function",
           "name": "validateProjectChecks",
@@ -77707,55 +77816,55 @@
           "file": "workspace/app/apps/api/src/execution/project-registry.ts",
           "kind": "type",
           "name": "Project",
-          "line": 48
+          "line": 68
         },
         {
           "file": "workspace/app/apps/api/src/execution/project-registry.ts",
           "kind": "type",
           "name": "ContextSelectionScope",
-          "line": 49
+          "line": 69
         },
         {
           "file": "workspace/app/apps/api/src/execution/project-registry.ts",
           "kind": "variable",
           "name": "PROJECT_KNOWLEDGE_PROVIDER",
-          "line": 50
+          "line": 70
         },
         {
           "file": "workspace/app/apps/api/src/execution/project-registry.ts",
           "kind": "type",
           "name": "DemandKnowledgeIdentity",
-          "line": 51
+          "line": 71
         },
         {
           "file": "workspace/app/apps/api/src/execution/project-registry.ts",
           "kind": "type",
           "name": "ProjectKnowledgeCapture",
-          "line": 52
+          "line": 72
         },
         {
           "file": "workspace/app/apps/api/src/execution/project-registry.ts",
           "kind": "type",
           "name": "ProjectKnowledgeProvider",
-          "line": 58
+          "line": 78
         },
         {
           "file": "workspace/app/apps/api/src/execution/project-registry.ts",
           "kind": "class",
           "name": "ProjectRegistry",
-          "line": 64
+          "line": 84
         },
         {
           "file": "workspace/app/apps/api/src/execution/project-registry.ts",
           "kind": "class",
           "name": "AgentRegistry",
-          "line": 322
+          "line": 350
         },
         {
           "file": "workspace/app/apps/api/src/execution/project-registry.ts",
           "kind": "class",
           "name": "SkillRegistry",
-          "line": 323
+          "line": 351
         },
         {
           "file": "workspace/app/apps/api/src/execution/prompt-run-mode.ts",
@@ -87792,37 +87901,37 @@
           "file": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "kind": "variable",
           "name": "architectureCounterLabels",
-          "line": 92
+          "line": 93
         },
         {
           "file": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "kind": "type",
           "name": "ConnectionMetric",
-          "line": 100
+          "line": 101
         },
         {
           "file": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "kind": "variable",
           "name": "connectionLabels",
-          "line": 101
+          "line": 102
         },
         {
           "file": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "kind": "function",
           "name": "connectionWindow",
-          "line": 112
+          "line": 113
         },
         {
           "file": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "kind": "function",
           "name": "connectionRatePerHour",
-          "line": 126
+          "line": 127
         },
         {
           "file": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "kind": "function",
           "name": "runtimeCpuPercent",
-          "line": 133
+          "line": 134
         },
         {
           "file": "workspace/app/apps/web/plugins/meta-whatsapp-assistant/MetaWhatsAppAssistantPanel.tsx",
@@ -116622,10 +116731,10 @@
   "components": {
     "core": {
       "source": "packages/orbit-core/src",
-      "files": 427,
+      "files": 428,
       "outgoing": 117,
-      "incoming": 1728,
-      "internal": 838,
+      "incoming": 1732,
+      "internal": 841,
       "outgoingSample": [
         {
           "from": "packages/orbit-core/src/access/access-engine.ts",
@@ -116919,8 +117028,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1605,
-        "types": 404,
+        "declarations": 1608,
+        "types": 405,
         "routes": 300,
         "schemaDeclarations": 0,
         "plugins": 200,
@@ -119513,10 +119622,10 @@
     },
     "dev": {
       "source": "forge/app",
-      "files": 860,
-      "outgoing": 657,
+      "files": 861,
+      "outgoing": 658,
       "incoming": 58,
-      "internal": 1647,
+      "internal": 1650,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/core-version.json",
@@ -119594,8 +119703,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2507,
-        "types": 602,
+        "declarations": 2510,
+        "types": 603,
         "routes": 485,
         "schemaDeclarations": 778,
         "plugins": 70,
@@ -119779,10 +119888,10 @@
     },
     "prod": {
       "source": "workspace/app",
-      "files": 868,
-      "outgoing": 637,
+      "files": 869,
+      "outgoing": 638,
       "incoming": 53,
-      "internal": 1585,
+      "internal": 1588,
       "outgoingSample": [
         {
           "from": "workspace/app/apps/api/core-version.json",
@@ -119860,8 +119969,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2525,
-        "types": 610,
+        "declarations": 2528,
+        "types": 611,
         "routes": 500,
         "schemaDeclarations": 777,
         "plugins": 58,
@@ -120695,10 +120804,10 @@
     },
     "plugins": {
       "source": "packages",
-      "files": 680,
+      "files": 681,
       "outgoing": 207,
-      "incoming": 2572,
-      "internal": 1114,
+      "incoming": 2576,
+      "internal": 1117,
       "outgoingSample": [
         {
           "from": "packages/orbit-cards/src/card-types-base.ts",
@@ -121031,8 +121140,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2250,
-        "types": 610,
+        "declarations": 2253,
+        "types": 611,
         "routes": 316,
         "schemaDeclarations": 189,
         "plugins": 212,
@@ -128943,7 +129052,7 @@
     "tools": {
       "source": "packages/orbit-core/src/execution/local-tool-executor.ts",
       "files": 1,
-      "outgoing": 8,
+      "outgoing": 9,
       "incoming": 5,
       "internal": 0,
       "outgoingSample": [
@@ -128967,15 +129076,15 @@
         },
         {
           "from": "packages/orbit-core/src/execution/local-tool-executor.ts",
-          "to": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+          "to": "packages/orbit-core/src/execution/process-resource-contract.ts",
           "kind": "import",
-          "specifier": "./runtime-code-policy"
+          "specifier": "./process-resource-contract"
         },
         {
           "from": "packages/orbit-core/src/execution/local-tool-executor.ts",
-          "to": "packages/orbit-core/src/execution/security.ts",
+          "to": "packages/orbit-core/src/execution/runtime-code-policy.ts",
           "kind": "import",
-          "specifier": "./security"
+          "specifier": "./runtime-code-policy"
         }
       ],
       "incomingSample": [
@@ -129012,7 +129121,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 7,
+          "count": 8,
           "sample": [
             {
               "from": "packages/orbit-core/src/execution/local-tool-executor.ts",
@@ -129047,8 +129156,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 25,
-        "types": 2,
+        "declarations": 31,
+        "types": 5,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 8,
@@ -129057,31 +129166,31 @@
             "file": "packages/orbit-core/src/execution/local-tool-contract.ts",
             "kind": "function",
             "name": "isIsolatedLocalTool",
-            "line": 6
+            "line": 7
           },
           {
             "file": "packages/orbit-core/src/execution/local-tool-contract.ts",
             "kind": "function",
             "name": "isRemoteLocalToolAction",
-            "line": 10
-          },
-          {
-            "file": "packages/orbit-core/src/execution/local-tool-contract.ts",
-            "kind": "function",
-            "name": "isRemoteReadPath",
             "line": 11
           },
           {
             "file": "packages/orbit-core/src/execution/local-tool-contract.ts",
             "kind": "function",
+            "name": "isRemoteReadPath",
+            "line": 12
+          },
+          {
+            "file": "packages/orbit-core/src/execution/local-tool-contract.ts",
+            "kind": "function",
             "name": "remoteLocalToolPermissions",
-            "line": 15
+            "line": 16
           },
           {
             "file": "packages/orbit-core/src/execution/local-tool-contract.ts",
             "kind": "type",
             "name": "LocalToolResult",
-            "line": 32
+            "line": 33
           }
         ],
         "routeSample": [],
@@ -130711,8 +130820,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 69,
-        "types": 16,
+        "declarations": 80,
+        "types": 19,
         "routes": 0,
         "schemaDeclarations": 2,
         "plugins": 0,
@@ -131485,10 +131594,10 @@
     },
     "gastro": {
       "source": "products/gastro-oceanica/app",
-      "files": 833,
-      "outgoing": 618,
+      "files": 834,
+      "outgoing": 619,
       "incoming": 51,
-      "internal": 1523,
+      "internal": 1526,
       "outgoingSample": [
         {
           "from": "products/gastro-oceanica/app/apps/api/core-version.json",
@@ -131566,8 +131675,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2431,
-        "types": 585,
+        "declarations": 2434,
+        "types": 586,
         "routes": 490,
         "schemaDeclarations": 769,
         "plugins": 58,
@@ -131739,10 +131848,10 @@
     },
     "rumo": {
       "source": "products/rumo/app",
-      "files": 883,
-      "outgoing": 653,
+      "files": 884,
+      "outgoing": 654,
       "incoming": 53,
-      "internal": 1660,
+      "internal": 1663,
       "outgoingSample": [
         {
           "from": "products/rumo/app/apps/api/core-version.json",
@@ -131820,8 +131929,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2604,
-        "types": 629,
+        "declarations": 2607,
+        "types": 630,
         "routes": 544,
         "schemaDeclarations": 854,
         "plugins": 62,
@@ -133708,10 +133817,10 @@
     },
     "use_cases": {
       "source": "workspace/app/apps/api/src",
-      "files": 486,
-      "outgoing": 454,
+      "files": 487,
+      "outgoing": 455,
       "incoming": 33,
-      "internal": 1179,
+      "internal": 1182,
       "outgoingSample": [
         {
           "from": "workspace/app/apps/api/src/access/access-contract.spec.ts",
@@ -133789,8 +133898,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2067,
-        "types": 487,
+        "declarations": 2070,
+        "types": 488,
         "routes": 500,
         "schemaDeclarations": 0,
         "plugins": 58,
@@ -133953,10 +134062,10 @@
     },
     "domain": {
       "source": "products/gastro-oceanica/app/apps/api/src",
-      "files": 475,
-      "outgoing": 449,
+      "files": 476,
+      "outgoing": 450,
       "incoming": 46,
-      "internal": 1154,
+      "internal": 1157,
       "outgoingSample": [
         {
           "from": "products/gastro-oceanica/app/apps/api/src/access/access-contract.spec.ts",
@@ -134034,8 +134143,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2011,
-        "types": 468,
+        "declarations": 2014,
+        "types": 469,
         "routes": 490,
         "schemaDeclarations": 0,
         "plugins": 58,
@@ -134315,10 +134424,10 @@
     },
     "adapters": {
       "source": "forge/app/apps/api/src",
-      "files": 508,
-      "outgoing": 468,
+      "files": 509,
+      "outgoing": 469,
       "incoming": 38,
-      "internal": 1293,
+      "internal": 1296,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -134396,8 +134505,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2100,
-        "types": 486,
+        "declarations": 2103,
+        "types": 487,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 73,
@@ -136669,10 +136778,10 @@
     },
     "monitored_components": {
       "source": "forge/app/apps/api/src",
-      "files": 508,
-      "outgoing": 468,
+      "files": 509,
+      "outgoing": 469,
       "incoming": 38,
-      "internal": 1293,
+      "internal": 1296,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -136750,8 +136859,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2142,
-        "types": 496,
+        "declarations": 2145,
+        "types": 497,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 70,
@@ -141082,7 +141191,7 @@
     },
     "responsibilityCoverage": {
       "classified": 2658,
-      "unclassified": 1539,
+      "unclassified": 1544,
       "roles": {
         "infrastructure": 788,
         "ports": 120,
@@ -142419,6 +142528,11 @@
         "layer": "adapters",
         "authority": "reviewed-source-role"
       }
+    },
+    {
+      "path": "forge/app/apps/api/src/execution/process-resource-contract.ts",
+      "owner": "dev",
+      "layer": "execution"
     },
     {
       "path": "forge/app/apps/api/src/execution/local-tool-executor.ts",
@@ -146046,6 +146160,11 @@
       }
     },
     {
+      "path": "packages/orbit-core/src/execution/process-resource-contract.ts",
+      "owner": "@orbit/core-source",
+      "layer": "execution"
+    },
+    {
       "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
       "owner": "@orbit/core-source",
       "layer": "execution",
@@ -149057,6 +149176,11 @@
         "layer": "adapters",
         "authority": "reviewed-source-role"
       }
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/execution/process-resource-contract.ts",
+      "owner": "gastro-oceanica",
+      "layer": "execution"
     },
     {
       "path": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-executor.ts",
@@ -152429,6 +152553,11 @@
         "layer": "adapters",
         "authority": "reviewed-source-role"
       }
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/execution/process-resource-contract.ts",
+      "owner": "rumo",
+      "layer": "execution"
     },
     {
       "path": "products/rumo/app/apps/api/src/execution/local-tool-executor.ts",
@@ -156436,6 +156565,11 @@
         "layer": "adapters",
         "authority": "reviewed-source-role"
       }
+    },
+    {
+      "path": "workspace/app/apps/api/src/execution/process-resource-contract.ts",
+      "owner": "prod",
+      "layer": "execution"
     },
     {
       "path": "workspace/app/apps/api/src/execution/local-tool-executor.ts",
@@ -175960,6 +176094,12 @@
     },
     {
       "from": "forge/app/apps/api/src/execution/local-tool-contract.ts",
+      "to": "forge/app/apps/api/src/execution/process-resource-contract.ts",
+      "kind": "import",
+      "specifier": "./process-resource-contract"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/local-tool-contract.ts",
       "to": "forge/app/apps/api/src/execution/types.ts",
       "kind": "import",
       "specifier": "./types"
@@ -175996,6 +176136,12 @@
     },
     {
       "from": "forge/app/apps/api/src/execution/local-tool-executor.ts",
+      "to": "forge/app/apps/api/src/execution/process-resource-contract.ts",
+      "kind": "import",
+      "specifier": "./process-resource-contract"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/local-tool-executor.ts",
       "to": "forge/app/apps/api/src/execution/runtime-code-policy.ts",
       "kind": "import",
       "specifier": "./runtime-code-policy"
@@ -176011,6 +176157,12 @@
       "to": "forge/app/apps/api/src/execution/workspace-coordinator.ts",
       "kind": "import",
       "specifier": "./workspace-coordinator"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/managed-process.ts",
+      "to": "forge/app/apps/api/src/execution/process-resource-contract.ts",
+      "kind": "import",
+      "specifier": "./process-resource-contract"
     },
     {
       "from": "forge/app/apps/api/src/execution/managed-process.ts",
@@ -185386,6 +185538,12 @@
     },
     {
       "from": "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "to": "packages/orbit-core/src/execution/process-resource-contract.ts",
+      "kind": "import",
+      "specifier": "./process-resource-contract"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/local-tool-contract.ts",
       "to": "packages/orbit-core/src/execution/types.ts",
       "kind": "import",
       "specifier": "./types"
@@ -185422,6 +185580,12 @@
     },
     {
       "from": "packages/orbit-core/src/execution/local-tool-executor.ts",
+      "to": "packages/orbit-core/src/execution/process-resource-contract.ts",
+      "kind": "import",
+      "specifier": "./process-resource-contract"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/local-tool-executor.ts",
       "to": "packages/orbit-core/src/execution/runtime-code-policy.ts",
       "kind": "import",
       "specifier": "./runtime-code-policy"
@@ -185437,6 +185601,12 @@
       "to": "packages/orbit-core/src/execution/workspace-coordinator.ts",
       "kind": "import",
       "specifier": "./workspace-coordinator"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/managed-process.ts",
+      "to": "packages/orbit-core/src/execution/process-resource-contract.ts",
+      "kind": "import",
+      "specifier": "./process-resource-contract"
     },
     {
       "from": "packages/orbit-core/src/execution/managed-process.ts",
@@ -190918,6 +191088,12 @@
     },
     {
       "from": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-contract.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/process-resource-contract.ts",
+      "kind": "import",
+      "specifier": "./process-resource-contract"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-contract.ts",
       "to": "products/gastro-oceanica/app/apps/api/src/execution/types.ts",
       "kind": "import",
       "specifier": "./types"
@@ -190954,6 +191130,12 @@
     },
     {
       "from": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-executor.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/process-resource-contract.ts",
+      "kind": "import",
+      "specifier": "./process-resource-contract"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/local-tool-executor.ts",
       "to": "products/gastro-oceanica/app/apps/api/src/execution/runtime-code-policy.ts",
       "kind": "import",
       "specifier": "./runtime-code-policy"
@@ -190969,6 +191151,12 @@
       "to": "products/gastro-oceanica/app/apps/api/src/execution/workspace-coordinator.ts",
       "kind": "import",
       "specifier": "./workspace-coordinator"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/managed-process.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/process-resource-contract.ts",
+      "kind": "import",
+      "specifier": "./process-resource-contract"
     },
     {
       "from": "products/gastro-oceanica/app/apps/api/src/execution/managed-process.ts",
@@ -199738,6 +199926,12 @@
     },
     {
       "from": "products/rumo/app/apps/api/src/execution/local-tool-contract.ts",
+      "to": "products/rumo/app/apps/api/src/execution/process-resource-contract.ts",
+      "kind": "import",
+      "specifier": "./process-resource-contract"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/local-tool-contract.ts",
       "to": "products/rumo/app/apps/api/src/execution/types.ts",
       "kind": "import",
       "specifier": "./types"
@@ -199774,6 +199968,12 @@
     },
     {
       "from": "products/rumo/app/apps/api/src/execution/local-tool-executor.ts",
+      "to": "products/rumo/app/apps/api/src/execution/process-resource-contract.ts",
+      "kind": "import",
+      "specifier": "./process-resource-contract"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/local-tool-executor.ts",
       "to": "products/rumo/app/apps/api/src/execution/runtime-code-policy.ts",
       "kind": "import",
       "specifier": "./runtime-code-policy"
@@ -199789,6 +199989,12 @@
       "to": "products/rumo/app/apps/api/src/execution/workspace-coordinator.ts",
       "kind": "import",
       "specifier": "./workspace-coordinator"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/managed-process.ts",
+      "to": "products/rumo/app/apps/api/src/execution/process-resource-contract.ts",
+      "kind": "import",
+      "specifier": "./process-resource-contract"
     },
     {
       "from": "products/rumo/app/apps/api/src/execution/managed-process.ts",
@@ -210100,6 +210306,12 @@
     },
     {
       "from": "workspace/app/apps/api/src/execution/local-tool-contract.ts",
+      "to": "workspace/app/apps/api/src/execution/process-resource-contract.ts",
+      "kind": "import",
+      "specifier": "./process-resource-contract"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/local-tool-contract.ts",
       "to": "workspace/app/apps/api/src/execution/types.ts",
       "kind": "import",
       "specifier": "./types"
@@ -210136,6 +210348,12 @@
     },
     {
       "from": "workspace/app/apps/api/src/execution/local-tool-executor.ts",
+      "to": "workspace/app/apps/api/src/execution/process-resource-contract.ts",
+      "kind": "import",
+      "specifier": "./process-resource-contract"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/local-tool-executor.ts",
       "to": "workspace/app/apps/api/src/execution/runtime-code-policy.ts",
       "kind": "import",
       "specifier": "./runtime-code-policy"
@@ -210151,6 +210369,12 @@
       "to": "workspace/app/apps/api/src/execution/workspace-coordinator.ts",
       "kind": "import",
       "specifier": "./workspace-coordinator"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/managed-process.ts",
+      "to": "workspace/app/apps/api/src/execution/process-resource-contract.ts",
+      "kind": "import",
+      "specifier": "./process-resource-contract"
     },
     {
       "from": "workspace/app/apps/api/src/execution/managed-process.ts",
@@ -220353,6 +220577,26 @@
     {
       "from": "products/rumo/app/apps/api/src/execution/managed-process.ts",
       "to": "packages/orbit-core/src/execution/managed-process.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/process-resource-contract.ts",
+      "to": "packages/orbit-core/src/execution/process-resource-contract.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/process-resource-contract.ts",
+      "to": "packages/orbit-core/src/execution/process-resource-contract.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/process-resource-contract.ts",
+      "to": "packages/orbit-core/src/execution/process-resource-contract.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/process-resource-contract.ts",
+      "to": "packages/orbit-core/src/execution/process-resource-contract.ts",
       "kind": "projection"
     },
     {
@@ -234655,5 +234899,5 @@
     }
   ],
   "unresolvedLocal": [],
-  "capturedAt": "2026-12-19T06:54:16.208491+00:00"
+  "capturedAt": "2026-12-19T07:10:45.534239+00:00"
 }

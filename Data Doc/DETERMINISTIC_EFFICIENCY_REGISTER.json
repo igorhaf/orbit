@@ -631,6 +631,17 @@
       "evidence": [
         "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "package-projection-metadata-compaction",
+      "scope": "Material candidato de dois manifests compartilhados, com hash integral de cada fonte e metadados de versões/dependências preservados. Medição anterior e posterior em bytes do texto; não corresponde ao consumo faturado do modelo.",
+      "unit": "bytes",
+      "basis": "observed-count",
+      "before": 85755,
+      "after": 761,
+      "evidence": [
+        "Data Doc/GOAL_001_COMMAND_RESOURCE_EVIDENCE.json"
+      ]
     }
   ]
 }

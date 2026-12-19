@@ -1381,3 +1381,14 @@ O gate Core aprovou 574 testes unitários, quatro omitidos pelo perfil, nove do 
 A homologação com provedor externo, MCP histórico, atribuição de recursos por operação e demais lacunas da matriz continuam pendentes. A atualização foi realizada no código compartilhado e nas projeções dos quatro runtimes, preservando regras de negócio e dados do Gastro.
 
 As quatro APIs e interfaces passaram na compilação/verificação de tipos. A inspeção DSR V23 confirmou saúde alinhada dos quatro runtimes, quatro fontes OAM disponíveis e zero divergências, sem promoção automática. Os gates de dependências e fronteiras passaram, com 25 fluxos projetados. Foram reconciliados 20 registros técnicos e quatro catálogos funcionais; os 29 registros estão vigentes. [Recibo](<GOAL_001_REGISTERED_COLLABORATION_KR_RECEIPT.json>).
+
+
+## GOAL - 001 — Recursos por comando e metadados de pacote (2026-12-19 UTC)
+
+O Core 1.19.206 registra CPU em modo usuário e sistema, pico RSS e contadores de I/O por comando Git/CLI das ferramentas locais, com recibos de origem Linux, sem confundir recursos globais da API ou consumo externo. O pico RSS da janela usa máximo, e medidas ausentes conservam seu estado. O Card de validação `c96b814d-980e-48d4-9202-b7ddbbcafd3d` no quadro de testes do GOAL foi executado no Workspace → Forge, run `a3738f96-826c-4f1b-b998-29643f38990c`; três ferramentas concluídas, duas medições de subprocesso. O OAM confirmou 8.490 ms de CPU usuário, 440 ms de CPU sistema e pico de 300.780 KiB. Os valores de I/O conhecidos foram zero. Sem chamadas de modelo.
+
+A admissão desse Card revelou o limite de leitura do manifesto crescente do Core. O contexto agora recupera metadados compactos de manifestos declarados, preservando o hash integral e o limite da leitura comum. Os dois manifestos passaram de 85.755 para 761 bytes de material candidato (99,11% de redução medida em bytes). A economia de tokens faturados ainda não foi medida. Mudança na lista omitida invalida a evidência.
+
+Gate Core aprovado, com 576 testes unitários, quatro omitidos e nove testes de contrato do host. A regressão focal aprovou 31 testes, o OAM em PostgreSQL descartável aprovou 25 com recibo de Git real e a UI aprovou nove testes de agregação. Typecheck e lint do Forge API e Workspace Web passaram; Gastro permanece com lint/build aprovado. Cobertura principal 56/67 (83,6%), 104/104 sub-requisitos e 22/22 fluxos integrados. A atribuição de recursos dos demais componentes, retenção e integrações externas continuam em aberto. [Evidência](<GOAL_001_COMMAND_RESOURCE_EVIDENCE.json>).
+
+As quatro APIs passaram na verificação de tipos/compilação. O DSR V24 verificou quatro runtimes alinhados e fontes OAM disponíveis, sem discrepâncias. Gates de ciclo e fronteira aprovados, com 25 fluxos projetados. Foram reconciliados 18 registros técnicos e quatro catálogos funcionais; os 29 registros permanecem vigentes. [Recibo](<GOAL_001_COMMAND_RESOURCE_KR_RECEIPT.json>).

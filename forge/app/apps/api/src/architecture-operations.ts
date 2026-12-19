@@ -79,13 +79,23 @@ const toolMeasurementCounters=`CASE WHEN o.item #>> '{value,status}'='completed'
   WHEN 'dependency-inventory' THEN CASE WHEN ${toolFiles}=${toolParsed}+${toolReused} THEN jsonb_build_object('toolSourceFiles',${toolFiles},'toolSourcesParsed',${toolParsed},'toolSourcesReused',${toolReused}) ELSE '{}'::jsonb END
   WHEN 'knowledge-review-plan' THEN CASE WHEN ${sourceChecks}=${uniqueSources}+${reusedSources} THEN jsonb_build_object('toolKnowledgeSourceChecks',${sourceChecks},'toolKnowledgeUniqueSources',${uniqueSources},'toolKnowledgeReusedSources',${reusedSources}) ELSE '{}'::jsonb END
   ELSE '{}'::jsonb END ELSE '{}'::jsonb END`;
-const toolMeasurementNames=['toolFileBytesRead','toolSourceFiles','toolSourcesParsed','toolSourcesReused','toolKnowledgeSourceChecks','toolKnowledgeUniqueSources','toolKnowledgeReusedSources'];
+const resourceFieldNames={userCpuMs:'toolCpuUserMs',systemCpuMs:'toolCpuSystemMs',peakRssKiB:'toolPeakRssKiB',filesystemInputs:'toolFilesystemInputs',filesystemOutputs:'toolFilesystemOutputs'};
+const resourceField=(field:string)=>`CASE WHEN jsonb_typeof(o.item #> '{value,resources,${field}}')='number' AND o.item #>> '{value,resources,${field}}' ~ '^[0-9]{1,10}$' THEN CASE WHEN (o.item #>> '{value,resources,${field}}')::numeric<=1000000000 THEN (o.item #>> '{value,resources,${field}}')::bigint END END`;
+const resourceFields=Object.keys(resourceFieldNames);
+// Historical receipts and cancelled commands without a completed wait have no measurement.
+const toolResourceCounters=`CASE WHEN o.item #>> '{value,tool}'<>'inspect-file' AND o.item #>> '{value,exitCode}' ~ '^[0-9]{1,3}$' AND o.item #>> '{value,resources,source}'='linux-command-rusage'
+ AND CASE WHEN jsonb_typeof(o.item #> '{value,resources}')='object' THEN ((o.item #> '{value,resources}')-ARRAY['source',${resourceFields.map(key=>`'${key}'`).join(',')}])='{}'::jsonb ELSE false END
+ AND CASE WHEN o.item #>> '{value,exitCode}' ~ '^[0-9]{1,3}$' AND jsonb_typeof(o.item #> '{value,exitCode}')='number' THEN (o.item #>> '{value,exitCode}')::int<=255 ELSE false END
+ AND ${resourceFields.map(field=>`(${resourceField(field)}) IS NOT NULL`).join(' AND ')}
+ AND (${resourceField('userCpuMs')})%10=0 AND (${resourceField('systemCpuMs')})%10=0 AND (${resourceField('peakRssKiB')})>0
+ THEN jsonb_build_object(${Object.entries(resourceFieldNames).map(([field,name])=>`'${name}',${resourceField(field)}`).join(',')}) ELSE '{}'::jsonb END`;
+const toolMeasurementNames=['toolFileBytesRead','toolSourceFiles','toolSourcesParsed','toolSourcesReused','toolKnowledgeSourceChecks','toolKnowledgeUniqueSources','toolKnowledgeReusedSources',...Object.values(resourceFieldNames)];
 /** Derive bounded tool telemetry from persisted outputs, without exposing result bodies. */
 export const localToolReceiptsCte=`local_tool_receipts AS MATERIALIZED (
   SELECT (r.product||'_local_tool:'||r.run_id||':'||o.ordinality)::text AS id,r.product,r.run_id,r.card_id,r.project_id,r.card_revision,r.agent,r.finished_at,
     o.item #>> '{value,tool}' AS tool,o.item #>> '{value,status}' AS status,(o.item #>> '{value,durationMs}')::int AS duration_ms,
     CASE WHEN o.item #>> '{value,exitCode}' ~ '^[0-9]{1,3}$' THEN (o.item #>> '{value,exitCode}')::int END AS exit_code,
-    (o.item #>> '{value,inputBytes}')::int AS input_bytes,(o.item #>> '{value,resultBytes}')::int AS result_bytes,${toolMeasurementCounters} AS measurements
+    (o.item #>> '{value,inputBytes}')::int AS input_bytes,(o.item #>> '{value,resultBytes}')::int AS result_bytes,(${toolMeasurementCounters})||(${toolResourceCounters}) AS measurements
   FROM (
     SELECT 'forge'::text AS product,id AS run_id,card_id,project_id,card_revision,agent,finished_at,output FROM card_runs WHERE finished_at>=${since}
     UNION ALL
@@ -100,7 +110,7 @@ const scopeCounters={durationMs:'scopeResultDurationMs',hashedFiles:'scopeResult
 const scopeCounterSql=Object.entries(scopeCounters).map(([key,name])=>`'${name}',r.output #> '{fileScopeEvidence,measurements,result,${key}}'`).join(',');
 const counterNames=[...new Set(Object.values(contracts).flatMap(phases=>Object.values(phases).flat())),'filesObserved','completeCaptures','truncatedCaptures','toolsExecuted','toolInputBytes','toolResultBytes','toolFailures',...toolMeasurementNames,...Object.values(scopeCounters)];
 const counterSqlNames=counterNames.map(name=>`'${name}'`).join(',');
-export type OperationCounters=Record<string,{sum:number|null;known:number;latest:number|null;latestAt:string}>;
+export type OperationCounters=Record<string,{sum:number|null;known:number;max?:number|null;latest:number|null;latestAt:string}>;
 /** Aggregate exact recorded counters per component and bucket; absent measurements remain null. */
 export const operationWindowCtes=`operation_receipts AS (
   SELECT f.product,f.component,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,f.observed_at) AS bucket,f.observed_at,f.id,a.details->'counters' AS counters
@@ -115,7 +125,7 @@ export const operationWindowCtes=`operation_receipts AS (
   SELECT product,component,bucket,observed_at,id,entry.key,CASE WHEN entry.value::text ~ '^[0-9]{1,10}$' THEN CASE WHEN (entry.value::text)::numeric<=1000000000 THEN (entry.value::text)::bigint END END AS value
   FROM operation_receipts CROSS JOIN LATERAL jsonb_each(CASE WHEN jsonb_typeof(counters)='object' THEN counters ELSE '{}'::jsonb END) entry WHERE entry.key IN (${counterSqlNames})
 ), operation_counter_sums AS (
-  SELECT product,component,bucket,key,jsonb_build_object('sum',sum(value),'known',count(value)::int,'latest',(array_agg(value ORDER BY observed_at DESC,id DESC))[1],'latestAt',max(observed_at)) AS metric FROM operation_counter_values GROUP BY product,component,bucket,key
+  SELECT product,component,bucket,key,jsonb_build_object('sum',CASE WHEN key<>'toolPeakRssKiB' THEN sum(value) END,'known',count(value)::int,'latest',(array_agg(value ORDER BY observed_at DESC,id DESC))[1],'latestAt',max(observed_at))||CASE WHEN key='toolPeakRssKiB' THEN jsonb_build_object('max',max(value)) ELSE '{}'::jsonb END AS metric FROM operation_counter_values GROUP BY product,component,bucket,key
 ), operation_buckets AS (
   SELECT product,component,bucket,jsonb_object_agg(key,metric) AS counters FROM operation_counter_sums GROUP BY product,component,bucket
 )`;

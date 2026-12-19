@@ -83,3 +83,13 @@ test('CPU utilization requires continuous samples and preserves multi-core perce
   assert.equal(runtimeCpuPercent(first,{...next,cpuUserMicros:2}),null);
   assert.equal(runtimeCpuPercent(undefined,next),null);
 });
+
+test('command memory peaks are maximized across windows while measured CPU is summed',()=>{
+ const metric={product:'forge',component:'tools',bucket:'2026-12-19T00:00:00Z',events:1,failures:0,knownDurations:1,averageDurationMs:10};
+ const values=architectureOperationWindow([
+  {...metric,component:'tools',operationCounters:{toolPeakRssKiB:{sum:null,max:3000,known:1},toolCpuUserMs:{sum:120,known:1}}},
+  {...metric,component:'tools',operationCounters:{toolPeakRssKiB:{sum:null,max:2000,known:1},toolCpuUserMs:{sum:40,known:1}}},
+  {...metric,component:'tools',operationCounters:{toolPeakRssKiB:{sum:null,max:null,known:0}}}
+ ])[0].values;
+ assert.deepEqual(values.toolPeakRssKiB,{sum:null,known:2,max:3000});assert.deepEqual(values.toolCpuUserMs,{sum:160,known:2});
+});

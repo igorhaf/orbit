@@ -319,3 +319,18 @@ test('product knowledge uses the demand identity and revalidates dependency scop
   f.state.authorized=false;await assert.rejects(()=>prepareKnowledgeCandidates(options),/sem acesso/);
  }finally{await f.cleanup()}
 });
+
+test('declared package metadata remains retrievable above the ordinary file bound while complete projection changes invalidate evidence',async()=>{
+ const f=await fixture('project_context:\n  dependencies: [package.json]\n  versions: [package.json]\n');
+ try{
+  const manifest={name:'fixture',version:'1.2.3',dependencies:{example:'1.0.0'},orbit:{format:1,files:Array.from({length:1000},(_,index)=>({source:`src/projected-long-name-${index}.ts`,target:`apps/api/src/projected-long-name-${index}.ts`}))}};
+  const raw=JSON.stringify(manifest,null,2);assert.ok(Buffer.byteLength(raw)>64_000);await writeFile(join(f.root,'package.json'),raw);
+  await assert.rejects(()=>f.projects.fileSource(f.project,'package.json','actor',{workspaceId:'workspace'}),/64 KB/);
+  const catalog=await prepareKnowledgeCandidates(f.options);const candidate=catalog.candidates.find(c=>c.source.logicalPath==='package.json');assert.ok(candidate);
+  assert.equal(candidate.source.provenance?.materialPolicy,'package-manifest-metadata/1');assert.equal(candidate.source.provenance?.rawHash,hashContextText(raw));
+  assert.ok(Buffer.byteLength(candidate.text)<1000);assert.match(candidate.text,/"projectedFileCount": 1000/);assert.match(candidate.text,/"version": "1.2.3"/);assert.doesNotMatch(candidate.text,/projected-long-name/);
+  const observed=await f.projects.revalidateSelection(f.project,'actor',[candidate.source],{workspaceId:'workspace'});assert.equal(observed[0].contentHash,candidate.source.contentHash);assert.equal(observed[0].provenance?.rawHash,candidate.source.provenance?.rawHash);
+  manifest.orbit.files[999].target='changed.ts';await writeFile(join(f.root,'package.json'),JSON.stringify(manifest,null,2));
+  await assert.rejects(()=>revalidateKnowledgeCandidates(f.options,catalog),/mudou|indisponível/);
+ }finally{await f.cleanup();}
+});

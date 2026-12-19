@@ -44,6 +44,26 @@ export function projectReferenceDeclarations(config:Record<string,unknown>){
   if(byPath.size>30)throw new Error('Catálogo de referências do projeto excede 30 arquivos.');
   return [...byPath].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([path,categories])=>({path,categories}));
 }
+const packageMetadataPolicy='package-manifest-metadata/1';
+/** The project references identify package metadata, while the CLI inventories the
+ * full physical projection separately. Bind the original source even when its
+ * mechanically generated projection list is not useful for lexical retrieval. */
+function declaredPackageReference(project:Project,path:string){
+  return /(?:^|\/)package\.json$/.test(path)&&projectReferenceDeclarations(project.config).some(ref=>ref.path===path&&ref.categories.some(kind=>['technology','dependencies','versions'].includes(kind)));
+}
+function packageMetadataMaterial(raw:string){
+  const manifest=JSON.parse(raw) as Record<string,unknown>;
+  if(!manifest||typeof manifest!=='object'||Array.isArray(manifest))throw new Error('Manifesto de pacote inválido.');
+  const orbit=manifest.orbit;
+  if(!orbit||typeof orbit!=='object'||Array.isArray(orbit)||!Array.isArray((orbit as Record<string,unknown>).files)){
+    if(Buffer.byteLength(raw)>64_000)throw new Error('Recurso excede 64 KB.');
+    return {text:raw,compacted:false};
+  }
+  const {files,...metadata}=orbit as {files:unknown[];[key:string]:unknown};
+  const text=JSON.stringify({...manifest,orbit:{...metadata,projectedFileCount:files.length,projectionInventoryOmitted:true}},null,2);
+  if(Buffer.byteLength(text)>64_000)throw new Error('Metadados do pacote excedem 64 KB.');
+  return {text,compacted:true};
+}
 type ResourceObservation={resource:Resource;rawHash:string;logicalPath:string;permissions:string[];dependencies:string[]};
 export type Project={id:string;name:string;root:string;resourcesRoot:string;config:Record<string,unknown>;resources:Resource[];resourceObservations?:ResourceObservation[];resourceObservationOwner?:string;warnings:string[];contextWarnings?:string[];authorizationRoot?:string;configObservation?:{logicalPath:string;hash:string|null}};
 export type ContextSelectionScope={workspaceId?:string|null};
@@ -174,9 +194,15 @@ export class ProjectRegistry {
     const logicalPath=relative(project.root,resolve(project.root,path));
     if(logicalPath==='..'||logicalPath.startsWith('..'+sep)||isAbsolute(logicalPath))throw new Error('Caminho de contexto fora do projeto.');
     path=logicalPath.replaceAll('\\','/');
-    let text:string|null=null;
-    try{text=await readScopedKnowledgeResource(project.root,path,orbitContextRuntime)}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error}
-    return {text,source:this.contextSource(project,user,scope,{id:`file:${path}`,type:options.type||'file',origin:'project_file',logicalPath:path,resourceId:path,version:null,contentHash:text===null?null:hashContextText(redact(text)),availability:text===null?'missing':'available',required:options.required!==false,selectionReason:options.selectionReason||'explicit_selection',dependencies:[],trust:'documental',provenance:{rawHash:text===null?null:hashContextText(text)}})};
+    let text:string|null=null,rawHash:string|null=null,compacted=false;
+    const packageReference=options.type==='reference'&&options.selectionReason==='knowledge_retrieval_candidate'&&declaredPackageReference(project,path);
+    try{
+      const raw=await readScopedKnowledgeResource(project.root,path,orbitContextRuntime,packageReference?1_000_000:64_000);
+      rawHash=hashContextText(raw);
+      if(packageReference){const material=packageMetadataMaterial(raw);text=material.text;compacted=material.compacted;}
+      else text=raw;
+    }catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error}
+    return {text,source:this.contextSource(project,user,scope,{id:`file:${path}`,type:options.type||'file',origin:'project_file',logicalPath:path,resourceId:path,version:null,contentHash:text===null?null:hashContextText(redact(text)),availability:text===null?'missing':'available',required:options.required!==false,selectionReason:options.selectionReason||'explicit_selection',dependencies:[],trust:'documental',provenance:{rawHash,...(compacted?{materialPolicy:packageMetadataPolicy}:{})}})};
   }
   async configurationSource(project:Project,user:string,scope:ContextSelectionScope={}):Promise<ContextSource>{
     const path=relative(project.root,join(project.resourcesRoot,'orbit.yaml')).replaceAll('\\','/');
@@ -239,8 +265,10 @@ export class ProjectRegistry {
       if(!source.logicalPath)throw new Error('Fonte de contexto sem caminho lógico.');
       try{
         if(source.type==='knowledge_record'||source.type==='functional_catalog')await assertCurrentKnowledgeRecordSource(project.root,source);
-        const raw=await readScopedKnowledgeResource(project.root,source.logicalPath,orbitContextRuntime);
-        const body=source.origin==='project_document'?(/\.ya?ml$/.test(source.logicalPath)?'':parseMarkdown(raw).body):raw;
+        const packageReference=source.provenance?.materialPolicy===packageMetadataPolicy;
+        if(packageReference&&(source.origin!=='project_file'||source.type!=='reference'||!declaredPackageReference(project,source.logicalPath)))throw new Error('Referência de metadados do pacote não está autorizada.');
+        const raw=await readScopedKnowledgeResource(project.root,source.logicalPath,orbitContextRuntime,packageReference?1_000_000:64_000);
+        const body=packageReference?packageMetadataMaterial(raw).text:source.origin==='project_document'?(/\.ya?ml$/.test(source.logicalPath)?'':parseMarkdown(raw).body):raw;
         observed.push({...source,contentHash:source.id==='project:configuration'?hashContextValue(parseYaml(raw)):source.provenance?.selectionOnly?hashContextValue({skills:stringList(parseMarkdown(raw).metadata.skills,'skills')}):hashContextText(redact(body)),availability:'available',provenance:{...source.provenance,rawHash:hashContextText(raw)},observedAt:new Date().toISOString()});
       }catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;observed.push({...source,availability:'missing',contentHash:null,provenance:{...source.provenance,rawHash:null},observedAt:new Date().toISOString()})}
     }

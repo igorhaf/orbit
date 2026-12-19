@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.204",
+      "version": "1.19.206",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -902,6 +902,10 @@
         {
           "source": "src/execution/managed-process.ts",
           "target": "apps/api/src/execution/managed-process.ts"
+        },
+        {
+          "source": "src/execution/process-resource-contract.ts",
+          "target": "apps/api/src/execution/process-resource-contract.ts"
         },
         {
           "source": "src/execution/plugin-action-executor.ts",
@@ -7215,6 +7219,63 @@
         {
           "path": "workspace/app/apps/api/src/plugins/codex-ide/transport.ts",
           "sha256": "ffb0b20458828a0a81cb5e900324670fb620e453cfe38d07b358e3125f2deb2b"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "reason": "Composição de módulos por runtime. Forge, Workspace e Rumo incluem provedores editoriais e IA conforme manifesto; Gastro conserva composição de integrações clínicas e trabalhadores de IA desativados. Todos instalam o coletor de recursos compartilhado. O contrato de referência compacta metadados de pacote e mantém o hash integral, preservando a composição específica dos quatro hosts.",
+      "recordedAt": "2026-12-19T07:08:51.509265+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Composição e coleta Forge",
+          "sha256": "6834866ce86b4edcce6a6878e62b9e75aeddade217a4e346679f1fbdfd33b44a"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Política clínica e unidades",
+          "sha256": "727222bc35db7b943e93e1ef0e4625e02855489d3dc4b6b9c418e1cbb9304da2"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação Workspace e configuração local",
+          "sha256": "480d26a55f441beab55b3dc24e5df39d87c9d0cc82bee1513bcbbfae33f902c6"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Organização e integrações",
+          "sha256": "5195794beb5b7d7d601d45517b6ef3243ce9ee3858b8e498fcf008d4b66bb386"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/api/src/main.ts",
+          "sha256": "6834866ce86b4edcce6a6878e62b9e75aeddade217a4e346679f1fbdfd33b44a"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/main.ts",
+          "sha256": "727222bc35db7b943e93e1ef0e4625e02855489d3dc4b6b9c418e1cbb9304da2"
+        },
+        {
+          "path": "workspace/app/apps/api/src/main.ts",
+          "sha256": "480d26a55f441beab55b3dc24e5df39d87c9d0cc82bee1513bcbbfae33f902c6"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/main.ts",
+          "sha256": "5195794beb5b7d7d601d45517b6ef3243ce9ee3858b8e498fcf008d4b66bb386"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/project-registry.ts",
+          "sha256": "247cbe8c5ac4f254215e79a346db297e78a79cd35ebd10631530054de5a30c36"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+          "sha256": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647"
+        },
+        {
+          "path": "packages/orbit-cards/src/cards-dependencies.ts",
+          "sha256": "6028d21893a5ffda2e14841e6e1641feb89f2e1d13373d39cb9fba294f5d4b3b"
         }
       ]
     }

@@ -338,9 +338,10 @@ test('OAM aggregates observed file reads and reuse of local tool analyses withou
     await client.query('CREATE TEMP TABLE workspace_codex_runs ON COMMIT DROP AS SELECT * FROM public.workspace_codex_runs WHERE false');
     const [card,foreign,project,run,foreignRun]=Array.from({length:5},()=>randomUUID());
     const tool=(name:string,data:unknown,status='completed')=>({type:'local-tool',label:name,value:{schemaVersion:1,tool:name,status,durationMs:1,inputBytes:20,resultBytes:Buffer.byteLength(JSON.stringify(data)),exitCode:null,data}});
+    const withResources=(item:ReturnType<typeof tool>,userCpuMs:number,peakRssKiB:number,extra={})=>({...item,value:{...item.value,exitCode:0,resources:{source:'linux-command-rusage',userCpuMs,systemCpuMs:10,peakRssKiB,filesystemInputs:2,filesystemOutputs:3,...extra}}});
     const outputs=[tool('inspect-file',{bytes:123,path:'fixture-private-path'}),tool('inspect-file',{bytes:'500'}),tool('inspect-file',{bytes:4},'failed'),
-      tool('dependency-inventory',{scan:{files:10,parsed:3,reused:7}}),tool('dependency-inventory',{scan:{files:8,parsed:6,reused:6}}),
-      tool('knowledge-review-plan',{observations:{sourceChecks:15,uniqueSourceObservations:4,reusedSourceObservations:11}})];
+      withResources(tool('dependency-inventory',{scan:{files:10,parsed:3,reused:7}}),120,2000),withResources(tool('dependency-inventory',{scan:{files:8,parsed:6,reused:6}}),100,9999,{secret:'invalid-private-resource'}),
+      withResources(tool('knowledge-review-plan',{observations:{sourceChecks:15,uniqueSourceObservations:4,reusedSourceObservations:11}}),40,3000)];
     await client.query(`INSERT INTO card_runs(id,card_id,project_id,card_revision,agent,executor,action,status,stage,input,output,metadata,created_at,finished_at) VALUES
       ($1,$3,$5,1,'fixture','plugin','execute','completed','completed','{}',$6,'{}',now(),now()),
       ($2,$4,$5,1,'fixture','plugin','execute','completed','completed','{}',$7,'{}',now(),now())`,[run,foreignRun,card,foreign,project,{outputs},{outputs:[tool('inspect-file',{bytes:999})]}]);
@@ -352,9 +353,31 @@ test('OAM aggregates observed file reads and reuse of local tool analyses withou
     assert.deepEqual([metrics.toolSourceFiles.sum,metrics.toolSourcesParsed.sum,metrics.toolSourcesReused.sum,metrics.toolSourcesReused.known],[10,3,7,1]);
     assert.deepEqual([metrics.toolKnowledgeSourceChecks.sum,metrics.toolKnowledgeUniqueSources.sum,metrics.toolKnowledgeReusedSources.sum],[15,4,11]);
     assert.equal(metrics.toolsExecuted.sum,6);assert.equal(metrics.toolFailures.sum,1);
+    assert.deepEqual([metrics.toolCpuUserMs.sum,metrics.toolCpuUserMs.known,metrics.toolCpuSystemMs.sum],[160,2,20]);
+    assert.deepEqual([metrics.toolPeakRssKiB.sum,metrics.toolPeakRssKiB.max,metrics.toolPeakRssKiB.known],[null,3000,2]);
+    assert.deepEqual([metrics.toolFilesystemInputs.sum,metrics.toolFilesystemOutputs.sum],[4,6]);assert.doesNotMatch(JSON.stringify(snapshot),/invalid-private-resource/);
     assert.doesNotMatch(JSON.stringify(snapshot),/fixture-private-path/);
     const denied=await architectureSnapshot(db,card,run,{hours:24,product:'forge',component:'tools',cardScope:[foreign]});
     assert.equal(denied.events.length,0);assert.equal(denied.metrics.length,0);
+    if(process.platform==='linux'&&(await import('node:fs')).existsSync('/usr/bin/time')){
+      const {mkdtemp,writeFile,rm}=await import('node:fs/promises'),{tmpdir}=await import('node:os'),{join}=await import('node:path');
+      const {execFileSync}=await import('node:child_process'),{PluginRegistry,filesystemPlugin}=await import('./execution/registries'),{localToolsPlugin}=await import('./plugins/local-tools.plugin'),{verifyLocalToolReceipt}=await import('./execution/local-tool-contract');
+      const root=await mkdtemp(join(tmpdir(),'orbit-tool-oam-fixture-'));
+      try{
+        execFileSync('/usr/bin/git',['init','-q'],{cwd:root});await writeFile(join(root,'fixture-private-file.txt'),'fixture');
+        const registry=new PluginRegistry('dev');registry.register(filesystemPlugin());registry.register(localToolsPlugin);
+        const actual=await registry.execute({plugin:'local-tools',action:'git-status',config:{}},{runId:foreignRun,cardId:foreign,userId:'fixture',projectId:project,title:'Fixture',prompt:'Inspect',workingDirectory:root,projectRoot:root,permissions:['filesystem.read','process.execute'],action:'execute',integrations:[],signal:new AbortController().signal});
+        const receipt=verifyLocalToolReceipt(actual,'git-status');assert.ok(receipt.resources);
+        await client.query('UPDATE card_runs SET output=$1 WHERE id=$2',[{outputs:[actual]},foreignRun]);
+        const actualSnapshot=await architectureSnapshot(db,foreign,foreignRun,{hours:24,product:'forge',component:'tools',cardScope:[foreign]});
+        const counters=actualSnapshot.metrics.find(row=>row.component==='tools')?.operationCounters;assert.ok(counters);
+        assert.equal(counters.toolCpuUserMs.sum,receipt.resources.userCpuMs);assert.equal(counters.toolCpuSystemMs.sum,receipt.resources.systemCpuMs);assert.equal(counters.toolPeakRssKiB.max,receipt.resources.peakRssKiB);
+        assert.equal(counters.toolFilesystemInputs.sum,receipt.resources.filesystemInputs);assert.equal(counters.toolFilesystemOutputs.sum,receipt.resources.filesystemOutputs);
+        assert.equal(counters.toolPeakRssKiB.sum,null);assert.equal(counters.toolCpuUserMs.known,1);assert.doesNotMatch(JSON.stringify(actualSnapshot),/fixture-private-file/);
+        assert.equal((await architectureSnapshot(db,foreign,foreignRun,{hours:24,product:'forge',component:'tools',cardScope:[card]})).events.length,0);
+        process.stdout.write(`Measured command OAM fixture: ${JSON.stringify(receipt.resources)}\n`);
+      }finally{await rm(root,{recursive:true,force:true});}
+    }
   }finally{await client.query('ROLLBACK');client.release();await pool.end();}
 });
 

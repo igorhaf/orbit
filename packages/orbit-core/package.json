@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.204",
+  "version": "1.19.206",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -849,6 +849,10 @@
       {
         "source": "src/execution/managed-process.ts",
         "target": "apps/api/src/execution/managed-process.ts"
+      },
+      {
+        "source": "src/execution/process-resource-contract.ts",
+        "target": "apps/api/src/execution/process-resource-contract.ts"
       },
       {
         "source": "src/execution/plugin-action-executor.ts",

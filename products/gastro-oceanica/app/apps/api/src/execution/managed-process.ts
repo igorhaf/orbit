@@ -1,12 +1,37 @@
+import {access,mkdtemp,readFile,rm,stat} from 'node:fs/promises';
+import {constants} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {parseProcessResources,type ProcessResourceReceipt} from './process-resource-contract';
 import {StringDecoder} from 'node:string_decoder';
 import {spawnWorkspaceProcess} from './workspace-process';
 import {currentWorkspaceWriteLease,assertWorkspaceWriteCoverage} from './workspace-coordinator';
 
-export type ManagedProcessResult={code:number|null;signal:NodeJS.Signals|null;stdout:string;stderr:string};
-export type ManagedProcessOptions={cwd:string;timeoutMs:number;killGraceMs?:number;maxOutputBytes?:number;signal?:AbortSignal;env?:NodeJS.ProcessEnv};
+export type ManagedProcessResult={code:number|null;signal:NodeJS.Signals|null;stdout:string;stderr:string;resources?:ProcessResourceReceipt};
+export type ManagedProcessOptions={cwd:string;timeoutMs:number;killGraceMs?:number;maxOutputBytes?:number;signal?:AbortSignal;env?:NodeJS.ProcessEnv;measureResources?:boolean};
 
 /** Runs one argv command with a hard deadline and cleans up its entire process group. */
 export async function runManagedProcess(file:string,args:string[],options:ManagedProcessOptions):Promise<ManagedProcessResult>{
+  if(options.measureResources&&process.platform==='linux'){
+    let directory:string|undefined;
+    try{
+      await access('/usr/bin/time',constants.X_OK);
+      directory=await mkdtemp(join(tmpdir(),'orbit-command-rusage-'));
+    }catch{/* The operation can proceed without optional resource evidence. */}
+    if(directory){
+      const receiptFile=join(directory,'resources');
+      try{
+        const result=await runManagedProcess('/usr/bin/time',['--quiet','--format=%U %S %M %I %O',`--output=${receiptFile}`,'--',file,...args],{...options,measureResources:false});
+        try{
+          if((await stat(receiptFile)).size<=128){
+            const resources=parseProcessResources(await readFile(receiptFile,'utf8'));
+            if(resources&&result.code!==null)result.resources=resources;
+          }
+        }catch{/* Incomplete measurements remain unavailable. */}
+        return result;
+      }finally{await rm(directory,{recursive:true,force:true}).catch(()=>undefined);}
+    }
+  }
   const lease=currentWorkspaceWriteLease();if(lease)await assertWorkspaceWriteCoverage(options.cwd);
   const signalInput=lease?AbortSignal.any([lease.signal,...(options.signal?[options.signal]:[])]):options.signal;
   return new Promise((resolve,reject)=>{
