@@ -16,7 +16,7 @@ import {WorkspaceRunInput,validateWorkspaceRunInput} from '../../execution/works
 import {authorizeWorkspaceRun,resolveForgeRunActor} from '../../execution/forge-run-service-client';
 import {CodexAiService} from '../ai/codex-provider';
 import {persistAiActivityEvent} from '../ai/activity-repository';
-import {PlanningBudget,emptyPlanningTotal,planningReference,storedPlanningTotal} from './planning-budget';
+import {PlanningBudget,emptyPlanningTotal,interactivePlanningHistory,planningReference,storedPlanningTotal,type PlanningHistoryRow} from './planning-budget';
 import {validateFacetProposalContent} from '../card-facet-proposals';
 type Payload=Record<string,unknown>;
 type FacetAgentDestination='management'|'development';
@@ -169,21 +169,27 @@ export class CodexIdeService implements OnModuleDestroy{
   const receipt=activity.budget.receipt(),usage=receipt.usage;
   const measured=usage?.status==='observed'?usage.observed:null;
   const status=receipt.state==='planned'?'running':activity.providerSucceeded&&usage?.budgetStatus!=='exceeded'&&usage?.budgetStatus!=='unverified'?'success':'error';
-  c.writes=c.writes.then(()=>persistAiActivityEvent(this.db,{id:activity.id,actorId:activity.actorId,projectId:activity.projectId,kind:'codex',title:'Planejamento interativo Codex',status,updatedAt:new Date().toISOString(),sensitiveContent:true,budgetReceipt:receipt,
-   providerUsage:measured?{inputTokens:measured.input,cachedInputTokens:measured.cachedInput,outputTokens:measured.output,totalTokens:measured.total}:null})).catch(()=>undefined);
+  const write=c.writes.then(()=>persistAiActivityEvent(this.db,{id:activity.id,actorId:activity.actorId,projectId:activity.projectId,kind:'codex',title:'Planejamento interativo Codex',status,updatedAt:new Date().toISOString(),sensitiveContent:true,budgetReceipt:receipt,
+   providerUsage:measured?{inputTokens:measured.input,cachedInputTokens:measured.cachedInput,outputTokens:measured.output,totalTokens:measured.total}:null}));
+  c.writes=write.catch(()=>undefined);
+  return write;
  }
 
- private async planningBaseline(user:string,id:string,c:Connection){
-  if(c.newThreads.has(id))return emptyPlanningTotal;
+ private async planningHistory(user:string,projectId:string,id:string,c:Connection){
+  await c.writes;
+  const history=c.history.get(id)||[];
+  const fresh=c.newThreads.has(id)&&history.length===0;
+  const rows=fresh?[]:await this.db.query<PlanningHistoryRow>(`SELECT id::text,status,budget_receipt #> '{usage,plan}' AS plan,
+      budget_receipt->'usage' AS usage,budget_receipt #>> '{interactive,turnReference}' AS "turnReference",
+      budget_receipt #> '{interactive,providerTotal}' AS total FROM ai_activity_events
+    WHERE actor_id=$1 AND project_id=$2 AND budget_receipt->>'stage'='interactive-planning'
+      AND budget_receipt #>> '{interactive,threadReference}'=$3 AND budget_receipt->>'state' IN ('planned','finished')
+    ORDER BY created_at,id`,[user,projectId,planningReference(id)]);
+  const last=history.at(-1);
+  const lastRow=rows.at(-1);
   const existing=c.planning.get(id);
-  if(existing)return existing.budget.terminalTotal();
-  const last=c.history.get(id)?.at(-1);
-  if(!last)return null;
-  const row=await this.db.one<{total:unknown}>(`SELECT budget_receipt #> '{interactive,providerTotal}' AS total FROM ai_activity_events
-    WHERE actor_id=$1 AND budget_receipt->>'stage'='interactive-planning' AND budget_receipt #>> '{interactive,threadReference}'=$2
-      AND budget_receipt #>> '{interactive,turnReference}'=$3 AND budget_receipt->>'state'='finished'
-    ORDER BY updated_at DESC LIMIT 1`,[user,planningReference(id),planningReference(last.id)]).catch(()=>null);
-  return storedPlanningTotal(row?.total);
+  const baseline=fresh?emptyPlanningTotal:existing?existing.budget.terminalTotal():last&&lastRow?.turnReference===planningReference(last.id)?storedPlanningTotal(lastRow.total):null;
+  return {baseline,budgetHistory:interactivePlanningHistory(rows,history.map(turn=>turn.id),baseline)};
  }
 
  private async load(user:string,id:string,c:Connection){
@@ -525,13 +531,14 @@ CARTÕES: ${JSON.stringify(cards)}`;
    const project=await this.projects.get(session.projectId,user);
    await this.load(user,id,c);
    const instruction='MODO PLANEJAMENTO: analise e apresente um plano.\n'+text;
-   const baseline=await this.planningBaseline(user,id,c);
+   const {baseline,budgetHistory}=await this.planningHistory(user,project.id,id,c);
    const history=c.history.get(id)||[];
    const historyBytes=history.reduce((total,turn)=>total+Buffer.byteLength(JSON.stringify(turn)),2+Math.max(0,history.length-1));
    const visibleContextBytes=Buffer.byteLength(orbitArchitecturePrompt)+historyBytes+Buffer.byteLength(instruction)+4;
-   const activity:PlanningActivity={id:randomUUID(),actorId:user,projectId:project.id,budget:new PlanningBudget(id,visibleContextBytes,baseline),providerSucceeded:false};
+   const activity:PlanningActivity={id:randomUUID(),actorId:user,projectId:project.id,budget:new PlanningBudget(id,visibleContextBytes,baseline,budgetHistory),providerSucceeded:false};
    try{activity.budget.authorize(process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET,process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE);}catch(error){this.persistPlanning(c,activity);await c.writes;fail(error instanceof Error?error.message:'Orçamento de planejamento inválido.',409);}
-   c.planning.set(id,activity);c.newThreads.delete(id);this.persistPlanning(c,activity);
+   try{await this.persistPlanning(c,activity);}catch{fail('Não foi possível registrar o orçamento do planejamento.',503);}
+   c.planning.set(id,activity);c.newThreads.delete(id);
    try{
     const started=await c.rpc.call<{turn:{id:string;status?:string}}>('turn/start',{
      threadId:id,input:[{type:'text',text:instruction,text_elements:[]}],cwd:project.root,approvalPolicy:'never',sandboxPolicy:{type:'readOnly',networkAccess:false},

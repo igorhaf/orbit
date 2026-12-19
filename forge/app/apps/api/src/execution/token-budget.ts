@@ -92,15 +92,18 @@ export function planTokenBudget(value:unknown,inputEstimate:number,outputReserve
 }
 
 /** Runtime-configured budgets for direct AI requests without a Card revision. */
-export function planAssistanceTokenBudget(inputEstimate:number,stage:'assist-text'|'assist-untrusted-text'|'interactive-planning',policyJson?:string,reserveText?:string):TokenBudgetPlan{
+export function planAssistanceTokenBudget(inputEstimate:number,stage:'assist-text'|'assist-untrusted-text'|'interactive-planning',policyJson?:string,reserveText?:string,history?:Omit<RevisionBudget,'maxActual'|'maxEstimated'>):TokenBudgetPlan{
   let policy:unknown;
   try{policy=policyJson===undefined?undefined:JSON.parse(policyJson);}catch{throw new Error('Política de orçamento da assistência inválida.');}
   if(reserveText!==undefined){
     if(!/^\d+$/.test(reserveText)||!Number.isSafeInteger(Number(reserveText)))throw new Error('Reserva de saída da assistência inválida.');
-    return planTokenBudget(policy,inputEstimate,Number(reserveText),undefined,stage);
+    return planTokenBudget(policy,inputEstimate,Number(reserveText),history,stage);
   }
-  const base=planTokenBudget(policy,inputEstimate,0,undefined,stage);
-  const outputReserve=Math.min(512,base.limits.output??512,base.limits.total===null?512:base.limits.total-inputEstimate);
+  const base=planTokenBudget(policy,inputEstimate,0,history,stage);
+  const revision=base.revision;
+  const actualRemaining=revision?.maxActual==null?512:revision.maxActual-(revision.priorObserved?.total??0)-inputEstimate;
+  const estimatedRemaining=revision?.maxEstimated==null?512:revision.maxEstimated-(revision.priorEstimated??0)-inputEstimate;
+  const outputReserve=Math.min(512,base.limits.output??512,base.limits.total===null?512:base.limits.total-inputEstimate,actualRemaining,estimatedRemaining);
   return validateTokenBudget({...base,outputReserve});
 }
 function validateRevisionBudget(value:unknown,input:number,output:number,maximumAttempts:number|null):RevisionBudget{

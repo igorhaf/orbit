@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-import {evaluateTokenBudget,planAssistanceTokenBudget,providerUsageCounts,type ExecutionUsage,type TokenBudgetPlan,type UsageCounts} from '../../execution/token-budget';
+import {evaluateTokenBudget,planAssistanceTokenBudget,providerUsageCounts,revisionBudgetHistory,type ExecutionUsage,type PriorBudgetAttempt,type TokenBudgetPlan,type UsageCounts} from '../../execution/token-budget';
 import {assistanceArchitecturePolicy} from '../../orbit-architecture-prompt';
 import type {AssistanceBudgetReceipt,InteractiveThreadUsage} from '../ai/codex-provider';
 
@@ -23,6 +23,29 @@ export function storedPlanningTotal(raw:unknown):InteractiveThreadUsage|null{
   return planningProviderTotal({inputTokens:v.input,cachedInputTokens:v.cachedInput,outputTokens:v.output,totalTokens:v.total,reasoningOutputTokens:v.reasoningOutput,...(v.cacheWriteInput===null?{}:{cacheWriteInputTokens:v.cacheWriteInput})});
 }
 
+export type PlanningHistoryRow=PriorBudgetAttempt&{turnReference:string|null;total:unknown};
+
+/** Every admitted turn is counted. A legacy or interrupted turn without a
+ * complete receipt cannot substantiate an accumulated token ceiling. */
+export function interactivePlanningHistory(rows:PlanningHistoryRow[],turnIds:string[],baseline:InteractiveThreadUsage|null){
+  const attempts:PriorBudgetAttempt[]=[];
+  const recorded=new Set<string>();
+  for(const row of rows){
+    const {id,status,plan,usage,turnReference}=row;
+    if(turnReference){
+      if(recorded.has(turnReference))throw new Error('Histórico duplicado de planejamento; intervenção necessária.');
+      recorded.add(turnReference);
+    }
+    attempts.push({id,status,plan,usage});
+  }
+  for(const turnId of new Set(turnIds)){
+    const reference=planningReference(turnId);
+    if(!recorded.has(reference))attempts.push({id:reference,status:'unknown',plan:null,usage:null});
+  }
+  if(!baseline&&attempts.length===0)attempts.push({id:'unknown-history',status:'unknown',plan:null,usage:null});
+  return revisionBudgetHistory(attempts);
+}
+
 function subtract(current:InteractiveThreadUsage,previous:InteractiveThreadUsage):InteractiveThreadUsage|null{
   return planningProviderTotal({inputTokens:current.input-previous.input,cachedInputTokens:current.cachedInput-previous.cachedInput,
     outputTokens:current.output-previous.output,totalTokens:current.total-previous.total,reasoningOutputTokens:current.reasoningOutput-previous.reasoningOutput,
@@ -41,13 +64,15 @@ export class PlanningBudget {
   private interrupted=false;
   private outputEstimate=512;
 
-  constructor(threadId:string,visibleContextBytes:number,private readonly baseline:InteractiveThreadUsage|null){
+  constructor(threadId:string,visibleContextBytes:number,private readonly baseline:InteractiveThreadUsage|null,private readonly history?:ReturnType<typeof revisionBudgetHistory>){
     this.threadReference=planningReference(threadId);
     this.inputEstimate=visibleContextBytes;
   }
 
   authorize(policy?:string,reserve?:string){
-    this.plan=planAssistanceTokenBudget(this.inputEstimate,'interactive-planning',policy,reserve);
+    const plan=planAssistanceTokenBudget(this.inputEstimate,'interactive-planning',policy,reserve,this.history);
+    if(plan.revision?.maxActual!=null&&!this.baseline)throw new Error('Baseline do consumo acumulado indisponível; intervenção necessária.');
+    this.plan=plan;
     this.outputEstimate=this.plan.outputReserve;
     this.state='planned';
   }

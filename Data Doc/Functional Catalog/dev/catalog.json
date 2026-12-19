@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "dev",
   "directory": "Data Doc/Functional Catalog/dev",
-  "sourceCommit": "9566eeab5db19658a9af4f38aa7741c4396f20bb",
-  "coreSourceVersion": "1.19.195",
+  "sourceCommit": "5276ff9b1deda1a5c6664584718c1b1617bf1a6c",
+  "coreSourceVersion": "1.19.196",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -10281,13 +10281,13 @@
         {
           "path": "packages/orbit-core/src/execution/token-budget.ts",
           "line": 67,
-          "sha256": "d093721e9b82403643853088fea56e2936107cb2c9c20659331aee6e55a1aefc",
+          "sha256": "5c7390ddcedba51bc3421e14222e89bc5c340ab88a0d2cb2e2f01d7e96ffe20a",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/token-budget.ts",
           "line": 74,
-          "sha256": "d093721e9b82403643853088fea56e2936107cb2c9c20659331aee6e55a1aefc",
+          "sha256": "5c7390ddcedba51bc3421e14222e89bc5c340ab88a0d2cb2e2f01d7e96ffe20a",
           "status": "current"
         }
       ],
@@ -10796,24 +10796,42 @@
         "ai",
         "codex-ide"
       ],
-      "statement": "O planejamento interativo do Forge estima o contexto visível, valida a política de orçamento por etapa e registra o consumo acumulado do protocolo App Server somente quando há baseline confirmada por turno. Recebendo evidência de excesso, solicita interrupção uma única vez. As medições ausentes permanecem desconhecidas no OAM.",
+      "statement": "O planejamento interativo do Forge estima o contexto visível, valida a política de orçamento por etapa e registra o consumo acumulado do protocolo App Server somente quando há baseline confirmada por turno. Recebendo evidência de excesso, solicita interrupção uma única vez. As medições ausentes permanecem desconhecidas no OAM. O histórico de tentativas admitidas é consultado por ator, projeto e thread; recusas anteriores ao envio não contam. Limites cumulativos e de tentativas são avaliados antes de enviar, a reserva automática respeita o saldo e a gravação do recibo planejado precede o despacho. Turnos legados sem recibo mantêm consumo desconhecido.",
       "sources": [
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
-          "line": 32,
-          "sha256": "cd285c3f53dc5dd6b4a4e1f182ed64288f6ce40697ed9668600dda9f22947cc9",
+          "line": 55,
+          "sha256": "4569f595055a99e09ad922a7e09cbd65ddda147fc0052728c4936a75421ccc76",
           "status": "current"
         },
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
-          "line": 520,
-          "sha256": "3ca1cf9c07a7bba84aa1a9936c086d1bb83eb702c293fbd86fcfb5ee5aac5470",
+          "line": 526,
+          "sha256": "02759671ea764a4b8c4ac6bac5ac9bae19a0e00a8e8c2dad1490885d8af670c6",
           "status": "current"
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 78,
           "sha256": "27ad98291a4b1e35854bea91dad9402a6bc3b62308dafa172598855ad3bd61fc",
+          "status": "current"
+        },
+        {
+          "path": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
+          "line": 30,
+          "sha256": "4569f595055a99e09ad922a7e09cbd65ddda147fc0052728c4936a75421ccc76",
+          "status": "current"
+        },
+        {
+          "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "line": 178,
+          "sha256": "02759671ea764a4b8c4ac6bac5ac9bae19a0e00a8e8c2dad1490885d8af670c6",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/token-budget.ts",
+          "line": 104,
+          "sha256": "5c7390ddcedba51bc3421e14222e89bc5c340ab88a0d2cb2e2f01d7e96ffe20a",
           "status": "current"
         }
       ],
@@ -10908,6 +10926,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "7939a9405e129337cd3b00a6d147636aeab775ca276b3c4951ff2483d650aa7c",
-  "capturedAt": "2026-12-19T04:50:02.105Z"
+  "fingerprint": "e884b2bfb0e58abb1680c6081e66953b69cb697604940555e147ce2926820885",
+  "capturedAt": "2026-12-19T05:05:38.878Z"
 }

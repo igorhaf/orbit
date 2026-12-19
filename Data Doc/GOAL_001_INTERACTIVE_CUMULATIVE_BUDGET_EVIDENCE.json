@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T05:06:12.580690+00:00",
+  "baselineCommit": "5276ff9b1deda1a5c6664584718c1b1617bf1a6c",
+  "coreVersion": "1.19.196",
+  "planning": {
+    "scope": "actor_id + project_id + SHA-256 da thread",
+    "history": "Tentativas admitidas persistidas nos estados planned/finished; exclusão das recusas pré-despacho; identificação dos turnos legados sem medida. Baseline verificada e recibo planejado persistido antes de turn/start.",
+    "limits": [
+      "max_attempts",
+      "max_revision_total",
+      "max_revision_estimated_total",
+      "stages.interactive-planning"
+    ],
+    "reserve": "menor saldo entre limites de etapa, execução e acumulados; reserva explícita validada",
+    "persistenceFailure": "503 antes de turn/start; estado de thread nova preservado",
+    "optimization": "A primeira tentativa evita SELECT histórico; nas seguintes, uma única consulta recupera planos, uso e baseline sem conteúdo de conversa. Uma recusa evita chamada ao provedor."
+  },
+  "validation": {
+    "focusedTests": {
+      "passed": 21,
+      "failed": 0,
+      "skipped": 2,
+      "provider": "simulado; duas falhas de subprocesso restrito na primeira tentativa foram eliminadas na execução local autorizada"
+    },
+    "forgeTypecheck": "passed",
+    "sharedCheck": "passed",
+    "postgresql": {
+      "disposable": true,
+      "version": 18,
+      "syntheticRecords": 5,
+      "scopedAttempts": 1,
+      "priorEstimated": 50,
+      "priorObserved": 40,
+      "legacyUnresolved": true,
+      "actorProjectThreadAndRejectionIsolation": true
+    },
+    "fixture": {
+      "rejectionBeforeDispatch": true,
+      "duplicateTurnRejected": true,
+      "estimatedReserveReducedTo": 10,
+      "cumulativeObserved": 105,
+      "interruptOnCumulativeExcess": true,
+      "databaseFailurePreventsDispatch": true,
+      "attemptLimitPreventsDispatch": true
+    },
+    "coreGate": {
+      "status": "passed",
+      "unitPassed": 573,
+      "unitFailed": 0,
+      "unitSkipped": 4,
+      "hostContractPassed": 9
+    },
+    "architecture": {
+      "ok": true,
+      "cycleGate": "passed",
+      "boundaryGate": "passed",
+      "registrySha256": "07f14ea37972d257f8aa4a51eb62ceba31a7e24448a4219df32bde2613a0a62c",
+      "servedProjectionMatched": true,
+      "desiredState": "DESIRED_CHECKS_ALIGNED",
+      "discrepancies": [],
+      "sources": 4,
+      "promotionReady": false
+    }
+  },
+  "limitations": [
+    "Não houve turno interativo novo de provedor externo. A interrupção foi validada com eventos sintéticos e a persistência em PostgreSQL descartável.",
+    "Histórico legado sem recibo ou baseline exige intervenção quando há teto acumulado observado.",
+    "Limites de revisão interativa têm escopo de thread; o escalonamento transversal entre hosts permanece pendente."
+  ]
+}

@@ -3,7 +3,7 @@ import test from 'node:test';
 import {mkdtemp,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {PlanningBudget,emptyPlanningTotal,planningProviderTotal} from './planning-budget';
+import {PlanningBudget,emptyPlanningTotal,interactivePlanningHistory,planningProviderTotal,planningReference,type PlanningHistoryRow} from './planning-budget';
 import {CodexIdeService} from './codex-ide.controller';
 
 const total=(input:number,cache:number,output:number,reasoning:number,cacheWrite=0)=>({inputTokens:input,cachedInputTokens:cache,outputTokens:output,totalTokens:input+output,reasoningOutputTokens:reasoning,cacheWriteInputTokens:cacheWrite});
@@ -30,10 +30,40 @@ test('interactive budget preserves unknown baselines, invalid counter updates an
  const disconnected=new PlanningBudget('disconnected',200,emptyPlanningTotal);disconnected.authorize();disconnected.bind('turn');disconnected.observe('turn',total(5,0,2,0));disconnected.finish();assert.equal(disconnected.receipt().usage?.status,'partial');assert.equal(disconnected.receipt().usage?.completedTurns,0);assert.equal(disconnected.terminalTotal(),null);
 });
 
+test('interactive history counts unique admitted attempts and legacy turns without manufacturing measurements',()=>{
+ const thread='thread',turn='recorded';
+ const first=new PlanningBudget(thread,30,emptyPlanningTotal);first.authorize(undefined,'20');first.bind(turn);first.observe(turn,total(25,5,15,2));first.finish(turn);
+ const receipt=first.receipt();
+ const row:PlanningHistoryRow={id:'first',status:'success',plan:receipt.usage?.plan,usage:receipt.usage,turnReference:planningReference(turn),total:first.terminalTotal()};
+ const history=interactivePlanningHistory([row],[turn,turn],first.terminalTotal());
+ assert.equal(history.attempts,1);assert.equal(history.priorObserved?.total,40);assert.equal(history.priorEstimated,50);
+ const next=new PlanningBudget(thread,30,first.terminalTotal(),history);next.authorize('{"max_revision_total":100,"max_revision_estimated_total":90}');next.bind('next');
+ assert.equal(next.receipt().outputReserve,10);assert.equal(next.observe('next',total(70,8,35,4)),'interrupt');
+ assert.equal(next.receipt().usage?.revisionObserved?.known?.total,105);
+ const unknown=interactivePlanningHistory([row],[turn,'legacy'],first.terminalTotal());
+ assert.equal(unknown.attempts,2);assert.equal(unknown.measuredAttempts,1);
+ assert.throws(()=>new PlanningBudget(thread,30,first.terminalTotal(),unknown).authorize('{"max_revision_total":1000}'),/incompleto/);
+ assert.throws(()=>new PlanningBudget(thread,30,null,history).authorize('{"max_revision_total":1000}'),/Baseline/);
+ assert.throws(()=>interactivePlanningHistory([row,{...row,id:'duplicate'}],[turn],first.terminalTotal()),/duplicado/);
+ assert.equal(interactivePlanningHistory([],[],null).measuredAttempts,0);
+});
+
 test('Forge interactive gateway persists the budget receipt and performs a single interrupt when measured use exceeds the limit',async()=>{
  const directory=await mkdtemp(join(tmpdir(),'orbit-interactive-budget-'));const previous=process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET,previousReserve=process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE;
  const writes:unknown[][]=[],calls:string[]=[];
- const db={query:async(_sql:string,params:unknown[])=>{writes.push(params);return [];}};
+ let failWrite=false;
+ const db={query:async(sql:string,params:unknown[])=>{
+  if(sql.startsWith('SELECT')){
+   assert.deepEqual(params,['actor','project',planningReference('fixture-thread')]);
+   const latest=new Map(writes.map(row=>[row[0],row]));
+   return [...latest.values()].flatMap(row=>{
+    const receipt=JSON.parse(String(row[12]));
+    return receipt.state==='rejected_before_dispatch'?[]:[{id:row[0],status:row[6],plan:receipt.usage?.plan,usage:receipt.usage,turnReference:receipt.interactive.turnReference,total:receipt.interactive.providerTotal}];
+   });
+  }
+  if(failWrite)throw new Error('fixture database unavailable');
+  writes.push(params);return [];
+ }};
  const service=new CodexIdeService(...([db,{},{isEnabled:()=>true},{get:async()=>({id:'project',root:directory})},{},{}] as unknown as ConstructorParameters<typeof CodexIdeService>));
  const internal=service as unknown as {owner:()=>Promise<unknown>;connection:()=>Promise<unknown>;load:()=>Promise<void>;turn:(user:string,id:string,text:string)=>Promise<void>;recordEvent:(c:unknown,event:unknown)=>void};
  const thread='fixture-thread',turn='fixture-turn';
@@ -48,9 +78,15 @@ test('Forge interactive gateway persists the budget receipt and performs a singl
   delete process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE;process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET='{"max_input":1}';
   await assert.rejects(()=>internal.turn('actor',thread,'Planeje a próxima etapa.'),/orçamento estimado/i);assert.deepEqual(calls,[]);
   process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET='{"max_output":10}';
+  failWrite=true;
+  await assert.rejects(()=>internal.turn('actor',thread,'Planeje a próxima etapa.'),/registrar o orçamento/);assert.deepEqual(calls,[]);
+  failWrite=false;
   await internal.turn('actor',thread,'Planeje a próxima etapa.');await c.writes;
   assert.deepEqual(calls,['turn/start','turn/interrupt']);
   const records=writes.map(row=>JSON.parse(String(row[12])));assert.equal(records[0].state,'rejected_before_dispatch');assert.equal(records.at(-1).usage.budgetStatus,'exceeded');
   assert.equal(records.at(-1).usage.observed.total,55);assert.equal(writes.at(-1)?.[6],'error');assert.equal(writes.at(-1)?.[7],null);
+  process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET='{"max_attempts":1}';
+  await assert.rejects(()=>internal.turn('actor',thread,'Planeje outra etapa.'),/tentativas/);
+  assert.deepEqual(calls,['turn/start','turn/interrupt']);
  }finally{await service.onModuleDestroy();if(previous===undefined)delete process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET;else process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET=previous;if(previousReserve===undefined)delete process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE;else process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE=previousReserve;await rm(directory,{recursive:true,force:true});}
 });

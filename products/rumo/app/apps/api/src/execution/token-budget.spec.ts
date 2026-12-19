@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {planTokenBudget,validateTokenBudget,TokenBudgetTracker,providerUsageCounts,revisionBudgetHistory,providerCapacityFailure} from './token-budget';
+import {planTokenBudget,planAssistanceTokenBudget,validateTokenBudget,TokenBudgetTracker,providerUsageCounts,revisionBudgetHistory,providerCapacityFailure} from './token-budget';
 const completion=(input:number,cached:number,output:number)=>({type:'turn.completed',usage:{input_tokens:input,cached_input_tokens:cached,output_tokens:output}});
 test('Token budget rejects excess estimates and invalid policy',()=>{
   assert.throws(()=>planTokenBudget({max_total:99},80,20),/excede/);
@@ -58,6 +58,16 @@ test('Unknown previous usage requires intervention for a configured actual cumul
   assert.throws(()=>planTokenBudget({max_revision_total:100},20,10,history),/incompleto/);
   const next=new TokenBudgetTracker(planTokenBudget({max_revision_estimated_total:100},20,10,history));next.consume(completion(10,0,5));
   assert.deepEqual(next.receipt().revisionObserved,{status:'partial',known:{input:10,cachedInput:0,output:5,total:15},measuredAttempts:1,attempts:2});
+});
+test('Assistance reserve respects the smaller remaining cumulative budget and explicit reservations',()=>{
+  const plan=planTokenBudget({},30,20),tracker=new TokenBudgetTracker(plan);
+  tracker.consume(completion(25,5,15));
+  const history=revisionBudgetHistory([{id:'first',status:'success',plan,usage:tracker.receipt()}]);
+  const policy=JSON.stringify({max_revision_total:100,max_revision_estimated_total:90,max_attempts:2});
+  const next=planAssistanceTokenBudget(30,'interactive-planning',policy,undefined,history);
+  assert.equal(next.outputReserve,10);
+  assert.throws(()=>planAssistanceTokenBudget(30,'interactive-planning',policy,'11',history),/estimado acumulado/);
+  assert.throws(()=>planAssistanceTokenBudget(30,'interactive-planning','{"max_attempts":1}',undefined,history),/tentativas/);
 });
 test('Capacity failures are taken from provider error events, not model or tool text',()=>{
   assert.equal(providerCapacityFailure({type:'item.completed',item:{text:'context_length_exceeded'}}),undefined);

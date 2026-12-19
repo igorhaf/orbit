@@ -249,6 +249,7 @@ export const validationGroups = [
  [['compactor','budget','rumo','olx','core'], 'GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json'],
  [['compactor','cc','telemetry','metrics','oam','forge','workspace'], 'GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json'],
  [['budget','telemetry','oam','forge','prompt_engine'], 'GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json'],
+ [['budget','telemetry','oam','forge','prompt_engine'], 'GOAL_001_INTERACTIVE_CUMULATIVE_BUDGET_EVIDENCE.json'],
  [['diff','psr','oam','tools','core'], 'GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json'],
  [['core','ui','projection','arp','router'], 'GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json'],
  [['mdd','diff','pce','tools','telemetry','metrics','oam'], 'GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json'],

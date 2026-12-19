@@ -1,6 +1,6 @@
 # Catálogo funcional · dev
 
-Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.195. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.196. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/dev/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -568,7 +568,7 @@ A assistência de texto e documental admite política de orçamento por etapa, r
 
 ### orcamento-planejamento-interativo
 
-O planejamento interativo do Forge estima o contexto visível, valida a política de orçamento por etapa e registra o consumo acumulado do protocolo App Server somente quando há baseline confirmada por turno. Recebendo evidência de excesso, solicita interrupção uma única vez. As medições ausentes permanecem desconhecidas no OAM. Fontes forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts:32; forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts:520; packages/orbit-observability/src/contract.ts:78.
+O planejamento interativo do Forge estima o contexto visível, valida a política de orçamento por etapa e registra o consumo acumulado do protocolo App Server somente quando há baseline confirmada por turno. Recebendo evidência de excesso, solicita interrupção uma única vez. As medições ausentes permanecem desconhecidas no OAM. O histórico de tentativas admitidas é consultado por ator, projeto e thread; recusas anteriores ao envio não contam. Limites cumulativos e de tentativas são avaliados antes de enviar, a reserva automática respeita o saldo e a gravação do recibo planejado precede o despacho. Turnos legados sem recibo mantêm consumo desconhecido. Fontes forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts:55; forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts:526; packages/orbit-observability/src/contract.ts:78; forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts:30; forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts:178; packages/orbit-core/src/execution/token-budget.ts:104.
 
 ### consistencia-conhecimento-revisao-tecnica
 

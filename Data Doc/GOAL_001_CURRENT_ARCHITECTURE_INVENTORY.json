@@ -8,7 +8,7 @@
     "parsed": 788,
     "reused": 1812
   },
-  "sourceFingerprint": "92a4474a6e943399a374d97294bab4adf5fdbfb6e7082cf1c6e9546ffdc6d5e6",
+  "sourceFingerprint": "9ba84136c345ebb321949f16acc0e9cf91dbf729e86481c48565ab66bb05c367",
   "nodes": 4168,
   "edges": 10243,
   "edgeCounts": {
@@ -8331,7 +8331,7 @@
       "files": 2600,
       "parsed": 788
     },
-    "declarations": 12394,
+    "declarations": 12396,
     "routes": 2335,
     "unresolvedRoutePaths": 0,
     "schemaDeclarations": 3350,
@@ -14605,37 +14605,37 @@
           "file": "forge/app/apps/api/src/execution/token-budget.ts",
           "kind": "function",
           "name": "validateTokenBudget",
-          "line": 119
+          "line": 122
         },
         {
           "file": "forge/app/apps/api/src/execution/token-budget.ts",
           "kind": "function",
           "name": "capturedTokenBudget",
-          "line": 130
+          "line": 133
         },
         {
           "file": "forge/app/apps/api/src/execution/token-budget.ts",
           "kind": "function",
           "name": "providerUsageCounts",
-          "line": 134
+          "line": 137
         },
         {
           "file": "forge/app/apps/api/src/execution/token-budget.ts",
           "kind": "function",
           "name": "providerCapacityFailure",
-          "line": 141
+          "line": 144
         },
         {
           "file": "forge/app/apps/api/src/execution/token-budget.ts",
           "kind": "function",
           "name": "evaluateTokenBudget",
-          "line": 156
+          "line": 159
         },
         {
           "file": "forge/app/apps/api/src/execution/token-budget.ts",
           "kind": "class",
           "name": "TokenBudgetTracker",
-          "line": 169
+          "line": 172
         },
         {
           "file": "forge/app/apps/api/src/execution/types.ts",
@@ -18849,9 +18849,21 @@
         },
         {
           "file": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
+          "kind": "type",
+          "name": "PlanningHistoryRow",
+          "line": 26
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
+          "kind": "function",
+          "name": "interactivePlanningHistory",
+          "line": 30
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
           "kind": "class",
           "name": "PlanningBudget",
-          "line": 32
+          "line": 55
         },
         {
           "file": "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
@@ -31097,37 +31109,37 @@
           "file": "packages/orbit-core/src/execution/token-budget.ts",
           "kind": "function",
           "name": "validateTokenBudget",
-          "line": 119
+          "line": 122
         },
         {
           "file": "packages/orbit-core/src/execution/token-budget.ts",
           "kind": "function",
           "name": "capturedTokenBudget",
-          "line": 130
+          "line": 133
         },
         {
           "file": "packages/orbit-core/src/execution/token-budget.ts",
           "kind": "function",
           "name": "providerUsageCounts",
-          "line": 134
+          "line": 137
         },
         {
           "file": "packages/orbit-core/src/execution/token-budget.ts",
           "kind": "function",
           "name": "providerCapacityFailure",
-          "line": 141
+          "line": 144
         },
         {
           "file": "packages/orbit-core/src/execution/token-budget.ts",
           "kind": "function",
           "name": "evaluateTokenBudget",
-          "line": 156
+          "line": 159
         },
         {
           "file": "packages/orbit-core/src/execution/token-budget.ts",
           "kind": "class",
           "name": "TokenBudgetTracker",
-          "line": 169
+          "line": 172
         },
         {
           "file": "packages/orbit-core/src/execution/types.ts",
@@ -44372,37 +44384,37 @@
           "file": "products/gastro-oceanica/app/apps/api/src/execution/token-budget.ts",
           "kind": "function",
           "name": "validateTokenBudget",
-          "line": 119
+          "line": 122
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/token-budget.ts",
           "kind": "function",
           "name": "capturedTokenBudget",
-          "line": 130
+          "line": 133
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/token-budget.ts",
           "kind": "function",
           "name": "providerUsageCounts",
-          "line": 134
+          "line": 137
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/token-budget.ts",
           "kind": "function",
           "name": "providerCapacityFailure",
-          "line": 141
+          "line": 144
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/token-budget.ts",
           "kind": "function",
           "name": "evaluateTokenBudget",
-          "line": 156
+          "line": 159
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/token-budget.ts",
           "kind": "class",
           "name": "TokenBudgetTracker",
-          "line": 169
+          "line": 172
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/execution/types.ts",
@@ -59849,37 +59861,37 @@
           "file": "products/rumo/app/apps/api/src/execution/token-budget.ts",
           "kind": "function",
           "name": "validateTokenBudget",
-          "line": 119
+          "line": 122
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/token-budget.ts",
           "kind": "function",
           "name": "capturedTokenBudget",
-          "line": 130
+          "line": 133
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/token-budget.ts",
           "kind": "function",
           "name": "providerUsageCounts",
-          "line": 134
+          "line": 137
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/token-budget.ts",
           "kind": "function",
           "name": "providerCapacityFailure",
-          "line": 141
+          "line": 144
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/token-budget.ts",
           "kind": "function",
           "name": "evaluateTokenBudget",
-          "line": 156
+          "line": 159
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/token-budget.ts",
           "kind": "class",
           "name": "TokenBudgetTracker",
-          "line": 169
+          "line": 172
         },
         {
           "file": "products/rumo/app/apps/api/src/execution/types.ts",
@@ -70419,13 +70431,13 @@
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "telemetryBindings",
-          "line": 278
+          "line": 279
         },
         {
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "fundamentalRules",
-          "line": 285
+          "line": 286
         },
         {
           "file": "tools/orbit/architecture/registry.mjs",
@@ -77446,37 +77458,37 @@
           "file": "workspace/app/apps/api/src/execution/token-budget.ts",
           "kind": "function",
           "name": "validateTokenBudget",
-          "line": 119
+          "line": 122
         },
         {
           "file": "workspace/app/apps/api/src/execution/token-budget.ts",
           "kind": "function",
           "name": "capturedTokenBudget",
-          "line": 130
+          "line": 133
         },
         {
           "file": "workspace/app/apps/api/src/execution/token-budget.ts",
           "kind": "function",
           "name": "providerUsageCounts",
-          "line": 134
+          "line": 137
         },
         {
           "file": "workspace/app/apps/api/src/execution/token-budget.ts",
           "kind": "function",
           "name": "providerCapacityFailure",
-          "line": 141
+          "line": 144
         },
         {
           "file": "workspace/app/apps/api/src/execution/token-budget.ts",
           "kind": "function",
           "name": "evaluateTokenBudget",
-          "line": 156
+          "line": 159
         },
         {
           "file": "workspace/app/apps/api/src/execution/token-budget.ts",
           "kind": "class",
           "name": "TokenBudgetTracker",
-          "line": 169
+          "line": 172
         },
         {
           "file": "workspace/app/apps/api/src/execution/types.ts",
@@ -118828,8 +118840,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2484,
-        "types": 594,
+        "declarations": 2486,
+        "types": 595,
         "routes": 485,
         "schemaDeclarations": 774,
         "plugins": 70,
@@ -127800,8 +127812,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 22,
-        "types": 2,
+        "declarations": 24,
+        "types": 3,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 1,
@@ -131812,8 +131824,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 589,
-        "types": 131,
+        "declarations": 591,
+        "types": 132,
         "routes": 121,
         "schemaDeclarations": 0,
         "plugins": 52,
@@ -133322,8 +133334,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2077,
-        "types": 478,
+        "declarations": 2079,
+        "types": 479,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 73,
@@ -135676,8 +135688,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2116,
-        "types": 488,
+        "declarations": 2118,
+        "types": 489,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 70,
@@ -232176,28 +232188,5 @@
       "requiredPluginId": "vault"
     }
   ],
-  "unresolvedLocal": [],
-  "baseline": "bbfc0ad8afeacb27e0d0ff7980367cb3e2e484b5",
-  "knownLimitations": [
-    "As arestas de módulos configurados representam possíveis destinos. Carregadores indiretos e efeitos semânticos exigem evidência própria. Responsabilidades mistas permanecem sob revisão."
-  ],
-  "evidenceSources": [],
-  "capturedAt": "2026-12-19T04:54:37.152429+00:00",
-  "validation": {
-    "cycleGate": "passed",
-    "boundaryGate": "passed",
-    "sharedProjection": "passed",
-    "pluginCompatibility": "passed",
-    "domainPolicy": "Data Doc/GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json",
-    "forgeLint": "passed",
-    "toolResourceObservation": "passed",
-    "fullCoreGate": "passed",
-    "pceKnowledgeEquivalence": "passed",
-    "contextCompactor": "passed",
-    "promptQueue": "passed",
-    "runtimeResourceHistory": "passed",
-    "semanticConsistency": "passed",
-    "behavioralDiff": "passed"
-  },
-  "parseReductionPercent": 69.69
+  "unresolvedLocal": []
 }
