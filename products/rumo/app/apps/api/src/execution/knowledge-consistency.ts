@@ -2,7 +2,8 @@ import { assertContextManifestIntegrity, hashContextValue, type ContextManifest,
 
 const sha256 = /^[a-f0-9]{64}$/;
 const referencePattern = /^[a-z0-9][a-z0-9_-]{0,79}\/[a-z0-9][a-z0-9_-]{0,79}$/;
-export type KnowledgeReviewRecord = { reference: string; capturedDigest: string; baselineDigest: string; observedDigest: string | null; status: 'current' | 'changed' | 'unavailable' };
+export type KnowledgeRevisionComparison = { reference: string; baselineDigest: string; observedDigest: string; baselineContentHash: string; observedContentHash: string };
+export type KnowledgeReviewRecord = { reference: string; capturedDigest: string; baselineDigest: string; observedDigest: string | null; status: 'current' | 'changed' | 'unavailable'; contentComparison?: KnowledgeRevisionComparison };
 export type KnowledgeReview = {
   schemaVersion: 1; cardId: string; runId: string; manifestId: string; manifestHash: string;
   cardRevision: number; developmentFacetRevision: number; developmentFacetHash: string;
@@ -29,9 +30,15 @@ function recordIdentity(source: ContextSource) {
   return { reference, digest };
 }
 
+/** Identify only revisions actually associated with the captured demand. */
+export function knowledgeComparisonBaselines(manifest: ContextManifest, previous?: KnowledgeReviewProvenance): Map<string, string> {
+  const prior = previous?.runId === manifest.identity.runId && previous?.manifestHash === manifest.integrityHash ? new Map(previous.records.map(record => [record.reference, record.digest])) : new Map<string, string>();
+  return new Map(manifest.sources.filter(source => source.type === 'knowledge_record').map(recordIdentity).map(({reference,digest}) => [reference,prior.get(reference) ?? digest]));
+}
+
 /** Compare the actual selection captured by a run, excluding unselected candidates. */
 export function compareKnowledgeSelection(input: { manifest: ContextManifest; manifestId: string; cardRevision: number;
-  developmentFacetRevision: number; developmentFacetHash: string; currentSources: ContextSource[]; previous?: KnowledgeReviewProvenance }): KnowledgeReview {
+  developmentFacetRevision: number; developmentFacetHash: string; currentSources: ContextSource[]; previous?: KnowledgeReviewProvenance; comparisons?: KnowledgeRevisionComparison[] }): KnowledgeReview {
   const { manifest, manifestId, cardRevision, developmentFacetRevision, developmentFacetHash, previous } = input;
   assertContextManifestIntegrity(manifest);
   const { cardId, runId } = manifest.identity;
@@ -43,15 +50,19 @@ export function compareKnowledgeSelection(input: { manifest: ContextManifest; ma
     if (observed.has(reference)) throw new Error('Catálogo de conhecimento ambíguo.');
     observed.set(reference, digest);
   }
-  const prior = previous?.runId === runId && previous?.manifestHash === manifest.integrityHash ? new Map(previous.records.map(record => [record.reference, record.digest])) : new Map<string, string>();
+  const baselines = knowledgeComparisonBaselines(manifest, previous);
+  const comparisons = new Map((input.comparisons ?? []).map(comparison => [comparison.reference, comparison]));
   const references = new Set<string>();
   const records = captured.map(({ reference, digest }) => {
     if (references.has(reference)) throw new Error('Seleção de conhecimento ambígua.');
     references.add(reference);
-    const baselineDigest = prior.get(reference) ?? digest;
+    const baselineDigest = baselines.get(reference)!;
     const observedDigest = observed.get(reference) ?? null;
-    const status: KnowledgeReviewRecord['status'] = observedDigest === null ? 'unavailable' : baselineDigest === observedDigest ? 'current' : 'changed';
-    return { reference, capturedDigest: digest, baselineDigest, observedDigest, status };
+    const candidate = comparisons.get(reference);
+    const comparison = candidate && candidate.baselineDigest === baselineDigest && candidate.observedDigest === observedDigest && sha256.test(candidate.baselineContentHash) && sha256.test(candidate.observedContentHash) ? candidate : undefined;
+    const equivalent = comparison && comparison.baselineContentHash === comparison.observedContentHash;
+    const status: KnowledgeReviewRecord['status'] = observedDigest === null ? 'unavailable' : baselineDigest === observedDigest || equivalent ? 'current' : 'changed';
+    return { reference, capturedDigest: digest, baselineDigest, observedDigest, status, ...(comparison ? {contentComparison: comparison} : {}) };
   }).sort((a, b) => a.reference.localeCompare(b.reference));
   const status: KnowledgeReview['status'] = records.some(record => record.status === 'unavailable') ? 'unavailable' : records.some(record => record.status === 'changed') ? 'changed' : 'current';
   const evidence = { schemaVersion: 1 as const, cardId, runId, manifestId, manifestHash: manifest.integrityHash,

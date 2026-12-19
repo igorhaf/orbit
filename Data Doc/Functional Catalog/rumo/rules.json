@@ -214,8 +214,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 211,
-          "sha256": "4b47099404c264cdbd4394b764f447e05018854aea9107c3b75c4daa6a0ee4da"
+          "line": 213,
+          "sha256": "686ee8c3e33132ddfa2c63d221c09e396b41b5e24bcc2d100fd2dedf5b520621"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-retrieval.ts",

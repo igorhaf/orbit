@@ -341,7 +341,7 @@
       "id": "9",
       "title": "PCE",
       "status": "PARCIAL",
-      "scope": "Grafo de dependências, impacto transitivo, autorização e snapshot causal; GraphRAG de relações declaradas. Dependência obrigatória real e causalidade capturadas na execução integrada. Evidência DA estruturada com rastreabilidade causal disponível para conciliação de impacto. PCE cruza mudanças estruturais e grafo causal com os hashes atuais de registros revisados. Caso Model Router: 68 relações, 11 registros atingidos, três vigentes com revisão contextual e oito desatualizados. A seleção real do manifesto foi reconciliada deterministicamente após revisão KR vigente. O Workspace avançou somente Desenvolvimento de 1 para 2, preservou histórico, rejeitou conhecimento indisponível e retornou estado vigente após reaplicação. A proveniência dos modelos e as métricas de captura foram verificadas por ferramentas e fixtures locais. O plano de revisão por caminho e hashes agrupa referências obsoletas, preserva escopo e é utilizado como ação determinística do Card e do OAM.",
+      "scope": "Grafo de dependências, impacto transitivo, autorização e snapshot causal; GraphRAG de relações declaradas. Dependência obrigatória real e causalidade capturadas na execução integrada. Evidência DA estruturada com rastreabilidade causal disponível para conciliação de impacto. PCE cruza mudanças estruturais e grafo causal com os hashes atuais de registros revisados. Caso Model Router: 68 relações, 11 registros atingidos, três vigentes com revisão contextual e oito desatualizados. A seleção real do manifesto foi reconciliada deterministicamente após revisão KR vigente. O Workspace avançou somente Desenvolvimento de 1 para 2, preservou histórico, rejeitou conhecimento indisponível e retornou estado vigente após reaplicação. A proveniência dos modelos e as métricas de captura foram verificadas por ferramentas e fixtures locais. O plano de revisão por caminho e hashes agrupa referências obsoletas, preserva escopo e é utilizado como ação determinística do Card e do OAM. O PCE verifica equivalência exata de afirmações ordenadas, categoria, autoridade e referências da cadeia histórica. Duas mudanças de recibo por host conservaram a versão técnica, enquanto duas mudanças efetivas de referências e afirmações avançaram somente Desenvolvimento. O hash de comparação é ligado aos digests da revisão capturada ou previamente conciliada e da revisão observada. As evidências atuais indisponíveis continuam bloqueando a revisão.",
       "evidence": [
         "Data Doc/GOAL_001_CARD_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_GRAPH_RAG_VALIDATION.json",
@@ -353,9 +353,10 @@
         "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json",
         "Data Doc/GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_RECEIPT.json",
         "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json",
-        "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json"
+        "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json",
+        "Data Doc/GOAL_001_PCE_KNOWLEDGE_EQUIVALENCE_EVIDENCE.json"
       ],
-      "remaining": "Interpretar conflitos semânticos e realizar versionamento seletivo de demandas quando houver mudança contextual efetiva. A propagação por manifestos MDD e o plano determinístico de revisão OKE por mudança de fonte estão operacionais, com os registros afetados e suas baselines distintas.",
+      "remaining": "Interpretar conflitos semânticos e identificar equivalência entre afirmações textualmente diferentes quando houver evidência suficiente. A propagação MDD, plano OKE e versionamento seletivo de equivalência exata estão operacionais.",
       "components": [
         "pce",
         "card_dependencies",

@@ -2,9 +2,10 @@ import { existsSync } from 'node:fs';
 import { readdir, readFile, realpath, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createRequire } from 'node:module';
-import { hashContextText, type ContextSource } from './context-manifest';
+import { hashContextText, hashContextValue, type ContextSource } from './context-manifest';
 import { safePath, redactContext } from './security';
 import type { KnowledgeRecord } from './knowledge-record-contract';
+import type { KnowledgeRevisionComparison } from './knowledge-consistency';
 import { chunkLexical, rankLexical } from './knowledge-lexical-loader';
 import { historicalKnowledgeRequest,type HistoricalKnowledgeRequest,type HistoricalKnowledgeResult } from './knowledge-history-contract';
 
@@ -82,7 +83,7 @@ export async function readReviewedFunctionalCatalog(root:string,runtime:string,e
   return raw;
 }
 
-type CurrentKnowledgeRecord = { record: KnowledgeRecord; path: string; rawHash: string; text: string };
+type CurrentKnowledgeRecord = { record: KnowledgeRecord; path: string; rawHash: string; text: string; comparison?: KnowledgeRevisionComparison };
 type VerifiedRecordFile = { record: KnowledgeRecord; path: string; raw: string };
 /** Resolve the exact immutable chain once for either current or explicitly historical retrieval. */
 async function readVerifiedHistory(root:string,reference:string,runtime:string):Promise<VerifiedRecordFile[]> {
@@ -112,7 +113,7 @@ function reviewedStatements(item:VerifiedRecordFile):CurrentKnowledgeRecord {
 
 /** Resolve one explicitly configured key, preserving the project root boundary.
  * Missing or obsolete sources omit optional knowledge for new executions. */
-export async function readCurrentKnowledgeRecord(root: string, reference: string, runtime: string): Promise<CurrentKnowledgeRecord | null> {
+export async function readCurrentKnowledgeRecord(root: string, reference: string, runtime: string, baselineDigest?: string): Promise<CurrentKnowledgeRecord | null> {
   const { scope } = recordIdentity(reference, runtime);
   try {
     const history=await readVerifiedHistory(root,reference,runtime);
@@ -121,7 +122,17 @@ export async function readCurrentKnowledgeRecord(root: string, reference: string
     for (const source of [...latest.record.sources, ...latest.record.context]) {
       if (await referenceHash(root, source.path,scope) !== source.hash) return null;
     }
-    return reviewedStatements(latest);
+    const result = reviewedStatements(latest);
+    if (baselineDigest && baselineDigest !== latest.record.digest) {
+      const baseline = history.find(item => item.record.digest === baselineDigest)?.record;
+      if (baseline) {
+        // Keep authoritative statements, their order, and every evidence reference.
+        // Delivery identity and baseline receipt metadata are independent of this material.
+        const knowledgeContentHash = (record: KnowledgeRecord) => hashContextValue({category:record.category,authority:record.authority,statements:record.statements,sources:record.sources,context:record.context});
+        result.comparison = {reference,baselineDigest,observedDigest:latest.record.digest,baselineContentHash:knowledgeContentHash(baseline),observedContentHash:knowledgeContentHash(latest.record)};
+      }
+    }
+    return result;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
     throw error;

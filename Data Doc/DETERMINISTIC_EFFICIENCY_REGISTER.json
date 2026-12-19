@@ -510,6 +510,17 @@
       "evidence": [
         "Data Doc/GOAL_001_TOOL_RESOURCE_OBSERVATION_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "pce-equivalent-knowledge-facet-versioning",
+      "scope": "Duas mudanças de recibo com conteúdo e referências iguais por host, nos fluxos PostgreSQL Forge e Workspace. Comparação com a regra anterior baseada exclusivamente no digest, que avançaria quatro revisões no total.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 4,
+      "after": 0,
+      "evidence": [
+        "Data Doc/GOAL_001_PCE_KNOWLEDGE_EQUIVALENCE_EVIDENCE.json"
+      ]
     }
   ]
 }

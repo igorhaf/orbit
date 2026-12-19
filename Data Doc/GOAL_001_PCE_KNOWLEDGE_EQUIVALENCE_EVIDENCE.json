@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T03:25:49.268073+00:00",
+  "baselineCommit": "730280dd7819fa6894cddd965fb043d0cc6a3508",
+  "coreVersion": "1.19.189",
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-consistency.ts",
+      "sha256": "fa16c28deefd71ddcac829786e1c2db2e41e892633f234c70c0a6340e90ebc5d"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-record-host.ts",
+      "sha256": "dafe087e7ab847b4f8592e3c10ed90e0c6b0bbbf647416f219291a4c163311ed"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+      "sha256": "686ee8c3e33132ddfa2c63d221c09e396b41b5e24bcc2d100fd2dedf5b520621"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "sha256": "7b335f1f4cf701165dfc80522923fce7bf5cb22a872cc1138da4a35766ff3a20"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.integration.spec.ts",
+      "sha256": "9641cab079ae8687460113206ea1b60721918e140528882bd78d52bca3d2f36d"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/KnowledgeImpactPanel.tsx",
+      "sha256": "48b5e131ad092469e74a692e488035715764daccf7e15c9c36fdcd031e71bf5e"
+    }
+  ],
+  "comparison": {
+    "algorithm": "canonical SHA-256 over category, authority, ordered statements, sources and context",
+    "runtimeScope": "selected records and previously reviewed baseline only",
+    "metadataExcluded": [
+      "delivery",
+      "baseline receipt",
+      "revision",
+      "capturedAt",
+      "digest chain metadata"
+    ],
+    "historyIntegrity": "verified chain; current evidence references revalidated; comparisons bound to exact captured/observed digests",
+    "safeFallback": "when unavailable, block; when no comparison or different hash, review authorized technical facet",
+    "manifestCompatibility": "existing source provenance and fingerprints preserved"
+  },
+  "validation": {
+    "postgresql": {
+      "forgePassed": 2,
+      "workspacePassed": 1,
+      "failed": 0,
+      "receiptOnlyCasesPerHost": 2,
+      "actualChangeCasesPerHost": 2,
+      "initialFacetRevision": 1,
+      "finalFacetRevision": 3,
+      "managementRevision": 1,
+      "cardRevision": 1,
+      "fixture": "isolated schema and temporary files; ordinary service and migrations; no external provider"
+    },
+    "knowledgeHostTests": {
+      "passed": 20,
+      "failed": 0
+    },
+    "coreGate": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-architecture-cycles",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "typechecks": [
+      "forge-api",
+      "workspace-api",
+      "workspace-web",
+      "rumo-api",
+      "gastro-api-build"
+    ],
+    "lint": [
+      "forge-api-affected",
+      "workspace-web-affected",
+      "gastro-api-core-gate"
+    ],
+    "functionalCatalogs": [
+      {
+        "runtime": "dev",
+        "observedAt": "2026-12-19T03:22:48.736Z",
+        "fingerprint": "4c861821315bfe7ce91583090cc9adafa46f2522204d86b4e81e22d3331131e1",
+        "plugins": 63,
+        "active": 45,
+        "recordKinds": 18,
+        "actions": 73,
+        "reviewedRules": 21,
+        "staleRules": 0,
+        "overviewBytes": 53833,
+        "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "prod",
+        "observedAt": "2026-12-19T03:22:48.772Z",
+        "fingerprint": "d73b62066c513dc18459e9650932a07716318547a0f8c54c0542ea654e7b5d61",
+        "plugins": 36,
+        "active": 36,
+        "recordKinds": 18,
+        "actions": 12,
+        "reviewedRules": 21,
+        "staleRules": 0,
+        "overviewBytes": 38814,
+        "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/prod/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "observedAt": "2026-12-19T03:22:48.821Z",
+        "fingerprint": "435758db56788615a1a26d58af0897a47a777c330dec6fe0bfd83be13e88220e",
+        "plugins": 31,
+        "active": 31,
+        "recordKinds": 35,
+        "actions": 1,
+        "reviewedRules": 8,
+        "staleRules": 0,
+        "overviewBytes": 36905,
+        "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "rumo",
+        "observedAt": "2026-12-19T03:22:48.860Z",
+        "fingerprint": "98410f3e0a6b265a191b8b223fad8f8e561df1242e8d7d7067ad8852a67967cf",
+        "plugins": 37,
+        "active": 37,
+        "recordKinds": 18,
+        "actions": 2,
+        "reviewedRules": 13,
+        "staleRules": 0,
+        "overviewBytes": 31642,
+        "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/rumo/overview.md",
+        "reused": false
+      }
+    ],
+    "liveReadBeforeReconciliation": [
+      {
+        "card": "e9f75a92-659a-47c8-b294-80388418739c",
+        "http": 200,
+        "status": "unavailable",
+        "facetRevision": 2
+      },
+      {
+        "card": "65b30c70-c729-4e9e-b949-56c9a45236d1",
+        "http": 200,
+        "status": "current",
+        "facetRevision": 1
+      }
+    ],
+    "desiredState": {
+      "spec": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V15.json",
+      "discrepancies": [],
+      "actions": [],
+      "psrStatus": "NOT_VERIFIED",
+      "observabilityEvidence": {
+        "status": "available",
+        "observedAt": "2026-12-19T03:24:14.580Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T03:24:14.580Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T03:24:14.580Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T03:24:14.580Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T03:24:14.580Z"
+          }
+        ]
+      },
+      "promotionReady": false
+    }
+  },
+  "limitations": [
+    "O teste de equivalência usa dados sintéticos e PostgreSQL real, sem alteração de Cards operacionais.",
+    "O hash compara igualdade rigorosa do material revisado. Alterações semanticamente equivalentes com texto diferente ou conflitos com interpretação contextual exigem avaliação; diferenças de fontes exigem revisão mesmo quando as afirmações coincidem.",
+    "O PSR permanece NOT_VERIFIED para promoção integral."
+  ]
+}

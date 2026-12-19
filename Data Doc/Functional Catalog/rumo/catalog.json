@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "rumo",
   "directory": "Data Doc/Functional Catalog/rumo",
-  "sourceCommit": "8397d95403e345ea74fae7fcd8836c0f926754e1",
-  "coreSourceVersion": "1.19.188",
+  "sourceCommit": "730280dd7819fa6894cddd965fb043d0cc6a3508",
+  "coreSourceVersion": "1.19.189",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -5972,8 +5972,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 211,
-          "sha256": "4b47099404c264cdbd4394b764f447e05018854aea9107c3b75c4daa6a0ee4da",
+          "line": 213,
+          "sha256": "686ee8c3e33132ddfa2c63d221c09e396b41b5e24bcc2d100fd2dedf5b520621",
           "status": "current"
         },
         {
@@ -6099,6 +6099,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "90e205d221a68928c0360090dc46b32d26159c4e0dd2788354b9cf6ad64a0f1d",
-  "capturedAt": "2026-12-19T03:01:29.753Z"
+  "fingerprint": "98410f3e0a6b265a191b8b223fad8f8e561df1242e8d7d7067ad8852a67967cf",
+  "capturedAt": "2026-12-19T03:22:48.858Z"
 }

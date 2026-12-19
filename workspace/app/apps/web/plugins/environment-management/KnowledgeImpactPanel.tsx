@@ -30,7 +30,7 @@ type KnowledgeReview = {
   observationHash: string;
   status: 'current' | 'changed' | 'unavailable';
   canReconcile: boolean;
-  records: { reference: string; status: 'current' | 'changed' | 'unavailable' }[];
+  records: { reference: string; status: 'current' | 'changed' | 'unavailable'; contentComparison?: { baselineContentHash: string; observedContentHash: string } }[];
 };
 const reviewLabels = { current: 'Vigente', changed: 'Alterado', unavailable: 'Indisponível' };
 const relationLabels: Record<string, string> = {
@@ -180,7 +180,7 @@ export function KnowledgeImpactPanel({ cardId }: { cardId: string }) {
       {reviewNotice && <p role="status" className="text-xs text-[#216e4e]">{reviewNotice}</p>}
       {review && <>
         <p className="text-xs text-[#626f86]">Desenvolvimento, revisão {review.developmentFacetRevision}. {review.records.length ? reviewLabels[review.status] : 'Nenhum registro de conhecimento selecionado.'}</p>
-        <ul className="space-y-1 text-xs">{review.records.map(record => <li key={record.reference} className="flex justify-between gap-3"><span className="break-all">{record.reference}</span><span className="shrink-0 font-semibold">{reviewLabels[record.status]}</span></li>)}</ul>
+        <ul className="space-y-1 text-xs">{review.records.map(record => <li key={record.reference} className="flex justify-between gap-3"><span className="break-all">{record.reference}</span><span className="shrink-0 font-semibold">{record.status === 'current' && record.contentComparison && record.contentComparison.baselineContentHash === record.contentComparison.observedContentHash ? 'Conteúdo equivalente' : reviewLabels[record.status]}</span></li>)}</ul>
         {review.canReconcile && <button type="button" disabled={reviewBusy} onClick={() => void loadReview(true)} className="rounded-md bg-[#0c66e4] px-3 py-2 text-xs font-semibold text-white disabled:opacity-50">Registrar nova revisão de Desenvolvimento</button>}
       </>}
     </div>

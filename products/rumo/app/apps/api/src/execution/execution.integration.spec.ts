@@ -134,8 +134,8 @@ test('PCE versions only a development facet with an observed reviewed knowledge 
     await writeFile(join(root,'.orbit/orbit.yaml'),'permissions: [filesystem.read]\nknowledge_retrieval:\n  records: [shared/fixture]\n');
     const directory=join(root,knowledgeRecordContract.recordDirectory('shared','fixture'));await mkdir(directory,{recursive:true});
     const path='docs/source.md';
-    async function publish(text:string,previous?:KnowledgeRecord){
-      const record=knowledgeRecordContract.buildKnowledgeRecord({runtime:'shared',key:'fixture',category:'engineering',delivery:{milestone:'fixture'},baseline:{},sources:[{path,hash:hashContextText(await readFile(join(root,path),'utf8'))}],context:[],statements:[text]},previous,new Date().toISOString());
+    async function publish(text:string,previous?:KnowledgeRecord,milestone='fixture'){
+      const record=knowledgeRecordContract.buildKnowledgeRecord({runtime:'shared',key:'fixture',category:'engineering',delivery:{milestone},baseline:{},sources:[{path,hash:hashContextText(await readFile(join(root,path),'utf8'))}],context:[],statements:[text]},previous,new Date().toISOString());
       await writeFile(join(directory,record.digest+'.json'),JSON.stringify(record,null,2)+'\n');return record;
     }
     await writeFile(join(root,path),'Initial reviewed source.');const first=await publish('Initial knowledge.');
@@ -148,6 +148,10 @@ test('PCE versions only a development facet with an observed reviewed knowledge 
     try{await client.query('BEGIN');await client.query("INSERT INTO card_runs(id,card_id,project_id,user_id,executor,action,status,input,request_key,finished_at,card_revision) VALUES($1,$2,$3,$4,'fixture','execute','success',$5::jsonb,'captured',now(),1)",[runId,card,projectId,user,JSON.stringify({development_facet:facet})]);await new ContextManifestRepository(db).store(client,manifest);await client.query('COMMIT');}catch(error){await client.query('ROLLBACK');throw error;}finally{client.release();}
     const request=(review:Awaited<ReturnType<CardExecutionService['knowledgeConsistency']>>)=>({run_id:runId,observation_hash:review.observationHash,expected_card_revision:review.cardRevision,expected_development_facet_revision:review.developmentFacetRevision});
     const current=await service.knowledgeConsistency(card,user,runId);assert.equal(current.status,'current');assert.equal((await service.reconcileKnowledgeConsistency(card,user,request(current))).changed,false);
+    const metadataOnly=await publish('Initial knowledge.',first,'receipt-refresh');
+    assert.notEqual(metadataOnly.digest,first.digest);
+    const equivalent=await service.knowledgeConsistency(card,user,runId);assert.equal(equivalent.status,'current');assert.equal(equivalent.records[0].observedDigest,metadataOnly.digest);assert.ok(equivalent.records[0].contentComparison);assert.equal(equivalent.records[0].contentComparison?.baselineContentHash,equivalent.records[0].contentComparison?.observedContentHash);assert.equal(equivalent.canReconcile,false);
+    assert.equal((await service.reconcileKnowledgeConsistency(card,user,request(equivalent))).changed,false);assert.equal((await readDevelopmentSnapshot(db,card))?.revision,1);
     await writeFile(join(root,path),'Revised source.');const stale=await service.knowledgeConsistency(card,user,runId);assert.equal(stale.status,'unavailable');
     const historical=await service.knowledgeHistory(card,user,{reference:'shared/fixture',run_id:runId,query:'Initial'});
     assert.equal(historical.digest,first.digest);assert.equal(historical.mode,'historical-reference-only');assert.equal(historical.execution?.runId,runId);assert.equal(historical.execution?.cardRevision,1);assert.match(historical.results[0].text,/Initial knowledge/);
@@ -155,7 +159,7 @@ test('PCE versions only a development facet with an observed reviewed knowledge 
     await assert.rejects(()=>service.knowledgeHistory(card,user,{reference:'shared/fixture',run_id:randomUUID(),query:'Initial'}),/histórica indisponível/);
     await assert.rejects(()=>service.knowledgeHistory(card,user,{reference:'shared/fixture',run_id:runId,revision:1,query:'Initial'}),/inválida/);
     await assert.rejects(()=>service.reconcileKnowledgeConsistency(card,user,request(stale)),/indisponível/);
-    const second=await publish('Revised knowledge.',first);const changed=await service.knowledgeConsistency(card,user,runId);assert.equal(changed.status,'changed');assert.equal(changed.records[0].observedDigest,second.digest);assert.ok(changed.canReconcile);
+    const second=await publish('Initial knowledge.',metadataOnly);const changed=await service.knowledgeConsistency(card,user,runId);assert.equal(changed.status,'changed');assert.equal(changed.records[0].observedDigest,second.digest);assert.ok(changed.canReconcile);
     const old=await service.knowledgeHistory(card,user,{reference:'shared/fixture',revision:1,query:'Initial'});assert.equal(old.digest,first.digest);assert.equal(old.execution,null);
     await assert.rejects(()=>service.knowledgeHistory(card,randomUUID(),{reference:'shared/fixture',digest:first.digest,query:'Initial'}));
     await assert.rejects(()=>service.reconcileKnowledgeConsistency(card,user,request(current)),/mudou/);
@@ -163,7 +167,9 @@ test('PCE versions only a development facet with an observed reviewed knowledge 
     assert.equal((await service.runDetail(runId,user)).freshness,'stale');
     const replay=await service.reconcileKnowledgeConsistency(card,user,request(changed));assert.equal(replay.replayed,true);assert.equal(replay.revision,2);
     const aligned=await service.knowledgeConsistency(card,user,runId);assert.equal(aligned.status,'current');assert.equal(aligned.records[0].baselineDigest,second.digest);
-    await writeFile(join(root,path),'Another reviewed source.');const third=await publish('Another revision.',second);
+    const metadataAgain=await publish('Initial knowledge.',second,'receipt-refresh-after-review');
+    const equivalentAgain=await service.knowledgeConsistency(card,user,runId);assert.equal(equivalentAgain.status,'current');assert.equal(equivalentAgain.records[0].baselineDigest,second.digest);assert.equal(equivalentAgain.records[0].observedDigest,metadataAgain.digest);assert.equal((await service.reconcileKnowledgeConsistency(card,user,request(equivalentAgain))).revision,2);
+    const third=await publish('Another revision.',metadataAgain);
     const changedAgain=await service.knowledgeConsistency(card,user,runId);assert.equal(changedAgain.records[0].observedDigest,third.digest);assert.equal(changedAgain.records[0].baselineDigest,second.digest);
     assert.equal((await service.reconcileKnowledgeConsistency(card,user,request(changedAgain))).revision,3);
     const latest=await readDevelopmentSnapshot(db,card);assert.equal(latest?.revision,3);assert.deepEqual(latest?.content,content);assert.equal(latest?.content_hash,facet.content_hash);

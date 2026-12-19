@@ -14,9 +14,10 @@ import {buildKnowledgeGraph,knowledgeRelationKinds,traverseKnowledgeGraph,type K
 import {posix} from 'node:path';
 import type {AgentKnowledgeSelector} from './agent-resolution-policy';
 import type {AgentKnowledgeEvidence} from './agent-resolution';
+import type {KnowledgeRevisionComparison} from './knowledge-consistency';
 
-export type KnowledgeHostOptions={projects:ProjectRegistry;project:Project;user:string;workspaceId?:string|null;permissions:string[];signal?:AbortSignal;demand?:DemandKnowledgeIdentity};
-export type KnowledgeCandidateCatalog={schemaVersion:1;policyId:'orbit-knowledge-catalog/1';policyHash:string;catalogHash:string;candidates:KnowledgeCandidate[];graph?:KnowledgeGraph;functionalGraph?:{status:'current'|'unavailable';recordDigest?:string;entities?:number;relations?:number};semanticSourceIds?:string[];unavailableReviewedRecords?:string[]};
+export type KnowledgeHostOptions={projects:ProjectRegistry;project:Project;user:string;workspaceId?:string|null;permissions:string[];signal?:AbortSignal;demand?:DemandKnowledgeIdentity;comparisonBaselines?:ReadonlyMap<string,string>};
+export type KnowledgeCandidateCatalog={schemaVersion:1;policyId:'orbit-knowledge-catalog/1';policyHash:string;catalogHash:string;candidates:KnowledgeCandidate[];graph?:KnowledgeGraph;functionalGraph?:{status:'current'|'unavailable';recordDigest?:string;entities?:number;relations?:number};semanticSourceIds?:string[];unavailableReviewedRecords?:string[];revisionComparisons?:KnowledgeRevisionComparison[]};
 const active=(signal?:AbortSignal)=>{if(signal?.aborted)throw new Error('Preparação do conhecimento interrompida.');};
 const semantic=(source:ContextSource)=>Object.fromEntries(Object.entries(source).filter(([key])=>key!=='observedAt'));
 
@@ -130,7 +131,7 @@ export async function prepareKnowledgeCandidates(options:KnowledgeHostOptions):P
  const {projects,project,user,signal}=options,scope={workspaceId:options.workspaceId??null};active(signal);
  await projects.revalidateSelection(project,user,[],scope);await projects.configurationSource(project,user,scope);active(signal);
  const configured=policy(project),policyHash=hashContextValue(configured),candidates:KnowledgeCandidate[]=[],references=new Map<string,string>(),reviewedSources=new Map<string,string[]>();
- const unavailableReviewedRecords:string[]=[];
+ const unavailableReviewedRecords:string[]=[],revisionComparisons:KnowledgeRevisionComparison[]=[];
  let functionalRecord: {current:NonNullable<Awaited<ReturnType<typeof readCurrentKnowledgeRecord>>>;sourceId:string}|undefined;
  for(const reference of configured.documents){
   active(signal);const [kind,id]=reference.split('/') as ['knowledge'|'rules'|'skills',string],document=await projects.document(project,kind,id);active(signal);
@@ -152,9 +153,10 @@ export async function prepareKnowledgeCandidates(options:KnowledgeHostOptions):P
  }
  if(options.permissions.includes('filesystem.read'))for(const reference of configured.records??[]){
   active(signal);
-  const current=await readCurrentKnowledgeRecord(project.root,reference,orbitContextRuntime);
+  const current=await readCurrentKnowledgeRecord(project.root,reference,orbitContextRuntime,options.comparisonBaselines?.get(reference));
   active(signal);
   if(!current){unavailableReviewedRecords.push(reference);continue;}
+  if(current.comparison)revisionComparisons.push(current.comparison);
   const selected=await projects.fileSource(project,current.path,user,scope,{required:false,type:'knowledge_record',selectionReason:'knowledge_retrieval_candidate'});
   if(selected.source.provenance?.rawHash!==current.rawHash)throw new Error('O registro de conhecimento mudou durante a preparação.');
   const source={...selected.source,version:'sha256:'+current.rawHash,provenance:{...selected.source.provenance,
@@ -209,7 +211,7 @@ export async function prepareKnowledgeCandidates(options:KnowledgeHostOptions):P
   }
  }
  const graph=buildKnowledgeGraph(ordered.map(candidate=>candidate.source),relations,entities);
- return {schemaVersion:1,policyId:'orbit-knowledge-catalog/1',policyHash,catalogHash:hashContextValue({policyHash,sources:ordered.map(c=>({source:semantic(c.source),authorizationPolicy:c.authorizationPolicy})),...(graph?{graphHash:graph.hash}:{})}),candidates:ordered,...(graph?{graph}:{}),...(functionalGraph?{functionalGraph}:{}),...((configured.semanticSources??[]).length?{semanticSourceIds:(configured.semanticSources??[]).flatMap(reference=>references.get(reference)??[])}:{}),...(unavailableReviewedRecords.length?{unavailableReviewedRecords}:{})};
+ return {schemaVersion:1,policyId:'orbit-knowledge-catalog/1',policyHash,catalogHash:hashContextValue({policyHash,sources:ordered.map(c=>({source:semantic(c.source),authorizationPolicy:c.authorizationPolicy})),...(graph?{graphHash:graph.hash}:{})}),candidates:ordered,...(graph?{graph}:{}),...(functionalGraph?{functionalGraph}:{}),...((configured.semanticSources??[]).length?{semanticSourceIds:(configured.semanticSources??[]).flatMap(reference=>references.get(reference)??[])}:{}),...(unavailableReviewedRecords.length?{unavailableReviewedRecords}:{}),...(revisionComparisons.length?{revisionComparisons}:{})};
 }
 /** Rebuild only the explicit catalog to reauthorize both selected and omitted
  * candidates. A corpus change may change ranking and cannot update an old run. */

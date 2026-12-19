@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "reviewedRecords": [
+    {
+      "reference": "dev/forge-codex-mcp-execution",
+      "revision": 14,
+      "digest": "6dfc4bed1eeaa877aa6e444777e766ac730c34cca7f2e37b1dd72eff35d4b377",
+      "path": "Data Doc/Knowledge Records/dev/forge-codex-mcp-execution/6dfc4bed1eeaa877aa6e444777e766ac730c34cca7f2e37b1dd72eff35d4b377.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "dev/prompt-engine-reconciliation",
+      "revision": 19,
+      "digest": "fe727d95b7bf1ff10a2c44674abb4f0d6cd0a2daf71d628b94b36c8acdabbb89",
+      "path": "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/fe727d95b7bf1ff10a2c44674abb4f0d6cd0a2daf71d628b94b36c8acdabbb89.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/workspace-deterministic-execution",
+      "revision": 15,
+      "digest": "c2f19d1a72344371323bca4216aa8e76e77441f28566c9f2ee5cb95f6a5dfe68",
+      "path": "Data Doc/Knowledge Records/prod/workspace-deterministic-execution/c2f19d1a72344371323bca4216aa8e76e77441f28566c9f2ee5cb95f6a5dfe68.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/workspace-engineering-console",
+      "revision": 15,
+      "digest": "92c1f19b6994280cfd4bc81d1b6d9443fc52125c297a419eb70fac3126930635",
+      "path": "Data Doc/Knowledge Records/prod/workspace-engineering-console/92c1f19b6994280cfd4bc81d1b6d9443fc52125c297a419eb70fac3126930635.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 37,
+      "digest": "a3946712a5a9be98ccf9bd480ac7140f5fa8280d9849513d99c50f1be3f641af",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/a3946712a5a9be98ccf9bd480ac7140f5fa8280d9849513d99c50f1be3f641af.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/context-governance",
+      "revision": 21,
+      "digest": "3dd388a2bed7ff6c7aba761b46ceadf5317d761d487136b6e05fb27a79952dd3",
+      "path": "Data Doc/Knowledge Records/shared/context-governance/3dd388a2bed7ff6c7aba761b46ceadf5317d761d487136b6e05fb27a79952dd3.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 38,
+      "digest": "de7cc3fa0a03395050b1955cb66f154c0754dd0c14bcc0cb52f78ac443d6360c",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/de7cc3fa0a03395050b1955cb66f154c0754dd0c14bcc0cb52f78ac443d6360c.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/integrated-execution-read",
+      "revision": 16,
+      "digest": "37e04b48f6e73589b8d133cb992c6622068aeba4dd690bc864f74860b2dc3201",
+      "path": "Data Doc/Knowledge Records/shared/integrated-execution-read/37e04b48f6e73589b8d133cb992c6622068aeba4dd690bc864f74860b2dc3201.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/integrated-run-result",
+      "revision": 11,
+      "digest": "c527e773993938cfd2211e686ea07d24b208e8bf9a235431255b66e5059e86ef",
+      "path": "Data Doc/Knowledge Records/shared/integrated-run-result/c527e773993938cfd2211e686ea07d24b208e8bf9a235431255b66e5059e86ef.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/knowledge-reconciliation",
+      "revision": 36,
+      "digest": "b37e09d8ad55be6f9c90f42183cb5930ff1ea18edb5f798ad0b7f958c3e03971",
+      "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/b37e09d8ad55be6f9c90f42183cb5930ff1ea18edb5f798ad0b7f958c3e03971.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/live-model-evals",
+      "revision": 14,
+      "digest": "251c7bd494ea47b52c9010bc9a196b0ac23fd6031d9b123925851d02bfef706e",
+      "path": "Data Doc/Knowledge Records/shared/live-model-evals/251c7bd494ea47b52c9010bc9a196b0ac23fd6031d9b123925851d02bfef706e.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/operational-memory",
+      "revision": 17,
+      "digest": "c0568a88db311e06664179674bc3179914462607e663837d3468c528227d231a",
+      "path": "Data Doc/Knowledge Records/shared/operational-memory/c0568a88db311e06664179674bc3179914462607e663837d3468c528227d231a.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/plugin-lifecycle-discovery",
+      "revision": 13,
+      "digest": "33a224f95b4b7ba5e1fe6db3dd4ef4bf398e1d7609237814d9d2631b1dc9dfc2",
+      "path": "Data Doc/Knowledge Records/shared/plugin-lifecycle-discovery/33a224f95b4b7ba5e1fe6db3dd4ef4bf398e1d7609237814d9d2631b1dc9dfc2.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/scaffold-inventory",
+      "revision": 28,
+      "digest": "61fd4aac1cb28dbf23881705161aa9c3d6eb17fcabe050f0ed6e7cfced3b6612",
+      "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/61fd4aac1cb28dbf23881705161aa9c3d6eb17fcabe050f0ed6e7cfced3b6612.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+      "revision": 23,
+      "digest": "1930390249e195a7f8b5c6ef915995e21f19e6344c73ccf2b47666f2fa517bc2",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/1930390249e195a7f8b5c6ef915995e21f19e6344c73ccf2b47666f2fa517bc2.json",
+      "status": "reviewed"
+    }
+  ],
+  "functionalCatalogs": [
+    {
+      "runtime": "dev",
+      "path": "Data Doc/Knowledge Records/dev/functional-catalog/5483cb65be43e7d411381829b8d04fc83f9ed962cc1b00c7dd6d7471b679d416.json",
+      "revision": 34,
+      "digest": "5483cb65be43e7d411381829b8d04fc83f9ed962cc1b00c7dd6d7471b679d416",
+      "sources": 84,
+      "context": 5
+    },
+    {
+      "runtime": "prod",
+      "path": "Data Doc/Knowledge Records/prod/functional-catalog/689143839820ba67c8c0c1701ca867ca8c00144081e9a4964001de985aebbeae.json",
+      "revision": 33,
+      "digest": "689143839820ba67c8c0c1701ca867ca8c00144081e9a4964001de985aebbeae",
+      "sources": 70,
+      "context": 5
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/33487c38f5545c66ea77ab76d6655500b687329206e9c9878e72d6ccce181fae.json",
+      "revision": 32,
+      "digest": "33487c38f5545c66ea77ab76d6655500b687329206e9c9878e72d6ccce181fae",
+      "sources": 26,
+      "context": 5
+    },
+    {
+      "runtime": "rumo",
+      "path": "Data Doc/Knowledge Records/rumo/functional-catalog/360794c073546c6c7d29fc9c6b3b5503fb0019e46e1debf3fbf5070c4386ecde.json",
+      "revision": 32,
+      "digest": "360794c073546c6c7d29fc9c6b3b5503fb0019e46e1debf3fbf5070c4386ecde",
+      "sources": 49,
+      "context": 5
+    }
+  ],
+  "currentRecords": 29,
+  "staleRecords": 0,
+  "reviewPlan": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  },
+  "registryKnowledge": {
+    "status": "current",
+    "reference": "shared/architecture-registry-and-scaffold",
+    "revision": 37,
+    "digest": "a3946712a5a9be98ccf9bd480ac7140f5fa8280d9849513d99c50f1be3f641af",
+    "recordHash": "f6aa619a56ab8b7a9c9cb9bc26cbf7ad316646475cc40b99d80f2fcf2276eb9f",
+    "sources": [
+      {
+        "path": "tools/orbit/architecture/registry.mjs",
+        "sha256": "f2c4a3b1c4820e9c2bc86dd439b140f6bed26669cb86e77677bfc06478fb1909"
+      },
+      {
+        "path": "tools/orbit/architecture/component-metadata.mjs",
+        "sha256": "9a92a9733f0f778047104d7016fa9489a7657b42dcf9d7a9f3069003c5fc71ba"
+      }
+    ],
+    "authority": "delivery-review-receipt"
+  },
+  "efficiencyRegisterCheck": "passed",
+  "operationalCardReconciliation": {
+    "cardId": "e9f75a92-659a-47c8-b294-80388418739c",
+    "runId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+    "baselineRevision": 2,
+    "finalRevision": 3,
+    "contentHashUnchanged": true,
+    "managementRevision": 1,
+    "cardRevision": 1,
+    "runStatus": "success",
+    "observedContentComparison": {
+      "reference": "shared/integrated-execution-read",
+      "baselineDigest": "8b8ff488dbf06f55aaf5f082edbd0692dc4d88908d8a1dfde672a7663c1d9dba",
+      "observedDigest": "37e04b48f6e73589b8d133cb992c6622068aeba4dd690bc864f74860b2dc3201",
+      "baselineContentHash": "cab43db322c3edf2be331a0ea8a6fef33d731ecc774980249a6c52ef6dc5b1e0",
+      "observedContentHash": "fc6c7a564ede574d5e18931676ab1c294b1b2d6d5e51d1f58985b803363918cf"
+    },
+    "status": "current",
+    "appliedHttp": 201,
+    "replayed": true
+  },
+  "limitations": [
+    "A revisão compartilhada de eficiência preserva o recibo histórico de gate de demanda nas revisões anteriores ao selecionar o conjunto atual de fontes dentro do limite de 100 referências.",
+    "O Card operacional é a demanda sintética existente de prova da execução integrada. O caso de recibo equivalente foi exercitado nos dois serviços sobre PostgreSQL descartável."
+  ]
+}
