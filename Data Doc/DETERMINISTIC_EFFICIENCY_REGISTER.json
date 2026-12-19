@@ -488,6 +488,28 @@
       "evidence": [
         "Data Doc/GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "oam-observed-dependency-analysis-reuse",
+      "scope": "Três inventários do broker na janela real de 720 horas; total de arquivos comparado a análises únicas, baseline sem reaproveitamento inferida por contagem.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 7626,
+      "after": 2328,
+      "evidence": [
+        "Data Doc/GOAL_001_TOOL_RESOURCE_OBSERVATION_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "oam-observed-knowledge-plan-source-reuse",
+      "scope": "Plano OKE na janela real de 720 horas; total de verificações comparado às observações únicas, baseline sem reaproveitamento inferida por contagem.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 1009,
+      "after": 387,
+      "evidence": [
+        "Data Doc/GOAL_001_TOOL_RESOURCE_OBSERVATION_EVIDENCE.json"
+      ]
     }
   ]
 }

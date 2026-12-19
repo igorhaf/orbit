@@ -323,3 +323,32 @@ test('OAM projects the recovery parent, specialist attempt and intervention with
     assert.equal((await architectureSnapshot(db,card,null,{...filters,cardScope:[foreign]})).events.length,0);
   }finally{await client.query('ROLLBACK');client.release();await pool.end()}
 });
+
+test('OAM aggregates observed file reads and reuse of local tool analyses without result contents',{skip:!process.env.DATABASE_URL},async()=>{
+  const {Pool}=await import('pg'),{randomUUID}=await import('node:crypto');
+  const pool=new Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:3000}),client=await pool.connect();
+  try{
+    await client.query('BEGIN');
+    await client.query('CREATE TEMP TABLE card_runs ON COMMIT DROP AS SELECT * FROM public.card_runs WHERE false');
+    await client.query('CREATE TEMP TABLE workspace_codex_runs ON COMMIT DROP AS SELECT * FROM public.workspace_codex_runs WHERE false');
+    const [card,foreign,project,run,foreignRun]=Array.from({length:5},()=>randomUUID());
+    const tool=(name:string,data:unknown,status='completed')=>({type:'local-tool',label:name,value:{schemaVersion:1,tool:name,status,durationMs:1,inputBytes:20,resultBytes:Buffer.byteLength(JSON.stringify(data)),exitCode:null,data}});
+    const outputs=[tool('inspect-file',{bytes:123,path:'fixture-private-path'}),tool('inspect-file',{bytes:'500'}),tool('inspect-file',{bytes:4},'failed'),
+      tool('dependency-inventory',{scan:{files:10,parsed:3,reused:7}}),tool('dependency-inventory',{scan:{files:8,parsed:6,reused:6}}),
+      tool('knowledge-review-plan',{observations:{sourceChecks:15,uniqueSourceObservations:4,reusedSourceObservations:11}})];
+    await client.query(`INSERT INTO card_runs(id,card_id,project_id,card_revision,agent,executor,action,status,stage,input,output,metadata,created_at,finished_at) VALUES
+      ($1,$3,$5,1,'fixture','plugin','execute','completed','completed','{}',$6,'{}',now(),now()),
+      ($2,$4,$5,1,'fixture','plugin','execute','completed','completed','{}',$7,'{}',now(),now())`,[run,foreignRun,card,foreign,project,{outputs},{outputs:[tool('inspect-file',{bytes:999})]}]);
+    const db={query:async(sql:string,params:unknown[])=>(await client.query(sql,params)).rows} as unknown as Db;
+    const snapshot=await architectureSnapshot(db,card,run,{hours:24,product:'forge',component:'tools',cardScope:[card]});
+    assert.equal(snapshot.status,'available');assert.equal(snapshot.events.length,6);
+    const metrics=snapshot.metrics.find(row=>row.component==='tools')?.operationCounters;assert.ok(metrics);
+    assert.deepEqual([metrics.toolFileBytesRead.sum,metrics.toolFileBytesRead.known],[123,1]);
+    assert.deepEqual([metrics.toolSourceFiles.sum,metrics.toolSourcesParsed.sum,metrics.toolSourcesReused.sum,metrics.toolSourcesReused.known],[10,3,7,1]);
+    assert.deepEqual([metrics.toolKnowledgeSourceChecks.sum,metrics.toolKnowledgeUniqueSources.sum,metrics.toolKnowledgeReusedSources.sum],[15,4,11]);
+    assert.equal(metrics.toolsExecuted.sum,6);assert.equal(metrics.toolFailures.sum,1);
+    assert.doesNotMatch(JSON.stringify(snapshot),/fixture-private-path/);
+    const denied=await architectureSnapshot(db,card,run,{hours:24,product:'forge',component:'tools',cardScope:[foreign]});
+    assert.equal(denied.events.length,0);assert.equal(denied.metrics.length,0);
+  }finally{await client.query('ROLLBACK');client.release();await pool.end();}
+});

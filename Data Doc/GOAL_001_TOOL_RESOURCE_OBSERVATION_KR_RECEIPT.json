@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "reviewedRecords": [
+    {
+      "reference": "dev/forge-codex-mcp-execution",
+      "revision": 13,
+      "digest": "eac3fb4f19a4d20394048271a43dcb706077d2a9427ca92b4adf88a1eea6d0d6",
+      "path": "Data Doc/Knowledge Records/dev/forge-codex-mcp-execution/eac3fb4f19a4d20394048271a43dcb706077d2a9427ca92b4adf88a1eea6d0d6.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/budget-window-observability",
+      "revision": 14,
+      "digest": "5086e636c09aa7fe3ce5a0bd7f5234c25f19fa623c100b4495c7d0ad348ffbc5",
+      "path": "Data Doc/Knowledge Records/prod/budget-window-observability/5086e636c09aa7fe3ce5a0bd7f5234c25f19fa623c100b4495c7d0ad348ffbc5.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 37,
+      "digest": "5f112988341cacd92394a470238a15b6205755051ac59f1dfa062416ed010879",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/5f112988341cacd92394a470238a15b6205755051ac59f1dfa062416ed010879.json",
+      "status": "reviewed"
+    }
+  ],
+  "functionalCatalogs": [
+    {
+      "runtime": "dev",
+      "path": "Data Doc/Knowledge Records/dev/functional-catalog/6c6f2e8df64397e07c05e6fd79a3eaf85e4394e20de8cd58632fdb431c7101c6.json",
+      "revision": 33,
+      "digest": "6c6f2e8df64397e07c05e6fd79a3eaf85e4394e20de8cd58632fdb431c7101c6",
+      "sources": 82,
+      "context": 5
+    },
+    {
+      "runtime": "prod",
+      "path": "Data Doc/Knowledge Records/prod/functional-catalog/19c581477c3c25631c4f9bdedea96798acb8a7ca41f525027b06a1c21e1802c2.json",
+      "revision": 32,
+      "digest": "19c581477c3c25631c4f9bdedea96798acb8a7ca41f525027b06a1c21e1802c2",
+      "sources": 67,
+      "context": 5
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/f40164ff28560de6a82d799c6607f2b2bd062e96b8f80b44230e6d9a0b7aac14.json",
+      "revision": 31,
+      "digest": "f40164ff28560de6a82d799c6607f2b2bd062e96b8f80b44230e6d9a0b7aac14",
+      "sources": 26,
+      "context": 5
+    },
+    {
+      "runtime": "rumo",
+      "path": "Data Doc/Knowledge Records/rumo/functional-catalog/106384c972517699276b1df3f03171f734739122f89150c0964ca3aaa7fe41a0.json",
+      "revision": 31,
+      "digest": "106384c972517699276b1df3f03171f734739122f89150c0964ca3aaa7fe41a0",
+      "sources": 49,
+      "context": 5
+    }
+  ],
+  "currentRecords": 29,
+  "staleRecords": 0,
+  "reviewPlan": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  },
+  "registryKnowledge": {
+    "status": "current",
+    "reference": "shared/architecture-registry-and-scaffold",
+    "revision": 36,
+    "digest": "62fc58009ac4ca45e238fd206657d7e8f4ec6ca4ee2057b8a3dfa8ae6657a2e5",
+    "recordHash": "f6bef2b496472f0227746836140cd7b40e2d435ceaaa8b66733167bf4564d92c",
+    "sources": [
+      {
+        "path": "tools/orbit/architecture/registry.mjs",
+        "sha256": "f2c4a3b1c4820e9c2bc86dd439b140f6bed26669cb86e77677bfc06478fb1909"
+      },
+      {
+        "path": "tools/orbit/architecture/component-metadata.mjs",
+        "sha256": "9a92a9733f0f778047104d7016fa9489a7657b42dcf9d7a9f3069003c5fc71ba"
+      }
+    ],
+    "authority": "delivery-review-receipt"
+  },
+  "efficiencyRegisterCheck": "passed",
+  "limitations": [
+    "A revisão compartilhada referencia a fonte canônica da ferramenta e a evidência sanitizada dos hosts. O recibo de gate histórico de observabilidade de conexões foi preservado nas revisões anteriores para respeitar o limite de 100 referências."
+  ]
+}

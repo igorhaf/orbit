@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T03:02:26.995891+00:00",
+  "baselineCommit": "8397d95403e345ea74fae7fcd8836c0f926754e1",
+  "sources": [
+    {
+      "path": "forge/app/apps/api/src/architecture-operations.ts",
+      "sha256": "d5ff6c3dde4987e6e489c82da83ac8d2423c32d831f4bdc745d573f672218f84"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.spec.ts",
+      "sha256": "c42bca5261eb8c56b4d85c8ae420b410b8341a39e0761172cc0dbcb22800580b"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
+      "sha256": "e3b83762f9bf48a2c6b680af96dc4aebdd27e4a0d35600d0c2e9c309b469242f"
+    }
+  ],
+  "live": {
+    "http": 200,
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "windowHours": 720,
+    "metrics": {
+      "toolFileBytesRead": {
+        "sum": 621,
+        "known": 3
+      },
+      "toolSourceFiles": {
+        "sum": 7626,
+        "known": 3
+      },
+      "toolSourcesParsed": {
+        "sum": 2328,
+        "known": 3
+      },
+      "toolSourcesReused": {
+        "sum": 5298,
+        "known": 3
+      },
+      "toolKnowledgeSourceChecks": {
+        "sum": 1009,
+        "known": 1
+      },
+      "toolKnowledgeUniqueSources": {
+        "sum": 387,
+        "known": 1
+      },
+      "toolKnowledgeReusedSources": {
+        "sum": 622,
+        "known": 1
+      }
+    },
+    "toolEventCount": 19
+  },
+  "comparisons": [
+    {
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "description": "Análises únicas observadas em três inventários comparadas ao total de arquivos sem reaproveitamento.",
+      "before": 7626,
+      "after": 2328,
+      "avoided": 5298,
+      "reductionPercent": 69.47
+    },
+    {
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "description": "Observações únicas de fonte no plano de revisão comparadas ao total de verificações sem reaproveitamento.",
+      "before": 1009,
+      "after": 387,
+      "avoided": 622,
+      "reductionPercent": 61.65
+    }
+  ],
+  "validation": {
+    "postgresql": "ephemeral full Forge schema, transaction rollback for fixture",
+    "tests": 33,
+    "passed": 31,
+    "failed": 0,
+    "skipped": 2,
+    "forgeOamPassed": 19,
+    "typechecks": [
+      "forge-api",
+      "workspace-web"
+    ],
+    "lint": [
+      "forge-api-affected",
+      "workspace-web-affected"
+    ],
+    "functionalCatalogs": [
+      {
+        "runtime": "dev",
+        "observedAt": "2026-12-19T03:01:29.676Z",
+        "fingerprint": "7cc811e967c2a2f87a399031d69f0b7a61f9eca663ab321d35673c49ecd76e8b",
+        "plugins": 63,
+        "active": 45,
+        "recordKinds": 18,
+        "actions": 73,
+        "reviewedRules": 20,
+        "staleRules": 0,
+        "overviewBytes": 53092,
+        "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "prod",
+        "observedAt": "2026-12-19T03:01:29.704Z",
+        "fingerprint": "23c9d511f2fe11cb4c3f5c8dd5a45b8d5a7fdd38803330675619ace5dc3aa8c7",
+        "plugins": 36,
+        "active": 36,
+        "recordKinds": 18,
+        "actions": 12,
+        "reviewedRules": 20,
+        "staleRules": 0,
+        "overviewBytes": 37989,
+        "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/prod/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "observedAt": "2026-12-19T03:01:29.730Z",
+        "fingerprint": "766c4e48547cd64bd32ba65f2c865161f198fd55effdda653ba701580257fd8e",
+        "plugins": 31,
+        "active": 31,
+        "recordKinds": 35,
+        "actions": 1,
+        "reviewedRules": 8,
+        "staleRules": 0,
+        "overviewBytes": 36905,
+        "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "rumo",
+        "observedAt": "2026-12-19T03:01:29.755Z",
+        "fingerprint": "90e205d221a68928c0360090dc46b32d26159c4e0dd2788354b9cf6ad64a0f1d",
+        "plugins": 37,
+        "active": 37,
+        "recordKinds": 18,
+        "actions": 2,
+        "reviewedRules": 13,
+        "staleRules": 0,
+        "overviewBytes": 31642,
+        "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/rumo/overview.md",
+        "reused": false
+      }
+    ]
+  },
+  "limitations": [
+    "Bytes lidos representam apenas a aplicação no caminho de inspeção observado. I/O físico, cache de páginas e CPU por processo filho continuam indisponíveis.",
+    "As comparações são contagens de trabalho evitado a partir dos recibos existentes, sem inferência de tempo, custo ou tokens.",
+    "Histórico sem medição válida é omitido dos contadores de reaproveitamento ou preservado como desconhecido."
+  ]
+}

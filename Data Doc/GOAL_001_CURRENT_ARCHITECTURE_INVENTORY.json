@@ -8,7 +8,7 @@
     "parsed": 782,
     "reused": 1789
   },
-  "sourceFingerprint": "e2c43a933aabf3582b1687a0f8e9ee3df065bd2aaa440c225ce051585c29b4da",
+  "sourceFingerprint": "3799bc62853e0902a614f664225dd99db5c9f0b0a92bbc889755f5a2eb008dd7",
   "nodes": 4120,
   "edges": 10059,
   "edgeCounts": {
@@ -9227,25 +9227,25 @@
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "variable",
           "name": "localToolReceiptsCte",
-          "line": 61
+          "line": 73
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "variable",
           "name": "localToolEventsSql",
-          "line": 75
+          "line": 87
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "type",
           "name": "OperationCounters",
-          "line": 80
+          "line": 92
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
           "kind": "variable",
           "name": "operationWindowCtes",
-          "line": 82
+          "line": 94
         },
         {
           "file": "forge/app/apps/api/src/architecture-run-link.ts",
@@ -138671,7 +138671,7 @@
   "cycleGate": "passed",
   "boundaryGate": "passed",
   "ok": true,
-  "capturedAt": "2026-12-19T02:56:52.038576+00:00",
+  "capturedAt": "2026-12-19T03:02:26.995891+00:00",
   "baseline": "bbfc0ad8afeacb27e0d0ff7980367cb3e2e484b5",
   "validation": {
     "cycleGate": "passed",
@@ -138679,7 +138679,8 @@
     "sharedProjection": "passed",
     "pluginCompatibility": "passed",
     "domainPolicy": "Data Doc/GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json",
-    "forgeLint": "passed"
+    "forgeLint": "passed",
+    "toolResourceObservation": "passed"
   },
   "knownLimitations": [
     "As arestas de módulos configurados representam possíveis destinos. Carregadores indiretos e efeitos semânticos exigem evidência própria. Responsabilidades mistas permanecem sob revisão."
