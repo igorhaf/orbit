@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "baseline": "94a00fa8bf11f06622b2f5faaf02a43f2c3e600d",
+  "status": "validated-local-fixtures-and-live-read-contract",
+  "capturedAt": "2026-12-19T09:20:01.597695+00:00",
+  "versions": {
+    "core": "1.19.212",
+    "observability": "1.0.45"
+  },
+  "changes": [
+    "Projeção opcional de medição comum para Google Calendar, autorização Google e Microsoft Graph em quatro hosts, preservando a autorização, retries existentes e leituras. A resposta do endpoint de autenticação omite os dois volumes.",
+    "Spider mede o transporte efetivamente despachado após as verificações de destino. O GET público OLX e as operações de navegador têm componentes próprios. Recibos de navegador incluem estado observado e duração, sem URL, status HTTP, bytes ou dados de sessão.",
+    "Perdas de fila, recibos inválidos, encerramento e inserções sem confirmação são resumidos em um recibo idempotente. O coletor preserva o ID até obter confirmação e aplica a mesma retenção de 30 dias.",
+    "Forge agrega a observação nativa dos quatro produtos. Workspace inclui o subsistema e filtros, fontes assinadas respeitam o isolamento por produto e não atribuem operações globais a Cards.",
+    "Entradas 331 em Workspace/Gastro e 332 em todos, com verificação dos backups, preservação de contagens e histórico de migrações."
+  ],
+  "validation": {
+    "focusedTests": {
+      "byRuntime": {
+        "dev": {
+          "pass": 53,
+          "fail": 0,
+          "skipped": 0
+        },
+        "prod": {
+          "pass": 13,
+          "fail": 0,
+          "skipped": 0
+        },
+        "rumo": {
+          "pass": 24,
+          "fail": 0,
+          "skipped": 0
+        },
+        "gastro-oceanica": {
+          "pass": 13,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "passed": 103,
+      "failed": 0,
+      "skipped": 0
+    },
+    "fixtureResults": [
+      {
+        "runtime": "dev",
+        "migration": "332_integration_observation_coverage.sql",
+        "idempotent": true,
+        "checksum": "bfbaefa43319d0f554cae774f3a47277ab5f4d8d61922eedceda77caffe4fa83"
+      },
+      {
+        "runtime": "dev",
+        "scopedNativeTransport": true
+      },
+      {
+        "runtime": "rumo",
+        "migration": "332_integration_observation_coverage.sql",
+        "idempotent": true,
+        "checksum": "bfbaefa43319d0f554cae774f3a47277ab5f4d8d61922eedceda77caffe4fa83"
+      },
+      {
+        "runtime": "rumo",
+        "scopedNativeTransport": true
+      },
+      {
+        "runtime": "prod",
+        "migration": "332_integration_observation_coverage.sql",
+        "idempotent": true,
+        "checksum": "bfbaefa43319d0f554cae774f3a47277ab5f4d8d61922eedceda77caffe4fa83"
+      },
+      {
+        "runtime": "prod",
+        "scopedNativeTransport": true
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "migration": "332_integration_observation_coverage.sql",
+        "idempotent": true,
+        "checksum": "bfbaefa43319d0f554cae774f3a47277ab5f4d8d61922eedceda77caffe4fa83"
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "scopedNativeTransport": true
+      }
+    ],
+    "browserFixture": {
+      "preflightWithoutObservation": true,
+      "operationReceiptInsensitive": true,
+      "actualBrowserLaunched": false
+    },
+    "liveMigrations": [
+      {
+        "runtime": "dev",
+        "status": "applied",
+        "checksum": "bfbaefa43319d0f554cae774f3a47277ab5f4d8d61922eedceda77caffe4fa83",
+        "backupVerified": true,
+        "countsPreserved": true,
+        "counts": {
+          "users": 1,
+          "boards": 2,
+          "cards": 1,
+          "vault_items": 0,
+          "extension_records": 0
+        }
+      },
+      {
+        "runtime": "prod",
+        "status": "applied",
+        "checksum": "bfbaefa43319d0f554cae774f3a47277ab5f4d8d61922eedceda77caffe4fa83",
+        "backupVerified": true,
+        "countsPreserved": true,
+        "acceptedHistorical": [
+          "226_board_project_environment.sql"
+        ],
+        "counts": {
+          "users": 2,
+          "boards": 12,
+          "cards": 500,
+          "vault_items": 2,
+          "extension_records": 0
+        }
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "status": "applied",
+        "checksum": "bfbaefa43319d0f554cae774f3a47277ab5f4d8d61922eedceda77caffe4fa83",
+        "backupVerified": true,
+        "countsPreserved": true,
+        "acceptedHistorical": [],
+        "counts": {
+          "users": 140,
+          "boards": 2,
+          "cards": 1,
+          "vault_items": 0,
+          "extension_records": 240
+        }
+      },
+      {
+        "runtime": "rumo",
+        "status": "applied",
+        "checksum": "bfbaefa43319d0f554cae774f3a47277ab5f4d8d61922eedceda77caffe4fa83",
+        "backupVerified": true,
+        "countsPreserved": true,
+        "acceptedHistorical": [],
+        "counts": {
+          "users": 2,
+          "boards": 2,
+          "cards": 1,
+          "vault_items": 0,
+          "extension_records": 0
+        }
+      }
+    ],
+    "liveFilters": [
+      {
+        "product": "forge",
+        "component": "spider",
+        "http": 200,
+        "status": "available",
+        "events": 0,
+        "metricBuckets": 0,
+        "scopeMatches": true
+      },
+      {
+        "product": "forge",
+        "component": "integration_collector",
+        "http": 200,
+        "status": "available",
+        "events": 0,
+        "metricBuckets": 0,
+        "scopeMatches": true
+      },
+      {
+        "product": "workspace",
+        "component": "google_calendar",
+        "http": 200,
+        "status": "available",
+        "events": 0,
+        "metricBuckets": 0,
+        "scopeMatches": true
+      },
+      {
+        "product": "gastro-oceanica",
+        "component": "microsoft_graph",
+        "http": 200,
+        "status": "available",
+        "events": 0,
+        "metricBuckets": 0,
+        "scopeMatches": true
+      },
+      {
+        "product": "rumo",
+        "component": "olx_browser",
+        "http": 200,
+        "status": "available",
+        "events": 0,
+        "metricBuckets": 0,
+        "scopeMatches": true
+      },
+      {
+        "product": "rumo",
+        "component": "olx_https",
+        "http": 200,
+        "status": "available",
+        "events": 0,
+        "metricBuckets": 0,
+        "scopeMatches": true
+      },
+      {
+        "product": "rumo",
+        "component": "google_authorization",
+        "http": 200,
+        "status": "available",
+        "events": 0,
+        "metricBuckets": 0,
+        "scopeMatches": true
+      }
+    ],
+    "dsr": {
+      "schemaVersion": 1,
+      "operation": "desired-state-reconciliation",
+      "readOnly": true,
+      "written": false,
+      "authority": "approved",
+      "desiredSource": "GOAL - 001; sucessão de V29 com observação opcional de Google, Microsoft, Spider, OLX e perdas, incluindo migrations aditivas 331/332.",
+      "psrGit": {
+        "head": "94a00fa8bf11f06622b2f5faaf02a43f2c3e600d",
+        "branch": "main",
+        "workingTreeChangeCount": 81
+      },
+      "state": "DESIRED_CHECKS_ALIGNED",
+      "independentDesiredState": true,
+      "psrStatus": "NOT_VERIFIED",
+      "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "runtimeHealth": {
+        "status": "aligned",
+        "scope": [
+          "dev",
+          "prod",
+          "gastro-oceanica",
+          "rumo"
+        ],
+        "authority": "local-http-authenticated-catalog-lifecycle-read-only-db"
+      },
+      "observabilityEvidence": {
+        "status": "available",
+        "observedAt": "2026-12-19T09:19:02.274Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T09:19:02.274Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T09:19:02.274Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T09:19:02.274Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T09:19:02.274Z"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "actions": [],
+      "actionOrder": [],
+      "actionGraphStatus": "ACYCLIC",
+      "limitations": [
+        "live-state-not-fully-verified",
+        "catalog-excludes-hidden-plugins",
+        "automatic-actions-require-a-verified-write-plan",
+        "other-actions-require-independent-review"
+      ]
+    },
+    "firstLiveHealthObservation": {
+      "status": "not-verified",
+      "discrepancies": 0
+    },
+    "coreGate": {
+      "status": "passed",
+      "commandsPassed": 7,
+      "unitPassed": 576,
+      "unitSkipped": 4,
+      "hostContractsPassed": 9
+    },
+    "typecheck": {
+      "apiRuntimes": [
+        "dev",
+        "prod",
+        "rumo",
+        "gastro-oceanica"
+      ],
+      "workspaceWeb": "passed"
+    },
+    "lint": {
+      "files": 43,
+      "commandsPassed": 5,
+      "warnings": 0
+    },
+    "architecture": {
+      "classified": 2928,
+      "nodes": 4287,
+      "unclassified": 1359,
+      "distinctUnclassified": 426,
+      "cycleGate": "passed",
+      "boundaryGate": "passed",
+      "registryNodes": 131,
+      "registryRelations": 268,
+      "views": 25
+    },
+    "functionalCatalogs": [
+      {
+        "runtime": "dev",
+        "path": "Data Doc/Knowledge Records/dev/functional-catalog/0691ec214c7cd1187ca104346fdb1b5f5c8546be47f1ac14b10d360dbc8416f4.json",
+        "revision": 50,
+        "digest": "0691ec214c7cd1187ca104346fdb1b5f5c8546be47f1ac14b10d360dbc8416f4",
+        "sources": 97,
+        "context": 3
+      },
+      {
+        "runtime": "prod",
+        "path": "Data Doc/Knowledge Records/prod/functional-catalog/1b71345a21e218d27af6e65316f475cfd7d2c32fe562b5359a4fa0b218c8bafc.json",
+        "revision": 49,
+        "digest": "1b71345a21e218d27af6e65316f475cfd7d2c32fe562b5359a4fa0b218c8bafc",
+        "sources": 81,
+        "context": 5
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/adc0980c3307aa1ebc7e01400adc656df1f240e6456c5a9f51009eec84a14135.json",
+        "revision": 47,
+        "digest": "adc0980c3307aa1ebc7e01400adc656df1f240e6456c5a9f51009eec84a14135",
+        "sources": 26,
+        "context": 5
+      },
+      {
+        "runtime": "rumo",
+        "path": "Data Doc/Knowledge Records/rumo/functional-catalog/bb27799ad08576a7d9b7733cc1970e9446c26b0ebebdbf798da0c45137dd24b2.json",
+        "revision": 47,
+        "digest": "bb27799ad08576a7d9b7733cc1970e9446c26b0ebebdbf798da0c45137dd24b2",
+        "sources": 53,
+        "context": 5
+      }
+    ],
+    "correctedDuringValidation": [
+      "A fixture de descarte precisava de UUID explícito no typecheck; corrigida e reexecutada nos quatro bancos descartáveis.",
+      "A primeira verificação do ledger exigia igualdade simples. Workspace tem a substituição 226 já autorizada pelo contrato de equivalência. O reteste usou essa regra e preservou o checksum aplicado.",
+      "DSR obteve inicialmente fontes disponíveis com saúde não verificada. Após a estabilização dos runtimes, o reteste confirmou saúde alinhada."
+    ]
+  },
+  "limits": [
+    "Nenhum navegador ou fornecedor real foi acionado. Sete leituras assinadas responderam 200 com zero eventos desses filtros. Dados de métricas e estados do navegador foram produzidos apenas com fixtures.",
+    "A instrumentação mede latência e corpos de aplicação ou duração do navegador, sem atribuir recursos de subprocessos compartilhados, bytes de rede/TLS, credenciais ou tokens faturados.",
+    "Uma escrita sem confirmação pode ter sido persistida. Relatórios em memória podem se perder com parada abrupta. As políticas de retenção das demais fontes e métricas por operação continuam parciais."
+  ],
+  "sourceHashes": {
+    "forge/app/apps/api/src/architecture-observability.spec.ts": "4288062a3fea4193ba42c5211dcfcb8d6ee23fb86c7253b46b30d347932835ca",
+    "forge/app/apps/api/src/architecture-observability.ts": "d45721917637e7301e4577b8eaf6334ac65d525451f63d877fd5dcedb4d4e295",
+    "forge/app/apps/api/src/calendar/google-calendar.plugin.ts": "5bbc7a993facaad0268440ea631457ec0d05f107c1d5139a162d1520f791ecda",
+    "forge/app/apps/api/src/calendar/microsoft-graph.ts": "e7b4650f3b30f72c4427c5954fe74b803c77191240fea9d59eee6a4bc0ac9e12",
+    "forge/app/apps/api/src/google/credentials.ts": "5b47417a7f935bc77228b4a568b52b4ef7f4279f44359eb9a91d9b52d857314d",
+    "forge/app/apps/api/src/integration-observation-collector.spec.ts": "b45a8037b1c92cde7d4857cb0cec5041daec017676d0ee8f13ad170afdd35210",
+    "forge/app/apps/api/src/integration-observation-collector.ts": "796330b8532a72b0d7f3513c1cdc919d1a286778cf71e6f5fa8abe691de58f65",
+    "forge/app/apps/api/src/plugins/external-project-spider/crawler.ts": "b5fd0f5eea269cfea366d5b70fb74f07208e3eef3b97e65bef236a79dc7b82ae",
+    "forge/app/apps/api/src/plugins/external-project-spider/spider.service.ts": "2659bfc04232d4c42e7d55cb4d1f5707c4099d5754219b394ac1fa5234a0d203",
+    "forge/app/apps/api/src/plugins/external-project-spider/spider.spec.ts": "f800c3f076cb0691d5a55d1f482808bb8438895f16b91865697a446897d4dc43",
+    "forge/app/apps/api/src/plugins/integration-observation.ts": "f5af90b8b08d3fa8a524010101e86e8da989b9dce60c5fe2614ba889a65be0bf",
+    "forge/app/apps/api/src/product-observability-contract.ts": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22",
+    "forge/app/orbit.shared-lock.json": "0902179527d8920fa376c08beb8a13d47c4397953cd18fefe936a9565ccc2f0d",
+    "orbit.workspace.json": "c02bb1c500bc4cba95f7634951db71f1ab2ef91034b659f18f6ae9a6c8ddd91c",
+    "packages/orbit-core/package.json": "044d1716c684633eeb3931c629c81bde88a75af34d327f29c55f4324cbc19577",
+    "packages/orbit-core/scaffold/product-manifest.json": "b688a8b00db530885d811a7401213b21e65b686e3da96920c75d48a29d41b2b6",
+    "packages/orbit-core/src/calendar/google-calendar.plugin.ts": "5bbc7a993facaad0268440ea631457ec0d05f107c1d5139a162d1520f791ecda",
+    "packages/orbit-core/src/calendar/microsoft-graph.ts": "e7b4650f3b30f72c4427c5954fe74b803c77191240fea9d59eee6a4bc0ac9e12",
+    "packages/orbit-core/src/google/credentials.ts": "5b47417a7f935bc77228b4a568b52b4ef7f4279f44359eb9a91d9b52d857314d",
+    "packages/orbit-core/src/plugins/external-project-spider/crawler.ts": "b5fd0f5eea269cfea366d5b70fb74f07208e3eef3b97e65bef236a79dc7b82ae",
+    "packages/orbit-core/src/plugins/integration-observation.ts": "f5af90b8b08d3fa8a524010101e86e8da989b9dce60c5fe2614ba889a65be0bf",
+    "packages/orbit-observability/package.json": "02ed3563665740ad2fa03ecd2d8a8436d724b1dcfccb2c7a7c3bba1f890062fb",
+    "packages/orbit-observability/src/contract.ts": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22",
+    "packages/orbit-observability/src/integration-observation-collector.spec.ts": "b45a8037b1c92cde7d4857cb0cec5041daec017676d0ee8f13ad170afdd35210",
+    "packages/orbit-observability/src/integration-observation-collector.ts": "796330b8532a72b0d7f3513c1cdc919d1a286778cf71e6f5fa8abe691de58f65",
+    "packages/orbit-observability/src/product-native-observability.ts": "97655da9c32747f0df0519543d6a9fa6358459a7102d3a6b3fde31bfe518ec63",
+    "products/gastro-oceanica/app/apps/api/src/calendar/google-calendar.plugin.ts": "5bbc7a993facaad0268440ea631457ec0d05f107c1d5139a162d1520f791ecda",
+    "products/gastro-oceanica/app/apps/api/src/calendar/microsoft-graph.ts": "e7b4650f3b30f72c4427c5954fe74b803c77191240fea9d59eee6a4bc0ac9e12",
+    "products/gastro-oceanica/app/apps/api/src/google/credentials.ts": "5b47417a7f935bc77228b4a568b52b4ef7f4279f44359eb9a91d9b52d857314d",
+    "products/gastro-oceanica/app/apps/api/src/main.ts": "878713181c95ea6e1f882b4a12f9329a49e6c7f86e057ef29087a94f08808ebe",
+    "products/gastro-oceanica/app/apps/api/src/product-native-observability.ts": "97655da9c32747f0df0519543d6a9fa6358459a7102d3a6b3fde31bfe518ec63",
+    "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22",
+    "products/gastro-oceanica/app/orbit.shared-lock.json": "62b8e00eb51df6b63cd9819524f28637ed521b29179f253124dfa3bf39bf9536",
+    "products/rumo/app/apps/api/src/calendar/google-calendar.plugin.ts": "5bbc7a993facaad0268440ea631457ec0d05f107c1d5139a162d1520f791ecda",
+    "products/rumo/app/apps/api/src/calendar/microsoft-graph.ts": "e7b4650f3b30f72c4427c5954fe74b803c77191240fea9d59eee6a4bc0ac9e12",
+    "products/rumo/app/apps/api/src/google/credentials.ts": "5b47417a7f935bc77228b4a568b52b4ef7f4279f44359eb9a91d9b52d857314d",
+    "products/rumo/app/apps/api/src/integration-observation-collector.spec.ts": "b45a8037b1c92cde7d4857cb0cec5041daec017676d0ee8f13ad170afdd35210",
+    "products/rumo/app/apps/api/src/integration-observation-collector.ts": "796330b8532a72b0d7f3513c1cdc919d1a286778cf71e6f5fa8abe691de58f65",
+    "products/rumo/app/apps/api/src/plugins/external-project-spider/crawler.ts": "b5fd0f5eea269cfea366d5b70fb74f07208e3eef3b97e65bef236a79dc7b82ae",
+    "products/rumo/app/apps/api/src/plugins/integration-observation.ts": "f5af90b8b08d3fa8a524010101e86e8da989b9dce60c5fe2614ba889a65be0bf",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts": "2b652fded5514cf7e940e1215d2bbb4fdcb1c24548638c39fccb0e4863b912c3",
+    "products/rumo/app/apps/api/src/product-native-observability.ts": "97655da9c32747f0df0519543d6a9fa6358459a7102d3a6b3fde31bfe518ec63",
+    "products/rumo/app/apps/api/src/product-observability-contract.ts": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22",
+    "products/rumo/app/apps/api/src/rumo-marketplace-observability.spec.ts": "4814a3c28835eacc74e9d37df70d52e7b870243f705b02c65a39528c22faa910",
+    "products/rumo/app/orbit.shared-lock.json": "020d6047d34f097a911c43146e714fd03f90592ce073ea988c068ad641085288",
+    "tools/orbit/architecture/component-metadata.mjs": "c8474244744b474a6358d144b66fed1c13b6228f708d90ef0a0441e6e97c0731",
+    "tools/orbit/architecture/registry.mjs": "08be481a3b33555f2f62c2a596e0fa2d98788b33f72ed78517dc2c2c38e1aa9f",
+    "workspace/app/apps/api/src/calendar/google-calendar.plugin.ts": "5bbc7a993facaad0268440ea631457ec0d05f107c1d5139a162d1520f791ecda",
+    "workspace/app/apps/api/src/calendar/microsoft-graph.ts": "e7b4650f3b30f72c4427c5954fe74b803c77191240fea9d59eee6a4bc0ac9e12",
+    "workspace/app/apps/api/src/google/credentials.ts": "5b47417a7f935bc77228b4a568b52b4ef7f4279f44359eb9a91d9b52d857314d",
+    "workspace/app/apps/api/src/main.ts": "82f2f1db402fc32c7e1e98c6493cdade979a1f57f463351a8a604620774b3ca5",
+    "workspace/app/apps/api/src/product-observability-contract.ts": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22",
+    "workspace/app/apps/api/src/workspace-native-observability.ts": "0fd8f312fa5d2120afef8439af611c0901cd8393576e9e4c132ecccac81c0581",
+    "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx": "054f3729626f2e6ab90dab8b7faf88f4fe594bebb24ad6e0046a302fdcf964c9",
+    "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts": "949f51c9c46a56985d6e87b49bdbfa9a5cd99e10ac466832482a698a30803df8",
+    "workspace/app/apps/web/public/architecture-registry.json": "78f8def93737e1af84e25fb04fc3df9a95962de0881234051fbdc4bb380b9c5d",
+    "workspace/app/orbit.shared-lock.json": "b9acac6bbb0160d8b3415e9c6f36b36a1b1e1c5cfb6707131ef8f95610ab5db7",
+    "forge/app/apps/api/sql/migrations/332_integration_observation_coverage.sql": "bfbaefa43319d0f554cae774f3a47277ab5f4d8d61922eedceda77caffe4fa83",
+    "packages/orbit-observability/sql/migrations/332_integration_observation_coverage.sql": "bfbaefa43319d0f554cae774f3a47277ab5f4d8d61922eedceda77caffe4fa83",
+    "products/gastro-oceanica/app/apps/api/sql/migrations/331_integration_transport_observations.sql": "3884db03e95e6d076ac5c4380c683d3799945dbfd2ca3fdd88bcbeb549d85c53",
+    "products/gastro-oceanica/app/apps/api/sql/migrations/332_integration_observation_coverage.sql": "bfbaefa43319d0f554cae774f3a47277ab5f4d8d61922eedceda77caffe4fa83",
+    "products/gastro-oceanica/app/apps/api/src/integration-observation-collector.spec.ts": "b45a8037b1c92cde7d4857cb0cec5041daec017676d0ee8f13ad170afdd35210",
+    "products/gastro-oceanica/app/apps/api/src/integration-observation-collector.ts": "796330b8532a72b0d7f3513c1cdc919d1a286778cf71e6f5fa8abe691de58f65",
+    "products/gastro-oceanica/app/apps/api/src/plugins/integration-observation.ts": "f5af90b8b08d3fa8a524010101e86e8da989b9dce60c5fe2614ba889a65be0bf",
+    "products/rumo/app/apps/api/sql/migrations/332_integration_observation_coverage.sql": "bfbaefa43319d0f554cae774f3a47277ab5f4d8d61922eedceda77caffe4fa83",
+    "workspace/app/apps/api/sql/migrations/331_integration_transport_observations.sql": "3884db03e95e6d076ac5c4380c683d3799945dbfd2ca3fdd88bcbeb549d85c53",
+    "workspace/app/apps/api/sql/migrations/332_integration_observation_coverage.sql": "bfbaefa43319d0f554cae774f3a47277ab5f4d8d61922eedceda77caffe4fa83",
+    "workspace/app/apps/api/src/integration-observation-collector.spec.ts": "b45a8037b1c92cde7d4857cb0cec5041daec017676d0ee8f13ad170afdd35210",
+    "workspace/app/apps/api/src/integration-observation-collector.ts": "796330b8532a72b0d7f3513c1cdc919d1a286778cf71e6f5fa8abe691de58f65",
+    "workspace/app/apps/api/src/plugins/integration-observation.ts": "f5af90b8b08d3fa8a524010101e86e8da989b9dce60c5fe2614ba889a65be0bf"
+  }
+}

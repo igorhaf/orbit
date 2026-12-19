@@ -1,10 +1,11 @@
 import { createHash } from 'node:crypto';
-import { HttpException, Inject, Injectable, OnModuleInit } from '@nestjs/common';
+import { HttpException, Inject, Injectable, OnModuleInit, Optional } from '@nestjs/common';
 import { AccessService } from '../../access/access';
 import { Db } from '../../db';
 import { PluginRegistry } from '../../execution/registries';
 import { CodexAiService } from '../ai/codex-provider';
 import { canonicalCrawlUrl, fetchPublicPage, MAX_SPIDER_DEPTH, MAX_SPIDER_PAGES, parsePublicDocument, redactSensitiveText, resolvePublicHttpTarget } from './crawler';
+import {INTEGRATION_OBSERVER,type IntegrationObserver} from '../integration-observation';
 import { EXTERNAL_PROJECT_SPIDER_ID } from './definition';
 import { ICLINIC_COMPONENTS, ICLINIC_EVIDENCE_CLASSES, ICLINIC_REFERENCE, validateIclinicDemand } from './saas/iclinic';
 
@@ -21,6 +22,7 @@ export class ExternalProjectSpiderService implements OnModuleInit {
     @Inject(AccessService) private readonly access: AccessService,
     @Inject(PluginRegistry) private readonly plugins: PluginRegistry,
     @Inject(CodexAiService) private readonly ai: CodexAiService,
+    @Optional() @Inject(INTEGRATION_OBSERVER) private readonly observer?:IntegrationObserver,
   ) {}
 
   async onModuleInit() {
@@ -97,7 +99,7 @@ export class ExternalProjectSpiderService implements OnModuleInit {
         visited.add(url);
         await this.db.query('UPDATE external_spider_jobs SET pages_seen=$2,updated_at=now() WHERE id=$1', [job.id, visited.size]);
         try {
-          const response = await fetchPublicPage(url, job.allowed_hostname);
+          const response = await fetchPublicPage(url, job.allowed_hostname,{observer:this.observer});
           const parsed = parsePublicDocument(response.body, response.url);
           const excerpt = parsed.text.slice(0, 1800);
           const digest = createHash('sha256').update(response.body).digest('hex');

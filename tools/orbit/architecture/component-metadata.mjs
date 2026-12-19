@@ -110,6 +110,10 @@ export const componentMetadata = [
  ['settings','plugins','Oferecer contratos de configuração reutilizáveis.','Configuração e permissões','Configurações vigentes'],
  ['notifications','plugins','Publicar notificações de operações autorizadas.','Eventos e destinatário','Alertas'],
  ['spider','plugins','Acessar projetos externos pelos contratos de integração.','Solicitação e autorização','Resultado externo normalizado'],
+ ['integration_collector','telemetry','Persistir lotes de observações e contabilizar perdas do coletor.','Recibos limitados e contagens de perdas','Histórico operacional'],
+ ['google_calendar','plugins','Operar agendas Google por conexão autorizada.','Calendários, eventos e permissões','Resposta de agenda'],
+ ['google_authorization','plugins','Gerenciar consentimento e renovação Google.','Escopo autorizado e conexão','Conexão ou token ao cliente autorizado'],
+ ['microsoft_graph','plugins','Operar os serviços Microsoft Graph pelos escopos concedidos.','Conexão e solicitação Graph','Resposta do serviço'],
  ['rumo_calendar','rumo','Organizar agenda e eventos do Rumo.','Eventos e permissões','Agenda'],
  ['rumo_notebooks','rumo','Gerenciar cadernos do Rumo.','Anotações e permissões','Cadernos'],
  ['rumo_planner','rumo','Gerenciar planejamento pessoal.','Itens de planejamento','Planejador'],
@@ -204,6 +208,7 @@ export const contractReferences = {
 
 // These are references to specific recorded checks, not blanket validation of each component.
 export const validationGroups = [
+ [['integration_collector','google_calendar','google_authorization','microsoft_graph','spider','olx_https','olx_browser','telemetry','oam'],'GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json'],
  [['cards','workspace_cards','task_cards','market_cards'],'GOAL_004_REPORT.md'],
  [['cards','workspace_cards','task_cards','market_cards','rumo_tasks','rumo_marketplace','projection'], 'GOAL_001_CARDS_MODULAR_EVIDENCE.json'],
  [['card_succession'],'GOAL_001_GLOBAL_REGRESSION_EVIDENCE.json'],
@@ -293,7 +298,7 @@ export const validationGroups = [
 // indicates instrumentation exists; an empty result does not prove an operation occurred.
 export const telemetryBindings = {
  discovery_journal:['discovery_journal'], discovery_review:['discovery_review'],
- psr:['psr'], dsr:['dsr'], kr:['kr'], oke:['oke'], diff:['da'], orchestrator:['orchestrator'], registered_collaboration:['orchestrator','router','budget'], controlled_recovery:['recovery'], arp:['arp'], router:['router'], budget:['budget'], operational_agents:['operational_agents'], prompt_engine:['prompt_engine'], olx:['marketplace'], olx_official:['olx_official'], rumo_finance:['rumo_finance'], trello:['trello'], delivery:['delivery'], gate:['gate'], bridge:['context-bridge'], cc:['context-compiler'], compactor:['compactor'], card_dependencies:['card_dependencies'], dependency_snapshot:['card_dependencies'], card_succession:['card_succession'], tools:['tools'], independent_validation:['independent_validation'], lexical:['lexical'], semantic:['semantic'], graph:['graph'], knowledge_record_host:['knowledge_record_host'], memory:['memory'],
+ psr:['psr'], dsr:['dsr'], kr:['kr'], oke:['oke'], diff:['da'], orchestrator:['orchestrator'], registered_collaboration:['orchestrator','router','budget'], controlled_recovery:['recovery'], arp:['arp'], router:['router'], budget:['budget'], operational_agents:['operational_agents'], prompt_engine:['prompt_engine'], olx:['marketplace'], olx_official:['olx_official'], rumo_finance:['rumo_finance'], trello:['trello'], integration_collector:['integration_collector'], google_calendar:['google_calendar'], google_authorization:['google_authorization'], microsoft_graph:['microsoft_graph'], spider:['spider'], olx_https:['olx_https'], olx_browser:['olx_browser'], delivery:['delivery'], gate:['gate'], bridge:['context-bridge'], cc:['context-compiler'], compactor:['compactor'], card_dependencies:['card_dependencies'], dependency_snapshot:['card_dependencies'], card_succession:['card_succession'], tools:['tools'], independent_validation:['independent_validation'], lexical:['lexical'], semantic:['semantic'], graph:['graph'], knowledge_record_host:['knowledge_record_host'], memory:['memory'],
 };
 
 // Inherited architectural invariants from the approved Goal. Keep them distinct

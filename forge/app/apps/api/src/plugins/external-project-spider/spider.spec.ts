@@ -29,11 +29,13 @@ test('only public HTTP(S) URLs without credentials, query, fragment or nonstanda
 
 test('redirects are revalidated and never allowed to escape the exact host allowlist', async () => {
   let calls = 0;
+  const statuses:Array<number|null>=[];
   const transport = async (target: { url: URL }) => {
     calls++;
     return { url: target.url.toString(), status: 302, contentType: 'text/html', body: Buffer.alloc(0), location: 'https://other.example/private' };
   };
-  await assert.rejects(() => fetchPublicPage('https://public.example/start', 'public.example', { resolver: publicResolver('public.example') as never, transport: transport as never }), UnsafeSpiderTargetError);
+  await assert.rejects(() => fetchPublicPage('https://public.example/start', 'public.example', { resolver: publicResolver('public.example') as never, transport: transport as never, observer:event=>statuses.push(event.statusCode) }), UnsafeSpiderTargetError);
+  assert.deepEqual(statuses,[302]);
   assert.equal(calls, 1);
 });
 

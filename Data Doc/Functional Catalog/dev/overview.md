@@ -1,6 +1,6 @@
 # Catálogo funcional · dev
 
-Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.211. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.212. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/dev/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -257,7 +257,7 @@ Rotas de propriedade declarada observadas 13; exemplos GET /mail/:provider/messa
 ## google_calendar · Google Calendar
 
 Versão 1.0.0 · active. Descrição não declarada.
-Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/calendar/google-calendar.plugin.ts:1061.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/calendar/google-calendar.plugin.ts:1063.
 Capacidades Ler eventos (calendar.events.read); Alterar eventos (calendar.events.write); Consultar disponibilidade (calendar.availability.read).
 Ações Listar calendários (google_calendar.list_calendars) [calendar.events.read]; Listar eventos (google_calendar.list_events) [calendar.events.read]; Obter evento (google_calendar.get_event) [calendar.events.read]; Criar evento (google_calendar.create_event) [calendar.events.write]; Atualizar evento (google_calendar.update_event) [calendar.events.write]; Excluir evento (google_calendar.delete_event) [calendar.events.write]; Consultar disponibilidade (google_calendar.get_availability) [calendar.availability.read].
 Interfaces declaradas Calendar /calendar; Google Calendar /calendar?settings=google_calendar.

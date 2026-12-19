@@ -1,6 +1,6 @@
 import {runtimeResourceHistory} from './runtime-resource-history';
 import type {Db} from './db';
-import {captureRuntimeResources,contextTransferEventsSql,compactionWindowCtes,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,budgetWindowCtes,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,retrievalObservationEventsSql,retrievalWindowCtes,modelBudgetEventsSql,recoveryEventsSql,modelCostReceiptsCtes,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql} from './product-observability-contract';
+import {captureRuntimeResources,contextTransferEventsSql,compactionWindowCtes,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,budgetWindowCtes,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,retrievalObservationEventsSql,retrievalWindowCtes,modelBudgetEventsSql,recoveryEventsSql,modelCostReceiptsCtes,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql,integrationTransportEventsSql,integrationTransportWindowCtes} from './product-observability-contract';
 
 export type NativeObservabilityFilters={cardId?:string;runId?:string;component?:string;agent?:string;model?:string;hours:number;cardScope?:string[];operationMode?:ObservabilityOperationMode;subsystem?:ObservabilitySubsystem};
 
@@ -17,6 +17,8 @@ export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityF
       FROM card_runs WHERE COALESCE(finished_at,started_at,created_at)>=${since} AND (NOT (COALESCE(metadata,'{}'::jsonb) ? 'forge_remote') OR metadata #>> '{forge_remote,state}'='dispatch_failed')
       UNION ALL
       ${integrationGateEventsSql('workspace')}
+        UNION ALL
+        ${integrationTransportEventsSql('workspace')}
         UNION ALL
         ${agentResolutionEventsSql('workspace')}
         UNION ALL
@@ -68,7 +70,7 @@ export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityF
       ) observed_card(card_id,card_revision,phase) WHERE s.created_at>=${since}
     ) observed WHERE ($1::uuid IS NULL OR card_id=$1::uuid) AND ($2::uuid IS NULL OR run_id=$2::uuid)
       AND ($3::text IS NULL OR component=$3::text) AND ($4::text IS NULL OR agent=$4::text) AND ($5::text IS NULL OR model=$5::text)
-      ${observabilityScopeSql('workspace',7,8,9,true)}
+      ${observabilityScopeSql('workspace',7,8,9,true,true)}
   `;
   const rows=await db.query<{events:unknown[];metrics:unknown[];connections:ConnectionWindowMetric[];modelCostReceipts:unknown[]}>(`
     WITH filtered AS MATERIALIZED (${observedSql}),
@@ -77,6 +79,7 @@ export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityF
       ${compactionWindowCtes()},
       ${retrievalWindowCtes()},
       ${budgetWindowCtes(true)},
+      ${integrationTransportWindowCtes()},
     recent AS (SELECT * FROM filtered ORDER BY observed_at DESC,id DESC LIMIT 100),
     bucketed AS (
       SELECT product,component,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,observed_at) AS bucket,
@@ -87,7 +90,7 @@ export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityF
       FROM filtered GROUP BY product,component,bucket
     )
     SELECT (SELECT COALESCE(jsonb_agg(to_jsonb(recent) ORDER BY observed_at DESC,id DESC),'[]'::jsonb) FROM recent) AS events,
-      (SELECT COALESCE(jsonb_agg(to_jsonb(bucketed)||CASE WHEN budget_buckets.budget IS NOT NULL THEN jsonb_build_object('budget',budget_buckets.budget) ELSE '{}'::jsonb END||CASE WHEN compaction_buckets.counters IS NOT NULL THEN jsonb_build_object('operationCounters',compaction_buckets.counters) ELSE '{}'::jsonb END||CASE WHEN retrieval_buckets.counters IS NOT NULL THEN jsonb_build_object('operationCounters',retrieval_buckets.counters) ELSE '{}'::jsonb END ORDER BY bucketed.bucket,bucketed.product,bucketed.component),'[]'::jsonb) FROM bucketed LEFT JOIN budget_buckets ON bucketed.component='budget' AND budget_buckets.product=bucketed.product AND budget_buckets.bucket=bucketed.bucket LEFT JOIN compaction_buckets ON bucketed.component='compactor' AND compaction_buckets.product=bucketed.product AND compaction_buckets.bucket=bucketed.bucket LEFT JOIN retrieval_buckets ON retrieval_buckets.component=bucketed.component AND retrieval_buckets.product=bucketed.product AND retrieval_buckets.bucket=bucketed.bucket) AS metrics,
+      (SELECT COALESCE(jsonb_agg(to_jsonb(bucketed)||CASE WHEN budget_buckets.budget IS NOT NULL THEN jsonb_build_object('budget',budget_buckets.budget) ELSE '{}'::jsonb END||CASE WHEN compaction_buckets.counters IS NOT NULL THEN jsonb_build_object('operationCounters',compaction_buckets.counters) ELSE '{}'::jsonb END||CASE WHEN retrieval_buckets.counters IS NOT NULL THEN jsonb_build_object('operationCounters',retrieval_buckets.counters) ELSE '{}'::jsonb END||CASE WHEN integration_buckets.counters IS NOT NULL THEN jsonb_build_object('operationCounters',integration_buckets.counters) ELSE '{}'::jsonb END ORDER BY bucketed.bucket,bucketed.product,bucketed.component),'[]'::jsonb) FROM bucketed LEFT JOIN budget_buckets ON bucketed.component='budget' AND budget_buckets.product=bucketed.product AND budget_buckets.bucket=bucketed.bucket LEFT JOIN compaction_buckets ON bucketed.component='compactor' AND compaction_buckets.product=bucketed.product AND compaction_buckets.bucket=bucketed.bucket LEFT JOIN retrieval_buckets ON retrieval_buckets.component=bucketed.component AND retrieval_buckets.product=bucketed.product AND retrieval_buckets.bucket=bucketed.bucket LEFT JOIN integration_buckets ON integration_buckets.product=bucketed.product AND integration_buckets.component=bucketed.component AND integration_buckets.bucket=bucketed.bucket) AS metrics,
       ${connectionWindowSelect},
       (SELECT COALESCE(jsonb_agg(to_jsonb(cost) ORDER BY "observedAt" DESC,"eventId" DESC),'[]'::jsonb) FROM (SELECT * FROM model_cost_receipts ORDER BY "observedAt" DESC,"eventId" DESC LIMIT 100) cost) AS "modelCostReceipts"
   `,[cardId,runId,component,agent,model,hours,cardScope,operationMode,subsystem?observabilitySubsystems[subsystem]:null]);

@@ -1,10 +1,11 @@
-import { HttpException, Inject, Injectable } from "@nestjs/common";
+import { HttpException, Inject, Injectable, Optional } from "@nestjs/common";
 import {
   createHash,
   randomBytes,
 } from "node:crypto";
 import { Db } from "../db";
 import { SecretVault } from "../secrets";
+import {INTEGRATION_OBSERVER,observedJsonRequest,type IntegrationObserver} from '../plugins/integration-observation';
 import {publicApiUrl} from '../public-api-url';
 
 export type MicrosoftCapability = "calendar" | "teams" | "mail";
@@ -92,6 +93,7 @@ export class MicrosoftGraphClient {
   constructor(
     @Inject(Db) private db: Db,
     @Inject(SecretVault) private vault: SecretVault,
+    @Optional() @Inject(INTEGRATION_OBSERVER) private observer?:IntegrationObserver,
   ) {}
 
   configured() {
@@ -176,7 +178,7 @@ export class MicrosoftGraphClient {
     if (!stored) throw new HttpException({ message: "Estado OAuth inválido ou expirado." }, 401);
     const { clientId, clientSecret, tenant } = this.config();
     const verifier = this.vault.open<{ verifier: string }>(stored.secret_encrypted).verifier;
-    const response = await fetch(`${identityBase}/${encodeURIComponent(tenant)}/oauth2/v2.0/token`, {
+    const raw = await observedJsonRequest(this.observer,"microsoft_graph",`${identityBase}/${encodeURIComponent(tenant)}/oauth2/v2.0/token`, {
       method: "POST",
       headers: { "content-type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({
@@ -189,10 +191,12 @@ export class MicrosoftGraphClient {
         scope: this.scopes(stored.metadata.capability || "calendar").join(" "),
       }),
       signal: AbortSignal.timeout(20_000),
-    });
-    if (!response.ok)
+    },async (response,json)=>{
+      if(!response.ok){
       throw new HttpException({ message: "Não foi possível concluir a autorização Microsoft." }, 502);
-    const raw = (await response.json()) as Record<string, unknown>;
+      }
+      return await json() as Record<string,unknown>;
+    },{sensitive:true});
     if (!raw.refresh_token)
       throw new HttpException({ message: "A Microsoft não forneceu acesso offline. Refazer o consentimento é necessário." }, 409);
     const tokens: MicrosoftTokens = {
@@ -202,13 +206,13 @@ export class MicrosoftGraphClient {
       scope: String(raw.scope || ""),
       token_type: String(raw.token_type || "Bearer"),
     };
-    const profileResponse = await fetch(`${graphBase}/me?$select=id,displayName,mail,userPrincipalName,userType`, {
+    const profile = await observedJsonRequest(this.observer,"microsoft_graph",`${graphBase}/me?$select=id,displayName,mail,userPrincipalName,userType`, {
       headers: { authorization: `Bearer ${tokens.access_token}` },
       signal: AbortSignal.timeout(20_000),
-    });
-    if (!profileResponse.ok)
-      throw new HttpException({ message: "Não foi possível identificar a conta Microsoft." }, 502);
-    const profile = (await profileResponse.json()) as Record<string, unknown>;
+    },async(response,json)=>{
+      if(!response.ok)throw new HttpException({ message: "Não foi possível identificar a conta Microsoft." }, 502);
+      return await json() as Record<string,unknown>;
+    },{sensitive:true});
     const claims = this.jwtClaims(tokens.access_token);
     const tenantId = String(claims.tid || "personal");
     const externalUserId = String(profile.id || claims.oid || claims.sub);
@@ -324,7 +328,7 @@ export class MicrosoftGraphClient {
       envelope.capability_tokens?.[capability] || envelope;
     if (tokens.expires_at > Date.now() + 60_000) return tokens.access_token;
     const { clientId, clientSecret, tenant } = this.config();
-    const response = await fetch(`${identityBase}/${encodeURIComponent(tenant)}/oauth2/v2.0/token`, {
+    const raw = await observedJsonRequest(this.observer,"microsoft_graph",`${identityBase}/${encodeURIComponent(tenant)}/oauth2/v2.0/token`, {
       method: "POST",
       headers: { "content-type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({
@@ -335,12 +339,13 @@ export class MicrosoftGraphClient {
         scope: tokens.scope,
       }),
       signal: AbortSignal.timeout(20_000),
-    });
-    if (!response.ok) {
+    },async (response,json)=>{
+      if(!response.ok){
       await this.db.query("UPDATE integration_connections SET status='needs_reauth',updated_at=now() WHERE id=$1", [connection.id]);
       throw new MicrosoftGraphError("AUTH_REQUIRED", 401, "A conexão Microsoft precisa ser refeita.");
-    }
-    const raw = (await response.json()) as Record<string, unknown>;
+      }
+      return await json() as Record<string,unknown>;
+    },{sensitive:true});
     tokens = {
       ...tokens,
       access_token: String(raw.access_token),
@@ -379,34 +384,30 @@ export class MicrosoftGraphClient {
     if (!url.startsWith(`${graphBase}/`) && url !== graphBase)
       throw new MicrosoftGraphError("VALIDATION_ERROR", 400, "URL Graph inválida.");
     for (let attempt = 0; attempt < 3; attempt++) {
-      const response = await fetch(url, {
+      const token=await this.accessToken(connection,capability);
+      const result=await observedJsonRequest(this.observer,"microsoft_graph",url,{
         ...init,
-        headers: {
-          authorization: `Bearer ${await this.accessToken(connection, capability)}`,
-          "content-type": "application/json",
-          ...(init.headers || {}),
+        headers:{
+          authorization:`Bearer ${token}`,
+          "content-type":"application/json",
+          ...(init.headers||{}),
         },
-        signal: AbortSignal.timeout(25_000),
-      });
-      if (response.ok) {
-        if (response.status === 204) return undefined as T;
-        return response.json() as Promise<T>;
-      }
-      let providerCode: string | undefined;
-      try {
-        const body = (await response.json()) as { error?: { code?: string } };
-        providerCode = body.error?.code;
-      } catch {
-        providerCode = undefined;
-      }
-      if ((response.status === 429 || response.status === 503) && attempt < 2) {
-        const retry = Number(response.headers.get("retry-after"));
-        const delay = Number.isFinite(retry) ? retry * 1000 : 500 * 2 ** attempt;
-        await new Promise((resolve) => setTimeout(resolve, Math.min(delay, 30_000)));
+        signal:AbortSignal.timeout(25_000),
+      },async(response,json)=>{
+        if(response.ok)return {ok:true as const,value:response.status===204?undefined as T:await json() as T};
+        let providerCode:string|undefined;
+        try{providerCode=(await json() as {error?:{code?:string}}).error?.code;}catch{/* Invalid provider error body. */}
+        return {ok:false as const,status:response.status,providerCode,retryAfter:response.headers.get("retry-after")};
+      },{attempt:attempt+1});
+      if(result.ok)return result.value;
+      if((result.status===429||result.status===503)&&attempt<2){
+        const retry=Number(result.retryAfter);
+        const delay=Number.isFinite(retry)?retry*1000:500*2**attempt;
+        await new Promise(resolve=>setTimeout(resolve,Math.min(delay,30_000)));
         continue;
       }
-      const [code, message] = problem(response.status, providerCode);
-      throw new MicrosoftGraphError(code, response.status, message);
+      const [code, message] = problem(result.status,result.providerCode);
+      throw new MicrosoftGraphError(code,result.status,message);
     }
     throw new MicrosoftGraphError("PROVIDER_UNAVAILABLE", 503, "O Microsoft Graph está indisponível.");
   }

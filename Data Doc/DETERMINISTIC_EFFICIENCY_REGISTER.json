@@ -730,6 +730,17 @@
       "evidence": [
         "Data Doc/GOAL_001_INTEGRATION_TRANSPORT_OBSERVABILITY_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "calendar-connector-observation-implementation-sites",
+      "scope": "Cenário de instrumentação independente dos nove pontos de chamada Google Calendar, Google OAuth e Microsoft Graph, comparado à implementação compartilhada efetivamente usada.",
+      "unit": "operations",
+      "basis": "scenario",
+      "before": 9,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json"
+      ]
     }
   ]
 }

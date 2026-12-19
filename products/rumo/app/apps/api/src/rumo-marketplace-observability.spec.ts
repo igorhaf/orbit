@@ -37,11 +37,19 @@ test('Rumo source supplies scoped provider counters from the native integration 
   try{
     await client.query('BEGIN');
     await client.query('CREATE TEMP TABLE integration_transport_observations (LIKE public.integration_transport_observations INCLUDING ALL) ON COMMIT DROP');
+    await client.query('CREATE TEMP TABLE integration_observation_losses (LIKE public.integration_observation_losses INCLUDING ALL) ON COMMIT DROP');
     const db={query:async(sql:string,params?:unknown[]) => (await client.query(sql,params)).rows} as unknown as Db;
     const collector=new IntegrationObservationCollector(db);
     const base={method:'GET' as const,attempt:1,observedAt:new Date(Date.now()-10000).toISOString(),durationMs:10,statusCode:200,requestBytes:0,responseBytes:50,failed:false};
     for(const component of ['trello','olx_official','rumo_finance'])collector.record({...base,id:randomUUID(),component});
+    for(const result of ['published','intervention'] as const)collector.record({...base,id:randomUUID(),component:'olx_browser',method:'BROWSER',statusCode:null,requestBytes:null,responseBytes:null,failed:result!=='published',operationResult:result});
     await collector.flush();
+    const browser=await rumoNativeSnapshot(db,{component:'olx_browser',subsystem:'integrations',hours:24});
+    assert.deepEqual(browser.events.map(event=>event.status).sort(),['intervention','published']);
+    assert.equal(browser.metrics[0].failures,1);
+    assert.equal(browser.metrics[0].operationCounters?.browserPublished.sum,1);
+    assert.equal(browser.metrics[0].operationCounters?.browserIntervention.sum,1);
+    assert.equal('providerHttpRequests' in browser.metrics[0].operationCounters!,false);
     const result=await rumoNativeSnapshot(db,{component:'olx_official',subsystem:'integrations',operationMode:'deterministic',hours:24});
     assert.equal(result.events.length,1);assert.equal(result.events[0].component,'olx_official');
     assert.equal(result.metrics[0].operationCounters?.providerResponseBodyBytes.sum,50);

@@ -16,6 +16,7 @@ test('transport evidence uses the actual SQL collector, idempotency, retention a
   try{
     await client.query('BEGIN');
     await client.query('CREATE TEMP TABLE integration_transport_observations (LIKE public.integration_transport_observations INCLUDING ALL) ON COMMIT DROP');
+    await client.query('CREATE TEMP TABLE integration_observation_losses (LIKE public.integration_observation_losses INCLUDING ALL) ON COMMIT DROP');
     const db={query:async(sql:string,params?:unknown[]) => (await client.query(sql,params)).rows} as unknown as Db;
     const collector=new IntegrationObservationCollector(db);
     const base={component:'trello',method:'GET' as const,attempt:1,observedAt:new Date(Date.now()-10000).toISOString(),durationMs:20,statusCode:200,requestBytes:0,responseBytes:80,failed:false};
@@ -23,7 +24,13 @@ test('transport evidence uses the actual SQL collector, idempotency, retention a
     collector.record(first);collector.record(first);
     collector.record({...base,id:randomUUID(),attempt:2,statusCode:429,responseBytes:null,failed:true});
     collector.record({...base,id:randomUUID(),observedAt:new Date(Date.now()-31*86400000).toISOString()});
+    collector.record({...base,id:randomUUID(),component:'invalid'});
+    await client.query("INSERT INTO integration_observation_losses VALUES($1,now()-interval '31 days',1,0,0,0)",[randomUUID()]);
     await collector.flush();
+    await client.query("UPDATE integration_observation_losses SET observed_at=now()-interval '1 second'");
+    const loss=await architectureSnapshot(db,null,null,{product:'forge',component:'integration_collector',hours:24});
+    assert.equal(loss.events.length,1);
+    assert.equal(loss.metrics[0].operationCounters!.collectorInvalidReceipts.sum,1);
     assert.equal((await client.query('SELECT count(*)::int AS count FROM integration_transport_observations')).rows[0].count,2);
     const snapshot=await architectureSnapshot(db,null,null,{product:'forge',component:'trello',subsystem:'integrations',operationMode:'deterministic',hours:24});
     assert.equal(snapshot.status,'available');assert.equal(snapshot.events.length,2);

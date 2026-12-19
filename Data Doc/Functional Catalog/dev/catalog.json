@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "dev",
   "directory": "Data Doc/Functional Catalog/dev",
-  "sourceCommit": "33ce596eea11dcdb281dc873385a4c7d5071292e",
-  "coreSourceVersion": "1.19.211",
+  "sourceCommit": "94a00fa8bf11f06622b2f5faaf02a43f2c3e600d",
+  "coreSourceVersion": "1.19.212",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -6086,8 +6086,8 @@
       },
       "source": {
         "path": "forge/app/apps/api/src/calendar/google-calendar.plugin.ts",
-        "line": 1061,
-        "sha256": "ed4461e732f2e1529657a16b3b764dc03dab4a85c9e653b71a31e991169d2933"
+        "line": 1063,
+        "sha256": "5bbc7a993facaad0268440ea631457ec0d05f107c1d5139a162d1520f791ecda"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -11119,6 +11119,6 @@
       "status": "stale"
     }
   ],
-  "fingerprint": "dcad0a66c52c323b174d870c6292a2596ed40656ae5696dfb525b7d09173d887",
-  "capturedAt": "2026-12-19T08:59:20.146Z"
+  "fingerprint": "4cf4449dc460241e8210bccd070e009c531bdf2aba288d139029ed01efddf704",
+  "capturedAt": "2026-12-19T09:18:24.550Z"
 }

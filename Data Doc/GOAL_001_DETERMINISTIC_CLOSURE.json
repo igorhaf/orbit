@@ -42,7 +42,7 @@
       "batch": "delivery-evidence"
     }
   ],
-  "updatedAt": "2026-12-19T09:00:51.275522+00:00",
+  "updatedAt": "2026-12-19T09:19:25.597852+00:00",
   "mainItems": [
     {
       "id": "1",
@@ -116,7 +116,7 @@
       "status": "PARCIAL",
       "classification": "predominantly-deterministic",
       "reason": "Derivação de eventos, limites de retenção e agregação a partir de fontes reais. O lote PSR agora observa e correlaciona o ciclo de vida de plugins com métricas reais federadas. Recibos Linux reais de ferramentas Git/CLI e agregados OAM por execução foram comprovados.",
-      "remaining": "Expandir recursos por operação e métricas dos demais provedores/componentes, incluindo navegador OLX, calendário e Spider, persistir e apresentar perdas do coletor sob sobrecarga e concluir políticas de retenção remanescentes. Os recibos de transporte não atribuem CPU/RAM ou bytes de rede.",
+      "remaining": "Expandir atribuição de recursos por operação e completar políticas de retenção das demais fontes. Recibos HTTP não atribuem CPU/RAM ou bytes de rede. Relatórios de perda residentes em memória podem desaparecer se o processo cair antes da confirmação.",
       "batch": "observability"
     },
     {
@@ -125,7 +125,7 @@
       "status": "PARCIAL",
       "classification": "predominantly-deterministic",
       "reason": "Contadores e relações instrumentadas por contratos e recibos verificáveis. O lote PSR agora observa e correlaciona o ciclo de vida de plugins com métricas reais federadas. Recibos Linux reais de ferramentas Git/CLI e agregados OAM por execução foram comprovados.",
-      "remaining": "Expandir atribuição de recursos e métricas próprias aos demais componentes e provedores. Para os três conectores já instrumentados, as medidas HTTP não incluem CPU/RAM, bytes de rede, consumo faturado ou ações de navegador. Homologação de provedores externos permanece condicionada às credenciais e autorizações.",
+      "remaining": "Completar atribuição nativa de recursos dos demais componentes e provedores, com CPU/RAM por operação quando mensurável, e validar o consumo real dos provedores nos fluxos que exigem conta ou autenticação humana.",
       "batch": "observability"
     },
     {

@@ -2,6 +2,7 @@ import { lookup } from 'node:dns/promises';
 import { isIP, type LookupFunction } from 'node:net';
 import { Agent as HttpAgent, request as httpRequest } from 'node:http';
 import { Agent as HttpsAgent, request as httpsRequest } from 'node:https';
+import {beginIntegrationObservation,type IntegrationObserver} from '../integration-observation';
 import { unsafeHttpsAddress } from '../../secure-https-target';
 
 export const MAX_SPIDER_DEPTH = 3;
@@ -71,7 +72,7 @@ async function requestPage(target: SafeTarget, timeoutMs: number, maxBytes: numb
 export async function fetchPublicPage(
   raw: string,
   allowedHostname: string,
-  options: { resolver?: Resolver; transport?: PageTransport; maxBytes?: number; timeoutMs?: number; maxRedirects?: number } = {},
+  options: { resolver?: Resolver; transport?: PageTransport; maxBytes?: number; timeoutMs?: number; maxRedirects?: number; observer?:IntegrationObserver } = {},
 ): Promise<SpiderPage> {
   const resolver = options.resolver || lookup, transport = options.transport || requestPage;
   const maxBytes = options.maxBytes || MAX_SPIDER_BYTES_PER_PAGE, timeoutMs = options.timeoutMs || SPIDER_TIMEOUT_MS;
@@ -80,7 +81,12 @@ export async function fetchPublicPage(
   for (let redirects = 0; redirects <= maxRedirects; redirects++) {
     const target = await resolvePublicHttpTarget(current, resolver);
     if (target.hostname !== allowedHostname.toLowerCase()) throw new UnsafeSpiderTargetError('O endereço saiu do host permitido pelo projeto.');
-    const result = await transport(target, timeoutMs, maxBytes);
+    const finish=beginIntegrationObservation(options.observer,'spider','GET',0);
+    let result:SpiderPage;
+    try{
+      result=await transport(target,timeoutMs,maxBytes);
+      finish(result.status||null,result.body.length,result.status<200||result.status>=400);
+    }catch(error){finish(null,null,true);throw error;}
     if ([301, 302, 303, 307, 308].includes(result.status)) {
       const location = result.location;
       if (!location || redirects === maxRedirects) throw new UnsafeSpiderTargetError('Redirecionamento inválido ou acima do limite.');

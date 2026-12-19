@@ -47,7 +47,13 @@ export function normalizeRuntimeResources(value:unknown):RuntimeResourceSample|n
   const io=row.io!==undefined?normalizeRuntimeIo(row.io):null;if(row.io!==undefined&&!io)return null;
   return {source:'node-api-process',observedAt:row.observedAt,rssBytes:Number(row.rssBytes),heapUsedBytes:Number(row.heapUsedBytes),heapTotalBytes:Number(row.heapTotalBytes),externalBytes:Number(row.externalBytes),cpuUserMicros:Number(row.cpuUserMicros),cpuSystemMicros:Number(row.cpuSystemMicros),uptimeSeconds:Number(row.uptimeSeconds),...(io?{io}:{})};
 }
-const observedIntegrationComponents=['trello','olx_official','rumo_finance'] as const;
+const observedIntegrationComponents=['trello','olx_official','rumo_finance','google_calendar','google_authorization','microsoft_graph','spider','olx_https','olx_browser','integration_collector'] as const;
+export function integrationComponentInProduct(component:string,product:string):boolean{
+  if(['google_calendar','google_authorization','microsoft_graph','integration_collector'].includes(component))return ['forge','workspace','rumo','gastro-oceanica'].includes(product);
+  if(component==='trello')return product==='forge'||product==='rumo';
+  if(component==='spider')return product==='forge';
+  return product==='rumo'&&['olx_official','rumo_finance','olx_https','olx_browser'].includes(component);
+}
 export function isObservedIntegrationComponent(value:unknown):value is typeof observedIntegrationComponents[number]{return typeof value==='string'&&observedIntegrationComponents.some(component=>component===value);}
 const observabilityComponents=['orchestrator','recovery','arp','router','budget','operational_agents','prompt_engine','marketplace','delivery','gate','context-bridge','context-compiler','compactor','card_dependencies','card_succession','tools','independent_validation','lexical','graph','knowledge_record_host','memory','discovery_journal','discovery_review','dsr','semantic','psr','kr','oke','da',...observedIntegrationComponents];
 export function isObservabilityComponent(value:unknown):value is string{return typeof value==='string'&&observabilityComponents.includes(value)}
@@ -81,7 +87,7 @@ export function observabilityScopeSql(source:'forge'|'workspace'|'product',cardS
   const assistance=includeAssistance?"(observed.component='budget' AND starts_with(observed.id,observed.product||'_assistance_budget:')) OR ":'';
   return `${componentScope} AND (${cardScope} IS NULL OR observed.card_id=ANY(${cardScope}))
     AND (${mode} IS NULL OR ${mode}=CASE
-      ${includeIntegration?"WHEN starts_with(observed.id,observed.product||'_integration_transport:') THEN 'deterministic'":''}
+      ${includeIntegration?"WHEN starts_with(observed.id,observed.product||'_integration_transport:') OR starts_with(observed.id,observed.product||'_integration_loss:') THEN 'deterministic'":''}
       WHEN ${assistance}EXISTS(SELECT 1 FROM card_runs run WHERE run.id=observed.run_id AND run.executor='codex')
         OR EXISTS(SELECT 1 FROM card_ai_runs prompt WHERE prompt.id=observed.run_id AND prompt.model IS NOT NULL)${remoteAssisted} THEN 'assisted'
       WHEN EXISTS(SELECT 1 FROM card_runs run WHERE run.id=observed.run_id AND run.executor='plugin' AND run.input #>> '{config,action}'='execute' AND run.input #>> '{execution_decision,model,status}'='not_applicable' AND ${reads("run.input #> '{config,integrations}'")})${remoteDeterministic} THEN 'deterministic'
@@ -480,7 +486,16 @@ const compactionCounterNames=['compactionOriginalEstimatedBytes','compactionDeli
 const retrievalCounterNames={lexical:['lexicalCandidates','lexicalCorpusBytes','lexicalCacheHits','lexicalCacheMisses','lexicalSelectedChunks','semanticSelectionReplays'],semantic:['embeddingCacheHits','embeddingCacheMisses','embeddingRequests','embeddingPassages','embeddingQueries']} as const;
 export type CompactionCounters=Record<string,{sum:number|null;known:number;latest:number|null;latestAt:string}>;
 const integrationCounterNames=['providerHttpRequests','providerRetryAttempts','providerRequestBodyBytes','providerResponseBodyBytes','providerHttp2xx','providerHttp3xx','providerHttp4xx','providerHttp5xx','providerNoResponse'] as const;
-export function normalizeIntegrationCounters(raw:unknown,events:number):CompactionCounters|null{
+const browserCounters=['browserPublished','browserIntervention','browserFailed','browserInconclusive'] as const;
+const lossCounters=['collectorOverloadLosses','collectorInvalidReceipts','collectorShutdownLosses','collectorUnconfirmedWrites'] as const;
+export function normalizeIntegrationCounters(raw:unknown,events:number,component?:string):CompactionCounters|null{
+  if(component==='olx_browser'||component==='integration_collector'){
+    const names=component==='olx_browser'?browserCounters:lossCounters;
+    const counters=normalizeNamedCounters(raw,events,names);
+    if(!counters||names.some(name=>counters[name].known!==events))return null;
+    const total=names.reduce((sum,name)=>sum+Number(counters[name].sum),0);
+    return component==='olx_browser'?total===events?counters:null:total>=events?counters:null;
+  }
   const counters=normalizeNamedCounters(raw,events,integrationCounterNames);
   if(!counters||counters.providerHttpRequests.known!==events||counters.providerHttpRequests.sum!==events)return null;
   for(const name of ['providerRetryAttempts','providerHttp2xx','providerHttp3xx','providerHttp4xx','providerHttp5xx','providerNoResponse']){
@@ -491,17 +506,21 @@ export function normalizeIntegrationCounters(raw:unknown,events:number):Compacti
 
 /** A recorded HTTP attempt is deterministic transport, independent of the business
  * result or an assistant that may have triggered the integration. No Card is inferred. */
-export function integrationTransportEventsSql(source:'forge'|'product'){
-  const product=source==='forge'?"'forge'::text":'$7::text';
-  return `SELECT (${product}||'_integration_transport:'||id)::text,component,'http_'||lower(method),CASE WHEN failed THEN 'failed' ELSE 'recorded' END,
+export function integrationTransportEventsSql(source:'forge'|'workspace'|'product'){
+  const product=source==='product'?'$7::text':`'${source}'::text`;
+  return `SELECT (${product}||'_integration_transport:'||id)::text,component,CASE WHEN method='BROWSER' THEN 'browser_operation' ELSE 'http_'||lower(method) END,COALESCE(operation_result,CASE WHEN failed THEN 'failed' ELSE 'recorded' END),
     NULL::uuid,NULL::uuid,NULL::uuid,NULL::int,NULL::text,NULL::text,NULL::text,observed_at,duration_ms,attempt,NULL::int,NULL::uuid,${product}
-    FROM integration_transport_observations WHERE observed_at>=now()-($6::int*interval '1 hour') AND observed_at<=now()`;
+    FROM integration_transport_observations WHERE observed_at>=now()-($6::int*interval '1 hour') AND observed_at<=now()
+    UNION ALL SELECT (${product}||'_integration_loss:'||id)::text,'integration_collector','collection_loss','observed',
+      NULL::uuid,NULL::uuid,NULL::uuid,NULL::int,NULL::text,NULL::text,NULL::text,observed_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
+    FROM integration_observation_losses WHERE observed_at>=now()-($6::int*interval '1 hour') AND observed_at<=now()`;
 }
 export function integrationTransportWindowCtes(){
   const id=`CASE WHEN starts_with(f.id,f.product||'_integration_transport:') AND right(f.id,36) ~* '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$' THEN right(f.id,36)::uuid END`;
+  const lossId=id.replace('_integration_transport:','_integration_loss:');
   return `integration_receipts AS (
     SELECT f.product,f.component,f.id,f.observed_at,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,f.observed_at) AS bucket,
-      r.attempt,r.status_code,r.request_bytes,r.response_bytes
+      r.attempt,r.status_code,r.request_bytes,r.response_bytes,r.operation_result
     FROM filtered f JOIN integration_transport_observations r ON r.id=${id} AND r.component=f.component
   ), integration_counter_values AS (
     SELECT product,component,id,observed_at,bucket,entry.key,entry.value FROM integration_receipts
@@ -511,6 +530,17 @@ export function integrationTransportWindowCtes(){
       ('providerHttp3xx',COALESCE(status_code BETWEEN 300 AND 399,false)::int::bigint),
       ('providerHttp4xx',COALESCE(status_code BETWEEN 400 AND 499,false)::int::bigint),
       ('providerHttp5xx',COALESCE(status_code BETWEEN 500 AND 599,false)::int::bigint),('providerNoResponse',(status_code IS NULL)::int::bigint)) entry(key,value)
+    WHERE operation_result IS NULL
+    UNION ALL
+    SELECT product,component,id,observed_at,bucket,entry.key,(operation_result=entry.result)::int::bigint
+    FROM integration_receipts CROSS JOIN (VALUES ('browserPublished','published'),('browserIntervention','intervention'),
+      ('browserFailed','failed'),('browserInconclusive','inconclusive')) entry(key,result)
+    WHERE operation_result IS NOT NULL
+    UNION ALL
+    SELECT f.product,f.component,f.id,f.observed_at,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,f.observed_at),entry.key,entry.value
+    FROM filtered f JOIN integration_observation_losses l ON l.id=${lossId}
+    CROSS JOIN LATERAL (VALUES ('collectorOverloadLosses',l.overload_count),('collectorInvalidReceipts',l.invalid_count),
+      ('collectorShutdownLosses',l.shutdown_count),('collectorUnconfirmedWrites',l.unconfirmed_count)) entry(key,value)
   ), integration_counter_sums AS (
     SELECT product,component,bucket,key,jsonb_build_object('sum',sum(value),'known',count(value)::int,'latest',(array_agg(value ORDER BY observed_at DESC,id DESC))[1],'latestAt',max(observed_at)) metric
     FROM integration_counter_values GROUP BY product,component,bucket,key

@@ -4,8 +4,8 @@
   "packages": [
     {
       "id": "@orbit/core-source",
-      "version": "1.19.211",
-      "integrity": "fb768228987fb2489fd54ee29e76702a962beb23b3c1d63167cd42a529e34915",
+      "version": "1.19.212",
+      "integrity": "7dfef1e765e1afdc40c478877d8388fe90ed873089bb4bd7319fdf8696226a87",
       "files": {
         "apps/api/dev-watch-core.mjs": "19fc30df0e15b61ab3b6986bab67bfa8ba7fcef1c0ee89bc587eabef68275aba",
         "apps/api/sql/migrations/318_private_service_nonces.sql": "99e6d7c29c919b12a6bcee85bfec36dda5592ae2b9c3c3e555150758496fc167",
@@ -370,9 +370,9 @@
         "apps/api/src/access/request-rate-limits.integration.spec.ts": "9d2ff60efb875f2809ef19763d7650df6ba4bf605fbfd4b1f89845ea8b5fe059",
         "apps/api/src/backup.ts": "3281ff1ba29bf534355bd4fa6e275765b4a9fefcaf857c01593876edf67d2560",
         "apps/api/src/calendar/calendar.service.ts": "21bef5087b101d62d6d353edda753e62b09e777e89131d83dc3e2b6c2fe8c20c",
-        "apps/api/src/calendar/google-calendar.plugin.ts": "ed4461e732f2e1529657a16b3b764dc03dab4a85c9e653b71a31e991169d2933",
+        "apps/api/src/calendar/google-calendar.plugin.ts": "5bbc7a993facaad0268440ea631457ec0d05f107c1d5139a162d1520f791ecda",
         "apps/api/src/calendar/microsoft-calendar.spec.ts": "f38ec846c42d774c59a7dfa05923d4358f4fff3dc0665b3fedea0f453ffe807d",
-        "apps/api/src/calendar/microsoft-graph.ts": "cedf27d170b1d439fe544bf7f40a1b583c307534bc3c9c11173f5c7b0f44ce9b",
+        "apps/api/src/calendar/microsoft-graph.ts": "e7b4650f3b30f72c4427c5954fe74b803c77191240fea9d59eee6a4bc0ac9e12",
         "apps/api/src/calendar/outlook-calendar.plugin.ts": "cfd9d445ea0f10b7de4a5134166cd249124b1756ee7ad696bff4b035a800b0a2",
         "apps/api/src/calendar/types.ts": "9c1a7f5bb922bd64256a08ab00e251153ec1f6c354220211a1db80fba7a45af3",
         "apps/api/src/credential-store.ts": "6e0027eca6a13c8a2ecf79926fbd31194ecd247b3d83eaa358f974d1a64d7555",
@@ -380,7 +380,7 @@
         "apps/api/src/env-settings.spec.ts": "fa19cc2199abe07c3298e578f6cde8493dd6e174770ddb8ef6e58c851a61b460",
         "apps/api/src/env-settings.ts": "076361a400d09eebdc635c160b0713732f206d83daf4849d384edbe51a1309bd",
         "apps/api/src/features.ts": "73d83349cf627242d273134986356c645884ef859af6cf10c30f8de30079ae33",
-        "apps/api/src/google/credentials.ts": "02fc3d1cd2b92fe80b57053e715c0ccde7bede8dac390c6e1cbd8267d663ea9f",
+        "apps/api/src/google/credentials.ts": "5b47417a7f935bc77228b4a568b52b4ef7f4279f44359eb9a91d9b52d857314d",
         "apps/api/src/google/redirect-uri.ts": "245e53e5fe962cbf622024b370a9e828b64fce2625ab58c219b6758e570925e4",
         "apps/api/src/migrate.spec.ts": "857f695d12ca79fce94ffd19ed4414ad7d41157284b304f239ed342099bf3c33",
         "apps/api/src/migrate.ts": "e45a5ce91d10cfb227efd6b095f701676e72f5d201f82ceb69699205c51d30fb",
@@ -445,7 +445,8 @@
         "apps/api/src/execution/local-tool-contract.ts": "3bd3ea36d1d9406c2cfc61ae2edf786e6fb46ee8fd7161f4106c735c1d969edb",
         "apps/api/src/execution/local-tool-executor.ts": "e73207610ce82f63aab093aa88a43d45e3f59a9ed1f3b38d706d6bf641ede94e",
         "apps/api/src/plugins/local-tools.plugin.ts": "48d5744fbe831ce597f97baa2e5b3c32119fb093906a669c27bf7c6a308f9feb",
-        "apps/api/src/execution/local-tool-executor.spec.ts": "23351eafdc07d26672429871c82069b06649c1a494a29edf4993f4287c15fe58"
+        "apps/api/src/execution/local-tool-executor.spec.ts": "23351eafdc07d26672429871c82069b06649c1a494a29edf4993f4287c15fe58",
+        "apps/api/src/plugins/integration-observation.ts": "f5af90b8b08d3fa8a524010101e86e8da989b9dce60c5fe2614ba889a65be0bf"
       }
     },
     {
@@ -642,13 +643,17 @@
     },
     {
       "id": "@orbit/observability-source",
-      "version": "1.0.43",
-      "integrity": "51268806037954b413c9020ce71114bb0d991dc7321b179fb2889b3a1094e5b5",
+      "version": "1.0.45",
+      "integrity": "9d8085eb2ff3b60b305c07ac55981081bfb11afcbcb44f6c80013eb0b0cc8739",
       "files": {
-        "apps/api/src/product-observability-contract.ts": "a22bf72d6896487bda2a8bb5261e890356b7fd69a21291e56ee8332c002e4427",
+        "apps/api/src/product-observability-contract.ts": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22",
         "apps/api/src/runtime-resource-history.ts": "5f94c5508cc35dfbe4730674410c194894415e74e7fbfbd6585c900b93a40729",
         "apps/api/src/runtime-resource-history.spec.ts": "dfee707be52622d54eec19c3134317215f1de736f409ae9c43772d84681d73dd",
-        "apps/api/sql/migrations/328_runtime_resource_samples.sql": "2ec590c2f60b85ca27f475e45788fdae920981ca6405e7cdb2a032ef40772f62"
+        "apps/api/sql/migrations/328_runtime_resource_samples.sql": "2ec590c2f60b85ca27f475e45788fdae920981ca6405e7cdb2a032ef40772f62",
+        "apps/api/src/integration-observation-collector.ts": "796330b8532a72b0d7f3513c1cdc919d1a286778cf71e6f5fa8abe691de58f65",
+        "apps/api/src/integration-observation-collector.spec.ts": "b45a8037b1c92cde7d4857cb0cec5041daec017676d0ee8f13ad170afdd35210",
+        "apps/api/sql/migrations/331_integration_transport_observations.sql": "3884db03e95e6d076ac5c4380c683d3799945dbfd2ca3fdd88bcbeb549d85c53",
+        "apps/api/sql/migrations/332_integration_observation_coverage.sql": "bfbaefa43319d0f554cae774f3a47277ab5f4d8d61922eedceda77caffe4fa83"
       }
     },
     {

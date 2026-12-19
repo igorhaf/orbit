@@ -25,6 +25,7 @@ import { FeaturesService } from "../features";
 import { PluginActionContext, PluginDefinition } from "../plugins/contract";
 import { SecretVault } from "../secrets";
 import {GoogleCredentials,GOOGLE_CALENDAR_SCOPES} from '../google/credentials';
+import {INTEGRATION_OBSERVER,observedJsonRequest,type IntegrationObserver} from '../plugins/integration-observation';
 import {googleRedirectUri} from '../google/redirect-uri';
 import {
   Availability,
@@ -232,6 +233,7 @@ export class GoogleCalendarPlugin
     @Inject(Db) private db: Db,
     @Inject(SecretVault) private vault: SecretVault,
     @Optional() @Inject(GoogleCredentials) private google?:GoogleCredentials,
+    @Optional() @Inject(INTEGRATION_OBSERVER) private observer?:IntegrationObserver,
   ) {}
   onModuleInit() {
     if (process.env.ORBIT_ENV === 'development' && process.env.ORBIT_ALLOW_EXTERNAL_AUTOMATION !== 'true') return;
@@ -261,11 +263,11 @@ export class GoogleCalendarPlugin
     return googleRedirectUri('calendar');
   }
   async oauthUrl(ownerId: string) {
-    return (this.google??new GoogleCredentials(this.db,this.vault)).start(ownerId,'calendar',GOOGLE_CALENDAR_SCOPES,this.redirectUri());
+    return (this.google??new GoogleCredentials(this.db,this.vault,this.observer)).start(ownerId,'calendar',GOOGLE_CALENDAR_SCOPES,this.redirectUri());
   }
   getConnectUrl(ownerId:string){return this.oauthUrl(ownerId)}
   async oauthCallback(code: string, state: string) {
-    const connection=await (this.google??new GoogleCredentials(this.db,this.vault)).complete(code,state,'calendar');
+    const connection=await (this.google??new GoogleCredentials(this.db,this.vault,this.observer)).complete(code,state,'calendar');
     const discovered = await this.discover(connection.ownerId, connection.id);
     for (const source of discovered.filter((item) => item.selected))
       await this.syncSource(source.id);
@@ -276,7 +278,7 @@ export class GoogleCalendarPlugin
       "SELECT id,display_name,enabled,metadata,created_at,updated_at FROM integration_connections WHERE owner_id=$1 AND plugin_id=$2 ORDER BY created_at",
       [ownerId, this.id],
     );
-    const shared=await (this.google??new GoogleCredentials(this.db,this.vault)).available(ownerId,GOOGLE_CALENDAR_SCOPES);
+    const shared=await (this.google??new GoogleCredentials(this.db,this.vault,this.observer)).available(ownerId,GOOGLE_CALENDAR_SCOPES);
     return [...legacy,...shared.filter(row=>row.pluginId==='google').map(row=>({id:row.id,display_name:row.name,enabled:true,metadata:{},created_at:null,updated_at:null}))];
   }
   private async connection(id: string, ownerId?: string): Promise<Connection> {
@@ -289,13 +291,13 @@ export class GoogleCalendarPlugin
     return row;
   }
   private async token(connection: Connection) {
-    if(connection.plugin_id==='google')return (this.google??new GoogleCredentials(this.db,this.vault)).token(connection.owner_id,connection.id,GOOGLE_CALENDAR_SCOPES);
+    if(connection.plugin_id==='google')return (this.google??new GoogleCredentials(this.db,this.vault,this.observer)).token(connection.owner_id,connection.id,GOOGLE_CALENDAR_SCOPES);
     let tokens = this.vault.open<Tokens>(connection.credentials_encrypted);
     if (tokens.expires_at > Date.now() + 60_000) return tokens.access_token;
     const { clientId, clientSecret } = this.config();
     if (!tokens.refresh_token)
       fail("A conexão Google precisa ser refeita.", 401);
-    const response = await fetch(`${oauthBase}/token`, {
+    const raw = await observedJsonRequest(this.observer,"google_authorization",`${oauthBase}/token`, {
       method: "POST",
       headers: { "content-type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({
@@ -305,9 +307,10 @@ export class GoogleCalendarPlugin
         grant_type: "refresh_token",
       }),
       signal: AbortSignal.timeout(15_000),
-    });
-    if (!response.ok) fail("Não foi possível renovar a conexão Google.", 401);
-    const raw = (await response.json()) as Record<string, unknown>;
+    },async (response,json)=>{
+      if (!response.ok) fail("Não foi possível renovar a conexão Google.", 401);
+      return await json() as Record<string,unknown>;
+    },{sensitive:true});
     tokens = {
       ...tokens,
       access_token: String(raw.access_token),
@@ -324,24 +327,23 @@ export class GoogleCalendarPlugin
     path: string,
     init: RequestInit = {},
   ) {
-    const response = await fetch(`${apiBase}/${path}`, {
+    const token=await this.token(connection);
+    return observedJsonRequest(this.observer,"google_calendar",`${apiBase}/${path}`, {
       ...init,
       headers: {
-        authorization: `Bearer ${await this.token(connection)}`,
+        authorization: `Bearer ${token}`,
         "content-type": "application/json",
         ...(init.headers || {}),
       },
       signal: AbortSignal.timeout(20_000),
+    },async (response,json)=>{
+      if (!response.ok) {
+        const error = new Error(safeMessage(response.status)) as Error & {status?:number};
+        error.status = response.status;
+        throw error;
+      }
+      return response.status === 204 ? undefined as T : await json() as T;
     });
-    if (!response.ok) {
-      const error = new Error(safeMessage(response.status)) as Error & {
-        status?: number;
-      };
-      error.status = response.status;
-      throw error;
-    }
-    if (response.status === 204) return undefined as T;
-    return response.json() as Promise<T>;
   }
   async discover(ownerId: string, connectionId: string) {
     const connection = await this.connection(connectionId, ownerId);
@@ -1045,7 +1047,7 @@ export class GoogleCalendarPlugin
     const sharedByOwner=new Map<string,Set<string>>();
     for (const connection of connections) {
       if(connection.plugin_id==='google'){
-        if(!sharedByOwner.has(connection.owner_id))sharedByOwner.set(connection.owner_id,new Set((await (this.google??new GoogleCredentials(this.db,this.vault)).available(connection.owner_id,GOOGLE_CALENDAR_SCOPES)).map(row=>row.id)));
+        if(!sharedByOwner.has(connection.owner_id))sharedByOwner.set(connection.owner_id,new Set((await (this.google??new GoogleCredentials(this.db,this.vault,this.observer)).available(connection.owner_id,GOOGLE_CALENDAR_SCOPES)).map(row=>row.id)));
         if(!sharedByOwner.get(connection.owner_id)?.has(connection.id))continue;
       }
       await this.discover(connection.owner_id, connection.id).catch(

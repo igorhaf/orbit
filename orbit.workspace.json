@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.211",
+      "version": "1.19.212",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -2035,11 +2035,7 @@
         },
         {
           "source": "src/plugins/integration-observation.ts",
-          "target": "apps/api/src/plugins/integration-observation.ts",
-          "runtimes": [
-            "dev",
-            "rumo"
-          ]
+          "target": "apps/api/src/plugins/integration-observation.ts"
         }
       ]
     },
@@ -2903,7 +2899,7 @@
     {
       "id": "@orbit/observability-source",
       "path": "packages/orbit-observability",
-      "version": "1.0.43",
+      "version": "1.0.45",
       "files": [
         {
           "source": "src/contract.ts",
@@ -2955,27 +2951,19 @@
         },
         {
           "source": "src/integration-observation-collector.ts",
-          "target": "apps/api/src/integration-observation-collector.ts",
-          "runtimes": [
-            "dev",
-            "rumo"
-          ]
+          "target": "apps/api/src/integration-observation-collector.ts"
         },
         {
           "source": "src/integration-observation-collector.spec.ts",
-          "target": "apps/api/src/integration-observation-collector.spec.ts",
-          "runtimes": [
-            "dev",
-            "rumo"
-          ]
+          "target": "apps/api/src/integration-observation-collector.spec.ts"
         },
         {
           "source": "sql/migrations/331_integration_transport_observations.sql",
-          "target": "apps/api/sql/migrations/331_integration_transport_observations.sql",
-          "runtimes": [
-            "dev",
-            "rumo"
-          ]
+          "target": "apps/api/sql/migrations/331_integration_transport_observations.sql"
+        },
+        {
+          "source": "sql/migrations/332_integration_observation_coverage.sql",
+          "target": "apps/api/sql/migrations/332_integration_observation_coverage.sql"
         }
       ]
     },
@@ -8537,6 +8525,56 @@
       ],
       "evidence": [
         "Data Doc/GOAL_001_INTEGRATION_TRANSPORT_OBSERVABILITY_EVIDENCE.json"
+      ]
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "reason": "Composição e leitura de observabilidade específicas de cada runtime, com integração opcional dos recibos e limites de escopo do host.",
+      "recordedAt": "2026-12-19T09:13:31.552972+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Composição e coleta Forge",
+          "sha256": "e8ae48a342436abcb746cf515b2a7f9b90ca1a6b34ab27aa10b98484ee4db2b3"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Política clínica e unidades",
+          "sha256": "878713181c95ea6e1f882b4a12f9329a49e6c7f86e057ef29087a94f08808ebe"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação Workspace e configuração local",
+          "sha256": "82f2f1db402fc32c7e1e98c6493cdade979a1f57f463351a8a604620774b3ca5"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Organização e integrações",
+          "sha256": "6d5edf5b2928bce26699e5d76cdffca45ad72df6722d4869dc93129a424dcd2a"
+        }
+      ],
+      "evidence": [
+        "Data Doc/GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json"
+      ]
+    },
+    {
+      "path": "apps/api/src/architecture-observability.ts",
+      "reason": "Composição e leitura de observabilidade específicas de cada runtime, com integração opcional dos recibos e limites de escopo do host.",
+      "recordedAt": "2026-12-19T09:13:31.554813+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Agregador Forge",
+          "sha256": "d45721917637e7301e4577b8eaf6334ac65d525451f63d877fd5dcedb4d4e295"
+        },
+        {
+          "runtime": "prod",
+          "role": "Gateway Workspace autenticado",
+          "sha256": "272073537407246f37e3ea248057fbf01f94e3978e6eddf145f111e256f405c4"
+        }
+      ],
+      "evidence": [
+        "Data Doc/GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json"
       ]
     }
   ]

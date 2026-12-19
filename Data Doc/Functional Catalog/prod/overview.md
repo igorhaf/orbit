@@ -1,6 +1,6 @@
 # Catálogo funcional · prod
 
-Identidade prod, contrato Core 1.0.1, fonte compartilhada 1.19.211. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade prod, contrato Core 1.0.1, fonte compartilhada 1.19.212. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/prod/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -290,14 +290,6 @@ Rotas de propriedade declarada observadas 21; exemplos DELETE /workspaces/:id/me
 
 As regras abaixo são incluídas quando os hashes de suas fontes permanecem vigentes.
 
-### quadros-vinculados
-
-A criação de quadro exige project_environment_id de ambiente cadastrado e a permissão projects.write, além da autorização de quadro e do Grupo aplicável. A associação pertence ao projeto de ambiente. Fontes workspace/app/apps/api/src/main.ts:291; workspace/app/apps/api/src/main.ts:296.
-
-### ultimo-quadro-do-projeto
-
-A exclusão de quadro exige o proprietário. A linha do projeto é bloqueada durante a contagem de quadros restantes, e o último quadro não pode ser excluído. Fontes workspace/app/apps/api/src/main.ts:370; workspace/app/apps/api/src/main.ts:379.
-
 ### facetas-card-versionadas
 
 Gestão e desenvolvimento são facetas independentes do mesmo cartão. A escrita exige revisão esperada e chave de solicitação, valida o conteúdo JSON, registra origem e preserva proveniência da reconciliação entre facetas. Fontes packages/orbit-core/src/plugins/card-facet-store.ts:56; packages/orbit-core/src/plugins/card-facet-store.ts:76.
@@ -358,5 +350,5 @@ O PCE compara a seleção de conhecimento da execução com o registro vigente e
 
 A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução. A revisão registrada é optativa, consultiva e sequencial no Forge, com orçamento e manifesto próprios, e o executor aceita a capacidade por porta do host. A chave de comentário é reservada e o replay idempotente só devolve a execução ao mesmo autor, tanto na consulta preliminar quanto sob lock transacional. Fontes packages/orbit-prompts/src/card-prompt-store.ts:35; packages/orbit-prompts/src/card-prompt-store.ts:81; packages/orbit-prompts/src/card-prompt-execution.ts:80; packages/orbit-prompts/src/card-prompt-execution.ts:119; packages/orbit-prompts/src/card-prompt-collaboration.ts:196; packages/orbit-prompts/src/card-prompt-store.ts:24.
 
-Regras que precisam de nova revisão: observabilidade-trafego-conexoes, recuperacao-semantica-autorizada, recuperacao-progressiva-controlada, ferramentas-locais-deterministicas, orcamento-assistencia-textual, compactacao-contexto-autorizada.
+Regras que precisam de nova revisão: quadros-vinculados, ultimo-quadro-do-projeto, observabilidade-trafego-conexoes, recuperacao-semantica-autorizada, recuperacao-progressiva-controlada, ferramentas-locais-deterministicas, orcamento-assistencia-textual, compactacao-contexto-autorizada.
 

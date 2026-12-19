@@ -1,6 +1,7 @@
-import {Inject,Injectable} from '@nestjs/common';
+import {Inject,Injectable,Optional} from '@nestjs/common';
 import {chromium,type Browser,type BrowserContext,type Locator,type Page} from 'playwright';
 import {Db} from '../../db';
+import {beginIntegrationObservation,INTEGRATION_OBSERVER,type IntegrationObserver} from '../integration-observation';
 import {secureWebRequest} from '../external-project-spider/secure-web-request';
 import type {ClaimedOperation} from './operation-ledger';
 import type {OlxOperationAdapter,AdapterResult} from './worker';
@@ -15,7 +16,7 @@ const idFrom=(value:string)=>value.match(/\/(?:vi\/)?(\d{4,32})(?:\.htm|\/|$)/)?
 /** Authenticated Rumo-only adapter. It never retries an action after a submit attempt. */
 @Injectable()
 export class RumoOlxBrowserAdapter implements OlxOperationAdapter {
- constructor(@Inject(Db) private readonly db:Db){}
+ constructor(@Inject(Db) private readonly db:Db,@Optional() @Inject(INTEGRATION_OBSERVER) private readonly observer?:IntegrationObserver){}
  async execute(input:{operation:ClaimedOperation;listing:Listing;session:Record<string,unknown>}):Promise<AdapterResult>{
   if(input.operation.kind==='sync')return this.syncPublicListing(input.listing);
   if(!['publish','update'].includes(input.operation.kind))return {state:'failed',errorCode:'OPERATION_NOT_SUPPORTED'};
@@ -30,6 +31,12 @@ export class RumoOlxBrowserAdapter implements OlxOperationAdapter {
   if(!product)return {state:'failed',errorCode:'PRODUCT_NOT_FOUND'};
   if(product.availability!=='available')return {state:'failed',errorCode:'PRODUCT_NOT_AVAILABLE'};
   if(!images.length||images.length>6||images.length!==input.listing.selected_image_ids.length||images.some(image=>image.data.length>5*1024*1024)||images.reduce((sum,image)=>sum+image.data.length,0)>30*1024*1024)return {state:'failed',errorCode:'LISTING_IMAGES_INVALID'};
+  const finish=beginIntegrationObservation(this.observer,'olx_browser','BROWSER',null);
+  const result=await this.runBrowser(input,product,images);
+  finish(null,null,result.state!=='published',result.state);
+  return result;
+ }
+ private async runBrowser(input:{operation:ClaimedOperation;listing:Listing;session:Record<string,unknown>},product:Product,images:StoredImage[]):Promise<Extract<AdapterResult,{state:'published'|'intervention'|'failed'|'inconclusive'}>>{
   let browser:Browser|undefined;let context:BrowserContext|undefined;let submitted=false;
   try{
    browser=await chromium.launch({headless:false});
@@ -88,7 +95,9 @@ export class RumoOlxBrowserAdapter implements OlxOperationAdapter {
   let url:URL;try{url=new URL(listing.external_url)}catch{return {state:'failed',errorCode:'EXTERNAL_LISTING_INVALID'}}
   if(url.protocol!=='https:'||!allowedHost(url.hostname)||idFrom(url.pathname)!==listing.external_id||url.username||url.password)return {state:'failed',errorCode:'EXTERNAL_LISTING_INVALID'};
   try{
-   const response=await secureWebRequest({url:url.toString(),allowedHostname:url.hostname,method:'GET',accept:'text/html,application/xhtml+xml;q=0.9'});
+   const finish=beginIntegrationObservation(this.observer,'olx_https','GET',0);
+   const response=await secureWebRequest({url:url.toString(),allowedHostname:url.hostname,method:'GET',accept:'text/html,application/xhtml+xml;q=0.9'}).catch(error=>{finish(null,null,true);throw error;});
+   finish(response.status||null,response.body.length,response.status<200||response.status>=300);
    if(response.status===404)return {state:'failed',errorCode:'EXTERNAL_LISTING_NOT_FOUND'};
    if(response.status<200||response.status>=300||!/^(?:text\/html|application\/xhtml\+xml)/i.test(response.contentType))return {state:'inconclusive',errorCode:'EXTERNAL_READ_UNAVAILABLE'};
    const html=response.body.toString('utf8');

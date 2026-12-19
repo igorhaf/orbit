@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "prod",
   "directory": "Data Doc/Functional Catalog/prod",
-  "sourceCommit": "33ce596eea11dcdb281dc873385a4c7d5071292e",
-  "coreSourceVersion": "1.19.211",
+  "sourceCommit": "94a00fa8bf11f06622b2f5faaf02a43f2c3e600d",
+  "coreSourceVersion": "1.19.212",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -5561,22 +5561,21 @@
         "project-boards",
         "environment-management"
       ],
-      "statement": "A criação de quadro exige project_environment_id de ambiente cadastrado e a permissão projects.write, além da autorização de quadro e do Grupo aplicável. A associação pertence ao projeto de ambiente.",
       "sources": [
         {
           "path": "workspace/app/apps/api/src/main.ts",
           "line": 291,
           "sha256": "480d26a55f441beab55b3dc24e5df39d87c9d0cc82bee1513bcbbfae33f902c6",
-          "status": "current"
+          "status": "changed"
         },
         {
           "path": "workspace/app/apps/api/src/main.ts",
           "line": 296,
           "sha256": "480d26a55f441beab55b3dc24e5df39d87c9d0cc82bee1513bcbbfae33f902c6",
-          "status": "current"
+          "status": "changed"
         }
       ],
-      "status": "current"
+      "status": "stale"
     },
     {
       "id": "ultimo-quadro-do-projeto",
@@ -5584,22 +5583,21 @@
         "cards",
         "project-boards"
       ],
-      "statement": "A exclusão de quadro exige o proprietário. A linha do projeto é bloqueada durante a contagem de quadros restantes, e o último quadro não pode ser excluído.",
       "sources": [
         {
           "path": "workspace/app/apps/api/src/main.ts",
           "line": 370,
           "sha256": "480d26a55f441beab55b3dc24e5df39d87c9d0cc82bee1513bcbbfae33f902c6",
-          "status": "current"
+          "status": "changed"
         },
         {
           "path": "workspace/app/apps/api/src/main.ts",
           "line": 379,
           "sha256": "480d26a55f441beab55b3dc24e5df39d87c9d0cc82bee1513bcbbfae33f902c6",
-          "status": "current"
+          "status": "changed"
         }
       ],
-      "status": "current"
+      "status": "stale"
     },
     {
       "id": "facetas-card-versionadas",
@@ -6346,6 +6344,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "1a578b0729b49148a68011d393cfa8471b411ba456e36fe1eba213d504b3c27f",
-  "capturedAt": "2026-12-19T08:59:20.188Z"
+  "fingerprint": "20d6f38083b714dcf41b16d0243fd5a0270cdddb7eaffc9df28c16cec92010ed",
+  "capturedAt": "2026-12-19T09:18:24.584Z"
 }

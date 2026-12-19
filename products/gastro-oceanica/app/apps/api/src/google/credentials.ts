@@ -1,8 +1,9 @@
-import {HttpException,Inject,Injectable} from '@nestjs/common';
+import {HttpException,Inject,Injectable,Optional} from '@nestjs/common';
 import {createHash,randomBytes} from 'node:crypto';
 import {Db} from '../db';
 import {openVaultIntegrationCredentials,sealVaultIntegrationCredentials} from '../vault-integration-credentials';
 import {SecretVault} from '../secrets';
+import {INTEGRATION_OBSERVER,observedJsonRequest,type IntegrationObserver} from '../plugins/integration-observation';
 
 export const GOOGLE_DRIVE_FILE_SCOPE='https://www.googleapis.com/auth/drive.file';
 export const GOOGLE_CALENDAR_SCOPES=[
@@ -20,7 +21,7 @@ const id=(value:string)=>{if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-
 
 @Injectable()
 export class GoogleCredentials {
-  constructor(@Inject(Db) private db:Db,@Inject(SecretVault) private vault:SecretVault){}
+  constructor(@Inject(Db) private db:Db,@Inject(SecretVault) private vault:SecretVault,@Optional() @Inject(INTEGRATION_OBSERVER) private observer?:IntegrationObserver){}
   configured(){return Boolean(process.env.GOOGLE_CLIENT_ID&&process.env.GOOGLE_CLIENT_SECRET)}
   private config(){const clientId=process.env.GOOGLE_CLIENT_ID,clientSecret=process.env.GOOGLE_CLIENT_SECRET;if(!clientId||!clientSecret)throw new HttpException('Configure GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET.',503);return {clientId,clientSecret}}
   async start(ownerId:string,purpose:string,requiredScopes:string[],redirectUri:string){
@@ -35,15 +36,17 @@ export class GoogleCredentials {
     const pending=await this.db.one<{owner_id:string;redirect_uri:string;metadata:{requiredScopes:string[]}}>("UPDATE oauth_states SET used_at=now() WHERE state_hash=$1 AND plugin_id='google' AND metadata->>'purpose'=$2 AND used_at IS NULL AND expires_at>now() RETURNING owner_id,redirect_uri,metadata",[sha(state),purpose]);
     if(!pending)throw new HttpException('Estado OAuth inválido ou expirado.',401);
     const {clientId,clientSecret}=this.config();
-    const response=await fetch('https://oauth2.googleapis.com/token',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({code,client_id:clientId,client_secret:clientSecret,redirect_uri:pending.redirect_uri,grant_type:'authorization_code'}),signal:AbortSignal.timeout(15000)});
-    if(!response.ok)throw new HttpException('Não foi possível concluir a autorização Google.',502);
-    const raw=await response.json() as {access_token?:string;refresh_token?:string;expires_in?:number;scope?:string;token_type?:string};
+    const raw=await observedJsonRequest(this.observer,'google_authorization','https://oauth2.googleapis.com/token',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({code,client_id:clientId,client_secret:clientSecret,redirect_uri:pending.redirect_uri,grant_type:'authorization_code'}),signal:AbortSignal.timeout(15000)},async(response,json)=>{
+      if(!response.ok)throw new HttpException('Não foi possível concluir a autorização Google.',502);
+      return await json() as {access_token?:string;refresh_token?:string;expires_in?:number;scope?:string;token_type?:string};
+    },{sensitive:true});
     if(!raw.access_token)throw new HttpException('O Google não retornou um token de acesso.',502);
     const granted=scopes(raw.scope||'');
     if(!pending.metadata.requiredScopes.every(scope=>granted.has(scope)))throw new HttpException('A conta Google não autorizou as permissões solicitadas.',403);
-    const profileResponse=await fetch('https://www.googleapis.com/oauth2/v2/userinfo',{headers:{authorization:`Bearer ${raw.access_token}`},signal:AbortSignal.timeout(15000)});
-    if(!profileResponse.ok)throw new HttpException('Não foi possível identificar a conta Google.',502);
-    const profile=await profileResponse.json() as {id?:string;email?:string;name?:string};
+    const profile=await observedJsonRequest(this.observer,'google_authorization','https://www.googleapis.com/oauth2/v2/userinfo',{headers:{authorization:`Bearer ${raw.access_token}`},signal:AbortSignal.timeout(15000)},async(response,json)=>{
+      if(!response.ok)throw new HttpException('Não foi possível identificar a conta Google.',502);
+      return await json() as {id?:string;email?:string;name?:string};
+    },{sensitive:true});
     const account=profile.id||profile.email;if(!account)throw new HttpException('Conta Google sem identificador.',502);
     const previous=await this.db.one<Connection>("SELECT * FROM integration_connections WHERE owner_id=$1 AND plugin_id='google' AND external_account_id=$2",[pending.owner_id,account]);
     const old=previous?await openVaultIntegrationCredentials<Tokens>(this.db,this.vault,previous.credentials_encrypted,pending.owner_id):null;
@@ -60,9 +63,10 @@ export class GoogleCredentials {
     if(tokens.expires_at>Date.now()+60000)return tokens.access_token;
     if(!tokens.refresh_token)throw new HttpException('Reconecte a conta Google para renovar o acesso.',401);
     const {clientId,clientSecret}=this.config();
-    const response=await fetch('https://oauth2.googleapis.com/token',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:clientId,client_secret:clientSecret,refresh_token:tokens.refresh_token,grant_type:'refresh_token'}),signal:AbortSignal.timeout(15000)});
-    if(!response.ok)throw new HttpException('A conexão Google expirou. Reconecte a conta.',401);
-    const refreshed=await response.json() as {access_token?:string;expires_in?:number;scope?:string};
+    const refreshed=await observedJsonRequest(this.observer,'google_authorization','https://oauth2.googleapis.com/token',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:clientId,client_secret:clientSecret,refresh_token:tokens.refresh_token,grant_type:'refresh_token'}),signal:AbortSignal.timeout(15000)},async(response,json)=>{
+      if(!response.ok)throw new HttpException('A conexão Google expirou. Reconecte a conta.',401);
+      return await json() as {access_token?:string;expires_in?:number;scope?:string};
+    },{sensitive:true});
     if(!refreshed.access_token)throw new HttpException('O Google não retornou um token válido.',502);
     const next={...tokens,access_token:refreshed.access_token,expires_at:Date.now()+(refreshed.expires_in||3600)*1000,scope:refreshed.scope||tokens.scope};
     if(!requiredScopes.every(scope=>scopes(next.scope).has(scope)))throw new HttpException('A conexão Google perdeu a permissão necessária. Reconecte-a.',403);
