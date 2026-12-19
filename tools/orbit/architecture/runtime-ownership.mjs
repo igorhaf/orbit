@@ -43,7 +43,7 @@ function productReviews(root, runtimes) {
 }
 
 /** Explicit architectural ownership declarations cover all current copies of a role-specific path. */
-function architectureReviews(root, config) {
+export function architectureReviews(root, config) {
   const byPath = new Map();
   const runtimes = new Set(config.runtimes.map(runtime => runtime.id));
   const reviews = config.runtimeOwnershipReviews || [];
@@ -56,11 +56,14 @@ function architectureReviews(root, config) {
         review.copies.length < 2 || review.copies.some(copy => !runtimes.has(copy.runtime) || !sha.test(copy.sha256) || !validReason(copy.role)))
       throw new Error(`Invalid reviewed runtime copies for ${review.path}.`);
     safePath(root, review.path);
-    const evidenceCurrent = review.evidence.every(reference => {
+    let evidenceCurrent = true;
+    for (const reference of review.evidence) {
       if (typeof reference?.path !== 'string' || !sha.test(reference.sha256)) throw new Error(`Malformed runtime ownership evidence for ${review.path}.`);
       const evidence = safePath(root, reference.path);
-      return existsSync(evidence) && lstatSync(evidence).isFile() && digest(readFileSync(evidence)) === reference.sha256;
-    });
+      if (!existsSync(evidence) || !lstatSync(evidence).isFile() || digest(readFileSync(evidence)) !== reference.sha256) {
+        evidenceCurrent = false;
+      }
+    }
     const history = byPath.get(review.path) || [];
     history.push({ ...review, evidenceCurrent });
     byPath.set(review.path, history);

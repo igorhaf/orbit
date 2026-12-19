@@ -9,6 +9,12 @@ export type VaultBackupManifest={format:'orbit-vault-aes-256-gcm-v1';archive:str
 export const BACKUP_ARCHIVES=Symbol.for('orbit.backup-archives');
 /** Local archive operations required by backup use cases, supplied at the host boundary. */
 export interface BackupArchives {
+  receive<T>(options: {
+    destination: string;
+    incompleteMessage: string;
+    download(path: string): Promise<void>;
+    verify(path: string, local: boolean): Promise<T>;
+  }): Promise<T>;
   backupDirectory():string;
   backupPath(archive:string):string;
   createDatabaseBackup(reason?:string):Promise<BackupManifest>;

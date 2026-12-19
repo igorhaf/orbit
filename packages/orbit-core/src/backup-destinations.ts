@@ -39,3 +39,12 @@ export class BackupDestinationRegistry {
   }
   catalog(){return [...this.destinations.values()].map(({id,name})=>({id,name}))}
 }
+
+export const BACKUP_CONNECTIONS = Symbol.for('orbit.backup-connections');
+export const GOOGLE_DRIVE_FILE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
+
+export interface BackupConnections {
+  configured(): boolean;
+  available(ownerId: string, scopes: string[]): Promise<{id: string; name: string; pluginId: string}[]>;
+  token(ownerId: string, connectionId: string, scopes: string[]): Promise<string>;
+}

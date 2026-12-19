@@ -8,11 +8,11 @@
     "parsed": 808,
     "reused": 1879
   },
-  "sourceFingerprint": "bcd42c71878d1064484f0bccdc91a1caa88095ad4b0eb24cb0c81f23ca8408d7",
+  "sourceFingerprint": "e2d7daa472cc7a5e1051c9522954591a7c2e20209085a863503447dea7c8bf74",
   "nodes": 4309,
-  "edges": 11254,
+  "edges": 11255,
   "edgeCounts": {
-    "import": 7920,
+    "import": 7921,
     "configured-module": 5,
     "projection": 2653,
     "projected-import": 494,
@@ -77,7 +77,7 @@
       "from": "engineering",
       "to": "engineering",
       "kind": "import",
-      "count": 107
+      "count": 108
     },
     {
       "from": "engineering",
@@ -685,7 +685,7 @@
       "from": "scripts",
       "to": "Orbit CLI",
       "kind": "import",
-      "count": 2
+      "count": 3
     }
   ],
   "unresolvedLocalCount": 0,
@@ -753,7 +753,7 @@
     "@dnd-kit/utilities": 16,
     "@eslint/js": 4,
     "@huggingface/transformers": 1,
-    "@nestjs/common": 546,
+    "@nestjs/common": 551,
     "@nestjs/core": 9,
     "@tiptap/extension-image": 5,
     "@tiptap/extension-table": 5,
@@ -1248,10 +1248,10 @@
   },
   "responsibilityReview": {
     "inferredForwarders": 5,
-    "sourceSites": 1317,
-    "distinctSources": 416,
+    "sourceSites": 1312,
+    "distinctSources": 415,
     "unobservedNodes": 0,
-    "avoidedDuplicateReviews": 901,
+    "avoidedDuplicateReviews": 897,
     "groups": [
       {
         "source": "packages/orbit-core/src/execution/registries.ts",
@@ -1632,25 +1632,6 @@
         ],
         "incoming": 10,
         "outgoing": 45
-      },
-      {
-        "source": "packages/orbit-core/src/google/credentials.ts",
-        "sites": [
-          "forge/app/apps/api/src/google/credentials.ts",
-          "packages/orbit-core/src/google/credentials.ts",
-          "products/gastro-oceanica/app/apps/api/src/google/credentials.ts",
-          "products/rumo/app/apps/api/src/google/credentials.ts",
-          "workspace/app/apps/api/src/google/credentials.ts"
-        ],
-        "owners": [
-          "@orbit/core-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 34,
-        "outgoing": 20
       },
       {
         "source": "packages/orbit-core/src/plugins/notifications.ts",
@@ -7639,7 +7620,7 @@
       "files": 2687,
       "parsed": 808
     },
-    "declarations": 12784,
+    "declarations": 12800,
     "routes": 2348,
     "unresolvedRoutePaths": 0,
     "schemaDeclarations": 3423,
@@ -8655,7 +8636,7 @@
           "file": "forge/app/apps/api/src/backup-archive-adapter.ts",
           "kind": "variable",
           "name": "localBackupArchives",
-          "line": 7
+          "line": 20
         },
         {
           "file": "forge/app/apps/api/src/backup-archives.ts",
@@ -8730,16 +8711,34 @@
           "line": 31
         },
         {
+          "file": "forge/app/apps/api/src/backup-destinations.ts",
+          "kind": "variable",
+          "name": "BACKUP_CONNECTIONS",
+          "line": 43
+        },
+        {
+          "file": "forge/app/apps/api/src/backup-destinations.ts",
+          "kind": "variable",
+          "name": "GOOGLE_DRIVE_FILE_SCOPE",
+          "line": 44
+        },
+        {
+          "file": "forge/app/apps/api/src/backup-destinations.ts",
+          "kind": "interface",
+          "name": "BackupConnections",
+          "line": 46
+        },
+        {
           "file": "forge/app/apps/api/src/backup-service.ts",
           "kind": "function",
           "name": "canUseGoogleDriveBackup",
-          "line": 18
+          "line": 15
         },
         {
           "file": "forge/app/apps/api/src/backup-service.ts",
           "kind": "class",
           "name": "BackupService",
-          "line": 20
+          "line": 17
         },
         {
           "file": "forge/app/apps/api/src/boards/board-membership.ts",
@@ -14943,7 +14942,7 @@
         },
         {
           "file": "forge/app/apps/api/src/google/credentials.ts",
-          "kind": "variable",
+          "kind": "reexport",
           "name": "GOOGLE_DRIVE_FILE_SCOPE",
           "line": 8
         },
@@ -25599,7 +25598,7 @@
           "file": "packages/orbit-core/src/backup-archive-adapter.ts",
           "kind": "variable",
           "name": "localBackupArchives",
-          "line": 7
+          "line": 20
         },
         {
           "file": "packages/orbit-core/src/backup-archives.ts",
@@ -25674,16 +25673,34 @@
           "line": 31
         },
         {
+          "file": "packages/orbit-core/src/backup-destinations.ts",
+          "kind": "variable",
+          "name": "BACKUP_CONNECTIONS",
+          "line": 43
+        },
+        {
+          "file": "packages/orbit-core/src/backup-destinations.ts",
+          "kind": "variable",
+          "name": "GOOGLE_DRIVE_FILE_SCOPE",
+          "line": 44
+        },
+        {
+          "file": "packages/orbit-core/src/backup-destinations.ts",
+          "kind": "interface",
+          "name": "BackupConnections",
+          "line": 46
+        },
+        {
           "file": "packages/orbit-core/src/backup-service.ts",
           "kind": "function",
           "name": "canUseGoogleDriveBackup",
-          "line": 18
+          "line": 15
         },
         {
           "file": "packages/orbit-core/src/backup-service.ts",
           "kind": "class",
           "name": "BackupService",
-          "line": 20
+          "line": 17
         },
         {
           "file": "packages/orbit-core/src/boards/board-membership.ts",
@@ -31941,7 +31958,7 @@
         },
         {
           "file": "packages/orbit-core/src/google/credentials.ts",
-          "kind": "variable",
+          "kind": "reexport",
           "name": "GOOGLE_DRIVE_FILE_SCOPE",
           "line": 8
         },
@@ -39508,7 +39525,7 @@
           "file": "products/gastro-oceanica/app/apps/api/src/backup-archive-adapter.ts",
           "kind": "variable",
           "name": "localBackupArchives",
-          "line": 7
+          "line": 20
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/backup-archives.ts",
@@ -39583,16 +39600,34 @@
           "line": 31
         },
         {
+          "file": "products/gastro-oceanica/app/apps/api/src/backup-destinations.ts",
+          "kind": "variable",
+          "name": "BACKUP_CONNECTIONS",
+          "line": 43
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/backup-destinations.ts",
+          "kind": "variable",
+          "name": "GOOGLE_DRIVE_FILE_SCOPE",
+          "line": 44
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/backup-destinations.ts",
+          "kind": "interface",
+          "name": "BackupConnections",
+          "line": 46
+        },
+        {
           "file": "products/gastro-oceanica/app/apps/api/src/backup-service.ts",
           "kind": "function",
           "name": "canUseGoogleDriveBackup",
-          "line": 18
+          "line": 15
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/backup-service.ts",
           "kind": "class",
           "name": "BackupService",
-          "line": 20
+          "line": 17
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/boards/board-membership.ts",
@@ -46226,7 +46261,7 @@
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/google/credentials.ts",
-          "kind": "variable",
+          "kind": "reexport",
           "name": "GOOGLE_DRIVE_FILE_SCOPE",
           "line": 8
         },
@@ -55397,7 +55432,7 @@
           "file": "products/rumo/app/apps/api/src/backup-archive-adapter.ts",
           "kind": "variable",
           "name": "localBackupArchives",
-          "line": 7
+          "line": 20
         },
         {
           "file": "products/rumo/app/apps/api/src/backup-archives.ts",
@@ -55472,16 +55507,34 @@
           "line": 31
         },
         {
+          "file": "products/rumo/app/apps/api/src/backup-destinations.ts",
+          "kind": "variable",
+          "name": "BACKUP_CONNECTIONS",
+          "line": 43
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/backup-destinations.ts",
+          "kind": "variable",
+          "name": "GOOGLE_DRIVE_FILE_SCOPE",
+          "line": 44
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/backup-destinations.ts",
+          "kind": "interface",
+          "name": "BackupConnections",
+          "line": 46
+        },
+        {
           "file": "products/rumo/app/apps/api/src/backup-service.ts",
           "kind": "function",
           "name": "canUseGoogleDriveBackup",
-          "line": 18
+          "line": 15
         },
         {
           "file": "products/rumo/app/apps/api/src/backup-service.ts",
           "kind": "class",
           "name": "BackupService",
-          "line": 20
+          "line": 17
         },
         {
           "file": "products/rumo/app/apps/api/src/boards/board-membership.ts",
@@ -61673,7 +61726,7 @@
         },
         {
           "file": "products/rumo/app/apps/api/src/google/credentials.ts",
-          "kind": "variable",
+          "kind": "reexport",
           "name": "GOOGLE_DRIVE_FILE_SCOPE",
           "line": 8
         },
@@ -71712,8 +71765,14 @@
         {
           "file": "tools/orbit/architecture/runtime-ownership.mjs",
           "kind": "function",
+          "name": "architectureReviews",
+          "line": 46
+        },
+        {
+          "file": "tools/orbit/architecture/runtime-ownership.mjs",
+          "kind": "function",
           "name": "classifyRuntimeOwnership",
-          "line": 71
+          "line": 74
         },
         {
           "file": "tools/orbit/catalog.mjs",
@@ -73594,7 +73653,7 @@
           "file": "workspace/app/apps/api/src/backup-archive-adapter.ts",
           "kind": "variable",
           "name": "localBackupArchives",
-          "line": 7
+          "line": 20
         },
         {
           "file": "workspace/app/apps/api/src/backup-archives.ts",
@@ -73669,16 +73728,34 @@
           "line": 31
         },
         {
+          "file": "workspace/app/apps/api/src/backup-destinations.ts",
+          "kind": "variable",
+          "name": "BACKUP_CONNECTIONS",
+          "line": 43
+        },
+        {
+          "file": "workspace/app/apps/api/src/backup-destinations.ts",
+          "kind": "variable",
+          "name": "GOOGLE_DRIVE_FILE_SCOPE",
+          "line": 44
+        },
+        {
+          "file": "workspace/app/apps/api/src/backup-destinations.ts",
+          "kind": "interface",
+          "name": "BackupConnections",
+          "line": 46
+        },
+        {
           "file": "workspace/app/apps/api/src/backup-service.ts",
           "kind": "function",
           "name": "canUseGoogleDriveBackup",
-          "line": 18
+          "line": 15
         },
         {
           "file": "workspace/app/apps/api/src/backup-service.ts",
           "kind": "class",
           "name": "BackupService",
-          "line": 20
+          "line": 17
         },
         {
           "file": "workspace/app/apps/api/src/boards/board-membership.ts",
@@ -79794,7 +79871,7 @@
         },
         {
           "file": "workspace/app/apps/api/src/google/credentials.ts",
-          "kind": "variable",
+          "kind": "reexport",
           "name": "GOOGLE_DRIVE_FILE_SCOPE",
           "line": 8
         },
@@ -118289,8 +118366,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1638,
-        "types": 412,
+        "declarations": 1641,
+        "types": 413,
         "routes": 309,
         "schemaDeclarations": 0,
         "plugins": 202,
@@ -121084,8 +121161,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2567,
-        "types": 611,
+        "declarations": 2570,
+        "types": 612,
         "routes": 487,
         "schemaDeclarations": 791,
         "plugins": 70,
@@ -121350,8 +121427,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2572,
-        "types": 616,
+        "declarations": 2575,
+        "types": 617,
         "routes": 500,
         "schemaDeclarations": 784,
         "plugins": 58,
@@ -122521,8 +122598,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2320,
-        "types": 619,
+        "declarations": 2323,
+        "types": 620,
         "routes": 325,
         "schemaDeclarations": 202,
         "plugins": 214,
@@ -132950,10 +133027,16 @@
     "google_authorization": {
       "source": "packages/orbit-core/src/google/credentials.ts",
       "files": 1,
-      "outgoing": 4,
-      "incoming": 10,
+      "outgoing": 5,
+      "incoming": 9,
       "internal": 0,
       "outgoingSample": [
+        {
+          "from": "packages/orbit-core/src/google/credentials.ts",
+          "to": "packages/orbit-core/src/backup-destinations.ts",
+          "kind": "import",
+          "specifier": "../backup-destinations"
+        },
         {
           "from": "packages/orbit-core/src/google/credentials.ts",
           "to": "packages/orbit-core/src/db.ts",
@@ -132986,12 +133069,6 @@
           "kind": "projection"
         },
         {
-          "from": "packages/orbit-core/src/backup-service.ts",
-          "to": "packages/orbit-core/src/google/credentials.ts",
-          "kind": "import",
-          "specifier": "./google/credentials"
-        },
-        {
           "from": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
           "to": "packages/orbit-core/src/google/credentials.ts",
           "kind": "import",
@@ -133008,6 +133085,12 @@
           "to": "packages/orbit-core/src/google/credentials.ts",
           "kind": "import",
           "specifier": "../google/credentials"
+        },
+        {
+          "from": "packages/orbit-core/src/mail/mail.service.ts",
+          "to": "packages/orbit-core/src/google/credentials.ts",
+          "kind": "import",
+          "specifier": "../google/credentials"
         }
       ],
       "componentDependencies": [
@@ -133016,19 +133099,19 @@
           "componentIds": [
             "core"
           ],
-          "count": 2,
+          "count": 3,
           "sample": [
+            {
+              "from": "packages/orbit-core/src/google/credentials.ts",
+              "to": "packages/orbit-core/src/backup-destinations.ts",
+              "kind": "import",
+              "specifier": "../backup-destinations"
+            },
             {
               "from": "packages/orbit-core/src/google/credentials.ts",
               "to": "packages/orbit-core/src/secrets.ts",
               "kind": "import",
               "specifier": "../secrets"
-            },
-            {
-              "from": "packages/orbit-core/src/google/credentials.ts",
-              "to": "packages/orbit-core/src/vault-integration-credentials.ts",
-              "kind": "import",
-              "specifier": "../vault-integration-credentials"
             }
           ]
         },
@@ -133073,7 +133156,7 @@
         "declarationSample": [
           {
             "file": "packages/orbit-core/src/google/credentials.ts",
-            "kind": "variable",
+            "kind": "reexport",
             "name": "GOOGLE_DRIVE_FILE_SCOPE",
             "line": 8
           },
@@ -134060,8 +134143,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2483,
-        "types": 593,
+        "declarations": 2486,
+        "types": 594,
         "routes": 490,
         "schemaDeclarations": 776,
         "plugins": 58,
@@ -134314,8 +134397,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2665,
-        "types": 639,
+        "declarations": 2668,
+        "types": 640,
         "routes": 546,
         "schemaDeclarations": 867,
         "plugins": 62,
@@ -136680,8 +136763,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2110,
-        "types": 493,
+        "declarations": 2113,
+        "types": 494,
         "routes": 500,
         "schemaDeclarations": 0,
         "plugins": 58,
@@ -136925,8 +137008,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2059,
-        "types": 476,
+        "declarations": 2062,
+        "types": 477,
         "routes": 490,
         "schemaDeclarations": 0,
         "plugins": 58,
@@ -137287,8 +137370,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2176,
-        "types": 495,
+        "declarations": 2179,
+        "types": 496,
         "routes": 487,
         "schemaDeclarations": 0,
         "plugins": 73,
@@ -139648,8 +139731,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2203,
-        "types": 505,
+        "declarations": 2206,
+        "types": 506,
         "routes": 487,
         "schemaDeclarations": 0,
         "plugins": 70,
@@ -144048,14 +144131,14 @@
       "reusedAnalyses": 0
     },
     "responsibilityCoverage": {
-      "classified": 2992,
-      "unclassified": 1317,
+      "classified": 2997,
+      "unclassified": 1312,
       "roles": {
         "infrastructure": 835,
         "ports": 125,
         "domain": 95,
         "declarations": 59,
-        "adapters": 133,
+        "adapters": 138,
         "application": 70,
         "api": 24,
         "test": 829,
@@ -144063,7 +144146,7 @@
         "engineering": 74
       },
       "authorities": {
-        "reviewed-source-role": 631,
+        "reviewed-source-role": 636,
         "explicit-type-module": 23,
         "forwarding-source-role": 5,
         "declared-directory": 10,
@@ -144501,11 +144584,6 @@
       }
     },
     {
-      "path": "forge/app/apps/api/src/google/credentials.ts",
-      "owner": "dev",
-      "layer": "api"
-    },
-    {
       "path": "forge/app/apps/api/src/backup.ts",
       "owner": "dev",
       "layer": "api"
@@ -144558,6 +144636,15 @@
       "path": "forge/app/apps/api/src/calendar/google-calendar.plugin.ts",
       "owner": "dev",
       "layer": "plugins"
+    },
+    {
+      "path": "forge/app/apps/api/src/google/credentials.ts",
+      "owner": "dev",
+      "layer": "api",
+      "responsibilityLayer": {
+        "layer": "adapters",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "forge/app/apps/api/src/google/redirect-uri.ts",
@@ -148414,11 +148501,6 @@
       }
     },
     {
-      "path": "packages/orbit-core/src/google/credentials.ts",
-      "owner": "@orbit/core-source",
-      "layer": "shared"
-    },
-    {
       "path": "packages/orbit-core/src/backup.ts",
       "owner": "@orbit/core-source",
       "layer": "shared"
@@ -148466,6 +148548,15 @@
       "path": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
       "owner": "@orbit/core-source",
       "layer": "plugins"
+    },
+    {
+      "path": "packages/orbit-core/src/google/credentials.ts",
+      "owner": "@orbit/core-source",
+      "layer": "shared",
+      "responsibilityLayer": {
+        "layer": "adapters",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "packages/orbit-core/src/google/redirect-uri.ts",
@@ -151724,11 +151815,6 @@
       }
     },
     {
-      "path": "products/gastro-oceanica/app/apps/api/src/google/credentials.ts",
-      "owner": "gastro-oceanica",
-      "layer": "api"
-    },
-    {
       "path": "products/gastro-oceanica/app/apps/api/src/backup.ts",
       "owner": "gastro-oceanica",
       "layer": "api"
@@ -151781,6 +151867,15 @@
       "path": "products/gastro-oceanica/app/apps/api/src/calendar/google-calendar.plugin.ts",
       "owner": "gastro-oceanica",
       "layer": "plugins"
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/google/credentials.ts",
+      "owner": "gastro-oceanica",
+      "layer": "api",
+      "responsibilityLayer": {
+        "layer": "adapters",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "products/gastro-oceanica/app/apps/api/src/google/redirect-uri.ts",
@@ -155352,11 +155447,6 @@
       }
     },
     {
-      "path": "products/rumo/app/apps/api/src/google/credentials.ts",
-      "owner": "rumo",
-      "layer": "api"
-    },
-    {
       "path": "products/rumo/app/apps/api/src/backup.ts",
       "owner": "rumo",
       "layer": "api"
@@ -155409,6 +155499,15 @@
       "path": "products/rumo/app/apps/api/src/calendar/google-calendar.plugin.ts",
       "owner": "rumo",
       "layer": "plugins"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/google/credentials.ts",
+      "owner": "rumo",
+      "layer": "api",
+      "responsibilityLayer": {
+        "layer": "adapters",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "products/rumo/app/apps/api/src/google/redirect-uri.ts",
@@ -158880,6 +158979,15 @@
       }
     },
     {
+      "path": "tools/orbit/architecture/runtime-ownership.mjs",
+      "owner": "Orbit CLI",
+      "layer": "engineering",
+      "responsibilityLayer": {
+        "layer": "engineering",
+        "authority": "development-tool-source"
+      }
+    },
+    {
       "path": "tools/orbit/catalog.mjs",
       "owner": "Orbit CLI",
       "layer": "engineering",
@@ -158962,15 +159070,6 @@
     },
     {
       "path": "tools/orbit/architecture/registry.mjs",
-      "owner": "Orbit CLI",
-      "layer": "engineering",
-      "responsibilityLayer": {
-        "layer": "engineering",
-        "authority": "development-tool-source"
-      }
-    },
-    {
-      "path": "tools/orbit/architecture/runtime-ownership.mjs",
       "owner": "Orbit CLI",
       "layer": "engineering",
       "responsibilityLayer": {
@@ -159688,11 +159787,6 @@
       }
     },
     {
-      "path": "workspace/app/apps/api/src/google/credentials.ts",
-      "owner": "prod",
-      "layer": "api"
-    },
-    {
       "path": "workspace/app/apps/api/src/backup.ts",
       "owner": "prod",
       "layer": "api"
@@ -159735,6 +159829,15 @@
       "path": "workspace/app/apps/api/src/calendar/google-calendar.plugin.ts",
       "owner": "prod",
       "layer": "plugins"
+    },
+    {
+      "path": "workspace/app/apps/api/src/google/credentials.ts",
+      "owner": "prod",
+      "layer": "api",
+      "responsibilityLayer": {
+        "layer": "adapters",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "workspace/app/apps/api/src/google/redirect-uri.ts",
@@ -178111,12 +178214,6 @@
       "specifier": "./domain/runtime-capabilities"
     },
     {
-      "from": "forge/app/apps/api/src/backup-service.ts",
-      "to": "forge/app/apps/api/src/google/credentials.ts",
-      "kind": "import",
-      "specifier": "./google/credentials"
-    },
-    {
       "from": "forge/app/apps/api/src/backup.ts",
       "to": "forge/app/apps/api/src/attachment-backup.ts",
       "kind": "import",
@@ -181433,6 +181530,12 @@
       "to": "forge/app/apps/api/src/github/github.client.ts",
       "kind": "import",
       "specifier": "./github.client"
+    },
+    {
+      "from": "forge/app/apps/api/src/google/credentials.ts",
+      "to": "forge/app/apps/api/src/backup-destinations.ts",
+      "kind": "import",
+      "specifier": "../backup-destinations"
     },
     {
       "from": "forge/app/apps/api/src/google/credentials.ts",
@@ -188485,12 +188588,6 @@
       "specifier": "./domain/runtime-capabilities"
     },
     {
-      "from": "packages/orbit-core/src/backup-service.ts",
-      "to": "packages/orbit-core/src/google/credentials.ts",
-      "kind": "import",
-      "specifier": "./google/credentials"
-    },
-    {
       "from": "packages/orbit-core/src/backup.ts",
       "to": "packages/orbit-core/src/attachment-backup.ts",
       "kind": "import",
@@ -191804,6 +191901,12 @@
     },
     {
       "from": "packages/orbit-core/src/google/credentials.ts",
+      "to": "packages/orbit-core/src/backup-destinations.ts",
+      "kind": "import",
+      "specifier": "../backup-destinations"
+    },
+    {
+      "from": "packages/orbit-core/src/google/credentials.ts",
       "to": "packages/orbit-core/src/db.ts",
       "kind": "import",
       "specifier": "../db"
@@ -194273,12 +194376,6 @@
       "to": "products/gastro-oceanica/app/apps/api/src/domain/runtime-capabilities.ts",
       "kind": "import",
       "specifier": "./domain/runtime-capabilities"
-    },
-    {
-      "from": "products/gastro-oceanica/app/apps/api/src/backup-service.ts",
-      "to": "products/gastro-oceanica/app/apps/api/src/google/credentials.ts",
-      "kind": "import",
-      "specifier": "./google/credentials"
     },
     {
       "from": "products/gastro-oceanica/app/apps/api/src/backup.ts",
@@ -197705,6 +197802,12 @@
       "to": "products/gastro-oceanica/app/apps/api/src/github/github.client.ts",
       "kind": "import",
       "specifier": "./github.client"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/google/credentials.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/backup-destinations.ts",
+      "kind": "import",
+      "specifier": "../backup-destinations"
     },
     {
       "from": "products/gastro-oceanica/app/apps/api/src/google/credentials.ts",
@@ -203953,12 +204056,6 @@
       "specifier": "./domain/runtime-capabilities"
     },
     {
-      "from": "products/rumo/app/apps/api/src/backup-service.ts",
-      "to": "products/rumo/app/apps/api/src/google/credentials.ts",
-      "kind": "import",
-      "specifier": "./google/credentials"
-    },
-    {
       "from": "products/rumo/app/apps/api/src/backup.ts",
       "to": "products/rumo/app/apps/api/src/attachment-backup.ts",
       "kind": "import",
@@ -207257,6 +207354,12 @@
       "to": "products/rumo/app/apps/api/src/github/github.client.ts",
       "kind": "import",
       "specifier": "./github.client"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/google/credentials.ts",
+      "to": "products/rumo/app/apps/api/src/backup-destinations.ts",
+      "kind": "import",
+      "specifier": "../backup-destinations"
     },
     {
       "from": "products/rumo/app/apps/api/src/google/credentials.ts",
@@ -214190,6 +214293,12 @@
     },
     {
       "from": "scripts/verify-plugin-compatibility.mjs",
+      "to": "tools/orbit/architecture/runtime-ownership.mjs",
+      "kind": "import",
+      "specifier": "../tools/orbit/architecture/runtime-ownership.mjs"
+    },
+    {
+      "from": "scripts/verify-plugin-compatibility.mjs",
       "to": "tools/orbit/catalog.mjs",
       "kind": "import",
       "specifier": "../tools/orbit/catalog.mjs"
@@ -215357,12 +215466,6 @@
       "to": "workspace/app/apps/api/src/domain/runtime-capabilities.ts",
       "kind": "import",
       "specifier": "./domain/runtime-capabilities"
-    },
-    {
-      "from": "workspace/app/apps/api/src/backup-service.ts",
-      "to": "workspace/app/apps/api/src/google/credentials.ts",
-      "kind": "import",
-      "specifier": "./google/credentials"
     },
     {
       "from": "workspace/app/apps/api/src/backup.ts",
@@ -218597,6 +218700,12 @@
       "to": "workspace/app/apps/api/src/github/github.client.ts",
       "kind": "import",
       "specifier": "./github.client"
+    },
+    {
+      "from": "workspace/app/apps/api/src/google/credentials.ts",
+      "to": "workspace/app/apps/api/src/backup-destinations.ts",
+      "kind": "import",
+      "specifier": "../backup-destinations"
     },
     {
       "from": "workspace/app/apps/api/src/google/credentials.ts",
@@ -244901,5 +245010,5 @@
     }
   ],
   "unresolvedLocal": [],
-  "capturedAt": "2026-12-19T09:44:23.412Z"
+  "capturedAt": "2026-12-19T09:56:43.747Z"
 }

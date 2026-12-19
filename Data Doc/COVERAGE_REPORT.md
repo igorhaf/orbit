@@ -87454,3 +87454,9 @@ O requisito 46 avançou com a extração de configuração e persistência. As s
 O inventário passou de 2.955 a 2.992 fontes classificadas em 4.309. Restam 1.317 em 416 grupos. Os testes de switch, aliases e comparações finitas comprovaram três equivalências e duas expansões, com cinco abstenções. As 21 ocorrências de regras desatualizadas foram revistas no histórico. Os catálogos assinados passaram com 70 regras vigentes nos quatro produtos.
 
 Base `5ef5efa7`. Evidências em [GOAL_001_DISPATCH_EVIDENCE.json](GOAL_001_DISPATCH_EVIDENCE.json).
+
+## 2026-12-19 · GOAL 001 · Portas de backup e propriedade dos ambientes
+
+210 aprovações nas quatro APIs, 110 no tooling e 42 nas suítes de propriedade, preflight, projeções e registry. Gate com 9 aprovações de scaffold e 578 do Core, quatro testes ignorados e zero falhas. Há sobreposição entre suítes. Forge, Rumo e Workspace passaram na checagem de tipos. Gastro passou em lint e build de API. Catálogos com 70 regras vigentes. Registro do Workspace com 25 fluxos e 2.997 fontes classificadas. Restam 1.312 em 415 grupos.
+
+Base `4b596485`. [Evidências](GOAL_001_BACKUP_PORTS_EVIDENCE.json).

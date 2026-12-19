@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.212",
+      "version": "1.19.213",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -8510,7 +8510,10 @@
         }
       ],
       "evidence": [
-        "Data Doc/GOAL_001_INTEGRATION_TRANSPORT_OBSERVABILITY_EVIDENCE.json"
+        {
+          "path": "Data Doc/GOAL_001_INTEGRATION_TRANSPORT_OBSERVABILITY_EVIDENCE.json",
+          "sha256": "03e191f5703f13b7a03e7cf800dd344001971984c86acf087193a5be930a7743"
+        }
       ]
     },
     {
@@ -8530,7 +8533,10 @@
         }
       ],
       "evidence": [
-        "Data Doc/GOAL_001_INTEGRATION_TRANSPORT_OBSERVABILITY_EVIDENCE.json"
+        {
+          "path": "Data Doc/GOAL_001_INTEGRATION_TRANSPORT_OBSERVABILITY_EVIDENCE.json",
+          "sha256": "03e191f5703f13b7a03e7cf800dd344001971984c86acf087193a5be930a7743"
+        }
       ]
     },
     {
@@ -8560,7 +8566,10 @@
         }
       ],
       "evidence": [
-        "Data Doc/GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json"
+        {
+          "path": "Data Doc/GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json",
+          "sha256": "925add671431bb264a38f1332e1acd12ffd66ed2e5cbccb8c27da0d1bc596bbd"
+        }
       ]
     },
     {
@@ -8580,7 +8589,10 @@
         }
       ],
       "evidence": [
-        "Data Doc/GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json"
+        {
+          "path": "Data Doc/GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json",
+          "sha256": "925add671431bb264a38f1332e1acd12ffd66ed2e5cbccb8c27da0d1bc596bbd"
+        }
       ]
     },
     {
@@ -8613,6 +8625,182 @@
         {
           "path": "packages/orbit-prompts/src/card-prompt-configuration.ts",
           "sha256": "059e7313968ee503788ae6c41ad41fad5669dc623fa5f99df77091dfd8128b8a"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "reason": "As quatro raízes de composição ligam a porta BACKUP_CONNECTIONS à instância GoogleCredentials do respectivo host. As políticas, rotas e serviços específicos seguem a revisão anterior de cada produto.",
+      "recordedAt": "2026-12-19T09:54:36.317834+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Composição e coleta Forge",
+          "sha256": "cfebd4d4a5d3e61b74ac8eb648407a6f6b95efa1b6850929afdd096da36a2a86"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Política clínica e unidades",
+          "sha256": "f5286ad42486736cfe7cdb2681b88178c499a0ab02921bb2713c328f8fa205f2"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação Workspace e configuração local",
+          "sha256": "cf2331d7c04f4eed11713117a33a99128d6290c48c53bc114799d7eb8e3338cc"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Organização e integrações",
+          "sha256": "f514a0ce414472cb00dc9672a85349d72ee779df869b0f85bdfad2a5c38408a2"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-core/src/backup-destinations.ts",
+          "sha256": "9d4986cb40e69411be64d1eaf4fe8a27701ed408d8292eb6b5c6c2bd4fd0b2d5"
+        },
+        {
+          "path": "packages/orbit-core/src/backup-service.ts",
+          "sha256": "a07b5bea9111eaa82fc0ac4756c3910b295230d491c0243c7c39171a18745603"
+        },
+        {
+          "path": "packages/orbit-core/src/backup-service.spec.ts",
+          "sha256": "864e26c171c7cf13910eb26763b23908b08a564e44d3b61c194922f22d5c0e95"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/calendar/calendar.spec.ts",
+      "reason": "Forge e Rumo registram Trello e exercitam a compatibilidade com Cards e calendário. Workspace e Gastro não carregam esse conector e testam o contrato comum.",
+      "recordedAt": "2026-12-19T09:56:18.079246+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Teste com Trello",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        },
+        {
+          "runtime": "prod",
+          "role": "Contrato sem Trello",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Contrato sem Trello",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Teste com Trello",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/api/src/main.ts",
+          "sha256": "cfebd4d4a5d3e61b74ac8eb648407a6f6b95efa1b6850929afdd096da36a2a86"
+        },
+        {
+          "path": "workspace/app/apps/api/src/main.ts",
+          "sha256": "cf2331d7c04f4eed11713117a33a99128d6290c48c53bc114799d7eb8e3338cc"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/main.ts",
+          "sha256": "f5286ad42486736cfe7cdb2681b88178c499a0ab02921bb2713c328f8fa205f2"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/main.ts",
+          "sha256": "f514a0ce414472cb00dc9672a85349d72ee779df869b0f85bdfad2a5c38408a2"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/contract.spec.ts",
+      "reason": "Forge e Rumo registram Trello e exercitam a compatibilidade com Cards e calendário. Workspace e Gastro não carregam esse conector e testam o contrato comum.",
+      "recordedAt": "2026-12-19T09:56:18.080561+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Teste com Trello",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        },
+        {
+          "runtime": "prod",
+          "role": "Contrato sem Trello",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Contrato sem Trello",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Teste com Trello",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/api/src/main.ts",
+          "sha256": "cfebd4d4a5d3e61b74ac8eb648407a6f6b95efa1b6850929afdd096da36a2a86"
+        },
+        {
+          "path": "workspace/app/apps/api/src/main.ts",
+          "sha256": "cf2331d7c04f4eed11713117a33a99128d6290c48c53bc114799d7eb8e3338cc"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/main.ts",
+          "sha256": "f5286ad42486736cfe7cdb2681b88178c499a0ab02921bb2713c328f8fa205f2"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/main.ts",
+          "sha256": "f514a0ce414472cb00dc9672a85349d72ee779df869b0f85bdfad2a5c38408a2"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/plugins/workspaces/WorkspacesPage.tsx",
+      "reason": "Forge e Rumo mantêm a gestão de Grupos. Workspace exige projeto e permissão ao criar quadro. Gastro encaminha a gestão para o fluxo de unidades do produto.",
+      "recordedAt": "2026-12-19T09:56:18.080961+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Gestão de Grupos",
+          "sha256": "cefd679f7d4a2a896444a149a60a370727c6a67822c0e0353d8d2b9d5f5ac3d5"
+        },
+        {
+          "runtime": "prod",
+          "role": "Grupo e vínculo de projeto",
+          "sha256": "c07724de2a145b26ee765c34381e9cb62570df8f2f994f1a27eb853902d98467"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Redirecionamento para unidades",
+          "sha256": "cbec4e0d32fc62e10e3d413697f335819d150fcf334bc6b26c38564a091c0f53"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Gestão de Grupos",
+          "sha256": "cefd679f7d4a2a896444a149a60a370727c6a67822c0e0353d8d2b9d5f5ac3d5"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/web/plugins/workspaces/WorkspacesPage.tsx",
+          "sha256": "cefd679f7d4a2a896444a149a60a370727c6a67822c0e0353d8d2b9d5f5ac3d5"
+        },
+        {
+          "path": "workspace/app/apps/web/plugins/workspaces/WorkspacesPage.tsx",
+          "sha256": "c07724de2a145b26ee765c34381e9cb62570df8f2f994f1a27eb853902d98467"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/web/plugins/workspaces/WorkspacesPage.tsx",
+          "sha256": "cbec4e0d32fc62e10e3d413697f335819d150fcf334bc6b26c38564a091c0f53"
+        },
+        {
+          "path": "products/rumo/app/apps/web/plugins/workspaces/WorkspacesPage.tsx",
+          "sha256": "cefd679f7d4a2a896444a149a60a370727c6a67822c0e0353d8d2b9d5f5ac3d5"
         }
       ]
     }

@@ -1,10 +1,7 @@
 import {BACKUP_ARCHIVES,type BackupArchives,type ConfigBackupManifest,type AttachmentBackupManifest,type VaultBackupManifest} from './backup-archives';
 import {HttpException,Inject,Injectable,OnModuleDestroy,OnModuleInit} from '@nestjs/common';
-import {access,link,mkdir,mkdtemp,rm} from 'node:fs/promises';
-import {join} from 'node:path';
 import {DATABASE_PORT,type DatabasePort} from './database-port';
-import {BackupDestinationRegistry,type BackupManifest,type AttachmentBackupLocation} from './backup-destinations';
-import {GoogleCredentials,GOOGLE_DRIVE_FILE_SCOPE} from './google/credentials';
+import {BACKUP_CONNECTIONS, GOOGLE_DRIVE_FILE_SCOPE, type BackupConnections, BackupDestinationRegistry,type BackupManifest,type AttachmentBackupLocation} from './backup-destinations';
 import {canExposeCentralIntegrationPlugin} from './domain/runtime-capabilities';
 
 type Copy={id:string;archive:string;owner_id:string;provider:string;connection_id:string;status:string;folder_id:string|null;archive_file_id:string|null;manifest_file_id:string|null;error:string|null;created_at:string;updated_at:string};
@@ -19,7 +16,7 @@ export function canUseGoogleDriveBackup(runtimeId:string,installed=false){return
 
 @Injectable()
 export class BackupService implements OnModuleInit,OnModuleDestroy {
-  constructor(@Inject(DATABASE_PORT) private db:DatabasePort,@Inject(BackupDestinationRegistry) private destinations:BackupDestinationRegistry,@Inject(GoogleCredentials) private google:GoogleCredentials,@Inject('ORBIT_RUNTIME_ID') private runtimeId:string,@Inject(BACKUP_ARCHIVES) private archives:BackupArchives){}
+  constructor(@Inject(DATABASE_PORT) private db:DatabasePort,@Inject(BackupDestinationRegistry) private destinations:BackupDestinationRegistry,@Inject(BACKUP_CONNECTIONS) private google:BackupConnections,@Inject('ORBIT_RUNTIME_ID') private runtimeId:string,@Inject(BACKUP_ARCHIVES) private archives:BackupArchives){}
   private vaultAvailable=()=>true;
   setVaultAvailability(provider:()=>boolean){this.vaultAvailable=provider}
   private requireVault(){if(!this.vaultAvailable())throw new HttpException('O Cofre não está disponível nesta instância.',409)}
@@ -49,6 +46,9 @@ export class BackupService implements OnModuleInit,OnModuleDestroy {
   private async automaticConnection(ownerId:string){
     if(!await this.googleDriveEnabled())return {connectionId:null,enabled:false,needsSelection:false};
     const available=await this.google.available(ownerId,[GOOGLE_DRIVE_FILE_SCOPE]);
+    return this.selectAutomatic(ownerId, available);
+  }
+  private async selectAutomatic(ownerId:string, available:readonly {id:string}[]){
     const saved=await this.db.one<{connection_id:string;auto_upload:boolean}>('SELECT connection_id,auto_upload FROM backup_cloud_settings WHERE owner_id=$1',[ownerId]);
     const connection=saved?available.find(item=>item.id===saved.connection_id):available.length===1?available[0]:undefined;
     return {connectionId:connection?.id||null,enabled:saved?saved.auto_upload&&Boolean(connection):Boolean(connection),needsSelection:!saved&&available.length>1};
@@ -64,7 +64,17 @@ export class BackupService implements OnModuleInit,OnModuleDestroy {
     if(enabled)void this.syncAttachments(ownerId,100).catch(error=>console.warn(`Attachment backup: ${(error as Error).message}`));
     return this.automaticConnection(ownerId);
   }
-  async options(ownerId:string){const enabled=await this.googleDriveEnabled();return {destinations:[{id:'local',name:'Somente local'},...(enabled?this.destinations.catalog():[])],googleConfigured:enabled?this.google.configured():false,googleConnections:enabled?await this.google.available(ownerId,[GOOGLE_DRIVE_FILE_SCOPE]):[],automatic:enabled?await this.automaticConnection(ownerId):{connectionId:null,enabled:false,needsSelection:false}}}
+  async options(ownerId:string){
+    const enabled = await this.googleDriveEnabled();
+    const googleConnections = enabled ? await this.google.available(ownerId, [GOOGLE_DRIVE_FILE_SCOPE]) : [];
+    return {
+      destinations: [{id:'local', name:'Somente local'}, ...(enabled ? this.destinations.catalog() : [])],
+      googleConfigured: enabled && this.google.configured(),
+      googleConnections,
+      automatic: enabled ? await this.selectAutomatic(ownerId, googleConnections)
+        : {connectionId:null, enabled:false, needsSelection:false},
+    };
+  }
   async list(ownerId:string){const backups=await this.archives.listDatabaseBackups();const copies=await this.db.query<Copy>('SELECT * FROM backup_cloud_copies WHERE owner_id=$1 ORDER BY created_at DESC',[ownerId]);const local=new Set(backups.map(backup=>backup.archive));const remote=[...new Set(copies.filter(copy=>copy.status==='success'&&!local.has(copy.archive)).map(copy=>copy.archive))].map(archive=>({archive,remoteOnly:true,created_at:copies.find(copy=>copy.archive===archive)?.created_at}));return [...backups,...remote].map(backup=>({...backup,cloudCopies:copies.filter(copy=>copy.archive===backup.archive).map(safe)}))}
   async listVault(ownerId:string){this.requireVault();
     const backups=await this.archives.listVaultBackups(ownerId);
@@ -220,74 +230,64 @@ export class BackupService implements OnModuleInit,OnModuleDestroy {
     const copy=await this.db.one<Copy>("SELECT * FROM backup_cloud_copies WHERE id=$1 AND owner_id=$2 AND status='success'",[copyId,ownerId]);
     if(!copy||!copy.archive_file_id||!copy.manifest_file_id||!copy.folder_id)throw new HttpException('Cópia na nuvem não encontrada.',404);
     await this.pluginEnabled(copy.provider);
-    const destination=this.archives.backupPath(copy.archive),manifestPath=`${destination}.manifest.json`;
-    const exists=async(path:string)=>access(path).then(()=>true).catch(()=>false);
-    if(await exists(destination)&&await exists(manifestPath))return this.archives.verifyDatabaseBackup(destination);
-    if(await exists(destination)||await exists(manifestPath))throw new HttpException('Há um backup local incompleto com o mesmo nome.',409);
-    const root=this.archives.backupDirectory();await mkdir(root,{recursive:true,mode:0o700});const work=await mkdtemp(join(root,'.orbit-cloud-')),temporary=join(work,copy.archive);
-    try{
-      await this.destinations.get(copy.provider).download(ownerId,copy.connection_id,{archiveFileId:copy.archive_file_id,manifestFileId:copy.manifest_file_id,folderId:copy.folder_id},temporary);
-      const verified=await this.archives.verifyDatabaseBackup(temporary);
-      await link(temporary,destination);
-      try{await link(`${temporary}.manifest.json`,manifestPath)}catch(error){await rm(destination,{force:true});throw error}
-      return verified;
-    }finally{await rm(work,{recursive:true,force:true})}
+    const files = {archiveFileId:copy.archive_file_id, manifestFileId:copy.manifest_file_id, folderId:copy.folder_id};
+    return this.archives.receive({
+      destination: this.archives.backupPath(copy.archive),
+      incompleteMessage: 'Há um backup local incompleto com o mesmo nome.',
+      download: path => this.destinations.get(copy.provider).download(ownerId, copy.connection_id, files, path),
+      verify: path => this.archives.verifyDatabaseBackup(path),
+    });
   }
   async downloadVault(ownerId:string,copyId:string){this.requireVault();
     if(!/^[0-9a-f-]{36}$/i.test(copyId))throw new HttpException('Cópia inválida.',400);
     const copy=await this.db.one<VaultCopy>("SELECT * FROM vault_backup_cloud_copies WHERE id=$1 AND owner_id=$2 AND status='success'",[copyId,ownerId]);
     if(!copy||!copy.archive_file_id||!copy.manifest_file_id||!copy.folder_id)throw new HttpException('Cópia do cofre não encontrada.',404);
     await this.pluginEnabled('google_drive');
-    const destination=this.archives.vaultBackupPath(copy.archive),manifestPath=`${destination}.manifest.json`;
-    const exists=async(path:string)=>access(path).then(()=>true).catch(()=>false);
-    if(await exists(destination)&&await exists(manifestPath)){const manifest=await this.archives.verifyVaultBackup(destination);if(manifest.owner_id!==ownerId)throw new HttpException('Cópia do cofre pertence a outra conta.',403);return manifest}
-    if(await exists(destination)||await exists(manifestPath))throw new HttpException('Há um backup local incompleto do cofre com o mesmo nome.',409);
-    const root=this.archives.vaultBackupDirectory();await mkdir(root,{recursive:true,mode:0o700});const work=await mkdtemp(join(root,'.orbit-vault-cloud-')),temporary=join(work,copy.archive);
-    try{
-      await this.destinations.get('google_drive').download(ownerId,copy.connection_id,{archiveFileId:copy.archive_file_id,manifestFileId:copy.manifest_file_id,folderId:copy.folder_id},temporary);
-      const verified=await this.archives.verifyVaultBackup(temporary);
-      if(verified.owner_id!==ownerId)throw new HttpException('Cópia do cofre pertence a outra conta.',403);
-      await link(temporary,destination);
-      try{await link(`${temporary}.manifest.json`,manifestPath)}catch(error){await rm(destination,{force:true});throw error}
-      return verified;
-    }finally{await rm(work,{recursive:true,force:true})}
+    const files = {archiveFileId:copy.archive_file_id, manifestFileId:copy.manifest_file_id, folderId:copy.folder_id};
+    return this.archives.receive({
+      destination: this.archives.vaultBackupPath(copy.archive),
+      incompleteMessage: 'Há um backup local incompleto do cofre com o mesmo nome.',
+      download: path => this.destinations.get('google_drive').download(ownerId, copy.connection_id, files, path),
+      verify: async path => {
+        const manifest = await this.archives.verifyVaultBackup(path);
+        if (manifest.owner_id !== ownerId) throw new HttpException('Cópia do cofre pertence a outra conta.', 403);
+        return manifest;
+      },
+    });
   }
   async downloadConfig(ownerId:string,copyId:string){
     if(!/^[0-9a-f-]{36}$/i.test(copyId))throw new HttpException('Cópia inválida.',400);
     const copy=await this.db.one<VaultCopy>("SELECT * FROM config_backup_cloud_copies WHERE id=$1 AND owner_id=$2 AND status='success'",[copyId,ownerId]);
     if(!copy||!copy.archive_file_id||!copy.manifest_file_id||!copy.folder_id)throw new HttpException('Cópia de configurações não encontrada.',404);
     await this.pluginEnabled('google_drive');
-    const destination=this.archives.configBackupPath(copy.archive),manifestPath=`${destination}.manifest.json`;
-    const exists=async(path:string)=>access(path).then(()=>true).catch(()=>false);
-    if(await exists(destination)&&await exists(manifestPath))return this.archives.verifyConfigBackup(destination);
-    if(await exists(destination)||await exists(manifestPath))throw new HttpException('Há um backup local incompleto das configurações.',409);
-    const root=this.archives.configBackupDirectory();await mkdir(root,{recursive:true,mode:0o700});const work=await mkdtemp(join(root,'.orbit-config-cloud-')),temporary=join(work,copy.archive);
-    try{
-      await this.destinations.get('google_drive').download(ownerId,copy.connection_id,{archiveFileId:copy.archive_file_id,manifestFileId:copy.manifest_file_id,folderId:copy.folder_id},temporary);
-      const verified=await this.archives.verifyConfigBackup(temporary);
-      await link(temporary,destination);
-      try{await link(`${temporary}.manifest.json`,manifestPath)}catch(error){await rm(destination,{force:true});throw error}
-      return verified;
-    }finally{await rm(work,{recursive:true,force:true})}
+    const files = {archiveFileId:copy.archive_file_id, manifestFileId:copy.manifest_file_id, folderId:copy.folder_id};
+    return this.archives.receive({
+      destination: this.archives.configBackupPath(copy.archive),
+      incompleteMessage: 'Há um backup local incompleto das configurações.',
+      download: path => this.destinations.get('google_drive').download(ownerId, copy.connection_id, files, path),
+      verify: path => this.archives.verifyConfigBackup(path),
+    });
   }
   async downloadAttachment(ownerId:string,copyId:string){
     if(!/^[0-9a-f-]{36}$/i.test(copyId))throw new HttpException('Cópia inválida.',400);
     const copy=await this.db.one<AttachmentCopy>("SELECT * FROM attachment_backup_cloud_copies WHERE id=$1 AND owner_id=$2 AND status='success'",[copyId,ownerId]);
     if(!copy||!copy.archive_file_id||!copy.manifest_file_id||!copy.folder_id)throw new HttpException('Cópia de anexo não encontrada.',404);
     await this.pluginEnabled('google_drive');
-    const destination=this.archives.attachmentBackupPath(copy.archive),manifestPath=`${destination}.manifest.json`;
-    const exists=async(path:string)=>access(path).then(()=>true).catch(()=>false);
-    if(await exists(destination)&&await exists(manifestPath)){const manifest=await this.archives.verifyAttachmentBackup(destination);if(manifest.owner_id!==ownerId)throw new HttpException('Este anexo pertence a outra conta.',403);return manifest}
-    if(await exists(destination)||await exists(manifestPath))throw new HttpException('Há um backup local incompleto do anexo.',409);
-    const root=this.archives.attachmentBackupDirectory();await mkdir(root,{recursive:true,mode:0o700});const work=await mkdtemp(join(root,'.orbit-attachment-cloud-')),temporary=join(work,copy.archive);
-    try{
-      await this.destinations.get('google_drive').download(ownerId,copy.connection_id,{archiveFileId:copy.archive_file_id,manifestFileId:copy.manifest_file_id,folderId:copy.folder_id},temporary);
-      const verified=await this.archives.verifyAttachmentBackup(temporary);
-      if(verified.owner_id!==ownerId||verified.source_kind!==copy.source_kind||verified.source_id!==copy.source_id||verified.card_id!==copy.card_id)throw new HttpException('Identidade do anexo inválida.',409);
-      await link(temporary,destination);
-      try{await link(`${temporary}.manifest.json`,manifestPath)}catch(error){await rm(destination,{force:true});throw error}
-      return verified;
-    }finally{await rm(work,{recursive:true,force:true})}
+    const files = {archiveFileId:copy.archive_file_id, manifestFileId:copy.manifest_file_id, folderId:copy.folder_id};
+    return this.archives.receive({
+      destination: this.archives.attachmentBackupPath(copy.archive),
+      incompleteMessage: 'Há um backup local incompleto do anexo.',
+      download: path => this.destinations.get('google_drive').download(ownerId, copy.connection_id, files, path),
+      verify: async (path, local) => {
+        const manifest = await this.archives.verifyAttachmentBackup(path);
+        if (local && manifest.owner_id !== ownerId) throw new HttpException('Este anexo pertence a outra conta.', 403);
+        if (!local && (manifest.owner_id !== ownerId || manifest.source_kind !== copy.source_kind ||
+            manifest.source_id !== copy.source_id || manifest.card_id !== copy.card_id)) {
+          throw new HttpException('Identidade do anexo inválida.', 409);
+        }
+        return manifest;
+      },
+    });
   }
   private async uploadVerified(ownerId:string,manifest:BackupManifest,connectionId:string){
     const existing=await this.db.one<Copy>('SELECT * FROM backup_cloud_copies WHERE archive=$1 AND owner_id=$2 AND provider=$3 AND connection_id=$4',[manifest.archive,ownerId,'google_drive',connectionId]);

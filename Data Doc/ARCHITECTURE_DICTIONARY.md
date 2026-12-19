@@ -5,26 +5,26 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
 
 ## Auditoria de dependências
 
-0 ciclos de fonte, 0 ciclos na emissão JavaScript e 0 vínculos entre camadas sujeitos a conciliação. 2598 fontes têm papel de camada declarado ou revisado e 1522 ainda requerem classificação. 2 carregamentos calculados em 1 arquivos, 2 com candidatos declarados e 0 ainda sujeitos a investigação. Evidência: [inventário de fontes](<GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json>).
+0 ciclos de fonte, 0 ciclos na emissão JavaScript e 0 vínculos entre camadas sujeitos a conciliação. 2997 fontes têm papel de camada declarado ou revisado e 1312 ainda requerem classificação. 2 carregamentos calculados em 1 arquivos, 2 com candidatos declarados e 0 ainda sujeitos a investigação. Evidência: [inventário de fontes](<GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json>).
 - **Orbit Core** · `core` · implemented
   - Responsabilidade: Fundação White Label e contratos reutilizáveis.
   - Entrada esperada: Manifestos e extensões
   - Saída esperada: Capacidades genéricas e contratos
-  - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+  - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
   - Implementação: `packages/orbit-core/src`
   - Caminho hierárquico: Orbit Core
   - Contratos referenciados: `packages/orbit-core/src/plugins/contract.ts`
   - Dependências mapeadas: sem dependências individuais registradas (observed-static)
   - Relações de entrada: ausentes no fluxo registrado
   - Relações de saída e consumidores previstos: Core Scaffold, Plugin SDK / Registry, Forge
-  - Evidências e histórico de entregas: [GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json](<GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json>), [GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json](<GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json>), [GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json](<GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json>), [GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json](<GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json>), [GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json](<GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json>), [GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json](<GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json>), [GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json](<GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json>), [GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json](<GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json>), [GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json](<GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json>), [GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json](<GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>)
+  - Evidências e histórico de entregas: [GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json](<GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json>), [GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json](<GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json>), [GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json](<GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json>), [GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json](<GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json>), [GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json](<GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json>), [GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json](<GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json>), [GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json](<GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json>), [GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json](<GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json>), [GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json](<GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json>), [GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json](<GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>), [GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json](<GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json>)
   - Componentes de telemetria: sem vínculo direto mapeado
   - Composição: Core Scaffold, Core Validation, Plugin SDK / Registry, Portas e contratos públicos
   - Regras arquiteturais aprovadas: Preservar contratos agnósticos de produto e regras de negócio nos módulos proprietários. Usar versões e fronteiras compartilhadas com compatibilidade explícita.
-  - Dependências de código observadas: 421 arquivos no escopo, 1669 entradas, 117 saídas e 808 relações internas.
+  - Dependências de código observadas: 435 arquivos no escopo, 1765 entradas, 119 saídas e 858 relações internas.
+    - Rumo (projected-import): 30 referências.
     - Domínio / regras de negócio (projected-import): 29 referências.
-    - Rumo (projected-import): 29 referências.
-    - Adaptadores / Componentes monitorados (projected-import): 27 referências com mais de um componente possível.
+    - Adaptadores / Componentes monitorados (projected-import): 28 referências com mais de um componente possível.
     - Aplicação / casos de uso (projected-import): 26 referências.
     - Prompt Engine (projected-import): 2 referências.
     - Cards Base (projected-import): 1 referências.
@@ -42,7 +42,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - `forge/app/apps/api/src/access/access-engine.spec.ts` → `packages/orbit-core/src/access/access-engine.spec.ts` (projection).
     - `forge/app/apps/api/src/access/access-engine.ts` → `packages/orbit-core/src/access/access-engine.ts` (projection).
     - `forge/app/apps/api/src/access/access-policy.ts` → `packages/orbit-core/src/access/access-policy.ts` (projection).
-  - Declarações de fonte: 1583 símbolos, 392 interfaces/tipos, 300 rotas declaradas, 0 declarações de schema e 200 definições de plugin no escopo.
+  - Declarações de fonte: 1641 símbolos, 413 interfaces/tipos, 309 rotas declaradas, 0 declarações de schema e 202 definições de plugin no escopo.
     - variable permissions · `packages/orbit-core/src/access/access-engine.ts:22`.
     - type AccessRequest · `packages/orbit-core/src/access/access-engine.ts:23`.
     - function deny · `packages/orbit-core/src/access/access-engine.ts:27`.
@@ -66,7 +66,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Responsabilidade: Materializar produtos mínimos a partir da fonte canônica.
     - Entrada esperada: Versões Core/UI, definição de produto e registro revisado do template
     - Saída esperada: Projeto inicial e manifestos com proveniência
-    - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+    - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
     - Implementação: `packages/orbit-core/scaffold`
     - Caminho hierárquico: Orbit Core / Core Scaffold
     - Contratos referenciados: `packages/orbit-core/scaffold/product-manifest.json`, `tools/orbit/generate.mjs`, `tools/orbit/knowledge-reconciliation.mjs`
@@ -108,7 +108,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Dependências mapeadas: Diff Analyzer (declared-and-observed)
     - Relações de entrada: Forge, Core Scaffold, Diff Analyzer, Local Tool Executor
     - Relações de saída e consumidores previstos: Integration Gate, Evals de agentes, modelos e contexto, Knowledge Reconciliation
-    - Evidências e histórico de entregas: [GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json](<GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json>), [GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json](<GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json>), [GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json](<GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json>), [GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json](<GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>)
+    - Evidências e histórico de entregas: [GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json](<GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json>), [GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json](<GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json>), [GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json](<GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json>), [GOAL_001_SEMANTIC_DIFF_EVIDENCE.json](<GOAL_001_SEMANTIC_DIFF_EVIDENCE.json>), [GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json](<GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>)
     - Componentes de telemetria: sem vínculo direto mapeado
     - Composição: componente folha
     - Regras arquiteturais aprovadas: Preservar contratos agnósticos de produto e regras de negócio nos módulos proprietários. Usar versões e fronteiras compartilhadas com compatibilidade explícita.
@@ -130,7 +130,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Responsabilidade: Definir contratos, registro, descoberta e composição de plugins.
     - Entrada esperada: Manifestos e capacidades
     - Saída esperada: Registro e contratos públicos
-    - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+    - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
     - Implementação: `packages/orbit-core/src/plugins`
     - Caminho hierárquico: Orbit Core / Plugin SDK / Registry
     - Contratos referenciados: `packages/orbit-core/src/plugins/contract.ts`, `packages/orbit-core/src/execution/registries.ts`
@@ -141,12 +141,12 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Componentes de telemetria: sem vínculo direto mapeado
     - Composição: Contratos de eventos do Core
     - Regras arquiteturais aprovadas: Preservar contratos agnósticos de produto e regras de negócio nos módulos proprietários. Usar versões e fronteiras compartilhadas com compatibilidade explícita.
-    - Dependências de código observadas: 87 arquivos no escopo, 368 entradas, 142 saídas e 64 relações internas.
-      - Orbit Core (import): 48 referências.
-      - Infraestrutura (import): 18 referências.
+    - Dependências de código observadas: 93 arquivos no escopo, 394 entradas, 149 saídas e 70 relações internas.
+      - Orbit Core (import): 52 referências.
+      - Infraestrutura (import): 19 referências.
+      - Rumo (projected-import): 16 referências.
+      - Adaptadores / Componentes monitorados (projected-import): 15 referências com mais de um componente possível.
       - Domínio / regras de negócio (projected-import): 15 referências.
-      - Rumo (projected-import): 15 referências.
-      - Adaptadores / Componentes monitorados (projected-import): 14 referências com mais de um componente possível.
       - Aplicação / casos de uso (projected-import): 13 referências.
       - Orbit Core (projected-import): 4 referências.
       - Agente cadastrado e autorizado / Agent Resolution Pipeline / Seleção manual (import): 2 referências com mais de um componente possível.
@@ -172,7 +172,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - `forge/app/apps/api/src/plugins/ai/agent-suggestion.spec.ts` → `packages/orbit-core/src/plugins/ai/agent-suggestion.spec.ts` (projection).
       - `forge/app/apps/api/src/plugins/ai/agent-suggestion.ts` → `packages/orbit-core/src/plugins/ai/agent-suggestion.ts` (projection).
       - `forge/app/apps/api/src/plugins/ai/ai.plugin.spec.ts` → `packages/orbit-core/src/plugins/ai/ai.plugin.spec.ts` (projection).
-    - Declarações de fonte: 332 símbolos, 70 interfaces/tipos, 72 rotas declaradas, 0 declarações de schema e 136 definições de plugin no escopo.
+    - Declarações de fonte: 360 símbolos, 78 interfaces/tipos, 81 rotas declaradas, 0 declarações de schema e 138 definições de plugin no escopo.
       - class ExecutorRegistry · `packages/orbit-core/src/execution/registries.ts:21`.
       - class PluginRegistry · `packages/orbit-core/src/execution/registries.ts:27`.
       - function resolvePluginRoute · `packages/orbit-core/src/execution/registries.ts:312`.
@@ -196,7 +196,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - Responsabilidade: Definir contratos compartilhados de eventos.
       - Entrada esperada: Eventos das capacidades
       - Saída esperada: Tipos e interfaces de evento
-      - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+      - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
       - Implementação: `packages/orbit-core/src/plugins/contract.ts`
       - Caminho hierárquico: Orbit Core / Plugin SDK / Registry / Contratos de eventos do Core
       - Contratos referenciados: `packages/orbit-core/src/plugins/contract.ts`
@@ -232,14 +232,14 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Responsabilidade: Definir fronteiras e contratos das capacidades.
     - Entrada esperada: Tipos e interfaces declaradas
     - Saída esperada: Contratos de extensão
-    - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+    - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
     - Implementação: `packages/orbit-core/src/plugins/contract.ts`
     - Caminho hierárquico: Orbit Core / Portas e contratos públicos
-    - Contratos referenciados: `packages/orbit-core/src/plugins/contract.ts`
+    - Contratos referenciados: `packages/orbit-ui/src/lib/api-contract.ts`, `packages/orbit-core/src/plugins/contract.ts`
     - Dependências mapeadas: sem dependências individuais registradas (observed-static)
     - Relações de entrada: Domínio / regras de negócio
     - Relações de saída e consumidores previstos: Adaptadores
-    - Evidências e histórico de entregas: [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+    - Evidências e histórico de entregas: [GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json](<GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json>), [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
     - Componentes de telemetria: sem vínculo direto mapeado
     - Composição: componente folha
     - Regras arquiteturais aprovadas: Preservar contratos agnósticos de produto e regras de negócio nos módulos proprietários. Usar versões e fronteiras compartilhadas com compatibilidade explícita.
@@ -255,7 +255,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - `packages/orbit-core/src/access/profile-simulation-plugins.ts` → `packages/orbit-core/src/plugins/contract.ts` (import).
       - `packages/orbit-core/src/alexa-orbit/alexa-orbit.plugin.ts` → `packages/orbit-core/src/plugins/contract.ts` (import).
       - `packages/orbit-core/src/calendar/google-calendar.plugin.ts` → `packages/orbit-core/src/plugins/contract.ts` (import).
-    - Declarações de fonte: 30 símbolos, 29 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
+    - Declarações de fonte: 81 símbolos, 80 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
       - type PluginOutput · `packages/orbit-core/src/plugins/contract.ts:1`.
       - type PluginIntegration · `packages/orbit-core/src/plugins/contract.ts:2`.
       - type PluginExecutionContext · `packages/orbit-core/src/plugins/contract.ts:4`.
@@ -268,18 +268,18 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
   - Responsabilidade: Biblioteca de componentes e padrões de interação.
   - Entrada esperada: Propriedades e eventos de interface
   - Saída esperada: Componentes reutilizáveis
-  - Proprietário: `@orbit/ui-source` (1.4.160); runtime fonte compartilhada ou conceito de engenharia.
+  - Proprietário: `@orbit/ui-source` (1.5.1); runtime fonte compartilhada ou conceito de engenharia.
   - Implementação: `packages/orbit-ui/src`
   - Caminho hierárquico: Orbit UI
-  - Contratos referenciados: `packages/orbit-ui/src/lib/api.ts`, `packages/orbit-ui/src/components/card-facets.tsx`
+  - Contratos referenciados: `packages/orbit-ui/src/lib/api.ts`, `packages/orbit-ui/src/lib/api-contract.ts`, `packages/orbit-ui/src/lib/api-client.ts`, `packages/orbit-ui/src/lib/session.ts`, `packages/orbit-ui/src/lib/view-helpers.ts`, `packages/orbit-ui/src/components/card-facets.tsx`
   - Dependências mapeadas: sem dependências individuais registradas (observed-static)
   - Relações de entrada: ausentes no fluxo registrado
   - Relações de saída e consumidores previstos: Workspace
-  - Evidências e histórico de entregas: [GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json](<GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json>), [GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json](<GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json>), [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+  - Evidências e histórico de entregas: [GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json](<GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json>), [GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json](<GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json>), [GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json](<GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json>), [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
   - Componentes de telemetria: sem vínculo direto mapeado
   - Composição: Apresentação Next.js / React
   - Regras arquiteturais aprovadas: Apresentar os recursos efetivamente disponíveis e respeitar autorização e contratos do host. Preservar os campos, fluxos e regras do produto.
-  - Dependências de código observadas: 142 arquivos no escopo, 562 entradas, 65 saídas e 175 relações internas.
+  - Dependências de código observadas: 147 arquivos no escopo, 590 entradas, 65 saídas e 249 relações internas.
     - DEV (projected-import): 16 referências.
     - PROD (projected-import): 16 referências.
     - Rumo (projected-import): 16 referências.
@@ -296,11 +296,11 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - `forge/app/apps/web/app/board/[id]/print/page.tsx` → `packages/orbit-ui/src/app/board/[id]/print/page.tsx` (projection).
     - `forge/app/apps/web/app/calendar/page.tsx` → `packages/orbit-ui/src/app/calendar/page.tsx` (projection).
     - `forge/app/apps/web/app/card-types/page.tsx` → `packages/orbit-ui/src/app/card-types/page.tsx` (projection).
-  - Declarações de fonte: 353 símbolos, 110 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
+  - Declarações de fonte: 357 símbolos, 110 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
     - function AuthTokenPage · `packages/orbit-ui/src/app/auth/[mode]/page.tsx:5`.
-    - function SocialLoginCallback · `packages/orbit-ui/src/app/auth/social/callback/page.tsx:9`.
-    - function PrintPage · `packages/orbit-ui/src/app/board/[id]/print/page.tsx:8`.
-    - function CalendarPage · `packages/orbit-ui/src/app/calendar/page.tsx:100`.
+    - function SocialLoginCallback · `packages/orbit-ui/src/app/auth/social/callback/page.tsx:11`.
+    - function PrintPage · `packages/orbit-ui/src/app/board/[id]/print/page.tsx:11`.
+    - function CalendarPage · `packages/orbit-ui/src/app/calendar/page.tsx:106`.
     - reexport default · `packages/orbit-ui/src/app/card-types/page.tsx:1`.
   - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
   - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
@@ -312,16 +312,16 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Proprietário: `prod/web` (1.0.0); runtime prod.
     - Implementação: `workspace/app/apps/web/app`
     - Caminho hierárquico: Orbit UI / Apresentação Next.js / React
-    - Contratos referenciados: `workspace/app/apps/web/app/layout.tsx`, `packages/orbit-ui/src/lib/api.ts`
+    - Contratos referenciados: `workspace/app/apps/web/app/layout.tsx`, `packages/orbit-ui/src/lib/view-helpers.ts`
     - Dependências mapeadas: sem dependências individuais registradas (observed-static)
     - Relações de entrada: ausentes no fluxo registrado
     - Relações de saída e consumidores previstos: API NestJS
-    - Evidências e histórico de entregas: [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+    - Evidências e histórico de entregas: [GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json](<GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json>), [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
     - Componentes de telemetria: sem vínculo direto mapeado
     - Composição: componente folha
     - Regras arquiteturais aprovadas: Apresentar os recursos efetivamente disponíveis e respeitar autorização e contratos do host. Preservar os campos, fluxos e regras do produto.
-    - Dependências de código observadas: 39 arquivos no escopo, 0 entradas, 135 saídas e 1 relações internas.
-      - Orbit UI (import): 76 referências.
+    - Dependências de código observadas: 39 arquivos no escopo, 0 entradas, 172 saídas e 1 relações internas.
+      - Orbit UI (import): 113 referências.
       - PROD (import): 36 referências.
       - Plugins (import): 2 referências.
       - Dashboard (import): 1 referências.
@@ -330,14 +330,14 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - `workspace/app/apps/web/app/access/page.tsx` → `workspace/app/apps/web/components/access-management.tsx` (import).
       - `workspace/app/apps/web/app/access/page.tsx` → `workspace/app/apps/web/components/access-shell.tsx` (import).
       - `workspace/app/apps/web/app/access/page.tsx` → `workspace/app/apps/web/lib/access-rbac-flow.ts` (import).
-      - `workspace/app/apps/web/app/access/page.tsx` → `workspace/app/apps/web/lib/api.ts` (import).
+      - `workspace/app/apps/web/app/access/page.tsx` → `workspace/app/apps/web/lib/api-contract.ts` (import).
       - `workspace/app/apps/web/app/ai-economy/page.tsx` → `workspace/app/apps/web/plugins/environment-management/AiEconomyPage.tsx` (import).
-    - Declarações de fonte: 127 símbolos, 51 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-      - type AppBrand · `packages/orbit-ui/src/lib/api.ts:1`.
-      - type CardFacetName · `packages/orbit-ui/src/lib/api.ts:2`.
-      - type CardFacet · `packages/orbit-ui/src/lib/api.ts:3`.
-      - type CardFacets · `packages/orbit-ui/src/lib/api.ts:4`.
-      - type Preferences · `packages/orbit-ui/src/lib/api.ts:5`.
+    - Declarações de fonte: 56 símbolos, 0 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
+      - variable withExpansion · `packages/orbit-ui/src/lib/view-helpers.ts:3`.
+      - variable initials · `packages/orbit-ui/src/lib/view-helpers.ts:9`.
+      - variable cardUrl · `packages/orbit-ui/src/lib/view-helpers.ts:10`.
+      - variable dateLabel · `packages/orbit-ui/src/lib/view-helpers.ts:11`.
+      - variable boardColors · `packages/orbit-ui/src/lib/view-helpers.ts:12`.
     - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
     - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
     - Métricas disponíveis: Sem vínculo de telemetria individual registrado.
@@ -417,7 +417,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Dependências mapeadas: sem dependências individuais registradas (observed-static)
     - Relações de entrada: Desired State Reconciler, Plugin SDK / Registry, Git / Releases
     - Relações de saída e consumidores previstos: Diff Analyzer, Product Registry, Supervisor de APIs de desenvolvimento
-    - Evidências e histórico de entregas: [GOAL_001_CARDS_MODULAR_EVIDENCE.json](<GOAL_001_CARDS_MODULAR_EVIDENCE.json>), [GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json](<GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json>), [GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json](<GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json>), [GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json](<GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json>), [GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json](<GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json>), [GOAL_001_DSR_CURRENT_RELEASE_EVIDENCE.json](<GOAL_001_DSR_CURRENT_RELEASE_EVIDENCE.json>), [GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json](<GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json>), [GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json](<GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>), [GOAL_001_DSR_EXECUTION_EVIDENCE.json](<GOAL_001_DSR_EXECUTION_EVIDENCE.json>)
+    - Evidências e histórico de entregas: [GOAL_001_CARDS_MODULAR_EVIDENCE.json](<GOAL_001_CARDS_MODULAR_EVIDENCE.json>), [GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json](<GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json>), [GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json](<GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json>), [GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json](<GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json>), [GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json](<GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json>), [GOAL_001_DSR_CURRENT_RELEASE_EVIDENCE.json](<GOAL_001_DSR_CURRENT_RELEASE_EVIDENCE.json>), [GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json](<GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json>), [GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json](<GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json>), [GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json](<GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json>), [GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json](<GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>), [GOAL_001_DSR_EXECUTION_EVIDENCE.json](<GOAL_001_DSR_EXECUTION_EVIDENCE.json>)
     - Componentes de telemetria: sem vínculo direto mapeado
     - Composição: componente folha
     - Regras arquiteturais aprovadas: Priorizar automações determinísticas, escopos explícitos e evidências reprodutíveis. Preservar alterações existentes; operações de escrita exigem escopo autorizado.
@@ -444,11 +444,11 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Proprietário: `Orbit CLI` (1.0.0); runtime fonte compartilhada ou conceito de engenharia.
     - Implementação: `tools/orbit/preflight.mjs`
     - Caminho hierárquico: Orbit CLI / Project State Registry
-    - Contratos referenciados: `tools/orbit/preflight.mjs`, `tools/orbit/architecture-run.mjs`
+    - Contratos referenciados: `tools/orbit/preflight.mjs`, `tools/orbit/plugin-state.mjs`, `tools/orbit/runtime-health.mjs`, `tools/orbit/architecture-run.mjs`
     - Dependências mapeadas: sem dependências individuais registradas (observed-static)
     - Relações de entrada: Card Version Manager
     - Relações de saída e consumidores previstos: Project Consistency Engine, Telemetry Engine
-    - Evidências e histórico de entregas: [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_EVIDENCE.json](<GOAL_001_INTEGRATED_RUN_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json](<GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json>), [GOAL_001_DSR_CURRENT_RELEASE_EVIDENCE.json](<GOAL_001_DSR_CURRENT_RELEASE_EVIDENCE.json>), [GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json](<GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json>), [GOAL_001_DSR_EXECUTION_EVIDENCE.json](<GOAL_001_DSR_EXECUTION_EVIDENCE.json>)
+    - Evidências e histórico de entregas: [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_EVIDENCE.json](<GOAL_001_INTEGRATED_RUN_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json](<GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json>), [GOAL_001_DSR_CURRENT_RELEASE_EVIDENCE.json](<GOAL_001_DSR_CURRENT_RELEASE_EVIDENCE.json>), [GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json](<GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json>), [GOAL_001_DSR_EXECUTION_EVIDENCE.json](<GOAL_001_DSR_EXECUTION_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json>)
     - Componentes de telemetria: psr
     - Composição: componente folha
     - Regras arquiteturais aprovadas: Separar estado conhecido, desejado e saúde observada, com evidência datada. Priorizar automações determinísticas, escopos explícitos e evidências reprodutíveis. Preservar alterações existentes; operações de escrita exigem escopo autorizado.
@@ -463,7 +463,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - `tools/orbit/cli.mjs` → `tools/orbit/preflight.mjs` (import).
       - `tools/orbit/desired-state.mjs` → `tools/orbit/preflight.mjs` (import).
       - `tools/orbit/integration-gate.mjs` → `tools/orbit/preflight.mjs` (import).
-    - Declarações de fonte: 12 símbolos, 0 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
+    - Declarações de fonte: 27 símbolos, 0 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
       - function assertRunId · `tools/orbit/architecture-run.mjs:5`.
       - function verifyRunBinding · `tools/orbit/architecture-run.mjs:6`.
       - function inspectArchitectureRun · `tools/orbit/architecture-run.mjs:10`.
@@ -479,11 +479,11 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Proprietário: `@orbit/cards-source` (1.2.21); runtime fonte compartilhada ou conceito de engenharia.
     - Implementação: `packages/orbit-cards/src/card-dependency-graph.ts`
     - Caminho hierárquico: Orbit CLI / Project Consistency Engine
-    - Contratos referenciados: `packages/orbit-cards/src/card-dependency-graph.ts`, `tools/orbit/consistency.mjs`, `tools/orbit/knowledge-reconciliation.mjs`, `packages/orbit-core/src/execution/knowledge-consistency.ts`
+    - Contratos referenciados: `packages/orbit-cards/src/card-dependency-graph.ts`, `tools/orbit/consistency.mjs`, `tools/orbit/knowledge-reconciliation.mjs`, `packages/orbit-core/src/execution/knowledge-consistency.ts`, `packages/orbit-core/src/execution/knowledge-semantics.ts`, `packages/orbit-core/src/execution/knowledge-semantic-port.ts`, `packages/orbit-core/src/execution/knowledge-semantic-advisory.ts`
     - Dependências mapeadas: Cards Dependency Store, Diff Analyzer, Registros versionados de conhecimento, Context Manifest (declared-and-observed)
     - Relações de entrada: Project State Registry, Cards Dependency Store, Sucessão de demandas, Context Graph, Diff Analyzer, Registros versionados de conhecimento, Context Manifest
     - Relações de saída e consumidores previstos: Desired State Reconciler, Integration Gate, Card Version Manager
-    - Evidências e histórico de entregas: [GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json](<GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json>), [GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json](<GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json>), [GOAL_001_PCE_DSR_EVIDENCE.json](<GOAL_001_PCE_DSR_EVIDENCE.json>), [GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json](<GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json](<GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json](<GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json>), [GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json](<GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json>), [GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json](<GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json>), [GOAL_001_DSR_EXECUTION_EVIDENCE.json](<GOAL_001_DSR_EXECUTION_EVIDENCE.json>)
+    - Evidências e histórico de entregas: [GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json](<GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json>), [GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json](<GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json>), [GOAL_001_PCE_DSR_EVIDENCE.json](<GOAL_001_PCE_DSR_EVIDENCE.json>), [GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json](<GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json>), [GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json](<GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json>), [GOAL_001_SEMANTIC_DIFF_EVIDENCE.json](<GOAL_001_SEMANTIC_DIFF_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json](<GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json](<GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json>), [GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json](<GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json>), [GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json](<GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json>), [GOAL_001_DSR_EXECUTION_EVIDENCE.json](<GOAL_001_DSR_EXECUTION_EVIDENCE.json>)
     - Componentes de telemetria: sem vínculo direto mapeado
     - Composição: componente folha
     - Regras arquiteturais aprovadas: Identificar inconsistências e impactos causalmente, preservando dependências e autoridade das regras. Priorizar automações determinísticas, escopos explícitos e evidências reprodutíveis. Preservar alterações existentes; operações de escrita exigem escopo autorizado.
@@ -494,7 +494,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - `products/gastro-oceanica/app/apps/api/src/plugins/card-dependency-graph.ts` → `packages/orbit-cards/src/card-dependency-graph.ts` (projection).
       - `products/rumo/app/apps/api/src/plugins/card-dependency-graph.ts` → `packages/orbit-cards/src/card-dependency-graph.ts` (projection).
       - `workspace/app/apps/api/src/plugins/card-dependency-graph.ts` → `packages/orbit-cards/src/card-dependency-graph.ts` (projection).
-    - Declarações de fonte: 26 símbolos, 9 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
+    - Declarações de fonte: 38 símbolos, 16 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
       - type CardDependencyKind · `packages/orbit-cards/src/card-dependency-graph.ts:2`.
       - type CardDependencyNode · `packages/orbit-cards/src/card-dependency-graph.ts:3`.
       - type CardDependencyEdge · `packages/orbit-cards/src/card-dependency-graph.ts:4`.
@@ -514,7 +514,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Dependências mapeadas: Project State Registry, Project Consistency Engine, Source Projection (declared-and-observed)
     - Relações de entrada: Project Consistency Engine
     - Relações de saída e consumidores previstos: Workspace, Source Projection, Telemetry Engine, Project Context Registry
-    - Evidências e histórico de entregas: [GOAL_001_PCE_DSR_EVIDENCE.json](<GOAL_001_PCE_DSR_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_EVIDENCE.json](<GOAL_001_INTEGRATED_RUN_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_DSR_TELEMETRY_EVIDENCE.json](<GOAL_001_DSR_TELEMETRY_EVIDENCE.json>), [GOAL_001_DSR_CURRENT_RELEASE_EVIDENCE.json](<GOAL_001_DSR_CURRENT_RELEASE_EVIDENCE.json>), [GOAL_001_DSR_EXECUTION_EVIDENCE.json](<GOAL_001_DSR_EXECUTION_EVIDENCE.json>)
+    - Evidências e histórico de entregas: [GOAL_001_PCE_DSR_EVIDENCE.json](<GOAL_001_PCE_DSR_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_EVIDENCE.json](<GOAL_001_INTEGRATED_RUN_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_DSR_TELEMETRY_EVIDENCE.json](<GOAL_001_DSR_TELEMETRY_EVIDENCE.json>), [GOAL_001_DSR_CURRENT_RELEASE_EVIDENCE.json](<GOAL_001_DSR_CURRENT_RELEASE_EVIDENCE.json>), [GOAL_001_DSR_EXECUTION_EVIDENCE.json](<GOAL_001_DSR_EXECUTION_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json>)
     - Componentes de telemetria: dsr
     - Composição: componente folha
     - Regras arquiteturais aprovadas: Reconciliar somente divergências autorizadas; preservar dados e mudanças existentes. Priorizar automações determinísticas, escopos explícitos e evidências reprodutíveis. Preservar alterações existentes; operações de escrita exigem escopo autorizado.
@@ -575,25 +575,26 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Proprietário: `Orbit CLI` (1.0.0); runtime fonte compartilhada ou conceito de engenharia.
     - Implementação: `tools/orbit/diff-analysis.mjs`
     - Caminho hierárquico: Orbit CLI / Diff Analyzer
-    - Contratos referenciados: `tools/orbit/catalog.mjs`, `tools/orbit/consistency.mjs`
+    - Contratos referenciados: `tools/orbit/catalog.mjs`, `tools/orbit/consistency.mjs`, `tools/orbit/diff-analysis.mjs`, `tools/orbit/predicate-diff.mjs`, `tools/orbit/verify.mjs`
     - Dependências mapeadas: Registros versionados de conhecimento (declared-and-observed)
     - Relações de entrada: Model-Driven Development, Source Projection, Registros versionados de conhecimento, Codex Bridge
     - Relações de saída e consumidores previstos: Project Consistency Engine, Integration Gate, Core Validation, Telemetry Engine, Knowledge Reconciliation
-    - Evidências e histórico de entregas: [GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json](<GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json>), [GOAL_001_PCE_DSR_EVIDENCE.json](<GOAL_001_PCE_DSR_EVIDENCE.json>), [GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json](<GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_EVIDENCE.json](<GOAL_001_INTEGRATED_RUN_EVIDENCE.json>), [GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json](<GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json>), [GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json](<GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json](<GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json>), [GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json](<GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json>), [GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json](<GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json>), [GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json](<GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json>), [GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json](<GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json>)
+    - Evidências e histórico de entregas: [GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json](<GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json>), [GOAL_001_PCE_DSR_EVIDENCE.json](<GOAL_001_PCE_DSR_EVIDENCE.json>), [GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json](<GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json>), [GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json](<GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json>), [GOAL_001_SEMANTIC_DIFF_EVIDENCE.json](<GOAL_001_SEMANTIC_DIFF_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_EVIDENCE.json](<GOAL_001_INTEGRATED_RUN_EVIDENCE.json>), [GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json](<GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json>), [GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json](<GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json](<GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json>), [GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json](<GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json>), [GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json](<GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json>), [GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json](<GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json>), [GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json](<GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json>)
     - Componentes de telemetria: da
     - Composição: componente folha
     - Regras arquiteturais aprovadas: Priorizar automações determinísticas, escopos explícitos e evidências reprodutíveis. Preservar alterações existentes; operações de escrita exigem escopo autorizado.
-    - Dependências de código observadas: 1 arquivos no escopo, 1 entradas, 1 saídas e 0 relações internas.
+    - Dependências de código observadas: 1 arquivos no escopo, 1 entradas, 2 saídas e 0 relações internas.
       - Source Projection (import): 1 referências.
-      - Referências sem componente individual associado: 0.
+      - Referências sem componente individual associado: 1.
+      - `tools/orbit/diff-analysis.mjs` → `tools/orbit/predicate-diff.mjs` (import).
       - `tools/orbit/diff-analysis.mjs` → `tools/orbit/shared.mjs` (import).
       - `tools/orbit/catalog.mjs` → `tools/orbit/diff-analysis.mjs` (import).
-    - Declarações de fonte: 14 símbolos, 0 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-      - function diagnosePlugins · `tools/orbit/catalog.mjs:453`.
-      - function catalogRuntime · `tools/orbit/catalog.mjs:519`.
-      - function buildCatalog · `tools/orbit/catalog.mjs:593`.
-      - function analyzeImpact · `tools/orbit/catalog.mjs:630`.
-      - function execute · `tools/orbit/catalog.mjs:761`.
+    - Declarações de fonte: 23 símbolos, 0 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
+      - function diagnosePlugins · `tools/orbit/catalog.mjs:471`.
+      - function catalogRuntime · `tools/orbit/catalog.mjs:537`.
+      - function buildCatalog · `tools/orbit/catalog.mjs:611`.
+      - function analyzeImpact · `tools/orbit/catalog.mjs:648`.
+      - function execute · `tools/orbit/catalog.mjs:779`.
     - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
     - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
     - Métricas disponíveis: OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.
@@ -601,7 +602,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Responsabilidade: Registrar operações Git e vínculos de entrega.
     - Entrada esperada: Checkout, referência e operação
     - Saída esperada: Diff, commit e recibo
-    - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+    - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
     - Implementação: `packages/orbit-core/src/git/git.plugin.ts`
     - Caminho hierárquico: Orbit CLI / Git / Releases
     - Contratos referenciados: `packages/orbit-core/src/git/git.plugin.ts`, `packages/orbit-core/src/git/integration-gate.ts`, `tools/orbit/integration-gate.mjs`
@@ -687,7 +688,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - Responsabilidade: Indexar fontes e invalidar conteúdo alterado.
       - Entrada esperada: Fontes versionadas e hashes
       - Saída esperada: Índice recuperável
-      - Proprietário: `@orbit/core-source` (1.19.188); runtime dev.
+      - Proprietário: `@orbit/core-source` (1.19.213); runtime dev.
       - Implementação: `packages/orbit-core/src/execution/knowledge-retrieval.ts`
       - Caminho hierárquico: Orbit CLI / Orbita Knowledge Engine / Indexing Engine
       - Contratos referenciados: `packages/orbit-core/src/execution/knowledge-retrieval.ts`
@@ -698,8 +699,8 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - Componentes de telemetria: sem vínculo direto mapeado
       - Composição: componente folha
       - Regras arquiteturais aprovadas: Manter conhecimento versionado e isolado por projeto, compatível com a fonte vigente e autoridade declarada. Priorizar automações determinísticas, escopos explícitos e evidências reprodutíveis. Preservar alterações existentes; operações de escrita exigem escopo autorizado.
-      - Dependências de código observadas: 1 arquivos no escopo, 9 entradas, 4 saídas e 0 relações internas.
-        - Context Compiler / Context Compactor (import): 1 referências com mais de um componente possível.
+      - Dependências de código observadas: 1 arquivos no escopo, 12 entradas, 4 saídas e 0 relações internas.
+        - Context Compiler (import): 1 referências.
         - Orbit Core (import): 1 referências.
         - GraphRAG / Impacto de fontes de conhecimento (import): 1 referências com mais de um componente possível.
         - Context Manifest (import): 1 referências.
@@ -711,9 +712,9 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - `forge/app/apps/api/src/execution/knowledge-retrieval.ts` → `packages/orbit-core/src/execution/knowledge-retrieval.ts` (projection).
         - `packages/orbit-core/src/execution/context-bridge.ts` → `packages/orbit-core/src/execution/knowledge-retrieval.ts` (import).
         - `packages/orbit-core/src/execution/context-builder.ts` → `packages/orbit-core/src/execution/knowledge-retrieval.ts` (import).
+        - `packages/orbit-core/src/execution/context-compactor.ts` → `packages/orbit-core/src/execution/knowledge-retrieval.ts` (import).
         - `packages/orbit-core/src/execution/execution.service.ts` → `packages/orbit-core/src/execution/knowledge-retrieval.ts` (import).
-        - `packages/orbit-core/src/execution/knowledge-bridge.ts` → `packages/orbit-core/src/execution/knowledge-retrieval.ts` (import).
-      - Declarações de fonte: 15 símbolos, 7 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
+      - Declarações de fonte: 16 símbolos, 8 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
         - type KnowledgeCandidate · `packages/orbit-core/src/execution/knowledge-retrieval.ts:5`.
         - type KnowledgeRetrievalPolicy · `packages/orbit-core/src/execution/knowledge-retrieval.ts:6`.
         - variable defaultKnowledgeRetrievalPolicy · `packages/orbit-core/src/execution/knowledge-retrieval.ts:7`.
@@ -799,7 +800,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - Dependências mapeadas: Registros versionados de conhecimento (declared-and-observed)
       - Relações de entrada: Orbita Knowledge Engine, Registros versionados de conhecimento
       - Relações de saída e consumidores previstos: Orbita Architecture Monitor
-      - Evidências e histórico de entregas: [GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json](<GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json>), [GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json](<GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_EVIDENCE.json](<GOAL_001_INTEGRATED_RUN_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json](<GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json](<GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json>), [GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json](<GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json>), [GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json](<GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json>)
+      - Evidências e histórico de entregas: [GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json](<GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json>), [GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json](<GOAL_001_DEPENDENCY_INVENTORY_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_EVIDENCE.json](<GOAL_001_INTEGRATED_RUN_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json](<GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json](<GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json>), [GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json](<GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json>), [GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json](<GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json>), [GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json](<GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json>), [GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json](<GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json>)
       - Componentes de telemetria: sem vínculo direto mapeado
       - Composição: componente folha
       - Regras arquiteturais aprovadas: Manter conhecimento versionado e isolado por projeto, compatível com a fonte vigente e autoridade declarada. Priorizar automações determinísticas, escopos explícitos e evidências reprodutíveis. Preservar alterações existentes; operações de escrita exigem escopo autorizado.
@@ -808,9 +809,9 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - `tools/orbit/architecture/registry.mjs` → `tools/orbit/architecture/component-metadata.mjs` (import).
         - `tools/orbit/architecture/generate-diagrams.mjs` → `tools/orbit/architecture/registry.mjs` (import).
       - Declarações de fonte: 11 símbolos, 0 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-        - variable views · `tools/orbit/architecture/registry.mjs:129`.
-        - variable nodes · `tools/orbit/architecture/registry.mjs:207`.
-        - variable registry · `tools/orbit/architecture/registry.mjs:232`.
+        - variable views · `tools/orbit/architecture/registry.mjs:135`.
+        - variable nodes · `tools/orbit/architecture/registry.mjs:214`.
+        - variable registry · `tools/orbit/architecture/registry.mjs:239`.
         - reexport recordRoot · `tools/orbit/knowledge-reconciliation.mjs:10`.
         - reexport recordDirectory · `tools/orbit/knowledge-reconciliation.mjs:10`.
       - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
@@ -862,7 +863,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
   - Componentes de telemetria: sem vínculo direto mapeado
   - Composição: Forge
   - Regras arquiteturais aprovadas: Isolar execução, configuração, banco e validação de desenvolvimento.
-  - Dependências de código observadas: 843 arquivos no escopo, 58 entradas, 640 saídas e 1575 relações internas.
+  - Dependências de código observadas: 884 arquivos no escopo, 59 entradas, 682 saídas e 1801 relações internas.
     - Referências sem componente individual associado: 0.
     - `forge/app/apps/api/core-version.json` → `packages/orbit-core/core-version.json` (projection).
     - `forge/app/apps/api/dev-watch-core.mjs` → `packages/orbit-core/src/dev-watch-core.mjs` (projection).
@@ -874,7 +875,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - `packages/orbit-cards/src/cards-succession.ts` → `forge/app/apps/api/src/access/access.ts` (projected-import).
     - `packages/orbit-core/src/access/access-engine.ts` → `forge/app/apps/api/src/access/access-host-policy.ts` (projected-import).
     - `packages/orbit-core/src/access/auth-email-change.ts` → `forge/app/apps/api/src/access/access.ts` (projected-import).
-  - Declarações de fonte: 2446 símbolos, 576 interfaces/tipos, 485 rotas declaradas, 772 declarações de schema e 70 definições de plugin no escopo.
+  - Declarações de fonte: 2570 símbolos, 612 interfaces/tipos, 487 rotas declaradas, 791 declarações de schema e 70 definições de plugin no escopo.
     - function watchSharedProjectionLock · `forge/app/apps/api/dev-watch-core.mjs:6`.
     - function startDevelopmentApiSupervisor · `forge/app/apps/api/dev-watch-core.mjs:14`.
     - default default · `forge/app/apps/api/eslint.config.mjs:4`.
@@ -909,17 +910,17 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Contratos referenciados: `forge/app/apps/api/src/main.ts`
     - Dependências mapeadas: sem dependências individuais registradas (observed-static)
     - Relações de entrada: Orbit CLI, Plugin SDK / Registry, DEV, Workspace, Workspace Cards, Orbit Core
-    - Relações de saída e consumidores previstos: Core Validation, Workspace, PostgreSQL, Agentes operacionais, Execution Orchestrator, Local Tool Executor, Telemetry Engine, Dashboard
-    - Evidências e histórico de entregas: [GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json](<GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json>), [GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json](<GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json>), [GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json](<GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json>), [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json](<GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json>), [GOAL_001_RECOVERY_EVIDENCE.json](<GOAL_001_RECOVERY_EVIDENCE.json>), [GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json](<GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json>), [GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json](<GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json>), [GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json](<GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json>), [GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json](<GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json>), [GOAL_001_LOCAL_TOOL_EVIDENCE.json](<GOAL_001_LOCAL_TOOL_EVIDENCE.json>), [GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json](<GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json>), [GOAL_001_CARD_EXECUTION_EVIDENCE.json](<GOAL_001_CARD_EXECUTION_EVIDENCE.json>), [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+    - Relações de saída e consumidores previstos: Core Validation, Workspace, PostgreSQL, Trello, Agentes operacionais, Execution Orchestrator, Local Tool Executor, Telemetry Engine, Dashboard
+    - Evidências e histórico de entregas: [GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json](<GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json>), [GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json](<GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json>), [GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json](<GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json>), [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json](<GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json>), [GOAL_001_RECOVERY_EVIDENCE.json](<GOAL_001_RECOVERY_EVIDENCE.json>), [GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json](<GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json>), [GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json](<GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json>), [GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json](<GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json>), [GOAL_001_INTERACTIVE_CUMULATIVE_BUDGET_EVIDENCE.json](<GOAL_001_INTERACTIVE_CUMULATIVE_BUDGET_EVIDENCE.json>), [GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json](<GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json>), [GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json](<GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json>), [GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json](<GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json>), [GOAL_001_LOCAL_TOOL_EVIDENCE.json](<GOAL_001_LOCAL_TOOL_EVIDENCE.json>), [GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json](<GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json>), [GOAL_001_CARD_EXECUTION_EVIDENCE.json](<GOAL_001_CARD_EXECUTION_EVIDENCE.json>), [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
     - Componentes de telemetria: sem vínculo direto mapeado
     - Composição: Execution Orchestrator, Delivery Pipeline, Integration Gate, Telemetry Engine, Adaptadores, Infraestrutura
     - Regras arquiteturais aprovadas: Isolar execução, configuração, banco e validação de desenvolvimento.
-    - Dependências de código observadas: 1 arquivos no escopo, 0 entradas, 166 saídas e 0 relações internas.
+    - Dependências de código observadas: 1 arquivos no escopo, 0 entradas, 171 saídas e 0 relações internas.
       - Orbit Core (import): 68 referências.
-      - Plugin SDK / Registry (import): 31 referências.
-      - Plugins (import): 24 referências.
+      - Plugin SDK / Registry (import): 32 referências.
+      - Plugins (import): 25 referências.
       - Serviços externos (import): 9 referências.
-      - Adaptadores / Componentes monitorados (import): 7 referências com mais de um componente possível.
+      - Adaptadores / Componentes monitorados (import): 6 referências com mais de um componente possível.
       - External Project Spider (import): 6 referências.
       - Codex Bridge (import): 3 referências.
       - Agent Registry / Project Context Registry (import): 1 referências com mais de um componente possível.
@@ -929,8 +930,12 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - Delivery Pipeline (import): 1 referências.
       - Discovery Review (import): 1 referências.
       - Git / Releases (import): 1 referências.
+      - Autorização Google (import): 1 referências.
+      - Google Calendar (import): 1 referências.
       - Infraestrutura (import): 1 referências.
+      - Coletor de integrações (import): 1 referências.
       - Agregação de métricas / Telemetry Engine (import): 1 referências com mais de um componente possível.
+      - Microsoft Graph (import): 1 referências.
       - Notifications (import): 1 referências.
       - Agentes operacionais (import): 1 referências.
       - Execution Orchestrator / Agente da versão anterior (import): 1 referências com mais de um componente possível.
@@ -947,11 +952,11 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - `forge/app/apps/api/src/main.ts` → `forge/app/apps/api/src/access/login-factors.ts` (import).
       - `forge/app/apps/api/src/main.ts` → `forge/app/apps/api/src/access/login-history.ts` (import).
     - Declarações de fonte: 115 símbolos, 0 interfaces/tipos, 115 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-      - GET /codex/queue · `forge/app/apps/api/src/main.ts:859`.
-      - PATCH /codex/queue · `forge/app/apps/api/src/main.ts:864`.
-      - GET /codex/queues · `forge/app/apps/api/src/main.ts:865`.
-      - GET /architecture · `forge/app/apps/api/src/main.ts:866`.
-      - GET /health · `forge/app/apps/api/src/main.ts:867`.
+      - GET /codex/queue · `forge/app/apps/api/src/main.ts:864`.
+      - PATCH /codex/queue · `forge/app/apps/api/src/main.ts:869`.
+      - GET /codex/queues · `forge/app/apps/api/src/main.ts:870`.
+      - GET /architecture · `forge/app/apps/api/src/main.ts:871`.
+      - GET /health · `forge/app/apps/api/src/main.ts:872`.
     - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
     - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
     - Métricas disponíveis: Sem vínculo de telemetria individual registrado.
@@ -959,28 +964,29 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - Responsabilidade: Coordenar ciclo autorizado de execução e recuperação.
       - Entrada esperada: Card, contexto e políticas
       - Saída esperada: Execução, estado e resultados
-      - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+      - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
       - Implementação: `packages/orbit-core/src/execution/execution.service.ts`
       - Caminho hierárquico: DEV / Forge / Execution Orchestrator
       - Contratos referenciados: `packages/orbit-core/src/execution/execution.service.ts`, `packages/orbit-core/src/execution/run-repository.ts`, `packages/orbit-core/src/execution/types.ts`
       - Dependências mapeadas: sem dependências individuais registradas (observed-static)
       - Relações de entrada: Snapshot transitivo de dependências, Agent Registry, Context Compactor, Forge, Token Budget Manager, Context Compiler, Agente cadastrado e autorizado, Recuperação controlada
-      - Relações de saída e consumidores previstos: Codex Bridge, Local Tool Executor, Telemetry Engine, Model Router
-      - Evidências e histórico de entregas: [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json](<GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json>), [GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json](<GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json>), [GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json](<GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_RECOVERY_EVIDENCE.json](<GOAL_001_RECOVERY_EVIDENCE.json>), [GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json](<GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json>), [GOAL_001_CARD_EXECUTION_EVIDENCE.json](<GOAL_001_CARD_EXECUTION_EVIDENCE.json>)
+      - Relações de saída e consumidores previstos: Codex Bridge, Colaboração registrada, Local Tool Executor, Telemetry Engine, Model Router
+      - Evidências e histórico de entregas: [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json](<GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json>), [GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json](<GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json>), [GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json](<GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_RECOVERY_EVIDENCE.json](<GOAL_001_RECOVERY_EVIDENCE.json>), [GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json](<GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json>), [GOAL_001_CARD_EXECUTION_EVIDENCE.json](<GOAL_001_CARD_EXECUTION_EVIDENCE.json>), [GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json](<GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json>), [GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json](<GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json>), [GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json](<GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json>)
       - Componentes de telemetria: orchestrator
       - Medição de `orchestrator>codex` por recibos persistidos. Bytes do envelope validado na fronteira de entrada CLI; a utilização pelo provedor de modelo não é comprovada.
       - Medição de `cc>orchestrator` por recibos persistidos. Bytes do material compilado validado no recibo de entrega do adaptador.
-      - Composição: Context Engine, Agent Registry, Agent Resolution Pipeline, Model Router, Token Budget Manager, Codex Bridge, Local Tool Executor, Recuperação controlada
+      - Composição: Context Engine, Agent Registry, Agent Resolution Pipeline, Model Router, Token Budget Manager, Colaboração registrada, Codex Bridge, Local Tool Executor, Recuperação controlada
       - Regras arquiteturais aprovadas: Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
-      - Dependências de código observadas: 1 arquivos no escopo, 5 entradas, 47 saídas e 0 relações internas.
-        - Orbit Core (import): 27 referências.
+      - Dependências de código observadas: 1 arquivos no escopo, 5 entradas, 49 saídas e 0 relações internas.
+        - Orbit Core (import): 28 referências.
         - Plugin SDK / Registry (import): 2 referências.
         - Card e critérios de aceite / Card Version Manager (import): 1 referências com mais de um componente possível.
         - Agente cadastrado e autorizado / Agent Resolution Pipeline / Seleção manual (import): 1 referências com mais de um componente possível.
         - Agent Registry / Project Context Registry (import): 1 referências com mais de um componente possível.
         - Token Budget Manager (import): 1 referências.
-        - Context Compiler / Context Compactor (import): 1 referências com mais de um componente possível.
+        - Context Compiler (import): 1 referências.
         - Context Engine (import): 1 referências.
+        - Context Compactor (import): 1 referências.
         - Context Graph (import): 1 referências.
         - Knowledge Retention (import): 1 referências.
         - Recuperação controlada / Fallback ou intervenção (import): 1 referências com mais de um componente possível.
@@ -1005,10 +1011,10 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - `products/rumo/app/apps/api/src/execution/execution.service.ts` → `packages/orbit-core/src/execution/execution.service.ts` (projection).
         - `workspace/app/apps/api/src/execution/execution.service.ts` → `packages/orbit-core/src/execution/execution.service.ts` (projection).
       - Declarações de fonte: 27 símbolos, 20 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-        - function matchesAuthorizedCardSnapshot · `packages/orbit-core/src/execution/execution.service.ts:84`.
-        - variable EXECUTION_SNAPSHOT_CONTRIBUTORS · `packages/orbit-core/src/execution/execution.service.ts:90`.
-        - type ExecutionSnapshotContributor · `packages/orbit-core/src/execution/execution.service.ts:91`.
-        - class CardExecutionService · `packages/orbit-core/src/execution/execution.service.ts:93`.
+        - function matchesAuthorizedCardSnapshot · `packages/orbit-core/src/execution/execution.service.ts:86`.
+        - variable EXECUTION_SNAPSHOT_CONTRIBUTORS · `packages/orbit-core/src/execution/execution.service.ts:92`.
+        - type ExecutionSnapshotContributor · `packages/orbit-core/src/execution/execution.service.ts:93`.
+        - class CardExecutionService · `packages/orbit-core/src/execution/execution.service.ts:95`.
         - type Run · `packages/orbit-core/src/execution/run-repository.ts:12`.
       - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
       - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
@@ -1017,24 +1023,25 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Responsabilidade: Resolver e gerenciar contexto de execução.
         - Entrada esperada: Demanda, escopo e regras
         - Saída esperada: Material contextual selecionado
-        - Proprietário: `@orbit/core-source` (1.19.188); runtime dev.
+        - Proprietário: `@orbit/core-source` (1.19.213); runtime dev.
         - Implementação: `packages/orbit-core/src/execution/context-builder.ts`
         - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine
         - Contratos referenciados: `packages/orbit-core/src/execution/context-builder.ts`
         - Dependências mapeadas: sem dependências individuais registradas (observed-static)
         - Relações de entrada: Project Context Registry, Memory Engine, Orbita Knowledge Engine, Recuperação de registros no contexto, Hybrid RAG, Versioned RAG, GraphRAG, Context Graph, Lexical Retrieval
         - Relações de saída e consumidores previstos: Context Compiler, Hybrid RAG
-        - Evidências e histórico de entregas: [GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json](<GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json>), [GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json](<GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json>), [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json](<GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json](<GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json>), [GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json](<GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json](<GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json>), [GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json](<GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json>), [GOAL_001_GRAPH_RAG_VALIDATION.json](<GOAL_001_GRAPH_RAG_VALIDATION.json>)
+        - Evidências e histórico de entregas: [GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json](<GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json>), [GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json](<GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json>), [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json](<GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json](<GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json>), [GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json](<GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json](<GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json>), [GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json](<GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json>), [GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json](<GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json>), [GOAL_001_GRAPH_RAG_VALIDATION.json](<GOAL_001_GRAPH_RAG_VALIDATION.json>)
         - Componentes de telemetria: sem vínculo direto mapeado
         - Medição de `ce>cc` por recibos persistidos. Bytes UTF-8 do material elegível renderizado pelo compilador e quantidade de fontes.
         - Medição de `graph>ce` por recibos persistidos. Trechos selecionados e bytes renderizados da recuperação relacional, sem inferir relações semânticas.
         - Medição de `lexical>ce` por recibos persistidos. Trechos selecionados e bytes renderizados do material quando todas as decisões do compilador correspondem.
         - Composição: Project Context Registry, Context Compiler, Memory Engine, Knowledge Retention, Discovery Journal, Discovery Review, Hybrid RAG, Context Manifest, Context Bridge, Recuperação de registros no contexto
         - Regras arquiteturais aprovadas: Gerar contexto mínimo necessário, autorizado e rastreável; aplicar estratégias determinísticas antes da escalada. Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
-        - Dependências de código observadas: 1 arquivos no escopo, 5 entradas, 12 saídas e 0 relações internas.
+        - Dependências de código observadas: 1 arquivos no escopo, 5 entradas, 13 saídas e 0 relações internas.
           - Orbit Core (import): 6 referências.
           - Agent Registry / Project Context Registry (import): 1 referências com mais de um componente possível.
-          - Context Compiler / Context Compactor (import): 1 referências com mais de um componente possível.
+          - Context Compiler (import): 1 referências.
+          - Context Compactor (import): 1 referências.
           - Context Graph (import): 1 referências.
           - Hybrid RAG / Indexing Engine / Lexical Retrieval (import): 1 referências com mais de um componente possível.
           - Context Manifest (import): 1 referências.
@@ -1042,16 +1049,16 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Referências sem componente individual associado: 0.
           - `packages/orbit-core/src/execution/context-builder.ts` → `packages/orbit-core/src/card-contexts.ts` (import).
           - `packages/orbit-core/src/execution/context-builder.ts` → `packages/orbit-core/src/database-port.ts` (import).
+          - `packages/orbit-core/src/execution/context-builder.ts` → `packages/orbit-core/src/execution/context-compactor.ts` (import).
           - `packages/orbit-core/src/execution/context-builder.ts` → `packages/orbit-core/src/execution/context-compiler-host.ts` (import).
           - `packages/orbit-core/src/execution/context-builder.ts` → `packages/orbit-core/src/execution/context-compiler.ts` (import).
-          - `packages/orbit-core/src/execution/context-builder.ts` → `packages/orbit-core/src/execution/context-manifest.ts` (import).
           - `forge/app/apps/api/src/execution/context-builder.ts` → `packages/orbit-core/src/execution/context-builder.ts` (projection).
           - `packages/orbit-core/src/execution/execution.service.ts` → `packages/orbit-core/src/execution/context-builder.ts` (import).
           - `products/gastro-oceanica/app/apps/api/src/execution/context-builder.ts` → `packages/orbit-core/src/execution/context-builder.ts` (projection).
           - `products/rumo/app/apps/api/src/execution/context-builder.ts` → `packages/orbit-core/src/execution/context-builder.ts` (projection).
           - `workspace/app/apps/api/src/execution/context-builder.ts` → `packages/orbit-core/src/execution/context-builder.ts` (projection).
         - Declarações de fonte: 1 símbolos, 0 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-          - class ContextBuilder · `packages/orbit-core/src/execution/context-builder.ts:16`.
+          - class ContextBuilder · `packages/orbit-core/src/execution/context-builder.ts:18`.
         - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
         - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
         - Métricas disponíveis: Sem vínculo de telemetria individual registrado.
@@ -1059,18 +1066,18 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Responsabilidade: Catalogar referências autorizadas e identidade contextual.
           - Entrada esperada: Projeto, Card e referências
           - Saída esperada: Manifesto de fontes candidatas
-          - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+          - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
           - Implementação: `packages/orbit-core/src/execution/project-registry.ts`
           - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Project Context Registry
           - Contratos referenciados: `packages/orbit-core/src/execution/project-registry.ts`, `packages/orbit-core/src/execution/knowledge-host.ts`, `packages/orbit-core/src/execution/context-manifest.ts`
           - Dependências mapeadas: sem dependências individuais registradas (observed-static)
           - Relações de entrada: Cards Dependency Store, Orbita Knowledge Engine, Desired State Reconciler
           - Relações de saída e consumidores previstos: Context Graph, Context Engine, Agent Resolution Pipeline, Context Compiler
-          - Evidências e histórico de entregas: [GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json](<GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json>), [GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json](<GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json>), [GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json](<GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json](<GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json>), [GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json](<GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json>), [GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json](<GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_GRAPH_RAG_VALIDATION.json](<GOAL_001_GRAPH_RAG_VALIDATION.json>)
+          - Evidências e histórico de entregas: [GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json](<GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json>), [GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json](<GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json>), [GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json](<GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json](<GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json>), [GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json](<GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json>), [GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json](<GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_COMMAND_RESOURCE_EVIDENCE.json](<GOAL_001_COMMAND_RESOURCE_EVIDENCE.json>), [GOAL_001_GRAPH_RAG_VALIDATION.json](<GOAL_001_GRAPH_RAG_VALIDATION.json>), [GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json](<GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json>)
           - Componentes de telemetria: sem vínculo direto mapeado
           - Composição: componente folha
           - Regras arquiteturais aprovadas: Gerar contexto mínimo necessário, autorizado e rastreável; aplicar estratégias determinísticas antes da escalada. Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
-          - Dependências de código observadas: 1 arquivos no escopo, 19 entradas, 10 saídas e 0 relações internas.
+          - Dependências de código observadas: 1 arquivos no escopo, 21 entradas, 10 saídas e 0 relações internas.
             - Orbit Core (import): 5 referências.
             - Recuperação controlada / Fallback ou intervenção (import): 1 referências com mais de um componente possível.
             - Padrão da plataforma / quadro / Regras determinísticas (import): 1 referências com mais de um componente possível.
@@ -1101,14 +1108,14 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Responsabilidade: Compilar material conforme regras, escopo e orçamento.
           - Entrada esperada: Blocos de contexto e configuração
           - Saída esperada: Contexto compilado e métricas
-          - Proprietário: `@orbit/core-source` (1.19.188); runtime dev.
+          - Proprietário: `@orbit/core-source` (1.19.213); runtime dev.
           - Implementação: `packages/orbit-core/src/execution/context-compiler.ts`
           - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Context Compiler
           - Contratos referenciados: `packages/orbit-core/src/execution/context-compiler.ts`
           - Dependências mapeadas: Context Manifest (declared-and-observed)
           - Relações de entrada: Context Engine, Hybrid RAG, Project Context Registry
           - Relações de saída e consumidores previstos: Context Manifest, Telemetry Engine, Agent Resolution Pipeline, Execution Orchestrator
-          - Evidências e histórico de entregas: [GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json](<GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json>), [GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json](<GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json>), [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json](<GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json](<GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json](<GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>)
+          - Evidências e histórico de entregas: [GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json](<GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json>), [GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json](<GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json>), [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json](<GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json](<GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json](<GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json>), [GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json](<GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>), [GOAL_001_COMMAND_RESOURCE_EVIDENCE.json](<GOAL_001_COMMAND_RESOURCE_EVIDENCE.json>), [GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json](<GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json>)
           - Componentes de telemetria: context-compiler
           - Medição de `ce>cc` por recibos persistidos. Bytes UTF-8 do material elegível renderizado pelo compilador e quantidade de fontes.
           - Medição de `cc>manifest` por recibos persistidos. Recibos de manifesto compilado persistidos; tamanho do manifesto na fronteira não registrado.
@@ -1116,7 +1123,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Medição de `cc>orchestrator` por recibos persistidos. Bytes do material compilado validado no recibo de entrega do adaptador.
           - Composição: Context Compactor
           - Regras arquiteturais aprovadas: Gerar contexto mínimo necessário, autorizado e rastreável; aplicar estratégias determinísticas antes da escalada. Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
-          - Dependências de código observadas: 1 arquivos no escopo, 14 entradas, 1 saídas e 0 relações internas.
+          - Dependências de código observadas: 1 arquivos no escopo, 18 entradas, 1 saídas e 0 relações internas.
             - Context Manifest (import): 1 referências.
             - Referências sem componente individual associado: 0.
             - `packages/orbit-core/src/execution/context-compiler.ts` → `packages/orbit-core/src/execution/context-manifest.ts` (import).
@@ -1124,66 +1131,72 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
             - `packages/orbit-core/src/execution/context-bridge-host.ts` → `packages/orbit-core/src/execution/context-compiler.ts` (import).
             - `packages/orbit-core/src/execution/context-bridge.ts` → `packages/orbit-core/src/execution/context-compiler.ts` (import).
             - `packages/orbit-core/src/execution/context-builder.ts` → `packages/orbit-core/src/execution/context-compiler.ts` (import).
-            - `packages/orbit-core/src/execution/context-compiler-host.ts` → `packages/orbit-core/src/execution/context-compiler.ts` (import).
-          - Declarações de fonte: 14 símbolos, 9 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
+            - `packages/orbit-core/src/execution/context-compactor.ts` → `packages/orbit-core/src/execution/context-compiler.ts` (import).
+          - Declarações de fonte: 16 símbolos, 11 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
             - type ContextSection · `packages/orbit-core/src/execution/context-compiler.ts:7`.
             - type ContextCompileBlock · `packages/orbit-core/src/execution/context-compiler.ts:8`.
             - type ContextCompilerBudget · `packages/orbit-core/src/execution/context-compiler.ts:14`.
             - type ContextCompilerPolicy · `packages/orbit-core/src/execution/context-compiler.ts:19`.
-            - type ContextCompilerInput · `packages/orbit-core/src/execution/context-compiler.ts:20`.
+            - type ContextCompactionRange · `packages/orbit-core/src/execution/context-compiler.ts:20`.
           - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
           - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
           - Métricas disponíveis: OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.
-          - **Context Compactor (CP)** · `compactor` · partial
+          - **Context Compactor (CP)** · `compactor` · implemented
             - Responsabilidade: Reduzir contexto preservando regras obrigatórias.
             - Entrada esperada: Blocos e orçamento
             - Saída esperada: Contexto reduzido e métricas
-            - Proprietário: `@orbit/core-source` (1.19.188); runtime dev.
-            - Implementação: `packages/orbit-core/src/execution/context-compiler.ts`
+            - Proprietário: `@orbit/core-source` (1.19.213); runtime dev.
+            - Implementação: `packages/orbit-core/src/execution/context-compactor.ts`
             - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Context Compiler / Context Compactor
-            - Contratos referenciados: `packages/orbit-core/src/execution/context-compiler.ts`
+            - Contratos referenciados: `packages/orbit-core/src/execution/context-compactor.ts`, `packages/orbit-core/src/execution/context-compiler.ts`, `packages/orbit-observability/src/contract.ts`
             - Dependências mapeadas: sem dependências individuais registradas (observed-static)
             - Relações de entrada: Token Budget Manager
             - Relações de saída e consumidores previstos: Execution Orchestrator, Validação independente
-            - Evidências e histórico de entregas: [GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json](<GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json>), [GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json](<GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>)
-            - Componentes de telemetria: sem vínculo direto mapeado
+            - Evidências e histórico de entregas: [GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json](<GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json>), [GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json](<GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json>), [GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json](<GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>)
+            - Componentes de telemetria: compactor
             - Composição: componente folha
             - Regras arquiteturais aprovadas: Gerar contexto mínimo necessário, autorizado e rastreável; aplicar estratégias determinísticas antes da escalada. Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
-            - Dependências de código observadas: 1 arquivos no escopo, 14 entradas, 1 saídas e 0 relações internas.
+            - Dependências de código observadas: 1 arquivos no escopo, 6 entradas, 4 saídas e 0 relações internas.
+              - Context Compiler (import): 1 referências.
+              - Orbit Core (import): 1 referências.
+              - Hybrid RAG / Indexing Engine / Lexical Retrieval (import): 1 referências com mais de um componente possível.
               - Context Manifest (import): 1 referências.
               - Referências sem componente individual associado: 0.
-              - `packages/orbit-core/src/execution/context-compiler.ts` → `packages/orbit-core/src/execution/context-manifest.ts` (import).
-              - `forge/app/apps/api/src/execution/context-compiler.ts` → `packages/orbit-core/src/execution/context-compiler.ts` (projection).
-              - `packages/orbit-core/src/execution/context-bridge-host.ts` → `packages/orbit-core/src/execution/context-compiler.ts` (import).
-              - `packages/orbit-core/src/execution/context-bridge.ts` → `packages/orbit-core/src/execution/context-compiler.ts` (import).
-              - `packages/orbit-core/src/execution/context-builder.ts` → `packages/orbit-core/src/execution/context-compiler.ts` (import).
-              - `packages/orbit-core/src/execution/context-compiler-host.ts` → `packages/orbit-core/src/execution/context-compiler.ts` (import).
-            - Declarações de fonte: 14 símbolos, 9 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
+              - `packages/orbit-core/src/execution/context-compactor.ts` → `packages/orbit-core/src/execution/context-compiler.ts` (import).
+              - `packages/orbit-core/src/execution/context-compactor.ts` → `packages/orbit-core/src/execution/context-manifest.ts` (import).
+              - `packages/orbit-core/src/execution/context-compactor.ts` → `packages/orbit-core/src/execution/knowledge-lexical-loader.ts` (import).
+              - `packages/orbit-core/src/execution/context-compactor.ts` → `packages/orbit-core/src/execution/knowledge-retrieval.ts` (import).
+              - `forge/app/apps/api/src/execution/context-compactor.ts` → `packages/orbit-core/src/execution/context-compactor.ts` (projection).
+              - `packages/orbit-core/src/execution/context-builder.ts` → `packages/orbit-core/src/execution/context-compactor.ts` (import).
+              - `packages/orbit-core/src/execution/execution.service.ts` → `packages/orbit-core/src/execution/context-compactor.ts` (import).
+              - `products/gastro-oceanica/app/apps/api/src/execution/context-compactor.ts` → `packages/orbit-core/src/execution/context-compactor.ts` (projection).
+              - `products/rumo/app/apps/api/src/execution/context-compactor.ts` → `packages/orbit-core/src/execution/context-compactor.ts` (projection).
+            - Declarações de fonte: 72 símbolos, 22 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
+              - type ContextCompactionCapture · `packages/orbit-core/src/execution/context-compactor.ts:12`.
+              - function contextCompactionForManifest · `packages/orbit-core/src/execution/context-compactor.ts:17`.
+              - function compileWithCompaction · `packages/orbit-core/src/execution/context-compactor.ts:65`.
               - type ContextSection · `packages/orbit-core/src/execution/context-compiler.ts:7`.
               - type ContextCompileBlock · `packages/orbit-core/src/execution/context-compiler.ts:8`.
-              - type ContextCompilerBudget · `packages/orbit-core/src/execution/context-compiler.ts:14`.
-              - type ContextCompilerPolicy · `packages/orbit-core/src/execution/context-compiler.ts:19`.
-              - type ContextCompilerInput · `packages/orbit-core/src/execution/context-compiler.ts:20`.
             - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
             - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
-            - Métricas disponíveis: Sem vínculo de telemetria individual registrado.
+            - Métricas disponíveis: OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.
         - **Memory Engine (ME)** · `memory` · implemented
           - Responsabilidade: Recuperar metadados operacionais versionados autorizados.
           - Entrada esperada: Card, ator, escopo e corte temporal
           - Saída esperada: Referências históricas opcionais
-          - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+          - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
           - Implementação: `packages/orbit-core/src/execution/operational-memory.ts`
           - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Memory Engine
           - Contratos referenciados: `packages/orbit-core/src/execution/operational-memory.ts`, `packages/orbit-core/sql/migrations/160_context_manifests.sql`
           - Dependências mapeadas: Context Manifest, Knowledge Retention (declared-and-observed)
           - Relações de entrada: Manifestos de revisões anteriores, Knowledge Retention, Orbita Knowledge Engine
           - Relações de saída e consumidores previstos: Context Engine, Telemetry Engine
-          - Evidências e histórico de entregas: [GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json](<GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json>), [GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json](<GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>)
+          - Evidências e histórico de entregas: [GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json](<GOAL_001_CONTEXT_GOVERNANCE_EVIDENCE.json>), [GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json](<GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>), [GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json](<GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json>)
           - Componentes de telemetria: memory
           - Composição: Manifestos de revisões anteriores
           - Regras arquiteturais aprovadas: Gerar contexto mínimo necessário, autorizado e rastreável; aplicar estratégias determinísticas antes da escalada. Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
-          - Dependências de código observadas: 1 arquivos no escopo, 6 entradas, 5 saídas e 0 relações internas.
-            - Context Compiler / Context Compactor (import): 1 referências com mais de um componente possível.
+          - Dependências de código observadas: 1 arquivos no escopo, 7 entradas, 5 saídas e 0 relações internas.
+            - Context Compiler (import): 1 referências.
             - Knowledge Retention (import): 1 referências.
             - Orbit Core (import): 1 referências.
             - Infraestrutura (import): 1 referências.
@@ -1197,8 +1210,8 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
             - `forge/app/apps/api/src/execution/operational-memory.ts` → `packages/orbit-core/src/execution/operational-memory.ts` (projection).
             - `packages/orbit-core/src/execution/context-builder.ts` → `packages/orbit-core/src/execution/operational-memory.ts` (import).
             - `packages/orbit-core/src/execution/execution.service.ts` → `packages/orbit-core/src/execution/operational-memory.ts` (import).
+            - `packages/orbit-prompts/src/card-prompt-context.ts` → `packages/orbit-core/src/execution/operational-memory.ts` (projected-import).
             - `products/gastro-oceanica/app/apps/api/src/execution/operational-memory.ts` → `packages/orbit-core/src/execution/operational-memory.ts` (projection).
-            - `products/rumo/app/apps/api/src/execution/operational-memory.ts` → `packages/orbit-core/src/execution/operational-memory.ts` (projection).
           - Declarações de fonte: 3 símbolos, 0 interfaces/tipos, 0 rotas declaradas, 13 declarações de schema e 0 definições de plugin no escopo.
             - function newOperationalMemorySelection · `packages/orbit-core/src/execution/operational-memory.ts:12`.
             - function operationalMemorySelection · `packages/orbit-core/src/execution/operational-memory.ts:13`.
@@ -1215,7 +1228,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
             - Responsabilidade: Conservar capturas de revisões anteriores.
             - Entrada esperada: Manifestos persistidos
             - Saída esperada: Referências disponíveis por escopo
-            - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+            - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
             - Implementação: `packages/orbit-core/sql/migrations/160_context_manifests.sql`
             - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Memory Engine / Manifestos de revisões anteriores
             - Contratos referenciados: `packages/orbit-core/sql/migrations/160_context_manifests.sql`
@@ -1245,7 +1258,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Responsabilidade: Aplicar a política de vigência e retenção por categoria de contexto.
           - Entrada esperada: Categoria, ciclo de execução, versão e idade do cache
           - Saída esperada: Seleção histórica limitada e expiração de cache reconstruível
-          - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+          - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
           - Implementação: `packages/orbit-core/src/execution/context-retention.ts`
           - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Knowledge Retention
           - Contratos referenciados: `packages/orbit-core/src/execution/context-retention.ts`, `packages/orbit-core/src/plugins/ai/knowledge-retention.ts`, `packages/orbit-core/sql/migrations/160_context_manifests.sql`
@@ -1280,7 +1293,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Responsabilidade: Capturar propostas estruturadas com escopo e evidências autorizadas.
           - Entrada esperada: Manifesto e envelope revisado pelo host
           - Saída esperada: Propostas pendentes de revisão e recibo de captura
-          - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+          - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
           - Implementação: `packages/orbit-core/src/execution/discovery-journal-host.ts`
           - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Discovery Journal
           - Contratos referenciados: `packages/orbit-core/src/execution/discovery-journal.ts`, `packages/orbit-core/src/execution/discovery-journal-repository.ts`, `packages/orbit-core/sql/migrations/209_discovery_journal.sql`
@@ -1291,7 +1304,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Componentes de telemetria: discovery_journal
           - Composição: componente folha
           - Regras arquiteturais aprovadas: Gerar contexto mínimo necessário, autorizado e rastreável; aplicar estratégias determinísticas antes da escalada. Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
-          - Dependências de código observadas: 1 arquivos no escopo, 5 entradas, 8 saídas e 0 relações internas.
+          - Dependências de código observadas: 1 arquivos no escopo, 6 entradas, 8 saídas e 0 relações internas.
             - Orbit Core (import): 6 referências.
             - Agent Registry / Project Context Registry (import): 1 referências com mais de um componente possível.
             - Context Manifest (import): 1 referências.
@@ -1303,9 +1316,9 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
             - `packages/orbit-core/src/execution/discovery-journal-host.ts` → `packages/orbit-core/src/execution/isolated-execution-policy.ts` (import).
             - `forge/app/apps/api/src/execution/discovery-journal-host.ts` → `packages/orbit-core/src/execution/discovery-journal-host.ts` (projection).
             - `packages/orbit-core/src/execution/execution.service.ts` → `packages/orbit-core/src/execution/discovery-journal-host.ts` (import).
+            - `packages/orbit-prompts/src/card-prompt-execution.ts` → `packages/orbit-core/src/execution/discovery-journal-host.ts` (projected-import).
             - `products/gastro-oceanica/app/apps/api/src/execution/discovery-journal-host.ts` → `packages/orbit-core/src/execution/discovery-journal-host.ts` (projection).
             - `products/rumo/app/apps/api/src/execution/discovery-journal-host.ts` → `packages/orbit-core/src/execution/discovery-journal-host.ts` (projection).
-            - `workspace/app/apps/api/src/execution/discovery-journal-host.ts` → `packages/orbit-core/src/execution/discovery-journal-host.ts` (projection).
           - Declarações de fonte: 28 símbolos, 12 interfaces/tipos, 0 rotas declaradas, 18 declarações de schema e 0 definições de plugin no escopo.
             - function readExecutionDiscoveries · `packages/orbit-core/src/execution/discovery-journal-host.ts:65`.
             - function captureExecutionDiscoveries · `packages/orbit-core/src/execution/discovery-journal-host.ts:76`.
@@ -1324,7 +1337,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Responsabilidade: Registrar decisões editoriais e publicar recibos versionados de conhecimento elegível.
           - Entrada esperada: Proposta, política, evidência e autoridade de revisão
           - Saída esperada: Histórico, publicação explícita autorizada e observações vigentes nos hosts com IA
-          - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+          - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
           - Implementação: `packages/orbit-core/src/execution/discovery-review-runtime.ts`
           - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Discovery Review
           - Contratos referenciados: `packages/orbit-core/src/execution/discovery-review.ts`, `packages/orbit-core/src/execution/discovery-review-application.ts`, `packages/orbit-core/sql/migrations/210_discovery_review.sql`, `packages/orbit-core/src/execution/discovery-editorial-authority.ts`, `packages/orbit-core/src/execution/discovery-editorial-observation.ts`, `packages/orbit-core/src/execution/discovery-publication-knowledge.ts`, `packages/orbit-core/src/execution/discovery-review-runtime.ts`, `packages/orbit-core/src/execution/discovery-review-access-host.ts`, `packages/orbit-core/sql/migrations/325_discovery_review_authority.sql`
@@ -1373,20 +1386,20 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Responsabilidade: Combinar estratégias de recuperação progressivamente.
           - Entrada esperada: Consulta, filtros e fontes
           - Saída esperada: Resultados selecionados
-          - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+          - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
           - Implementação: `packages/orbit-core/src/execution/knowledge-retrieval.ts`
           - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Hybrid RAG
           - Contratos referenciados: `packages/orbit-core/src/execution/knowledge-retrieval.ts`, `packages/orbit-core/src/execution/knowledge-host.ts`, `packages/orbit-core/src/execution/knowledge-bridge.ts`, `packages/orbit-core/src/execution/context-bridge.ts`
           - Dependências mapeadas: sem dependências individuais registradas (observed-static)
           - Relações de entrada: Lexical Retrieval, Semantic Retrieval, GraphRAG, Context Engine
           - Relações de saída e consumidores previstos: Context Engine, Context Compiler
-          - Evidências e histórico de entregas: [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json](<GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json>), [GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json](<GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json>), [GOAL_001_GRAPH_RAG_VALIDATION.json](<GOAL_001_GRAPH_RAG_VALIDATION.json>)
+          - Evidências e histórico de entregas: [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json](<GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json>), [GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json](<GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json>), [GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json](<GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json>), [GOAL_001_GRAPH_RAG_VALIDATION.json](<GOAL_001_GRAPH_RAG_VALIDATION.json>)
           - Componentes de telemetria: sem vínculo direto mapeado
           - Medição de `hybrid>cc` por recibos persistidos. Trechos selecionados e bytes renderizados da recuperação semântica híbrida quando o contexto compilado está pronto.
           - Composição: Lexical Retrieval, Semantic Retrieval, Versioned RAG, GraphRAG
           - Regras arquiteturais aprovadas: Recuperar de forma seletiva, versionada e escopada; preservar proveniência e limitações. Gerar contexto mínimo necessário, autorizado e rastreável; aplicar estratégias determinísticas antes da escalada. Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
-          - Dependências de código observadas: 1 arquivos no escopo, 9 entradas, 4 saídas e 0 relações internas.
-            - Context Compiler / Context Compactor (import): 1 referências com mais de um componente possível.
+          - Dependências de código observadas: 1 arquivos no escopo, 12 entradas, 4 saídas e 0 relações internas.
+            - Context Compiler (import): 1 referências.
             - Orbit Core (import): 1 referências.
             - GraphRAG / Impacto de fontes de conhecimento (import): 1 referências com mais de um componente possível.
             - Context Manifest (import): 1 referências.
@@ -1398,9 +1411,9 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
             - `forge/app/apps/api/src/execution/knowledge-retrieval.ts` → `packages/orbit-core/src/execution/knowledge-retrieval.ts` (projection).
             - `packages/orbit-core/src/execution/context-bridge.ts` → `packages/orbit-core/src/execution/knowledge-retrieval.ts` (import).
             - `packages/orbit-core/src/execution/context-builder.ts` → `packages/orbit-core/src/execution/knowledge-retrieval.ts` (import).
+            - `packages/orbit-core/src/execution/context-compactor.ts` → `packages/orbit-core/src/execution/knowledge-retrieval.ts` (import).
             - `packages/orbit-core/src/execution/execution.service.ts` → `packages/orbit-core/src/execution/knowledge-retrieval.ts` (import).
-            - `packages/orbit-core/src/execution/knowledge-bridge.ts` → `packages/orbit-core/src/execution/knowledge-retrieval.ts` (import).
-          - Declarações de fonte: 51 símbolos, 17 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
+          - Declarações de fonte: 52 símbolos, 18 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
             - reexport contextBridgeCapabilities · `packages/orbit-core/src/execution/context-bridge.ts:2`.
             - reexport ContextBridgeCapability · `packages/orbit-core/src/execution/context-bridge.ts:3`.
             - reexport ContextBridgeKnowledgeAudit · `packages/orbit-core/src/execution/context-bridge.ts:3`.
@@ -1413,20 +1426,20 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
             - Responsabilidade: Recuperar fontes com correspondência lexical.
             - Entrada esperada: Termos de consulta e corpus
             - Saída esperada: Resultados ordenados
-            - Proprietário: `@orbit/core-source` (1.19.188); runtime dev.
+            - Proprietário: `@orbit/core-source` (1.19.213); runtime dev.
             - Implementação: `packages/orbit-core/src/execution/knowledge-retrieval.ts`
             - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Hybrid RAG / Lexical Retrieval
-            - Contratos referenciados: `packages/orbit-core/src/execution/knowledge-retrieval.ts`
+            - Contratos referenciados: `packages/orbit-core/src/execution/knowledge-retrieval.ts`, `packages/orbit-core/src/execution/knowledge-observations.ts`, `packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql`
             - Dependências mapeadas: sem dependências individuais registradas (observed-static)
             - Relações de entrada: Indexing Engine
             - Relações de saída e consumidores previstos: Hybrid RAG, Context Engine
-            - Evidências e histórico de entregas: [GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json](<GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json>), [GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json](<GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json>), [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json](<GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json>), [GOAL_001_GRAPH_RAG_VALIDATION.json](<GOAL_001_GRAPH_RAG_VALIDATION.json>)
+            - Evidências e histórico de entregas: [GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json](<GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json>), [GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json](<GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json>), [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json](<GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json>), [GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json](<GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json>), [GOAL_001_COMMAND_RESOURCE_EVIDENCE.json](<GOAL_001_COMMAND_RESOURCE_EVIDENCE.json>), [GOAL_001_GRAPH_RAG_VALIDATION.json](<GOAL_001_GRAPH_RAG_VALIDATION.json>)
             - Componentes de telemetria: lexical
             - Medição de `lexical>ce` por recibos persistidos. Trechos selecionados e bytes renderizados do material quando todas as decisões do compilador correspondem.
             - Composição: componente folha
             - Regras arquiteturais aprovadas: Recuperar de forma seletiva, versionada e escopada; preservar proveniência e limitações. Gerar contexto mínimo necessário, autorizado e rastreável; aplicar estratégias determinísticas antes da escalada. Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
-            - Dependências de código observadas: 1 arquivos no escopo, 9 entradas, 4 saídas e 0 relações internas.
-              - Context Compiler / Context Compactor (import): 1 referências com mais de um componente possível.
+            - Dependências de código observadas: 1 arquivos no escopo, 12 entradas, 4 saídas e 0 relações internas.
+              - Context Compiler (import): 1 referências.
               - Orbit Core (import): 1 referências.
               - GraphRAG / Impacto de fontes de conhecimento (import): 1 referências com mais de um componente possível.
               - Context Manifest (import): 1 referências.
@@ -1438,14 +1451,18 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
               - `forge/app/apps/api/src/execution/knowledge-retrieval.ts` → `packages/orbit-core/src/execution/knowledge-retrieval.ts` (projection).
               - `packages/orbit-core/src/execution/context-bridge.ts` → `packages/orbit-core/src/execution/knowledge-retrieval.ts` (import).
               - `packages/orbit-core/src/execution/context-builder.ts` → `packages/orbit-core/src/execution/knowledge-retrieval.ts` (import).
+              - `packages/orbit-core/src/execution/context-compactor.ts` → `packages/orbit-core/src/execution/knowledge-retrieval.ts` (import).
               - `packages/orbit-core/src/execution/execution.service.ts` → `packages/orbit-core/src/execution/knowledge-retrieval.ts` (import).
-              - `packages/orbit-core/src/execution/knowledge-bridge.ts` → `packages/orbit-core/src/execution/knowledge-retrieval.ts` (import).
-            - Declarações de fonte: 15 símbolos, 7 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
+            - Declarações de fonte: 17 símbolos, 8 interfaces/tipos, 0 rotas declaradas, 4 declarações de schema e 0 definições de plugin no escopo.
+              - function recordKnowledgeObservation · `packages/orbit-core/src/execution/knowledge-observations.ts:12`.
               - type KnowledgeCandidate · `packages/orbit-core/src/execution/knowledge-retrieval.ts:5`.
               - type KnowledgeRetrievalPolicy · `packages/orbit-core/src/execution/knowledge-retrieval.ts:6`.
               - variable defaultKnowledgeRetrievalPolicy · `packages/orbit-core/src/execution/knowledge-retrieval.ts:7`.
               - function knowledgeQueryFromCard · `packages/orbit-core/src/execution/knowledge-retrieval.ts:8`.
-              - type SemanticRanker · `packages/orbit-core/src/execution/knowledge-retrieval.ts:13`.
+              - CREATE TABLE context_retrieval_observations · `packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql:1`.
+              - CREATE INDEX context_retrieval_observations_time_idx · `packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql:17`.
+              - CREATE INDEX context_retrieval_observations_card_idx · `packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql:18`.
+              - CREATE INDEX context_retrieval_observations_run_idx · `packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql:19`.
             - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
             - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
             - Métricas disponíveis: OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.
@@ -1453,18 +1470,18 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
             - Responsabilidade: Recuperar por similaridade semântica quando disponível e apropriada.
             - Entrada esperada: Consulta e fontes autorizadas
             - Saída esperada: Resultados semânticos
-            - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+            - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
             - Implementação: `packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts`
             - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Hybrid RAG / Semantic Retrieval
-            - Contratos referenciados: `packages/orbit-core/src/execution/knowledge-host.ts`, `packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts`, `packages/orbit-core/src/plugins/ai/embeddings.ts`, `packages/orbit-core/sql/migrations/326_embedding_model_identity.sql`, `tools/orbit/local-embeddings.mjs`
+            - Contratos referenciados: `packages/orbit-core/src/execution/knowledge-host.ts`, `packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts`, `packages/orbit-core/src/plugins/ai/embeddings.ts`, `packages/orbit-core/src/execution/knowledge-observations.ts`, `packages/orbit-core/sql/migrations/326_embedding_model_identity.sql`, `packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql`, `tools/orbit/local-embeddings.mjs`
             - Dependências mapeadas: Knowledge Retention (declared-and-observed)
             - Relações de entrada: Knowledge Retention, Indexing Engine
             - Relações de saída e consumidores previstos: Hybrid RAG, GraphRAG, Telemetry Engine
-            - Evidências e histórico de entregas: [GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json](<GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json>)
+            - Evidências e histórico de entregas: [GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json](<GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json>), [GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json](<GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json>)
             - Componentes de telemetria: semantic
             - Composição: componente folha
             - Regras arquiteturais aprovadas: Recuperar de forma seletiva, versionada e escopada; preservar proveniência e limitações. Gerar contexto mínimo necessário, autorizado e rastreável; aplicar estratégias determinísticas antes da escalada. Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
-            - Dependências de código observadas: 1 arquivos no escopo, 6 entradas, 2 saídas e 0 relações internas.
+            - Dependências de código observadas: 1 arquivos no escopo, 8 entradas, 2 saídas e 0 relações internas.
               - Infraestrutura (import): 1 referências.
               - Plugin SDK / Registry (import): 1 referências.
               - Referências sem componente individual associado: 0.
@@ -1472,17 +1489,20 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
               - `packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts` → `packages/orbit-core/src/plugins/ai/embeddings.ts` (import).
               - `forge/app/apps/api/src/plugins/ai/knowledge-retrieval.ts` → `packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts` (projection).
               - `packages/orbit-core/src/execution/knowledge-host.ts` → `packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts` (import).
+              - `packages/orbit-core/src/execution/knowledge-observations.ts` → `packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts` (import).
+              - `packages/orbit-core/src/execution/knowledge-semantic-advisory.ts` → `packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts` (import).
               - `packages/orbit-core/src/plugins/ai/ai.plugin.ts` → `packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts` (import).
-              - `products/gastro-oceanica/app/apps/api/src/plugins/ai/knowledge-retrieval.ts` → `packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts` (projection).
-              - `products/rumo/app/apps/api/src/plugins/ai/knowledge-retrieval.ts` → `packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts` (projection).
-            - Declarações de fonte: 33 símbolos, 6 interfaces/tipos, 0 rotas declaradas, 2 declarações de schema e 0 definições de plugin no escopo.
-              - type KnowledgeHostOptions · `packages/orbit-core/src/execution/knowledge-host.ts:18`.
-              - type KnowledgeCandidateCatalog · `packages/orbit-core/src/execution/knowledge-host.ts:19`.
-              - function reviewedAgentKnowledge · `packages/orbit-core/src/execution/knowledge-host.ts:90`.
-              - function withAgentKnowledgeSource · `packages/orbit-core/src/execution/knowledge-host.ts:99`.
-              - function knowledgePolicyFromHost · `packages/orbit-core/src/execution/knowledge-host.ts:110`.
+            - Declarações de fonte: 36 símbolos, 7 interfaces/tipos, 0 rotas declaradas, 6 declarações de schema e 0 definições de plugin no escopo.
+              - type KnowledgeHostOptions · `packages/orbit-core/src/execution/knowledge-host.ts:22`.
+              - type KnowledgeCandidateCatalog · `packages/orbit-core/src/execution/knowledge-host.ts:23`.
+              - function reviewedAgentKnowledge · `packages/orbit-core/src/execution/knowledge-host.ts:94`.
+              - function withAgentKnowledgeSource · `packages/orbit-core/src/execution/knowledge-host.ts:103`.
+              - function knowledgePolicyFromHost · `packages/orbit-core/src/execution/knowledge-host.ts:114`.
               - ALTER TABLE orbit_knowledge_embeddings · `packages/orbit-core/sql/migrations/326_embedding_model_identity.sql:3`.
               - ALTER TABLE orbit_knowledge_embeddings · `packages/orbit-core/sql/migrations/326_embedding_model_identity.sql:7`.
+              - CREATE TABLE context_retrieval_observations · `packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql:1`.
+              - CREATE INDEX context_retrieval_observations_time_idx · `packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql:17`.
+              - CREATE INDEX context_retrieval_observations_card_idx · `packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql:18`.
             - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
             - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
             - Métricas disponíveis: OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.
@@ -1490,7 +1510,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
             - Responsabilidade: Preservar versão e vigência das referências recuperadas.
             - Entrada esperada: Consulta e metadados de versão
             - Saída esperada: Referências com proveniência
-            - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+            - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
             - Implementação: `packages/orbit-core/src/execution/knowledge-record-host.ts`
             - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Hybrid RAG / Versioned RAG
             - Contratos referenciados: `packages/orbit-core/src/execution/knowledge-history-contract.ts`, `packages/orbit-core/src/execution/knowledge-record-host.ts`, `packages/orbit-core/src/execution/knowledge-record-contract.js`, `packages/orbit-core/src/execution/execution.service.ts`, `packages/orbit-core/src/execution/execution.controller.ts`, `tools/orbit/knowledge.mjs`
@@ -1501,15 +1521,15 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
             - Componentes de telemetria: sem vínculo direto mapeado
             - Composição: componente folha
             - Regras arquiteturais aprovadas: Recuperar de forma seletiva, versionada e escopada; preservar proveniência e limitações. Gerar contexto mínimo necessário, autorizado e rastreável; aplicar estratégias determinísticas antes da escalada. Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
-            - Dependências de código observadas: 1 arquivos no escopo, 7 entradas, 5 saídas e 0 relações internas.
-              - Orbit Core (import): 4 referências.
+            - Dependências de código observadas: 1 arquivos no escopo, 7 entradas, 7 saídas e 0 relações internas.
+              - Orbit Core (import): 6 referências.
               - Context Manifest (import): 1 referências.
               - Referências sem componente individual associado: 0.
               - `packages/orbit-core/src/execution/knowledge-record-host.ts` → `packages/orbit-core/src/execution/context-manifest.ts` (import).
+              - `packages/orbit-core/src/execution/knowledge-record-host.ts` → `packages/orbit-core/src/execution/knowledge-consistency.ts` (import).
               - `packages/orbit-core/src/execution/knowledge-record-host.ts` → `packages/orbit-core/src/execution/knowledge-history-contract.ts` (import).
               - `packages/orbit-core/src/execution/knowledge-record-host.ts` → `packages/orbit-core/src/execution/knowledge-lexical-loader.ts` (import).
               - `packages/orbit-core/src/execution/knowledge-record-host.ts` → `packages/orbit-core/src/execution/knowledge-record-contract.js` (import).
-              - `packages/orbit-core/src/execution/knowledge-record-host.ts` → `packages/orbit-core/src/execution/security.ts` (import).
               - `forge/app/apps/api/src/execution/knowledge-record-host.ts` → `packages/orbit-core/src/execution/knowledge-record-host.ts` (projection).
               - `packages/orbit-core/src/execution/execution.service.ts` → `packages/orbit-core/src/execution/knowledge-record-host.ts` (import).
               - `packages/orbit-core/src/execution/knowledge-host.ts` → `packages/orbit-core/src/execution/knowledge-record-host.ts` (import).
@@ -1517,10 +1537,10 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
               - `products/gastro-oceanica/app/apps/api/src/execution/knowledge-record-host.ts` → `packages/orbit-core/src/execution/knowledge-record-host.ts` (projection).
             - Declarações de fonte: 36 símbolos, 5 interfaces/tipos, 12 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
               - class CardExecutionController · `packages/orbit-core/src/execution/execution.controller.ts:8`.
-              - function matchesAuthorizedCardSnapshot · `packages/orbit-core/src/execution/execution.service.ts:84`.
-              - variable EXECUTION_SNAPSHOT_CONTRIBUTORS · `packages/orbit-core/src/execution/execution.service.ts:90`.
-              - type ExecutionSnapshotContributor · `packages/orbit-core/src/execution/execution.service.ts:91`.
-              - class CardExecutionService · `packages/orbit-core/src/execution/execution.service.ts:93`.
+              - function matchesAuthorizedCardSnapshot · `packages/orbit-core/src/execution/execution.service.ts:86`.
+              - variable EXECUTION_SNAPSHOT_CONTRIBUTORS · `packages/orbit-core/src/execution/execution.service.ts:92`.
+              - type ExecutionSnapshotContributor · `packages/orbit-core/src/execution/execution.service.ts:93`.
+              - class CardExecutionService · `packages/orbit-core/src/execution/execution.service.ts:95`.
               - GET /execution/catalog · `packages/orbit-core/src/execution/execution.controller.ts:12`.
               - GET /cards/:id/execution/knowledge-impact · `packages/orbit-core/src/execution/execution.controller.ts:13`.
               - POST /cards/:id/execution/knowledge-history · `packages/orbit-core/src/execution/execution.controller.ts:14`.
@@ -1533,7 +1553,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
             - Responsabilidade: Recuperar conhecimento pelas relações entre entidades.
             - Entrada esperada: Grafo autorizado e consulta
             - Saída esperada: Resultados relacionais
-            - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+            - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
             - Implementação: `packages/orbit-core/src/execution/knowledge-graph.ts`
             - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Hybrid RAG / GraphRAG
             - Contratos referenciados: `packages/orbit-core/src/execution/knowledge-graph.ts`, `packages/orbit-core/src/execution/knowledge-retrieval.ts`, `packages/orbit-core/src/execution/knowledge-bridge.ts`
@@ -1554,11 +1574,11 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
               - `packages/orbit-core/src/execution/knowledge-bridge.ts` → `packages/orbit-core/src/execution/knowledge-graph.ts` (import).
               - `packages/orbit-core/src/execution/knowledge-host.ts` → `packages/orbit-core/src/execution/knowledge-graph.ts` (import).
               - `packages/orbit-core/src/execution/knowledge-record-contract.d.ts` → `packages/orbit-core/src/execution/knowledge-graph.ts` (import).
-            - Declarações de fonte: 30 símbolos, 15 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-              - type KnowledgeBridgePolicy · `packages/orbit-core/src/execution/knowledge-bridge.ts:9`.
-              - type KnowledgeBridgeCallback · `packages/orbit-core/src/execution/knowledge-bridge.ts:10`.
-              - function assertKnowledgeBridgeMetadata · `packages/orbit-core/src/execution/knowledge-bridge.ts:18`.
-              - function createKnowledgeBridgeCallback · `packages/orbit-core/src/execution/knowledge-bridge.ts:24`.
+            - Declarações de fonte: 31 símbolos, 16 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
+              - type KnowledgeBridgePolicy · `packages/orbit-core/src/execution/knowledge-bridge.ts:10`.
+              - type KnowledgeBridgeCallback · `packages/orbit-core/src/execution/knowledge-bridge.ts:11`.
+              - function assertKnowledgeBridgeMetadata · `packages/orbit-core/src/execution/knowledge-bridge.ts:19`.
+              - function createKnowledgeBridgeCallback · `packages/orbit-core/src/execution/knowledge-bridge.ts:25`.
               - variable knowledgeRelationKinds · `packages/orbit-core/src/execution/knowledge-graph.ts:3`.
             - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
             - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
@@ -1567,7 +1587,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
               - Responsabilidade: Representar relações contextuais autorizadas de plugins, regras, fontes e dependências.
               - Entrada esperada: Catálogo funcional revisado, referências explícitas e dependências de Card
               - Saída esperada: Grafo navegável com proveniência e âncoras de autorização
-              - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+              - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
               - Implementação: `packages/orbit-core/src/execution/knowledge-host.ts`
               - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Hybrid RAG / GraphRAG / Context Graph
               - Contratos referenciados: `packages/orbit-core/src/execution/knowledge-graph.ts`, `packages/orbit-core/src/execution/knowledge-record-contract.js`, `packages/orbit-core/src/execution/knowledge-host.ts`, `tools/orbit/knowledge.mjs`
@@ -1578,11 +1598,11 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
               - Componentes de telemetria: sem vínculo direto mapeado
               - Composição: Impacto de fontes de conhecimento
               - Regras arquiteturais aprovadas: Recuperar de forma seletiva, versionada e escopada; preservar proveniência e limitações. Gerar contexto mínimo necessário, autorizado e rastreável; aplicar estratégias determinísticas antes da escalada. Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
-              - Dependências de código observadas: 1 arquivos no escopo, 8 entradas, 15 saídas e 0 relações internas.
-                - Orbit Core (import): 5 referências.
+              - Dependências de código observadas: 1 arquivos no escopo, 9 entradas, 19 saídas e 0 relações internas.
+                - Orbit Core (import): 9 referências.
                 - Agente cadastrado e autorizado / Agent Resolution Pipeline / Seleção manual (import): 1 referências com mais de um componente possível.
                 - Agent Registry / Project Context Registry (import): 1 referências com mais de um componente possível.
-                - Context Compiler / Context Compactor (import): 1 referências com mais de um componente possível.
+                - Context Compiler (import): 1 referências.
                 - Padrão da plataforma / quadro / Regras determinísticas (import): 1 referências com mais de um componente possível.
                 - GraphRAG / Impacto de fontes de conhecimento (import): 1 referências com mais de um componente possível.
                 - Hybrid RAG / Indexing Engine / Lexical Retrieval (import): 1 referências com mais de um componente possível.
@@ -1614,7 +1634,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
                 - Responsabilidade: Consultar relações e impactos de fontes de conhecimento.
                 - Entrada esperada: Identificador de fonte e escopo
                 - Saída esperada: Relações e caminhos de impacto
-                - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+                - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
                 - Implementação: `packages/orbit-core/src/execution/knowledge-graph.ts`
                 - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Hybrid RAG / GraphRAG / Context Graph / Impacto de fontes de conhecimento
                 - Contratos referenciados: `packages/orbit-core/src/execution/knowledge-graph.ts`
@@ -1647,20 +1667,20 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Responsabilidade: Registrar material selecionado, versão e autorização.
           - Entrada esperada: Referências, configuração e hashes
           - Saída esperada: Manifesto persistido
-          - Proprietário: `@orbit/core-source` (1.19.188); runtime dev.
+          - Proprietário: `@orbit/core-source` (1.19.213); runtime dev.
           - Implementação: `packages/orbit-core/src/execution/context-manifest.ts`
           - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Context Manifest
           - Contratos referenciados: `packages/orbit-core/src/execution/context-manifest.ts`
           - Dependências mapeadas: sem dependências individuais registradas (observed-static)
-          - Relações de entrada: Context Compiler
+          - Relações de entrada: Context Compiler, Colaboração registrada
           - Relações de saída e consumidores previstos: Project Consistency Engine, Context Bridge, Discovery Journal, Versioned RAG, Orbita Knowledge Engine
-          - Evidências e histórico de entregas: [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json](<GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json>)
+          - Evidências e histórico de entregas: [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json](<GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json>), [GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json](<GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json>)
           - Componentes de telemetria: sem vínculo direto mapeado
           - Medição de `cc>manifest` por recibos persistidos. Recibos de manifesto compilado persistidos; tamanho do manifesto na fronteira não registrado.
           - Medição de `manifest>bridge` por recibos persistidos. Vínculos persistidos de criação do Bridge; tamanho de transferência indisponível.
           - Composição: componente folha
           - Regras arquiteturais aprovadas: Gerar contexto mínimo necessário, autorizado e rastreável; aplicar estratégias determinísticas antes da escalada. Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
-          - Dependências de código observadas: 1 arquivos no escopo, 50 entradas, 0 saídas e 0 relações internas.
+          - Dependências de código observadas: 1 arquivos no escopo, 58 entradas, 0 saídas e 0 relações internas.
             - Referências sem componente individual associado: 0.
             - `forge/app/apps/api/src/execution/context-manifest.ts` → `packages/orbit-core/src/execution/context-manifest.ts` (projection).
             - `packages/orbit-cards/src/cards-dependencies.ts` → `packages/orbit-core/src/execution/context-manifest.ts` (projected-import).
@@ -1680,14 +1700,14 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Responsabilidade: Fornecer contexto mediante contrato de acesso controlado.
           - Entrada esperada: Solicitação, sessão e autorização
           - Saída esperada: Referência ou conteúdo permitido
-          - Proprietário: `@orbit/core-source` (1.19.188); runtime dev.
+          - Proprietário: `@orbit/core-source` (1.19.213); runtime dev.
           - Implementação: `packages/orbit-core/src/execution/context-bridge.ts`
           - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Context Bridge
           - Contratos referenciados: `packages/orbit-core/src/execution/context-bridge.ts`, `packages/orbit-core/src/execution/knowledge-bridge.ts`, `packages/orbit-core/src/execution/context-bridge-host.ts`, `packages/orbit-core/src/execution/context-bridge-mcp.ts`
           - Dependências mapeadas: sem dependências individuais registradas (observed-static)
           - Relações de entrada: Context Manifest
           - Relações de saída e consumidores previstos: MCP Adapter, Telemetry Engine
-          - Evidências e histórico de entregas: [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json](<GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json](<GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json>), [GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json](<GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_PROMPT_MCP_VALIDATION.json](<GOAL_001_PROMPT_MCP_VALIDATION.json>)
+          - Evidências e histórico de entregas: [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json](<GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json](<GOAL_001_FUNCTIONAL_CATALOG_EVIDENCE.json>), [GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json](<GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_PROMPT_MCP_VALIDATION.json](<GOAL_001_PROMPT_MCP_VALIDATION.json>), [GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json](<GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json>)
           - Componentes de telemetria: context-bridge
           - Medição de `manifest>bridge` por recibos persistidos. Vínculos persistidos de criação do Bridge; tamanho de transferência indisponível.
           - Medição de `bridge>mcp` por recibos persistidos. Bytes da resposta fornecida pelo Bridge ao adaptador; exclui preparação, reserva e consumo do modelo.
@@ -1695,7 +1715,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Regras arquiteturais aprovadas: Gerar contexto mínimo necessário, autorizado e rastreável; aplicar estratégias determinísticas antes da escalada. Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
           - Dependências de código observadas: 1 arquivos no escopo, 9 entradas, 7 saídas e 0 relações internas.
             - Orbit Core (import): 3 referências.
-            - Context Compiler / Context Compactor (import): 1 referências com mais de um componente possível.
+            - Context Compiler (import): 1 referências.
             - GraphRAG / Impacto de fontes de conhecimento (import): 1 referências com mais de um componente possível.
             - Hybrid RAG / Indexing Engine / Lexical Retrieval (import): 1 referências com mais de um componente possível.
             - Context Manifest (import): 1 referências.
@@ -1723,7 +1743,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
             - Responsabilidade: Expor capacidades de contexto pelo protocolo MCP.
             - Entrada esperada: Consulta MCP autorizada
             - Saída esperada: Resultado ou erro do protocolo
-            - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+            - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
             - Implementação: `packages/orbit-core/src/execution/codex-context-bridge.ts`
             - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Context Bridge / MCP Adapter
             - Contratos referenciados: `packages/orbit-core/src/execution/codex-context-bridge.ts`
@@ -1758,7 +1778,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Responsabilidade: Consumir conhecimento revisado por escopo.
           - Entrada esperada: Registros e consulta contextual
           - Saída esperada: Fontes autorizadas
-          - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+          - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
           - Implementação: `packages/orbit-core/src/execution/knowledge-record-host.ts`
           - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Context Engine / Recuperação de registros no contexto
           - Contratos referenciados: `packages/orbit-core/src/execution/knowledge-record-host.ts`
@@ -1769,26 +1789,26 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Componentes de telemetria: knowledge_record_host
           - Composição: componente folha
           - Regras arquiteturais aprovadas: Gerar contexto mínimo necessário, autorizado e rastreável; aplicar estratégias determinísticas antes da escalada. Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
-          - Dependências de código observadas: 1 arquivos no escopo, 7 entradas, 5 saídas e 0 relações internas.
-            - Orbit Core (import): 4 referências.
+          - Dependências de código observadas: 1 arquivos no escopo, 7 entradas, 7 saídas e 0 relações internas.
+            - Orbit Core (import): 6 referências.
             - Context Manifest (import): 1 referências.
             - Referências sem componente individual associado: 0.
             - `packages/orbit-core/src/execution/knowledge-record-host.ts` → `packages/orbit-core/src/execution/context-manifest.ts` (import).
+            - `packages/orbit-core/src/execution/knowledge-record-host.ts` → `packages/orbit-core/src/execution/knowledge-consistency.ts` (import).
             - `packages/orbit-core/src/execution/knowledge-record-host.ts` → `packages/orbit-core/src/execution/knowledge-history-contract.ts` (import).
             - `packages/orbit-core/src/execution/knowledge-record-host.ts` → `packages/orbit-core/src/execution/knowledge-lexical-loader.ts` (import).
             - `packages/orbit-core/src/execution/knowledge-record-host.ts` → `packages/orbit-core/src/execution/knowledge-record-contract.js` (import).
-            - `packages/orbit-core/src/execution/knowledge-record-host.ts` → `packages/orbit-core/src/execution/security.ts` (import).
             - `forge/app/apps/api/src/execution/knowledge-record-host.ts` → `packages/orbit-core/src/execution/knowledge-record-host.ts` (projection).
             - `packages/orbit-core/src/execution/execution.service.ts` → `packages/orbit-core/src/execution/knowledge-record-host.ts` (import).
             - `packages/orbit-core/src/execution/knowledge-host.ts` → `packages/orbit-core/src/execution/knowledge-record-host.ts` (import).
             - `packages/orbit-core/src/execution/project-registry.ts` → `packages/orbit-core/src/execution/knowledge-record-host.ts` (import).
             - `products/gastro-oceanica/app/apps/api/src/execution/knowledge-record-host.ts` → `packages/orbit-core/src/execution/knowledge-record-host.ts` (projection).
           - Declarações de fonte: 12 símbolos, 0 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-            - variable knowledgeRecordContract · `packages/orbit-core/src/execution/knowledge-record-host.ts:14`.
-            - function isKnowledgeReferencePath · `packages/orbit-core/src/execution/knowledge-record-host.ts:18`.
-            - variable functionalCatalogDirectory · `packages/orbit-core/src/execution/knowledge-record-host.ts:26`.
-            - variable functionalKnowledgeGraph · `packages/orbit-core/src/execution/knowledge-record-host.ts:27`.
-            - function assertFunctionalCatalogScope · `packages/orbit-core/src/execution/knowledge-record-host.ts:29`.
+            - variable knowledgeRecordContract · `packages/orbit-core/src/execution/knowledge-record-host.ts:16`.
+            - function isKnowledgeReferencePath · `packages/orbit-core/src/execution/knowledge-record-host.ts:20`.
+            - variable functionalCatalogDirectory · `packages/orbit-core/src/execution/knowledge-record-host.ts:28`.
+            - variable functionalKnowledgeGraph · `packages/orbit-core/src/execution/knowledge-record-host.ts:29`.
+            - function assertFunctionalCatalogScope · `packages/orbit-core/src/execution/knowledge-record-host.ts:31`.
           - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
           - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
           - Métricas disponíveis: OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.
@@ -1796,18 +1816,18 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Responsabilidade: Registrar agentes de desenvolvimento e seus perfis.
         - Entrada esperada: Identidade e configuração
         - Saída esperada: Perfis e capacidades
-        - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+        - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
         - Implementação: `packages/orbit-core/src/execution/project-registry.ts`
         - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Agent Registry
         - Contratos referenciados: `packages/orbit-core/src/execution/project-registry.ts`
         - Dependências mapeadas: sem dependências individuais registradas (observed-static)
         - Relações de entrada: Agent Resolution Pipeline, MCP Adapter, Recuperação controlada
-        - Relações de saída e consumidores previstos: Execution Orchestrator
-        - Evidências e histórico de entregas: [GOAL_001_AGENT_AND_UI_VALIDATION.json](<GOAL_001_AGENT_AND_UI_VALIDATION.json>), [GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json](<GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json>)
+        - Relações de saída e consumidores previstos: Execution Orchestrator, Colaboração registrada
+        - Evidências e histórico de entregas: [GOAL_001_AGENT_AND_UI_VALIDATION.json](<GOAL_001_AGENT_AND_UI_VALIDATION.json>), [GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json](<GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json>), [GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json](<GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json>)
         - Componentes de telemetria: sem vínculo direto mapeado
         - Composição: componente folha
         - Regras arquiteturais aprovadas: Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
-        - Dependências de código observadas: 1 arquivos no escopo, 19 entradas, 10 saídas e 0 relações internas.
+        - Dependências de código observadas: 1 arquivos no escopo, 21 entradas, 10 saídas e 0 relações internas.
           - Orbit Core (import): 5 referências.
           - Recuperação controlada / Fallback ou intervenção (import): 1 referências com mais de um componente possível.
           - Padrão da plataforma / quadro / Regras determinísticas (import): 1 referências com mais de um componente possível.
@@ -1838,14 +1858,14 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Responsabilidade: Resolver o agente autorizado por estratégia.
         - Entrada esperada: Demanda, regras, candidatos e conhecimento revisado autorizado
         - Saída esperada: Agente, estratégia e evidências da escolha
-        - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+        - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
         - Implementação: `packages/orbit-core/src/execution/agent-resolution.ts`
         - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Agent Resolution Pipeline
         - Contratos referenciados: `packages/orbit-core/src/execution/agent-resolution.ts`, `packages/orbit-core/src/execution/agent-resolution-policy.ts`, `packages/orbit-core/src/execution/knowledge-host.ts`
         - Dependências mapeadas: Recuperação de registros no contexto (declared-and-observed)
         - Relações de entrada: Workspace Cards, Project Context Registry, Recuperação de registros no contexto, Context Compiler, Card e critérios de aceite, Seleção manual, Regras determinísticas, Sugestão semântica, Agente da versão anterior, Padrão da plataforma / quadro
         - Relações de saída e consumidores previstos: Agent Registry, Model Router, Agente cadastrado e autorizado, Telemetry Engine
-        - Evidências e histórico de entregas: [GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json](<GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json>), [GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json](<GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_RECOVERY_EVIDENCE.json](<GOAL_001_RECOVERY_EVIDENCE.json>), [GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json](<GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json>), [GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json](<GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json>)
+        - Evidências e histórico de entregas: [GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json](<GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json>), [GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json](<GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_RECOVERY_EVIDENCE.json](<GOAL_001_RECOVERY_EVIDENCE.json>), [GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json](<GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json>), [GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json](<GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json>), [GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json](<GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json>)
         - Componentes de telemetria: arp
         - Composição: Seleção manual, Regras determinísticas, Sugestão semântica, Agente da versão anterior, Padrão da plataforma / quadro, Agente cadastrado e autorizado, Fallback ou intervenção
         - Regras arquiteturais aprovadas: Resolver agente por critérios e permissões explícitos, registrar a decisão e aplicar fallback controlado. Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
@@ -1878,7 +1898,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Responsabilidade: Validar a escolha explícita de agente.
           - Entrada esperada: Agente solicitado
           - Saída esperada: Seleção ou rejeição
-          - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+          - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
           - Implementação: `packages/orbit-core/src/execution/agent-resolution.ts`
           - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Agent Resolution Pipeline / Seleção manual
           - Contratos referenciados: `packages/orbit-core/src/execution/agent-resolution.ts`
@@ -1918,7 +1938,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Responsabilidade: Aplicar política determinística de resolução.
           - Entrada esperada: Demanda e regras
           - Saída esperada: Seleção elegível
-          - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+          - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
           - Implementação: `packages/orbit-core/src/execution/agent-resolution-policy.ts`
           - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Agent Resolution Pipeline / Regras determinísticas
           - Contratos referenciados: `packages/orbit-core/src/execution/agent-resolution-policy.ts`
@@ -1952,7 +1972,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Responsabilidade: Solicitar sugestão de agente quando a política permitir.
           - Entrada esperada: Demanda minimizada e candidatos
           - Saída esperada: Sugestão validável
-          - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+          - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
           - Implementação: `packages/orbit-core/src/plugins/ai/agent-suggestion.ts`
           - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Agent Resolution Pipeline / Sugestão semântica
           - Contratos referenciados: `packages/orbit-core/src/plugins/ai/agent-suggestion.ts`
@@ -1983,7 +2003,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Responsabilidade: Considerar agente da versão anterior.
           - Entrada esperada: Histórico autorizado
           - Saída esperada: Candidato anterior
-          - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+          - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
           - Implementação: `packages/orbit-core/src/execution/execution.service.ts`
           - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Agent Resolution Pipeline / Agente da versão anterior
           - Contratos referenciados: `packages/orbit-core/src/execution/execution.service.ts`
@@ -1994,15 +2014,16 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Componentes de telemetria: sem vínculo direto mapeado
           - Composição: componente folha
           - Regras arquiteturais aprovadas: Resolver agente por critérios e permissões explícitos, registrar a decisão e aplicar fallback controlado. Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
-          - Dependências de código observadas: 1 arquivos no escopo, 5 entradas, 47 saídas e 0 relações internas.
-            - Orbit Core (import): 27 referências.
+          - Dependências de código observadas: 1 arquivos no escopo, 5 entradas, 49 saídas e 0 relações internas.
+            - Orbit Core (import): 28 referências.
             - Plugin SDK / Registry (import): 2 referências.
             - Card e critérios de aceite / Card Version Manager (import): 1 referências com mais de um componente possível.
             - Agente cadastrado e autorizado / Agent Resolution Pipeline / Seleção manual (import): 1 referências com mais de um componente possível.
             - Agent Registry / Project Context Registry (import): 1 referências com mais de um componente possível.
             - Token Budget Manager (import): 1 referências.
-            - Context Compiler / Context Compactor (import): 1 referências com mais de um componente possível.
+            - Context Compiler (import): 1 referências.
             - Context Engine (import): 1 referências.
+            - Context Compactor (import): 1 referências.
             - Context Graph (import): 1 referências.
             - Knowledge Retention (import): 1 referências.
             - Recuperação controlada / Fallback ou intervenção (import): 1 referências com mais de um componente possível.
@@ -2027,10 +2048,10 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
             - `products/rumo/app/apps/api/src/execution/execution.service.ts` → `packages/orbit-core/src/execution/execution.service.ts` (projection).
             - `workspace/app/apps/api/src/execution/execution.service.ts` → `packages/orbit-core/src/execution/execution.service.ts` (projection).
           - Declarações de fonte: 4 símbolos, 1 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-            - function matchesAuthorizedCardSnapshot · `packages/orbit-core/src/execution/execution.service.ts:84`.
-            - variable EXECUTION_SNAPSHOT_CONTRIBUTORS · `packages/orbit-core/src/execution/execution.service.ts:90`.
-            - type ExecutionSnapshotContributor · `packages/orbit-core/src/execution/execution.service.ts:91`.
-            - class CardExecutionService · `packages/orbit-core/src/execution/execution.service.ts:93`.
+            - function matchesAuthorizedCardSnapshot · `packages/orbit-core/src/execution/execution.service.ts:86`.
+            - variable EXECUTION_SNAPSHOT_CONTRIBUTORS · `packages/orbit-core/src/execution/execution.service.ts:92`.
+            - type ExecutionSnapshotContributor · `packages/orbit-core/src/execution/execution.service.ts:93`.
+            - class CardExecutionService · `packages/orbit-core/src/execution/execution.service.ts:95`.
           - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
           - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
           - Métricas disponíveis: Sem vínculo de telemetria individual registrado.
@@ -2038,7 +2059,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Responsabilidade: Aplicar padrão do quadro ou plataforma.
           - Entrada esperada: Configuração vigente
           - Saída esperada: Candidato padrão
-          - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+          - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
           - Implementação: `packages/orbit-core/src/execution/agent-resolution-policy.ts`
           - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Agent Resolution Pipeline / Padrão da plataforma / quadro
           - Contratos referenciados: `packages/orbit-core/src/execution/agent-resolution-policy.ts`
@@ -2072,7 +2093,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Responsabilidade: Validar identidade e autorização do agente.
           - Entrada esperada: Candidato e escopo
           - Saída esperada: Agente autorizado ou rejeição
-          - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+          - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
           - Implementação: `packages/orbit-core/src/execution/agent-resolution.ts`
           - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Agent Resolution Pipeline / Agente cadastrado e autorizado
           - Contratos referenciados: `packages/orbit-core/src/execution/agent-resolution.ts`
@@ -2112,7 +2133,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Responsabilidade: Aplicar fallback elegível ou encaminhar intervenção.
           - Entrada esperada: Falha de resolução
           - Saída esperada: Escolha ou bloqueio
-          - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+          - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
           - Implementação: `packages/orbit-core/src/execution/execution-recovery.ts`
           - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Agent Resolution Pipeline / Fallback ou intervenção
           - Contratos referenciados: `packages/orbit-core/src/execution/execution-recovery.ts`
@@ -2151,18 +2172,18 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Responsabilidade: Selecionar modelo conforme política de capacidades e custos.
         - Entrada esperada: Demanda, orçamento, catálogo
         - Saída esperada: Modelo e motivo
-        - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+        - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
         - Implementação: `packages/orbit-core/src/execution/model-router.ts`
         - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Model Router
         - Contratos referenciados: `packages/orbit-core/src/execution/model-router.ts`
         - Dependências mapeadas: sem dependências individuais registradas (observed-static)
         - Relações de entrada: Agent Resolution Pipeline, Evals de agentes, modelos e contexto, Execution Orchestrator, Recuperação controlada
         - Relações de saída e consumidores previstos: Token Budget Manager
-        - Evidências e histórico de entregas: [GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json](<GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json>), [GOAL_001_RECOVERY_EVIDENCE.json](<GOAL_001_RECOVERY_EVIDENCE.json>), [GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json](<GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json>), [GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json](<GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json>), [GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json](<GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json>)
+        - Evidências e histórico de entregas: [GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json](<GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json>), [GOAL_001_RECOVERY_EVIDENCE.json](<GOAL_001_RECOVERY_EVIDENCE.json>), [GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json](<GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json>), [GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json](<GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json>), [GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json](<GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json>), [GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json](<GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json>)
         - Componentes de telemetria: router
         - Composição: componente folha
         - Regras arquiteturais aprovadas: Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
-        - Dependências de código observadas: 1 arquivos no escopo, 9 entradas, 3 saídas e 0 relações internas.
+        - Dependências de código observadas: 1 arquivos no escopo, 10 entradas, 3 saídas e 0 relações internas.
           - Token Budget Manager (import): 1 referências.
           - Orbit Core (import): 1 referências.
           - Context Manifest (import): 1 referências.
@@ -2188,18 +2209,18 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Responsabilidade: Controlar estimativas, limites, tentativas e consumo de IA.
         - Entrada esperada: Política, estimativas e uso observado
         - Saída esperada: Decisões e recibos de consumo
-        - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+        - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
         - Implementação: `packages/orbit-core/src/execution/token-budget.ts`
         - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Token Budget Manager
         - Contratos referenciados: `packages/orbit-core/src/execution/token-budget.ts`
         - Dependências mapeadas: sem dependências individuais registradas (observed-static)
-        - Relações de entrada: Model Router
+        - Relações de entrada: Colaboração registrada, Model Router
         - Relações de saída e consumidores previstos: Context Compactor, Execution Orchestrator
-        - Evidências e histórico de entregas: [GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json](<GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json>), [GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json](<GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json>), [GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json](<GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json>), [GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json](<GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json>), [GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json](<GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json>), [GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json](<GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json>)
+        - Evidências e histórico de entregas: [GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json](<GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json>), [GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json](<GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json>), [GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json](<GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json>), [GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json](<GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json>), [GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json](<GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json>), [GOAL_001_INTERACTIVE_CUMULATIVE_BUDGET_EVIDENCE.json](<GOAL_001_INTERACTIVE_CUMULATIVE_BUDGET_EVIDENCE.json>), [GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json](<GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json>), [GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json](<GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json>), [GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json](<GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json>)
         - Componentes de telemetria: budget
         - Composição: componente folha
         - Regras arquiteturais aprovadas: Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
-        - Dependências de código observadas: 1 arquivos no escopo, 14 entradas, 1 saídas e 0 relações internas.
+        - Dependências de código observadas: 1 arquivos no escopo, 15 entradas, 1 saídas e 0 relações internas.
           - Context Manifest (import): 1 referências.
           - Referências sem componente individual associado: 0.
           - `packages/orbit-core/src/execution/token-budget.ts` → `packages/orbit-core/src/execution/context-manifest.ts` (import).
@@ -2217,6 +2238,46 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
         - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
         - Métricas disponíveis: OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.
+      - **Colaboração registrada** · `registered_collaboration` · implemented
+        - Responsabilidade: Convocar um revisor registrado após a execução principal, com autoridade e orçamento verificados.
+        - Entrada esperada: Política, manifesto principal e resultado
+        - Saída esperada: Revisão consultiva, manifesto e consumo próprios
+        - Proprietário: `@orbit/prompts-source` (1.0.40); runtime fonte compartilhada ou conceito de engenharia.
+        - Implementação: `packages/orbit-prompts/src/card-prompt-collaboration.ts`
+        - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Colaboração registrada
+        - Contratos referenciados: `packages/orbit-prompts/src/card-prompt-collaboration.ts`, `packages/orbit-prompts/src/card-prompt-execution.ts`, `packages/orbit-core/src/execution/context-manifest.ts`, `packages/orbit-core/src/execution/token-budget.ts`, `packages/orbit-observability/src/contract.ts`
+        - Dependências mapeadas: Agent Registry, Token Budget Manager, Model Router, Context Manifest, Codex Bridge (declared-and-observed)
+        - Relações de entrada: Agent Registry, Prompt Engine, Execution Orchestrator
+        - Relações de saída e consumidores previstos: Token Budget Manager, Context Manifest, Codex Bridge, Telemetry Engine
+        - Evidências e histórico de entregas: [GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json](<GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json>)
+        - Componentes de telemetria: orchestrator, router, budget
+        - Composição: componente folha
+        - Regras arquiteturais aprovadas: Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
+        - Dependências de código observadas: 1 arquivos no escopo, 1 entradas, 14 saídas e 0 relações internas.
+          - Orbit Core (projected-import): 7 referências.
+          - Agent Registry / Project Context Registry (projected-import): 1 referências com mais de um componente possível.
+          - Token Budget Manager (projected-import): 1 referências.
+          - Context Compiler (projected-import): 1 referências.
+          - Context Manifest (projected-import): 1 referências.
+          - Plugin SDK / Registry (projected-import): 1 referências.
+          - Plugins (import): 1 referências.
+          - Model Router (projected-import): 1 referências.
+          - Referências sem componente individual associado: 0.
+          - `packages/orbit-prompts/src/card-prompt-collaboration.ts` → `packages/orbit-core/src/database-port.ts` (projected-import).
+          - `packages/orbit-prompts/src/card-prompt-collaboration.ts` → `packages/orbit-core/src/execution/context-compiler.ts` (projected-import).
+          - `packages/orbit-prompts/src/card-prompt-collaboration.ts` → `packages/orbit-core/src/execution/context-manifest.ts` (projected-import).
+          - `packages/orbit-prompts/src/card-prompt-collaboration.ts` → `packages/orbit-core/src/execution/context-runtime.ts` (projected-import).
+          - `packages/orbit-prompts/src/card-prompt-collaboration.ts` → `packages/orbit-core/src/execution/context-technical-state.ts` (projected-import).
+          - `forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts` → `packages/orbit-prompts/src/card-prompt-collaboration.ts` (projection).
+        - Declarações de fonte: 110 símbolos, 41 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
+          - type ContextJson · `packages/orbit-core/src/execution/context-manifest.ts:4`.
+          - type ContextObject · `packages/orbit-core/src/execution/context-manifest.ts:5`.
+          - type ContextQueue · `packages/orbit-core/src/execution/context-manifest.ts:6`.
+          - type ContextScope · `packages/orbit-core/src/execution/context-manifest.ts:7`.
+          - type ContextSource · `packages/orbit-core/src/execution/context-manifest.ts:8`.
+        - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
+        - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
+        - Métricas disponíveis: OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.
       - **Codex Bridge (CB)** · `codex` · implemented
         - Responsabilidade: Comunicar execução entre Forge e ambiente Codex.
         - Entrada esperada: Instruções, escopo e sessão
@@ -2226,15 +2287,15 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Codex Bridge
         - Contratos referenciados: `forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts`, `packages/orbit-core/src/execution/forge-run-contract.ts`
         - Dependências mapeadas: sem dependências individuais registradas (observed-static)
-        - Relações de entrada: Execution Orchestrator, MCP Adapter, Local Tool Executor
+        - Relações de entrada: Execution Orchestrator, Colaboração registrada, MCP Adapter, Local Tool Executor
         - Relações de saída e consumidores previstos: Local Tool Executor, Diff Analyzer
-        - Evidências e histórico de entregas: [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_PROMPT_MCP_VALIDATION.json](<GOAL_001_PROMPT_MCP_VALIDATION.json>)
+        - Evidências e histórico de entregas: [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json](<GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json>), [GOAL_001_PROMPT_MCP_VALIDATION.json](<GOAL_001_PROMPT_MCP_VALIDATION.json>), [GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json](<GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json>)
         - Componentes de telemetria: sem vínculo direto mapeado
         - Medição de `orchestrator>codex` por recibos persistidos. Bytes do envelope validado na fronteira de entrada CLI; a utilização pelo provedor de modelo não é comprovada.
         - Composição: componente folha
         - Regras arquiteturais aprovadas: Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
-        - Dependências de código observadas: 9 arquivos no escopo, 3 entradas, 22 saídas e 3 relações internas.
-          - Orbit Core (import): 7 referências.
+        - Dependências de código observadas: 9 arquivos no escopo, 3 entradas, 23 saídas e 3 relações internas.
+          - Orbit Core (import): 8 referências.
           - Plugin SDK / Registry (import): 4 referências.
           - Adaptadores / Componentes monitorados (import): 1 referências com mais de um componente possível.
           - Agent Registry / Project Context Registry (import): 1 referências com mais de um componente possível.
@@ -2253,7 +2314,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - `forge/app/apps/api/src/main.ts` → `forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts` (import).
           - `forge/app/apps/api/src/main.ts` → `forge/app/apps/api/src/plugins/codex-ide/forge-gateway.controller.ts` (import).
           - `forge/app/apps/api/src/main.ts` → `forge/app/apps/api/src/plugins/codex-ide/forge-gateway.ts` (import).
-        - Declarações de fonte: 22 símbolos, 2 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 1 definições de plugin no escopo.
+        - Declarações de fonte: 24 símbolos, 3 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 1 definições de plugin no escopo.
           - class CodexIdeService · `forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts:87`.
           - variable codexIdePlugin · `forge/app/apps/api/src/plugins/codex-ide/codex-ide.plugin.ts:2`.
           - function forgeGatewayHandler · `forge/app/apps/api/src/plugins/codex-ide/forge-gateway.controller.ts:17`.
@@ -2268,37 +2329,37 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Responsabilidade: Executar ferramentas locais conforme autorização.
         - Entrada esperada: Ferramenta, argumentos e escopo
         - Saída esperada: Resultado estruturado e estado
-        - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+        - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
         - Implementação: `packages/orbit-core/src/execution/local-tool-executor.ts`
         - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Local Tool Executor
-        - Contratos referenciados: `packages/orbit-core/src/execution/local-tool-contract.ts`, `packages/orbit-core/src/execution/local-tool-executor.ts`, `packages/orbit-core/src/plugins/local-tools.plugin.ts`, `packages/orbit-core/src/execution/registries.ts`
+        - Contratos referenciados: `packages/orbit-core/src/execution/local-tool-contract.ts`, `packages/orbit-core/src/execution/process-resource-contract.ts`, `packages/orbit-core/src/execution/managed-process.ts`, `packages/orbit-core/src/execution/local-tool-executor.ts`, `packages/orbit-core/src/plugins/local-tools.plugin.ts`, `packages/orbit-core/src/execution/registries.ts`
         - Dependências mapeadas: sem dependências individuais registradas (observed-static)
         - Relações de entrada: Codex Bridge, Execution Orchestrator, Forge
         - Relações de saída e consumidores previstos: Serviços externos, Model-Driven Development, Codex Bridge, Core Validation
-        - Evidências e histórico de entregas: [GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json](<GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json>), [GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json](<GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json>), [GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json](<GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json>), [GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json](<GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json](<GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json>), [GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json](<GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json>), [GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json](<GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json>), [GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json](<GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json>), [GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json](<GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json>), [GOAL_001_LOCAL_TOOL_EVIDENCE.json](<GOAL_001_LOCAL_TOOL_EVIDENCE.json>), [GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json](<GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json>), [GOAL_001_CARD_EXECUTION_EVIDENCE.json](<GOAL_001_CARD_EXECUTION_EVIDENCE.json>)
+        - Evidências e histórico de entregas: [GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json](<GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json>), [GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json](<GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json>), [GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json](<GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json>), [GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json](<GOAL_001_DETERMINISTIC_PLAN_RECEIPT.json>), [GOAL_001_SEMANTIC_DIFF_EVIDENCE.json](<GOAL_001_SEMANTIC_DIFF_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json](<GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json>), [GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json](<GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json>), [GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json](<GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json>), [GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json](<GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json>), [GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json](<GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json>), [GOAL_001_LOCAL_TOOL_EVIDENCE.json](<GOAL_001_LOCAL_TOOL_EVIDENCE.json>), [GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json](<GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json>), [GOAL_001_CARD_EXECUTION_EVIDENCE.json](<GOAL_001_CARD_EXECUTION_EVIDENCE.json>), [GOAL_001_COMMAND_RESOURCE_EVIDENCE.json](<GOAL_001_COMMAND_RESOURCE_EVIDENCE.json>)
         - Componentes de telemetria: tools
         - Composição: componente folha
         - Regras arquiteturais aprovadas: Associar execução e decisões à versão da demanda; validar evidências, custo e autorização por operação. Isolar execução, configuração, banco e validação de desenvolvimento.
-        - Dependências de código observadas: 1 arquivos no escopo, 5 entradas, 8 saídas e 0 relações internas.
-          - Orbit Core (import): 7 referências.
+        - Dependências de código observadas: 1 arquivos no escopo, 5 entradas, 9 saídas e 0 relações internas.
+          - Orbit Core (import): 8 referências.
           - Contratos de eventos do Core / Portas e contratos públicos (import): 1 referências com mais de um componente possível.
           - Referências sem componente individual associado: 0.
           - `packages/orbit-core/src/execution/local-tool-executor.ts` → `packages/orbit-core/src/execution/isolated-execution-policy.ts` (import).
           - `packages/orbit-core/src/execution/local-tool-executor.ts` → `packages/orbit-core/src/execution/local-tool-contract.ts` (import).
           - `packages/orbit-core/src/execution/local-tool-executor.ts` → `packages/orbit-core/src/execution/managed-process.ts` (import).
+          - `packages/orbit-core/src/execution/local-tool-executor.ts` → `packages/orbit-core/src/execution/process-resource-contract.ts` (import).
           - `packages/orbit-core/src/execution/local-tool-executor.ts` → `packages/orbit-core/src/execution/runtime-code-policy.ts` (import).
-          - `packages/orbit-core/src/execution/local-tool-executor.ts` → `packages/orbit-core/src/execution/security.ts` (import).
           - `forge/app/apps/api/src/execution/local-tool-executor.ts` → `packages/orbit-core/src/execution/local-tool-executor.ts` (projection).
           - `packages/orbit-core/src/plugins/local-tools.plugin.ts` → `packages/orbit-core/src/execution/local-tool-executor.ts` (import).
           - `products/gastro-oceanica/app/apps/api/src/execution/local-tool-executor.ts` → `packages/orbit-core/src/execution/local-tool-executor.ts` (projection).
           - `products/rumo/app/apps/api/src/execution/local-tool-executor.ts` → `packages/orbit-core/src/execution/local-tool-executor.ts` (projection).
           - `workspace/app/apps/api/src/execution/local-tool-executor.ts` → `packages/orbit-core/src/execution/local-tool-executor.ts` (projection).
-        - Declarações de fonte: 25 símbolos, 2 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 8 definições de plugin no escopo.
-          - function isIsolatedLocalTool · `packages/orbit-core/src/execution/local-tool-contract.ts:6`.
-          - function isRemoteLocalToolAction · `packages/orbit-core/src/execution/local-tool-contract.ts:10`.
-          - function isRemoteReadPath · `packages/orbit-core/src/execution/local-tool-contract.ts:11`.
-          - function remoteLocalToolPermissions · `packages/orbit-core/src/execution/local-tool-contract.ts:15`.
-          - type LocalToolResult · `packages/orbit-core/src/execution/local-tool-contract.ts:32`.
+        - Declarações de fonte: 31 símbolos, 5 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 8 definições de plugin no escopo.
+          - function isIsolatedLocalTool · `packages/orbit-core/src/execution/local-tool-contract.ts:7`.
+          - function isRemoteLocalToolAction · `packages/orbit-core/src/execution/local-tool-contract.ts:11`.
+          - function isRemoteReadPath · `packages/orbit-core/src/execution/local-tool-contract.ts:12`.
+          - function remoteLocalToolPermissions · `packages/orbit-core/src/execution/local-tool-contract.ts:16`.
+          - type LocalToolResult · `packages/orbit-core/src/execution/local-tool-contract.ts:33`.
           - Plugin `filesystem` 1.0.0 em dev · `forge/app/apps/api/src/execution/registries.ts`.
             - Dependências declaradas: ausentes; permissões amostrais: filesystem.read; capacidades: filesystem.read; ações: read; eventos: ausentes.
           - Plugin `local-tools` 1.1.0 em dev · `forge/app/apps/api/src/plugins/local-tools.plugin.ts`.
@@ -2312,7 +2373,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Responsabilidade: Diagnosticar falhas verificadas, encadear tentativas limitadas e encaminhar intervenção.
         - Entrada esperada: Recibo do run, política projetada e diagnóstico de efeitos
         - Saída esperada: Tentativa selada com agente, modelo e linhagem ou intervenção
-        - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+        - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
         - Implementação: `packages/orbit-core/src/execution/execution-recovery.ts`
         - Caminho hierárquico: DEV / Forge / Execution Orchestrator / Recuperação controlada
         - Contratos referenciados: `packages/orbit-core/src/execution/execution-recovery.ts`, `packages/orbit-core/src/execution/execution.service.ts`, `packages/orbit-core/src/execution/execution-decision.ts`, `packages/orbit-core/src/execution/forge-run-contract.ts`, `packages/orbit-observability/src/contract.ts`
@@ -2338,7 +2399,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - `packages/orbit-core/src/execution/execution.service.ts` → `packages/orbit-core/src/execution/execution-recovery.ts` (import).
           - `packages/orbit-core/src/execution/project-registry.ts` → `packages/orbit-core/src/execution/execution-recovery.ts` (import).
           - `packages/orbit-core/src/execution/run-repository.ts` → `packages/orbit-core/src/execution/execution-recovery.ts` (import).
-        - Declarações de fonte: 61 símbolos, 13 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
+        - Declarações de fonte: 75 símbolos, 16 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
           - function executionDecision · `packages/orbit-core/src/execution/execution-decision.ts:36`.
           - function assertExecutionDecision · `packages/orbit-core/src/execution/execution-decision.ts:62`.
           - function revalidateExecutionConfiguration · `packages/orbit-core/src/execution/execution-decision.ts:71`.
@@ -2351,7 +2412,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - Responsabilidade: Conduzir etapas de entrega e evidências.
       - Entrada esperada: Demanda, execução e checks
       - Saída esperada: Resultado da entrega
-      - Proprietário: `@orbit/core-source` (1.19.188); runtime dev.
+      - Proprietário: `@orbit/core-source` (1.19.213); runtime dev.
       - Implementação: `packages/orbit-core/src/delivery/runner.ts`
       - Caminho hierárquico: DEV / Forge / Delivery Pipeline
       - Contratos referenciados: `packages/orbit-core/src/delivery/runner.ts`
@@ -2451,14 +2512,14 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - Responsabilidade: Verificar evidências antes de permitir integração.
       - Entrada esperada: Políticas, Git e validações
       - Saída esperada: Aprovação ou bloqueio justificado
-      - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+      - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
       - Implementação: `packages/orbit-core/src/git/integration-gate.ts`
       - Caminho hierárquico: DEV / Forge / Integration Gate
       - Contratos referenciados: `packages/orbit-core/src/git/integration-gate.ts`, `tools/orbit/integration-gate.mjs`
       - Dependências mapeadas: Project Consistency Engine, Registros versionados de conhecimento (declared-and-observed)
       - Relações de entrada: Project Consistency Engine, Diff Analyzer, Core Validation, Registros versionados de conhecimento
       - Relações de saída e consumidores previstos: Git / Releases
-      - Evidências e histórico de entregas: [GOAL_001_PCE_DSR_EVIDENCE.json](<GOAL_001_PCE_DSR_EVIDENCE.json>), [GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json](<GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json>), [GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json](<GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json](<GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json>), [GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json](<GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json>)
+      - Evidências e histórico de entregas: [GOAL_001_PCE_DSR_EVIDENCE.json](<GOAL_001_PCE_DSR_EVIDENCE.json>), [GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json](<GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json>), [GOAL_001_SEMANTIC_DIFF_EVIDENCE.json](<GOAL_001_SEMANTIC_DIFF_EVIDENCE.json>), [GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json](<GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json](<GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json>), [GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json](<GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json>)
       - Componentes de telemetria: gate
       - Composição: componente folha
       - Regras arquiteturais aprovadas: Isolar execução, configuração, banco e validação de desenvolvimento.
@@ -2491,30 +2552,36 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - Proprietário: `dev/api` (1.0.0); runtime dev.
       - Implementação: `forge/app/apps/api/src/architecture-observability.ts`
       - Caminho hierárquico: DEV / Forge / Telemetry Engine
-      - Contratos referenciados: `packages/orbit-observability/src/contract.ts`, `forge/app/apps/api/src/architecture-run-link.ts`, `workspace/app/apps/api/src/architecture-run-owner.ts`
+      - Contratos referenciados: `packages/orbit-core/src/plugins/integration-observation.ts`, `packages/orbit-observability/src/integration-observation-collector.ts`, `packages/orbit-observability/sql/migrations/331_integration_transport_observations.sql`, `packages/orbit-core/src/execution/process-resource-contract.ts`, `forge/app/apps/api/src/architecture-operations.ts`, `packages/orbit-observability/src/contract.ts`, `packages/orbit-observability/src/runtime-resource-history.ts`, `packages/orbit-observability/sql/migrations/328_runtime_resource_samples.sql`, `forge/app/apps/api/src/architecture-run-link.ts`, `workspace/app/apps/api/src/architecture-run-owner.ts`
       - Dependências mapeadas: sem dependências individuais registradas (observed-static)
-      - Relações de entrada: Forge, Execuções remotas do Workspace, Execuções locais do Workspace, Execuções locais do Rumo, Execuções locais do Gastro, Execution Orchestrator, Recuperação controlada, Prompt Engine, Delivery Pipeline, Cards Dependency Store, Sucessão de demandas, Context Bridge, Context Compiler, Memory Engine, Discovery Journal, Discovery Review, Desired State Reconciler, Semantic Retrieval, Project State Registry, Knowledge Reconciliation, Orbita Knowledge Engine, Diff Analyzer, Componentes monitorados, Agent Resolution Pipeline, Agentes operacionais
+      - Relações de entrada: Forge, Execuções remotas do Workspace, Execuções locais do Workspace, Execuções locais do Rumo, Execuções locais do Gastro, Execution Orchestrator, Recuperação controlada, Prompt Engine, Colaboração registrada, Delivery Pipeline, Cards Dependency Store, Sucessão de demandas, Context Bridge, Context Compiler, Memory Engine, Discovery Journal, Discovery Review, Desired State Reconciler, Semantic Retrieval, Project State Registry, Knowledge Reconciliation, Orbita Knowledge Engine, Diff Analyzer, Trello, API oficial OLX, Pluggy / finanças, Coletor de integrações, Componentes monitorados, Agent Resolution Pipeline, Agentes operacionais
       - Relações de saída e consumidores previstos: Orbita Architecture Monitor, Agregação de métricas
-      - Evidências e histórico de entregas: [GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json](<GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json>), [GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json](<GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json>), [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json](<GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json>), [GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json](<GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json>), [GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json](<GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json>), [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json](<GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json>), [GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json](<GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json>), [GOAL_001_RECOVERY_EVIDENCE.json](<GOAL_001_RECOVERY_EVIDENCE.json>), [GOAL_001_DSR_TELEMETRY_EVIDENCE.json](<GOAL_001_DSR_TELEMETRY_EVIDENCE.json>), [GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json](<GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json>), [GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json](<GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json>), [GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json](<GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json>), [GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json](<GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json>), [GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json](<GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json>), [GOAL_001_LOCAL_TOOL_EVIDENCE.json](<GOAL_001_LOCAL_TOOL_EVIDENCE.json>), [GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json](<GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json>)
+      - Evidências e histórico de entregas: [GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json](<GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json>), [GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json](<GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json>), [GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json](<GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json>), [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json](<GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json>), [GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json](<GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json>), [GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json](<GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json>), [GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json](<GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json>), [GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json](<GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json>), [GOAL_001_SEMANTIC_DIFF_EVIDENCE.json](<GOAL_001_SEMANTIC_DIFF_EVIDENCE.json>), [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json](<GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json>), [GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json](<GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json>), [GOAL_001_RECOVERY_EVIDENCE.json](<GOAL_001_RECOVERY_EVIDENCE.json>), [GOAL_001_DSR_TELEMETRY_EVIDENCE.json](<GOAL_001_DSR_TELEMETRY_EVIDENCE.json>), [GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json](<GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json>), [GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json](<GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json>), [GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json](<GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json>), [GOAL_001_INTERACTIVE_CUMULATIVE_BUDGET_EVIDENCE.json](<GOAL_001_INTERACTIVE_CUMULATIVE_BUDGET_EVIDENCE.json>), [GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json](<GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json>), [GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json](<GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json>), [GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json](<GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json>), [GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json](<GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json>), [GOAL_001_LOCAL_TOOL_EVIDENCE.json](<GOAL_001_LOCAL_TOOL_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json>), [GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json](<GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json>), [GOAL_001_COMMAND_RESOURCE_EVIDENCE.json](<GOAL_001_COMMAND_RESOURCE_EVIDENCE.json>), [GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json](<GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json>), [GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json](<GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json>)
       - Componentes de telemetria: sem vínculo direto mapeado
-      - Composição: Execuções remotas do Workspace, Execuções locais do Workspace, Execuções locais do Rumo, Execuções locais do Gastro, Componentes monitorados, Agregação de métricas
+      - Composição: Execuções remotas do Workspace, Execuções locais do Workspace, Execuções locais do Rumo, Execuções locais do Gastro, Componentes monitorados, Agregação de métricas, Coletor de integrações
       - Regras arquiteturais aprovadas: Registrar somente observações reais, preservando a distinção entre estimativas e medições. Isolar execução, configuração, banco e validação de desenvolvimento.
-      - Dependências de código observadas: 1 arquivos no escopo, 1 entradas, 4 saídas e 0 relações internas.
+      - Dependências de código observadas: 1 arquivos no escopo, 1 entradas, 5 saídas e 0 relações internas.
         - Adaptadores / Componentes monitorados (import): 2 referências com mais de um componente possível.
+        - Plugins (import): 2 referências.
         - Infraestrutura (import): 1 referências.
-        - Plugins (import): 1 referências.
         - Referências sem componente individual associado: 0.
         - `forge/app/apps/api/src/architecture-observability.ts` → `forge/app/apps/api/src/architecture-operations.ts` (import).
         - `forge/app/apps/api/src/architecture-observability.ts` → `forge/app/apps/api/src/db.ts` (import).
         - `forge/app/apps/api/src/architecture-observability.ts` → `forge/app/apps/api/src/dsr-observability.ts` (import).
         - `forge/app/apps/api/src/architecture-observability.ts` → `forge/app/apps/api/src/product-observability-contract.ts` (import).
+        - `forge/app/apps/api/src/architecture-observability.ts` → `forge/app/apps/api/src/runtime-resource-history.ts` (import).
         - `forge/app/apps/api/src/main.ts` → `forge/app/apps/api/src/architecture-observability.ts` (import).
-      - Declarações de fonte: 51 símbolos, 10 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-        - type ArchitectureProduct · `forge/app/apps/api/src/architecture-observability.ts:6`.
-        - type ArchitectureFilters · `forge/app/apps/api/src/architecture-observability.ts:7`.
-        - function architectureSnapshot · `forge/app/apps/api/src/architecture-observability.ts:10`.
-        - function mergeProductSnapshots · `forge/app/apps/api/src/architecture-observability.ts:201`.
-        - function mergeWorkspaceNativeSnapshot · `forge/app/apps/api/src/architecture-observability.ts:226`.
+      - Declarações de fonte: 93 símbolos, 23 interfaces/tipos, 0 rotas declaradas, 5 declarações de schema e 0 definições de plugin no escopo.
+        - type ArchitectureProduct · `forge/app/apps/api/src/architecture-observability.ts:7`.
+        - type ArchitectureFilters · `forge/app/apps/api/src/architecture-observability.ts:8`.
+        - function architectureSnapshot · `forge/app/apps/api/src/architecture-observability.ts:11`.
+        - function mergeProductSnapshots · `forge/app/apps/api/src/architecture-observability.ts:218`.
+        - function mergeWorkspaceNativeSnapshot · `forge/app/apps/api/src/architecture-observability.ts:244`.
+        - CREATE TABLE runtime_resource_samples · `packages/orbit-observability/sql/migrations/328_runtime_resource_samples.sql:2`.
+        - CREATE INDEX runtime_resource_samples_observed_idx · `packages/orbit-observability/sql/migrations/328_runtime_resource_samples.sql:17`.
+        - CREATE TABLE integration_transport_observations · `packages/orbit-observability/sql/migrations/331_integration_transport_observations.sql:2`.
+        - CREATE INDEX integration_transport_observations_time_idx · `packages/orbit-observability/sql/migrations/331_integration_transport_observations.sql:14`.
+        - CREATE INDEX integration_transport_observations_component_idx · `packages/orbit-observability/sql/migrations/331_integration_transport_observations.sql:16`.
       - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
       - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
       - Métricas disponíveis: Sem vínculo de telemetria individual registrado.
@@ -2522,7 +2589,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Responsabilidade: Observar execuções despachadas do Workspace ao Forge.
         - Entrada esperada: Execuções remotas persistidas
         - Saída esperada: Eventos correlacionados
-        - Proprietário: `@orbit/core-source` (1.19.188); runtime dev.
+        - Proprietário: `@orbit/core-source` (1.19.213); runtime dev.
         - Implementação: `packages/orbit-core/src/execution/workspace-run-repository.ts`
         - Caminho hierárquico: DEV / Forge / Telemetry Engine / Execuções remotas do Workspace
         - Contratos referenciados: `packages/orbit-core/src/execution/workspace-run-repository.ts`
@@ -2570,16 +2637,17 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Componentes de telemetria: sem vínculo direto mapeado
         - Composição: componente folha
         - Regras arquiteturais aprovadas: Registrar somente observações reais, preservando a distinção entre estimativas e medições. Isolar execução, configuração, banco e validação de desenvolvimento.
-        - Dependências de código observadas: 1 arquivos no escopo, 1 entradas, 2 saídas e 0 relações internas.
+        - Dependências de código observadas: 1 arquivos no escopo, 1 entradas, 3 saídas e 0 relações internas.
+          - Plugins (import): 2 referências.
           - Infraestrutura (import): 1 referências.
-          - Plugins (import): 1 referências.
           - Referências sem componente individual associado: 0.
           - `workspace/app/apps/api/src/workspace-native-observability.ts` → `workspace/app/apps/api/src/db.ts` (import).
           - `workspace/app/apps/api/src/workspace-native-observability.ts` → `workspace/app/apps/api/src/product-observability-contract.ts` (import).
+          - `workspace/app/apps/api/src/workspace-native-observability.ts` → `workspace/app/apps/api/src/runtime-resource-history.ts` (import).
           - `workspace/app/apps/api/src/main.ts` → `workspace/app/apps/api/src/workspace-native-observability.ts` (import).
         - Declarações de fonte: 2 símbolos, 1 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-          - type NativeObservabilityFilters · `workspace/app/apps/api/src/workspace-native-observability.ts:4`.
-          - function workspaceNativeSnapshot · `workspace/app/apps/api/src/workspace-native-observability.ts:7`.
+          - type NativeObservabilityFilters · `workspace/app/apps/api/src/workspace-native-observability.ts:5`.
+          - function workspaceNativeSnapshot · `workspace/app/apps/api/src/workspace-native-observability.ts:8`.
         - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
         - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
         - Métricas disponíveis: Sem vínculo de telemetria individual registrado.
@@ -2587,7 +2655,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Responsabilidade: Observar operações nativas do Rumo.
         - Entrada esperada: Execuções autorizadas do produto
         - Saída esperada: Eventos de origem Rumo
-        - Proprietário: `@orbit/observability-source` (1.0.36); runtime rumo.
+        - Proprietário: `@orbit/observability-source` (1.0.45); runtime rumo.
         - Implementação: `packages/orbit-observability/src/product-native-observability.ts`
         - Caminho hierárquico: DEV / Forge / Telemetry Engine / Execuções locais do Rumo
         - Contratos referenciados: `packages/orbit-observability/src/product-native-observability.ts`
@@ -2598,18 +2666,20 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Componentes de telemetria: sem vínculo direto mapeado
         - Composição: componente folha
         - Regras arquiteturais aprovadas: Registrar somente observações reais, preservando a distinção entre estimativas e medições. Isolar execução, configuração, banco e validação de desenvolvimento.
-        - Dependências de código observadas: 1 arquivos no escopo, 2 entradas, 1 saídas e 0 relações internas.
+        - Dependências de código observadas: 1 arquivos no escopo, 2 entradas, 2 saídas e 0 relações internas.
+          - Plugins (import): 1 referências.
           - Plugins (projected-import): 1 referências.
           - Referências sem componente individual associado: 0.
           - `packages/orbit-observability/src/product-native-observability.ts` → `packages/orbit-observability/src/contract.ts` (projected-import).
+          - `packages/orbit-observability/src/product-native-observability.ts` → `packages/orbit-observability/src/runtime-resource-history.ts` (import).
           - `products/gastro-oceanica/app/apps/api/src/product-native-observability.ts` → `packages/orbit-observability/src/product-native-observability.ts` (projection).
           - `products/rumo/app/apps/api/src/product-native-observability.ts` → `packages/orbit-observability/src/product-native-observability.ts` (projection).
         - Declarações de fonte: 5 símbolos, 4 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-          - type SourceProduct · `packages/orbit-observability/src/product-native-observability.ts:4`.
-          - type SourceFilters · `packages/orbit-observability/src/product-native-observability.ts:5`.
-          - type SourceEvent · `packages/orbit-observability/src/product-native-observability.ts:7`.
-          - type SourceMetric · `packages/orbit-observability/src/product-native-observability.ts:8`.
-          - function productNativeSnapshot · `packages/orbit-observability/src/product-native-observability.ts:11`.
+          - type SourceProduct · `packages/orbit-observability/src/product-native-observability.ts:5`.
+          - type SourceFilters · `packages/orbit-observability/src/product-native-observability.ts:6`.
+          - type SourceEvent · `packages/orbit-observability/src/product-native-observability.ts:8`.
+          - type SourceMetric · `packages/orbit-observability/src/product-native-observability.ts:9`.
+          - function productNativeSnapshot · `packages/orbit-observability/src/product-native-observability.ts:12`.
         - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
         - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
         - Métricas disponíveis: Sem vínculo de telemetria individual registrado.
@@ -2617,7 +2687,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Responsabilidade: Observar operações nativas da Gastro.
         - Entrada esperada: Execuções autorizadas do produto
         - Saída esperada: Eventos de origem Gastro
-        - Proprietário: `@orbit/observability-source` (1.0.36); runtime gastro-oceanica.
+        - Proprietário: `@orbit/observability-source` (1.0.45); runtime gastro-oceanica.
         - Implementação: `packages/orbit-observability/src/product-native-observability.ts`
         - Caminho hierárquico: DEV / Forge / Telemetry Engine / Execuções locais do Gastro
         - Contratos referenciados: `packages/orbit-observability/src/product-native-observability.ts`
@@ -2628,18 +2698,20 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Componentes de telemetria: sem vínculo direto mapeado
         - Composição: componente folha
         - Regras arquiteturais aprovadas: Registrar somente observações reais, preservando a distinção entre estimativas e medições. Isolar execução, configuração, banco e validação de desenvolvimento.
-        - Dependências de código observadas: 1 arquivos no escopo, 2 entradas, 1 saídas e 0 relações internas.
+        - Dependências de código observadas: 1 arquivos no escopo, 2 entradas, 2 saídas e 0 relações internas.
+          - Plugins (import): 1 referências.
           - Plugins (projected-import): 1 referências.
           - Referências sem componente individual associado: 0.
           - `packages/orbit-observability/src/product-native-observability.ts` → `packages/orbit-observability/src/contract.ts` (projected-import).
+          - `packages/orbit-observability/src/product-native-observability.ts` → `packages/orbit-observability/src/runtime-resource-history.ts` (import).
           - `products/gastro-oceanica/app/apps/api/src/product-native-observability.ts` → `packages/orbit-observability/src/product-native-observability.ts` (projection).
           - `products/rumo/app/apps/api/src/product-native-observability.ts` → `packages/orbit-observability/src/product-native-observability.ts` (projection).
         - Declarações de fonte: 5 símbolos, 4 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-          - type SourceProduct · `packages/orbit-observability/src/product-native-observability.ts:4`.
-          - type SourceFilters · `packages/orbit-observability/src/product-native-observability.ts:5`.
-          - type SourceEvent · `packages/orbit-observability/src/product-native-observability.ts:7`.
-          - type SourceMetric · `packages/orbit-observability/src/product-native-observability.ts:8`.
-          - function productNativeSnapshot · `packages/orbit-observability/src/product-native-observability.ts:11`.
+          - type SourceProduct · `packages/orbit-observability/src/product-native-observability.ts:5`.
+          - type SourceFilters · `packages/orbit-observability/src/product-native-observability.ts:6`.
+          - type SourceEvent · `packages/orbit-observability/src/product-native-observability.ts:8`.
+          - type SourceMetric · `packages/orbit-observability/src/product-native-observability.ts:9`.
+          - function productNativeSnapshot · `packages/orbit-observability/src/product-native-observability.ts:12`.
         - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
         - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
         - Métricas disponíveis: Sem vínculo de telemetria individual registrado.
@@ -2658,7 +2730,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Componentes de telemetria: sem vínculo direto mapeado
         - Composição: componente folha
         - Regras arquiteturais aprovadas: Registrar somente observações reais, preservando a distinção entre estimativas e medições. Isolar execução, configuração, banco e validação de desenvolvimento.
-        - Dependências de código observadas: 493 arquivos no escopo, 38 entradas, 453 saídas e 1221 relações internas.
+        - Dependências de código observadas: 524 arquivos no escopo, 39 entradas, 485 saídas e 1336 relações internas.
           - Referências sem componente individual associado: 0.
           - `forge/app/apps/api/src/access/access-contract.spec.ts` → `packages/orbit-core/src/access/access-contract.spec.ts` (projection).
           - `forge/app/apps/api/src/access/access-engine.spec.ts` → `packages/orbit-core/src/access/access-engine.spec.ts` (projection).
@@ -2670,7 +2742,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - `packages/orbit-cards/src/cards-succession.ts` → `forge/app/apps/api/src/access/access.ts` (projected-import).
           - `packages/orbit-core/src/access/access-engine.ts` → `forge/app/apps/api/src/access/access-host-policy.ts` (projected-import).
           - `packages/orbit-core/src/access/auth-email-change.ts` → `forge/app/apps/api/src/access/access.ts` (projected-import).
-        - Declarações de fonte: 2072 símbolos, 467 interfaces/tipos, 485 rotas declaradas, 0 declarações de schema e 70 definições de plugin no escopo.
+        - Declarações de fonte: 2206 símbolos, 506 interfaces/tipos, 487 rotas declaradas, 0 declarações de schema e 70 definições de plugin no escopo.
           - variable permissions · `forge/app/apps/api/src/access/access-engine.ts:22`.
           - type AccessRequest · `forge/app/apps/api/src/access/access-engine.ts:23`.
           - function deny · `forge/app/apps/api/src/access/access-engine.ts:27`.
@@ -2692,8 +2764,8 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Métricas disponíveis: Sem vínculo de telemetria individual registrado.
       - **Agregação de métricas** · `metrics` · partial
         - Responsabilidade: Agregar métricas das fontes disponíveis.
-        - Entrada esperada: Eventos, janela e filtros
-        - Saída esperada: Métricas por componente
+        - Entrada esperada: Eventos, amostras de recursos, janela e filtros
+        - Saída esperada: Métricas por componente e histórico global de recursos
         - Proprietário: `dev/api` (1.0.0); runtime dev.
         - Implementação: `forge/app/apps/api/src/architecture-observability.ts`
         - Caminho hierárquico: DEV / Forge / Telemetry Engine / Agregação de métricas
@@ -2701,29 +2773,62 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Dependências mapeadas: Telemetry Engine (declared-and-observed)
         - Relações de entrada: Telemetry Engine
         - Relações de saída e consumidores previstos: Orbita Architecture Monitor
-        - Evidências e histórico de entregas: [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json](<GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json>), [GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json](<GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json>), [GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json](<GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json>), [GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json](<GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json>), [GOAL_001_DSR_TELEMETRY_EVIDENCE.json](<GOAL_001_DSR_TELEMETRY_EVIDENCE.json>), [GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json](<GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json>), [GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json](<GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json>), [GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json](<GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json>), [GOAL_001_LOCAL_TOOL_EVIDENCE.json](<GOAL_001_LOCAL_TOOL_EVIDENCE.json>), [GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json](<GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json>)
+        - Evidências e histórico de entregas: [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json](<GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json>), [GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json](<GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json>), [GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json](<GOAL_001_DISCOVERY_JOURNAL_EFFICIENCY_RECEIPT.json>), [GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json](<GOAL_001_CONTEXT_GOVERNANCE_EFFICIENCY_RECEIPT.json>), [GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json](<GOAL_001_DETERMINISTIC_EFFICIENCY_RECEIPT.json>), [GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json](<GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json>), [GOAL_001_SEMANTIC_DIFF_EVIDENCE.json](<GOAL_001_SEMANTIC_DIFF_EVIDENCE.json>), [GOAL_001_DSR_TELEMETRY_EVIDENCE.json](<GOAL_001_DSR_TELEMETRY_EVIDENCE.json>), [GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json](<GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json>), [GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json](<GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json>), [GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json](<GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json>), [GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json](<GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json>), [GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json](<GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json>), [GOAL_001_LOCAL_TOOL_EVIDENCE.json](<GOAL_001_LOCAL_TOOL_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json>), [GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json](<GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json>), [GOAL_001_COMMAND_RESOURCE_EVIDENCE.json](<GOAL_001_COMMAND_RESOURCE_EVIDENCE.json>), [GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json](<GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json>), [GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json](<GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json>)
         - Componentes de telemetria: sem vínculo direto mapeado
         - Composição: componente folha
         - Regras arquiteturais aprovadas: Registrar somente observações reais, preservando a distinção entre estimativas e medições. Isolar execução, configuração, banco e validação de desenvolvimento.
-        - Dependências de código observadas: 1 arquivos no escopo, 1 entradas, 4 saídas e 0 relações internas.
+        - Dependências de código observadas: 1 arquivos no escopo, 1 entradas, 5 saídas e 0 relações internas.
           - Adaptadores / Componentes monitorados (import): 2 referências com mais de um componente possível.
+          - Plugins (import): 2 referências.
           - Infraestrutura (import): 1 referências.
-          - Plugins (import): 1 referências.
           - Referências sem componente individual associado: 0.
           - `forge/app/apps/api/src/architecture-observability.ts` → `forge/app/apps/api/src/architecture-operations.ts` (import).
           - `forge/app/apps/api/src/architecture-observability.ts` → `forge/app/apps/api/src/db.ts` (import).
           - `forge/app/apps/api/src/architecture-observability.ts` → `forge/app/apps/api/src/dsr-observability.ts` (import).
           - `forge/app/apps/api/src/architecture-observability.ts` → `forge/app/apps/api/src/product-observability-contract.ts` (import).
+          - `forge/app/apps/api/src/architecture-observability.ts` → `forge/app/apps/api/src/runtime-resource-history.ts` (import).
           - `forge/app/apps/api/src/main.ts` → `forge/app/apps/api/src/architecture-observability.ts` (import).
         - Declarações de fonte: 5 símbolos, 2 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-          - type ArchitectureProduct · `forge/app/apps/api/src/architecture-observability.ts:6`.
-          - type ArchitectureFilters · `forge/app/apps/api/src/architecture-observability.ts:7`.
-          - function architectureSnapshot · `forge/app/apps/api/src/architecture-observability.ts:10`.
-          - function mergeProductSnapshots · `forge/app/apps/api/src/architecture-observability.ts:201`.
-          - function mergeWorkspaceNativeSnapshot · `forge/app/apps/api/src/architecture-observability.ts:226`.
+          - type ArchitectureProduct · `forge/app/apps/api/src/architecture-observability.ts:7`.
+          - type ArchitectureFilters · `forge/app/apps/api/src/architecture-observability.ts:8`.
+          - function architectureSnapshot · `forge/app/apps/api/src/architecture-observability.ts:11`.
+          - function mergeProductSnapshots · `forge/app/apps/api/src/architecture-observability.ts:218`.
+          - function mergeWorkspaceNativeSnapshot · `forge/app/apps/api/src/architecture-observability.ts:244`.
         - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
         - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
         - Métricas disponíveis: Sem vínculo de telemetria individual registrado.
+      - **Coletor de integrações** · `integration_collector` · implemented
+        - Responsabilidade: Persistir lotes de observações e contabilizar perdas do coletor.
+        - Entrada esperada: Recibos limitados e contagens de perdas
+        - Saída esperada: Histórico operacional
+        - Proprietário: `@orbit/observability-source` (1.0.45); runtime fonte compartilhada ou conceito de engenharia.
+        - Implementação: `packages/orbit-observability/src/integration-observation-collector.ts`
+        - Caminho hierárquico: DEV / Forge / Telemetry Engine / Coletor de integrações
+        - Contratos referenciados: `packages/orbit-observability/src/integration-observation-collector.ts`
+        - Dependências mapeadas: sem dependências individuais registradas (observed-static)
+        - Relações de entrada: Google Calendar, Autorização Google, Microsoft Graph, External Project Spider, Spider HTTPS, Browser Adapter
+        - Relações de saída e consumidores previstos: Telemetry Engine
+        - Evidências e histórico de entregas: [GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json](<GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json>)
+        - Componentes de telemetria: integration_collector
+        - Composição: componente folha
+        - Regras arquiteturais aprovadas: Registrar somente observações reais, preservando a distinção entre estimativas e medições. Isolar execução, configuração, banco e validação de desenvolvimento.
+        - Dependências de código observadas: 1 arquivos no escopo, 4 entradas, 3 saídas e 0 relações internas.
+          - Orbit Core (projected-import): 1 referências.
+          - Plugin SDK / Registry (projected-import): 1 referências.
+          - Plugins (projected-import): 1 referências.
+          - Referências sem componente individual associado: 0.
+          - `packages/orbit-observability/src/integration-observation-collector.ts` → `packages/orbit-core/src/database-port.ts` (projected-import).
+          - `packages/orbit-observability/src/integration-observation-collector.ts` → `packages/orbit-core/src/plugins/integration-observation.ts` (projected-import).
+          - `packages/orbit-observability/src/integration-observation-collector.ts` → `packages/orbit-observability/src/contract.ts` (projected-import).
+          - `forge/app/apps/api/src/integration-observation-collector.ts` → `packages/orbit-observability/src/integration-observation-collector.ts` (projection).
+          - `products/gastro-oceanica/app/apps/api/src/integration-observation-collector.ts` → `packages/orbit-observability/src/integration-observation-collector.ts` (projection).
+          - `products/rumo/app/apps/api/src/integration-observation-collector.ts` → `packages/orbit-observability/src/integration-observation-collector.ts` (projection).
+          - `workspace/app/apps/api/src/integration-observation-collector.ts` → `packages/orbit-observability/src/integration-observation-collector.ts` (projection).
+        - Declarações de fonte: 1 símbolos, 0 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
+          - class IntegrationObservationCollector · `packages/orbit-observability/src/integration-observation-collector.ts:31`.
+        - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
+        - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
+        - Métricas disponíveis: OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.
     - **Adaptadores** · `adapters` · partial
       - Responsabilidade: Conectar contratos à infraestrutura e serviços.
       - Entrada esperada: Operação contratada
@@ -2731,15 +2836,15 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - Proprietário: `dev/api` (1.0.0); runtime dev.
       - Implementação: `forge/app/apps/api/src`
       - Caminho hierárquico: DEV / Forge / Adaptadores
-      - Contratos referenciados: `packages/orbit-core/src/execution/plugin-action-executor.ts`, `packages/orbit-core/src/execution/codex-executor.ts`, `packages/orbit-core/src/execution/host-adapters.ts`, `packages/orbit-core/src/plugins/local-tools.plugin.ts`
+      - Contratos referenciados: `packages/orbit-ui/src/lib/api-client.ts`, `packages/orbit-ui/src/lib/session.ts`, `packages/orbit-core/src/execution/plugin-action-executor.ts`, `packages/orbit-core/src/execution/codex-executor.ts`, `packages/orbit-core/src/execution/host-adapters.ts`, `packages/orbit-core/src/plugins/local-tools.plugin.ts`
       - Dependências mapeadas: sem dependências individuais registradas (observed-static)
       - Relações de entrada: Portas e contratos públicos
       - Relações de saída e consumidores previstos: Infraestrutura
-      - Evidências e histórico de entregas: [GOAL_001_LOCAL_TOOL_EVIDENCE.json](<GOAL_001_LOCAL_TOOL_EVIDENCE.json>), [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+      - Evidências e histórico de entregas: [GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json](<GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json>), [GOAL_001_LOCAL_TOOL_EVIDENCE.json](<GOAL_001_LOCAL_TOOL_EVIDENCE.json>), [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
       - Componentes de telemetria: sem vínculo direto mapeado
       - Composição: componente folha
       - Regras arquiteturais aprovadas: Isolar execução, configuração, banco e validação de desenvolvimento.
-      - Dependências de código observadas: 493 arquivos no escopo, 38 entradas, 453 saídas e 1221 relações internas.
+      - Dependências de código observadas: 524 arquivos no escopo, 39 entradas, 485 saídas e 1336 relações internas.
         - Referências sem componente individual associado: 0.
         - `forge/app/apps/api/src/access/access-contract.spec.ts` → `packages/orbit-core/src/access/access-contract.spec.ts` (projection).
         - `forge/app/apps/api/src/access/access-engine.spec.ts` → `packages/orbit-core/src/access/access-engine.spec.ts` (projection).
@@ -2751,7 +2856,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - `packages/orbit-cards/src/cards-succession.ts` → `forge/app/apps/api/src/access/access.ts` (projected-import).
         - `packages/orbit-core/src/access/access-engine.ts` → `forge/app/apps/api/src/access/access-host-policy.ts` (projected-import).
         - `packages/orbit-core/src/access/auth-email-change.ts` → `forge/app/apps/api/src/access/access.ts` (projected-import).
-      - Declarações de fonte: 2039 símbolos, 460 interfaces/tipos, 485 rotas declaradas, 0 declarações de schema e 73 definições de plugin no escopo.
+      - Declarações de fonte: 2179 símbolos, 496 interfaces/tipos, 487 rotas declaradas, 0 declarações de schema e 73 definições de plugin no escopo.
         - variable permissions · `forge/app/apps/api/src/access/access-engine.ts:22`.
         - type AccessRequest · `forge/app/apps/api/src/access/access-engine.ts:23`.
         - function deny · `forge/app/apps/api/src/access/access-engine.ts:27`.
@@ -2775,7 +2880,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - Responsabilidade: Fornecer persistência e mecanismos de comunicação.
       - Entrada esperada: Operações de infraestrutura
       - Saída esperada: Resultados e falhas
-      - Proprietário: `@orbit/core-source` (1.19.188); runtime dev.
+      - Proprietário: `@orbit/core-source` (1.19.213); runtime dev.
       - Implementação: `packages/orbit-core/src/db.ts`
       - Caminho hierárquico: DEV / Forge / Infraestrutura
       - Contratos referenciados: `packages/orbit-core/src/db.ts`
@@ -2804,7 +2909,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Responsabilidade: Recompilar e recarregar APIs após mudanças de fonte e projeção com fila livre.
         - Entrada esperada: Revisão do código, lock de projeções e estados das filas
         - Saída esperada: API compilada e recarregada
-        - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+        - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
         - Implementação: `packages/orbit-core/src/dev-watch-core.mjs`
         - Caminho hierárquico: DEV / Forge / Infraestrutura / Supervisor de APIs de desenvolvimento
         - Contratos referenciados: `packages/orbit-core/src/dev-watch-core.mjs`
@@ -2842,7 +2947,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
   - Componentes de telemetria: sem vínculo direto mapeado
   - Composição: Workspace
   - Regras arquiteturais aprovadas: Preservar estabilidade, dados e isolamento perante DEV; coordenar engenharia pelos contratos autorizados.
-  - Dependências de código observadas: 853 arquivos no escopo, 53 entradas, 622 saídas e 1529 relações internas.
+  - Dependências de código observadas: 886 arquivos no escopo, 53 entradas, 655 saídas e 1742 relações internas.
     - Referências sem componente individual associado: 0.
     - `workspace/app/apps/api/core-version.json` → `packages/orbit-core/core-version.json` (projection).
     - `workspace/app/apps/api/dev-watch-core.mjs` → `packages/orbit-core/src/dev-watch-core.mjs` (projection).
@@ -2854,7 +2959,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - `packages/orbit-cards/src/cards-succession.ts` → `workspace/app/apps/api/src/access/access.ts` (projected-import).
     - `packages/orbit-core/src/access/access-engine.ts` → `workspace/app/apps/api/src/access/access-host-policy.ts` (projected-import).
     - `packages/orbit-core/src/access/auth-email-change.ts` → `workspace/app/apps/api/src/access/access.ts` (projected-import).
-  - Declarações de fonte: 2471 símbolos, 586 interfaces/tipos, 500 rotas declaradas, 771 declarações de schema e 58 definições de plugin no escopo.
+  - Declarações de fonte: 2575 símbolos, 617 interfaces/tipos, 500 rotas declaradas, 784 declarações de schema e 58 definições de plugin no escopo.
     - function watchSharedProjectionLock · `workspace/app/apps/api/dev-watch-core.mjs:6`.
     - function startDevelopmentApiSupervisor · `workspace/app/apps/api/dev-watch-core.mjs:14`.
     - default default · `workspace/app/apps/api/eslint.config.mjs:4`.
@@ -2890,14 +2995,14 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Dependências mapeadas: sem dependências individuais registradas (observed-static)
     - Relações de entrada: Product Registry, Orbit UI, Forge, PROD, Desired State Reconciler, Workspace Cards, Orbita Architecture Monitor, Visão estrutural, Visão operacional
     - Relações de saída e consumidores previstos: PostgreSQL, Controle administrativo (Workspace), Forge, Agentes operacionais, Dashboard
-    - Evidências e histórico de entregas: [GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json](<GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json](<GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json>), [GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json](<GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json>), [GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json](<GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json>), [GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json](<GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json>), [GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json](<GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json>), [GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json](<GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json>), [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_EVIDENCE.json](<GOAL_001_INTEGRATED_RUN_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json](<GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json>), [GOAL_001_RECOVERY_EVIDENCE.json](<GOAL_001_RECOVERY_EVIDENCE.json>), [GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json](<GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json>), [GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json](<GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json>), [GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json](<GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json>), [GOAL_001_LOCAL_TOOL_EVIDENCE.json](<GOAL_001_LOCAL_TOOL_EVIDENCE.json>), [GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json](<GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json>), [GOAL_001_CARD_EXECUTION_EVIDENCE.json](<GOAL_001_CARD_EXECUTION_EVIDENCE.json>), [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+    - Evidências e histórico de entregas: [GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json](<GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json>), [GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json](<GOAL_001_DEMAND_KNOWLEDGE_EVIDENCE.json>), [GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json](<GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json>), [GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json](<GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json>), [GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json](<GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json>), [GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json](<GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json>), [GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json](<GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json>), [GOAL_001_SEMANTIC_DIFF_EVIDENCE.json](<GOAL_001_SEMANTIC_DIFF_EVIDENCE.json>), [GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json](<GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json>), [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_EVIDENCE.json](<GOAL_001_INTEGRATED_RUN_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json](<GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json>), [GOAL_001_RECOVERY_EVIDENCE.json](<GOAL_001_RECOVERY_EVIDENCE.json>), [GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json](<GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json>), [GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json](<GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json>), [GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json](<GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json>), [GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json](<GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json>), [GOAL_001_LOCAL_TOOL_EVIDENCE.json](<GOAL_001_LOCAL_TOOL_EVIDENCE.json>), [GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json](<GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json>), [GOAL_001_CARD_EXECUTION_EVIDENCE.json](<GOAL_001_CARD_EXECUTION_EVIDENCE.json>), [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
     - Componentes de telemetria: sem vínculo direto mapeado
     - Composição: Controle administrativo (Workspace), Orbita Architecture Monitor, API NestJS, Aplicação / casos de uso
     - Regras arquiteturais aprovadas: Preservar estabilidade, dados e isolamento perante DEV; coordenar engenharia pelos contratos autorizados.
-    - Dependências de código observadas: 1 arquivos no escopo, 0 entradas, 158 saídas e 0 relações internas.
-      - Orbit Core (import): 66 referências.
-      - Plugin SDK / Registry (import): 30 referências.
-      - Plugins (import): 23 referências.
+    - Dependências de código observadas: 1 arquivos no escopo, 0 entradas, 163 saídas e 0 relações internas.
+      - Orbit Core (import): 65 referências.
+      - Plugin SDK / Registry (import): 31 referências.
+      - Plugins (import): 24 referências.
       - Aplicação / casos de uso (import): 11 referências.
       - Controle administrativo (Workspace) / Product Registry (import): 9 referências com mais de um componente possível.
       - Agent Registry / Project Context Registry (import): 1 referências com mais de um componente possível.
@@ -2907,7 +3012,11 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - Delivery Pipeline (import): 1 referências.
       - Discovery Review (import): 1 referências.
       - Git / Releases (import): 1 referências.
+      - Autorização Google (import): 1 referências.
+      - Google Calendar (import): 1 referências.
       - Infraestrutura (import): 1 referências.
+      - Coletor de integrações (import): 1 referências.
+      - Microsoft Graph (import): 1 referências.
       - Notifications (import): 1 referências.
       - Agentes operacionais (import): 1 referências.
       - Execution Orchestrator / Agente da versão anterior (import): 1 referências com mais de um componente possível.
@@ -2926,11 +3035,11 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - `workspace/app/apps/api/src/main.ts` → `workspace/app/apps/api/src/access/login-factors.ts` (import).
       - `workspace/app/apps/api/src/main.ts` → `workspace/app/apps/api/src/access/login-history.ts` (import).
     - Declarações de fonte: 126 símbolos, 0 interfaces/tipos, 126 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-      - GET /codex/queue · `workspace/app/apps/api/src/main.ts:901`.
-      - POST /codex-ide/reconcile-run · `workspace/app/apps/api/src/main.ts:906`.
-      - GET /codex-ide/reconcile-run/:runId · `workspace/app/apps/api/src/main.ts:911`.
-      - POST /codex-ide/reconcile-cards · `workspace/app/apps/api/src/main.ts:917`.
-      - GET /codex-ide/reconciliations · `workspace/app/apps/api/src/main.ts:1011`.
+      - GET /codex/queue · `workspace/app/apps/api/src/main.ts:906`.
+      - POST /codex-ide/reconcile-run · `workspace/app/apps/api/src/main.ts:911`.
+      - GET /codex-ide/reconcile-run/:runId · `workspace/app/apps/api/src/main.ts:916`.
+      - POST /codex-ide/reconcile-cards · `workspace/app/apps/api/src/main.ts:922`.
+      - GET /codex-ide/reconciliations · `workspace/app/apps/api/src/main.ts:1016`.
     - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
     - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
     - Métricas disponíveis: Sem vínculo de telemetria individual registrado.
@@ -3043,24 +3152,24 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - Dependências mapeadas: Architecture Registry, Telemetry Engine (declared-and-observed)
       - Relações de entrada: Telemetry Engine, Architecture Registry, Agregação de métricas
       - Relações de saída e consumidores previstos: Workspace, Dashboard, Visão estrutural, Visão operacional
-      - Evidências e histórico de entregas: [GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json](<GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json>), [GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json](<GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json>), [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json](<GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json>), [GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json](<GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json>), [GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json](<GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json>), [GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json](<GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json>), [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_EVIDENCE.json](<GOAL_001_INTEGRATED_RUN_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json](<GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json>), [GOAL_001_DSR_TELEMETRY_EVIDENCE.json](<GOAL_001_DSR_TELEMETRY_EVIDENCE.json>), [GOAL_001_DSR_CURRENT_RELEASE_EVIDENCE.json](<GOAL_001_DSR_CURRENT_RELEASE_EVIDENCE.json>), [GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json](<GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json>), [GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json](<GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json>), [GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json](<GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json>), [GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json](<GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json>), [GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json](<GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json>), [GOAL_001_LOCAL_TOOL_EVIDENCE.json](<GOAL_001_LOCAL_TOOL_EVIDENCE.json>), [GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json](<GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json>), [GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json](<GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json>)
+      - Evidências e histórico de entregas: [GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json](<GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json>), [GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json](<GOAL_001_EDITORIAL_AUTHORITY_EVIDENCE.json>), [GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json](<GOAL_001_EDITORIAL_RUNTIME_EVIDENCE.json>), [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json](<GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json>), [GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json](<GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json>), [GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json](<GOAL_001_DISCOVERY_JOURNAL_EVIDENCE.json>), [GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json](<GOAL_001_CARD_KNOWLEDGE_CONSISTENCY_EVIDENCE.json>), [GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json](<GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json>), [GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json](<GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json>), [GOAL_001_SEMANTIC_DIFF_EVIDENCE.json](<GOAL_001_SEMANTIC_DIFF_EVIDENCE.json>), [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_EVIDENCE.json](<GOAL_001_INTEGRATED_RUN_EVIDENCE.json>), [GOAL_001_INTEGRATED_RUN_RECEIPT.json](<GOAL_001_INTEGRATED_RUN_RECEIPT.json>), [GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json](<GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json>), [GOAL_001_DSR_TELEMETRY_EVIDENCE.json](<GOAL_001_DSR_TELEMETRY_EVIDENCE.json>), [GOAL_001_DSR_CURRENT_RELEASE_EVIDENCE.json](<GOAL_001_DSR_CURRENT_RELEASE_EVIDENCE.json>), [GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json](<GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json>), [GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json](<GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json>), [GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json](<GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json>), [GOAL_001_INTERACTIVE_CUMULATIVE_BUDGET_EVIDENCE.json](<GOAL_001_INTERACTIVE_CUMULATIVE_BUDGET_EVIDENCE.json>), [GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json](<GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json>), [GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json](<GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json>), [GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json](<GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json>), [GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json](<GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json>), [GOAL_001_LOCAL_TOOL_EVIDENCE.json](<GOAL_001_LOCAL_TOOL_EVIDENCE.json>), [GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json](<GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json>), [GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json](<GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json>), [GOAL_001_COMMAND_RESOURCE_EVIDENCE.json](<GOAL_001_COMMAND_RESOURCE_EVIDENCE.json>), [GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json](<GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json>)
       - Componentes de telemetria: sem vínculo direto mapeado
       - Composição: Dashboard, Visão estrutural, Visão operacional
       - Regras arquiteturais aprovadas: Vincular métricas a componentes e execuções realmente observados, explicitando indisponibilidade e limites de amostragem. Preservar estabilidade, dados e isolamento perante DEV; coordenar engenharia pelos contratos autorizados.
-      - Dependências de código observadas: 1 arquivos no escopo, 1 entradas, 5 saídas e 0 relações internas.
-        - Orbit UI (import): 3 referências.
+      - Dependências de código observadas: 1 arquivos no escopo, 1 entradas, 7 saídas e 0 relações internas.
+        - Orbit UI (import): 5 referências.
         - PROD (import): 1 referências.
         - Visão estrutural (import): 1 referências.
         - Referências sem componente individual associado: 0.
         - `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx` → `workspace/app/apps/web/components/access-shell.tsx` (import).
         - `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx` → `workspace/app/apps/web/components/auth-screen.tsx` (import).
         - `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx` → `workspace/app/apps/web/components/orbit-loading-state.tsx` (import).
-        - `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx` → `workspace/app/apps/web/lib/api.ts` (import).
-        - `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx` → `workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx` (import).
+        - `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx` → `workspace/app/apps/web/lib/api-client.ts` (import).
+        - `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx` → `workspace/app/apps/web/lib/api-contract.ts` (import).
         - `workspace/app/apps/web/app/architecture/page.tsx` → `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx` (import).
       - Declarações de fonte: 3 símbolos, 0 interfaces/tipos, 1 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
         - class ArchitectureObservabilityController · `workspace/app/apps/api/src/architecture-observability.ts:8`.
-        - function ArchitectureMapPage · `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx:109`.
+        - function ArchitectureMapPage · `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx:111`.
         - GET /architecture-observability · `workspace/app/apps/api/src/architecture-observability.ts:12`.
       - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
       - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
@@ -3069,7 +3178,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Responsabilidade: Apresentar indicadores agregados, períodos e filtros.
         - Entrada esperada: Métricas observadas
         - Saída esperada: Indicadores e navegação
-        - Proprietário: `@orbit/ui-source` (1.4.160); runtime fonte compartilhada ou conceito de engenharia.
+        - Proprietário: `@orbit/ui-source` (1.5.1); runtime fonte compartilhada ou conceito de engenharia.
         - Implementação: `packages/orbit-ui/src/components/product-operations-panel.tsx`
         - Caminho hierárquico: PROD / Workspace / Orbita Architecture Monitor / Dashboard
         - Contratos referenciados: `packages/orbit-core/src/monitoring.ts`, `packages/orbit-ui/src/components/product-operations-panel.tsx`, `packages/orbit-ui/src/app/monitoring/page.tsx`
@@ -3090,7 +3199,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Declarações de fonte: 9 símbolos, 1 interfaces/tipos, 3 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
           - class MonitoringService · `packages/orbit-core/src/monitoring.ts:23`.
           - class MonitoringController · `packages/orbit-core/src/monitoring.ts:244`.
-          - function MonitoringPage · `packages/orbit-ui/src/app/monitoring/page.tsx:58`.
+          - function MonitoringPage · `packages/orbit-ui/src/app/monitoring/page.tsx:60`.
           - type ProductMonitoringSummary · `packages/orbit-ui/src/components/product-operations-panel.tsx:3`.
           - function summarizeProductOperations · `packages/orbit-ui/src/components/product-operations-panel.tsx:13`.
           - GET /monitoring · `packages/orbit-core/src/monitoring.ts:248`.
@@ -3110,22 +3219,22 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Dependências mapeadas: Architecture Registry (declared-and-observed)
         - Relações de entrada: Orbita Architecture Monitor
         - Relações de saída e consumidores previstos: Workspace
-        - Evidências e histórico de entregas: [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json](<GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json>), [GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json](<GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json>), [GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json](<GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json>)
+        - Evidências e histórico de entregas: [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json](<GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json>), [GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json](<GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json>), [GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json](<GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json>), [GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json](<GOAL_001_WORKSPACE_CONSOLE_VALIDATION.json>)
         - Componentes de telemetria: sem vínculo direto mapeado
         - Composição: componente folha
         - Regras arquiteturais aprovadas: Vincular métricas a componentes e execuções realmente observados, explicitando indisponibilidade e limites de amostragem. Preservar estabilidade, dados e isolamento perante DEV; coordenar engenharia pelos contratos autorizados.
-        - Dependências de código observadas: 1 arquivos no escopo, 1 entradas, 5 saídas e 0 relações internas.
+        - Dependências de código observadas: 1 arquivos no escopo, 1 entradas, 6 saídas e 0 relações internas.
           - PROD (import): 4 referências.
-          - Orbit UI (import): 1 referências.
+          - Orbit UI (import): 2 referências.
           - Referências sem componente individual associado: 0.
-          - `workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx` → `workspace/app/apps/web/lib/api.ts` (import).
+          - `workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx` → `workspace/app/apps/web/lib/api-client.ts` (import).
+          - `workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx` → `workspace/app/apps/web/lib/api-contract.ts` (import).
           - `workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx` → `workspace/app/apps/web/plugins/environment-management/architecture-graph.ts` (import).
           - `workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx` → `workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts` (import).
           - `workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx` → `workspace/app/apps/web/plugins/environment-management/KnowledgeImpactPanel.tsx` (import).
-          - `workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx` → `workspace/app/apps/web/public/architecture-registry.json` (import).
           - `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx` → `workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx` (import).
         - Declarações de fonte: 1 símbolos, 0 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-          - function ArchitectureRegistryPanel · `workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx:29`.
+          - function ArchitectureRegistryPanel · `workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx:31`.
         - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
         - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
         - Métricas disponíveis: Sem vínculo de telemetria individual registrado.
@@ -3144,19 +3253,19 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Componentes de telemetria: sem vínculo direto mapeado
         - Composição: componente folha
         - Regras arquiteturais aprovadas: Vincular métricas a componentes e execuções realmente observados, explicitando indisponibilidade e limites de amostragem. Preservar estabilidade, dados e isolamento perante DEV; coordenar engenharia pelos contratos autorizados.
-        - Dependências de código observadas: 1 arquivos no escopo, 1 entradas, 5 saídas e 0 relações internas.
-          - Orbit UI (import): 3 referências.
+        - Dependências de código observadas: 1 arquivos no escopo, 1 entradas, 7 saídas e 0 relações internas.
+          - Orbit UI (import): 5 referências.
           - PROD (import): 1 referências.
           - Visão estrutural (import): 1 referências.
           - Referências sem componente individual associado: 0.
           - `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx` → `workspace/app/apps/web/components/access-shell.tsx` (import).
           - `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx` → `workspace/app/apps/web/components/auth-screen.tsx` (import).
           - `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx` → `workspace/app/apps/web/components/orbit-loading-state.tsx` (import).
-          - `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx` → `workspace/app/apps/web/lib/api.ts` (import).
-          - `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx` → `workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx` (import).
+          - `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx` → `workspace/app/apps/web/lib/api-client.ts` (import).
+          - `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx` → `workspace/app/apps/web/lib/api-contract.ts` (import).
           - `workspace/app/apps/web/app/architecture/page.tsx` → `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx` (import).
         - Declarações de fonte: 1 símbolos, 0 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-          - function ArchitectureMapPage · `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx:109`.
+          - function ArchitectureMapPage · `workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx:111`.
         - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
         - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
         - Métricas disponíveis: Sem vínculo de telemetria individual registrado.
@@ -3175,10 +3284,10 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - Componentes de telemetria: sem vínculo direto mapeado
       - Composição: componente folha
       - Regras arquiteturais aprovadas: Preservar estabilidade, dados e isolamento perante DEV; coordenar engenharia pelos contratos autorizados.
-      - Dependências de código observadas: 1 arquivos no escopo, 0 entradas, 158 saídas e 0 relações internas.
-        - Orbit Core (import): 66 referências.
-        - Plugin SDK / Registry (import): 30 referências.
-        - Plugins (import): 23 referências.
+      - Dependências de código observadas: 1 arquivos no escopo, 0 entradas, 163 saídas e 0 relações internas.
+        - Orbit Core (import): 65 referências.
+        - Plugin SDK / Registry (import): 31 referências.
+        - Plugins (import): 24 referências.
         - Aplicação / casos de uso (import): 11 referências.
         - Controle administrativo (Workspace) / Product Registry (import): 9 referências com mais de um componente possível.
         - Agent Registry / Project Context Registry (import): 1 referências com mais de um componente possível.
@@ -3188,7 +3297,11 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Delivery Pipeline (import): 1 referências.
         - Discovery Review (import): 1 referências.
         - Git / Releases (import): 1 referências.
+        - Autorização Google (import): 1 referências.
+        - Google Calendar (import): 1 referências.
         - Infraestrutura (import): 1 referências.
+        - Coletor de integrações (import): 1 referências.
+        - Microsoft Graph (import): 1 referências.
         - Notifications (import): 1 referências.
         - Agentes operacionais (import): 1 referências.
         - Execution Orchestrator / Agente da versão anterior (import): 1 referências com mais de um componente possível.
@@ -3207,11 +3320,11 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - `workspace/app/apps/api/src/main.ts` → `workspace/app/apps/api/src/access/login-factors.ts` (import).
         - `workspace/app/apps/api/src/main.ts` → `workspace/app/apps/api/src/access/login-history.ts` (import).
       - Declarações de fonte: 126 símbolos, 0 interfaces/tipos, 126 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-        - GET /codex/queue · `workspace/app/apps/api/src/main.ts:901`.
-        - POST /codex-ide/reconcile-run · `workspace/app/apps/api/src/main.ts:906`.
-        - GET /codex-ide/reconcile-run/:runId · `workspace/app/apps/api/src/main.ts:911`.
-        - POST /codex-ide/reconcile-cards · `workspace/app/apps/api/src/main.ts:917`.
-        - GET /codex-ide/reconciliations · `workspace/app/apps/api/src/main.ts:1011`.
+        - GET /codex/queue · `workspace/app/apps/api/src/main.ts:906`.
+        - POST /codex-ide/reconcile-run · `workspace/app/apps/api/src/main.ts:911`.
+        - GET /codex-ide/reconcile-run/:runId · `workspace/app/apps/api/src/main.ts:916`.
+        - POST /codex-ide/reconcile-cards · `workspace/app/apps/api/src/main.ts:922`.
+        - GET /codex-ide/reconciliations · `workspace/app/apps/api/src/main.ts:1016`.
       - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
       - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
       - Métricas disponíveis: Sem vínculo de telemetria individual registrado.
@@ -3230,7 +3343,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - Componentes de telemetria: sem vínculo direto mapeado
       - Composição: componente folha
       - Regras arquiteturais aprovadas: Preservar estabilidade, dados e isolamento perante DEV; coordenar engenharia pelos contratos autorizados.
-      - Dependências de código observadas: 473 arquivos no escopo, 33 entradas, 441 saídas e 1123 relações internas.
+      - Dependências de código observadas: 497 arquivos no escopo, 33 entradas, 465 saídas e 1210 relações internas.
         - Referências sem componente individual associado: 0.
         - `workspace/app/apps/api/src/access/access-contract.spec.ts` → `packages/orbit-core/src/access/access-contract.spec.ts` (projection).
         - `workspace/app/apps/api/src/access/access-engine.spec.ts` → `packages/orbit-core/src/access/access-engine.spec.ts` (projection).
@@ -3242,11 +3355,11 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - `packages/orbit-cards/src/cards-succession.ts` → `workspace/app/apps/api/src/access/access.ts` (projected-import).
         - `packages/orbit-core/src/access/access-engine.ts` → `workspace/app/apps/api/src/access/access-host-policy.ts` (projected-import).
         - `packages/orbit-core/src/access/auth-email-change.ts` → `workspace/app/apps/api/src/access/access.ts` (projected-import).
-      - Declarações de fonte: 2013 símbolos, 463 interfaces/tipos, 500 rotas declaradas, 0 declarações de schema e 58 definições de plugin no escopo.
-        - function matchesAuthorizedCardSnapshot · `packages/orbit-core/src/execution/execution.service.ts:84`.
-        - variable EXECUTION_SNAPSHOT_CONTRIBUTORS · `packages/orbit-core/src/execution/execution.service.ts:90`.
-        - type ExecutionSnapshotContributor · `packages/orbit-core/src/execution/execution.service.ts:91`.
-        - class CardExecutionService · `packages/orbit-core/src/execution/execution.service.ts:93`.
+      - Declarações de fonte: 2113 símbolos, 494 interfaces/tipos, 500 rotas declaradas, 0 declarações de schema e 58 definições de plugin no escopo.
+        - function matchesAuthorizedCardSnapshot · `packages/orbit-core/src/execution/execution.service.ts:86`.
+        - variable EXECUTION_SNAPSHOT_CONTRIBUTORS · `packages/orbit-core/src/execution/execution.service.ts:92`.
+        - type ExecutionSnapshotContributor · `packages/orbit-core/src/execution/execution.service.ts:93`.
+        - class CardExecutionService · `packages/orbit-core/src/execution/execution.service.ts:95`.
         - variable permissions · `workspace/app/apps/api/src/access/access-engine.ts:22`.
         - GET /access/me · `workspace/app/apps/api/src/access/access.ts:9`.
         - GET /access/profile-simulation · `workspace/app/apps/api/src/access/access.ts:10`.
@@ -3272,15 +3385,15 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
   - Contratos referenciados: `packages/orbit-core/src/execution/registries.ts`, `packages/orbit-core/src/plugins/plugin-settings.ts`, `packages/orbit-core/src/plugins/plugin-lifecycle.ts`
   - Dependências mapeadas: sem dependências individuais registradas (observed-static)
   - Relações de entrada: Plugin SDK / Registry
-  - Relações de saída e consumidores previstos: Gastro Oceânica, Rumo, Cards Base, Rumo OLX, Context Graph, Vault, Settings, External Project Spider, Notifications
-  - Evidências e histórico de entregas: [GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json](<GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json>), [GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json](<GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json>), [GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json](<GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json>), [GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json](<GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>)
+  - Relações de saída e consumidores previstos: Gastro Oceânica, Rumo, Cards Base, Rumo OLX, Trello, Context Graph, Vault, Settings, External Project Spider, Notifications
+  - Evidências e histórico de entregas: [GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json](<GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json>), [GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json](<GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json>), [GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json](<GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json>), [GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json](<GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json>), [GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json](<GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json>), [GOAL_001_MEMORY_ENGINE_EVIDENCE.json](<GOAL_001_MEMORY_ENGINE_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json>)
   - Componentes de telemetria: sem vínculo direto mapeado
-  - Composição: Cards Base, Prompt Engine, Vault, Settings, Notifications, External Project Spider
+  - Composição: Cards Base, Prompt Engine, Trello, Vault, Settings, Notifications, External Project Spider, Google Calendar, Autorização Google, Microsoft Graph
   - Regras arquiteturais aprovadas: Subplugins dependem de contratos dos plugins base; a disponibilidade efetiva depende da instalação, ativação, dependências e política do host. Operações, eventos e interfaces opcionais exigem capacidades e permissões aplicáveis.
-  - Dependências de código observadas: 663 arquivos no escopo, 2512 entradas, 207 saídas e 1046 relações internas.
-    - Rumo (projected-import): 52 referências.
+  - Dependências de código observadas: 705 arquivos no escopo, 2660 entradas, 209 saídas e 1238 relações internas.
+    - Rumo (projected-import): 53 referências.
+    - Adaptadores / Componentes monitorados (projected-import): 32 referências com mais de um componente possível.
     - Domínio / regras de negócio (projected-import): 32 referências.
-    - Adaptadores / Componentes monitorados (projected-import): 31 referências com mais de um componente possível.
     - Aplicação / casos de uso (projected-import): 30 referências.
     - DEV (projected-import): 20 referências.
     - PROD (projected-import): 20 referências.
@@ -3299,7 +3412,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - `forge/app/apps/api/sql/migrations/157_card_revisions.sql` → `packages/orbit-core/sql/migrations/157_card_revisions.sql` (projection).
     - `forge/app/apps/api/sql/migrations/158_workspace_coordination.sql` → `packages/orbit-core/sql/migrations/158_workspace_coordination.sql` (projection).
     - `forge/app/apps/api/sql/migrations/159_isolated_checkouts.sql` → `packages/orbit-core/sql/migrations/159_isolated_checkouts.sql` (projection).
-  - Declarações de fonte: 2191 símbolos, 585 interfaces/tipos, 316 rotas declaradas, 183 declarações de schema e 212 definições de plugin no escopo.
+  - Declarações de fonte: 2323 símbolos, 620 interfaces/tipos, 325 rotas declaradas, 202 declarações de schema e 214 definições de plugin no escopo.
     - type CardDependencyKind · `packages/orbit-cards/src/card-dependency-graph.ts:2`.
     - type CardDependencyNode · `packages/orbit-cards/src/card-dependency-graph.ts:3`.
     - type CardDependencyEdge · `packages/orbit-cards/src/card-dependency-graph.ts:4`.
@@ -3335,7 +3448,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Dependências mapeadas: sem dependências individuais registradas (observed-static)
     - Relações de entrada: Plugins
     - Relações de saída e consumidores previstos: Workspace Cards, Rumo Tasks Cards, Rumo Marketplace Cards, Record Cards, Cards Dependency Store
-    - Evidências e histórico de entregas: [GOAL_004_REPORT.md](<GOAL_004_REPORT.md>), [GOAL_001_CARDS_MODULAR_EVIDENCE.json](<GOAL_001_CARDS_MODULAR_EVIDENCE.json>)
+    - Evidências e histórico de entregas: [GOAL_004_REPORT.md](<GOAL_004_REPORT.md>), [GOAL_001_CARDS_MODULAR_EVIDENCE.json](<GOAL_001_CARDS_MODULAR_EVIDENCE.json>), [GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json](<GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json>)
     - Componentes de telemetria: sem vínculo direto mapeado
     - Composição: Workspace Cards, Rumo Tasks Cards, Rumo Marketplace Cards, Record Cards, Card Version Manager, Cards Dependency Store
     - Regras arquiteturais aprovadas: Preservar identidade e conteúdo dos Cards, associação com quadros e especializações de negócio. Subplugins dependem de contratos dos plugins base; a disponibilidade efetiva depende da instalação, ativação, dependências e política do host. Operações, eventos e interfaces opcionais exigem capacidades e permissões aplicáveis.
@@ -3465,7 +3578,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - Responsabilidade: Relacionar colaboração a registros de domínio.
       - Entrada esperada: Identidade do registro e permissões
       - Saída esperada: Projeção de Card vinculada
-      - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+      - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
       - Implementação: `packages/orbit-core/src/plugins/record-cards/record-cards.plugin.ts`
       - Caminho hierárquico: Plugins / Cards Base / Record Cards
       - Contratos referenciados: `packages/orbit-core/src/plugins/record-cards/record-cards.plugin.ts`
@@ -3517,7 +3630,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - Responsabilidade: Versionar demandas, decisões e critérios.
       - Entrada esperada: Revisão, facetas e execução
       - Saída esperada: Snapshots e versões imutáveis
-      - Proprietário: `@orbit/core-source` (1.19.188); runtime dev.
+      - Proprietário: `@orbit/core-source` (1.19.213); runtime dev.
       - Implementação: `packages/orbit-core/src/card-versions.ts`
       - Caminho hierárquico: Plugins / Cards Base / Card Version Manager
       - Contratos referenciados: `packages/orbit-core/src/card-versions.ts`, `packages/orbit-core/src/plugins/card-facet-store.ts`
@@ -3528,13 +3641,13 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - Componentes de telemetria: sem vínculo direto mapeado
       - Composição: Sucessão de demandas, Card e critérios de aceite
       - Regras arquiteturais aprovadas: Versões executadas preservam decisões e contexto; uma nova revisão não sobrescreve o histórico anterior. Preservar identidade e conteúdo dos Cards, associação com quadros e especializações de negócio. Subplugins dependem de contratos dos plugins base; a disponibilidade efetiva depende da instalação, ativação, dependências e política do host. Operações, eventos e interfaces opcionais exigem capacidades e permissões aplicáveis.
-      - Dependências de código observadas: 1 arquivos no escopo, 6 entradas, 0 saídas e 0 relações internas.
+      - Dependências de código observadas: 1 arquivos no escopo, 7 entradas, 0 saídas e 0 relações internas.
         - Referências sem componente individual associado: 0.
         - `forge/app/apps/api/src/card-versions.ts` → `packages/orbit-core/src/card-versions.ts` (projection).
         - `packages/orbit-core/src/execution/execution.service.ts` → `packages/orbit-core/src/card-versions.ts` (import).
         - `packages/orbit-core/src/execution/run-repository.ts` → `packages/orbit-core/src/card-versions.ts` (import).
+        - `packages/orbit-prompts/src/card-prompt-store.ts` → `packages/orbit-core/src/card-versions.ts` (projected-import).
         - `products/gastro-oceanica/app/apps/api/src/card-versions.ts` → `packages/orbit-core/src/card-versions.ts` (projection).
-        - `products/rumo/app/apps/api/src/card-versions.ts` → `packages/orbit-core/src/card-versions.ts` (projection).
       - Declarações de fonte: 21 símbolos, 6 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
         - type CardRevision · `packages/orbit-core/src/card-versions.ts:2`.
         - type RevisionFreshness · `packages/orbit-core/src/card-versions.ts:3`.
@@ -3589,7 +3702,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Responsabilidade: Associar critérios à revisão executada.
         - Entrada esperada: Card, facetas e critérios
         - Saída esperada: Critérios versionados
-        - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+        - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
         - Implementação: `packages/orbit-core/src/card-versions.ts`
         - Caminho hierárquico: Plugins / Cards Base / Card Version Manager / Card e critérios de aceite
         - Contratos referenciados: `packages/orbit-core/src/card-versions.ts`
@@ -3600,13 +3713,13 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Componentes de telemetria: sem vínculo direto mapeado
         - Composição: componente folha
         - Regras arquiteturais aprovadas: Versões executadas preservam decisões e contexto; uma nova revisão não sobrescreve o histórico anterior. Preservar identidade e conteúdo dos Cards, associação com quadros e especializações de negócio. Subplugins dependem de contratos dos plugins base; a disponibilidade efetiva depende da instalação, ativação, dependências e política do host. Operações, eventos e interfaces opcionais exigem capacidades e permissões aplicáveis.
-        - Dependências de código observadas: 1 arquivos no escopo, 6 entradas, 0 saídas e 0 relações internas.
+        - Dependências de código observadas: 1 arquivos no escopo, 7 entradas, 0 saídas e 0 relações internas.
           - Referências sem componente individual associado: 0.
           - `forge/app/apps/api/src/card-versions.ts` → `packages/orbit-core/src/card-versions.ts` (projection).
           - `packages/orbit-core/src/execution/execution.service.ts` → `packages/orbit-core/src/card-versions.ts` (import).
           - `packages/orbit-core/src/execution/run-repository.ts` → `packages/orbit-core/src/card-versions.ts` (import).
+          - `packages/orbit-prompts/src/card-prompt-store.ts` → `packages/orbit-core/src/card-versions.ts` (projected-import).
           - `products/gastro-oceanica/app/apps/api/src/card-versions.ts` → `packages/orbit-core/src/card-versions.ts` (projection).
-          - `products/rumo/app/apps/api/src/card-versions.ts` → `packages/orbit-core/src/card-versions.ts` (projection).
         - Declarações de fonte: 10 símbolos, 3 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
           - type CardRevision · `packages/orbit-core/src/card-versions.ts:2`.
           - type RevisionFreshness · `packages/orbit-core/src/card-versions.ts:3`.
@@ -3713,47 +3826,46 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Proprietário: `dev/api` (1.0.0); runtime dev.
     - Implementação: `forge/app/apps/api/src/plugins/ai/prompt-sessions.ts`
     - Caminho hierárquico: Plugins / Prompt Engine
-    - Contratos referenciados: `packages/orbit-prompts/src/operational-agents.ts`
+    - Contratos referenciados: `packages/orbit-prompts/src/card-prompt-configuration.ts`, `packages/orbit-prompts/src/prompt-project-directories.ts`, `packages/orbit-prompts/src/operational-agents.ts`, `packages/orbit-prompts/src/card-prompt-queue.ts`, `packages/orbit-prompts/src/card-prompt-store.ts`, `packages/orbit-prompts/src/card-prompt-context.ts`, `packages/orbit-prompts/src/card-prompt-execution.ts`
     - Dependências mapeadas: sem dependências individuais registradas (observed-static)
     - Relações de entrada: ausentes no fluxo registrado
-    - Relações de saída e consumidores previstos: Telemetry Engine
-    - Evidências e histórico de entregas: [GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json](<GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json>), [GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json](<GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json>), [GOAL_001_PROMPT_MCP_VALIDATION.json](<GOAL_001_PROMPT_MCP_VALIDATION.json>)
+    - Relações de saída e consumidores previstos: Colaboração registrada, Telemetry Engine
+    - Evidências e histórico de entregas: [GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json](<GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json>), [GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json](<GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json>), [GOAL_001_INTERACTIVE_CUMULATIVE_BUDGET_EVIDENCE.json](<GOAL_001_INTERACTIVE_CUMULATIVE_BUDGET_EVIDENCE.json>), [GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json](<GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json>), [GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json](<GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json>), [GOAL_001_PROMPT_MCP_VALIDATION.json](<GOAL_001_PROMPT_MCP_VALIDATION.json>), [GOAL_001_PROMPT_QUEUE_EVIDENCE.json](<GOAL_001_PROMPT_QUEUE_EVIDENCE.json>), [GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json](<GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json>), [GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json](<GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json>)
     - Componentes de telemetria: prompt_engine
     - Composição: Agentes operacionais
     - Regras arquiteturais aprovadas: Subplugins dependem de contratos dos plugins base; a disponibilidade efetiva depende da instalação, ativação, dependências e política do host. Operações, eventos e interfaces opcionais exigem capacidades e permissões aplicáveis.
-    - Dependências de código observadas: 1 arquivos no escopo, 4 entradas, 40 saídas e 0 relações internas.
-      - Orbit Core (import): 23 referências.
-      - Plugins (import): 3 referências.
-      - Card e critérios de aceite / Card Version Manager (import): 1 referências com mais de um componente possível.
+    - Dependências de código observadas: 1 arquivos no escopo, 4 entradas, 41 saídas e 0 relações internas.
+      - Orbit Core (import): 19 referências.
+      - Plugins (import): 9 referências.
       - Agente cadastrado e autorizado / Agent Resolution Pipeline / Seleção manual (import): 1 referências com mais de um componente possível.
       - Agent Registry / Project Context Registry (import): 1 referências com mais de um componente possível.
       - Token Budget Manager (import): 1 referências.
-      - Context Compiler / Context Compactor (import): 1 referências com mais de um componente possível.
+      - Context Compiler (import): 1 referências.
       - Context Graph (import): 1 referências.
-      - Discovery Journal (import): 1 referências.
       - Serviços externos (import): 1 referências.
       - Hybrid RAG / Indexing Engine / Lexical Retrieval (import): 1 referências com mais de um componente possível.
       - Infraestrutura (import): 1 referências.
       - Context Manifest (import): 1 referências.
       - Memory Engine (import): 1 referências.
       - Plugin SDK / Registry (import): 1 referências.
+      - Colaboração registrada (import): 1 referências.
       - Model Router (import): 1 referências.
       - Referências sem componente individual associado: 0.
       - `forge/app/apps/api/src/plugins/ai/prompt-sessions.ts` → `forge/app/apps/api/src/card-contexts.ts` (import).
-      - `forge/app/apps/api/src/plugins/ai/prompt-sessions.ts` → `forge/app/apps/api/src/card-versions.ts` (import).
       - `forge/app/apps/api/src/plugins/ai/prompt-sessions.ts` → `forge/app/apps/api/src/codex-ai.ts` (import).
       - `forge/app/apps/api/src/plugins/ai/prompt-sessions.ts` → `forge/app/apps/api/src/codex-limits.ts` (import).
       - `forge/app/apps/api/src/plugins/ai/prompt-sessions.ts` → `forge/app/apps/api/src/db.ts` (import).
+      - `forge/app/apps/api/src/plugins/ai/prompt-sessions.ts` → `forge/app/apps/api/src/execution/agent-resolution.ts` (import).
       - `forge/app/apps/api/src/plugins/ai/card-service.ts` → `forge/app/apps/api/src/plugins/ai/prompt-sessions.ts` (import).
       - `forge/app/apps/api/src/prompt-sessions.ts` → `forge/app/apps/api/src/plugins/ai/prompt-sessions.ts` (import).
       - `packages/orbit-core/src/plugins/ai/card-service.ts` → `forge/app/apps/api/src/plugins/ai/prompt-sessions.ts` (projected-import).
       - `packages/orbit-core/src/prompt-sessions.ts` → `forge/app/apps/api/src/plugins/ai/prompt-sessions.ts` (projected-import).
-    - Declarações de fonte: 21 símbolos, 9 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-      - reexport promptRunMultipleAgents · `forge/app/apps/api/src/plugins/ai/prompt-sessions.ts:24`.
-      - class PromptSessionsService · `forge/app/apps/api/src/plugins/ai/prompt-sessions.ts:75`.
-      - type OperationalTrigger · `packages/orbit-prompts/src/operational-agents.ts:9`.
-      - type OperationalBudgetPolicy · `packages/orbit-prompts/src/operational-agents.ts:10`.
-      - type OperationalBudgetReceipt · `packages/orbit-prompts/src/operational-agents.ts:11`.
+    - Declarações de fonte: 58 símbolos, 15 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
+      - reexport promptRunMultipleAgents · `forge/app/apps/api/src/plugins/ai/prompt-sessions.ts:30`.
+      - class PromptSessionsService · `forge/app/apps/api/src/plugins/ai/prompt-sessions.ts:63`.
+      - function promptUuid · `packages/orbit-prompts/src/card-prompt-configuration.ts:20`.
+      - function promptProjectName · `packages/orbit-prompts/src/card-prompt-configuration.ts:38`.
+      - function effectiveCardPromptSettings · `packages/orbit-prompts/src/card-prompt-configuration.ts:43`.
     - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
     - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
     - Métricas disponíveis: OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.
@@ -3761,7 +3873,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - Responsabilidade: Configurar e executar agentes operacionais autorizados.
       - Entrada esperada: Perfil, ferramentas, entradas e políticas
       - Saída esperada: Resultado operacional e auditoria
-      - Proprietário: `@orbit/prompts-source` (1.0.21); runtime fonte compartilhada ou conceito de engenharia.
+      - Proprietário: `@orbit/prompts-source` (1.0.40); runtime fonte compartilhada ou conceito de engenharia.
       - Implementação: `packages/orbit-prompts/src/operational-agents.ts`
       - Caminho hierárquico: Plugins / Prompt Engine / Agentes operacionais
       - Contratos referenciados: `packages/orbit-prompts/src/operational-agents.ts`
@@ -3798,11 +3910,66 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
       - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
       - Métricas disponíveis: OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.
+  - **Trello** · `trello` · implemented
+    - Responsabilidade: Sincronizar cartões comuns com Trello por conexão autorizada, com controle de criação inconclusiva.
+    - Entrada esperada: Quadro, listas, credenciais de host e vínculos
+    - Saída esperada: Cartões conciliados e pendências de confirmação
+    - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
+    - Implementação: `packages/orbit-core/src/plugins/trello`
+    - Caminho hierárquico: Plugins / Trello
+    - Contratos referenciados: `packages/orbit-core/src/plugins/trello/trello.plugin.ts`, `packages/orbit-core/src/plugins/trello/trello-client.ts`, `packages/orbit-core/src/plugins/trello/trello-sync.service.ts`, `packages/orbit-core/sql/migrations/330_trello_sync.sql`
+    - Dependências mapeadas: Cards Base, Serviços externos (declared-and-observed)
+    - Relações de entrada: Plugins, Forge, Rumo
+    - Relações de saída e consumidores previstos: Serviços externos, Telemetry Engine
+    - Evidências e histórico de entregas: [GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json](<GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json>)
+    - Componentes de telemetria: trello
+    - Composição: componente folha
+    - Regras arquiteturais aprovadas: Autorizar o criador da conexão e o quadro atual antes de sincronizar. Preservar os vínculos locais e impedir novo POST quando a criação anterior não foi confirmada. Subplugins dependem de contratos dos plugins base; a disponibilidade efetiva depende da instalação, ativação, dependências e política do host. Operações, eventos e interfaces opcionais exigem capacidades e permissões aplicáveis.
+    - Dependências de código observadas: 5 arquivos no escopo, 13 entradas, 10 saídas e 2 relações internas.
+      - Orbit Core (import): 4 referências.
+      - Plugin SDK / Registry (import): 3 referências.
+      - Adaptadores / Componentes monitorados (projected-import): 1 referências com mais de um componente possível.
+      - Infraestrutura (import): 1 referências.
+      - Rumo (projected-import): 1 referências.
+      - Referências sem componente individual associado: 0.
+      - `packages/orbit-core/src/plugins/trello/trello-client.ts` → `packages/orbit-core/src/plugins/integration-observation.ts` (import).
+      - `packages/orbit-core/src/plugins/trello/trello-sync.service.ts` → `forge/app/apps/api/src/access/access.ts` (projected-import).
+      - `packages/orbit-core/src/plugins/trello/trello-sync.service.ts` → `packages/orbit-core/src/db.ts` (import).
+      - `packages/orbit-core/src/plugins/trello/trello-sync.service.ts` → `packages/orbit-core/src/execution/registries.ts` (import).
+      - `packages/orbit-core/src/plugins/trello/trello-sync.service.ts` → `packages/orbit-core/src/features.ts` (import).
+      - `forge/app/apps/api/src/plugins/trello/trello-client.ts` → `packages/orbit-core/src/plugins/trello/trello-client.ts` (projection).
+      - `forge/app/apps/api/src/plugins/trello/trello-sync.service.ts` → `packages/orbit-core/src/plugins/trello/trello-sync.service.ts` (projection).
+      - `forge/app/apps/api/src/plugins/trello/trello-sync.spec.ts` → `packages/orbit-core/src/plugins/trello/trello-sync.spec.ts` (projection).
+      - `forge/app/apps/api/src/plugins/trello/trello.controller.ts` → `packages/orbit-core/src/plugins/trello/trello.controller.ts` (projection).
+      - `forge/app/apps/api/src/plugins/trello/trello.plugin.ts` → `packages/orbit-core/src/plugins/trello/trello.plugin.ts` (projection).
+    - Declarações de fonte: 19 símbolos, 3 interfaces/tipos, 9 rotas declaradas, 6 declarações de schema e 2 definições de plugin no escopo.
+      - type TrelloBoard · `packages/orbit-core/src/plugins/trello/trello-client.ts:6`.
+      - type TrelloList · `packages/orbit-core/src/plugins/trello/trello-client.ts:7`.
+      - type TrelloCard · `packages/orbit-core/src/plugins/trello/trello-client.ts:8`.
+      - class TrelloRequestError · `packages/orbit-core/src/plugins/trello/trello-client.ts:9`.
+      - function trelloId · `packages/orbit-core/src/plugins/trello/trello-client.ts:12`.
+      - GET /boards/:id/trello · `packages/orbit-core/src/plugins/trello/trello.controller.ts:9`.
+      - GET /boards/:id/trello/:connectionId/pending · `packages/orbit-core/src/plugins/trello/trello.controller.ts:10`.
+      - POST /boards/:id/trello/:connectionId/reconcile · `packages/orbit-core/src/plugins/trello/trello.controller.ts:11`.
+      - GET /boards/:id/trello/available · `packages/orbit-core/src/plugins/trello/trello.controller.ts:12`.
+      - POST /boards/:id/trello · `packages/orbit-core/src/plugins/trello/trello.controller.ts:13`.
+      - CREATE TABLE trello_connections · `packages/orbit-core/sql/migrations/330_trello_sync.sql:1`.
+      - CREATE TABLE trello_list_mappings · `packages/orbit-core/sql/migrations/330_trello_sync.sql:13`.
+      - ALTER TABLE trello_list_mappings · `packages/orbit-core/sql/migrations/330_trello_sync.sql:21`.
+      - CREATE TABLE trello_card_mappings · `packages/orbit-core/sql/migrations/330_trello_sync.sql:22`.
+      - CREATE INDEX trello_connections_board_idx · `packages/orbit-core/sql/migrations/330_trello_sync.sql:31`.
+      - Plugin `trello` 1.1.0 em dev · `forge/app/apps/api/src/plugins/trello/trello.plugin.ts`.
+        - Dependências declaradas: cards; permissões amostrais: ausentes; capacidades: cards.external.read, cards.external.write; ações: ausentes; eventos: ausentes.
+      - Plugin `trello` 1.1.0 em rumo · `products/rumo/app/apps/api/src/plugins/trello/trello.plugin.ts`.
+        - Dependências declaradas: cards; permissões amostrais: ausentes; capacidades: cards.external.read, cards.external.write; ações: ausentes; eventos: ausentes.
+    - Restrições observadas nas declarações: As definições observadas registram dependências, permissões, schemas e eventos quando declarados; a disponibilidade efetiva usa o registry e as políticas do host.
+    - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
+    - Métricas disponíveis: OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.
   - **Vault** · `vault` · implemented
     - Responsabilidade: Gerenciar credenciais conforme escopo e autorização.
     - Entrada esperada: Credencial e proprietário
     - Saída esperada: Registro e acesso protegido
-    - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+    - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
     - Implementação: `packages/orbit-core/src/plugins/vault/vault.plugin.ts`
     - Caminho hierárquico: Plugins / Vault
     - Contratos referenciados: `packages/orbit-core/src/plugins/vault/vault.plugin.ts`
@@ -3848,7 +4015,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Responsabilidade: Oferecer contratos de configuração reutilizáveis.
     - Entrada esperada: Configuração e permissões
     - Saída esperada: Configurações vigentes
-    - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+    - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
     - Implementação: `packages/orbit-core/src/plugins/settings.ts`
     - Caminho hierárquico: Plugins / Settings
     - Contratos referenciados: `packages/orbit-core/src/plugins/settings.ts`
@@ -3882,7 +4049,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Responsabilidade: Publicar notificações de operações autorizadas.
     - Entrada esperada: Eventos e destinatário
     - Saída esperada: Alertas
-    - Proprietário: `@orbit/core-source` (1.19.188); runtime fonte compartilhada ou conceito de engenharia.
+    - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
     - Implementação: `packages/orbit-core/src/plugins/notifications.ts`
     - Caminho hierárquico: Plugins / Notifications
     - Contratos referenciados: `packages/orbit-core/src/plugins/notifications.ts`
@@ -3927,35 +4094,35 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Contratos referenciados: `forge/app/apps/api/src/plugins/external-project-spider/spider-contract.ts`, `forge/app/apps/api/src/plugins/external-project-spider/spider.controller.ts`
     - Dependências mapeadas: sem dependências individuais registradas (observed-static)
     - Relações de entrada: Plugins
-    - Relações de saída e consumidores previstos: Rumo OLX
-    - Evidências e histórico de entregas: [RUMO_OLX_TEST_REPORT.md](<RUMO_OLX_TEST_REPORT.md>)
-    - Componentes de telemetria: sem vínculo direto mapeado
+    - Relações de saída e consumidores previstos: Coletor de integrações, Rumo OLX
+    - Evidências e histórico de entregas: [GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json](<GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json>), [RUMO_OLX_TEST_REPORT.md](<RUMO_OLX_TEST_REPORT.md>)
+    - Componentes de telemetria: spider
     - Composição: componente folha
     - Regras arquiteturais aprovadas: Subplugins dependem de contratos dos plugins base; a disponibilidade efetiva depende da instalação, ativação, dependências e política do host. Operações, eventos e interfaces opcionais exigem capacidades e permissões aplicáveis.
-    - Dependências de código observadas: 11 arquivos no escopo, 7 entradas, 18 saídas e 9 relações internas.
-      - Plugin SDK / Registry (import): 5 referências.
+    - Dependências de código observadas: 11 arquivos no escopo, 7 entradas, 20 saídas e 9 relações internas.
+      - Plugin SDK / Registry (import): 7 referências.
       - Orbit Core (import): 3 referências.
       - Contratos de eventos do Core / Portas e contratos públicos (import): 3 referências com mais de um componente possível.
       - Adaptadores / Componentes monitorados (import): 1 referências com mais de um componente possível.
       - Infraestrutura (import): 1 referências.
       - Plugin SDK / Registry (plugin-dependency): 1 referências.
       - Referências sem componente individual associado: 0.
+      - `forge/app/apps/api/src/plugins/external-project-spider/crawler.ts` → `forge/app/apps/api/src/plugins/integration-observation.ts` (import).
       - `forge/app/apps/api/src/plugins/external-project-spider/crawler.ts` → `forge/app/apps/api/src/secure-https-target.ts` (import).
       - `forge/app/apps/api/src/plugins/external-project-spider/crawler.ts` → `packages/orbit-core/src/plugins/external-project-spider/crawler.ts` (projection).
       - `forge/app/apps/api/src/plugins/external-project-spider/definition.ts` → `forge/app/apps/api/src/plugins/contract.ts` (import).
       - `forge/app/apps/api/src/plugins/external-project-spider/definition.ts` → `forge/app/apps/api/src/plugins/core-compatibility.ts` (import).
-      - `forge/app/apps/api/src/plugins/external-project-spider/definition.ts` → `forge/app/apps/api/src/plugins/sdk.ts` (import).
       - `forge/app/apps/api/src/access/access-host-policy.ts` → `forge/app/apps/api/src/plugins/external-project-spider/operations-auth.ts` (import).
       - `forge/app/apps/api/src/main.ts` → `forge/app/apps/api/src/plugins/external-project-spider/definition.ts` (import).
       - `forge/app/apps/api/src/main.ts` → `forge/app/apps/api/src/plugins/external-project-spider/operations-route.ts` (import).
       - `forge/app/apps/api/src/main.ts` → `forge/app/apps/api/src/plugins/external-project-spider/operations.controller.ts` (import).
       - `forge/app/apps/api/src/main.ts` → `forge/app/apps/api/src/plugins/external-project-spider/saas/iclinic.ts` (import).
     - Declarações de fonte: 50 símbolos, 8 interfaces/tipos, 12 rotas declaradas, 0 declarações de schema e 2 definições de plugin no escopo.
-      - variable MAX_SPIDER_DEPTH · `forge/app/apps/api/src/plugins/external-project-spider/crawler.ts:7`.
-      - variable MAX_SPIDER_PAGES · `forge/app/apps/api/src/plugins/external-project-spider/crawler.ts:8`.
-      - variable MAX_SPIDER_BYTES_PER_PAGE · `forge/app/apps/api/src/plugins/external-project-spider/crawler.ts:9`.
-      - variable MAX_SPIDER_TEXT_CHARS · `forge/app/apps/api/src/plugins/external-project-spider/crawler.ts:10`.
-      - variable MAX_SPIDER_REDIRECTS · `forge/app/apps/api/src/plugins/external-project-spider/crawler.ts:11`.
+      - variable MAX_SPIDER_DEPTH · `forge/app/apps/api/src/plugins/external-project-spider/crawler.ts:8`.
+      - variable MAX_SPIDER_PAGES · `forge/app/apps/api/src/plugins/external-project-spider/crawler.ts:9`.
+      - variable MAX_SPIDER_BYTES_PER_PAGE · `forge/app/apps/api/src/plugins/external-project-spider/crawler.ts:10`.
+      - variable MAX_SPIDER_TEXT_CHARS · `forge/app/apps/api/src/plugins/external-project-spider/crawler.ts:11`.
+      - variable MAX_SPIDER_REDIRECTS · `forge/app/apps/api/src/plugins/external-project-spider/crawler.ts:12`.
       - GET /spider-operations/jobs · `forge/app/apps/api/src/plugins/external-project-spider/operations.controller.ts:8`.
       - GET /spider-operations/jobs/:id/logs · `forge/app/apps/api/src/plugins/external-project-spider/operations.controller.ts:9`.
       - POST /spider-operations/jobs/:id/actions · `forge/app/apps/api/src/plugins/external-project-spider/operations.controller.ts:10`.
@@ -3967,7 +4134,132 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Dependências declaradas: external-project-spider, ai; permissões amostrais: plugin.external-project-spider.read, plugin.iclinic-project-spider.read, plugin.iclinic-project-spider.write; capacidades: iclinic.map; ações: ausentes; eventos: ausentes.
     - Restrições observadas nas declarações: As definições observadas registram dependências, permissões, schemas e eventos quando declarados; a disponibilidade efetiva usa o registry e as políticas do host.
     - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
-    - Métricas disponíveis: Sem vínculo de telemetria individual registrado.
+    - Métricas disponíveis: OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.
+  - **Google Calendar** · `google_calendar` · implemented
+    - Responsabilidade: Operar agendas Google por conexão autorizada.
+    - Entrada esperada: Calendários, eventos e permissões
+    - Saída esperada: Resposta de agenda
+    - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
+    - Implementação: `packages/orbit-core/src/calendar/google-calendar.plugin.ts`
+    - Caminho hierárquico: Plugins / Google Calendar
+    - Contratos referenciados: `packages/orbit-core/src/calendar/google-calendar.plugin.ts`
+    - Dependências mapeadas: sem dependências individuais registradas (observed-static)
+    - Relações de entrada: ausentes no fluxo registrado
+    - Relações de saída e consumidores previstos: Coletor de integrações
+    - Evidências e histórico de entregas: [GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json](<GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json>)
+    - Componentes de telemetria: google_calendar
+    - Composição: componente folha
+    - Regras arquiteturais aprovadas: Subplugins dependem de contratos dos plugins base; a disponibilidade efetiva depende da instalação, ativação, dependências e política do host. Operações, eventos e interfaces opcionais exigem capacidades e permissões aplicáveis.
+    - Dependências de código observadas: 1 arquivos no escopo, 4 entradas, 8 saídas e 0 relações internas.
+      - Orbit Core (import): 4 referências.
+      - Contratos de eventos do Core / Portas e contratos públicos (import): 1 referências com mais de um componente possível.
+      - Autorização Google (import): 1 referências.
+      - Infraestrutura (import): 1 referências.
+      - Plugin SDK / Registry (import): 1 referências.
+      - Referências sem componente individual associado: 0.
+      - `packages/orbit-core/src/calendar/google-calendar.plugin.ts` → `packages/orbit-core/src/calendar/types.ts` (import).
+      - `packages/orbit-core/src/calendar/google-calendar.plugin.ts` → `packages/orbit-core/src/db.ts` (import).
+      - `packages/orbit-core/src/calendar/google-calendar.plugin.ts` → `packages/orbit-core/src/features.ts` (import).
+      - `packages/orbit-core/src/calendar/google-calendar.plugin.ts` → `packages/orbit-core/src/google/credentials.ts` (import).
+      - `packages/orbit-core/src/calendar/google-calendar.plugin.ts` → `packages/orbit-core/src/google/redirect-uri.ts` (import).
+      - `forge/app/apps/api/src/calendar/google-calendar.plugin.ts` → `packages/orbit-core/src/calendar/google-calendar.plugin.ts` (projection).
+      - `products/gastro-oceanica/app/apps/api/src/calendar/google-calendar.plugin.ts` → `packages/orbit-core/src/calendar/google-calendar.plugin.ts` (projection).
+      - `products/rumo/app/apps/api/src/calendar/google-calendar.plugin.ts` → `packages/orbit-core/src/calendar/google-calendar.plugin.ts` (projection).
+      - `workspace/app/apps/api/src/calendar/google-calendar.plugin.ts` → `packages/orbit-core/src/calendar/google-calendar.plugin.ts` (projection).
+    - Declarações de fonte: 9 símbolos, 0 interfaces/tipos, 6 rotas declaradas, 0 declarações de schema e 4 definições de plugin no escopo.
+      - class GoogleCalendarPlugin · `packages/orbit-core/src/calendar/google-calendar.plugin.ts:110`.
+      - variable googleCalendarPluginDefinition · `packages/orbit-core/src/calendar/google-calendar.plugin.ts:1061`.
+      - class GoogleCalendarController · `packages/orbit-core/src/calendar/google-calendar.plugin.ts:1151`.
+      - GET /calendar/google/status · `packages/orbit-core/src/calendar/google-calendar.plugin.ts:1157`.
+      - GET /calendar/google/oauth/start · `packages/orbit-core/src/calendar/google-calendar.plugin.ts:1164`.
+      - GET /calendar/google/oauth/callback · `packages/orbit-core/src/calendar/google-calendar.plugin.ts:1167`.
+      - POST /calendar/google/connections/:id/discover · `packages/orbit-core/src/calendar/google-calendar.plugin.ts:1190`.
+      - POST /calendar/google/sources/:id/sync · `packages/orbit-core/src/calendar/google-calendar.plugin.ts:1196`.
+      - Plugin `google_calendar` 1.0.0 em dev · `forge/app/apps/api/src/calendar/google-calendar.plugin.ts`.
+        - Dependências declaradas: ausentes; permissões amostrais: calendar.availability.read, calendar.events.read, calendar.events.write; capacidades: calendar.events.read, calendar.events.write, calendar.availability.read; ações: google_calendar.list_calendars, google_calendar.list_events, google_calendar.get_event, google_calendar.create_event, google_calendar.update_event, google_calendar.delete_event, google_calendar.get_availability; eventos: ausentes.
+      - Plugin `google_calendar` 1.0.0 em prod · `workspace/app/apps/api/src/calendar/google-calendar.plugin.ts`.
+        - Dependências declaradas: ausentes; permissões amostrais: calendar.availability.read, calendar.events.read, calendar.events.write; capacidades: calendar.events.read, calendar.events.write, calendar.availability.read; ações: google_calendar.list_calendars, google_calendar.list_events, google_calendar.get_event, google_calendar.create_event, google_calendar.update_event, google_calendar.delete_event, google_calendar.get_availability; eventos: ausentes.
+      - Plugin `google_calendar` 1.0.0 em gastro-oceanica · `products/gastro-oceanica/app/apps/api/src/calendar/google-calendar.plugin.ts`.
+        - Dependências declaradas: ausentes; permissões amostrais: calendar.availability.read, calendar.events.read, calendar.events.write; capacidades: calendar.events.read, calendar.events.write, calendar.availability.read; ações: google_calendar.list_calendars, google_calendar.list_events, google_calendar.get_event, google_calendar.create_event, google_calendar.update_event, google_calendar.delete_event, google_calendar.get_availability; eventos: ausentes.
+    - Restrições observadas nas declarações: As definições observadas registram dependências, permissões, schemas e eventos quando declarados; a disponibilidade efetiva usa o registry e as políticas do host.
+    - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
+    - Métricas disponíveis: OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.
+  - **Autorização Google** · `google_authorization` · implemented
+    - Responsabilidade: Gerenciar consentimento e renovação Google.
+    - Entrada esperada: Escopo autorizado e conexão
+    - Saída esperada: Conexão ou token ao cliente autorizado
+    - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
+    - Implementação: `packages/orbit-core/src/google/credentials.ts`
+    - Caminho hierárquico: Plugins / Autorização Google
+    - Contratos referenciados: `packages/orbit-core/src/google/credentials.ts`
+    - Dependências mapeadas: sem dependências individuais registradas (observed-static)
+    - Relações de entrada: ausentes no fluxo registrado
+    - Relações de saída e consumidores previstos: Coletor de integrações
+    - Evidências e histórico de entregas: [GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json](<GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json>)
+    - Componentes de telemetria: google_authorization
+    - Composição: componente folha
+    - Regras arquiteturais aprovadas: Subplugins dependem de contratos dos plugins base; a disponibilidade efetiva depende da instalação, ativação, dependências e política do host. Operações, eventos e interfaces opcionais exigem capacidades e permissões aplicáveis.
+    - Dependências de código observadas: 1 arquivos no escopo, 9 entradas, 5 saídas e 0 relações internas.
+      - Orbit Core (import): 3 referências.
+      - Infraestrutura (import): 1 referências.
+      - Plugin SDK / Registry (import): 1 referências.
+      - Referências sem componente individual associado: 0.
+      - `packages/orbit-core/src/google/credentials.ts` → `packages/orbit-core/src/backup-destinations.ts` (import).
+      - `packages/orbit-core/src/google/credentials.ts` → `packages/orbit-core/src/db.ts` (import).
+      - `packages/orbit-core/src/google/credentials.ts` → `packages/orbit-core/src/plugins/integration-observation.ts` (import).
+      - `packages/orbit-core/src/google/credentials.ts` → `packages/orbit-core/src/secrets.ts` (import).
+      - `packages/orbit-core/src/google/credentials.ts` → `packages/orbit-core/src/vault-integration-credentials.ts` (import).
+      - `forge/app/apps/api/src/google/credentials.ts` → `packages/orbit-core/src/google/credentials.ts` (projection).
+      - `packages/orbit-core/src/calendar/google-calendar.plugin.ts` → `packages/orbit-core/src/google/credentials.ts` (import).
+      - `packages/orbit-core/src/google/drive-backup.plugin.ts` → `packages/orbit-core/src/google/credentials.ts` (import).
+      - `packages/orbit-core/src/mail/connection-client.ts` → `packages/orbit-core/src/google/credentials.ts` (import).
+      - `packages/orbit-core/src/mail/mail.service.ts` → `packages/orbit-core/src/google/credentials.ts` (import).
+    - Declarações de fonte: 4 símbolos, 0 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
+      - reexport GOOGLE_DRIVE_FILE_SCOPE · `packages/orbit-core/src/google/credentials.ts:8`.
+      - variable GOOGLE_CALENDAR_SCOPES · `packages/orbit-core/src/google/credentials.ts:9`.
+      - variable GOOGLE_MAIL_SCOPES · `packages/orbit-core/src/google/credentials.ts:14`.
+      - class GoogleCredentials · `packages/orbit-core/src/google/credentials.ts:22`.
+    - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
+    - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
+    - Métricas disponíveis: OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.
+  - **Microsoft Graph** · `microsoft_graph` · implemented
+    - Responsabilidade: Operar os serviços Microsoft Graph pelos escopos concedidos.
+    - Entrada esperada: Conexão e solicitação Graph
+    - Saída esperada: Resposta do serviço
+    - Proprietário: `@orbit/core-source` (1.19.213); runtime fonte compartilhada ou conceito de engenharia.
+    - Implementação: `packages/orbit-core/src/calendar/microsoft-graph.ts`
+    - Caminho hierárquico: Plugins / Microsoft Graph
+    - Contratos referenciados: `packages/orbit-core/src/calendar/microsoft-graph.ts`
+    - Dependências mapeadas: sem dependências individuais registradas (observed-static)
+    - Relações de entrada: ausentes no fluxo registrado
+    - Relações de saída e consumidores previstos: Coletor de integrações
+    - Evidências e histórico de entregas: [GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json](<GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json>)
+    - Componentes de telemetria: microsoft_graph
+    - Composição: componente folha
+    - Regras arquiteturais aprovadas: Subplugins dependem de contratos dos plugins base; a disponibilidade efetiva depende da instalação, ativação, dependências e política do host. Operações, eventos e interfaces opcionais exigem capacidades e permissões aplicáveis.
+    - Dependências de código observadas: 1 arquivos no escopo, 7 entradas, 4 saídas e 0 relações internas.
+      - Orbit Core (import): 2 referências.
+      - Infraestrutura (import): 1 referências.
+      - Plugin SDK / Registry (import): 1 referências.
+      - Referências sem componente individual associado: 0.
+      - `packages/orbit-core/src/calendar/microsoft-graph.ts` → `packages/orbit-core/src/db.ts` (import).
+      - `packages/orbit-core/src/calendar/microsoft-graph.ts` → `packages/orbit-core/src/plugins/integration-observation.ts` (import).
+      - `packages/orbit-core/src/calendar/microsoft-graph.ts` → `packages/orbit-core/src/public-api-url.ts` (import).
+      - `packages/orbit-core/src/calendar/microsoft-graph.ts` → `packages/orbit-core/src/secrets.ts` (import).
+      - `forge/app/apps/api/src/calendar/microsoft-graph.ts` → `packages/orbit-core/src/calendar/microsoft-graph.ts` (projection).
+      - `packages/orbit-core/src/calendar/microsoft-subscriptions.ts` → `packages/orbit-core/src/calendar/microsoft-graph.ts` (import).
+      - `packages/orbit-core/src/calendar/microsoft-teams.plugin.ts` → `packages/orbit-core/src/calendar/microsoft-graph.ts` (import).
+      - `packages/orbit-core/src/calendar/outlook-calendar.plugin.ts` → `packages/orbit-core/src/calendar/microsoft-graph.ts` (import).
+      - `products/gastro-oceanica/app/apps/api/src/calendar/microsoft-graph.ts` → `packages/orbit-core/src/calendar/microsoft-graph.ts` (projection).
+    - Declarações de fonte: 5 símbolos, 3 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
+      - type MicrosoftCapability · `packages/orbit-core/src/calendar/microsoft-graph.ts:11`.
+      - type MicrosoftTokens · `packages/orbit-core/src/calendar/microsoft-graph.ts:19`.
+      - type MicrosoftConnection · `packages/orbit-core/src/calendar/microsoft-graph.ts:22`.
+      - class MicrosoftGraphError · `packages/orbit-core/src/calendar/microsoft-graph.ts:35`.
+      - class MicrosoftGraphClient · `packages/orbit-core/src/calendar/microsoft-graph.ts:90`.
+    - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
+    - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
+    - Métricas disponíveis: OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.
 - **Gastro Oceânica** · `gastro` · implemented
   - Responsabilidade: Hospedar funcionalidades clínicas da Gastro Oceânica.
   - Entrada esperada: Operações clínicas autorizadas
@@ -3979,11 +4271,11 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
   - Dependências mapeadas: sem dependências individuais registradas (observed-static)
   - Relações de entrada: Plugins, Product Registry, Orbita Knowledge Engine
   - Relações de saída e consumidores previstos: Dashboard
-  - Evidências e histórico de entregas: [GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json](<GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json>), [GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json](<GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json>), [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json](<GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json>), [GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json](<GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json>), [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+  - Evidências e histórico de entregas: [GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json](<GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json>), [GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json](<GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json>), [GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json](<GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json>), [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json](<GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json>), [GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json](<GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json>), [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
   - Componentes de telemetria: sem vínculo direto mapeado
   - Composição: Domínio / regras de negócio
   - Regras arquiteturais aprovadas: Preservar as regras clínicas, os campos e a lógica de negócio preexistentes; isolar dados e autorização por produto.
-  - Dependências de código observadas: 820 arquivos no escopo, 51 entradas, 605 saídas e 1471 relações internas.
+  - Dependências de código observadas: 853 arquivos no escopo, 51 entradas, 638 saídas e 1666 relações internas.
     - Referências sem componente individual associado: 0.
     - `products/gastro-oceanica/app/apps/api/core-version.json` → `packages/orbit-core/core-version.json` (projection).
     - `products/gastro-oceanica/app/apps/api/dev-watch-core.mjs` → `packages/orbit-core/src/dev-watch-core.mjs` (projection).
@@ -3995,7 +4287,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - `packages/orbit-cards/src/cards-succession.ts` → `products/gastro-oceanica/app/apps/api/src/access/access.ts` (projected-import).
     - `packages/orbit-core/src/access/access-engine.ts` → `products/gastro-oceanica/app/apps/api/src/access/access-host-policy.ts` (projected-import).
     - `packages/orbit-core/src/access/auth-email-change.ts` → `products/gastro-oceanica/app/apps/api/src/access/access.ts` (projected-import).
-  - Declarações de fonte: 2382 símbolos, 563 interfaces/tipos, 490 rotas declaradas, 763 declarações de schema e 58 definições de plugin no escopo.
+  - Declarações de fonte: 2486 símbolos, 594 interfaces/tipos, 490 rotas declaradas, 776 declarações de schema e 58 definições de plugin no escopo.
     - function watchSharedProjectionLock · `products/gastro-oceanica/app/apps/api/dev-watch-core.mjs:6`.
     - function startDevelopmentApiSupervisor · `products/gastro-oceanica/app/apps/api/dev-watch-core.mjs:14`.
     - default default · `products/gastro-oceanica/app/apps/api/eslint.config.mjs:4`.
@@ -4035,7 +4327,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Componentes de telemetria: sem vínculo direto mapeado
     - Composição: componente folha
     - Regras arquiteturais aprovadas: Preservar as regras clínicas, os campos e a lógica de negócio preexistentes; isolar dados e autorização por produto.
-    - Dependências de código observadas: 464 arquivos no escopo, 46 entradas, 438 saídas e 1102 relações internas.
+    - Dependências de código observadas: 488 arquivos no escopo, 46 entradas, 462 saídas e 1187 relações internas.
       - Referências sem componente individual associado: 0.
       - `products/gastro-oceanica/app/apps/api/src/access/access-contract.spec.ts` → `packages/orbit-core/src/access/access-contract.spec.ts` (projection).
       - `products/gastro-oceanica/app/apps/api/src/access/access-engine.spec.ts` → `packages/orbit-core/src/access/access-engine.spec.ts` (projection).
@@ -4047,7 +4339,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - `packages/orbit-cards/src/cards-succession.ts` → `products/gastro-oceanica/app/apps/api/src/access/access.ts` (projected-import).
       - `packages/orbit-core/src/access/access-engine.ts` → `products/gastro-oceanica/app/apps/api/src/access/access-host-policy.ts` (projected-import).
       - `packages/orbit-core/src/access/auth-email-change.ts` → `products/gastro-oceanica/app/apps/api/src/access/access.ts` (projected-import).
-    - Declarações de fonte: 1962 símbolos, 446 interfaces/tipos, 490 rotas declaradas, 0 declarações de schema e 58 definições de plugin no escopo.
+    - Declarações de fonte: 2062 símbolos, 477 interfaces/tipos, 490 rotas declaradas, 0 declarações de schema e 58 definições de plugin no escopo.
       - variable permissions · `products/gastro-oceanica/app/apps/api/src/access/access-engine.ts:22`.
       - type AccessRequest · `products/gastro-oceanica/app/apps/api/src/access/access-engine.ts:23`.
       - function deny · `products/gastro-oceanica/app/apps/api/src/access/access-engine.ts:27`.
@@ -4077,12 +4369,12 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
   - Contratos referenciados: `products/rumo/app/apps/api/src/main.ts`, `products/rumo/app/apps/api/src/plugins/rumo-assistant.ts`
   - Dependências mapeadas: sem dependências individuais registradas (observed-static)
   - Relações de entrada: Plugins, Product Registry, Orbita Knowledge Engine
-  - Relações de saída e consumidores previstos: Agentes operacionais, Dashboard, Calendário Rumo, Cadernos Rumo, Planejador Rumo, Tasks Rumo, Marketplace Rumo
-  - Evidências e histórico de entregas: [GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json](<GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json>), [GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json](<GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json>), [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json](<GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json>), [GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json](<GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json>), [GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json](<GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json>), [GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json](<GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json>), [GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json](<GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json>), [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
+  - Relações de saída e consumidores previstos: Trello, Agentes operacionais, Dashboard, Calendário Rumo, Cadernos Rumo, Planejador Rumo, Tasks Rumo, Marketplace Rumo
+  - Evidências e histórico de entregas: [GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json](<GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json>), [GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json](<GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json>), [GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json](<GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json>), [GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json](<GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json>), [GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json](<GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json>), [GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json](<GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json>), [GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json](<GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json>), [GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json](<GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json>), [GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json](<GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json>), [GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json](<GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json>), [GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json](<GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json>), [GOAL_001_RUNTIME_HOST_VALIDATION.json](<GOAL_001_RUNTIME_HOST_VALIDATION.json>)
   - Componentes de telemetria: sem vínculo direto mapeado
   - Composição: Calendário Rumo, Cadernos Rumo, Planejador Rumo, Tasks Rumo, Marketplace Rumo, Agente nutricional, Pluggy / finanças
   - Regras arquiteturais aprovadas: Manter organização pessoal e Marketplace independentes de integrações externas e IA obrigatórias.
-  - Dependências de código observadas: 868 arquivos no escopo, 53 entradas, 638 saídas e 1605 relações internas.
+  - Dependências de código observadas: 907 arquivos no escopo, 54 entradas, 678 saídas e 1823 relações internas.
     - Referências sem componente individual associado: 0.
     - `products/rumo/app/apps/api/core-version.json` → `packages/orbit-core/core-version.json` (projection).
     - `products/rumo/app/apps/api/dev-watch-core.mjs` → `packages/orbit-core/src/dev-watch-core.mjs` (projection).
@@ -4094,7 +4386,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - `packages/orbit-cards/src/cards-succession.ts` → `products/rumo/app/apps/api/src/access/access.ts` (projected-import).
     - `packages/orbit-core/src/access/access-engine.ts` → `products/rumo/app/apps/api/src/access/access-host-policy.ts` (projected-import).
     - `packages/orbit-core/src/access/auth-email-change.ts` → `products/rumo/app/apps/api/src/access/access.ts` (projected-import).
-  - Declarações de fonte: 2550 símbolos, 605 interfaces/tipos, 544 rotas declaradas, 848 declarações de schema e 62 definições de plugin no escopo.
+  - Declarações de fonte: 2668 símbolos, 640 interfaces/tipos, 546 rotas declaradas, 867 declarações de schema e 62 definições de plugin no escopo.
     - function watchSharedProjectionLock · `products/rumo/app/apps/api/dev-watch-core.mjs:6`.
     - function startDevelopmentApiSupervisor · `products/rumo/app/apps/api/dev-watch-core.mjs:14`.
     - default default · `products/rumo/app/apps/api/eslint.config.mjs:4`.
@@ -4123,7 +4415,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Responsabilidade: Organizar agenda e eventos do Rumo.
     - Entrada esperada: Eventos e permissões
     - Saída esperada: Agenda
-    - Proprietário: `@orbit/core-source` (1.19.188); runtime rumo.
+    - Proprietário: `@orbit/core-source` (1.19.213); runtime rumo.
     - Implementação: `packages/orbit-core/src/calendar/calendar.service.ts`
     - Caminho hierárquico: Rumo / Calendário Rumo
     - Contratos referenciados: `packages/orbit-core/src/calendar/calendar.service.ts`
@@ -4163,7 +4455,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Responsabilidade: Gerenciar cadernos do Rumo.
     - Entrada esperada: Anotações e permissões
     - Saída esperada: Cadernos
-    - Proprietário: `@orbit/core-source` (1.19.188); runtime rumo.
+    - Proprietário: `@orbit/core-source` (1.19.213); runtime rumo.
     - Implementação: `packages/orbit-core/src/plugins/notebooks.ts`
     - Caminho hierárquico: Rumo / Cadernos Rumo
     - Contratos referenciados: `packages/orbit-core/src/plugins/notebooks.ts`
@@ -4197,7 +4489,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Responsabilidade: Gerenciar planejamento pessoal.
     - Entrada esperada: Itens de planejamento
     - Saída esperada: Planejador
-    - Proprietário: `@orbit/core-source` (1.19.188); runtime rumo.
+    - Proprietário: `@orbit/core-source` (1.19.213); runtime rumo.
     - Implementação: `packages/orbit-core/src/planner/planner.plugin.ts`
     - Caminho hierárquico: Rumo / Planejador Rumo
     - Contratos referenciados: `packages/orbit-core/src/planner/planner.plugin.ts`
@@ -4329,11 +4621,11 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
       - Componentes de telemetria: marketplace
       - Composição: Rumo OLX Controller, Operation Ledger, OLX Worker, Chat Service, OAuth OLX, API oficial OLX
       - Regras arquiteturais aprovadas: Conciliar operações assentadas no ledger com estado externo observado, respeitando autenticação e escopo. Manter organização pessoal e Marketplace independentes de integrações externas e IA obrigatórias.
-      - Dependências de código observadas: 11 arquivos no escopo, 14 entradas, 26 saídas e 12 relações internas.
+      - Dependências de código observadas: 11 arquivos no escopo, 14 entradas, 28 saídas e 12 relações internas.
         - Orbit Core (import): 7 referências.
         - Infraestrutura (import): 7 referências.
+        - Plugin SDK / Registry (import): 5 referências.
         - Notifications (import): 3 referências.
-        - Plugin SDK / Registry (import): 3 referências.
         - Spider HTTPS (import): 2 referências.
         - Rumo (import): 2 referências.
         - Rumo (plugin-dependency): 2 referências.
@@ -4353,7 +4645,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - function parseSuggestion · `products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts:5`.
         - class RumoOlxAiAssistance · `products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts:12`.
         - class RumoOlxApiConnection · `products/rumo/app/apps/api/src/plugins/rumo-olx/api-connection.ts:9`.
-        - class RumoOlxBrowserAdapter · `products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts:16`.
+        - class RumoOlxBrowserAdapter · `products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts:17`.
         - POST /olx/suggestions · `products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.controller.ts:22`.
         - POST /olx/products/:id/suggestions · `products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.controller.ts:23`.
         - GET /olx/session · `products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.controller.ts:24`.
@@ -4516,27 +4808,29 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Contratos referenciados: `products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts`
           - Dependências mapeadas: sem dependências individuais registradas (observed-static)
           - Relações de entrada: OLX Worker
-          - Relações de saída e consumidores previstos: Sessão cifrada
-          - Evidências e histórico de entregas: [RUMO_OLX_TEST_REPORT.md](<RUMO_OLX_TEST_REPORT.md>)
-          - Componentes de telemetria: sem vínculo direto mapeado
+          - Relações de saída e consumidores previstos: Coletor de integrações, Sessão cifrada
+          - Evidências e histórico de entregas: [GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json](<GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json>), [RUMO_OLX_TEST_REPORT.md](<RUMO_OLX_TEST_REPORT.md>)
+          - Componentes de telemetria: olx_browser
           - Composição: Sessão cifrada
           - Regras arquiteturais aprovadas: Conciliar operações assentadas no ledger com estado externo observado, respeitando autenticação e escopo. Manter organização pessoal e Marketplace independentes de integrações externas e IA obrigatórias.
-          - Dependências de código observadas: 1 arquivos no escopo, 1 entradas, 4 saídas e 0 relações internas.
+          - Dependências de código observadas: 1 arquivos no escopo, 1 entradas, 5 saídas e 0 relações internas.
             - Infraestrutura (import): 1 referências.
             - Spider HTTPS (import): 1 referências.
             - Operation Ledger / Snapshot externo (import): 1 referências com mais de um componente possível.
             - OLX Worker (import): 1 referências.
+            - Plugin SDK / Registry (import): 1 referências.
             - Referências sem componente individual associado: 0.
             - `products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts` → `products/rumo/app/apps/api/src/db.ts` (import).
             - `products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts` → `products/rumo/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts` (import).
+            - `products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts` → `products/rumo/app/apps/api/src/plugins/integration-observation.ts` (import).
             - `products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts` → `products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts` (import).
             - `products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts` → `products/rumo/app/apps/api/src/plugins/rumo-olx/worker.ts` (import).
             - `products/rumo/app/apps/api/src/main.ts` → `products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts` (import).
           - Declarações de fonte: 1 símbolos, 0 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-            - class RumoOlxBrowserAdapter · `products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts:16`.
+            - class RumoOlxBrowserAdapter · `products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts:17`.
           - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
           - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
-          - Métricas disponíveis: Sem vínculo de telemetria individual registrado.
+          - Métricas disponíveis: OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.
           - **Sessão cifrada** · `olx_session` · partial
             - Responsabilidade: Gerenciar estado de sessão cifrado.
             - Entrada esperada: Sessão autorizada
@@ -4573,15 +4867,15 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
           - Responsabilidade: Realizar solicitações HTTPS permitidas do Spider.
           - Entrada esperada: URL e política de acesso
           - Saída esperada: Resposta HTTPS
-          - Proprietário: `@orbit/core-source` (1.19.188); runtime dev.
+          - Proprietário: `@orbit/core-source` (1.19.213); runtime dev.
           - Implementação: `packages/orbit-core/src/plugins/external-project-spider/secure-web-request.ts`
           - Caminho hierárquico: Rumo / Marketplace Rumo / Rumo OLX / OLX Worker / Spider HTTPS
           - Contratos referenciados: `packages/orbit-core/src/plugins/external-project-spider/secure-web-request.ts`
           - Dependências mapeadas: sem dependências individuais registradas (observed-static)
           - Relações de entrada: OLX Worker
-          - Relações de saída e consumidores previstos: Snapshot externo
-          - Evidências e histórico de entregas: [RUMO_OLX_TEST_REPORT.md](<RUMO_OLX_TEST_REPORT.md>)
-          - Componentes de telemetria: sem vínculo direto mapeado
+          - Relações de saída e consumidores previstos: Coletor de integrações, Snapshot externo
+          - Evidências e histórico de entregas: [GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json](<GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json>), [RUMO_OLX_TEST_REPORT.md](<RUMO_OLX_TEST_REPORT.md>)
+          - Componentes de telemetria: olx_https
           - Composição: componente folha
           - Regras arquiteturais aprovadas: Conciliar operações assentadas no ledger com estado externo observado, respeitando autenticação e escopo. Manter organização pessoal e Marketplace independentes de integrações externas e IA obrigatórias.
           - Dependências de código observadas: 1 arquivos no escopo, 2 entradas, 1 saídas e 0 relações internas.
@@ -4596,7 +4890,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
             - function secureWebRequest · `packages/orbit-core/src/plugins/external-project-spider/secure-web-request.ts:25`.
           - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
           - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
-          - Métricas disponíveis: Sem vínculo de telemetria individual registrado.
+          - Métricas disponíveis: OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.
       - **Chat Service** · `olx_chat` · partial
         - Responsabilidade: Gerenciar integração de conversas OLX.
         - Entrada esperada: Eventos e mensagens autorizadas
@@ -4704,27 +4998,29 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
         - Contratos referenciados: `products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts`
         - Dependências mapeadas: sem dependências individuais registradas (observed-static)
         - Relações de entrada: Webhook OLX, OAuth OLX
-        - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+        - Relações de saída e consumidores previstos: Telemetry Engine
         - Evidências e histórico de entregas: [RUMO_OLX_TEST_REPORT.md](<RUMO_OLX_TEST_REPORT.md>)
-        - Componentes de telemetria: sem vínculo direto mapeado
+        - Componentes de telemetria: olx_official
         - Composição: componente folha
         - Regras arquiteturais aprovadas: Conciliar operações assentadas no ledger com estado externo observado, respeitando autenticação e escopo. Manter organização pessoal e Marketplace independentes de integrações externas e IA obrigatórias.
-        - Dependências de código observadas: 1 arquivos no escopo, 3 entradas, 1 saídas e 0 relações internas.
+        - Dependências de código observadas: 1 arquivos no escopo, 3 entradas, 2 saídas e 0 relações internas.
           - Spider HTTPS (import): 1 referências.
+          - Plugin SDK / Registry (import): 1 referências.
           - Referências sem componente individual associado: 0.
           - `products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts` → `products/rumo/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts` (import).
+          - `products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts` → `products/rumo/app/apps/api/src/plugins/integration-observation.ts` (import).
           - `products/rumo/app/apps/api/src/main.ts` → `products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts` (import).
           - `products/rumo/app/apps/api/src/plugins/rumo-olx/api-connection.ts` → `products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts` (import).
           - `products/rumo/app/apps/api/src/plugins/rumo-olx/chat-service.ts` → `products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts` (import).
         - Declarações de fonte: 6 símbolos, 4 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-          - type OlxTransport · `products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts:4`.
-          - type OlxImportAd · `products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts:5`.
-          - type ImportResult · `products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts:6`.
-          - type ImportStatus · `products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts:7`.
-          - class OlxClientError · `products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts:8`.
+          - type OlxTransport · `products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts:5`.
+          - type OlxImportAd · `products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts:6`.
+          - type ImportResult · `products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts:7`.
+          - type ImportStatus · `products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts:8`.
+          - class OlxClientError · `products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts:9`.
         - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
         - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
-        - Métricas disponíveis: Sem vínculo de telemetria individual registrado.
+        - Métricas disponíveis: OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.
   - **Agente nutricional** · `rumo_nutrition` · partial
     - Responsabilidade: Prestar assistência nutricional dentro do escopo do Rumo.
     - Entrada esperada: Dados nutricionais autorizados
@@ -4774,23 +5070,25 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - Contratos referenciados: `products/rumo/app/apps/api/src/plugins/pluggy-client.ts`
     - Dependências mapeadas: sem dependências individuais registradas (observed-static)
     - Relações de entrada: Agentes operacionais
-    - Relações de saída e consumidores previstos: ausentes no fluxo registrado
+    - Relações de saída e consumidores previstos: Telemetry Engine
     - Evidências e histórico de entregas: [GOAL_007_REPORT.md](<GOAL_007_REPORT.md>)
-    - Componentes de telemetria: sem vínculo direto mapeado
+    - Componentes de telemetria: rumo_finance
     - Composição: componente folha
     - Regras arquiteturais aprovadas: Manter organização pessoal e Marketplace independentes de integrações externas e IA obrigatórias.
-    - Dependências de código observadas: 1 arquivos no escopo, 1 entradas, 1 saídas e 0 relações internas.
+    - Dependências de código observadas: 1 arquivos no escopo, 1 entradas, 2 saídas e 0 relações internas.
+      - Plugin SDK / Registry (import): 1 referências.
       - Rumo (import): 1 referências.
       - Referências sem componente individual associado: 0.
       - `products/rumo/app/apps/api/src/plugins/pluggy-client.ts` → `products/rumo/app/apps/api/src/plugins/finance-provider.contract.ts` (import).
+      - `products/rumo/app/apps/api/src/plugins/pluggy-client.ts` → `products/rumo/app/apps/api/src/plugins/integration-observation.ts` (import).
       - `products/rumo/app/apps/api/src/plugins/rumo-finance.ts` → `products/rumo/app/apps/api/src/plugins/pluggy-client.ts` (import).
     - Declarações de fonte: 3 símbolos, 0 interfaces/tipos, 0 rotas declaradas, 0 declarações de schema e 0 definições de plugin no escopo.
-      - class PluggyClientError · `products/rumo/app/apps/api/src/plugins/pluggy-client.ts:7`.
-      - class PluggyClient · `products/rumo/app/apps/api/src/plugins/pluggy-client.ts:17`.
-      - variable PLUGGY_PRODUCTION_API · `products/rumo/app/apps/api/src/plugins/pluggy-client.ts:125`.
+      - class PluggyClientError · `products/rumo/app/apps/api/src/plugins/pluggy-client.ts:8`.
+      - class PluggyClient · `products/rumo/app/apps/api/src/plugins/pluggy-client.ts:18`.
+      - variable PLUGGY_PRODUCTION_API · `products/rumo/app/apps/api/src/plugins/pluggy-client.ts:135`.
     - Restrições observadas nas declarações: As interfaces, rotas e schemas acima representam as declarações encontradas; regras adicionais exigem investigação semântica.
     - Inventário de fontes: `Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json`.
-    - Métricas disponíveis: Sem vínculo de telemetria individual registrado.
+    - Métricas disponíveis: OAM apresenta eventos por janela, falhas e durações quando persistidas para os componentes instrumentados.
 - **PostgreSQL** · `postgres` · implemented
   - Responsabilidade: Persistir estado relacional isolado por runtime.
   - Entrada esperada: Transações e migrations
@@ -4806,14 +5104,14 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
   - Componentes de telemetria: sem vínculo direto mapeado
   - Composição: componente folha
   - Regras arquiteturais aprovadas: Preservar isolamento dos bancos, integridade transacional, histórico e rastreabilidade de migrations.
-  - Dependências de código observadas: 162 arquivos no escopo, 0 entradas, 36 saídas e 0 relações internas.
+  - Dependências de código observadas: 167 arquivos no escopo, 0 entradas, 41 saídas e 0 relações internas.
     - Referências sem componente individual associado: 0.
     - `forge/app/apps/api/sql/migrations/157_card_revisions.sql` → `packages/orbit-core/sql/migrations/157_card_revisions.sql` (projection).
     - `forge/app/apps/api/sql/migrations/158_workspace_coordination.sql` → `packages/orbit-core/sql/migrations/158_workspace_coordination.sql` (projection).
     - `forge/app/apps/api/sql/migrations/159_isolated_checkouts.sql` → `packages/orbit-core/sql/migrations/159_isolated_checkouts.sql` (projection).
     - `forge/app/apps/api/sql/migrations/160_context_manifests.sql` → `packages/orbit-core/sql/migrations/160_context_manifests.sql` (projection).
     - `forge/app/apps/api/sql/migrations/207_context_bridge_audit.sql` → `packages/orbit-core/sql/migrations/207_context_bridge_audit.sql` (projection).
-  - Declarações de fonte: 1 símbolos, 0 interfaces/tipos, 0 rotas declaradas, 768 declarações de schema e 0 definições de plugin no escopo.
+  - Declarações de fonte: 1 símbolos, 0 interfaces/tipos, 0 rotas declaradas, 787 declarações de schema e 0 definições de plugin no escopo.
     - class Db · `packages/orbit-core/src/db.ts:5`.
     - CREATE TABLE card_execution_configs · `forge/app/apps/api/sql/migrations/001_executable_cards.sql:1`.
     - CREATE TABLE card_runs · `forge/app/apps/api/sql/migrations/001_executable_cards.sql:17`.
@@ -4832,31 +5130,31 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
   - Caminho hierárquico: Serviços externos
   - Contratos referenciados: `forge/app/apps/api/src/plugins/external-project-spider/spider-contract.ts`, `forge/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts`
   - Dependências mapeadas: sem dependências individuais registradas (observed-static)
-  - Relações de entrada: Local Tool Executor, Infraestrutura
+  - Relações de entrada: Trello, Local Tool Executor, Infraestrutura
   - Relações de saída e consumidores previstos: ausentes no fluxo registrado
-  - Evidências e histórico de entregas: [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>)
+  - Evidências e histórico de entregas: [GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json](<GOAL_001_CONNECTION_OBSERVABILITY_EVIDENCE.json>), [GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json](<GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json>)
   - Componentes de telemetria: sem vínculo direto mapeado
   - Composição: componente folha
   - Regras arquiteturais aprovadas: Usar adaptadores e contratos explícitos, autorização e estado externo verificado antes de conciliar.
-  - Dependências de código observadas: 150 arquivos no escopo, 129 entradas, 317 saídas e 166 relações internas.
-    - Orbit Core (import): 97 referências.
+  - Dependências de código observadas: 170 arquivos no escopo, 139 entradas, 385 saídas e 188 relações internas.
+    - Orbit Core (import): 131 referências.
     - Infraestrutura (import): 35 referências.
-    - Adaptadores / Componentes monitorados (import): 23 referências com mais de um componente possível.
-    - Token Budget Manager (import): 6 referências.
-    - Context Manifest (import): 4 referências.
-    - Model Router (import): 4 referências.
+    - Adaptadores / Componentes monitorados (import): 24 referências com mais de um componente possível.
+    - Token Budget Manager (import): 7 referências.
+    - Context Manifest (import): 7 referências.
+    - Agent Registry / Project Context Registry (import): 5 referências com mais de um componente possível.
+    - Context Compiler (import): 5 referências.
+    - Model Router (import): 5 referências.
     - Agente cadastrado e autorizado / Agent Resolution Pipeline / Seleção manual (import): 3 referências com mais de um componente possível.
-    - Agent Registry / Project Context Registry (import): 3 referências com mais de um componente possível.
     - Orbit Core (plugin-dependency): 3 referências.
-    - Context Compiler / Context Compactor (import): 2 referências com mais de um componente possível.
+    - Context Graph (import): 2 referências.
+    - Hybrid RAG / Indexing Engine / Lexical Retrieval (import): 2 referências com mais de um componente possível.
+    - Memory Engine (import): 2 referências.
     - Card e critérios de aceite / Card Version Manager (import): 1 referências com mais de um componente possível.
     - Context Bridge (import): 1 referências.
-    - Context Graph (import): 1 referências.
     - Knowledge Retention (import): 1 referências.
     - Discovery Journal (import): 1 referências.
-    - Hybrid RAG / Indexing Engine / Lexical Retrieval (import): 1 referências com mais de um componente possível.
     - MCP Adapter (import): 1 referências.
-    - Memory Engine (import): 1 referências.
     - Execution Orchestrator / Agente da versão anterior (import): 1 referências com mais de um componente possível.
     - Local Tool Executor (import): 1 referências.
     - Execuções remotas do Workspace (import): 1 referências.
@@ -4871,7 +5169,7 @@ Gerado do Architecture Registry. Os contratos esperados estão separados das evi
     - `forge/app/apps/api/src/access/profile-simulation-plugins.ts` → `forge/app/apps/api/src/plugins/contract.ts` (import).
     - `forge/app/apps/api/src/alexa-orbit/alexa-orbit.plugin.ts` → `forge/app/apps/api/src/plugins/ai/ai.plugin.ts` (plugin-dependency).
     - `forge/app/apps/api/src/alexa-orbit/alexa-orbit.plugin.ts` → `forge/app/apps/api/src/plugins/contract.ts` (import).
-  - Declarações de fonte: 583 símbolos, 129 interfaces/tipos, 121 rotas declaradas, 0 declarações de schema e 52 definições de plugin no escopo.
+  - Declarações de fonte: 659 símbolos, 146 interfaces/tipos, 130 rotas declaradas, 0 declarações de schema e 53 definições de plugin no escopo.
     - variable adopeEventsPlugin · `forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts:76`.
     - class AdopeEventsController · `forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts:88`.
     - variable ORBIT_AI_CARD · `forge/app/apps/api/src/plugins/ai-port.ts:2`.

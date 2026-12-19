@@ -1,3 +1,4 @@
+import {architectureReviews} from '../tools/orbit/architecture/runtime-ownership.mjs';
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {buildCatalog} from '../tools/orbit/catalog.mjs';
@@ -18,6 +19,12 @@ for (const token of ['--orbit-accent', '--orbit-accent-soft', '--orbit-accent-de
   if (!revisionHistory.includes(`var(${token})`)) errors.push(`histórico compartilhado de revisões não usa o token ${token}`);
 }
 const workspaceManifest = JSON.parse(readFileSync(resolve(root, 'orbit.workspace.json'), 'utf8'));
+// Historical hashes may be stale, but malformed references invalidate the whole PSR inventory.
+try {
+  architectureReviews(root, workspaceManifest);
+} catch (error) {
+  errors.push(error.message);
+}
 const persistedRuntimeIds = { forge: 'dev', workspace: 'prod' };
 const productsDirectory = workspaceManifest.productsDirectory || 'products';
 const environments = workspaceManifest.runtimes.map(({id}) => id === 'dev' ? 'forge' : id === 'prod' ? 'workspace' : id);

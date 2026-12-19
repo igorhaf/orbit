@@ -5,7 +5,7 @@ import {openVaultIntegrationCredentials,sealVaultIntegrationCredentials} from '.
 import {SecretVault} from '../secrets';
 import {INTEGRATION_OBSERVER,observedJsonRequest,type IntegrationObserver} from '../plugins/integration-observation';
 
-export const GOOGLE_DRIVE_FILE_SCOPE='https://www.googleapis.com/auth/drive.file';
+export {GOOGLE_DRIVE_FILE_SCOPE} from '../backup-destinations';
 export const GOOGLE_CALENDAR_SCOPES=[
   'https://www.googleapis.com/auth/calendar.events',
   'https://www.googleapis.com/auth/calendar.calendarlist.readonly',

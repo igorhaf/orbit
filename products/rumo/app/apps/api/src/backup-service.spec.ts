@@ -1,3 +1,6 @@
+import {mkdtemp, readFile, readdir, rm, writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {localBackupArchives} from './backup-archive-adapter';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
@@ -42,4 +45,56 @@ test('local backup uses the injected archive implementation without a concrete f
  service.setVaultAvailability(()=>false);
  const result=await service.create('owner',{destination:'local'});
  assert.equal(result.archive,manifest.archive);assert.deepEqual(calls,['manual']);
+});
+
+test('backup options select from a single owner-scoped connection snapshot', async () => {
+  let reads = 0;
+  const connections = {
+    configured: () => true,
+    async available(owner:string, scopes:string[]) {
+      assert.equal(owner, 'owner');
+      assert.deepEqual(scopes, ['https://www.googleapis.com/auth/drive.file']);
+      reads++;
+      return [{id:'first', name:'Drive', pluginId:'google'}];
+    },
+    async token():Promise<string> { throw new Error('unexpected token request'); },
+  };
+  const db = {one:async () => null} as unknown as Db;
+  const service = new BackupService(db, new BackupDestinationRegistry(), connections, 'dev', localBackupArchives);
+  const result = await service.options('owner');
+  assert.equal(reads, 1);
+  assert.equal(result.automatic.connectionId, result.googleConnections[0].id);
+  assert.equal(result.automatic.enabled, true);
+});
+
+test('archive receipt rolls back a failed manifest publication and rechecks local copies', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'orbit-receive-'));
+  t.after(() => rm(root, {recursive:true, force:true}));
+  const destination = join(root, 'copy.enc');
+  const manifest = destination + '.manifest.json';
+  const options = {
+    destination,
+    incompleteMessage:'incomplete',
+    async download(path:string) {
+      await writeFile(path, 'copy');
+      await writeFile(path + '.manifest.json', 'manifest');
+    },
+    async verify(path:string, local:boolean) {
+      assert.equal(await readFile(path, 'utf8'), 'copy');
+      return local;
+    },
+  };
+  await assert.rejects(localBackupArchives.receive({...options, async verify() {
+    await writeFile(manifest, 'other');
+    return false;
+  }}), {code:'EEXIST'});
+  assert.deepEqual(await readdir(root), ['copy.enc.manifest.json']);
+  assert.equal(await readFile(manifest, 'utf8'), 'other');
+  await assert.rejects(localBackupArchives.receive(options), {status:409});
+  await rm(manifest);
+  await assert.rejects(localBackupArchives.receive({...options, async verify(){throw new Error('invalid');}}), /invalid/);
+  assert.deepEqual(await readdir(root), []);
+  assert.equal(await localBackupArchives.receive(options), false);
+  assert.equal(await localBackupArchives.receive({...options, async download(){assert.fail('duplicate download');}}), true);
+  assert.deepEqual((await readdir(root)).sort(), ['copy.enc','copy.enc.manifest.json']);
 });

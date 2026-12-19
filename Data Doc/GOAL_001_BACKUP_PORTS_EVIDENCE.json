@@ -1,0 +1,350 @@
+{
+  "capturedAt": "2026-12-19T09:58:56.230280+00:00",
+  "base": "4b596485aca2c6c347eca3bbc0a1a787d07475e5",
+  "coreGate": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-19T09:58:23.523Z",
+    "fingerprint": "85fca9fc53ddfeb4e26656ce0095c415b389ca59e576b48531a6cfbc133ae6ae",
+    "versions": {
+      "core": "1.19.213",
+      "ui": "1.5.1",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "4b596485aca2c6c347eca3bbc0a1a787d07475e5"
+  },
+  "tests": {
+    "dev-tests": {
+      "pass": 53,
+      "fail": 0,
+      "skipped": 0
+    },
+    "prod-tests": {
+      "pass": 52,
+      "fail": 0,
+      "skipped": 0
+    },
+    "gastro-oceanica-tests": {
+      "pass": 52,
+      "fail": 0,
+      "skipped": 0
+    },
+    "rumo-tests": {
+      "pass": 53,
+      "fail": 0,
+      "skipped": 0
+    },
+    "orbit-tooling-tests": {
+      "pass": 110,
+      "fail": 0,
+      "skipped": 0
+    },
+    "ownership-tests": {
+      "pass": 42,
+      "fail": 0,
+      "skipped": 0
+    },
+    "final-gate": {
+      "pass": 587,
+      "fail": 0,
+      "skipped": 4
+    }
+  },
+  "commands": [
+    [
+      "node",
+      "--import",
+      "tsx",
+      "--test",
+      "--test-concurrency=1",
+      "apps/api/src/attachment-backup.spec.ts",
+      "apps/api/src/backup-service.spec.ts",
+      "apps/api/src/calendar/calendar.spec.ts",
+      "apps/api/src/calendar/microsoft-calendar.spec.ts",
+      "apps/api/src/config-backup.spec.ts",
+      "apps/api/src/database-backup.spec.ts",
+      "apps/api/src/env-settings.spec.ts",
+      "apps/api/src/google/backup.spec.ts",
+      "apps/api/src/mail/mail.spec.ts",
+      "apps/api/src/plugins/vault/vault.spec.ts"
+    ],
+    [
+      "node",
+      "--import",
+      "tsx",
+      "--test",
+      "--test-concurrency=1",
+      "apps/api/src/attachment-backup.spec.ts",
+      "apps/api/src/backup-service.spec.ts",
+      "apps/api/src/calendar/calendar.spec.ts",
+      "apps/api/src/calendar/microsoft-calendar.spec.ts",
+      "apps/api/src/config-backup.spec.ts",
+      "apps/api/src/database-backup.spec.ts",
+      "apps/api/src/env-settings.spec.ts",
+      "apps/api/src/google/backup.spec.ts",
+      "apps/api/src/mail/mail.spec.ts",
+      "apps/api/src/plugins/vault/vault.spec.ts"
+    ],
+    [
+      "node",
+      "--import",
+      "tsx",
+      "--test",
+      "--test-concurrency=1",
+      "apps/api/src/attachment-backup.spec.ts",
+      "apps/api/src/backup-service.spec.ts",
+      "apps/api/src/calendar/calendar.spec.ts",
+      "apps/api/src/calendar/microsoft-calendar.spec.ts",
+      "apps/api/src/config-backup.spec.ts",
+      "apps/api/src/database-backup.spec.ts",
+      "apps/api/src/env-settings.spec.ts",
+      "apps/api/src/google/backup.spec.ts",
+      "apps/api/src/mail/mail.spec.ts",
+      "apps/api/src/plugins/vault/vault.spec.ts"
+    ],
+    [
+      "node",
+      "--import",
+      "tsx",
+      "--test",
+      "--test-concurrency=1",
+      "apps/api/src/attachment-backup.spec.ts",
+      "apps/api/src/backup-service.spec.ts",
+      "apps/api/src/calendar/calendar.spec.ts",
+      "apps/api/src/calendar/microsoft-calendar.spec.ts",
+      "apps/api/src/config-backup.spec.ts",
+      "apps/api/src/database-backup.spec.ts",
+      "apps/api/src/env-settings.spec.ts",
+      "apps/api/src/google/backup.spec.ts",
+      "apps/api/src/mail/mail.spec.ts",
+      "apps/api/src/plugins/vault/vault.spec.ts"
+    ],
+    [
+      "node",
+      "--test",
+      "--test-concurrency=1",
+      "tools/orbit/catalog.test.mjs",
+      "tools/orbit/core-environment.test.mjs",
+      "tools/orbit/desired-state.test.mjs",
+      "tools/orbit/generate.test.mjs",
+      "tools/orbit/integration-gate.test.mjs",
+      "tools/orbit/knowledge.test.mjs",
+      "tools/orbit/plan.test.mjs",
+      "tools/orbit/preflight.test.mjs",
+      "tools/orbit/reconcile.test.mjs",
+      "tools/orbit/verify.test.mjs"
+    ],
+    [
+      "node",
+      "--test",
+      "tools/orbit/architecture/runtime-ownership.test.mjs",
+      "tools/orbit/preflight.test.mjs",
+      "tools/orbit/shared.test.mjs",
+      "tools/orbit/registry-foundation.test.mjs"
+    ],
+    [
+      "node",
+      "tools/orbit/cli.mjs",
+      "core",
+      "verify",
+      "--run"
+    ]
+  ],
+  "types": [
+    "dev",
+    "prod",
+    "rumo"
+  ],
+  "sources": {
+    "forge/app/apps/api/src/main.ts": "cfebd4d4a5d3e61b74ac8eb648407a6f6b95efa1b6850929afdd096da36a2a86",
+    "packages/orbit-core/src/backup-archive-adapter.ts": "a1fa3d83480c84d5853d5e57832acfbe015279ab13fa897239e2fc8d4eab44d7",
+    "packages/orbit-core/src/backup-archives.ts": "747981db9d70df2d4f00d6cd4f351f48169cce67220d3ea2079f684982987be7",
+    "packages/orbit-core/src/backup-destinations.ts": "9d4986cb40e69411be64d1eaf4fe8a27701ed408d8292eb6b5c6c2bd4fd0b2d5",
+    "packages/orbit-core/src/backup-service.spec.ts": "864e26c171c7cf13910eb26763b23908b08a564e44d3b61c194922f22d5c0e95",
+    "packages/orbit-core/src/backup-service.ts": "a07b5bea9111eaa82fc0ac4756c3910b295230d491c0243c7c39171a18745603",
+    "packages/orbit-core/src/google/credentials.ts": "2e60a08898f15999d01dc9c25058b6d5f4484d56b92c0b43696578e3b8485bc7",
+    "products/gastro-oceanica/app/apps/api/src/main.ts": "f5286ad42486736cfe7cdb2681b88178c499a0ab02921bb2713c328f8fa205f2",
+    "products/rumo/app/apps/api/src/main.ts": "f514a0ce414472cb00dc9672a85349d72ee779df869b0f85bdfad2a5c38408a2",
+    "tools/orbit/dependency-cycles.mjs": "4a22ecdc70bf82f6d067e10cadcd61d2e1e838a8a6993be59143cb09c455febb",
+    "workspace/app/apps/api/src/main.ts": "cf2331d7c04f4eed11713117a33a99128d6290c48c53bc114799d7eb8e3338cc",
+    "scripts/verify-plugin-compatibility.mjs": "5319f4e9b89c7bc6894b3c77b0f2b1058d7f2e0bb755154ae4ffdb43055ce873",
+    "tools/orbit/architecture/runtime-ownership.mjs": "3d185561d4b1ba6222afa5f699595a839805d108c39c03cac906059bef6125aa",
+    "tools/orbit/architecture/runtime-ownership.test.mjs": "c3cca7a1c1671da90141b74ade51ed46d77312769bd7ee636cc6b43de70c88a0"
+  },
+  "impact": {
+    "status": "recorded",
+    "eventId": "8780e7bd-5295-4eac-b8e8-af385327929a",
+    "observation": {
+      "schemaVersion": 1,
+      "eventId": "8780e7bd-5295-4eac-b8e8-af385327929a",
+      "durationMs": 8621,
+      "component": "da",
+      "phase": "semantic_impact_analyzed",
+      "status": "recorded",
+      "runtimeId": null,
+      "referenceHash": "bffe8552b37ece71fee4df9cc67ce7fb4359d13365093b8b619973391c0a9c68",
+      "counters": {
+        "changedFiles": 11,
+        "impactedFiles": 164,
+        "affectedRuntimes": 4,
+        "affectedPluginReferences": 16,
+        "recommendedChecks": 10,
+        "unknownFiles": 0,
+        "changedSymbols": 29,
+        "contractChanges": 12,
+        "implementationChanges": 23,
+        "structuralUnavailable": 0,
+        "changedMigrations": 0,
+        "projectedFiles": 124,
+        "unitTests": 40,
+        "integrationTests": 8,
+        "browserTests": 0,
+        "toolingTests": 10,
+        "classifiedBehaviorChanges": 14,
+        "unclassifiedBehaviorChanges": 9,
+        "conditionChanges": 9,
+        "returnChanges": 10,
+        "errorHandlingChanges": 7,
+        "callChanges": 11,
+        "assignmentChanges": 13,
+        "asyncControlChanges": 10,
+        "semanticResolvedSymbols": 0,
+        "semanticEquivalentSymbols": 0,
+        "semanticChangedSymbols": 0,
+        "semanticReviewRequired": 23,
+        "semanticGuardProofs": 0,
+        "semanticPartitionCases": 0,
+        "semanticEvaluatedCases": 0,
+        "semanticReviewGroups": 23,
+        "semanticAvoidedReviews": 0,
+        "structuralPairsParsed": 11,
+        "structuralPairsReused": 0
+      }
+    }
+  },
+  "optionsFixture": {
+    "before": {
+      "settings": 2,
+      "connections": 2
+    },
+    "after": {
+      "settings": 1,
+      "connections": 1
+    },
+    "sameResult": true,
+    "constructorTokensVerified": true
+  },
+  "fixtureScope": "BackupService.options, Forge, Drive habilitado, uma conexão sintética, sem seleção salva. Comparação do serviço TypeScript na base Git e na árvore de trabalho, mesmos dublês de banco e conexão. Contagem de leituras de plugin_settings e chamadas a available. Metadados de injeção conferidos.",
+  "ownership": {
+    "reviewed": 46,
+    "pending": [],
+    "recoveredReferences": 4,
+    "originalCommits": [
+      "94a00fa8",
+      "fb0866ef"
+    ]
+  },
+  "dsr": {
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "psrStatus": "WARN",
+    "runtimeHealth": {
+      "status": "aligned",
+      "scope": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ],
+      "authority": "local-http-authenticated-catalog-lifecycle-read-only-db"
+    },
+    "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+    "promotionReady": false,
+    "limitations": [
+      "live-state-not-fully-verified",
+      "catalog-excludes-hidden-plugins",
+      "automatic-actions-require-a-verified-write-plan",
+      "other-actions-require-independent-review"
+    ]
+  },
+  "discrepancies": 0,
+  "oam": "available",
+  "functional": [
+    {
+      "runtime": "dev",
+      "observedAt": "2026-12-19T09:52:45.297Z",
+      "fingerprint": "782d3a74cc268f9156b2e55a384c2d15a057126a442c67ca3280fbbcbfb80586",
+      "plugins": 63,
+      "active": 45,
+      "recordKinds": 18,
+      "actions": 73,
+      "reviewedRules": 24,
+      "staleRules": 0,
+      "overviewBytes": 58980,
+      "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "prod",
+      "observedAt": "2026-12-19T09:52:45.808Z",
+      "fingerprint": "392e9cbbf3c87da5c9c61dc48916b608819b046d74a1766fa308e14c7fb28569",
+      "plugins": 36,
+      "active": 36,
+      "recordKinds": 18,
+      "actions": 12,
+      "reviewedRules": 23,
+      "staleRules": 0,
+      "overviewBytes": 42571,
+      "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/prod/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "observedAt": "2026-12-19T09:52:45.907Z",
+      "fingerprint": "4548f025a0d7307128ff4f8d7fa2a7997e2c28930f9f2b64952e1a85babbf5c5",
+      "plugins": 31,
+      "active": 31,
+      "recordKinds": 35,
+      "actions": 1,
+      "reviewedRules": 8,
+      "staleRules": 0,
+      "overviewBytes": 36905,
+      "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "rumo",
+      "observedAt": "2026-12-19T09:52:47.142Z",
+      "fingerprint": "e1c544a99cb105e0dcddaedf57a0f3ed88b24a730a1523d602fd28f1de6324e6",
+      "plugins": 37,
+      "active": 37,
+      "recordKinds": 18,
+      "actions": 2,
+      "reviewedRules": 15,
+      "staleRules": 0,
+      "overviewBytes": 33179,
+      "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/rumo/overview.md",
+      "reused": false
+    }
+  ],
+  "inventory": {
+    "classified": 2997,
+    "total": 4309,
+    "pendingGroups": 415,
+    "cycles": "passed",
+    "boundaries": "passed",
+    "flows": 25
+  },
+  "limitations": [
+    "As contagens incluem execuções repetidas entre suítes. Três testes do Core dependem do papel de produto e um de DATABASE_URL para esquema temporário.",
+    "O PSR registrou a árvore em alteração e avisos de imports de IA. A leitura de saúde não comprova o carregamento do novo código nos processos ativos.",
+    "Teste local de transferência e de falha de publicação, sem transação em conta Google externa."
+  ]
+}

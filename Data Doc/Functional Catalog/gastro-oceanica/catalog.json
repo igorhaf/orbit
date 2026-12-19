@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "gastro-oceanica",
   "directory": "Data Doc/Functional Catalog/gastro-oceanica",
-  "sourceCommit": "5ef5efa795109575c860080d64d100211fd97609",
-  "coreSourceVersion": "1.19.212",
+  "sourceCommit": "4b596485aca2c6c347eca3bbc0a1a787d07475e5",
+  "coreSourceVersion": "1.19.213",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -7317,6 +7317,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "52c715152124ecd354edb832dba714b1dc0f0d4b9e10e825d9508934941bd409",
-  "capturedAt": "2026-12-19T09:45:13.942Z"
+  "fingerprint": "4548f025a0d7307128ff4f8d7fa2a7997e2c28930f9f2b64952e1a85babbf5c5",
+  "capturedAt": "2026-12-19T09:52:45.904Z"
 }

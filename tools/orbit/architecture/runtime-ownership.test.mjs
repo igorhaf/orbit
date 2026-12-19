@@ -46,4 +46,6 @@ test('explicit runtime ownership requires the exact reviewed copies and current 
   const stale=classifyRuntimeOwnership(f.root,config,[{path,copies}])[0].ownership;
   assert.equal(stale.status,'pending');
   assert.equal(stale.staleArchitectureReview,true);
+  config.runtimeOwnershipReviews[0].evidence.push('missing-hash.json');
+  assert.throws(() => classifyRuntimeOwnership(f.root,config,[{path,copies}]), /Malformed runtime ownership evidence/);
 });

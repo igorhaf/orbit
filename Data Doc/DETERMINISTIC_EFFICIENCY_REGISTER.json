@@ -752,6 +752,17 @@
       "evidence": [
         "Data Doc/GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "backup-options-single-owner-snapshot",
+      "scope": "Leituras de configuração do plugin e de conexões disponíveis por chamada de BackupService.options na fixture Forge com Drive habilitado e uma conexão.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 4,
+      "after": 2,
+      "evidence": [
+        "Data Doc/GOAL_001_BACKUP_PORTS_EVIDENCE.json"
+      ]
     }
   ]
 }

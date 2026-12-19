@@ -1767,3 +1767,9 @@ Prompts 1.0.40 foi projetado em Forge, Workspace, Rumo e Gastro. Foram aprovados
 41 testes focais e 85 de regressão aprovados. Uma referência indevida à AST em análise de ciclos falhou durante o desenvolvimento e foi corrigida antes da repetição. Gate Forge/Core aprovado, com 9 testes de scaffold e 576 do Core aprovados, 4 ignorados. Lint e build da API Gastro aprovados. A observação do DA registrou nove símbolos reais sujeitos a revisão.
 
 Base `5ef5efa7`. Evidências em [GOAL_001_DISPATCH_EVIDENCE.json](GOAL_001_DISPATCH_EVIDENCE.json).
+
+## 2026-12-19 · GOAL 001 · Portas de backup e propriedade dos ambientes
+
+A correção de quatro referências históricas de evidência recuperou a leitura de propriedade no PSR. O gate passou a validar referências mesmo após um hash histórico vencido. Foram revisadas a composição das quatro APIs, duas variantes de testes de Trello e a página de Grupos por produto. DSR V32 sem divergências e saúde alinhada. A comparação de consultas exigiu repetir o ensaio com o tsconfig de decorators da API.
+
+Base `4b596485`. [Evidências](GOAL_001_BACKUP_PORTS_EVIDENCE.json).

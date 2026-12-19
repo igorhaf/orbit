@@ -1463,3 +1463,9 @@ A configuração de IA do quadro passou de quatro implementações idênticas pa
 O inventário classificou mais 37 fontes de apresentação e passou nos controles de ciclos e fronteiras. A atualização dos catálogos preservou as regras de negócio e renovou as referências do OKE. O DA mantém revisão de efeitos complexos. A medição real deste lote registrou zero revisões evitadas.
 
 Base `5ef5efa7`. Evidências em [GOAL_001_DISPATCH_EVIDENCE.json](GOAL_001_DISPATCH_EVIDENCE.json).
+
+## 2026-12-19 · GOAL 001 · Portas de backup e propriedade dos ambientes
+
+Core 1.19.213 removeu os imports de sistema de arquivos e do adaptador Google no serviço de backup. A consulta de opções passou de quatro leituras para duas em fixture de resultado idêntico. O PSR reconheceu 46 revisões e o OAM retornou disponível. A medição cobre a amostra local e a validação externa continua pendente.
+
+Base `4b596485`. [Evidências](GOAL_001_BACKUP_PORTS_EVIDENCE.json).

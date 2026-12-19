@@ -1761,3 +1761,9 @@ As fachadas de Prompts compõem configuração transacional, histórico de Cards
 O analisador compara retornos puros de switch com seletores literais, queda entre casos e break local. Aceita referências const iniciais simples e usa os valores de um parâmetro finito como limites do outro. Duas entradas ilimitadas, efeitos externos e caminhos incompletos requerem revisão. Guardas após possível mutação têm escopo restrito ao operando avaliado. O inventário reutiliza uma árvore sintática na inspeção de tipos e reexportações por conteúdo e extensão.
 
 Base `5ef5efa7`. Evidências em [GOAL_001_DISPATCH_EVIDENCE.json](GOAL_001_DISPATCH_EVIDENCE.json).
+
+## 2026-12-19 · GOAL 001 · Portas de backup e propriedade dos ambientes
+
+BackupService usa BACKUP_CONNECTIONS com useExisting para a instância de credenciais de cada host. BackupArchives.receive recebe o destino e as rotinas de transferência e validação. O adaptador verifica o par local ou cria uma área temporária, publica por links exclusivos e desfaz a primeira publicação se falhar a segunda. A autorização de proprietário e a identidade de anexos ficam no serviço. A seleção automática nas opções reutiliza a lista do mesmo proprietário durante a chamada.
+
+Base `4b596485`. [Evidências](GOAL_001_BACKUP_PORTS_EVIDENCE.json).
