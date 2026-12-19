@@ -477,6 +477,17 @@
       "evidence": [
         "Data Doc/GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "computed-module-source-review-sites",
+      "scope": "Dois carregamentos calculados do runtime-health antes sem candidatos declarados, agora resolvidos pelo contrato usado pelo carregador e pelo inventário.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 2,
+      "after": 0,
+      "evidence": [
+        "Data Doc/GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json"
+      ]
     }
   ]
 }

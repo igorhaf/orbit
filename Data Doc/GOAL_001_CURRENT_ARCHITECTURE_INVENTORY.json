@@ -4,15 +4,16 @@
   "readOnly": true,
   "runtime": "all",
   "scan": {
-    "files": 2560,
-    "parsed": 779,
+    "files": 2561,
+    "parsed": 780,
     "reused": 1781
   },
-  "sourceFingerprint": "84cfbfc6f9c07a49d1b8460606152199f8852759b39141552ce9fed54a2d32ce",
-  "nodes": 4109,
-  "edges": 10029,
+  "sourceFingerprint": "a3842743659bc7b02c7d805ba2365526ed55a7426cb4b92fbb9ccd596564ee68",
+  "nodes": 4110,
+  "edges": 10036,
   "edgeCounts": {
-    "import": 6975,
+    "import": 6977,
+    "configured-module": 5,
     "projection": 2497,
     "projected-import": 377,
     "plugin-dependency": 180
@@ -51,6 +52,12 @@
     {
       "from": "engineering",
       "to": "api",
+      "kind": "configured-module",
+      "count": 4
+    },
+    {
+      "from": "engineering",
+      "to": "api",
       "kind": "import",
       "count": 1
     },
@@ -58,13 +65,19 @@
       "from": "engineering",
       "to": "engineering",
       "kind": "import",
-      "count": 104
+      "count": 106
     },
     {
       "from": "engineering",
       "to": "execution",
       "kind": "import",
       "count": 9
+    },
+    {
+      "from": "engineering",
+      "to": "plugins",
+      "kind": "configured-module",
+      "count": 1
     },
     {
       "from": "execution",
@@ -515,14 +528,38 @@
     {
       "from": "Orbit CLI",
       "to": "dev",
+      "kind": "configured-module",
+      "count": 1
+    },
+    {
+      "from": "Orbit CLI",
+      "to": "dev",
       "kind": "import",
       "count": 3
     },
     {
       "from": "Orbit CLI",
+      "to": "gastro-oceanica",
+      "kind": "configured-module",
+      "count": 1
+    },
+    {
+      "from": "Orbit CLI",
       "to": "Orbit CLI",
       "kind": "import",
-      "count": 102
+      "count": 104
+    },
+    {
+      "from": "Orbit CLI",
+      "to": "prod",
+      "kind": "configured-module",
+      "count": 2
+    },
+    {
+      "from": "Orbit CLI",
+      "to": "rumo",
+      "kind": "configured-module",
+      "count": 1
     },
     {
       "from": "prod",
@@ -618,7 +655,9 @@
   "unresolvedLocalCount": 0,
   "computedModuleReview": {
     "count": 2,
-    "files": 1
+    "files": 1,
+    "configuredSites": 2,
+    "unresolvedSites": 0
   },
   "resolvedThroughProjection": 224,
   "outsideProjectCount": 0,
@@ -690,7 +729,7 @@
     "yaml": 10
   },
   "limitations": [
-    "Literal import references and declared plugin dependencies; syntactically computed import/require locations are reported without inferred targets. Indirect loaders, database and remote runtime interactions require separate evidence.",
+    "Literal imports, declared plugin dependencies and configured module candidates are inventoried. Configured candidates are conservative edges; actual target execution, indirect loaders, database and remote interactions require separate evidence.",
     "Layer labels reflect observed file paths. Only declared modules are identified as domain, application, ports or adapters."
   ],
   "duplicateCandidates": {
@@ -707,10 +746,10 @@
   },
   "contractInventory": {
     "declarationScan": {
-      "files": 2560,
-      "parsed": 779
+      "files": 2561,
+      "parsed": 780
     },
-    "declarations": 12191,
+    "declarations": 12194,
     "routes": 2335,
     "unresolvedRoutePaths": 0,
     "schemaDeclarations": 3340,
@@ -2922,7 +2961,7 @@
       "source": "workspace/app/apps/api/src/plugins/environment-management",
       "files": 11,
       "outgoing": 10,
-      "incoming": 11,
+      "incoming": 12,
       "internal": 13,
       "outgoingSample": [
         {
@@ -2966,6 +3005,12 @@
           ]
         },
         {
+          "from": "tools/orbit/runtime-health.mjs",
+          "to": "workspace/app/apps/api/src/plugins/environment-management/runtime/model.ts",
+          "kind": "configured-module",
+          "specifier": "workspace-registry"
+        },
+        {
           "from": "workspace/app/apps/api/src/main.ts",
           "to": "workspace/app/apps/api/src/plugins/environment-management/ai-economy.plugin.ts",
           "kind": "import",
@@ -2982,12 +3027,6 @@
           "to": "workspace/app/apps/api/src/plugins/environment-management/environment-management.plugin.ts",
           "kind": "import",
           "specifier": "./plugins/environment-management/environment-management.plugin"
-        },
-        {
-          "from": "workspace/app/apps/api/src/main.ts",
-          "to": "workspace/app/apps/api/src/plugins/environment-management/environment-management.ts",
-          "kind": "import",
-          "specifier": "./plugins/environment-management/environment-management"
         }
       ],
       "componentDependencies": [
@@ -3200,7 +3239,7 @@
       "source": "workspace/app/apps/api/src/plugins/environment-management",
       "files": 11,
       "outgoing": 10,
-      "incoming": 11,
+      "incoming": 12,
       "internal": 13,
       "outgoingSample": [
         {
@@ -3244,6 +3283,12 @@
           ]
         },
         {
+          "from": "tools/orbit/runtime-health.mjs",
+          "to": "workspace/app/apps/api/src/plugins/environment-management/runtime/model.ts",
+          "kind": "configured-module",
+          "specifier": "workspace-registry"
+        },
+        {
           "from": "workspace/app/apps/api/src/main.ts",
           "to": "workspace/app/apps/api/src/plugins/environment-management/ai-economy.plugin.ts",
           "kind": "import",
@@ -3260,12 +3305,6 @@
           "to": "workspace/app/apps/api/src/plugins/environment-management/environment-management.plugin.ts",
           "kind": "import",
           "specifier": "./plugins/environment-management/environment-management.plugin"
-        },
-        {
-          "from": "workspace/app/apps/api/src/main.ts",
-          "to": "workspace/app/apps/api/src/plugins/environment-management/environment-management.ts",
-          "kind": "import",
-          "specifier": "./plugins/environment-management/environment-management"
         }
       ],
       "componentDependencies": [
@@ -3618,7 +3657,7 @@
       "source": "forge/app",
       "files": 841,
       "outgoing": 638,
-      "incoming": 57,
+      "incoming": 58,
       "internal": 1572,
       "outgoingSample": [
         {
@@ -3884,7 +3923,7 @@
       "source": "workspace/app",
       "files": 851,
       "outgoing": 620,
-      "incoming": 51,
+      "incoming": 53,
       "internal": 1526,
       "outgoingSample": [
         {
@@ -13120,31 +13159,31 @@
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "diagnosePlugins",
-            "line": 431
+            "line": 453
           },
           {
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "catalogRuntime",
-            "line": 497
+            "line": 519
           },
           {
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "buildCatalog",
-            "line": 571
+            "line": 593
           },
           {
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "analyzeImpact",
-            "line": 608
+            "line": 630
           },
           {
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "execute",
-            "line": 733
+            "line": 761
           }
         ],
         "routeSample": [],
@@ -15118,7 +15157,7 @@
       "source": "products/gastro-oceanica/app",
       "files": 818,
       "outgoing": 603,
-      "incoming": 50,
+      "incoming": 51,
       "internal": 1468,
       "outgoingSample": [
         {
@@ -15372,7 +15411,7 @@
       "source": "products/rumo/app",
       "files": 866,
       "outgoing": 636,
-      "incoming": 52,
+      "incoming": 53,
       "internal": 1602,
       "outgoingSample": [
         {
@@ -17342,7 +17381,7 @@
       "source": "workspace/app/apps/api/src",
       "files": 471,
       "outgoing": 439,
-      "incoming": 31,
+      "incoming": 33,
       "internal": 1120,
       "outgoingSample": [
         {
@@ -17587,7 +17626,7 @@
       "source": "products/gastro-oceanica/app/apps/api/src",
       "files": 462,
       "outgoing": 436,
-      "incoming": 45,
+      "incoming": 46,
       "internal": 1099,
       "outgoingSample": [
         {
@@ -17949,7 +17988,7 @@
       "source": "forge/app/apps/api/src",
       "files": 491,
       "outgoing": 451,
-      "incoming": 37,
+      "incoming": 38,
       "internal": 1218,
       "outgoingSample": [
         {
@@ -20289,7 +20328,7 @@
       "source": "forge/app/apps/api/src",
       "files": 491,
       "outgoing": 451,
-      "incoming": 37,
+      "incoming": 38,
       "internal": 1218,
       "outgoingSample": [
         {
@@ -24687,7 +24726,7 @@
       "reusedAnalyses": 0
     },
     "responsibilityCoverage": {
-      "classified": 2577,
+      "classified": 2578,
       "unclassified": 1532,
       "roles": {
         "infrastructure": 773,
@@ -24699,7 +24738,7 @@
         "api": 21,
         "test": 779,
         "presentation": 567,
-        "engineering": 72
+        "engineering": 73
       },
       "authorities": {
         "reviewed-source-role": 378,
@@ -24708,7 +24747,7 @@
         "typescript-declaration": 27,
         "test-source-convention": 779,
         "framework-view-source": 567,
-        "development-tool-source": 72,
+        "development-tool-source": 73,
         "database-migration-source": 710
       }
     },
@@ -24721,18 +24760,18 @@
   "cycleGate": "passed",
   "boundaryGate": "passed",
   "ok": true,
-  "capturedAt": "2026-12-19T02:33:24.135473+00:00",
-  "baseline": "6070b8c3bb9669f85ed668e5e21376d357bd849c",
+  "capturedAt": "2026-12-19T02:42:03.599650+00:00",
+  "baseline": "636349fa2fcf84f8a92132f7502d3c3a6a2aa2a7",
   "validation": {
     "cycleGate": "passed",
     "boundaryGate": "passed",
     "sharedProjection": "passed",
     "pluginCompatibility": "passed",
-    "interactivePlanningBudget": "Data Doc/GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json"
+    "configuredModuleDependencies": "Data Doc/GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json"
   },
   "knownLimitations": [
-    "Destinos calculados e efeitos semânticos não são inferidos."
+    "As arestas de módulos configurados representam possíveis destinos. Carregadores indiretos e efeitos semânticos exigem evidência própria."
   ],
   "evidenceSources": [],
-  "parseReductionPercent": 69.57
+  "parseReductionPercent": 69.54
 }

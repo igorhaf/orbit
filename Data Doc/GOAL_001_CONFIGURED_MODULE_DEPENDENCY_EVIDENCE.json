@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T02:41:28.019729+00:00",
+  "baselineCommit": "636349fa2fcf84f8a92132f7502d3c3a6a2aa2a7",
+  "coreVersion": "1.19.187",
+  "inventory": {
+    "beforeUnresolvedSites": 2,
+    "after": {
+      "count": 2,
+      "files": 1,
+      "configuredSites": 2,
+      "unresolvedSites": 0,
+      "sites": [
+        {
+          "from": "tools/orbit/runtime-health.mjs",
+          "kind": "require",
+          "line": 63,
+          "column": 60,
+          "declaredKey": "migration-equivalence",
+          "status": "configured",
+          "candidates": [
+            {
+              "path": "forge/app/apps/api/src/migration-equivalence.ts",
+              "available": true,
+              "knownPath": false
+            },
+            {
+              "path": "workspace/app/apps/api/src/migration-equivalence.ts",
+              "available": true,
+              "knownPath": false
+            },
+            {
+              "path": "products/gastro-oceanica/app/apps/api/src/migration-equivalence.ts",
+              "available": true,
+              "knownPath": false
+            },
+            {
+              "path": "products/rumo/app/apps/api/src/migration-equivalence.ts",
+              "available": true,
+              "knownPath": false
+            }
+          ],
+          "outsideScope": 0
+        },
+        {
+          "from": "tools/orbit/runtime-health.mjs",
+          "kind": "require",
+          "line": 92,
+          "column": 30,
+          "declaredKey": "workspace-registry",
+          "status": "configured",
+          "candidates": [
+            {
+              "path": "workspace/app/apps/api/src/plugins/environment-management/runtime/model.ts",
+              "available": true,
+              "knownPath": false
+            }
+          ],
+          "outsideScope": 0
+        }
+      ]
+    },
+    "configuredEdges": 5,
+    "cycleGate": "passed",
+    "boundaryGate": "passed"
+  },
+  "impact": {
+    "changedPath": "forge/app/apps/api/src/migration-equivalence.ts",
+    "dependent": "tools/orbit/runtime-health.mjs",
+    "causalEdges": [
+      {
+        "from": "forge/app/apps/api/src/migration-equivalence.ts",
+        "to": "tools/orbit/runtime-health.mjs",
+        "kinds": [
+          "configured-module"
+        ]
+      }
+    ],
+    "selectedRuntimeHealthTest": true
+  },
+  "broker": {
+    "durationMs": 10589,
+    "resultBytes": 3091,
+    "review": {
+      "count": 2,
+      "configuredSites": 2,
+      "unresolvedSites": 0,
+      "sites": [
+        {
+          "from": "tools/orbit/runtime-health.mjs",
+          "kind": "require",
+          "line": 63,
+          "column": 60,
+          "declaredKey": "migration-equivalence",
+          "status": "configured",
+          "candidates": [
+            {
+              "path": "forge/app/apps/api/src/migration-equivalence.ts",
+              "available": true,
+              "knownPath": false
+            },
+            {
+              "path": "workspace/app/apps/api/src/migration-equivalence.ts",
+              "available": true,
+              "knownPath": false
+            },
+            {
+              "path": "products/gastro-oceanica/app/apps/api/src/migration-equivalence.ts",
+              "available": true,
+              "knownPath": false
+            },
+            {
+              "path": "products/rumo/app/apps/api/src/migration-equivalence.ts",
+              "available": true,
+              "knownPath": false
+            }
+          ],
+          "outsideScope": 0,
+          "candidateCount": 4,
+          "candidatesTruncated": false
+        },
+        {
+          "from": "tools/orbit/runtime-health.mjs",
+          "kind": "require",
+          "line": 92,
+          "column": 30,
+          "declaredKey": "workspace-registry",
+          "status": "configured",
+          "candidates": [
+            {
+              "path": "workspace/app/apps/api/src/plugins/environment-management/runtime/model.ts",
+              "available": true,
+              "knownPath": false
+            }
+          ],
+          "outsideScope": 0,
+          "candidateCount": 1,
+          "candidatesTruncated": false
+        }
+      ],
+      "truncated": false
+    }
+  },
+  "liveRuntimeHealth": {
+    "status": "aligned",
+    "psrStatus": "NOT_VERIFIED",
+    "promotionReady": false,
+    "databaseIsolation": "distinct",
+    "productRegistry": "aligned",
+    "runtimes": [
+      {
+        "id": "dev",
+        "health": "available",
+        "migrationLedger": "aligned",
+        "core": "aligned"
+      },
+      {
+        "id": "prod",
+        "health": "available",
+        "migrationLedger": "aligned",
+        "core": "aligned"
+      },
+      {
+        "id": "gastro-oceanica",
+        "health": "available",
+        "migrationLedger": "aligned",
+        "core": "aligned"
+      },
+      {
+        "id": "rumo",
+        "health": "available",
+        "migrationLedger": "aligned",
+        "core": "aligned"
+      }
+    ]
+  },
+  "validation": {
+    "tooling": {
+      "passed": 23,
+      "failed": 0
+    },
+    "sharedCheck": "passed",
+    "pluginCompatibility": "passed",
+    "corePlan": "passed",
+    "typechecks": [
+      "forge-api",
+      "workspace-web"
+    ]
+  },
+  "limitations": [
+    "A declaração compartilha caminhos com o carregador, vínculo causal e candidatos. As arestas são possíveis destinos por configuração e não importações eager. Carregadores indiretos, contexto semântico e efeitos comportamentais exigem provas próprias. O PSR indica runtime health alinhado, mas não certifica promoção integral."
+  ],
+  "desiredState": {
+    "desiredSource": "GOAL - 001; sucessão da especificação aprovada V12 com a versão canônica do Core que expõe candidatos de dependência por configuração, preservando portas e requisitos de telemetria.",
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "psrStatus": "NOT_VERIFIED",
+    "promotionReady": false,
+    "observabilityEvidence": {
+      "status": "available",
+      "observedAt": "2026-12-19T02:42:10.181Z",
+      "hours": 24,
+      "sources": [
+        {
+          "runtime": "dev",
+          "source": "forge",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T02:42:10.181Z"
+        },
+        {
+          "runtime": "prod",
+          "source": "workspaceNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T02:42:10.181Z"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "source": "gastroNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T02:42:10.181Z"
+        },
+        {
+          "runtime": "rumo",
+          "source": "rumoNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T02:42:10.181Z"
+        }
+      ]
+    },
+    "discrepancies": [],
+    "actions": []
+  },
+  "registryServedSha256": "c663cb3aef0baae517fb95f0a6f248a75917efe5ec4888c5f720b9ea53fdbe26",
+  "functionalCatalogs": [
+    {
+      "runtime": "dev",
+      "observedAt": "2026-12-19T02:41:28.343Z",
+      "fingerprint": "c8343bb873fa5db18e8b0a36ad58f4dccbd08fcec41b315e0ff66a1e7208073b",
+      "plugins": 63,
+      "active": 45,
+      "recordKinds": 18,
+      "actions": 73,
+      "reviewedRules": 20,
+      "staleRules": 0,
+      "overviewBytes": 52865,
+      "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "prod",
+      "observedAt": "2026-12-19T02:41:28.373Z",
+      "fingerprint": "8a3e8b116a3cafe497f1a9178a80a068b48a0f07d00ac6d08dfdd622f21d9489",
+      "plugins": 36,
+      "active": 36,
+      "recordKinds": 18,
+      "actions": 12,
+      "reviewedRules": 20,
+      "staleRules": 0,
+      "overviewBytes": 37762,
+      "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/prod/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "observedAt": "2026-12-19T02:41:28.412Z",
+      "fingerprint": "d566a01542b6695418b0e00c819df2660315fa59f197a464063787333c6e7f51",
+      "plugins": 31,
+      "active": 31,
+      "recordKinds": 35,
+      "actions": 1,
+      "reviewedRules": 8,
+      "staleRules": 0,
+      "overviewBytes": 36905,
+      "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "rumo",
+      "observedAt": "2026-12-19T02:41:28.451Z",
+      "fingerprint": "aea19c363fbd6639a353f6ef8ccb50d7f6c1fa0b723b22903a311079d0a23bda",
+      "plugins": 37,
+      "active": 37,
+      "recordKinds": 18,
+      "actions": 2,
+      "reviewedRules": 13,
+      "staleRules": 0,
+      "overviewBytes": 31642,
+      "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/rumo/overview.md",
+      "reused": false
+    }
+  ]
+}

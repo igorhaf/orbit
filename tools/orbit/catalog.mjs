@@ -2,6 +2,7 @@ import { impactObservation, observationActor, observeArchitecture } from './arch
 import { analyzeStructuralDiff } from './diff-analysis.mjs';
 import { auditDependencyCycles,responsibilityLayer,explicitTypeOnlyModule } from './dependency-cycles.mjs';
 import { inspectDomainModelImpact } from './domain-model.mjs';
+import {runtimeModuleDependencies,runtimeModuleCandidates} from './runtime-module-dependencies.mjs';
 import { readFileSync, existsSync, readdirSync, statSync, lstatSync, realpathSync, mkdirSync, writeFileSync, renameSync } from 'node:fs';
 import { resolve, relative, dirname, extname, join, sep } from 'node:path';
 import { createRequire } from 'node:module';
@@ -115,13 +116,34 @@ function computedModuleCalls(ts,file,content){
       const kind=expression.kind===ts.SyntaxKind.ImportKeyword?'import':ts.isIdentifier(expression)&&expression.text==='require'?'require':null;
       if(kind&&!ts.isStringLiteralLike(argument)){
         const {line,character}=source.getLineAndCharacterOfPosition(node.getStart(source));
-        sites.push({kind,line:line+1,column:character+1});
+        const pathCall=kind==='require'&&ts.isCallExpression(argument)&&ts.isIdentifier(argument.expression)&&argument.expression.text==='safePath'?argument.arguments[1]:undefined;
+        const reference=pathCall&&ts.isCallExpression(pathCall)&&ts.isIdentifier(pathCall.expression)&&pathCall.expression.text==='runtimeModulePath'?pathCall.arguments[0]:undefined;
+        const declaredKey=reference&&ts.isStringLiteralLike(reference)&&runtimeModuleDependencies.some(item=>item.key===reference.text)?reference.text:undefined;
+        sites.push({kind,line:line+1,column:character+1,...(declaredKey?{declaredKey}:{})});
       }
     }
     ts.forEachChild(node,visit);
   }
   visit(source);
   return sites;
+}
+
+function configuredModuleReview(root,config,sites,knownPaths=new Set(),projectRoot=root){
+  return sites.map(site=>{
+    const targets=site.declaredKey?runtimeModuleCandidates(site.from,site.declaredKey,config):null;
+    if(!targets)return {...site,status:'review-required',candidates:[]};
+    const scoped=unique(targets).filter(target=>inside(projectRoot,resolve(root,target))&&inside(root,target));
+    const candidates=scoped.map(path=>{
+      const absolute=resolve(root,path);
+      const available=existsSync(absolute)&&statSync(absolute).isFile()&&inside(projectRoot,realpathSync(absolute));
+      return {path,available,knownPath:!available&&knownPaths.has(path)};
+    });
+    return {...site,status:candidates.length===unique(targets).length&&candidates.length>0&&candidates.every(target=>target.available)?'configured':'review-required',candidates,outsideScope:unique(targets).length-candidates.length};
+  });
+}
+
+function computedModuleSummary(sites){
+  return {count:sites.length,files:new Set(sites.map(site=>site.from)).size,configuredSites:sites.filter(site=>site.status==='configured').length,unresolvedSites:sites.filter(site=>site.status!=='configured').length};
 }
 
 /** Imports depend on source bytes, while path resolution depends on each copy.
@@ -641,7 +663,8 @@ export function analyzeImpact(root, config, inputFiles, {reference} = {}) {
     if (files.length && existsSync(resolve(root, 'scripts/verify-plugin-compatibility.mjs'))) checks.push(check('plugin-compatibility', '.', ['node', 'scripts/verify-plugin-compatibility.mjs'], 'Common plugin contracts must remain compatible across runtimes.'));
     const {tests,computedSites,scannedTooling}=toolingTests(files);
     if (files.some(path => path.startsWith('tools/orbit/')) && tests.length) checks.push(check('orbit-tooling', '.', ['node', '--test', '--test-concurrency=1', ...tests], 'Development tooling changed.', { env: { ORBIT_TEST_RUNTIME: 'dev' } }));
-    return {files, impactedFiles:files, runtimes:[], checks, ...structuralReceipt, projectedFiles:[], dependencyTrace:[], testSelection:{tooling:tests,unit:[],integration:[],browser:[]}, computedModuleReview:{scannedTooling,scannedRuntimeSources:false,count:computedSites.length,sites:computedSites.slice(0,100),truncated:computedSites.length>100}, unknownFiles:[], conservative:false, requiresMilestone:files.length>0, notes:['Tooling/documentation fast path: application ASTs are not loaded.', 'Computed module call sites require review before treating the literal dependency trace as exhaustive.', 'Existing mandatory card checks still apply.']};
+    const computed=configuredModuleReview(root,config,computedSites,knownPaths);
+    return {files, impactedFiles:files, runtimes:[], checks, ...structuralReceipt, projectedFiles:[], dependencyTrace:[], testSelection:{tooling:tests,unit:[],integration:[],browser:[]}, computedModuleReview:{scannedTooling,scannedRuntimeSources:false,...computedModuleSummary(computed),sites:computed.slice(0,100),truncated:computed.length>100}, unknownFiles:[], conservative:false, requiresMilestone:files.length>0, notes:['Tooling/documentation fast path: application ASTs are not loaded.', 'Computed module call sites require review before treating the literal dependency trace as exhaustive.', 'Existing mandatory card checks still apply.']};
   }
   const scanImports=importScanner(root,knownPaths), reverse = new Map(), edgeKinds=new Map(), sourceFiles = [];
   function addEdge(from,to,kind){
@@ -654,11 +677,14 @@ export function analyzeImpact(root, config, inputFiles, {reference} = {}) {
     const sharedPath = shared.path || shared.source || shared.root;
     if (typeof sharedPath === 'string') sourceFiles.push(...walk(resolve(root, sharedPath), path => /\.[cm]?[jt]sx?$/.test(path)));
   }
+  sourceFiles.push(...unique(runtimeModuleDependencies.map(item=>resolve(root,item.source))).filter(path=>existsSync(path)&&statSync(path).isFile()&&inside(root,realpathSync(path))));
   for (const file of unique(sourceFiles)) {
     for (const {to:target} of scanImports.inspect(file)) {
       if (target) addEdge(slash(relative(root,target)),slash(relative(root,file)),'import');
     }
   }
+  const moduleSites=configuredModuleReview(root,config,scanImports.computedSites(),knownPaths);
+  for(const site of moduleSites)for(const candidate of site.candidates)if(candidate.available||candidate.knownPath)addEdge(candidate.path,site.from,'configured-module');
   const pluginCatalogs = new Map();
   for (const runtime of config.runtimes) {
     const catalog = catalogRuntime(root, runtime);
@@ -724,10 +750,12 @@ export function analyzeImpact(root, config, inputFiles, {reference} = {}) {
     if(webTests.length)checks.push(check(`${runtime.id}:web:unit:affected`,runtime.app,['node','--import','tsx','--test','--test-concurrency=1',...webTests.map(path=>path.slice(runtime.app.length+1))],'Web tests affected by dependencies or configuration.',{env:{TSX_TSCONFIG_PATH:'apps/web/tsconfig.json'}}));
     if (affected.some(path => path.includes('/sql/migrations/'))) entry.reasons.push('Database changes require migration review and an isolated integration milestone.');
   }
-  const {tests:toolTests,computedSites,scannedTooling}=toolingTests(files);testSelection.tooling=toolTests;
-  const computed=[...scanImports.computedSites(),...computedSites];
-  if (files.some(path => /^(?:tools\/orbit\/|orbit\.workspace\.json|package\.json)/.test(path)) && toolTests.length) checks.push(check('orbit-tooling', '.', ['node', '--test', '--test-concurrency=1', ...toolTests], 'Development tooling changed.', { timeout: 900_000, env: { ORBIT_TEST_RUNTIME: 'dev' } }));
-  return { files, impactedFiles: [...impacted].sort(), runtimes, checks, ...structuralReceipt, ...(modelImpact.length?{modelImpact}:{}), projectedFiles, dependencyTrace, importScan:scanImports.counts(), testSelection,computedModuleReview:{scannedTooling,scannedRuntimeSources:true,count:computed.length,sites:computed.slice(0,100),truncated:computed.length>100}, unknownFiles: unknown, conservative: unknown.length > 0 || runtimes.some(runtime=>runtime.conservative), requiresMilestone: files.length > 0, notes: ['Checks are recommendations only; no process is executed.', 'Computed module call sites require review before treating the literal dependency trace as exhaustive.', 'Existing card write_scope and post_execution_checks remain mandatory.', 'The milestone broadens functional and integration coverage; service lifecycle and browser execution follow project authorization rules.'] };
+  const toolingChanged=unique([...files,...[...impacted].filter(path=>path.startsWith('tools/orbit/'))]);
+  const {tests:toolTests,computedSites,scannedTooling}=toolingTests(toolingChanged);testSelection.tooling=toolTests;
+  const combined=new Map();for(const site of [...moduleSites,...configuredModuleReview(root,config,computedSites,knownPaths)])combined.set(`${site.from}:${site.line}:${site.column}`,site);
+  const computed=[...combined.values()];
+  if (toolingChanged.some(path => /^(?:tools\/orbit\/|orbit\.workspace\.json|package\.json)/.test(path)) && toolTests.length) checks.push(check('orbit-tooling', '.', ['node', '--test', '--test-concurrency=1', ...toolTests], 'Development tooling changed or consumes a changed declared runtime module.', { timeout: 900_000, env: { ORBIT_TEST_RUNTIME: 'dev' } }));
+  return { files, impactedFiles: [...impacted].sort(), runtimes, checks, ...structuralReceipt, ...(modelImpact.length?{modelImpact}:{}), projectedFiles, dependencyTrace, importScan:scanImports.counts(), testSelection,computedModuleReview:{scannedTooling,scannedRuntimeSources:true,...computedModuleSummary(computed),sites:computed.slice(0,100),truncated:computed.length>100}, unknownFiles: unknown, conservative: unknown.length > 0 || runtimes.some(runtime=>runtime.conservative), requiresMilestone: files.length > 0, notes: ['Checks are recommendations only; no process is executed.', 'Configured module edges identify possible targets; unresolved calls and actual execution paths require review.', 'Existing card write_scope and post_execution_checks remain mandatory.', 'The milestone broadens functional and integration coverage; service lifecycle and browser execution follow project authorization rules.'] };
 }
 
 export async function execute(command, args, context) {
@@ -834,6 +862,8 @@ export function dependencyInventory(root,config,{runtime,path,details=false,proj
       }
     }
   }
+  const computed=configuredModuleReview(root,config,scan.computedSites(),new Set(),projectRoot);
+  for(const site of computed)for(const candidate of site.candidates)if(candidate.available)addEdge(site.from,candidate.path,'configured-module',site.declaredKey);
   for(const pkg of config.sharedPackages||[])for(const mapping of pkg.files||[]){
     const source=slash(join(pkg.path,mapping.source));
     for(const item of selected){
@@ -951,14 +981,13 @@ export function dependencyInventory(root,config,{runtime,path,details=false,proj
     group.sites.push(node.path);group.owners.add(node.owner);reviewGroups.set(source,group);reviewByPath.set(node.path,group);
   }
   for(const edge of edges){
-    if(edge.kind!=='import'&&edge.kind!=='projected-import')continue;
+    if(edge.kind!=='import'&&edge.kind!=='projected-import'&&edge.kind!=='configured-module')continue;
     const from=reviewByPath.get(edge.from),to=reviewByPath.get(edge.to);
     if(from&&from!==to)from.outgoing++;
     if(to&&to!==from)to.incoming++;
   }
   const roleReview=[...reviewGroups.values()].map(group=>({...group,sites:group.sites.sort(),owners:[...group.owners].sort()})).sort((a,b)=>b.owners.length-a.owners.length||(b.incoming+b.outgoing)-(a.incoming+a.outgoing)||a.source.localeCompare(b.source));
-  const computed=scan.computedSites();
-  const result={schemaVersion:1,operation:'dependency-inventory',readOnly:true,runtime:runtime||'all',scan:scan.counts(),sourceFingerprint:scan.fingerprint(),nodes:nodes.size,edges:edges.length,edgeCounts,layerEdges:aggregate(grouped),ownerEdges:aggregate(ownerGroups),unresolvedLocalCount:unresolvedAfterProjection.length,computedModuleReview:{count:computed.length,files:new Set(computed.map(site=>site.from)).size,...(details?{sites:computed}:{})},resolvedThroughProjection,outsideProjectCount:boundaries.length,pluginCatalogsOmitted,externalImports:Object.fromEntries([...external.entries()].sort(([a],[b])=>a.localeCompare(b))),limitations:['Literal import references and declared plugin dependencies; syntactically computed import/require locations are reported without inferred targets. Indirect loaders, database and remote runtime interactions require separate evidence.','Layer labels reflect observed file paths. Only declared modules are identified as domain, application, ports or adapters.']};
+  const result={schemaVersion:1,operation:'dependency-inventory',readOnly:true,runtime:runtime||'all',scan:scan.counts(),sourceFingerprint:scan.fingerprint(),nodes:nodes.size,edges:edges.length,edgeCounts,layerEdges:aggregate(grouped),ownerEdges:aggregate(ownerGroups),unresolvedLocalCount:unresolvedAfterProjection.length,computedModuleReview:{...computedModuleSummary(computed),...(details?{sites:computed}:{})},resolvedThroughProjection,outsideProjectCount:boundaries.length,pluginCatalogsOmitted,externalImports:Object.fromEntries([...external.entries()].sort(([a],[b])=>a.localeCompare(b))),limitations:['Literal imports, declared plugin dependencies and configured module candidates are inventoried. Configured candidates are conservative edges; actual target execution, indirect loaders, database and remote interactions require separate evidence.','Layer labels reflect observed file paths. Only declared modules are identified as domain, application, ports or adapters.']};
   result.duplicateCandidates={groups:duplicateCandidates.length,repeatedSites:duplicateCandidates.reduce((total,group)=>total+group.copies.length-1,0),...(details?{candidates:duplicateCandidates}:{}),basis:'same relative path and source text SHA-256, excluded existing projections; compatibility still requires review'};
   result.responsibilityReview={sourceSites:reviewByPath.size,distinctSources:roleReview.length,unobservedNodes:unobservedRoles,avoidedDuplicateReviews:reviewByPath.size-roleReview.length,...(details?{groups:roleReview}:{}),basis:'unclassified source nodes; identical declared projections grouped for one responsibility review'};
   if(path){
@@ -968,7 +997,7 @@ export function dependencyInventory(root,config,{runtime,path,details=false,proj
     result.neighborhood={node:nodes.get(file),outgoing:outgoing.slice(0,100),incoming:incoming.slice(0,100),outgoingCount:outgoing.length,incomingCount:incoming.length,publicDeclarations:scan.declarations(resolve(root,file)).slice(0,100),pluginContracts:pluginContracts.filter(contract=>contract.path===file||contract.canonicalSource===file).slice(0,20),unresolved:unresolvedAfterProjection.filter(edge=>edge.from===file).slice(0,100),duplicateCopies:duplicateCandidates.find(group=>group.copies.some(copy=>copy.path===file))?.copies.filter(copy=>copy.path!==file)??[]};
     const review=reviewByPath.get(file);
     const computedAtFile=computed.filter(site=>site.from===file);
-    result.neighborhood.computedModuleReview={count:computedAtFile.length,sites:computedAtFile.slice(0,100),truncated:computedAtFile.length>100};
+    result.neighborhood.computedModuleReview={...computedModuleSummary(computedAtFile),sites:computedAtFile.slice(0,100),truncated:computedAtFile.length>100};
     if(review)result.neighborhood.responsibilityReview={...review,sites:review.sites.slice(0,20),owners:[...review.owners].sort()};
   }
   if(architecture){

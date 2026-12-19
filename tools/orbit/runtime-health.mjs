@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { readFileSync, readdirSync } from 'node:fs';
 import { safePath } from './shared.mjs';
 import { runtimeEnvironment } from './plugin-state.mjs';
+import { runtimeModulePath } from './runtime-module-dependencies.mjs';
 
 const hash = value => createHash('sha256').update(value).digest('hex');
 const migrationName = /^\d+_[\w-]+\.sql$/;
@@ -59,7 +60,7 @@ async function databaseProbe(root, runtime) {
     const expected = new Map(files.map(name => [name, hash(readFileSync(safePath(root, `${directory}/${name}`)))]));
     const { rows } = await client.query('SELECT version,checksum FROM schema_migrations ORDER BY version');
     require('tsx/cjs');
-    const { acceptsAppliedMigrationChecksumReplacement } = require(safePath(root, `${runtime.app}/apps/api/src/migration-equivalence.ts`));
+    const { acceptsAppliedMigrationChecksumReplacement } = require(safePath(root, runtimeModulePath('migration-equivalence',runtime)));
     return { status: 'available', observedAt, authority: 'read-only-postgresql-ledger', databaseFingerprint, schemaFingerprint: hash(JSON.stringify([databaseFingerprint, identity.schema])), serverVersion: Number(identity.version), migrations: compareMigrationLedger(expected, rows, acceptsAppliedMigrationChecksumReplacement) };
   } catch (error) {
     return { status: 'unavailable', observedAt, authority: 'read-only-postgresql-ledger', error: typeof error?.code === 'string' && /^[0-9A-Z]{5}$/.test(error.code) ? error.code : 'read-failed' };
@@ -88,7 +89,7 @@ export async function withRuntimeHealth(state, root, config) {
   try {
     const require = createRequire(safePath(root, 'workspace/app/package.json'));
     require('tsx/cjs');
-    const { readRegistry } = require(safePath(root, 'workspace/app/apps/api/src/plugins/environment-management/runtime/model.ts'));
+    const { readRegistry } = require(safePath(root, runtimeModulePath('workspace-registry')));
     const catalog = readRegistry(root, safePath(root, 'workspace/app/apps/api/config/environment-catalog.json'));
     if (!Array.isArray(catalog.applications)) throw new Error('invalid-product-registry');
     productRegistry = compareProductRegistry(config.runtimes, catalog.applications);

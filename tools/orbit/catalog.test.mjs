@@ -89,6 +89,20 @@ test('literal lazy imports select downstream tests and computed loads remain exp
   assert.deepEqual(analyzeImpact(root,config,['tools/orbit/target.mjs']).testSelection.tooling,['tools/orbit/lazy.test.mjs']);
 });
 
+test('declared runtime module candidates participate in impact without implying eager execution',t=>{
+  const {root,write,runtime}=fixture(t),dev=runtime(),prod=runtime('prod');
+  const source='tools/orbit/runtime-health.mjs',target=`${dev.app}/apps/api/src/migration-equivalence.ts`,other=`${prod.app}/apps/api/src/migration-equivalence.ts`;
+  write(source,"export const health=(root,runtime)=>require(safePath(root,runtimeModulePath('migration-equivalence',runtime)));\nexport const uncertain=(path)=>require(path);");
+  write('tools/orbit/runtime-health.test.mjs',"import './runtime-health.mjs';");write(target,'export const check=1;');write(other,'export const check=2;');
+  const config={runtimes:[dev,prod]};const inventory=dependencyInventory(root,config,{path:source,details:true});
+  assert.deepEqual(inventory.neighborhood.outgoing.filter(edge=>edge.kind==='configured-module').map(edge=>edge.to).sort(),[target,other].sort());
+  assert.equal(inventory.computedModuleReview.configuredSites,1);assert.equal(inventory.computedModuleReview.unresolvedSites,1);
+  const impact=analyzeImpact(root,config,[target]);assert.ok(impact.dependencyTrace.some(edge=>edge.to===source&&edge.kinds.includes('configured-module')));
+  assert.ok(impact.testSelection.tooling.includes('tools/orbit/runtime-health.test.mjs'));
+  const missing=dependencyInventory(root,{runtimes:[dev,{id:'absent',app:'absent/app'}]},{path:source,details:true});
+  assert.equal(missing.computedModuleReview.configuredSites,0);assert.equal(missing.computedModuleReview.unresolvedSites,2);
+});
+
 test('impact includes reviewed OKE dependencies and detects stale evidence without emitting statements',async t=>{
   const {root,write,runtime}=fixture(t),dev=runtime(),path='docs/rule.md',body='Current rule.';
   const context={root,config:{runtimes:[dev],sharedPackages:[]}};

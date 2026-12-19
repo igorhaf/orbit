@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T02:43:44.275412+00:00",
+  "reviewedRecords": [
+    {
+      "reference": "prod/budget-window-observability",
+      "revision": 12,
+      "digest": "de6542e62cc5fea369b93ecb5889c787e79e86ef91ace6f80bed7a4df16fe864",
+      "path": "Data Doc/Knowledge Records/prod/budget-window-observability/de6542e62cc5fea369b93ecb5889c787e79e86ef91ace6f80bed7a4df16fe864.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/workspace-engineering-console",
+      "revision": 13,
+      "digest": "7a2b5abe561a041da7b47beaa7bb8039b212d693bb6a922c23c4705e662941fb",
+      "path": "Data Doc/Knowledge Records/prod/workspace-engineering-console/7a2b5abe561a041da7b47beaa7bb8039b212d693bb6a922c23c4705e662941fb.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 18,
+      "digest": "cb5ed29c600041a28df194e39678f7f431d74d3f0b1e248fba8519fb6095877b",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/cb5ed29c600041a28df194e39678f7f431d74d3f0b1e248fba8519fb6095877b.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 35,
+      "digest": "42656eded2f73c98f02413b493ee40e4c0d08fdcfa726c50da14793780f99ddc",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/42656eded2f73c98f02413b493ee40e4c0d08fdcfa726c50da14793780f99ddc.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 35,
+      "digest": "ab04728338f3a01c103ac73e6bf5b4bcb125968f6e6db6d9024113f4580698e2",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/ab04728338f3a01c103ac73e6bf5b4bcb125968f6e6db6d9024113f4580698e2.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/knowledge-reconciliation",
+      "revision": 34,
+      "digest": "e4d4eb5f697d134d19064cb9577159836c0843b40eabacde7eba6a8e65f65ab1",
+      "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/e4d4eb5f697d134d19064cb9577159836c0843b40eabacde7eba6a8e65f65ab1.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/product-registry-health",
+      "revision": 3,
+      "digest": "4e5435aa0be0452bc48d04bb7a5783c3c00e38fbba5fc7ce2bfb20345846fedf",
+      "path": "Data Doc/Knowledge Records/shared/product-registry-health/4e5435aa0be0452bc48d04bb7a5783c3c00e38fbba5fc7ce2bfb20345846fedf.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/scaffold-inventory",
+      "revision": 26,
+      "digest": "d433c3971ccb988556a5a44f645323113933a3732cbaa6a7c733dde842def1a0",
+      "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/d433c3971ccb988556a5a44f645323113933a3732cbaa6a7c733dde842def1a0.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+      "revision": 21,
+      "digest": "5fa7491ef136092d019bb3adcf335cbc0045981d7cd1246d3e43baab363c9b20",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/5fa7491ef136092d019bb3adcf335cbc0045981d7cd1246d3e43baab363c9b20.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/structural-diff",
+      "revision": 14,
+      "digest": "1654071bc7521f7b62f0a9d39b0763eb51b4b60b3a66fa2cf5483ae8de73d8bb",
+      "path": "Data Doc/Knowledge Records/shared/structural-diff/1654071bc7521f7b62f0a9d39b0763eb51b4b60b3a66fa2cf5483ae8de73d8bb.json",
+      "status": "reviewed"
+    }
+  ],
+  "functionalCatalogs": [
+    {
+      "runtime": "dev",
+      "path": "Data Doc/Knowledge Records/dev/functional-catalog/3e4317898f79b5ebadba23054dff9e7a31660ad22864b6a4b9caebc2e0863fb7.json",
+      "revision": 30,
+      "digest": "3e4317898f79b5ebadba23054dff9e7a31660ad22864b6a4b9caebc2e0863fb7",
+      "sources": 82,
+      "context": 5
+    },
+    {
+      "runtime": "prod",
+      "path": "Data Doc/Knowledge Records/prod/functional-catalog/51372fba0b886d212eb3283ee7fdec4ee854721fba1b36ab1069cf25aa7b913b.json",
+      "revision": 30,
+      "digest": "51372fba0b886d212eb3283ee7fdec4ee854721fba1b36ab1069cf25aa7b913b",
+      "sources": 67,
+      "context": 5
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/8172202ee5ffcfacf7d2ad970c5ee48f2ae89b6462ce56db8f5f1cdca1b2d656.json",
+      "revision": 29,
+      "digest": "8172202ee5ffcfacf7d2ad970c5ee48f2ae89b6462ce56db8f5f1cdca1b2d656",
+      "sources": 26,
+      "context": 5
+    },
+    {
+      "runtime": "rumo",
+      "path": "Data Doc/Knowledge Records/rumo/functional-catalog/8d8ae50e157296ab002627cffb64e16e2bb6214781a9927ab693a172f0aa711b.json",
+      "revision": 29,
+      "digest": "8d8ae50e157296ab002627cffb64e16e2bb6214781a9927ab693a172f0aa711b",
+      "sources": 49,
+      "context": 5
+    }
+  ],
+  "currentRecords": 29,
+  "staleRecords": 0,
+  "finalPlan": {
+    "schemaVersion": 1,
+    "operation": "knowledge-review-plan",
+    "readOnly": true,
+    "summary": {
+      "current": 29,
+      "stale": 0,
+      "sourceReferences": 0,
+      "uniqueReviewGroups": 0,
+      "avoidedRepeatedSourceReviews": 0,
+      "unavailableGroups": 0
+    },
+    "groups": [],
+    "records": [],
+    "groupsTruncated": false,
+    "recordsTruncated": false,
+    "limitations": [
+      "groups identify equivalent source changes; each affected knowledge record still requires review",
+      "missing or unavailable sources do not authorize reconciliation"
+    ],
+    "scope": "all",
+    "observations": {
+      "sourceChecks": 1109,
+      "uniqueSourceObservations": 401,
+      "reusedSourceObservations": 708,
+      "scopeRejected": 0
+    }
+  },
+  "registryKnowledge": {
+    "schemaVersion": 1,
+    "operation": "architecture-knowledge-review",
+    "knowledge": {
+      "status": "current",
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 35,
+      "digest": "42656eded2f73c98f02413b493ee40e4c0d08fdcfa726c50da14793780f99ddc",
+      "recordHash": "3c0a79e7d25269b0c7d836f68f3ba1774939a87394525c773c071e8ec58e3126",
+      "sources": [
+        {
+          "path": "tools/orbit/architecture/registry.mjs",
+          "sha256": "f2c4a3b1c4820e9c2bc86dd439b140f6bed26669cb86e77677bfc06478fb1909"
+        },
+        {
+          "path": "tools/orbit/architecture/component-metadata.mjs",
+          "sha256": "767067cd4b09de6fed9eee0bfabcdf39d25d9aa1f9f7a46e9a7654416b754e52"
+        }
+      ],
+      "authority": "delivery-review-receipt"
+    },
+    "projectionHash": "c663cb3aef0baae517fb95f0a6f248a75917efe5ec4888c5f720b9ea53fdbe26",
+    "components": 125,
+    "relations": 247,
+    "views": 25
+  }
+}

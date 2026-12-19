@@ -124,8 +124,12 @@ export async function localDependencyInventory(input:PluginExecutionContext|unde
   return observedTool('dependency-inventory',{path},async onExit=>{
     const result=await runOrbitCli(scope,['catalog','--dependencies','--path',await cliPath(scope,path)],onExit);
     const neighborhood=result.neighborhood as Record<string,unknown>;
-    const computed=neighborhood.computedModuleReview as {count:number;sites:unknown[];truncated:boolean}|undefined;
-    return {sourceFingerprint:result.sourceFingerprint,scan:result.scan,node:neighborhood.node,outgoingCount:neighborhood.outgoingCount,incomingCount:neighborhood.incomingCount,outgoing:sample(neighborhood.outgoing,20),incoming:sample(neighborhood.incoming,20),publicDeclarations:sample(neighborhood.publicDeclarations,20),unresolved:sample(neighborhood.unresolved,20),computedModuleReview:computed?{count:computed.count,sites:sample(computed.sites,20),truncated:computed.truncated||computed.count>20}:null,duplicateCopies:sample(neighborhood.duplicateCopies,20),responsibilityReview:neighborhood.responsibilityReview??null};
+    const computed=neighborhood.computedModuleReview as {count:number;configuredSites?:number;unresolvedSites?:number;sites:unknown[];truncated:boolean}|undefined;
+    const computedSites=computed?sample(computed.sites,20).map(site=>{
+      const value=site as Record<string,unknown>,candidates=Array.isArray(value.candidates)?value.candidates:[];
+      return {...value,candidates:sample(candidates,20),candidateCount:candidates.length,candidatesTruncated:candidates.length>20};
+    }):[];
+    return {sourceFingerprint:result.sourceFingerprint,scan:result.scan,node:neighborhood.node,outgoingCount:neighborhood.outgoingCount,incomingCount:neighborhood.incomingCount,outgoing:sample(neighborhood.outgoing,20),incoming:sample(neighborhood.incoming,20),publicDeclarations:sample(neighborhood.publicDeclarations,20),unresolved:sample(neighborhood.unresolved,20),computedModuleReview:computed?{count:computed.count,configuredSites:computed.configuredSites??null,unresolvedSites:computed.unresolvedSites??null,sites:computedSites,truncated:computed.truncated||computed.count>20}:null,duplicateCopies:sample(neighborhood.duplicateCopies,20),responsibilityReview:neighborhood.responsibilityReview??null};
   });
 }
 export async function localCoveragePlan(input:PluginExecutionContext|undefined,matrix:unknown,classification:unknown,coverageScope?:unknown){
