@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { HttpException } from '@nestjs/common';
 import { orbitContextRuntime } from '../../orbit-architecture';
 import { aiCodeAssistanceUnavailableMessage, canUseAiCodeDevelopment, canExecuteCodeLocally } from '../../execution/runtime-code-policy';
-import { CodexAiService, UNTRUSTED_TEXT_TOOL_ARGS, parseCodexProviderUsage } from './codex-provider';
+import { CodexAiService, UNTRUSTED_TEXT_TOOL_ARGS, parseCodexProviderUsage, type AiActivityEvent } from './codex-provider';
 
 test('provider usage requires a complete valid turn and does not double count cached input', () => {
   const event=(type:string,usage:unknown)=>JSON.stringify({type,usage});
@@ -133,6 +133,46 @@ else process.stdout.write(JSON.stringify({type:'turn.completed'}));
     if (previous === undefined) delete process.env.CODEX_BIN; else process.env.CODEX_BIN = previous;
     delete process.env.ORBIT_TEST_USAGE;
     await rm(directory, {recursive:true, force:true});
+  }
+});
+
+test('assistance applies stage budgets before dispatch and records cumulative observed usage',async()=>{
+  const previousPolicy=process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET,previousReserve=process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE;
+  const service=new CodexAiService(),events:AiActivityEvent[]=[];
+  const activity={actorId:'actor',kind:'assistant' as const,title:'Fixture de orçamento',sensitiveContent:true};
+  service.setActivitySink(event=>{events.push(event);});
+  const internal=service as unknown as {run:(...args:unknown[])=>Promise<string>};
+  let calls=0,measured=true;
+  internal.run=async(...args)=>{
+    calls++;
+    const observe=args[15] as (event:unknown)=>boolean;
+    for(let i=0;i<2;i++){
+      observe({type:'turn.started'});
+      observe(measured?{type:'turn.completed',usage:{input_tokens:50,cached_input_tokens:10,output_tokens:10}}:{type:'turn.completed'});
+    }
+    return 'Resumo aprovado';
+  };
+  try{
+    delete process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE;
+    process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET=JSON.stringify({max_input:1});
+    await assert.rejects(()=>service.complete('Resuma este conteúdo.',undefined,undefined,activity),/orçamento estimado/i);
+    assert.equal(calls,0);assert.equal(events.at(-1)?.budgetReceipt?.state,'rejected_before_dispatch');assert.equal(events.at(-1)?.providerUsage,null);
+
+    process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET=JSON.stringify({stages:{'assist-text':{max_output:30},'assist-untrusted-text':{max_output:5}}});
+    assert.equal(await service.complete('Resuma este conteúdo.',undefined,undefined,activity),'Resumo aprovado');
+    const receipt=events.at(-1)?.budgetReceipt;
+    assert.equal(receipt?.usage?.budgetStatus,'within_limit');assert.equal(receipt?.usage?.plan?.stage,'assist-text');assert.equal(receipt?.outputReserve,30);
+    assert.deepEqual(events.at(-1)?.providerUsage,{inputTokens:100,cachedInputTokens:20,outputTokens:20,totalTokens:120});
+    assert.equal(events.at(-1)?.content,undefined);
+    await assert.rejects(()=>service.completeUntrustedText('Resuma esta fonte.',undefined,undefined,activity,[{name:'fixture.png',mimeType:'image/png',data:Buffer.from('image')}]),/exceeded/);
+    assert.equal(events.at(-1)?.budgetReceipt?.usage?.plan?.stage,'assist-untrusted-text');assert.equal(events.at(-1)?.budgetReceipt?.imageBytes,5);
+    measured=false;
+    await assert.rejects(()=>service.complete('Resuma este conteúdo.',undefined,undefined,activity),/unverified/);
+    assert.equal(events.at(-1)?.providerUsage,null);assert.equal(events.at(-1)?.budgetReceipt?.usage?.status,'unknown');
+    assert.equal(calls,3);
+  }finally{
+    if(previousPolicy===undefined)delete process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET;else process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET=previousPolicy;
+    if(previousReserve===undefined)delete process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE;else process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE=previousReserve;
   }
 });
 

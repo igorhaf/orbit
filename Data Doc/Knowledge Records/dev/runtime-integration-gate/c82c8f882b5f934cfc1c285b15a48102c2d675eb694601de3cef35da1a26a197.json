@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "dev",
+  "key": "runtime-integration-gate",
+  "revision": 6,
+  "previousDigest": "43e4f69a0b81054dc47c7a04cd57362e14c1338e105c17068050ca36a9f22061",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-19T02:10:22.469Z",
+  "contentHash": "fcd8ad505078a9dc1018581240a4a9e233ec20a3e3923b41097c18b23cedf8f1",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g001-assist-budget-dev-runtime-integration-gate",
+    "mode": "implementation",
+    "reviewFingerprint": "36ecaf5edde2db5781625cf96f719471e0da9b2bceec40a1c4a1e6dfaff90f01",
+    "reviewedAt": "2026-12-19T02:10:22.299Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "2791c7905b83388ee36c52b1887c63fc7c94be0e37b66f59e99629481ffff60d",
+    "requirementsHash": "de655f8eda8798ef81eb694059924080be1bd059fc8e1be8fcb276d78a3196e9",
+    "acceptanceHash": "73aa0a485ad26b87dce7748b0381004350e18f141e0e093c39c358b3c61f5ad1",
+    "limitationsHash": "a92da653bf00e0310bf6224642a0483fafae49d7800f86e4ee66d10dfeb8af56",
+    "checks": [
+      {
+        "id": "340009d9-4640-4b2c-aa46-6fc58d3a2ced",
+        "evidenceHash": "232edf91d46e3fbd6c4b5bf7c7e322875f05faea81e2c3a7a694027d4b1a651d",
+        "executedAt": "2026-12-19T02:10:22.294Z",
+        "sourceFingerprint": "8b1fc1d0c6fd64d32555a8a5461be1f8f16a29125d652ef0455e1237be8eb42f",
+        "status": "passed"
+      }
+    ],
+    "commit": "d1a5fccf3400c84dd4909db12fb4175963adf6ef",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.ts",
+      "hash": "62291855cca6d6e816cea8917afe5850a24c843d83e90445c82c19e6eac53419",
+      "previousHash": "5d425458271e9e3efc5e879a9b5b13b404b78017a4f607354088f24b4647cbb8",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/git/integration-gate.ts",
+      "hash": "1c60307e758d2543873fd26c4f55ea5772bd593f78e867353c3aaa9cd0b58231",
+      "previousHash": "1c60307e758d2543873fd26c4f55ea5772bd593f78e867353c3aaa9cd0b58231",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "fb1629bb4bb37f16d5c58204dd7ee1006f7c08045b8aa4dd7c7bb87c57b6a6a0",
+      "previousHash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/integration-gate.mjs",
+      "hash": "11101af0a8e5c405b7a0d25eba4249a4b1ce85d76ca3bc7798b43cc64140a04a",
+      "previousHash": "11101af0a8e5c405b7a0d25eba4249a4b1ce85d76ca3bc7798b43cc64140a04a",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/regression.mjs",
+      "hash": "4a2ec8e0c1e6fcbb334cb5737cbd2eb4686485b3bfe69880ea9d763ff97332af",
+      "previousHash": "4a2ec8e0c1e6fcbb334cb5737cbd2eb4686485b3bfe69880ea9d763ff97332af",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json",
+      "hash": "0705d6881459ff24010f8ffcb1188feef2e1a34ebb83fc928069d40cf3627c53"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
+      "hash": "06c0da4138da9292a3c68425429f693fe8160b8f1cdd09db6711e2bbc8bec53e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+      "hash": "13a4438c99a13641e4361bfd847d9e2a4d4a4732f8cff7208964b83fc0a22797"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json",
+      "hash": "57ceb717cf4af6cfc13e785cc73a9af00d1431b980bce01c88818ca02da0dde9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
+      "hash": "5f5869b1aee152f1b3a28ec0e2f43db081335dad74441e46c3950b7907534b9f"
+    }
+  ],
+  "statements": [
+    "ManagedGitIntegration e o CLI Integration Gate verificam o índice preparado, política e evidência de integração, com recibos de decisão associados ao candidato e identificação Git. A observabilidade projeta metadados de aprovação e bloqueio. As provas de promoção anteriormente registradas não equivalem a nova publicação ou aprovação do candidato atual.",
+    "A segunda execução do CI aprovou 38/39 etapas, com falhas tooling identificadas. A composição das fixtures, dependência SQL, caminho de exemplo e scaffold foram conciliados e o plano Core passou. A próxima execução do CI ainda é necessária.",
+    "O CI remoto 50413065819 do commit ba8d63a passou as 39 etapas; o recibo e os SHA-256 dos artefatos 17278627173 e 17278743165 foram conferidos. A nova revisão posterior tem validação focal, sem alegar aprovação CI antes de executá-la.",
+    "A consulta global de observabilidade coleta memória e CPU reais dos quatro processos Node de API; consultas filtradas omitem medidas globais. O Workspace calcula CPU média entre amostras contínuas e taxas médias por conexão, com ausência explícita de medidas. A prova autenticada confirma quatro fontes e sete relações com recibos.",
+    "A agregação OAM de Forge, Workspace e Rumo integra recibos de assistência por janela e filtros. Cada fixture PostgreSQL observou três operações, uma medida, uma sem uso por bloqueio prévio e uma desconhecida bloqueada. As fontes operacionais ficaram disponíveis; Gastro não monta a assistência. Core 1.19.182 e observabilidade 1.0.33 reconciliados nos quatro produtos; persistência de assistência e migração 327 apenas nos três hosts com IA. O ledger confirmou a migração aditiva.",
+    "A revisão 5 (43e4f69a0b81054dc47c7a04cd57362e14c1338e105c17068050ca36a9f22061) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "c82c8f882b5f934cfc1c285b15a48102c2d675eb694601de3cef35da1a26a197"
+}

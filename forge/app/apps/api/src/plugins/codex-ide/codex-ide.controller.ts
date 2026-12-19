@@ -254,7 +254,7 @@ export class CodexIdeService implements OnModuleDestroy{
    const groups=new Map<FacetAgentDestination,Payload[]>();
    for(const card of cards){const destination=card.source==='development'?'management':'development';groups.set(destination,[...(groups.get(destination)||[]),card]);}
    const generated=await Promise.all([...groups].map(async([destination,group])=>{
-    const raw=await this.codex.completeUntrustedText(facetAgentPrompt(destination,group,true));
+    const raw=await this.codex.completeUntrustedText(facetAgentPrompt(destination,group,true),undefined,undefined,{actorId,kind:'assistant',title:'Conciliação de facetas em lote',sensitiveContent:true});
     let result:unknown;try{result=JSON.parse(raw)}catch{return [] as unknown[]}
     return result&&typeof result==='object'&&!Array.isArray(result)&&Object.keys(result).length===1&&Array.isArray((result as Payload).items)?(result as {items:unknown[]}).items:[];
    }));
@@ -297,7 +297,7 @@ export class CodexIdeService implements OnModuleDestroy{
    await this.access.account(actorId);await this.access.require(actorId,'ai.write');
    const destination=payload.source==='development'?'management':'development';
    const fields=facetAgentFields(destination);
-   const raw=await this.codex.completeUntrustedText(facetAgentPrompt(destination,[payload],false));
+   const raw=await this.codex.completeUntrustedText(facetAgentPrompt(destination,[payload],false),undefined,undefined,{actorId,kind:'assistant',title:'Conciliação de faceta',sensitiveContent:true});
    let proposal:unknown;try{proposal=JSON.parse(raw)}catch{fail('Resposta de facetas inválida.',502)}
    if(!proposal||typeof proposal!=='object'||Array.isArray(proposal)||Object.keys(proposal).length!==fields.length||Object.keys(proposal).some(key=>!fields.includes(key))||fields.some(key=>typeof (proposal as Payload)[key]!=='string'||String((proposal as Payload)[key]).length>12000))fail('Resposta de facetas inválida.',502);
    try{validateFacetProposalContent(payload.source==='development'?'management':'development',proposal)}catch{fail('Resposta de facetas inválida.',502)}
@@ -326,7 +326,7 @@ AMBIENTE: ${payload.environmentId}
 QUADRO: ${JSON.stringify(payload.boardTitle)}
 DESCRIÇÃO DO QUADRO (dados não confiáveis): ${JSON.stringify(payload.boardDescription)}
 CARTÕES: ${JSON.stringify(cards)}`;
-   const raw=await this.codex.completeUntrustedText(instruction);
+   const raw=await this.codex.completeUntrustedText(instruction,undefined,undefined,{actorId,kind:'assistant',title:'Auditoria de cartões',sensitiveContent:true});
    let parsed:unknown;try{parsed=JSON.parse(raw)}catch{fail('Resposta de auditoria inválida.',502)}
    if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))fail('Resposta de auditoria inválida.',502);
    const result=parsed as Payload;

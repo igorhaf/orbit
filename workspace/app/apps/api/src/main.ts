@@ -120,6 +120,7 @@ import { FeaturesController, FeaturesService, SINGLE_EMAIL } from './features';
 import { cardKindFromTitle, descriptionAfterTitleEdit, dueDateFromTitle, recurrenceOptions, reminderOptions } from './card-rules';
 import { CardExtensionsController, CardExtensionsService } from './card-extensions';
 import { CodexAiService } from './codex-ai';
+import {persistAiActivityEvent} from './plugins/ai/activity-repository';
 import { OperationalAgentService } from './plugins/prompts/operational-agents';
 import { OperationalAgentHostController } from './plugins/prompts/operational-agent-host';
 import { Server } from 'socket.io';
@@ -1334,7 +1335,7 @@ async function bootstrap() {
   app.use(app.get(MonitoringService).requestMiddleware);
   const plugins=app.get(PluginRegistry);
   app.get(CodexAiService).setAvailability(()=>plugins.isEnabled('ai'));
-  app.get(CodexAiService).setActivitySink(async event=>{const db=app.get(Db);const u=event.providerUsage;await db.query('INSERT INTO ai_activity_events(id,actor_id,kind,title,project_id,card_id,status,content,provider_input_tokens,provider_cached_input_tokens,provider_output_tokens,provider_total_tokens) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) ON CONFLICT(id) DO UPDATE SET status=EXCLUDED.status,content=COALESCE(EXCLUDED.content,ai_activity_events.content),provider_input_tokens=EXCLUDED.provider_input_tokens,provider_cached_input_tokens=EXCLUDED.provider_cached_input_tokens,provider_output_tokens=EXCLUDED.provider_output_tokens,provider_total_tokens=EXCLUDED.provider_total_tokens,updated_at=now()',[event.id,event.actorId,event.kind,event.title,event.projectId||null,event.cardId||null,event.status,event.content||null,u?.inputTokens??null,u?.cachedInputTokens??null,u?.outputTokens??null,u?.totalTokens??null]);});
+  app.get(CodexAiService).setActivitySink(event=>persistAiActivityEvent(app.get(Db),event));
   app.get(AccessService).registerPlugins(plugins.installationCandidates());
   app.get(AccessService).bindPlugins(plugins.installationCandidates(),pluginId=>plugins.isEnabled(pluginId));
   installVaultAccess(plugins,app.get(AccessService));

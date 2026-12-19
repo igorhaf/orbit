@@ -23,7 +23,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -43,10 +43,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "packages/orbit-core/src",
-        "files": 418,
+        "files": 419,
         "outgoing": 117,
-        "incoming": 1658,
-        "internal": 802,
+        "incoming": 1661,
+        "internal": 804,
         "outgoingSample": [
           {
             "from": "packages/orbit-core/src/access/access-engine.ts",
@@ -190,8 +190,8 @@
         ],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 1574,
-          "types": 389,
+          "declarations": 1576,
+          "types": 390,
           "routes": 300,
           "schemaDeclarations": 0,
           "plugins": 200,
@@ -351,8 +351,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [],
       "outgoing": [
@@ -368,6 +368,7 @@
         "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json",
         "Data Doc/GOAL_001_SCAFFOLD_INVENTORY_EVIDENCE.json",
         "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json",
+        "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json",
         "Data Doc/GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
       ],
@@ -403,6 +404,10 @@
         {
           "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json"
         },
         {
           "kind": "delivery-evidence",
@@ -617,8 +622,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [],
       "outgoing": [
@@ -823,8 +828,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [],
       "outgoing": [
@@ -906,7 +911,7 @@
       "codeDependencyEvidence": {
         "source": "forge/app/apps/api/src/main.ts",
         "files": 1,
-        "outgoing": 165,
+        "outgoing": 166,
         "incoming": 0,
         "internal": 0,
         "outgoingSample": [
@@ -955,7 +960,7 @@
             "componentIds": [
               "plugin_sdk"
             ],
-            "count": 30
+            "count": 31
           },
           {
             "kind": "import",
@@ -1137,7 +1142,7 @@
               "file": "forge/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "codexQueue",
-              "line": 858,
+              "line": 859,
               "method": "GET",
               "path": "/codex/queue"
             },
@@ -1145,7 +1150,7 @@
               "file": "forge/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "setCodexQueue",
-              "line": 863,
+              "line": 864,
               "method": "PATCH",
               "path": "/codex/queue"
             },
@@ -1153,7 +1158,7 @@
               "file": "forge/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "allQueues",
-              "line": 864,
+              "line": 865,
               "method": "GET",
               "path": "/codex/queues"
             },
@@ -1161,7 +1166,7 @@
               "file": "forge/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "architecture",
-              "line": 865,
+              "line": 866,
               "method": "GET",
               "path": "/architecture"
             },
@@ -1169,7 +1174,7 @@
               "file": "forge/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "health",
-              "line": 866,
+              "line": 867,
               "method": "GET",
               "path": "/health"
             }
@@ -1177,8 +1182,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "cli",
@@ -1207,6 +1212,7 @@
         "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
         "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+        "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json",
         "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
@@ -1250,6 +1256,10 @@
         {
           "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json"
         },
         {
           "kind": "delivery-evidence",
@@ -1317,7 +1327,7 @@
       "codeDependencyEvidence": {
         "source": "workspace/app/apps/api/src/main.ts",
         "files": 1,
-        "outgoing": 157,
+        "outgoing": 158,
         "incoming": 0,
         "internal": 0,
         "outgoingSample": [
@@ -1366,7 +1376,7 @@
             "componentIds": [
               "plugin_sdk"
             ],
-            "count": 29
+            "count": 30
           },
           {
             "kind": "import",
@@ -1540,7 +1550,7 @@
               "file": "workspace/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "codexQueue",
-              "line": 900,
+              "line": 901,
               "method": "GET",
               "path": "/codex/queue"
             },
@@ -1548,7 +1558,7 @@
               "file": "workspace/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "reconcileRun",
-              "line": 905,
+              "line": 906,
               "method": "POST",
               "path": "/codex-ide/reconcile-run"
             },
@@ -1556,7 +1566,7 @@
               "file": "workspace/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "reconciliationRun",
-              "line": 910,
+              "line": 911,
               "method": "GET",
               "path": "/codex-ide/reconcile-run/:runId"
             },
@@ -1564,7 +1574,7 @@
               "file": "workspace/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "reconcileCodexCards",
-              "line": 916,
+              "line": 917,
               "method": "POST",
               "path": "/codex-ide/reconcile-cards"
             },
@@ -1572,7 +1582,7 @@
               "file": "workspace/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "codexReconciliations",
-              "line": 1010,
+              "line": 1011,
               "method": "GET",
               "path": "/codex-ide/reconciliations"
             }
@@ -1580,8 +1590,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "products",
@@ -1616,6 +1626,7 @@
         "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json",
         "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
         "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+        "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json",
         "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
@@ -1686,6 +1697,10 @@
         },
         {
           "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json"
+        },
+        {
+          "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json"
         },
         {
@@ -1730,7 +1745,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/scaffold",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -1862,8 +1877,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "core",
@@ -2006,8 +2021,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "forge",
@@ -2149,8 +2164,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "validation"
@@ -2444,8 +2459,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "workspace"
@@ -2730,8 +2745,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "scaffold",
@@ -2883,8 +2898,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "dsr",
@@ -2975,7 +2990,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/dev-watch-core.mjs",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -3047,8 +3062,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "projection"
@@ -3113,10 +3128,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "forge/app",
-        "files": 838,
-        "outgoing": 636,
+        "files": 840,
+        "outgoing": 638,
         "incoming": 57,
-        "internal": 1563,
+        "internal": 1566,
         "outgoingSample": [
           {
             "from": "forge/app/apps/api/core-version.json",
@@ -3194,10 +3209,10 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2432,
-          "types": 573,
+          "declarations": 2434,
+          "types": 574,
           "routes": 485,
-          "schemaDeclarations": 771,
+          "schemaDeclarations": 772,
           "plugins": 70,
           "declarationSample": [
             {
@@ -3376,8 +3391,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "api_supervisor"
@@ -3436,10 +3451,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "workspace/app",
-        "files": 849,
-        "outgoing": 618,
+        "files": 851,
+        "outgoing": 620,
         "incoming": 51,
-        "internal": 1522,
+        "internal": 1525,
         "outgoingSample": [
           {
             "from": "workspace/app/apps/api/core-version.json",
@@ -3517,10 +3532,10 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2462,
-          "types": 583,
+          "declarations": 2464,
+          "types": 584,
           "routes": 500,
-          "schemaDeclarations": 770,
+          "schemaDeclarations": 771,
           "plugins": 58,
           "declarationSample": [
             {
@@ -3709,8 +3724,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "api_supervisor"
@@ -3754,7 +3769,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/plugins",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -3775,11 +3790,17 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "packages/orbit-core/src/plugins",
-        "files": 86,
-        "outgoing": 140,
-        "incoming": 365,
-        "internal": 63,
+        "files": 87,
+        "outgoing": 141,
+        "incoming": 368,
+        "internal": 64,
         "outgoingSample": [
+          {
+            "from": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
+            "to": "packages/orbit-core/src/database-port.ts",
+            "kind": "import",
+            "specifier": "../../database-port"
+          },
           {
             "from": "packages/orbit-core/src/plugins/ai/agent-suggestion.ts",
             "to": "packages/orbit-core/src/execution/agent-resolution.ts",
@@ -3806,18 +3827,17 @@
             "runtimes": [
               "dev"
             ]
-          },
-          {
-            "from": "packages/orbit-core/src/plugins/ai/card-service.ts",
-            "to": "packages/orbit-core/src/card-contexts.ts",
-            "kind": "import",
-            "specifier": "../../card-contexts"
           }
         ],
         "incomingSample": [
           {
             "from": "forge/app/apps/api/src/plugins/ai-port.ts",
             "to": "packages/orbit-core/src/plugins/ai-port.ts",
+            "kind": "projection"
+          },
+          {
+            "from": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
+            "to": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
             "kind": "projection"
           },
           {
@@ -3834,11 +3854,6 @@
             "from": "forge/app/apps/api/src/plugins/ai/ai.plugin.spec.ts",
             "to": "packages/orbit-core/src/plugins/ai/ai.plugin.spec.ts",
             "kind": "projection"
-          },
-          {
-            "from": "forge/app/apps/api/src/plugins/ai/ai.plugin.ts",
-            "to": "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
-            "kind": "projection"
           }
         ],
         "componentDependencies": [
@@ -3847,7 +3862,7 @@
             "componentIds": [
               "core"
             ],
-            "count": 46
+            "count": 47
           },
           {
             "kind": "import",
@@ -3982,8 +3997,8 @@
         ],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 329,
-          "types": 68,
+          "declarations": 331,
+          "types": 69,
           "routes": 72,
           "schemaDeclarations": 0,
           "plugins": 136,
@@ -4145,8 +4160,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "core"
@@ -4233,7 +4248,7 @@
         "packageVersions": [
           {
             "id": "@orbit/core-source",
-            "version": "1.19.180"
+            "version": "1.19.182"
           },
           {
             "id": "@orbit/ui-source",
@@ -4245,7 +4260,7 @@
           },
           {
             "id": "@orbit/observability-source",
-            "version": "1.0.32"
+            "version": "1.0.33"
           },
           {
             "id": "@orbit/prompts-source",
@@ -4266,10 +4281,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "packages",
-        "files": 659,
+        "files": 661,
         "outgoing": 207,
-        "incoming": 2498,
-        "internal": 1040,
+        "incoming": 2504,
+        "internal": 1042,
         "outgoingSample": [
           {
             "from": "packages/orbit-cards/src/card-types-base.ts",
@@ -4420,10 +4435,10 @@
         ],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2182,
-          "types": 582,
+          "declarations": 2184,
+          "types": 583,
           "routes": 316,
-          "schemaDeclarations": 182,
+          "schemaDeclarations": 183,
           "plugins": 212,
           "declarationSample": [
             {
@@ -4612,8 +4627,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "plugin_sdk"
@@ -4867,8 +4882,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "plugins"
@@ -5010,8 +5025,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "cards"
@@ -5200,8 +5215,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "cards",
@@ -5392,8 +5407,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "cards",
@@ -5442,7 +5457,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/plugins/record-cards/record-cards.plugin.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -5726,8 +5741,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "cards"
@@ -5770,7 +5785,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/card-versions.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -5871,8 +5886,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "workspace_cards",
@@ -6053,8 +6068,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "cvm"
@@ -6230,8 +6245,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "psr",
@@ -6456,8 +6471,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "pce"
@@ -6756,8 +6771,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "cards"
@@ -7031,8 +7046,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "card_dependencies"
@@ -7283,8 +7298,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "cvm"
@@ -7329,7 +7344,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/project-registry.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -7516,8 +7531,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "card_dependencies",
@@ -7610,7 +7625,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/context-builder.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -7769,8 +7784,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "pcr",
@@ -7868,7 +7883,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/context-compiler.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -7986,8 +8001,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "ce",
@@ -8073,7 +8088,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/operational-memory.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -8263,8 +8278,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "historical_manifest",
@@ -8321,7 +8336,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/context-retention.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -8448,8 +8463,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [],
       "outgoing": [
@@ -8492,7 +8507,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/discovery-journal-host.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -8680,8 +8695,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "manifest"
@@ -8741,7 +8756,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -8976,8 +8991,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "discovery_journal"
@@ -9032,7 +9047,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/sql/migrations/160_context_manifests.sql",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -9124,8 +9139,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "context_retention"
@@ -9172,7 +9187,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -9330,8 +9345,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "index"
@@ -9396,7 +9411,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -9543,8 +9558,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "context_retention",
@@ -9596,7 +9611,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -9757,8 +9772,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "lexical",
@@ -9819,7 +9834,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/knowledge-record-host.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -10012,8 +10027,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "manifest",
@@ -10063,7 +10078,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/knowledge-graph.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -10184,8 +10199,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "context_graph",
@@ -10248,7 +10263,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/knowledge-host.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -10471,8 +10486,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "pcr",
@@ -10550,7 +10565,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/knowledge-graph.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -10667,8 +10682,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "context_graph"
@@ -10718,7 +10733,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -10875,8 +10890,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "oke"
@@ -10924,7 +10939,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/context-manifest.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -11031,8 +11046,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "cc"
@@ -11085,7 +11100,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/context-bridge.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -11260,8 +11275,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "manifest"
@@ -11326,7 +11341,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/codex-context-bridge.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -11447,8 +11462,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "bridge"
@@ -11496,7 +11511,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/project-registry.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -11680,8 +11695,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "arp",
@@ -11738,7 +11753,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/agent-resolution.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -11905,8 +11920,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "workspace_cards",
@@ -11977,7 +11992,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/model-router.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -12118,8 +12133,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "arp",
@@ -12181,7 +12196,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/token-budget.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -12296,8 +12311,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "router"
@@ -12309,6 +12324,7 @@
       "validationEvidence": [
         "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json",
         "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json",
+        "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json",
         "Data Doc/GOAL_001_MODEL_ROUTING_BUDGET_VALIDATION.json"
       ],
       "history": [
@@ -12323,6 +12339,10 @@
         {
           "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json"
         },
         {
           "kind": "delivery-evidence",
@@ -12352,7 +12372,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/context-compiler.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -12468,8 +12488,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "budget"
@@ -12526,7 +12546,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/execution.service.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -12807,8 +12827,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "dependency_snapshot",
@@ -13146,8 +13166,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [],
       "outgoing": [
@@ -13197,7 +13217,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/delivery/runner.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -13316,8 +13336,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [],
       "outgoing": [
@@ -13567,8 +13587,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "orchestrator",
@@ -13618,7 +13638,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/local-tool-executor.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -13946,8 +13966,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "codex",
@@ -14149,8 +14169,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "tools"
@@ -14287,8 +14307,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "mdd",
@@ -14384,7 +14404,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/git/integration-gate.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -14525,8 +14545,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "pce",
@@ -14593,7 +14613,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/git/git.plugin.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -14993,8 +15013,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "gate"
@@ -15159,8 +15179,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "workspace_cards",
@@ -15344,8 +15364,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "context_retention",
@@ -15405,7 +15425,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/knowledge-record-host.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -15553,8 +15573,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "knowledge_records"
@@ -15762,8 +15782,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "discovery_review",
@@ -15954,8 +15974,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "oke",
@@ -16162,8 +16182,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "forge",
@@ -16208,6 +16228,7 @@
         "Data Doc/GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json",
         "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
         "Data Doc/GOAL_001_DSR_TELEMETRY_EVIDENCE.json",
+        "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json",
         "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json",
@@ -16265,6 +16286,10 @@
         },
         {
           "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json"
+        },
+        {
+          "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json"
         },
         {
@@ -16305,7 +16330,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/workspace-run-repository.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -16442,8 +16467,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [],
       "outgoing": [
@@ -16565,8 +16590,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [],
       "outgoing": [
@@ -16611,7 +16636,7 @@
       "ownership": {
         "module": "@orbit/observability-source",
         "source": "packages/orbit-observability/src/product-native-observability.ts",
-        "version": "1.0.32",
+        "version": "1.0.33",
         "runtime": "rumo",
         "projectedTo": [
           "gastro-oceanica",
@@ -16709,8 +16734,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [],
       "outgoing": [
@@ -16755,7 +16780,7 @@
       "ownership": {
         "module": "@orbit/observability-source",
         "source": "packages/orbit-observability/src/product-native-observability.ts",
-        "version": "1.0.32",
+        "version": "1.0.33",
         "runtime": "gastro-oceanica",
         "projectedTo": [
           "gastro-oceanica",
@@ -16853,8 +16878,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [],
       "outgoing": [
@@ -17022,8 +17047,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "telemetry",
@@ -17050,6 +17075,7 @@
         "Data Doc/GOAL_001_ARCHITECTURE_OPERATIONS_EVIDENCE.json",
         "Data Doc/GOAL_001_DSR_TELEMETRY_EVIDENCE.json",
         "Data Doc/GOAL_001_DSR_CURRENT_RELEASE_EVIDENCE.json",
+        "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json",
         "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
         "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
@@ -17112,6 +17138,10 @@
         {
           "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_DSR_CURRENT_RELEASE_EVIDENCE.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json"
         },
         {
           "kind": "delivery-evidence",
@@ -17285,8 +17315,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "oam",
@@ -17438,8 +17468,8 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2374,
-          "types": 560,
+          "declarations": 2375,
+          "types": 561,
           "routes": 490,
           "schemaDeclarations": 763,
           "plugins": 58,
@@ -17608,8 +17638,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "plugins",
@@ -17711,10 +17741,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "products/rumo/app",
-        "files": 864,
-        "outgoing": 634,
+        "files": 866,
+        "outgoing": 636,
         "incoming": 52,
-        "internal": 1598,
+        "internal": 1601,
         "outgoingSample": [
           {
             "from": "products/rumo/app/apps/api/core-version.json",
@@ -17792,10 +17822,10 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2541,
-          "types": 602,
+          "declarations": 2543,
+          "types": 603,
           "routes": 544,
-          "schemaDeclarations": 847,
+          "schemaDeclarations": 848,
           "plugins": 62,
           "declarationSample": [
             {
@@ -17984,8 +18014,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "plugins",
@@ -18008,6 +18038,7 @@
         "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json",
         "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json",
+        "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json",
         "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
         "Data Doc/GOAL_001_OPERATIONAL_AGENTS_VALIDATION.json",
         "Data Doc/GOAL_001_RUNTIME_HOST_VALIDATION.json"
@@ -18040,6 +18071,10 @@
         {
           "kind": "delivery-evidence",
           "reference": "Data Doc/GOAL_001_FUNCTIONAL_GRAPH_EVIDENCE.json"
+        },
+        {
+          "kind": "delivery-evidence",
+          "reference": "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json"
         },
         {
           "kind": "delivery-evidence",
@@ -18325,8 +18360,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "plugins",
@@ -18385,8 +18420,8 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "forge/app/apps/api/sql/migrations",
-        "files": 161,
-        "outgoing": 35,
+        "files": 162,
+        "outgoing": 36,
         "incoming": 0,
         "internal": 0,
         "outgoingSample": [
@@ -18423,7 +18458,7 @@
           "declarations": 1,
           "types": 0,
           "routes": 0,
-          "schemaDeclarations": 767,
+          "schemaDeclarations": 768,
           "plugins": 0,
           "declarationSample": [
             {
@@ -18468,8 +18503,8 @@
           ],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "forge",
@@ -18526,10 +18561,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "forge/app/apps/api/src/plugins",
-        "files": 148,
-        "outgoing": 312,
-        "incoming": 128,
-        "internal": 162,
+        "files": 149,
+        "outgoing": 314,
+        "incoming": 129,
+        "internal": 163,
         "outgoingSample": [
           {
             "from": "forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts",
@@ -18543,19 +18578,19 @@
             "kind": "projection"
           },
           {
-            "from": "forge/app/apps/api/src/plugins/ai/agent-suggestion.spec.ts",
-            "to": "packages/orbit-core/src/plugins/ai/agent-suggestion.spec.ts",
+            "from": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
+            "to": "forge/app/apps/api/src/database-port.ts",
+            "kind": "import",
+            "specifier": "../../database-port"
+          },
+          {
+            "from": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
+            "to": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
             "kind": "projection"
           },
           {
-            "from": "forge/app/apps/api/src/plugins/ai/agent-suggestion.ts",
-            "to": "forge/app/apps/api/src/execution/agent-resolution.ts",
-            "kind": "import",
-            "specifier": "../../execution/agent-resolution"
-          },
-          {
-            "from": "forge/app/apps/api/src/plugins/ai/agent-suggestion.ts",
-            "to": "packages/orbit-core/src/plugins/ai/agent-suggestion.ts",
+            "from": "forge/app/apps/api/src/plugins/ai/agent-suggestion.spec.ts",
+            "to": "packages/orbit-core/src/plugins/ai/agent-suggestion.spec.ts",
             "kind": "projection"
           }
         ],
@@ -18598,7 +18633,7 @@
             "componentIds": [
               "core"
             ],
-            "count": 94
+            "count": 95
           },
           {
             "kind": "import",
@@ -18752,8 +18787,8 @@
         ],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 575,
-          "types": 127,
+          "declarations": 577,
+          "types": 128,
           "routes": 121,
           "schemaDeclarations": 0,
           "plugins": 52,
@@ -18783,10 +18818,10 @@
               "line": 3
             },
             {
-              "file": "forge/app/apps/api/src/plugins/ai/agent-suggestion.ts",
-              "kind": "class",
-              "name": "OrbitAgentSemanticSuggester",
-              "line": 17
+              "file": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
+              "kind": "function",
+              "name": "persistAiActivityEvent",
+              "line": 4
             }
           ],
           "routeSample": [
@@ -18903,8 +18938,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "tools",
@@ -19079,8 +19114,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [],
       "outgoing": [
@@ -19135,7 +19170,7 @@
       "codeDependencyEvidence": {
         "source": "workspace/app/apps/api/src/main.ts",
         "files": 1,
-        "outgoing": 157,
+        "outgoing": 158,
         "incoming": 0,
         "internal": 0,
         "outgoingSample": [
@@ -19184,7 +19219,7 @@
             "componentIds": [
               "plugin_sdk"
             ],
-            "count": 29
+            "count": 30
           },
           {
             "kind": "import",
@@ -19358,7 +19393,7 @@
               "file": "workspace/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "codexQueue",
-              "line": 900,
+              "line": 901,
               "method": "GET",
               "path": "/codex/queue"
             },
@@ -19366,7 +19401,7 @@
               "file": "workspace/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "reconcileRun",
-              "line": 905,
+              "line": 906,
               "method": "POST",
               "path": "/codex-ide/reconcile-run"
             },
@@ -19374,7 +19409,7 @@
               "file": "workspace/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "reconciliationRun",
-              "line": 910,
+              "line": 911,
               "method": "GET",
               "path": "/codex-ide/reconcile-run/:runId"
             },
@@ -19382,7 +19417,7 @@
               "file": "workspace/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "reconcileCodexCards",
-              "line": 916,
+              "line": 917,
               "method": "POST",
               "path": "/codex-ide/reconcile-cards"
             },
@@ -19390,7 +19425,7 @@
               "file": "workspace/app/apps/api/src/main.ts",
               "kind": "route",
               "name": "codexReconciliations",
-              "line": 1010,
+              "line": 1011,
               "method": "GET",
               "path": "/codex-ide/reconciliations"
             }
@@ -19398,8 +19433,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "presentation"
@@ -19466,10 +19501,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "workspace/app/apps/api/src",
-        "files": 470,
-        "outgoing": 438,
+        "files": 471,
+        "outgoing": 439,
         "incoming": 31,
-        "internal": 1116,
+        "internal": 1119,
         "outgoingSample": [
           {
             "from": "workspace/app/apps/api/src/access/access-contract.spec.ts",
@@ -19547,8 +19582,8 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2004,
-          "types": 460,
+          "declarations": 2006,
+          "types": 461,
           "routes": 500,
           "schemaDeclarations": 0,
           "plugins": 58,
@@ -19708,8 +19743,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "api_layer"
@@ -19847,8 +19882,8 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 1954,
-          "types": 443,
+          "declarations": 1955,
+          "types": 444,
           "routes": 490,
           "schemaDeclarations": 0,
           "plugins": 58,
@@ -19986,8 +20021,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "use_cases"
@@ -20029,7 +20064,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/plugins/contract.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -20163,8 +20198,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "domain"
@@ -20223,10 +20258,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "forge/app/apps/api/src",
-        "files": 489,
-        "outgoing": 450,
+        "files": 490,
+        "outgoing": 451,
         "incoming": 37,
-        "internal": 1209,
+        "internal": 1212,
         "outgoingSample": [
           {
             "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -20304,8 +20339,8 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2025,
-          "types": 457,
+          "declarations": 2027,
+          "types": 458,
           "routes": 485,
           "schemaDeclarations": 0,
           "plugins": 73,
@@ -20455,8 +20490,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "ports"
@@ -20505,7 +20540,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/db.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -20619,8 +20654,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "adapters"
@@ -20663,7 +20698,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/agent-resolution.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -20826,8 +20861,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [],
       "outgoing": [
@@ -20867,7 +20902,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/agent-resolution-policy.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -20989,8 +21024,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [],
       "outgoing": [
@@ -21030,7 +21065,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/plugins/ai/agent-suggestion.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -21134,8 +21169,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [],
       "outgoing": [
@@ -21175,7 +21210,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/execution.service.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -21449,8 +21484,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [],
       "outgoing": [
@@ -21490,7 +21525,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/agent-resolution-policy.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -21612,8 +21647,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [],
       "outgoing": [
@@ -21653,7 +21688,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/agent-resolution.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -21816,8 +21851,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "arp"
@@ -21865,7 +21900,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/execution-recovery.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -22019,8 +22054,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "agent_authorization"
@@ -22171,8 +22206,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "compactor"
@@ -22216,7 +22251,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/execution/execution-recovery.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -22373,8 +22408,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "independent_validation"
@@ -22421,7 +22456,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/card-versions.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -22521,8 +22556,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [],
       "outgoing": [
@@ -22674,8 +22709,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [],
       "outgoing": [
@@ -22815,8 +22850,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "oke"
@@ -22856,7 +22891,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/plugins/contract.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -22990,8 +23025,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [],
       "outgoing": [
@@ -23047,10 +23082,10 @@
       "dependencies": [],
       "codeDependencyEvidence": {
         "source": "forge/app/apps/api/src",
-        "files": 489,
-        "outgoing": 450,
+        "files": 490,
+        "outgoing": 451,
         "incoming": 37,
-        "internal": 1209,
+        "internal": 1212,
         "outgoingSample": [
           {
             "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -23128,8 +23163,8 @@
         "componentDependencies": [],
         "unmappedDependencies": 0,
         "publicContracts": {
-          "declarations": 2058,
-          "types": 464,
+          "declarations": 2060,
+          "types": 465,
           "routes": 485,
           "schemaDeclarations": 0,
           "plugins": 70,
@@ -23279,8 +23314,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "core_events"
@@ -23444,8 +23479,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "telemetry"
@@ -23633,8 +23668,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "oam"
@@ -23794,8 +23829,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "oam"
@@ -23847,7 +23882,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/plugins/vault/vault.plugin.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -24078,8 +24113,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "plugins"
@@ -24119,7 +24154,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/plugins/settings.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -24263,8 +24298,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "plugins"
@@ -24304,7 +24339,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/plugins/notifications.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": null,
         "projectedTo": [
           "dev",
@@ -24471,8 +24506,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "plugins",
@@ -24770,8 +24805,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "plugins"
@@ -24813,7 +24848,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/calendar/calendar.service.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": "rumo",
         "projectedTo": [
           "dev",
@@ -24978,8 +25013,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "rumo"
@@ -25019,7 +25054,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/plugins/notebooks.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": "rumo",
         "projectedTo": [
           "dev",
@@ -25162,8 +25197,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "rumo"
@@ -25203,7 +25238,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/planner/planner.plugin.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": "rumo",
         "projectedTo": [
           "dev",
@@ -25509,8 +25544,8 @@
             }
           ]
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "rumo"
@@ -25686,8 +25721,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "rumo",
@@ -25878,8 +25913,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "rumo",
@@ -26122,8 +26157,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "workspace",
@@ -26332,8 +26367,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "operational_agents"
@@ -26447,8 +26482,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "operational_agents"
@@ -26666,8 +26701,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "rumo_marketplace"
@@ -26818,8 +26853,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "olx_controller"
@@ -27003,8 +27038,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "olx_ledger"
@@ -27152,8 +27187,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "olx_worker"
@@ -27302,8 +27337,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "olx_browser"
@@ -27343,7 +27378,7 @@
       "ownership": {
         "module": "@orbit/core-source",
         "source": "packages/orbit-core/src/plugins/external-project-spider/secure-web-request.ts",
-        "version": "1.19.180",
+        "version": "1.19.182",
         "runtime": "dev",
         "projectedTo": [
           "dev",
@@ -27425,8 +27460,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "olx_worker"
@@ -27573,8 +27608,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "olx_https"
@@ -27732,8 +27767,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "olx_controller"
@@ -27876,8 +27911,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "olx_controller"
@@ -28033,8 +28068,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "olx_chat"
@@ -28175,8 +28210,8 @@
           "schemaSample": [],
           "pluginSample": []
         },
-        "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-        "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7"
+        "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+        "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e"
       },
       "incoming": [
         "olx_webhook",
@@ -32496,16 +32531,16 @@
     }
   ],
   "dependencyAudit": {
-    "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7",
+    "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e",
     "evidence": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json",
     "sourceCycles": 0,
     "eagerCycles": 0,
     "layerViolations": 0,
     "responsibilityCoverage": {
-      "classified": 2573,
-      "unclassified": 1527,
+      "classified": 2577,
+      "unclassified": 1531,
       "roles": {
-        "infrastructure": 769,
+        "infrastructure": 773,
         "ports": 115,
         "domain": 75,
         "declarations": 50,
@@ -32524,7 +32559,7 @@
         "test-source-convention": 779,
         "framework-view-source": 567,
         "development-tool-source": 72,
-        "database-migration-source": 706
+        "database-migration-source": 710
       }
     },
     "computedModuleReview": {

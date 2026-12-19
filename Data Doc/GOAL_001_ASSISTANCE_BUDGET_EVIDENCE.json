@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T02:08:13.944498+00:00",
+  "baselineCommit": "d1a5fccf3400c84dd4909db12fb4175963adf6ef",
+  "coreVersion": "1.19.182",
+  "observabilityVersion": "1.0.33",
+  "settings": {
+    "policy": "ORBIT_AI_ASSISTANCE_TOKEN_BUDGET",
+    "outputReserve": "ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE",
+    "defaultOutputReserve": 512,
+    "defaultLimits": "unlimited",
+    "stages": [
+      "assist-text",
+      "assist-untrusted-text"
+    ],
+    "estimate": "UTF-8 text envelope bytes, image byte size separately, actual image token cost only when measured"
+  },
+  "postgresFixtures": [
+    {
+      "runtime": "dev",
+      "rows": 3,
+      "consumedProviderTokens": 60,
+      "preDispatchBlocked": true,
+      "missingUsageRejected": true,
+      "legacyPreserved": true,
+      "sensitiveContentOmitted": true,
+      "oamEvents": 3,
+      "metrics": {
+        "blocked": 2,
+        "notUsed": 1,
+        "partial": 0,
+        "planned": 3,
+        "unknown": 1,
+        "attempts": 3,
+        "measured": 1,
+        "observedInput": 40,
+        "estimatedInput": 119601,
+        "observedOutput": 20,
+        "estimatedOutput": 572,
+        "observedCachedInput": 10
+      }
+    },
+    {
+      "runtime": "prod",
+      "rows": 3,
+      "consumedProviderTokens": 60,
+      "preDispatchBlocked": true,
+      "missingUsageRejected": true,
+      "legacyPreserved": true,
+      "sensitiveContentOmitted": true,
+      "oamEvents": 3,
+      "metrics": {
+        "blocked": 2,
+        "notUsed": 1,
+        "partial": 0,
+        "planned": 3,
+        "unknown": 1,
+        "attempts": 3,
+        "measured": 1,
+        "observedInput": 40,
+        "estimatedInput": 119601,
+        "observedOutput": 20,
+        "estimatedOutput": 572,
+        "observedCachedInput": 10
+      }
+    },
+    {
+      "runtime": "rumo",
+      "rows": 3,
+      "consumedProviderTokens": 60,
+      "preDispatchBlocked": true,
+      "missingUsageRejected": true,
+      "legacyPreserved": true,
+      "sensitiveContentOmitted": true,
+      "oamEvents": 3,
+      "metrics": {
+        "blocked": 2,
+        "notUsed": 1,
+        "partial": 0,
+        "planned": 3,
+        "unknown": 1,
+        "attempts": 3,
+        "measured": 1,
+        "observedInput": 40,
+        "estimatedInput": 119601,
+        "observedOutput": 20,
+        "estimatedOutput": 572,
+        "observedCachedInput": 10
+      }
+    }
+  ],
+  "operationalMigration": [
+    {
+      "runtime": "dev",
+      "pending": [
+        "327_ai_activity_budget_receipt.sql"
+      ],
+      "columnBefore": false,
+      "apply": true
+    },
+    {
+      "runtime": "dev",
+      "available": true,
+      "recorded": true
+    },
+    {
+      "runtime": "prod",
+      "pending": [
+        "327_ai_activity_budget_receipt.sql"
+      ],
+      "columnBefore": false,
+      "apply": true
+    },
+    {
+      "runtime": "prod",
+      "available": true,
+      "recorded": true
+    },
+    {
+      "runtime": "rumo",
+      "pending": [
+        "327_ai_activity_budget_receipt.sql"
+      ],
+      "columnBefore": false,
+      "apply": true
+    },
+    {
+      "runtime": "rumo",
+      "available": true,
+      "recorded": true
+    }
+  ],
+  "dispatchComparison": {
+    "sameRequests": 3,
+    "before": {
+      "calls": 3,
+      "rejected": 0
+    },
+    "after": {
+      "calls": 2,
+      "rejected": 1
+    },
+    "avoidedDispatches": 1,
+    "reductionPercent": 33.333333333333336,
+    "provider": "simulated; zero real AI calls"
+  },
+  "tests": {
+    "forgeBudget": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 1
+    },
+    "rumoBudget": {
+      "passed": 16,
+      "failed": 0
+    },
+    "forgeWrappers": {
+      "passed": 20,
+      "failed": 0,
+      "skipped": 1
+    },
+    "rumoWrappers": {
+      "passed": 11,
+      "failed": 0
+    },
+    "typechecks": [
+      "forge",
+      "workspace",
+      "rumo",
+      "gastro-oceanica"
+    ],
+    "sharedCheck": "passed",
+    "pluginCompatibility": "passed",
+    "coreVerificationPlan": "passed",
+    "healthEndpoints": 4
+  },
+  "limitations": [
+    "Os provedores são simulados nas fixtures; nenhuma nova chamada real de modelo. A política é por execução e etapa de assistência. Usos de imagens são medidos pelo provedor, enquanto a estimativa prévia representa o texto e os bytes das imagens ficam separados. O app-server interativo do IDE ainda precisa governar seus próprios turnos. Limites efetivos são verificados pelos eventos de conclusão que o provedor disponibiliza."
+  ],
+  "architecture": {
+    "nodes": 4108,
+    "edges": 10019,
+    "classified": 2577,
+    "cycleGate": "passed",
+    "boundaryGate": "passed",
+    "servedRegistrySha256": "ab632b9c3d6cde23d903784af8b93641d643f84dc95960f139c8db344f6a3d08"
+  },
+  "desiredState": {
+    "desiredSource": "GOAL - 001; sucessão da especificação aprovada V9, com as versões do orçamento de assistência textual e das fontes OAM, mantendo requisitos de telemetria e portas.",
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "psrStatus": "NOT_VERIFIED",
+    "promotionReady": false,
+    "observabilityEvidence": {
+      "status": "available",
+      "observedAt": "2026-12-19T02:09:11.737Z",
+      "hours": 24,
+      "sources": [
+        {
+          "runtime": "dev",
+          "source": "forge",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T02:09:11.737Z"
+        },
+        {
+          "runtime": "prod",
+          "source": "workspaceNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T02:09:11.737Z"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "source": "gastroNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T02:09:11.737Z"
+        },
+        {
+          "runtime": "rumo",
+          "source": "rumoNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-19T02:09:11.737Z"
+        }
+      ]
+    },
+    "discrepancies": [],
+    "actions": []
+  },
+  "functionalCatalogs": [
+    {
+      "runtime": "dev",
+      "observedAt": "2026-12-19T02:08:14.299Z",
+      "fingerprint": "c0b9863a794bb2f416c8e58ddc3566b341142ac78bd27802c3b5755247db2346",
+      "plugins": 63,
+      "active": 45,
+      "recordKinds": 18,
+      "actions": 73,
+      "reviewedRules": 19,
+      "staleRules": 0,
+      "overviewBytes": 52296,
+      "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "prod",
+      "observedAt": "2026-12-19T02:08:14.329Z",
+      "fingerprint": "7fb86a43e12c47f1ce32cae38fc2a31d78132aeb566a7d5a1d9ba8a53e58b8af",
+      "plugins": 36,
+      "active": 36,
+      "recordKinds": 18,
+      "actions": 12,
+      "reviewedRules": 20,
+      "staleRules": 0,
+      "overviewBytes": 37762,
+      "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/prod/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "observedAt": "2026-12-19T02:08:14.360Z",
+      "fingerprint": "d051d42b40197ecf830fcea677d16a947500d512e4c71b6e7c18679f25f83afe",
+      "plugins": 31,
+      "active": 31,
+      "recordKinds": 35,
+      "actions": 1,
+      "reviewedRules": 8,
+      "staleRules": 0,
+      "overviewBytes": 36905,
+      "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "rumo",
+      "observedAt": "2026-12-19T02:08:14.388Z",
+      "fingerprint": "8e25fb7fe1dba8b24a77a674c55f2863a594609ab456f0724b2bd668c1b30ceb",
+      "plugins": 37,
+      "active": 37,
+      "recordKinds": 18,
+      "actions": 2,
+      "reviewedRules": 12,
+      "staleRules": 0,
+      "overviewBytes": 31126,
+      "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/rumo/overview.md",
+      "reused": false
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.180",
+  "version": "1.19.182",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -33,6 +33,15 @@
       {
         "source": "sql/migrations/326_embedding_model_identity.sql",
         "target": "apps/api/sql/migrations/326_embedding_model_identity.sql",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "sql/migrations/327_ai_activity_budget_receipt.sql",
+        "target": "apps/api/sql/migrations/327_ai_activity_budget_receipt.sql",
         "runtimes": [
           "dev",
           "prod",
@@ -1116,6 +1125,15 @@
       {
         "source": "src/plugins/ai/codex-provider.ts",
         "target": "apps/api/src/plugins/ai/codex-provider.ts"
+      },
+      {
+        "source": "src/plugins/ai/activity-repository.ts",
+        "target": "apps/api/src/plugins/ai/activity-repository.ts",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
       },
       {
         "source": "src/plugins/ai/embeddings.ts",

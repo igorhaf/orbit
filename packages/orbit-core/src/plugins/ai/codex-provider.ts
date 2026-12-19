@@ -20,7 +20,7 @@ import { aiCodeAssistanceUnavailableMessage, assertAiTextAssistanceExecution, as
 import { captureFileScope } from '../../execution/file-scope';
 import {runProjectChecks} from '../../execution/project-checks';
 import {redact} from '../../execution/security';
-import {providerUsageCounts,TokenBudgetTracker,validateTokenBudget,type TokenBudgetPlan,type ExecutionUsage} from '../../execution/token-budget';
+import {providerUsageCounts,planTokenBudget,TokenBudgetTracker,validateTokenBudget,type TokenBudgetPlan,type ExecutionUsage} from '../../execution/token-budget';
 
 const MAX_OUTPUT = 20_000;
 const stripAnsi=(value:string)=>value.replace(new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`,'g'),'');
@@ -57,7 +57,8 @@ export function parseCodexProviderUsage(line:string):CodexProviderUsage|null {
   } catch {return null}
 }
 export const UNTRUSTED_TEXT_TOOL_ARGS=['--disable','shell_tool','--disable','unified_exec','--disable','code_mode','--disable','code_mode_host'] as const;
-export type AiActivityEvent=AiActivityContext&{id:string;status:'running'|'success'|'error';updatedAt:string;content?:string|null;providerUsage?:CodexProviderUsage|null};
+export type AssistanceBudgetReceipt={schemaVersion:1;stage:'assist-text'|'assist-untrusted-text';estimator:'utf8-text-bytes-upper-bound/1';inputEstimate:number;outputReserve:number;imageBytes:number;state:'planned'|'finished'|'rejected_before_dispatch';usage:ExecutionUsage|null};
+export type AiActivityEvent=AiActivityContext&{id:string;status:'running'|'success'|'error';updatedAt:string;content?:string|null;providerUsage?:CodexProviderUsage|null;budgetReceipt?:AssistanceBudgetReceipt};
 export const codexErrorMessage=(detail:string) => {
   if (/Canal MCP|catálogo MCP|Context Bridge Codex|reserva de contexto compilada|Orçamento MCP|Entrypoint MCP/.test(detail)) return 'O vínculo MCP da execução está indisponível ou não autorizado.';
   if (/ENOENT/.test(detail)) return 'O executável local do Codex não foi encontrado. Configure CODEX_BIN no servidor.';
@@ -160,33 +161,53 @@ export class CodexAiService {
   }
 
   async complete(instruction: string, model?: string, effort?: string, activity?:AiActivityContext, onDelta?:(text:string)=>void): Promise<string> {
-    // Text generation is not authorization to edit the application's source.
-    assertAiTextAssistanceOnly(orbitContextRuntime,instruction);
-    const id=activity&&this.activitySink?randomUUID():null;
-    let providerUsage:CodexProviderUsage|null=null;
-    const capture=(usage:CodexProviderUsage)=>{providerUsage=usage};
-    const record=async(status:AiActivityEvent['status'],content?:string)=>{if(!id||!activity||!this.activitySink)return;try{await this.activitySink({...activity,id,status,updatedAt:new Date().toISOString(),...(status==='running'?{}:{providerUsage}),...(content===undefined||activity.sensitiveContent?{}:{content:redact(content).slice(0,100000)})})}catch{/* Activity visibility must never interrupt an authorized AI request. */}};
-    await record('running');
-    try{
-      const progress:Progress|undefined=onDelta?(message,output)=>{if(output&&message)onDelta(message)}:undefined;
-      const result=await this.run(instruction, process.cwd(), model, effort, progress, undefined, undefined, undefined, 'planning', [], false, undefined, instruction, false, capture);
-      const output=filterAiTextAssistanceOutput(orbitContextRuntime,typeof result==='string'?result:result.output);
-      await record('success',output);return output;
-    }catch(error){await record('error');throw error}
+    return this.completeText(instruction,model,effort,activity,[],false,onDelta);
   }
   /** Generate a text-only draft from untrusted documents with every Codex execution tool disabled. */
   async completeUntrustedText(instruction: string, model?: string, effort?: string, activity?:AiActivityContext, images:CodexPromptImage[]=[]): Promise<string> {
+    return this.completeText(instruction,model,effort,activity,images,true);
+  }
+
+  private async completeText(instruction:string,model:string|undefined,effort:string|undefined,activity:AiActivityContext|undefined,images:CodexPromptImage[],untrusted:boolean,onDelta?:(text:string)=>void):Promise<string>{
     assertAiTextAssistanceOnly(orbitContextRuntime,instruction);
     const id=activity&&this.activitySink?randomUUID():null;
-    let providerUsage:CodexProviderUsage|null=null;
-    const capture=(usage:CodexProviderUsage)=>{providerUsage=usage};
-    const record=async(status:AiActivityEvent['status'],content?:string)=>{if(!id||!activity||!this.activitySink)return;try{await this.activitySink({...activity,id,status,updatedAt:new Date().toISOString(),...(status==='running'?{}:{providerUsage}),...(content===undefined||activity.sensitiveContent?{}:{content:redact(content).slice(0,100000)})})}catch{/* Activity visibility must never interrupt an authorized AI request. */}};
-    await record('running');
+    const inputEstimate=Buffer.byteLength(`${orbitArchitecturePrompt}\n\n${instruction}`,'utf8');
+    const stage=untrusted?'assist-untrusted-text':'assist-text';
+    const budgetReceipt:AssistanceBudgetReceipt={schemaVersion:1,stage,estimator:'utf8-text-bytes-upper-bound/1',inputEstimate,outputReserve:512,imageBytes:images.reduce((total,image)=>total+image.data.length,0),state:'rejected_before_dispatch',usage:null};
+    let tracker:TokenBudgetTracker|null=null;
+    const record=async(status:AiActivityEvent['status'],content?:string)=>{
+      if(!id||!activity||!this.activitySink)return;
+      const usage=tracker?.receipt();
+      const measured=usage?.status==='observed'?usage.observed:null;
+      const providerUsage=measured?{inputTokens:measured.input,cachedInputTokens:measured.cachedInput,outputTokens:measured.output,totalTokens:measured.total}:null;
+      try{await this.activitySink({...activity,id,status,updatedAt:new Date().toISOString(),...(status==='running'?{}:{providerUsage}),budgetReceipt:{...budgetReceipt,usage:usage??null},...(content===undefined||activity.sensitiveContent?{}:{content:redact(content).slice(0,100000)})})}catch{/* Activity visibility must never interrupt an authorized AI request. */}
+    };
     try{
-      const result=await this.run(instruction, process.cwd(), model, effort, undefined, undefined, undefined, undefined, 'planning', images, false, undefined, instruction, true, capture);
+      let policy:unknown;
+      try{
+        policy=process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET===undefined?undefined:JSON.parse(process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET);
+        const reserve=process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE;
+        if(reserve!==undefined){
+          if(!/^\d+$/.test(reserve)||!Number.isSafeInteger(Number(reserve)))throw new Error('Reserva de saída da assistência inválida.');
+          budgetReceipt.outputReserve=Number(reserve);
+        }else{
+          const base=planTokenBudget(policy,inputEstimate,0,undefined,stage);
+          budgetReceipt.outputReserve=Math.min(512,base.limits.output??512,base.limits.total===null?512:base.limits.total-inputEstimate);
+        }
+        tracker=new TokenBudgetTracker(planTokenBudget(policy,inputEstimate,budgetReceipt.outputReserve,undefined,stage));
+      }catch(error){throw new HttpException(error instanceof SyntaxError?'Política de orçamento da assistência inválida.':error instanceof Error?error.message:'Orçamento de assistência inválido.',409);}
+      budgetReceipt.state='planned';
+      await record('running');
+      const progress:Progress|undefined=onDelta?(message,output)=>{if(output&&message)onDelta(message)}:undefined;
+      const activeTracker=tracker;
+      const observe=(event:unknown)=>{activeTracker.consume(event);return activeTracker.receipt().budgetStatus!=='exceeded';};
+      const result=await this.run(instruction,process.cwd(),model,effort,progress,undefined,undefined,undefined,'planning',images,false,undefined,instruction,untrusted,undefined,observe);
+      const usage=tracker.receipt();
+      if(usage.budgetStatus==='exceeded'||usage.budgetStatus==='unverified')throw new HttpException('Orçamento de IA requer intervenção: '+usage.budgetStatus,409);
       const output=filterAiTextAssistanceOutput(orbitContextRuntime,typeof result==='string'?result:result.output);
+      budgetReceipt.state='finished';
       await record('success',output);return output;
-    }catch(error){await record('error');throw error}
+    }catch(error){if(tracker)budgetReceipt.state='finished';await record('error');throw error}
   }
   async execute(instruction: string, projectPath: string, model: string, effort: string, progress?:Progress, sessionId?:string|null, onSessionId?:(id:string)=>Promise<void>|void, onHeartbeat?:()=>Promise<boolean|void>|boolean|void, executionMode:'planning'|'bypass'='bypass', images:CodexPromptImage[]=[], writeScope?:string[], projectChecks:string[][]=[], allowQuestions=false, multiAgents=false, contextDelivery?:ContextDeliveryContract,contextBridge?:ContextBridgeExecutorHandle,usageTracking?:PromptUsageTracking): Promise<CodexExecution> {
     assertAiTextAssistanceOnly(orbitContextRuntime,instruction);

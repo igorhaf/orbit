@@ -51,7 +51,8 @@ export function observabilityScopeSql(source:'forge'|'workspace'|'product',cardS
   const componentScope=componentScopeParameter===undefined?'':`AND ($${componentScopeParameter}::text[] IS NULL OR observed.component=ANY($${componentScopeParameter}::text[]))`;
   return `${componentScope} AND (${cardScope} IS NULL OR observed.card_id=ANY(${cardScope}))
     AND (${mode} IS NULL OR ${mode}=CASE
-      WHEN EXISTS(SELECT 1 FROM card_runs run WHERE run.id=observed.run_id AND run.executor='codex')
+      WHEN (observed.component='budget' AND starts_with(observed.id,observed.product||'_assistance_budget:'))
+        OR EXISTS(SELECT 1 FROM card_runs run WHERE run.id=observed.run_id AND run.executor='codex')
         OR EXISTS(SELECT 1 FROM card_ai_runs prompt WHERE prompt.id=observed.run_id AND prompt.model IS NOT NULL)${remoteAssisted} THEN 'assisted'
       WHEN EXISTS(SELECT 1 FROM card_runs run WHERE run.id=observed.run_id AND run.executor='plugin' AND run.input #>> '{config,action}'='execute' AND run.input #>> '{execution_decision,model,status}'='not_applicable' AND ${reads("run.input #> '{config,integrations}'")})${remoteDeterministic} THEN 'deterministic'
       ELSE 'unknown' END)`;
@@ -177,7 +178,13 @@ export function modelBudgetEventsSql(source:'forge'|'workspace'|'product',includ
       m.card_id,m.run_id,m.project_id,m.card_revision,m.manifest #>> '{configuration,principalAgent,agentId}',r.model::text,r.effort::text,u.created_at,NULL::int,m.turn+1,NULL::int,m.id,${product}
     FROM prompt_turn_usage u JOIN context_run_manifests m ON m.id=u.manifest_id JOIN card_ai_runs r ON r.id=m.run_id
     WHERE m.queue='card_ai_runs' AND u.receipt->>'status' IN ('observed','partial','unknown') AND u.receipt->>'budgetStatus' IN ('within_limit','exceeded','unverified','unlimited')
-      AND u.created_at>=now()-($6::int * interval '1 hour')`:''}`;
+      AND u.created_at>=now()-($6::int * interval '1 hour')
+    UNION ALL
+    SELECT (${product}||'_assistance_budget:'||id)::text,'budget',budget_receipt->>'stage',
+      CASE WHEN budget_receipt->>'state'='rejected_before_dispatch' OR budget_receipt #>> '{usage,budgetStatus}' IN ('exceeded','unverified') THEN 'blocked' ELSE status END,
+      card_id,NULL::uuid,project_id,NULL::bigint,NULL::text,NULL::text,NULL::text,updated_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
+    FROM ai_activity_events WHERE budget_receipt->>'schemaVersion'='1' AND budget_receipt->>'stage' IN ('assist-text','assist-untrusted-text')
+      AND updated_at>=now()-($6::int * interval '1 hour')`:''}`;
 }
 
 /** Only router receipts attached to already filtered OAM events are exposed. */
@@ -269,7 +276,13 @@ export function budgetWindowCtes(includeOperational:boolean){
     FROM filtered f JOIN context_run_manifests m ON m.id=f.step_id::uuid
     WHERE f.component='budget' AND f.phase='prompt_estimated' AND NOT EXISTS(
       SELECT 1 FROM filtered measured WHERE measured.product=f.product AND measured.step_id=f.step_id AND measured.id=measured.product||'_prompt_budget_usage:'||measured.step_id
-    )`:''}
+    )
+    UNION ALL
+    SELECT f.product,f.observed_at,CASE WHEN a.budget_receipt->>'state'='rejected_before_dispatch' THEN 'not_used' ELSE a.budget_receipt #>> '{usage,status}' END,
+      a.budget_receipt #> '{usage,observed}',a.budget_receipt #> '{usage,plan}',f.status='blocked',
+      ${integer("a.budget_receipt->>'inputEstimate'")},${integer("a.budget_receipt->>'outputReserve'")}
+    FROM filtered f JOIN ai_activity_events a ON f.id=f.product||'_assistance_budget:'||a.id::text
+    WHERE f.component='budget' AND a.updated_at>=now()-($6::int * interval '1 hour')`:''}
   ), budget_values AS (
     SELECT product,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,observed_at) AS bucket,usage_status,blocked,
       COALESCE(${integer("plan->>'inputEstimate'")},attempted_input) AS estimated_input,

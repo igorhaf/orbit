@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "prod",
   "directory": "Data Doc/Functional Catalog/prod",
-  "sourceCommit": "82d46f066e87175a21511c75c6daa5069b939ff0",
-  "coreSourceVersion": "1.19.180",
+  "sourceCommit": "d1a5fccf3400c84dd4909db12fb4175963adf6ef",
+  "coreSourceVersion": "1.19.182",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -5566,13 +5566,13 @@
         {
           "path": "workspace/app/apps/api/src/main.ts",
           "line": 288,
-          "sha256": "a785e238f959fa8caa761159dbd0b7142d2b7978dfbac4c2fa141a2f20091100",
+          "sha256": "c1dde9c874cd4ecb70fb1112bbf848e3c367f45f0837a71ce876781497d0fadd",
           "status": "current"
         },
         {
           "path": "workspace/app/apps/api/src/main.ts",
           "line": 293,
-          "sha256": "a785e238f959fa8caa761159dbd0b7142d2b7978dfbac4c2fa141a2f20091100",
+          "sha256": "c1dde9c874cd4ecb70fb1112bbf848e3c367f45f0837a71ce876781497d0fadd",
           "status": "current"
         }
       ],
@@ -5589,13 +5589,13 @@
         {
           "path": "workspace/app/apps/api/src/main.ts",
           "line": 367,
-          "sha256": "a785e238f959fa8caa761159dbd0b7142d2b7978dfbac4c2fa141a2f20091100",
+          "sha256": "c1dde9c874cd4ecb70fb1112bbf848e3c367f45f0837a71ce876781497d0fadd",
           "status": "current"
         },
         {
           "path": "workspace/app/apps/api/src/main.ts",
           "line": 376,
-          "sha256": "a785e238f959fa8caa761159dbd0b7142d2b7978dfbac4c2fa141a2f20091100",
+          "sha256": "c1dde9c874cd4ecb70fb1112bbf848e3c367f45f0837a71ce876781497d0fadd",
           "status": "current"
         }
       ],
@@ -5772,7 +5772,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 382,
-          "sha256": "2b6f15b873f3de2882948322a26b9860b709f9d5936685ffce92fd7629f4cc0a",
+          "sha256": "fb1629bb4bb37f16d5c58204dd7ee1006f7c08045b8aa4dd7c7bb87c57b6a6a0",
           "status": "current"
         },
         {
@@ -5981,7 +5981,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 103,
-          "sha256": "2b6f15b873f3de2882948322a26b9860b709f9d5936685ffce92fd7629f4cc0a",
+          "sha256": "fb1629bb4bb37f16d5c58204dd7ee1006f7c08045b8aa4dd7c7bb87c57b6a6a0",
           "status": "current"
         }
       ],
@@ -6146,8 +6146,42 @@
         }
       ],
       "status": "current"
+    },
+    {
+      "id": "orcamento-assistencia-textual",
+      "pluginIds": [
+        "ai"
+      ],
+      "statement": "A assistência de texto e documental admite política de orçamento por etapa, registra estimativa textual e reserva de saída, bloqueia o despacho quando a estimativa excede o limite e preserva uso parcial ou ausente. Os recibos de atividade são agregados pelo OAM sem expor o conteúdo protegido.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+          "line": 171,
+          "sha256": "34987e02a23f692d23184a05230bddbd39231aeec4263b3c102fe8211ef91d9d",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
+          "line": 4,
+          "sha256": "de75385c14bd0b1f30f2cb7ae950ce7796d2ead010a4f177461229b85dcfc14a",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/sql/migrations/327_ai_activity_budget_receipt.sql",
+          "line": 1,
+          "sha256": "6ad0e5f285f777582b96ff4ddb2b4786a6571fecb4ae2707db1f8743a5177b8f",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-observability/src/contract.ts",
+          "line": 54,
+          "sha256": "fb1629bb4bb37f16d5c58204dd7ee1006f7c08045b8aa4dd7c7bb87c57b6a6a0",
+          "status": "current"
+        }
+      ],
+      "status": "current"
     }
   ],
-  "fingerprint": "71fd33c3c3b8efb5ced057393b183e331dae59c71a2490e4dd9fa42941401ea2",
-  "capturedAt": "2026-12-19T01:49:39.457Z"
+  "fingerprint": "7fb86a43e12c47f1ce32cae38fc2a31d78132aeb566a7d5a1d9ba8a53e58b8af",
+  "capturedAt": "2026-12-19T02:08:14.327Z"
 }

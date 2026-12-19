@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "rumo",
   "directory": "Data Doc/Functional Catalog/rumo",
-  "sourceCommit": "82d46f066e87175a21511c75c6daa5069b939ff0",
-  "coreSourceVersion": "1.19.180",
+  "sourceCommit": "d1a5fccf3400c84dd4909db12fb4175963adf6ef",
+  "coreSourceVersion": "1.19.182",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -2542,7 +2542,7 @@
       "source": {
         "path": "products/rumo/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts",
         "line": 23,
-        "sha256": "1aa162e522f20c9c8f3327402fe3f120ff6154ec7d4af62575a3060a6e1708b6"
+        "sha256": "4f5955626b21ce0a1857f7aa9c24f154e8d5611eb0de95f47213bf6a4bced7c7"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -6034,8 +6034,42 @@
         }
       ],
       "status": "current"
+    },
+    {
+      "id": "orcamento-assistencia-textual",
+      "pluginIds": [
+        "ai"
+      ],
+      "statement": "A assistência de texto e documental admite política de orçamento por etapa, registra estimativa textual e reserva de saída, bloqueia o despacho quando a estimativa excede o limite e preserva uso parcial ou ausente. Os recibos de atividade são agregados pelo OAM sem expor o conteúdo protegido.",
+      "sources": [
+        {
+          "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+          "line": 171,
+          "sha256": "34987e02a23f692d23184a05230bddbd39231aeec4263b3c102fe8211ef91d9d",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
+          "line": 4,
+          "sha256": "de75385c14bd0b1f30f2cb7ae950ce7796d2ead010a4f177461229b85dcfc14a",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-core/sql/migrations/327_ai_activity_budget_receipt.sql",
+          "line": 1,
+          "sha256": "6ad0e5f285f777582b96ff4ddb2b4786a6571fecb4ae2707db1f8743a5177b8f",
+          "status": "current"
+        },
+        {
+          "path": "packages/orbit-observability/src/contract.ts",
+          "line": 54,
+          "sha256": "fb1629bb4bb37f16d5c58204dd7ee1006f7c08045b8aa4dd7c7bb87c57b6a6a0",
+          "status": "current"
+        }
+      ],
+      "status": "current"
     }
   ],
-  "fingerprint": "e8b26e2cb2cda3a1da817e21634aacbf06d95c5d9eeffedf6693c37d6c091b51",
-  "capturedAt": "2026-12-19T01:49:39.516Z"
+  "fingerprint": "8e25fb7fe1dba8b24a77a674c55f2863a594609ab456f0724b2bd668c1b30ceb",
+  "capturedAt": "2026-12-19T02:08:14.386Z"
 }

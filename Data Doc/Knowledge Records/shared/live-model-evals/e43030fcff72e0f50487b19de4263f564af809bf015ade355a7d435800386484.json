@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "live-model-evals",
+  "revision": 11,
+  "previousDigest": "25dd144c4b6d063b0023ec7b6df957e3961b01ac09b407bd56c972786fec04be",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-19T02:10:27.326Z",
+  "contentHash": "f98191dc8c5b37df4bc9ed47f376fe9f9d3ba646578c1c24aa0bc773116097a7",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g001-assist-budget-shared-live-model-evals",
+    "mode": "implementation",
+    "reviewFingerprint": "6ad8a13c66b86c270d8963d46449faf7f09844018f5415c8833028e1c6187991",
+    "reviewedAt": "2026-12-19T02:10:27.180Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "2791c7905b83388ee36c52b1887c63fc7c94be0e37b66f59e99629481ffff60d",
+    "requirementsHash": "753cfa9efdf338f80ed381c02345514f8095b34c0d8062f7ee160a51c9d13b0c",
+    "acceptanceHash": "73aa0a485ad26b87dce7748b0381004350e18f141e0e093c39c358b3c61f5ad1",
+    "limitationsHash": "a92da653bf00e0310bf6224642a0483fafae49d7800f86e4ee66d10dfeb8af56",
+    "checks": [
+      {
+        "id": "c06f9530-f72c-4a90-a83d-fe4c40cde518",
+        "evidenceHash": "fa5a14be145f5c7fadc48806a681ccc06867151423159477c2fc44c863fffcf0",
+        "executedAt": "2026-12-19T02:10:27.173Z",
+        "sourceFingerprint": "32a99a2e53516ace26f9b83b98a9a2d945fef2bcdf3e22afe096be348b948dbd",
+        "status": "passed"
+      }
+    ],
+    "commit": "d1a5fccf3400c84dd4909db12fb4175963adf6ef",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "088460129a39ac3103d1a3af69bc5b2741bb39fe6e97a81668ad2a127658ecca",
+      "previousHash": "ce6f0f799a5f35e84a77e4a8e8ba4a667f6a6c02294e262d81a54e47fa0feb31",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/host-operations.ts",
+      "hash": "ab6c5c83987cdb8a9f436d658807314302c7378973f7712947c9428bd83cb10b",
+      "previousHash": "14f80c91e93939ff5b63927dbf4fd50dd4014ef9b323fe7a5da9fe6d5a1662eb",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "hash": "2b85bcfa1fc0bdc21b2f6adb525d2e141e00aedba62c85d48311d82219541b84",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/model-router.ts",
+      "hash": "aeb36ea2c02617346525159dbdc41e25416f1a798f0b92812e2f6600db5f6c7c",
+      "previousHash": "aeb36ea2c02617346525159dbdc41e25416f1a798f0b92812e2f6600db5f6c7c",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/operational-memory.ts",
+      "hash": "bc2378193eb76b9cce457e74c0a2005faaa785ef1d6d12a561268a18eedd7ce6",
+      "previousHash": "bc2378193eb76b9cce457e74c0a2005faaa785ef1d6d12a561268a18eedd7ce6",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/token-budget.ts",
+      "hash": "d7de9cb289010ea144b2802f323d1b6caa82076495e35759052ef41de68b1ac7",
+      "previousHash": "6ef2b1881b7d7e6070df7de92a4c8c2d13b5beaafb826d776cc327c017c1b89c",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/evals.mjs",
+      "hash": "003744053ea853d3fd3d58e5ff94e26319a6d24251e76f26660cd7ab7dd1a3b3",
+      "previousHash": "003744053ea853d3fd3d58e5ff94e26319a6d24251e76f26660cd7ab7dd1a3b3",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_AGENT_CATALOG_CHECKPOINT.json",
+      "hash": "7f9b672fc3659319cc76927fac3284ac048822bd79c68e13330afd0eba5ed1f9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+      "hash": "62c7ff36b27ce5c66843eba530eeae7e8e9d046efd3356584823172412c67343"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json",
+      "hash": "0705d6881459ff24010f8ffcb1188feef2e1a34ebb83fc928069d40cf3627c53"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
+      "hash": "06c0da4138da9292a3c68425429f693fe8160b8f1cdd09db6711e2bbc8bec53e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json",
+      "hash": "7d5acd7f67d7cb1c8363deb1f656790f92f2b27062a45c28ced694ce08c3ff8b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json",
+      "hash": "0836caa114deee7212dbe34f0ac4c80232eafe74f41fd20ddc18f8ce89b5eba2"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json",
+      "hash": "7329a9f654267d87b658ae5accd121f00d933a2eed1bbe68a536f2f570753686"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LIVE_MODEL_EVALS_REPORT.json",
+      "hash": "e8016642f07051d2da25c974fba5dea6210ddf9e671c69e8bc5093c2ac69fbb5"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+      "hash": "13a4438c99a13641e4361bfd847d9e2a4d4a4732f8cff7208964b83fc0a22797"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+      "hash": "a65218f2f0271d605d2f64c953129429c7cd94ab4745d613fd5e5f93a57c67c3"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    },
+    {
+      "path": "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json",
+      "hash": "55511a9874024d056c5b046edb1b9dadc2501b17ee6ae85016109463f7cc5120"
+    }
+  ],
+  "statements": [
+    "Os dois runs históricos de avaliação real, com 20.295 e 22.172 tokens observados, preservam os critérios e evidências comparáveis registrados na revisão anterior. O caminho atual de roteamento pode escalar modelo a partir de insuficiência selada, sem alterar o agente principal. A prova de recuperação usou catálogo e executor controlados; nenhum novo resultado de modelo real é inferido.",
+    "O catálogo de modelos define uma porta pública ligada ao provedor existente por injeção. A evidência de consumo dos dois modelos de avaliações reais permanece histórica e vinculada ao recibo anterior.",
+    "A composição de executores e gateways passou ao contrato de operações do host. A seleção agnóstica de modelos e os resultados históricos das avaliações mantêm seus vínculos, sem inferir novo consumo de modelos.",
+    "As ferramentas locais deste checkpoint não usam modelo, e a evidência de economia refere-se aos bytes da saída. Os resultados de evals de modelo permanecem históricos.",
+    "A nova prova real do Luna concluiu com 32.159 tokens observados. O run usa memória do mesmo Card e não constitui nova comparação pareada entre modelos; os evals históricos continuam preservados.",
+    "O planejamento de cobertura recebe escopo principal ou subetapas, conserva a autorização de leitura e processo e retorna contagens separadas. O broker confirmou 67 requisitos principais e 104 subetapas.",
+    "O plano de orçamento captura a etapa utilizada pelas execuções técnicas, turnos de prompts e agentes operacionais. Limites específicos só restringem os limites globais, e o histórico acumulado e os recibos sem medição conservam sua autoridade. A prova focal verifica bloqueio, compatibilidade histórica e estágio do recibo.",
+    "O planejador de revisão OKE agrupa fontes obsoletas por caminho e hashes esperados/observados, mantém versões de referência distintas e retorna apenas metadados. Na observação equivalem 45 referências a 11 revisões de fonte e 775.710 bytes de inventário a 18.145 bytes de plano integral. A ação foi executada por Card técnico sem modelo, com recibo OAM observado e configuração da fixture restaurada.",
+    "A assistência textual genérica usa o TBM por etapa assist-text e assist-untrusted-text, com estimativa textual, reserva e recibo de turnos completos/parciais. Políticas são configuráveis no ambiente e a ausência de consumo retorna desconhecido. A migração 327 preserva linhas antigas. Os turnos interativos do app-server ainda exigem conciliação. A comparação de três solicitações sintéticas equivalentes ao provedor simulado observou três despachos sem limite e dois com bloqueio prévio. Nenhum token de provedor real foi consumido.",
+    "A revisão 10 (25dd144c4b6d063b0023ec7b6df957e3961b01ac09b407bd56c972786fec04be) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "e43030fcff72e0f50487b19de4263f564af809bf015ade355a7d435800386484"
+}

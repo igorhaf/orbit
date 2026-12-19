@@ -4,16 +4,16 @@
   "readOnly": true,
   "runtime": "all",
   "scan": {
-    "files": 2555,
-    "parsed": 777,
-    "reused": 1778
+    "files": 2559,
+    "parsed": 778,
+    "reused": 1781
   },
-  "sourceFingerprint": "75a61f406f02f31bc7bd69ea1eb684b59201c4988802678f783a745c69d4bdc7",
-  "nodes": 4100,
-  "edges": 10002,
+  "sourceFingerprint": "d6ba99c2e60497a1793dc81c4eaa851e195cf9b000fd5c233df2d3f14101cc9e",
+  "nodes": 4108,
+  "edges": 10019,
   "edgeCounts": {
-    "import": 6954,
-    "projection": 2491,
+    "import": 6965,
+    "projection": 2497,
     "projected-import": 377,
     "plugin-dependency": 180
   },
@@ -40,13 +40,13 @@
       "from": "api",
       "to": "plugins",
       "kind": "import",
-      "count": 423
+      "count": 426
     },
     {
       "from": "api",
       "to": "shared",
       "kind": "projection",
-      "count": 892
+      "count": 895
     },
     {
       "from": "engineering",
@@ -124,7 +124,7 @@
       "from": "plugins",
       "to": "api",
       "kind": "import",
-      "count": 475
+      "count": 478
     },
     {
       "from": "plugins",
@@ -166,7 +166,7 @@
       "from": "plugins",
       "to": "plugins",
       "kind": "import",
-      "count": 535
+      "count": 539
     },
     {
       "from": "plugins",
@@ -184,13 +184,13 @@
       "from": "plugins",
       "to": "plugins",
       "kind": "projection",
-      "count": 383
+      "count": 386
     },
     {
       "from": "plugins",
       "to": "shared",
       "kind": "import",
-      "count": 70
+      "count": 71
     },
     {
       "from": "plugins",
@@ -324,7 +324,7 @@
       "from": "@orbit/core-source",
       "to": "@orbit/core-source",
       "kind": "import",
-      "count": 802
+      "count": 804
     },
     {
       "from": "@orbit/core-source",
@@ -432,7 +432,7 @@
       "from": "dev",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 441
+      "count": 443
     },
     {
       "from": "dev",
@@ -456,7 +456,7 @@
       "from": "dev",
       "to": "dev",
       "kind": "import",
-      "count": 1504
+      "count": 1507
     },
     {
       "from": "dev",
@@ -534,7 +534,7 @@
       "from": "prod",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 427
+      "count": 429
     },
     {
       "from": "prod",
@@ -558,7 +558,7 @@
       "from": "prod",
       "to": "prod",
       "kind": "import",
-      "count": 1486
+      "count": 1489
     },
     {
       "from": "prod",
@@ -576,7 +576,7 @@
       "from": "rumo",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 437
+      "count": 439
     },
     {
       "from": "rumo",
@@ -600,7 +600,7 @@
       "from": "rumo",
       "to": "rumo",
       "kind": "import",
-      "count": 1553
+      "count": 1556
     },
     {
       "from": "rumo",
@@ -699,23 +699,23 @@
     "basis": "same relative path and source text SHA-256, excluded existing projections; compatibility still requires review"
   },
   "responsibilityReview": {
-    "sourceSites": 1495,
-    "distinctSources": 453,
+    "sourceSites": 1499,
+    "distinctSources": 454,
     "unobservedNodes": 32,
-    "avoidedDuplicateReviews": 1042,
+    "avoidedDuplicateReviews": 1045,
     "basis": "unclassified source nodes; identical declared projections grouped for one responsibility review"
   },
   "contractInventory": {
     "declarationScan": {
-      "files": 2555,
-      "parsed": 777
+      "files": 2559,
+      "parsed": 778
     },
-    "declarations": 12157,
+    "declarations": 12166,
     "routes": 2335,
     "unresolvedRoutePaths": 0,
-    "schemaDeclarations": 3336,
-    "schemaFiles": 739,
-    "schemaFingerprint": "3e938bcb41e72851b46d0db96a6cc4202e105caa5ec42b5f4d9a981ee79d09ea",
+    "schemaDeclarations": 3340,
+    "schemaFiles": 743,
+    "schemaFingerprint": "cf62bbd04d55f0d229042c9a71ffb1a417c0e0b075b144f48a2ffa758498263e",
     "pluginDefinitions": 248,
     "limitations": [
       "Exported declarations and literal controller decorators and immutable local string constants are source evidence. They do not assert semantic compatibility or runtime authorization.",
@@ -725,10 +725,10 @@
   "components": {
     "core": {
       "source": "packages/orbit-core/src",
-      "files": 418,
+      "files": 419,
       "outgoing": 117,
-      "incoming": 1658,
-      "internal": 802,
+      "incoming": 1661,
+      "internal": 804,
       "outgoingSample": [
         {
           "from": "packages/orbit-core/src/access/access-engine.ts",
@@ -1022,8 +1022,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1574,
-        "types": 389,
+        "declarations": 1576,
+        "types": 390,
         "routes": 300,
         "schemaDeclarations": 0,
         "plugins": 200,
@@ -1646,7 +1646,7 @@
     "forge": {
       "source": "forge/app/apps/api/src/main.ts",
       "files": 1,
-      "outgoing": 165,
+      "outgoing": 166,
       "incoming": 0,
       "internal": 0,
       "outgoingSample": [
@@ -1709,7 +1709,7 @@
           "componentIds": [
             "plugin_sdk"
           ],
-          "count": 30,
+          "count": 31,
           "sample": [
             {
               "from": "forge/app/apps/api/src/main.ts",
@@ -1719,9 +1719,9 @@
             },
             {
               "from": "forge/app/apps/api/src/main.ts",
-              "to": "forge/app/apps/api/src/plugins/ai/ai.plugin.ts",
+              "to": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
               "kind": "import",
-              "specifier": "./plugins/ai/ai.plugin"
+              "specifier": "./plugins/ai/activity-repository"
             }
           ]
         },
@@ -2119,7 +2119,7 @@
             "file": "forge/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "codexQueue",
-            "line": 858,
+            "line": 859,
             "method": "GET",
             "path": "/codex/queue"
           },
@@ -2127,7 +2127,7 @@
             "file": "forge/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "setCodexQueue",
-            "line": 863,
+            "line": 864,
             "method": "PATCH",
             "path": "/codex/queue"
           },
@@ -2135,7 +2135,7 @@
             "file": "forge/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "allQueues",
-            "line": 864,
+            "line": 865,
             "method": "GET",
             "path": "/codex/queues"
           },
@@ -2143,7 +2143,7 @@
             "file": "forge/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "architecture",
-            "line": 865,
+            "line": 866,
             "method": "GET",
             "path": "/architecture"
           },
@@ -2151,7 +2151,7 @@
             "file": "forge/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "health",
-            "line": 866,
+            "line": 867,
             "method": "GET",
             "path": "/health"
           }
@@ -2163,7 +2163,7 @@
     "workspace": {
       "source": "workspace/app/apps/api/src/main.ts",
       "files": 1,
-      "outgoing": 157,
+      "outgoing": 158,
       "incoming": 0,
       "internal": 0,
       "outgoingSample": [
@@ -2226,7 +2226,7 @@
           "componentIds": [
             "plugin_sdk"
           ],
-          "count": 29,
+          "count": 30,
           "sample": [
             {
               "from": "workspace/app/apps/api/src/main.ts",
@@ -2236,9 +2236,9 @@
             },
             {
               "from": "workspace/app/apps/api/src/main.ts",
-              "to": "workspace/app/apps/api/src/plugins/ai/ai.plugin.ts",
+              "to": "workspace/app/apps/api/src/plugins/ai/activity-repository.ts",
               "kind": "import",
-              "specifier": "./plugins/ai/ai.plugin"
+              "specifier": "./plugins/ai/activity-repository"
             }
           ]
         },
@@ -2608,7 +2608,7 @@
             "file": "workspace/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "codexQueue",
-            "line": 900,
+            "line": 901,
             "method": "GET",
             "path": "/codex/queue"
           },
@@ -2616,7 +2616,7 @@
             "file": "workspace/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "reconcileRun",
-            "line": 905,
+            "line": 906,
             "method": "POST",
             "path": "/codex-ide/reconcile-run"
           },
@@ -2624,7 +2624,7 @@
             "file": "workspace/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "reconciliationRun",
-            "line": 910,
+            "line": 911,
             "method": "GET",
             "path": "/codex-ide/reconcile-run/:runId"
           },
@@ -2632,7 +2632,7 @@
             "file": "workspace/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "reconcileCodexCards",
-            "line": 916,
+            "line": 917,
             "method": "POST",
             "path": "/codex-ide/reconcile-cards"
           },
@@ -2640,7 +2640,7 @@
             "file": "workspace/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "codexReconciliations",
-            "line": 1010,
+            "line": 1011,
             "method": "GET",
             "path": "/codex-ide/reconciliations"
           }
@@ -3616,10 +3616,10 @@
     },
     "dev": {
       "source": "forge/app",
-      "files": 838,
-      "outgoing": 636,
+      "files": 840,
+      "outgoing": 638,
       "incoming": 57,
-      "internal": 1563,
+      "internal": 1566,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/core-version.json",
@@ -3697,10 +3697,10 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2432,
-        "types": 573,
+        "declarations": 2434,
+        "types": 574,
         "routes": 485,
-        "schemaDeclarations": 771,
+        "schemaDeclarations": 772,
         "plugins": 70,
         "declarationSample": [
           {
@@ -3882,10 +3882,10 @@
     },
     "prod": {
       "source": "workspace/app",
-      "files": 849,
-      "outgoing": 618,
+      "files": 851,
+      "outgoing": 620,
       "incoming": 51,
-      "internal": 1522,
+      "internal": 1525,
       "outgoingSample": [
         {
           "from": "workspace/app/apps/api/core-version.json",
@@ -3963,10 +3963,10 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2462,
-        "types": 583,
+        "declarations": 2464,
+        "types": 584,
         "routes": 500,
-        "schemaDeclarations": 770,
+        "schemaDeclarations": 771,
         "plugins": 58,
         "declarationSample": [
           {
@@ -4158,11 +4158,17 @@
     },
     "plugin_sdk": {
       "source": "packages/orbit-core/src/plugins",
-      "files": 86,
-      "outgoing": 140,
-      "incoming": 365,
-      "internal": 63,
+      "files": 87,
+      "outgoing": 141,
+      "incoming": 368,
+      "internal": 64,
       "outgoingSample": [
+        {
+          "from": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
+          "to": "packages/orbit-core/src/database-port.ts",
+          "kind": "import",
+          "specifier": "../../database-port"
+        },
         {
           "from": "packages/orbit-core/src/plugins/ai/agent-suggestion.ts",
           "to": "packages/orbit-core/src/execution/agent-resolution.ts",
@@ -4189,18 +4195,17 @@
           "runtimes": [
             "dev"
           ]
-        },
-        {
-          "from": "packages/orbit-core/src/plugins/ai/card-service.ts",
-          "to": "packages/orbit-core/src/card-contexts.ts",
-          "kind": "import",
-          "specifier": "../../card-contexts"
         }
       ],
       "incomingSample": [
         {
           "from": "forge/app/apps/api/src/plugins/ai-port.ts",
           "to": "packages/orbit-core/src/plugins/ai-port.ts",
+          "kind": "projection"
+        },
+        {
+          "from": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
+          "to": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
           "kind": "projection"
         },
         {
@@ -4217,11 +4222,6 @@
           "from": "forge/app/apps/api/src/plugins/ai/ai.plugin.spec.ts",
           "to": "packages/orbit-core/src/plugins/ai/ai.plugin.spec.ts",
           "kind": "projection"
-        },
-        {
-          "from": "forge/app/apps/api/src/plugins/ai/ai.plugin.ts",
-          "to": "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
-          "kind": "projection"
         }
       ],
       "componentDependencies": [
@@ -4230,19 +4230,19 @@
           "componentIds": [
             "core"
           ],
-          "count": 46,
+          "count": 47,
           "sample": [
+            {
+              "from": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
+              "to": "packages/orbit-core/src/database-port.ts",
+              "kind": "import",
+              "specifier": "../../database-port"
+            },
             {
               "from": "packages/orbit-core/src/plugins/ai/card-service.ts",
               "to": "packages/orbit-core/src/card-contexts.ts",
               "kind": "import",
               "specifier": "../../card-contexts"
-            },
-            {
-              "from": "packages/orbit-core/src/plugins/ai/card-service.ts",
-              "to": "packages/orbit-core/src/features.ts",
-              "kind": "import",
-              "specifier": "../../features"
             }
           ]
         },
@@ -4632,8 +4632,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 329,
-        "types": 68,
+        "declarations": 331,
+        "types": 69,
         "routes": 72,
         "schemaDeclarations": 0,
         "plugins": 136,
@@ -4798,10 +4798,10 @@
     },
     "plugins": {
       "source": "packages",
-      "files": 659,
+      "files": 661,
       "outgoing": 207,
-      "incoming": 2498,
-      "internal": 1040,
+      "incoming": 2504,
+      "internal": 1042,
       "outgoingSample": [
         {
           "from": "packages/orbit-cards/src/card-types-base.ts",
@@ -5134,10 +5134,10 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2182,
-        "types": 582,
+        "declarations": 2184,
+        "types": 583,
         "routes": 316,
-        "schemaDeclarations": 182,
+        "schemaDeclarations": 183,
         "plugins": 212,
         "declarationSample": [
           {
@@ -15182,8 +15182,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2374,
-        "types": 560,
+        "declarations": 2375,
+        "types": 561,
         "routes": 490,
         "schemaDeclarations": 763,
         "plugins": 58,
@@ -15355,10 +15355,10 @@
     },
     "rumo": {
       "source": "products/rumo/app",
-      "files": 864,
-      "outgoing": 634,
+      "files": 866,
+      "outgoing": 636,
       "incoming": 52,
-      "internal": 1598,
+      "internal": 1601,
       "outgoingSample": [
         {
           "from": "products/rumo/app/apps/api/core-version.json",
@@ -15436,10 +15436,10 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2541,
-        "types": 602,
+        "declarations": 2543,
+        "types": 603,
         "routes": 544,
-        "schemaDeclarations": 847,
+        "schemaDeclarations": 848,
         "plugins": 62,
         "declarationSample": [
           {
@@ -15961,8 +15961,8 @@
     },
     "postgres": {
       "source": "forge/app/apps/api/sql/migrations",
-      "files": 161,
-      "outgoing": 35,
+      "files": 162,
+      "outgoing": 36,
       "incoming": 0,
       "internal": 0,
       "outgoingSample": [
@@ -15999,7 +15999,7 @@
         "declarations": 1,
         "types": 0,
         "routes": 0,
-        "schemaDeclarations": 767,
+        "schemaDeclarations": 768,
         "plugins": 0,
         "declarationSample": [
           {
@@ -16047,10 +16047,10 @@
     },
     "external": {
       "source": "forge/app/apps/api/src/plugins",
-      "files": 148,
-      "outgoing": 312,
-      "incoming": 128,
-      "internal": 162,
+      "files": 149,
+      "outgoing": 314,
+      "incoming": 129,
+      "internal": 163,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts",
@@ -16064,19 +16064,19 @@
           "kind": "projection"
         },
         {
-          "from": "forge/app/apps/api/src/plugins/ai/agent-suggestion.spec.ts",
-          "to": "packages/orbit-core/src/plugins/ai/agent-suggestion.spec.ts",
+          "from": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
+          "to": "forge/app/apps/api/src/database-port.ts",
+          "kind": "import",
+          "specifier": "../../database-port"
+        },
+        {
+          "from": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
+          "to": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
           "kind": "projection"
         },
         {
-          "from": "forge/app/apps/api/src/plugins/ai/agent-suggestion.ts",
-          "to": "forge/app/apps/api/src/execution/agent-resolution.ts",
-          "kind": "import",
-          "specifier": "../../execution/agent-resolution"
-        },
-        {
-          "from": "forge/app/apps/api/src/plugins/ai/agent-suggestion.ts",
-          "to": "packages/orbit-core/src/plugins/ai/agent-suggestion.ts",
+          "from": "forge/app/apps/api/src/plugins/ai/agent-suggestion.spec.ts",
+          "to": "packages/orbit-core/src/plugins/ai/agent-suggestion.spec.ts",
           "kind": "projection"
         }
       ],
@@ -16119,19 +16119,19 @@
           "componentIds": [
             "core"
           ],
-          "count": 94,
+          "count": 95,
           "sample": [
+            {
+              "from": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
+              "to": "forge/app/apps/api/src/database-port.ts",
+              "kind": "import",
+              "specifier": "../../database-port"
+            },
             {
               "from": "forge/app/apps/api/src/plugins/ai/card-service.ts",
               "to": "forge/app/apps/api/src/card-contexts.ts",
               "kind": "import",
               "specifier": "../../card-contexts"
-            },
-            {
-              "from": "forge/app/apps/api/src/plugins/ai/card-service.ts",
-              "to": "forge/app/apps/api/src/features.ts",
-              "kind": "import",
-              "specifier": "../../features"
             }
           ]
         },
@@ -16503,8 +16503,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 575,
-        "types": 127,
+        "declarations": 577,
+        "types": 128,
         "routes": 121,
         "schemaDeclarations": 0,
         "plugins": 52,
@@ -16534,10 +16534,10 @@
             "line": 3
           },
           {
-            "file": "forge/app/apps/api/src/plugins/ai/agent-suggestion.ts",
-            "kind": "class",
-            "name": "OrbitAgentSemanticSuggester",
-            "line": 17
+            "file": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
+            "kind": "function",
+            "name": "persistAiActivityEvent",
+            "line": 4
           }
         ],
         "routeSample": [
@@ -16837,7 +16837,7 @@
     "api_layer": {
       "source": "workspace/app/apps/api/src/main.ts",
       "files": 1,
-      "outgoing": 157,
+      "outgoing": 158,
       "incoming": 0,
       "internal": 0,
       "outgoingSample": [
@@ -16900,7 +16900,7 @@
           "componentIds": [
             "plugin_sdk"
           ],
-          "count": 29,
+          "count": 30,
           "sample": [
             {
               "from": "workspace/app/apps/api/src/main.ts",
@@ -16910,9 +16910,9 @@
             },
             {
               "from": "workspace/app/apps/api/src/main.ts",
-              "to": "workspace/app/apps/api/src/plugins/ai/ai.plugin.ts",
+              "to": "workspace/app/apps/api/src/plugins/ai/activity-repository.ts",
               "kind": "import",
-              "specifier": "./plugins/ai/ai.plugin"
+              "specifier": "./plugins/ai/activity-repository"
             }
           ]
         },
@@ -17282,7 +17282,7 @@
             "file": "workspace/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "codexQueue",
-            "line": 900,
+            "line": 901,
             "method": "GET",
             "path": "/codex/queue"
           },
@@ -17290,7 +17290,7 @@
             "file": "workspace/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "reconcileRun",
-            "line": 905,
+            "line": 906,
             "method": "POST",
             "path": "/codex-ide/reconcile-run"
           },
@@ -17298,7 +17298,7 @@
             "file": "workspace/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "reconciliationRun",
-            "line": 910,
+            "line": 911,
             "method": "GET",
             "path": "/codex-ide/reconcile-run/:runId"
           },
@@ -17306,7 +17306,7 @@
             "file": "workspace/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "reconcileCodexCards",
-            "line": 916,
+            "line": 917,
             "method": "POST",
             "path": "/codex-ide/reconcile-cards"
           },
@@ -17314,7 +17314,7 @@
             "file": "workspace/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "codexReconciliations",
-            "line": 1010,
+            "line": 1011,
             "method": "GET",
             "path": "/codex-ide/reconciliations"
           }
@@ -17325,10 +17325,10 @@
     },
     "use_cases": {
       "source": "workspace/app/apps/api/src",
-      "files": 470,
-      "outgoing": 438,
+      "files": 471,
+      "outgoing": 439,
       "incoming": 31,
-      "internal": 1116,
+      "internal": 1119,
       "outgoingSample": [
         {
           "from": "workspace/app/apps/api/src/access/access-contract.spec.ts",
@@ -17406,8 +17406,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2004,
-        "types": 460,
+        "declarations": 2006,
+        "types": 461,
         "routes": 500,
         "schemaDeclarations": 0,
         "plugins": 58,
@@ -17651,8 +17651,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1954,
-        "types": 443,
+        "declarations": 1955,
+        "types": 444,
         "routes": 490,
         "schemaDeclarations": 0,
         "plugins": 58,
@@ -17932,10 +17932,10 @@
     },
     "adapters": {
       "source": "forge/app/apps/api/src",
-      "files": 489,
-      "outgoing": 450,
+      "files": 490,
+      "outgoing": 451,
       "incoming": 37,
-      "internal": 1209,
+      "internal": 1212,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -18013,8 +18013,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2025,
-        "types": 457,
+        "declarations": 2027,
+        "types": 458,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 73,
@@ -20272,10 +20272,10 @@
     },
     "monitored_components": {
       "source": "forge/app/apps/api/src",
-      "files": 489,
-      "outgoing": 450,
+      "files": 490,
+      "outgoing": 451,
       "incoming": 37,
-      "internal": 1209,
+      "internal": 1212,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -20353,8 +20353,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2058,
-        "types": 464,
+        "declarations": 2060,
+        "types": 465,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 70,
@@ -24672,10 +24672,10 @@
       "reusedAnalyses": 0
     },
     "responsibilityCoverage": {
-      "classified": 2573,
-      "unclassified": 1527,
+      "classified": 2577,
+      "unclassified": 1531,
       "roles": {
-        "infrastructure": 769,
+        "infrastructure": 773,
         "ports": 115,
         "domain": 75,
         "declarations": 50,
@@ -24694,7 +24694,7 @@
         "test-source-convention": 779,
         "framework-view-source": 567,
         "development-tool-source": 72,
-        "database-migration-source": 706
+        "database-migration-source": 710
       }
     },
     "limitations": [
@@ -24706,18 +24706,18 @@
   "cycleGate": "passed",
   "boundaryGate": "passed",
   "ok": true,
-  "baseline": "82d46f066e87175a21511c75c6daa5069b939ff0",
+  "capturedAt": "2026-12-19T02:09:05.074742+00:00",
+  "baseline": "d1a5fccf3400c84dd4909db12fb4175963adf6ef",
   "validation": {
     "cycleGate": "passed",
     "boundaryGate": "passed",
     "sharedProjection": "passed",
     "pluginCompatibility": "passed",
-    "computedModuleReview": "Data Doc/GOAL_001_COMPUTED_DEPENDENCY_EVIDENCE.json"
+    "assistanceBudget": "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json"
   },
   "knownLimitations": [
     "Destinos calculados precisam de confirmação; carregadores indiretos e efeitos de execução não são inferidos."
   ],
   "evidenceSources": [],
-  "capturedAt": "2026-12-19T01:51:19.774785+00:00",
-  "parseReductionPercent": 69.59
+  "parseReductionPercent": 69.6
 }

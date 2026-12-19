@@ -455,6 +455,17 @@
       "evidence": [
         "Data Doc/GOAL_001_COMPUTED_DEPENDENCY_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "assistance-budget-predispatch-avoidance",
+      "scope": "As mesmas três solicitações sintéticas ao provider simulado, sem limite e com a primeira solicitação acima do orçamento de entrada.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 3,
+      "after": 2,
+      "evidence": [
+        "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json"
+      ]
     }
   ]
 }

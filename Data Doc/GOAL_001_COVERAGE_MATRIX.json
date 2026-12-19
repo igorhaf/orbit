@@ -231,7 +231,7 @@
       "id": "4",
       "title": "Arquitetura em camadas",
       "status": "PARCIAL",
-      "scope": "Contratos canônicos e diferenças runtime-owned revisadas; mapa de camadas disponível. Grafo determinístico de importações, dependências de plugins e projeções com rastreabilidade causal; resolução de módulos removidos. Grafo de imports físicos com zero ciclos estruturais, eager ou potenciais, comparado a 23 grupos e 212 arquivos na baseline. Gate obrigatório do Core. Portas de modelos, execução e backup e responsabilidades da interface reconciliadas. Portas de banco, arquivo de backup, revisão editorial e host de execução isolam as implementações concretas. Auditoria atual com zero ciclos e zero violações entre 260 caminhos explicitamente classificados; o gate do Core exige ambos. O inventário ampliou a classificação explícita ou por convenções verificáveis para 1.794 de 3.517 nós, dos quais 360 têm função de fonte revisada, 563 são views de apresentação, 21 pontos de entrada de API, 776 testes, 27 declarações e 47 ferramentas. Ciclos e violações observadas das fronteiras classificadas permanecem zero.",
+      "scope": "Contratos canônicos e diferenças runtime-owned revisadas; mapa de camadas disponível. Grafo determinístico de importações, dependências de plugins e projeções com rastreabilidade causal; resolução de módulos removidos. Grafo de imports físicos com zero ciclos estruturais, eager ou potenciais, comparado a 23 grupos e 212 arquivos na baseline. Gate obrigatório do Core. Portas de modelos, execução e backup e responsabilidades da interface reconciliadas. Portas de banco, arquivo de backup, revisão editorial e host de execução isolam as implementações concretas. Auditoria atual com zero ciclos e zero violações entre 260 caminhos explicitamente classificados; o gate do Core exige ambos. O inventário ampliou a classificação explícita ou por convenções verificáveis para 1.794 de 3.517 nós, dos quais 360 têm função de fonte revisada, 563 são views de apresentação, 21 pontos de entrada de API, 776 testes, 27 declarações e 47 ferramentas. Ciclos e violações observadas das fronteiras classificadas permanecem zero. Inventário do lote de orçamento de assistência: 2.577 de 4.108 nós classificados, com zero ciclos e violações observadas.",
       "evidence": [
         "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_EVIDENCE.json",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
@@ -243,7 +243,7 @@
         "Data Doc/GOAL_001_LAYER_CURRENT_RELEASE_EVIDENCE.json",
         "Data Doc/GOAL_001_ROLE_REVIEW_GROUP_EVIDENCE.json"
       ],
-      "remaining": "Dos 1.527 nós sem papel de camada identificado, 1.495 fontes observadas agrupam-se em 453 fontes distintas para revisão de responsabilidade; 32 nós não possuem texto observado. A seleção é ordenada por dependências e proprietários, com os gates atuais aprovados. Os candidatos de compartilhamento sem projeção ainda exigem revisão.",
+      "remaining": "Dos 1.531 nós sem papel identificado, 1.499 fontes observadas agrupam-se em 454 fontes distintas para revisão de responsabilidade; 32 nós não possuem texto observado. Os gates de ciclos e fronteiras permanecem aprovados. Candidatos de compartilhamento sem projeção exigem revisão.",
       "components": [
         "presentation",
         "api_layer",
@@ -599,16 +599,17 @@
       "id": "20",
       "title": "Token Budget Manager",
       "status": "PARCIAL",
-      "scope": "Estimativas, limites, uso cumulativo real e separação entrada/saída/cache por execução. Dois runs reais da mesma revisão: 42.467 tokens acumulados, terceira tentativa bloqueada antes do provedor, recibos consultados no OAM local. O run real registrou 32.159 tokens efetivos, 32.103 de entrada e 56 de saída, com acumulado da revisão explicitamente parcial e duas tentativas anteriores sem medida.",
+      "scope": "Estimativas, limites, uso cumulativo real e separação entrada/saída/cache por execução. Dois runs reais da mesma revisão: 42.467 tokens acumulados, terceira tentativa bloqueada antes do provedor, recibos consultados no OAM local. O run real registrou 32.159 tokens efetivos, 32.103 de entrada e 56 de saída, com acumulado da revisão explicitamente parcial e duas tentativas anteriores sem medida. A assistência textual genérica e documental usa os mesmos contratos de orçamento e recibos acumulados por turno, incluindo entrada, saída e cache. Limites por etapa configuráveis no ambiente e bloqueio pré-despacho ou por medição incompleta/excedida. OAM agrega os recibos das três fontes com IA; migração 327 aplicada e verificada. Prova de três bancos descartáveis e fixtures de chamadas sem provedor externo.",
       "evidence": [
         "Data Doc/GOAL_001_REVISION_BUDGET_ESCALATION_EVIDENCE.json",
         "Data Doc/GOAL_001_BUDGET_WINDOW_METRICS_VALIDATION.json",
         "Data Doc/GOAL_001_OPERATIONAL_BUDGET_EVENTS_VALIDATION.json",
         "Data Doc/GOAL_001_LIVE_MODEL_EVALS_EVIDENCE.json",
         "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
-        "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json"
+        "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json",
+        "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json"
       ],
-      "remaining": "A política por etapa está implementada em execução técnica, prompts e agentes operacionais. Estender configuração de limites às entradas de assistência de texto genéricas quando aplicável e validar operações transversais que ainda não usam plano de orçamento. Recibos de consumo sem medida continuam explícitos.",
+      "remaining": "Conciliar o orçamento dos turnos interativos do Codex App Server e validar escalonamento transversal quando pertinente. A assistência textual genérica, prompts de Card, execução técnica e agentes operacionais já dispõem de controle por etapa.",
       "components": [
         "budget"
       ]

@@ -1,6 +1,6 @@
 import {hashContextValue,type ContextManifest} from './context-manifest';
 
-const budgetStages=['analyze','review-code','implement-feature','prompt','prompt-question','prompt-resume','operational-agent'] as const;
+const budgetStages=['analyze','review-code','implement-feature','prompt','prompt-question','prompt-resume','operational-agent','assist-text','assist-untrusted-text'] as const;
 export type BudgetStage=typeof budgetStages[number];
 export type TokenBudgetPlan={schemaVersion:1;inputEstimate:number;outputReserve:number;limits:{input:number|null;output:number|null;total:number|null;attempts:number|null};revision?:RevisionBudget;stage?:BudgetStage};
 export type RevisionBudget={historyHash:string;attempts:number;measuredAttempts:number;plannedAttempts:number;priorObserved:UsageCounts|null;priorEstimated:number|null;maxActual:number|null;maxEstimated:number|null};
