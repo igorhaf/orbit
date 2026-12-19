@@ -91,7 +91,8 @@ export class PlanningBudget {
   }
 
   receipt():AssistanceBudgetReceipt{
-    const {text:_,...policy}=assistanceArchitecturePolicy('dev',false);
+    const {kind,sourceSha256,deliveredSha256,fullBytes,deliveredBytes}=assistanceArchitecturePolicy('dev',false);
+    const policy={kind,sourceSha256,deliveredSha256,fullBytes,deliveredBytes};
     const delta=this.observed();
     return {schemaVersion:1,stage:'interactive-planning',estimator:'utf8-visible-planning-context/1',policy,inputEstimate:this.inputEstimate,outputReserve:this.outputEstimate,imageBytes:0,state:this.state,usage:this.usage(),
       interactive:{threadReference:this.threadReference,turnReference:this.turnId?planningReference(this.turnId):null,providerTotal:this.terminalTotal(),observedReasoningOutput:delta?.reasoningOutput??null,observedCacheWriteInput:delta?.cacheWriteInput??null}};

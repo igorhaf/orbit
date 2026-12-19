@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.187",
+      "version": "1.19.188",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -930,6 +930,14 @@
         {
           "source": "src/execution/runtime-code-policy.ts",
           "target": "apps/api/src/execution/runtime-code-policy.ts"
+        },
+        {
+          "source": "src/domain/runtime-capabilities.ts",
+          "target": "apps/api/src/domain/runtime-capabilities.ts"
+        },
+        {
+          "source": "src/domain/identifiers.ts",
+          "target": "apps/api/src/domain/identifiers.ts"
         },
         {
           "source": "src/execution/security.ts",

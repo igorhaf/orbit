@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "reviewedRecords": [
+    {
+      "reference": "dev/prompt-engine-reconciliation",
+      "revision": 17,
+      "digest": "103160dd9ceedc4950a64398f9567430eaea2b907907b69fea10d8140833dbea",
+      "path": "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/103160dd9ceedc4950a64398f9567430eaea2b907907b69fea10d8140833dbea.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/budget-window-observability",
+      "revision": 13,
+      "digest": "6b24c13bfdbc66a143725ad44c972e4ab589985b0f10b1f418c5c88829feef32",
+      "path": "Data Doc/Knowledge Records/prod/budget-window-observability/6b24c13bfdbc66a143725ad44c972e4ab589985b0f10b1f418c5c88829feef32.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/workspace-engineering-console",
+      "revision": 14,
+      "digest": "05f204a8d1e74201e9afddbde3c30e64d0c3a235ef839bbb5ae04f4f32043093",
+      "path": "Data Doc/Knowledge Records/prod/workspace-engineering-console/05f204a8d1e74201e9afddbde3c30e64d0c3a235ef839bbb5ae04f4f32043093.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 19,
+      "digest": "2496517d7ea3362e96996d5d2fe1cbe7088e58e5f65709e1b6b231de4a594a48",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/2496517d7ea3362e96996d5d2fe1cbe7088e58e5f65709e1b6b231de4a594a48.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 36,
+      "digest": "62fc58009ac4ca45e238fd206657d7e8f4ec6ca4ee2057b8a3dfa8ae6657a2e5",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/62fc58009ac4ca45e238fd206657d7e8f4ec6ca4ee2057b8a3dfa8ae6657a2e5.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/context-governance",
+      "revision": 20,
+      "digest": "0fb3bd4e2dd9f59cbbb74265dae68588aff5a34d97b0d568fcf29f90560fbf8d",
+      "path": "Data Doc/Knowledge Records/shared/context-governance/0fb3bd4e2dd9f59cbbb74265dae68588aff5a34d97b0d568fcf29f90560fbf8d.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-coverage-planning",
+      "revision": 13,
+      "digest": "48a1b8ff96acbfc85d767f93a45072412e087a2fb10affde9eca627452e42dfa",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/48a1b8ff96acbfc85d767f93a45072412e087a2fb10affde9eca627452e42dfa.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 36,
+      "digest": "b590b25983f33845213d93c384b1005965ad2405c7be7806b7cca7edcbe3a19b",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/b590b25983f33845213d93c384b1005965ad2405c7be7806b7cca7edcbe3a19b.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/integrated-execution-read",
+      "revision": 15,
+      "digest": "e0b68795f5d67a54da593f94ea5851194611b4ab9fde0613e3348da34dd14e09",
+      "path": "Data Doc/Knowledge Records/shared/integrated-execution-read/e0b68795f5d67a54da593f94ea5851194611b4ab9fde0613e3348da34dd14e09.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/knowledge-reconciliation",
+      "revision": 35,
+      "digest": "204648bcd41ec010f1bbea137db7a10388ab70d27d47fdb4dc6efde6387d3101",
+      "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/204648bcd41ec010f1bbea137db7a10388ab70d27d47fdb4dc6efde6387d3101.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/live-model-evals",
+      "revision": 13,
+      "digest": "14074ea36c8cdea7028002cb62e208d8b0007ed05f3be5e4d2d5928848a07149",
+      "path": "Data Doc/Knowledge Records/shared/live-model-evals/14074ea36c8cdea7028002cb62e208d8b0007ed05f3be5e4d2d5928848a07149.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/scaffold-inventory",
+      "revision": 27,
+      "digest": "1a636ac05d2fbd24f8d2fe946b04f4e59f9b298ee1a35e2473b0730b3ed8a8db",
+      "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/1a636ac05d2fbd24f8d2fe946b04f4e59f9b298ee1a35e2473b0730b3ed8a8db.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+      "revision": 22,
+      "digest": "91a1aa4eb31399e14061a73c87a98f6adbb0924c30f3dd85d9a534f39aaa497c",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/91a1aa4eb31399e14061a73c87a98f6adbb0924c30f3dd85d9a534f39aaa497c.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/structural-diff",
+      "revision": 15,
+      "digest": "db34f669e0cf6f5e20232b93f294df698b91102f23207bcb071ff952a866fe57",
+      "path": "Data Doc/Knowledge Records/shared/structural-diff/db34f669e0cf6f5e20232b93f294df698b91102f23207bcb071ff952a866fe57.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "dev/prompt-engine-reconciliation",
+      "revision": 18,
+      "digest": "7c7d85922f2930e2754e91b747d9397dbfca702152fce526fc35e80f4b607ba0",
+      "path": "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/7c7d85922f2930e2754e91b747d9397dbfca702152fce526fc35e80f4b607ba0.json",
+      "status": "reviewed"
+    }
+  ],
+  "functionalCatalogs": [
+    {
+      "runtime": "dev",
+      "path": "Data Doc/Knowledge Records/dev/functional-catalog/f33f36dc4d013d11342ed0f4a146c662ad79a0a99613c634e82a5adca815597f.json",
+      "revision": 31,
+      "digest": "f33f36dc4d013d11342ed0f4a146c662ad79a0a99613c634e82a5adca815597f",
+      "sources": 82,
+      "context": 5,
+      "status": "superseded-by-lint-revision"
+    },
+    {
+      "runtime": "dev",
+      "path": "Data Doc/Knowledge Records/dev/functional-catalog/c70e35668c88b8b93f228e81c84eacdf2477eafcfd1f4b5dbbb6bb812dc0349d.json",
+      "revision": 32,
+      "digest": "c70e35668c88b8b93f228e81c84eacdf2477eafcfd1f4b5dbbb6bb812dc0349d",
+      "sources": 82,
+      "context": 5
+    },
+    {
+      "runtime": "prod",
+      "path": "Data Doc/Knowledge Records/prod/functional-catalog/aebc4c70b8b3f7b1221f9e2014e3acf47444e3aa7fb7450f88a3061bd84a6b50.json",
+      "revision": 31,
+      "digest": "aebc4c70b8b3f7b1221f9e2014e3acf47444e3aa7fb7450f88a3061bd84a6b50",
+      "sources": 67,
+      "context": 5
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/7f6e16799c5320ed7a6ec2febb07af5ed5b6878c273acd1d9160beae619aa98c.json",
+      "revision": 30,
+      "digest": "7f6e16799c5320ed7a6ec2febb07af5ed5b6878c273acd1d9160beae619aa98c",
+      "sources": 26,
+      "context": 5
+    },
+    {
+      "runtime": "rumo",
+      "path": "Data Doc/Knowledge Records/rumo/functional-catalog/b92e6d8e997afc58be12bf716708f15a7b079201e0f94fde8d5c23eafd26d163.json",
+      "revision": 30,
+      "digest": "b92e6d8e997afc58be12bf716708f15a7b079201e0f94fde8d5c23eafd26d163",
+      "sources": 49,
+      "context": 5
+    }
+  ],
+  "currentRecords": 29,
+  "staleRecords": 0,
+  "reviewPlan": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  },
+  "registryKnowledge": {
+    "status": "current",
+    "reference": "shared/architecture-registry-and-scaffold",
+    "revision": 36,
+    "digest": "62fc58009ac4ca45e238fd206657d7e8f4ec6ca4ee2057b8a3dfa8ae6657a2e5",
+    "recordHash": "f6bef2b496472f0227746836140cd7b40e2d435ceaaa8b66733167bf4564d92c",
+    "sources": [
+      {
+        "path": "tools/orbit/architecture/registry.mjs",
+        "sha256": "f2c4a3b1c4820e9c2bc86dd439b140f6bed26669cb86e77677bfc06478fb1909"
+      },
+      {
+        "path": "tools/orbit/architecture/component-metadata.mjs",
+        "sha256": "9a92a9733f0f778047104d7016fa9489a7657b42dcf9d7a9f3069003c5fc71ba"
+      }
+    ],
+    "authority": "delivery-review-receipt"
+  },
+  "limitHandling": "O registro de eficiência atingiu 100 referências. Duas evidências históricas foram selecionadas para revisão de limite, preservadas nas revisões anteriores e no Git. O recibo foi atualizado com o conjunto atual dentro do limite.",
+  "lintCorrection": "A revisão posterior do Forge preserva o conteúdo e a exclusão do texto no recibo do orçamento interativo. Lint API e Web aprovados.",
+  "devCatalogAfterLint": {
+    "runtime": "dev",
+    "observedAt": "2026-12-19T02:54:28.242Z",
+    "fingerprint": "d6bf27184f8a4f3a9c85bdba45965a7f9db1923e14b97e98facd8500efb7b655",
+    "plugins": 63,
+    "active": 45,
+    "recordKinds": 18,
+    "actions": 73,
+    "reviewedRules": 20,
+    "staleRules": 0,
+    "overviewBytes": 52861,
+    "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+    "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+    "reused": false
+  },
+  "finalArchitecture": {
+    "nodes": 4120,
+    "edges": 10059,
+    "sourceFingerprint": "e2c43a933aabf3582b1687a0f8e9ee3df065bd2aaa440c225ce051585c29b4da",
+    "registryProjectionSha256": "7b31164411b1d45788ef5d86392fddc793902d206d193a1e836ec59cd1b35c75",
+    "cycleGate": "passed",
+    "boundaryGate": "passed",
+    "projection": "passed"
+  }
+}

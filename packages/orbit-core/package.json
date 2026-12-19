@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.187",
+  "version": "1.19.188",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -877,6 +877,14 @@
       {
         "source": "src/execution/runtime-code-policy.ts",
         "target": "apps/api/src/execution/runtime-code-policy.ts"
+      },
+      {
+        "source": "src/domain/runtime-capabilities.ts",
+        "target": "apps/api/src/domain/runtime-capabilities.ts"
+      },
+      {
+        "source": "src/domain/identifiers.ts",
+        "target": "apps/api/src/domain/identifiers.ts"
       },
       {
         "source": "src/execution/security.ts",

@@ -8,7 +8,7 @@ import {AgentProfile,DocumentResource,Resource,ResourceKind,permissions} from '.
 import {identifier,readResource,safePath,redact,noSecrets} from './security';
 import {ContextSource,hashContextText,hashContextValue} from './context-manifest';
 import {orbitContextRuntime,orbitArchitecturePrompt} from '../orbit-architecture';
-import {canExposeProjectResourceKind} from './runtime-code-policy';
+import {canExposeProjectResourceKind} from '../domain/runtime-capabilities';
 import {assertCurrentKnowledgeRecordSource,readScopedKnowledgeResource,isKnowledgeReferencePath,assertFunctionalCatalogScope} from './knowledge-record-host';
 import {agentResolutionPolicy} from './agent-resolution-policy';
 import {projectRecoveryPolicy} from './execution-recovery';

@@ -3,7 +3,7 @@ export type ModelCatalogOption={id:string;name:string;version:string;reasoningEf
 export const MODEL_CATALOG=Symbol('ORBIT_MODEL_CATALOG');
 export interface ModelCatalog{models():Promise<ModelCatalogOption[]>}
 import type {PriorBudgetAttempt,CapacityFailure} from './token-budget';
-import {isId} from './security';
+import {isId} from '../domain/identifiers';
 
 const modelId=/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,159}$/;
 const actions=['analyze','review-code','implement-feature'];

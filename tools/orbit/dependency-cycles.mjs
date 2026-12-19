@@ -150,6 +150,10 @@ const coreRoles={
   infrastructure:['execution/context-technical-state.ts','db.ts','database-backup.ts','config-backup.ts','attachment-backup.ts','vault-backup.ts','execution/discovery-journal-repository.ts','execution/discovery-review-repository.ts','execution/context-bridge-repository.ts','execution/managed-process.ts','execution/workspace-process.ts','plugins/plugin-settings-boundary.ts','generate-web-push-keys.ts'],
 };
 const reviewedRoles=new Map(Object.entries(coreRoles).flatMap(([role,paths])=>paths.map(path=>['packages/orbit-core/src/'+path,role])));
+// The navigation hook and styling constants serve presentation exclusively.
+// The larger API module also contains transport and remains mixed.
+reviewedRoles.set('packages/orbit-ui/src/lib/plugin-availability.ts','presentation');
+reviewedRoles.set('packages/orbit-ui/src/lib/access-styles.ts','presentation');
 export function responsibilityLayer(path){
   const reviewed=reviewedRoles.get(path);
   if(reviewed)return {layer:reviewed,authority:'reviewed-source-role'};

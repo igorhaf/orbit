@@ -1,6 +1,6 @@
 # Catálogo funcional · dev
 
-Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.187. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.188. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/dev/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -492,7 +492,7 @@ As regras abaixo são incluídas quando os hashes de suas fontes permanecem vige
 
 ### execucao-local-forge
 
-A execução local de código é exclusiva do Forge. A política de runtime recusa execução de código nos demais hosts e a permissão de desenvolvimento exige o runtime autorizado. Fontes packages/orbit-core/src/execution/runtime-code-policy.ts:30.
+A execução local de código é exclusiva do Forge. A política de runtime recusa execução de código nos demais hosts e a permissão de desenvolvimento exige o runtime autorizado. Fontes packages/orbit-core/src/domain/runtime-capabilities.ts:28.
 
 ### fila-remota-e-idempotencia
 
@@ -508,7 +508,7 @@ A instalação é limitada a código declarado e permitido pela composição do 
 
 ### conectores-exclusivos
 
-Forge é o host de integração central. A política prevê conectores pessoais explicitamente instalados no Rumo e veda a exposição desses conectores em Workspace e Gastro, mesmo com uma flag histórica. Fontes packages/orbit-core/src/execution/runtime-code-policy.ts:48.
+Forge é o host de integração central. A política prevê conectores pessoais explicitamente instalados no Rumo e veda a exposição desses conectores em Workspace e Gastro, mesmo com uma flag histórica. Fontes packages/orbit-core/src/domain/runtime-capabilities.ts:37.
 
 ### revisao-editorial-descobertas
 
@@ -528,7 +528,7 @@ O histórico de conhecimento técnico exige referência autorizada e revisão ou
 
 ### resolucao-agente-conhecimento-revisado
 
-Uma regra determinística de seleção de agente pode exigir registro OKE vigente, expressamente autorizado pelo projeto, e termos das declarações revisadas. Seleção manual e agente já vinculado à revisão mantêm precedência. O registro não concede permissões nem seleciona agentes não registrados. A escolha captura identidade, revisão, hashes e fonte obrigatória; mudanças durante a preparação ou execução exigem reconciliação. Fontes packages/orbit-core/src/execution/agent-resolution-policy.ts:22; packages/orbit-core/src/execution/agent-resolution.ts:97; packages/orbit-core/src/execution/knowledge-host.ts:90; packages/orbit-core/src/execution/execution-decision.ts:27.
+Uma regra determinística de seleção de agente pode exigir registro OKE vigente, expressamente autorizado pelo projeto, e termos das declarações revisadas. Seleção manual e agente já vinculado à revisão mantêm precedência. O registro não concede permissões nem seleciona agentes não registrados. A escolha captura identidade, revisão, hashes e fonte obrigatória; mudanças durante a preparação ou execução exigem reconciliação. Fontes packages/orbit-core/src/execution/agent-resolution-policy.ts:22; packages/orbit-core/src/execution/agent-resolution.ts:98; packages/orbit-core/src/execution/knowledge-host.ts:90; packages/orbit-core/src/execution/execution-decision.ts:27.
 
 ### grafo-funcional-revisado
 
@@ -544,7 +544,7 @@ A recuperação de engenharia usa política explícita do projeto, diagnóstico 
 
 ### catalogo-agentes-desenvolvimento
 
-O catálogo de agentes de desenvolvimento usa documentos estáticos autorizados, com identidade, responsabilidade, competências, capacidades e critérios de validação. As ações apresentadas combinam o executor registrado, a ação declarada e as permissões do ator, projeto e agente. A seleção de execução continua sujeita às políticas existentes. Configurar o perfil não concede novas ferramentas ou permissões. As referências categorizadas do projeto são selecionadas pelo contexto autorizado com versões e proveniência, sem concatenar todo o catálogo. As ações Codex de análise/revisão omitem skills gerais que exigem permissões ausentes, mantendo a exigência de skills expressamente selecionadas. Fontes packages/orbit-core/src/execution/project-registry.ts:141; packages/orbit-core/src/execution/execution.service.ts:156; packages/orbit-core/src/execution/agent-resolution.ts:60; packages/orbit-core/src/execution/project-registry.ts:34; packages/orbit-core/src/execution/knowledge-host.ts:144; packages/orbit-core/src/execution/context-builder.ts:32.
+O catálogo de agentes de desenvolvimento usa documentos estáticos autorizados, com identidade, responsabilidade, competências, capacidades e critérios de validação. As ações apresentadas combinam o executor registrado, a ação declarada e as permissões do ator, projeto e agente. A seleção de execução continua sujeita às políticas existentes. Configurar o perfil não concede novas ferramentas ou permissões. As referências categorizadas do projeto são selecionadas pelo contexto autorizado com versões e proveniência, sem concatenar todo o catálogo. As ações Codex de análise/revisão omitem skills gerais que exigem permissões ausentes, mantendo a exigência de skills expressamente selecionadas. Fontes packages/orbit-core/src/execution/project-registry.ts:141; packages/orbit-core/src/execution/execution.service.ts:156; packages/orbit-core/src/execution/agent-resolution.ts:61; packages/orbit-core/src/execution/project-registry.ts:34; packages/orbit-core/src/execution/knowledge-host.ts:144; packages/orbit-core/src/execution/context-builder.ts:32.
 
 ### ferramentas-locais-deterministicas
 

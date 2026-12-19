@@ -1,4 +1,4 @@
-import {identifier,isId} from './security';
+import {identifier,isId} from '../domain/identifiers';
 import {permissions} from './types';
 
 export const agentResolutionStrategies=['manual','deterministic','previous','default','semantic','fallback'] as const;

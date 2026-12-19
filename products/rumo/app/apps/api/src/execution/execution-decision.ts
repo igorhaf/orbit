@@ -2,7 +2,7 @@ import {hashContextValue, type ContextManifest} from './context-manifest';
 import type {DevelopmentFacetSnapshot} from '../plugins/card-facet-store';
 import type {ExecutionConfig} from './types';
 import {agentResolutionStrategies} from './agent-resolution-policy';
-import {identifier,isId} from './security';
+import {identifier,isId} from '../domain/identifiers';
 import type {AgentResolutionReceipt} from './agent-resolution-policy';
 import {capturedModelRouting} from './model-router';
 import {applyRecoveryGuidance,capturedRecoveryAttempt} from './execution-recovery';

@@ -5548,6 +5548,610 @@
         "localEvidence": "Data Doc/GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json"
       },
       "delivery": null
+    },
+    {
+      "commit": "636349fa2fcf84f8a92132f7502d3c3a6a2aa2a7",
+      "workflowRunId": 50432544186,
+      "artifactId": 17287139757,
+      "workflowStatus": "failure",
+      "receipt": {
+        "schemaVersion": 1,
+        "operation": "regression",
+        "groups": [
+          "tooling",
+          "core",
+          "products"
+        ],
+        "runtimes": [
+          {
+            "id": "dev",
+            "app": "forge/app"
+          },
+          {
+            "id": "prod",
+            "app": "workspace/app"
+          },
+          {
+            "id": "gastro-oceanica",
+            "app": "products/gastro-oceanica/app"
+          },
+          {
+            "id": "rumo",
+            "app": "products/rumo/app"
+          }
+        ],
+        "database": "ephemeral-postgresql-unix-socket",
+        "concurrency": 1,
+        "sourceBefore": "a118b6b296517e349a8179742971153b3d3c79aca2bf873f626467e7452e5d1d",
+        "sourceAfter": "a118b6b296517e349a8179742971153b3d3c79aca2bf873f626467e7452e5d1d",
+        "sourcesStable": true,
+        "steps": [
+          {
+            "id": "tooling",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 330713,
+            "timedOut": false,
+            "counts": [
+              {
+                "tests": 303,
+                "pass": 302,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 1
+              }
+            ],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/tooling.log",
+            "outputHash": "d72130ebbc7d53765527026f08649792ff54676cdaf1eeb5234a0d291367ae82"
+          },
+          {
+            "id": "core",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 70714,
+            "timedOut": false,
+            "counts": [
+              {
+                "tests": 9,
+                "pass": 9,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 0
+              },
+              {
+                "tests": 569,
+                "pass": 565,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 4
+              }
+            ],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/core.log",
+            "outputHash": "9d5ff01b42faadc4c9be612158b6cf4b4bd87b3de14df278366c4b2e7ccbbc75"
+          },
+          {
+            "id": "dev-unit-migrations",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 764,
+            "timedOut": false,
+            "counts": [],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/dev-unit-migrations.log",
+            "outputHash": "e8ad70fd7125dd0457036c8c64bb626a359c8954837bfa9dc5bbb6ff8f15a24a"
+          },
+          {
+            "id": "dev-unit",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 44658,
+            "timedOut": false,
+            "counts": [
+              {
+                "tests": 483,
+                "pass": 482,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 1
+              }
+            ],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/dev-unit.log",
+            "outputHash": "841a559a1e400c1f02ec35b8450b4b32f8876890719f9415e730a7678fcaa54d"
+          },
+          {
+            "id": "forge-oam",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 1099,
+            "timedOut": false,
+            "counts": [
+              {
+                "tests": 18,
+                "pass": 18,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 0
+              }
+            ],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/forge-oam.log",
+            "outputHash": "216521c113163e87ea770a79fe789f2bc712fe432474cc15f718a7077681cf77"
+          },
+          {
+            "id": "dev-api-supplemental",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 4571,
+            "timedOut": false,
+            "counts": [
+              {
+                "tests": 29,
+                "pass": 29,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 0
+              }
+            ],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/dev-api-supplemental.log",
+            "outputHash": "ed90e894f98c491fd1a9b5623fdb1e85f8ecb28ff886f0f8b07c4c6ca5ebdce5"
+          },
+          {
+            "id": "dev-integration-migrations",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 675,
+            "timedOut": false,
+            "counts": [],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/dev-integration-migrations.log",
+            "outputHash": "e8ad70fd7125dd0457036c8c64bb626a359c8954837bfa9dc5bbb6ff8f15a24a"
+          },
+          {
+            "id": "dev-integration",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 24600,
+            "timedOut": false,
+            "counts": [
+              {
+                "tests": 34,
+                "pass": 33,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 1
+              }
+            ],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/dev-integration.log",
+            "outputHash": "9d32a7424e47f64cec991b60482214b5887b04d7cb91b0cd2e2d866764831b65"
+          },
+          {
+            "id": "dev-web-unit",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 3524,
+            "timedOut": false,
+            "counts": [
+              {
+                "tests": 33,
+                "pass": 33,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 0
+              }
+            ],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/dev-web-unit.log",
+            "outputHash": "e0d8295a84a461bc834bb92b9554859f88b3c1766034c5f0499d815cfea43798"
+          },
+          {
+            "id": "dev-api-typecheck",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 8545,
+            "timedOut": false,
+            "counts": [],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/dev-api-typecheck.log",
+            "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "id": "dev-web-typecheck",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 9763,
+            "timedOut": false,
+            "counts": [],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/dev-web-typecheck.log",
+            "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "id": "dev-lint",
+            "status": "failed",
+            "exitCode": 1,
+            "elapsedMs": 8373,
+            "timedOut": false,
+            "counts": [],
+            "failureNames": [
+              "1 problem (1 error, 0 warnings)"
+            ],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/dev-lint.log",
+            "outputHash": "717bb8493737ea0d4b5fa789804b2b9e1ed082d7e4ec88d363a1e407f2b5eed9"
+          },
+          {
+            "id": "prod-unit-migrations",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 743,
+            "timedOut": false,
+            "counts": [],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/prod-unit-migrations.log",
+            "outputHash": "db552019bbcda362195a1cf5510080b726cee1049aa1327741f9c5caae755517"
+          },
+          {
+            "id": "prod-unit",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 43295,
+            "timedOut": false,
+            "counts": [
+              {
+                "tests": 480,
+                "pass": 478,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 2
+              }
+            ],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/prod-unit.log",
+            "outputHash": "ad2b7cc0ec2f19a5e2292a13fc36bb6315a27f5c0f8058c6823d23cc857ade27"
+          },
+          {
+            "id": "prod-api-supplemental",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 3388,
+            "timedOut": false,
+            "counts": [
+              {
+                "tests": 40,
+                "pass": 40,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 0
+              }
+            ],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/prod-api-supplemental.log",
+            "outputHash": "af26f4ec3598227859553952c34d0e6e332935f844ec1ba71426cd8a908d5bf9"
+          },
+          {
+            "id": "prod-integration-migrations",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 688,
+            "timedOut": false,
+            "counts": [],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/prod-integration-migrations.log",
+            "outputHash": "db552019bbcda362195a1cf5510080b726cee1049aa1327741f9c5caae755517"
+          },
+          {
+            "id": "prod-integration",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 22264,
+            "timedOut": false,
+            "counts": [
+              {
+                "tests": 23,
+                "pass": 20,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 3
+              }
+            ],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/prod-integration.log",
+            "outputHash": "f437f2c9d66f30f40676518135fa898b3253a14ba255e129079a7294e6a4bfc9"
+          },
+          {
+            "id": "prod-web-unit",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 17040,
+            "timedOut": false,
+            "counts": [
+              {
+                "tests": 54,
+                "pass": 54,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 0
+              }
+            ],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/prod-web-unit.log",
+            "outputHash": "598a42c6e9d5c8ffb5aa17bdf571bbefb79258915320b7dab084a55197b628fd"
+          },
+          {
+            "id": "prod-api-typecheck",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 8863,
+            "timedOut": false,
+            "counts": [],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/prod-api-typecheck.log",
+            "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "id": "prod-web-typecheck",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 11986,
+            "timedOut": false,
+            "counts": [],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/prod-web-typecheck.log",
+            "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "id": "prod-lint",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 30114,
+            "timedOut": false,
+            "counts": [],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/prod-lint.log",
+            "outputHash": "6cf1b81907d4225c6f661a5288b916b022fbea4d594f67db5ec0880f41700306"
+          },
+          {
+            "id": "gastro-oceanica-unit-migrations",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 717,
+            "timedOut": false,
+            "counts": [],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/gastro-oceanica-unit-migrations.log",
+            "outputHash": "7b6568de3b91f13dd2b47025fa381f949e3e2bd83225e2cd9005ae0c92f52e98"
+          },
+          {
+            "id": "gastro-oceanica-unit",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 53346,
+            "timedOut": false,
+            "counts": [
+              {
+                "tests": 512,
+                "pass": 507,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 5
+              }
+            ],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/gastro-oceanica-unit.log",
+            "outputHash": "13ea63bb30d895c4310fb579262b19b46cde34b7454241b314c8a6fdfb27226e"
+          },
+          {
+            "id": "gastro-oceanica-api-supplemental",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 928,
+            "timedOut": false,
+            "counts": [
+              {
+                "tests": 8,
+                "pass": 8,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 0
+              }
+            ],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/gastro-oceanica-api-supplemental.log",
+            "outputHash": "7ba45da2e030c2b624cd2821d0e860b45cdb05ab8941cc15b94518f8316bc41e"
+          },
+          {
+            "id": "gastro-oceanica-integration-migrations",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 659,
+            "timedOut": false,
+            "counts": [],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/gastro-oceanica-integration-migrations.log",
+            "outputHash": "7b6568de3b91f13dd2b47025fa381f949e3e2bd83225e2cd9005ae0c92f52e98"
+          },
+          {
+            "id": "gastro-oceanica-integration",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 19303,
+            "timedOut": false,
+            "counts": [
+              {
+                "tests": 22,
+                "pass": 18,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 4
+              }
+            ],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/gastro-oceanica-integration.log",
+            "outputHash": "6821563762bee139460edef1e220be3e4346e6692df92ee9a14305a449e3a684"
+          },
+          {
+            "id": "gastro-oceanica-web-unit",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 4511,
+            "timedOut": false,
+            "counts": [
+              {
+                "tests": 44,
+                "pass": 44,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 0
+              }
+            ],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/gastro-oceanica-web-unit.log",
+            "outputHash": "501ad3031c039e8af07921ecf88b31065d7c01a60a6d9a911f6ae647a9871676"
+          },
+          {
+            "id": "gastro-oceanica-api-typecheck",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 8511,
+            "timedOut": false,
+            "counts": [],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/gastro-oceanica-api-typecheck.log",
+            "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "id": "gastro-oceanica-web-typecheck",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 10424,
+            "timedOut": false,
+            "counts": [],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/gastro-oceanica-web-typecheck.log",
+            "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "id": "gastro-oceanica-lint",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 27828,
+            "timedOut": false,
+            "counts": [],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/gastro-oceanica-lint.log",
+            "outputHash": "6cf1b81907d4225c6f661a5288b916b022fbea4d594f67db5ec0880f41700306"
+          },
+          {
+            "id": "rumo-unit-migrations",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 791,
+            "timedOut": false,
+            "counts": [],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/rumo-unit-migrations.log",
+            "outputHash": "251439544ed13fd99f05384b1d59faace49efa44efcf48c5c6264e76d2c1e914"
+          },
+          {
+            "id": "rumo-unit",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 52485,
+            "timedOut": false,
+            "counts": [
+              {
+                "tests": 565,
+                "pass": 560,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 5
+              }
+            ],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/rumo-unit.log",
+            "outputHash": "b2ce53c15a2b8dd49114dbbbe00b22aece2120ec29aefc7063684709a83b4eba"
+          },
+          {
+            "id": "rumo-api-supplemental",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 6517,
+            "timedOut": false,
+            "counts": [
+              {
+                "tests": 45,
+                "pass": 45,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 0
+              }
+            ],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/rumo-api-supplemental.log",
+            "outputHash": "07e965b3d8bc41aac4afd664b00fc0657dfd1311bf0fea148f0978a990447269"
+          },
+          {
+            "id": "rumo-integration-migrations",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 747,
+            "timedOut": false,
+            "counts": [],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/rumo-integration-migrations.log",
+            "outputHash": "251439544ed13fd99f05384b1d59faace49efa44efcf48c5c6264e76d2c1e914"
+          },
+          {
+            "id": "rumo-integration",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 20498,
+            "timedOut": false,
+            "counts": [
+              {
+                "tests": 22,
+                "pass": 18,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 4
+              }
+            ],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/rumo-integration.log",
+            "outputHash": "c694b477e391e3579c10628d37ad0064459b1d8a9861d617714d89083e28c58c"
+          },
+          {
+            "id": "rumo-web-unit",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 3965,
+            "timedOut": false,
+            "counts": [
+              {
+                "tests": 33,
+                "pass": 33,
+                "fail": 0,
+                "cancelled": 0,
+                "skipped": 0
+              }
+            ],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/rumo-web-unit.log",
+            "outputHash": "e1fabe132e72cf479b4009f4b9599ac637ba4975d96cfc83f8087d063b7db1c3"
+          },
+          {
+            "id": "rumo-api-typecheck",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 22060,
+            "timedOut": false,
+            "counts": [],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/rumo-api-typecheck.log",
+            "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "id": "rumo-web-typecheck",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 10118,
+            "timedOut": false,
+            "counts": [],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/rumo-web-typecheck.log",
+            "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "id": "rumo-lint",
+            "status": "passed",
+            "exitCode": 0,
+            "elapsedMs": 28322,
+            "timedOut": false,
+            "counts": [],
+            "log": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/rumo-lint.log",
+            "outputHash": "6cf1b81907d4225c6f661a5288b916b022fbea4d594f67db5ec0880f41700306"
+          }
+        ],
+        "ok": false,
+        "finishedAt": "2026-12-19T02:52:17.043Z",
+        "receipt": ".orbit/cache/regression/8c3d3a68-8a0a-4ad7-825a-99fabc7bc2c5/receipt.json"
+      },
+      "receiptArtifactSha256": "c32213d461cfe412aaacec4eaafe450985de973cee472daaaea3396c09d6a999",
+      "diagnosis": {
+        "jobId": 155609327001,
+        "failedStep": "dev-lint",
+        "cause": "Variável descartada `_` em planning-budget.ts violava @typescript-eslint/no-unused-vars. Reproduzido com ESLint local.",
+        "corrected": "Seleção explícita dos cinco campos públicos mantém a forma do recibo. Lint Forge API e Web passaram. Forge-OAM oficial anterior passou 18/18.",
+        "localEvidence": "Data Doc/GOAL_001_DOMAIN_POLICY_SEPARATION_KR_RECEIPT.json"
+      },
+      "delivery": null
     }
   ]
 }

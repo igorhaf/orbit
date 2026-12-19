@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {DATABASE_PORT,type DatabasePort} from './database-port';
 import {BackupDestinationRegistry,type BackupManifest,type AttachmentBackupLocation} from './backup-destinations';
 import {GoogleCredentials,GOOGLE_DRIVE_FILE_SCOPE} from './google/credentials';
-import {canExposeCentralIntegrationPlugin} from './execution/runtime-code-policy';
+import {canExposeCentralIntegrationPlugin} from './domain/runtime-capabilities';
 
 type Copy={id:string;archive:string;owner_id:string;provider:string;connection_id:string;status:string;folder_id:string|null;archive_file_id:string|null;manifest_file_id:string|null;error:string|null;created_at:string;updated_at:string};
 type VaultCopy=Omit<Copy,'provider'>;

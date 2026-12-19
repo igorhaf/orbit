@@ -1,6 +1,7 @@
 import {hashContextValue} from './context-manifest';
 import {agentResolutionPolicy,type AgentResolutionRule,type AgentKnowledgeSelector,type AgentResolutionAttempt,type AgentKnowledgeEvidence,type AgentResolutionReceipt} from './agent-resolution-policy';
-import {identifier,redactContext} from './security';
+import {identifier} from '../domain/identifiers';
+import {redactContext} from './security';
 import type {DocumentResource,ExecutionConfig} from './types';
 import type {Project} from './project-registry';
 
