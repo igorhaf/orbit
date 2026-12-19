@@ -632,8 +632,8 @@
     },
     {
       "id": "@orbit/prompts-source",
-      "version": "1.0.21",
-      "integrity": "f4d0f5588ac5d43a1fbabed88d1c7445cf524dc371c118f29a9b99f9bcf4f47c",
+      "version": "1.0.24",
+      "integrity": "91416075ab6ac8946d0018c6f5c3b02639ea01c453c20d93008db907963f840c",
       "files": {
         "apps/api/src/plugins/prompts/agent-selection.ts": "c352a50fc7fa4400f5723ebb408c9e92793f6f07bd7adb452880ac8ff998e0cf",
         "apps/api/src/plugins/prompts/agent-selection.spec.ts": "a5bdcb89a8dcc704ea44ec3cb1a84bce693350c00c581eeae3d4617186a4faf5",

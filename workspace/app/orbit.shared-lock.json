@@ -638,8 +638,8 @@
     },
     {
       "id": "@orbit/prompts-source",
-      "version": "1.0.21",
-      "integrity": "f4d0f5588ac5d43a1fbabed88d1c7445cf524dc371c118f29a9b99f9bcf4f47c",
+      "version": "1.0.24",
+      "integrity": "91416075ab6ac8946d0018c6f5c3b02639ea01c453c20d93008db907963f840c",
       "files": {
         "apps/api/src/plugins/prompts/prompts.plugin.ts": "e3807546f2ad39d4418d8c75cf999fc26f7194df8f50fa0db74ecc6e6f8663f4",
         "apps/api/src/plugins/prompts/assistant-engine.ts": "7198a36b7dd544b7ed9154666d1b7a8db9252ae90d866f14506fadb6c6b8c0b2",
@@ -649,6 +649,8 @@
         "apps/api/src/plugins/prompts/agent-selection.ts": "c352a50fc7fa4400f5723ebb408c9e92793f6f07bd7adb452880ac8ff998e0cf",
         "apps/api/src/plugins/prompts/agent-selection.spec.ts": "a5bdcb89a8dcc704ea44ec3cb1a84bce693350c00c581eeae3d4617186a4faf5",
         "apps/api/sql/migrations/262_prompt_assistant_sessions.sql": "cd1c3deb9d2a92d016f55eb64f7e4d0bfe519ac98e6eb6e6a9974d32b2252c06",
+        "apps/api/src/plugins/prompts/card-prompt-queue.ts": "b43fed7bef77759d7f78d1a70d406bd3a08b7750886665679a8e70dd453cb93a",
+        "apps/api/src/plugins/prompts/card-prompt-queue.spec.ts": "9822793a8c3c2016809178467e051c1636ecbdc32e29bfd539fcbc1ecd6a9b00",
         "apps/api/src/plugins/prompts/card-prompt-material.ts": "6e5388399242dd89ebec890abb8c5e38bb1dcb2669057d61cb7dedab1a8dcd92",
         "apps/api/src/plugins/prompts/card-prompt-material.spec.ts": "a95d771718a27b32c810d69a085b1a2f9c98960bb26fee2f6625cc45dfa1a3d7",
         "apps/api/src/plugins/prompts/operational-agents.ts": "e40e35107f02a9ecdec3d97cd9342d7ca5f1e3735c7f592893d7e59bae6b57d8",

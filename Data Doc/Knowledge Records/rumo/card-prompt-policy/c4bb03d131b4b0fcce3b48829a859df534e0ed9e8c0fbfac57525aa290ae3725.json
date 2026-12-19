@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "rumo",
+  "key": "card-prompt-policy",
+  "revision": 11,
+  "previousDigest": "f4bfee1db2e70e4a900b71f58e3572f74ab746fda86b36c01012a16b8d2b5ba0",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-19T04:07:34.792Z",
+  "contentHash": "aecfe66d141cabeb4e033a6caf1e465ec3b33b2b27ef722e4619824334e6cba6",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g001-prompt-queue-rumo-card-prompt-policy",
+    "mode": "implementation",
+    "reviewFingerprint": "9533aaf4574a619e1b6966930d17e78679cce6f9730c284f77a9657a4c8b0094",
+    "reviewedAt": "2026-12-19T04:07:34.658Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "2a8b3430ed8da6b941b174eb1c897cf9c6a3b2830128026a092d983d6e5f0e78",
+    "requirementsHash": "7b226687024906145492e6f815a79c48b0fcd8b5add553043969c81b9b72567e",
+    "acceptanceHash": "e2ed45f72c59738e2a3bc511793b3c9f3bf85179e5db46b0bdf9f851b6cde921",
+    "limitationsHash": "940a3f433a12900937e233d4897c281f20557d08146e7894872049404fe980b0",
+    "checks": [
+      {
+        "id": "4676e62a-b115-4cd2-a21a-9cc36e4316cb",
+        "evidenceHash": "ff812fdc1fd6f304d4209b7c25daa756a3d7f8b4efed9b4cc8edad9cbfb262f2",
+        "executedAt": "2026-12-19T04:07:34.652Z",
+        "sourceFingerprint": "b9d140f2740699873dc2368955efbac3f0ec3cfa64e4050202a0189af088d593",
+        "status": "passed"
+      }
+    ],
+    "commit": "438cd789b282679ec0bb70d142541286beeb5bb7",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/context-technical-state.ts",
+      "hash": "ea472761e301b78317ec5ab01035dd6a4a88a457769567b6a575a3e42f1bb68f",
+      "previousHash": "ea472761e301b78317ec5ab01035dd6a4a88a457769567b6a575a3e42f1bb68f",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/token-budget.ts",
+      "hash": "d093721e9b82403643853088fea56e2936107cb2c9c20659331aee6e55a1aefc",
+      "previousHash": "6ef2b1881b7d7e6070df7de92a4c8c2d13b5beaafb826d776cc327c017c1b89c",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/orbit-architecture-prompt.ts",
+      "hash": "7efc9692ceec462eec4d733c7d29ec342f11cb2222f4247e4e64e0d7b605371c",
+      "previousHash": "952d89f5cd585da04966536339f712e18e98827a2313a30a8e591cbcc18427d4",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+      "hash": "a23b48866de6971a732b74d63877f9c31997a4a2e5c841607259a97bf5e66d7b",
+      "previousHash": "ad2d7be990ef4c9368bce8bcf89f1f099658015e0f4ce28ec51db1f89ee897d9",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "cf19c30f3473e318034399f2e1ae319fe0b673a337ada45d900095f3a110bba4",
+      "previousHash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/sql/migrations/323_prompt_turn_usage.sql",
+      "hash": "c8a5a8a03651fa37ead0470c2b32e2fbc121f7839f54eef4fedbe2fbf868b8ae",
+      "previousHash": "c8a5a8a03651fa37ead0470c2b32e2fbc121f7839f54eef4fedbe2fbf868b8ae",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-policy.ts",
+      "hash": "9dfea88121eccd7818c3ed2cc0e28de2ed19f40eed906b465e6f51333d5b9ae9",
+      "previousHash": "12be36136ea72f7b1efc1b9add6e033cc38353b129540eabc5819154c41db48c",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-queue.ts",
+      "hash": "b43fed7bef77759d7f78d1a70d406bd3a08b7750886665679a8e70dd453cb93a",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "hash": "f40b79bcbe139cb78226d48ebdb5dff39af81a8cfc79d91d88ce84d84f4b1561",
+      "previousHash": "9be132f20bbe716d2fa0e98aa2e887389d3f8964eb032a4f323f3337c0719920",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+      "hash": "62c7ff36b27ce5c66843eba530eeae7e8e9d046efd3356584823172412c67343"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json",
+      "hash": "0705d6881459ff24010f8ffcb1188feef2e1a34ebb83fc928069d40cf3627c53"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json",
+      "hash": "ab30b9fd14de5c6a80ffd0c0cbe115c871e48ef92dc826fd221292876e4fa98c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json",
+      "hash": "c2cb689b19b7a88f55897d3ac2a4ec56b8f0c8e551e733806d09ff350bbada19"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json",
+      "hash": "328725daadc4e11c00a4a8d82c064e007e4a58eeb07e3ff1b60150597e7a7f75"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+      "hash": "a65218f2f0271d605d2f64c953129429c7cd94ab4745d613fd5e5f93a57c67c3"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_QUEUE_EVIDENCE.json",
+      "hash": "50ee6c4ab57092a8d2297c9b0b293ac82f5701e9e7e5b06b22fa74300b52bdba"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
+      "hash": "5f5869b1aee152f1b3a28ec0e2f43db081335dad74441e46c3950b7907534b9f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json",
+      "hash": "55511a9874024d056c5b046edb1b9dadc2501b17ee6ae85016109463f7cc5120"
+    }
+  ],
+  "statements": [
+    "Rumo conserva sua execução textual assistiva, a autorização do provedor e os recibos de orçamento vinculados à revisão. As rotas históricas de prompt continuam sob as políticas do runtime, sem habilitar engenharia local de código. A prova histórica de consumo em PostgreSQL e os testes API do marco anterior mantêm suas limitações de provedor.",
+    "O contrato de catálogo de modelos agora pertence ao Core e o provedor existente conserva o alias compatível. As funções operacionais e evidências anteriores são rastreáveis pela revisão anterior.",
+    "O Rumo conserva o fluxo de prompt, com observação Git no adapter do host e referências de tecnologia, regras, funcionalidades e contratos na configuração do projeto. As regras operacionais existentes foram preservadas.",
+    "O plano de orçamento captura a etapa utilizada pelas execuções técnicas, turnos de prompts e agentes operacionais. Limites específicos só restringem os limites globais, e o histórico acumulado e os recibos sem medição conservam sua autoridade. A prova focal verifica bloqueio, compatibilidade histórica e estágio do recibo.",
+    "A consulta global de observabilidade coleta memória e CPU reais dos quatro processos Node de API; consultas filtradas omitem medidas globais. O Workspace calcula CPU média entre amostras contínuas e taxas médias por conexão, com ausência explícita de medidas. A prova autenticada confirma quatro fontes e sete relações com recibos.",
+    "A assistência textual genérica usa o TBM por etapa assist-text e assist-untrusted-text, com estimativa textual, reserva e recibo de turnos completos/parciais. Políticas são configuráveis no ambiente e a ausência de consumo retorna desconhecido. A migração 327 preserva linhas antigas. Os turnos interativos do app-server ainda exigem conciliação. A agregação OAM de Forge, Workspace e Rumo integra recibos de assistência por janela e filtros. Cada fixture PostgreSQL observou três operações, uma medida, uma sem uso por bloqueio prévio e uma desconhecida bloqueada. As fontes operacionais ficaram disponíveis; Gastro não monta a assistência.",
+    "A assistência documental Rumo OLX recebe sete parágrafos pertinentes do contrato canônico revisado. O perfil explícito é aceito apenas no runtime Rumo e para texto documental sem ferramentas. Mudança de hash do contrato retorna automaticamente à política integral. A fixture entregou o mesmo pedido com 39.901 e 4.056 bytes, redução de 89,83%, sem medir tokens reais ou qualidade de modelo. O orçamento registra hashes e bytes da política entregue.",
+    "O planejamento interativo Forge passou a usar o TBM na etapa interactive-planning, validando a estimativa textual visível e registrando diferenças de totais cumulativos do protocolo App Server com referência de thread e turno. Ausência de baseline permanece desconhecida, e consumo excedido solicita uma interrupção única. O gateway foi testado com transporte simulado; a medição de uma conversa real continua pendente. A política de assistência textual conserva suas etapas e limites.",
+    "O Context Compactor preserva material obrigatório e seleções já entregues, preenchendo a capacidade restante com recortes lexicais e ranqueamento semântico autorizado de trechos literais. A prova com modelo local real reduziu um bloco de 955 para 181 bytes estimados; a captura é reaplicada sem novas consultas ao provedor. A telemetria do manifesto persiste oito contadores de volume e método, com escopo filtrado. O requisito 21 foi validado e a cobertura principal avançou para 55/67.",
+    "O host Rumo usa o mesmo despachante de comentários com a chave durável e o controle de pausa. Os quatro casos da projeção, lint e typecheck passaram. A prova PostgreSQL compartilhada não requer fornecedor externo.",
+    "A revisão 10 (f4bfee1db2e70e4a900b71f58e3572f74ab746fda86b36c01012a16b8d2b5ba0) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "c4bb03d131b4b0fcce3b48829a859df534e0ed9e8c0fbfac57525aa290ae3725"
+}

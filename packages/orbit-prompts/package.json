@@ -1,6 +1,6 @@
 {
   "name": "@orbit/prompts-source",
-  "version": "1.0.21",
+  "version": "1.0.24",
   "private": true,
   "description": "Session, history, deterministic tool selection and provider adapter contracts for Orbit prompts.",
   "files": [
@@ -63,6 +63,24 @@
         "source": "sql/migrations/262_prompt_assistant_sessions.sql",
         "target": "apps/api/sql/migrations/262_prompt_assistant_sessions.sql",
         "runtimes": [
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/card-prompt-queue.ts",
+        "target": "apps/api/src/plugins/prompts/card-prompt-queue.ts",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/card-prompt-queue.spec.ts",
+        "target": "apps/api/src/plugins/prompts/card-prompt-queue.spec.ts",
+        "runtimes": [
+          "dev",
           "prod",
           "rumo"
         ]

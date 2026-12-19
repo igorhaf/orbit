@@ -543,6 +543,17 @@
       "evidence": [
         "Data Doc/GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "prompt-comment-queue-concurrent-dispatch",
+      "scope": "101 gatilhos concorrentes para o mesmo cartão; comparação executável do método legado com CardPromptQueue",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 101,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_PROMPT_QUEUE_EVIDENCE.json"
+      ]
     }
   ]
 }

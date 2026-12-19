@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "runtime": "rumo",
   "directory": "Data Doc/Functional Catalog/rumo",
-  "sourceCommit": "42ffd32737bc6d42040cd473a052baa0de73924b",
+  "sourceCommit": "438cd789b282679ec0bb70d142541286beeb5bb7",
   "coreSourceVersion": "1.19.191",
   "coreApi": {
     "version": "1.0.1",
@@ -6099,6 +6099,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "96208887d58418f79d6cc92cf73e5588d83ee7feec7659fe84b523558acc6f74",
-  "capturedAt": "2026-12-19T03:47:51.791Z"
+  "fingerprint": "f595f6829a7f98258a6019eb6749198057541d9c1fac2b8760c70c0875fd1f56",
+  "capturedAt": "2026-12-19T04:04:35.958Z"
 }

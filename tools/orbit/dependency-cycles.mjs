@@ -154,6 +154,7 @@ const reviewedRoles=new Map(Object.entries(coreRoles).flatMap(([role,paths])=>pa
 // The larger API module also contains transport and remains mixed.
 reviewedRoles.set('packages/orbit-ui/src/lib/plugin-availability.ts','presentation');
 reviewedRoles.set('packages/orbit-ui/src/lib/access-styles.ts','presentation');
+reviewedRoles.set('packages/orbit-prompts/src/card-prompt-queue.ts','application');
 export function responsibilityLayer(path){
   const reviewed=reviewedRoles.get(path);
   if(reviewed)return {layer:reviewed,authority:'reviewed-source-role'};

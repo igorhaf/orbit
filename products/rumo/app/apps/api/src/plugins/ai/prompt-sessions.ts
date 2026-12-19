@@ -1,3 +1,4 @@
+import {CardPromptQueue,commentPromptRequestKey,commentPromptKeyPrefix,type CommentReply} from '../prompts/card-prompt-queue';
 import {newOperationalMemorySelection,operationalMemorySelection,retrieveOperationalMemory} from '../../execution/operational-memory';
 import {cardPromptUsageTracking,planCardPrompt,promptBudgetHistorySql,validatePromptModelCatalog} from '../prompts/card-prompt-policy';
 import {revisionBudgetHistory,type PriorBudgetAttempt} from '../../execution/token-budget';
@@ -53,8 +54,6 @@ type Payload = Record<string, unknown>;
 type Effort = 'low'|'medium'|'high'|'xhigh';
 type CardContext = { workspace_id?:string; card_revision:number; id:string; title:string; description:string; ai_project_id:string|null; ai_model:string|null; ai_effort:Effort|null; ai_execution_mode:'planning'|'bypass'|'question'; ai_default_project_id:string|null; ai_default_model:string|null; ai_default_effort:Effort|null; project_ai_default_model:string|null; project_ai_default_effort:Effort|null; user_ai_default_model:string|null; user_ai_default_effort:Effort|null };
 type CommentSettings = {projectId:string;model:string;effort:Effort};
-type CommentJob = {comment_id:string;card_id:string;user_id:string;project_id:string;model:string;effort:Effort};
-type CommentReply = CommentJob & {authorLabel:string};
 const fail=(message:string,status=400):never=>{throw new HttpException({message},status)};
 const errorMessage=(error:unknown)=>{
   if(error instanceof HttpException){const response=error.getResponse();if(typeof response==='string')return response;if(response&&typeof response==='object'&&'message'in response)return String((response as {message:unknown}).message);}
@@ -70,29 +69,24 @@ const staleRunAfter='2 minutes';
 
 @Injectable()
 export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
-  private commentQueueWorkers=new Map<string,Promise<void>>();
-  private staleRunTimer:ReturnType<typeof setInterval>|null=null;
+  private readonly commentQueue:CardPromptQueue;
   private readonly workerId=`${process.env.ORBIT_ENV||'main'}:${process.pid}:${randomUUID()}`;
-  constructor(@Inject(Db) private db:Db,@Inject(FeaturesService) private features:FeaturesService,@Inject(CodexAiService) private codex:CodexAiService,@Inject(OrbitEvents) private events:OrbitEvents,@Optional() @Inject(ProjectRegistry) private projectRegistry?:ProjectRegistry,@Optional() @Inject(CardLayoutsService) private layouts?:CardLayoutsService,@Optional() @Inject(PluginRegistry) private pluginRegistry?:PluginRegistry){}
+  constructor(@Inject(Db) private db:Db,@Inject(FeaturesService) private features:FeaturesService,@Inject(CodexAiService) private codex:CodexAiService,@Inject(OrbitEvents) private events:OrbitEvents,@Optional() @Inject(ProjectRegistry) private projectRegistry?:ProjectRegistry,@Optional() @Inject(CardLayoutsService) private layouts?:CardLayoutsService,@Optional() @Inject(PluginRegistry) private pluginRegistry?:PluginRegistry){
+    this.commentQueue=new CardPromptQueue(this.db,{
+      available:()=>this.codex.isAvailable()&&(!this.pluginRegistry||this.pluginRegistry.isEnabled('prompts')),
+      providerAvailable:()=>this.codex.isAvailable(),
+      quota:()=>this.quota(),recoverStaleRuns:()=>this.recoverStaleRuns(),
+      execute:(job,instruction)=>this.execute(job.card_id,job.user_id,{instruction},job),
+      commentChanged:async(cardId,userId)=>this.events.commentChanged((await this.card(cardId,userId)).boardId,cardId),
+      errorMessage,reportError:error=>console.error('Não foi possível atualizar a fila de comentários do GPT.',error),
+    });
+  }
   private traceContextAvailable(){if(!this.projectRegistry||!this.pluginRegistry)fail('O host precisa fornecer os registries de projeto e plugins para capturar o contexto.',409);if(!this.pluginRegistry?.isEnabled('prompts'))fail('O plugin Prompts está desativado.',409);return true;}
   private async quota(){return enforceCodexQuota(this.db)}
   private async member(boardId:string,userId:string){if(!await this.db.one('SELECT board_id FROM board_members WHERE board_id=$1 AND user_id=$2',[boardId,userId]))fail('Quadro não encontrado.',404);}
-  async onModuleInit(){
-    this.staleRunTimer=setInterval(()=>void this.maintainAiQueues().catch(error=>console.error('Não foi possível atualizar as filas de IA.',error)),5_000);
-    this.staleRunTimer.unref();
-    if(!this.codex.isAvailable())return;
-    await this.db.query("UPDATE card_ai_comment_jobs SET status='queued',started_at=NULL,error=NULL WHERE status='running' AND answer_comment_id IS NULL");
-    await this.maintainAiQueues();
-  }
-  private async maintainAiQueues(){
-    if(!this.codex.isAvailable()||this.pluginRegistry&&!this.pluginRegistry.isEnabled('prompts'))return;
-    await this.quota();
-    await this.recoverStaleRuns();
-    const queued=await this.db.query<{card_id:string}>('SELECT DISTINCT card_id FROM card_ai_comment_jobs WHERE status=$1',['queued']);
-    for(const job of queued)void this.drainCommentQueue(job.card_id).catch((error:unknown)=>console.error('Não foi possível retomar a fila de comentários do GPT.',error));
-  }
+  async onModuleInit(){await this.commentQueue.start();}
   async onModuleDestroy(){
-    if(this.staleRunTimer)clearInterval(this.staleRunTimer);
+    await this.commentQueue.stop();
     if(!this.codex.isAvailable())return;
     await this.db.query("UPDATE card_ai_runs SET status='error',error='A execução foi interrompida porque o servidor foi reiniciado.',finished_at=now() WHERE worker_id=$1 AND status IN ('queued','running')",[this.workerId]).catch(()=>undefined);
   }
@@ -273,76 +267,9 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
   async startCommentQueue(cardId:string,userId:string){
     const {boardId}=await this.card(cardId,userId);
     this.events.commentChanged(boardId,cardId);
-    void this.drainCommentQueue(cardId).catch((error:unknown)=>console.error('Não foi possível processar a fila de comentários do GPT.',error));
+    void this.commentQueue.drain(cardId).catch((error:unknown)=>console.error('Não foi possível processar a fila de comentários do GPT.',error));
   }
-  private async drainCommentQueue(cardId:string):Promise<void>{
-    const current=this.commentQueueWorkers.get(cardId);
-    if(current)return current.then(()=>this.drainCommentQueue(cardId));
-    const worker=this.runCommentQueue(cardId).finally(()=>this.commentQueueWorkers.delete(cardId));
-    this.commentQueueWorkers.set(cardId,worker);
-    return worker;
-  }
-  private async queuePaused(userId:string){
-    if(!this.codex.isAvailable())return true;
-    await this.quota();
-    const row=await this.db.one<{paused:boolean}>("SELECT COALESCE(preferences->>'codexQueuePaused','false')='true' AS paused FROM users WHERE id=$1",[userId]);
-    return row?.paused||false;
-  }
-  private async runCommentQueue(cardId:string){
-    const lock=this.db.pool.connect();
-    const client=await lock;const lockName=`orbit-comment-queue:${cardId}`;let locked=false;
-    try{
-      await client.query('SELECT pg_advisory_lock(hashtext($1)::bigint)',[lockName]);locked=true;
-      while(true){
-        if(!this.codex.isAvailable())break;
-        const active=await this.db.one<{active:boolean}>('SELECT EXISTS(SELECT 1 FROM card_runs WHERE card_id=$1 AND status IN (\'queued\',\'running\')) OR EXISTS(SELECT 1 FROM card_ai_runs WHERE card_id=$1 AND status=\'running\') AS active',[cardId]);
-        if(active?.active){await new Promise(resolveDelay=>setTimeout(resolveDelay,750));continue;}
-        await this.quota();
-        const job=await this.db.one<CommentJob>(`WITH next_job AS (
-          SELECT comment_id FROM card_ai_comment_jobs WHERE card_id=$1 AND status='queued' AND NOT EXISTS (SELECT 1 FROM users WHERE id=card_ai_comment_jobs.user_id AND preferences->>'codexQueuePaused'='true')
-          ORDER BY created_at,comment_id FOR UPDATE SKIP LOCKED LIMIT 1
-        ) UPDATE card_ai_comment_jobs jobs SET status='running',started_at=now(),error=NULL
-          FROM next_job WHERE jobs.comment_id=next_job.comment_id RETURNING jobs.comment_id,jobs.card_id,jobs.user_id,jobs.project_id,jobs.model,jobs.effort`,[cardId]);
-        if(!job){
-          const pending=await this.db.one("SELECT 1 FROM card_ai_comment_jobs WHERE card_id=$1 AND status='queued' LIMIT 1",[cardId]);
-          if(!pending)break;
-          await new Promise(resolveDelay=>setTimeout(resolveDelay,750));continue;
-        }
-        try{
-          this.events.commentChanged((await this.card(cardId,job.user_id)).boardId,cardId);
-          const comment=await this.db.one<{body:string}>('SELECT body FROM comments WHERE id=$1',[job.comment_id]);
-          if(!comment)throw new Error('O comentário que iniciou esta resposta não existe mais.');
-          const replyLabel=this.replyAuthorLabel(job.model,job.effort);
-          await this.execute(job.card_id,job.user_id,{instruction:comment.body},{...job,authorLabel:replyLabel});
-          while(true){
-            const state=await this.db.one<{status:string}>('SELECT status FROM card_ai_comment_jobs WHERE comment_id=$1',[job.comment_id]);
-            if(!state||state.status==='success'||state.status==='error')break;
-            await new Promise(resolveDelay=>setTimeout(resolveDelay,750));
-          }
-        }catch(error){
-          const message=errorMessage(error);
-          const active=await this.db.one<{active:boolean}>('SELECT EXISTS(SELECT 1 FROM card_runs WHERE card_id=$1 AND status IN (\'queued\',\'running\')) OR EXISTS(SELECT 1 FROM card_ai_runs WHERE card_id=$1 AND status=\'running\') AS active',[cardId]);
-          if(active?.active){
-            await this.db.query("UPDATE card_ai_comment_jobs SET status='queued',started_at=NULL,error=NULL WHERE comment_id=$1 AND status<>'success'",[job.comment_id]);
-            await new Promise(resolveDelay=>setTimeout(resolveDelay,750));
-            continue;
-          }
-          await this.db.query("UPDATE card_ai_comment_jobs SET status='error',error=$2,finished_at=now() WHERE comment_id=$1 AND status<>'success'",[job.comment_id,message]);
-          const {boardId}=await this.card(cardId,job.user_id).catch(()=>({boardId:''}));
-          if(boardId)this.events.commentChanged(boardId,cardId);
-        }
-      }
-    }finally{
-      if(locked)await client.query('SELECT pg_advisory_unlock(hashtext($1)::bigint)',[lockName]);
-      client.release();
-    }
-  }
-  private replyAuthorLabel(model:string,effort:Effort){
-    const version=/^gpt-([0-9]+(?:\.[0-9]+)?)-/.exec(model)?.[1]||'GPT';
-    const name=model.split(/[-_:/.]/).filter(Boolean).at(-1)?.replace(/^[a-z]/,letter=>letter.toUpperCase())||model;
-    const efforts:Record<Effort,string>={low:'Baixo',medium:'Médio',high:'Alto',xhigh:'Muito alto'};
-    return `[GPT] [${name}] [v${version}] [${efforts[effort]}]`;
-  }
+  private queuePaused(userId:string){return this.commentQueue.paused(userId);}
   async updateCard(cardId:string,userId:string,body:Payload){
     const context=await this.card(cardId,userId);const card=context.card;
     const rawProject=body.ai_project_id;const projectId=rawProject===undefined?card.ai_project_id:rawProject===null||rawProject===''?null:uuid(rawProject,'Projeto');
@@ -408,8 +335,9 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     if(body.multiple_agents!==undefined&&typeof body.multiple_agents!=='boolean')fail('A opção de múltiplos agentes precisa ser booleana.');
     const multipleAgents=promptRunMultipleAgents(body,commentReply,resume);
     const context=await this.card(cardId,userId);const card=context.card;
-    const requestKey=body.request_key;
+    const requestKey=commentReply?commentPromptRequestKey(commentReply.comment_id):body.request_key;
     if(requestKey!==undefined&&(typeof requestKey!=='string'||!requestKey||requestKey.length>150))fail('Chave de execução inválida.');
+    if(!commentReply&&typeof requestKey==='string'&&requestKey.startsWith(commentPromptKeyPrefix))fail('Chave reservada para comentários.');
     if(requestKey&&!resume){const previous=await this.db.one('SELECT id,project_id,model,effort,status FROM card_ai_runs WHERE card_id=$1 AND request_key=$2',[cardId,requestKey]);if(previous)return previous;}
     if(!this.codex.isAvailable())fail('O plugin de IA está desativado.',409);
     await this.layouts?.assertExecutionAllowed(cardId,userId);

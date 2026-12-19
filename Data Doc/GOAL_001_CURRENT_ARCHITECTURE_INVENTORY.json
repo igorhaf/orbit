@@ -4,18 +4,18 @@
   "readOnly": true,
   "runtime": "all",
   "scan": {
-    "files": 2576,
-    "parsed": 783,
-    "reused": 1793
+    "files": 2580,
+    "parsed": 784,
+    "reused": 1796
   },
-  "sourceFingerprint": "a1e13f5fe3403bea6b67ce5e68f2871c9ec270103d43e013a7433925dbc34f9b",
-  "nodes": 4125,
-  "edges": 10103,
+  "sourceFingerprint": "08b7a97fc01848086df06eaf78b65da74348b3f77a509d4c1db603234f6a7f5e",
+  "nodes": 4133,
+  "edges": 10116,
   "edgeCounts": {
-    "import": 7032,
+    "import": 7038,
     "configured-module": 5,
-    "projection": 2509,
-    "projected-import": 377,
+    "projection": 2515,
+    "projected-import": 378,
     "plugin-dependency": 180
   },
   "layerEdges": [
@@ -155,7 +155,7 @@
       "from": "plugins",
       "to": "api",
       "kind": "import",
-      "count": 483
+      "count": 486
     },
     {
       "from": "plugins",
@@ -197,7 +197,7 @@
       "from": "plugins",
       "to": "plugins",
       "kind": "import",
-      "count": 542
+      "count": 545
     },
     {
       "from": "plugins",
@@ -233,7 +233,7 @@
       "from": "plugins",
       "to": "shared",
       "kind": "projection",
-      "count": 145
+      "count": 151
     },
     {
       "from": "presentation",
@@ -311,7 +311,7 @@
       "from": "shared",
       "to": "shared",
       "kind": "projected-import",
-      "count": 10
+      "count": 11
     }
   ],
   "ownerEdges": [
@@ -403,7 +403,7 @@
       "from": "@orbit/prompts-source",
       "to": "@orbit/core-source",
       "kind": "projected-import",
-      "count": 16
+      "count": 17
     },
     {
       "from": "@orbit/prompts-source",
@@ -481,7 +481,7 @@
       "from": "dev",
       "to": "@orbit/prompts-source",
       "kind": "projection",
-      "count": 14
+      "count": 16
     },
     {
       "from": "dev",
@@ -493,7 +493,7 @@
       "from": "dev",
       "to": "dev",
       "kind": "import",
-      "count": 1524
+      "count": 1526
     },
     {
       "from": "dev",
@@ -607,7 +607,7 @@
       "from": "prod",
       "to": "@orbit/prompts-source",
       "kind": "projection",
-      "count": 17
+      "count": 19
     },
     {
       "from": "prod",
@@ -619,7 +619,7 @@
       "from": "prod",
       "to": "prod",
       "kind": "import",
-      "count": 1501
+      "count": 1503
     },
     {
       "from": "prod",
@@ -649,7 +649,7 @@
       "from": "rumo",
       "to": "@orbit/prompts-source",
       "kind": "projection",
-      "count": 18
+      "count": 20
     },
     {
       "from": "rumo",
@@ -661,7 +661,7 @@
       "from": "rumo",
       "to": "rumo",
       "kind": "import",
-      "count": 1568
+      "count": 1570
     },
     {
       "from": "rumo",
@@ -732,7 +732,7 @@
       }
     ]
   },
-  "resolvedThroughProjection": 224,
+  "resolvedThroughProjection": 225,
   "outsideProjectCount": 0,
   "pluginCatalogsOmitted": [],
   "externalImports": {
@@ -6362,7 +6362,7 @@
           "dev"
         ],
         "incoming": 4,
-        "outgoing": 40
+        "outgoing": 41
       },
       {
         "source": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
@@ -6373,18 +6373,7 @@
           "rumo"
         ],
         "incoming": 4,
-        "outgoing": 37
-      },
-      {
-        "source": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
-        "sites": [
-          "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts"
-        ],
-        "owners": [
-          "gastro-oceanica"
-        ],
-        "incoming": 4,
-        "outgoing": 34
+        "outgoing": 38
       },
       {
         "source": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
@@ -6393,6 +6382,17 @@
         ],
         "owners": [
           "prod"
+        ],
+        "incoming": 4,
+        "outgoing": 35
+      },
+      {
+        "source": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+        "sites": [
+          "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts"
+        ],
+        "owners": [
+          "gastro-oceanica"
         ],
         "incoming": 4,
         "outgoing": 34
@@ -8316,10 +8316,10 @@
   },
   "contractInventory": {
     "declarationScan": {
-      "files": 2576,
-      "parsed": 783
+      "files": 2580,
+      "parsed": 784
     },
-    "declarations": 12259,
+    "declarations": 12279,
     "routes": 2335,
     "unresolvedRoutePaths": 0,
     "schemaDeclarations": 3340,
@@ -17317,13 +17317,13 @@
           "file": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
           "kind": "reexport",
           "name": "promptRunMultipleAgents",
-          "line": 24
+          "line": 25
         },
         {
           "file": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
           "kind": "class",
           "name": "PromptSessionsService",
-          "line": 75
+          "line": 74
         },
         {
           "file": "forge/app/apps/api/src/plugins/ai/queue-management.ts",
@@ -19848,6 +19848,36 @@
           "kind": "function",
           "name": "cardPromptUsageTracking",
           "line": 44
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+          "kind": "type",
+          "name": "CommentJob",
+          "line": 4
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+          "kind": "type",
+          "name": "CommentReply",
+          "line": 5
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+          "kind": "variable",
+          "name": "commentPromptKeyPrefix",
+          "line": 6
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+          "kind": "variable",
+          "name": "commentPromptRequestKey",
+          "line": 7
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+          "kind": "class",
+          "name": "CardPromptQueue",
+          "line": 28
         },
         {
           "file": "forge/app/apps/api/src/plugins/prompts/operational-agent-events.ts",
@@ -35464,6 +35494,36 @@
           "kind": "function",
           "name": "cardPromptUsageTracking",
           "line": 44
+        },
+        {
+          "file": "packages/orbit-prompts/src/card-prompt-queue.ts",
+          "kind": "type",
+          "name": "CommentJob",
+          "line": 4
+        },
+        {
+          "file": "packages/orbit-prompts/src/card-prompt-queue.ts",
+          "kind": "type",
+          "name": "CommentReply",
+          "line": 5
+        },
+        {
+          "file": "packages/orbit-prompts/src/card-prompt-queue.ts",
+          "kind": "variable",
+          "name": "commentPromptKeyPrefix",
+          "line": 6
+        },
+        {
+          "file": "packages/orbit-prompts/src/card-prompt-queue.ts",
+          "kind": "variable",
+          "name": "commentPromptRequestKey",
+          "line": 7
+        },
+        {
+          "file": "packages/orbit-prompts/src/card-prompt-queue.ts",
+          "kind": "class",
+          "name": "CardPromptQueue",
+          "line": 28
         },
         {
           "file": "packages/orbit-prompts/src/operational-agent-events.ts",
@@ -62035,13 +62095,13 @@
           "file": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
           "kind": "reexport",
           "name": "promptRunMultipleAgents",
-          "line": 20
+          "line": 21
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
           "kind": "class",
           "name": "PromptSessionsService",
-          "line": 71
+          "line": 70
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/ai/queue-management.ts",
@@ -64304,6 +64364,36 @@
           "kind": "function",
           "name": "cardPromptUsageTracking",
           "line": 44
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+          "kind": "type",
+          "name": "CommentJob",
+          "line": 4
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+          "kind": "type",
+          "name": "CommentReply",
+          "line": 5
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+          "kind": "variable",
+          "name": "commentPromptKeyPrefix",
+          "line": 6
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+          "kind": "variable",
+          "name": "commentPromptRequestKey",
+          "line": 7
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+          "kind": "class",
+          "name": "CardPromptQueue",
+          "line": 28
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/prompts/operational-agent-events.ts",
@@ -69765,13 +69855,13 @@
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "telemetryBindings",
-          "line": 275
+          "line": 276
         },
         {
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "fundamentalRules",
-          "line": 282
+          "line": 283
         },
         {
           "file": "tools/orbit/architecture/registry.mjs",
@@ -69951,13 +70041,13 @@
           "file": "tools/orbit/dependency-cycles.mjs",
           "kind": "function",
           "name": "responsibilityLayer",
-          "line": 157
+          "line": 158
         },
         {
           "file": "tools/orbit/dependency-cycles.mjs",
           "kind": "function",
           "name": "explicitTypeOnlyModule",
-          "line": 174
+          "line": 175
         },
         {
           "file": "tools/orbit/desired-state.mjs",
@@ -79558,13 +79648,13 @@
           "file": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
           "kind": "reexport",
           "name": "promptRunMultipleAgents",
-          "line": 15
+          "line": 16
         },
         {
           "file": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
           "kind": "class",
           "name": "PromptSessionsService",
-          "line": 67
+          "line": 66
         },
         {
           "file": "workspace/app/apps/api/src/plugins/ai/queue-management.ts",
@@ -82107,6 +82197,36 @@
           "kind": "function",
           "name": "buildCardPrompt",
           "line": 44
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+          "kind": "type",
+          "name": "CommentJob",
+          "line": 4
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+          "kind": "type",
+          "name": "CommentReply",
+          "line": 5
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+          "kind": "variable",
+          "name": "commentPromptKeyPrefix",
+          "line": 6
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+          "kind": "variable",
+          "name": "commentPromptRequestKey",
+          "line": 7
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+          "kind": "class",
+          "name": "CardPromptQueue",
+          "line": 28
         },
         {
           "file": "workspace/app/apps/api/src/plugins/prompts/operational-agent-events.ts",
@@ -114976,7 +115096,7 @@
       "source": "packages/orbit-core/src",
       "files": 422,
       "outgoing": 117,
-      "incoming": 1673,
+      "incoming": 1674,
       "internal": 816,
       "outgoingSample": [
         {
@@ -117865,10 +117985,10 @@
     },
     "dev": {
       "source": "forge/app",
-      "files": 844,
-      "outgoing": 641,
+      "files": 846,
+      "outgoing": 643,
       "incoming": 58,
-      "internal": 1583,
+      "internal": 1585,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/core-version.json",
@@ -117946,8 +118066,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2456,
-        "types": 581,
+        "declarations": 2461,
+        "types": 583,
         "routes": 485,
         "schemaDeclarations": 772,
         "plugins": 70,
@@ -118131,10 +118251,10 @@
     },
     "prod": {
       "source": "workspace/app",
-      "files": 854,
-      "outgoing": 623,
+      "files": 856,
+      "outgoing": 625,
       "incoming": 53,
-      "internal": 1537,
+      "internal": 1539,
       "outgoingSample": [
         {
           "from": "workspace/app/apps/api/core-version.json",
@@ -118212,8 +118332,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2481,
-        "types": 591,
+        "declarations": 2486,
+        "types": 593,
         "routes": 500,
         "schemaDeclarations": 771,
         "plugins": 58,
@@ -119047,10 +119167,10 @@
     },
     "plugins": {
       "source": "packages",
-      "files": 664,
+      "files": 666,
       "outgoing": 207,
-      "incoming": 2516,
-      "internal": 1054,
+      "incoming": 2522,
+      "internal": 1055,
       "outgoingSample": [
         {
           "from": "packages/orbit-cards/src/card-types-base.ts",
@@ -119383,8 +119503,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2201,
-        "types": 590,
+        "declarations": 2206,
+        "types": 592,
         "routes": 316,
         "schemaDeclarations": 183,
         "plugins": 212,
@@ -122078,7 +122198,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 7,
+          "count": 6,
           "sample": [
             {
               "from": "packages/orbit-core/src/execution/context-builder.ts",
@@ -122113,8 +122233,7 @@
         {
           "kind": "import",
           "componentIds": [
-            "cc",
-            "compactor"
+            "cc"
           ],
           "count": 1,
           "sample": [
@@ -122123,6 +122242,21 @@
               "to": "packages/orbit-core/src/execution/context-compiler.ts",
               "kind": "import",
               "specifier": "./context-compiler"
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
+            "compactor"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "packages/orbit-core/src/execution/context-builder.ts",
+              "to": "packages/orbit-core/src/execution/context-compactor.ts",
+              "kind": "import",
+              "specifier": "./context-compactor"
             }
           ]
         },
@@ -122386,8 +122520,7 @@
         {
           "kind": "import",
           "componentIds": [
-            "cc",
-            "compactor"
+            "cc"
           ],
           "count": 1,
           "sample": [
@@ -123211,8 +123344,7 @@
         {
           "kind": "import",
           "componentIds": [
-            "cc",
-            "compactor"
+            "cc"
           ],
           "count": 1,
           "sample": [
@@ -123520,8 +123652,7 @@
         {
           "kind": "import",
           "componentIds": [
-            "cc",
-            "compactor"
+            "cc"
           ],
           "count": 1,
           "sample": [
@@ -124048,8 +124179,7 @@
         {
           "kind": "import",
           "componentIds": [
-            "cc",
-            "compactor"
+            "cc"
           ],
           "count": 1,
           "sample": [
@@ -124389,8 +124519,7 @@
         {
           "kind": "import",
           "componentIds": [
-            "cc",
-            "compactor"
+            "cc"
           ],
           "count": 1,
           "sample": [
@@ -124676,8 +124805,7 @@
         {
           "kind": "import",
           "componentIds": [
-            "cc",
-            "compactor"
+            "cc"
           ],
           "count": 1,
           "sample": [
@@ -125566,51 +125694,114 @@
       }
     },
     "compactor": {
-      "source": "packages/orbit-core/src/execution/context-compiler.ts",
+      "source": "packages/orbit-core/src/execution/context-compactor.ts",
       "files": 1,
-      "outgoing": 1,
-      "incoming": 15,
+      "outgoing": 4,
+      "incoming": 6,
       "internal": 0,
       "outgoingSample": [
         {
-          "from": "packages/orbit-core/src/execution/context-compiler.ts",
-          "to": "packages/orbit-core/src/execution/context-manifest.ts",
-          "kind": "import",
-          "specifier": "./context-manifest"
-        }
-      ],
-      "incomingSample": [
-        {
-          "from": "forge/app/apps/api/src/execution/context-compiler.ts",
-          "to": "packages/orbit-core/src/execution/context-compiler.ts",
-          "kind": "projection"
-        },
-        {
-          "from": "packages/orbit-core/src/execution/context-bridge-host.ts",
-          "to": "packages/orbit-core/src/execution/context-compiler.ts",
-          "kind": "import",
-          "specifier": "./context-compiler"
-        },
-        {
-          "from": "packages/orbit-core/src/execution/context-bridge.ts",
-          "to": "packages/orbit-core/src/execution/context-compiler.ts",
-          "kind": "import",
-          "specifier": "./context-compiler"
-        },
-        {
-          "from": "packages/orbit-core/src/execution/context-builder.ts",
+          "from": "packages/orbit-core/src/execution/context-compactor.ts",
           "to": "packages/orbit-core/src/execution/context-compiler.ts",
           "kind": "import",
           "specifier": "./context-compiler"
         },
         {
           "from": "packages/orbit-core/src/execution/context-compactor.ts",
-          "to": "packages/orbit-core/src/execution/context-compiler.ts",
+          "to": "packages/orbit-core/src/execution/context-manifest.ts",
           "kind": "import",
-          "specifier": "./context-compiler"
+          "specifier": "./context-manifest"
+        },
+        {
+          "from": "packages/orbit-core/src/execution/context-compactor.ts",
+          "to": "packages/orbit-core/src/execution/knowledge-lexical-loader.ts",
+          "kind": "import",
+          "specifier": "./knowledge-lexical-loader"
+        },
+        {
+          "from": "packages/orbit-core/src/execution/context-compactor.ts",
+          "to": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+          "kind": "import",
+          "specifier": "./knowledge-retrieval"
+        }
+      ],
+      "incomingSample": [
+        {
+          "from": "forge/app/apps/api/src/execution/context-compactor.ts",
+          "to": "packages/orbit-core/src/execution/context-compactor.ts",
+          "kind": "projection"
+        },
+        {
+          "from": "packages/orbit-core/src/execution/context-builder.ts",
+          "to": "packages/orbit-core/src/execution/context-compactor.ts",
+          "kind": "import",
+          "specifier": "./context-compactor"
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.service.ts",
+          "to": "packages/orbit-core/src/execution/context-compactor.ts",
+          "kind": "import",
+          "specifier": "./context-compactor"
+        },
+        {
+          "from": "products/gastro-oceanica/app/apps/api/src/execution/context-compactor.ts",
+          "to": "packages/orbit-core/src/execution/context-compactor.ts",
+          "kind": "projection"
+        },
+        {
+          "from": "products/rumo/app/apps/api/src/execution/context-compactor.ts",
+          "to": "packages/orbit-core/src/execution/context-compactor.ts",
+          "kind": "projection"
         }
       ],
       "componentDependencies": [
+        {
+          "kind": "import",
+          "componentIds": [
+            "cc"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "packages/orbit-core/src/execution/context-compactor.ts",
+              "to": "packages/orbit-core/src/execution/context-compiler.ts",
+              "kind": "import",
+              "specifier": "./context-compiler"
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
+            "core"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "packages/orbit-core/src/execution/context-compactor.ts",
+              "to": "packages/orbit-core/src/execution/knowledge-lexical-loader.ts",
+              "kind": "import",
+              "specifier": "./knowledge-lexical-loader"
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
+            "hybrid",
+            "index",
+            "lexical"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "packages/orbit-core/src/execution/context-compactor.ts",
+              "to": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+              "kind": "import",
+              "specifier": "./knowledge-retrieval"
+            }
+          ]
+        },
         {
           "kind": "import",
           "componentIds": [
@@ -125619,7 +125810,7 @@
           "count": 1,
           "sample": [
             {
-              "from": "packages/orbit-core/src/execution/context-compiler.ts",
+              "from": "packages/orbit-core/src/execution/context-compactor.ts",
               "to": "packages/orbit-core/src/execution/context-manifest.ts",
               "kind": "import",
               "specifier": "./context-manifest"
@@ -125629,12 +125820,30 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 16,
-        "types": 11,
+        "declarations": 61,
+        "types": 20,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0,
         "declarationSample": [
+          {
+            "file": "packages/orbit-core/src/execution/context-compactor.ts",
+            "kind": "type",
+            "name": "ContextCompactionCapture",
+            "line": 12
+          },
+          {
+            "file": "packages/orbit-core/src/execution/context-compactor.ts",
+            "kind": "function",
+            "name": "contextCompactionForManifest",
+            "line": 17
+          },
+          {
+            "file": "packages/orbit-core/src/execution/context-compactor.ts",
+            "kind": "function",
+            "name": "compileWithCompaction",
+            "line": 65
+          },
           {
             "file": "packages/orbit-core/src/execution/context-compiler.ts",
             "kind": "type",
@@ -125646,24 +125855,6 @@
             "kind": "type",
             "name": "ContextCompileBlock",
             "line": 8
-          },
-          {
-            "file": "packages/orbit-core/src/execution/context-compiler.ts",
-            "kind": "type",
-            "name": "ContextCompilerBudget",
-            "line": 14
-          },
-          {
-            "file": "packages/orbit-core/src/execution/context-compiler.ts",
-            "kind": "type",
-            "name": "ContextCompilerPolicy",
-            "line": 19
-          },
-          {
-            "file": "packages/orbit-core/src/execution/context-compiler.ts",
-            "kind": "type",
-            "name": "ContextCompactionRange",
-            "line": 20
           }
         ],
         "routeSample": [],
@@ -125743,7 +125934,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 28,
+          "count": 27,
           "sample": [
             {
               "from": "packages/orbit-core/src/execution/execution.service.ts",
@@ -125847,8 +126038,7 @@
         {
           "kind": "import",
           "componentIds": [
-            "cc",
-            "compactor"
+            "cc"
           ],
           "count": 1,
           "sample": [
@@ -125872,6 +126062,21 @@
               "to": "packages/orbit-core/src/execution/context-builder.ts",
               "kind": "import",
               "specifier": "./context-builder"
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
+            "compactor"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "packages/orbit-core/src/execution/execution.service.ts",
+              "to": "packages/orbit-core/src/execution/context-compactor.ts",
+              "kind": "import",
+              "specifier": "./context-compactor"
             }
           ]
         },
@@ -126108,7 +126313,7 @@
     "prompt_engine": {
       "source": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
       "files": 1,
-      "outgoing": 40,
+      "outgoing": 41,
       "incoming": 4,
       "internal": 0,
       "outgoingSample": [
@@ -126202,7 +126407,7 @@
           "componentIds": [
             "plugins"
           ],
-          "count": 3,
+          "count": 4,
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
@@ -126285,8 +126490,7 @@
         {
           "kind": "import",
           "componentIds": [
-            "cc",
-            "compactor"
+            "cc"
           ],
           "count": 1,
           "sample": [
@@ -126448,13 +126652,13 @@
             "file": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
             "kind": "reexport",
             "name": "promptRunMultipleAgents",
-            "line": 24
+            "line": 25
           },
           {
             "file": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
             "kind": "class",
             "name": "PromptSessionsService",
-            "line": 75
+            "line": 74
           },
           {
             "file": "packages/orbit-prompts/src/operational-agents.ts",
@@ -129619,10 +129823,10 @@
     },
     "rumo": {
       "source": "products/rumo/app",
-      "files": 869,
-      "outgoing": 639,
+      "files": 871,
+      "outgoing": 641,
       "incoming": 53,
-      "internal": 1613,
+      "internal": 1615,
       "outgoingSample": [
         {
           "from": "products/rumo/app/apps/api/core-version.json",
@@ -129700,8 +129904,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2560,
-        "types": 610,
+        "declarations": 2565,
+        "types": 612,
         "routes": 544,
         "schemaDeclarations": 848,
         "plugins": 62,
@@ -130311,10 +130515,10 @@
     },
     "external": {
       "source": "forge/app/apps/api/src/plugins",
-      "files": 150,
-      "outgoing": 317,
+      "files": 152,
+      "outgoing": 320,
       "incoming": 129,
-      "internal": 166,
+      "internal": 167,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts",
@@ -130383,7 +130587,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 97,
+          "count": 98,
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
@@ -130576,8 +130780,7 @@
         {
           "kind": "import",
           "componentIds": [
-            "cc",
-            "compactor"
+            "cc"
           ],
           "count": 2,
           "sample": [
@@ -130767,8 +130970,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 583,
-        "types": 129,
+        "declarations": 588,
+        "types": 131,
         "routes": 121,
         "schemaDeclarations": 0,
         "plugins": 52,
@@ -131589,10 +131792,10 @@
     },
     "use_cases": {
       "source": "workspace/app/apps/api/src",
-      "files": 474,
-      "outgoing": 442,
+      "files": 476,
+      "outgoing": 444,
       "incoming": 33,
-      "internal": 1131,
+      "internal": 1133,
       "outgoingSample": [
         {
           "from": "workspace/app/apps/api/src/access/access-contract.spec.ts",
@@ -131670,8 +131873,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2023,
-        "types": 468,
+        "declarations": 2028,
+        "types": 470,
         "routes": 500,
         "schemaDeclarations": 0,
         "plugins": 58,
@@ -132196,10 +132399,10 @@
     },
     "adapters": {
       "source": "forge/app/apps/api/src",
-      "files": 494,
-      "outgoing": 454,
+      "files": 496,
+      "outgoing": 456,
       "incoming": 38,
-      "internal": 1229,
+      "internal": 1231,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -132277,8 +132480,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2049,
-        "types": 465,
+        "declarations": 2054,
+        "types": 467,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 73,
@@ -133010,7 +133213,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 28,
+          "count": 27,
           "sample": [
             {
               "from": "packages/orbit-core/src/execution/execution.service.ts",
@@ -133114,8 +133317,7 @@
         {
           "kind": "import",
           "componentIds": [
-            "cc",
-            "compactor"
+            "cc"
           ],
           "count": 1,
           "sample": [
@@ -133139,6 +133341,21 @@
               "to": "packages/orbit-core/src/execution/context-builder.ts",
               "kind": "import",
               "specifier": "./context-builder"
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
+            "compactor"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "packages/orbit-core/src/execution/execution.service.ts",
+              "to": "packages/orbit-core/src/execution/context-compactor.ts",
+              "kind": "import",
+              "specifier": "./context-compactor"
             }
           ]
         },
@@ -134536,10 +134753,10 @@
     },
     "monitored_components": {
       "source": "forge/app/apps/api/src",
-      "files": 494,
-      "outgoing": 454,
+      "files": 496,
+      "outgoing": 456,
       "incoming": 38,
-      "internal": 1229,
+      "internal": 1231,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -134617,8 +134834,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2085,
-        "types": 473,
+        "declarations": 2090,
+        "types": 475,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 70,
@@ -138936,27 +139153,27 @@
       "reusedAnalyses": 0
     },
     "responsibilityCoverage": {
-      "classified": 2603,
+      "classified": 2611,
       "unclassified": 1522,
       "roles": {
         "infrastructure": 773,
         "ports": 115,
         "domain": 85,
         "declarations": 50,
-        "application": 60,
+        "application": 64,
         "adapters": 70,
         "api": 21,
-        "test": 779,
+        "test": 783,
         "presentation": 577,
         "engineering": 73
       },
       "authorities": {
-        "reviewed-source-role": 393,
+        "reviewed-source-role": 397,
         "explicit-type-module": 23,
         "declared-directory": 10,
         "controller-entrypoint": 21,
         "typescript-declaration": 27,
-        "test-source-convention": 779,
+        "test-source-convention": 783,
         "framework-view-source": 567,
         "development-tool-source": 73,
         "database-migration-source": 710
@@ -138971,25 +139188,6 @@
   "cycleGate": "passed",
   "boundaryGate": "passed",
   "ok": true,
-  "capturedAt": "2026-12-19T03:50:46.475780+00:00",
-  "baseline": "bbfc0ad8afeacb27e0d0ff7980367cb3e2e484b5",
-  "validation": {
-    "cycleGate": "passed",
-    "boundaryGate": "passed",
-    "sharedProjection": "passed",
-    "pluginCompatibility": "passed",
-    "domainPolicy": "Data Doc/GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json",
-    "forgeLint": "passed",
-    "toolResourceObservation": "passed",
-    "fullCoreGate": "passed",
-    "pceKnowledgeEquivalence": "passed",
-    "contextCompactor": "passed"
-  },
-  "knownLimitations": [
-    "As arestas de módulos configurados representam possíveis destinos. Carregadores indiretos e efeitos semânticos exigem evidência própria. Responsabilidades mistas permanecem sob revisão."
-  ],
-  "evidenceSources": [],
-  "parseReductionPercent": 69.58,
   "nodeInventory": [
     {
       "path": "forge/app/apps/api/check-core-projections.mjs",
@@ -140956,6 +141154,15 @@
       "path": "forge/app/apps/api/src/plugins/prompts/card-prompt-policy.ts",
       "owner": "dev",
       "layer": "plugins"
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+      "owner": "dev",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "application",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "forge/app/apps/api/src/plugins/card-dependency-graph.ts",
@@ -144416,6 +144623,15 @@
       "path": "packages/orbit-prompts/src/card-prompt-policy.ts",
       "owner": "@orbit/prompts-source",
       "layer": "shared"
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-queue.ts",
+      "owner": "@orbit/prompts-source",
+      "layer": "shared",
+      "responsibilityLayer": {
+        "layer": "application",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "packages/orbit-prompts/src/operational-agent-events.ts",
@@ -150819,6 +151035,15 @@
       "layer": "plugins"
     },
     {
+      "path": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+      "owner": "rumo",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "application",
+        "authority": "reviewed-source-role"
+      }
+    },
+    {
       "path": "products/rumo/app/apps/api/src/plugins/card-dependency-graph.ts",
       "owner": "rumo",
       "layer": "plugins"
@@ -154686,6 +154911,15 @@
       "path": "workspace/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
       "owner": "prod",
       "layer": "plugins"
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+      "owner": "prod",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "application",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "workspace/app/apps/api/src/plugins/board-views/required-views.ts",
@@ -164721,6 +164955,42 @@
       "responsibilityLayer": {
         "layer": "infrastructure",
         "authority": "database-migration-source"
+      }
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/prompts/card-prompt-queue.spec.ts",
+      "owner": "dev",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
+      }
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-queue.spec.ts",
+      "owner": "@orbit/prompts-source",
+      "layer": "shared",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
+      }
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/prompts/card-prompt-queue.spec.ts",
+      "owner": "prod",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
+      }
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-queue.spec.ts",
+      "owner": "rumo",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
       }
     },
     {
@@ -175545,6 +175815,12 @@
       "specifier": "../prompts/card-prompt-policy"
     },
     {
+      "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "to": "forge/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+      "kind": "import",
+      "specifier": "../prompts/card-prompt-queue"
+    },
+    {
       "from": "forge/app/apps/api/src/plugins/ai/queue-management.ts",
       "to": "forge/app/apps/api/src/access/access.ts",
       "kind": "import",
@@ -176479,6 +176755,12 @@
       "to": "forge/app/apps/api/src/plugins/ai/codex-provider.ts",
       "kind": "import",
       "specifier": "../ai/codex-provider"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+      "to": "forge/app/apps/api/src/database-port.ts",
+      "kind": "import",
+      "specifier": "../../database-port"
     },
     {
       "from": "forge/app/apps/api/src/plugins/prompts/operational-agent-events.ts",
@@ -198513,6 +198795,12 @@
       "specifier": "../prompts/card-prompt-policy"
     },
     {
+      "from": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+      "kind": "import",
+      "specifier": "../prompts/card-prompt-queue"
+    },
+    {
       "from": "products/rumo/app/apps/api/src/plugins/ai/queue-management.ts",
       "to": "products/rumo/app/apps/api/src/access/access.ts",
       "kind": "import",
@@ -199165,6 +199453,12 @@
       "to": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
       "kind": "import",
       "specifier": "../ai/codex-provider"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+      "to": "products/rumo/app/apps/api/src/database-port.ts",
+      "kind": "import",
+      "specifier": "../../database-port"
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/prompts/operational-agent-events.ts",
@@ -208521,6 +208815,12 @@
       "specifier": "../prompts/card-prompt-material"
     },
     {
+      "from": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "to": "workspace/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+      "kind": "import",
+      "specifier": "../prompts/card-prompt-queue"
+    },
+    {
       "from": "workspace/app/apps/api/src/plugins/ai/queue-management.ts",
       "to": "workspace/app/apps/api/src/access/access.ts",
       "kind": "import",
@@ -209245,6 +209545,12 @@
       "to": "workspace/app/apps/api/src/plugins/contract.ts",
       "kind": "import",
       "specifier": "../contract"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+      "to": "workspace/app/apps/api/src/database-port.ts",
+      "kind": "import",
+      "specifier": "../../database-port"
     },
     {
       "from": "workspace/app/apps/api/src/plugins/prompts/operational-agent-events.ts",
@@ -224628,6 +224934,36 @@
       "kind": "projection"
     },
     {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-queue.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-queue.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-queue.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-queue.spec.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-queue.spec.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-queue.spec.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-queue.spec.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-queue.spec.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-queue.spec.ts",
+      "kind": "projection"
+    },
+    {
       "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
       "to": "packages/orbit-prompts/src/card-prompt-material.ts",
       "kind": "projection"
@@ -226291,6 +226627,17 @@
       "specifier": "../ai/codex-provider",
       "runtimes": [
         "dev",
+        "rumo"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-queue.ts",
+      "to": "packages/orbit-core/src/database-port.ts",
+      "kind": "projected-import",
+      "specifier": "../../database-port",
+      "runtimes": [
+        "dev",
+        "prod",
         "rumo"
       ]
     },
@@ -229914,5 +230261,25 @@
       "requiredPluginId": "vault"
     }
   ],
-  "unresolvedLocal": []
+  "unresolvedLocal": [],
+  "baseline": "bbfc0ad8afeacb27e0d0ff7980367cb3e2e484b5",
+  "knownLimitations": [
+    "As arestas de módulos configurados representam possíveis destinos. Carregadores indiretos e efeitos semânticos exigem evidência própria. Responsabilidades mistas permanecem sob revisão."
+  ],
+  "evidenceSources": [],
+  "capturedAt": "2026-12-19T04:06:01.891455+00:00",
+  "validation": {
+    "cycleGate": "passed",
+    "boundaryGate": "passed",
+    "sharedProjection": "passed",
+    "pluginCompatibility": "passed",
+    "domainPolicy": "Data Doc/GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json",
+    "forgeLint": "passed",
+    "toolResourceObservation": "passed",
+    "fullCoreGate": "passed",
+    "pceKnowledgeEquivalence": "passed",
+    "contextCompactor": "passed",
+    "promptQueue": "passed"
+  },
+  "parseReductionPercent": 69.61
 }

@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-19T04:06:01.891455+00:00",
+  "baseline": "438cd789b282679ec0bb70d142541286beeb5bb7",
+  "scope": "Fila compartilhada de comentários do Prompt Engine; execução técnica permanece nos adaptadores de host.",
+  "implementation": {
+    "package": "@orbit/prompts-source@1.0.24",
+    "canonical": "packages/orbit-prompts/src/card-prompt-queue.ts",
+    "hosts": [
+      "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts"
+    ],
+    "contracts": [
+      "Uma promessa por cartão durante o despacho; manutenção single-flight.",
+      "Limite de despachos simultâneos derivado do pool, com reserva para operações do host.",
+      "Advisory lock não bloqueante liberado depois de inserir a execução durável; a fila não consulta o estado a cada 750 ms durante a execução.",
+      "Varredura em cinco segundos exclui cartões com execução ativa e jobs de usuários em pausa.",
+      "Chave reservada orbit-comment:<id> vincula comentário e run; estado terminal reconciliado sem reexecutar.",
+      "Jobs legados e despachos interrompidos antes da criação do run recuperados sob lock após dois minutos.",
+      "Restrições de execução por host e pausa do provedor preservadas."
+    ],
+    "sourceSha256": "b43fed7bef77759d7f78d1a70d406bd3a08b7750886665679a8e70dd453cb93a"
+  },
+  "deterministicComparison": {
+    "source": "Método drainCommentQueue extraído de git show HEAD no commit de baseline e executado com a mesma sequência de 101 chamadas concorrentes; fixture real do novo plugin.",
+    "unit": "dispatch cycles",
+    "triggers": 101,
+    "before": 101,
+    "after": 1,
+    "reductionPercent": 99.00990099009901,
+    "paidModelCalls": 0,
+    "limits": "Contagem de ciclos de despacho, sem inferência de redução de tokens ou latência de produção."
+  },
+  "validation": {
+    "unitTests": {
+      "dev": 4,
+      "prod": 4,
+      "rumo": 4,
+      "failed": 0,
+      "distinctCases": 4
+    },
+    "postgresql": {
+      "status": "passed",
+      "isolated": true,
+      "cases": [
+        "101 disparos, um run persistido e lock liberado",
+        "run queued impede outro despacho",
+        "waiting_answer recuperado e próximo job aceito",
+        "cancelado reconciliado sem duplicação",
+        "pausa preservada e conexão liberada",
+        "retomada e recuperação de sucesso",
+        "job legado interrompido recuperado sob lock"
+      ],
+      "providerCalls": 0,
+      "dispatches": 4
+    },
+    "workerRegression": {
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "environment": "TMPDIR=/var/tmp, bancos e worktrees descartáveis"
+    },
+    "typecheck": {
+      "dev": "passed",
+      "prod": "passed",
+      "rumo": "passed"
+    },
+    "lint": {
+      "dev": "passed",
+      "prod": "passed",
+      "rumo": "passed"
+    },
+    "sharedProjection": "passed",
+    "cycleGate": "passed",
+    "boundaryGate": "passed",
+    "functionalCatalogs": [
+      {
+        "runtime": "dev",
+        "staleRules": 0,
+        "fingerprint": "e4ebfb99aef2e8819df696ad07c6a47653ea4e906b8030254b50666168a72965"
+      },
+      {
+        "runtime": "prod",
+        "staleRules": 0,
+        "fingerprint": "00f73805e3b97234518fdbd6cf3e2d917c3ce5281479b94091e6ec734dd93cf2"
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "staleRules": 0,
+        "fingerprint": "5e086c2a84910b615e0bc1ac65a6bf1100f45b6db02bc02631fe2de706d22c91"
+      },
+      {
+        "runtime": "rumo",
+        "staleRules": 0,
+        "fingerprint": "f595f6829a7f98258a6019eb6749198057541d9c1fac2b8760c70c0875fd1f56"
+      }
+    ],
+    "desiredState": {
+      "state": "DESIRED_CHECKS_ALIGNED",
+      "psrStatus": "NOT_VERIFIED",
+      "liveState": "OAM_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "discrepancies": [],
+      "actions": [],
+      "observabilityEvidence": {
+        "status": "available",
+        "observedAt": "2026-12-19T04:06:17.874Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T04:06:17.874Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T04:06:17.874Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T04:06:17.874Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T04:06:17.874Z"
+          }
+        ]
+      }
+    },
+    "registry": {
+      "status": "passed",
+      "views": 25
+    }
+  },
+  "limitations": [
+    "A prova PostgreSQL usa tabelas equivalentes e executor sintético; nenhuma execução paga nem teste de uso real da fila em serviço foi feito.",
+    "A homologação externa histórica do MCP e a extração de outros wrappers de execução continuam pendentes.",
+    "A execução em andamento de servidores anteriores pode exigir a recarga de suas APIs para adotar a nova implementação.",
+    "Jobs legados sem chave durável continuam com a semântica de recuperação por antiguidade; a prevenção de duplicação por chave vale para os novos despachos."
+  ]
+}
