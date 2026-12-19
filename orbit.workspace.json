@@ -2894,7 +2894,7 @@
     {
       "id": "@orbit/prompts-source",
       "path": "packages/orbit-prompts",
-      "version": "1.0.34",
+      "version": "1.0.37",
       "files": [
         {
           "source": "src/prompts.plugin.ts",
@@ -3072,6 +3072,18 @@
             "dev",
             "rumo"
           ]
+        },
+        {
+          "source": "src/card-prompt-context.ts",
+          "target": "apps/api/src/plugins/prompts/card-prompt-context.ts"
+        },
+        {
+          "source": "src/card-prompt-context.spec.ts",
+          "target": "apps/api/src/plugins/prompts/card-prompt-context.spec.ts"
+        },
+        {
+          "source": "src/card-prompt-store.spec.ts",
+          "target": "apps/api/src/plugins/prompts/card-prompt-store.spec.ts"
         }
       ]
     }
@@ -8174,6 +8186,124 @@
         {
           "path": "products/gastro-oceanica/app/apps/web/plugins/gastro-upcoming-appointments/GastroUpcomingAppointmentsPanel.tsx",
           "sha256": "8a3f3fe8de3aef0c2eb0a7884cdadccc99f10b637a79fa54edb8612851945832"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/prompt-question.spec.ts",
+      "reason": "As suítes cobrem o contrato de perguntas com casos locais específicos. Workspace exercita o despacho remoto e rejeições pertinentes ao autorun. Forge, Rumo e Gastro exercitam o ciclo de perguntas e regras de fluxo local. Material comum e seleção têm testes próprios projetados. A colaboração registrada é optativa e preservada na fila; os testes locais exigem a desativação explícita dos dois recursos de delegação nativa do Codex. Workspace mantém a autorização remota. A preparação de fontes e blocos, compilação, retomada e admissão idempotente agora delegam ao plugin Prompts; o mock de pergunta inclui multiple_agents conforme o contrato. As políticas de execução de cada host permanecem em sua fachada.",
+      "recordedAt": "2026-12-19T08:03:03.507988+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "7970f8c18163d8c5fb57ded9906318dc46cbd4356075019eb9493a591feccba7",
+          "role": "Ciclo local de execução técnica"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "83e2970c465144d6b9b631381e3a01f345cce97f95a1571dcb86b5790187ef2e",
+          "role": "Ciclo local de assistência"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "198cfeb5e47a00f134ced0999a6c84775e43cc0f9e5cdf683c21d5c09f0b93fd",
+          "role": "Coordenação e autorização remota"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "83e2970c465144d6b9b631381e3a01f345cce97f95a1571dcb86b5790187ef2e",
+          "role": "Ciclo local de assistência"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-material.spec.ts",
+          "sha256": "a95d771718a27b32c810d69a085b1a2f9c98960bb26fee2f6625cc45dfa1a3d7"
+        },
+        {
+          "path": "packages/orbit-prompts/src/agent-selection.spec.ts",
+          "sha256": "a5bdcb89a8dcc704ea44ec3cb1a84bce693350c00c581eeae3d4617186a4faf5"
+        },
+        {
+          "path": "Data Doc/GOAL_001_AGENT_AND_UI_RECONCILIATION_EVIDENCE.json",
+          "sha256": "ae7baca3de67351148cbbd0c58cff2d6b114b95d511c23bd9b3ba812f53c8680"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/prompt-run-mode.ts",
+          "sha256": "6be29855eb46337ed95d40dd41001e3fb21116ca7a8d3e4af3a4fa3594243006"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+          "sha256": "d41ef0a18a20da0378a32c39247f70d0775f40ef38452bfbb70f2f3c663a01f4"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
+          "sha256": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/ai/prompt-sessions.ts",
+      "reason": "A fachada Forge captura o plano de colaboração registrado e fornece a porta opcional ao executor compartilhado. Workspace coordena remotamente; Rumo e Gastro conservam sua composição, autorização e ativação próprias. Fontes e blocos, compilação, retomada e admissão idempotente delegados ao plugin Prompts; preservadas as políticas próprias de Forge, Workspace, Rumo e Gastro. A chave de comentário passa a ser uniforme e replays pertencem ao mesmo autor.",
+      "recordedAt": "2026-12-19T08:03:19.907479+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Execução técnica local, autorun e impacto histórico",
+          "sha256": "48342edca70de853aae23f6548a2188d5b6ab8fa11673f37c5014d67716b5df8"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Assistência local com trabalhadores desativados por configuração",
+          "sha256": "32feaa6635c0bd9dd02be66ff7425de63f01f391fabd7e3d993bd906304be528"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação e vínculo de projeto, autorun remoto",
+          "sha256": "f65ad709d7da12c718bcc84a8a6e274f78c6f6304b2e4950309c3f6295ce37d5"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Assistência local sem autorun",
+          "sha256": "bcd3bbea8cae2ada05ce32d640c5d283d1d730d3c7b564c0f0965907a73e7764"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "48342edca70de853aae23f6548a2188d5b6ab8fa11673f37c5014d67716b5df8"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "32feaa6635c0bd9dd02be66ff7425de63f01f391fabd7e3d993bd906304be528"
+        },
+        {
+          "path": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "f65ad709d7da12c718bcc84a8a6e274f78c6f6304b2e4950309c3f6295ce37d5"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "bcd3bbea8cae2ada05ce32d640c5d283d1d730d3c7b564c0f0965907a73e7764"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
+          "sha256": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-store.ts",
+          "sha256": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-execution.spec.ts",
+          "sha256": "60f65d90c563cf75e439663870b7726d749a6cf69d4c30a5a8037cfd3dcae478"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+          "sha256": "cc60d4da2743908fa22529734b2bb0d3165e0ceaf6bfe98e66359948779149ef"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/token-budget.ts",
+          "sha256": "cdf2a07a824cfd607e48bc05591406791a485b4e125f19e86e66f20e1f317e8d"
         }
       ]
     }

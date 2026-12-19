@@ -160,6 +160,7 @@ const uiRoles={
 };
 for(const [role,paths] of Object.entries(uiRoles))for(const path of paths)reviewedRoles.set('packages/orbit-ui/src/'+path,role);
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-queue.ts','application');
+reviewedRoles.set('packages/orbit-prompts/src/card-prompt-context.ts','application');
 reviewedRoles.set('packages/orbit-observability/src/runtime-resource-history.ts','infrastructure');
 export function responsibilityLayer(path){
   const reviewed=reviewedRoles.get(path);

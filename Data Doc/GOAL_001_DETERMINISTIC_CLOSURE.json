@@ -42,7 +42,7 @@
       "batch": "delivery-evidence"
     }
   ],
-  "updatedAt": "2026-12-19T07:48:25.718008+00:00",
+  "updatedAt": "2026-12-19T08:10:42.396139+00:00",
   "mainItems": [
     {
       "id": "1",
@@ -134,7 +134,7 @@
       "status": "PARCIAL",
       "classification": "mixed",
       "reason": "Extração de wrappers local e homologação externa MCP histórica. Colaboração registrada e sequencial comprovada em fixture PostgreSQL; homologação externa pendente.",
-      "remaining": "Homologar MCP externo histórico e concluir a unificação das partes de composição contextual e políticas de admissão dos hosts. A colaboração linear já tem prova local com provedor simulado."
+      "remaining": "Homologar MCP externo no fluxo histórico com dados sintéticos e autoridade de execução adequada. A composição contextual, retomada e admissão idempotente estão centralizadas e validadas em quatro hosts; rotinas genéricas de configuração de sessão/projeto das fachadas ainda requerem revisão final de desacoplamento."
     },
     {
       "id": "48",

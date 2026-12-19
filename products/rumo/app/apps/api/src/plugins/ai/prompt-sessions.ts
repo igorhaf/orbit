@@ -1,22 +1,23 @@
+import {cardPromptSources,compileCardPromptContext,sharedPromptCompilationMatches} from '../prompts/card-prompt-context';
 import {runCardPromptExecution} from '../prompts/card-prompt-execution';
-import {admitCardPrompt,cancelCardPrompt,pendingCardPromptAnswer} from '../prompts/card-prompt-store';
-import {CardPromptQueue,commentPromptRequestKey,commentPromptKeyPrefix,type CommentReply} from '../prompts/card-prompt-queue';
+import {admitCardPrompt,cancelCardPrompt,pendingCardPromptAnswer,cardPromptRequestKey,replayCardPrompt} from '../prompts/card-prompt-store';
+import {CardPromptQueue,type CommentReply} from '../prompts/card-prompt-queue';
 import {newOperationalMemorySelection,operationalMemorySelection,retrieveOperationalMemory} from '../../execution/operational-memory';
 import {cardPromptUsageTracking,planCardPrompt,promptBudgetHistorySql,validatePromptModelCatalog} from '../prompts/card-prompt-policy';
 import {revisionBudgetHistory,type PriorBudgetAttempt} from '../../execution/token-budget';
 import type {ModelRoutingReceipt} from '../../execution/model-router';
 import type {Project} from '../../execution/project-registry';
 import {resolvePromptAgentSelection} from '../prompts/agent-selection';
-import {cardChecklistPrompt,cardConversationPrompt,cardExecutionGuidance,cardImagesPrompt,cardSummaryInstruction,cardDelegationGuidance,buildCardPrompt} from '../prompts/card-prompt-material';
+import {cardChecklistPrompt,cardConversationPrompt,cardExecutionGuidance,cardImagesPrompt,cardSummaryInstruction,cardDelegationGuidance,buildCardPrompt,type PromptChecklistRow,type PromptConversationRow} from '../prompts/card-prompt-material';
 import {discoveryConfiguration} from '../../execution/discovery-journal';
 import {knowledgePolicyFromHost,knowledgePolicyForManifest,prepareProjectKnowledge,semanticSelectionForManifest} from '../../execution/knowledge-host';
-import {knowledgeRetrievalMetadata,type KnowledgeRetrievalPolicy} from '../../execution/knowledge-retrieval';
+import {type KnowledgeRetrievalPolicy} from '../../execution/knowledge-retrieval';
 import {contextBridgePolicyFromHost,contextBridgePolicyForManifest,bridgeConfiguration,type ContextBridgeHostPolicy} from '../../execution/context-bridge-host';
-import {compileContext,compilationMetadata,type ContextCompilationDecision,type ContextCompileBlock,type ContextCompilerPolicy} from '../../execution/context-compiler';
+import {type ContextCompilerPolicy} from '../../execution/context-compiler';
 import {contextCompilerPolicyFromHost,compilerPolicyForManifest} from '../../execution/context-compiler-host';
-import {ContextManifestRepository,ContextSource,StoredContextManifest,compareContextManifest,hashContextValue,hashContextText} from '../../execution/context-manifest';
+import {ContextManifestRepository,ContextSource,StoredContextManifest,compareContextManifest,hashContextText} from '../../execution/context-manifest';
 import {contextTechnicalState} from '../../execution/context-technical-state';
-import {executionContextIdentity,manifestForExecution,observedContextSource,relevantPluginSources,currentContext,contextJson} from '../../execution/context-runtime';
+import {executionContextIdentity,manifestForExecution,currentContext,contextJson} from '../../execution/context-runtime';
 import {PluginRegistry} from '../../execution/registries';
 import {promptRunMultipleAgents} from '../../execution/prompt-run-mode';
 export {promptRunMultipleAgents} from '../../execution/prompt-run-mode';
@@ -29,13 +30,13 @@ import { orbitDevelopmentGuidance } from '../../execution/development-policy';
 import { assertOrbitFields, orbitArchitecture } from '../../orbit-architecture';
 import { questionGuidance } from '../../prompt-question';
 import {validateProjectChecks} from '../../execution/project-checks';
-import {redact,redactContext} from '../../execution/security';
+import {redact} from '../../execution/security';
 import { enforceCodexQuota } from '../../codex-limits';
 import { HttpException, Inject, Injectable, OnModuleDestroy, OnModuleInit, Optional } from '@nestjs/common';
 import { access, mkdir, realpath, stat, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { constants } from 'node:fs';
-import { randomUUID,createHash } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { basename, dirname, isAbsolute, parse, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import { PoolClient } from 'pg';
@@ -328,10 +329,9 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     if(body.multiple_agents!==undefined&&typeof body.multiple_agents!=='boolean')fail('A opção de múltiplos agentes precisa ser booleana.');
     const multipleAgents=promptRunMultipleAgents(body,commentReply,resume);
     const context=await this.card(cardId,userId);const card=context.card;
-    const requestKey=commentReply?commentPromptRequestKey(commentReply.comment_id):body.request_key;
-    if(requestKey!==undefined&&(typeof requestKey!=='string'||!requestKey||requestKey.length>150))fail('Chave de execução inválida.');
-    if(!commentReply&&typeof requestKey==='string'&&requestKey.startsWith(commentPromptKeyPrefix))fail('Chave reservada para comentários.');
-    if(requestKey&&!resume){const previous=await this.db.one('SELECT id,project_id,model,effort,status,multiple_agents FROM card_ai_runs WHERE card_id=$1 AND request_key=$2',[cardId,requestKey]);if(previous)return previous;}
+    const requestKey=cardPromptRequestKey(body.request_key,commentReply?.comment_id,fail);
+    const previous=await replayCardPrompt(this.db,cardId,userId,requestKey,Boolean(resume),fail);
+    if(previous)return previous;
     if(!this.codex.isAvailable())fail('O plugin de IA está desativado.',409);
     await this.layouts?.assertExecutionAllowed(cardId,userId);
     const selection=resolvePromptAgentSelection([
@@ -432,7 +432,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
       try{return planCardPrompt({config:project.config,action,stage:resume?'prompt-resume':initialQuestion?'prompt-question':'prompt',model,catalog,material,writeScope:undefined,compilerPolicy,previousRouting:previousRoute,previousAttempts,budgetEnabled:useBudget})}
       catch(error){return fail(errorMessage(error),409);}
     };
-    const collectContext=async(captured=false,approvedRoot?:string):Promise<{sources:ContextSource[];configuration:ReturnType<typeof contextJson>;assemblyPolicy:string;prompt:string}>=>{
+    const collectContext=async(captured=false,approvedRoot?:string,observationRunId?:string):Promise<{sources:ContextSource[];configuration:ReturnType<typeof contextJson>;assemblyPolicy:string;prompt:string}>=>{
       if(!this.projectRegistry||!this.pluginRegistry)throw new Error('Registries de contexto indisponíveis.');
       if(!this.pluginRegistry.isEnabled('prompts'))throw new Error('O plugin Prompts foi desativado durante a execução.');
       const registered=await this.projectRegistry.get(currentProject.id,userId);
@@ -445,59 +445,24 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
       const activeCard=captured?card:(await this.card(cardId,userId)).card;
       const skillConfig=captured?selectedSkillConfig:await this.db.one<{skills:string[];agent:string|null}>('SELECT skills,agent FROM card_execution_configs WHERE card_id=$1',[cardId]);
       const skills=captured?selectedSkills:await this.projectRegistry.skillPrompt(currentProject.id,userId,skillConfig?.skills??[],skillConfig?.agent,{workspaceId:card.workspace_id},selectedProject);
-      const checklists=captured?checklistRows:await this.db.query(`SELECT cl.title AS checklist_title,ci.text AS item_text,ci.completed FROM checklists cl LEFT JOIN checklist_items ci ON ci.checklist_id=cl.id WHERE cl.card_id=$1 ORDER BY cl.position,cl.id,ci.position,ci.id`,[cardId]);
+      const checklists=captured?checklistRows:await this.db.query<PromptChecklistRow>(`SELECT cl.title AS checklist_title,ci.text AS item_text,ci.completed FROM checklists cl LEFT JOIN checklist_items ci ON ci.checklist_id=cl.id WHERE cl.card_id=$1 ORDER BY cl.position,cl.id,ci.position,ci.id`,[cardId]);
       const linked=captured?selectedLinkedCards:await linkedCardContexts(this.db,cardId,userId);
       const configured=captured?configuredScope:await this.db.one<{context:{write_scope?:string[]};permissions:string[]}>('SELECT context,permissions FROM card_execution_configs WHERE card_id=$1',[cardId]);
-      const conversation=captured?conversationRows:commentReply?await this.db.query(`SELECT COALESCE(c.author_label,u.name) AS author_name,c.body FROM comments c JOIN users u ON u.id=c.author_id WHERE c.card_id=$1 ORDER BY c.created_at ASC,c.id ASC`,[cardId]):[];
+      const conversation=captured?conversationRows:commentReply?await this.db.query<PromptConversationRow>(`SELECT COALESCE(c.author_label,u.name) AS author_name,c.body FROM comments c JOIN users u ON u.id=c.author_id WHERE c.card_id=$1 ORDER BY c.created_at ASC,c.id ASC`,[cardId]):[];
       const images=captured?promptImages:await this.descriptionImages(cardId);
       if(!captured&&commentReply){const extra=await this.db.query<{name:string;mime_type:string;data:Buffer}>("SELECT name,mime_type,data FROM comment_attachments WHERE comment_id=$1 AND kind='file' AND mime_type IN ('image/png','image/jpeg','image/webp','image/gif','image/avif') AND data IS NOT NULL ORDER BY created_at,id LIMIT 10",[commentReply.comment_id]);images.push(...extra.map(row=>({name:row.name,mimeType:row.mime_type,data:row.data})));}
-      const {title,description,card_revision,...controls}=activeCard;
-      if(linked.some(row=>row.workspace_id!==undefined&&row.workspace_id!==(card.workspace_id??null)))throw new Error('Contexto relacionado fora do workspace autorizado.');
-      const sources:ContextSource[]=[
-        observedContextSource(scope,'host:architecture','host_policy',orbitArchitecturePrompt,{origin:'host_architecture',trust:'host_policy',contentHash:hashContextText(orbitArchitecturePrompt)}),
-        observedContextSource(scope,'host:prompt-policy','host_policy',{executionGuidance,delegationGuidance,summaryInstruction,developmentGuidance:observedDevelopmentGuidance},{trust:'host_policy'}),
-        observedContextSource(scope,`card:${cardId}`,'demand',{title:redact(title),description:redact(description)},{origin:'card',resourceId:cardId,version:Number.isSafeInteger(card_revision)?String(card_revision):null,availability:Number.isSafeInteger(card_revision)?'available':'unverified',trust:'documental'}),
-        observedContextSource(scope,'prompt:controls','configuration',{controls,skillConfig:skillConfig??null,scope:configured??null,projectInternal:projectFlags.is_internal_orbit??false}),
-        observedContextSource(scope,'prompt:checklists','checklists',contextJson(checklists)),
-        observedContextSource(scope,'prompt:related-selection','card_selection',linked.map(row=>row.id)),
-        ...linked.map(row=>observedContextSource(scope,`card:${row.id}`,'related_card',{title:redact(row.title),description:redact(row.description)},{origin:'linked_card',resourceId:row.id,version:Number.isSafeInteger(row.card_revision)?String(row.card_revision):null,availability:Number.isSafeInteger(row.card_revision)?'available':'unverified',trust:'documental'})),
-        ...(skills?.sources??[]),
-        observedContextSource(scope,'prompt:images','attachments',images.map(image=>({name:image.name,mimeType:image.mimeType,hash:createHash('sha256').update(image.data).digest('hex')}))),
-        observedContextSource(scope,'prompt:conversation','conversation',contextJson(conversation),{trust:'historical'}),
-        observedContextSource(scope,'prompt:turn','instruction',{additional,previousQuestion:resume?.output??null},{trust:'documental'}),
-        ...(compilerPolicy&&resume?.output?[observedContextSource(scope,'prompt:previous-question','previous_result',resume.output,{trust:'result'})]:[]),
-        ...relevantPluginSources(scope,this.pluginRegistry,['ai']),
-      ];
+      const material={scope,card:activeCard,workspaceId:card.workspace_id??null,architecture:orbitArchitecturePrompt,
+        guidance:{executionGuidance,delegationGuidance,summaryInstruction,developmentGuidance:observedDevelopmentGuidance},
+        configured:configured??null,skillConfig:skillConfig??null,skills:skills??null,projectInternal:projectFlags.is_internal_orbit??false,
+        linked,checklists,conversation,images,additional,previousQuestion:resume?.output??null,resuming:Boolean(resume),
+        questionMode,model,effort,multipleAgents,projectChecks};
+      const sources=cardPromptSources(material,this.pluginRegistry,Boolean(compilerPolicy));
       if(compilerPolicy){
-        const activePolicy=contextCompilerPolicyFromHost();
-        if(!activePolicy||hashContextValue(activePolicy)!==hashContextValue(compilerPolicy))throw new Error('A política de compilação do host mudou; reconciliação necessária.');
-        const blocks:ContextCompileBlock[]=[];
-        const add=(id:string,section:ContextCompileBlock['section'],sourceIds:string[],text:string,required=true,priority:ContextCompileBlock['priority']='direct')=>{if(text)blocks.push({id,section,sourceIds,text:redactContext(text),required,priority,kind:'structured'});};
-        add('host-architecture','rules',['host:architecture'],orbitArchitecturePrompt);
-        add('host-execution','operations',['host:prompt-policy'],`${executionGuidance}${delegationGuidance}${observedDevelopmentGuidance}${summaryInstruction}`);
-        add('task','task',[`card:${cardId}`],JSON.stringify({title,description:description||title}));
-        add('controls','technical',['prompt:controls'],JSON.stringify({executor:'codex',model,effort,multipleAgents,writeScope:configured?.context.write_scope??null,permissions:configured?.permissions??[],checks:projectChecks}));
-        add('turn','task',['prompt:turn'],JSON.stringify({instruction:additional||'Continue a implementação e informe o próximo resultado.'}));
-        if(resume?.output)add('previous-question','history',['prompt:previous-question'],resume.output);
-        add('question-continuity','operations',['prompt:turn'],questionMode?questionGuidance(Boolean(resume)):'');
-        const skillSources=(skills?.sources??[]).filter(source=>source.type!=='configuration'&&source.provenance?.selectionOnly!==true);
-        if(skills?.text)add('skills','dependencies',skillSources.map(source=>source.id),skills.text);
-        add('checklists','task',['prompt:checklists'],checklists.length?JSON.stringify({checklists,instruction:'Execute os itens pendentes do cartão, um por vez; valide antes de concluir e registre bloqueios. Itens concluídos são somente referência.'}):'');
-        for(const row of linked)add(`related-${row.id}`,'dependencies',[`card:${row.id}`],cardContextsPrompt([row]),false,'related');
-        // Whole comment records are optional history. The current instruction is always mandatory above.
-        conversation.forEach((row,index)=>add(`history-${index}`,'history',['prompt:conversation'],JSON.stringify(row),false,'historical'));
-        add('images','dependencies',['prompt:images'],images.length?`${images.length} imagens anexadas são entregues separadamente. Seu custo de tokens não é conhecido; o orçamento limita apenas o texto controlado pelo Orbita.`:'');
-        const retrieval=knowledgePolicy?await prepareProjectKnowledge({projects:this.projectRegistry,project:selectedProject,user:userId,scope,permissions:configured?.permissions??[],compilerPolicy,policy:knowledgePolicy,card:activeCard,db:this.db,semanticSelection}):null;
-        semanticSelection=retrieval?.result.semantic??null;
-        if(retrieval){for(const source of retrieval.sources){const existing=sources.find(s=>s.id===source.id);if(existing){if(existing.contentHash!==source.contentHash)throw new Error('Uma fonte recuperada divergiu do contexto explícito.');if(existing.version===null)existing.version=source.version;}else sources.push(source);}blocks.push(...retrieval.blocks);}
-        const memory=await retrieveOperationalMemory(this.db,scope,selectedProject.config.operational_memory===true?memorySelection:null);
-        if(memory){sources.push(...memory.sources);blocks.push(...memory.blocks);}
-        const compilation=compileContext({identity:scope,turn:compilationTurn,sources,blocks,policy:compilerPolicy});
-        if(compilation.status!=='ready')throw new Error('Compilação de contexto bloqueada: '+compilation.blockers.join('; '));
-        const metadata=compilationMetadata(compilation);
-        if(bridgePolicy===undefined)bridgePolicy=contextBridgePolicyFromHost(metadata,undefined,retrieval?{...retrieval.metadata,...knowledgeRetrievalMetadata(retrieval.result,compilation)}:undefined);
-        if(bridgePolicy&&hashContextValue(contextBridgePolicyFromHost(metadata,bridgePolicy.knowledge?process.env:{...process.env,ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED:'0'},retrieval?{...retrieval.metadata,...knowledgeRetrievalMetadata(retrieval.result,compilation)}:undefined))!==hashContextValue(bridgePolicy))throw new Error('A política do Bridge mudou durante a execução.');
-        return {sources,configuration:bridgeConfiguration({...promptConfiguration(routePrompt(selectedProject,compilation.text)),contextCompilation:metadata,...(memory?{operationalMemory:memory.metadata}:{}),...(retrieval?{knowledgeRetrieval:{...retrieval.metadata,...knowledgeRetrievalMetadata(retrieval.result,compilation)}}:{})},bridgePolicy),assemblyPolicy:compilerPolicy.id,prompt:compilation.text};
+        const compiled=await compileCardPromptContext({material,sources,compilerPolicy,turn:compilationTurn,bridgePolicy,
+          retrieve:async()=>knowledgePolicy?prepareProjectKnowledge({projects:this.projectRegistry!,project:selectedProject,user:userId,scope:{...scope,runId:observationRunId??scope.runId},permissions:configured?.permissions??[],compilerPolicy,policy:knowledgePolicy,card:activeCard,db:this.db,semanticSelection}):null,
+          memory:()=>retrieveOperationalMemory(this.db,scope,selectedProject.config.operational_memory===true?memorySelection:null)});
+        semanticSelection=compiled.semanticSelection;bridgePolicy=compiled.bridgePolicy;
+        return {sources:compiled.sources,configuration:bridgeConfiguration({...promptConfiguration(routePrompt(selectedProject,compiled.prompt)),...compiled.configuration},bridgePolicy),assemblyPolicy:compilerPolicy.id,prompt:compiled.prompt};
       }
       if(bridgePolicy===undefined)bridgePolicy=contextBridgePolicyFromHost(undefined);
       return {sources,configuration:promptConfiguration(routePrompt(selectedProject,prompt)),assemblyPolicy:'orbit-prompt-sessions/1',prompt};
@@ -515,10 +480,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
         parentCurrent.sources=parentCurrent.sources.map(source=>['prompt:turn','prompt:previous-question'].includes(source.id)?contextRecord!.manifest.sources.find(old=>old.id===source.id)??source:source);
         delete parentCurrent.material;
         if(compilerPolicy){
-          const previous=contextRecord.manifest.configuration.contextCompilation as unknown as {policy:ContextCompilerPolicy;decisions:ContextCompilationDecision[]};
-          const next=current.configuration.contextCompilation as unknown as {policy:ContextCompilerPolicy;decisions:ContextCompilationDecision[]};
-          const shared=(value:{decisions:ContextCompilationDecision[]})=>value.decisions.filter(decision=>!['turn','question-continuity','previous-question'].includes(decision.blockId));
-          if(!previous||hashContextValue(previous.policy)!==hashContextValue(next.policy)||hashContextValue(shared(previous))!==hashContextValue(shared(next))){
+          if(!sharedPromptCompilationMatches(contextRecord.manifest.configuration.contextCompilation,current.configuration.contextCompilation)){
             await contextRepository.observe(contextRecord.id,{phase:'resume_rejected',compatibility:{status:'changed',changes:['compilation:shared_material'],reasons:['A política ou o material compartilhado da compilação mudou.']}});
             fail('A compilação da pergunta mudou; prepare uma nova execução.',409);
           }

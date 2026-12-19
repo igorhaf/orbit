@@ -1,10 +1,10 @@
 import type {DatabasePort} from '../../database-port';
+import {commentPromptKeyPrefix} from './card-prompt-store';
+export {commentPromptKeyPrefix,commentPromptRequestKey} from './card-prompt-store';
 
 type Effort = 'low'|'medium'|'high'|'xhigh';
 export type CommentJob = {comment_id:string;card_id:string;user_id:string;project_id:string;model:string;effort:Effort};
 export type CommentReply = CommentJob & {authorLabel:string};
-export const commentPromptKeyPrefix='orbit-comment:';
-export const commentPromptRequestKey=(commentId:string)=>`${commentPromptKeyPrefix}${commentId}`;
 
 interface QueueHost {
   available():boolean;

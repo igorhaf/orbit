@@ -68,7 +68,7 @@ test('answer reuses the pending execution and its saved session',async()=>{
   const run={id:runId,user_id:'user',project_id:'project',model:'gpt-6-luna',effort:'high',codex_session_id:'saved-session',output:'Pergunta'};
   const service=answerService(run);
   let received:unknown[]=[];
-  service.execute=async(...args:Parameters<PromptSessionsService['execute']>)=>{received=args;return {id:runId,project_id:'project',model:'gpt-6-luna',effort:'high',status:'queued'};};
+  service.execute=async(...args:Parameters<PromptSessionsService['execute']>)=>{received=args;return {id:runId,project_id:'project',model:'gpt-6-luna',effort:'high',status:'queued',multiple_agents:false};};
   assert.equal((await service.answerRun('card',runId,'user',{answer:' Sim '})).status,'queued');
   assert.deepEqual(received,['card','user',{instruction:'Sim'},undefined,run]);
 });

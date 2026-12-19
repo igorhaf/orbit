@@ -697,6 +697,17 @@
       "evidence": [
         "Data Doc/GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "prompt-context-composition-implementation-sites",
+      "scope": "Declarações de fontes e blocos de prompt idênticas em quatro fachadas; implementação canônica comprovada por equivalência em 12 cenários",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 4,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json"
+      ]
     }
   ]
 }

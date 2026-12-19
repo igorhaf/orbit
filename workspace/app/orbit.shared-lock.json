@@ -653,8 +653,8 @@
     },
     {
       "id": "@orbit/prompts-source",
-      "version": "1.0.34",
-      "integrity": "23f9e594eabc863d8f557ffc089ccdcb2620bbf3eead527a38031ac4f3260422",
+      "version": "1.0.37",
+      "integrity": "a941a80731dffc2d68c97301a72cce63804000ffeda2b06289c2613dd317f6b6",
       "files": {
         "apps/api/src/plugins/prompts/prompts.plugin.ts": "e3807546f2ad39d4418d8c75cf999fc26f7194df8f50fa0db74ecc6e6f8663f4",
         "apps/api/src/plugins/prompts/assistant-engine.ts": "7198a36b7dd544b7ed9154666d1b7a8db9252ae90d866f14506fadb6c6b8c0b2",
@@ -664,20 +664,23 @@
         "apps/api/src/plugins/prompts/agent-selection.ts": "c352a50fc7fa4400f5723ebb408c9e92793f6f07bd7adb452880ac8ff998e0cf",
         "apps/api/src/plugins/prompts/agent-selection.spec.ts": "a5bdcb89a8dcc704ea44ec3cb1a84bce693350c00c581eeae3d4617186a4faf5",
         "apps/api/sql/migrations/262_prompt_assistant_sessions.sql": "cd1c3deb9d2a92d016f55eb64f7e4d0bfe519ac98e6eb6e6a9974d32b2252c06",
-        "apps/api/src/plugins/prompts/card-prompt-queue.ts": "b43fed7bef77759d7f78d1a70d406bd3a08b7750886665679a8e70dd453cb93a",
+        "apps/api/src/plugins/prompts/card-prompt-queue.ts": "0335de334daf1c95622fee0bd44ee5e792fe124ca7f3538f6966f40943519af2",
         "apps/api/src/plugins/prompts/card-prompt-queue.spec.ts": "9822793a8c3c2016809178467e051c1636ecbdc32e29bfd539fcbc1ecd6a9b00",
         "apps/api/src/plugins/prompts/card-prompt-material.ts": "70a419bd4a72b5f6df9c26cfa403f04d7b12494239b225c3069ef13f0d8bebc7",
         "apps/api/src/plugins/prompts/card-prompt-material.spec.ts": "a95d771718a27b32c810d69a085b1a2f9c98960bb26fee2f6625cc45dfa1a3d7",
         "apps/api/src/plugins/prompts/card-prompt-execution.ts": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd",
         "apps/api/src/plugins/prompts/card-prompt-execution.spec.ts": "60f65d90c563cf75e439663870b7726d749a6cf69d4c30a5a8037cfd3dcae478",
-        "apps/api/src/plugins/prompts/card-prompt-store.ts": "87e0bcc82f237a197815b9eff3eaf50d4928f4ac47cc849cbcd4d499a28a83b4",
+        "apps/api/src/plugins/prompts/card-prompt-store.ts": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6",
         "apps/api/src/plugins/prompts/operational-agents.ts": "e40e35107f02a9ecdec3d97cd9342d7ca5f1e3735c7f592893d7e59bae6b57d8",
         "apps/api/src/plugins/prompts/operational-agents.spec.ts": "b0969f94cab33a2c82946f6ed1c427fb1fa4b29a2f42f2c32561b0596508ed97",
         "apps/api/src/plugins/prompts/operational-agent-events.ts": "0274e131aec0d104acab8c9f9d9e030db115d4b8f9f71a1797b14d84a3d2a485",
         "apps/api/sql/migrations/322_operational_agent_domain_events.sql": "26d8bbd32ed670d186c946f201e47834c14de4cd6c2c2700b5cc3202a2a0c6e4",
         "apps/api/sql/migrations/320_operational_agents.sql": "d3bbe6740b3ee1dc79354755a6c170ad4a5e03e1848dd01bd66483d9732d8f56",
         "apps/api/src/plugins/prompts/operational-agent-host.ts": "de8a03566e440810454043130a68a912e4183ba24257a4a087a21cca5a8ebb80",
-        "apps/api/sql/migrations/323_prompt_turn_usage.sql": "c8a5a8a03651fa37ead0470c2b32e2fbc121f7839f54eef4fedbe2fbf868b8ae"
+        "apps/api/sql/migrations/323_prompt_turn_usage.sql": "c8a5a8a03651fa37ead0470c2b32e2fbc121f7839f54eef4fedbe2fbf868b8ae",
+        "apps/api/src/plugins/prompts/card-prompt-context.ts": "e8384050cc92a677fb752131d48bcb083a42a5f3c4ce13684760b92a401d27b9",
+        "apps/api/src/plugins/prompts/card-prompt-context.spec.ts": "e65031d1372d836fe2cd1bcdc218ca9de652c25f857fd1cea6055b668773408f",
+        "apps/api/src/plugins/prompts/card-prompt-store.spec.ts": "1922bd75b833ecbe78c1886ab9dec0cfb4f68370af091f501e796057b083ec17"
       }
     }
   ]

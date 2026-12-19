@@ -7,6 +7,31 @@ export type CardPromptEffort='low'|'medium'|'high'|'xhigh';
 export type PendingCardPromptRun={id:string;user_id:string;project_id:string;model:string;effort:CardPromptEffort;codex_session_id:string|null;output:string;multiple_agents:boolean;checkout_request?:IsolatedCheckoutRequest|null};
 type ReplayedRun={id:string;project_id:string;model:string;effort:CardPromptEffort;status:string;multiple_agents:boolean};
 
+export const commentPromptKeyPrefix='orbit-comment:';
+export const commentPromptRequestKey=(commentId:string)=>`${commentPromptKeyPrefix}${commentId}`;
+
+export function cardPromptRequestKey(value:unknown,commentId:string|undefined,reject:RejectPrompt){
+  const key=commentId?commentPromptRequestKey(commentId):value;
+  if(key!==undefined&&(typeof key!=='string'||!key||key.length>150))return reject('Chave de execução inválida.');
+  if(!commentId&&typeof key==='string'&&key.startsWith(commentPromptKeyPrefix))return reject('Chave reservada para comentários.');
+  return key as string|undefined;
+}
+
+type OwnedReplayedRun=ReplayedRun&{user_id:string};
+const replaySql='SELECT id,project_id,model,effort,status,multiple_agents,user_id FROM card_ai_runs WHERE card_id=$1 AND request_key=$2';
+function authorizedReplay(previous:OwnedReplayedRun|null|undefined,userId:string,reject:RejectPrompt){
+  if(!previous)return null;
+  if(previous.user_id!==userId)return reject('Chave de execução já utilizada por outro autor.',409);
+  const {id,project_id,model,effort,status,multiple_agents}=previous;
+  return {id,project_id,model,effort,status,multiple_agents};
+}
+
+/** Fast idempotency check before context material or provider catalog is loaded. */
+export async function replayCardPrompt(db:Pick<DatabasePort,'one'>,cardId:string,userId:string,requestKey:string|undefined,resume:boolean,reject:RejectPrompt){
+  if(!requestKey||resume)return null;
+  return authorizedReplay(await db.one<OwnedReplayedRun>(replaySql,[cardId,requestKey]),userId,reject);
+}
+
 export async function admitCardPrompt(db:Pick<DatabasePort,'pool'>,input:{
   cardId:string;cardRevision:number;projectId:string;userId:string;workerId:string;
   model:string;effort:string;prompt:string;source:'comment'|'description';multipleAgents:boolean;
@@ -20,7 +45,7 @@ export async function admitCardPrompt(db:Pick<DatabasePort,'pool'>,input:{
     await client.query('BEGIN');
     await client.query('SELECT pg_advisory_xact_lock(hashtext($1))',[cardId]);
     if(requestKey&&!resume){
-      const previous=(await client.query<ReplayedRun>('SELECT id,project_id,model,effort,status,multiple_agents FROM card_ai_runs WHERE card_id=$1 AND request_key=$2',[cardId,requestKey])).rows[0];
+      const previous=authorizedReplay((await client.query<OwnedReplayedRun>(replaySql,[cardId,requestKey])).rows[0],userId,reject);
       if(previous){await client.query('COMMIT');return {kind:'replayed',run:previous};}
     }
     const version=(await client.query<{card_revision:number}>('SELECT card_revision FROM cards WHERE id=$1 FOR SHARE',[cardId])).rows[0];

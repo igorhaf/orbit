@@ -326,17 +326,17 @@
       "pluginIds": [
         "prompts"
       ],
-      "statement": "A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução.",
+      "statement": "A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução. A chave de comentário é reservada e o replay idempotente só devolve a execução ao mesmo autor, tanto na consulta preliminar quanto sob lock transacional.",
       "sources": [
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 10,
-          "sha256": "87e0bcc82f237a197815b9eff3eaf50d4928f4ac47cc849cbcd4d499a28a83b4"
+          "line": 35,
+          "sha256": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 56,
-          "sha256": "87e0bcc82f237a197815b9eff3eaf50d4928f4ac47cc849cbcd4d499a28a83b4"
+          "line": 81,
+          "sha256": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
@@ -347,6 +347,11 @@
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
           "line": 119,
           "sha256": "34caa195867493b8c5a21eba212bab9d1f9d6653395694740ca8a0512a7852fd"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-store.ts",
+          "line": 24,
+          "sha256": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6"
         }
       ]
     }

@@ -1718,3 +1718,14 @@ As quatro suítes Web passaram 169 testes com fontes estáveis, 32 testes locais
 O CI de 96aa742 passou 39 etapas com fingerprint estável e disponibilizou a entrega versionada. O Goal permanece em 56/67 requisitos principais (83,6%), 104/104 sub-requisitos e 22/22 fluxos integrados. As responsabilidades restantes e demais requisitos parciais estão na matriz de cobertura. [Evidência](<GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json>).
 
 Foram reconciliados 12 registros técnicos e quatro catálogos funcionais. O plano de revisão retornou 29 vigentes e 0 pendentes. [Recibo](<GOAL_001_UI_LAYER_BOUNDARY_KR_RECEIPT.json>).
+
+
+## GOAL - 001 — Contexto, retomada e admissão do Prompt Engine (2026-12-19 UTC)
+
+Prompts 1.0.37 consolida a construção de fontes e blocos, compilação, merge de conhecimento com proveniência, validação das decisões compartilhadas na retomada e admissão idempotente dos quatro hosts. As quatro composições duplicadas passaram a uma implementação comum. A chave reservada de comentário e a consulta de replay verificam o autor também sob lock transacional. O catálogo do Gastro mantém IA e Prompts indisponíveis. O código não muda as regras clínicas. Rumo e Gastro propagam a identidade de run às verificações de recuperação, seguindo o contrato do Forge e Workspace.
+
+As 12 comparações de fontes e blocos contra as implementações anteriores passaram; os 133 testes focais, quatro typechecks e quatro lints passaram. Gate Core aprovou 576 testes unitários, quatro omitidos e nove do contrato de host. O primeiro typecheck revelou mocks sem multiple_agents e uma importação obsoleta foi detectada pelo lint, corrigidos e revalidados. Uma prova do prompt histórico em PostgreSQL descartável confirmou MCP autenticado, resposta context.describe, uso sintético dentro do orçamento, replay sem segundo despacho e eventos reais no OAM. A primeira tentativa usou a assinatura anterior do host e foi corrigida. O provedor externo e a homologação de consumo efetivo permanecem pendentes.
+
+DSR V27 observou os quatro runtimes alinhados, quatro fontes OAM disponíveis e zero discrepâncias. Inventário de camadas 2888/4243, 1355 fontes físicas em 426 grupos sem papel, zero violações ou ciclos e 25 fluxos do registro sincronizados. CI da revisão publicada 819b90f aprovou 39 passos e disponibilizou artefato. A cobertura geral permanece 56/67 requisitos principais (83,6%), 104/104 sub-requisitos e 22/22 fluxos integrados. A revisão final das rotinas genéricas restantes nas fachadas de sessão/projeto e a prova externa histórica integram o requisito 46 parcial. [Evidência](<GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json>).
+
+Foram reconciliados nove registros técnicos e quatro catálogos funcionais. Plano de revisão com 29 vigentes e 0 pendentes. [Recibo](<GOAL_001_PROMPT_CONTEXT_ADMISSION_KR_RECEIPT.json>).

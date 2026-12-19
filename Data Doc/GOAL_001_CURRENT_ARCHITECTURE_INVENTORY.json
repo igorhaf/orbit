@@ -4,18 +4,18 @@
   "readOnly": true,
   "runtime": "all",
   "scan": {
-    "files": 2643,
-    "parsed": 798,
-    "reused": 1845
+    "files": 2648,
+    "parsed": 799,
+    "reused": 1849
   },
-  "sourceFingerprint": "a873c10955854387e7b321b4b3f3f8e4089f7c43598e40a9bc022c50f1771496",
-  "nodes": 4228,
-  "edges": 11008,
+  "sourceFingerprint": "0cb6c1c23f5b192d15ce1b8f553b920762bd0a1b7cac9a01130c43c96d58c503",
+  "nodes": 4243,
+  "edges": 11093,
   "edgeCounts": {
-    "import": 7760,
+    "import": 7821,
     "configured-module": 5,
-    "projection": 2589,
-    "projected-import": 474,
+    "projection": 2601,
+    "projected-import": 486,
     "plugin-dependency": 180
   },
   "layerEdges": [
@@ -155,7 +155,7 @@
       "from": "plugins",
       "to": "api",
       "kind": "import",
-      "count": 509
+      "count": 517
     },
     {
       "from": "plugins",
@@ -167,7 +167,7 @@
       "from": "plugins",
       "to": "execution",
       "kind": "import",
-      "count": 410
+      "count": 450
     },
     {
       "from": "plugins",
@@ -197,7 +197,7 @@
       "from": "plugins",
       "to": "plugins",
       "kind": "import",
-      "count": 560
+      "count": 571
     },
     {
       "from": "plugins",
@@ -233,7 +233,7 @@
       "from": "plugins",
       "to": "shared",
       "kind": "projection",
-      "count": 165
+      "count": 177
     },
     {
       "from": "presentation",
@@ -275,7 +275,7 @@
       "from": "shared",
       "to": "execution",
       "kind": "projected-import",
-      "count": 36
+      "count": 46
     },
     {
       "from": "shared",
@@ -305,13 +305,13 @@
       "from": "shared",
       "to": "shared",
       "kind": "import",
-      "count": 160
+      "count": 162
     },
     {
       "from": "shared",
       "to": "shared",
       "kind": "projected-import",
-      "count": 21
+      "count": 23
     }
   ],
   "ownerEdges": [
@@ -415,13 +415,13 @@
       "from": "@orbit/prompts-source",
       "to": "@orbit/core-source",
       "kind": "projected-import",
-      "count": 50
+      "count": 62
     },
     {
       "from": "@orbit/prompts-source",
       "to": "@orbit/prompts-source",
       "kind": "import",
-      "count": 2
+      "count": 4
     },
     {
       "from": "@orbit/prompts-source",
@@ -493,7 +493,7 @@
       "from": "dev",
       "to": "@orbit/prompts-source",
       "kind": "projection",
-      "count": 21
+      "count": 24
     },
     {
       "from": "dev",
@@ -505,7 +505,7 @@
       "from": "dev",
       "to": "dev",
       "kind": "import",
-      "count": 1702
+      "count": 1717
     },
     {
       "from": "dev",
@@ -535,7 +535,7 @@
       "from": "gastro-oceanica",
       "to": "@orbit/prompts-source",
       "kind": "projection",
-      "count": 9
+      "count": 12
     },
     {
       "from": "gastro-oceanica",
@@ -547,7 +547,7 @@
       "from": "gastro-oceanica",
       "to": "gastro-oceanica",
       "kind": "import",
-      "count": 1596
+      "count": 1610
     },
     {
       "from": "gastro-oceanica",
@@ -619,7 +619,7 @@
       "from": "prod",
       "to": "@orbit/prompts-source",
       "kind": "projection",
-      "count": 22
+      "count": 25
     },
     {
       "from": "prod",
@@ -631,7 +631,7 @@
       "from": "prod",
       "to": "prod",
       "kind": "import",
-      "count": 1678
+      "count": 1693
     },
     {
       "from": "prod",
@@ -661,7 +661,7 @@
       "from": "rumo",
       "to": "@orbit/prompts-source",
       "kind": "projection",
-      "count": 23
+      "count": 26
     },
     {
       "from": "rumo",
@@ -673,7 +673,7 @@
       "from": "rumo",
       "to": "rumo",
       "kind": "import",
-      "count": 1735
+      "count": 1750
     },
     {
       "from": "rumo",
@@ -744,7 +744,7 @@
       }
     ]
   },
-  "resolvedThroughProjection": 321,
+  "resolvedThroughProjection": 333,
   "outsideProjectCount": 0,
   "pluginCatalogsOmitted": [],
   "externalImports": {
@@ -775,7 +775,7 @@
     "node:async_hooks": 15,
     "node:buffer": 5,
     "node:child_process": 85,
-    "node:crypto": 399,
+    "node:crypto": 404,
     "node:dns": 13,
     "node:fs": 353,
     "node:http": 16,
@@ -1283,7 +1283,7 @@
           "prod",
           "rumo"
         ],
-        "incoming": 168,
+        "incoming": 173,
         "outgoing": 40
       },
       {
@@ -1321,7 +1321,7 @@
           "prod",
           "rumo"
         ],
-        "incoming": 153,
+        "incoming": 158,
         "outgoing": 5
       },
       {
@@ -1340,7 +1340,7 @@
           "prod",
           "rumo"
         ],
-        "incoming": 14,
+        "incoming": 19,
         "outgoing": 110
       },
       {
@@ -1515,6 +1515,25 @@
         "outgoing": 35
       },
       {
+        "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+        "sites": [
+          "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
+          "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+          "products/gastro-oceanica/app/apps/api/src/execution/knowledge-retrieval.ts",
+          "products/rumo/app/apps/api/src/execution/knowledge-retrieval.ts",
+          "workspace/app/apps/api/src/execution/knowledge-retrieval.ts"
+        ],
+        "owners": [
+          "@orbit/core-source",
+          "dev",
+          "gastro-oceanica",
+          "prod",
+          "rumo"
+        ],
+        "incoming": 44,
+        "outgoing": 20
+      },
+      {
         "source": "packages/orbit-core/src/git/git.plugin.ts",
         "sites": [
           "forge/app/apps/api/src/git/git.plugin.ts",
@@ -1551,25 +1570,6 @@
         ],
         "incoming": 18,
         "outgoing": 43
-      },
-      {
-        "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
-        "sites": [
-          "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
-          "packages/orbit-core/src/execution/knowledge-retrieval.ts",
-          "products/gastro-oceanica/app/apps/api/src/execution/knowledge-retrieval.ts",
-          "products/rumo/app/apps/api/src/execution/knowledge-retrieval.ts",
-          "workspace/app/apps/api/src/execution/knowledge-retrieval.ts"
-        ],
-        "owners": [
-          "@orbit/core-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 39,
-        "outgoing": 20
       },
       {
         "source": "packages/orbit-core/src/execution/runtime-code-policy.ts",
@@ -1857,6 +1857,25 @@
         "outgoing": 38
       },
       {
+        "source": "packages/orbit-core/src/execution/operational-memory.ts",
+        "sites": [
+          "forge/app/apps/api/src/execution/operational-memory.ts",
+          "packages/orbit-core/src/execution/operational-memory.ts",
+          "products/gastro-oceanica/app/apps/api/src/execution/operational-memory.ts",
+          "products/rumo/app/apps/api/src/execution/operational-memory.ts",
+          "workspace/app/apps/api/src/execution/operational-memory.ts"
+        ],
+        "owners": [
+          "@orbit/core-source",
+          "dev",
+          "gastro-oceanica",
+          "prod",
+          "rumo"
+        ],
+        "incoming": 20,
+        "outgoing": 25
+      },
+      {
         "source": "packages/orbit-core/src/delivery/runner.ts",
         "sites": [
           "forge/app/apps/api/src/delivery/runner.ts",
@@ -1990,25 +2009,6 @@
         "outgoing": 35
       },
       {
-        "source": "packages/orbit-core/src/execution/operational-memory.ts",
-        "sites": [
-          "forge/app/apps/api/src/execution/operational-memory.ts",
-          "packages/orbit-core/src/execution/operational-memory.ts",
-          "products/gastro-oceanica/app/apps/api/src/execution/operational-memory.ts",
-          "products/rumo/app/apps/api/src/execution/operational-memory.ts",
-          "workspace/app/apps/api/src/execution/operational-memory.ts"
-        ],
-        "owners": [
-          "@orbit/core-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 15,
-        "outgoing": 25
-      },
-      {
         "source": "packages/orbit-core/src/execution/project-checks.ts",
         "sites": [
           "forge/app/apps/api/src/execution/project-checks.ts",
@@ -2102,6 +2102,25 @@
         ],
         "incoming": 4,
         "outgoing": 35
+      },
+      {
+        "source": "packages/orbit-core/src/execution/context-compiler-host.ts",
+        "sites": [
+          "forge/app/apps/api/src/execution/context-compiler-host.ts",
+          "packages/orbit-core/src/execution/context-compiler-host.ts",
+          "products/gastro-oceanica/app/apps/api/src/execution/context-compiler-host.ts",
+          "products/rumo/app/apps/api/src/execution/context-compiler-host.ts",
+          "workspace/app/apps/api/src/execution/context-compiler-host.ts"
+        ],
+        "owners": [
+          "@orbit/core-source",
+          "dev",
+          "gastro-oceanica",
+          "prod",
+          "rumo"
+        ],
+        "incoming": 29,
+        "outgoing": 10
       },
       {
         "source": "packages/orbit-core/src/plugins/ai/card-service.ts",
@@ -2368,25 +2387,6 @@
         ],
         "incoming": 4,
         "outgoing": 30
-      },
-      {
-        "source": "packages/orbit-core/src/execution/context-compiler-host.ts",
-        "sites": [
-          "forge/app/apps/api/src/execution/context-compiler-host.ts",
-          "packages/orbit-core/src/execution/context-compiler-host.ts",
-          "products/gastro-oceanica/app/apps/api/src/execution/context-compiler-host.ts",
-          "products/rumo/app/apps/api/src/execution/context-compiler-host.ts",
-          "workspace/app/apps/api/src/execution/context-compiler-host.ts"
-        ],
-        "owners": [
-          "@orbit/core-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 24,
-        "outgoing": 10
       },
       {
         "source": "packages/orbit-core/src/execution/discovery-journal.ts",
@@ -2731,6 +2731,25 @@
         "outgoing": 25
       },
       {
+        "source": "packages/orbit-core/src/card-contexts.ts",
+        "sites": [
+          "forge/app/apps/api/src/card-contexts.ts",
+          "packages/orbit-core/src/card-contexts.ts",
+          "products/gastro-oceanica/app/apps/api/src/card-contexts.ts",
+          "products/rumo/app/apps/api/src/card-contexts.ts",
+          "workspace/app/apps/api/src/card-contexts.ts"
+        ],
+        "owners": [
+          "@orbit/core-source",
+          "dev",
+          "gastro-oceanica",
+          "prod",
+          "rumo"
+        ],
+        "incoming": 24,
+        "outgoing": 5
+      },
+      {
         "source": "packages/orbit-core/src/card-extensions.ts",
         "sites": [
           "forge/app/apps/api/src/card-extensions.ts",
@@ -3071,25 +3090,6 @@
         ],
         "incoming": 9,
         "outgoing": 15
-      },
-      {
-        "source": "packages/orbit-core/src/card-contexts.ts",
-        "sites": [
-          "forge/app/apps/api/src/card-contexts.ts",
-          "packages/orbit-core/src/card-contexts.ts",
-          "products/gastro-oceanica/app/apps/api/src/card-contexts.ts",
-          "products/rumo/app/apps/api/src/card-contexts.ts",
-          "workspace/app/apps/api/src/card-contexts.ts"
-        ],
-        "owners": [
-          "@orbit/core-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 19,
-        "outgoing": 5
       },
       {
         "source": "packages/orbit-core/src/codex-limits.ts",
@@ -3527,6 +3527,25 @@
         ],
         "incoming": 5,
         "outgoing": 13
+      },
+      {
+        "source": "packages/orbit-prompts/src/card-prompt-store.ts",
+        "sites": [
+          "forge/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+          "packages/orbit-prompts/src/card-prompt-store.ts",
+          "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+          "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+          "workspace/app/apps/api/src/plugins/prompts/card-prompt-store.ts"
+        ],
+        "owners": [
+          "@orbit/prompts-source",
+          "dev",
+          "gastro-oceanica",
+          "prod",
+          "rumo"
+        ],
+        "incoming": 8,
+        "outgoing": 10
       },
       {
         "source": "packages/orbit-cards/src/cards-host.contract.ts",
@@ -3983,25 +4002,6 @@
         ],
         "incoming": 14,
         "outgoing": 0
-      },
-      {
-        "source": "packages/orbit-prompts/src/card-prompt-store.ts",
-        "sites": [
-          "forge/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
-          "packages/orbit-prompts/src/card-prompt-store.ts",
-          "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
-          "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
-          "workspace/app/apps/api/src/plugins/prompts/card-prompt-store.ts"
-        ],
-        "owners": [
-          "@orbit/prompts-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 4,
-        "outgoing": 10
       },
       {
         "source": "packages/orbit-ui/components/delivery-project-settings.tsx",
@@ -4572,6 +4572,25 @@
         ],
         "incoming": 4,
         "outgoing": 5
+      },
+      {
+        "source": "packages/orbit-prompts/src/card-prompt-material.ts",
+        "sites": [
+          "forge/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
+          "packages/orbit-prompts/src/card-prompt-material.ts",
+          "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
+          "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
+          "workspace/app/apps/api/src/plugins/prompts/card-prompt-material.ts"
+        ],
+        "owners": [
+          "@orbit/prompts-source",
+          "dev",
+          "gastro-oceanica",
+          "prod",
+          "rumo"
+        ],
+        "incoming": 9,
+        "outgoing": 0
       },
       {
         "source": "packages/orbit-core/src/execution/knowledge-lexical.js",
@@ -5372,25 +5391,6 @@
         "outgoing": 0
       },
       {
-        "source": "packages/orbit-prompts/src/card-prompt-material.ts",
-        "sites": [
-          "forge/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
-          "packages/orbit-prompts/src/card-prompt-material.ts",
-          "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
-          "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
-          "workspace/app/apps/api/src/plugins/prompts/card-prompt-material.ts"
-        ],
-        "owners": [
-          "@orbit/prompts-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 4,
-        "outgoing": 0
-      },
-      {
         "source": "packages/orbit-cards/src/cards-board-copy.ts",
         "sites": [
           "forge/app/apps/api/src/plugins/cards-board-copy.ts",
@@ -5862,7 +5862,7 @@
           "dev"
         ],
         "incoming": 4,
-        "outgoing": 40
+        "outgoing": 41
       },
       {
         "source": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
@@ -5873,7 +5873,7 @@
           "rumo"
         ],
         "incoming": 4,
-        "outgoing": 36
+        "outgoing": 37
       },
       {
         "source": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
@@ -5884,7 +5884,7 @@
           "prod"
         ],
         "incoming": 4,
-        "outgoing": 33
+        "outgoing": 34
       },
       {
         "source": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
@@ -5895,7 +5895,7 @@
           "gastro-oceanica"
         ],
         "incoming": 4,
-        "outgoing": 32
+        "outgoing": 33
       },
       {
         "source": "packages/orbit-core/src/orbit-architecture.ts",
@@ -7816,10 +7816,10 @@
   },
   "contractInventory": {
     "declarationScan": {
-      "files": 2643,
-      "parsed": 798
+      "files": 2648,
+      "parsed": 799
     },
-    "declarations": 12529,
+    "declarations": 12574,
     "routes": 2335,
     "unresolvedRoutePaths": 0,
     "schemaDeclarations": 3370,
@@ -16925,13 +16925,13 @@
           "file": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
           "kind": "reexport",
           "name": "promptRunMultipleAgents",
-          "line": 27
+          "line": 28
         },
         {
           "file": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
           "kind": "class",
           "name": "PromptSessionsService",
-          "line": 72
+          "line": 73
         },
         {
           "file": "forge/app/apps/api/src/plugins/ai/queue-management.ts",
@@ -19410,6 +19410,36 @@
           "line": 196
         },
         {
+          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+          "kind": "type",
+          "name": "CardPromptContextMaterial",
+          "line": 16
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+          "kind": "function",
+          "name": "cardPromptSources",
+          "line": 41
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+          "kind": "function",
+          "name": "cardPromptBlocks",
+          "line": 63
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+          "kind": "function",
+          "name": "compileCardPromptContext",
+          "line": 87
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+          "kind": "function",
+          "name": "sharedPromptCompilationMatches",
+          "line": 120
+        },
+        {
           "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
           "kind": "type",
           "name": "CardPromptExecutionHost",
@@ -19525,26 +19555,26 @@
         },
         {
           "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+          "kind": "reexport",
+          "name": "commentPromptKeyPrefix",
+          "line": 3
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+          "kind": "reexport",
+          "name": "commentPromptRequestKey",
+          "line": 3
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
           "kind": "type",
           "name": "CommentJob",
-          "line": 4
+          "line": 6
         },
         {
           "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
           "kind": "type",
           "name": "CommentReply",
-          "line": 5
-        },
-        {
-          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
-          "kind": "variable",
-          "name": "commentPromptKeyPrefix",
-          "line": 6
-        },
-        {
-          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
-          "kind": "variable",
-          "name": "commentPromptRequestKey",
           "line": 7
         },
         {
@@ -19567,21 +19597,45 @@
         },
         {
           "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+          "kind": "variable",
+          "name": "commentPromptKeyPrefix",
+          "line": 10
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+          "kind": "variable",
+          "name": "commentPromptRequestKey",
+          "line": 11
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+          "kind": "function",
+          "name": "cardPromptRequestKey",
+          "line": 13
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+          "kind": "function",
+          "name": "replayCardPrompt",
+          "line": 30
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
           "kind": "function",
           "name": "admitCardPrompt",
-          "line": 10
+          "line": 35
         },
         {
           "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
           "kind": "function",
           "name": "cancelCardPrompt",
-          "line": 46
+          "line": 71
         },
         {
           "file": "forge/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
           "kind": "function",
           "name": "pendingCardPromptAnswer",
-          "line": 56
+          "line": 81
         },
         {
           "file": "forge/app/apps/api/src/plugins/prompts/operational-agent-events.ts",
@@ -35456,6 +35510,36 @@
           "line": 196
         },
         {
+          "file": "packages/orbit-prompts/src/card-prompt-context.ts",
+          "kind": "type",
+          "name": "CardPromptContextMaterial",
+          "line": 16
+        },
+        {
+          "file": "packages/orbit-prompts/src/card-prompt-context.ts",
+          "kind": "function",
+          "name": "cardPromptSources",
+          "line": 41
+        },
+        {
+          "file": "packages/orbit-prompts/src/card-prompt-context.ts",
+          "kind": "function",
+          "name": "cardPromptBlocks",
+          "line": 63
+        },
+        {
+          "file": "packages/orbit-prompts/src/card-prompt-context.ts",
+          "kind": "function",
+          "name": "compileCardPromptContext",
+          "line": 87
+        },
+        {
+          "file": "packages/orbit-prompts/src/card-prompt-context.ts",
+          "kind": "function",
+          "name": "sharedPromptCompilationMatches",
+          "line": 120
+        },
+        {
           "file": "packages/orbit-prompts/src/card-prompt-execution.ts",
           "kind": "type",
           "name": "CardPromptExecutionHost",
@@ -35571,26 +35655,26 @@
         },
         {
           "file": "packages/orbit-prompts/src/card-prompt-queue.ts",
+          "kind": "reexport",
+          "name": "commentPromptKeyPrefix",
+          "line": 3
+        },
+        {
+          "file": "packages/orbit-prompts/src/card-prompt-queue.ts",
+          "kind": "reexport",
+          "name": "commentPromptRequestKey",
+          "line": 3
+        },
+        {
+          "file": "packages/orbit-prompts/src/card-prompt-queue.ts",
           "kind": "type",
           "name": "CommentJob",
-          "line": 4
+          "line": 6
         },
         {
           "file": "packages/orbit-prompts/src/card-prompt-queue.ts",
           "kind": "type",
           "name": "CommentReply",
-          "line": 5
-        },
-        {
-          "file": "packages/orbit-prompts/src/card-prompt-queue.ts",
-          "kind": "variable",
-          "name": "commentPromptKeyPrefix",
-          "line": 6
-        },
-        {
-          "file": "packages/orbit-prompts/src/card-prompt-queue.ts",
-          "kind": "variable",
-          "name": "commentPromptRequestKey",
           "line": 7
         },
         {
@@ -35613,21 +35697,45 @@
         },
         {
           "file": "packages/orbit-prompts/src/card-prompt-store.ts",
+          "kind": "variable",
+          "name": "commentPromptKeyPrefix",
+          "line": 10
+        },
+        {
+          "file": "packages/orbit-prompts/src/card-prompt-store.ts",
+          "kind": "variable",
+          "name": "commentPromptRequestKey",
+          "line": 11
+        },
+        {
+          "file": "packages/orbit-prompts/src/card-prompt-store.ts",
+          "kind": "function",
+          "name": "cardPromptRequestKey",
+          "line": 13
+        },
+        {
+          "file": "packages/orbit-prompts/src/card-prompt-store.ts",
+          "kind": "function",
+          "name": "replayCardPrompt",
+          "line": 30
+        },
+        {
+          "file": "packages/orbit-prompts/src/card-prompt-store.ts",
           "kind": "function",
           "name": "admitCardPrompt",
-          "line": 10
+          "line": 35
         },
         {
           "file": "packages/orbit-prompts/src/card-prompt-store.ts",
           "kind": "function",
           "name": "cancelCardPrompt",
-          "line": 46
+          "line": 71
         },
         {
           "file": "packages/orbit-prompts/src/card-prompt-store.ts",
           "kind": "function",
           "name": "pendingCardPromptAnswer",
-          "line": 56
+          "line": 81
         },
         {
           "file": "packages/orbit-prompts/src/operational-agent-events.ts",
@@ -47432,13 +47540,13 @@
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
           "kind": "reexport",
           "name": "promptRunMultipleAgents",
-          "line": 17
+          "line": 18
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
           "kind": "class",
           "name": "PromptSessionsService",
-          "line": 64
+          "line": 65
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/ai/queue-management.ts",
@@ -49357,6 +49465,36 @@
           "line": 23
         },
         {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+          "kind": "type",
+          "name": "CardPromptContextMaterial",
+          "line": 16
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+          "kind": "function",
+          "name": "cardPromptSources",
+          "line": 41
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+          "kind": "function",
+          "name": "cardPromptBlocks",
+          "line": 63
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+          "kind": "function",
+          "name": "compileCardPromptContext",
+          "line": 87
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+          "kind": "function",
+          "name": "sharedPromptCompilationMatches",
+          "line": 120
+        },
+        {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
           "kind": "type",
           "name": "CardPromptExecutionHost",
@@ -49454,21 +49592,45 @@
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+          "kind": "variable",
+          "name": "commentPromptKeyPrefix",
+          "line": 10
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+          "kind": "variable",
+          "name": "commentPromptRequestKey",
+          "line": 11
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+          "kind": "function",
+          "name": "cardPromptRequestKey",
+          "line": 13
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+          "kind": "function",
+          "name": "replayCardPrompt",
+          "line": 30
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
           "kind": "function",
           "name": "admitCardPrompt",
-          "line": 10
+          "line": 35
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
           "kind": "function",
           "name": "cancelCardPrompt",
-          "line": 46
+          "line": 71
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
           "kind": "function",
           "name": "pendingCardPromptAnswer",
-          "line": 56
+          "line": 81
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/operational-agents.ts",
@@ -62615,13 +62777,13 @@
           "file": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
           "kind": "reexport",
           "name": "promptRunMultipleAgents",
-          "line": 22
+          "line": 23
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
           "kind": "class",
           "name": "PromptSessionsService",
-          "line": 67
+          "line": 68
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/ai/queue-management.ts",
@@ -64796,6 +64958,36 @@
           "line": 150
         },
         {
+          "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+          "kind": "type",
+          "name": "CardPromptContextMaterial",
+          "line": 16
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+          "kind": "function",
+          "name": "cardPromptSources",
+          "line": 41
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+          "kind": "function",
+          "name": "cardPromptBlocks",
+          "line": 63
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+          "kind": "function",
+          "name": "compileCardPromptContext",
+          "line": 87
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+          "kind": "function",
+          "name": "sharedPromptCompilationMatches",
+          "line": 120
+        },
+        {
           "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
           "kind": "type",
           "name": "CardPromptExecutionHost",
@@ -64911,26 +65103,26 @@
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+          "kind": "reexport",
+          "name": "commentPromptKeyPrefix",
+          "line": 3
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+          "kind": "reexport",
+          "name": "commentPromptRequestKey",
+          "line": 3
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
           "kind": "type",
           "name": "CommentJob",
-          "line": 4
+          "line": 6
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
           "kind": "type",
           "name": "CommentReply",
-          "line": 5
-        },
-        {
-          "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
-          "kind": "variable",
-          "name": "commentPromptKeyPrefix",
-          "line": 6
-        },
-        {
-          "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
-          "kind": "variable",
-          "name": "commentPromptRequestKey",
           "line": 7
         },
         {
@@ -64953,21 +65145,45 @@
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+          "kind": "variable",
+          "name": "commentPromptKeyPrefix",
+          "line": 10
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+          "kind": "variable",
+          "name": "commentPromptRequestKey",
+          "line": 11
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+          "kind": "function",
+          "name": "cardPromptRequestKey",
+          "line": 13
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+          "kind": "function",
+          "name": "replayCardPrompt",
+          "line": 30
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
           "kind": "function",
           "name": "admitCardPrompt",
-          "line": 10
+          "line": 35
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
           "kind": "function",
           "name": "cancelCardPrompt",
-          "line": 46
+          "line": 71
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
           "kind": "function",
           "name": "pendingCardPromptAnswer",
-          "line": 56
+          "line": 81
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/prompts/operational-agent-events.ts",
@@ -70547,13 +70763,13 @@
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "telemetryBindings",
-          "line": 290
+          "line": 291
         },
         {
           "file": "tools/orbit/architecture/component-metadata.mjs",
           "kind": "variable",
           "name": "fundamentalRules",
-          "line": 297
+          "line": 298
         },
         {
           "file": "tools/orbit/architecture/registry.mjs",
@@ -70733,25 +70949,25 @@
           "file": "tools/orbit/dependency-cycles.mjs",
           "kind": "function",
           "name": "responsibilityLayer",
-          "line": 164
+          "line": 165
         },
         {
           "file": "tools/orbit/dependency-cycles.mjs",
           "kind": "function",
           "name": "explicitTypeOnlyModule",
-          "line": 188
+          "line": 189
         },
         {
           "file": "tools/orbit/dependency-cycles.mjs",
           "kind": "function",
           "name": "forwardingSpecifiers",
-          "line": 206
+          "line": 207
         },
         {
           "file": "tools/orbit/dependency-cycles.mjs",
           "kind": "function",
           "name": "resolveForwardingRoles",
-          "line": 215
+          "line": 216
         },
         {
           "file": "tools/orbit/desired-state.mjs",
@@ -80496,13 +80712,13 @@
           "file": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
           "kind": "reexport",
           "name": "promptRunMultipleAgents",
-          "line": 17
+          "line": 18
         },
         {
           "file": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
           "kind": "class",
           "name": "PromptSessionsService",
-          "line": 63
+          "line": 64
         },
         {
           "file": "workspace/app/apps/api/src/plugins/ai/queue-management.ts",
@@ -82987,6 +83203,36 @@
           "line": 150
         },
         {
+          "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+          "kind": "type",
+          "name": "CardPromptContextMaterial",
+          "line": 16
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+          "kind": "function",
+          "name": "cardPromptSources",
+          "line": 41
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+          "kind": "function",
+          "name": "cardPromptBlocks",
+          "line": 63
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+          "kind": "function",
+          "name": "compileCardPromptContext",
+          "line": 87
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+          "kind": "function",
+          "name": "sharedPromptCompilationMatches",
+          "line": 120
+        },
+        {
           "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
           "kind": "type",
           "name": "CardPromptExecutionHost",
@@ -83072,26 +83318,26 @@
         },
         {
           "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+          "kind": "reexport",
+          "name": "commentPromptKeyPrefix",
+          "line": 3
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+          "kind": "reexport",
+          "name": "commentPromptRequestKey",
+          "line": 3
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
           "kind": "type",
           "name": "CommentJob",
-          "line": 4
+          "line": 6
         },
         {
           "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
           "kind": "type",
           "name": "CommentReply",
-          "line": 5
-        },
-        {
-          "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
-          "kind": "variable",
-          "name": "commentPromptKeyPrefix",
-          "line": 6
-        },
-        {
-          "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
-          "kind": "variable",
-          "name": "commentPromptRequestKey",
           "line": 7
         },
         {
@@ -83114,21 +83360,45 @@
         },
         {
           "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+          "kind": "variable",
+          "name": "commentPromptKeyPrefix",
+          "line": 10
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+          "kind": "variable",
+          "name": "commentPromptRequestKey",
+          "line": 11
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+          "kind": "function",
+          "name": "cardPromptRequestKey",
+          "line": 13
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+          "kind": "function",
+          "name": "replayCardPrompt",
+          "line": 30
+        },
+        {
+          "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
           "kind": "function",
           "name": "admitCardPrompt",
-          "line": 10
+          "line": 35
         },
         {
           "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
           "kind": "function",
           "name": "cancelCardPrompt",
-          "line": 46
+          "line": 71
         },
         {
           "file": "workspace/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
           "kind": "function",
           "name": "pendingCardPromptAnswer",
-          "line": 56
+          "line": 81
         },
         {
           "file": "workspace/app/apps/api/src/plugins/prompts/operational-agent-events.ts",
@@ -116296,7 +116566,7 @@
       "source": "packages/orbit-core/src",
       "files": 428,
       "outgoing": 117,
-      "incoming": 1732,
+      "incoming": 1744,
       "internal": 841,
       "outgoingSample": [
         {
@@ -119185,10 +119455,10 @@
     },
     "dev": {
       "source": "forge/app",
-      "files": 866,
-      "outgoing": 663,
+      "files": 869,
+      "outgoing": 666,
       "incoming": 58,
-      "internal": 1761,
+      "internal": 1776,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/core-version.json",
@@ -119266,8 +119536,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2514,
-        "types": 603,
+        "declarations": 2523,
+        "types": 604,
         "routes": 485,
         "schemaDeclarations": 778,
         "plugins": 70,
@@ -119451,10 +119721,10 @@
     },
     "prod": {
       "source": "workspace/app",
-      "files": 874,
-      "outgoing": 643,
+      "files": 877,
+      "outgoing": 646,
       "incoming": 53,
-      "internal": 1714,
+      "internal": 1729,
       "outgoingSample": [
         {
           "from": "workspace/app/apps/api/core-version.json",
@@ -119532,8 +119802,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2532,
-        "types": 611,
+        "declarations": 2541,
+        "types": 612,
         "routes": 500,
         "schemaDeclarations": 777,
         "plugins": 58,
@@ -120367,10 +120637,10 @@
     },
     "plugins": {
       "source": "packages",
-      "files": 686,
+      "files": 689,
       "outgoing": 207,
-      "incoming": 2596,
-      "internal": 1199,
+      "incoming": 2608,
+      "internal": 1213,
       "outgoingSample": [
         {
           "from": "packages/orbit-cards/src/card-types-base.ts",
@@ -120703,8 +120973,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2257,
-        "types": 611,
+        "declarations": 2266,
+        "types": 612,
         "routes": 316,
         "schemaDeclarations": 189,
         "plugins": 212,
@@ -123547,7 +123817,7 @@
       "source": "packages/orbit-core/src/execution/context-compiler.ts",
       "files": 1,
       "outgoing": 1,
-      "incoming": 17,
+      "incoming": 18,
       "internal": 0,
       "outgoingSample": [
         {
@@ -123653,7 +123923,7 @@
       "source": "packages/orbit-core/src/execution/operational-memory.ts",
       "files": 1,
       "outgoing": 5,
-      "incoming": 6,
+      "incoming": 7,
       "internal": 0,
       "outgoingSample": [
         {
@@ -123706,12 +123976,19 @@
           "specifier": "./operational-memory"
         },
         {
-          "from": "products/gastro-oceanica/app/apps/api/src/execution/operational-memory.ts",
+          "from": "packages/orbit-prompts/src/card-prompt-context.ts",
           "to": "packages/orbit-core/src/execution/operational-memory.ts",
-          "kind": "projection"
+          "kind": "projected-import",
+          "specifier": "../../execution/operational-memory",
+          "runtimes": [
+            "dev",
+            "gastro-oceanica",
+            "prod",
+            "rumo"
+          ]
         },
         {
-          "from": "products/rumo/app/apps/api/src/execution/operational-memory.ts",
+          "from": "products/gastro-oceanica/app/apps/api/src/execution/operational-memory.ts",
           "to": "packages/orbit-core/src/execution/operational-memory.ts",
           "kind": "projection"
         }
@@ -124488,7 +124765,7 @@
       "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
       "files": 1,
       "outgoing": 4,
-      "incoming": 11,
+      "incoming": 12,
       "internal": 0,
       "outgoingSample": [
         {
@@ -124841,7 +125118,7 @@
       "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
       "files": 1,
       "outgoing": 4,
-      "incoming": 11,
+      "incoming": 12,
       "internal": 0,
       "outgoingSample": [
         {
@@ -125308,7 +125585,7 @@
       "source": "packages/orbit-core/src/execution/knowledge-host.ts",
       "files": 1,
       "outgoing": 19,
-      "incoming": 8,
+      "incoming": 9,
       "internal": 0,
       "outgoingSample": [
         {
@@ -125708,7 +125985,7 @@
       "source": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
       "files": 1,
       "outgoing": 4,
-      "incoming": 11,
+      "incoming": 12,
       "internal": 0,
       "outgoingSample": [
         {
@@ -125878,7 +126155,7 @@
       "source": "packages/orbit-core/src/execution/context-manifest.ts",
       "files": 1,
       "outgoing": 0,
-      "incoming": 57,
+      "incoming": 58,
       "internal": 0,
       "outgoingSample": [],
       "incomingSample": [
@@ -127565,7 +127842,7 @@
     "prompt_engine": {
       "source": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
       "files": 1,
-      "outgoing": 40,
+      "outgoing": 41,
       "incoming": 4,
       "internal": 0,
       "outgoingSample": [
@@ -127659,7 +127936,7 @@
           "componentIds": [
             "plugins"
           ],
-          "count": 6,
+          "count": 7,
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
@@ -127669,9 +127946,9 @@
             },
             {
               "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
-              "to": "forge/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
+              "to": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
               "kind": "import",
-              "specifier": "../prompts/card-prompt-execution"
+              "specifier": "../prompts/card-prompt-context"
             }
           ]
         },
@@ -127894,7 +128171,7 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 35,
+        "declarations": 39,
         "types": 15,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -127904,13 +128181,13 @@
             "file": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
             "kind": "reexport",
             "name": "promptRunMultipleAgents",
-            "line": 27
+            "line": 28
           },
           {
             "file": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
             "kind": "class",
             "name": "PromptSessionsService",
-            "line": 72
+            "line": 73
           },
           {
             "file": "packages/orbit-prompts/src/card-prompt-execution.ts",
@@ -131163,10 +131440,10 @@
     },
     "gastro": {
       "source": "products/gastro-oceanica/app",
-      "files": 839,
-      "outgoing": 624,
+      "files": 842,
+      "outgoing": 627,
       "incoming": 51,
-      "internal": 1636,
+      "internal": 1650,
       "outgoingSample": [
         {
           "from": "products/gastro-oceanica/app/apps/api/core-version.json",
@@ -131244,8 +131521,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2438,
-        "types": 586,
+        "declarations": 2447,
+        "types": 587,
         "routes": 490,
         "schemaDeclarations": 769,
         "plugins": 58,
@@ -131417,10 +131694,10 @@
     },
     "rumo": {
       "source": "products/rumo/app",
-      "files": 889,
-      "outgoing": 659,
+      "files": 892,
+      "outgoing": 662,
       "incoming": 53,
-      "internal": 1780,
+      "internal": 1795,
       "outgoingSample": [
         {
           "from": "products/rumo/app/apps/api/core-version.json",
@@ -131498,8 +131775,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2611,
-        "types": 630,
+        "declarations": 2620,
+        "types": 631,
         "routes": 544,
         "schemaDeclarations": 854,
         "plugins": 62,
@@ -132109,10 +132386,10 @@
     },
     "external": {
       "source": "forge/app/apps/api/src/plugins",
-      "files": 157,
-      "outgoing": 353,
+      "files": 160,
+      "outgoing": 368,
       "incoming": 132,
-      "internal": 173,
+      "internal": 176,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts",
@@ -132181,7 +132458,7 @@
           "componentIds": [
             "core"
           ],
-          "count": 119,
+          "count": 126,
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/ai/activity-repository.ts",
@@ -132266,7 +132543,7 @@
           "componentIds": [
             "manifest"
           ],
-          "count": 6,
+          "count": 7,
           "sample": [
             {
               "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
@@ -132307,6 +132584,27 @@
         {
           "kind": "import",
           "componentIds": [
+            "cc"
+          ],
+          "count": 5,
+          "sample": [
+            {
+              "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+              "to": "forge/app/apps/api/src/execution/context-compiler.ts",
+              "kind": "import",
+              "specifier": "../../execution/context-compiler"
+            },
+            {
+              "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
+              "to": "forge/app/apps/api/src/execution/context-compiler.ts",
+              "kind": "import",
+              "specifier": "../../execution/context-compiler"
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
             "router"
           ],
           "count": 5,
@@ -132322,27 +132620,6 @@
               "to": "forge/app/apps/api/src/execution/model-router.ts",
               "kind": "import",
               "specifier": "../../execution/model-router"
-            }
-          ]
-        },
-        {
-          "kind": "import",
-          "componentIds": [
-            "cc"
-          ],
-          "count": 4,
-          "sample": [
-            {
-              "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
-              "to": "forge/app/apps/api/src/execution/context-compiler.ts",
-              "kind": "import",
-              "specifier": "../../execution/context-compiler"
-            },
-            {
-              "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
-              "to": "forge/app/apps/api/src/execution/context-compiler.ts",
-              "kind": "import",
-              "specifier": "../../execution/context-compiler"
             }
           ]
         },
@@ -132395,6 +132672,71 @@
         {
           "kind": "import",
           "componentIds": [
+            "context_graph"
+          ],
+          "count": 2,
+          "sample": [
+            {
+              "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+              "to": "forge/app/apps/api/src/execution/knowledge-host.ts",
+              "kind": "import",
+              "specifier": "../../execution/knowledge-host"
+            },
+            {
+              "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+              "to": "forge/app/apps/api/src/execution/knowledge-host.ts",
+              "kind": "import",
+              "specifier": "../../execution/knowledge-host"
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
+            "hybrid",
+            "index",
+            "lexical"
+          ],
+          "count": 2,
+          "sample": [
+            {
+              "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+              "to": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
+              "kind": "import",
+              "specifier": "../../execution/knowledge-retrieval"
+            },
+            {
+              "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+              "to": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
+              "kind": "import",
+              "specifier": "../../execution/knowledge-retrieval"
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
+            "memory"
+          ],
+          "count": 2,
+          "sample": [
+            {
+              "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+              "to": "forge/app/apps/api/src/execution/operational-memory.ts",
+              "kind": "import",
+              "specifier": "../../execution/operational-memory"
+            },
+            {
+              "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+              "to": "forge/app/apps/api/src/execution/operational-memory.ts",
+              "kind": "import",
+              "specifier": "../../execution/operational-memory"
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
             "acceptance",
             "cvm"
           ],
@@ -132420,21 +132762,6 @@
               "to": "forge/app/apps/api/src/execution/context-bridge.ts",
               "kind": "import",
               "specifier": "../../execution/context-bridge"
-            }
-          ]
-        },
-        {
-          "kind": "import",
-          "componentIds": [
-            "context_graph"
-          ],
-          "count": 1,
-          "sample": [
-            {
-              "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
-              "to": "forge/app/apps/api/src/execution/knowledge-host.ts",
-              "kind": "import",
-              "specifier": "../../execution/knowledge-host"
             }
           ]
         },
@@ -132471,23 +132798,6 @@
         {
           "kind": "import",
           "componentIds": [
-            "hybrid",
-            "index",
-            "lexical"
-          ],
-          "count": 1,
-          "sample": [
-            {
-              "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
-              "to": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
-              "kind": "import",
-              "specifier": "../../execution/knowledge-retrieval"
-            }
-          ]
-        },
-        {
-          "kind": "import",
-          "componentIds": [
             "mcp"
           ],
           "count": 1,
@@ -132497,21 +132807,6 @@
               "to": "forge/app/apps/api/src/execution/codex-context-bridge.ts",
               "kind": "import",
               "specifier": "../../execution/codex-context-bridge"
-            }
-          ]
-        },
-        {
-          "kind": "import",
-          "componentIds": [
-            "memory"
-          ],
-          "count": 1,
-          "sample": [
-            {
-              "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
-              "to": "forge/app/apps/api/src/execution/operational-memory.ts",
-              "kind": "import",
-              "specifier": "../../execution/operational-memory"
             }
           ]
         },
@@ -132564,8 +132859,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 606,
-        "types": 138,
+        "declarations": 615,
+        "types": 139,
         "routes": 121,
         "schemaDeclarations": 0,
         "plugins": 52,
@@ -132853,45 +133148,41 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 51,
+        "declarations": 56,
         "types": 0,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0,
         "declarationSample": [
           {
-            "file": "packages/orbit-ui/src/lib/api.ts",
-            "kind": "reexport-all",
-            "name": "*",
-            "line": 3,
-            "specifier": "./api-contract"
+            "file": "packages/orbit-ui/src/lib/view-helpers.ts",
+            "kind": "variable",
+            "name": "withExpansion",
+            "line": 3
           },
           {
-            "file": "packages/orbit-ui/src/lib/api.ts",
-            "kind": "reexport-all",
-            "name": "*",
-            "line": 4,
-            "specifier": "./api-client"
+            "file": "packages/orbit-ui/src/lib/view-helpers.ts",
+            "kind": "variable",
+            "name": "initials",
+            "line": 9
           },
           {
-            "file": "packages/orbit-ui/src/lib/api.ts",
-            "kind": "reexport-all",
-            "name": "*",
-            "line": 5,
-            "specifier": "./session"
+            "file": "packages/orbit-ui/src/lib/view-helpers.ts",
+            "kind": "variable",
+            "name": "cardUrl",
+            "line": 10
           },
           {
-            "file": "packages/orbit-ui/src/lib/api.ts",
-            "kind": "reexport-all",
-            "name": "*",
-            "line": 6,
-            "specifier": "./view-helpers"
+            "file": "packages/orbit-ui/src/lib/view-helpers.ts",
+            "kind": "variable",
+            "name": "dateLabel",
+            "line": 11
           },
           {
-            "file": "workspace/app/apps/web/app/access/page.tsx",
-            "kind": "function",
-            "name": "AccessPage",
-            "line": 8
+            "file": "packages/orbit-ui/src/lib/view-helpers.ts",
+            "kind": "variable",
+            "name": "boardColors",
+            "line": 12
           }
         ],
         "routeSample": [],
@@ -133390,10 +133681,10 @@
     },
     "use_cases": {
       "source": "workspace/app/apps/api/src",
-      "files": 487,
-      "outgoing": 455,
+      "files": 490,
+      "outgoing": 458,
       "incoming": 33,
-      "internal": 1182,
+      "internal": 1197,
       "outgoingSample": [
         {
           "from": "workspace/app/apps/api/src/access/access-contract.spec.ts",
@@ -133471,8 +133762,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2070,
-        "types": 488,
+        "declarations": 2079,
+        "types": 489,
         "routes": 500,
         "schemaDeclarations": 0,
         "plugins": 58,
@@ -133635,10 +133926,10 @@
     },
     "domain": {
       "source": "products/gastro-oceanica/app/apps/api/src",
-      "files": 476,
-      "outgoing": 450,
+      "files": 479,
+      "outgoing": 453,
       "incoming": 46,
-      "internal": 1157,
+      "internal": 1171,
       "outgoingSample": [
         {
           "from": "products/gastro-oceanica/app/apps/api/src/access/access-contract.spec.ts",
@@ -133716,8 +134007,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2014,
-        "types": 469,
+        "declarations": 2023,
+        "types": 470,
         "routes": 490,
         "schemaDeclarations": 0,
         "plugins": 58,
@@ -133953,8 +134244,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 30,
-        "types": 29,
+        "declarations": 81,
+        "types": 80,
         "routes": 0,
         "schemaDeclarations": 0,
         "plugins": 0,
@@ -133997,10 +134288,10 @@
     },
     "adapters": {
       "source": "forge/app/apps/api/src",
-      "files": 509,
-      "outgoing": 469,
+      "files": 512,
+      "outgoing": 472,
       "incoming": 38,
-      "internal": 1296,
+      "internal": 1311,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -134078,8 +134369,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2103,
-        "types": 487,
+        "declarations": 2132,
+        "types": 488,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 73,
@@ -136351,10 +136642,10 @@
     },
     "monitored_components": {
       "source": "forge/app/apps/api/src",
-      "files": 509,
-      "outgoing": 469,
+      "files": 512,
+      "outgoing": 472,
       "incoming": 38,
-      "internal": 1296,
+      "internal": 1311,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -136432,8 +136723,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2145,
-        "types": 497,
+        "declarations": 2154,
+        "types": 498,
         "routes": 485,
         "schemaDeclarations": 0,
         "plugins": 70,
@@ -140769,7 +141060,7 @@
       "reusedAnalyses": 0
     },
     "responsibilityCoverage": {
-      "classified": 2873,
+      "classified": 2888,
       "unclassified": 1355,
       "roles": {
         "infrastructure": 807,
@@ -140777,20 +141068,20 @@
         "domain": 90,
         "declarations": 56,
         "adapters": 120,
-        "application": 64,
+        "application": 69,
         "api": 21,
-        "test": 805,
+        "test": 815,
         "presentation": 711,
         "engineering": 74
       },
       "authorities": {
-        "reviewed-source-role": 589,
+        "reviewed-source-role": 594,
         "explicit-type-module": 23,
         "forwarding-source-role": 5,
         "declared-directory": 10,
         "controller-entrypoint": 21,
         "typescript-declaration": 27,
-        "test-source-convention": 805,
+        "test-source-convention": 815,
         "framework-view-source": 567,
         "stylesheet-source": 7,
         "reviewed-data-source": 1,
@@ -142813,6 +143104,15 @@
       "path": "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.ts",
       "owner": "dev",
       "layer": "plugins"
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "owner": "dev",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "application",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "forge/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
@@ -146535,12 +146835,21 @@
       "layer": "shared"
     },
     {
-      "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
+      "path": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "owner": "@orbit/prompts-source",
+      "layer": "shared",
+      "responsibilityLayer": {
+        "layer": "application",
+        "authority": "reviewed-source-role"
+      }
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-material.ts",
       "owner": "@orbit/prompts-source",
       "layer": "shared"
     },
     {
-      "path": "packages/orbit-prompts/src/card-prompt-material.ts",
+      "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
       "owner": "@orbit/prompts-source",
       "layer": "shared"
     },
@@ -149660,6 +149969,15 @@
       "path": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/agent-selection.ts",
       "owner": "gastro-oceanica",
       "layer": "plugins"
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "owner": "gastro-oceanica",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "application",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
@@ -153361,6 +153679,15 @@
       "path": "products/rumo/app/apps/api/src/plugins/prompts/agent-selection.ts",
       "owner": "rumo",
       "layer": "plugins"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "owner": "rumo",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "application",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
@@ -157481,6 +157808,15 @@
       "path": "workspace/app/apps/api/src/plugins/prompts/agent-selection.ts",
       "owner": "prod",
       "layer": "plugins"
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "owner": "prod",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "application",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "workspace/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
@@ -168333,6 +168669,96 @@
       }
     },
     {
+      "path": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.spec.ts",
+      "owner": "dev",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
+      }
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-context.spec.ts",
+      "owner": "@orbit/prompts-source",
+      "layer": "shared",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
+      }
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.spec.ts",
+      "owner": "prod",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
+      }
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.spec.ts",
+      "owner": "gastro-oceanica",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
+      }
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.spec.ts",
+      "owner": "rumo",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
+      }
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/prompts/card-prompt-store.spec.ts",
+      "owner": "dev",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
+      }
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-store.spec.ts",
+      "owner": "@orbit/prompts-source",
+      "layer": "shared",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
+      }
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/prompts/card-prompt-store.spec.ts",
+      "owner": "prod",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
+      }
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-store.spec.ts",
+      "owner": "gastro-oceanica",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
+      }
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-store.spec.ts",
+      "owner": "rumo",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
+      }
+    },
+    {
       "path": "forge/app/apps/api/sql/migrations/001_executable_cards.sql",
       "owner": "dev",
       "layer": "api",
@@ -179106,6 +179532,12 @@
     },
     {
       "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "to": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "kind": "import",
+      "specifier": "../prompts/card-prompt-context"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
       "to": "forge/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
       "kind": "import",
       "specifier": "../prompts/card-prompt-execution"
@@ -180119,6 +180551,84 @@
       "specifier": "./card-prompt-policy"
     },
     {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "forge/app/apps/api/src/card-contexts.ts",
+      "kind": "import",
+      "specifier": "../../card-contexts"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "forge/app/apps/api/src/execution/context-bridge-host.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-bridge-host"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "forge/app/apps/api/src/execution/context-compiler.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-compiler"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "forge/app/apps/api/src/execution/context-compiler-host.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-compiler-host"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "forge/app/apps/api/src/execution/context-manifest.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-manifest"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "forge/app/apps/api/src/execution/context-runtime.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-runtime"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "forge/app/apps/api/src/execution/knowledge-host.ts",
+      "kind": "import",
+      "specifier": "../../execution/knowledge-host"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "forge/app/apps/api/src/execution/knowledge-retrieval.ts",
+      "kind": "import",
+      "specifier": "../../execution/knowledge-retrieval"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "forge/app/apps/api/src/execution/operational-memory.ts",
+      "kind": "import",
+      "specifier": "../../execution/operational-memory"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "forge/app/apps/api/src/execution/registries.ts",
+      "kind": "import",
+      "specifier": "../../execution/registries"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "forge/app/apps/api/src/execution/security.ts",
+      "kind": "import",
+      "specifier": "../../execution/security"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "forge/app/apps/api/src/prompt-question.ts",
+      "kind": "import",
+      "specifier": "../../prompt-question"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "forge/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
+      "kind": "import",
+      "specifier": "./card-prompt-material"
+    },
+    {
       "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
       "to": "forge/app/apps/api/src/database-port.ts",
       "kind": "import",
@@ -180273,6 +180783,12 @@
       "to": "forge/app/apps/api/src/database-port.ts",
       "kind": "import",
       "specifier": "../../database-port"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+      "to": "forge/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+      "kind": "import",
+      "specifier": "./card-prompt-store"
     },
     {
       "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
@@ -188741,6 +189257,18 @@
       "specifier": "./card-prompt-policy"
     },
     {
+      "from": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-material.ts",
+      "kind": "import",
+      "specifier": "./card-prompt-material"
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-queue.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-store.ts",
+      "kind": "import",
+      "specifier": "./card-prompt-store"
+    },
+    {
       "from": "packages/orbit-prompts/src/operational-agent-host.ts",
       "to": "packages/orbit-prompts/src/operational-agents.ts",
       "kind": "import",
@@ -194802,6 +195330,12 @@
     },
     {
       "from": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "kind": "import",
+      "specifier": "../prompts/card-prompt-context"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
       "to": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
       "kind": "import",
       "specifier": "../prompts/card-prompt-execution"
@@ -195393,6 +195927,84 @@
       "to": "products/gastro-oceanica/app/apps/api/src/plugins/contract.ts",
       "kind": "import",
       "specifier": "../contract"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/card-contexts.ts",
+      "kind": "import",
+      "specifier": "../../card-contexts"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/context-bridge-host.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-bridge-host"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/context-compiler.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-compiler"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/context-compiler-host.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-compiler-host"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/context-manifest.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-manifest"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/context-runtime.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-runtime"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.ts",
+      "kind": "import",
+      "specifier": "../../execution/knowledge-host"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/knowledge-retrieval.ts",
+      "kind": "import",
+      "specifier": "../../execution/knowledge-retrieval"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/operational-memory.ts",
+      "kind": "import",
+      "specifier": "../../execution/operational-memory"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/registries.ts",
+      "kind": "import",
+      "specifier": "../../execution/registries"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/security.ts",
+      "kind": "import",
+      "specifier": "../../execution/security"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/prompt-question.ts",
+      "kind": "import",
+      "specifier": "../../prompt-question"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
+      "kind": "import",
+      "specifier": "./card-prompt-material"
     },
     {
       "from": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
@@ -204360,6 +204972,12 @@
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "kind": "import",
+      "specifier": "../prompts/card-prompt-context"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
       "to": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
       "kind": "import",
       "specifier": "../prompts/card-prompt-execution"
@@ -205001,6 +205619,84 @@
       "specifier": "../contract"
     },
     {
+      "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/rumo/app/apps/api/src/card-contexts.ts",
+      "kind": "import",
+      "specifier": "../../card-contexts"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/rumo/app/apps/api/src/execution/context-bridge-host.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-bridge-host"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/rumo/app/apps/api/src/execution/context-compiler.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-compiler"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/rumo/app/apps/api/src/execution/context-compiler-host.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-compiler-host"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/rumo/app/apps/api/src/execution/context-manifest.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-manifest"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/rumo/app/apps/api/src/execution/context-runtime.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-runtime"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/rumo/app/apps/api/src/execution/knowledge-host.ts",
+      "kind": "import",
+      "specifier": "../../execution/knowledge-host"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/rumo/app/apps/api/src/execution/knowledge-retrieval.ts",
+      "kind": "import",
+      "specifier": "../../execution/knowledge-retrieval"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/rumo/app/apps/api/src/execution/operational-memory.ts",
+      "kind": "import",
+      "specifier": "../../execution/operational-memory"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/rumo/app/apps/api/src/execution/registries.ts",
+      "kind": "import",
+      "specifier": "../../execution/registries"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/rumo/app/apps/api/src/execution/security.ts",
+      "kind": "import",
+      "specifier": "../../execution/security"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/rumo/app/apps/api/src/prompt-question.ts",
+      "kind": "import",
+      "specifier": "../../prompt-question"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
+      "kind": "import",
+      "specifier": "./card-prompt-material"
+    },
+    {
       "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
       "to": "products/rumo/app/apps/api/src/database-port.ts",
       "kind": "import",
@@ -205155,6 +205851,12 @@
       "to": "products/rumo/app/apps/api/src/database-port.ts",
       "kind": "import",
       "specifier": "../../database-port"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+      "kind": "import",
+      "specifier": "./card-prompt-store"
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
@@ -215382,6 +216084,12 @@
     },
     {
       "from": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "to": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "kind": "import",
+      "specifier": "../prompts/card-prompt-context"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
       "to": "workspace/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
       "kind": "import",
       "specifier": "../prompts/card-prompt-execution"
@@ -216131,6 +216839,84 @@
       "specifier": "../contract"
     },
     {
+      "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "workspace/app/apps/api/src/card-contexts.ts",
+      "kind": "import",
+      "specifier": "../../card-contexts"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "workspace/app/apps/api/src/execution/context-bridge-host.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-bridge-host"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "workspace/app/apps/api/src/execution/context-compiler.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-compiler"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "workspace/app/apps/api/src/execution/context-compiler-host.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-compiler-host"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "workspace/app/apps/api/src/execution/context-manifest.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-manifest"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "workspace/app/apps/api/src/execution/context-runtime.ts",
+      "kind": "import",
+      "specifier": "../../execution/context-runtime"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "workspace/app/apps/api/src/execution/knowledge-host.ts",
+      "kind": "import",
+      "specifier": "../../execution/knowledge-host"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "workspace/app/apps/api/src/execution/knowledge-retrieval.ts",
+      "kind": "import",
+      "specifier": "../../execution/knowledge-retrieval"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "workspace/app/apps/api/src/execution/operational-memory.ts",
+      "kind": "import",
+      "specifier": "../../execution/operational-memory"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "workspace/app/apps/api/src/execution/registries.ts",
+      "kind": "import",
+      "specifier": "../../execution/registries"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "workspace/app/apps/api/src/execution/security.ts",
+      "kind": "import",
+      "specifier": "../../execution/security"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "workspace/app/apps/api/src/prompt-question.ts",
+      "kind": "import",
+      "specifier": "../../prompt-question"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "workspace/app/apps/api/src/plugins/prompts/card-prompt-material.ts",
+      "kind": "import",
+      "specifier": "./card-prompt-material"
+    },
+    {
       "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-execution.ts",
       "to": "workspace/app/apps/api/src/database-port.ts",
       "kind": "import",
@@ -216243,6 +217029,12 @@
       "to": "workspace/app/apps/api/src/database-port.ts",
       "kind": "import",
       "specifier": "../../database-port"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-queue.ts",
+      "to": "workspace/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
+      "kind": "import",
+      "specifier": "./card-prompt-store"
     },
     {
       "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-store.ts",
@@ -232982,6 +233774,66 @@
       "kind": "projection"
     },
     {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.spec.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-context.spec.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.spec.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-context.spec.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.spec.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-context.spec.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.spec.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-context.spec.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-store.spec.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-store.spec.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-store.spec.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-store.spec.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-store.spec.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-store.spec.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-store.spec.ts",
+      "to": "packages/orbit-prompts/src/card-prompt-store.spec.ts",
+      "kind": "projection"
+    },
+    {
       "from": "packages/orbit-cards/src/card-types-base.ts",
       "to": "forge/app/apps/api/src/access/access.ts",
       "kind": "projected-import",
@@ -234547,6 +235399,150 @@
       "specifier": "../ai/codex-provider",
       "runtimes": [
         "dev"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "to": "packages/orbit-core/src/card-contexts.ts",
+      "kind": "projected-import",
+      "specifier": "../../card-contexts",
+      "runtimes": [
+        "dev",
+        "gastro-oceanica",
+        "prod",
+        "rumo"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "to": "packages/orbit-core/src/execution/context-bridge-host.ts",
+      "kind": "projected-import",
+      "specifier": "../../execution/context-bridge-host",
+      "runtimes": [
+        "dev",
+        "gastro-oceanica",
+        "prod",
+        "rumo"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "to": "packages/orbit-core/src/execution/context-compiler.ts",
+      "kind": "projected-import",
+      "specifier": "../../execution/context-compiler",
+      "runtimes": [
+        "dev",
+        "gastro-oceanica",
+        "prod",
+        "rumo"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "to": "packages/orbit-core/src/execution/context-compiler-host.ts",
+      "kind": "projected-import",
+      "specifier": "../../execution/context-compiler-host",
+      "runtimes": [
+        "dev",
+        "gastro-oceanica",
+        "prod",
+        "rumo"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "to": "packages/orbit-core/src/execution/context-manifest.ts",
+      "kind": "projected-import",
+      "specifier": "../../execution/context-manifest",
+      "runtimes": [
+        "dev",
+        "gastro-oceanica",
+        "prod",
+        "rumo"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "to": "packages/orbit-core/src/execution/context-runtime.ts",
+      "kind": "projected-import",
+      "specifier": "../../execution/context-runtime",
+      "runtimes": [
+        "dev",
+        "gastro-oceanica",
+        "prod",
+        "rumo"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "to": "packages/orbit-core/src/execution/knowledge-host.ts",
+      "kind": "projected-import",
+      "specifier": "../../execution/knowledge-host",
+      "runtimes": [
+        "dev",
+        "gastro-oceanica",
+        "prod",
+        "rumo"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "to": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+      "kind": "projected-import",
+      "specifier": "../../execution/knowledge-retrieval",
+      "runtimes": [
+        "dev",
+        "gastro-oceanica",
+        "prod",
+        "rumo"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "to": "packages/orbit-core/src/execution/operational-memory.ts",
+      "kind": "projected-import",
+      "specifier": "../../execution/operational-memory",
+      "runtimes": [
+        "dev",
+        "gastro-oceanica",
+        "prod",
+        "rumo"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "to": "packages/orbit-core/src/execution/registries.ts",
+      "kind": "projected-import",
+      "specifier": "../../execution/registries",
+      "runtimes": [
+        "dev",
+        "gastro-oceanica",
+        "prod",
+        "rumo"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "to": "packages/orbit-core/src/execution/security.ts",
+      "kind": "projected-import",
+      "specifier": "../../execution/security",
+      "runtimes": [
+        "dev",
+        "gastro-oceanica",
+        "prod",
+        "rumo"
+      ]
+    },
+    {
+      "from": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "to": "packages/orbit-core/src/prompt-question.ts",
+      "kind": "projected-import",
+      "specifier": "../../prompt-question",
+      "runtimes": [
+        "dev",
+        "gastro-oceanica",
+        "prod",
+        "rumo"
       ]
     },
     {
@@ -239212,5 +240208,5 @@
     }
   ],
   "unresolvedLocal": [],
-  "capturedAt": "2026-12-19T07:46:42.861774+00:00"
+  "capturedAt": "2026-12-19T08:06:00.389665+00:00"
 }

@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 1,
+  "baseline": "819b90f2cc8ceecbffccc024adfac67f634a7123",
+  "status": "implemented-and-locally-validated",
+  "promptsVersion": "1.0.37",
+  "parity": {
+    "passed": 12,
+    "failed": 0,
+    "results": [
+      {
+        "path": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+        "variant": 0,
+        "sourceHash": "3ac27aa19ccacd031ff32dc22e2e81fa5c5ffce554bf460ac96e014a27239741",
+        "blockHash": "04cb44132cbd5492727a73de2acd5f6b2bc33464d5fa8d6e819f4395270474e1",
+        "observedSources": 10,
+        "blocks": 5,
+        "sourceFingerprint": "146e4ae6eecca5bc695cbbd0069440e8d8b86592ba2383300a93bfa2255a9d59",
+        "blockFingerprint": "979c959b45399ced1f6d3d7f79f1d44a824598dcb85e1961c065431495f7ad17"
+      },
+      {
+        "path": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+        "variant": 1,
+        "sourceHash": "3ac27aa19ccacd031ff32dc22e2e81fa5c5ffce554bf460ac96e014a27239741",
+        "blockHash": "04cb44132cbd5492727a73de2acd5f6b2bc33464d5fa8d6e819f4395270474e1",
+        "observedSources": 12,
+        "blocks": 10,
+        "sourceFingerprint": "1845af1ea5f43d685a2d79cd3371297c7064a1dc4b5cea302df988a66f19d336",
+        "blockFingerprint": "c5d4f3ea82fbace7f4c8fc1e5c174cc8884b9a1f2850a9682416c07fc4bd59a3"
+      },
+      {
+        "path": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+        "variant": 2,
+        "sourceHash": "3ac27aa19ccacd031ff32dc22e2e81fa5c5ffce554bf460ac96e014a27239741",
+        "blockHash": "04cb44132cbd5492727a73de2acd5f6b2bc33464d5fa8d6e819f4395270474e1",
+        "observedSources": 13,
+        "blocks": 12,
+        "sourceFingerprint": "db1f44a7399b5a4b39b828b5c59d09e56c774a25d2bd04f0f39317ffd7f57db3",
+        "blockFingerprint": "9bd455415516f5b9adf99f915c604b99c75dfe8bf86e7a959295018276a7e8d0"
+      },
+      {
+        "path": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+        "variant": 0,
+        "sourceHash": "3ac27aa19ccacd031ff32dc22e2e81fa5c5ffce554bf460ac96e014a27239741",
+        "blockHash": "04cb44132cbd5492727a73de2acd5f6b2bc33464d5fa8d6e819f4395270474e1",
+        "observedSources": 10,
+        "blocks": 5,
+        "sourceFingerprint": "146e4ae6eecca5bc695cbbd0069440e8d8b86592ba2383300a93bfa2255a9d59",
+        "blockFingerprint": "979c959b45399ced1f6d3d7f79f1d44a824598dcb85e1961c065431495f7ad17"
+      },
+      {
+        "path": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+        "variant": 1,
+        "sourceHash": "3ac27aa19ccacd031ff32dc22e2e81fa5c5ffce554bf460ac96e014a27239741",
+        "blockHash": "04cb44132cbd5492727a73de2acd5f6b2bc33464d5fa8d6e819f4395270474e1",
+        "observedSources": 12,
+        "blocks": 10,
+        "sourceFingerprint": "1845af1ea5f43d685a2d79cd3371297c7064a1dc4b5cea302df988a66f19d336",
+        "blockFingerprint": "c5d4f3ea82fbace7f4c8fc1e5c174cc8884b9a1f2850a9682416c07fc4bd59a3"
+      },
+      {
+        "path": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+        "variant": 2,
+        "sourceHash": "3ac27aa19ccacd031ff32dc22e2e81fa5c5ffce554bf460ac96e014a27239741",
+        "blockHash": "04cb44132cbd5492727a73de2acd5f6b2bc33464d5fa8d6e819f4395270474e1",
+        "observedSources": 13,
+        "blocks": 12,
+        "sourceFingerprint": "db1f44a7399b5a4b39b828b5c59d09e56c774a25d2bd04f0f39317ffd7f57db3",
+        "blockFingerprint": "9bd455415516f5b9adf99f915c604b99c75dfe8bf86e7a959295018276a7e8d0"
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+        "variant": 0,
+        "sourceHash": "3ac27aa19ccacd031ff32dc22e2e81fa5c5ffce554bf460ac96e014a27239741",
+        "blockHash": "04cb44132cbd5492727a73de2acd5f6b2bc33464d5fa8d6e819f4395270474e1",
+        "observedSources": 10,
+        "blocks": 5,
+        "sourceFingerprint": "146e4ae6eecca5bc695cbbd0069440e8d8b86592ba2383300a93bfa2255a9d59",
+        "blockFingerprint": "979c959b45399ced1f6d3d7f79f1d44a824598dcb85e1961c065431495f7ad17"
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+        "variant": 1,
+        "sourceHash": "3ac27aa19ccacd031ff32dc22e2e81fa5c5ffce554bf460ac96e014a27239741",
+        "blockHash": "04cb44132cbd5492727a73de2acd5f6b2bc33464d5fa8d6e819f4395270474e1",
+        "observedSources": 12,
+        "blocks": 10,
+        "sourceFingerprint": "1845af1ea5f43d685a2d79cd3371297c7064a1dc4b5cea302df988a66f19d336",
+        "blockFingerprint": "c5d4f3ea82fbace7f4c8fc1e5c174cc8884b9a1f2850a9682416c07fc4bd59a3"
+      },
+      {
+        "path": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+        "variant": 2,
+        "sourceHash": "3ac27aa19ccacd031ff32dc22e2e81fa5c5ffce554bf460ac96e014a27239741",
+        "blockHash": "04cb44132cbd5492727a73de2acd5f6b2bc33464d5fa8d6e819f4395270474e1",
+        "observedSources": 13,
+        "blocks": 12,
+        "sourceFingerprint": "db1f44a7399b5a4b39b828b5c59d09e56c774a25d2bd04f0f39317ffd7f57db3",
+        "blockFingerprint": "9bd455415516f5b9adf99f915c604b99c75dfe8bf86e7a959295018276a7e8d0"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+        "variant": 0,
+        "sourceHash": "3ac27aa19ccacd031ff32dc22e2e81fa5c5ffce554bf460ac96e014a27239741",
+        "blockHash": "04cb44132cbd5492727a73de2acd5f6b2bc33464d5fa8d6e819f4395270474e1",
+        "observedSources": 10,
+        "blocks": 5,
+        "sourceFingerprint": "146e4ae6eecca5bc695cbbd0069440e8d8b86592ba2383300a93bfa2255a9d59",
+        "blockFingerprint": "979c959b45399ced1f6d3d7f79f1d44a824598dcb85e1961c065431495f7ad17"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+        "variant": 1,
+        "sourceHash": "3ac27aa19ccacd031ff32dc22e2e81fa5c5ffce554bf460ac96e014a27239741",
+        "blockHash": "04cb44132cbd5492727a73de2acd5f6b2bc33464d5fa8d6e819f4395270474e1",
+        "observedSources": 12,
+        "blocks": 10,
+        "sourceFingerprint": "1845af1ea5f43d685a2d79cd3371297c7064a1dc4b5cea302df988a66f19d336",
+        "blockFingerprint": "c5d4f3ea82fbace7f4c8fc1e5c174cc8884b9a1f2850a9682416c07fc4bd59a3"
+      },
+      {
+        "path": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+        "variant": 2,
+        "sourceHash": "3ac27aa19ccacd031ff32dc22e2e81fa5c5ffce554bf460ac96e014a27239741",
+        "blockHash": "04cb44132cbd5492727a73de2acd5f6b2bc33464d5fa8d6e819f4395270474e1",
+        "observedSources": 13,
+        "blocks": 12,
+        "sourceFingerprint": "db1f44a7399b5a4b39b828b5c59d09e56c774a25d2bd04f0f39317ffd7f57db3",
+        "blockFingerprint": "9bd455415516f5b9adf99f915c604b99c75dfe8bf86e7a959295018276a7e8d0"
+      }
+    ]
+  },
+  "capturedAt": "2026-12-19T08:10:42.396139+00:00",
+  "changes": [
+    "Os quatro hosts delegam a criação de fontes, blocos, compilação, merge de conhecimento e validação de retomada ao plugin Prompts. As políticas de autorização, acesso a projeto, habilidades, agentes, orçamento e execução próprias do host continuam definidas pelos respectivos contratos.",
+    "A consolidação aplica a verificação de proveniência de mergeKnowledgeSources também aos hosts assistivos, com falha fechada quando conteúdo ou rawHash divergem.",
+    "A recuperação de contexto Rumo e Gastro recebe runId observado durante verificações de execução, como Forge e Workspace. A Gastro continua sem AI e Prompts ativos, conforme catálogo real.",
+    "Admissão idempotente unificada no card-prompt-store: chave reservada de comentário, retorno preliminar e dentro do lock transacional restritos ao autor, sem expor user_id no recibo.",
+    "A projeção 1.0.37 mantém as quatro especializações de host e os demais contratos. Nenhuma regra clínica ou interface foi alterada."
+  ],
+  "validation": {
+    "focusedTests": {
+      "dev": 38,
+      "prod": 32,
+      "rumo": 34,
+      "gastro-oceanica": 29,
+      "passed": 133,
+      "failed": 0
+    },
+    "typecheckAllFour": "passed",
+    "changedFilesLintAllFour": "passed",
+    "coreGate": {
+      "status": "passed",
+      "unitPassed": 576,
+      "unitSkipped": 4,
+      "hostContractsPassed": 9,
+      "commandsPassed": 7
+    },
+    "projections": "passed",
+    "pluginCompatibility": "passed",
+    "cycles": "passed",
+    "boundaries": "passed",
+    "registryFlows": 25,
+    "dsr": {
+      "schemaVersion": 1,
+      "operation": "desired-state-reconciliation",
+      "readOnly": true,
+      "written": false,
+      "authority": "approved",
+      "desiredSource": "GOAL - 001; sucessão da especificação aprovada V26, com composição contextual e admissão idempotente compartilhadas no plugin Prompts.",
+      "psrGit": {
+        "head": "819b90f2cc8ceecbffccc024adfac67f634a7123",
+        "branch": "main",
+        "workingTreeChangeCount": 55
+      },
+      "state": "DESIRED_CHECKS_ALIGNED",
+      "independentDesiredState": true,
+      "psrStatus": "NOT_VERIFIED",
+      "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "runtimeHealth": {
+        "status": "aligned",
+        "scope": [
+          "dev",
+          "prod",
+          "gastro-oceanica",
+          "rumo"
+        ],
+        "authority": "local-http-authenticated-catalog-lifecycle-read-only-db"
+      },
+      "observabilityEvidence": {
+        "status": "available",
+        "observedAt": "2026-12-19T08:09:01.080Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T08:09:01.080Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T08:09:01.080Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T08:09:01.080Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T08:09:01.080Z"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "actions": [],
+      "actionOrder": [],
+      "actionGraphStatus": "ACYCLIC",
+      "limitations": [
+        "live-state-not-fully-verified",
+        "catalog-excludes-hidden-plugins",
+        "automatic-actions-require-a-verified-write-plan",
+        "other-actions-require-independent-review"
+      ]
+    },
+    "functionalCatalogs": {
+      "schemaVersion": 1,
+      "records": [
+        {
+          "runtime": "dev",
+          "path": "Data Doc/Knowledge Records/dev/functional-catalog/44260822fe79df3dae65909f14b06e38543e2ec9241e2cb19b99dcdf68f38057.json",
+          "revision": 47,
+          "digest": "44260822fe79df3dae65909f14b06e38543e2ec9241e2cb19b99dcdf68f38057",
+          "sources": 95,
+          "context": 5
+        },
+        {
+          "runtime": "prod",
+          "path": "Data Doc/Knowledge Records/prod/functional-catalog/69f9f62cfec715089a65922c5c66fb424c7861b7c84bfab225bb9a408b7a73e3.json",
+          "revision": 46,
+          "digest": "69f9f62cfec715089a65922c5c66fb424c7861b7c84bfab225bb9a408b7a73e3",
+          "sources": 81,
+          "context": 5
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/44477fd9560b7b97ede0d9b820153a4249cd55caf2fbf8382b2e54d6bc9262f0.json",
+          "revision": 44,
+          "digest": "44477fd9560b7b97ede0d9b820153a4249cd55caf2fbf8382b2e54d6bc9262f0",
+          "sources": 26,
+          "context": 5
+        },
+        {
+          "runtime": "rumo",
+          "path": "Data Doc/Knowledge Records/rumo/functional-catalog/680fc43b037365037a0bf4dc75c516f5300644480c2662e7435aa78bb78ff026.json",
+          "revision": 44,
+          "digest": "680fc43b037365037a0bf4dc75c516f5300644480c2662e7435aa78bb78ff026",
+          "sources": 51,
+          "context": 5
+        }
+      ],
+      "check": "passed"
+    },
+    "historicalPromptMcpFixture": {
+      "status": "PASS",
+      "database": "isolated PostgreSQL schema",
+      "provider": "synthetic CLI, real authenticated MCP transport",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "providerCalls": 1,
+      "bridge": "stdio_peer_bound",
+      "usage": {
+        "plan": {
+          "stage": "prompt",
+          "limits": {
+            "input": 160000,
+            "total": 200000,
+            "output": 40000,
+            "attempts": null
+          },
+          "revision": {
+            "attempts": 0,
+            "maxActual": null,
+            "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "maxEstimated": null,
+            "priorObserved": null,
+            "priorEstimated": null,
+            "plannedAttempts": 0,
+            "measuredAttempts": 0
+          },
+          "inputEstimate": 71818,
+          "outputReserve": 16000,
+          "schemaVersion": 1
+        },
+        "unit": "provider_tokens",
+        "status": "observed",
+        "observed": {
+          "input": 100,
+          "total": 120,
+          "output": 20,
+          "cachedInput": 40
+        },
+        "budgetStatus": "within_limit",
+        "measuredTurns": 1,
+        "schemaVersion": 1,
+        "completedTurns": 1,
+        "revisionObserved": {
+          "known": {
+            "input": 100,
+            "total": 120,
+            "output": 20,
+            "cachedInput": 40
+          },
+          "status": "observed",
+          "attempts": 1,
+          "measuredAttempts": 1
+        }
+      },
+      "events": [
+        {
+          "phase": "bridge_created",
+          "capability": null,
+          "status": "active",
+          "returned_bytes": 0,
+          "charged_bytes": 0
+        },
+        {
+          "phase": "request_received",
+          "capability": "context.describe",
+          "status": "received",
+          "returned_bytes": 0,
+          "charged_bytes": 0
+        },
+        {
+          "phase": "authorized",
+          "capability": "context.describe",
+          "status": "authorized",
+          "returned_bytes": 0,
+          "charged_bytes": 0
+        },
+        {
+          "phase": "response_prepared",
+          "capability": "context.describe",
+          "status": "ok",
+          "returned_bytes": 1311,
+          "charged_bytes": 1567
+        },
+        {
+          "phase": "delivery_unverified",
+          "capability": "context.describe",
+          "status": "unverified",
+          "returned_bytes": 0,
+          "charged_bytes": 0
+        },
+        {
+          "phase": "response_emitted",
+          "capability": "context.describe",
+          "status": "ok",
+          "returned_bytes": 1311,
+          "charged_bytes": 1567
+        },
+        {
+          "phase": "closed",
+          "capability": null,
+          "status": "closed",
+          "returned_bytes": 0,
+          "charged_bytes": 0
+        }
+      ],
+      "oam": {
+        "status": "available",
+        "events": [
+          {
+            "phase": "closed",
+            "status": "closed",
+            "component": "context-bridge"
+          },
+          {
+            "phase": "response_emitted",
+            "status": "ok",
+            "component": "context-bridge"
+          },
+          {
+            "phase": "delivery_unverified",
+            "status": "unverified",
+            "component": "context-bridge"
+          },
+          {
+            "phase": "response_prepared",
+            "status": "ok",
+            "component": "context-bridge"
+          },
+          {
+            "phase": "authorized",
+            "status": "authorized",
+            "component": "context-bridge"
+          },
+          {
+            "phase": "request_received",
+            "status": "received",
+            "component": "context-bridge"
+          },
+          {
+            "phase": "bridge_created",
+            "status": "active",
+            "component": "context-bridge"
+          }
+        ]
+      },
+      "filePreserved": true,
+      "idempotencyVerified": true,
+      "modelConfirmed": true
+    },
+    "priorCI": {
+      "commit": "819b90f2cc8ceecbffccc024adfac67f634a7123",
+      "runId": 50462082315,
+      "status": "success",
+      "stepsPassed": 39,
+      "artifactId": 17299364007
+    }
+  },
+  "limits": [
+    "O teste MCP atual utilizou CLI sintética, transporte autenticado real, PostgreSQL descartável, execução do worker e OAM real. O consumo simulado pertence ao fixture, sem cobrança externa. A retentativa da prova foi necessária porque a primeira usava a antiga assinatura CardExecutionService, corrigida para a composição de host atual.",
+    "O provedor externo no fluxo histórico continua sem validação. A revisão automática anterior bloqueou o teste por risco de egress; a nova prova não tentou transferir contexto externo.",
+    "Os controllers/fachadas ainda contêm políticas próprias e rotinas genéricas de configuração de sessão e projeto a revisar.",
+    "Cobertura de responsabilidades 2888/4243 com 1355 fontes físicas não classificadas em 426 grupos."
+  ],
+  "sourceHashes": {
+    "packages/orbit-prompts/src/card-prompt-context.ts": "e8384050cc92a677fb752131d48bcb083a42a5f3c4ce13684760b92a401d27b9",
+    "packages/orbit-prompts/src/card-prompt-context.spec.ts": "e65031d1372d836fe2cd1bcdc218ca9de652c25f857fd1cea6055b668773408f",
+    "packages/orbit-prompts/src/card-prompt-store.ts": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6",
+    "packages/orbit-prompts/src/card-prompt-store.spec.ts": "1922bd75b833ecbe78c1886ab9dec0cfb4f68370af091f501e796057b083ec17",
+    "packages/orbit-prompts/src/card-prompt-queue.ts": "0335de334daf1c95622fee0bd44ee5e792fe124ca7f3538f6966f40943519af2",
+    "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts": "48342edca70de853aae23f6548a2188d5b6ab8fa11673f37c5014d67716b5df8",
+    "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts": "f65ad709d7da12c718bcc84a8a6e274f78c6f6304b2e4950309c3f6295ce37d5",
+    "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts": "bcd3bbea8cae2ada05ce32d640c5d283d1d730d3c7b564c0f0965907a73e7764",
+    "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts": "32feaa6635c0bd9dd02be66ff7425de63f01f391fabd7e3d993bd906304be528"
+  }
+}
