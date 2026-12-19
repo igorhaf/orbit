@@ -1,0 +1,201 @@
+{
+  "capturedAt": "2026-12-19T09:46:56.177956+00:00",
+  "base": "5ef5efa795109575c860080d64d100211fd97609",
+  "sources": {
+    "tools/orbit/catalog.mjs": "b7361470bfb0ec32f76d7e609056d27635b448a897f9af08f6ec138b8eb21802",
+    "tools/orbit/catalog.test.mjs": "4f50a67e845b3aa7ba6cc20c82caa3d4a0eb54847508b5f7abe81dc1740e06a6",
+    "tools/orbit/dependency-cycles.mjs": "ee1cd7e14e232e3b21625d3af6bff21d3df87516df949f3e211b68330a6cf651",
+    "tools/orbit/diff-analysis.test.mjs": "59be895ea5fb8e61c4b506f7a8eca8d0c700f4607b17f21248572bf40da9ac97",
+    "tools/orbit/predicate-diff.mjs": "aa62fcf07e353d821e110950a35eab706e5f056c10a83c935ef39b6a0356e383"
+  },
+  "fixture": {
+    "equivalent": [
+      "tier",
+      "count",
+      "nested"
+    ],
+    "expanded": [
+      "cutoff",
+      "match"
+    ],
+    "review": [
+      "dynamic",
+      "missing",
+      "mutable",
+      "forward",
+      "late"
+    ]
+  },
+  "observedImpact": {
+    "status": "recorded",
+    "eventId": "eab56a75-0eb5-437c-9a35-76d04811d94a",
+    "observation": {
+      "schemaVersion": 1,
+      "eventId": "eab56a75-0eb5-437c-9a35-76d04811d94a",
+      "durationMs": 2135,
+      "component": "da",
+      "phase": "semantic_impact_analyzed",
+      "status": "recorded",
+      "runtimeId": null,
+      "referenceHash": "ab0e4dbaff3ebdd929d08454c9bce7288d5b8ada66a10c9b2ee751165e8c2fa0",
+      "counters": {
+        "changedFiles": 5,
+        "impactedFiles": 5,
+        "affectedRuntimes": 0,
+        "affectedPluginReferences": 0,
+        "recommendedChecks": 2,
+        "unknownFiles": 0,
+        "changedSymbols": 9,
+        "contractChanges": 5,
+        "implementationChanges": 9,
+        "structuralUnavailable": 0,
+        "changedMigrations": 0,
+        "projectedFiles": 0,
+        "unitTests": 0,
+        "integrationTests": 0,
+        "browserTests": 0,
+        "toolingTests": 11,
+        "classifiedBehaviorChanges": 9,
+        "unclassifiedBehaviorChanges": 0,
+        "conditionChanges": 8,
+        "returnChanges": 4,
+        "errorHandlingChanges": 1,
+        "callChanges": 7,
+        "assignmentChanges": 7,
+        "asyncControlChanges": 0,
+        "semanticResolvedSymbols": 0,
+        "semanticEquivalentSymbols": 0,
+        "semanticChangedSymbols": 0,
+        "semanticReviewRequired": 9,
+        "semanticGuardProofs": 0,
+        "semanticPartitionCases": 0,
+        "semanticEvaluatedCases": 0,
+        "semanticReviewGroups": 9,
+        "semanticAvoidedReviews": 0,
+        "structuralPairsParsed": 5,
+        "structuralPairsReused": 0
+      }
+    }
+  },
+  "tests": {
+    "focused": 41,
+    "regression": 85,
+    "scaffold": 9,
+    "core": 576,
+    "skipped": 4,
+    "failed": 0,
+    "selection": [
+      "tools/orbit/catalog.test.mjs",
+      "tools/orbit/core-environment.test.mjs",
+      "tools/orbit/desired-state.test.mjs",
+      "tools/orbit/diff-analysis.test.mjs",
+      "tools/orbit/generate.test.mjs",
+      "tools/orbit/integration-gate.test.mjs",
+      "tools/orbit/knowledge.test.mjs",
+      "tools/orbit/plan.test.mjs",
+      "tools/orbit/preflight.test.mjs",
+      "tools/orbit/reconcile.test.mjs",
+      "tools/orbit/verify.test.mjs",
+      "tools/orbit/architecture-observation.test.mjs"
+    ]
+  },
+  "coreGate": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-19T09:45:19.937Z",
+    "fingerprint": "e97a5d2a7facd2160a1b75e6ececfeee9a5821be0595402472888aaabb9d9fc4",
+    "versions": {
+      "core": "1.19.212",
+      "ui": "1.5.1",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "5ef5efa795109575c860080d64d100211fd97609"
+  },
+  "inventory": {
+    "nodes": 4309,
+    "classified": 2992,
+    "pendingGroups": 416,
+    "cycles": "passed",
+    "boundaries": "passed"
+  },
+  "functional": [
+    {
+      "runtime": "dev",
+      "observedAt": "2026-12-19T09:46:04.697Z",
+      "fingerprint": "3d220f56fcd528575d8b2835a1744a84edb00de983550d354b1828221010f9e9",
+      "plugins": 63,
+      "active": 45,
+      "recordKinds": 18,
+      "actions": 73,
+      "reviewedRules": 24,
+      "staleRules": 0,
+      "overviewBytes": 58980,
+      "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "prod",
+      "observedAt": "2026-12-19T09:46:04.727Z",
+      "fingerprint": "3049424c56c045acd326201dd0493542d7c2c615829a45c5cf1fea9947c60744",
+      "plugins": 36,
+      "active": 36,
+      "recordKinds": 18,
+      "actions": 12,
+      "reviewedRules": 23,
+      "staleRules": 0,
+      "overviewBytes": 42571,
+      "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/prod/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "observedAt": "2026-12-19T09:46:04.753Z",
+      "fingerprint": "52c715152124ecd354edb832dba714b1dc0f0d4b9e10e825d9508934941bd409",
+      "plugins": 31,
+      "active": 31,
+      "recordKinds": 35,
+      "actions": 1,
+      "reviewedRules": 8,
+      "staleRules": 0,
+      "overviewBytes": 36905,
+      "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+      "reused": true
+    },
+    {
+      "runtime": "rumo",
+      "observedAt": "2026-12-19T09:46:04.780Z",
+      "fingerprint": "2e8a1171f12038f42d053d93bcf1d869dcedc1c9a9d849f62c1e3eae1ef6cfbf",
+      "plugins": 37,
+      "active": 37,
+      "recordKinds": 18,
+      "actions": 2,
+      "reviewedRules": 15,
+      "staleRules": 0,
+      "overviewBytes": 33179,
+      "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/rumo/overview.md",
+      "reused": false
+    }
+  ],
+  "reviewedSourceRevisions": [
+    "5276ff9b",
+    "0509c063",
+    "819b90f2",
+    "96aa7420",
+    "4825a4b2",
+    "d19b8c38",
+    "33ce596e",
+    "af19d58e"
+  ],
+  "limitations": [
+    "Casos sintéticos medem decisões do analisador. Os nove símbolos desta mudança exigem revisão. Economia de tokens sem medição direta.",
+    "Três cenários dependem de runtime de produto e um exige DATABASE_URL. A revisão dos catálogos verificou contratos e fontes."
+  ]
+}

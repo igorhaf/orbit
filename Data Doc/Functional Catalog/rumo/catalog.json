@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "runtime": "rumo",
   "directory": "Data Doc/Functional Catalog/rumo",
-  "sourceCommit": "fb0866efd0632431bcf2237549034e1bda19210d",
+  "sourceCommit": "5ef5efa795109575c860080d64d100211fd97609",
   "coreSourceVersion": "1.19.212",
   "coreApi": {
     "version": "1.0.1",
@@ -5688,18 +5688,19 @@
         "rumo-finance",
         "rumo-assistant"
       ],
+      "statement": "A configuração financeira pertence ao proprietário e guarda credenciais cifradas. A classificação de transação é vinculada ao proprietário e identificador de item e transação. O agente financeiro é consultivo e recebe resultados autorizados das ferramentas.",
       "sources": [
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
-          "line": 48,
-          "sha256": "284fc4199f69ffac07a0579398336a7e5f7077d74ae4ffaadd4f062873a45dd1",
-          "status": "changed"
+          "line": 49,
+          "sha256": "57f0e5e7ccaf91d595744370ce7a712328cc3e790eb87fc8c3b717571e5692fe",
+          "status": "current"
         },
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
-          "line": 273,
-          "sha256": "284fc4199f69ffac07a0579398336a7e5f7077d74ae4ffaadd4f062873a45dd1",
-          "status": "changed"
+          "line": 274,
+          "sha256": "57f0e5e7ccaf91d595744370ce7a712328cc3e790eb87fc8c3b717571e5692fe",
+          "status": "current"
         },
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
@@ -5708,7 +5709,7 @@
           "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "olx-sessao-e-notificacao",
@@ -5969,6 +5970,7 @@
       "pluginIds": [
         "ai"
       ],
+      "statement": "A assistência de texto e documental admite política de orçamento por etapa, registra estimativa textual e reserva de saída, bloqueia o despacho quando a estimativa excede o limite e preserva uso parcial ou ausente. Os recibos de atividade são agregados pelo OAM sem expor o conteúdo protegido.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
@@ -5990,12 +5992,12 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 80,
-          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041",
-          "status": "changed"
+          "line": 89,
+          "sha256": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22",
+          "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "contexto-documental-olx",
@@ -6031,18 +6033,19 @@
       "pluginIds": [
         "prompts"
       ],
+      "statement": "A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução. A chave de comentário é reservada e o replay idempotente só devolve a execução ao mesmo autor, tanto na consulta preliminar quanto sob lock transacional.",
       "sources": [
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 35,
-          "sha256": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6",
-          "status": "changed"
+          "line": 28,
+          "sha256": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94",
+          "status": "current"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 81,
-          "sha256": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6",
-          "status": "changed"
+          "line": 74,
+          "sha256": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94",
+          "status": "current"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
@@ -6058,12 +6061,12 @@
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 24,
-          "sha256": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6",
-          "status": "changed"
+          "line": 17,
+          "sha256": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94",
+          "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "trello-escopo-e-criacao-incerta",
@@ -6071,18 +6074,19 @@
         "trello",
         "cards"
       ],
+      "statement": "Quando instalado e ativo, Trello sincroniza apenas cartões comuns do quadro autorizado, revalida a escrita do ator associado à conexão e exige o plugin Cards. Uma criação com resposta inconclusiva bloqueia novo POST até conciliação explícita, preservando a tentativa persistida. Cofre, registros vinculados e cartões de outro quadro não são exportados.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
-          "line": 43,
-          "sha256": "51efae76b6b8f8604c01190ef151ccb96f0a61dc7d5b10b8a85edeb62e95a3cc",
-          "status": "changed"
+          "line": 45,
+          "sha256": "3322321572a2075f63493b89fc69c596b0c9042935616245495e958bc654f3ad",
+          "status": "current"
         },
         {
           "path": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
-          "line": 187,
-          "sha256": "51efae76b6b8f8604c01190ef151ccb96f0a61dc7d5b10b8a85edeb62e95a3cc",
-          "status": "changed"
+          "line": 189,
+          "sha256": "3322321572a2075f63493b89fc69c596b0c9042935616245495e958bc654f3ad",
+          "status": "current"
         },
         {
           "path": "packages/orbit-core/sql/migrations/330_trello_sync.sql",
@@ -6091,9 +6095,9 @@
           "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     }
   ],
-  "fingerprint": "bf53278ead536a73cfb8098a36068b8410d4cda5d6e0222f2d5461e17905c669",
-  "capturedAt": "2026-12-19T09:31:47.388Z"
+  "fingerprint": "2e8a1171f12038f42d053d93bcf1d869dcedc1c9a9d849f62c1e3eae1ef6cfbf",
+  "capturedAt": "2026-12-19T09:46:04.779Z"
 }

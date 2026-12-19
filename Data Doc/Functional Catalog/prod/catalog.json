@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "runtime": "prod",
   "directory": "Data Doc/Functional Catalog/prod",
-  "sourceCommit": "fb0866efd0632431bcf2237549034e1bda19210d",
+  "sourceCommit": "5ef5efa795109575c860080d64d100211fd97609",
   "coreSourceVersion": "1.19.212",
   "coreApi": {
     "version": "1.0.1",
@@ -5561,21 +5561,22 @@
         "project-boards",
         "environment-management"
       ],
+      "statement": "A criação de quadro exige project_environment_id de ambiente cadastrado e a permissão projects.write, além da autorização de quadro e do Grupo aplicável. A associação pertence ao projeto de ambiente.",
       "sources": [
         {
           "path": "workspace/app/apps/api/src/main.ts",
-          "line": 291,
-          "sha256": "480d26a55f441beab55b3dc24e5df39d87c9d0cc82bee1513bcbbfae33f902c6",
-          "status": "changed"
+          "line": 293,
+          "sha256": "82f2f1db402fc32c7e1e98c6493cdade979a1f57f463351a8a604620774b3ca5",
+          "status": "current"
         },
         {
           "path": "workspace/app/apps/api/src/main.ts",
-          "line": 296,
-          "sha256": "480d26a55f441beab55b3dc24e5df39d87c9d0cc82bee1513bcbbfae33f902c6",
-          "status": "changed"
+          "line": 298,
+          "sha256": "82f2f1db402fc32c7e1e98c6493cdade979a1f57f463351a8a604620774b3ca5",
+          "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "ultimo-quadro-do-projeto",
@@ -5583,21 +5584,22 @@
         "cards",
         "project-boards"
       ],
+      "statement": "A exclusão de quadro exige o proprietário. A linha do projeto é bloqueada durante a contagem de quadros restantes, e o último quadro não pode ser excluído.",
       "sources": [
         {
           "path": "workspace/app/apps/api/src/main.ts",
-          "line": 370,
-          "sha256": "480d26a55f441beab55b3dc24e5df39d87c9d0cc82bee1513bcbbfae33f902c6",
-          "status": "changed"
+          "line": 372,
+          "sha256": "82f2f1db402fc32c7e1e98c6493cdade979a1f57f463351a8a604620774b3ca5",
+          "status": "current"
         },
         {
           "path": "workspace/app/apps/api/src/main.ts",
-          "line": 379,
-          "sha256": "480d26a55f441beab55b3dc24e5df39d87c9d0cc82bee1513bcbbfae33f902c6",
-          "status": "changed"
+          "line": 381,
+          "sha256": "82f2f1db402fc32c7e1e98c6493cdade979a1f57f463351a8a604620774b3ca5",
+          "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "facetas-card-versionadas",
@@ -5765,12 +5767,13 @@
         "environment-management",
         "cards"
       ],
+      "statement": "O OAM associa medições a relações arquiteturais por recibos persistidos de fronteira. A agregação respeita produto, Card, quadro, execução, componente, modelo, agente e janela. Bytes desconhecidos permanecem nulos, e eventos de componentes adjacentes não comprovam uma transferência. O Workspace apresenta histórico das conexões e dos componentes, com separação da amostra de eventos e contadores por janela. As fontes assinadas fornecem recursos atuais dos processos de API somente no escopo global. O painel calcula CPU entre amostras contínuas e taxas médias por conexão na janela solicitada.",
       "sources": [
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 437,
-          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041",
-          "status": "changed"
+          "line": 447,
+          "sha256": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22",
+          "status": "current"
         },
         {
           "path": "workspace/app/apps/api/src/architecture-observability.ts",
@@ -5781,11 +5784,11 @@
         {
           "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
           "line": 69,
-          "sha256": "30bb4ea814ee0ddd2b257c7066fd4209d18318c8cc56e66d4d6787fac108febd",
-          "status": "changed"
+          "sha256": "054f3729626f2e6ab90dab8b7faf88f4fe594bebb24ad6e0046a302fdcf964c9",
+          "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "recuperacao-semantica-autorizada",
@@ -5793,6 +5796,7 @@
         "ai",
         "cards"
       ],
+      "statement": "A recuperação semântica local é opcional e exige ai.read, fonte documental expressamente declarada e ausência de resultado lexical/relacional. O provedor recusa similaridade ou margem insuficientes. O Bridge exige política semântica capturada e revalida a autorização do corpus; o replay preserva seleção e o cache é isolado por modelo e escopo. O trabalho de recuperação contextual registra contadores de cache lexical e vetorial, requisições, latência e volumes em recibo operacional separado da identidade determinística. As métricas distinguem ausência de medida e zero. O OAM preserva o modelo E5 versionado, filtros de demanda e retenção operacional de 30 dias. Referências de metadados de pacote declaradas compactam a lista de projeções e revalidam seu hash integral.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/ai/embeddings.ts",
@@ -5826,9 +5830,9 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 419,
-          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041",
-          "status": "changed"
+          "line": 429,
+          "sha256": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22",
+          "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
@@ -5837,7 +5841,7 @@
           "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "historico-conhecimento-versionado",
@@ -5972,6 +5976,7 @@
         "ai",
         "software-development"
       ],
+      "statement": "A recuperação de engenharia usa política explícita do projeto, diagnóstico tipado, limites de tentativas e um run filho idempotente. O agente principal da versão é preservado; o orquestrador pode autorizar especialista ou escalonar modelo por insuficiência comprovada. Efeitos de checkout não verificados, divergências e ações externas encaminham intervenção. A observabilidade correlaciona tentativa e decisão sem corpo do diagnóstico.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/execution-recovery.ts",
@@ -5993,12 +5998,12 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 129,
-          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041",
-          "status": "changed"
+          "line": 139,
+          "sha256": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22",
+          "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "catalogo-agentes-desenvolvimento",
@@ -6053,6 +6058,7 @@
         "local-tools",
         "filesystem"
       ],
+      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação, templates e revisão do conhecimento. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas, cópias equivalentes e fontes desatualizadas do OKE, com hashes e resultados limitados. O OAM agrega bytes efetivamente lidos por inspeção de arquivo e contagens de fontes analisadas ou reaproveitadas em inventários de dependências e planos de revisão OKE, somente a partir de recibos válidos do escopo filtrado. O PSR registra o ciclo de vida de plugins com contadores de elegibilidade, instalação e alinhamento dos ambientes, apresentados no OAM federado. Comandos Git e CLI registram CPU, pico RSS e operações de I/O por recibo quando há medição Linux; o OAM totaliza CPU e conserva o maior pico. O planejamento de validação retorna contagens de provas e fila semântica deduplicada e limitada; as interpretações fora do domínio comprovado requerem revisão.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
@@ -6080,9 +6086,9 @@
         },
         {
           "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
-          "line": 98,
-          "sha256": "0025ba52d64698122dc130e97b04cfbc4070780e7c1255a2f38e6f266cd69440",
-          "status": "changed"
+          "line": 101,
+          "sha256": "949f51c9c46a56985d6e87b49bdbfa9a5cd99e10ac466832482a698a30803df8",
+          "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/process-resource-contract.ts",
@@ -6093,11 +6099,11 @@
         {
           "path": "tools/orbit/predicate-diff.mjs",
           "line": 1,
-          "sha256": "8273e265263025e2b2436aa23ecd2c1ec12f89724184ad21124da975cd4ab770",
+          "sha256": "aa62fcf07e353d821e110950a35eab706e5f056c10a83c935ef39b6a0356e383",
           "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "memoria-operacional-versionada",
@@ -6176,6 +6182,7 @@
       "pluginIds": [
         "ai"
       ],
+      "statement": "A assistência de texto e documental admite política de orçamento por etapa, registra estimativa textual e reserva de saída, bloqueia o despacho quando a estimativa excede o limite e preserva uso parcial ou ausente. Os recibos de atividade são agregados pelo OAM sem expor o conteúdo protegido.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
@@ -6197,12 +6204,12 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 80,
-          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041",
-          "status": "changed"
+          "line": 89,
+          "sha256": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22",
+          "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "consistencia-conhecimento-revisao-tecnica",
@@ -6269,6 +6276,7 @@
         "ai",
         "software-development"
       ],
+      "statement": "O compilador conserva o material obrigatório e as seleções já entregues. O compactor preenche apenas a capacidade restante com parágrafos documentais opcionais, usando busca lexical antes de ranking semântico autorizado. A compactação reutiliza trechos literais com posições e hashes, conserva o recibo de seleção e reaplica a captura sem consulta externa adicional. O OAM registra métodos, tentativas e volumes estimados em bytes UTF-8, com escopo de Card e execução.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/context-compactor.ts",
@@ -6290,30 +6298,31 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 517,
-          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041",
-          "status": "changed"
+          "line": 588,
+          "sha256": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22",
+          "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "ciclo-transacional-de-prompts",
       "pluginIds": [
         "prompts"
       ],
+      "statement": "A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução. A revisão registrada é optativa, consultiva e sequencial no Forge, com orçamento e manifesto próprios, e o executor aceita a capacidade por porta do host. A chave de comentário é reservada e o replay idempotente só devolve a execução ao mesmo autor, tanto na consulta preliminar quanto sob lock transacional.",
       "sources": [
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 35,
-          "sha256": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6",
-          "status": "changed"
+          "line": 28,
+          "sha256": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94",
+          "status": "current"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 81,
-          "sha256": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6",
-          "status": "changed"
+          "line": 74,
+          "sha256": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94",
+          "status": "current"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
@@ -6335,14 +6344,14 @@
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 24,
-          "sha256": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6",
-          "status": "changed"
+          "line": 17,
+          "sha256": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94",
+          "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     }
   ],
-  "fingerprint": "c34c5ad2efc971b9c9e98dc053be6fea1039bc08a284461da324e3f0a921f467",
-  "capturedAt": "2026-12-19T09:31:47.204Z"
+  "fingerprint": "3049424c56c045acd326201dd0493542d7c2c615829a45c5cf1fea9947c60744",
+  "capturedAt": "2026-12-19T09:46:04.725Z"
 }

@@ -140,13 +140,13 @@
       "sources": [
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 437,
-          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041"
+          "line": 447,
+          "sha256": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22"
         },
         {
           "path": "forge/app/apps/api/src/architecture-observability.ts",
-          "line": 176,
-          "sha256": "75a2aa6fec0cb9035d9a9c522adb58cb4e1e83a09f0e04719d137f510e2ec8c7"
+          "line": 179,
+          "sha256": "d45721917637e7301e4577b8eaf6334ac65d525451f63d877fd5dcedb4d4e295"
         }
       ]
     },
@@ -185,8 +185,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 419,
-          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041"
+          "line": 429,
+          "sha256": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22"
         },
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
@@ -329,8 +329,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 129,
-          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041"
+          "line": 139,
+          "sha256": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22"
         }
       ]
     },
@@ -415,7 +415,7 @@
         {
           "path": "tools/orbit/predicate-diff.mjs",
           "line": 1,
-          "sha256": "8273e265263025e2b2436aa23ecd2c1ec12f89724184ad21124da975cd4ab770"
+          "sha256": "aa62fcf07e353d821e110950a35eab706e5f056c10a83c935ef39b6a0356e383"
         }
       ]
     },
@@ -505,8 +505,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 80,
-          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041"
+          "line": 89,
+          "sha256": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22"
         }
       ]
     },
@@ -530,8 +530,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 78,
-          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041"
+          "line": 87,
+          "sha256": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22"
         },
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
@@ -620,8 +620,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 517,
-          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041"
+          "line": 588,
+          "sha256": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22"
         }
       ]
     },
@@ -634,13 +634,13 @@
       "sources": [
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 35,
-          "sha256": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6"
+          "line": 28,
+          "sha256": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 81,
-          "sha256": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6"
+          "line": 74,
+          "sha256": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
@@ -659,8 +659,8 @@
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 24,
-          "sha256": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6"
+          "line": 17,
+          "sha256": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94"
         }
       ]
     },
@@ -674,13 +674,13 @@
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
-          "line": 43,
-          "sha256": "51efae76b6b8f8604c01190ef151ccb96f0a61dc7d5b10b8a85edeb62e95a3cc"
+          "line": 45,
+          "sha256": "3322321572a2075f63493b89fc69c596b0c9042935616245495e958bc654f3ad"
         },
         {
           "path": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
-          "line": 187,
-          "sha256": "51efae76b6b8f8604c01190ef151ccb96f0a61dc7d5b10b8a85edeb62e95a3cc"
+          "line": 189,
+          "sha256": "3322321572a2075f63493b89fc69c596b0c9042935616245495e958bc654f3ad"
         },
         {
           "path": "packages/orbit-core/sql/migrations/330_trello_sync.sql",

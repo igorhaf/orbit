@@ -1755,3 +1755,9 @@ Trello, Pluggy, Google Calendar, autorização Google, Microsoft Graph, Spider e
 As fachadas de Prompts compõem configuração transacional, histórico de Cards, anexos, perguntas, diagnóstico e adaptação de diretórios compartilhados. Defaults de usuário, quadro e Card são relidos sob lock para preservar patches independentes. A escrita e a atualização de etiquetas usam a mesma transação. As fachadas preservam a autoridade de acesso e as políticas de projeto. Workspace exige scaffold aprovado em products para novo projeto e protege os caminhos fixos. Gastro reaproveita a fila durável e conserva o bloqueio de ativação.
 
 [Evidência](<GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json>) · [Recibo](<GOAL_001_PROMPT_CONFIGURATION_KR_RECEIPT.json>).
+
+## 2026-12-19 · GOAL 001 · Análise de decisões e inventário
+
+O analisador compara retornos puros de switch com seletores literais, queda entre casos e break local. Aceita referências const iniciais simples e usa os valores de um parâmetro finito como limites do outro. Duas entradas ilimitadas, efeitos externos e caminhos incompletos requerem revisão. Guardas após possível mutação têm escopo restrito ao operando avaliado. O inventário reutiliza uma árvore sintática na inspeção de tipos e reexportações por conteúdo e extensão.
+
+Base `5ef5efa7`. Evidências em [GOAL_001_DISPATCH_EVIDENCE.json](GOAL_001_DISPATCH_EVIDENCE.json).

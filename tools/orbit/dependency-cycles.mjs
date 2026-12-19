@@ -187,16 +187,16 @@ export function responsibilityLayer(path){
   if(declared)return {layer:declared,authority:'declared-directory'};
   // Framework entry points and view components have explicit presentation/API roles.
   // Files containing host services or mixed responsibilities still require review.
-  if(/(?:\/apps\/web\/|^packages\/orbit-ui\/src\/).*\.tsx$/.test(path))return {layer:'presentation',authority:'framework-view-source'};
+  if(/(?:\/apps\/web\/|^packages\/orbit-ui\/(?:src|app|components|plugins)\/|^packages\/orbit-core\/scaffold\/web\/app\/).*\.tsx$/.test(path))return {layer:'presentation',authority:'framework-view-source'};
   if(/(?:\/apps\/api\/src\/|^packages\/orbit-core\/src\/).*\.controller\.ts$/.test(path))return {layer:'api',authority:'controller-entrypoint'};
   if(/^(?:tools\/orbit|scripts)\//.test(path))return {layer:'engineering',authority:'development-tool-source'};
   return null;
 }
 
 /** Explicit type declarations/imports have no executable layer dependency. */
-export function explicitTypeOnlyModule(ts,filename,text){
+export function explicitTypeOnlyModule(ts,filename,text,parsed){
   if(!/\.[cm]?tsx?$/.test(filename))return false;
-  const source=ts.createSourceFile(filename,text,ts.ScriptTarget.Latest,true);
+  const source=parsed??ts.createSourceFile(filename,text,ts.ScriptTarget.Latest,true);
   const isTypeDeclaration=statement=>ts.isTypeAliasDeclaration(statement)||ts.isInterfaceDeclaration(statement);
   if(source.parseDiagnostics.length||!source.statements.some(statement=>isTypeDeclaration(statement)||ts.isExportDeclaration(statement)&&(statement.isTypeOnly||!!statement.exportClause&&ts.isNamedExports(statement.exportClause)&&statement.exportClause.elements.length>0&&statement.exportClause.elements.every(item=>item.isTypeOnly))))return false;
   return source.statements.every(statement=>{
@@ -212,9 +212,9 @@ export function explicitTypeOnlyModule(ts,filename,text){
 
 /** A pure forwarding module has no local implementation and no import side effects.
  * Its role may be inherited only when every forwarded source resolves to one known layer. */
-export function forwardingSpecifiers(ts,filename,text){
+export function forwardingSpecifiers(ts,filename,text,parsed){
   if(!/\.[cm]?[jt]sx?$/.test(filename))return null;
-  const source=ts.createSourceFile(filename,text,ts.ScriptTarget.Latest,true);
+  const source=parsed??ts.createSourceFile(filename,text,ts.ScriptTarget.Latest,true);
   if(source.parseDiagnostics.length)return null;
   const statements=source.statements.filter(statement=>!ts.isEmptyStatement(statement));
   if(!statements.length||!statements.every(statement=>ts.isExportDeclaration(statement)&&statement.moduleSpecifier&&ts.isStringLiteralLike(statement.moduleSpecifier)))return null;

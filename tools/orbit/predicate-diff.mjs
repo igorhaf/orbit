@@ -51,6 +51,7 @@ function parametersOf(ts, node) {
 function compiler(ts, parameters) {
   let nodes = 0;
   const constants = [...parameters].map(() => []);
+  const aliases = new Map();
   const visit = () => { if (++nodes > maxNodes) reject(); };
   const binary = new Map([
     [ts.SyntaxKind.EqualsEqualsEqualsToken,(a,b)=>a===b], [ts.SyntaxKind.ExclamationEqualsEqualsToken,(a,b)=>a!==b],
@@ -59,19 +60,30 @@ function compiler(ts, parameters) {
   ]);
   const comparisons = new Set([ts.SyntaxKind.LessThanToken,ts.SyntaxKind.LessThanEqualsToken,ts.SyntaxKind.GreaterThanToken,ts.SyntaxKind.GreaterThanEqualsToken]);
   const operand = node => {
+    visit();
+    if (ts.isParenthesizedExpression(node)) return operand(node.expression);
     const constant = literal(ts,node);
     if (constant) return { constant:true, value:constant.value, evaluate:()=>constant.value, kind:typeof constant.value };
     const parameter = ts.isIdentifier(node) ? parameters.get(node.text) : undefined;
+    if (ts.isIdentifier(node) && aliases.has(node.text)) return aliases.get(node.text);
     if (!parameter) reject();
-    return { constant:false, index:parameter.index, kind:parameter.domain.kind, evaluate:values=>values[parameter.index] };
+    return { constant:false, index:parameter.index, kind:parameter.domain.kind, values:parameter.domain.values ?? (parameter.domain.kind === 'boolean' ? [false,true] : null), evaluate:values=>values[parameter.index] };
+  };
+  // A finite opposite operand supplies every boundary needed by an unbounded input.
+  const recordBoundaries = (input, opposite) => {
+    if (input.constant || input.values) return;
+    if (opposite.constant) constants[input.index].push(opposite.value);
+    else if (opposite.values) constants[input.index].push(...opposite.values);
+    else reject();
   };
   function boolean(node) {
     visit();
     if (ts.isParenthesizedExpression(node)) return boolean(node.expression);
     if (node.kind === ts.SyntaxKind.TrueKeyword || node.kind === ts.SyntaxKind.FalseKeyword) return () => node.kind === ts.SyntaxKind.TrueKeyword;
-    if (ts.isIdentifier(node) && parameters.get(node.text)?.domain.kind === 'boolean') {
-      const index = parameters.get(node.text).index;
-      return values => values[index];
+    if (ts.isIdentifier(node)) {
+      const reference = operand(node);
+      if (reference.kind !== 'boolean') reject();
+      return reference.evaluate;
     }
     if (ts.isPrefixUnaryExpression(node) && node.operator === ts.SyntaxKind.ExclamationToken) {
       const expression = boolean(node.operand); return values => !expression(values);
@@ -85,10 +97,9 @@ function compiler(ts, parameters) {
     const evaluate = binary.get(op);
     if (!evaluate) reject();
     const left = operand(node.left), right = operand(node.right);
-    // Cross-parameter comparisons require a relational partition, not independent cells.
-    if ((!left.constant && !right.constant) || left.kind !== right.kind || comparisons.has(op) && left.kind !== 'number') reject();
-    if (!left.constant) constants[left.index].push(right.value);
-    if (!right.constant) constants[right.index].push(left.value);
+    if (left.kind !== right.kind || comparisons.has(op) && left.kind !== 'number') reject();
+    recordBoundaries(left,right);
+    recordBoundaries(right,left);
     return values=>evaluate(left.evaluate(values),right.evaluate(values));
   }
   function outcome(node) {
@@ -96,29 +107,81 @@ function compiler(ts, parameters) {
     if (ts.isParenthesizedExpression(node)) return outcome(node.expression);
     const constant = literal(ts,node);
     if (constant) return () => constant.value;
+    if (ts.isIdentifier(node) && aliases.get(node.text)?.constant) return aliases.get(node.text).evaluate;
     if (ts.isConditionalExpression(node)) {
       const condition=boolean(node.condition),yes=outcome(node.whenTrue),no=outcome(node.whenFalse);
       return values=>condition(values)?yes(values):no(values);
     }
     return boolean(node);
   }
-  function statement(node, fallthrough) {
+  function switchStatement(node, fallthrough) {
+    const discriminant = operand(node.expression);
+    const cases = [];
+    let tail = fallthrough;
+    let fallback = fallthrough;
+    let hasDefault = false;
+    const clauses = node.caseBlock.clauses;
+    // Each clause continues at the next clause unless it returns or breaks.
+    for (let index = clauses.length - 1; index >= 0; index--) {
+      visit();
+      const clause = clauses[index];
+      tail = statements(clause.statements, tail, fallthrough);
+      if (!tail) reject();
+      if (ts.isDefaultClause(clause)) {
+        if (hasDefault) reject();
+        hasDefault = true;
+        fallback = tail;
+      } else {
+        const selector = literal(ts,clause.expression);
+        if (!selector) reject();
+        if (discriminant.kind !== typeof selector.value) continue;
+        recordBoundaries(discriminant,{constant:true,value:selector.value});
+        cases.push({value:selector.value,evaluate:tail});
+      }
+    }
+    if (!fallback) reject();
+    cases.reverse();
+    return values => {
+      const selected = discriminant.evaluate(values);
+      const clause = cases.find(entry => entry.value === selected);
+      return (clause?.evaluate ?? fallback)(values);
+    };
+  }
+  function statement(node, fallthrough, breakTarget) {
     visit();
-    if (ts.isBlock(node)) return statements(node.statements,fallthrough);
+    if (ts.isBlock(node)) return statements(node.statements,fallthrough,breakTarget);
     if (ts.isReturnStatement(node) && node.expression) return outcome(node.expression);
+    if (ts.isBreakStatement(node) && !node.label && breakTarget) return breakTarget;
+    if (ts.isSwitchStatement(node)) return switchStatement(node,fallthrough);
     if (ts.isIfStatement(node)) {
-      const condition=boolean(node.expression),yes=statement(node.thenStatement,fallthrough),no=node.elseStatement?statement(node.elseStatement,fallthrough):fallthrough;
+      const condition=boolean(node.expression),yes=statement(node.thenStatement,fallthrough,breakTarget),no=node.elseStatement?statement(node.elseStatement,fallthrough,breakTarget):fallthrough;
       if (!yes || !no) reject();
       return values=>condition(values)?yes(values):no(values);
     }
     reject();
   }
-  function statements(list,fallthrough) {
+  function statements(list,fallthrough,breakTarget,start=0) {
     let tail=fallthrough;
-    for(let index=list.length-1;index>=0;index--)tail=statement(list[index],tail);
+    for(let index=list.length-1;index>=start;index--)tail=statement(list[index],tail,breakTarget);
     return tail;
   }
-  return {constants,boolean,outcome,statement};
+  function body(node) {
+    if (!ts.isBlock(node)) return outcome(node);
+    // Only leading immutable bindings can be inlined without tracking lexical scope.
+    let start = 0;
+    while (start < node.statements.length && ts.isVariableStatement(node.statements[start])) {
+      const declarations = node.statements[start++].declarationList;
+      if (!(declarations.flags & ts.NodeFlags.Const)) reject();
+      for (const declaration of declarations.declarations) {
+        visit();
+        const { name, initializer } = declaration;
+        if (!ts.isIdentifier(name) || !initializer || parameters.has(name.text) || aliases.has(name.text)) reject();
+        aliases.set(name.text,operand(initializer));
+      }
+    }
+    return statements(node.statements,null,null,start);
+  }
+  return {constants,boolean,body};
 }
 
 function attempt(task) {
@@ -150,7 +213,7 @@ export function predicateProfile(ts,node,tree,print) {
   const domains=parameters?[...parameters.values()].map(item=>item.domain):null;
   const capture=(compileNode,mode)=>parameters?attempt(()=>{
     const compiled=compiler(ts,parameters);
-    const evaluate=mode==='guard'?compiled.boolean(compileNode):ts.isBlock(compileNode)?compiled.statement(compileNode,null):compiled.outcome(compileNode);
+    const evaluate=mode==='guard'?compiled.boolean(compileNode):compiled.body(compileNode);
     return evaluate?{domains,constants:compiled.constants,evaluate}:null;
   }):null;
   const body=capture(node.body,'outcome'),guards=[];let visited=0;
@@ -160,7 +223,10 @@ export function predicateProfile(ts,node,tree,print) {
       const condition=ts.isIfStatement(current)?current.expression:current.condition;
       const yes=ts.isIfStatement(current)?current.thenStatement:current.whenTrue;
       const no=ts.isIfStatement(current)?current.elseStatement:current.whenFalse;
-      const proof=capture(condition,'guard'),operand=singleOperand(ts,condition,print);
+      // Later guards can see reassigned or shadowed parameters in an effectful body.
+      const atEntry=current===node.body||ts.isBlock(node.body)&&(
+        current===node.body.statements[0]||ts.isReturnStatement(node.body.statements[0]??node.body)&&current===node.body.statements[0].expression);
+      const proof=atEntry?capture(condition,'guard'):null,operand=singleOperand(ts,condition,print);
       if(proof||operand)guards.push({path,condition:print(condition),branches:JSON.stringify([print(yes),print(no)]),line:tree.getLineAndCharacterOfPosition(condition.getStart(tree)).line+1,proof,operand});
     }
     if(ts.isReturnStatement(current)&&current.expression||current===node.body&&!ts.isBlock(current)){

@@ -435,6 +435,15 @@ test('pure forwarding modules inherit one verified layer and reveal indirect bou
 });
 
 
+test('canonical views and scaffold entries use the presentation layer of their projections', () => {
+  for (const path of ['packages/orbit-ui/app/search/page.tsx', 'packages/orbit-ui/components/auth-token-screen.tsx',
+    'packages/orbit-ui/plugins/ai/card-ai.tsx', 'packages/orbit-core/scaffold/web/app/layout.tsx']) {
+    assert.equal(responsibilityLayer(path)?.layer, 'presentation', path);
+  }
+  assert.equal(responsibilityLayer('packages/orbit-ui/plugins/ai/transport.ts'), null);
+  assert.equal(responsibilityLayer('packages/orbit-ui/unknown/file.tsx'), null);
+});
+
 test('reviewed non-TypeScript assets have explicit responsibility without inventing imports',()=>{
   const cases = {
     'packages/orbit-ui/src/app/globals.css':'presentation',

@@ -150,7 +150,7 @@ function computedModuleSummary(sites){
  * Reuse parsing in the same observation across identical shared projections. */
 function importScanner(root, knownPaths, collectDeclarations=false) {
   const ts=parser(root), parsed=new Map(),digests=new Map(),declarationCache=new Map(),declarationsByFile=new Map();
-  const typeOnlyCache=new Map(),forwardingCache=new Map(),computedCache=new Map(),computedByFile=new Map();
+  const roleCache=new Map(),computedCache=new Map(),computedByFile=new Map();
   let files=0,reused=0;
   return {
     inspect(file){
@@ -176,25 +176,22 @@ function importScanner(root, knownPaths, collectDeclarations=false) {
     },
     computedSites(){return [...computedByFile].flatMap(([file,sites])=>sites.map(site=>({from:slash(relative(root,file)),...site})));},
     digest(file){return digests.get(file);},
-    explicitTypeOnly(file){
-      const digest=digests.get(file);if(!digest)return false;
-      const key=digest+':'+extname(file);
-      if(!typeOnlyCache.has(key)){
-        const content=readFileSync(file,'utf8');
-        if(createHash('sha256').update(content).digest('hex')!==digest)throw new Error(`Source changed during role inspection: ${slash(relative(root,file))}`);
-        typeOnlyCache.set(key,explicitTypeOnlyModule(ts,file,content));
+    moduleRole(file) {
+      const digest = digests.get(file);
+      if (!digest || !/\.[cm]?[jt]sx?$/.test(file)) return {};
+      const key = digest + ':' + extname(file);
+      if (!roleCache.has(key)) {
+        const content = readFileSync(file, 'utf8');
+        if (createHash('sha256').update(content).digest('hex') !== digest) {
+          throw new Error(`Source changed during role inspection: ${slash(relative(root,file))}`);
+        }
+        // Inspect both roles in one parse. Keep only the facts across projections.
+        const tree = ts.createSourceFile(file, content, ts.ScriptTarget.Latest, true);
+        const typeOnly = explicitTypeOnlyModule(ts, file, content, tree);
+        const forwarding = typeOnly ? null : forwardingSpecifiers(ts, file, content, tree);
+        roleCache.set(key, {typeOnly, forwarding});
       }
-      return typeOnlyCache.get(key);
-    },
-    forwarding(file){
-      const digest=digests.get(file);if(!digest)return null;
-      const key=digest+':'+extname(file);
-      if(!forwardingCache.has(key)){
-        const content=readFileSync(file,'utf8');
-        if(createHash('sha256').update(content).digest('hex')!==digest)throw new Error(`Source changed during role inspection: ${slash(relative(root,file))}`);
-        forwardingCache.set(key,forwardingSpecifiers(ts,file,content));
-      }
-      return forwardingCache.get(key);
+      return roleCache.get(key);
     },
     declarations(file){return declarationsByFile.get(file)||[];},
     declarationCounts(){return {files:declarationsByFile.size,parsed:declarationCache.size};},
@@ -995,9 +992,17 @@ export function dependencyInventory(root,config,{runtime,path,details=false,proj
   const reviewGroups=new Map(),reviewByPath=new Map(),forwarding=new Map();
   let unobservedRoles=0;
   for(const node of nodes.values()){
-    const source=canonical(node.path),role=responsibilityLayer(source)??(scan.explicitTypeOnly(resolve(root,source))?{layer:'declarations',authority:'explicit-type-module'}:null);
-    if(role){node.responsibilityLayer=role;continue;}
-    const specifiers=scan.forwarding(resolve(root,source));
+    const source = canonical(node.path);
+    const role = responsibilityLayer(source);
+    if (role) {
+      node.responsibilityLayer = role;
+      continue;
+    }
+    const {typeOnly, forwarding:specifiers} = scan.moduleRole(resolve(root, source));
+    if (typeOnly) {
+      node.responsibilityLayer = {layer:'declarations',authority:'explicit-type-module'};
+      continue;
+    }
     if(specifiers){const group=forwarding.get(source)||{sites:[],specifiers};group.sites.push(node.path);forwarding.set(source,group);}
   }
   const inferredForwarders=resolveForwardingRoles(nodes,edges,forwarding);

@@ -8,7 +8,7 @@
     "parsed": 808,
     "reused": 1879
   },
-  "sourceFingerprint": "adfa716963c88e41535ebf3363c4371f6debac48c8b9feb72ab882098fc9c6b0",
+  "sourceFingerprint": "bcd42c71878d1064484f0bccdc91a1caa88095ad4b0eb24cb0c81f23ca8408d7",
   "nodes": 4309,
   "edges": 11254,
   "edgeCounts": {
@@ -1248,10 +1248,10 @@
   },
   "responsibilityReview": {
     "inferredForwarders": 5,
-    "sourceSites": 1354,
-    "distinctSources": 425,
+    "sourceSites": 1317,
+    "distinctSources": 416,
     "unobservedNodes": 0,
-    "avoidedDuplicateReviews": 929,
+    "avoidedDuplicateReviews": 901,
     "groups": [
       {
         "source": "packages/orbit-core/src/execution/registries.ts",
@@ -1976,25 +1976,6 @@
         "outgoing": 33
       },
       {
-        "source": "packages/orbit-ui/app/inbox/page.tsx",
-        "sites": [
-          "forge/app/apps/web/app/inbox/page.tsx",
-          "packages/orbit-ui/app/inbox/page.tsx",
-          "products/gastro-oceanica/app/apps/web/app/inbox/page.tsx",
-          "products/rumo/app/apps/web/app/inbox/page.tsx",
-          "workspace/app/apps/web/app/inbox/page.tsx"
-        ],
-        "owners": [
-          "@orbit/ui-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 0,
-        "outgoing": 41
-      },
-      {
         "source": "packages/orbit-core/src/execution/discovery-review-access-host.ts",
         "sites": [
           "forge/app/apps/api/src/execution/discovery-review-access-host.ts",
@@ -2176,25 +2157,6 @@
         ],
         "owners": [
           "@orbit/core-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 4,
-        "outgoing": 33
-      },
-      {
-        "source": "packages/orbit-ui/components/orbit-inbox-panel.tsx",
-        "sites": [
-          "forge/app/apps/web/components/orbit-inbox-panel.tsx",
-          "packages/orbit-ui/components/orbit-inbox-panel.tsx",
-          "products/gastro-oceanica/app/apps/web/components/orbit-inbox-panel.tsx",
-          "products/rumo/app/apps/web/components/orbit-inbox-panel.tsx",
-          "workspace/app/apps/web/components/orbit-inbox-panel.tsx"
-        ],
-        "owners": [
-          "@orbit/ui-source",
           "dev",
           "gastro-oceanica",
           "prod",
@@ -2679,25 +2641,6 @@
         "outgoing": 20
       },
       {
-        "source": "packages/orbit-ui/plugins/ai/card-ai.tsx",
-        "sites": [
-          "forge/app/apps/web/plugins/ai/card-ai.tsx",
-          "packages/orbit-ui/plugins/ai/card-ai.tsx",
-          "products/gastro-oceanica/app/apps/web/plugins/ai/card-ai.tsx",
-          "products/rumo/app/apps/web/plugins/ai/card-ai.tsx",
-          "workspace/app/apps/web/plugins/ai/card-ai.tsx"
-        ],
-        "owners": [
-          "@orbit/ui-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 10,
-        "outgoing": 20
-      },
-      {
         "source": "packages/orbit-core/src/alexa-orbit/alexa-orbit.plugin.ts",
         "sites": [
           "forge/app/apps/api/src/alexa-orbit/alexa-orbit.plugin.ts",
@@ -2810,25 +2753,6 @@
         ],
         "incoming": 10,
         "outgoing": 18
-      },
-      {
-        "source": "packages/orbit-ui/app/search/page.tsx",
-        "sites": [
-          "forge/app/apps/web/app/search/page.tsx",
-          "packages/orbit-ui/app/search/page.tsx",
-          "products/gastro-oceanica/app/apps/web/app/search/page.tsx",
-          "products/rumo/app/apps/web/app/search/page.tsx",
-          "workspace/app/apps/web/app/search/page.tsx"
-        ],
-        "owners": [
-          "@orbit/ui-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 0,
-        "outgoing": 28
       },
       {
         "source": "packages/orbit-cards/src/card-types-base.ts",
@@ -3971,25 +3895,6 @@
         "outgoing": 0
       },
       {
-        "source": "packages/orbit-ui/components/delivery-project-settings.tsx",
-        "sites": [
-          "forge/app/apps/web/components/delivery-project-settings.tsx",
-          "packages/orbit-ui/components/delivery-project-settings.tsx",
-          "products/gastro-oceanica/app/apps/web/components/delivery-project-settings.tsx",
-          "products/rumo/app/apps/web/components/delivery-project-settings.tsx",
-          "workspace/app/apps/web/components/delivery-project-settings.tsx"
-        ],
-        "owners": [
-          "@orbit/ui-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 4,
-        "outgoing": 10
-      },
-      {
         "source": "packages/orbit-core/src/branding-seed.ts",
         "sites": [
           "forge/app/apps/api/src/branding-seed.ts",
@@ -4045,25 +3950,6 @@
         ],
         "incoming": 13,
         "outgoing": 0
-      },
-      {
-        "source": "packages/orbit-ui/plugins/workspaces/WebhooksPanel.tsx",
-        "sites": [
-          "forge/app/apps/web/plugins/workspaces/WebhooksPanel.tsx",
-          "packages/orbit-ui/plugins/workspaces/WebhooksPanel.tsx",
-          "products/gastro-oceanica/app/apps/web/plugins/workspaces/WebhooksPanel.tsx",
-          "products/rumo/app/apps/web/plugins/workspaces/WebhooksPanel.tsx",
-          "workspace/app/apps/web/plugins/workspaces/WebhooksPanel.tsx"
-        ],
-        "owners": [
-          "@orbit/ui-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 3,
-        "outgoing": 10
       },
       {
         "source": "packages/orbit-core/src/orbit-architecture-prompt.ts",
@@ -4247,25 +4133,6 @@
         ],
         "owners": [
           "@orbit/core-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 5,
-        "outgoing": 5
-      },
-      {
-        "source": "packages/orbit-ui/components/auth-token-screen.tsx",
-        "sites": [
-          "forge/app/apps/web/components/auth-token-screen.tsx",
-          "packages/orbit-ui/components/auth-token-screen.tsx",
-          "products/gastro-oceanica/app/apps/web/components/auth-token-screen.tsx",
-          "products/rumo/app/apps/web/components/auth-token-screen.tsx",
-          "workspace/app/apps/web/components/auth-token-screen.tsx"
-        ],
-        "owners": [
-          "@orbit/ui-source",
           "dev",
           "gastro-oceanica",
           "prod",
@@ -7281,17 +7148,6 @@
         "outgoing": 0
       },
       {
-        "source": "packages/orbit-core/scaffold/web/app/layout.tsx",
-        "sites": [
-          "packages/orbit-core/scaffold/web/app/layout.tsx"
-        ],
-        "owners": [
-          "@orbit/core-source"
-        ],
-        "incoming": 0,
-        "outgoing": 1
-      },
-      {
         "source": "packages/orbit-core/src/execution/editorial-authorization-snapshot.ts",
         "sites": [
           "packages/orbit-core/src/execution/editorial-authorization-snapshot.ts"
@@ -7562,17 +7418,6 @@
         ],
         "owners": [
           "dev"
-        ],
-        "incoming": 0,
-        "outgoing": 0
-      },
-      {
-        "source": "packages/orbit-core/scaffold/web/app/page.tsx",
-        "sites": [
-          "packages/orbit-core/scaffold/web/app/page.tsx"
-        ],
-        "owners": [
-          "@orbit/core-source"
         ],
         "incoming": 0,
         "outgoing": 0
@@ -71874,43 +71719,43 @@
           "file": "tools/orbit/catalog.mjs",
           "kind": "function",
           "name": "diagnosePlugins",
-          "line": 474
+          "line": 471
         },
         {
           "file": "tools/orbit/catalog.mjs",
           "kind": "function",
           "name": "catalogRuntime",
-          "line": 540
+          "line": 537
         },
         {
           "file": "tools/orbit/catalog.mjs",
           "kind": "function",
           "name": "buildCatalog",
-          "line": 614
+          "line": 611
         },
         {
           "file": "tools/orbit/catalog.mjs",
           "kind": "function",
           "name": "analyzeImpact",
-          "line": 651
+          "line": 648
         },
         {
           "file": "tools/orbit/catalog.mjs",
           "kind": "function",
           "name": "execute",
-          "line": 782
+          "line": 779
         },
         {
           "file": "tools/orbit/catalog.mjs",
           "kind": "function",
           "name": "runtimeImports",
-          "line": 812
+          "line": 809
         },
         {
           "file": "tools/orbit/catalog.mjs",
           "kind": "function",
           "name": "dependencyInventory",
-          "line": 820
+          "line": 817
         },
         {
           "file": "tools/orbit/consistency.mjs",
@@ -72522,13 +72367,13 @@
           "file": "tools/orbit/predicate-diff.mjs",
           "kind": "function",
           "name": "predicateProfile",
-          "line": 147
+          "line": 210
         },
         {
           "file": "tools/orbit/predicate-diff.mjs",
           "kind": "function",
           "name": "comparePredicateProfiles",
-          "line": 218
+          "line": 284
         },
         {
           "file": "tools/orbit/preflight.mjs",
@@ -131059,31 +130904,31 @@
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "diagnosePlugins",
-            "line": 474
+            "line": 471
           },
           {
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "catalogRuntime",
-            "line": 540
+            "line": 537
           },
           {
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "buildCatalog",
-            "line": 614
+            "line": 611
           },
           {
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "analyzeImpact",
-            "line": 651
+            "line": 648
           },
           {
             "file": "tools/orbit/catalog.mjs",
             "kind": "function",
             "name": "execute",
-            "line": 782
+            "line": 779
           }
         ],
         "routeSample": [],
@@ -144203,8 +144048,8 @@
       "reusedAnalyses": 0
     },
     "responsibilityCoverage": {
-      "classified": 2955,
-      "unclassified": 1354,
+      "classified": 2992,
+      "unclassified": 1317,
       "roles": {
         "infrastructure": 835,
         "ports": 125,
@@ -144214,7 +144059,7 @@
         "application": 70,
         "api": 24,
         "test": 829,
-        "presentation": 711,
+        "presentation": 748,
         "engineering": 74
       },
       "authorities": {
@@ -144225,7 +144070,7 @@
         "controller-entrypoint": 24,
         "typescript-declaration": 27,
         "test-source-convention": 829,
-        "framework-view-source": 567,
+        "framework-view-source": 604,
         "stylesheet-source": 7,
         "reviewed-data-source": 1,
         "development-tool-source": 74,
@@ -146615,7 +146460,11 @@
     {
       "path": "forge/app/apps/web/components/auth-token-screen.tsx",
       "owner": "dev",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "forge/app/apps/web/components/branding.tsx",
@@ -146998,7 +146847,11 @@
     {
       "path": "forge/app/apps/web/app/inbox/page.tsx",
       "owner": "dev",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "forge/app/apps/web/components/modal.tsx",
@@ -147237,7 +147090,11 @@
     {
       "path": "forge/app/apps/web/components/delivery-project-settings.tsx",
       "owner": "dev",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "forge/app/apps/web/components/email-change-form.tsx",
@@ -147296,7 +147153,11 @@
     {
       "path": "forge/app/apps/web/app/search/page.tsx",
       "owner": "dev",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "forge/app/apps/web/app/tools/page.tsx",
@@ -147450,7 +147311,11 @@
     {
       "path": "forge/app/apps/web/plugins/ai/card-ai.tsx",
       "owner": "dev",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "forge/app/apps/web/components/card-attachments.tsx",
@@ -147716,7 +147581,11 @@
     {
       "path": "forge/app/apps/web/components/orbit-inbox-panel.tsx",
       "owner": "dev",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "forge/app/apps/web/components/plugin-navigation.tsx",
@@ -147993,7 +147862,11 @@
     {
       "path": "forge/app/apps/web/plugins/workspaces/WebhooksPanel.tsx",
       "owner": "dev",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "forge/app/apps/web/plugins/workspaces/WorkspaceBrandingSettings.tsx",
@@ -148208,7 +148081,11 @@
     {
       "path": "packages/orbit-core/scaffold/web/app/layout.tsx",
       "owner": "@orbit/core-source",
-      "layer": "shared"
+      "layer": "shared",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "packages/orbit-core/scaffold/web/app/globals.css",
@@ -148222,7 +148099,11 @@
     {
       "path": "packages/orbit-core/scaffold/web/app/page.tsx",
       "owner": "@orbit/core-source",
-      "layer": "shared"
+      "layer": "shared",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "packages/orbit-core/scaffold/web/next.config.ts",
@@ -150205,37 +150086,65 @@
     {
       "path": "packages/orbit-ui/app/inbox/page.tsx",
       "owner": "@orbit/ui-source",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "packages/orbit-ui/app/search/page.tsx",
       "owner": "@orbit/ui-source",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "packages/orbit-ui/components/auth-token-screen.tsx",
       "owner": "@orbit/ui-source",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "packages/orbit-ui/components/delivery-project-settings.tsx",
       "owner": "@orbit/ui-source",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "packages/orbit-ui/components/orbit-inbox-panel.tsx",
       "owner": "@orbit/ui-source",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "packages/orbit-ui/plugins/ai/card-ai.tsx",
       "owner": "@orbit/ui-source",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "packages/orbit-ui/plugins/workspaces/WebhooksPanel.tsx",
       "owner": "@orbit/ui-source",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "packages/orbit-ui/src/app/auth/[mode]/page.tsx",
@@ -153600,7 +153509,11 @@
     {
       "path": "products/gastro-oceanica/app/apps/web/components/auth-token-screen.tsx",
       "owner": "gastro-oceanica",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "products/gastro-oceanica/app/apps/web/components/branding.tsx",
@@ -153885,7 +153798,11 @@
     {
       "path": "products/gastro-oceanica/app/apps/web/app/inbox/page.tsx",
       "owner": "gastro-oceanica",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "products/gastro-oceanica/app/apps/web/components/card-execution.tsx",
@@ -154124,7 +154041,11 @@
     {
       "path": "products/gastro-oceanica/app/apps/web/components/delivery-project-settings.tsx",
       "owner": "gastro-oceanica",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "products/gastro-oceanica/app/apps/web/components/email-change-form.tsx",
@@ -154201,7 +154122,11 @@
     {
       "path": "products/gastro-oceanica/app/apps/web/app/search/page.tsx",
       "owner": "gastro-oceanica",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "products/gastro-oceanica/app/apps/web/app/tools/page.tsx",
@@ -154382,7 +154307,11 @@
     {
       "path": "products/gastro-oceanica/app/apps/web/plugins/ai/card-ai.tsx",
       "owner": "gastro-oceanica",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "products/gastro-oceanica/app/apps/web/components/card-attachments.tsx",
@@ -154666,7 +154595,11 @@
     {
       "path": "products/gastro-oceanica/app/apps/web/components/orbit-inbox-panel.tsx",
       "owner": "gastro-oceanica",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "products/gastro-oceanica/app/apps/web/plugins/record-cards/RecordBoardContext.tsx",
@@ -155024,7 +154957,11 @@
     {
       "path": "products/gastro-oceanica/app/apps/web/plugins/workspaces/WebhooksPanel.tsx",
       "owner": "gastro-oceanica",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "products/gastro-oceanica/app/apps/web/plugins/workspaces/WorkspaceBrandingSettings.tsx",
@@ -157534,7 +157471,11 @@
     {
       "path": "products/rumo/app/apps/web/components/auth-token-screen.tsx",
       "owner": "rumo",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "products/rumo/app/apps/web/components/branding.tsx",
@@ -157899,7 +157840,11 @@
     {
       "path": "products/rumo/app/apps/web/app/inbox/page.tsx",
       "owner": "rumo",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "products/rumo/app/apps/web/components/modal.tsx",
@@ -158138,7 +158083,11 @@
     {
       "path": "products/rumo/app/apps/web/components/delivery-project-settings.tsx",
       "owner": "rumo",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "products/rumo/app/apps/web/components/email-change-form.tsx",
@@ -158197,7 +158146,11 @@
     {
       "path": "products/rumo/app/apps/web/app/search/page.tsx",
       "owner": "rumo",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "products/rumo/app/apps/web/app/tools/page.tsx",
@@ -158360,7 +158313,11 @@
     {
       "path": "products/rumo/app/apps/web/plugins/ai/card-ai.tsx",
       "owner": "rumo",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "products/rumo/app/apps/web/components/card-attachments.tsx",
@@ -158599,7 +158556,11 @@
     {
       "path": "products/rumo/app/apps/web/components/orbit-inbox-panel.tsx",
       "owner": "rumo",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "products/rumo/app/apps/web/components/plugin-navigation.tsx",
@@ -158871,7 +158832,11 @@
     {
       "path": "products/rumo/app/apps/web/plugins/workspaces/WebhooksPanel.tsx",
       "owner": "rumo",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "products/rumo/app/apps/web/plugins/workspaces/WorkspaceBrandingSettings.tsx",
@@ -161587,7 +161552,11 @@
     {
       "path": "workspace/app/apps/web/components/auth-token-screen.tsx",
       "owner": "prod",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "workspace/app/apps/web/app/auth/social/callback/page.tsx",
@@ -161997,7 +161966,11 @@
     {
       "path": "workspace/app/apps/web/app/inbox/page.tsx",
       "owner": "prod",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "workspace/app/apps/web/components/modal.tsx",
@@ -162290,7 +162263,11 @@
     {
       "path": "workspace/app/apps/web/components/delivery-project-settings.tsx",
       "owner": "prod",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "workspace/app/apps/web/components/email-change-form.tsx",
@@ -162412,7 +162389,11 @@
     {
       "path": "workspace/app/apps/web/app/search/page.tsx",
       "owner": "prod",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "workspace/app/apps/web/app/spider-operations/page.tsx",
@@ -162570,7 +162551,11 @@
     {
       "path": "workspace/app/apps/web/plugins/ai/card-ai.tsx",
       "owner": "prod",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "workspace/app/apps/web/components/card-attachments.tsx",
@@ -162809,7 +162794,11 @@
     {
       "path": "workspace/app/apps/web/components/orbit-inbox-panel.tsx",
       "owner": "prod",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "workspace/app/apps/web/components/plugin-navigation.tsx",
@@ -163132,7 +163121,11 @@
     {
       "path": "workspace/app/apps/web/plugins/workspaces/WebhooksPanel.tsx",
       "owner": "prod",
-      "layer": "presentation"
+      "layer": "presentation",
+      "responsibilityLayer": {
+        "layer": "presentation",
+        "authority": "framework-view-source"
+      }
     },
     {
       "path": "workspace/app/apps/web/plugins/workspaces/WorkspaceBrandingSettings.tsx",
@@ -244908,5 +244901,5 @@
     }
   ],
   "unresolvedLocal": [],
-  "capturedAt": "2026-12-19T09:33:40.328026+00:00"
+  "capturedAt": "2026-12-19T09:44:23.412Z"
 }

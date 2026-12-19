@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "runtime": "dev",
   "directory": "Data Doc/Functional Catalog/dev",
-  "sourceCommit": "fb0866efd0632431bcf2237549034e1bda19210d",
+  "sourceCommit": "5ef5efa795109575c860080d64d100211fd97609",
   "coreSourceVersion": "1.19.212",
   "coreApi": {
     "version": "1.0.1",
@@ -10477,21 +10477,22 @@
       "pluginIds": [
         "cards"
       ],
+      "statement": "Forge agrega observações de conexão a partir dos recibos persistidos, preservando os filtros autorizados e as medições ausentes. Recebe metadados das fontes assinadas e rejeita conexões não reconhecidas ou duplicadas; os corpos da execução não cruzam a fronteira de observabilidade. As fontes assinadas fornecem recursos atuais dos processos de API somente no escopo global. O painel calcula CPU entre amostras contínuas e taxas médias por conexão na janela solicitada.",
       "sources": [
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 437,
-          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041",
-          "status": "changed"
+          "line": 447,
+          "sha256": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22",
+          "status": "current"
         },
         {
           "path": "forge/app/apps/api/src/architecture-observability.ts",
-          "line": 176,
-          "sha256": "75a2aa6fec0cb9035d9a9c522adb58cb4e1e83a09f0e04719d137f510e2ec8c7",
-          "status": "changed"
+          "line": 179,
+          "sha256": "d45721917637e7301e4577b8eaf6334ac65d525451f63d877fd5dcedb4d4e295",
+          "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "recuperacao-semantica-autorizada",
@@ -10499,6 +10500,7 @@
         "ai",
         "cards"
       ],
+      "statement": "A recuperação semântica local é opcional e exige ai.read, fonte documental expressamente declarada e ausência de resultado lexical/relacional. O provedor recusa similaridade ou margem insuficientes. O Bridge exige política semântica capturada e revalida a autorização do corpus; o replay preserva seleção e o cache é isolado por modelo e escopo. O trabalho de recuperação contextual registra contadores de cache lexical e vetorial, requisições, latência e volumes em recibo operacional separado da identidade determinística. As métricas distinguem ausência de medida e zero. O OAM preserva o modelo E5 versionado, filtros de demanda e retenção operacional de 30 dias. Referências de metadados de pacote declaradas compactam a lista de projeções e revalidam seu hash integral.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/ai/embeddings.ts",
@@ -10532,9 +10534,9 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 419,
-          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041",
-          "status": "changed"
+          "line": 429,
+          "sha256": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22",
+          "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
@@ -10543,7 +10545,7 @@
           "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "historico-conhecimento-versionado",
@@ -10678,6 +10680,7 @@
         "ai",
         "software-development"
       ],
+      "statement": "A recuperação de engenharia usa política explícita do projeto, diagnóstico tipado, limites de tentativas e um run filho idempotente. O agente principal da versão é preservado; o orquestrador pode autorizar especialista ou escalonar modelo por insuficiência comprovada. Efeitos de checkout não verificados, divergências e ações externas encaminham intervenção. A observabilidade correlaciona tentativa e decisão sem corpo do diagnóstico.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/execution-recovery.ts",
@@ -10699,12 +10702,12 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 129,
-          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041",
-          "status": "changed"
+          "line": 139,
+          "sha256": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22",
+          "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "catalogo-agentes-desenvolvimento",
@@ -10800,7 +10803,7 @@
         {
           "path": "tools/orbit/predicate-diff.mjs",
           "line": 1,
-          "sha256": "8273e265263025e2b2436aa23ecd2c1ec12f89724184ad21124da975cd4ab770",
+          "sha256": "aa62fcf07e353d821e110950a35eab706e5f056c10a83c935ef39b6a0356e383",
           "status": "current"
         }
       ],
@@ -10883,6 +10886,7 @@
       "pluginIds": [
         "ai"
       ],
+      "statement": "A assistência de texto e documental admite política de orçamento por etapa, registra estimativa textual e reserva de saída, bloqueia o despacho quando a estimativa excede o limite e preserva uso parcial ou ausente. Os recibos de atividade são agregados pelo OAM sem expor o conteúdo protegido.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
@@ -10904,12 +10908,12 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 80,
-          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041",
-          "status": "changed"
+          "line": 89,
+          "sha256": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22",
+          "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "orcamento-planejamento-interativo",
@@ -10917,6 +10921,7 @@
         "ai",
         "codex-ide"
       ],
+      "statement": "O planejamento interativo do Forge estima o contexto visível, valida a política de orçamento por etapa e registra o consumo acumulado do protocolo App Server somente quando há baseline confirmada por turno. Recebendo evidência de excesso, solicita interrupção uma única vez. As medições ausentes permanecem desconhecidas no OAM. O histórico de tentativas admitidas é consultado por ator, projeto e thread; recusas anteriores ao envio não contam. Limites cumulativos e de tentativas são avaliados antes de enviar, a reserva automática respeita o saldo e a gravação do recibo planejado precede o despacho. Turnos legados sem recibo mantêm consumo desconhecido.",
       "sources": [
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
@@ -10932,9 +10937,9 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 78,
-          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041",
-          "status": "changed"
+          "line": 87,
+          "sha256": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22",
+          "status": "current"
         },
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
@@ -10955,7 +10960,7 @@
           "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "consistencia-conhecimento-revisao-tecnica",
@@ -11016,6 +11021,7 @@
         "ai",
         "software-development"
       ],
+      "statement": "O compilador conserva o material obrigatório e as seleções já entregues. O compactor preenche apenas a capacidade restante com parágrafos documentais opcionais, usando busca lexical antes de ranking semântico autorizado. A compactação reutiliza trechos literais com posições e hashes, conserva o recibo de seleção e reaplica a captura sem consulta externa adicional. O OAM registra métodos, tentativas e volumes estimados em bytes UTF-8, com escopo de Card e execução.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/context-compactor.ts",
@@ -11037,30 +11043,31 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 517,
-          "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041",
-          "status": "changed"
+          "line": 588,
+          "sha256": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22",
+          "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "ciclo-transacional-de-prompts",
       "pluginIds": [
         "prompts"
       ],
+      "statement": "A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução. A revisão registrada é optativa, consultiva e sequencial no Forge, com orçamento e manifesto próprios, e o executor aceita a capacidade por porta do host. A chave de comentário é reservada e o replay idempotente só devolve a execução ao mesmo autor, tanto na consulta preliminar quanto sob lock transacional.",
       "sources": [
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 35,
-          "sha256": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6",
-          "status": "changed"
+          "line": 28,
+          "sha256": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94",
+          "status": "current"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 81,
-          "sha256": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6",
-          "status": "changed"
+          "line": 74,
+          "sha256": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94",
+          "status": "current"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
@@ -11082,12 +11089,12 @@
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 24,
-          "sha256": "fa40bb5c334a5509c06ee7bd54e99ff79e83127bbce96d5e8638b3a1b772fda6",
-          "status": "changed"
+          "line": 17,
+          "sha256": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94",
+          "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "trello-escopo-e-criacao-incerta",
@@ -11095,18 +11102,19 @@
         "trello",
         "cards"
       ],
+      "statement": "Quando instalado e ativo, Trello sincroniza apenas cartões comuns do quadro autorizado, revalida a escrita do ator associado à conexão e exige o plugin Cards. Uma criação com resposta inconclusiva bloqueia novo POST até conciliação explícita, preservando a tentativa persistida. Cofre, registros vinculados e cartões de outro quadro não são exportados.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
-          "line": 43,
-          "sha256": "51efae76b6b8f8604c01190ef151ccb96f0a61dc7d5b10b8a85edeb62e95a3cc",
-          "status": "changed"
+          "line": 45,
+          "sha256": "3322321572a2075f63493b89fc69c596b0c9042935616245495e958bc654f3ad",
+          "status": "current"
         },
         {
           "path": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
-          "line": 187,
-          "sha256": "51efae76b6b8f8604c01190ef151ccb96f0a61dc7d5b10b8a85edeb62e95a3cc",
-          "status": "changed"
+          "line": 189,
+          "sha256": "3322321572a2075f63493b89fc69c596b0c9042935616245495e958bc654f3ad",
+          "status": "current"
         },
         {
           "path": "packages/orbit-core/sql/migrations/330_trello_sync.sql",
@@ -11115,9 +11123,9 @@
           "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     }
   ],
-  "fingerprint": "e11403c177abf009f1cf4cb814052c0d8b1e2dc3108faf327e79084e66189778",
-  "capturedAt": "2026-12-19T09:31:47.082Z"
+  "fingerprint": "3d220f56fcd528575d8b2835a1744a84edb00de983550d354b1828221010f9e9",
+  "capturedAt": "2026-12-19T09:46:04.695Z"
 }

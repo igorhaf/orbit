@@ -1761,3 +1761,9 @@ Projetados Core 1.19.212 e Observability 1.0.45. Forge, Workspace, Rumo e Gastro
 Prompts 1.0.40 foi projetado em Forge, Workspace, Rumo e Gastro. Foram aprovados 54 testes focais em PostgreSQL descartável e 14 regressões de execução com provedor de fixture. A primeira auditoria revelou o acoplamento da fila às constantes de um repositório. Separar a identidade em módulo puro restabeleceu o gate. Os ajustes de tipos na fixture e no retorno de scaffold passaram nos quatro typechecks e lints. Gate Core final aprovou sete comandos, 576 testes unitários e nove contratos de host, com quatro testes omitidos. DSR V31 alinhou os quatro runtimes sem divergências. Nove registros e quatro catálogos reconciliados, com 29 vigentes e zero pendentes.
 
 [Evidência](<GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json>) · [Recibo](<GOAL_001_PROMPT_CONFIGURATION_KR_RECEIPT.json>).
+
+## 2026-12-19 · GOAL 001 · Análise de decisões e inventário
+
+41 testes focais e 85 de regressão aprovados. Uma referência indevida à AST em análise de ciclos falhou durante o desenvolvimento e foi corrigida antes da repetição. Gate Forge/Core aprovado, com 9 testes de scaffold e 576 do Core aprovados, 4 ignorados. Lint e build da API Gastro aprovados. A observação do DA registrou nove símbolos reais sujeitos a revisão.
+
+Base `5ef5efa7`. Evidências em [GOAL_001_DISPATCH_EVIDENCE.json](GOAL_001_DISPATCH_EVIDENCE.json).

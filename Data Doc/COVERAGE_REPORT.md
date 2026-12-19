@@ -87448,3 +87448,9 @@ Cobertura de 57/67 requisitos principais (85,1%), 104/104 sub-requisitos e 22/22
 O requisito 46 avançou com a extração de configuração e persistência. As suítes verificaram precedência de defaults, escrita concorrente, etiquetas, validade de projeto e política Workspace. O GET autenticado de projetos respondeu 200 em Forge, Workspace e Rumo. O Gastro conservou HTTP 409 para o plugin desativado. A lista real de projetos de IA do Workspace retornou vazia, e a política de produtos e projetos fixos foi provada com fixture de filesystem. Permanece pendente a homologação do provedor externo. Cobertura de 57/67 requisitos principais (85,1%), 104/104 sub-requisitos e 22/22 fluxos integrados.
 
 [Evidência](<GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json>) · [Recibo](<GOAL_001_PROMPT_CONFIGURATION_KR_RECEIPT.json>).
+
+## 2026-12-19 · GOAL 001 · Análise de decisões e inventário
+
+O inventário passou de 2.955 a 2.992 fontes classificadas em 4.309. Restam 1.317 em 416 grupos. Os testes de switch, aliases e comparações finitas comprovaram três equivalências e duas expansões, com cinco abstenções. As 21 ocorrências de regras desatualizadas foram revistas no histórico. Os catálogos assinados passaram com 70 regras vigentes nos quatro produtos.
+
+Base `5ef5efa7`. Evidências em [GOAL_001_DISPATCH_EVIDENCE.json](GOAL_001_DISPATCH_EVIDENCE.json).

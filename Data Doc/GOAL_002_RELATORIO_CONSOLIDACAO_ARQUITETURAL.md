@@ -1457,3 +1457,9 @@ O registro arquitetural agora tem 131 nós, 268 relações e 25 visões. Foram c
 A configuração de IA do quadro passou de quatro implementações idênticas para uma. As quatro fachadas passaram de 2304 para 1658 linhas, com as fontes comuns distribuídas pelo manifesto. O inventário atual tem 2955 de 4309 fontes classificadas e 1354 em 425 grupos a revisar, sem ciclos ou violações nas fronteiras verificadas. A execução histórica com provedor externo e os recursos nativos por operação em outras áreas permanecem no Goal.
 
 [Evidência](<GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json>) · [Recibo](<GOAL_001_PROMPT_CONFIGURATION_KR_RECEIPT.json>).
+
+## 2026-12-19 · GOAL 001 · Análise de decisões e inventário
+
+O inventário classificou mais 37 fontes de apresentação e passou nos controles de ciclos e fronteiras. A atualização dos catálogos preservou as regras de negócio e renovou as referências do OKE. O DA mantém revisão de efeitos complexos. A medição real deste lote registrou zero revisões evitadas.
+
+Base `5ef5efa7`. Evidências em [GOAL_001_DISPATCH_EVIDENCE.json](GOAL_001_DISPATCH_EVIDENCE.json).

@@ -107,3 +107,57 @@ test('single evaluated operand comparisons give scoped evidence without claiming
  assert.equal(find('returnCheck').status,'review_required');assert.equal(find('returnCheck').guards[0].scope,'return-comparison-evaluated-operand');assert.equal(find('unrelated').guards,undefined);
  assert.doesNotMatch(JSON.stringify(result),/private-old|private-new|readStatus\(record\)/);
 });
+
+test('switch dispatch and finite comparisons preserve exact boundaries and abstain on effects', t => {
+  const root = mkdtempSync(resolve(tmpdir(), 'orbit-dispatch-'));
+  t.after(() => rmSync(root, {recursive:true, force:true}));
+  const git = (...args) => execFileSync('git', args, {cwd:root, stdio:'pipe'});
+  git('init', '--quiet');
+  const path = resolve(root, 'dispatch.ts');
+  writeFileSync(path, `
+    function tier(x:string){return x==='private-a'||x==='private-b'}
+    function count(x:number){return x===1}
+    function nested(x:number,y:number){return x===1&&y!==2}
+    function cutoff(x:number,k:2|4){return x<k}
+    function match(x:string,k:'a'|'b'){return false}
+    function dynamic(x:number){return false}
+    function missing(x:number){return true}
+    function mutable(x:number){return true}
+    function forward(x:number){return true}
+    function late(x:number){x=load();if(x>0)return true;return false}
+  `);
+  git('add', '.');
+  git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','baseline');
+  writeFileSync(path, `
+    function tier(x:string){
+      const alias=x, key=alias, accepted=true;
+      switch(key){case 'private-a': case 'private-b':return accepted;default:break}
+      return false
+    }
+    function count(x:number){switch(x){case 1:return true;default:case 2:return false;case 1:return false}}
+    function nested(x:number,y:number){
+      switch(x){case 1:switch(y){case 2:break;default:return true}return false;default:break}
+      return false
+    }
+    function cutoff(x:number,k:2|4){const limit=k;return limit>=x}
+    function match(x:string,k:'a'|'b'){return x===k}
+    function dynamic(x:number){switch(x){case load():return true;default:return false}}
+    function missing(x:number){switch(x){case 1:return true}}
+    function mutable(x:number){let alias=x;return alias>0}
+    function forward(x:number){const alias=later,later=x;return alias>0}
+    function late(x:number){x=load();if(x>=0)return true;return false}
+  `);
+  const result = analyzeStructuralDiff(root, ['dispatch.ts'], ts);
+  const proof = name => result.files[0].symbols.find(symbol => symbol.name === name).semantic;
+  for (const name of ['tier','count','nested']) assert.equal(proof(name).effect, 'equivalent', name);
+  for (const name of ['cutoff','match']) {
+    assert.equal(proof(name).effect, 'expanded', name);
+    assert.equal(proof(name).changedCases, 2, name);
+  }
+  for (const name of ['dynamic','missing','mutable','forward','late']) {
+    assert.equal(proof(name).status, 'review_required', name);
+  }
+  assert.equal(proof('late').guards[0].scope, 'guard-comparison-evaluated-operand');
+  assert.equal(result.semanticReview.groups, 5);
+  assert.doesNotMatch(JSON.stringify(result), /private-a|private-b/);
+});
