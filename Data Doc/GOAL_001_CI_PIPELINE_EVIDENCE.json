@@ -15383,6 +15383,28 @@
         "available": false,
         "reason": "tooling failure"
       }
+    },
+    {
+      "commit": "33ce596eea11dcdb281dc873385a4c7d5071292e",
+      "workflowRunId": 50466906492,
+      "workflowStatus": "success",
+      "capturedAt": "2026-12-19T09:02:18.439861+00:00",
+      "workflowJob": {
+        "id": 155718982108,
+        "name": "regression",
+        "status": "completed",
+        "conclusion": "success",
+        "successfulSteps": 12
+      },
+      "regressionArtifact": {
+        "id": 17301558361,
+        "digest": "sha256:9ae0c12db026aa94da9795cd705ddec703bedbb79b72a3636f8a54e7a2c12983"
+      },
+      "deliveryArtifact": {
+        "id": 17301921724,
+        "digest": "sha256:1806470bbdf6bc694c0b779626c34d37749c41b971f467a97a5658ef01c4dd32"
+      },
+      "diagnosis": "O job remoto da regressão, preparação e disponibilização de entrega terminou com sucesso após a correção da fixture de autor do replay. Resultado observado pela API GitHub Actions; os recibos de artefatos permanecem disponíveis."
     }
   ]
 }

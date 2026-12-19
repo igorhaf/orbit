@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.210",
+      "version": "1.19.211",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -2032,6 +2032,14 @@
             "dev",
             "rumo"
           ]
+        },
+        {
+          "source": "src/plugins/integration-observation.ts",
+          "target": "apps/api/src/plugins/integration-observation.ts",
+          "runtimes": [
+            "dev",
+            "rumo"
+          ]
         }
       ]
     },
@@ -2895,7 +2903,7 @@
     {
       "id": "@orbit/observability-source",
       "path": "packages/orbit-observability",
-      "version": "1.0.41",
+      "version": "1.0.43",
       "files": [
         {
           "source": "src/contract.ts",
@@ -2943,6 +2951,30 @@
             "prod",
             "rumo",
             "gastro-oceanica"
+          ]
+        },
+        {
+          "source": "src/integration-observation-collector.ts",
+          "target": "apps/api/src/integration-observation-collector.ts",
+          "runtimes": [
+            "dev",
+            "rumo"
+          ]
+        },
+        {
+          "source": "src/integration-observation-collector.spec.ts",
+          "target": "apps/api/src/integration-observation-collector.spec.ts",
+          "runtimes": [
+            "dev",
+            "rumo"
+          ]
+        },
+        {
+          "source": "sql/migrations/331_integration_transport_observations.sql",
+          "target": "apps/api/sql/migrations/331_integration_transport_observations.sql",
+          "runtimes": [
+            "dev",
+            "rumo"
           ]
         }
       ]
@@ -8455,6 +8487,56 @@
           "path": "Data Doc/GOAL_001_AGENT_AND_UI_RECONCILIATION_EVIDENCE.json",
           "sha256": "ae7baca3de67351148cbbd0c58cff2d6b114b95d511c23bd9b3ba812f53c8680"
         }
+      ]
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "reason": "Forge e Rumo compõem o coletor assíncrono opcional de recibos de transporte; Workspace e Gastro mantêm suas raízes específicas.",
+      "recordedAt": "2026-12-19T08:52:40.766158+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Composição e coleta Forge",
+          "sha256": "e8ae48a342436abcb746cf515b2a7f9b90ca1a6b34ab27aa10b98484ee4db2b3"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Política clínica e unidades",
+          "sha256": "727222bc35db7b943e93e1ef0e4625e02855489d3dc4b6b9c418e1cbb9304da2"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação Workspace e configuração local",
+          "sha256": "480d26a55f441beab55b3dc24e5df39d87c9d0cc82bee1513bcbbfae33f902c6"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Organização e integrações",
+          "sha256": "6d5edf5b2928bce26699e5d76cdffca45ad72df6722d4869dc93129a424dcd2a"
+        }
+      ],
+      "evidence": [
+        "Data Doc/GOAL_001_INTEGRATION_TRANSPORT_OBSERVABILITY_EVIDENCE.json"
+      ]
+    },
+    {
+      "path": "apps/api/src/architecture-observability.ts",
+      "reason": "Forge agrega os recibos dos conectores locais e valida as métricas Rumo através das fontes assinadas; Workspace mantém a fachada de leitura.",
+      "recordedAt": "2026-12-19T08:52:40.768428+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Agregador Forge",
+          "sha256": "4e16c66ea225547295100681796b3791b5ec249b521f753d6cc1c4ec7f148ff1"
+        },
+        {
+          "runtime": "prod",
+          "role": "Gateway Workspace autenticado",
+          "sha256": "272073537407246f37e3ea248057fbf01f94e3978e6eddf145f111e256f405c4"
+        }
+      ],
+      "evidence": [
+        "Data Doc/GOAL_001_INTEGRATION_TRANSPORT_OBSERVABILITY_EVIDENCE.json"
       ]
     }
   ]

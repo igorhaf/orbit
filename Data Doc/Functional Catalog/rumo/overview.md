@@ -1,6 +1,6 @@
 # Catálogo funcional · rumo
 
-Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.210. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.211. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/rumo/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -195,7 +195,7 @@ Rotas de propriedade declarada observadas 14; exemplos GET /assistant/agents; GE
 ## rumo-finance · Inteligência financeira
 
 Versão 1.0.0 · active. Integração pessoal consultiva Pluggy, painel financeiro e contexto individual de finanças.
-Dependências rumo-assistant, prompts, ai.  Fonte products/rumo/app/apps/api/src/plugins/rumo-finance.ts:385.
+Dependências rumo-assistant, prompts, ai.  Fonte products/rumo/app/apps/api/src/plugins/rumo-finance.ts:386.
 Capacidades Consultar dados financeiros próprios (read) [plugin.rumo-finance.read]; Gerenciar dados e planejamento financeiros próprios (write) [plugin.rumo-finance.write].
 Interfaces declaradas Finanças /finance.
 Rotas de propriedade declarada observadas 20; exemplos GET /finance/dashboard; GET /finance/events; GET /finance/knowledge; GET /finance/settings. As decisões detalhadas pertencem ao inventário de rota.
@@ -310,10 +310,6 @@ As regras abaixo são incluídas quando os hashes de suas fontes permanecem vige
 
 A consulta nutricional sem consentimento ativo devolve coleções vazias. Escritas verificam autorização e consentimento do proprietário. Concessão e revogação de consentimento mantêm política versionada e auditoria. Fontes products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts:55; products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts:99.
 
-### financas-consultivas
-
-A configuração financeira pertence ao proprietário e guarda credenciais cifradas. A classificação de transação é vinculada ao proprietário e identificador de item e transação. O agente financeiro é consultivo e recebe resultados autorizados das ferramentas. Fontes products/rumo/app/apps/api/src/plugins/rumo-finance.ts:48; products/rumo/app/apps/api/src/plugins/rumo-finance.ts:273; products/rumo/app/apps/api/src/plugins/rumo-assistant.ts:195.
-
 ### olx-sessao-e-notificacao
 
 A sessão OLX é persistida cifrada por proprietário, com intervalo configurável de verificação. O probe utiliza contexto HTTP sem executar scripts, classifica respostas desconhecidas como unknown e notifica quando a sessão passa a expirada. Fontes products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts:45; products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts:60; products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts:65.
@@ -350,10 +346,6 @@ O monitoramento de produto apresenta contagens de filas por rota de execução c
 
 O pacote opcional Cards executa a edição genérica, posicionamento de espelhos, normalização de agendamento, regras de datas, recorrência, persistência com revisão e efeitos delegados ao host. Os hosts mantêm suas políticas de acesso, classificação e eventos. A especialização de desenvolvimento conserva o autorun no Workspace, e os módulos operacionais mantêm suas regras próprias. Fontes packages/orbit-cards/src/cards-update.ts:161; packages/orbit-cards/src/cards.plugin.ts:1.
 
-### orcamento-assistencia-textual
-
-A assistência de texto e documental admite política de orçamento por etapa, registra estimativa textual e reserva de saída, bloqueia o despacho quando a estimativa excede o limite e preserva uso parcial ou ausente. Os recibos de atividade são agregados pelo OAM sem expor o conteúdo protegido. Fontes packages/orbit-core/src/plugins/ai/codex-provider.ts:172; packages/orbit-core/src/plugins/ai/activity-repository.ts:4; packages/orbit-core/sql/migrations/327_ai_activity_budget_receipt.sql:1; packages/orbit-observability/src/contract.ts:80.
-
 ### contexto-documental-olx
 
 Os rascunhos e diagnósticos documentais do OLX selecionam regras assistivas pertinentes da versão revisada do contrato e registram a origem e o conteúdo entregue por hash. A mudança do contrato restabelece automaticamente a política integral. As demais rotas preservam o contrato completo. Fontes packages/orbit-core/src/orbit-architecture-prompt.ts:87; packages/orbit-core/src/plugins/ai/codex-provider.ts:173; products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts:19.
@@ -362,7 +354,5 @@ Os rascunhos e diagnósticos documentais do OLX selecionam regras assistivas per
 
 A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução. A chave de comentário é reservada e o replay idempotente só devolve a execução ao mesmo autor, tanto na consulta preliminar quanto sob lock transacional. Fontes packages/orbit-prompts/src/card-prompt-store.ts:35; packages/orbit-prompts/src/card-prompt-store.ts:81; packages/orbit-prompts/src/card-prompt-execution.ts:80; packages/orbit-prompts/src/card-prompt-execution.ts:119; packages/orbit-prompts/src/card-prompt-store.ts:24.
 
-### trello-escopo-e-criacao-incerta
-
-Quando instalado e ativo, Trello sincroniza apenas cartões comuns do quadro autorizado, revalida a escrita do ator associado à conexão e exige o plugin Cards. Uma criação com resposta inconclusiva bloqueia novo POST até conciliação explícita, preservando a tentativa persistida. Cofre, registros vinculados e cartões de outro quadro não são exportados. Fontes packages/orbit-core/src/plugins/trello/trello-sync.service.ts:43; packages/orbit-core/src/plugins/trello/trello-sync.service.ts:187; packages/orbit-core/sql/migrations/330_trello_sync.sql:34.
+Regras que precisam de nova revisão: financas-consultivas, orcamento-assistencia-textual, trello-escopo-e-criacao-incerta.
 

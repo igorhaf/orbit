@@ -1,11 +1,15 @@
 import {strict as assert} from 'node:assert';
 import {test} from 'node:test';
 import {OlxClient} from './olx-client';
+import type {IntegrationObservation} from '../integration-observation';
 const response=(value:unknown)=>({status:200,contentType:'application/json',body:Buffer.from(JSON.stringify(value))});
 const ad={id:'example1',operation:'insert' as const,category:1,Subject:'Mesa',Body:'Mesa usada',Phone:'11999999999',type:'s' as const,price:10,zipcode:'01001000',images:['https://example.org/image.jpg']};
 test('a successful import request remains pending until confirmed',async()=>{
- const c=new OlxClient(async()=>response({statusCode:0,token:'import-1'}));
+ const observations:IntegrationObservation[]=[];
+ const c=new OlxClient(async()=>response({statusCode:0,token:'import-1'}),event=>observations.push(event));
  assert.deepEqual(await c.submitAd('sample-token',ad),{state:'awaiting_confirmation',importToken:'import-1'});
+ assert.equal(observations.length,1);assert.equal(observations[0].requestBytes,null);assert.equal(observations[0].responseBytes,null);
+ assert.doesNotMatch(JSON.stringify(observations),/sample-token|import-1|Mesa/);
 });
 test('network failure after sending is inconclusive and never retried',async()=>{
  let calls=0;const c=new OlxClient(async()=>{calls++;throw new Error('secret message')});

@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "baseline": "33ce596eea11dcdb281dc873385a4c7d5071292e",
+  "status": "validated-local-transport-and-live-read-contract",
+  "capturedAt": "2026-12-19T09:00:51.275522+00:00",
+  "coreVersion": "1.19.211",
+  "observabilityVersion": "1.0.43",
+  "changes": [
+    "Porta opcional de observação agnóstica, com callback sem dependência obrigatória de OAM e finalização idempotente por tentativa.",
+    "Coletor assíncrono com limite de 1024 recibos pendentes, lotes de 128, flush a cada 5 segundos, deduplicação por UUID, retenção de 30 dias em lotes limitados e falha de observação isolada do fluxo do provedor.",
+    "Instrumentação efetiva dos clientes HTTP Trello, OLX oficial e Pluggy. Cada tentativa possui latência, código HTTP, falha, índice de tentativa, tamanho do corpo preparado e do corpo consumido quando conhecidos. Tokens de autenticação OLX/Pluggy e tamanhos correspondentes não são registrados. URLs, cabeçalhos, corpos e credenciais nunca entram no armazenamento.",
+    "Forge e Rumo compõem o coletor opcional. OAM incorpora os recibos, agrupa por produto/componente/período, classifica transporte como determinístico e exclui eventos sem Card quando há escopo por Card. Normalização assinada de contadores, filtros UI e mapeamento estrutural dos três conectores.",
+    "Pluggy serializa a requisição de autenticação uma vez, reutilizando o corpo nas tentativas seguintes."
+  ],
+  "validation": {
+    "fixtureMigrations": [
+      {
+        "runtime": "dev",
+        "migration": "331_integration_transport_observations.sql",
+        "idempotent": true,
+        "checksum": "3884db03e95e6d076ac5c4380c683d3799945dbfd2ca3fdd88bcbeb549d85c53"
+      },
+      {
+        "runtime": "rumo",
+        "migration": "331_integration_transport_observations.sql",
+        "idempotent": true,
+        "checksum": "3884db03e95e6d076ac5c4380c683d3799945dbfd2ca3fdd88bcbeb549d85c53"
+      }
+    ],
+    "liveMigrations": [
+      {
+        "runtime": "dev",
+        "status": "applied",
+        "checksum": "3884db03e95e6d076ac5c4380c683d3799945dbfd2ca3fdd88bcbeb549d85c53",
+        "backupVerified": true,
+        "countsPreserved": true,
+        "counts": {
+          "users": 1,
+          "boards": 2,
+          "cards": 1,
+          "vault_items": 0,
+          "extension_records": 0
+        }
+      },
+      {
+        "runtime": "rumo",
+        "status": "applied",
+        "checksum": "3884db03e95e6d076ac5c4380c683d3799945dbfd2ca3fdd88bcbeb549d85c53",
+        "backupVerified": true,
+        "countsPreserved": true,
+        "counts": {
+          "users": 2,
+          "boards": 2,
+          "cards": 1,
+          "vault_items": 0,
+          "extension_records": 0
+        }
+      }
+    ],
+    "focusedTests": {
+      "dev": 26,
+      "rumo": 13,
+      "passed": 39,
+      "failed": 0,
+      "skipped": 0
+    },
+    "coreGate": {
+      "status": "passed",
+      "commandsPassed": 7,
+      "unitPassed": 576,
+      "unitSkipped": 4,
+      "hostContractsPassed": 9
+    },
+    "lint": {
+      "dev": 10,
+      "rumo": 15,
+      "workspaceWeb": 2,
+      "status": "passed"
+    },
+    "typecheck": {
+      "dev": "passed",
+      "rumo": "passed",
+      "workspaceWeb": "passed"
+    },
+    "dsr": {
+      "schemaVersion": 1,
+      "operation": "desired-state-reconciliation",
+      "readOnly": true,
+      "written": false,
+      "authority": "approved",
+      "desiredSource": "GOAL - 001; sucessão da especificação aprovada V28, com observação de transporte opcional dos conectores e migration aditiva 331.",
+      "psrGit": {
+        "head": "33ce596eea11dcdb281dc873385a4c7d5071292e",
+        "branch": "main",
+        "workingTreeChangeCount": 59
+      },
+      "state": "DESIRED_CHECKS_ALIGNED",
+      "independentDesiredState": true,
+      "psrStatus": "NOT_VERIFIED",
+      "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "runtimeHealth": {
+        "status": "aligned",
+        "scope": [
+          "dev",
+          "prod",
+          "gastro-oceanica",
+          "rumo"
+        ],
+        "authority": "local-http-authenticated-catalog-lifecycle-read-only-db"
+      },
+      "observabilityEvidence": {
+        "status": "available",
+        "observedAt": "2026-12-19T08:57:43.804Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T08:57:43.804Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T08:57:43.804Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T08:57:43.804Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-19T08:57:43.804Z"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "actions": [],
+      "actionOrder": [],
+      "actionGraphStatus": "ACYCLIC",
+      "limitations": [
+        "live-state-not-fully-verified",
+        "catalog-excludes-hidden-plugins",
+        "automatic-actions-require-a-verified-write-plan",
+        "other-actions-require-independent-review"
+      ]
+    },
+    "liveFilteredReads": [
+      {
+        "product": "forge",
+        "component": "trello",
+        "http": 200,
+        "status": "available",
+        "events": 0,
+        "metricBuckets": 0,
+        "scopeMatches": true
+      },
+      {
+        "product": "rumo",
+        "component": "trello",
+        "http": 200,
+        "status": "available",
+        "events": 0,
+        "metricBuckets": 0,
+        "scopeMatches": true
+      },
+      {
+        "product": "rumo",
+        "component": "olx_official",
+        "http": 200,
+        "status": "available",
+        "events": 0,
+        "metricBuckets": 0,
+        "scopeMatches": true
+      },
+      {
+        "product": "rumo",
+        "component": "rumo_finance",
+        "http": 200,
+        "status": "available",
+        "events": 0,
+        "metricBuckets": 0,
+        "scopeMatches": true
+      }
+    ],
+    "functionalCatalogs": [
+      {
+        "runtime": "dev",
+        "path": "Data Doc/Knowledge Records/dev/functional-catalog/b88e1659d42416c1b68bc3d2b5a8fe1d15f0121d87a48d04a7509eb6887b4596.json",
+        "revision": 49,
+        "digest": "b88e1659d42416c1b68bc3d2b5a8fe1d15f0121d87a48d04a7509eb6887b4596",
+        "sources": 97,
+        "context": 3
+      },
+      {
+        "runtime": "prod",
+        "path": "Data Doc/Knowledge Records/prod/functional-catalog/fd1c554cdc9fdd2d3377ea1729431b15b88bfb623e85b011a03924053e490324.json",
+        "revision": 48,
+        "digest": "fd1c554cdc9fdd2d3377ea1729431b15b88bfb623e85b011a03924053e490324",
+        "sources": 81,
+        "context": 5
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/5df7f40852cec9a643cfc3c7a8cf0a7329644db5b0464e9fdf61baf47e2c7ff2.json",
+        "revision": 46,
+        "digest": "5df7f40852cec9a643cfc3c7a8cf0a7329644db5b0464e9fdf61baf47e2c7ff2",
+        "sources": 26,
+        "context": 5
+      },
+      {
+        "runtime": "rumo",
+        "path": "Data Doc/Knowledge Records/rumo/functional-catalog/2ca60e71c13834d2c11971af0f04b66f448cd5a7d422f6e04e01acde2609a87e.json",
+        "revision": 46,
+        "digest": "2ca60e71c13834d2c11971af0f04b66f448cd5a7d422f6e04e01acde2609a87e",
+        "sources": 53,
+        "context": 5
+      }
+    ],
+    "architecture": {
+      "nodes": 4274,
+      "classified": 2915,
+      "unclassified": 1359,
+      "distinctUnclassified": 426,
+      "cycleGate": "passed",
+      "boundaryGate": "passed",
+      "registryNodes": 127,
+      "registryRelations": 261,
+      "registryFlows": 25
+    },
+    "priorCi": {
+      "commit": "33ce596eea11dcdb281dc873385a4c7d5071292e",
+      "runId": 50466906492,
+      "status": "in_progress"
+    },
+    "recoveredFailures": [
+      "Primeira fixture usava relógio posterior ao início da transação para o evento e a cláusula compartilhada exigia colunas extras. Corrigidos e todos os testes reexecutados.",
+      "Primeiro gate executou os sete comandos com sucesso, mas a projeção do registro foi modificada durante a validação e invalidou o recibo. Gate integral repetido com fontes congeladas e aprovado.",
+      "DSR inicial observou indisponibilidade durante recarga automática. Reteste após disponibilidade confirmou alinhamento e fontes OAM."
+    ]
+  },
+  "limits": [
+    "As leituras autenticadas reais dos quatro filtros retornaram 200, com zero eventos de provedores. Provas de volume e erro usam transportes simulados e PostgreSQL descartável, sem cadastro de eventos artificiais nos bancos operacionais.",
+    "Contadores de I/O de transporte são volumes de corpos de aplicação; não medem bytes de rede/TLS, CPU, RAM ou custo financeiro. Escopo de transporte sem identificação de Card/usuário; consultas com Card não recebem essas métricas globais.",
+    "Sob falha ou pressão excessiva, o coletor descarta recibos e contabiliza perdas em memória; persistência e visualização das perdas, recursos por operação de outros provedores e componentes, além da retenção de outras fontes, permanecem em 42/43.",
+    "A instrumentação da API oficial OLX não cobre o navegador ou o fluxo de CAPTCHA/2FA. A operação autenticada e o consumo de fornecedores reais continuam dependentes das condições próprias."
+  ],
+  "sourceHashes": {
+    "forge/app/apps/api/package.json": "a4f46f47e3f5a8e3816a7a256fdb8246994e9a43a8ae0885671341d8855f2b16",
+    "forge/app/apps/api/src/architecture-observability.spec.ts": "c8011b3186a8c99adfaebf046d68a682bdec04bc59850650d89f9d6af7e5978a",
+    "forge/app/apps/api/src/architecture-observability.ts": "4e16c66ea225547295100681796b3791b5ec249b521f753d6cc1c4ec7f148ff1",
+    "forge/app/apps/api/src/main.ts": "e8ae48a342436abcb746cf515b2a7f9b90ca1a6b34ab27aa10b98484ee4db2b3",
+    "forge/app/apps/api/src/plugins/trello/trello-client.ts": "be3d6c8228ddf35340c11236b293eadca81b9865b08b517d225dddf7d024e436",
+    "forge/app/apps/api/src/plugins/trello/trello-sync.service.ts": "3322321572a2075f63493b89fc69c596b0c9042935616245495e958bc654f3ad",
+    "forge/app/apps/api/src/plugins/trello/trello-sync.spec.ts": "9688fbdcf875673728a15f7514625ec43625f755fc6174b7d9175e3e1314fa68",
+    "forge/app/apps/api/src/product-observability-contract.ts": "a22bf72d6896487bda2a8bb5261e890356b7fd69a21291e56ee8332c002e4427",
+    "forge/app/orbit.shared-lock.json": "68de492b760d60e2e29a9ea25d1406723c0cdb00c13630aa7a6011f85d4ce73d",
+    "orbit.workspace.json": "07735a66011348785ed690a35227b3dc7d36453be88143905f8738cd0cf64017",
+    "packages/orbit-core/package.json": "b85454678c6315fbea55937a2fd644e24a9f6066d6062660dc736485508200ff",
+    "packages/orbit-core/scaffold/product-manifest.json": "015356e3f3cb892517de8d8bfc1b64e840f9777e435f6066b18b12cd0001ef43",
+    "packages/orbit-core/src/plugins/trello/trello-client.ts": "be3d6c8228ddf35340c11236b293eadca81b9865b08b517d225dddf7d024e436",
+    "packages/orbit-core/src/plugins/trello/trello-sync.service.ts": "3322321572a2075f63493b89fc69c596b0c9042935616245495e958bc654f3ad",
+    "packages/orbit-core/src/plugins/trello/trello-sync.spec.ts": "9688fbdcf875673728a15f7514625ec43625f755fc6174b7d9175e3e1314fa68",
+    "packages/orbit-observability/package.json": "c61ac5685aa0c5cfce15ed50b405f496bc5f9f7116276d93fd7de7664fb46bd8",
+    "packages/orbit-observability/src/contract.ts": "a22bf72d6896487bda2a8bb5261e890356b7fd69a21291e56ee8332c002e4427",
+    "packages/orbit-observability/src/product-native-observability.ts": "3516cfd16fb775b06402d3570ce5b9914179102fbfd392a7945e1cbc8ef3785b",
+    "products/gastro-oceanica/app/apps/api/src/product-native-observability.ts": "3516cfd16fb775b06402d3570ce5b9914179102fbfd392a7945e1cbc8ef3785b",
+    "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts": "a22bf72d6896487bda2a8bb5261e890356b7fd69a21291e56ee8332c002e4427",
+    "products/gastro-oceanica/app/orbit.shared-lock.json": "44412765170ad26ac632d591b88d86656eaba8b49bc5362c1c7df6e2150d372b",
+    "products/rumo/app/apps/api/package.json": "dc6430b34b90d16714f0f9483339d51254dc7009991515bbd3a7964744883383",
+    "products/rumo/app/apps/api/src/main.ts": "6d5edf5b2928bce26699e5d76cdffca45ad72df6722d4869dc93129a424dcd2a",
+    "products/rumo/app/apps/api/src/plugins/pluggy-client.spec.ts": "84e7585af4f3fd65e012f8d12f21663f723367ba944055bffe03704432b4f1e9",
+    "products/rumo/app/apps/api/src/plugins/pluggy-client.ts": "bcb390311cdc285804baaaad12fb23620057bef0400635f7945ef50ba9b5e597",
+    "products/rumo/app/apps/api/src/plugins/rumo-finance.ts": "57f0e5e7ccaf91d595744370ce7a712328cc3e790eb87fc8c3b717571e5692fe",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.spec.ts": "ed1590acedb60ca690502e9c195e382553ee6048dbbbf7f1eb848de84cc8a126",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts": "5922f05c24c8894c1f2ecc2fb1a5f3d1def9e5f899512f724ba4dbb1589deb50",
+    "products/rumo/app/apps/api/src/plugins/trello/trello-client.ts": "be3d6c8228ddf35340c11236b293eadca81b9865b08b517d225dddf7d024e436",
+    "products/rumo/app/apps/api/src/plugins/trello/trello-sync.service.ts": "3322321572a2075f63493b89fc69c596b0c9042935616245495e958bc654f3ad",
+    "products/rumo/app/apps/api/src/plugins/trello/trello-sync.spec.ts": "9688fbdcf875673728a15f7514625ec43625f755fc6174b7d9175e3e1314fa68",
+    "products/rumo/app/apps/api/src/product-native-observability.ts": "3516cfd16fb775b06402d3570ce5b9914179102fbfd392a7945e1cbc8ef3785b",
+    "products/rumo/app/apps/api/src/product-observability-contract.ts": "a22bf72d6896487bda2a8bb5261e890356b7fd69a21291e56ee8332c002e4427",
+    "products/rumo/app/apps/api/src/rumo-marketplace-observability.spec.ts": "c65e99ac80c39c48a2f1419be6cce19de588e4cd8cb454acc6624b4c15635e2a",
+    "products/rumo/app/orbit.shared-lock.json": "d7698e81d77a6879a7b6a19c3038e053ade818f4c13262d67c091c1ab0b991cd",
+    "tools/orbit/architecture/component-metadata.mjs": "edcea59f51588a35c9b99854a29794539410a370fa63e192a630ed68cde3f63b",
+    "tools/orbit/architecture/registry.mjs": "9c0d4e177e8f84c0bf880f07641f30fc6c86218d08cdf890aefc8ba059d6a5d5",
+    "tools/orbit/dependency-cycles.mjs": "2dce4132f1b0aa32105af2a72e3726229480138c677980cea0884abbf42bac53",
+    "workspace/app/apps/api/src/product-observability-contract.ts": "a22bf72d6896487bda2a8bb5261e890356b7fd69a21291e56ee8332c002e4427",
+    "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx": "566f30ef2d2a51edb0ebe834784b9810e554628e19bdee915e3645b3e34dde6b",
+    "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts": "a247daa58efcaf273b09d0444e168e4357a81d6819bd95c2bfdfc9acaa47e8f1",
+    "workspace/app/apps/web/public/architecture-registry.json": "5e3cae839dc5e86a7057a6d76a17b8193a3cc72337b4cd04d026710831f940ab",
+    "workspace/app/orbit.shared-lock.json": "6963a292af4235c038b5b7b3850588cd3b2f8537d30201652fea1a80d8fd6096",
+    "forge/app/apps/api/sql/migrations/331_integration_transport_observations.sql": "3884db03e95e6d076ac5c4380c683d3799945dbfd2ca3fdd88bcbeb549d85c53",
+    "forge/app/apps/api/src/integration-observation-collector.spec.ts": "cc2b835e5850d538e36c74f582f2fbced94020bd7ec1da96b14aedbda63ef5bb",
+    "forge/app/apps/api/src/integration-observation-collector.ts": "0a126fddbb935492b758182b9da5b83f1387df1992b109d555a364b2df54452a",
+    "forge/app/apps/api/src/plugins/integration-observation.ts": "79307e20a3383baf2a76ac5264fce41f017d244ec1e67fa646a8501da544f9b2",
+    "packages/orbit-core/src/plugins/integration-observation.ts": "79307e20a3383baf2a76ac5264fce41f017d244ec1e67fa646a8501da544f9b2",
+    "packages/orbit-observability/sql/migrations/331_integration_transport_observations.sql": "3884db03e95e6d076ac5c4380c683d3799945dbfd2ca3fdd88bcbeb549d85c53",
+    "packages/orbit-observability/src/integration-observation-collector.spec.ts": "cc2b835e5850d538e36c74f582f2fbced94020bd7ec1da96b14aedbda63ef5bb",
+    "packages/orbit-observability/src/integration-observation-collector.ts": "0a126fddbb935492b758182b9da5b83f1387df1992b109d555a364b2df54452a",
+    "products/rumo/app/apps/api/sql/migrations/331_integration_transport_observations.sql": "3884db03e95e6d076ac5c4380c683d3799945dbfd2ca3fdd88bcbeb549d85c53",
+    "products/rumo/app/apps/api/src/integration-observation-collector.spec.ts": "cc2b835e5850d538e36c74f582f2fbced94020bd7ec1da96b14aedbda63ef5bb",
+    "products/rumo/app/apps/api/src/integration-observation-collector.ts": "0a126fddbb935492b758182b9da5b83f1387df1992b109d555a364b2df54452a",
+    "products/rumo/app/apps/api/src/plugins/integration-observation.ts": "79307e20a3383baf2a76ac5264fce41f017d244ec1e67fa646a8501da544f9b2"
+  }
+}

@@ -719,6 +719,17 @@
       "evidence": [
         "Data Doc/GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "integration-transport-batch-write-scenario",
+      "scope": "Cenário de 128 recibos elegíveis no mesmo lote: comparação com uma inserção individual por recibo, usando o lote de 128 efetivamente exercitado na fixture",
+      "unit": "operations",
+      "basis": "scenario",
+      "before": 128,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_INTEGRATION_TRANSPORT_OBSERVABILITY_EVIDENCE.json"
+      ]
     }
   ]
 }

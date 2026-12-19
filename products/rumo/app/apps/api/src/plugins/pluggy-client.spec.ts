@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { PluggyClient, PluggyClientError } from "./pluggy-client";
+import type {IntegrationObservation} from './integration-observation';
 
 const response=(body:unknown,status=200,headers?:Record<string,string>)=>new Response(JSON.stringify(body),{status,headers});
 
@@ -20,12 +21,18 @@ test("Pluggy client authenticates against production and reuses its short lived 
 
 test("Pluggy client retries rate limit responses with a bounded delay",async()=>{
   let calls=0;
+  const observations:IntegrationObservation[]=[];
   const client=new PluggyClient({clientId:"local-client",clientSecret:"local-secret"},async()=>{
     calls++;
     return calls===1?response({apiKey:"k".repeat(32)}):calls===2?response({},429,{"Retry-After":"0"}):response({id:"item-1"});
-  });
+  },undefined,event=>observations.push(event));
   assert.deepEqual(await client.getItem("item-1"),{id:"item-1"});
   assert.equal(calls,3);
+  assert.deepEqual(observations.map(({attempt,statusCode,requestBytes,responseBytes,failed})=>({attempt,statusCode,requestBytes,responseBytes,failed})),[
+    {attempt:1,statusCode:200,requestBytes:null,responseBytes:null,failed:false},
+    {attempt:1,statusCode:429,requestBytes:0,responseBytes:2,failed:true},
+    {attempt:2,statusCode:200,requestBytes:0,responseBytes:Buffer.byteLength(JSON.stringify({id:'item-1'})),failed:false},
+  ]);
 });
 
 test("Pluggy client rejects failed production authentication without leaking remote text",async()=>{

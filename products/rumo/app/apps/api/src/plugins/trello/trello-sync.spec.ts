@@ -12,18 +12,25 @@ import {trelloPluginDefinition} from './trello.plugin';
 import {PluginRegistry} from '../../execution/registries';
 import {cardsPlugin} from '../cards.plugin';
 import type {Db} from '../../db';
+import type {IntegrationObservation} from '../integration-observation';
 
 test('Trello transport uses explicit credentials, rejects redirects and separates uncertain mutations',async()=>{
   const requests:Array<{url:URL;init?:RequestInit}>=[];
+  const observations:IntegrationObservation[]=[];
   const client=new TrelloClient({TRELLO_KEY:'fixture-key',TRELLO_TOKEN:'fixture-token'},async(url,init)=>{
     requests.push({url:new URL(String(url)),init});
     return new Response(JSON.stringify({id:'card'}));
-  });
+  },event=>observations.push(event));
   await client.request('cards','POST',{name:'Card fixture'});
   assert.equal(requests[0].url.origin,'https://api.trello.com');
   assert.equal(requests[0].url.searchParams.get('key'),'fixture-key');
   assert.equal(requests[0].init?.redirect,'error');
   assert.equal(new URLSearchParams(String(requests[0].init?.body)).has('token'),false);
+  assert.equal(observations.length,1);
+  assert.equal(observations[0].requestBytes,Buffer.byteLength(String(requests[0].init?.body)));
+  assert.equal(observations[0].responseBytes,Buffer.byteLength(JSON.stringify({id:'card'})));
+  assert.equal(observations[0].failed,false);
+  assert.doesNotMatch(JSON.stringify(observations),/fixture-key|fixture-token|Card fixture/);
   assert.throws(()=>new TrelloClient({}).assertConfigured(),/não está configurada/);
   await assert.rejects(()=>client.request('../outside'),/inválido/);
   const uncertain=new TrelloClient({TRELLO_KEY:'fixture-key',TRELLO_TOKEN:'fixture-token'},async()=>{throw new Error('private URL');});

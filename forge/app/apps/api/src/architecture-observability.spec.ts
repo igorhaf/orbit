@@ -3,9 +3,45 @@ import test from 'node:test';
 import type {Db} from './db';
 import {architectureSnapshot,mergeProductSnapshots,mergeWorkspaceNativeSnapshot} from './architecture-observability';
 import {captureRuntimeResources,normalizeRuntimeResources,normalizeModelCostReceipt} from './product-observability-contract';
+import {IntegrationObservationCollector} from './integration-observation-collector';
+import {randomUUID} from 'node:crypto';
 
 const event={id:'forge:1',component:'orchestrator',phase:'queued',status:'queued',card_id:null,run_id:null,project_id:null,card_revision:1,agent:null,model:null,effort:null,observed_at:'2026-12-17T10:00:00.000Z',duration_ms:null,attempt:null,exit_code:null,step_id:null,product:'forge'};
 const metric={product:'forge',component:'orchestrator',bucket:'2026-12-17T10:00:00.000Z',events:123,failures:2,knownDurations:20,averageDurationMs:50};
+
+test('transport evidence uses the actual SQL collector, idempotency, retention and OAM filters',{skip:!process.env.DATABASE_URL},async()=>{
+  const {Pool}=await import('pg');
+  const pool=new Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:3000});
+  const client=await pool.connect();
+  try{
+    await client.query('BEGIN');
+    await client.query('CREATE TEMP TABLE integration_transport_observations (LIKE public.integration_transport_observations INCLUDING ALL) ON COMMIT DROP');
+    const db={query:async(sql:string,params?:unknown[]) => (await client.query(sql,params)).rows} as unknown as Db;
+    const collector=new IntegrationObservationCollector(db);
+    const base={component:'trello',method:'GET' as const,attempt:1,observedAt:new Date(Date.now()-10000).toISOString(),durationMs:20,statusCode:200,requestBytes:0,responseBytes:80,failed:false};
+    const first={...base,id:randomUUID()};
+    collector.record(first);collector.record(first);
+    collector.record({...base,id:randomUUID(),attempt:2,statusCode:429,responseBytes:null,failed:true});
+    collector.record({...base,id:randomUUID(),observedAt:new Date(Date.now()-31*86400000).toISOString()});
+    await collector.flush();
+    assert.equal((await client.query('SELECT count(*)::int AS count FROM integration_transport_observations')).rows[0].count,2);
+    const snapshot=await architectureSnapshot(db,null,null,{product:'forge',component:'trello',subsystem:'integrations',operationMode:'deterministic',hours:24});
+    assert.equal(snapshot.status,'available');assert.equal(snapshot.events.length,2);
+    assert.equal(snapshot.metrics.reduce((sum,row)=>sum+row.failures,0),1);
+    const counters=snapshot.metrics[0].operationCounters!;
+    assert.equal(counters.providerHttpRequests.sum,2);assert.equal(counters.providerRetryAttempts.sum,1);
+    assert.equal(counters.providerResponseBodyBytes.sum,80);assert.equal(counters.providerResponseBodyBytes.known,1);
+    assert.equal(counters.providerHttp4xx.sum,1);
+    const restricted=await architectureSnapshot(db,null,null,{product:'forge',component:'trello',hours:24,cardScope:[randomUUID()]});
+    assert.equal(restricted.events.length,0);assert.equal(restricted.metrics.length,0);
+    const assisted=await architectureSnapshot(db,null,null,{product:'forge',component:'trello',hours:24,operationMode:'assisted'});
+    assert.equal(assisted.events.length,0);
+    const rumo=await architectureSnapshot(db,null,null,{product:'rumo',component:'olx_official',hours:24});
+    const remote={schema:'orbit-observability-source/1',product:'rumo',events:[],metrics:[{...snapshot.metrics[0],product:'rumo',component:'olx_official'}]};
+    assert.deepEqual(mergeProductSnapshots(rumo,{rumo:remote}).metrics[0].operationCounters,counters);
+    assert.equal(mergeProductSnapshots(rumo,{rumo:{...remote,metrics:[{...remote.metrics[0],operationCounters:{...counters,arbitrary:{sum:1,known:1}}}]}}).status,'unavailable');
+  }finally{await client.query('ROLLBACK');client.release();await pool.end();}
+});
 
 test('runtime resource samples are bounded, process-wide, and unavailable for filtered scopes',async()=>{
   const sample=captureRuntimeResources({});assert.ok(sample);assert.ok(sample.rssBytes>0);

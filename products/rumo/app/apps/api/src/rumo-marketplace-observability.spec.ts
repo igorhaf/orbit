@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type {Db} from './db';
 import {rumoNativeSnapshot} from './rumo-marketplace-observability';
+import {IntegrationObservationCollector} from './integration-observation-collector';
+import {randomUUID} from 'node:crypto';
 
 test('Rumo agrega somente metadados do ledger OLX, respeita filtro e limita amostra',async()=>{
   const queries:string[]=[],parameters:unknown[][]=[];
@@ -26,4 +28,24 @@ test('marketplace metadata extension preserves the global shared resource histor
   const result=await rumoNativeSnapshot(db,{hours:24});
   assert.deepEqual(result.runtimeHistory,{sampleMinutes:5,retentionDays:30,buckets:[],databaseCache:cache});
   assert.ok(result.runtimeResource);
+});
+
+test('Rumo source supplies scoped provider counters from the native integration receipts',{skip:!process.env.DATABASE_URL},async()=>{
+  const {Pool}=await import('pg');
+  const pool=new Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:3000});
+  const client=await pool.connect();
+  try{
+    await client.query('BEGIN');
+    await client.query('CREATE TEMP TABLE integration_transport_observations (LIKE public.integration_transport_observations INCLUDING ALL) ON COMMIT DROP');
+    const db={query:async(sql:string,params?:unknown[]) => (await client.query(sql,params)).rows} as unknown as Db;
+    const collector=new IntegrationObservationCollector(db);
+    const base={method:'GET' as const,attempt:1,observedAt:new Date(Date.now()-10000).toISOString(),durationMs:10,statusCode:200,requestBytes:0,responseBytes:50,failed:false};
+    for(const component of ['trello','olx_official','rumo_finance'])collector.record({...base,id:randomUUID(),component});
+    await collector.flush();
+    const result=await rumoNativeSnapshot(db,{component:'olx_official',subsystem:'integrations',operationMode:'deterministic',hours:24});
+    assert.equal(result.events.length,1);assert.equal(result.events[0].component,'olx_official');
+    assert.equal(result.metrics[0].operationCounters?.providerResponseBodyBytes.sum,50);
+    const restricted=await rumoNativeSnapshot(db,{component:'olx_official',hours:24,cardScope:[randomUUID()]});
+    assert.equal(restricted.events.length,0);assert.equal(restricted.metrics.length,0);
+  }finally{await client.query('ROLLBACK');client.release();await pool.end();}
 });

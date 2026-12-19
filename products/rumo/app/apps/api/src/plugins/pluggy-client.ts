@@ -1,4 +1,5 @@
 import type { FinanceProviderClient } from "./finance-provider.contract";
+import {beginIntegrationObservation,type IntegrationObserver} from './integration-observation';
 
 const PRODUCTION_API = "https://api.pluggy.ai";
 const API_KEY_LIFETIME_MS = 2 * 60 * 60 * 1000;
@@ -22,6 +23,7 @@ export class PluggyClient implements FinanceProviderClient {
     private readonly credentials: { clientId: string; clientSecret: string },
     private readonly fetcher: typeof fetch = fetch,
     private readonly now: () => number = Date.now,
+    private readonly observer?:IntegrationObserver,
   ) {
     if (!credentials.clientId.trim() || !credentials.clientSecret.trim()) throw new Error("Pluggy credentials are not configured.");
   }
@@ -33,7 +35,11 @@ export class PluggyClient implements FinanceProviderClient {
   }
 
   private async send(url: URL, body?: JsonObject, apiKey?: string): Promise<JsonObject> {
+    // Authentication sizes are withheld, including the returned API key length.
+    const payload=body?JSON.stringify(body):undefined;
     for (let attempt = 0; attempt < 3; attempt++) {
+      const finish=beginIntegrationObservation(this.observer,'rumo_finance',body?'POST':'GET',body?null:0,attempt+1);
+      let statusCode:number|null=null,responseBytes:number|null=null,failed=true;
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 12_000);
       timer.unref?.();
@@ -41,27 +47,31 @@ export class PluggyClient implements FinanceProviderClient {
         const response = await this.fetcher(url, {
           method: body ? "POST" : "GET",
           headers: { Accept: "application/json", ...(body ? { "Content-Type": "application/json" } : {}), ...(apiKey ? { "X-API-KEY": apiKey } : {}) },
-          ...(body ? { body: JSON.stringify(body) } : {}),
+          ...(body ? { body: payload } : {}),
           signal: controller.signal,
         });
+        statusCode=response.status;
         if (!response.ok) {
           const code = "HTTP_" + response.status;
-          try { await response.arrayBuffer(); } catch { /* Discard remote response text before retrying. */ }
+          try { const bytes=await response.arrayBuffer();if(!body)responseBytes=bytes.byteLength; } catch { /* Discard remote response text before retrying. */ }
           if ((response.status === 429 || response.status >= 500) && attempt < 2) {
             const retryAfter = Number(response.headers.get("retry-after"));
             const delay = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.min(2_000, retryAfter * 1_000) : 250 * (2 ** attempt);
+            finish(statusCode,responseBytes,true);
             await new Promise(resolve => setTimeout(resolve, delay));
             continue;
           }
           throw new PluggyClientError(response.status, code);
         }
-        const result = await response.json();
+        const bytes=await response.arrayBuffer();if(!body)responseBytes=bytes.byteLength;
+        const result = JSON.parse(new TextDecoder().decode(bytes));
         if (!result || typeof result !== "object" || Array.isArray(result)) throw new PluggyClientError(502, "INVALID_RESPONSE");
+        failed=false;
         return result as JsonObject;
       } catch (error) {
         if (error instanceof PluggyClientError) throw error;
         throw new PluggyClientError(503, error instanceof Error && error.name === "AbortError" ? "TIMEOUT" : "UNAVAILABLE");
-      } finally { clearTimeout(timer); }
+      } finally { clearTimeout(timer);finish(statusCode,responseBytes,failed); }
     }
     throw new PluggyClientError(503, "RETRY_EXHAUSTED");
   }

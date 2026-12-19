@@ -163,6 +163,8 @@ reviewedRoles.set('packages/orbit-prompts/src/card-prompt-queue.ts','application
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-context.ts','application');
 reviewedRoles.set('packages/orbit-observability/src/runtime-resource-history.ts','infrastructure');
 reviewedRoles.set('packages/orbit-core/src/plugins/trello/trello-client.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/plugins/integration-observation.ts','adapters');
+reviewedRoles.set('packages/orbit-observability/src/integration-observation-collector.ts','infrastructure');
 reviewedRoles.set('packages/orbit-core/src/plugins/trello/trello.plugin.ts','declarations');
 export function responsibilityLayer(path){
   const reviewed=reviewedRoles.get(path);

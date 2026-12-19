@@ -1,5 +1,5 @@
 import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
-import { Body, Controller, Get, HttpException, Inject, Injectable, OnModuleDestroy, OnModuleInit, Param, Patch, Post, Put, Req } from "@nestjs/common";
+import { Body, Controller, Get, HttpException, Inject, Injectable, OnModuleDestroy, OnModuleInit, Optional, Param, Patch, Post, Put, Req } from "@nestjs/common";
 import type { RawBodyRequest } from "@nestjs/common";
 import type { Request } from "express";
 import { Db } from "../db";
@@ -9,6 +9,7 @@ import { openProtectedField, sealProtectedField } from "../data-protector";
 import { signedTransactionAmount, stableJson, toMinorUnits, detectRecurringTransactions } from "./finance-engine";
 import type { FinanceProviderClient } from "./finance-provider.contract";
 import { PluggyClient, PluggyClientError } from "./pluggy-client";
+import {INTEGRATION_OBSERVER,type IntegrationObserver} from './integration-observation';
 import { verifyPluggyWebhookSignature } from "./pluggy-webhooks";
 import type { AssistantPluginDefinition } from "./rumo-assistant.contract";
 
@@ -30,7 +31,7 @@ export class RumoFinanceService implements OnModuleInit, OnModuleDestroy {
   private syncTimer?: NodeJS.Timeout;
   private working = false;
 
-  constructor(@Inject(Db) private readonly db: Db, @Inject(AccessService) private readonly access: AccessService, @Inject(PluginRegistry) private readonly plugins: PluginRegistry) {}
+  constructor(@Inject(Db) private readonly db: Db, @Inject(AccessService) private readonly access: AccessService, @Inject(PluginRegistry) private readonly plugins: PluginRegistry,@Optional() @Inject(INTEGRATION_OBSERVER) private readonly observer?:IntegrationObserver) {}
 
   onModuleInit() {
     this.timer = setInterval(() => void this.processWebhookQueue().catch(() => undefined), 1500);
@@ -49,7 +50,7 @@ export class RumoFinanceService implements OnModuleInit, OnModuleDestroy {
   private decryptSettings(row: Pick<SettingsRow,"owner_id"|"revision"|"payload_ciphertext">): FinanceCredentials {
     return openProtectedField<FinanceCredentials>(row.payload_ciphertext, { pluginId: "rumo-finance", kind: "settings", recordId: row.owner_id, revision: row.revision, path: "credentials" });
   }
-  private pluggy(credentials: FinanceCredentials):FinanceProviderClient { return new PluggyClient({clientId:credentials.clientId,clientSecret:credentials.clientSecret}); }
+  private pluggy(credentials: FinanceCredentials):FinanceProviderClient { return new PluggyClient({clientId:credentials.clientId,clientSecret:credentials.clientSecret},undefined,undefined,this.observer); }
   private assertProductionConfig() {
     if (process.env.PLUGGY_ENABLED === "false") invalid("Pluggy está desativado pelo ambiente.", 409);
     const base = process.env.PLUGGY_BASE_URL?.trim();

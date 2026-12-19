@@ -4,18 +4,18 @@
   "readOnly": true,
   "runtime": "all",
   "scan": {
-    "files": 2661,
-    "parsed": 803,
-    "reused": 1858
+    "files": 2667,
+    "parsed": 805,
+    "reused": 1862
   },
-  "sourceFingerprint": "27b4be2a381a8b1b69fe1049132c25e9aa3034272df6198a09d3dea9f78c0606",
-  "nodes": 4262,
-  "edges": 11136,
+  "sourceFingerprint": "e412a6d43bafdab511482f977dd556ae69c6899e76d617f6ea48a04394ef04f3",
+  "nodes": 4274,
+  "edges": 11166,
   "edgeCounts": {
-    "import": 7846,
+    "import": 7865,
     "configured-module": 5,
-    "projection": 2615,
-    "projected-import": 488,
+    "projection": 2623,
+    "projected-import": 491,
     "plugin-dependency": 182
   },
   "layerEdges": [
@@ -23,7 +23,7 @@
       "from": "api",
       "to": "api",
       "kind": "import",
-      "count": 917
+      "count": 923
     },
     {
       "from": "api",
@@ -47,13 +47,13 @@
       "from": "api",
       "to": "plugins",
       "kind": "import",
-      "count": 430
+      "count": 434
     },
     {
       "from": "api",
       "to": "shared",
       "kind": "projection",
-      "count": 915
+      "count": 921
     },
     {
       "from": "domain",
@@ -197,7 +197,7 @@
       "from": "plugins",
       "to": "plugins",
       "kind": "import",
-      "count": 580
+      "count": 589
     },
     {
       "from": "plugins",
@@ -215,7 +215,7 @@
       "from": "plugins",
       "to": "plugins",
       "kind": "projection",
-      "count": 396
+      "count": 398
     },
     {
       "from": "plugins",
@@ -299,7 +299,7 @@
       "from": "shared",
       "to": "plugins",
       "kind": "projected-import",
-      "count": 9
+      "count": 10
     },
     {
       "from": "shared",
@@ -311,7 +311,7 @@
       "from": "shared",
       "to": "shared",
       "kind": "projected-import",
-      "count": 23
+      "count": 25
     }
   ],
   "ownerEdges": [
@@ -361,7 +361,7 @@
       "from": "@orbit/core-source",
       "to": "@orbit/core-source",
       "kind": "import",
-      "count": 852
+      "count": 854
     },
     {
       "from": "@orbit/core-source",
@@ -397,7 +397,7 @@
       "from": "@orbit/observability-source",
       "to": "@orbit/core-source",
       "kind": "projected-import",
-      "count": 1
+      "count": 3
     },
     {
       "from": "@orbit/observability-source",
@@ -409,7 +409,7 @@
       "from": "@orbit/observability-source",
       "to": "@orbit/observability-source",
       "kind": "projected-import",
-      "count": 2
+      "count": 3
     },
     {
       "from": "@orbit/prompts-source",
@@ -481,13 +481,13 @@
       "from": "dev",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 460
+      "count": 461
     },
     {
       "from": "dev",
       "to": "@orbit/observability-source",
       "kind": "projection",
-      "count": 4
+      "count": 7
     },
     {
       "from": "dev",
@@ -505,7 +505,7 @@
       "from": "dev",
       "to": "dev",
       "kind": "import",
-      "count": 1724
+      "count": 1731
     },
     {
       "from": "dev",
@@ -649,13 +649,13 @@
       "from": "rumo",
       "to": "@orbit/core-source",
       "kind": "projection",
-      "count": 456
+      "count": 457
     },
     {
       "from": "rumo",
       "to": "@orbit/observability-source",
       "kind": "projection",
-      "count": 5
+      "count": 8
     },
     {
       "from": "rumo",
@@ -673,7 +673,7 @@
       "from": "rumo",
       "to": "rumo",
       "kind": "import",
-      "count": 1757
+      "count": 1767
     },
     {
       "from": "rumo",
@@ -744,7 +744,7 @@
       }
     ]
   },
-  "resolvedThroughProjection": 334,
+  "resolvedThroughProjection": 337,
   "outsideProjectCount": 0,
   "pluginCatalogsOmitted": [],
   "externalImports": {
@@ -775,7 +775,7 @@
     "node:async_hooks": 15,
     "node:buffer": 5,
     "node:child_process": 85,
-    "node:crypto": 404,
+    "node:crypto": 407,
     "node:dns": 13,
     "node:fs": 356,
     "node:http": 16,
@@ -784,7 +784,7 @@
     "node:net": 33,
     "node:os": 70,
     "node:path": 297,
-    "node:perf_hooks": 1,
+    "node:perf_hooks": 4,
     "node:readline": 7,
     "node:sqlite": 1,
     "node:stream": 30,
@@ -3306,6 +3306,25 @@
         "outgoing": 0
       },
       {
+        "source": "packages/orbit-observability/src/contract.ts",
+        "sites": [
+          "forge/app/apps/api/src/product-observability-contract.ts",
+          "packages/orbit-observability/src/contract.ts",
+          "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
+          "products/rumo/app/apps/api/src/product-observability-contract.ts",
+          "workspace/app/apps/api/src/product-observability-contract.ts"
+        ],
+        "owners": [
+          "@orbit/observability-source",
+          "dev",
+          "gastro-oceanica",
+          "prod",
+          "rumo"
+        ],
+        "incoming": 20,
+        "outgoing": 0
+      },
+      {
         "source": "packages/orbit-cards/src/notebook-card.ts",
         "sites": [
           "forge/app/apps/api/src/plugins/notebook-card.ts",
@@ -3589,25 +3608,6 @@
         ],
         "incoming": 4,
         "outgoing": 13
-      },
-      {
-        "source": "packages/orbit-observability/src/contract.ts",
-        "sites": [
-          "forge/app/apps/api/src/product-observability-contract.ts",
-          "packages/orbit-observability/src/contract.ts",
-          "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
-          "products/rumo/app/apps/api/src/product-observability-contract.ts",
-          "workspace/app/apps/api/src/product-observability-contract.ts"
-        ],
-        "owners": [
-          "@orbit/observability-source",
-          "dev",
-          "gastro-oceanica",
-          "prod",
-          "rumo"
-        ],
-        "incoming": 17,
-        "outgoing": 0
       },
       {
         "source": "packages/orbit-core/src/codex-home.ts",
@@ -5586,7 +5586,7 @@
           "rumo"
         ],
         "incoming": 6,
-        "outgoing": 19
+        "outgoing": 22
       },
       {
         "source": "packages/orbit-prompts/src/card-prompt-policy.ts",
@@ -5790,7 +5790,7 @@
           "rumo"
         ],
         "incoming": 0,
-        "outgoing": 170
+        "outgoing": 172
       },
       {
         "source": "forge/app/apps/api/src/main.ts",
@@ -5801,7 +5801,7 @@
           "dev"
         ],
         "incoming": 0,
-        "outgoing": 169
+        "outgoing": 171
       },
       {
         "source": "workspace/app/apps/api/src/main.ts",
@@ -5966,7 +5966,7 @@
           "rumo"
         ],
         "incoming": 2,
-        "outgoing": 9
+        "outgoing": 10
       },
       {
         "source": "forge/app/apps/api/src/plugins/external-project-spider/spider.service.ts",
@@ -6343,6 +6343,17 @@
         "outgoing": 4
       },
       {
+        "source": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
+        "sites": [
+          "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts"
+        ],
+        "owners": [
+          "rumo"
+        ],
+        "incoming": 3,
+        "outgoing": 2
+      },
+      {
         "source": "products/rumo/app/apps/api/src/plugins/rumo-operational-events.ts",
         "sites": [
           "products/rumo/app/apps/api/src/plugins/rumo-operational-events.ts"
@@ -6484,17 +6495,6 @@
         ],
         "incoming": 1,
         "outgoing": 3
-      },
-      {
-        "source": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
-        "sites": [
-          "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts"
-        ],
-        "owners": [
-          "rumo"
-        ],
-        "incoming": 3,
-        "outgoing": 1
       },
       {
         "source": "products/rumo/app/apps/api/src/seed-host-policy.ts",
@@ -6808,6 +6808,17 @@
         "source": "products/rumo/app/apps/api/src/plugins/external-project-spider/definition.ts",
         "sites": [
           "products/rumo/app/apps/api/src/plugins/external-project-spider/definition.ts"
+        ],
+        "owners": [
+          "rumo"
+        ],
+        "incoming": 1,
+        "outgoing": 2
+      },
+      {
+        "source": "products/rumo/app/apps/api/src/plugins/pluggy-client.ts",
+        "sites": [
+          "products/rumo/app/apps/api/src/plugins/pluggy-client.ts"
         ],
         "owners": [
           "rumo"
@@ -7138,17 +7149,6 @@
         "source": "products/rumo/app/apps/api/src/plugins/nutrition-engine.ts",
         "sites": [
           "products/rumo/app/apps/api/src/plugins/nutrition-engine.ts"
-        ],
-        "owners": [
-          "rumo"
-        ],
-        "incoming": 1,
-        "outgoing": 1
-      },
-      {
-        "source": "products/rumo/app/apps/api/src/plugins/pluggy-client.ts",
-        "sites": [
-          "products/rumo/app/apps/api/src/plugins/pluggy-client.ts"
         ],
         "owners": [
           "rumo"
@@ -7810,15 +7810,15 @@
   },
   "contractInventory": {
     "declarationScan": {
-      "files": 2661,
-      "parsed": 803
+      "files": 2667,
+      "parsed": 805
     },
-    "declarations": 12624,
+    "declarations": 12662,
     "routes": 2348,
     "unresolvedRoutePaths": 0,
-    "schemaDeclarations": 3388,
-    "schemaFiles": 756,
-    "schemaFingerprint": "c3db419313fceda6b4d09d1af9f5cb4231f495bee221f50f69b70e5798f3f999",
+    "schemaDeclarations": 3397,
+    "schemaFiles": 759,
+    "schemaFingerprint": "a89e4bd0a97c4e3cc823c552c76055522c06b826e04c8a3c7d1a3c8797837e91",
     "pluginDefinitions": 248,
     "limitations": [
       "Exported declarations and literal controller decorators and immutable local string constants are source evidence. They do not assert semantic compatibility or runtime authorization.",
@@ -8685,13 +8685,13 @@
           "file": "forge/app/apps/api/src/architecture-observability.ts",
           "kind": "function",
           "name": "mergeProductSnapshots",
-          "line": 213
+          "line": 218
         },
         {
           "file": "forge/app/apps/api/src/architecture-observability.ts",
           "kind": "function",
           "name": "mergeWorkspaceNativeSnapshot",
-          "line": 239
+          "line": 244
         },
         {
           "file": "forge/app/apps/api/src/architecture-operations.ts",
@@ -15186,6 +15186,12 @@
           "line": 9
         },
         {
+          "file": "forge/app/apps/api/src/integration-observation-collector.ts",
+          "kind": "class",
+          "name": "IntegrationObservationCollector",
+          "line": 22
+        },
+        {
           "file": "forge/app/apps/api/src/integration-test-db.ts",
           "kind": "function",
           "name": "integrationAdminUrl",
@@ -15417,7 +15423,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "codexQueue",
-          "line": 862,
+          "line": 864,
           "method": "GET",
           "path": "/codex/queue"
         },
@@ -15425,7 +15431,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "setCodexQueue",
-          "line": 867,
+          "line": 869,
           "method": "PATCH",
           "path": "/codex/queue"
         },
@@ -15433,7 +15439,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "allQueues",
-          "line": 868,
+          "line": 870,
           "method": "GET",
           "path": "/codex/queues"
         },
@@ -15441,7 +15447,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "architecture",
-          "line": 869,
+          "line": 871,
           "method": "GET",
           "path": "/architecture"
         },
@@ -15449,7 +15455,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "health",
-          "line": 870,
+          "line": 872,
           "method": "GET",
           "path": "/health"
         },
@@ -15457,7 +15463,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "pluginsCatalog",
-          "line": 872,
+          "line": 874,
           "method": "GET",
           "path": "/plugins"
         },
@@ -15465,7 +15471,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "backups",
-          "line": 873,
+          "line": 875,
           "method": "GET",
           "path": "/backups"
         },
@@ -15473,7 +15479,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "backupOptions",
-          "line": 874,
+          "line": 876,
           "method": "GET",
           "path": "/backups/options"
         },
@@ -15481,7 +15487,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "configureAutomaticBackups",
-          "line": 875,
+          "line": 877,
           "method": "PATCH",
           "path": "/backups/automatic"
         },
@@ -15489,7 +15495,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "createBackup",
-          "line": 876,
+          "line": 878,
           "method": "POST",
           "path": "/backups"
         },
@@ -15497,7 +15503,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "configBackups",
-          "line": 877,
+          "line": 879,
           "method": "GET",
           "path": "/backups/config"
         },
@@ -15505,7 +15511,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "attachmentBackups",
-          "line": 878,
+          "line": 880,
           "method": "GET",
           "path": "/backups/attachments"
         },
@@ -15513,7 +15519,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "syncAttachmentBackups",
-          "line": 879,
+          "line": 881,
           "method": "POST",
           "path": "/backups/attachments/sync"
         },
@@ -15521,7 +15527,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "downloadAttachmentBackup",
-          "line": 880,
+          "line": 882,
           "method": "POST",
           "path": "/backups/attachments/cloud/:copyId/download"
         },
@@ -15529,7 +15535,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "uploadAttachmentBackup",
-          "line": 881,
+          "line": 883,
           "method": "POST",
           "path": "/backups/attachments/:archive/upload"
         },
@@ -15537,7 +15543,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "createConfigBackup",
-          "line": 882,
+          "line": 884,
           "method": "POST",
           "path": "/backups/config"
         },
@@ -15545,7 +15551,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "downloadConfigBackup",
-          "line": 883,
+          "line": 885,
           "method": "POST",
           "path": "/backups/config/cloud/:copyId/download"
         },
@@ -15553,7 +15559,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "uploadConfigBackup",
-          "line": 884,
+          "line": 886,
           "method": "POST",
           "path": "/backups/config/:archive/upload"
         },
@@ -15561,7 +15567,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "downloadBackup",
-          "line": 885,
+          "line": 887,
           "method": "POST",
           "path": "/backups/cloud/:copyId/download"
         },
@@ -15569,7 +15575,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "uploadBackup",
-          "line": 886,
+          "line": 888,
           "method": "POST",
           "path": "/backups/:archive/upload"
         },
@@ -15577,7 +15583,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "restoreBackup",
-          "line": 887,
+          "line": 889,
           "method": "POST",
           "path": "/backups/:archive/restore"
         },
@@ -15585,7 +15591,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "register",
-          "line": 888,
+          "line": 890,
           "method": "POST",
           "path": "/auth/register"
         },
@@ -15593,7 +15599,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "login",
-          "line": 889,
+          "line": 891,
           "method": "POST",
           "path": "/auth/login"
         },
@@ -15601,7 +15607,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "socialProviders",
-          "line": 899,
+          "line": 901,
           "method": "GET",
           "path": "/auth/social/providers"
         },
@@ -15609,7 +15615,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "socialLoginStart",
-          "line": 900,
+          "line": 902,
           "method": "POST",
           "path": "/auth/social/:provider/start"
         },
@@ -15617,7 +15623,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "socialLoginCallback",
-          "line": 901,
+          "line": 903,
           "method": "GET",
           "path": "/auth/social/:provider/callback"
         },
@@ -15625,7 +15631,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "socialLoginCallback",
-          "line": 901,
+          "line": 903,
           "method": "POST",
           "path": "/auth/social/:provider/callback"
         },
@@ -15633,7 +15639,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "accountMfa",
-          "line": 904,
+          "line": 906,
           "method": "GET",
           "path": "/account/mfa"
         },
@@ -15641,7 +15647,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "requestMfaChange",
-          "line": 905,
+          "line": 907,
           "method": "POST",
           "path": "/account/mfa/challenge"
         },
@@ -15649,7 +15655,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "confirmMfaChange",
-          "line": 911,
+          "line": 913,
           "method": "POST",
           "path": "/account/mfa/confirm"
         },
@@ -15657,7 +15663,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "recovery",
-          "line": 918,
+          "line": 920,
           "method": "POST",
           "path": "/auth/recovery"
         },
@@ -15665,7 +15671,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "completeAuth",
-          "line": 924,
+          "line": 926,
           "method": "POST",
           "path": "/auth/complete"
         },
@@ -15673,7 +15679,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "requestEmailChange",
-          "line": 930,
+          "line": 932,
           "method": "POST",
           "path": "/auth/email-change"
         },
@@ -15681,7 +15687,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "completeEmailChange",
-          "line": 935,
+          "line": 937,
           "method": "POST",
           "path": "/auth/email-change/complete"
         },
@@ -15689,7 +15695,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "inviteUser",
-          "line": 941,
+          "line": 943,
           "method": "POST",
           "path": "/access/invitations"
         },
@@ -15697,7 +15703,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "inboxEmail",
-          "line": 946,
+          "line": 948,
           "method": "POST",
           "path": "/email/inbox"
         },
@@ -15705,7 +15711,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "requestAdministrativeEmailChange",
-          "line": 947,
+          "line": 949,
           "method": "POST",
           "path": "/access/users/:id/email-change"
         },
@@ -15713,7 +15719,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "me",
-          "line": 953,
+          "line": 955,
           "method": "GET",
           "path": "/auth/me"
         },
@@ -15721,7 +15727,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "notebooks",
-          "line": 954,
+          "line": 956,
           "method": "GET",
           "path": "/notebooks"
         },
@@ -15729,7 +15735,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "createNotebook",
-          "line": 955,
+          "line": 957,
           "method": "POST",
           "path": "/notebooks"
         },
@@ -15737,7 +15743,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "updateNotebook",
-          "line": 956,
+          "line": 958,
           "method": "PATCH",
           "path": "/notebooks/:id"
         },
@@ -15745,7 +15751,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "deleteNotebook",
-          "line": 957,
+          "line": 959,
           "method": "DELETE",
           "path": "/notebooks/:id"
         },
@@ -15753,7 +15759,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "copyNotebookToCard",
-          "line": 958,
+          "line": 960,
           "method": "POST",
           "path": "/notebooks/:id/copy-to-card"
         },
@@ -15761,7 +15767,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "aiMerge",
-          "line": 959,
+          "line": 961,
           "method": "POST",
           "path": "/cards/ai/merge"
         },
@@ -15769,7 +15775,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "toolDiagnostics",
-          "line": 960,
+          "line": 962,
           "method": "GET",
           "path": "/tools/diagnostics"
         },
@@ -15777,7 +15783,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "aiEmailSummary",
-          "line": 961,
+          "line": 963,
           "method": "POST",
           "path": "/ai/email-summary"
         },
@@ -15785,7 +15791,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "createEmailCard",
-          "line": 962,
+          "line": 964,
           "method": "POST",
           "path": "/email/cards"
         },
@@ -15793,7 +15799,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "inboundEmailCard",
-          "line": 963,
+          "line": 965,
           "method": "POST",
           "path": "/email/inbox"
         },
@@ -15801,7 +15807,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "aiCard",
-          "line": 964,
+          "line": 966,
           "method": "POST",
           "path": "/cards/:id/ai"
         },
@@ -15809,7 +15815,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "aiComment",
-          "line": 965,
+          "line": 967,
           "method": "POST",
           "path": "/cards/:id/comments/ai"
         },
@@ -15817,7 +15823,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "aiModels",
-          "line": 966,
+          "line": 968,
           "method": "GET",
           "path": "/ai/models"
         },
@@ -15825,7 +15831,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "updateGlobalAiSettings",
-          "line": 967,
+          "line": 969,
           "method": "PATCH",
           "path": "/ai/settings"
         },
@@ -15833,7 +15839,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "aiProjects",
-          "line": 968,
+          "line": 970,
           "method": "GET",
           "path": "/ai/projects"
         },
@@ -15841,7 +15847,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "aiExecutionProjects",
-          "line": 969,
+          "line": 971,
           "method": "GET",
           "path": "/ai/execution-projects"
         },
@@ -15849,7 +15855,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "aiProjectDirectories",
-          "line": 970,
+          "line": 972,
           "method": "GET",
           "path": "/ai/projects/directories"
         },
@@ -15857,7 +15863,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "createAiProjectDirectory",
-          "line": 971,
+          "line": 973,
           "method": "POST",
           "path": "/ai/projects/directories"
         },
@@ -15865,7 +15871,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "createAiProject",
-          "line": 972,
+          "line": 974,
           "method": "POST",
           "path": "/ai/projects"
         },
@@ -15873,7 +15879,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "updateAiProject",
-          "line": 973,
+          "line": 975,
           "method": "PATCH",
           "path": "/ai/projects/:id"
         },
@@ -15881,7 +15887,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "deleteAiProject",
-          "line": 974,
+          "line": 976,
           "method": "DELETE",
           "path": "/ai/projects/:id"
         },
@@ -15889,7 +15895,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "updateBoardPrompt",
-          "line": 975,
+          "line": 977,
           "method": "PATCH",
           "path": "/boards/:id/prompt-settings"
         },
@@ -15897,7 +15903,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "updateCardPrompt",
-          "line": 976,
+          "line": 978,
           "method": "PATCH",
           "path": "/cards/:id/prompt-settings"
         },
@@ -15905,7 +15911,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "promptRuns",
-          "line": 982,
+          "line": 984,
           "method": "GET",
           "path": "/cards/:id/prompt-runs"
         },
@@ -15913,7 +15919,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "executePrompt",
-          "line": 983,
+          "line": 985,
           "method": "POST",
           "path": "/cards/:id/prompt-runs"
         },
@@ -15921,7 +15927,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "answerPrompt",
-          "line": 984,
+          "line": 986,
           "method": "POST",
           "path": "/cards/:id/prompt-runs/:runId/answer"
         },
@@ -15929,7 +15935,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "cancelPrompt",
-          "line": 985,
+          "line": 987,
           "method": "POST",
           "path": "/cards/:id/prompt-runs/:runId/cancel"
         },
@@ -15937,7 +15943,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "boards",
-          "line": 986,
+          "line": 988,
           "method": "GET",
           "path": "/boards"
         },
@@ -15945,7 +15951,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "createBoard",
-          "line": 987,
+          "line": 989,
           "method": "POST",
           "path": "/boards"
         },
@@ -15953,7 +15959,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "board",
-          "line": 988,
+          "line": 990,
           "method": "GET",
           "path": "/boards/:id"
         },
@@ -15961,7 +15967,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "updateBoard",
-          "line": 989,
+          "line": 991,
           "method": "PATCH",
           "path": "/boards/:id"
         },
@@ -15969,7 +15975,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "deleteBoard",
-          "line": 990,
+          "line": 992,
           "method": "DELETE",
           "path": "/boards/:id"
         },
@@ -15977,7 +15983,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "copyBoard",
-          "line": 991,
+          "line": 993,
           "method": "POST",
           "path": "/boards/:id/copy"
         },
@@ -15985,7 +15991,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "closeBoard",
-          "line": 992,
+          "line": 994,
           "method": "PATCH",
           "path": "/boards/:id/close"
         },
@@ -15993,7 +15999,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "reopenBoard",
-          "line": 993,
+          "line": 995,
           "method": "PATCH",
           "path": "/boards/:id/reopen"
         },
@@ -16001,7 +16007,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "boardActivity",
-          "line": 994,
+          "line": 996,
           "method": "GET",
           "path": "/boards/:id/activity"
         },
@@ -16009,7 +16015,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "background",
-          "line": 995,
+          "line": 997,
           "method": "POST",
           "path": "/boards/:id/background"
         },
@@ -16017,7 +16023,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "removeBackground",
-          "line": 996,
+          "line": 998,
           "method": "DELETE",
           "path": "/boards/:id/background"
         },
@@ -16025,7 +16031,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "invite",
-          "line": 997,
+          "line": 999,
           "method": "POST",
           "path": "/boards/:id/members"
         },
@@ -16033,7 +16039,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "removeBoardMember",
-          "line": 998,
+          "line": 1000,
           "method": "DELETE",
           "path": "/boards/:id/members/:memberId"
         },
@@ -16041,7 +16047,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "createList",
-          "line": 999,
+          "line": 1001,
           "method": "POST",
           "path": "/boards/:id/lists"
         },
@@ -16049,7 +16055,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "archivedLists",
-          "line": 1000,
+          "line": 1002,
           "method": "GET",
           "path": "/boards/:id/lists/archived"
         },
@@ -16057,7 +16063,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "updateList",
-          "line": 1001,
+          "line": 1003,
           "method": "PATCH",
           "path": "/lists/:id"
         },
@@ -16065,7 +16071,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "archiveList",
-          "line": 1002,
+          "line": 1004,
           "method": "POST",
           "path": "/lists/:id/archive"
         },
@@ -16073,7 +16079,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "restoreList",
-          "line": 1003,
+          "line": 1005,
           "method": "POST",
           "path": "/lists/:id/restore"
         },
@@ -16081,7 +16087,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "moveList",
-          "line": 1004,
+          "line": 1006,
           "method": "POST",
           "path": "/lists/:id/move"
         },
@@ -16089,7 +16095,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "copyList",
-          "line": 1005,
+          "line": 1007,
           "method": "POST",
           "path": "/lists/:id/copy"
         },
@@ -16097,7 +16103,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "moveAllCards",
-          "line": 1006,
+          "line": 1008,
           "method": "POST",
           "path": "/lists/:id/cards/move-all"
         },
@@ -16105,7 +16111,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "archiveAllCards",
-          "line": 1007,
+          "line": 1009,
           "method": "POST",
           "path": "/lists/:id/cards/archive-all"
         },
@@ -16113,7 +16119,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "archivedCards",
-          "line": 1008,
+          "line": 1010,
           "method": "GET",
           "path": "/lists/:id/cards/archived"
         },
@@ -16121,7 +16127,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "sortCards",
-          "line": 1009,
+          "line": 1011,
           "method": "POST",
           "path": "/lists/:id/cards/sort"
         },
@@ -16129,7 +16135,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "deleteList",
-          "line": 1010,
+          "line": 1012,
           "method": "DELETE",
           "path": "/lists/:id"
         },
@@ -16137,7 +16143,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "restoreCard",
-          "line": 1011,
+          "line": 1013,
           "method": "POST",
           "path": "/cards/:id/restore"
         },
@@ -16145,7 +16151,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "archiveCard",
-          "line": 1012,
+          "line": 1014,
           "method": "POST",
           "path": "/cards/:id/archive"
         },
@@ -16153,7 +16159,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "templateCard",
-          "line": 1013,
+          "line": 1015,
           "method": "PATCH",
           "path": "/cards/:id/template"
         },
@@ -16161,7 +16167,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "mirrorCard",
-          "line": 1014,
+          "line": 1016,
           "method": "POST",
           "path": "/cards/:id/mirror"
         },
@@ -16169,7 +16175,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "copyCards",
-          "line": 1015,
+          "line": 1017,
           "method": "POST",
           "path": "/cards/copy"
         },
@@ -16177,7 +16183,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "moveCards",
-          "line": 1016,
+          "line": 1018,
           "method": "POST",
           "path": "/cards/move"
         },
@@ -16185,7 +16191,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "mergeCards",
-          "line": 1017,
+          "line": 1019,
           "method": "POST",
           "path": "/cards/merge"
         },
@@ -16193,7 +16199,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "undoMerge",
-          "line": 1018,
+          "line": 1020,
           "method": "POST",
           "path": "/card-merges/:id/undo"
         },
@@ -16201,7 +16207,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "createCard",
-          "line": 1019,
+          "line": 1021,
           "method": "POST",
           "path": "/lists/:id/cards"
         },
@@ -16209,7 +16215,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "updateCard",
-          "line": 1020,
+          "line": 1022,
           "method": "PATCH",
           "path": "/cards/:id"
         },
@@ -16217,7 +16223,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "deleteCard",
-          "line": 1021,
+          "line": 1023,
           "method": "DELETE",
           "path": "/cards/:id"
         },
@@ -16225,7 +16231,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "cardRevisions",
-          "line": 1022,
+          "line": 1024,
           "method": "GET",
           "path": "/cards/:id/revisions"
         },
@@ -16233,7 +16239,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "cardDetails",
-          "line": 1023,
+          "line": 1025,
           "method": "GET",
           "path": "/cards/:id/details"
         },
@@ -16241,7 +16247,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "comment",
-          "line": 1024,
+          "line": 1026,
           "method": "POST",
           "path": "/cards/:id/comments"
         },
@@ -16249,7 +16255,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "executeComment",
-          "line": 1029,
+          "line": 1031,
           "method": "POST",
           "path": "/comments/:id/execute"
         },
@@ -16257,7 +16263,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "commentEmail",
-          "line": 1030,
+          "line": 1032,
           "method": "GET",
           "path": "/cards/:id/comment-email"
         },
@@ -16265,7 +16271,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "inboundComment",
-          "line": 1031,
+          "line": 1033,
           "method": "POST",
           "path": "/email/comments"
         },
@@ -16273,7 +16279,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "updateComment",
-          "line": 1032,
+          "line": 1034,
           "method": "PATCH",
           "path": "/comments/:id"
         },
@@ -16281,7 +16287,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "deleteComment",
-          "line": 1033,
+          "line": 1035,
           "method": "DELETE",
           "path": "/comments/:id"
         },
@@ -16289,7 +16295,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "commentAttachmentContent",
-          "line": 1034,
+          "line": 1036,
           "method": "GET",
           "path": "/comment-attachments/:id/content"
         },
@@ -16297,7 +16303,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "addCardAttachment",
-          "line": 1035,
+          "line": 1037,
           "method": "POST",
           "path": "/cards/:id/attachments"
         },
@@ -16305,7 +16311,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "cardAttachmentContent",
-          "line": 1036,
+          "line": 1038,
           "method": "GET",
           "path": "/card-attachments/:id/content"
         },
@@ -16313,7 +16319,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "createChecklist",
-          "line": 1037,
+          "line": 1039,
           "method": "POST",
           "path": "/cards/:id/checklist"
         },
@@ -16321,7 +16327,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "updateChecklist",
-          "line": 1038,
+          "line": 1040,
           "method": "PATCH",
           "path": "/checklist/:id"
         },
@@ -16329,7 +16335,7 @@
           "file": "forge/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "deleteChecklist",
-          "line": 1039,
+          "line": 1041,
           "method": "DELETE",
           "path": "/checklist/:id"
         },
@@ -19014,6 +19020,36 @@
           "line": 41
         },
         {
+          "file": "forge/app/apps/api/src/plugins/integration-observation.ts",
+          "kind": "variable",
+          "name": "INTEGRATION_OBSERVER",
+          "line": 4
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/integration-observation.ts",
+          "kind": "type",
+          "name": "IntegrationMethod",
+          "line": 5
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/integration-observation.ts",
+          "kind": "type",
+          "name": "IntegrationObservation",
+          "line": 6
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/integration-observation.ts",
+          "kind": "type",
+          "name": "IntegrationObserver",
+          "line": 11
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/integration-observation.ts",
+          "kind": "function",
+          "name": "beginIntegrationObservation",
+          "line": 15
+        },
+        {
           "file": "forge/app/apps/api/src/plugins/labels/labels.manager.ts",
           "kind": "class",
           "name": "LabelsManagerService",
@@ -20275,43 +20311,43 @@
           "file": "forge/app/apps/api/src/plugins/trello/trello-client.ts",
           "kind": "type",
           "name": "TrelloBoard",
-          "line": 5
-        },
-        {
-          "file": "forge/app/apps/api/src/plugins/trello/trello-client.ts",
-          "kind": "type",
-          "name": "TrelloList",
           "line": 6
         },
         {
           "file": "forge/app/apps/api/src/plugins/trello/trello-client.ts",
           "kind": "type",
-          "name": "TrelloCard",
+          "name": "TrelloList",
           "line": 7
+        },
+        {
+          "file": "forge/app/apps/api/src/plugins/trello/trello-client.ts",
+          "kind": "type",
+          "name": "TrelloCard",
+          "line": 8
         },
         {
           "file": "forge/app/apps/api/src/plugins/trello/trello-client.ts",
           "kind": "class",
           "name": "TrelloRequestError",
-          "line": 8
+          "line": 9
         },
         {
           "file": "forge/app/apps/api/src/plugins/trello/trello-client.ts",
           "kind": "function",
           "name": "trelloId",
-          "line": 11
+          "line": 12
         },
         {
           "file": "forge/app/apps/api/src/plugins/trello/trello-client.ts",
           "kind": "class",
           "name": "TrelloClient",
-          "line": 17
+          "line": 18
         },
         {
           "file": "forge/app/apps/api/src/plugins/trello/trello-sync.service.ts",
           "kind": "class",
           "name": "TrelloSyncService",
-          "line": 23
+          "line": 24
         },
         {
           "file": "forge/app/apps/api/src/plugins/trello/trello.controller.ts",
@@ -20744,230 +20780,254 @@
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
-          "name": "isObservabilityComponent",
+          "name": "isObservedIntegrationComponent",
           "line": 51
+        },
+        {
+          "file": "forge/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "isObservabilityComponent",
+          "line": 53
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "observabilitySubsystems",
-          "line": 52
+          "line": 54
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ObservabilitySubsystem",
-          "line": 58
+          "line": 61
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "isObservabilitySubsystem",
-          "line": 59
+          "line": 62
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ObservabilityOperationMode",
-          "line": 62
-        },
-        {
-          "file": "forge/app/apps/api/src/product-observability-contract.ts",
-          "kind": "function",
-          "name": "isObservabilityOperationMode",
-          "line": 63
-        },
-        {
-          "file": "forge/app/apps/api/src/product-observability-contract.ts",
-          "kind": "function",
-          "name": "isObservabilityCardScope",
           "line": 65
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
+          "name": "isObservabilityOperationMode",
+          "line": 66
+        },
+        {
+          "file": "forge/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "isObservabilityCardScope",
+          "line": 68
+        },
+        {
+          "file": "forge/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
           "name": "observabilityScopeSql",
-          "line": 69
+          "line": 72
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "discoveryReviewAvailabilitySql",
-          "line": 89
+          "line": 93
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "discoveryEventsSql",
-          "line": 90
+          "line": 94
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "integrationGateEventsSql",
-          "line": 113
+          "line": 117
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "agentResolutionEventsSql",
-          "line": 128
+          "line": 132
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "recoveryEventsSql",
-          "line": 167
+          "line": 171
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "modelBudgetEventsSql",
-          "line": 182
+          "line": 186
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "modelCostReceiptsCtes",
-          "line": 235
+          "line": 239
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ModelCostReceipt",
-          "line": 250
+          "line": 254
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeModelCostReceipt",
-          "line": 253
+          "line": 257
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "operationalAgentEventsSql",
-          "line": 269
+          "line": 273
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "BudgetWindowMetric",
-          "line": 289
+          "line": 293
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "budgetWindowCtes",
-          "line": 296
+          "line": 300
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeBudgetWindow",
-          "line": 357
+          "line": 361
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "knowledgeGraphEventsSql",
-          "line": 372
+          "line": 376
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "parseProductObservabilityRequest",
-          "line": 383
+          "line": 387
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "operationalMemoryEventsSql",
-          "line": 395
+          "line": 399
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "semanticRetrievalEventsSql",
-          "line": 406
+          "line": 410
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "retrievalObservationEventsSql",
-          "line": 419
+          "line": 423
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionMeasurements",
-          "line": 432
+          "line": 436
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ObservabilityConnection",
-          "line": 443
+          "line": 447
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ConnectionWindowMetric",
-          "line": 444
+          "line": 448
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "contextTransferEventsSql",
-          "line": 448
+          "line": 452
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "CompactionCounters",
-          "line": 477
-        },
-        {
-          "file": "forge/app/apps/api/src/product-observability-contract.ts",
-          "kind": "function",
-          "name": "normalizeCompactionCounters",
-          "line": 478
-        },
-        {
-          "file": "forge/app/apps/api/src/product-observability-contract.ts",
-          "kind": "function",
-          "name": "normalizeRetrievalCounters",
           "line": 481
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
+          "name": "normalizeIntegrationCounters",
+          "line": 483
+        },
+        {
+          "file": "forge/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "integrationTransportEventsSql",
+          "line": 494
+        },
+        {
+          "file": "forge/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "integrationTransportWindowCtes",
+          "line": 500
+        },
+        {
+          "file": "forge/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "normalizeCompactionCounters",
+          "line": 519
+        },
+        {
+          "file": "forge/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "normalizeRetrievalCounters",
+          "line": 522
+        },
+        {
+          "file": "forge/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
           "name": "retrievalWindowCtes",
-          "line": 497
+          "line": 538
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "compactionWindowCtes",
-          "line": 517
+          "line": 558
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "connectionWindowCtes",
-          "line": 546
+          "line": 587
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionWindowSelect",
-          "line": 598
+          "line": 639
         },
         {
           "file": "forge/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeConnectionWindow",
-          "line": 602
+          "line": 643
         },
         {
           "file": "forge/app/apps/api/src/prompt-question.ts",
@@ -33670,6 +33730,36 @@
           "line": 41
         },
         {
+          "file": "packages/orbit-core/src/plugins/integration-observation.ts",
+          "kind": "variable",
+          "name": "INTEGRATION_OBSERVER",
+          "line": 4
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/integration-observation.ts",
+          "kind": "type",
+          "name": "IntegrationMethod",
+          "line": 5
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/integration-observation.ts",
+          "kind": "type",
+          "name": "IntegrationObservation",
+          "line": 6
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/integration-observation.ts",
+          "kind": "type",
+          "name": "IntegrationObserver",
+          "line": 11
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/integration-observation.ts",
+          "kind": "function",
+          "name": "beginIntegrationObservation",
+          "line": 15
+        },
+        {
           "file": "packages/orbit-core/src/plugins/labels/labels.manager.ts",
           "kind": "class",
           "name": "LabelsManagerService",
@@ -34383,43 +34473,43 @@
           "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
           "kind": "type",
           "name": "TrelloBoard",
-          "line": 5
-        },
-        {
-          "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
-          "kind": "type",
-          "name": "TrelloList",
           "line": 6
         },
         {
           "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
           "kind": "type",
-          "name": "TrelloCard",
+          "name": "TrelloList",
           "line": 7
+        },
+        {
+          "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
+          "kind": "type",
+          "name": "TrelloCard",
+          "line": 8
         },
         {
           "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
           "kind": "class",
           "name": "TrelloRequestError",
-          "line": 8
+          "line": 9
         },
         {
           "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
           "kind": "function",
           "name": "trelloId",
-          "line": 11
+          "line": 12
         },
         {
           "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
           "kind": "class",
           "name": "TrelloClient",
-          "line": 17
+          "line": 18
         },
         {
           "file": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
           "kind": "class",
           "name": "TrelloSyncService",
-          "line": 23
+          "line": 24
         },
         {
           "file": "packages/orbit-core/src/plugins/trello/trello.controller.ts",
@@ -35318,230 +35408,260 @@
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
-          "name": "isObservabilityComponent",
+          "name": "isObservedIntegrationComponent",
           "line": 51
+        },
+        {
+          "file": "packages/orbit-observability/src/contract.ts",
+          "kind": "function",
+          "name": "isObservabilityComponent",
+          "line": 53
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "variable",
           "name": "observabilitySubsystems",
-          "line": 52
+          "line": 54
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "type",
           "name": "ObservabilitySubsystem",
-          "line": 58
+          "line": 61
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "isObservabilitySubsystem",
-          "line": 59
+          "line": 62
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "type",
           "name": "ObservabilityOperationMode",
-          "line": 62
-        },
-        {
-          "file": "packages/orbit-observability/src/contract.ts",
-          "kind": "function",
-          "name": "isObservabilityOperationMode",
-          "line": 63
-        },
-        {
-          "file": "packages/orbit-observability/src/contract.ts",
-          "kind": "function",
-          "name": "isObservabilityCardScope",
           "line": 65
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
+          "name": "isObservabilityOperationMode",
+          "line": 66
+        },
+        {
+          "file": "packages/orbit-observability/src/contract.ts",
+          "kind": "function",
+          "name": "isObservabilityCardScope",
+          "line": 68
+        },
+        {
+          "file": "packages/orbit-observability/src/contract.ts",
+          "kind": "function",
           "name": "observabilityScopeSql",
-          "line": 69
+          "line": 72
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "variable",
           "name": "discoveryReviewAvailabilitySql",
-          "line": 89
+          "line": 93
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "discoveryEventsSql",
-          "line": 90
+          "line": 94
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "integrationGateEventsSql",
-          "line": 113
+          "line": 117
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "agentResolutionEventsSql",
-          "line": 128
+          "line": 132
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "recoveryEventsSql",
-          "line": 167
+          "line": 171
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "modelBudgetEventsSql",
-          "line": 182
+          "line": 186
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "modelCostReceiptsCtes",
-          "line": 235
+          "line": 239
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "type",
           "name": "ModelCostReceipt",
-          "line": 250
+          "line": 254
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "normalizeModelCostReceipt",
-          "line": 253
+          "line": 257
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "operationalAgentEventsSql",
-          "line": 269
+          "line": 273
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "type",
           "name": "BudgetWindowMetric",
-          "line": 289
+          "line": 293
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "budgetWindowCtes",
-          "line": 296
+          "line": 300
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "normalizeBudgetWindow",
-          "line": 357
+          "line": 361
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "knowledgeGraphEventsSql",
-          "line": 372
+          "line": 376
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "parseProductObservabilityRequest",
-          "line": 383
+          "line": 387
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "operationalMemoryEventsSql",
-          "line": 395
+          "line": 399
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "semanticRetrievalEventsSql",
-          "line": 406
+          "line": 410
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "retrievalObservationEventsSql",
-          "line": 419
+          "line": 423
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "variable",
           "name": "connectionMeasurements",
-          "line": 432
+          "line": 436
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "type",
           "name": "ObservabilityConnection",
-          "line": 443
+          "line": 447
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "type",
           "name": "ConnectionWindowMetric",
-          "line": 444
+          "line": 448
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "contextTransferEventsSql",
-          "line": 448
+          "line": 452
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "type",
           "name": "CompactionCounters",
-          "line": 477
-        },
-        {
-          "file": "packages/orbit-observability/src/contract.ts",
-          "kind": "function",
-          "name": "normalizeCompactionCounters",
-          "line": 478
-        },
-        {
-          "file": "packages/orbit-observability/src/contract.ts",
-          "kind": "function",
-          "name": "normalizeRetrievalCounters",
           "line": 481
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
+          "name": "normalizeIntegrationCounters",
+          "line": 483
+        },
+        {
+          "file": "packages/orbit-observability/src/contract.ts",
+          "kind": "function",
+          "name": "integrationTransportEventsSql",
+          "line": 494
+        },
+        {
+          "file": "packages/orbit-observability/src/contract.ts",
+          "kind": "function",
+          "name": "integrationTransportWindowCtes",
+          "line": 500
+        },
+        {
+          "file": "packages/orbit-observability/src/contract.ts",
+          "kind": "function",
+          "name": "normalizeCompactionCounters",
+          "line": 519
+        },
+        {
+          "file": "packages/orbit-observability/src/contract.ts",
+          "kind": "function",
+          "name": "normalizeRetrievalCounters",
+          "line": 522
+        },
+        {
+          "file": "packages/orbit-observability/src/contract.ts",
+          "kind": "function",
           "name": "retrievalWindowCtes",
-          "line": 497
+          "line": 538
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "compactionWindowCtes",
-          "line": 517
+          "line": 558
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "connectionWindowCtes",
-          "line": 546
+          "line": 587
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "variable",
           "name": "connectionWindowSelect",
-          "line": 598
+          "line": 639
         },
         {
           "file": "packages/orbit-observability/src/contract.ts",
           "kind": "function",
           "name": "normalizeConnectionWindow",
-          "line": 602
+          "line": 643
+        },
+        {
+          "file": "packages/orbit-observability/src/integration-observation-collector.ts",
+          "kind": "class",
+          "name": "IntegrationObservationCollector",
+          "line": 22
         },
         {
           "file": "packages/orbit-observability/src/product-native-observability.ts",
@@ -50775,230 +50895,254 @@
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
-          "name": "isObservabilityComponent",
+          "name": "isObservedIntegrationComponent",
           "line": 51
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "isObservabilityComponent",
+          "line": 53
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "observabilitySubsystems",
-          "line": 52
+          "line": 54
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ObservabilitySubsystem",
-          "line": 58
+          "line": 61
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "isObservabilitySubsystem",
-          "line": 59
+          "line": 62
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ObservabilityOperationMode",
-          "line": 62
-        },
-        {
-          "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
-          "kind": "function",
-          "name": "isObservabilityOperationMode",
-          "line": 63
-        },
-        {
-          "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
-          "kind": "function",
-          "name": "isObservabilityCardScope",
           "line": 65
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
+          "name": "isObservabilityOperationMode",
+          "line": 66
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "isObservabilityCardScope",
+          "line": 68
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
           "name": "observabilityScopeSql",
-          "line": 69
+          "line": 72
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "discoveryReviewAvailabilitySql",
-          "line": 89
+          "line": 93
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "discoveryEventsSql",
-          "line": 90
+          "line": 94
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "integrationGateEventsSql",
-          "line": 113
+          "line": 117
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "agentResolutionEventsSql",
-          "line": 128
+          "line": 132
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "recoveryEventsSql",
-          "line": 167
+          "line": 171
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "modelBudgetEventsSql",
-          "line": 182
+          "line": 186
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "modelCostReceiptsCtes",
-          "line": 235
+          "line": 239
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ModelCostReceipt",
-          "line": 250
+          "line": 254
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeModelCostReceipt",
-          "line": 253
+          "line": 257
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "operationalAgentEventsSql",
-          "line": 269
+          "line": 273
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "BudgetWindowMetric",
-          "line": 289
+          "line": 293
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "budgetWindowCtes",
-          "line": 296
+          "line": 300
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeBudgetWindow",
-          "line": 357
+          "line": 361
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "knowledgeGraphEventsSql",
-          "line": 372
+          "line": 376
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "parseProductObservabilityRequest",
-          "line": 383
+          "line": 387
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "operationalMemoryEventsSql",
-          "line": 395
+          "line": 399
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "semanticRetrievalEventsSql",
-          "line": 406
+          "line": 410
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "retrievalObservationEventsSql",
-          "line": 419
+          "line": 423
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionMeasurements",
-          "line": 432
+          "line": 436
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ObservabilityConnection",
-          "line": 443
+          "line": 447
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ConnectionWindowMetric",
-          "line": 444
+          "line": 448
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "contextTransferEventsSql",
-          "line": 448
+          "line": 452
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "CompactionCounters",
-          "line": 477
-        },
-        {
-          "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
-          "kind": "function",
-          "name": "normalizeCompactionCounters",
-          "line": 478
-        },
-        {
-          "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
-          "kind": "function",
-          "name": "normalizeRetrievalCounters",
           "line": 481
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
+          "name": "normalizeIntegrationCounters",
+          "line": 483
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "integrationTransportEventsSql",
+          "line": 494
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "integrationTransportWindowCtes",
+          "line": 500
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "normalizeCompactionCounters",
+          "line": 519
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "normalizeRetrievalCounters",
+          "line": 522
+        },
+        {
+          "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
           "name": "retrievalWindowCtes",
-          "line": 497
+          "line": 538
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "compactionWindowCtes",
-          "line": 517
+          "line": 558
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "connectionWindowCtes",
-          "line": 546
+          "line": 587
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionWindowSelect",
-          "line": 598
+          "line": 639
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeConnectionWindow",
-          "line": 602
+          "line": 643
         },
         {
           "file": "products/gastro-oceanica/app/apps/api/src/professional-profile-catalog.ts",
@@ -61328,6 +61472,12 @@
           "line": 9
         },
         {
+          "file": "products/rumo/app/apps/api/src/integration-observation-collector.ts",
+          "kind": "class",
+          "name": "IntegrationObservationCollector",
+          "line": 22
+        },
+        {
           "file": "products/rumo/app/apps/api/src/integration-test-db.ts",
           "kind": "function",
           "name": "integrationAdminUrl",
@@ -61559,7 +61709,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "codexQueue",
-          "line": 863,
+          "line": 865,
           "method": "GET",
           "path": "/codex/queue"
         },
@@ -61567,7 +61717,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "setCodexQueue",
-          "line": 868,
+          "line": 870,
           "method": "PATCH",
           "path": "/codex/queue"
         },
@@ -61575,7 +61725,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "allQueues",
-          "line": 869,
+          "line": 871,
           "method": "GET",
           "path": "/codex/queues"
         },
@@ -61583,7 +61733,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "architecture",
-          "line": 870,
+          "line": 872,
           "method": "GET",
           "path": "/architecture"
         },
@@ -61591,7 +61741,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "health",
-          "line": 871,
+          "line": 873,
           "method": "GET",
           "path": "/health"
         },
@@ -61599,7 +61749,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "pluginsCatalog",
-          "line": 873,
+          "line": 875,
           "method": "GET",
           "path": "/plugins"
         },
@@ -61607,7 +61757,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "backups",
-          "line": 874,
+          "line": 876,
           "method": "GET",
           "path": "/backups"
         },
@@ -61615,7 +61765,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "backupOptions",
-          "line": 875,
+          "line": 877,
           "method": "GET",
           "path": "/backups/options"
         },
@@ -61623,7 +61773,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "configureAutomaticBackups",
-          "line": 876,
+          "line": 878,
           "method": "PATCH",
           "path": "/backups/automatic"
         },
@@ -61631,7 +61781,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "createBackup",
-          "line": 877,
+          "line": 879,
           "method": "POST",
           "path": "/backups"
         },
@@ -61639,7 +61789,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "configBackups",
-          "line": 878,
+          "line": 880,
           "method": "GET",
           "path": "/backups/config"
         },
@@ -61647,7 +61797,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "attachmentBackups",
-          "line": 879,
+          "line": 881,
           "method": "GET",
           "path": "/backups/attachments"
         },
@@ -61655,7 +61805,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "syncAttachmentBackups",
-          "line": 880,
+          "line": 882,
           "method": "POST",
           "path": "/backups/attachments/sync"
         },
@@ -61663,7 +61813,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "downloadAttachmentBackup",
-          "line": 881,
+          "line": 883,
           "method": "POST",
           "path": "/backups/attachments/cloud/:copyId/download"
         },
@@ -61671,7 +61821,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "uploadAttachmentBackup",
-          "line": 882,
+          "line": 884,
           "method": "POST",
           "path": "/backups/attachments/:archive/upload"
         },
@@ -61679,7 +61829,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "createConfigBackup",
-          "line": 883,
+          "line": 885,
           "method": "POST",
           "path": "/backups/config"
         },
@@ -61687,7 +61837,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "downloadConfigBackup",
-          "line": 884,
+          "line": 886,
           "method": "POST",
           "path": "/backups/config/cloud/:copyId/download"
         },
@@ -61695,7 +61845,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "uploadConfigBackup",
-          "line": 885,
+          "line": 887,
           "method": "POST",
           "path": "/backups/config/:archive/upload"
         },
@@ -61703,7 +61853,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "downloadBackup",
-          "line": 886,
+          "line": 888,
           "method": "POST",
           "path": "/backups/cloud/:copyId/download"
         },
@@ -61711,7 +61861,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "uploadBackup",
-          "line": 887,
+          "line": 889,
           "method": "POST",
           "path": "/backups/:archive/upload"
         },
@@ -61719,7 +61869,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "restoreBackup",
-          "line": 888,
+          "line": 890,
           "method": "POST",
           "path": "/backups/:archive/restore"
         },
@@ -61727,7 +61877,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "register",
-          "line": 889,
+          "line": 891,
           "method": "POST",
           "path": "/auth/register"
         },
@@ -61735,7 +61885,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "login",
-          "line": 890,
+          "line": 892,
           "method": "POST",
           "path": "/auth/login"
         },
@@ -61743,7 +61893,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "socialProviders",
-          "line": 900,
+          "line": 902,
           "method": "GET",
           "path": "/auth/social/providers"
         },
@@ -61751,7 +61901,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "socialLoginStart",
-          "line": 901,
+          "line": 903,
           "method": "POST",
           "path": "/auth/social/:provider/start"
         },
@@ -61759,7 +61909,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "socialLoginCallback",
-          "line": 902,
+          "line": 904,
           "method": "GET",
           "path": "/auth/social/:provider/callback"
         },
@@ -61767,7 +61917,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "socialLoginCallback",
-          "line": 902,
+          "line": 904,
           "method": "POST",
           "path": "/auth/social/:provider/callback"
         },
@@ -61775,7 +61925,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "accountMfa",
-          "line": 905,
+          "line": 907,
           "method": "GET",
           "path": "/account/mfa"
         },
@@ -61783,7 +61933,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "requestMfaChange",
-          "line": 906,
+          "line": 908,
           "method": "POST",
           "path": "/account/mfa/challenge"
         },
@@ -61791,7 +61941,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "confirmMfaChange",
-          "line": 912,
+          "line": 914,
           "method": "POST",
           "path": "/account/mfa/confirm"
         },
@@ -61799,7 +61949,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "recovery",
-          "line": 919,
+          "line": 921,
           "method": "POST",
           "path": "/auth/recovery"
         },
@@ -61807,7 +61957,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "completeAuth",
-          "line": 925,
+          "line": 927,
           "method": "POST",
           "path": "/auth/complete"
         },
@@ -61815,7 +61965,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "requestEmailChange",
-          "line": 931,
+          "line": 933,
           "method": "POST",
           "path": "/auth/email-change"
         },
@@ -61823,7 +61973,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "completeEmailChange",
-          "line": 936,
+          "line": 938,
           "method": "POST",
           "path": "/auth/email-change/complete"
         },
@@ -61831,7 +61981,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "inviteUser",
-          "line": 942,
+          "line": 944,
           "method": "POST",
           "path": "/access/invitations"
         },
@@ -61839,7 +61989,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "inboxEmail",
-          "line": 947,
+          "line": 949,
           "method": "POST",
           "path": "/email/inbox"
         },
@@ -61847,7 +61997,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "requestAdministrativeEmailChange",
-          "line": 948,
+          "line": 950,
           "method": "POST",
           "path": "/access/users/:id/email-change"
         },
@@ -61855,7 +62005,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "me",
-          "line": 954,
+          "line": 956,
           "method": "GET",
           "path": "/auth/me"
         },
@@ -61863,7 +62013,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "notebooks",
-          "line": 955,
+          "line": 957,
           "method": "GET",
           "path": "/notebooks"
         },
@@ -61871,7 +62021,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "createNotebook",
-          "line": 956,
+          "line": 958,
           "method": "POST",
           "path": "/notebooks"
         },
@@ -61879,7 +62029,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "updateNotebook",
-          "line": 957,
+          "line": 959,
           "method": "PATCH",
           "path": "/notebooks/:id"
         },
@@ -61887,7 +62037,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "deleteNotebook",
-          "line": 958,
+          "line": 960,
           "method": "DELETE",
           "path": "/notebooks/:id"
         },
@@ -61895,7 +62045,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "copyNotebookToCard",
-          "line": 959,
+          "line": 961,
           "method": "POST",
           "path": "/notebooks/:id/copy-to-card"
         },
@@ -61903,7 +62053,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "aiMerge",
-          "line": 960,
+          "line": 962,
           "method": "POST",
           "path": "/cards/ai/merge"
         },
@@ -61911,7 +62061,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "toolDiagnostics",
-          "line": 961,
+          "line": 963,
           "method": "GET",
           "path": "/tools/diagnostics"
         },
@@ -61919,7 +62069,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "aiEmailSummary",
-          "line": 962,
+          "line": 964,
           "method": "POST",
           "path": "/ai/email-summary"
         },
@@ -61927,7 +62077,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "createEmailCard",
-          "line": 963,
+          "line": 965,
           "method": "POST",
           "path": "/email/cards"
         },
@@ -61935,7 +62085,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "inboundEmailCard",
-          "line": 964,
+          "line": 966,
           "method": "POST",
           "path": "/email/inbox"
         },
@@ -61943,7 +62093,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "aiCard",
-          "line": 965,
+          "line": 967,
           "method": "POST",
           "path": "/cards/:id/ai"
         },
@@ -61951,7 +62101,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "aiComment",
-          "line": 966,
+          "line": 968,
           "method": "POST",
           "path": "/cards/:id/comments/ai"
         },
@@ -61959,7 +62109,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "aiModels",
-          "line": 967,
+          "line": 969,
           "method": "GET",
           "path": "/ai/models"
         },
@@ -61967,7 +62117,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "updateGlobalAiSettings",
-          "line": 968,
+          "line": 970,
           "method": "PATCH",
           "path": "/ai/settings"
         },
@@ -61975,7 +62125,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "aiProjects",
-          "line": 969,
+          "line": 971,
           "method": "GET",
           "path": "/ai/projects"
         },
@@ -61983,7 +62133,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "aiExecutionProjects",
-          "line": 970,
+          "line": 972,
           "method": "GET",
           "path": "/ai/execution-projects"
         },
@@ -61991,7 +62141,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "aiProjectDirectories",
-          "line": 971,
+          "line": 973,
           "method": "GET",
           "path": "/ai/projects/directories"
         },
@@ -61999,7 +62149,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "createAiProjectDirectory",
-          "line": 972,
+          "line": 974,
           "method": "POST",
           "path": "/ai/projects/directories"
         },
@@ -62007,7 +62157,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "createAiProject",
-          "line": 973,
+          "line": 975,
           "method": "POST",
           "path": "/ai/projects"
         },
@@ -62015,7 +62165,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "updateAiProject",
-          "line": 974,
+          "line": 976,
           "method": "PATCH",
           "path": "/ai/projects/:id"
         },
@@ -62023,7 +62173,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "deleteAiProject",
-          "line": 975,
+          "line": 977,
           "method": "DELETE",
           "path": "/ai/projects/:id"
         },
@@ -62031,7 +62181,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "updateBoardPrompt",
-          "line": 976,
+          "line": 978,
           "method": "PATCH",
           "path": "/boards/:id/prompt-settings"
         },
@@ -62039,7 +62189,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "updateCardPrompt",
-          "line": 977,
+          "line": 979,
           "method": "PATCH",
           "path": "/cards/:id/prompt-settings"
         },
@@ -62047,7 +62197,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "promptRuns",
-          "line": 983,
+          "line": 985,
           "method": "GET",
           "path": "/cards/:id/prompt-runs"
         },
@@ -62055,7 +62205,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "executePrompt",
-          "line": 984,
+          "line": 986,
           "method": "POST",
           "path": "/cards/:id/prompt-runs"
         },
@@ -62063,7 +62213,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "answerPrompt",
-          "line": 985,
+          "line": 987,
           "method": "POST",
           "path": "/cards/:id/prompt-runs/:runId/answer"
         },
@@ -62071,7 +62221,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "cancelPrompt",
-          "line": 986,
+          "line": 988,
           "method": "POST",
           "path": "/cards/:id/prompt-runs/:runId/cancel"
         },
@@ -62079,7 +62229,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "boards",
-          "line": 987,
+          "line": 989,
           "method": "GET",
           "path": "/boards"
         },
@@ -62087,7 +62237,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "createBoard",
-          "line": 988,
+          "line": 990,
           "method": "POST",
           "path": "/boards"
         },
@@ -62095,7 +62245,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "board",
-          "line": 989,
+          "line": 991,
           "method": "GET",
           "path": "/boards/:id"
         },
@@ -62103,7 +62253,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "updateBoard",
-          "line": 990,
+          "line": 992,
           "method": "PATCH",
           "path": "/boards/:id"
         },
@@ -62111,7 +62261,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "deleteBoard",
-          "line": 991,
+          "line": 993,
           "method": "DELETE",
           "path": "/boards/:id"
         },
@@ -62119,7 +62269,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "copyBoard",
-          "line": 992,
+          "line": 994,
           "method": "POST",
           "path": "/boards/:id/copy"
         },
@@ -62127,7 +62277,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "closeBoard",
-          "line": 993,
+          "line": 995,
           "method": "PATCH",
           "path": "/boards/:id/close"
         },
@@ -62135,7 +62285,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "reopenBoard",
-          "line": 994,
+          "line": 996,
           "method": "PATCH",
           "path": "/boards/:id/reopen"
         },
@@ -62143,7 +62293,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "boardActivity",
-          "line": 995,
+          "line": 997,
           "method": "GET",
           "path": "/boards/:id/activity"
         },
@@ -62151,7 +62301,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "background",
-          "line": 996,
+          "line": 998,
           "method": "POST",
           "path": "/boards/:id/background"
         },
@@ -62159,7 +62309,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "removeBackground",
-          "line": 997,
+          "line": 999,
           "method": "DELETE",
           "path": "/boards/:id/background"
         },
@@ -62167,7 +62317,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "invite",
-          "line": 998,
+          "line": 1000,
           "method": "POST",
           "path": "/boards/:id/members"
         },
@@ -62175,7 +62325,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "removeBoardMember",
-          "line": 999,
+          "line": 1001,
           "method": "DELETE",
           "path": "/boards/:id/members/:memberId"
         },
@@ -62183,7 +62333,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "createList",
-          "line": 1000,
+          "line": 1002,
           "method": "POST",
           "path": "/boards/:id/lists"
         },
@@ -62191,7 +62341,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "archivedLists",
-          "line": 1001,
+          "line": 1003,
           "method": "GET",
           "path": "/boards/:id/lists/archived"
         },
@@ -62199,7 +62349,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "updateList",
-          "line": 1002,
+          "line": 1004,
           "method": "PATCH",
           "path": "/lists/:id"
         },
@@ -62207,7 +62357,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "archiveList",
-          "line": 1003,
+          "line": 1005,
           "method": "POST",
           "path": "/lists/:id/archive"
         },
@@ -62215,7 +62365,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "restoreList",
-          "line": 1004,
+          "line": 1006,
           "method": "POST",
           "path": "/lists/:id/restore"
         },
@@ -62223,7 +62373,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "moveList",
-          "line": 1005,
+          "line": 1007,
           "method": "POST",
           "path": "/lists/:id/move"
         },
@@ -62231,7 +62381,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "copyList",
-          "line": 1006,
+          "line": 1008,
           "method": "POST",
           "path": "/lists/:id/copy"
         },
@@ -62239,7 +62389,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "moveAllCards",
-          "line": 1007,
+          "line": 1009,
           "method": "POST",
           "path": "/lists/:id/cards/move-all"
         },
@@ -62247,7 +62397,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "archiveAllCards",
-          "line": 1008,
+          "line": 1010,
           "method": "POST",
           "path": "/lists/:id/cards/archive-all"
         },
@@ -62255,7 +62405,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "archivedCards",
-          "line": 1009,
+          "line": 1011,
           "method": "GET",
           "path": "/lists/:id/cards/archived"
         },
@@ -62263,7 +62413,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "sortCards",
-          "line": 1010,
+          "line": 1012,
           "method": "POST",
           "path": "/lists/:id/cards/sort"
         },
@@ -62271,7 +62421,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "deleteList",
-          "line": 1011,
+          "line": 1013,
           "method": "DELETE",
           "path": "/lists/:id"
         },
@@ -62279,7 +62429,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "restoreCard",
-          "line": 1012,
+          "line": 1014,
           "method": "POST",
           "path": "/cards/:id/restore"
         },
@@ -62287,7 +62437,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "archiveCard",
-          "line": 1013,
+          "line": 1015,
           "method": "POST",
           "path": "/cards/:id/archive"
         },
@@ -62295,7 +62445,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "templateCard",
-          "line": 1014,
+          "line": 1016,
           "method": "PATCH",
           "path": "/cards/:id/template"
         },
@@ -62303,7 +62453,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "mirrorCard",
-          "line": 1015,
+          "line": 1017,
           "method": "POST",
           "path": "/cards/:id/mirror"
         },
@@ -62311,7 +62461,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "copyCards",
-          "line": 1016,
+          "line": 1018,
           "method": "POST",
           "path": "/cards/copy"
         },
@@ -62319,7 +62469,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "moveCards",
-          "line": 1017,
+          "line": 1019,
           "method": "POST",
           "path": "/cards/move"
         },
@@ -62327,7 +62477,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "mergeCards",
-          "line": 1018,
+          "line": 1020,
           "method": "POST",
           "path": "/cards/merge"
         },
@@ -62335,7 +62485,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "undoMerge",
-          "line": 1019,
+          "line": 1021,
           "method": "POST",
           "path": "/card-merges/:id/undo"
         },
@@ -62343,7 +62493,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "createCard",
-          "line": 1020,
+          "line": 1022,
           "method": "POST",
           "path": "/lists/:id/cards"
         },
@@ -62351,7 +62501,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "updateCard",
-          "line": 1021,
+          "line": 1023,
           "method": "PATCH",
           "path": "/cards/:id"
         },
@@ -62359,7 +62509,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "deleteCard",
-          "line": 1022,
+          "line": 1024,
           "method": "DELETE",
           "path": "/cards/:id"
         },
@@ -62367,7 +62517,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "cardRevisions",
-          "line": 1023,
+          "line": 1025,
           "method": "GET",
           "path": "/cards/:id/revisions"
         },
@@ -62375,7 +62525,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "cardDetails",
-          "line": 1024,
+          "line": 1026,
           "method": "GET",
           "path": "/cards/:id/details"
         },
@@ -62383,7 +62533,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "comment",
-          "line": 1025,
+          "line": 1027,
           "method": "POST",
           "path": "/cards/:id/comments"
         },
@@ -62391,7 +62541,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "executeComment",
-          "line": 1030,
+          "line": 1032,
           "method": "POST",
           "path": "/comments/:id/execute"
         },
@@ -62399,7 +62549,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "commentEmail",
-          "line": 1031,
+          "line": 1033,
           "method": "GET",
           "path": "/cards/:id/comment-email"
         },
@@ -62407,7 +62557,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "inboundComment",
-          "line": 1032,
+          "line": 1034,
           "method": "POST",
           "path": "/email/comments"
         },
@@ -62415,7 +62565,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "updateComment",
-          "line": 1033,
+          "line": 1035,
           "method": "PATCH",
           "path": "/comments/:id"
         },
@@ -62423,7 +62573,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "deleteComment",
-          "line": 1034,
+          "line": 1036,
           "method": "DELETE",
           "path": "/comments/:id"
         },
@@ -62431,7 +62581,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "commentAttachmentContent",
-          "line": 1035,
+          "line": 1037,
           "method": "GET",
           "path": "/comment-attachments/:id/content"
         },
@@ -62439,7 +62589,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "addCardAttachment",
-          "line": 1036,
+          "line": 1038,
           "method": "POST",
           "path": "/cards/:id/attachments"
         },
@@ -62447,7 +62597,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "cardAttachmentContent",
-          "line": 1037,
+          "line": 1039,
           "method": "GET",
           "path": "/card-attachments/:id/content"
         },
@@ -62455,7 +62605,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "createChecklist",
-          "line": 1038,
+          "line": 1040,
           "method": "POST",
           "path": "/cards/:id/checklist"
         },
@@ -62463,7 +62613,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "updateChecklist",
-          "line": 1039,
+          "line": 1041,
           "method": "PATCH",
           "path": "/checklist/:id"
         },
@@ -62471,7 +62621,7 @@
           "file": "products/rumo/app/apps/api/src/main.ts",
           "kind": "route",
           "name": "deleteChecklist",
-          "line": 1040,
+          "line": 1042,
           "method": "DELETE",
           "path": "/checklist/:id"
         },
@@ -64698,6 +64848,36 @@
           "line": 1
         },
         {
+          "file": "products/rumo/app/apps/api/src/plugins/integration-observation.ts",
+          "kind": "variable",
+          "name": "INTEGRATION_OBSERVER",
+          "line": 4
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/integration-observation.ts",
+          "kind": "type",
+          "name": "IntegrationMethod",
+          "line": 5
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/integration-observation.ts",
+          "kind": "type",
+          "name": "IntegrationObservation",
+          "line": 6
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/integration-observation.ts",
+          "kind": "type",
+          "name": "IntegrationObserver",
+          "line": 11
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/integration-observation.ts",
+          "kind": "function",
+          "name": "beginIntegrationObservation",
+          "line": 15
+        },
+        {
           "file": "products/rumo/app/apps/api/src/plugins/labels/labels.manager.ts",
           "kind": "class",
           "name": "LabelsManagerService",
@@ -64935,19 +65115,19 @@
           "file": "products/rumo/app/apps/api/src/plugins/pluggy-client.ts",
           "kind": "class",
           "name": "PluggyClientError",
-          "line": 7
+          "line": 8
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/pluggy-client.ts",
           "kind": "class",
           "name": "PluggyClient",
-          "line": 17
+          "line": 18
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/pluggy-client.ts",
           "kind": "variable",
           "name": "PLUGGY_PRODUCTION_API",
-          "line": 125
+          "line": 135
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/pluggy-webhooks.ts",
@@ -66165,19 +66345,19 @@
           "file": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
           "kind": "class",
           "name": "RumoFinanceService",
-          "line": 27
+          "line": 28
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
           "kind": "class",
           "name": "RumoFinanceController",
-          "line": 363
+          "line": 364
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
           "kind": "route",
           "name": "settings",
-          "line": 367,
+          "line": 368,
           "method": "GET",
           "path": "/finance/settings"
         },
@@ -66185,7 +66365,7 @@
           "file": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
           "kind": "route",
           "name": "saveSettings",
-          "line": 368,
+          "line": 369,
           "method": "PUT",
           "path": "/finance/settings"
         },
@@ -66193,7 +66373,7 @@
           "file": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
           "kind": "route",
           "name": "test",
-          "line": 369,
+          "line": 370,
           "method": "POST",
           "path": "/finance/settings/test"
         },
@@ -66201,7 +66381,7 @@
           "file": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
           "kind": "route",
           "name": "dashboard",
-          "line": 370,
+          "line": 371,
           "method": "GET",
           "path": "/finance/dashboard"
         },
@@ -66209,7 +66389,7 @@
           "file": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
           "kind": "route",
           "name": "sync",
-          "line": 371,
+          "line": 372,
           "method": "POST",
           "path": "/finance/sync"
         },
@@ -66217,7 +66397,7 @@
           "file": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
           "kind": "route",
           "name": "category",
-          "line": 372,
+          "line": 373,
           "method": "POST",
           "path": "/finance/categories"
         },
@@ -66225,7 +66405,7 @@
           "file": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
           "kind": "route",
           "name": "ledger",
-          "line": 373,
+          "line": 374,
           "method": "POST",
           "path": "/finance/ledger"
         },
@@ -66233,7 +66413,7 @@
           "file": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
           "kind": "route",
           "name": "classify",
-          "line": 374,
+          "line": 375,
           "method": "PATCH",
           "path": "/finance/transactions/:id/classification"
         },
@@ -66241,7 +66421,7 @@
           "file": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
           "kind": "route",
           "name": "budget",
-          "line": 375,
+          "line": 376,
           "method": "POST",
           "path": "/finance/budgets"
         },
@@ -66249,7 +66429,7 @@
           "file": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
           "kind": "route",
           "name": "goal",
-          "line": 376,
+          "line": 377,
           "method": "POST",
           "path": "/finance/goals"
         },
@@ -66257,7 +66437,7 @@
           "file": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
           "kind": "route",
           "name": "knowledge",
-          "line": 377,
+          "line": 378,
           "method": "GET",
           "path": "/finance/knowledge"
         },
@@ -66265,7 +66445,7 @@
           "file": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
           "kind": "route",
           "name": "saveKnowledge",
-          "line": 378,
+          "line": 379,
           "method": "POST",
           "path": "/finance/knowledge"
         },
@@ -66273,7 +66453,7 @@
           "file": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
           "kind": "route",
           "name": "deletePersonalData",
-          "line": 379,
+          "line": 380,
           "method": "POST",
           "path": "/finance/data/delete"
         },
@@ -66281,7 +66461,7 @@
           "file": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
           "kind": "route",
           "name": "events",
-          "line": 380,
+          "line": 381,
           "method": "GET",
           "path": "/finance/events"
         },
@@ -66289,7 +66469,7 @@
           "file": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
           "kind": "route",
           "name": "retryEvent",
-          "line": 381,
+          "line": 382,
           "method": "POST",
           "path": "/finance/events/:id/retry"
         },
@@ -66297,7 +66477,7 @@
           "file": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
           "kind": "route",
           "name": "webhook",
-          "line": 382,
+          "line": 383,
           "method": "POST",
           "path": "/finance/pluggy/webhooks"
         },
@@ -66305,7 +66485,7 @@
           "file": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
           "kind": "variable",
           "name": "rumoFinancePlugin",
-          "line": 385
+          "line": 386
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/rumo-marketplace-cards.ts",
@@ -66577,37 +66757,37 @@
           "file": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
           "kind": "type",
           "name": "OlxTransport",
-          "line": 4
-        },
-        {
-          "file": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
-          "kind": "type",
-          "name": "OlxImportAd",
           "line": 5
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
           "kind": "type",
-          "name": "ImportResult",
+          "name": "OlxImportAd",
           "line": 6
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
           "kind": "type",
-          "name": "ImportStatus",
+          "name": "ImportResult",
           "line": 7
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
-          "kind": "class",
-          "name": "OlxClientError",
+          "kind": "type",
+          "name": "ImportStatus",
           "line": 8
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
           "kind": "class",
+          "name": "OlxClientError",
+          "line": 9
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
+          "kind": "class",
           "name": "OlxClient",
-          "line": 23
+          "line": 24
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts",
@@ -67189,43 +67369,43 @@
           "file": "products/rumo/app/apps/api/src/plugins/trello/trello-client.ts",
           "kind": "type",
           "name": "TrelloBoard",
-          "line": 5
-        },
-        {
-          "file": "products/rumo/app/apps/api/src/plugins/trello/trello-client.ts",
-          "kind": "type",
-          "name": "TrelloList",
           "line": 6
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/trello/trello-client.ts",
           "kind": "type",
-          "name": "TrelloCard",
+          "name": "TrelloList",
           "line": 7
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/plugins/trello/trello-client.ts",
+          "kind": "type",
+          "name": "TrelloCard",
+          "line": 8
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/trello/trello-client.ts",
           "kind": "class",
           "name": "TrelloRequestError",
-          "line": 8
+          "line": 9
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/trello/trello-client.ts",
           "kind": "function",
           "name": "trelloId",
-          "line": 11
+          "line": 12
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/trello/trello-client.ts",
           "kind": "class",
           "name": "TrelloClient",
-          "line": 17
+          "line": 18
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/trello/trello-sync.service.ts",
           "kind": "class",
           "name": "TrelloSyncService",
-          "line": 23
+          "line": 24
         },
         {
           "file": "products/rumo/app/apps/api/src/plugins/trello/trello.controller.ts",
@@ -67670,230 +67850,254 @@
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
-          "name": "isObservabilityComponent",
+          "name": "isObservedIntegrationComponent",
           "line": 51
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "isObservabilityComponent",
+          "line": 53
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "observabilitySubsystems",
-          "line": 52
+          "line": 54
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ObservabilitySubsystem",
-          "line": 58
+          "line": 61
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "isObservabilitySubsystem",
-          "line": 59
+          "line": 62
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ObservabilityOperationMode",
-          "line": 62
-        },
-        {
-          "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
-          "kind": "function",
-          "name": "isObservabilityOperationMode",
-          "line": 63
-        },
-        {
-          "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
-          "kind": "function",
-          "name": "isObservabilityCardScope",
           "line": 65
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
+          "name": "isObservabilityOperationMode",
+          "line": 66
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "isObservabilityCardScope",
+          "line": 68
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
           "name": "observabilityScopeSql",
-          "line": 69
+          "line": 72
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "discoveryReviewAvailabilitySql",
-          "line": 89
+          "line": 93
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "discoveryEventsSql",
-          "line": 90
+          "line": 94
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "integrationGateEventsSql",
-          "line": 113
+          "line": 117
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "agentResolutionEventsSql",
-          "line": 128
+          "line": 132
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "recoveryEventsSql",
-          "line": 167
+          "line": 171
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "modelBudgetEventsSql",
-          "line": 182
+          "line": 186
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "modelCostReceiptsCtes",
-          "line": 235
+          "line": 239
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ModelCostReceipt",
-          "line": 250
+          "line": 254
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeModelCostReceipt",
-          "line": 253
+          "line": 257
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "operationalAgentEventsSql",
-          "line": 269
+          "line": 273
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "BudgetWindowMetric",
-          "line": 289
+          "line": 293
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "budgetWindowCtes",
-          "line": 296
+          "line": 300
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeBudgetWindow",
-          "line": 357
+          "line": 361
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "knowledgeGraphEventsSql",
-          "line": 372
+          "line": 376
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "parseProductObservabilityRequest",
-          "line": 383
+          "line": 387
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "operationalMemoryEventsSql",
-          "line": 395
+          "line": 399
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "semanticRetrievalEventsSql",
-          "line": 406
+          "line": 410
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "retrievalObservationEventsSql",
-          "line": 419
+          "line": 423
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionMeasurements",
-          "line": 432
+          "line": 436
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ObservabilityConnection",
-          "line": 443
+          "line": 447
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ConnectionWindowMetric",
-          "line": 444
+          "line": 448
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "contextTransferEventsSql",
-          "line": 448
+          "line": 452
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "CompactionCounters",
-          "line": 477
-        },
-        {
-          "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
-          "kind": "function",
-          "name": "normalizeCompactionCounters",
-          "line": 478
-        },
-        {
-          "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
-          "kind": "function",
-          "name": "normalizeRetrievalCounters",
           "line": 481
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
+          "name": "normalizeIntegrationCounters",
+          "line": 483
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "integrationTransportEventsSql",
+          "line": 494
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "integrationTransportWindowCtes",
+          "line": 500
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "normalizeCompactionCounters",
+          "line": 519
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "normalizeRetrievalCounters",
+          "line": 522
+        },
+        {
+          "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
           "name": "retrievalWindowCtes",
-          "line": 497
+          "line": 538
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "compactionWindowCtes",
-          "line": 517
+          "line": 558
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "connectionWindowCtes",
-          "line": 546
+          "line": 587
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionWindowSelect",
-          "line": 598
+          "line": 639
         },
         {
           "file": "products/rumo/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeConnectionWindow",
-          "line": 602
+          "line": 643
         },
         {
           "file": "products/rumo/app/apps/api/src/prompt-question.ts",
@@ -71269,25 +71473,25 @@
           "file": "tools/orbit/dependency-cycles.mjs",
           "kind": "function",
           "name": "responsibilityLayer",
-          "line": 167
+          "line": 169
         },
         {
           "file": "tools/orbit/dependency-cycles.mjs",
           "kind": "function",
           "name": "explicitTypeOnlyModule",
-          "line": 191
+          "line": 193
         },
         {
           "file": "tools/orbit/dependency-cycles.mjs",
           "kind": "function",
           "name": "forwardingSpecifiers",
-          "line": 209
+          "line": 211
         },
         {
           "file": "tools/orbit/dependency-cycles.mjs",
           "kind": "function",
           "name": "resolveForwardingRoles",
-          "line": 218
+          "line": 220
         },
         {
           "file": "tools/orbit/desired-state.mjs",
@@ -84755,230 +84959,254 @@
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
-          "name": "isObservabilityComponent",
+          "name": "isObservedIntegrationComponent",
           "line": 51
+        },
+        {
+          "file": "workspace/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "isObservabilityComponent",
+          "line": 53
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "observabilitySubsystems",
-          "line": 52
+          "line": 54
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ObservabilitySubsystem",
-          "line": 58
+          "line": 61
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "isObservabilitySubsystem",
-          "line": 59
+          "line": 62
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ObservabilityOperationMode",
-          "line": 62
-        },
-        {
-          "file": "workspace/app/apps/api/src/product-observability-contract.ts",
-          "kind": "function",
-          "name": "isObservabilityOperationMode",
-          "line": 63
-        },
-        {
-          "file": "workspace/app/apps/api/src/product-observability-contract.ts",
-          "kind": "function",
-          "name": "isObservabilityCardScope",
           "line": 65
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
+          "name": "isObservabilityOperationMode",
+          "line": 66
+        },
+        {
+          "file": "workspace/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "isObservabilityCardScope",
+          "line": 68
+        },
+        {
+          "file": "workspace/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
           "name": "observabilityScopeSql",
-          "line": 69
+          "line": 72
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "discoveryReviewAvailabilitySql",
-          "line": 89
+          "line": 93
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "discoveryEventsSql",
-          "line": 90
+          "line": 94
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "integrationGateEventsSql",
-          "line": 113
+          "line": 117
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "agentResolutionEventsSql",
-          "line": 128
+          "line": 132
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "recoveryEventsSql",
-          "line": 167
+          "line": 171
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "modelBudgetEventsSql",
-          "line": 182
+          "line": 186
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "modelCostReceiptsCtes",
-          "line": 235
+          "line": 239
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ModelCostReceipt",
-          "line": 250
+          "line": 254
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeModelCostReceipt",
-          "line": 253
+          "line": 257
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "operationalAgentEventsSql",
-          "line": 269
+          "line": 273
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "BudgetWindowMetric",
-          "line": 289
+          "line": 293
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "budgetWindowCtes",
-          "line": 296
+          "line": 300
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeBudgetWindow",
-          "line": 357
+          "line": 361
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "knowledgeGraphEventsSql",
-          "line": 372
+          "line": 376
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "parseProductObservabilityRequest",
-          "line": 383
+          "line": 387
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "operationalMemoryEventsSql",
-          "line": 395
+          "line": 399
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "semanticRetrievalEventsSql",
-          "line": 406
+          "line": 410
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "retrievalObservationEventsSql",
-          "line": 419
+          "line": 423
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionMeasurements",
-          "line": 432
+          "line": 436
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ObservabilityConnection",
-          "line": 443
+          "line": 447
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "ConnectionWindowMetric",
-          "line": 444
+          "line": 448
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "contextTransferEventsSql",
-          "line": 448
+          "line": 452
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "type",
           "name": "CompactionCounters",
-          "line": 477
-        },
-        {
-          "file": "workspace/app/apps/api/src/product-observability-contract.ts",
-          "kind": "function",
-          "name": "normalizeCompactionCounters",
-          "line": 478
-        },
-        {
-          "file": "workspace/app/apps/api/src/product-observability-contract.ts",
-          "kind": "function",
-          "name": "normalizeRetrievalCounters",
           "line": 481
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
+          "name": "normalizeIntegrationCounters",
+          "line": 483
+        },
+        {
+          "file": "workspace/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "integrationTransportEventsSql",
+          "line": 494
+        },
+        {
+          "file": "workspace/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "integrationTransportWindowCtes",
+          "line": 500
+        },
+        {
+          "file": "workspace/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "normalizeCompactionCounters",
+          "line": 519
+        },
+        {
+          "file": "workspace/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
+          "name": "normalizeRetrievalCounters",
+          "line": 522
+        },
+        {
+          "file": "workspace/app/apps/api/src/product-observability-contract.ts",
+          "kind": "function",
           "name": "retrievalWindowCtes",
-          "line": 497
+          "line": 538
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "compactionWindowCtes",
-          "line": 517
+          "line": 558
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "connectionWindowCtes",
-          "line": 546
+          "line": 587
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "variable",
           "name": "connectionWindowSelect",
-          "line": 598
+          "line": 639
         },
         {
           "file": "workspace/app/apps/api/src/product-observability-contract.ts",
           "kind": "function",
           "name": "normalizeConnectionWindow",
-          "line": 602
+          "line": 643
         },
         {
           "file": "workspace/app/apps/api/src/prompt-question.ts",
@@ -88060,31 +88288,31 @@
           "file": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "kind": "type",
           "name": "ConnectionMetric",
-          "line": 101
+          "line": 102
         },
         {
           "file": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "kind": "variable",
           "name": "connectionLabels",
-          "line": 102
+          "line": 103
         },
         {
           "file": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "kind": "function",
           "name": "connectionWindow",
-          "line": 113
+          "line": 114
         },
         {
           "file": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "kind": "function",
           "name": "connectionRatePerHour",
-          "line": 127
+          "line": 128
         },
         {
           "file": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "kind": "function",
           "name": "runtimeCpuPercent",
-          "line": 134
+          "line": 135
         },
         {
           "file": "workspace/app/apps/web/plugins/meta-whatsapp-assistant/MetaWhatsAppAssistantPanel.tsx",
@@ -91749,6 +91977,24 @@
           "line": 34
         },
         {
+          "file": "forge/app/apps/api/sql/migrations/331_integration_transport_observations.sql",
+          "kind": "CREATE TABLE",
+          "name": "integration_transport_observations",
+          "line": 2
+        },
+        {
+          "file": "forge/app/apps/api/sql/migrations/331_integration_transport_observations.sql",
+          "kind": "CREATE INDEX",
+          "name": "integration_transport_observations_time_idx",
+          "line": 14
+        },
+        {
+          "file": "forge/app/apps/api/sql/migrations/331_integration_transport_observations.sql",
+          "kind": "CREATE INDEX",
+          "name": "integration_transport_observations_component_idx",
+          "line": 16
+        },
+        {
           "file": "forge/app/apps/api/sql/pre-022-compat.sql",
           "kind": "ALTER TABLE",
           "name": "IF",
@@ -94099,6 +94345,24 @@
           "kind": "CREATE INDEX",
           "name": "runtime_resource_samples_observed_idx",
           "line": 17
+        },
+        {
+          "file": "packages/orbit-observability/sql/migrations/331_integration_transport_observations.sql",
+          "kind": "CREATE TABLE",
+          "name": "integration_transport_observations",
+          "line": 2
+        },
+        {
+          "file": "packages/orbit-observability/sql/migrations/331_integration_transport_observations.sql",
+          "kind": "CREATE INDEX",
+          "name": "integration_transport_observations_time_idx",
+          "line": 14
+        },
+        {
+          "file": "packages/orbit-observability/sql/migrations/331_integration_transport_observations.sql",
+          "kind": "CREATE INDEX",
+          "name": "integration_transport_observations_component_idx",
+          "line": 16
         },
         {
           "file": "packages/orbit-prompts/sql/migrations/262_prompt_assistant_sessions.sql",
@@ -102679,6 +102943,24 @@
           "kind": "CREATE TABLE",
           "name": "trello_create_attempts",
           "line": 34
+        },
+        {
+          "file": "products/rumo/app/apps/api/sql/migrations/331_integration_transport_observations.sql",
+          "kind": "CREATE TABLE",
+          "name": "integration_transport_observations",
+          "line": 2
+        },
+        {
+          "file": "products/rumo/app/apps/api/sql/migrations/331_integration_transport_observations.sql",
+          "kind": "CREATE INDEX",
+          "name": "integration_transport_observations_time_idx",
+          "line": 14
+        },
+        {
+          "file": "products/rumo/app/apps/api/sql/migrations/331_integration_transport_observations.sql",
+          "kind": "CREATE INDEX",
+          "name": "integration_transport_observations_component_idx",
+          "line": 16
         },
         {
           "file": "products/rumo/app/apps/api/sql/pre-022-compat.sql",
@@ -116996,10 +117278,10 @@
   "components": {
     "core": {
       "source": "packages/orbit-core/src",
-      "files": 434,
+      "files": 435,
       "outgoing": 119,
-      "incoming": 1756,
-      "internal": 852,
+      "incoming": 1760,
+      "internal": 854,
       "outgoingSample": [
         {
           "from": "packages/orbit-core/src/access/access-engine.ts",
@@ -117293,8 +117575,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 1631,
-        "types": 408,
+        "declarations": 1636,
+        "types": 411,
         "routes": 309,
         "schemaDeclarations": 0,
         "plugins": 202,
@@ -117917,7 +118199,7 @@
     "forge": {
       "source": "forge/app/apps/api/src/main.ts",
       "files": 1,
-      "outgoing": 169,
+      "outgoing": 171,
       "incoming": 0,
       "internal": 0,
       "outgoingSample": [
@@ -117980,7 +118262,7 @@
           "componentIds": [
             "plugin_sdk"
           ],
-          "count": 31,
+          "count": 32,
           "sample": [
             {
               "from": "forge/app/apps/api/src/main.ts",
@@ -118001,19 +118283,19 @@
           "componentIds": [
             "plugins"
           ],
-          "count": 25,
+          "count": 26,
           "sample": [
+            {
+              "from": "forge/app/apps/api/src/main.ts",
+              "to": "forge/app/apps/api/src/integration-observation-collector.ts",
+              "kind": "import",
+              "specifier": "./integration-observation-collector"
+            },
             {
               "from": "forge/app/apps/api/src/main.ts",
               "to": "forge/app/apps/api/src/plugins/cards-archive.ts",
               "kind": "import",
               "specifier": "./plugins/cards-archive"
-            },
-            {
-              "from": "forge/app/apps/api/src/main.ts",
-              "to": "forge/app/apps/api/src/plugins/cards-board-cards.ts",
-              "kind": "import",
-              "specifier": "./plugins/cards-board-cards"
             }
           ]
         },
@@ -118390,7 +118672,7 @@
             "file": "forge/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "codexQueue",
-            "line": 862,
+            "line": 864,
             "method": "GET",
             "path": "/codex/queue"
           },
@@ -118398,7 +118680,7 @@
             "file": "forge/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "setCodexQueue",
-            "line": 867,
+            "line": 869,
             "method": "PATCH",
             "path": "/codex/queue"
           },
@@ -118406,7 +118688,7 @@
             "file": "forge/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "allQueues",
-            "line": 868,
+            "line": 870,
             "method": "GET",
             "path": "/codex/queues"
           },
@@ -118414,7 +118696,7 @@
             "file": "forge/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "architecture",
-            "line": 869,
+            "line": 871,
             "method": "GET",
             "path": "/architecture"
           },
@@ -118422,7 +118704,7 @@
             "file": "forge/app/apps/api/src/main.ts",
             "kind": "route",
             "name": "health",
-            "line": 870,
+            "line": 872,
             "method": "GET",
             "path": "/health"
           }
@@ -119887,10 +120169,10 @@
     },
     "dev": {
       "source": "forge/app",
-      "files": 875,
-      "outgoing": 673,
+      "files": 879,
+      "outgoing": 677,
       "incoming": 59,
-      "internal": 1784,
+      "internal": 1791,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/core-version.json",
@@ -119968,10 +120250,10 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2536,
-        "types": 607,
+        "declarations": 2546,
+        "types": 610,
         "routes": 487,
-        "schemaDeclarations": 784,
+        "schemaDeclarations": 787,
         "plugins": 70,
         "declarationSample": [
           {
@@ -120234,7 +120516,7 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2541,
+        "declarations": 2545,
         "types": 612,
         "routes": 500,
         "schemaDeclarations": 777,
@@ -120429,10 +120711,10 @@
     },
     "plugin_sdk": {
       "source": "packages/orbit-core/src/plugins",
-      "files": 92,
+      "files": 93,
       "outgoing": 149,
-      "incoming": 386,
-      "internal": 67,
+      "incoming": 389,
+      "internal": 69,
       "outgoingSample": [
         {
           "from": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
@@ -120903,8 +121185,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 353,
-        "types": 74,
+        "declarations": 358,
+        "types": 77,
         "routes": 81,
         "schemaDeclarations": 0,
         "plugins": 138,
@@ -121069,10 +121351,10 @@
     },
     "plugins": {
       "source": "packages",
-      "files": 696,
+      "files": 700,
       "outgoing": 209,
-      "incoming": 2622,
-      "internal": 1224,
+      "incoming": 2630,
+      "internal": 1229,
       "outgoingSample": [
         {
           "from": "packages/orbit-cards/src/card-types-base.ts",
@@ -121405,10 +121687,10 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2289,
-        "types": 615,
+        "declarations": 2299,
+        "types": 618,
         "routes": 325,
-        "schemaDeclarations": 195,
+        "schemaDeclarations": 198,
         "plugins": 214,
         "declarationSample": [
           {
@@ -127781,7 +128063,7 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 67,
+        "declarations": 71,
         "types": 22,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -128860,7 +129142,7 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 105,
+        "declarations": 109,
         "types": 41,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -131098,10 +131380,10 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 80,
-        "types": 19,
+        "declarations": 90,
+        "types": 22,
         "routes": 0,
-        "schemaDeclarations": 2,
+        "schemaDeclarations": 5,
         "plugins": 0,
         "declarationSample": [
           {
@@ -131126,13 +131408,13 @@
             "file": "forge/app/apps/api/src/architecture-observability.ts",
             "kind": "function",
             "name": "mergeProductSnapshots",
-            "line": 213
+            "line": 218
           },
           {
             "file": "forge/app/apps/api/src/architecture-observability.ts",
             "kind": "function",
             "name": "mergeWorkspaceNativeSnapshot",
-            "line": 239
+            "line": 244
           }
         ],
         "routeSample": [],
@@ -131148,6 +131430,24 @@
             "kind": "CREATE INDEX",
             "name": "runtime_resource_samples_observed_idx",
             "line": 17
+          },
+          {
+            "file": "packages/orbit-observability/sql/migrations/331_integration_transport_observations.sql",
+            "kind": "CREATE TABLE",
+            "name": "integration_transport_observations",
+            "line": 2
+          },
+          {
+            "file": "packages/orbit-observability/sql/migrations/331_integration_transport_observations.sql",
+            "kind": "CREATE INDEX",
+            "name": "integration_transport_observations_time_idx",
+            "line": 14
+          },
+          {
+            "file": "packages/orbit-observability/sql/migrations/331_integration_transport_observations.sql",
+            "kind": "CREATE INDEX",
+            "name": "integration_transport_observations_component_idx",
+            "line": 16
           }
         ],
         "pluginSample": []
@@ -131953,7 +132253,7 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2447,
+        "declarations": 2451,
         "types": 587,
         "routes": 490,
         "schemaDeclarations": 769,
@@ -132126,10 +132426,10 @@
     },
     "rumo": {
       "source": "products/rumo/app",
-      "files": 898,
-      "outgoing": 669,
+      "files": 902,
+      "outgoing": 673,
       "incoming": 54,
-      "internal": 1803,
+      "internal": 1813,
       "outgoingSample": [
         {
           "from": "products/rumo/app/apps/api/core-version.json",
@@ -132207,10 +132507,10 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2634,
-        "types": 635,
+        "declarations": 2644,
+        "types": 638,
         "routes": 546,
-        "schemaDeclarations": 860,
+        "schemaDeclarations": 863,
         "plugins": 62,
         "declarationSample": [
           {
@@ -132403,10 +132703,16 @@
     "trello": {
       "source": "packages/orbit-core/src/plugins/trello",
       "files": 5,
-      "outgoing": 8,
+      "outgoing": 10,
       "incoming": 13,
       "internal": 2,
       "outgoingSample": [
+        {
+          "from": "packages/orbit-core/src/plugins/trello/trello-client.ts",
+          "to": "packages/orbit-core/src/plugins/integration-observation.ts",
+          "kind": "import",
+          "specifier": "../integration-observation"
+        },
         {
           "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
           "to": "forge/app/apps/api/src/access/access.ts",
@@ -132433,12 +132739,6 @@
           "to": "packages/orbit-core/src/features.ts",
           "kind": "import",
           "specifier": "../../features"
-        },
-        {
-          "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
-          "to": "packages/orbit-core/src/orbit-events.ts",
-          "kind": "import",
-          "specifier": "../../orbit-events"
         }
       ],
       "incomingSample": [
@@ -132491,6 +132791,27 @@
           ]
         },
         {
+          "kind": "import",
+          "componentIds": [
+            "plugin_sdk"
+          ],
+          "count": 3,
+          "sample": [
+            {
+              "from": "packages/orbit-core/src/plugins/trello/trello-client.ts",
+              "to": "packages/orbit-core/src/plugins/integration-observation.ts",
+              "kind": "import",
+              "specifier": "../integration-observation"
+            },
+            {
+              "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+              "to": "packages/orbit-core/src/plugins/integration-observation.ts",
+              "kind": "import",
+              "specifier": "../integration-observation"
+            }
+          ]
+        },
+        {
           "kind": "projected-import",
           "componentIds": [
             "adapters",
@@ -132525,21 +132846,6 @@
           ]
         },
         {
-          "kind": "import",
-          "componentIds": [
-            "plugin_sdk"
-          ],
-          "count": 1,
-          "sample": [
-            {
-              "from": "packages/orbit-core/src/plugins/trello/trello.plugin.ts",
-              "to": "packages/orbit-core/src/plugins/sdk.ts",
-              "kind": "import",
-              "specifier": "../sdk"
-            }
-          ]
-        },
-        {
           "kind": "projected-import",
           "componentIds": [
             "rumo"
@@ -132570,31 +132876,31 @@
             "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
             "kind": "type",
             "name": "TrelloBoard",
-            "line": 5
-          },
-          {
-            "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
-            "kind": "type",
-            "name": "TrelloList",
             "line": 6
           },
           {
             "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
             "kind": "type",
-            "name": "TrelloCard",
+            "name": "TrelloList",
             "line": 7
+          },
+          {
+            "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
+            "kind": "type",
+            "name": "TrelloCard",
+            "line": 8
           },
           {
             "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
             "kind": "class",
             "name": "TrelloRequestError",
-            "line": 8
+            "line": 9
           },
           {
             "file": "packages/orbit-core/src/plugins/trello/trello-client.ts",
             "kind": "function",
             "name": "trelloId",
-            "line": 11
+            "line": 12
           }
         ],
         "routeSample": [
@@ -132716,7 +133022,7 @@
     "olx": {
       "source": "products/rumo/app/apps/api/src/plugins/rumo-olx",
       "files": 11,
-      "outgoing": 26,
+      "outgoing": 27,
       "incoming": 14,
       "internal": 12,
       "outgoingSample": [
@@ -132829,6 +133135,27 @@
         {
           "kind": "import",
           "componentIds": [
+            "plugin_sdk"
+          ],
+          "count": 4,
+          "sample": [
+            {
+              "from": "products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts",
+              "to": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
+              "kind": "import",
+              "specifier": "../ai/codex-provider"
+            },
+            {
+              "from": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
+              "to": "products/rumo/app/apps/api/src/plugins/integration-observation.ts",
+              "kind": "import",
+              "specifier": "../integration-observation"
+            }
+          ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
             "notifications"
           ],
           "count": 3,
@@ -132844,27 +133171,6 @@
               "to": "products/rumo/app/apps/api/src/plugins/notifications.ts",
               "kind": "import",
               "specifier": "../notifications"
-            }
-          ]
-        },
-        {
-          "kind": "import",
-          "componentIds": [
-            "plugin_sdk"
-          ],
-          "count": 3,
-          "sample": [
-            {
-              "from": "products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts",
-              "to": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
-              "kind": "import",
-              "specifier": "../ai/codex-provider"
-            },
-            {
-              "from": "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.service.ts",
-              "to": "products/rumo/app/apps/api/src/plugins/ai/codex-provider.ts",
-              "kind": "import",
-              "specifier": "../ai/codex-provider"
             }
           ]
         },
@@ -133045,8 +133351,8 @@
     },
     "postgres": {
       "source": "forge/app/apps/api/sql/migrations",
-      "files": 165,
-      "outgoing": 39,
+      "files": 166,
+      "outgoing": 40,
       "incoming": 0,
       "internal": 0,
       "outgoingSample": [
@@ -133083,7 +133389,7 @@
         "declarations": 1,
         "types": 0,
         "routes": 0,
-        "schemaDeclarations": 780,
+        "schemaDeclarations": 783,
         "plugins": 0,
         "declarationSample": [
           {
@@ -133131,10 +133437,10 @@
     },
     "external": {
       "source": "forge/app/apps/api/src/plugins",
-      "files": 165,
-      "outgoing": 379,
-      "incoming": 134,
-      "internal": 180,
+      "files": 166,
+      "outgoing": 380,
+      "incoming": 136,
+      "internal": 182,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts",
@@ -133604,8 +133910,8 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 634,
-        "types": 142,
+        "declarations": 639,
+        "types": 145,
         "routes": 130,
         "schemaDeclarations": 0,
         "plugins": 53,
@@ -134507,7 +134813,7 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2079,
+        "declarations": 2083,
         "types": 489,
         "routes": 500,
         "schemaDeclarations": 0,
@@ -134752,7 +135058,7 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2023,
+        "declarations": 2027,
         "types": 470,
         "routes": 490,
         "schemaDeclarations": 0,
@@ -135033,10 +135339,10 @@
     },
     "adapters": {
       "source": "forge/app/apps/api/src",
-      "files": 517,
-      "outgoing": 478,
+      "files": 520,
+      "outgoing": 481,
       "incoming": 39,
-      "internal": 1319,
+      "internal": 1326,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -135114,8 +135420,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2145,
-        "types": 491,
+        "declarations": 2155,
+        "types": 494,
         "routes": 487,
         "schemaDeclarations": 0,
         "plugins": 73,
@@ -136915,7 +137221,7 @@
       ],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 70,
+        "declarations": 74,
         "types": 16,
         "routes": 0,
         "schemaDeclarations": 0,
@@ -137387,10 +137693,10 @@
     },
     "monitored_components": {
       "source": "forge/app/apps/api/src",
-      "files": 517,
-      "outgoing": 478,
+      "files": 520,
+      "outgoing": 481,
       "incoming": 39,
-      "internal": 1319,
+      "internal": 1326,
       "outgoingSample": [
         {
           "from": "forge/app/apps/api/src/access/access-contract.spec.ts",
@@ -137468,8 +137774,8 @@
       "componentDependencies": [],
       "unmappedDependencies": 0,
       "publicContracts": {
-        "declarations": 2167,
-        "types": 501,
+        "declarations": 2181,
+        "types": 504,
         "routes": 487,
         "schemaDeclarations": 0,
         "plugins": 70,
@@ -137756,13 +138062,13 @@
             "file": "forge/app/apps/api/src/architecture-observability.ts",
             "kind": "function",
             "name": "mergeProductSnapshots",
-            "line": 213
+            "line": 218
           },
           {
             "file": "forge/app/apps/api/src/architecture-observability.ts",
             "kind": "function",
             "name": "mergeWorkspaceNativeSnapshot",
-            "line": 239
+            "line": 244
           }
         ],
         "routeSample": [],
@@ -140314,7 +140620,7 @@
     "rumo_finance": {
       "source": "products/rumo/app/apps/api/src/plugins/pluggy-client.ts",
       "files": 1,
-      "outgoing": 1,
+      "outgoing": 2,
       "incoming": 1,
       "internal": 0,
       "outgoingSample": [
@@ -140323,6 +140629,12 @@
           "to": "products/rumo/app/apps/api/src/plugins/finance-provider.contract.ts",
           "kind": "import",
           "specifier": "./finance-provider.contract"
+        },
+        {
+          "from": "products/rumo/app/apps/api/src/plugins/pluggy-client.ts",
+          "to": "products/rumo/app/apps/api/src/plugins/integration-observation.ts",
+          "kind": "import",
+          "specifier": "./integration-observation"
         }
       ],
       "incomingSample": [
@@ -140334,6 +140646,21 @@
         }
       ],
       "componentDependencies": [
+        {
+          "kind": "import",
+          "componentIds": [
+            "plugin_sdk"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "products/rumo/app/apps/api/src/plugins/pluggy-client.ts",
+              "to": "products/rumo/app/apps/api/src/plugins/integration-observation.ts",
+              "kind": "import",
+              "specifier": "./integration-observation"
+            }
+          ]
+        },
         {
           "kind": "import",
           "componentIds": [
@@ -140362,19 +140689,19 @@
             "file": "products/rumo/app/apps/api/src/plugins/pluggy-client.ts",
             "kind": "class",
             "name": "PluggyClientError",
-            "line": 7
+            "line": 8
           },
           {
             "file": "products/rumo/app/apps/api/src/plugins/pluggy-client.ts",
             "kind": "class",
             "name": "PluggyClient",
-            "line": 17
+            "line": 18
           },
           {
             "file": "products/rumo/app/apps/api/src/plugins/pluggy-client.ts",
             "kind": "variable",
             "name": "PLUGGY_PRODUCTION_API",
-            "line": 125
+            "line": 135
           }
         ],
         "routeSample": [],
@@ -141690,7 +142017,7 @@
     "olx_official": {
       "source": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
       "files": 1,
-      "outgoing": 1,
+      "outgoing": 2,
       "incoming": 3,
       "internal": 0,
       "outgoingSample": [
@@ -141699,6 +142026,12 @@
           "to": "products/rumo/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts",
           "kind": "import",
           "specifier": "../external-project-spider/secure-web-request"
+        },
+        {
+          "from": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
+          "to": "products/rumo/app/apps/api/src/plugins/integration-observation.ts",
+          "kind": "import",
+          "specifier": "../integration-observation"
         }
       ],
       "incomingSample": [
@@ -141736,6 +142069,21 @@
               "specifier": "../external-project-spider/secure-web-request"
             }
           ]
+        },
+        {
+          "kind": "import",
+          "componentIds": [
+            "plugin_sdk"
+          ],
+          "count": 1,
+          "sample": [
+            {
+              "from": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
+              "to": "products/rumo/app/apps/api/src/plugins/integration-observation.ts",
+              "kind": "import",
+              "specifier": "../integration-observation"
+            }
+          ]
         }
       ],
       "unmappedDependencies": 0,
@@ -141750,31 +142098,31 @@
             "file": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
             "kind": "type",
             "name": "OlxTransport",
-            "line": 4
-          },
-          {
-            "file": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
-            "kind": "type",
-            "name": "OlxImportAd",
             "line": 5
           },
           {
             "file": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
             "kind": "type",
-            "name": "ImportResult",
+            "name": "OlxImportAd",
             "line": 6
           },
           {
             "file": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
             "kind": "type",
-            "name": "ImportStatus",
+            "name": "ImportResult",
             "line": 7
+          },
+          {
+            "file": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
+            "kind": "type",
+            "name": "ImportStatus",
+            "line": 8
           },
           {
             "file": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
             "kind": "class",
             "name": "OlxClientError",
-            "line": 8
+            "line": 9
           }
         ],
         "routeSample": [],
@@ -141805,34 +142153,34 @@
       "reusedAnalyses": 0
     },
     "responsibilityCoverage": {
-      "classified": 2903,
+      "classified": 2915,
       "unclassified": 1359,
       "roles": {
-        "infrastructure": 810,
+        "infrastructure": 816,
         "ports": 125,
         "domain": 90,
         "declarations": 59,
-        "adapters": 123,
+        "adapters": 126,
         "application": 69,
         "api": 24,
-        "test": 818,
+        "test": 821,
         "presentation": 711,
         "engineering": 74
       },
       "authorities": {
-        "reviewed-source-role": 600,
+        "reviewed-source-role": 606,
         "explicit-type-module": 23,
         "forwarding-source-role": 5,
         "declared-directory": 10,
         "controller-entrypoint": 24,
         "typescript-declaration": 27,
-        "test-source-convention": 818,
+        "test-source-convention": 821,
         "framework-view-source": 567,
         "stylesheet-source": 7,
         "reviewed-data-source": 1,
         "development-tool-source": 74,
         "architecture-registry-projection": 1,
-        "database-migration-source": 723,
+        "database-migration-source": 726,
         "version-contract-metadata": 5,
         "reviewed-host-process": 10,
         "database-schema-source": 8
@@ -143225,6 +143573,24 @@
     },
     {
       "path": "forge/app/apps/api/src/google/drive-backup.plugin.ts",
+      "owner": "dev",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "adapters",
+        "authority": "reviewed-source-role"
+      }
+    },
+    {
+      "path": "forge/app/apps/api/src/integration-observation-collector.ts",
+      "owner": "dev",
+      "layer": "api",
+      "responsibilityLayer": {
+        "layer": "infrastructure",
+        "authority": "reviewed-source-role"
+      }
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/integration-observation.ts",
       "owner": "dev",
       "layer": "plugins",
       "responsibilityLayer": {
@@ -147350,6 +147716,15 @@
       "layer": "plugins"
     },
     {
+      "path": "packages/orbit-core/src/plugins/integration-observation.ts",
+      "owner": "@orbit/core-source",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "adapters",
+        "authority": "reviewed-source-role"
+      }
+    },
+    {
       "path": "packages/orbit-core/src/plugins/labels/labels.manager.ts",
       "owner": "@orbit/core-source",
       "layer": "plugins"
@@ -147613,6 +147988,15 @@
       "path": "packages/orbit-observability/src/contract.ts",
       "owner": "@orbit/observability-source",
       "layer": "shared"
+    },
+    {
+      "path": "packages/orbit-observability/src/integration-observation-collector.ts",
+      "owner": "@orbit/observability-source",
+      "layer": "shared",
+      "responsibilityLayer": {
+        "layer": "infrastructure",
+        "authority": "reviewed-source-role"
+      }
     },
     {
       "path": "packages/orbit-observability/src/product-native-observability.ts",
@@ -153850,6 +154234,29 @@
       }
     },
     {
+      "path": "products/rumo/app/apps/api/src/integration-observation-collector.ts",
+      "owner": "rumo",
+      "layer": "api",
+      "responsibilityLayer": {
+        "layer": "infrastructure",
+        "authority": "reviewed-source-role"
+      }
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/integration-observation.ts",
+      "owner": "rumo",
+      "layer": "plugins",
+      "responsibilityLayer": {
+        "layer": "adapters",
+        "authority": "reviewed-source-role"
+      }
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/product-observability-contract.ts",
+      "owner": "rumo",
+      "layer": "api"
+    },
+    {
       "path": "products/rumo/app/apps/api/src/integration-test-db.ts",
       "owner": "rumo",
       "layer": "api"
@@ -154351,11 +154758,6 @@
       "path": "products/rumo/app/apps/api/src/plugins/webhooks.ts",
       "owner": "rumo",
       "layer": "plugins"
-    },
-    {
-      "path": "products/rumo/app/apps/api/src/product-observability-contract.ts",
-      "owner": "rumo",
-      "layer": "api"
     },
     {
       "path": "products/rumo/app/apps/api/src/prompt-sessions.ts",
@@ -169119,6 +169521,60 @@
       }
     },
     {
+      "path": "forge/app/apps/api/src/integration-observation-collector.spec.ts",
+      "owner": "dev",
+      "layer": "api",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
+      }
+    },
+    {
+      "path": "packages/orbit-observability/src/integration-observation-collector.spec.ts",
+      "owner": "@orbit/observability-source",
+      "layer": "shared",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
+      }
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/integration-observation-collector.spec.ts",
+      "owner": "rumo",
+      "layer": "api",
+      "responsibilityLayer": {
+        "layer": "test",
+        "authority": "test-source-convention"
+      }
+    },
+    {
+      "path": "forge/app/apps/api/sql/migrations/331_integration_transport_observations.sql",
+      "owner": "dev",
+      "layer": "api",
+      "responsibilityLayer": {
+        "layer": "infrastructure",
+        "authority": "database-migration-source"
+      }
+    },
+    {
+      "path": "packages/orbit-observability/sql/migrations/331_integration_transport_observations.sql",
+      "owner": "@orbit/observability-source",
+      "layer": "shared",
+      "responsibilityLayer": {
+        "layer": "infrastructure",
+        "authority": "database-migration-source"
+      }
+    },
+    {
+      "path": "products/rumo/app/apps/api/sql/migrations/331_integration_transport_observations.sql",
+      "owner": "rumo",
+      "layer": "api",
+      "responsibilityLayer": {
+        "layer": "infrastructure",
+        "authority": "database-migration-source"
+      }
+    },
+    {
       "path": "workspace/app/apps/api/src/plugins/prompts/assistant-engine.spec.ts",
       "owner": "prod",
       "layer": "plugins",
@@ -178655,6 +179111,24 @@
       "specifier": "../public-api-url"
     },
     {
+      "from": "forge/app/apps/api/src/integration-observation-collector.ts",
+      "to": "forge/app/apps/api/src/database-port.ts",
+      "kind": "import",
+      "specifier": "./database-port"
+    },
+    {
+      "from": "forge/app/apps/api/src/integration-observation-collector.ts",
+      "to": "forge/app/apps/api/src/plugins/integration-observation.ts",
+      "kind": "import",
+      "specifier": "./plugins/integration-observation"
+    },
+    {
+      "from": "forge/app/apps/api/src/integration-observation-collector.ts",
+      "to": "forge/app/apps/api/src/product-observability-contract.ts",
+      "kind": "import",
+      "specifier": "./product-observability-contract"
+    },
+    {
       "from": "forge/app/apps/api/src/mail/connection-client.ts",
       "to": "forge/app/apps/api/src/db.ts",
       "kind": "import",
@@ -179184,6 +179658,12 @@
     },
     {
       "from": "forge/app/apps/api/src/main.ts",
+      "to": "forge/app/apps/api/src/integration-observation-collector.ts",
+      "kind": "import",
+      "specifier": "./integration-observation-collector"
+    },
+    {
+      "from": "forge/app/apps/api/src/main.ts",
       "to": "forge/app/apps/api/src/mail/connection-client.ts",
       "kind": "import",
       "specifier": "./mail/connection-client"
@@ -179553,6 +180033,12 @@
       "to": "forge/app/apps/api/src/plugins/external-project-spider/spider.service.ts",
       "kind": "import",
       "specifier": "./plugins/external-project-spider/spider.service"
+    },
+    {
+      "from": "forge/app/apps/api/src/main.ts",
+      "to": "forge/app/apps/api/src/plugins/integration-observation.ts",
+      "kind": "import",
+      "specifier": "./plugins/integration-observation"
     },
     {
       "from": "forge/app/apps/api/src/main.ts",
@@ -181955,6 +182441,12 @@
       "specifier": "../contract"
     },
     {
+      "from": "forge/app/apps/api/src/plugins/trello/trello-client.ts",
+      "to": "forge/app/apps/api/src/plugins/integration-observation.ts",
+      "kind": "import",
+      "specifier": "../integration-observation"
+    },
+    {
       "from": "forge/app/apps/api/src/plugins/trello/trello-sync.service.ts",
       "to": "forge/app/apps/api/src/access/access.ts",
       "kind": "import",
@@ -181983,6 +182475,12 @@
       "to": "forge/app/apps/api/src/orbit-events.ts",
       "kind": "import",
       "specifier": "../../orbit-events"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+      "to": "forge/app/apps/api/src/plugins/integration-observation.ts",
+      "kind": "import",
+      "specifier": "../integration-observation"
     },
     {
       "from": "forge/app/apps/api/src/plugins/trello/trello-sync.service.ts",
@@ -189971,6 +190469,12 @@
       "specifier": "../contract"
     },
     {
+      "from": "packages/orbit-core/src/plugins/trello/trello-client.ts",
+      "to": "packages/orbit-core/src/plugins/integration-observation.ts",
+      "kind": "import",
+      "specifier": "../integration-observation"
+    },
+    {
       "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
       "to": "packages/orbit-core/src/db.ts",
       "kind": "import",
@@ -189993,6 +190497,12 @@
       "to": "packages/orbit-core/src/orbit-events.ts",
       "kind": "import",
       "specifier": "../../orbit-events"
+    },
+    {
+      "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+      "to": "packages/orbit-core/src/plugins/integration-observation.ts",
+      "kind": "import",
+      "specifier": "../integration-observation"
     },
     {
       "from": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
@@ -204233,6 +204743,24 @@
       "specifier": "../public-api-url"
     },
     {
+      "from": "products/rumo/app/apps/api/src/integration-observation-collector.ts",
+      "to": "products/rumo/app/apps/api/src/database-port.ts",
+      "kind": "import",
+      "specifier": "./database-port"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/integration-observation-collector.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/integration-observation.ts",
+      "kind": "import",
+      "specifier": "./plugins/integration-observation"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/integration-observation-collector.ts",
+      "to": "products/rumo/app/apps/api/src/product-observability-contract.ts",
+      "kind": "import",
+      "specifier": "./product-observability-contract"
+    },
+    {
       "from": "products/rumo/app/apps/api/src/mail/connection-client.ts",
       "to": "products/rumo/app/apps/api/src/db.ts",
       "kind": "import",
@@ -204732,6 +205260,12 @@
     },
     {
       "from": "products/rumo/app/apps/api/src/main.ts",
+      "to": "products/rumo/app/apps/api/src/integration-observation-collector.ts",
+      "kind": "import",
+      "specifier": "./integration-observation-collector"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/main.ts",
       "to": "products/rumo/app/apps/api/src/mail/connection-client.ts",
       "kind": "import",
       "specifier": "./mail/connection-client"
@@ -205011,6 +205545,12 @@
       "to": "products/rumo/app/apps/api/src/plugins/external-project-spider/definition.ts",
       "kind": "import",
       "specifier": "./plugins/external-project-spider/definition"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/main.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/integration-observation.ts",
+      "kind": "import",
+      "specifier": "./plugins/integration-observation"
     },
     {
       "from": "products/rumo/app/apps/api/src/main.ts",
@@ -206495,6 +207035,12 @@
       "specifier": "./finance-provider.contract"
     },
     {
+      "from": "products/rumo/app/apps/api/src/plugins/pluggy-client.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/integration-observation.ts",
+      "kind": "import",
+      "specifier": "./integration-observation"
+    },
+    {
       "from": "products/rumo/app/apps/api/src/plugins/plugin-lifecycle.ts",
       "to": "products/rumo/app/apps/api/src/access/access.ts",
       "kind": "import",
@@ -207270,6 +207816,12 @@
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/integration-observation.ts",
+      "kind": "import",
+      "specifier": "./integration-observation"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
       "to": "products/rumo/app/apps/api/src/plugins/pluggy-client.ts",
       "kind": "import",
       "specifier": "./pluggy-client"
@@ -207441,6 +207993,12 @@
       "to": "products/rumo/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts",
       "kind": "import",
       "specifier": "../external-project-spider/secure-web-request"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/integration-observation.ts",
+      "kind": "import",
+      "specifier": "../integration-observation"
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts",
@@ -207659,6 +208217,12 @@
       "specifier": "../contract"
     },
     {
+      "from": "products/rumo/app/apps/api/src/plugins/trello/trello-client.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/integration-observation.ts",
+      "kind": "import",
+      "specifier": "../integration-observation"
+    },
+    {
       "from": "products/rumo/app/apps/api/src/plugins/trello/trello-sync.service.ts",
       "to": "products/rumo/app/apps/api/src/access/access.ts",
       "kind": "import",
@@ -207687,6 +208251,12 @@
       "to": "products/rumo/app/apps/api/src/orbit-events.ts",
       "kind": "import",
       "specifier": "../../orbit-events"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/trello/trello-sync.service.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/integration-observation.ts",
+      "kind": "import",
+      "specifier": "../integration-observation"
     },
     {
       "from": "products/rumo/app/apps/api/src/plugins/trello/trello-sync.service.ts",
@@ -230844,6 +231414,16 @@
       "kind": "projection"
     },
     {
+      "from": "forge/app/apps/api/src/plugins/integration-observation.ts",
+      "to": "packages/orbit-core/src/plugins/integration-observation.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/integration-observation.ts",
+      "to": "packages/orbit-core/src/plugins/integration-observation.ts",
+      "kind": "projection"
+    },
+    {
       "from": "forge/app/apps/web/app/board/[id]/print/page.tsx",
       "to": "packages/orbit-ui/src/app/board/[id]/print/page.tsx",
       "kind": "projection"
@@ -234519,6 +235099,36 @@
       "kind": "projection"
     },
     {
+      "from": "forge/app/apps/api/src/integration-observation-collector.ts",
+      "to": "packages/orbit-observability/src/integration-observation-collector.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/integration-observation-collector.ts",
+      "to": "packages/orbit-observability/src/integration-observation-collector.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "forge/app/apps/api/src/integration-observation-collector.spec.ts",
+      "to": "packages/orbit-observability/src/integration-observation-collector.spec.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/integration-observation-collector.spec.ts",
+      "to": "packages/orbit-observability/src/integration-observation-collector.spec.ts",
+      "kind": "projection"
+    },
+    {
+      "from": "forge/app/apps/api/sql/migrations/331_integration_transport_observations.sql",
+      "to": "packages/orbit-observability/sql/migrations/331_integration_transport_observations.sql",
+      "kind": "projection"
+    },
+    {
+      "from": "products/rumo/app/apps/api/sql/migrations/331_integration_transport_observations.sql",
+      "to": "packages/orbit-observability/sql/migrations/331_integration_transport_observations.sql",
+      "kind": "projection"
+    },
+    {
       "from": "forge/app/apps/api/src/plugins/prompts/prompts.plugin.ts",
       "to": "packages/orbit-prompts/src/prompts.plugin.ts",
       "kind": "projection"
@@ -236385,6 +236995,36 @@
       "kind": "projected-import",
       "specifier": "../access/access",
       "runtimes": [
+        "rumo"
+      ]
+    },
+    {
+      "from": "packages/orbit-observability/src/integration-observation-collector.ts",
+      "to": "packages/orbit-core/src/database-port.ts",
+      "kind": "projected-import",
+      "specifier": "./database-port",
+      "runtimes": [
+        "dev",
+        "rumo"
+      ]
+    },
+    {
+      "from": "packages/orbit-observability/src/integration-observation-collector.ts",
+      "to": "packages/orbit-core/src/plugins/integration-observation.ts",
+      "kind": "projected-import",
+      "specifier": "./plugins/integration-observation",
+      "runtimes": [
+        "dev",
+        "rumo"
+      ]
+    },
+    {
+      "from": "packages/orbit-observability/src/integration-observation-collector.ts",
+      "to": "packages/orbit-observability/src/contract.ts",
+      "kind": "projected-import",
+      "specifier": "./product-observability-contract",
+      "runtimes": [
+        "dev",
         "rumo"
       ]
     },
@@ -241360,5 +242000,5 @@
     }
   ],
   "unresolvedLocal": [],
-  "capturedAt": "2026-12-19T08:36:32.441026+00:00"
+  "capturedAt": "2026-12-19T09:00:51.275522+00:00"
 }

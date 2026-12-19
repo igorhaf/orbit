@@ -1,6 +1,6 @@
 {
   "name": "@orbit/observability-source",
-  "version": "1.0.41",
+  "version": "1.0.43",
   "private": true,
   "description": "Optional read-only product telemetry adapters for the Forge OAM.",
   "files": [
@@ -56,6 +56,30 @@
           "prod",
           "rumo",
           "gastro-oceanica"
+        ]
+      },
+      {
+        "source": "src/integration-observation-collector.ts",
+        "target": "apps/api/src/integration-observation-collector.ts",
+        "runtimes": [
+          "dev",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/integration-observation-collector.spec.ts",
+        "target": "apps/api/src/integration-observation-collector.spec.ts",
+        "runtimes": [
+          "dev",
+          "rumo"
+        ]
+      },
+      {
+        "source": "sql/migrations/331_integration_transport_observations.sql",
+        "target": "apps/api/sql/migrations/331_integration_transport_observations.sql",
+        "runtimes": [
+          "dev",
+          "rumo"
         ]
       }
     ]

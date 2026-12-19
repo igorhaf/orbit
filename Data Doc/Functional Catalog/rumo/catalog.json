@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "rumo",
   "directory": "Data Doc/Functional Catalog/rumo",
-  "sourceCommit": "4825a4b20043eb214e5c09de7e6e988fad50fb06",
-  "coreSourceVersion": "1.19.210",
+  "sourceCommit": "33ce596eea11dcdb281dc873385a4c7d5071292e",
+  "coreSourceVersion": "1.19.211",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -3474,8 +3474,8 @@
       },
       "source": {
         "path": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
-        "line": 385,
-        "sha256": "284fc4199f69ffac07a0579398336a7e5f7077d74ae4ffaadd4f062873a45dd1"
+        "line": 386,
+        "sha256": "57f0e5e7ccaf91d595744370ce7a712328cc3e790eb87fc8c3b717571e5692fe"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -5688,19 +5688,18 @@
         "rumo-finance",
         "rumo-assistant"
       ],
-      "statement": "A configuração financeira pertence ao proprietário e guarda credenciais cifradas. A classificação de transação é vinculada ao proprietário e identificador de item e transação. O agente financeiro é consultivo e recebe resultados autorizados das ferramentas.",
       "sources": [
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
           "line": 48,
           "sha256": "284fc4199f69ffac07a0579398336a7e5f7077d74ae4ffaadd4f062873a45dd1",
-          "status": "current"
+          "status": "changed"
         },
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
           "line": 273,
           "sha256": "284fc4199f69ffac07a0579398336a7e5f7077d74ae4ffaadd4f062873a45dd1",
-          "status": "current"
+          "status": "changed"
         },
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
@@ -5709,7 +5708,7 @@
           "status": "current"
         }
       ],
-      "status": "current"
+      "status": "stale"
     },
     {
       "id": "olx-sessao-e-notificacao",
@@ -5970,7 +5969,6 @@
       "pluginIds": [
         "ai"
       ],
-      "statement": "A assistência de texto e documental admite política de orçamento por etapa, registra estimativa textual e reserva de saída, bloqueia o despacho quando a estimativa excede o limite e preserva uso parcial ou ausente. Os recibos de atividade são agregados pelo OAM sem expor o conteúdo protegido.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
@@ -5994,10 +5992,10 @@
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 80,
           "sha256": "a32876d6304a29a5a749bb8118e99da7e5c61c3ae40ff29955f1bb3e1bd51041",
-          "status": "current"
+          "status": "changed"
         }
       ],
-      "status": "current"
+      "status": "stale"
     },
     {
       "id": "contexto-documental-olx",
@@ -6074,19 +6072,18 @@
         "trello",
         "cards"
       ],
-      "statement": "Quando instalado e ativo, Trello sincroniza apenas cartões comuns do quadro autorizado, revalida a escrita do ator associado à conexão e exige o plugin Cards. Uma criação com resposta inconclusiva bloqueia novo POST até conciliação explícita, preservando a tentativa persistida. Cofre, registros vinculados e cartões de outro quadro não são exportados.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
           "line": 43,
           "sha256": "51efae76b6b8f8604c01190ef151ccb96f0a61dc7d5b10b8a85edeb62e95a3cc",
-          "status": "current"
+          "status": "changed"
         },
         {
           "path": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
           "line": 187,
           "sha256": "51efae76b6b8f8604c01190ef151ccb96f0a61dc7d5b10b8a85edeb62e95a3cc",
-          "status": "current"
+          "status": "changed"
         },
         {
           "path": "packages/orbit-core/sql/migrations/330_trello_sync.sql",
@@ -6095,9 +6092,9 @@
           "status": "current"
         }
       ],
-      "status": "current"
+      "status": "stale"
     }
   ],
-  "fingerprint": "528667b36a38aabba71f69c88764fb3acc3088fc40b99632ca155cb38d5da4e3",
-  "capturedAt": "2026-12-19T08:34:09.992Z"
+  "fingerprint": "29d3ffd19535f25e10efc39c07bdfba72ae97065d792eba0d0c2c85b352277b6",
+  "capturedAt": "2026-12-19T08:59:20.276Z"
 }

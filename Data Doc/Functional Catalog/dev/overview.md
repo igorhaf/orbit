@@ -1,6 +1,6 @@
 # Catálogo funcional · dev
 
-Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.210. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.211. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/dev/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -515,14 +515,6 @@ Forge é o host de integração central. A política prevê conectores pessoais 
 
 A promoção de uma descoberta de execução exige política editorial vigente, avaliação de fonte compatível, aprovação por ator distinto do proponente e publicação explícita. A autorização usa a sessão autenticada e permissões editoriais específicas, com vínculo de quadro e projeto ao Grupo quando compartilhados. O OKE revalida a publicação e suas fontes antes de utilizar seu conteúdo; retiradas e versões anteriores permanecem em histórico autorizado. Fontes packages/orbit-core/src/execution/discovery-review-access-host.ts:46; packages/orbit-core/src/execution/discovery-review-access-host.ts:61; packages/orbit-core/src/execution/discovery-review-runtime.ts:73; packages/orbit-core/src/execution/discovery-review-runtime.ts:92; packages/orbit-core/src/execution/discovery-review-repository.ts:88.
 
-### observabilidade-trafego-conexoes
-
-Forge agrega observações de conexão a partir dos recibos persistidos, preservando os filtros autorizados e as medições ausentes. Recebe metadados das fontes assinadas e rejeita conexões não reconhecidas ou duplicadas; os corpos da execução não cruzam a fronteira de observabilidade. As fontes assinadas fornecem recursos atuais dos processos de API somente no escopo global. O painel calcula CPU entre amostras contínuas e taxas médias por conexão na janela solicitada. Fontes packages/orbit-observability/src/contract.ts:437; forge/app/apps/api/src/architecture-observability.ts:176.
-
-### recuperacao-semantica-autorizada
-
-A recuperação semântica local é opcional e exige ai.read, fonte documental expressamente declarada e ausência de resultado lexical/relacional. O provedor recusa similaridade ou margem insuficientes. O Bridge exige política semântica capturada e revalida a autorização do corpus; o replay preserva seleção e o cache é isolado por modelo e escopo. O trabalho de recuperação contextual registra contadores de cache lexical e vetorial, requisições, latência e volumes em recibo operacional separado da identidade determinística. As métricas distinguem ausência de medida e zero. O OAM preserva o modelo E5 versionado, filtros de demanda e retenção operacional de 30 dias. Referências de metadados de pacote declaradas compactam a lista de projeções e revalidam seu hash integral. Fontes packages/orbit-core/src/plugins/ai/embeddings.ts:10; packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts:117; packages/orbit-core/src/execution/knowledge-host.ts:274; packages/orbit-core/src/execution/knowledge-bridge.ts:69; packages/orbit-core/src/execution/knowledge-observations.ts:12; packages/orbit-observability/src/contract.ts:419; packages/orbit-core/src/execution/project-registry.ts:52.
-
 ### historico-conhecimento-versionado
 
 O histórico de conhecimento técnico exige referência autorizada e revisão ou digest exato. A API do Card admite recuperar a versão capturada por execução do próprio ator, incluindo Cards arquivados, com associação ao projeto e revisão. O Bridge exige concessão histórica capturada, reautorização e limites de resposta. As declarações revisadas mantêm proveniência e validade atual não reavaliada; a recuperação vigente conserva seus próprios critérios. Fontes packages/orbit-core/src/execution/knowledge-host.ts:229; packages/orbit-core/src/execution/execution.service.ts:187; packages/orbit-core/src/execution/execution.controller.ts:15; packages/orbit-core/src/execution/context-bridge-mcp.ts:21.
@@ -538,10 +530,6 @@ O catálogo funcional revisado e vigente permite projetar entidades de plugins e
 ### monitoramento-agregados-ia
 
 O monitoramento de produto apresenta contagens de filas por rota de execução conhecida, operações do diário de IA, falhas, tokens efetivamente medidos e execuções de agentes, com dados agregados do próprio ambiente. O plugin de IA governa a disponibilidade das métricas assistivas; fontes indisponíveis e modo desconhecido mantêm indicação explícita. Fontes packages/orbit-core/src/monitoring.ts:114; packages/orbit-core/src/monitoring.ts:121; packages/orbit-ui/src/components/product-operations-panel.tsx:27.
-
-### recuperacao-progressiva-controlada
-
-A recuperação de engenharia usa política explícita do projeto, diagnóstico tipado, limites de tentativas e um run filho idempotente. O agente principal da versão é preservado; o orquestrador pode autorizar especialista ou escalonar modelo por insuficiência comprovada. Efeitos de checkout não verificados, divergências e ações externas encaminham intervenção. A observabilidade correlaciona tentativa e decisão sem corpo do diagnóstico. Fontes packages/orbit-core/src/execution/execution-recovery.ts:59; packages/orbit-core/src/execution/execution.service.ts:902; packages/orbit-core/src/execution/execution-decision.ts:43; packages/orbit-observability/src/contract.ts:129.
 
 ### catalogo-agentes-desenvolvimento
 
@@ -563,27 +551,13 @@ A geração de plugin pode usar modelo JSON de registros com schemas, exemplos, 
 
 O pacote opcional Cards executa a edição genérica, posicionamento de espelhos, normalização de agendamento, regras de datas, recorrência, persistência com revisão e efeitos delegados ao host. Os hosts mantêm suas políticas de acesso, classificação e eventos. A especialização de desenvolvimento conserva o autorun no Workspace, e os módulos operacionais mantêm suas regras próprias. Fontes packages/orbit-cards/src/cards-update.ts:161; packages/orbit-cards/src/cards.plugin.ts:1.
 
-### orcamento-assistencia-textual
-
-A assistência de texto e documental admite política de orçamento por etapa, registra estimativa textual e reserva de saída, bloqueia o despacho quando a estimativa excede o limite e preserva uso parcial ou ausente. Os recibos de atividade são agregados pelo OAM sem expor o conteúdo protegido. Fontes packages/orbit-core/src/plugins/ai/codex-provider.ts:172; packages/orbit-core/src/plugins/ai/activity-repository.ts:4; packages/orbit-core/sql/migrations/327_ai_activity_budget_receipt.sql:1; packages/orbit-observability/src/contract.ts:80.
-
-### orcamento-planejamento-interativo
-
-O planejamento interativo do Forge estima o contexto visível, valida a política de orçamento por etapa e registra o consumo acumulado do protocolo App Server somente quando há baseline confirmada por turno. Recebendo evidência de excesso, solicita interrupção uma única vez. As medições ausentes permanecem desconhecidas no OAM. O histórico de tentativas admitidas é consultado por ator, projeto e thread; recusas anteriores ao envio não contam. Limites cumulativos e de tentativas são avaliados antes de enviar, a reserva automática respeita o saldo e a gravação do recibo planejado precede o despacho. Turnos legados sem recibo mantêm consumo desconhecido. Fontes forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts:55; forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts:526; packages/orbit-observability/src/contract.ts:78; forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts:30; forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts:178; packages/orbit-core/src/execution/token-budget.ts:104.
-
 ### consistencia-conhecimento-revisao-tecnica
 
 O PCE compara a seleção de conhecimento da execução com o registro vigente e com a revisão técnica previamente conciliada. Se afirmações ordenadas, autoridade, categoria e referências de fonte e contexto tiverem exatamente o mesmo hash na cadeia histórica verificada, mudanças de recibo não criam revisão do Card. A equivalência de afirmações normativas controladas preserva a revisão quando a categoria, autoridade, ordem e referências de evidência são idênticas. Conflitos de modalidade sobre a mesma ação são apresentados com índices e hashes. O modelo local pode sugerir relações entre afirmações não resolvidas quando há autorização de IA, mantendo a decisão de revisão independente da similaridade. Alterações comprovadas de conteúdo ou referências continuam exigindo revisão autorizada da faceta de Desenvolvimento. Fontes indisponíveis bloqueiam a conciliação. Fontes packages/orbit-core/src/execution/knowledge-consistency.ts:41; packages/orbit-core/src/execution/knowledge-record-host.ts:119; packages/orbit-core/src/execution/execution.service.ts:230; packages/orbit-core/src/execution/knowledge-semantics.ts:40; packages/orbit-core/src/execution/knowledge-semantic-advisory.ts:12; packages/orbit-core/src/execution/knowledge-consistency.ts:65; packages/orbit-core/src/execution/knowledge-semantic-port.ts:4.
-
-### compactacao-contexto-autorizada
-
-O compilador conserva o material obrigatório e as seleções já entregues. O compactor preenche apenas a capacidade restante com parágrafos documentais opcionais, usando busca lexical antes de ranking semântico autorizado. A compactação reutiliza trechos literais com posições e hashes, conserva o recibo de seleção e reaplica a captura sem consulta externa adicional. O OAM registra métodos, tentativas e volumes estimados em bytes UTF-8, com escopo de Card e execução. Fontes packages/orbit-core/src/execution/context-compactor.ts:65; packages/orbit-core/src/execution/context-compiler.ts:219; packages/orbit-core/src/execution/context-builder.ts:121; packages/orbit-observability/src/contract.ts:517.
 
 ### ciclo-transacional-de-prompts
 
 A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução. A revisão registrada é optativa, consultiva e sequencial no Forge, com orçamento e manifesto próprios, e o executor aceita a capacidade por porta do host. A chave de comentário é reservada e o replay idempotente só devolve a execução ao mesmo autor, tanto na consulta preliminar quanto sob lock transacional. Fontes packages/orbit-prompts/src/card-prompt-store.ts:35; packages/orbit-prompts/src/card-prompt-store.ts:81; packages/orbit-prompts/src/card-prompt-execution.ts:80; packages/orbit-prompts/src/card-prompt-execution.ts:119; packages/orbit-prompts/src/card-prompt-collaboration.ts:196; packages/orbit-prompts/src/card-prompt-store.ts:24.
 
-### trello-escopo-e-criacao-incerta
-
-Quando instalado e ativo, Trello sincroniza apenas cartões comuns do quadro autorizado, revalida a escrita do ator associado à conexão e exige o plugin Cards. Uma criação com resposta inconclusiva bloqueia novo POST até conciliação explícita, preservando a tentativa persistida. Cofre, registros vinculados e cartões de outro quadro não são exportados. Fontes packages/orbit-core/src/plugins/trello/trello-sync.service.ts:43; packages/orbit-core/src/plugins/trello/trello-sync.service.ts:187; packages/orbit-core/sql/migrations/330_trello_sync.sql:34.
+Regras que precisam de nova revisão: observabilidade-trafego-conexoes, recuperacao-semantica-autorizada, recuperacao-progressiva-controlada, orcamento-assistencia-textual, orcamento-planejamento-interativo, compactacao-contexto-autorizada, trello-escopo-e-criacao-incerta.
 

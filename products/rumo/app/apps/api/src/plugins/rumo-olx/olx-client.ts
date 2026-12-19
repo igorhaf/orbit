@@ -1,4 +1,5 @@
 import {secureWebRequest, type SecureWebRequest, type SecureWebResponse} from '../external-project-spider/secure-web-request';
+import {beginIntegrationObservation,type IntegrationObserver} from '../integration-observation';
 
 /** Official OLX API. All methods are inert until explicitly called by an authorized host. */
 export type OlxTransport=(request:SecureWebRequest)=>Promise<SecureWebResponse>;
@@ -21,8 +22,14 @@ function validateAd(ad:OlxImportAd){
  if(Object.keys(ad).some(k=>!fields.includes(k))||!Number.isSafeInteger(ad.category)||ad.category<=0||typeof ad.Subject!=='string'||ad.Subject.trim().length<2||ad.Subject.length>90||typeof ad.Body!=='string'||ad.Body.trim().length<2||ad.Body.length>6000||typeof ad.Phone!=='string'||!/^\d{10,11}$/.test(ad.Phone)||!['s','u'].includes(ad.type)||!Number.isSafeInteger(ad.price)||ad.price<=0||!/^\d{8}$/.test(ad.zipcode)||!Array.isArray(ad.images)||ad.images.length<1||ad.images.length>20||new Set(ad.images).size!==ad.images.length||ad.images.some(i=>typeof i!=='string'||i.length>2048||!validatedUrl(i))||ad.phone_hidden!==undefined&&typeof ad.phone_hidden!=='boolean'||ad.params!==undefined&&(!Array.isArray(ad.params)||ad.params.length>100||ad.params.some(p=>!object(p))))throw new OlxClientError('invalid_input');
 }
 export class OlxClient {
- constructor(private readonly transport:OlxTransport=secureWebRequest){}
- private async call(request:SecureWebRequest){try{return await this.transport(request)}catch{throw new OlxClientError('network')}}
+ constructor(private readonly transport:OlxTransport=secureWebRequest,private readonly observer?:IntegrationObserver){}
+ private async call(request:SecureWebRequest){
+  // The official API can embed credentials in request bodies and result tokens.
+  const sensitive=request.allowedHostname==='auth.olx.com.br'||request.url.startsWith('https://apps.olx.com.br/autoupload/import');
+  const finish=beginIntegrationObservation(this.observer,'olx_official',request.method,sensitive?null:request.body?.length??0);
+  try{const response=await this.transport(request);finish(response.status,sensitive?null:response.body.length,response.status<200||response.status>=300);return response;}
+  catch{finish(null,null,true);throw new OlxClientError('network')}
+ }
  authorizationUrl(input:{clientId:string;redirectUri:string;state:string;scopes:('autoupload'|'chat'|'basic_user_info'|'autoservice')[]}):string{
   if(!opaque(input.clientId,256)||!opaque(input.state,256)||!validatedUrl(input.redirectUri)||!Array.isArray(input.scopes)||!input.scopes.length||input.scopes.some(s=>!['autoupload','chat','basic_user_info','autoservice'].includes(s)))throw new OlxClientError('invalid_input');
   const url=new URL('https://auth.olx.com.br/oauth');url.search=new URLSearchParams({client_id:input.clientId,redirect_uri:input.redirectUri,response_type:'code',scope:[...new Set(input.scopes)].join(' '),state:input.state}).toString();return url.toString();

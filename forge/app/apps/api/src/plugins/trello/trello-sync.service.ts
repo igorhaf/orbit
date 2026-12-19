@@ -1,4 +1,4 @@
-import {HttpException,Inject,Injectable,OnModuleDestroy,OnModuleInit} from '@nestjs/common';
+import {HttpException,Inject,Injectable,OnModuleDestroy,OnModuleInit,Optional} from '@nestjs/common';
 import type {PoolClient} from 'pg';
 import {Db} from '../../db';
 import {FeaturesService} from '../../features';
@@ -6,6 +6,7 @@ import {AccessService} from '../../access/access';
 import {OrbitEvents} from '../../orbit-events';
 import {PluginRegistry} from '../../execution/registries';
 import {TrelloClient,TrelloRequestError,trelloId,type TrelloBoard,type TrelloList,type TrelloCard} from './trello-client';
+import {INTEGRATION_OBSERVER,type IntegrationObserver} from '../integration-observation';
 
 type Connection={id:string;board_id:string;trello_board_id:string;trello_board_name:string;created_by:string;enabled:boolean};
 type PendingCard={id:string;title:string;description:string;due_date:Date|null;archived_at:Date|null;updated_at:string;card_revision:number;trello_card_id:string|null;trello_list_id:string;last_orbit_update:string|null};
@@ -22,13 +23,14 @@ async function transaction<T>(client:PoolClient,work:()=>Promise<T>):Promise<T>{
 
 @Injectable()
 export class TrelloSyncService implements OnModuleInit,OnModuleDestroy{
-  private readonly client=new TrelloClient();
+  private readonly client:TrelloClient;
   private readonly syncing=new Set<string>();
   private timer?:ReturnType<typeof setInterval>;
   private tickActive=false;
   constructor(@Inject(Db) private db:Db,@Inject(FeaturesService) private features:FeaturesService,
     @Inject(OrbitEvents) private events:OrbitEvents,@Inject(PluginRegistry) private plugins:PluginRegistry,
-    @Inject(AccessService) private access:AccessService){}
+    @Inject(AccessService) private access:AccessService,
+    @Optional() @Inject(INTEGRATION_OBSERVER) observer?:IntegrationObserver){this.client=new TrelloClient(process.env,undefined,observer);}
 
   onModuleInit(){
     if(process.env.ORBIT_ENV==='development'&&process.env.ORBIT_ALLOW_EXTERNAL_AUTOMATION!=='true')return;

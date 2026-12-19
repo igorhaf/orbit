@@ -197,7 +197,7 @@ export const contractReferences = {
  gate:['packages/orbit-core/src/git/integration-gate.ts','tools/orbit/integration-gate.mjs'],
  kr:['packages/orbit-core/src/execution/knowledge-record-contract.js','tools/orbit/architecture-run.mjs'],
  knowledge_records:['packages/orbit-core/src/execution/knowledge-record-contract.js'],
- telemetry:['packages/orbit-core/src/execution/process-resource-contract.ts','forge/app/apps/api/src/architecture-operations.ts','packages/orbit-observability/src/contract.ts','packages/orbit-observability/src/runtime-resource-history.ts','packages/orbit-observability/sql/migrations/328_runtime_resource_samples.sql','forge/app/apps/api/src/architecture-run-link.ts','workspace/app/apps/api/src/architecture-run-owner.ts'],
+ telemetry:['packages/orbit-core/src/plugins/integration-observation.ts','packages/orbit-observability/src/integration-observation-collector.ts','packages/orbit-observability/sql/migrations/331_integration_transport_observations.sql','packages/orbit-core/src/execution/process-resource-contract.ts','forge/app/apps/api/src/architecture-operations.ts','packages/orbit-observability/src/contract.ts','packages/orbit-observability/src/runtime-resource-history.ts','packages/orbit-observability/sql/migrations/328_runtime_resource_samples.sql','forge/app/apps/api/src/architecture-run-link.ts','workspace/app/apps/api/src/architecture-run-owner.ts'],
  oam:['workspace/app/apps/api/src/architecture-observability.ts'],
  operational_agents:['packages/orbit-prompts/src/operational-agents.ts'],
 };
@@ -293,7 +293,7 @@ export const validationGroups = [
 // indicates instrumentation exists; an empty result does not prove an operation occurred.
 export const telemetryBindings = {
  discovery_journal:['discovery_journal'], discovery_review:['discovery_review'],
- psr:['psr'], dsr:['dsr'], kr:['kr'], oke:['oke'], diff:['da'], orchestrator:['orchestrator'], registered_collaboration:['orchestrator','router','budget'], controlled_recovery:['recovery'], arp:['arp'], router:['router'], budget:['budget'], operational_agents:['operational_agents'], prompt_engine:['prompt_engine'], olx:['marketplace'], delivery:['delivery'], gate:['gate'], bridge:['context-bridge'], cc:['context-compiler'], compactor:['compactor'], card_dependencies:['card_dependencies'], dependency_snapshot:['card_dependencies'], card_succession:['card_succession'], tools:['tools'], independent_validation:['independent_validation'], lexical:['lexical'], semantic:['semantic'], graph:['graph'], knowledge_record_host:['knowledge_record_host'], memory:['memory'],
+ psr:['psr'], dsr:['dsr'], kr:['kr'], oke:['oke'], diff:['da'], orchestrator:['orchestrator'], registered_collaboration:['orchestrator','router','budget'], controlled_recovery:['recovery'], arp:['arp'], router:['router'], budget:['budget'], operational_agents:['operational_agents'], prompt_engine:['prompt_engine'], olx:['marketplace'], olx_official:['olx_official'], rumo_finance:['rumo_finance'], trello:['trello'], delivery:['delivery'], gate:['gate'], bridge:['context-bridge'], cc:['context-compiler'], compactor:['compactor'], card_dependencies:['card_dependencies'], dependency_snapshot:['card_dependencies'], card_succession:['card_succession'], tools:['tools'], independent_validation:['independent_validation'], lexical:['lexical'], semantic:['semantic'], graph:['graph'], knowledge_record_host:['knowledge_record_host'], memory:['memory'],
 };
 
 // Inherited architectural invariants from the approved Goal. Keep them distinct

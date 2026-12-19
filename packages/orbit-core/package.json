@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.210",
+  "version": "1.19.211",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -1975,6 +1975,14 @@
       {
         "source": "sql/migrations/330_trello_sync.sql",
         "target": "apps/api/sql/migrations/330_trello_sync.sql",
+        "runtimes": [
+          "dev",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/plugins/integration-observation.ts",
+        "target": "apps/api/src/plugins/integration-observation.ts",
         "runtimes": [
           "dev",
           "rumo"
