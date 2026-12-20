@@ -2,7 +2,7 @@ import {contextBridgeCapabilities,type ContextBridgeCapability,type ContextBridg
 export {contextBridgeCapabilities} from './context-bridge-contract';
 export type {ContextBridgeCapability,ContextBridgeKnowledgeAudit,ContextBridgeAuditEvent} from './context-bridge-contract';
 import {validKnowledgeGraphPath} from './knowledge-graph';
-import type {KnowledgeResult} from './knowledge-retrieval';
+import type {KnowledgeResult} from '../application/knowledge-retrieval';
 import {createHmac,randomBytes,randomUUID} from 'node:crypto';
 import {assertContextManifestIntegrity,canonicalContextJson,compareContextManifest,hashContextText,hashContextValue,type ContextObject,type ContextJson,type ContextSource,type CurrentContextObservation,type StoredContextManifest} from './context-manifest';
 import {contextCompilerMaterialBudget,type ContextCompilerPolicy} from './context-compiler';

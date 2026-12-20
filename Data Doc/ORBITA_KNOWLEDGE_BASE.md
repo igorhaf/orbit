@@ -1774,3 +1774,59 @@ Base `4b596485`. [Evidências](GOAL_001_BACKUP_PORTS_EVIDENCE.json).
 AI_TEXT oferece catálogo e assistência de texto. AI_UNTRUSTED_TEXT entrega disponibilidade, catálogo e processamento de conteúdo não confiável. Prompts consome PromptExecutor para execução. O adaptador Codex mantém aliases anteriores. Gastro preserva sua composição sem IA ativa.
 
 [Evidências de validação](GOAL_001_AI_PORTS_EVIDENCE.json)
+
+
+### GOAL 001 · Retenção de recibos de recuperação
+
+O armazenamento de recibos de recuperação lexical e semântica executa apenas o INSERT. O amostrador de recursos elimina observações vencidas em lotes limitados. Identidades e evidências de execução ficam fora dessa retenção.
+
+[Evidências](GOAL_001_RETRIEVAL_RETENTION_EVIDENCE.json)
+
+
+### GOAL 001 · CPU por operação de CLI
+
+A telemetria de PSR, DA, OKE e KR aceita um par opcional de contadores de CPU em microssegundos. A CLI mede CPU própria antes da publicação. O Forge valida os dois campos e agrega apenas amostras conhecidas. O Workspace separa essas medições da CPU de API e do pico de RSS dos subprocessos.
+
+[Evidências](GOAL_001_CLI_CPU_EVIDENCE.json)
+
+
+### GOAL 001 · Memória e I/O por operação de CLI
+
+No OAM, a CLI informa CPU própria, operações de I/O em Linux e pico de RSS até a publicação. O Forge soma CPU e I/O observados e seleciona o maior pico de RSS. Recibos anteriores participam da contagem de operações, com métricas ausentes fora da contagem de amostras conhecidas.
+
+[Evidências](GOAL_001_CLI_RESOURCES_EVIDENCE.json)
+
+
+### GOAL 001 · Reutilização do índice de conhecimento
+
+A CLI valida as fontes antes de reaproveitar índice e projeção. O horário indexedAt representa a geração do índice. A verificação sem mudanças preserva esse horário e pode reparar apenas o SQLite se o carimbo, a política de escopo ou a projeção estiverem defasados. A consulta permanece restrita ao escopo autorizado.
+
+[Evidências](GOAL_001_INDEX_REUSE_EVIDENCE.json)
+
+
+### GOAL 001 · Atualização seletiva da projeção SQLite
+
+A projeção SQLite reutiliza hashes de trechos após conferir o carimbo do índice anterior, a geração, o algoritmo e o escopo. A CLI relê os arquivos e compara os hashes de origem. Quando essa verificação falha, a projeção volta a verificar os trechos. Remoções e reclassificações continuam na transação do índice.
+
+[Evidências](GOAL_001_INDEX_INCREMENTAL_EVIDENCE.json)
+
+
+### GOAL 001 · Reaproveitamento de hashes no OAM
+
+Os recibos de indexação do OKE podem incluir hashedIndexChunks e reusedIndexChunkHashes. A soma corresponde aos trechos projetados. O painel calcula reaproveitamento sobre os trechos dos recibos com ambos os valores conhecidos, incluindo zero medido.
+
+[Evidências](GOAL_001_INDEX_HASH_OAM_EVIDENCE.json)
+
+
+### GOAL 001 · Portas de conhecimento e compactação
+
+A aplicação de recuperação e compactação recebe o motor lexical por contrato. A composição dos hosts fornece o adaptador lexical, o ranqueador semântico e a gravação de observações. A validação dos modelos está no domínio. Os nomes anteriores continuam disponíveis nas fachadas compatíveis.
+
+[Evidências](GOAL_001_KNOWLEDGE_PORTS_EVIDENCE.json)
+
+
+### GOAL 001 · Repositório de execução de prompts
+
+CardPromptRunRepository concentra o bloqueio FIFO de cartão, a verificação de propriedade do worker e as gravações operacionais. A publicação de um comentário e a conclusão do prompt continuam na mesma transação.
+
+[Evidências](GOAL_001_PROMPT_RUN_STORAGE_EVIDENCE.json)

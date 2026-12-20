@@ -1,4 +1,4 @@
-import type { PoolClient } from 'pg';
+import { CardPromptRunRepository, persistCardPromptProgress } from './card-prompt-run-repository';
 import { relative as relativeContextPath, resolve } from 'node:path';
 import type { DatabasePort } from '../../database-port';
 import type { ContextCompilerPolicy } from '../../execution/context-compiler';
@@ -92,10 +92,8 @@ export function createCardPromptStream(db: Pick<DatabasePort, 'query'>, runId: s
         const files = filesDirty ? JSON.stringify([...fileChanges.values()]) : null;
         const activity = activitiesDirty ? JSON.stringify([...activities.values()]) : null;
         outputDirty = filesDirty = activitiesDirty = false;
-        try {          
-await db.query(`UPDATE card_ai_runs SET output=COALESCE($3::text,output),file_changes=COALESCE($4::jsonb,file_changes),activities=COALESCE($5::jsonb,activities),heartbeat_at=now()
-          WHERE id=$1 AND worker_id=$2 AND status='running'`, [runId, workerId, output, files, activity]);        
-} catch {/* Terminal persistence still records the complete result. */ }
+        try { await persistCardPromptProgress(db, runId, workerId, output, files, activity); }
+        catch {/* Terminal persistence still records the complete result. */ }
       }
     }).finally(() => { pending = undefined; schedule(); });
   };
@@ -123,6 +121,7 @@ export async function runCardPromptExecution(input: CardPromptExecutionInput): P
   const { db, workerId, codex, events, features, projectRegistry, pluginRegistry } = host;
   const { traceEnabled, repository: contextRepository, record: contextRecord, compilerPolicy, bridgePolicy, collect: collectContext, identityFor } = context;
   const cardId = card.id;
+  const runs = new CardPromptRunRepository(db, runId, workerId);
   let executionPath = localPath;
   let deferForAnswer: (() => void) | undefined;
   let previousSessionId: string | null = null;
@@ -131,62 +130,47 @@ export async function runCardPromptExecution(input: CardPromptExecutionInput): P
   let coordinationWrites: Promise<unknown> = Promise.resolve();
   let providerRunning = false;
   const writeProtectionAbort = new AbortController();
-  const ownershipTimer = setInterval(() => void db.one<{ status: string; worker_id: string }>('SELECT status,worker_id FROM card_ai_runs WHERE id=$1', [runId])
-    .then(row => { if (!row || row.worker_id !== workerId || !['queued', 'running'].includes(row.status)) writeProtectionAbort.abort(); })
+  const ownershipTimer = setInterval(() => void runs.isActive()
+    .then(active => { if (!active) writeProtectionAbort.abort(); })
     .catch(() => writeProtectionAbort.abort()), 1000);
   ownershipTimer.unref();
   const activeHeartbeat = setInterval(() => {
-    if (!providerRunning) void db.query("UPDATE card_ai_runs SET heartbeat_at=now() WHERE id=$1 AND worker_id=$2 AND status IN ('queued','running')", [runId, workerId]).catch(() => undefined);
+    if (!providerRunning) void runs.heartbeat().catch(() => undefined);
   }, 5_000);
   activeHeartbeat.unref();
   let activeStream: ReturnType<typeof createCardPromptStream> | undefined;
-  const cardProtectionLost = () => writeProtectionAbort.abort();
-  let cardClient: PoolClient | null = null;
-  const cardLockName = `orbit-ai-card:${cardId}`;
+  let releaseCard: (() => Promise<void>) | undefined;
   try {
     events.promptProgress(boardId, cardId, { runId, status: 'queued', message: 'Execução adicionada à fila.' });
     while (!writeProtectionAbort.signal.aborted) {
       if (await host.queuePaused()) { await new Promise(resolveDelay => setTimeout(resolveDelay, 750)); continue; }
-      const candidate = await db.pool.connect();
-      candidate.on('error', cardProtectionLost);
-      let failed = false;
-      try {
-        const state = (await candidate.query<{ status: string }>("SELECT status FROM card_ai_runs WHERE id=$1 AND worker_id=$2", [runId, workerId])).rows[0];
-        if (state?.status !== 'queued') return;
-        const acquired = (await candidate.query<{ locked: boolean }>('SELECT pg_try_advisory_lock(hashtext($1)::bigint) AS locked', [cardLockName])).rows[0]?.locked;
-        if (acquired) {
-          const first = (await candidate.query<{ id: string }>("SELECT id FROM card_ai_runs WHERE card_id=$1 AND status IN ('queued','waiting_answer') ORDER BY created_at,id LIMIT 1", [cardId])).rows[0];
-          if (first?.id === runId) { cardClient = candidate; break; }
-          await candidate.query('SELECT pg_advisory_unlock(hashtext($1)::bigint)', [cardLockName]);
-        }
-      } catch (error) { failed = true; throw error; }
-      finally {
-        if (cardClient !== candidate) { candidate.removeListener('error', cardProtectionLost); candidate.release(failed); }
-      }
+      const lock = await runs.tryCardLock(cardId, () => writeProtectionAbort.abort());
+      if (lock.status === 'inactive') return;
+      if (lock.status === 'acquired') { releaseCard = lock.release; break; }
       await new Promise(resolveDelay => setTimeout(resolveDelay, 250));
     }
-    if (!cardClient || writeProtectionAbort.signal.aborted) return;
+    if (!releaseCard || writeProtectionAbort.signal.aborted) return;
     let finalizeWriteOutcome: (() => Promise<void>) | undefined;
     const executeProtected = async (lease: WorkspaceWriteLease) => {
       await coordinationWrites; await lease.assertActive(); await host.assertCardActive?.();
       if (checkoutRequest) { const activeCard = await host.readCard(); if (activeCard.card.card_revision !== card.card_revision || activeCard.card.workspace_id !== card.workspace_id) throw new Error('A revisão ou workspace mudou durante a espera; reconciliação necessária antes de executar.'); }
-      await db.query('UPDATE card_ai_runs SET write_coordination=write_coordination||$2::jsonb WHERE id=$1 AND worker_id=$3', [runId, JSON.stringify({ phase: 'active_workspace', owner: lease.owner, resource: lease.resource }), workerId]);
+      await runs.recordCoordination({ phase: 'active_workspace', owner: lease.owner, resource: lease.resource });
 
-      const previous = await db.one<{ codex_session_id: string }>('SELECT codex_session_id FROM card_ai_runs WHERE card_id=$1 AND project_id=$2 AND id<>$3 AND codex_session_id IS NOT NULL AND checkout_request IS NULL AND card_revision=$4 ORDER BY started_at DESC,id DESC LIMIT 1', [cardId, projectId, runId, card.card_revision]);
-      if (traceEnabled && contextRecord && !resume && previous?.codex_session_id) await contextRepository.observe(contextRecord.id, { phase: 'session_selection', compatibility: { status: 'captured', changes: [], reasons: ['Nova execução usa sessão nova: compatibilidade do histórico de outra execução não foi comprovada.'] } });
-      previousSessionId = resume?.codex_session_id || (!traceEnabled && !checkoutRequest ? previous?.codex_session_id : null) || null;
+      const previousSession = await runs.previousSession(cardId, projectId, card.card_revision);
+      if (traceEnabled && contextRecord && !resume && previousSession) await contextRepository.observe(contextRecord.id, { phase: 'session_selection', compatibility: { status: 'captured', changes: [], reasons: ['Nova execução usa sessão nova: compatibilidade do histórico de outra execução não foi comprovada.'] } });
+      previousSessionId = resume?.codex_session_id || (!traceEnabled && !checkoutRequest ? previousSession : null) || null;
       continuing = Boolean(previousSessionId);
       prompt = context.preparePrompt(continuing);
       while (!writeProtectionAbort.signal.aborted && await host.queuePaused()) {
-        const pending = await db.one<{ status: string }>('SELECT status FROM card_ai_runs WHERE id=$1', [runId]);
-        if (pending?.status !== 'queued') { if (checkoutRequest) { writeProtectionAbort.abort(); throw new Error('Execução isolada cancelada ou sem ownership antes de iniciar.'); } return; }
+        const pending = await runs.status();
+        if (pending !== 'queued') { if (checkoutRequest) { writeProtectionAbort.abort(); throw new Error('Execução isolada cancelada ou sem ownership antes de iniciar.'); } return; }
         await new Promise(resolveDelay => setTimeout(resolveDelay, 750));
       }
       if (writeProtectionAbort.signal.aborted) return;
-      const claimed = await db.one("UPDATE card_ai_runs SET status='running',prompt=$2,started_at=now(),heartbeat_at=now() WHERE id=$1 AND worker_id=$3 AND status='queued' RETURNING id", [runId, prompt, workerId]);
+      const claimed = await runs.claim(prompt);
       if (!claimed) {
-        const state = await db.one<{ status: string }>('SELECT status FROM card_ai_runs WHERE id=$1 AND worker_id=$2', [runId, workerId]);
-        if (!state || state.status === 'cancelled') { if (checkoutRequest) { writeProtectionAbort.abort(); throw new Error('Execução isolada cancelada ou sem ownership antes de iniciar.'); } return; }
+        const state = await runs.ownedStatus();
+        if (!state || state === 'cancelled') { if (checkoutRequest) { writeProtectionAbort.abort(); throw new Error('Execução isolada cancelada ou sem ownership antes de iniciar.'); } return; }
         throw new Error('A execução deixou de estar disponível na fila.');
       }
       const stream = createCardPromptStream(db, runId, workerId, event => events.promptProgress(boardId, cardId, event));
@@ -198,7 +182,7 @@ export async function runCardPromptExecution(input: CardPromptExecutionInput): P
         const observed = manifestForExecution(identityFor(runId), delivered, await contextTechnicalState(executionPath, checkoutRequest));
         const verified = await verifyRunContext(contextRepository, contextRecord, observed, 'started', { boundary: 'codex_provider_execute_input', contextHash: observed.material.contextHash, promptHash: observed.material.promptHash, checkoutOwner: lease.owner });
         if (verified.status !== 'compatible') throw new Error('O contexto capturado mudou durante a espera; reconciliação necessária antes de executar.');
-        if (compilerPolicy) { prompt = delivered.prompt; context.setPrompt(prompt); await db.query("UPDATE card_ai_runs SET prompt=$2 WHERE id=$1 AND worker_id=$3 AND status='running'", [runId, prompt, workerId]); }
+        if (compilerPolicy) { prompt = delivered.prompt; context.setPrompt(prompt); await runs.recordPrompt(prompt); }
       }
       let activeBridge: Awaited<ReturnType<typeof openContextBridge>> | undefined;
       if (contextRecord && bridgePolicy) {
@@ -209,16 +193,13 @@ export async function runCardPromptExecution(input: CardPromptExecutionInput): P
       let result: PromptExecution;
       try {
         await lease.assertActive();
-        if (!await db.one("SELECT 1 FROM card_ai_runs WHERE id=$1 AND worker_id=$2 AND status='running'", [runId, workerId])) throw new Error('A execução deixou de pertencer a este worker antes do envio.');
+        if (!await runs.isRunning()) throw new Error('A execução deixou de pertencer a este worker antes do envio.');
         providerRunning = true;
         const executionMode = initialQuestion ? 'planning' : questionMode ? 'bypass' : card.ai_execution_mode === 'planning' ? 'planning' : 'bypass';
         result = await codex.execute(
           prompt, executionPath, model, effort, progress, previousSessionId,
-          sessionId => db.query("UPDATE card_ai_runs SET codex_session_id=$2 WHERE id=$1 AND worker_id=$3 AND status='running'", [runId, sessionId, workerId]).then(() => undefined),
-          async () => {
-            const active = await db.query<{ id: string }>("UPDATE card_ai_runs SET heartbeat_at=now() WHERE id=$1 AND worker_id=$2 AND status='running' RETURNING id", [runId, workerId]);
-            return active.length > 0;
-          },
+          sessionId => runs.recordSession(sessionId),
+          () => runs.providerHeartbeat(),
           executionMode, promptImages, initialQuestion ? [] : writeScope, initialQuestion ? [] : projectChecks, questionMode, false,
           compilerPolicy && contextRecord ? {
             compiledHash: contextRecord.manifest.material.promptHash, policy: compilerPolicy,
@@ -252,36 +233,30 @@ try {
         try { reviewOutput = await input.collaborate({ record: contextRecord, result, executionPath, lease, progress: message => progress(message) }); }
         catch { reviewOutput = '\n\nRevisão consultiva indisponível.'; progress('A revisão colaborativa não pôde ser concluída.'); }
       }
+      const artifacts = () => ({ fileChanges: [...fileChanges.values()], activities: [...activities.values()] });
       finalizeWriteOutcome = async () => {
         const question = questionMode ? extractPromptQuestion(safeResultOutput) : null;
         if (initialQuestion && !question) throw new Error('O modo Questionar não retornou uma pergunta válida. Tente novamente.');
         if (question) {
-          const waiting = await db.one("UPDATE card_ai_runs SET status='waiting_answer',output=$2,summary=NULL,codex_session_id=$3,file_changes=$4,activities=$5 WHERE id=$1 AND worker_id=$6 AND status='running' RETURNING id", [runId, question, result.sessionId, JSON.stringify([...fileChanges.values()]), JSON.stringify([...activities.values()]), workerId]);
+          const waiting = await runs.waitForAnswer(question, result.sessionId, artifacts());
           if (waiting) {
-            if (commentReply) await db.query("UPDATE card_ai_comment_jobs SET status='success',finished_at=now() WHERE comment_id=$1", [commentReply.comment_id]);
+            if (commentReply) await runs.completeCommentJob(commentReply.comment_id);
             await features.notify(userId, boardId, cardId, 'prompt_execution', 'Resposta necessária', question);
             events.promptProgress(boardId, cardId, { runId: runId, status: 'waiting_answer', message: 'Aguardando resposta na fila de perguntas.' });
           }
           return;
         }
-        const stillOwned = await db.one("SELECT 1 FROM card_ai_runs WHERE id=$1 AND worker_id=$2 AND status='running'", [runId, workerId]);
+        const stillOwned = await runs.isRunning();
         if (!stillOwned) return;
         const promptResult = extractPromptSummary(safeResultOutput, summaryLineLimit);
         if (commentReply) {
-          const replyClient = await db.pool.connect();
-          try {
-            await replyClient.query('BEGIN');
-            const publishedSummary = promptResult.summary || 'A execução foi concluída; consulte a aba Execução para ver os detalhes.';
-            const answer = (await replyClient.query<{ id: string }>('INSERT INTO comments(card_id,author_id,author_label,body) VALUES($1,$2,$3,$4) RETURNING id', [cardId, userId, commentReply.authorLabel, publishedSummary])).rows[0];
-            const completed = (await replyClient.query("UPDATE card_ai_runs SET status=$2,output=$3,summary=$4,file_changes=$5,activities=$6,error=$7,codex_session_id=$8,suggested_commit_type=$9,suggested_commit_name=$10,suggested_commit_summary=$11,finished_at=now() WHERE id=$1 AND worker_id=$12 AND status='running' RETURNING id", [runId, 'success', promptResult.output, promptResult.summary, JSON.stringify([...fileChanges.values()]), JSON.stringify([...activities.values()]), null, result.sessionId, promptResult.commit.type, promptResult.commit.name, promptResult.commit.summary, workerId])).rows;
-            if (!completed.length) throw new Error("A execução deixou de pertencer a este worker.");
-            await replyClient.query("UPDATE card_ai_comment_jobs SET status='success',answer_comment_id=$2,error=NULL,finished_at=now() WHERE comment_id=$1", [commentReply.comment_id, answer.id]);
-            await replyClient.query('COMMIT');
-          } catch (error) { await replyClient.query('ROLLBACK'); throw error } finally { replyClient.release() }
+          await runs.complete({ ...promptResult, ...artifacts(), sessionId: result.sessionId }, {
+            cardId, userId, authorLabel: commentReply.authorLabel, commentId: commentReply.comment_id,
+            body: promptResult.summary || 'A execução foi concluída; consulte a aba Execução para ver os detalhes.',
+          });
           events.commentChanged(boardId, cardId);
         } else {
-          const completed = await db.query("UPDATE card_ai_runs SET status=$2,output=$3,summary=$4,file_changes=$5,activities=$6,error=$7,codex_session_id=$8,suggested_commit_type=$9,suggested_commit_name=$10,suggested_commit_summary=$11,finished_at=now() WHERE id=$1 AND worker_id=$12 AND status='running' RETURNING id", [runId, 'success', promptResult.output + reviewOutput, promptResult.summary, JSON.stringify([...fileChanges.values()]), JSON.stringify([...activities.values()]), null, result.sessionId, promptResult.commit.type, promptResult.commit.name, promptResult.commit.summary, workerId]);
-          if (!completed.length) throw new Error("A execução deixou de pertencer a este worker.");
+          await runs.complete({ ...promptResult, ...artifacts(), output: promptResult.output + reviewOutput, sessionId: result.sessionId });
           await features.record(userId, boardId, cardId, 'prompt_execution', `${continuing ? 'continuou' : 'iniciou'} a conversa com ${model} em ${projectName}`);
         }
         if (promptResult.impact && host.suggestImpact) await host.suggestImpact(promptResult.impact);
@@ -291,12 +266,12 @@ try {
     };
     if (checkoutRequest) {
       // Recheck authorization and organizational scope after waiting in the card FIFO.
-      const authorized = await db.one<{ local_path: string }>('SELECT local_path FROM ai_projects WHERE id=$1 AND owner_id=$2', [projectId, userId]);
+      const authorizedPath = await runs.projectPath(projectId, userId);
       const currentCard = await host.readCard();
-      if (!authorized || await host.localPath(authorized.local_path) !== localPath || currentCard.card.workspace_id !== card.workspace_id) throw new Error('A autorização do projeto ou workspace mudou durante a espera.');
+      if (authorizedPath === undefined || await host.localPath(authorizedPath) !== localPath || currentCard.card.workspace_id !== card.workspace_id) throw new Error('A autorização do projeto ou workspace mudou durante a espera.');
       await withIsolatedCheckout(db, {        
 queue: 'card_ai_runs', authorizedProjectRoot: localPath, runId: runId, cardId, cardRevision: card.card_revision, projectId: projectId, workspaceId: card.workspace_id, request: checkoutRequest, continuation: Boolean(resume), signal: writeProtectionAbort.signal, onState: phase => {
-          coordinationWrites = coordinationWrites.then(() => db.query('UPDATE card_ai_runs SET write_coordination=write_coordination||$2::jsonb WHERE id=$1 AND worker_id=$3', [runId, JSON.stringify({ phase, mode: 'isolated' }), workerId])).catch(() => writeProtectionAbort.abort());
+          coordinationWrites = coordinationWrites.then(() => runs.recordCoordination({ phase, mode: 'isolated' })).catch(() => writeProtectionAbort.abort());
           if (phase === 'waiting_workspace') events.promptProgress(boardId, cardId, { runId: runId, status: 'queued', message: 'Aguardando preparação ou exclusividade da worktree isolada.' });
         }      
 }, async (checkout, lease) => {
@@ -306,7 +281,7 @@ queue: 'card_ai_runs', authorizedProjectRoot: localPath, runId: runId, cardId, c
     } else {
       await withWorkspaceWriteLease(db, {        
 queue: 'card_ai_runs', runId: runId, cardId, projectId: projectId, projectRoot: localPath, signal: writeProtectionAbort.signal, onState: phase => {
-          coordinationWrites = coordinationWrites.then(() => db.query('UPDATE card_ai_runs SET write_coordination=write_coordination||$2::jsonb WHERE id=$1 AND worker_id=$3', [runId, JSON.stringify({ phase, projectRoot: localPath }), workerId])).catch(() => writeProtectionAbort.abort());
+          coordinationWrites = coordinationWrites.then(() => runs.recordCoordination({ phase, projectRoot: localPath })).catch(() => writeProtectionAbort.abort());
           if (phase === 'waiting_workspace') events.promptProgress(boardId, cardId, { runId: runId, status: 'queued', message: 'Aguardando exclusividade física do workspace.' });
         }      
 }, executeProtected);
@@ -318,16 +293,13 @@ queue: 'card_ai_runs', runId: runId, cardId, projectId: projectId, projectRoot: 
     if (contextRecord) await finalRunContext(contextRepository, contextRecord, async () => manifestForExecution(identityFor(runId), await collectContext(false, undefined, runId), await contextTechnicalState(localPath, checkoutRequest)));
     const message = redact(host.errorMessage(error));
     console.error('[PromptSessions] Execução falhou.', runId, message);
-    const failed = await db.one<{ id: string }>("UPDATE card_ai_runs SET status='error',error=$2,finished_at=now() WHERE id=$1 AND worker_id=$3 AND status IN ('queued','running') RETURNING id", [runId, message, workerId]);
+    const failed = await runs.fail(message);
     if (!failed) return;
-    if (commentReply) { await db.query("UPDATE card_ai_comment_jobs SET status='error',error=$2,finished_at=now() WHERE comment_id=$1 AND answer_comment_id IS NULL", [commentReply.comment_id, message]); events.commentChanged(boardId, cardId); }
+    if (commentReply) { await runs.failCommentJob(commentReply.comment_id, message); events.commentChanged(boardId, cardId); }
     await features.notify(userId, boardId, cardId, 'prompt_execution', 'Falha no prompt', message);
     events.promptProgress(boardId, cardId, { runId: runId, status: 'error', message });
   } finally {
     clearInterval(activeHeartbeat); clearInterval(ownershipTimer); await coordinationWrites;
-    if (cardClient) {
-      try { await cardClient.query('SELECT pg_advisory_unlock(hashtext($1)::bigint)', [cardLockName]); }
-      finally { cardClient.removeListener('error', cardProtectionLost); cardClient.release(true); }
-    }
+    await releaseCard?.();
   }
 }

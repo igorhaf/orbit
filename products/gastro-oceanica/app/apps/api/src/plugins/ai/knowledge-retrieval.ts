@@ -1,10 +1,11 @@
+import type {EmbeddingRankObservation} from '../../ports/knowledge-observation';
 import { createHash } from "node:crypto";
 import { Db } from "../../db";
 import { confidentEmbeddingMatch, defaultEmbeddingModel, OrbitEmbeddingsService } from "./embeddings";
 
 export type KnowledgeScope = { workspaceId: string; pluginId: string; collectionId: string };
 export type KnowledgeCandidate<T> = { key: string; text: string; value: T };
-export type EmbeddingRankObservation={model:string;durationMs:number;cacheHits:number|null;cacheMisses:number|null;requests:number;embeddedPassages:number;embeddedQueries:number;status:'recorded'|'error'|'unavailable'};
+export type {EmbeddingRankObservation} from '../../ports/knowledge-observation';
 const workspaceIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function validateScope(scope: KnowledgeScope) {

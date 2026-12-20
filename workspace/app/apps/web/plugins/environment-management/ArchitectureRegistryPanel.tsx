@@ -6,7 +6,7 @@ import { api } from '@/lib/api-client';
 import type { Board } from '@/lib/api-contract';
 import {KnowledgeImpactPanel} from './KnowledgeImpactPanel';
 import {architectureGraph,graphNodeHeight,graphNodeWidth} from './architecture-graph';
-import {architectureOperationWindow,architectureCounterLabels,budgetWindow,componentSample,componentWindow,reconciliationWindow,connectionWindow,connectionRatePerHour,runtimeCpuPercent,connectionLabels,type ConnectionMetric,type WindowMetric} from './architecture-observability-metrics';
+import {architectureOperationWindow,architectureCounterLabels,indexHashReuse,budgetWindow,componentSample,componentWindow,reconciliationWindow,connectionWindow,connectionRatePerHour,runtimeCpuPercent,connectionLabels,type ConnectionMetric,type WindowMetric} from './architecture-observability-metrics';
 
 type RuntimeHealth=Record<string,string|undefined>;
 type Node=(typeof registry.nodes)[number];
@@ -129,7 +129,29 @@ export function ArchitectureRegistryPanel({health}:{health:RuntimeHealth}){
     })}</div>
     <p className="mt-2 text-xs text-[#626f86]">Intervalos entre amostras de até 15 minutos, dentro da janela e do mesmo processo, compõem o histórico de I/O. Os hits de cache são do banco inteiro.</p>
    </section>}
-   {architectureOperations.length>0&&<section aria-label="Métricas de estado, impacto e conhecimento" className="rounded-lg border border-[#dfe1e6] p-3 text-sm"><h3 className="font-bold">Estado, impacto e conhecimento</h3><p className="mb-3 text-xs text-[#596780]">PSR exibe a captura mais recente na janela. Os demais componentes exibem totais das operações e o maior pico de RSS medido por comando. Cada indicador inclui a quantidade de medições conhecidas.</p><div className="grid gap-3 lg:grid-cols-2">{architectureOperations.map(group=><div key={`${group.product}:${group.component}`} className="rounded border border-[#dfe1e6] p-2"><h4 className="font-semibold uppercase">{group.component} · {group.product}</h4><dl className="mt-2 grid gap-1">{Object.entries(group.values).map(([key,value])=><div key={key} className="grid grid-cols-[1fr_auto] gap-2"><dt>{architectureCounterLabels[key]||key}</dt><dd className="text-right font-medium">{tokens(key==='toolPeakRssKiB'?value.max??null:group.component==='psr'&&value.latestAt?value.latest??null:value.sum)} <span className="text-xs font-normal text-[#596780]">({value.known})</span></dd></div>)}</dl></div>)}</div></section>}
+   {architectureOperations.length>0&&<section aria-label="Métricas de estado, impacto e conhecimento" className="rounded-lg border border-[#dfe1e6] p-3 text-sm">
+    <h3 className="font-bold">Estado, impacto e conhecimento</h3>
+    <p className="mb-3 text-xs text-[#596780]">
+     Os indicadores de estado do PSR mostram a captura mais recente. A CPU e o I/O da CLI somam medições do processo local.
+     O RSS mostra o maior pico desde o início do processo, em uma série própria para a CLI e outra para subprocessos.
+     Cada indicador informa a quantidade de medições conhecidas.
+    </p>
+    <div className="grid gap-3 lg:grid-cols-2">{architectureOperations.map(group=>{
+     const reuse=group.component==='oke'?indexHashReuse(group.values):null;
+     return <div key={`${group.product}:${group.component}`} className="rounded border border-[#dfe1e6] p-2">
+      <h4 className="font-semibold uppercase">{group.component} · {group.product}</h4>
+      {reuse&&<p className="mt-1 text-xs">{reuse.percent.toLocaleString('pt-BR',{maximumFractionDigits:2})}% de hashes reaproveitados nas indexações com medição ({reuse.observations}).</p>}
+      <dl className="mt-2 grid gap-1">{Object.entries(group.values).map(([key,value])=><div key={key} className="grid grid-cols-[1fr_auto] gap-2">
+       <dt>{architectureCounterLabels[key]||key}</dt>
+       <dd className="text-right font-medium">
+        {tokens(value.max!==undefined?value.max:group.component==='psr'&&!key.startsWith('cli')&&value.latestAt?value.latest??null:value.sum)}
+        {' '}<span className="text-xs font-normal text-[#596780]">({value.known})</span>
+       </dd>
+      </div>)}</dl>
+     </div>;
+    })}</div>
+   </section>}
+
    {reconciliation&&<section aria-label="Conciliações do DSR" className="rounded-lg border border-[#dfe1e6] p-3 text-sm"><h3 className="font-bold">Conciliações de estado</h3><dl className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4"><div><dt>Conciliações</dt><dd className="font-semibold">{reconciliation.reconciliations}</dd></div><div><dt>Estado alinhado</dt><dd className="font-semibold">{reconciliation.converged}</dd></div><div><dt>Divergências iniciais</dt><dd className="font-semibold">{tokens(reconciliation.divergencesBefore)}</dd><span className="text-xs text-[#626f86]">{reconciliation.knownInitial} observações conhecidas</span></div><div><dt>Divergências restantes</dt><dd className="font-semibold">{tokens(reconciliation.divergencesAfter)}</dd><span className="text-xs text-[#626f86]">{reconciliation.knownRemaining} observações conhecidas</span></div><div><dt>Lotes planejados</dt><dd className="font-semibold">{tokens(reconciliation.plannedBatches)}</dd></div><div><dt>Lotes verificados</dt><dd className="font-semibold">{tokens(reconciliation.verifiedBatches)}</dd></div><div><dt>Lotes bloqueados ou falhos</dt><dd className="font-semibold">{tokens(reconciliation.blockedBatches)}</dd></div><div><dt>Encaminhamentos previstos</dt><dd className="font-semibold">{tokens(reconciliation.handoffs)}</dd></div><div><dt>Execuções encaminhadas</dt><dd className="font-semibold">{tokens(reconciliation.dispatchedRuns)}</dd></div></dl></section>}
    {budgets.length>0&&<section aria-label="Orçamento de tokens por produto" className="overflow-auto rounded-lg border border-[#dfe1e6]">
     <table className="w-full min-w-[720px] text-left text-xs"><caption className="px-3 py-2 text-left font-semibold">Orçamento e consumo de tokens na janela</caption>

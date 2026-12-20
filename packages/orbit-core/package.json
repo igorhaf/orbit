@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.214",
+  "version": "1.19.218",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -1983,6 +1983,34 @@
       {
         "source": "src/plugins/integration-observation.ts",
         "target": "apps/api/src/plugins/integration-observation.ts"
+      },
+      {
+        "source": "src/application/knowledge-retrieval.ts",
+        "target": "apps/api/src/application/knowledge-retrieval.ts"
+      },
+      {
+        "source": "src/application/context-compactor.ts",
+        "target": "apps/api/src/application/context-compactor.ts"
+      },
+      {
+        "source": "src/ports/knowledge-lexical-engine.ts",
+        "target": "apps/api/src/ports/knowledge-lexical-engine.ts"
+      },
+      {
+        "source": "src/ports/knowledge-observation.ts",
+        "target": "apps/api/src/ports/knowledge-observation.ts"
+      },
+      {
+        "source": "src/domain/embedding-models.ts",
+        "target": "apps/api/src/domain/embedding-models.ts"
+      },
+      {
+        "source": "src/execution/knowledge-runtime.ts",
+        "target": "apps/api/src/execution/knowledge-runtime.ts"
+      },
+      {
+        "source": "src/ports/knowledge-runtime.ts",
+        "target": "apps/api/src/ports/knowledge-runtime.ts"
       }
     ]
   }

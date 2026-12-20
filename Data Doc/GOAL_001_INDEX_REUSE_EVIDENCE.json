@@ -1,0 +1,309 @@
+{
+  "capturedAt": "2026-12-19T15:04:56.935252+00:00",
+  "base": "22abb1156df05b8af7f659da7fc1d2685575ef1b",
+  "gate": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-19T15:04:44.730Z",
+    "fingerprint": "5f86b180b7a85f2f4524186fddc8373de56aca0c5ebe1cfd12ba73f187fd56b9",
+    "versions": {
+      "core": "1.19.215",
+      "ui": "1.5.1",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "22abb1156df05b8af7f659da7fc1d2685575ef1b"
+  },
+  "tests": {
+    "tests": {
+      "pass": 32,
+      "fail": 0,
+      "skipped": 0
+    },
+    "gate": {
+      "pass": 588,
+      "fail": 0,
+      "skipped": 4
+    }
+  },
+  "fixture": {
+    "corpus": "900 documentos Markdown com 100 linhas numeradas, 600 no Forge e 300 no Rumo. As duas versões leram o mesmo repositório Git temporário e o mesmo banco SQLite aquecido.",
+    "method": "Cinco processos Node independentes por variante. A medição ocorreu ao redor de knowledge index, após carregar o módulo e antes da consulta. O pico de RSS inclui a vida do processo até a coleta. A consulta posterior foi restringida ao Forge.",
+    "ranking": "BM25 SQLite: orbit arquitetura conexão, limite 10.",
+    "runtime": "v24.20.0",
+    "sourceBytes": 13817605,
+    "inventoryHash": "16dbfd3ed9994118c960be534db5977fbbbc511f9bb9f66665d70221c8d46197",
+    "queryResultHash": "cdd80c4fe2fb9260c547c6dfec0b0581089d277b4687350d96fa747e711ade4d",
+    "medians": {
+      "baseline": {
+        "wallMs": 305.223958,
+        "cliCpuMicros": 343374,
+        "peakRssKiB": 169420,
+        "indexReplacementCount": 5
+      },
+      "optimized": {
+        "wallMs": 234.202856,
+        "cliCpuMicros": 264107,
+        "peakRssKiB": 113604,
+        "indexReplacementCount": 0
+      }
+    },
+    "reductionPercent": {
+      "wallMs": 23.27,
+      "cliCpuMicros": 23.08,
+      "peakRssKiB": 32.95,
+      "indexReplacementCount": 100.0
+    },
+    "samples": {
+      "baseline": [
+        {
+          "elapsedMs": 305.09386,
+          "userCpuMicros": 279327,
+          "systemCpuMicros": 62700,
+          "fsInputs": 0,
+          "fsOutputs": 0,
+          "peakRssKiB": 169208,
+          "indexBytes": 13817605,
+          "indexReplaced": true,
+          "bankStatus": "available",
+          "bankProjectionReused": false,
+          "indexed": 900,
+          "reused": 900,
+          "updated": 0,
+          "chunks": 2700,
+          "inventoryHash": "16dbfd3ed9994118c960be534db5977fbbbc511f9bb9f66665d70221c8d46197",
+          "queryHash": "cdd80c4fe2fb9260c547c6dfec0b0581089d277b4687350d96fa747e711ade4d",
+          "queryBackend": "sqlite"
+        },
+        {
+          "elapsedMs": 299.389369,
+          "userCpuMicros": 260665,
+          "systemCpuMicros": 74250,
+          "fsInputs": 0,
+          "fsOutputs": 0,
+          "peakRssKiB": 169636,
+          "indexBytes": 13817605,
+          "indexReplaced": true,
+          "bankStatus": "available",
+          "bankProjectionReused": false,
+          "indexed": 900,
+          "reused": 900,
+          "updated": 0,
+          "chunks": 2700,
+          "inventoryHash": "16dbfd3ed9994118c960be534db5977fbbbc511f9bb9f66665d70221c8d46197",
+          "queryHash": "cdd80c4fe2fb9260c547c6dfec0b0581089d277b4687350d96fa747e711ade4d",
+          "queryBackend": "sqlite"
+        },
+        {
+          "elapsedMs": 305.381683,
+          "userCpuMicros": 280563,
+          "systemCpuMicros": 62811,
+          "fsInputs": 0,
+          "fsOutputs": 0,
+          "peakRssKiB": 169420,
+          "indexBytes": 13817605,
+          "indexReplaced": true,
+          "bankStatus": "available",
+          "bankProjectionReused": false,
+          "indexed": 900,
+          "reused": 900,
+          "updated": 0,
+          "chunks": 2700,
+          "inventoryHash": "16dbfd3ed9994118c960be534db5977fbbbc511f9bb9f66665d70221c8d46197",
+          "queryHash": "cdd80c4fe2fb9260c547c6dfec0b0581089d277b4687350d96fa747e711ade4d",
+          "queryBackend": "sqlite"
+        },
+        {
+          "elapsedMs": 305.223958,
+          "userCpuMicros": 274475,
+          "systemCpuMicros": 69396,
+          "fsInputs": 0,
+          "fsOutputs": 0,
+          "peakRssKiB": 168996,
+          "indexBytes": 13817605,
+          "indexReplaced": true,
+          "bankStatus": "available",
+          "bankProjectionReused": false,
+          "indexed": 900,
+          "reused": 900,
+          "updated": 0,
+          "chunks": 2700,
+          "inventoryHash": "16dbfd3ed9994118c960be534db5977fbbbc511f9bb9f66665d70221c8d46197",
+          "queryHash": "cdd80c4fe2fb9260c547c6dfec0b0581089d277b4687350d96fa747e711ade4d",
+          "queryBackend": "sqlite"
+        },
+        {
+          "elapsedMs": 308.498847,
+          "userCpuMicros": 276602,
+          "systemCpuMicros": 68615,
+          "fsInputs": 0,
+          "fsOutputs": 0,
+          "peakRssKiB": 169468,
+          "indexBytes": 13817605,
+          "indexReplaced": true,
+          "bankStatus": "available",
+          "bankProjectionReused": false,
+          "indexed": 900,
+          "reused": 900,
+          "updated": 0,
+          "chunks": 2700,
+          "inventoryHash": "16dbfd3ed9994118c960be534db5977fbbbc511f9bb9f66665d70221c8d46197",
+          "queryHash": "cdd80c4fe2fb9260c547c6dfec0b0581089d277b4687350d96fa747e711ade4d",
+          "queryBackend": "sqlite"
+        }
+      ],
+      "optimized": [
+        {
+          "elapsedMs": 234.202856,
+          "userCpuMicros": 220010,
+          "systemCpuMicros": 44097,
+          "fsInputs": 0,
+          "fsOutputs": 0,
+          "peakRssKiB": 113748,
+          "indexBytes": 13817605,
+          "indexReplaced": false,
+          "bankStatus": "available",
+          "bankProjectionReused": true,
+          "indexed": 900,
+          "reused": 900,
+          "updated": 0,
+          "chunks": 2700,
+          "inventoryHash": "16dbfd3ed9994118c960be534db5977fbbbc511f9bb9f66665d70221c8d46197",
+          "queryHash": "cdd80c4fe2fb9260c547c6dfec0b0581089d277b4687350d96fa747e711ade4d",
+          "queryBackend": "sqlite"
+        },
+        {
+          "elapsedMs": 236.09783,
+          "userCpuMicros": 216176,
+          "systemCpuMicros": 50201,
+          "fsInputs": 0,
+          "fsOutputs": 0,
+          "peakRssKiB": 113604,
+          "indexBytes": 13817605,
+          "indexReplaced": false,
+          "bankStatus": "available",
+          "bankProjectionReused": true,
+          "indexed": 900,
+          "reused": 900,
+          "updated": 0,
+          "chunks": 2700,
+          "inventoryHash": "16dbfd3ed9994118c960be534db5977fbbbc511f9bb9f66665d70221c8d46197",
+          "queryHash": "cdd80c4fe2fb9260c547c6dfec0b0581089d277b4687350d96fa747e711ade4d",
+          "queryBackend": "sqlite"
+        },
+        {
+          "elapsedMs": 238.302663,
+          "userCpuMicros": 226810,
+          "systemCpuMicros": 38627,
+          "fsInputs": 0,
+          "fsOutputs": 0,
+          "peakRssKiB": 113248,
+          "indexBytes": 13817605,
+          "indexReplaced": false,
+          "bankStatus": "available",
+          "bankProjectionReused": true,
+          "indexed": 900,
+          "reused": 900,
+          "updated": 0,
+          "chunks": 2700,
+          "inventoryHash": "16dbfd3ed9994118c960be534db5977fbbbc511f9bb9f66665d70221c8d46197",
+          "queryHash": "cdd80c4fe2fb9260c547c6dfec0b0581089d277b4687350d96fa747e711ade4d",
+          "queryBackend": "sqlite"
+        },
+        {
+          "elapsedMs": 226.858782,
+          "userCpuMicros": 217062,
+          "systemCpuMicros": 39803,
+          "fsInputs": 0,
+          "fsOutputs": 0,
+          "peakRssKiB": 113712,
+          "indexBytes": 13817605,
+          "indexReplaced": false,
+          "bankStatus": "available",
+          "bankProjectionReused": true,
+          "indexed": 900,
+          "reused": 900,
+          "updated": 0,
+          "chunks": 2700,
+          "inventoryHash": "16dbfd3ed9994118c960be534db5977fbbbc511f9bb9f66665d70221c8d46197",
+          "queryHash": "cdd80c4fe2fb9260c547c6dfec0b0581089d277b4687350d96fa747e711ade4d",
+          "queryBackend": "sqlite"
+        },
+        {
+          "elapsedMs": 216.391105,
+          "userCpuMicros": 204599,
+          "systemCpuMicros": 35081,
+          "fsInputs": 0,
+          "fsOutputs": 0,
+          "peakRssKiB": 113156,
+          "indexBytes": 13817605,
+          "indexReplaced": false,
+          "bankStatus": "available",
+          "bankProjectionReused": true,
+          "indexed": 900,
+          "reused": 900,
+          "updated": 0,
+          "chunks": 2700,
+          "inventoryHash": "16dbfd3ed9994118c960be534db5977fbbbc511f9bb9f66665d70221c8d46197",
+          "queryHash": "cdd80c4fe2fb9260c547c6dfec0b0581089d277b4687350d96fa747e711ade4d",
+          "queryBackend": "sqlite"
+        }
+      ]
+    }
+  },
+  "live": [
+    {
+      "indexed": 5387,
+      "chunks": 20222,
+      "updated": 13,
+      "reused": 5374,
+      "indexReused": false,
+      "indexedAt": "2026-12-19T15:03:30.093Z",
+      "eventId": "31845f51-2c36-4e98-9048-140a51b50886",
+      "cpuRssIo": {
+        "cliCpuUserMicros": 2944068,
+        "cliCpuSystemMicros": 800230,
+        "cliFilesystemInputs": 136,
+        "cliFilesystemOutputs": 222704,
+        "cliPeakRssKiB": 659648
+      },
+      "bankProjectionReused": false
+    },
+    {
+      "indexed": 5387,
+      "chunks": 20222,
+      "updated": 0,
+      "reused": 5387,
+      "indexReused": true,
+      "indexedAt": "2026-12-19T15:03:30.093Z",
+      "eventId": "20bd8a20-6714-4da1-aaf4-0bb369b49ec3",
+      "cpuRssIo": {
+        "cliCpuUserMicros": 1960427,
+        "cliCpuSystemMicros": 365721,
+        "cliFilesystemInputs": 0,
+        "cliFilesystemOutputs": 64,
+        "cliPeakRssKiB": 350400
+      },
+      "bankProjectionReused": true
+    }
+  ],
+  "oam": {
+    "eventId": "20bd8a20-6714-4da1-aaf4-0bb369b49ec3",
+    "phase": "index_updated",
+    "status": "available"
+  },
+  "sourceHashes": {
+    "tools/orbit/knowledge.mjs": "b8585da65db11e05da1bc4f05ea66f999d39ac91cba0403bb48292f5ca3d7586",
+    "tools/orbit/knowledge-bank.mjs": "281b98adc14b7a3e253bfc41721720ff7d5b059bc1bba9759b4674efe9757c59",
+    "tools/orbit/knowledge.test.mjs": "b9624ef163cc6e91b6215ce8fe54c66cfc31c1267cc1d54ca995cf51fee49444"
+  },
+  "limitations": [
+    "O tempo e o pico de RSS foram medidos em fixture sintética e não constituem estimativa universal.",
+    "Bytes evitados descrevem o tamanho lógico do JSON que deixou de ser substituído em um passe. O ensaio não mediu gravação física no disco nem tokens.",
+    "A comparação das duas execuções reais da CLI ilustra o caminho ativo, com acervos de trabalho diferentes entre uma atualização com 13 documentos alterados e uma verificação posterior sem mudanças. As reduções percentuais são da fixture equivalente.",
+    "Otimização depende de índice válido, igualdade de hashes, escopo e inventário, carimbo do arquivo preservado e projeção SQLite atual. O caminho de atualização permanece para modificações e reparos."
+  ]
+}

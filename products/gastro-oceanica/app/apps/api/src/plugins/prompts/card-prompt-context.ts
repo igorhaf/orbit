@@ -7,7 +7,7 @@ import {hashContextText,hashContextValue,type ContextManifestIdentity,type Conte
 import {compileContext,compilationMetadata,type ContextCompileBlock,type ContextCompilerPolicy} from '../../execution/context-compiler';
 import {contextCompilerPolicyFromHost} from '../../execution/context-compiler-host';
 import {contextBridgePolicyFromHost,type ContextBridgeHostPolicy} from '../../execution/context-bridge-host';
-import {knowledgeRetrievalMetadata,mergeKnowledgeSources} from '../../execution/knowledge-retrieval';
+import {knowledgeRetrievalMetadata,mergeKnowledgeSources} from '../../application/knowledge-retrieval';
 import type {prepareProjectKnowledge} from '../../execution/knowledge-host';
 import type {retrieveOperationalMemory} from '../../execution/operational-memory';
 import type {PluginRegistry} from '../../execution/registries';

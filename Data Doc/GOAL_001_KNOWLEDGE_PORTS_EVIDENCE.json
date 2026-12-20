@@ -1,0 +1,141 @@
+{
+  "capturedAt": "2026-12-20T01:14:11.548582+00:00",
+  "base": "22abb1156df05b8af7f659da7fc1d2685575ef1b",
+  "gate": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-20T01:12:43.017Z",
+    "fingerprint": "c41e41a2d1bac4c4ed44d591962a25972ecfec3d5e5af219a52fb2370ad41b71",
+    "versions": {
+      "core": "1.19.218",
+      "ui": "1.5.1",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "22abb1156df05b8af7f659da7fc1d2685575ef1b"
+  },
+  "tests": {
+    "orbit-lexical-final-forge-app-tests.log": {
+      "pass": 145,
+      "fail": 0,
+      "skipped": 0
+    },
+    "orbit-lexical-final-products-gastro-oceanica-app-tests.log": {
+      "pass": 135,
+      "fail": 0,
+      "skipped": 0
+    },
+    "orbit-lexical-final-products-rumo-app-tests.log": {
+      "pass": 135,
+      "fail": 0,
+      "skipped": 0
+    },
+    "orbit-lexical-final-workspace-app-tests.log": {
+      "pass": 142,
+      "fail": 0,
+      "skipped": 0
+    },
+    "orbit-lexical-final-gate.log": {
+      "pass": 589,
+      "fail": 0,
+      "skipped": 4
+    }
+  },
+  "typechecks": [
+    "Forge API",
+    "Workspace API",
+    "Rumo API",
+    "Gastro API build"
+  ],
+  "comparison": {
+    "baseline": "22abb115",
+    "receipts": [
+      {
+        "operation": "lexical",
+        "selected": 1,
+        "fingerprint": "e87a7bc1302496cce1d01e8bf74bc73ba9cacd0620d4870cc3db61e4e30679a1"
+      },
+      {
+        "operation": "graph",
+        "selected": 2,
+        "fingerprint": "c538389e1296fe693a91996ebf478820e0d84364a835c5b93df7b7b5fa30d6c3"
+      },
+      {
+        "operation": "revoked",
+        "selected": 0,
+        "fingerprint": "669861e2fd8b44ca64274f7b20469ae89157395616069420930b71596a24a0ca"
+      },
+      {
+        "operation": "compaction",
+        "selected": 1,
+        "fingerprint": "fb773971318eb5662b8d07b8e80ed2bf4f5c8db05f45b367915a97a5b622d4d7"
+      }
+    ]
+  },
+  "versions": {
+    "core": "1.19.218",
+    "prompts": "1.0.43"
+  },
+  "inventory": {
+    "total": 4344,
+    "unclassified": 1285,
+    "reviewGroups": 408,
+    "cycles": 0,
+    "layerViolations": 0
+  },
+  "desiredState": {
+    "runtimeHealth": "aligned",
+    "discrepancies": 0,
+    "observability": "available",
+    "ownershipReviewed": 46
+  },
+  "functional": [
+    {
+      "runtime": "dev",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json"
+    },
+    {
+      "runtime": "prod",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json"
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json"
+    },
+    {
+      "runtime": "rumo",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json"
+    }
+  ],
+  "sourceHashes": {
+    "packages/orbit-core/src/application/knowledge-retrieval.ts": "c27d6ee2f3850d7246cbe3b2b45cc285ed62c38939c48c4207fb34e4cacfa03f",
+    "packages/orbit-core/src/application/context-compactor.ts": "37d0df46e016abf4baccfe5bc32865f12c97e5b227b95eae8ee7b65337f143eb",
+    "packages/orbit-core/src/domain/embedding-models.ts": "44af25479c3a2f88a732cfdf53175c8999228edcae6e87d5767f4c4c99b95ac3",
+    "packages/orbit-core/src/ports/knowledge-lexical-engine.ts": "3deb4662edf9fe54a0ae0bf62fb08a872f7a37842738afc30ae71d194eb1bd53",
+    "packages/orbit-core/src/ports/knowledge-observation.ts": "a07291b7069230b4a55c002e1df4fbc8f61b24f5f6fb8f04dc43213d9500ffa4",
+    "packages/orbit-core/src/ports/knowledge-runtime.ts": "c1d61e401c53c140e2843c742286af51bdf6bc8b8d47c3ffdfa1e2bd3ec97f8d",
+    "packages/orbit-core/src/execution/knowledge-runtime.ts": "c19340bb80c5250e376af99323abd1a9a67a5f3725a1102a27329a48b05713bc",
+    "packages/orbit-core/src/execution/knowledge-lexical-loader.ts": "743b210bf1a54690cdabc5bd603fc1298d4eaf43d75ff02ffdd5014d3cac8069",
+    "packages/orbit-core/src/execution/knowledge-host.ts": "803082db47e852a029aa9977e49184e6b4c8c2465f71c736c1179035c2d32d25",
+    "packages/orbit-core/src/execution/knowledge-observations.ts": "0303bf627aeef7079f14f45533e316c36351e01f574df04c1dade555f2e04b1b",
+    "packages/orbit-core/src/execution/context-compactor.ts": "5b72452424e115c05ced2f789bd31ec556b3909cc0677f0a64421dc8aa39235a",
+    "packages/orbit-core/src/execution/knowledge-retrieval.ts": "afb08f51367855c564b1c3830971307aa692ff497629960edf49dcf987a1310c",
+    "packages/orbit-core/src/execution/host-adapters.ts": "56e33670dd8b84578f169564f0f8199c7c5c586f3721646bfd239d53b9d60af3",
+    "packages/orbit-core/src/execution/context-builder.ts": "c5a49aa99a56ed0868f95309857521075e99a32d4df9a2c1b8bc9a7455a2804d",
+    "packages/orbit-prompts/src/card-prompt-context.ts": "115aea22646eec2e9314113a908c560c1fd88334ea933fd280e5eedbf2e00852",
+    "tools/orbit/dependency-cycles.mjs": "fb560a8071082ee9f50f3c6345d14865860959c47b2a2d6b9ce9f96c1464e297"
+  },
+  "limitations": [
+    "A comparação usou quatro cenários sintéticos com a implementação publicada em 22abb115. Provedor externo ficou fora do ensaio.",
+    "O primeiro comando de testes usou /tmp e encontrou restrições de resolução de raízes Git em fixtures. A rodada final usou /var/tmp, como o gate do Core.",
+    "A seleção inicial no Rumo incluiu context-registry.spec.ts, suíte fora do roteiro do produto que exige recursos de desenvolvimento. Houve 15 falhas de fixture. A rodada final usou política de runtime, recuperação, compactação, ponte e prompts no Rumo e no Gastro.",
+    "A classificação arquitetural continua parcial nos demais grupos."
+  ]
+}

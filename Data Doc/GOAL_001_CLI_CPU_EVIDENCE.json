@@ -1,0 +1,160 @@
+{
+  "capturedAt": "2026-12-19T14:55:40.042617+00:00",
+  "base": "22abb1156df05b8af7f659da7fc1d2685575ef1b",
+  "gate": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-19T14:54:42.875Z",
+    "fingerprint": "c7f77c05992f4b85d49048b25749fc5c82f4c92e5364a8a5e7d05808a22e706e",
+    "versions": {
+      "core": "1.19.215",
+      "ui": "1.5.1",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "22abb1156df05b8af7f659da7fc1d2685575ef1b"
+  },
+  "tests": {
+    "tooling": {
+      "pass": 11,
+      "fail": 0,
+      "skipped": 0
+    },
+    "oam": {
+      "pass": 28,
+      "fail": 0,
+      "skipped": 0
+    },
+    "web": {
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0
+    },
+    "gate": {
+      "pass": 588,
+      "fail": 0,
+      "skipped": 4
+    }
+  },
+  "typechecks": [
+    "Forge API",
+    "Workspace Web"
+  ],
+  "live": {
+    "status": "available",
+    "windowHours": 1,
+    "verified": [
+      {
+        "component": "da",
+        "eventId": "69d63437-3f39-441d-bf50-3aae8e46f6c4",
+        "phase": "semantic_impact_analyzed",
+        "durationMs": 1653,
+        "sampled": true,
+        "processCpu": {
+          "cliCpuUserMicros": 2756000,
+          "cliCpuSystemMicros": 134747
+        },
+        "windowTotals": {
+          "cliCpuUserMicros": {
+            "sum": 2756000,
+            "known": 1
+          },
+          "cliCpuSystemMicros": {
+            "sum": 134747,
+            "known": 1
+          }
+        }
+      },
+      {
+        "component": "psr",
+        "eventId": "5dd85df1-4d3b-4913-9cc1-42c18861f489",
+        "phase": "snapshot_observed",
+        "durationMs": 7033,
+        "sampled": true,
+        "processCpu": {
+          "cliCpuUserMicros": 8683487,
+          "cliCpuSystemMicros": 612475
+        },
+        "windowTotals": {
+          "cliCpuUserMicros": {
+            "sum": 8683487,
+            "known": 1
+          },
+          "cliCpuSystemMicros": {
+            "sum": 612475,
+            "known": 1
+          }
+        }
+      },
+      {
+        "component": "oke",
+        "eventId": "bfad781e-972a-4144-b6df-bf07b1a768e4",
+        "phase": "knowledge_retrieved",
+        "durationMs": 3556,
+        "sampled": true,
+        "processCpu": {
+          "cliCpuUserMicros": 1037701,
+          "cliCpuSystemMicros": 222755
+        },
+        "windowTotals": {
+          "cliCpuUserMicros": {
+            "sum": 1037701,
+            "known": 1
+          },
+          "cliCpuSystemMicros": {
+            "sum": 222755,
+            "known": 1
+          }
+        }
+      }
+    ]
+  },
+  "legacyVersion": {
+    "eventId": "34103f23-bbf6-4e91-9727-63142272b744",
+    "storedOriginalCounters": true,
+    "localCpu": {
+      "cliCpuUserMicros": 3799620,
+      "cliCpuSystemMicros": 217052
+    }
+  },
+  "functional": [
+    {
+      "runtime": "dev",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json"
+    },
+    {
+      "runtime": "prod",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json"
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json"
+    },
+    {
+      "runtime": "rumo",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json"
+    }
+  ],
+  "sourceHashes": {
+    "tools/orbit/cli.mjs": "8ddb2a5ad5c20501e2ce9a6f90e22473d82794c8538b5807eb9ad14fcea2ef25",
+    "tools/orbit/architecture-observation.mjs": "b28d22702ce1ebb8abd15344ce6ccf6542126bcc3234566b35d72c298d36c6ec",
+    "forge/app/apps/api/src/architecture-operations.ts": "bd9fba590f1d0824bbfb409deb46abed2c16937413191c5fd80ba6cc52e48543",
+    "forge/app/apps/api/src/architecture-observability.spec.ts": "855471e806b57438d53e3ce4a5275728553f3149f712ae7e3710df9b774abb92",
+    "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx": "b288461f8d02b777c984811c584284f05ed4b0dbf697511052731dd32b682aea",
+    "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts": "6ec4001147154e325bdb20a2b52298f87368a0fd87e7d87081e175b650b13f51"
+  },
+  "limitations": [
+    "A CPU é o delta do processo Node da CLI durante o comando e antes da publicação. Exclui subprocessos, bancos, APIs, provedores e o processo de monitoramento no Forge.",
+    "A medição de CPU não indica economia e pode superar o tempo de parede por uso de múltiplos núcleos. RSS e I/O por operação seguem sem atribuição neste contrato.",
+    "Receipts históricos contam como operações e não como amostras de CPU. O teste de compatibilidade preservou o recibo original quando o Forge anterior rejeitou o par novo.",
+    "A consulta ao OAM verify usou o gateway real. O Workspace foi verificado por testes e checagem de tipos, sem inspeção visual.",
+    "PSR, DA e consulta OKE foram observados ao vivo. O mesmo caminho é compartilhado por indexação e conciliação de conhecimento quando iniciadas pela CLI, sem homologação real dessas variantes neste recorte."
+  ]
+}

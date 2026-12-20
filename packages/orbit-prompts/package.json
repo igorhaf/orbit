@@ -1,6 +1,6 @@
 {
   "name": "@orbit/prompts-source",
-  "version": "1.0.41",
+  "version": "1.0.44",
   "private": true,
   "description": "Session, history, deterministic tool selection and provider adapter contracts for Orbit prompts.",
   "files": [
@@ -204,6 +204,10 @@
       {
         "source": "src/card-prompt-identity.ts",
         "target": "apps/api/src/plugins/prompts/card-prompt-identity.ts"
+      },
+      {
+        "source": "src/card-prompt-run-repository.ts",
+        "target": "apps/api/src/plugins/prompts/card-prompt-run-repository.ts"
       }
     ]
   }

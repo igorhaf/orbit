@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.214",
+      "version": "1.19.218",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -2036,6 +2036,34 @@
         {
           "source": "src/plugins/integration-observation.ts",
           "target": "apps/api/src/plugins/integration-observation.ts"
+        },
+        {
+          "source": "src/application/knowledge-retrieval.ts",
+          "target": "apps/api/src/application/knowledge-retrieval.ts"
+        },
+        {
+          "source": "src/application/context-compactor.ts",
+          "target": "apps/api/src/application/context-compactor.ts"
+        },
+        {
+          "source": "src/ports/knowledge-lexical-engine.ts",
+          "target": "apps/api/src/ports/knowledge-lexical-engine.ts"
+        },
+        {
+          "source": "src/ports/knowledge-observation.ts",
+          "target": "apps/api/src/ports/knowledge-observation.ts"
+        },
+        {
+          "source": "src/domain/embedding-models.ts",
+          "target": "apps/api/src/domain/embedding-models.ts"
+        },
+        {
+          "source": "src/execution/knowledge-runtime.ts",
+          "target": "apps/api/src/execution/knowledge-runtime.ts"
+        },
+        {
+          "source": "src/ports/knowledge-runtime.ts",
+          "target": "apps/api/src/ports/knowledge-runtime.ts"
         }
       ]
     },
@@ -2970,7 +2998,7 @@
     {
       "id": "@orbit/prompts-source",
       "path": "packages/orbit-prompts",
-      "version": "1.0.41",
+      "version": "1.0.44",
       "files": [
         {
           "source": "src/prompts.plugin.ts",
@@ -3166,6 +3194,10 @@
         {
           "source": "src/card-prompt-identity.ts",
           "target": "apps/api/src/plugins/prompts/card-prompt-identity.ts"
+        },
+        {
+          "source": "src/card-prompt-run-repository.ts",
+          "target": "apps/api/src/plugins/prompts/card-prompt-run-repository.ts"
         }
       ]
     }
@@ -8944,6 +8976,112 @@
         {
           "path": "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
           "sha256": "fc5beaa484fabb7ad94b8ba1b5bdd31c89a5295e7fd7389b9a798cefa5acd328"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/ai/prompt-sessions.ts",
+      "reason": "As fachadas usam armazenamento, configuração, diretórios e fila canônicos. O Workspace mantém aprovisionamento e proteção dos projetos fixos, e o Gastro conserva a política de ativação de seu host. A entrada dos quatro hosts injeta a mesma composição de recuperação. As permissões, etapas e políticas de cada fachada permanecem separadas.",
+      "recordedAt": "2026-12-20T01:10:24.450523Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "77bb85ab6d1fed647c4970443fdd928c178fa11605f87d8095658c793eef7607",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "be3e59e72ba7aa4c0f8943a98f0834dd159597875e84c4676734c2a6adbff90a",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "045b658d80b35b6a3a4c2fc48f657d76b633312ff51fcda0b8b9d16361952852",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "792b33136cc7de451d101ca35547441ffe438b8cfa937c8076253c7407169c47",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-configuration.ts",
+          "sha256": "059e7313968ee503788ae6c41ad41fad5669dc623fa5f99df77091dfd8128b8a"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/knowledge-runtime.ts",
+          "sha256": "c19340bb80c5250e376af99323abd1a9a67a5f3725a1102a27329a48b05713bc"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/knowledge-runtime.ts",
+          "sha256": "c1d61e401c53c140e2843c742286af51bdf6bc8b8d47c3ffdfa1e2bd3ec97f8d"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/prompt-question.spec.ts",
+      "reason": "Forge, Rumo e Gastro exercitam o ciclo local de perguntas e as políticas de assistência. Workspace cobre despacho remoto, autorização e autorun. A colaboração registrada permanece optativa, e os testes exigem a desativação explícita dos recursos de delegação nativa do Codex. As fachadas preservam as políticas de cada host e usam a composição comum de Prompts para contexto, admissão, retomada e persistência transacional. O repositório de execuções preserva as condições de propriedade do worker, a fila FIFO e a conclusão das sessões.",
+      "recordedAt": "2026-12-20T01:19:16.849250Z",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "422782f0527e1bfbd8665ecdf9cb83e6fa7e04b4599478b70410fffbd745c052",
+          "role": "Ciclo local de execução técnica"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "7cf36325dacc1a49210e8ea679f07af86cf7ca25707c89174579058a7c67423e",
+          "role": "Ciclo local de assistência"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "fcc531642d24ed24f91789a2f9477d533ddee29e6987c7abccb755026cf9cd56",
+          "role": "Coordenação e autorização remota"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "7cf36325dacc1a49210e8ea679f07af86cf7ca25707c89174579058a7c67423e",
+          "role": "Ciclo local de assistência"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-material.spec.ts",
+          "sha256": "a95d771718a27b32c810d69a085b1a2f9c98960bb26fee2f6625cc45dfa1a3d7"
+        },
+        {
+          "path": "packages/orbit-prompts/src/agent-selection.spec.ts",
+          "sha256": "a5bdcb89a8dcc704ea44ec3cb1a84bce693350c00c581eeae3d4617186a4faf5"
+        },
+        {
+          "path": "Data Doc/GOAL_001_AGENT_AND_UI_RECONCILIATION_EVIDENCE.json",
+          "sha256": "ae7baca3de67351148cbbd0c58cff2d6b114b95d511c23bd9b3ba812f53c8680"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/prompt-run-mode.ts",
+          "sha256": "6be29855eb46337ed95d40dd41001e3fb21116ca7a8d3e4af3a4fa3594243006"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+          "sha256": "d41ef0a18a20da0378a32c39247f70d0775f40ef38452bfbb70f2f3c663a01f4"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
+          "sha256": "b304fa68b421ef0fabd0277ae5e3653833c6537bbad5f5fd571d7e65e47b8b56"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/ai-port.ts",
+          "sha256": "370b9a55ccefa22f3fc61043adf69fdac725ed9341450bcb131b342f8bf07d42"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/ai/ai.plugin.ts",
+          "sha256": "fc5beaa484fabb7ad94b8ba1b5bdd31c89a5295e7fd7389b9a798cefa5acd328"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-run-repository.ts",
+          "sha256": "07f9269720d09889b8814d5ffe176658e01e8ceb8d74380119def1f0410de0da"
         }
       ]
     }

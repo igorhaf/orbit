@@ -1,0 +1,106 @@
+{
+  "capturedAt": "2026-12-20T03:21:15.314862+00:00",
+  "base": "22abb1156df05b8af7f659da7fc1d2685575ef1b",
+  "gate": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-20T03:21:11.719Z",
+    "fingerprint": "45a429c870e73b2bddbb8fa0e5707222ebbc2bd921fdd996fc06967b80690082",
+    "versions": {
+      "core": "1.19.218",
+      "ui": "1.5.1",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "22abb1156df05b8af7f659da7fc1d2685575ef1b"
+  },
+  "tests": {
+    "dev": {
+      "pass": 17,
+      "fail": 0,
+      "skipped": 0
+    },
+    "prod": {
+      "pass": 14,
+      "fail": 0,
+      "skipped": 0
+    },
+    "rumo": {
+      "pass": 17,
+      "fail": 0,
+      "skipped": 0
+    },
+    "gastro-oceanica": {
+      "pass": 17,
+      "fail": 0,
+      "skipped": 0
+    },
+    "gate-final": {
+      "pass": 589,
+      "fail": 0,
+      "skipped": 4
+    }
+  },
+  "typechecks": [
+    "Forge API",
+    "Workspace API",
+    "Rumo API",
+    "Gastro API build"
+  ],
+  "statementComparison": {
+    "statementsPreserved": 23,
+    "distinctSqlDigest": "f217e8e094d63b295937ca5ced0a5ca73a6a6b4fc9571f2b551fa519a35baea2",
+    "remainingInlineStatements": 0
+  },
+  "postgresFixture": {
+    "rollback": true,
+    "published": true,
+    "postgres": "18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)"
+  },
+  "promptsVersion": "1.0.44",
+  "desiredState": {
+    "runtimeHealth": "aligned",
+    "discrepancies": 0,
+    "verifiedOwnership": 46
+  },
+  "functional": [
+    {
+      "runtime": "dev",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json"
+    },
+    {
+      "runtime": "prod",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json"
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json"
+    },
+    {
+      "runtime": "rumo",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json"
+    }
+  ],
+  "inventory": {
+    "nodes": 4349,
+    "cycles": 0,
+    "boundaries": 0
+  },
+  "sourceHashes": {
+    "packages/orbit-prompts/src/card-prompt-execution.ts": "b304fa68b421ef0fabd0277ae5e3653833c6537bbad5f5fd571d7e65e47b8b56",
+    "packages/orbit-prompts/src/card-prompt-run-repository.ts": "07f9269720d09889b8814d5ffe176658e01e8ceb8d74380119def1f0410de0da",
+    "packages/orbit-prompts/src/card-prompt-execution.spec.ts": "279686f7d71a64d42a215ec4bdb6a52406dcddb22452e595cb7c7fe1867212c7"
+  },
+  "limitations": [
+    "O PostgreSQL temporário usou tabelas e dados sintéticos. A homologação de execução com provedor externo permanece pendente.",
+    "O coordenador ainda recebe a porta SQL para as integrações existentes de contexto, bridge e proteção de checkout. Os comandos de persistência de Prompts foram extraídos para o repositório.",
+    "Os 23 comandos de escrita e leitura são as formas distintas normalizadas. Os controles de transação foram exercitados pelo ensaio e pelos testes."
+  ]
+}

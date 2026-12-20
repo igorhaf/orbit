@@ -1,3 +1,4 @@
+import {knowledgeRuntime} from './knowledge-runtime';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,writeFile,readFile,rm,unlink,symlink} from 'node:fs/promises';
@@ -52,7 +53,7 @@ test('project registry categorizes unique authorized references and the compiler
   assert.deepEqual(reference?.source.provenance?.projectReferenceKinds,['technology','contracts']);assert.match(reference?.source.version??'',/^sha256:[a-f0-9]{64}$/);
   assert.equal((await prepareKnowledgeCandidates({...f.options,permissions:[]})).candidates.length,0);
   const graph=await inspectKnowledgeGraph(f.options);const observed=graph.sources.find(source=>source.id==='file:docs/reference.md');assert.ok(observed&&'projectReferenceKinds' in observed);assert.deepEqual(observed.projectReferenceKinds,['technology','contracts']);
-  const compilerPolicy=defaultContextCompilerPolicy();const prepared=await prepareProjectKnowledge({...f.options,scope:f.identity,compilerPolicy,policy:defaultKnowledgeRetrievalPolicy(),card:{id:'card',title:'Calendário',description:'Calendário das turmas e encontros',card_revision:1}});
+  const compilerPolicy=defaultContextCompilerPolicy();const prepared=await prepareProjectKnowledge({knowledgeRuntime,...f.options,scope:f.identity,compilerPolicy,policy:defaultKnowledgeRetrievalPolicy(),card:{id:'card',title:'Calendário',description:'Calendário das turmas e encontros',card_revision:1}});
   assert.ok(prepared.sources.some(source=>Array.isArray(source.provenance?.projectReferenceKinds)));assert.equal(compileContext({identity:f.identity,sources:prepared.sources,blocks:prepared.blocks,policy:compilerPolicy}).status,'ready');
   await writeFile(join(f.root,'.orbit/orbit.yaml'),'permissions: [filesystem.read]\n');
   await assert.rejects(()=>revalidateKnowledgeCandidates(f.options,catalog),/configuração do projeto mudou/);
@@ -92,7 +93,7 @@ test('agent rules use only current authorized reviewed statements and capture th
  }finally{await f.cleanup()}
 });
 test('R12/R13 catalog provenance records host project and workspace without shared actor authorization',async()=>{
- const f=await fixture();try{const first=await prepareKnowledgeCandidates(f.options),other=await prepareKnowledgeCandidates({...f.options,workspaceId:'other-workspace'});assert.notEqual(first.catalogHash,other.catalogHash);assert.ok(other.candidates.every(c=>c.source.scope.workspaceId==='other-workspace'));await assert.rejects(()=>prepareProjectKnowledge({...f.options,scope:{...f.identity,projectId:'other-product'},compilerPolicy:defaultContextCompilerPolicy(),policy:defaultKnowledgeRetrievalPolicy(),card:{id:'card',title:'Calendário',description:'Turmas',card_revision:1}}),/Identidade/)}finally{await f.cleanup()}
+ const f=await fixture();try{const first=await prepareKnowledgeCandidates(f.options),other=await prepareKnowledgeCandidates({...f.options,workspaceId:'other-workspace'});assert.notEqual(first.catalogHash,other.catalogHash);assert.ok(other.candidates.every(c=>c.source.scope.workspaceId==='other-workspace'));await assert.rejects(()=>prepareProjectKnowledge({knowledgeRuntime,...f.options,scope:{...f.identity,projectId:'other-product'},compilerPolicy:defaultContextCompilerPolicy(),policy:defaultKnowledgeRetrievalPolicy(),card:{id:'card',title:'Calendário',description:'Turmas',card_revision:1}}),/Identidade/)}finally{await f.cleanup()}
 });
 test('catalog configuration prohibits glob scans, reserved paths, escaping and symlinks outside checkout',async()=>{
  for(const file of ['../outside.md','.env','node_modules/a.md','docs/*.md','.orbit/cache/index.json','secrets/payment.json','secret/payment.json','credential/token.txt','.orbit/local/token.txt']){const f=await fixture('knowledge_retrieval:\n  files: ['+file+']\n');try{await assert.rejects(()=>prepareKnowledgeCandidates(f.options),/reservado|inválido/)}finally{await f.cleanup()}}
@@ -103,7 +104,7 @@ test('empty explicit catalog is controlled and preparation is interruptible',asy
 });
 test('R17/R18 host composes optional documentary compiler blocks with retrieval evidence',async t=>{
  const enabled=process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED;process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED='1';t.after(()=>{if(enabled===undefined)delete process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED;else process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED=enabled});
- const f=await fixture();try{const policy=defaultContextCompilerPolicy();const prepared=await prepareProjectKnowledge({...f.options,scope:f.identity,compilerPolicy:policy,policy:defaultKnowledgeRetrievalPolicy(),card:{id:'card',title:'Calendário',description:'Organizar agenda e turmas',card_revision:1}});assert.ok(prepared.result.selected.length>0);assert.ok(prepared.blocks.every(b=>!b.required&&b.priority==='related'));assert.ok(prepared.sources.every(s=>s.trust==='documental'));const compiled=compileContext({identity:f.identity,sources:prepared.sources,blocks:prepared.blocks,policy});assert.equal(compiled.status,'ready');assert.ok(compiled.text.includes('retrieved_reference_data'));assert.ok(!JSON.stringify(prepared.metadata).includes('fixturesecret'));assert.ok(!('text' in prepared.metadata))}finally{await f.cleanup()}
+ const f=await fixture();try{const policy=defaultContextCompilerPolicy();const prepared=await prepareProjectKnowledge({knowledgeRuntime,...f.options,scope:f.identity,compilerPolicy:policy,policy:defaultKnowledgeRetrievalPolicy(),card:{id:'card',title:'Calendário',description:'Organizar agenda e turmas',card_revision:1}});assert.ok(prepared.result.selected.length>0);assert.ok(prepared.blocks.every(b=>!b.required&&b.priority==='related'));assert.ok(prepared.sources.every(s=>s.trust==='documental'));const compiled=compileContext({identity:f.identity,sources:prepared.sources,blocks:prepared.blocks,policy});assert.equal(compiled.status,'ready');assert.ok(compiled.text.includes('retrieved_reference_data'));assert.ok(!JSON.stringify(prepared.metadata).includes('fixturesecret'));assert.ok(!('text' in prepared.metadata))}finally{await f.cleanup()}
 });
 test('host opt-in requires compiler and captured policy cannot change or retroactively apply to legacy',()=>{
  const compiler=defaultContextCompilerPolicy();assert.equal(knowledgePolicyFromHost(compiler,{}),null);assert.throws(()=>knowledgePolicyFromHost(null,{ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED:'1'}),/Compiler/);assert.throws(()=>knowledgePolicyFromHost(compiler,{ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED:'true'}),/inválida/);
@@ -135,7 +136,7 @@ test('reviewed records enter the compiler and revalidation follows current sourc
   assert.ok(!catalog.candidates[0].text.includes('milestone'));
   assert.equal((await prepareKnowledgeCandidates({...f.options,permissions:[]})).candidates.length,0);
   const compiler=defaultContextCompilerPolicy();
-  const prepared=await prepareProjectKnowledge({...f.options,scope:f.identity,compilerPolicy:compiler,policy:defaultKnowledgeRetrievalPolicy(),card:{id:'card',title:'Calendário',description:'Recuperação de turmas',card_revision:1}});
+  const prepared=await prepareProjectKnowledge({knowledgeRuntime,...f.options,scope:f.identity,compilerPolicy:compiler,policy:defaultKnowledgeRetrievalPolicy(),card:{id:'card',title:'Calendário',description:'Recuperação de turmas',card_revision:1}});
   assert.equal(prepared.sources[0].type,'knowledge_record');
   assert.ok(compileContext({identity:f.identity,sources:prepared.sources,blocks:prepared.blocks,policy:compiler}).text.includes('Calendário de recuperação revisado'));
   const hash=hashContextText('fixture');
@@ -310,7 +311,7 @@ test('product knowledge uses the demand identity and revalidates dependency scop
   const before=captures;
   await f.projects.revalidateSelection(f.project,'actor',catalog.candidates.map(c=>c.source),{workspaceId:'workspace'});
   assert.equal(captures-before,1);
-  const retrieval=await prepareProjectKnowledge({...f.options,scope:f.identity,compilerPolicy:defaultContextCompilerPolicy(),policy:defaultKnowledgeRetrievalPolicy(),card:{id:'card',card_revision:1,title:'Calendário',description:'Critérios'}});
+  const retrieval=await prepareProjectKnowledge({knowledgeRuntime,...f.options,scope:f.identity,compilerPolicy:defaultContextCompilerPolicy(),policy:defaultKnowledgeRetrievalPolicy(),card:{id:'card',card_revision:1,title:'Calendário',description:'Critérios'}});
   assert.ok(retrieval.sources.some(s=>s.id==='fixture:1'));
   assert.equal(compileContext({identity:f.identity,sources:retrieval.sources,blocks:retrieval.blocks,policy:defaultContextCompilerPolicy()}).status,'ready');
   assert.ok((await f.projects.readContributedKnowledge(f.project,'actor',{workspaceId:'workspace'},source)).text.includes('Critérios'));

@@ -1476,3 +1476,59 @@ Base `4b596485`. [Evidências](GOAL_001_BACKUP_PORTS_EVIDENCE.json).
 As arestas de importação de produção para módulos internos de IA caíram de 78 para 56. A contagem inclui referências de tipos. O recorte ainda tem vínculos de composição e adaptadores. A inspeção V33 observou o OAM, as quatro APIs e os catálogos autenticados. Os frontends de Gastro e Rumo não estavam disponíveis na sonda local.
 
 [Evidências de validação](GOAL_001_AI_PORTS_EVIDENCE.json)
+
+
+### GOAL 001 · Retenção de recibos de recuperação
+
+Nas 100 gravações do ensaio isolado, os planos de exclusão passaram de 100 para zero no caminho da requisição. A operação periódica mantém a retenção por idade. O ensaio não mediu tempo de entrega, CPU ou tokens.
+
+[Evidências](GOAL_001_RETRIEVAL_RETENTION_EVIDENCE.json)
+
+
+### GOAL 001 · CPU por operação de CLI
+
+O OAM apresentou CPU medida por operação de CLI para inspeção PSR, análise de impacto e consulta OKE. O resultado não inclui CPU dos subprocessos, APIs ou banco. A medição não demonstra economia de CPU ou tokens.
+
+[Evidências](GOAL_001_CLI_CPU_EVIDENCE.json)
+
+
+### GOAL 001 · Memória e I/O por operação de CLI
+
+A captura real da indexação OKE observou aproximadamente 615 MiB de RSS no pico e reaproveitou 5.346 dos 5.387 documentos. O recorte mede o processo local e constitui linha de base para avaliar a indexação. Não houve comparação de economia de memória ou tokens.
+
+[Evidências](GOAL_001_CLI_RESOURCES_EVIDENCE.json)
+
+
+### GOAL 001 · Reutilização do índice de conhecimento
+
+O ensaio controlado com 900 documentos reduziu a mediana de tempo em 23.27% e o pico de RSS em 32.95%. O conteúdo indexado e o resultado da busca foram iguais. A operação evita serializar o JSON existente, de 13817605 bytes, quando o acervo e o escopo permanecem iguais.
+
+[Evidências](GOAL_001_INDEX_REUSE_EVIDENCE.json)
+
+
+### GOAL 001 · Atualização seletiva da projeção SQLite
+
+No ensaio de atualização parcial, a mediana de tempo caiu 11.79% e a CPU da CLI caiu 11.50%. O pico de memória ficou praticamente estável. A redução de cálculos de hash se refere à camada SQLite.
+
+[Evidências](GOAL_001_INDEX_INCREMENTAL_EVIDENCE.json)
+
+
+### GOAL 001 · Reaproveitamento de hashes no OAM
+
+A janela observada no OAM mostrou 99.30% de hashes reaproveitados em duas indexações com medição. O resultado representa a reutilização de assinaturas na projeção SQLite.
+
+[Evidências](GOAL_001_INDEX_HASH_OAM_EVIDENCE.json)
+
+
+### GOAL 001 · Portas de conhecimento e compactação
+
+O inventário classificou 3059 de 4344 nós. Restam 408 grupos por revisar. A auditoria de runtime registrou aligned e 0 divergências declarativas.
+
+[Evidências](GOAL_001_KNOWLEDGE_PORTS_EVIDENCE.json)
+
+
+### GOAL 001 · Repositório de execução de prompts
+
+A execução de prompts mantém as decisões de contexto, coordenação e autorização. O repositório concentrou as 23 instruções SQL distintas. O ensaio PostgreSQL confirmou que o worker sem propriedade deixa o comentário e o job intactos.
+
+[Evidências](GOAL_001_PROMPT_RUN_STORAGE_EVIDENCE.json)

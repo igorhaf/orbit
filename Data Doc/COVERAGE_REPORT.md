@@ -87467,3 +87467,59 @@ Base `4b596485`. [Evidências](GOAL_001_BACKUP_PORTS_EVIDENCE.json).
 850 testes aprovados, zero falhas e 6 ignorados nas suítes selecionadas. Gate Forge e Core aprovado. Catálogos dos quatro hosts com zero regras vencidas. O PSR confirmou 46 revisões de propriedade. O inventário mantém 1.305 ocorrências em 412 grupos por classificar.
 
 [Evidências de validação](GOAL_001_AI_PORTS_EVIDENCE.json)
+
+
+### GOAL 001 · Retenção de recibos de recuperação
+
+128 testes direcionados passaram nos quatro runtimes. O gate Forge e Core, o lint e o build de Gastro passaram. O ensaio PostgreSQL preservou 100 recibos por versão. A limpeza agendada removeu 1.001 registros vencidos em dois lotes e preservou os 100 atuais.
+
+[Evidências](GOAL_001_RETRIEVAL_RETENTION_EVIDENCE.json)
+
+
+### GOAL 001 · CPU por operação de CLI
+
+636 testes aprovados e 4 ignorados, com zero falhas. Tipos da API do Forge e da Web do Workspace passaram. Os catálogos funcionais têm zero regras vencidas e o OAM retornou os três eventos amostrados.
+
+[Evidências](GOAL_001_CLI_CPU_EVIDENCE.json)
+
+
+### GOAL 001 · Memória e I/O por operação de CLI
+
+638 testes aprovados e 4 ignorados, com zero falhas. Tipos da API do Forge e da Web do Workspace passaram. O estado desejado V34 está alinhado, e o OAM retornou os três eventos amostrados.
+
+[Evidências](GOAL_001_CLI_RESOURCES_EVIDENCE.json)
+
+
+### GOAL 001 · Reutilização do índice de conhecimento
+
+620 testes passaram e 4 foram ignorados, com zero falhas. Os testes cobrem reuso sem escrita, reparo da projeção desatualizada, alteração de fonte, remoção e reclassificação. Os hashes de inventário e busca coincidiram em todos os passes comparáveis.
+
+[Evidências](GOAL_001_INDEX_REUSE_EVIDENCE.json)
+
+
+### GOAL 001 · Atualização seletiva da projeção SQLite
+
+620 testes passaram e 4 foram ignorados, com zero falhas. Os testes incluem alteração, remoção, projeção vencida e mudança de escopo. Os cinco pares de inventários e buscas coincidiram.
+
+[Evidências](GOAL_001_INDEX_INCREMENTAL_EVIDENCE.json)
+
+
+### GOAL 001 · Reaproveitamento de hashes no OAM
+
+661 testes passaram e 4 foram ignorados, com zero falhas. O PostgreSQL confirmou a contagem de amostras, o Workspace validou o denominador e a API real retornou os dois eventos.
+
+[Evidências](GOAL_001_INDEX_HASH_OAM_EVIDENCE.json)
+
+
+### GOAL 001 · Portas de conhecimento e compactação
+
+1146 testes passaram, quatro foram ignorados e a rodada final teve zero falhas. Quatro cenários de recuperação e compactação coincidiram com o comportamento da versão 22abb115. O inventário encontrou zero ciclos e zero violações entre as fronteiras classificadas.
+
+[Evidências](GOAL_001_KNOWLEDGE_PORTS_EVIDENCE.json)
+
+
+### GOAL 001 · Repositório de execução de prompts
+
+654 testes passaram, quatro foram ignorados e a rodada final teve zero falhas. Os testes cobrem o bloqueio FIFO de cartão, as notificações de pergunta e o rollback de publicação. O grafo passou sem ciclos e violações observadas.
+
+[Evidências](GOAL_001_PROMPT_RUN_STORAGE_EVIDENCE.json)

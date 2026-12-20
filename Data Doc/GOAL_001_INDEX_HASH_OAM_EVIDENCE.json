@@ -1,0 +1,139 @@
+{
+  "capturedAt": "2026-12-19T15:15:56.947165+00:00",
+  "base": "22abb1156df05b8af7f659da7fc1d2685575ef1b",
+  "gate": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-19T15:15:48.570Z",
+    "fingerprint": "298685677eaf895cb018d3f3e2d0c498879e28f4ac3324e20e41cc01a18004a7",
+    "versions": {
+      "core": "1.19.215",
+      "ui": "1.5.1",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "22abb1156df05b8af7f659da7fc1d2685575ef1b"
+  },
+  "tests": {
+    "tooling": {
+      "pass": 33,
+      "fail": 0,
+      "skipped": 0
+    },
+    "pg": {
+      "pass": 30,
+      "fail": 0,
+      "skipped": 0
+    },
+    "web": {
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0
+    },
+    "gate-final": {
+      "pass": 588,
+      "fail": 0,
+      "skipped": 4
+    }
+  },
+  "typechecks": [
+    "Forge API",
+    "Workspace Web"
+  ],
+  "oam": {
+    "status": "available",
+    "windowHours": 1,
+    "samples": [
+      {
+        "eventId": "213f7142-cc47-4470-8aa6-d10875da8347",
+        "chunks": 20225,
+        "hashed": 282,
+        "reused": 19943,
+        "indexReused": false,
+        "bankReused": false
+      },
+      {
+        "eventId": "d906e375-b042-4d67-80ce-82bfd259f6ee",
+        "chunks": 20225,
+        "hashed": 0,
+        "reused": 20225,
+        "indexReused": true,
+        "bankReused": true
+      }
+    ],
+    "totals": {
+      "hashedIndexChunks": {
+        "sum": 282,
+        "known": 2
+      },
+      "reusedIndexChunkHashes": {
+        "sum": 40168,
+        "known": 2
+      }
+    },
+    "hashReusePercent": 99.30284301606922
+  },
+  "legacy": [
+    {
+      "eventId": "0b4a0f83-c623-4cfd-8a8c-51caedea404b",
+      "projectionCountersLocal": {
+        "hashedIndexChunks": 808,
+        "reusedIndexChunkHashes": 19417
+      },
+      "cliCpuRecorded": true
+    },
+    {
+      "eventId": "5b333f6b-063a-4a68-a07c-3b2a0c7691ff",
+      "projectionCountersLocal": {
+        "hashedIndexChunks": 0,
+        "reusedIndexChunkHashes": 20225
+      },
+      "cliCpuRecorded": true
+    }
+  ],
+  "desiredState": {
+    "runtimeHealth": "aligned",
+    "discrepancies": 0
+  },
+  "functional": [
+    {
+      "runtime": "dev",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json"
+    },
+    {
+      "runtime": "prod",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json"
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json"
+    },
+    {
+      "runtime": "rumo",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json"
+    }
+  ],
+  "sourceHashes": {
+    "tools/orbit/architecture-observation.mjs": "cbb07aaf9658c4e02677eff803ee2464f57ab5920b7c9fcff977652d854ad494",
+    "tools/orbit/architecture-observation.test.mjs": "1ce57cbce374f1236ec73ecb7256e549f3017e0f4c7416334a7db29f73c990aa",
+    "forge/app/apps/api/src/architecture-operations.ts": "781ca7c98375a1970a7fba6af4f796bd8ccb1de0705b67d68d89e8492740a874",
+    "forge/app/apps/api/src/architecture-operations.spec.ts": "a6bac060ac0128a6adbc81b8fabc4826b4334ac675171500d13ead1aff141a02",
+    "forge/app/apps/api/src/architecture-observability.spec.ts": "866b04abe065fa3a23eedb09431b79dc7804c948118e4b54d42d854e46f95d4b",
+    "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx": "c9e0a01f146003915a30ef0cf2e1900ebbc72afcf09f3e67a57a70f25499a92c",
+    "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts": "6111d78e423927e8a71d6f71b94fb58d325dc1866eeec3950e021523036eb995",
+    "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.spec.ts": "72cba8f626eec7b8f54972cd759d9401c5b027826a4872dce554b0107b22f8c1"
+  },
+  "limitations": [
+    "O percentual é a proporção de hashes de trechos reaproveitados nas indexações com medição. Não mede latência, CPU, I/O ou redução de tokens.",
+    "A janela real de uma hora inclui duas indexações com o novo contrato. Recibos anteriores preservam os contadores existentes e ficam fora do denominador.",
+    "O Forge valida o par de contadores, sua soma e a fase de indexação. Em versão antiga, o cliente preserva os contadores anteriores e mantém a medição nova no resultado local.",
+    "A agregação foi conferida na API real do OAM. A apresentação foi validada com testes e tipos, sem inspeção visual."
+  ]
+}

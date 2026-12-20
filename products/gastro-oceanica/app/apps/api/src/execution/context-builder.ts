@@ -1,3 +1,4 @@
+import type {KnowledgeRuntime} from '../ports/knowledge-runtime';
 import {createHash} from 'node:crypto';
 import {relative,join} from 'node:path';
 import type {DatabasePort} from '../database-port';
@@ -8,15 +9,15 @@ import {safePath,redact,redactContext} from './security';
 import {ContextSource,hashContextText,hashContextValue} from './context-manifest';
 import {compilationMetadata,type ContextCompileBlock,type ContextCompilerPolicy} from './context-compiler';
 import {contextCompilerPolicyFromHost} from './context-compiler-host';
-import {compileWithCompaction,contextCompactionForManifest} from './context-compactor';
+import {compileWithCompaction,contextCompactionForManifest} from '../application/context-compactor';
 import type {ContextCompilationResult} from './context-compiler';
-import {knowledgePolicyFromHost,prepareProjectKnowledge,semanticSelectionForManifest,semanticRanker} from './knowledge-host';
-import {type KnowledgeRetrievalPolicy,knowledgeRetrievalMetadata,mergeKnowledgeSources} from './knowledge-retrieval';
+import {knowledgePolicyFromHost,prepareProjectKnowledge,semanticSelectionForManifest} from './knowledge-host';
+import {type KnowledgeRetrievalPolicy,knowledgeRetrievalMetadata,mergeKnowledgeSources} from '../application/knowledge-retrieval';
 import {orbitArchitecturePrompt} from '../orbit-architecture';
 import {operationalMemorySelection,retrieveOperationalMemory} from './operational-memory';
 
 export class ContextBuilder {
-  constructor(private db:DatabasePort,private projects:ProjectRegistry){}
+  constructor(private db:DatabasePort,private projects:ProjectRegistry,private knowledgeRuntime:KnowledgeRuntime){}
   async build(project:Project,config:ExecutionConfig,card:{id:string;title:string;description:string;card_revision?:number;workspace_id?:string},user:string,scope:ContextSelectionScope&{compilerPolicy?:ContextCompilerPolicy|null;knowledgePolicy?:KnowledgeRetrievalPolicy|null;memorySelection?:ReturnType<typeof operationalMemorySelection>;semanticSelection?:ReturnType<typeof semanticSelectionForManifest>;compactionSelection?:ReturnType<typeof contextCompactionForManifest>;observationRunId?:string}={workspaceId:card.workspace_id}){
     const compilerPolicy=scope.compilerPolicy===undefined?contextCompilerPolicyFromHost():scope.compilerPolicy;
     const knowledgePolicy=scope.knowledgePolicy===undefined?knowledgePolicyFromHost(compilerPolicy):scope.knowledgePolicy;
@@ -106,7 +107,7 @@ export class ContextBuilder {
       const current=await this.db.one<CardContextReference>(`SELECT c.id,c.title,c.description,c.card_revision FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id JOIN authorized_board_members m ON m.board_id=b.id WHERE c.id=$1 AND m.user_id=$2 AND b.closed_at IS NULL AND c.archived_at IS NULL AND l.archived_at IS NULL AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[reference.id,user]);
       if(!current||current.card_revision!==reference.card_revision||current.title!==reference.title||current.description!==reference.description)throw new Error('Um cartão relacionado mudou durante a composição do contexto.');
     }
-    const retrieval=knowledgePolicy?await prepareProjectKnowledge({projects:this.projects,project,user,scope:{...sources[0].scope,queue:'card_runs',runId:scope.observationRunId??'pending',cardId:card.id,cardRevision:card.card_revision??null,executor:resolvedExecutor,executionType:'card_execution'},permissions:config.permissions,compilerPolicy,policy:knowledgePolicy,card,db:this.db,semanticSelection:scope.semanticSelection}):null;
+    const retrieval=knowledgePolicy?await prepareProjectKnowledge({knowledgeRuntime:this.knowledgeRuntime,projects:this.projects,project,user,scope:{...sources[0].scope,queue:'card_runs',runId:scope.observationRunId??'pending',cardId:card.id,cardRevision:card.card_revision??null,executor:resolvedExecutor,executionType:'card_execution'},permissions:config.permissions,compilerPolicy,policy:knowledgePolicy,card,db:this.db,semanticSelection:scope.semanticSelection}):null;
     if(retrieval){mergeKnowledgeSources(sources,retrieval.sources);compileBlocks.push(...retrieval.blocks);}
     const configuration:Record<string,import('./context-manifest').ContextJson>={executionConfigHash:hashContextValue({...config,executor:resolvedExecutor}),projectConfigurationHash:hashContextValue(project.config),workingDirectory:config.working_directory,writeScope:config.context.write_scope??null,permissions:config.permissions,skills,rules,knowledge,...(omittedDefaultSkills.length?{omittedDefaultSkills}:{})};
     sources.push(this.projects.contextSource(project,user,scope,{id:'execution:configuration',type:'configuration',origin:'execution_configuration',resourceId:card.id,version:'1',contentHash:hashContextValue(configuration),availability:'available',required:true,selectionReason:'effective_execution_configuration',dependencies:[],trust:'observation'}));
@@ -117,8 +118,8 @@ export class ContextBuilder {
       compileBlocks.push({id:'technical:execution',section:'technical',sourceIds:[...(sources.find(source=>source.id==='project:configuration')?.availability==='available'?['project:configuration']:[]),'execution:configuration'],text:JSON.stringify({runtimeId:sources[0].scope.runtimeId,projectId:project.id,workspaceId:sources[0].scope.workspaceId,executor:resolvedExecutor,permissions:config.permissions,writeScope:config.context.write_scope??null}),required:true,priority:'direct',kind:'structured'});
       const identity={...sources[0].scope,queue:'card_runs' as const,runId:'pending',cardId:card.id,cardRevision:card.card_revision??null,executor:resolvedExecutor,executionType:'card_execution' as const};
       const semanticIds=new Set(retrieval?.semanticSourceIds??[]);
-      const ranker=semanticIds.size&&process.env.ORBIT_KNOWLEDGE_SEMANTIC_ENABLED==='1'&&config.permissions.includes('ai.read')&&!retrieval?.result.semantic?semanticRanker(this.db,{...identity,runId:scope.observationRunId??'pending'},undefined,'compaction'):undefined;
-      const compacted=await compileWithCompaction({identity,sources,blocks:compileBlocks,policy:compilerPolicy},redactMaterial(`${card.title}\n${card.description}`).trim().slice(0,8000),{
+      const ranker=semanticIds.size&&process.env.ORBIT_KNOWLEDGE_SEMANTIC_ENABLED==='1'&&config.permissions.includes('ai.read')&&!retrieval?.result.semantic?this.knowledgeRuntime.semanticRanker(this.db,{...identity,runId:scope.observationRunId??'pending'},undefined,'compaction'):undefined;
+      const compacted=await compileWithCompaction(this.knowledgeRuntime.lexicalEngine,{identity,sources,blocks:compileBlocks,policy:compilerPolicy},redactMaterial(`${card.title}\n${card.description}`).trim().slice(0,8000),{
         captured:scope.compactionSelection,semanticSourceIds:semanticIds,ranker,
         authorizeSemantic:async ids=>{
           const selected=sources.filter(source=>ids.includes(source.id)||source.id==='project:configuration');

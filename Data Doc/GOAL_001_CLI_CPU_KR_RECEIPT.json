@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "results": [
+    {
+      "reference": "dev/forge-codex-mcp-execution",
+      "revision": 24,
+      "digest": "9a14a22587279110c16bd9b7dd5601839b86cae08661c2cea7fc36f62f126ed6",
+      "path": "Data Doc/Knowledge Records/dev/forge-codex-mcp-execution/9a14a22587279110c16bd9b7dd5601839b86cae08661c2cea7fc36f62f126ed6.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/budget-window-observability",
+      "revision": 26,
+      "digest": "4e0bff3e5ce69701283c51b8130c49de0c6da71092b2b85462b1de727663555f",
+      "path": "Data Doc/Knowledge Records/prod/budget-window-observability/4e0bff3e5ce69701283c51b8130c49de0c6da71092b2b85462b1de727663555f.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/workspace-engineering-console",
+      "revision": 31,
+      "digest": "249819b7c066b69bc18baa96a1e7fc95f18abd6a0162092301a0c27adea142a5",
+      "path": "Data Doc/Knowledge Records/prod/workspace-engineering-console/249819b7c066b69bc18baa96a1e7fc95f18abd6a0162092301a0c27adea142a5.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 40,
+      "digest": "8e55e54438402488317d97c9355cd62c632d63fe40f262dbb198408045bf418f",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/8e55e54438402488317d97c9355cd62c632d63fe40f262dbb198408045bf418f.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-coverage-planning",
+      "revision": 30,
+      "digest": "d8e6528e5dd1ce44543fc36f4589f174aa4b6ce2fd1cfc7da40f1e349f62ab89",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/d8e6528e5dd1ce44543fc36f4589f174aa4b6ce2fd1cfc7da40f1e349f62ab89.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 60,
+      "digest": "8a66482a3d7418a42be6b4bbb6b81e88647bffcf0b92c5a3158325be5eb9586d",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/8a66482a3d7418a42be6b4bbb6b81e88647bffcf0b92c5a3158325be5eb9586d.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/knowledge-reconciliation",
+      "revision": 52,
+      "digest": "74517a1a28f6a753bca6b17303e2efebca339c3da40a81ce72e6146f932ff009",
+      "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/74517a1a28f6a753bca6b17303e2efebca339c3da40a81ce72e6146f932ff009.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/product-registry-health",
+      "revision": 8,
+      "digest": "171ffb1c4575c8f34d3ac5c5e6be2562837e486fdb468a19e13a22fed3f94f20",
+      "path": "Data Doc/Knowledge Records/shared/product-registry-health/171ffb1c4575c8f34d3ac5c5e6be2562837e486fdb468a19e13a22fed3f94f20.json",
+      "status": "reviewed"
+    }
+  ],
+  "functionalCatalogs": [
+    {
+      "runtime": "dev",
+      "path": "Data Doc/Knowledge Records/dev/functional-catalog/88594cb4d7ba05d2d16ab38dd1ffee065d981e37f91a424e76d5411279dca1e3.json",
+      "revision": 56,
+      "digest": "88594cb4d7ba05d2d16ab38dd1ffee065d981e37f91a424e76d5411279dca1e3",
+      "sources": 98,
+      "context": 2
+    },
+    {
+      "runtime": "prod",
+      "path": "Data Doc/Knowledge Records/prod/functional-catalog/b013e9240566fcf3098b843afc43a4d1d5b15dcea310e80fd2e20fbf47c9b2c1.json",
+      "revision": 55,
+      "digest": "b013e9240566fcf3098b843afc43a4d1d5b15dcea310e80fd2e20fbf47c9b2c1",
+      "sources": 82,
+      "context": 5
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/33a2f2be0d05b7635e09f83cc2ccf96b5ca5b712fe018456b0d72f7ac0d237a8.json",
+      "revision": 53,
+      "digest": "33a2f2be0d05b7635e09f83cc2ccf96b5ca5b712fe018456b0d72f7ac0d237a8",
+      "sources": 26,
+      "context": 5
+    },
+    {
+      "runtime": "rumo",
+      "path": "Data Doc/Knowledge Records/rumo/functional-catalog/83de137b477582c7a45169a0175ebfe31629f9c345e4bfd281f793319ce59357.json",
+      "revision": 53,
+      "digest": "83de137b477582c7a45169a0175ebfe31629f9c345e4bfd281f793319ce59357",
+      "sources": 53,
+      "context": 5
+    }
+  ]
+}

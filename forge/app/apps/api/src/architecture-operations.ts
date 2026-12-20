@@ -16,6 +16,11 @@ const contracts={
   oke:{index_updated:['indexedDocuments','chunks','reusedDocuments','updatedDocuments','skippedDocuments'],knowledge_retrieved:['retrievedChunks','staleChunks','reviewedChunks','estimatedTokens']},
   da:{impact_analyzed:daCounters,structural_impact_analyzed:[...daCounters,...structuralCounters],behavioral_impact_analyzed:[...daCounters,...structuralCounters,...behaviorCounters],semantic_impact_analyzed:[...daCounters,...structuralCounters,...behaviorCounters,...semanticCounters]},
 } as const;
+const indexHashCounters=['hashedIndexChunks','reusedIndexChunkHashes'] as const;
+const cliCpuCounters=['cliCpuUserMicros','cliCpuSystemMicros'] as const;
+const cliIoCounters=['cliFilesystemInputs','cliFilesystemOutputs'] as const;
+const cliRssCounter='cliPeakRssKiB';
+const peakCounters=[cliRssCounter,'toolPeakRssKiB'];
 const fields=['schemaVersion','eventId','durationMs','component','phase','status','runtimeId','referenceHash','counters'];
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 const object=(value:unknown):value is Record<string,unknown>=>!!value&&typeof value==='object'&&!Array.isArray(value);
@@ -27,8 +32,29 @@ export function validateArchitectureObservation(value:unknown):ArchitectureObser
   if(!object(value)||Object.keys(value).length!==fields.length||Object.keys(value).some(key=>!fields.includes(key))||value.schemaVersion!==1||typeof value.eventId!=='string'||!uuid.test(value.eventId)||!isCount(value.durationMs)||typeof value.component!=='string'||!Object.hasOwn(contracts,value.component)||typeof value.phase!=='string'||typeof value.status!=='string'||!['recorded','partial','not_verified','blocked'].includes(value.status)||value.runtimeId!==null&&(typeof value.runtimeId!=='string'||! /^[a-z][a-z0-9_-]{0,79}$/.test(value.runtimeId))||typeof value.referenceHash!=='string'||!/^[a-f0-9]{64}$/.test(value.referenceHash)||!object(value.counters))throw new HttpException('Observação arquitetural inválida.',400);
   const component=contracts[value.component as keyof typeof contracts] as Record<string,readonly string[]>;
   const names=Object.hasOwn(component,value.phase)?component[value.phase]:undefined;
-  if(!names||Object.keys(value.counters).length!==names.length||Object.keys(value.counters).some(key=>!names.includes(key))||Object.values(value.counters).some(item=>item!==null&&!isCount(item)))throw new HttpException('Contadores arquiteturais inválidos.',400);
+  const counters=value.counters;
+  const hasCliCpu=cliCpuCounters.some(name=>Object.hasOwn(counters,name));
+  const hasCliIo=cliIoCounters.some(name=>Object.hasOwn(counters,name));
+  const hasCliRss=Object.hasOwn(counters,cliRssCounter);
+  const hasIndexHashes=indexHashCounters.some(name=>Object.hasOwn(counters,name));
+  const measured=[
+    ...(hasCliCpu?cliCpuCounters:[]),...(hasCliIo?cliIoCounters:[]),...(hasCliRss?[cliRssCounter]:[]),
+    ...(hasIndexHashes?indexHashCounters:[]),
+  ];
+  const expected=names?[...names,...measured]:undefined;
+  if(!expected||Object.keys(counters).length!==expected.length||
+    expected.some(name=>!Object.hasOwn(counters,name))||
+    Object.values(counters).some(item=>item!==null&&!isCount(item))||
+    measured.some(name=>!isCount(counters[name]))||hasCliRss&&counters[cliRssCounter]===0)
+    throw new HttpException('Contadores arquiteturais inválidos.',400);
   const c=value.counters as Record<string,number|null>;
+  if(hasIndexHashes){
+    const {hashedIndexChunks,reusedIndexChunkHashes,chunks}=counters;
+    if(value.component!=='oke'||value.phase!=='index_updated'||!isCount(chunks)
+      ||!isCount(hashedIndexChunks)||!isCount(reusedIndexChunkHashes)
+      ||hashedIndexChunks+reusedIndexChunkHashes!==chunks)
+      throw new HttpException('Contadores de indexação inconsistentes.',400);
+  }
   const within=(part:string,total:string)=>c[part]===null||c[total]===null||c[part]!<=c[total]!;
   if(['behavioral_impact_analyzed','semantic_impact_analyzed'].includes(value.phase)&&(!within('classifiedBehaviorChanges','implementationChanges')||!within('unclassifiedBehaviorChanges','implementationChanges')||behaviorCounters.slice(2).some(name=>!within(name,'classifiedBehaviorChanges'))||c.implementationChanges===null||c.classifiedBehaviorChanges===null||c.unclassifiedBehaviorChanges===null||c.classifiedBehaviorChanges+c.unclassifiedBehaviorChanges!==c.implementationChanges))throw new HttpException('Contadores comportamentais inconsistentes.',400);
   if(value.phase==='semantic_impact_analyzed'){
@@ -117,8 +143,9 @@ export const localToolReceiptsCte=`local_tool_receipts AS MATERIALIZED (
 export const localToolEventsSql=`SELECT id,'tools','local_tool_'||tool,CASE WHEN status='completed' THEN 'success' ELSE 'failed' END,card_id,run_id,project_id,card_revision,agent,NULL::text,NULL::text,finished_at,duration_ms,NULL::int,exit_code,NULL::uuid,product FROM local_tool_receipts`;
 const scopeCounters={durationMs:'scopeResultDurationMs',hashedFiles:'scopeResultHashedFiles',hashedBytes:'scopeResultHashedBytes',retainedFiles:'scopeResultRetainedFiles',retainedBytes:'scopeResultRetainedBytes'};
 const scopeCounterSql=Object.entries(scopeCounters).map(([key,name])=>`'${name}',r.output #> '{fileScopeEvidence,measurements,result,${key}}'`).join(',');
-const counterNames=[...new Set(Object.values(contracts).flatMap(phases=>Object.values(phases).flat())),'filesObserved','completeCaptures','truncatedCaptures','toolsExecuted','toolInputBytes','toolResultBytes','toolFailures',...toolMeasurementNames,...Object.values(scopeCounters)];
+const counterNames=[...new Set(Object.values(contracts).flatMap(phases=>Object.values(phases).flat())),...indexHashCounters,...cliCpuCounters,...cliIoCounters,cliRssCounter,'filesObserved','completeCaptures','truncatedCaptures','toolsExecuted','toolInputBytes','toolResultBytes','toolFailures',...toolMeasurementNames,...Object.values(scopeCounters)];
 const counterSqlNames=counterNames.map(name=>`'${name}'`).join(',');
+const peakSqlNames=peakCounters.map(name=>`'${name}'`).join(',');
 export type OperationCounters=Record<string,{sum:number|null;known:number;max?:number|null;latest:number|null;latestAt:string}>;
 /** Aggregate exact recorded counters per component and bucket; absent measurements remain null. */
 export const operationWindowCtes=`operation_receipts AS (
@@ -134,7 +161,7 @@ export const operationWindowCtes=`operation_receipts AS (
   SELECT product,component,bucket,observed_at,id,entry.key,CASE WHEN entry.value::text ~ '^[0-9]{1,10}$' THEN CASE WHEN (entry.value::text)::numeric<=1000000000 THEN (entry.value::text)::bigint END END AS value
   FROM operation_receipts CROSS JOIN LATERAL jsonb_each(CASE WHEN jsonb_typeof(counters)='object' THEN counters ELSE '{}'::jsonb END) entry WHERE entry.key IN (${counterSqlNames})
 ), operation_counter_sums AS (
-  SELECT product,component,bucket,key,jsonb_build_object('sum',CASE WHEN key<>'toolPeakRssKiB' THEN sum(value) END,'known',count(value)::int,'latest',(array_agg(value ORDER BY observed_at DESC,id DESC))[1],'latestAt',max(observed_at))||CASE WHEN key='toolPeakRssKiB' THEN jsonb_build_object('max',max(value)) ELSE '{}'::jsonb END AS metric FROM operation_counter_values GROUP BY product,component,bucket,key
+  SELECT product,component,bucket,key,jsonb_build_object('sum',CASE WHEN key NOT IN (${peakSqlNames}) THEN sum(value) END,'known',count(value)::int,'latest',(array_agg(value ORDER BY observed_at DESC,id DESC))[1],'latestAt',max(observed_at))||CASE WHEN key IN (${peakSqlNames}) THEN jsonb_build_object('max',max(value)) ELSE '{}'::jsonb END AS metric FROM operation_counter_values GROUP BY product,component,bucket,key
 ), operation_buckets AS (
   SELECT product,component,bucket,jsonb_object_agg(key,metric) AS counters FROM operation_counter_sums GROUP BY product,component,bucket
 )`;

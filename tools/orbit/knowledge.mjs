@@ -8,7 +8,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import { accessSync, constants, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync, openSync, closeSync } from 'node:fs';
 import { delimiter, dirname, extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { recordRoot, recordDirectory, readRecordHistory, buildKnowledgeRecord, persistKnowledgeRecord, collectKnowledgeRecords, planKnowledgeReview } from './knowledge-reconciliation.mjs';
-import { syncKnowledgeBank, openKnowledgeBank, rankKnowledgeBank, knowledgeBankStatus, knowledgeScopeSignature, knowledgeBankDocuments } from './knowledge-bank.mjs';
+import { syncKnowledgeBank, openKnowledgeBank, rankKnowledgeBank, knowledgeBankStatus, knowledgeIndexStamp, knowledgeScopeSignature, knowledgeBankDocuments } from './knowledge-bank.mjs';
 
 const SCHEMA = 1;
 const indexPath = '.orbit/cache/knowledge/index.json';
@@ -217,8 +217,11 @@ function chunksFor(path, text) {
 }
 
 function indexKnowledge(options, { root, config }) {
+  const sourceIndex = safePath(root, indexPath), bankFile = safePath(root, bankPath);
+  const previousStamp = existsSync(sourceIndex) ? knowledgeIndexStamp(sourceIndex) : null;
   const previous = load(root, indexPath, { schema: SCHEMA, documents: [] });
-  const old = new Map(previous.schema === SCHEMA ? previous.documents.map((document) => [document.path, document]) : []);
+  const previousDocuments = previous.schema === SCHEMA ? previous.documents : [];
+  const old = new Map(previousDocuments.map(document => [document.path, document]));
   const candidates = new Set(gitFiles(root));
   for (const path of list(options, 'include')) collectInclude(root, path, candidates);
   const documents = [];
@@ -234,15 +237,47 @@ function indexKnowledge(options, { root, config }) {
     if (!safeSource(path, text)) { skipped++; continue; }
     const digest = hash(text), runtime = runtimeFor(path, config);
     if(runtime===null){skipped++;continue;}
-    if (old.get(path)?.hash === digest) { documents.push({ ...old.get(path), runtime }); reused++; }
-    else documents.push({ path, hash: digest, runtime, chunks: chunksFor(path, text) });
+    const cached = old.get(path);
+    if (cached?.hash === digest) {
+      documents.push(cached.runtime === runtime ? cached : { ...cached, runtime });
+      reused++;
+    } else documents.push({ path, hash: digest, runtime, chunks: chunksFor(path, text) });
   }
-  const index = { schema: SCHEMA, indexedAt: new Date().toISOString(), source: 'git-and-explicit-allowlist', algorithm: 'bm25-lexical', documents };
-  save(root, indexPath, index);
+
+  const source = 'git-and-explicit-allowlist', algorithm = 'bm25-lexical';
+  const chunks = documents.reduce((sum, doc) => sum + doc.chunks.length, 0);
+  const previousIntact = previousStamp !== null && previous.schema === SCHEMA
+    && previous.source === source && previous.algorithm === algorithm
+    && typeof previous.indexedAt === 'string' && Number.isFinite(Date.parse(previous.indexedAt))
+    && existsSync(sourceIndex) && knowledgeIndexStamp(sourceIndex) === previousStamp;
+  const indexReused = previousIntact && documents.length === previousDocuments.length
+    && documents.every((document, position) => document === previousDocuments[position]);
+  const index = indexReused ? previous : {
+    schema: SCHEMA, indexedAt: new Date().toISOString(), source, algorithm, documents,
+  };
+  if (!indexReused) save(root, indexPath, index);
+
   let bank;
-  try { bank = syncKnowledgeBank(safePath(root, bankPath), safePath(root, indexPath), index, knowledgeScopeSignature(config)); }
-  catch (error) { bank = { status: 'unavailable', reason: error.message }; }
-  return { indexed: documents.length, chunks: documents.reduce((sum, doc) => sum + doc.chunks.length, 0), reused, updated: documents.length - reused, skipped, index: indexPath, indexedAt: index.indexedAt, bank: { path: bankPath, ...bank } };
+  try {
+    const scope = knowledgeScopeSignature(config);
+    let current;
+    if (indexReused) {
+      try { current = knowledgeBankStatus(bankFile, sourceIndex, scope); }
+      catch { /* Fall through to the existing projection verification and repair. */ }
+    }
+    if (current?.status === 'available' && current.indexedAt === index.indexedAt
+      && current.documents === documents.length && current.chunks === chunks) {
+      bank = { ...current, projectionReused: true, reused: documents.length, updated: 0, removed: 0,
+        reclassified: 0, newBodies: 0, migrated: false, compacted: false, hashedChunks: 0, reusedChunkHashes: chunks };
+    } else {
+      const priorGeneration = previousIntact && !indexReused
+        ? { stamp: previousStamp, indexedAt: previous.indexedAt, documents: old }
+        : null;
+      bank = { ...syncKnowledgeBank(bankFile, sourceIndex, index, scope, priorGeneration), projectionReused: false };
+    }
+  } catch (error) { bank = { status: 'unavailable', reason: error.message }; }
+  return { indexed: documents.length, chunks, reused, updated: documents.length - reused,
+    skipped, index: indexPath, indexedAt: index.indexedAt, indexReused, bank: { path: bankPath, ...bank } };
 }
 
 function reviewedKnowledgeDocuments(options, { root, config }) {

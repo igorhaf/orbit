@@ -486,3 +486,83 @@ test('retrieval observations aggregate measured cache work, preserve nulls, and 
     assert.equal(both.metrics[0].operationCounters?.embeddingCacheHits.sum,2);
   }finally{await client.query('ROLLBACK');client.release();await pool.end();}
 });
+
+test('OAM totals CLI CPU and I/O, takes the peak RSS maximum and leaves legacy observations unmeasured', {skip:!process.env.DATABASE_URL}, async () => {
+  const {Pool} = await import('pg');
+  const {recordArchitectureObservation} = await import('./architecture-operations');
+  const pool = new Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:3000});
+  const client = await pool.connect();
+  try {
+    await client.query('CREATE TEMP TABLE delivery_audit(id bigint GENERATED ALWAYS AS IDENTITY,run_id uuid,event text,details jsonb,created_at timestamptz DEFAULT now(),actor_id uuid)');
+    const db = {
+      query: async (sql:string,params?:unknown[]) => (await client.query(sql,params)).rows,
+      pool: {connect: async () => ({query:client.query.bind(client),release(){}})},
+    } as unknown as Db;
+    const actorId = randomUUID();
+    const access = {
+      accountByEmail: async () => ({id:actorId}),
+      require: async (id:string, permission:string) => {
+        assert.equal(id,actorId);
+        assert.equal(permission,'environments.manage');
+      },
+    } as unknown as Parameters<typeof recordArchitectureObservation>[1];
+    const counters = {changedFiles:1,impactedFiles:1,affectedRuntimes:0,affectedPluginReferences:0,recommendedChecks:0,unknownFiles:0};
+    for (const resources of [
+      {},
+      {cliCpuUserMicros:21,cliCpuSystemMicros:0},
+      {cliCpuUserMicros:39,cliCpuSystemMicros:10,cliFilesystemInputs:0,cliFilesystemOutputs:16,cliPeakRssKiB:64000},
+      {cliFilesystemInputs:12,cliFilesystemOutputs:16,cliPeakRssKiB:72000},
+    ]) {
+      const payload = {
+        operation:'architecture_observation',actorEmail:'fixture@example.invalid',
+        observation:{
+          schemaVersion:1,eventId:randomUUID(),durationMs:10,component:'da',phase:'impact_analyzed',
+          status:'recorded',runtimeId:null,referenceHash:'a'.repeat(64),counters:{...counters,...resources},
+        },
+      };
+      assert.equal((await recordArchitectureObservation(db,access,payload)).replayed,false);
+      assert.equal((await recordArchitectureObservation(db,access,payload)).replayed,true);
+    }
+    const snapshot = await architectureSnapshot(db,null,null,{hours:24,product:'forge',component:'da'});
+    assert.equal(snapshot.status,'available');
+    assert.equal(snapshot.events.filter(row=>row.id.startsWith('forge_architecture:')).length,4);
+    const values = snapshot.metrics.filter(row=>row.component==='da').map(row=>row.operationCounters);
+    const totals = (key:string) => values.reduce(([sum,known],row)=>[
+      sum+(row?.[key]?.sum??0),known+(row?.[key]?.known??0)
+    ],[0,0]);
+    assert.deepEqual(totals('cliCpuUserMicros'),[60,2]);
+    assert.deepEqual(totals('cliCpuSystemMicros'),[10,2]);
+    assert.deepEqual(totals('cliFilesystemInputs'),[12,2]);
+    assert.deepEqual(totals('cliFilesystemOutputs'),[32,2]);
+    const peaks=values.flatMap(row=>row?.cliPeakRssKiB?[row.cliPeakRssKiB]:[]);
+    assert.equal(Math.max(...peaks.map(row=>row.max??0)),72000);
+    assert.ok(peaks.every(row=>row.sum===null));
+    assert.equal(peaks.reduce((count,row)=>count+row.known,0),2);
+    const index = {indexedDocuments:2,chunks:7,reusedDocuments:1,updatedDocuments:1,skippedDocuments:0};
+    for (const counters of [
+      index,
+      {...index,hashedIndexChunks:3,reusedIndexChunkHashes:4},
+      {...index,hashedIndexChunks:0,reusedIndexChunkHashes:7},
+    ]) {
+      await recordArchitectureObservation(db,access,{
+        operation:'architecture_observation',actorEmail:'fixture@example.invalid',
+        observation:{schemaVersion:1,eventId:randomUUID(),durationMs:5,component:'oke',phase:'index_updated',
+          status:'recorded',runtimeId:null,referenceHash:'b'.repeat(64),counters},
+      });
+    }
+    const oke = await architectureSnapshot(db,null,null,{hours:24,product:'forge',component:'oke'});
+    assert.equal(oke.status,'available');
+    const buckets=oke.metrics.filter(row=>row.component==='oke').map(row=>row.operationCounters);
+    const sum=(name:string)=>buckets.reduce((total,row)=>total+(row?.[name]?.sum??0),0);
+    const known=(name:string)=>buckets.reduce((total,row)=>total+(row?.[name]?.known??0),0);
+    assert.equal(sum('chunks'),21);
+    assert.equal(known('chunks'),3);
+    assert.equal(sum('hashedIndexChunks'),3);
+    assert.equal(sum('reusedIndexChunkHashes'),11);
+    assert.equal(known('hashedIndexChunks'),2);
+    assert.equal(known('reusedIndexChunkHashes'),2);
+  } finally {
+    client.release();
+    await pool.end();
+  }
+});

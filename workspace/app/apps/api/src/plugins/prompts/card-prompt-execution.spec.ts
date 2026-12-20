@@ -44,3 +44,57 @@ query: async (_sql: string, parameters: unknown[]) => {
   assert.equal(writes[1][2], 'replacement');
   assert.equal(JSON.parse(String(writes[1][4]))[0].status, 'completed');
 });
+
+test('terminal comment publication rolls back when the worker lost ownership', async () => {
+  const { CardPromptRunRepository } = await import('./card-prompt-run-repository');
+  const calls: string[] = [];
+  let releases = 0;
+  const repository = new CardPromptRunRepository({
+    pool: { connect: async () => ({
+      query: async (sql: string, params?: unknown[]) => {
+        calls.push(sql.split(' ')[0]);
+        if (sql.startsWith('UPDATE card_ai_runs')) {
+          assert.match(sql, /worker_id=\$12 AND status='running'/);
+          assert.equal(params?.[11], 'worker');
+          return { rows: [] };
+        }
+        return { rows: [{ id: 'answer' }] };
+      },
+      release: () => { releases++; },
+    }) },
+  } as never, 'run', 'worker');
+  await assert.rejects(() => repository.complete({
+    output: 'output', summary: 'summary', sessionId: null,
+    commit: { type: null, name: null, summary: null }, fileChanges: [], activities: [],
+  }, { cardId: 'card', userId: 'user', authorLabel: 'Fixture', commentId: 'comment', body: 'summary' }),
+  /deixou de pertencer/);
+  assert.deepEqual(calls, ['BEGIN', 'INSERT', 'UPDATE', 'ROLLBACK']);
+  assert.equal(releases, 1);
+});
+
+test('FIFO lock returns a connection before retry and retains it only for the head', async () => {
+  const { CardPromptRunRepository } = await import('./card-prompt-run-repository');
+  const trace: string[] = [];
+  let head = 'other';
+  const repository = new CardPromptRunRepository({
+    pool: { connect: async () => ({
+      on: () => trace.push('listen'),
+      removeListener: () => trace.push('unlisten'),
+      release: (discard: boolean) => trace.push(discard ? 'discard' : 'release'),
+      query: async (sql: string) => {
+        if (sql.includes('pg_try_advisory_lock')) { trace.push('lock'); return { rows: [{ locked: true }] }; }
+        if (sql.includes('pg_advisory_unlock')) { trace.push('unlock'); return { rows: [{}] }; }
+        if (sql.includes('ORDER BY created_at,id')) { trace.push('head'); return { rows: [{ id: head }] }; }
+        return { rows: [{ status: 'queued' }] };
+      },
+    }) },
+  } as never, 'run', 'worker');
+  assert.deepEqual(await repository.tryCardLock('card', () => undefined), { status: 'retry' });
+  assert.deepEqual(trace.splice(0), ['listen', 'lock', 'head', 'unlock', 'unlisten', 'release']);
+  head = 'run';
+  const claim = await repository.tryCardLock('card', () => undefined);
+  assert.equal(claim.status, 'acquired');
+  assert.deepEqual(trace.splice(0), ['listen', 'lock', 'head']);
+  await claim.release();
+  assert.deepEqual(trace, ['unlock', 'unlisten', 'discard']);
+});

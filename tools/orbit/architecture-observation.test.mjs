@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {psrObservation,knowledgeObservation,impactObservation,observationActor} from './architecture-observation.mjs';
+import {psrObservation,knowledgeObservation,impactObservation,observationActor,observeArchitecture,operationResources} from './architecture-observation.mjs';
 
 test('PSR reports observed counts, preserving missing plugin observations and status',()=>{
  const state={status:'NOT_VERIFIED',git:{workingTreeChangeCount:3},runtimes:[{id:'dev',projectionSummary:{total:5,divergent:1,digest:'a'},observed:{telemetry:{status:'available'}}}],runtimeOwnership:{pending:[],reviewed:[{}]},observabilityProbe:{}};
@@ -46,4 +46,88 @@ test('DA emits the behavioral phase with bounded category counts when structural
 test('DA semantic observation counts exact proof coverage and unique evaluations without review contents',()=>{
  const result=impactObservation({files:['a.ts','b.ts'],impactedFiles:['a.ts','b.ts'],runtimes:[],checks:[],unknownFiles:[],conservative:false,projectedFiles:[],testSelection:{unit:[],integration:[],browser:[],tooling:[]},structural:{status:'analyzed',summary:{changedSymbols:4,contractChanges:0,implementationChanges:4,unavailableFiles:0,migrations:0,behavioralChanges:4,behaviorUnclassified:0,behaviorCategories:{conditions:4,returns:2,errors:0,calls:2,assignments:0,asyncControl:0},semanticAnalysis:{proved:2,equivalent:0,expanded:2,narrowed:0,mixed:0,outputChanged:0,reviewRequired:2,guardProofs:0,partitionCases:8,evaluatedCases:4,reviewGroups:1,avoidedReviews:1,parsedPairs:1,reusedPairs:1}},semanticReview:{entries:[{symbol:'privateFixtureSymbol'}]}}});
  assert.equal(result.phase,'semantic_impact_analyzed');assert.equal(result.counters.semanticResolvedSymbols,2);assert.equal(result.counters.semanticEvaluatedCases,4);assert.equal(result.counters.semanticAvoidedReviews,1);assert.doesNotMatch(JSON.stringify(result),/privateFixtureSymbol/);
+});
+
+test('CLI CPU is read before sending, and older Forge versions keep the original counters', async () => {
+  const calls = [];
+  let started = true;
+  const data = impactObservation({files:['example.ts'],impactedFiles:[],runtimes:[],checks:[],unknownFiles:[]});
+  const context = {
+    root: '/fixture',
+    config: {runtimes:[{id:'prod'}]},
+    readOperationResources: () => {
+      assert.equal(calls.length, 0);
+      assert.equal(started, true);
+      started = false;
+      return {start:{userCPUTime:10,systemCPUTime:5},end:{userCPUTime:1244,systemCPUTime:5,maxRSS:64000},platform:'other'};
+    },
+  };
+  const dependencies = {
+    readEnvironment: () => ({ORBIT_FORGE_CODEX_ORIGIN:'http://127.0.0.1:3200',ORBIT_FORGE_CODEX_SECRET:'f'.repeat(32),ORBIT_FORGE_CODEX_LOOPBACK_HTTP:'1'}),
+    request: async (request) => {
+      const {observation} = await request.json();
+      calls.push(observation);
+      if (calls.length <= 2) return new Response(null, {status:400});
+      return Response.json({status:'recorded',eventId:observation.eventId});
+    },
+  };
+  const result = await observeArchitecture(context,data,{actorEmail:'fixture@example.invalid'},20,dependencies);
+  assert.equal(result.status,'recorded');
+  assert.equal(calls.length,3);
+  assert.equal(calls[0].eventId,calls[1].eventId);
+  assert.deepEqual(calls[2].counters,data.counters);
+  assert.deepEqual(calls[0].counters,{...data.counters,cliCpuUserMicros:1234,cliCpuSystemMicros:0,cliPeakRssKiB:64000});
+  assert.deepEqual(calls[1].counters,{...data.counters,cliCpuUserMicros:1234,cliCpuSystemMicros:0});
+  assert.equal(calls[2].eventId,calls[0].eventId);
+  assert.deepEqual(result.unpersistedCpu,{cliCpuUserMicros:1234,cliCpuSystemMicros:0});
+  assert.deepEqual(result.unpersistedResources,{cliPeakRssKiB:64000});
+  assert.deepEqual(result.observation,calls[2]);
+  const libraryResult = await observeArchitecture({...context,readOperationResources:undefined},data,
+    {actorEmail:'fixture@example.invalid'},1,dependencies);
+  assert.deepEqual(libraryResult.observation.counters,data.counters);
+});
+
+test('resource usage keeps peak RSS and only emits filesystem deltas known on Linux', () => {
+  const start = { userCPUTime:10,systemCPUTime:11,maxRSS:64000,fsRead:128,fsWrite:512 };
+  const end = { userCPUTime:20,systemCPUTime:11,maxRSS:64000,fsRead:128,fsWrite:536 };
+  assert.deepEqual(operationResources({start,end,platform:'linux'}), {
+    cpu:{ cliCpuUserMicros:10,cliCpuSystemMicros:0 },
+    additional:{ cliPeakRssKiB:64000,cliFilesystemInputs:0,cliFilesystemOutputs:24 },
+  });
+  assert.deepEqual(operationResources({start,end,platform:'win32'}).additional, { cliPeakRssKiB:64000 });
+  assert.deepEqual(operationResources({start,end:{...end,fsWrite:1,maxRSS:0},platform:'linux'}).additional, {});
+});
+
+test('OKE reports only complete hash measurements and preserves CLI resources on older Forge', async () => {
+  const result={indexed:900,chunks:2700,reused:899,updated:1,skipped:0,indexedAt:'2026-12-19T00:00:00Z'};
+  const bank={status:'available',hashedChunks:3,reusedChunkHashes:2697};
+  assert.equal(knowledgeObservation('index',{...result,bank:{...bank,status:'unavailable'}}).projectionCounters,undefined);
+  assert.equal(knowledgeObservation('index',{...result,bank:{...bank,reusedChunkHashes:1}}).projectionCounters,undefined);
+  const data=knowledgeObservation('index',{...result,bank});
+  const calls=[];
+  const context={
+    root:'/fixture',
+    config:{runtimes:[{id:'prod'}]},
+    readOperationResources:()=>({
+      start:{userCPUTime:0,systemCPUTime:0},
+      end:{userCPUTime:123,systemCPUTime:16,maxRSS:32000},
+      platform:'other',
+    }),
+  };
+  const observation=await observeArchitecture(context,data,{actorEmail:'fixture@example.invalid'},10,{
+    readEnvironment:()=>({ORBIT_FORGE_CODEX_ORIGIN:'http://127.0.0.1:3200',ORBIT_FORGE_CODEX_SECRET:'f'.repeat(32),ORBIT_FORGE_CODEX_LOOPBACK_HTTP:'1'}),
+    request:async request=>{
+      const event=(await request.json()).observation;
+      calls.push(event);
+      return calls.length===1?new Response(null,{status:400}):Response.json({status:'recorded',eventId:event.eventId});
+    },
+  });
+  assert.equal(calls.length,2);
+  assert.equal(calls[0].eventId,calls[1].eventId);
+  assert.equal(calls[0].referenceHash,calls[1].referenceHash);
+  assert.deepEqual(calls[0].counters,{...calls[1].counters,hashedIndexChunks:3,reusedIndexChunkHashes:2697});
+  assert.equal(Object.hasOwn(calls[0],'projectionCounters'),false);
+  assert.equal(calls[1].counters.cliPeakRssKiB,32000);
+  assert.equal(observation.status,'recorded');
+  assert.deepEqual(observation.unpersistedProjectionCounters,{hashedIndexChunks:3,reusedIndexChunkHashes:2697});
 });

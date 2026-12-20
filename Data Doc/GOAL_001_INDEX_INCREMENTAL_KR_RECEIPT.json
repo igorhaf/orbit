@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "results": [
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 43,
+      "digest": "9ca0d0e288e863109edd378b395b2fe9630f30cca2c3bb0b3fc502dfec7a8f6d",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/9ca0d0e288e863109edd378b395b2fe9630f30cca2c3bb0b3fc502dfec7a8f6d.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/context-governance",
+      "revision": 30,
+      "digest": "778bfaae33b53250e92e71e8b3fc9effa6e42765a184c85673e2ea3393e7c1e9",
+      "path": "Data Doc/Knowledge Records/shared/context-governance/778bfaae33b53250e92e71e8b3fc9effa6e42765a184c85673e2ea3393e7c1e9.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 63,
+      "digest": "58b513016f493c76ae405fad0090023b0eaf229293d39804ccfec3d6a12353d4",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/58b513016f493c76ae405fad0090023b0eaf229293d39804ccfec3d6a12353d4.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/integrated-execution-read",
+      "revision": 24,
+      "digest": "bda3a2096e82e1074096bc426d9659d75cdcc1a165dfea8f8d91b40012cb934a",
+      "path": "Data Doc/Knowledge Records/shared/integrated-execution-read/bda3a2096e82e1074096bc426d9659d75cdcc1a165dfea8f8d91b40012cb934a.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/knowledge-reconciliation",
+      "revision": 55,
+      "digest": "a18b726ecfb37db8cec0271378a050361767dbb28f4f89bbf8dde0208a0dcb11",
+      "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/a18b726ecfb37db8cec0271378a050361767dbb28f4f89bbf8dde0208a0dcb11.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+      "revision": 45,
+      "digest": "b44d41f64462e28bca2bc0bc7122179a82913c646afb6fed97987ebafc557a94",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/b44d41f64462e28bca2bc0bc7122179a82913c646afb6fed97987ebafc557a94.json",
+      "status": "reviewed"
+    }
+  ]
+}

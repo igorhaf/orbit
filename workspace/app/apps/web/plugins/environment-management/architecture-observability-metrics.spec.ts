@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {architectureOperationWindow,budgetWindow,componentSample,componentWindow,reconciliationWindow} from './architecture-observability-metrics';
+import {architectureOperationWindow,budgetWindow,indexHashReuse,componentSample,componentWindow,reconciliationWindow} from './architecture-observability-metrics';
 
 test('component metrics count only observed events and known nonnegative durations', () => {
   const result = componentSample([
@@ -92,4 +92,16 @@ test('command memory peaks are maximized across windows while measured CPU is su
   {...metric,component:'tools',operationCounters:{toolPeakRssKiB:{sum:null,max:null,known:0}}}
  ])[0].values;
  assert.deepEqual(values.toolPeakRssKiB,{sum:null,known:2,max:3000});assert.deepEqual(values.toolCpuUserMs,{sum:160,known:2});
+});
+
+test('OKE hash reuse weights each chunk and excludes receipts without measurements', ()=>{
+ const base={product:'forge',component:'oke',bucket:'2026-12-19T00:00:00Z',events:1,failures:0,knownDurations:1,averageDurationMs:10};
+ const [group]=architectureOperationWindow([
+  {...base,operationCounters:{chunks:{sum:1000,known:1}}},
+  {...base,operationCounters:{chunks:{sum:9,known:1},hashedIndexChunks:{sum:3,known:1},reusedIndexChunkHashes:{sum:6,known:1}}},
+  {...base,operationCounters:{chunks:{sum:3,known:1},hashedIndexChunks:{sum:0,known:1},reusedIndexChunkHashes:{sum:3,known:1}}},
+ ]);
+ assert.deepEqual(indexHashReuse(group.values),{percent:75,observations:2});
+ assert.equal(indexHashReuse({chunks:{sum:1000,known:1}}),null);
+ assert.equal(indexHashReuse({hashedIndexChunks:{sum:0,known:1},reusedIndexChunkHashes:{sum:0,known:1}}),null);
 });

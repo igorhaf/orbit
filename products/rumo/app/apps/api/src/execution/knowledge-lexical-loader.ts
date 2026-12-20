@@ -1,3 +1,4 @@
+import type {KnowledgeLexicalEngine} from '../ports/knowledge-lexical-engine';
 import {existsSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {createRequire} from 'node:module';
@@ -15,3 +16,7 @@ export function rankLexical<T extends LexicalDocument>(query:string,documents:T[
 export const chunkLexical=engine.chunkLexical;
 export const lexicalAlgorithm=engine.lexicalAlgorithm;
 export const lexicalChunkAlgorithm=engine.lexicalChunkAlgorithm;
+
+export const knowledgeLexicalEngine: KnowledgeLexicalEngine = Object.freeze({
+  lexicalAlgorithm, lexicalWords, chunkLexical, rankLexical: engine.rankLexical,
+});

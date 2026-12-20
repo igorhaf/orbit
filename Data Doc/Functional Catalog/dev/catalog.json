@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "dev",
   "directory": "Data Doc/Functional Catalog/dev",
-  "sourceCommit": "e0eabb566eac28f60a7282548824cf08d0489fd2",
-  "coreSourceVersion": "1.19.214",
+  "sourceCommit": "22abb1156df05b8af7f659da7fc1d2685575ef1b",
+  "coreSourceVersion": "1.19.218",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -10477,7 +10477,7 @@
       "pluginIds": [
         "cards"
       ],
-      "statement": "Forge agrega observações de conexão a partir dos recibos persistidos, preservando os filtros autorizados e as medições ausentes. Recebe metadados das fontes assinadas e rejeita conexões não reconhecidas ou duplicadas; os corpos da execução não cruzam a fronteira de observabilidade. As fontes assinadas fornecem recursos atuais dos processos de API somente no escopo global. O painel calcula CPU entre amostras contínuas e taxas médias por conexão na janela solicitada.",
+      "statement": "Forge agrega observações de conexão a partir dos recibos persistidos, preservando os filtros autorizados e as medições ausentes. Recebe metadados das fontes assinadas e rejeita conexões não reconhecidas ou duplicadas; os corpos da execução não cruzam a fronteira de observabilidade. As fontes assinadas fornecem recursos atuais dos processos de API somente no escopo global. O painel calcula CPU entre amostras contínuas e taxas médias por conexão na janela solicitada. A CLI mede CPU do seu processo em operações observadas de estado, impacto e conhecimento. O OAM soma essas medições por componente, separadas de CPU de API e dos recibos Linux de subprocessos. O processo dedicado da CLI também informa o pico de RSS desde a inicialização e, em Linux, os contadores de I/O local no intervalo. O painel retorna o maior pico de RSS e soma os contadores de I/O conhecidos. O OAM soma os hashes de trechos recalculados e reaproveitados nas indexações do OKE. O percentual no Workspace usa somente recibos com os dois contadores observados.",
       "sources": [
         {
           "path": "packages/orbit-observability/src/contract.ts",
@@ -10489,6 +10489,12 @@
           "path": "forge/app/apps/api/src/architecture-observability.ts",
           "line": 179,
           "sha256": "d45721917637e7301e4577b8eaf6334ac65d525451f63d877fd5dcedb4d4e295",
+          "status": "current"
+        },
+        {
+          "path": "tools/orbit/architecture-observation.mjs",
+          "line": 56,
+          "sha256": "cbb07aaf9658c4e02677eff803ee2464f57ab5920b7c9fcff977652d854ad494",
           "status": "current"
         }
       ],
@@ -10503,33 +10509,33 @@
       "statement": "A recuperação semântica local é opcional e exige ai.read, fonte documental expressamente declarada e ausência de resultado lexical/relacional. O provedor recusa similaridade ou margem insuficientes. O Bridge exige política semântica capturada e revalida a autorização do corpus; o replay preserva seleção e o cache é isolado por modelo e escopo. O trabalho de recuperação contextual registra contadores de cache lexical e vetorial, requisições, latência e volumes em recibo operacional separado da identidade determinística. As métricas distinguem ausência de medida e zero. O OAM preserva o modelo E5 versionado, filtros de demanda e retenção operacional de 30 dias. Referências de metadados de pacote declaradas compactam a lista de projeções e revalidam seu hash integral.",
       "sources": [
         {
-          "path": "packages/orbit-core/src/plugins/ai/embeddings.ts",
-          "line": 10,
-          "sha256": "fcedfe0f5a778d18fc1a80279bdeecc7e3b64762116595f0b1306adc30361524",
+          "path": "packages/orbit-core/src/domain/embedding-models.ts",
+          "line": 8,
+          "sha256": "44af25479c3a2f88a732cfdf53175c8999228edcae6e87d5767f4c4c99b95ac3",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
-          "line": 117,
-          "sha256": "77dcc00256ca5b055c0e09835eeeb6a9f83490a87e67ee493ecdbfa5d9ed7c12",
+          "line": 116,
+          "sha256": "6f34285a7db94b860da2e87ec4eac6cdc7789c92db06b69c1960d492dc0e7a9d",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 274,
-          "sha256": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647",
+          "line": 259,
+          "sha256": "803082db47e852a029aa9977e49184e6b4c8c2465f71c736c1179035c2d32d25",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-bridge.ts",
-          "line": 69,
-          "sha256": "211fd4876e2198e7ad928d7862cdb7bde0f081db6f29cd026271293f99686ff2",
+          "line": 70,
+          "sha256": "b266e1f0b140d6712f453a47eff87e015682aae34b77b22ab14aaff0982a35e8",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-observations.ts",
-          "line": 12,
-          "sha256": "31aed491ca9486d1a77c2db96ad28e3592ba0f196c859e046c96de280be97333",
+          "line": 8,
+          "sha256": "0303bf627aeef7079f14f45533e316c36351e01f574df04c1dade555f2e04b1b",
           "status": "current"
         },
         {
@@ -10558,13 +10564,13 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 229,
-          "sha256": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647",
+          "sha256": "803082db47e852a029aa9977e49184e6b4c8c2465f71c736c1179035c2d32d25",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 187,
-          "sha256": "25de1d81227d0524ce9ae6f7167778fe7c5c7e173eb0b9a87fec524cc450d4fb",
+          "sha256": "3a7d8350a5c1765edd91024c113563784174a4b8797b35e6e3ec359a8d9d4aa1",
           "status": "current"
         },
         {
@@ -10605,7 +10611,7 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 94,
-          "sha256": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647",
+          "sha256": "803082db47e852a029aa9977e49184e6b4c8c2465f71c736c1179035c2d32d25",
           "status": "current"
         },
         {
@@ -10634,13 +10640,13 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 217,
-          "sha256": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647",
+          "sha256": "803082db47e852a029aa9977e49184e6b4c8c2465f71c736c1179035c2d32d25",
           "status": "current"
         },
         {
-          "path": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
-          "line": 136,
-          "sha256": "abb8621277286fd29d1a491f88c6a6fb1c6380bf488227e841efd19d135dd390",
+          "path": "packages/orbit-core/src/application/knowledge-retrieval.ts",
+          "line": 137,
+          "sha256": "c27d6ee2f3850d7246cbe3b2b45cc285ed62c38939c48c4207fb34e4cacfa03f",
           "status": "current"
         }
       ],
@@ -10691,7 +10697,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 902,
-          "sha256": "25de1d81227d0524ce9ae6f7167778fe7c5c7e173eb0b9a87fec524cc450d4fb",
+          "sha256": "3a7d8350a5c1765edd91024c113563784174a4b8797b35e6e3ec359a8d9d4aa1",
           "status": "current"
         },
         {
@@ -10726,7 +10732,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 158,
-          "sha256": "25de1d81227d0524ce9ae6f7167778fe7c5c7e173eb0b9a87fec524cc450d4fb",
+          "sha256": "3a7d8350a5c1765edd91024c113563784174a4b8797b35e6e3ec359a8d9d4aa1",
           "status": "current"
         },
         {
@@ -10744,13 +10750,13 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 148,
-          "sha256": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647",
+          "sha256": "803082db47e852a029aa9977e49184e6b4c8c2465f71c736c1179035c2d32d25",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
-          "line": 34,
-          "sha256": "2f040e3bdc471c93421107e4093e4659e133ebdcdc9095a45aa8b35c48309122",
+          "line": 35,
+          "sha256": "c5a49aa99a56ed0868f95309857521075e99a32d4df9a2c1b8bc9a7455a2804d",
           "status": "current"
         }
       ],
@@ -10785,13 +10791,13 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 1056,
-          "sha256": "25de1d81227d0524ce9ae6f7167778fe7c5c7e173eb0b9a87fec524cc450d4fb",
+          "sha256": "3a7d8350a5c1765edd91024c113563784174a4b8797b35e6e3ec359a8d9d4aa1",
           "status": "current"
         },
         {
           "path": "forge/app/apps/api/src/architecture-operations.ts",
-          "line": 72,
-          "sha256": "29ed9455af6e6d66178a764970e52fb23bd2c174516b90a3cf5567bbb41f31d8",
+          "line": 101,
+          "sha256": "781ca7c98375a1970a7fba6af4f796bd8ccb1de0705b67d68d89e8492740a874",
           "status": "current"
         },
         {
@@ -10824,8 +10830,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
-          "line": 114,
-          "sha256": "2f040e3bdc471c93421107e4093e4659e133ebdcdc9095a45aa8b35c48309122",
+          "line": 115,
+          "sha256": "c5a49aa99a56ed0868f95309857521075e99a32d4df9a2c1b8bc9a7455a2804d",
           "status": "current"
         }
       ],
@@ -10985,7 +10991,7 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 230,
-          "sha256": "25de1d81227d0524ce9ae6f7167778fe7c5c7e173eb0b9a87fec524cc450d4fb",
+          "sha256": "3a7d8350a5c1765edd91024c113563784174a4b8797b35e6e3ec359a8d9d4aa1",
           "status": "current"
         },
         {
@@ -11024,9 +11030,9 @@
       "statement": "O compilador conserva o material obrigatório e as seleções já entregues. O compactor preenche apenas a capacidade restante com parágrafos documentais opcionais, usando busca lexical antes de ranking semântico autorizado. A compactação reutiliza trechos literais com posições e hashes, conserva o recibo de seleção e reaplica a captura sem consulta externa adicional. O OAM registra métodos, tentativas e volumes estimados em bytes UTF-8, com escopo de Card e execução.",
       "sources": [
         {
-          "path": "packages/orbit-core/src/execution/context-compactor.ts",
-          "line": 65,
-          "sha256": "b3f92498f19bf770ec76f27029d5ad88702b42ebb97297d2d7c1599f2b0dce54",
+          "path": "packages/orbit-core/src/application/context-compactor.ts",
+          "line": 64,
+          "sha256": "37d0df46e016abf4baccfe5bc32865f12c97e5b227b95eae8ee7b65337f143eb",
           "status": "current"
         },
         {
@@ -11038,7 +11044,7 @@
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
           "line": 121,
-          "sha256": "2f040e3bdc471c93421107e4093e4659e133ebdcdc9095a45aa8b35c48309122",
+          "sha256": "c5a49aa99a56ed0868f95309857521075e99a32d4df9a2c1b8bc9a7455a2804d",
           "status": "current"
         },
         {
@@ -11055,7 +11061,7 @@
       "pluginIds": [
         "prompts"
       ],
-      "statement": "A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução. A revisão registrada é optativa, consultiva e sequencial no Forge, com orçamento e manifesto próprios, e o executor aceita a capacidade por porta do host. A chave de comentário é reservada e o replay idempotente só devolve a execução ao mesmo autor, tanto na consulta preliminar quanto sob lock transacional.",
+      "statement": "A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução. A revisão registrada é optativa, consultiva e sequencial no Forge, com orçamento e manifesto próprios, e o executor aceita a capacidade por porta do host. A chave de comentário é reservada e o replay idempotente só devolve a execução ao mesmo autor, tanto na consulta preliminar quanto sob lock transacional. O coordenador delega comandos de persistência e bloqueio do cartão ao repositório, mantendo a transação de publicação de comentário e conclusão sob a mesma propriedade do worker.",
       "sources": [
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
@@ -11072,13 +11078,13 @@
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
           "line": 80,
-          "sha256": "b1948d34426ac38cd646eaf6e0f371f1ac33bc9e2de99657a84e9b7ca59f2a7d",
+          "sha256": "b304fa68b421ef0fabd0277ae5e3653833c6537bbad5f5fd571d7e65e47b8b56",
           "status": "current"
         },
         {
-          "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
-          "line": 119,
-          "sha256": "b1948d34426ac38cd646eaf6e0f371f1ac33bc9e2de99657a84e9b7ca59f2a7d",
+          "path": "packages/orbit-prompts/src/card-prompt-run-repository.ts",
+          "line": 110,
+          "sha256": "07f9269720d09889b8814d5ffe176658e01e8ceb8d74380119def1f0410de0da",
           "status": "current"
         },
         {
@@ -11126,6 +11132,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "4eaf589334b074eb5b095b7aa2127f86dfbeee627f2e001d0d96c97c3f78b5eb",
-  "capturedAt": "2026-12-19T10:07:20.926Z"
+  "fingerprint": "6e5c9905b6a8f4755ba2ee16b7b51507bc0f7aafa038a0ee06930665126de947",
+  "capturedAt": "2026-12-20T03:19:35.337Z"
 }

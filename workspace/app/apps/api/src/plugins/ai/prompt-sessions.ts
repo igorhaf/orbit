@@ -1,3 +1,4 @@
+import {knowledgeRuntime} from '../../execution/knowledge-runtime';
 import {CardPromptConfiguration,effectiveCardPromptSettings,requireCommentPromptSettings,promptProjectName,promptUuid} from '../prompts/card-prompt-configuration';
 import {listPromptProjectDirectories,createPromptProjectDirectory,resolvePromptLocalPath} from '../prompts/prompt-project-directories';
 import {cardPromptSources,compileCardPromptContext,sharedPromptCompilationMatches} from '../prompts/card-prompt-context';
@@ -391,7 +392,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
       const sources=cardPromptSources(material,this.pluginRegistry,Boolean(compilerPolicy));
       if(compilerPolicy){
         const compiled=await compileCardPromptContext({material,sources,compilerPolicy,turn:compilationTurn,bridgePolicy,
-          retrieve:async()=>knowledgePolicy?prepareProjectKnowledge({projects:this.projectRegistry!,project:selectedProject,user:userId,scope:{...scope,runId:observationRunId??scope.runId},permissions:configured?.permissions??[],compilerPolicy,policy:knowledgePolicy,card:activeCard,db:this.db,semanticSelection}):null,
+          retrieve:async()=>knowledgePolicy?prepareProjectKnowledge({knowledgeRuntime,projects:this.projectRegistry!,project:selectedProject,user:userId,scope:{...scope,runId:observationRunId??scope.runId},permissions:configured?.permissions??[],compilerPolicy,policy:knowledgePolicy,card:activeCard,db:this.db,semanticSelection}):null,
           memory:()=>retrieveOperationalMemory(this.db,scope,memorySelection)});
         semanticSelection=compiled.semanticSelection;bridgePolicy=compiled.bridgePolicy;
         return {sources:compiled.sources,configuration:bridgeConfiguration({...promptConfiguration(),...compiled.configuration},bridgePolicy),assemblyPolicy:compilerPolicy.id,prompt:compiled.prompt};

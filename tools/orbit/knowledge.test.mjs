@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import fs from 'node:fs';
@@ -51,13 +51,25 @@ test('index excludes secret paths and actual tokens, reuses unchanged chunks and
   assert.equal(first.bank.status, 'available');
   assert.equal(first.bank.documents, 3);
   assert.equal(first.bank.newBodies, 3);
+  const cachePaths = ['index.json', 'bank.sqlite'].map(file => join(context.root,'.orbit/cache/knowledge',file));
+  const stamps = () => cachePaths.map(file => {
+    const stat = statSync(file,{bigint:true});
+    return [stat.ino,stat.size,stat.mtimeNs];
+  });
+  const before = stamps();
+  const queryBefore = await execute('knowledge', ['query', '--query', 'moonstone'], context);
   const second = await execute('knowledge', ['index'], context);
   assert.equal(second.reused, 3);
+  assert.equal(second.indexReused, true);
+  assert.equal(second.indexedAt, first.indexedAt);
+  assert.equal(second.bank.projectionReused, true);
+  assert.deepEqual(stamps(),before);
   assert.equal(second.bank.reused, 3);
   assert.equal(second.bank.newBodies, 0);
   const result = await execute('knowledge', ['query', '--query', 'moonstone'], context);
   assert.equal(result.runtime, 'dev');
   assert.equal(result.storage.backend, 'sqlite');
+  assert.deepEqual(result,queryBefore);
   assert.equal(result.results.length, 2);
   assert(result.results.every((item) => item.runtime === 'dev' || item.runtime === 'shared'));
   const course = await execute('knowledge', ['query', '--query', 'moonstone', '--runtime', 'rumo'], context);
@@ -65,6 +77,15 @@ test('index excludes secret paths and actual tokens, reuses unchanged chunks and
   assert(course.results.every((item) => !item.path.startsWith('forge/app/')));
   const all = await execute('knowledge', ['query', '--query', 'moonstone', '--all'], context);
   assert.equal(all.results.length, 3);
+  context.put('forge/app/apps/api/src/plugins/contract.ts', 'export type PluginDefinition = { writes: string[] }; // labradorite updated contract');
+  const incremental = await execute('knowledge', ['index'], context);
+  assert.equal(incremental.indexReused, false);
+  assert.equal(incremental.bank.updated, 1);
+  assert.equal(incremental.bank.hashedChunks, 1);
+  assert.equal(incremental.bank.reusedChunkHashes, 2);
+  const changed = await execute('knowledge', ['query', '--query', 'labradorite'], context);
+  assert.equal(changed.results.length, 1);
+  assert.match(changed.results[0].path, /contract\.ts$/);
 });
 
 test('query reports changed sources, bounds context and refuses overwrite or traversals', async (t) => {
@@ -551,7 +572,13 @@ test('knowledge bank matches scoped JSON BM25, aliases, freshness and Unicode pa
     assert.equal(result.storage.backend, 'json');
     assert.deepEqual(result.results, bankResults[i]);
   }
-  await execute('knowledge', ['index'], context);
+  const repaired = await execute('knowledge', ['index'], context);
+  assert.equal(repaired.indexReused, true);
+  assert.equal(repaired.bank.projectionReused, false);
+  assert.equal(repaired.bank.status, 'available');
+  assert.equal(repaired.bank.hashedChunks, repaired.chunks);
+  assert.equal(repaired.bank.reusedChunkHashes, 0);
+  assert.equal(repaired.indexedAt, index.indexedAt);
   context.put('docs/🧭 guia/arquitetura.md', 'changed source');
   const stale = await execute('knowledge', ['query', '--query', 'arquitetura', '--path', 'docs/🧭 guia'], context);
   assert.equal(stale.storage.backend, 'sqlite');
@@ -564,10 +591,18 @@ test('knowledge bank matches scoped JSON BM25, aliases, freshness and Unicode pa
   assert(!scoped.results.some(row => row.path.startsWith('docs/🧭 guia/')));
   const updated = await execute('knowledge', ['index'], context);
   assert.equal(updated.bank.updated, 1);
+  assert.equal(updated.indexReused, false);
+  assert.equal(updated.bank.projectionReused, false);
+  assert.equal(updated.bank.reusedChunkHashes, 0);
   const deletedPath = join(context.root, 'docs/guias/consulta.md');
   rmSync(deletedPath);
   const removed = await execute('knowledge', ['index'], context);
   assert.equal(removed.bank.removed, 1);
+  assert.equal(removed.indexReused, false);
+  assert.equal(removed.bank.hashedChunks, 0);
+  assert.equal(removed.bank.reusedChunkHashes, removed.chunks);
+  const afterRemoval = await execute('knowledge', ['query', '--query', 'consulta dados', '--all'], context);
+  assert.ok(afterRemoval.results.every(result => result.path !== 'docs/guias/consulta.md'));
   assert.equal(removed.bank.documents, 5);
 });
 

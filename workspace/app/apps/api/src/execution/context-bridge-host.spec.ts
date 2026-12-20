@@ -1,3 +1,4 @@
+import {knowledgeRuntime} from './knowledge-runtime';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,readFile,writeFile,rm,unlink,symlink,rename} from 'node:fs/promises';
@@ -45,7 +46,7 @@ async function fixture(ai=false,knowledge=false,functional=false){
  };
  const db={query,one:async(sql:string)=>sql.includes('FROM cards')?{...card,card_revision:state.revision}:sql.includes('ai_projects')&&state.authorized?{id:projectId,name:'Fixture',local_path:root}:null} as unknown as Db;
  const projects=new ProjectRegistry(db),plugins=new PluginRegistry();if(ai)plugins.register({id:'ai',name:'Fixture AI contract',version:'1.0.0',actions:[]});
- const project=await projects.get(projectId,user),built=await new ContextBuilder(db,projects).build(project,config,card,user,{workspaceId:workspace,compilerPolicy:defaultContextCompilerPolicy()});
+ const project=await projects.get(projectId,user),built=await new ContextBuilder(db,projects,knowledgeRuntime).build(project,config,card,user,{workspaceId:workspace,compilerPolicy:defaultContextCompilerPolicy()});
  const identity=executionContextIdentity('card_runs',randomUUID(),card,projectId,user,'fixture','card_execution');
  const manifest=manifestForExecution(identity,{...built,configuration:bridgeConfiguration(built.configuration,contextBridgePolicyFromHost(built.configuration.contextCompilation)),sources:[...built.sources,...(ai?relevantPluginSources(identity,plugins,['ai']):[])]},await contextTechnicalState(root));
  const record:StoredContextManifest={id:randomUUID(),queue:'card_runs',runId:identity.runId,turn:0,parentId:null,manifest,createdAt:new Date().toISOString()};recordRef.current=record;state.latestId=record.id;

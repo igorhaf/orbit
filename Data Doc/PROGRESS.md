@@ -1780,3 +1780,59 @@ Base `4b596485`. [Evidências](GOAL_001_BACKUP_PORTS_EVIDENCE.json).
 Core 1.19.214 e Prompts 1.0.41 foram projetados em Forge, Workspace, Rumo e Gastro. As fixtures foram atualizadas para cobrir bloqueio transacional e ausência de worker de IA no Gastro.
 
 [Evidências de validação](GOAL_001_AI_PORTS_EVIDENCE.json)
+
+
+### GOAL 001 · Retenção de recibos de recuperação
+
+A remoção de observações operacionais de recuperação foi retirada da gravação de cada recibo. O amostrador já instalado nos quatro runtimes mantém a política de 30 dias e lotes de até mil registros.
+
+[Evidências](GOAL_001_RETRIEVAL_RETENTION_EVIDENCE.json)
+
+
+### GOAL 001 · CPU por operação de CLI
+
+A CLI passou a medir CPU do processo local por operação observada. A API do OAM confirmou PSR, DA e consulta OKE já persistidos. O primeiro envio durante a atualização do Forge preservou os contadores antigos e deixou o par de CPU no resultado local.
+
+[Evidências](GOAL_001_CLI_CPU_EVIDENCE.json)
+
+
+### GOAL 001 · Memória e I/O por operação de CLI
+
+O processo dedicado da CLI passou a registrar o pico de RSS desde sua inicialização e os deltas de I/O do sistema de arquivos em Linux. A API real do OAM confirmou as três operações, incluindo a indexação de conhecimento.
+
+[Evidências](GOAL_001_CLI_RESOURCES_EVIDENCE.json)
+
+
+### GOAL 001 · Reutilização do índice de conhecimento
+
+A verificação de 900 documentos iguais manteve o JSON e a projeção SQLite. A mediana caiu de 305.2 para 234.2 ms, com o mesmo inventário e resultado de busca. No acervo local, o segundo passe reaproveitou os 5.387 documentos.
+
+[Evidências](GOAL_001_INDEX_REUSE_EVIDENCE.json)
+
+
+### GOAL 001 · Atualização seletiva da projeção SQLite
+
+A atualização de um documento recalculou 3 hashes de trechos de 2.700 no ensaio controlado. A mediana caiu de 318.9 para 281.3 ms. A operação real reaproveitou assinaturas de 19869 trechos e aparece no OAM.
+
+[Evidências](GOAL_001_INDEX_INCREMENTAL_EVIDENCE.json)
+
+
+### GOAL 001 · Reaproveitamento de hashes no OAM
+
+O OAM confirmou 282 hashes recalculados e 40168 reaproveitados nos dois recibos locais medidos. A compatibilidade foi exercitada com recibos anteriores sem o par novo.
+
+[Evidências](GOAL_001_INDEX_HASH_OAM_EVIDENCE.json)
+
+
+### GOAL 001 · Portas de conhecimento e compactação
+
+Core 1.19.218 e Prompts 1.0.43 projetam a separação entre casos de uso, contratos de recuperação e adaptadores dos quatro hosts. As versões anteriores das fachadas permanecem disponíveis para compatibilidade.
+
+[Evidências](GOAL_001_KNOWLEDGE_PORTS_EVIDENCE.json)
+
+
+### GOAL 001 · Repositório de execução de prompts
+
+Prompts 1.0.44 extraiu a persistência de fila, sessão, resultado e comentários. O PostgreSQL isolado confirmou a transição completa e o rollback quando outro worker é dono da execução.
+
+[Evidências](GOAL_001_PROMPT_RUN_STORAGE_EVIDENCE.json)

@@ -1,3 +1,4 @@
+import {knowledgeRuntime} from './knowledge-runtime';
 import {localToolsPlugin} from '../plugins/local-tools.plugin';
 import type {DatabasePort} from '../database-port';
 import type {ExecutionHostOperations} from './host-operations';
@@ -10,6 +11,7 @@ export function composeExecutionHostOperations(db:DatabasePort):ExecutionHostOpe
   const bridge=new ContextBridgeRepository(db);
   return {
     composeExecutors:composeExecutionAdapters,
+    knowledgeRuntime,
     registerLocalTools:plugins=>plugins.register(localToolsPlugin),
     contextTechnicalState,
     bridgeHistory:(manifestId,limit)=>bridge.history(manifestId,limit),

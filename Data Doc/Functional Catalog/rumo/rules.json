@@ -183,14 +183,14 @@
       "statement": "O provedor semântico configurado como local aceita apenas endpoint loopback autenticado, usa modelo e dimensão fixados, aplica limiares de confiança e mantém o cache de vetores segregado por Grupo, plugin e coleção. A seleção semântica de agentes exige margem de confiança.",
       "sources": [
         {
-          "path": "packages/orbit-core/src/plugins/ai/embeddings.ts",
-          "line": 10,
-          "sha256": "fcedfe0f5a778d18fc1a80279bdeecc7e3b64762116595f0b1306adc30361524"
+          "path": "packages/orbit-core/src/domain/embedding-models.ts",
+          "line": 8,
+          "sha256": "44af25479c3a2f88a732cfdf53175c8999228edcae6e87d5767f4c4c99b95ac3"
         },
         {
           "path": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
-          "line": 117,
-          "sha256": "77dcc00256ca5b055c0e09835eeeb6a9f83490a87e67ee493ecdbfa5d9ed7c12"
+          "line": 116,
+          "sha256": "6f34285a7db94b860da2e87ec4eac6cdc7789c92db06b69c1960d492dc0e7a9d"
         },
         {
           "path": "packages/orbit-core/src/plugins/ai/agent-suggestion.ts",
@@ -215,12 +215,12 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 217,
-          "sha256": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647"
+          "sha256": "803082db47e852a029aa9977e49184e6b4c8c2465f71c736c1179035c2d32d25"
         },
         {
-          "path": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
-          "line": 136,
-          "sha256": "abb8621277286fd29d1a491f88c6a6fb1c6380bf488227e841efd19d135dd390"
+          "path": "packages/orbit-core/src/application/knowledge-retrieval.ts",
+          "line": 137,
+          "sha256": "c27d6ee2f3850d7246cbe3b2b45cc285ed62c38939c48c4207fb34e4cacfa03f"
         }
       ]
     },
@@ -326,7 +326,7 @@
       "pluginIds": [
         "prompts"
       ],
-      "statement": "A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução. A chave de comentário é reservada e o replay idempotente só devolve a execução ao mesmo autor, tanto na consulta preliminar quanto sob lock transacional.",
+      "statement": "A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução. A chave de comentário é reservada e o replay idempotente só devolve a execução ao mesmo autor, tanto na consulta preliminar quanto sob lock transacional. O coordenador delega comandos de persistência e bloqueio do cartão ao repositório, mantendo a transação de publicação de comentário e conclusão sob a mesma propriedade do worker.",
       "sources": [
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
@@ -341,12 +341,12 @@
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
           "line": 80,
-          "sha256": "b1948d34426ac38cd646eaf6e0f371f1ac33bc9e2de99657a84e9b7ca59f2a7d"
+          "sha256": "b304fa68b421ef0fabd0277ae5e3653833c6537bbad5f5fd571d7e65e47b8b56"
         },
         {
-          "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
-          "line": 119,
-          "sha256": "b1948d34426ac38cd646eaf6e0f371f1ac33bc9e2de99657a84e9b7ca59f2a7d"
+          "path": "packages/orbit-prompts/src/card-prompt-run-repository.ts",
+          "line": 110,
+          "sha256": "07f9269720d09889b8814d5ffe176658e01e8ceb8d74380119def1f0410de0da"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",

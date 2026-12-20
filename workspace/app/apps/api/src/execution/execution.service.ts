@@ -8,8 +8,8 @@ import {HistoricalKnowledgeUnavailable} from './knowledge-record-host';
 import {historicalKnowledgeRequest} from './knowledge-history-contract';
 import {compareKnowledgeSelection,knowledgeComparisonBaselines,priorKnowledgeReview,reviewedKnowledgeProvenance} from './knowledge-consistency';
 import {contextRetentionPolicy} from './context-retention';
-import {contextCompactionForManifest} from './context-compactor';
-import type {KnowledgeRetrievalPolicy} from './knowledge-retrieval';
+import {contextCompactionForManifest} from '../application/context-compactor';
+import type {KnowledgeRetrievalPolicy} from '../application/knowledge-retrieval';
 import {cardContextBridgePolicyFromHost,contextBridgePolicyForManifest,bridgeConfiguration,openContextBridge,type ContextBridgeExecutorHandle} from './context-bridge-host';
 import {ContextManifestRepository,compareContextManifest,ContextManifest,createContextManifest,hashContextText,hashContextValue,assertContextManifestIntegrity,type ContextObject} from './context-manifest';
 import {assertExecutionDecision,executionDecision,revalidateExecutionConfiguration} from './execution-decision';
@@ -103,7 +103,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
   constructor(@Inject(DATABASE_PORT) private db:DatabasePort,@Inject(FeaturesService) private features:FeaturesService,@Inject(ProjectRegistry) private projects:ProjectRegistry,@Inject(OrbitEvents) private events:OrbitEvents,@Inject(PluginRegistry) plugins:PluginRegistry,@Inject(EXECUTION_HOST_OPERATIONS) private hostOperations:ExecutionHostOperations,@Optional() @Inject(PluginNotifications) notifications?:PluginNotifications,@Optional() @Inject(CardLayoutsService) private layouts?:CardLayoutsService,@Optional() @Inject(EXECUTION_SNAPSHOT_CONTRIBUTORS) private snapshotContributors?:ExecutionSnapshotContributor[],@Optional() @Inject(AGENT_SEMANTIC_SUGGESTER) private semanticAgentSuggester?:AgentSemanticSuggester,@Optional() @Inject(MODEL_CATALOG) private modelCatalog?:ModelCatalog,@Optional() @Inject(EXECUTOR_COMPOSITION) executorComposition?:ExecutorComposition,@Optional() @Inject(KNOWLEDGE_SEMANTIC_ADVISER) private knowledgeSemanticAdviser?:KnowledgeSemanticAdviser){
     this.plugins=plugins;this.contextManifests=new ContextManifestRepository(db);
     this.notifications=notifications||new PluginNotifications(this.db);
-    this.runs=new RunRepository(db);this.workspaceRuns=new WorkspaceRunRepository(db);this.context=new ContextBuilder(db,projects);
+    this.runs=new RunRepository(db);this.workspaceRuns=new WorkspaceRunRepository(db);this.context=new ContextBuilder(db,projects,this.hostOperations.knowledgeRuntime);
     this.executors=(executorComposition??this.hostOperations.composeExecutors)(this.plugins,this.notifications);
     this.plugins.register(filesystemPlugin());
     this.hostOperations.registerLocalTools(this.plugins);

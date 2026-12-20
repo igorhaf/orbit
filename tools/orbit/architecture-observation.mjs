@@ -53,7 +53,15 @@ export function knowledgeObservation(action,result) {
   }
   if(action==='index'){
     const counters={indexedDocuments:result.indexed,chunks:result.chunks,reusedDocuments:result.reused,updatedDocuments:result.updated,skippedDocuments:result.skipped};
-    return {component:'oke',phase:'index_updated',status:'recorded',runtimeId:null,referenceHash:digest({indexedAt:result.indexedAt,counters}),counters};
+    const { hashedChunks, reusedChunkHashes } = result.bank ?? {};
+    const projectionCounters = result.bank?.status === 'available'
+      && boundedResource(hashedChunks) && boundedResource(reusedChunkHashes)
+      && hashedChunks + reusedChunkHashes === result.chunks
+      ? { hashedIndexChunks: hashedChunks, reusedIndexChunkHashes: reusedChunkHashes }
+      : undefined;
+    return {component:'oke',phase:'index_updated',status:'recorded',runtimeId:null,
+      referenceHash:digest({indexedAt:result.indexedAt,counters}),counters,
+      ...(projectionCounters ? { projectionCounters } : {})};
   }
   if(action==='query'){
     const counters={retrievedChunks:result.results.length,staleChunks:result.results.filter(item=>item.stale).length,reviewedChunks:result.results.filter(item=>item.authority==='delivery-review-receipt').length,estimatedTokens:result.approximateTokens};
@@ -76,7 +84,50 @@ export function impactObservation(result) {
   return {component:'da',phase:semantic?'semantic_impact_analyzed':behavior?'behavioral_impact_analyzed':structural?'structural_impact_analyzed':'impact_analyzed',status:result.conservative||structural&&structural.status!=='analyzed'?'partial':'recorded',runtimeId:null,referenceHash:digest({files:result.files,impactedFiles:result.impactedFiles,structural:structural?digest(structural):null,counters}),counters};
 }
 
-export async function observeArchitecture(context, data, actor, durationMs) {
-  const observation={schemaVersion:1,eventId:randomUUID(),durationMs,...data};
-  return {...await publishForgeObservation(context,'architecture_observation',observation,actor),observation};
+const boundedResource = value => Number.isSafeInteger(value) && value >= 0 && value <= 1_000_000_000;
+const validDelta = (start, end) => Number.isSafeInteger(start) && start >= 0
+  && Number.isSafeInteger(end) && boundedResource(end - start);
+
+export function operationResources({ start, end, platform }) {
+  const cpu = validDelta(start.userCPUTime,end.userCPUTime) && validDelta(start.systemCPUTime,end.systemCPUTime)
+    ? { cliCpuUserMicros: end.userCPUTime - start.userCPUTime, cliCpuSystemMicros: end.systemCPUTime - start.systemCPUTime }
+    : {};
+  const io = platform === 'linux' && validDelta(start.fsRead,end.fsRead) && validDelta(start.fsWrite,end.fsWrite)
+    ? { cliFilesystemInputs: end.fsRead - start.fsRead, cliFilesystemOutputs: end.fsWrite - start.fsWrite }
+    : {};
+  // Peak RSS is process-wide since startup. Subtracting the initial peak would lose real memory use.
+  const memory = boundedResource(end.maxRSS) && end.maxRSS > 0 ? { cliPeakRssKiB: end.maxRSS } : {};
+  return { cpu, additional: { ...io, ...memory } };
+}
+
+export async function observeArchitecture(context, data, actor, durationMs, dependencies) {
+  const measured = context.readOperationResources?.();
+  const { cpu, additional } = measured ? operationResources(measured) : { cpu: {}, additional: {} };
+  const { projectionCounters, ...event } = data;
+  const base = { schemaVersion: 1, eventId: randomUUID(), durationMs, ...event };
+  const withCounters = counters => ({ ...base, counters: { ...base.counters, ...counters } });
+  const hasCpu = Object.keys(cpu).length > 0;
+  const hasAdditional = Object.keys(additional).length > 0;
+  const publish = observation => publishForgeObservation(context, 'architecture_observation', observation, actor, dependencies);
+
+  let observation = withCounters({ ...cpu, ...additional, ...projectionCounters });
+  let receipt = await publish(observation);
+  const unpersisted = {};
+  if (projectionCounters && receipt.reason === 'gateway-http-400') {
+    observation = withCounters({ ...cpu, ...additional });
+    receipt = await publish(observation);
+    unpersisted.unpersistedProjectionCounters = projectionCounters;
+  }
+  if (hasAdditional && receipt.reason === 'gateway-http-400') {
+    observation = hasCpu ? withCounters(cpu) : base;
+    receipt = await publish(observation);
+    unpersisted.unpersistedResources = additional;
+  }
+  if (hasCpu && receipt.reason === 'gateway-http-400') {
+    // Historical contracts reject unknown counters before persisting.
+    observation = base;
+    receipt = await publish(observation);
+    unpersisted.unpersistedCpu = cpu;
+  }
+  return { ...receipt, ...unpersisted, observation };
 }

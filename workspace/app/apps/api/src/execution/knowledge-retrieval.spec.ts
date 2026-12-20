@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {recordKnowledgeObservation} from './knowledge-observations';
 import {ProjectKnowledgeRetriever,defaultKnowledgeRetrievalPolicy,knowledgeQueryFromCard,knowledgeCompileInputs,knowledgeRetrievalMetadata,type KnowledgeCandidate} from './knowledge-retrieval';
 import {hashContextText,type ContextManifestIdentity} from './context-manifest';
 import {compileContext,defaultContextCompilerPolicy} from './context-compiler';
@@ -114,4 +115,51 @@ test('a recuperação lexical limita um corpus autorizado sem perder a fonte rel
  const first=await retrieve(candidates,{policy:limited}),second=await retrieve([...candidates].reverse(),{policy:limited});
  assert.equal(first.status,'matched');assert.equal(first.selected[0].source.id,'b');
  assert.equal(first.fingerprint,second.fingerprint);assert.match(first.warnings.join(','),/chunk_corpus_bounded:\d+:2/);
+});
+
+test('retrieval observation writes one receipt without running retention in the request path', async () => {
+  const writes: Array<{ sql: string; params: unknown[] }> = [];
+  const db = {
+    async query<T>(sql: string, params: unknown[] = []): Promise<T[]> {
+      writes.push({ sql, params });
+      return [];
+    },
+  };
+  const scope = { ...identity, runId: 'pending' };
+  await recordKnowledgeObservation(db, scope, {
+    component: 'lexical',
+    purpose: 'dynamic',
+    measurement: {
+      durationMs: 4, candidateCount: 7, corpusBytes: 120, chunkCacheHits: 3,
+      chunkCacheMisses: 4, selectedChunks: 2, semanticReplays: 0,
+    },
+  });
+  assert.equal(writes.length, 1);
+  assert.match(writes[0].sql, /^INSERT INTO context_retrieval_observations/);
+  assert.doesNotMatch(writes[0].sql, /DELETE|FOR UPDATE/i);
+  assert.deepEqual(writes[0].params.slice(1, 11),
+    ['card_runs', null, 'card', 'project', 1, 'lexical', 'dynamic', null, 'recorded', 4]);
+  assert.deepEqual(JSON.parse(String(writes[0].params[11])), {
+    lexicalCandidates: 7, lexicalCorpusBytes: 120, lexicalCacheHits: 3,
+    lexicalCacheMisses: 4, lexicalSelectedChunks: 2, semanticSelectionReplays: 0,
+  });
+});
+
+test('injected lexical engine and compatibility host preserve selection and fingerprint', async () => {
+  const {ProjectKnowledgeRetrieval}=await import('../application/knowledge-retrieval');
+  const {knowledgeLexicalEngine}=await import('./knowledge-lexical-loader');
+  const candidates=[candidate('a','calendário turmas de autorização'),candidate('b','calendário turmas abertas')];
+  const input={identity,query,candidates,policy,authorize:async()=>true};
+  const expected=await new ProjectKnowledgeRetriever().retrieve(input);
+  let rankingCalls=0;
+  const injected=new ProjectKnowledgeRetrieval({
+    ...knowledgeLexicalEngine,
+    rankLexical: (...args) => {
+      rankingCalls++;
+      return knowledgeLexicalEngine.rankLexical(...args);
+    },
+  });
+  assert.deepEqual(await injected.retrieve(input),expected);
+  assert.equal(rankingCalls,1);
+  assert.equal((await injected.retrieve({...input,authorize:async()=>false})).selected.length,0);
 });

@@ -44,3 +44,46 @@ test('DA structural phase validates bounded counts while preserving previous rec
  assert.deepEqual(validateArchitectureObservation(semantic),semantic);
  for(const changes of [{semanticReviewRequired:2},{semanticEquivalentSymbols:1},{semanticAvoidedReviews:1},{semanticEvaluatedCases:9},{structuralPairsReused:1}])assert.throws(()=>validateArchitectureObservation({...semantic,counters:{...semantic.counters,...changes}}));
 });
+
+test('CLI CPU requires both bounded integer counters and preserves measured zero', () => {
+  const base = observation.counters;
+  const counters = {...base,cliCpuUserMicros:14200,cliCpuSystemMicros:0};
+  assert.deepEqual(validateArchitectureObservation({...observation,counters}).counters,counters);
+  for (const invalid of [
+    {...base,cliCpuUserMicros:14200},
+    {...counters,cliCpuSystemMicros:null},
+    {...counters,cliCpuUserMicros:1.5},
+    {...counters,cliCpuSystemMicros:-1},
+    {...counters,cliCpuUserMicros:1_000_000_001},
+    {...counters,raw:'private'},
+  ]) {
+    assert.throws(() => validateArchitectureObservation({...observation,counters:invalid}));
+  }
+});
+
+test('CLI RSS and I/O validate independently and reject incomplete measurements', () => {
+  const base = observation.counters;
+  const counters = {...base,cliPeakRssKiB:12345,cliFilesystemInputs:0,cliFilesystemOutputs:16};
+  assert.deepEqual(validateArchitectureObservation({...observation,counters}).counters,counters);
+  for (const invalid of [
+    {...base,cliFilesystemInputs:0},
+    {...base,cliPeakRssKiB:0},
+    {...counters,cliFilesystemOutputs:null},
+    {...counters,cliFilesystemInputs:1.5},
+    {...counters,cliPeakRssKiB:-1},
+  ]) assert.throws(() => validateArchitectureObservation({...observation,counters:invalid}));
+});
+
+test('OKE index hash counters represent the complete projection and reject mismatched or foreign phases', ()=>{
+ const base={...observation,component:'oke',phase:'index_updated',counters:{indexedDocuments:2,chunks:7,reusedDocuments:1,updatedDocuments:1,skippedDocuments:0}};
+ assert.deepEqual(validateArchitectureObservation(base),base);
+ const measured={...base,counters:{...base.counters,hashedIndexChunks:0,reusedIndexChunkHashes:7}};
+ assert.deepEqual(validateArchitectureObservation(measured),measured);
+ for(const invalid of [
+  {...base,counters:{...base.counters,reusedIndexChunkHashes:7}},
+  {...measured,counters:{...measured.counters,hashedIndexChunks:null}},
+  {...measured,counters:{...measured.counters,reusedIndexChunkHashes:6}},
+  {...measured,counters:{...measured.counters,chunks:null}},
+  {...observation,counters:{...observation.counters,hashedIndexChunks:0,reusedIndexChunkHashes:7}},
+ ]) assert.throws(()=>validateArchitectureObservation(invalid));
+});

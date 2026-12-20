@@ -1,0 +1,104 @@
+{
+  "capturedAt": "2026-12-19T14:49:07.191595+00:00",
+  "base": "22abb1156df05b8af7f659da7fc1d2685575ef1b",
+  "coreGate": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-19T14:49:04.491Z",
+    "fingerprint": "bebcb684dbb8f9387b4f4c3b304ebbcfb70cf362224581f36fabb3b53fad4124",
+    "versions": {
+      "core": "1.19.215",
+      "ui": "1.5.1",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "22abb1156df05b8af7f659da7fc1d2685575ef1b"
+  },
+  "tests": {
+    "forge-app": {
+      "pass": 32,
+      "fail": 0,
+      "skipped": 0
+    },
+    "products-gastro-oceanica-app": {
+      "pass": 32,
+      "fail": 0,
+      "skipped": 0
+    },
+    "products-rumo-app": {
+      "pass": 32,
+      "fail": 0,
+      "skipped": 0
+    },
+    "workspace-app": {
+      "pass": 32,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "measurement": {
+    "source": "isolated PostgreSQL fixture",
+    "version": "18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)",
+    "operations": {
+      "baseline": {
+        "receipts": 100,
+        "requestDeletePlans": 100
+      },
+      "scheduled": {
+        "receipts": 100,
+        "requestDeletePlans": 0
+      }
+    },
+    "expiredBefore": 1001,
+    "expiredAfterEachBatch": [
+      1,
+      0
+    ],
+    "freshAfterEachBatch": [
+      100,
+      100
+    ]
+  },
+  "sourceHashes": {
+    "packages/orbit-core/src/execution/knowledge-observations.ts": "9968443c86182be09eb6f91854c15addeb58f54672611db9fd1e8eb5870f2e1f",
+    "packages/orbit-core/src/execution/knowledge-retrieval.spec.ts": "d36583e4dd027e92e61653d498571172f1ded9f9dff9120fc97563863828469e",
+    "packages/orbit-core/sql/migrations/329_context_retrieval_observations.sql": "448b069e5f88e0ce3533476359b921a83ad7f70dc9abe3ec614784b84e4cf6a3",
+    "packages/orbit-observability/src/runtime-resource-history.ts": "5f94c5508cc35dfbe4730674410c194894415e74e7fbfbd6585c900b93a40729",
+    "packages/orbit-observability/src/runtime-resource-history.spec.ts": "dfee707be52622d54eec19c3134317215f1de736f409ae9c43772d84681d73dd",
+    "packages/orbit-observability/sql/migrations/328_runtime_resource_samples.sql": "2ec590c2f60b85ca27f475e45788fdae920981ca6405e7cdb2a032ef40772f62"
+  },
+  "functional": [
+    {
+      "runtime": "dev",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json"
+    },
+    {
+      "runtime": "prod",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json"
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json"
+    },
+    {
+      "runtime": "rumo",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json"
+    }
+  ],
+  "desiredState": {
+    "discrepancies": 0,
+    "runtimeHealth": "aligned",
+    "observability": "available"
+  },
+  "limitations": [
+    "A medida conta planos executados de DELETE na fixture. Latência, CPU, E/S física e tokens não foram medidos neste recorte.",
+    "A limpeza agora depende da execução do amostrador. Em um intervalo de cinco minutos, cada instância elimina até mil observações vencidas. Acúmulo persistente pode exigir mais ciclos."
+  ]
+}

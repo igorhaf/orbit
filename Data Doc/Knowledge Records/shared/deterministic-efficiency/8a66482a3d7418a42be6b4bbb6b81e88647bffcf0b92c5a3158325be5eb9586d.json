@@ -1,0 +1,639 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "deterministic-efficiency",
+  "revision": 60,
+  "previousDigest": "6dfee32d6aba312d9ce665180b7efcaeb39bc7de76ee556f41278fe141385e9c",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-19T14:55:59.582Z",
+  "contentHash": "d6ce3e8e3ce5e00ceabe574cb01e23cafa78bc7bff97b58a16a59f51b46119f0",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g001-architecture-cli-cpu-shared-deterministic-efficiency",
+    "mode": "implementation",
+    "reviewFingerprint": "2150730ee3833b59af5de446b357268e2dbd3fa1b57ed1605748ac90f94dec68",
+    "reviewedAt": "2026-12-19T14:55:59.437Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "bd7e3def19a1bd4eb75a27e9f27c5dce796faae3d45ead58968fd37691fc45d8",
+    "requirementsHash": "ad2314716afe847bb109009db6089eee685c46a968fc1da58b155dc39a47ed5b",
+    "acceptanceHash": "6f5592aa2c828a10468e0e18c788f8fb0610df2f60b0ada420757e41d4ecbd74",
+    "limitationsHash": "76f5f566d7c4b2ed23f06fe344f61f841e02f1f5fedd00b9dc61c4b890624c7c",
+    "checks": [
+      {
+        "id": "54de7cac-06fc-4ce1-9aec-147631554fc6",
+        "evidenceHash": "aecaa03a914b66b7b682f1c77cea15efb014e88b14101053d7d670220058baa8",
+        "executedAt": "2026-12-19T14:55:59.318Z",
+        "sourceFingerprint": "c8d1cdb6d60dcafa73a4e3528791a5b3ac2f76006623e77ef474fa6b594c8ab5",
+        "status": "passed"
+      },
+      {
+        "id": "31b3153d-7473-4b95-9161-3ac6d3851b83",
+        "evidenceHash": "dd19a24ac67a14000e08b983ab46da2e70d8367be75cf2d25b7cdd054f06e448",
+        "executedAt": "2026-12-19T14:55:59.390Z",
+        "sourceFingerprint": "bd587a2cd980b9f6b879b98ce0a8979cf3aeda8ac30ac61511f2006dcefe9229",
+        "status": "passed"
+      }
+    ],
+    "commit": "22abb1156df05b8af7f659da7fc1d2685575ef1b",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-cards/src/cards-dependencies.ts",
+      "hash": "6028d21893a5ffda2e14841e6e1641feb89f2e1d13373d39cb9fba294f5d4b3b",
+      "previousHash": "6028d21893a5ffda2e14841e6e1641feb89f2e1d13373d39cb9fba294f5d4b3b",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-cards/src/cards-update.ts",
+      "hash": "690c7229f092103cc512db78002da65560c51915c892199de482a60957d50907",
+      "previousHash": "f2af7d54fe24b37e103feacee47b37bf4fe6824e01e30b495cc96f416c348c04",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/access/access-engine.ts",
+      "hash": "8448f28b1c3d8f8ba60760ab087716e977416a395bce7989ce3ed94710aff9ca",
+      "previousHash": "8448f28b1c3d8f8ba60760ab087716e977416a395bce7989ce3ed94710aff9ca",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/access/route-policy-audit.ts",
+      "hash": "9e6437412bdc403f0a7a1f83730709f563e138186322563498314efca45160b4",
+      "previousHash": "9e6437412bdc403f0a7a1f83730709f563e138186322563498314efca45160b4",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/dev-watch-core.mjs",
+      "hash": "19fc30df0e15b61ab3b6986bab67bfa8ba7fcef1c0ee89bc587eabef68275aba",
+      "previousHash": "19fc30df0e15b61ab3b6986bab67bfa8ba7fcef1c0ee89bc587eabef68275aba",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/domain/identifiers.ts",
+      "hash": "f6145769fe2102d2ddacc8eb1095d34c2d0e44f4aef313b2d68a1654c46b0a17",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/agent-resolution-policy.ts",
+      "hash": "ac09a370173eb6a37df989769cbca436a4121a63a35dcd2a68bd9586a35ade7c",
+      "previousHash": "69f0a4686f527c80b72ecde6e55f67db7fe3c1098134b80be5b67b9e29d63513",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/agent-resolution.ts",
+      "hash": "ac9925ce549b5443fac02da882fcb0711c19f570c4055233ff6c1654de9a3dfb",
+      "previousHash": "2a320bbb011af909b9a6a8e96328495ef76b0d6c6e05d34943ea04a5f0736446",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge.ts",
+      "hash": "c19e1ad33ac0b1545436f935224af0d0876e7d94870d79546fb32d61628d348e",
+      "previousHash": "c19e1ad33ac0b1545436f935224af0d0876e7d94870d79546fb32d61628d348e",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/discovery-editorial-observation.ts",
+      "hash": "e32cc7374685ece85892e174877f9ef92dd89bff1125489ecff748f0c701cbb4",
+      "previousHash": "e32cc7374685ece85892e174877f9ef92dd89bff1125489ecff748f0c701cbb4",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution-decision.ts",
+      "hash": "6c0a0770af1a0a321ea9bc9985cf05a4b18add03906098db3ced92f166259e3e",
+      "previousHash": "e60eb8721e5f935e9767e76ecaa3746f0dd8ad19e8bfaba60a310c7524c8643d",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/file-scope.ts",
+      "hash": "9e303ed1f6cadb479faa4f15e0a18b9839dc1a2d8236b9839814273b328446f0",
+      "previousHash": "45e4863dccc70990c196ea47c33a64bc74a9a5dc10a2cf41d569efef10a4766d",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-bridge.ts",
+      "hash": "211fd4876e2198e7ad928d7862cdb7bde0f081db6f29cd026271293f99686ff2",
+      "previousHash": "b38c2d0711fdce90374fbc19416fde05f260586610bb3b45a0057aa334d7becb",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-graph.ts",
+      "hash": "737aa23b1c05b60d92942bee8ac6ca092af2f15911e64e13bfe35a0168d76c00",
+      "previousHash": "737aa23b1c05b60d92942bee8ac6ca092af2f15911e64e13bfe35a0168d76c00",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+      "hash": "44f699ff04a52a9b0d6ff516e8c9a0a445e9f01ebff66b38b32f2aa09fe9a647",
+      "previousHash": "4b47099404c264cdbd4394b764f447e05018854aea9107c3b75c4daa6a0ee4da",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-observations.ts",
+      "hash": "9968443c86182be09eb6f91854c15addeb58f54672611db9fd1e8eb5870f2e1f",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-record-contract.js",
+      "hash": "4ee457cde4dda637fd176eb749289cb859d503d59e4b09e84cdd2f8e611114a5",
+      "previousHash": "4ee457cde4dda637fd176eb749289cb859d503d59e4b09e84cdd2f8e611114a5",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-record-host.ts",
+      "hash": "c134da95854aa77e592d8a0cca6df83bcb5cf9b39334cbb446fd30cf3d71d6a7",
+      "previousHash": "650d5b3d26bdac065753faa7383773a26bf000ae1d0a265e1882e90cf9528133",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+      "hash": "abb8621277286fd29d1a491f88c6a6fb1c6380bf488227e841efd19d135dd390",
+      "previousHash": "e9f0540c6c07c71def787c6fb6b09d58ff48b35a2709f601b88b1c87862bf06c",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-semantics.ts",
+      "hash": "293fe75413a7a59fcaecc97c192d73d27d16981feaee9262b0b24eea023a410b",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "hash": "3bd3ea36d1d9406c2cfc61ae2edf786e6fb46ee8fd7161f4106c735c1d969edb",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/process-resource-contract.ts",
+      "hash": "af420a9fa15e7651e05c3067fd024296ec0e59bf99ace95a31efe851cc5898f1",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/project-registry.ts",
+      "hash": "247cbe8c5ac4f254215e79a346db297e78a79cd35ebd10631530054de5a30c36",
+      "previousHash": "a39140ccf0f77d1c4e1c6b8cbf77dd64191a49d33f72476bdba69cf67f05b7f8",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/registries.ts",
+      "hash": "ff8d69551e2cdc57722b3e8172f73733377ad4a07b98b5e97f88abdebb840c63",
+      "previousHash": "5cd59eedc69dd98bf21aa975a97a7d4f960ddd3af15275c247321cb4937dac75",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/token-budget.ts",
+      "hash": "cdf2a07a824cfd607e48bc05591406791a485b4e125f19e86e66f20e1f317e8d",
+      "previousHash": "6ef2b1881b7d7e6070df7de92a4c8c2d13b5beaafb826d776cc327c017c1b89c",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/monitoring.ts",
+      "hash": "370919f30d828b55c79a3b275f149795ff7b57a4c7cfc32103429c65ea13d5f8",
+      "previousHash": "370919f30d828b55c79a3b275f149795ff7b57a4c7cfc32103429c65ea13d5f8",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/orbit-architecture-prompt.ts",
+      "hash": "ac2e51acf9c87a34adeacea50762bb923610f4fce51598e1325b6715278463da",
+      "previousHash": "952d89f5cd585da04966536339f712e18e98827a2313a30a8e591cbcc18427d4",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai-port.ts",
+      "hash": "370b9a55ccefa22f3fc61043adf69fdac725ed9341450bcb131b342f8bf07d42",
+      "previousHash": "366fc1c2a09680162fd917721e7c52cce3eae7bdfb4aed618915e473944af517",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+      "hash": "affbff0d8a6fbeb3b363266d8be19a3e6e8ba6c7b2790061afd73d6e4a5214a3",
+      "previousHash": "ad2d7be990ef4c9368bce8bcf89f1f099658015e0f4ce28ec51db1f89ee897d9",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
+      "hash": "77dcc00256ca5b055c0e09835eeeb6a9f83490a87e67ee493ecdbfa5d9ed7c12",
+      "previousHash": "79076394801a9934db1df144bee830131ed54885fb0e3bd5103e714ae515374e",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+      "hash": "2bb370382263e99de3f77d23f0089a750eab205e92516548f063139006146da4",
+      "previousHash": "2bb370382263e99de3f77d23f0089a750eab205e92516548f063139006146da4",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+      "hash": "3322321572a2075f63493b89fc69c596b0c9042935616245495e958bc654f3ad",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22",
+      "previousHash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/integration-observation-collector.ts",
+      "hash": "796330b8532a72b0d7f3513c1cdc919d1a286778cf71e6f5fa8abe691de58f65",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/runtime-resource-history.ts",
+      "hash": "5f94c5508cc35dfbe4730674410c194894415e74e7fbfbd6585c900b93a40729",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+      "hash": "f7d386101c0a60523626744f56fd3dd2da6e3e97e20d43e969d8469bf0439a95",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-configuration.ts",
+      "hash": "059e7313968ee503788ae6c41ad41fad5669dc623fa5f99df77091dfd8128b8a",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "hash": "e8384050cc92a677fb752131d48bcb083a42a5f3c4ce13684760b92a401d27b9",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
+      "hash": "b1948d34426ac38cd646eaf6e0f371f1ac33bc9e2de99657a84e9b7ca59f2a7d",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-queue.ts",
+      "hash": "ce32dfba121cfe16d3f5e0c784dff3022072660b12a74fa0c018e731bb1de393",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-store.ts",
+      "hash": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-ui/src/lib/api-contract.ts",
+      "hash": "2fd0d33b45a7e2124f529274edcf2a21878c288361479d7799225b12242f860e",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/catalog.mjs",
+      "hash": "b7361470bfb0ec32f76d7e609056d27635b448a897f9af08f6ec138b8eb21802",
+      "previousHash": "9f3d4610638046714bf884b156fed719d43289a134adbfd76eaac6546e3704b5",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/cli.mjs",
+      "hash": "8ddb2a5ad5c20501e2ce9a6f90e22473d82794c8538b5807eb9ad14fcea2ef25",
+      "previousHash": "111e21e2d27a5eb053a6fbb1ed257700fc818d432bddb43fe60098cea0706687",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/consistency.mjs",
+      "hash": "6c30715af3341aae99e08ee7774ac439402cb16d36a4c508225a633bce20206d",
+      "previousHash": "6c30715af3341aae99e08ee7774ac439402cb16d36a4c508225a633bce20206d",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/core-environment.mjs",
+      "hash": "ba2187bbc5834bcb7acaed1c22279d2a3cea0366934ec592f10a81f33fd68f0b",
+      "previousHash": "ba2187bbc5834bcb7acaed1c22279d2a3cea0366934ec592f10a81f33fd68f0b",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/dependency-cycles.mjs",
+      "hash": "ee42b1ed69d263f3ae2f3728619d9a3192aedcbe7a3e0468bf673955d3765513",
+      "previousHash": "f16058f5077df53eb06912b9e12e60afc72fba1771a90e47f3f739bfadeaed9d",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/functional-catalog.mjs",
+      "hash": "cd40ac63b92bbc2dd35080bda585d604a6e03677581e81bcf45af967bddda11a",
+      "previousHash": "be447af5791dea6908f4361737dd8c4243b076f1995ed2629d4ee0ddeae76df0",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/knowledge-bank.mjs",
+      "hash": "3e2d908d5c09e3e5da0c3e4cf67be1ca0cce4a9cb405580defb6670d1fc6ce70",
+      "previousHash": "3e2d908d5c09e3e5da0c3e4cf67be1ca0cce4a9cb405580defb6670d1fc6ce70",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/knowledge.mjs",
+      "hash": "599b6d8f8e43756abe85a73ea9ab105b4d1824ae47d81b86eb57442633044929",
+      "previousHash": "81b7628d371ca85e52f925b1361cbe8fc3c5b6780b3df31b31674da445d168fa",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/local-embeddings.postgres.test.mjs",
+      "hash": "ea2bdc44e9a6ee9a952f1ede467a0209b3fb1fdfee1083074a4043adfedd4bb7",
+      "previousHash": "ea2bdc44e9a6ee9a952f1ede467a0209b3fb1fdfee1083074a4043adfedd4bb7",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/observability.mjs",
+      "hash": "6fc530ba88217e90b3f25a62636f2dc51c7b65ed4e8d81ed1d2801a924f294a4",
+      "previousHash": "422b883481f00ba7020f5affc4c6eb1a2117f6a21ffcdd430df54a89e55bd555",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/predicate-diff.mjs",
+      "hash": "aa62fcf07e353d821e110950a35eab706e5f056c10a83c935ef39b6a0356e383",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/regression.mjs",
+      "hash": "4a2ec8e0c1e6fcbb334cb5737cbd2eb4686485b3bfe69880ea9d763ff97332af",
+      "previousHash": "4a2ec8e0c1e6fcbb334cb5737cbd2eb4686485b3bfe69880ea9d763ff97332af",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/regression.test.mjs",
+      "hash": "0399945483f865777e0baa9ea4ce7cde8df597366c980f0383f6fa6f108cfbe0",
+      "previousHash": "0399945483f865777e0baa9ea4ce7cde8df597366c980f0383f6fa6f108cfbe0",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/workflow.mjs",
+      "hash": "91ef6a92639b7f5f7f4f5e4eb061f29c1d1cedcba50d699c6c549ed8faf799f2",
+      "previousHash": "c3768a1b46e5c3437c6f2ec5cdb978c99f94cf453676b19f6c20dd2b93605d84",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_CLI_CPU_EVIDENCE.json",
+      "hash": "df20607607a788e30e50630d5944376ed2e5c3ad5e8b69dc1ce4bb8e5ea4c0b5"
+    },
+    {
+      "path": "Data Doc/GOAL_001_FUNCTIONAL_ROUTE_PRESERVATION_EVIDENCE.json",
+      "hash": "5e0462e91f4d7f82125adb37c8833a60d0b6296ef62a03bafcc2455e2a345e92"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json",
+      "hash": "925add671431bb264a38f1332e1acd12ffd66ed2e5cbccb8c27da0d1bc596bbd"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_TRANSPORT_OBSERVABILITY_EVIDENCE.json",
+      "hash": "03e191f5703f13b7a03e7cf800dd344001971984c86acf087193a5be930a7743"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTERACTIVE_CUMULATIVE_BUDGET_EVIDENCE.json",
+      "hash": "722aa0e45ebb6d3e9b768475c613a0bf769a6fc3f2dcf8aea3212d27b2fe0585"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json",
+      "hash": "328725daadc4e11c00a4a8d82c064e007e4a58eeb07e3ff1b60150597e7a7f75"
+    },
+    {
+      "path": "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json",
+      "hash": "0836caa114deee7212dbe34f0ac4c80232eafe74f41fd20ddc18f8ce89b5eba2"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LIFECYCLE_CONTRACT_EFFICIENCY_RECEIPT.json",
+      "hash": "ce68a6336ca17fbaafa374125dec8eda1ca866b9cf1d6a686964ad26d0d3e20f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+      "hash": "13a4438c99a13641e4361bfd847d9e2a4d4a4732f8cff7208964b83fc0a22797"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EFFICIENCY_RECEIPT.json",
+      "hash": "325c4ac9de6d1411133af0f40410f6a54128388e983235d22d14c416e9c155e7"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OBSERVABILITY_FILTERS_EVIDENCE.json",
+      "hash": "dc23f7ab35e0b074a5987be8c045762685f43db9d1c232a4bb7a72dc39e43b52"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json",
+      "hash": "d5f971288c7092dbe197e90e62976a7cb460d1cfc9c7f32cc4d7784bab41616e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_GATE_RECEIPT.json",
+      "hash": "168186aeb49e321f3b459c43dc9e6e6c84b0cb8c58bcd03dc17e1232d2f1f9ee"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCE_KNOWLEDGE_EQUIVALENCE_EVIDENCE.json",
+      "hash": "92cd2473b8755f1b83e52e42658b29bf57a845f2d3f4192e64ab3b05e9432c04"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+      "hash": "a65218f2f0271d605d2f64c953129429c7cd94ab4745d613fd5e5f93a57c67c3"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_CONTRACT_INVENTORY_EVIDENCE.json",
+      "hash": "a86f89df9ab52b212391fa14d97ed4859a157f330a6d6676f5714134ad87fec8"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json",
+      "hash": "a277905d28681d48eabe75d075e7d40fd191d0dc943850f9ebcd9b571e31557e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_GATE_RECEIPT.json",
+      "hash": "a8a323824c3f2b644d7be7167a21e6a99844233c8250ef1988ff599f02aacba8"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
+      "hash": "fccfd0b3a2f3ddf47327d0a66dde120f91e6f3fe36d484afc54c47f7e1943e7f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json",
+      "hash": "760a8069c7c01b84177a2b177e11e49d6a9b2d9c80b6f8d5ad708f298d8f338f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json",
+      "hash": "fad6045a364f82e97e6440ae30bfdb0a46f32b58966b2fac1ea7d0a39ee5ad93"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json",
+      "hash": "1cc2bf8e4251c2ee3479809b20f0c08d960a47c6ab99c9b167ab42e59ce2f46e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json",
+      "hash": "eebd532a08983dd91e4b25900e47e43ef7de5afd1d382b9c4f61812f03cce239"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json",
+      "hash": "9842237d5b7e246cf9d3826467264e54e32048cc5f16acbbe5e683521714e68b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json",
+      "hash": "cb57421c0615204810722a7f837cd7f6638e0ed63555ddb2ff60fc0ff185ae48"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_QUEUE_EVIDENCE.json",
+      "hash": "50ee6c4ab57092a8d2297c9b0b293ac82f5701e9e7e5b06b22fa74300b52bdba"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PUBLIC_CONTRACT_INVENTORY_EVIDENCE.json",
+      "hash": "a7ddac0100813f1ae3bbb73c74aebfee0d2d4b94205e01db61041cebbcc64e43"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PUBLIC_CONTRACT_WORKFLOW_RECEIPT.json",
+      "hash": "a22f3db848ac75b0aa5c505a76b91a1e313cabac9be098bfe021d6e4607285ef"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_FUNCTIONAL_KR_RECEIPT.json",
+      "hash": "e69480338941bd4944856db02c8ddbea7221e3e699d69251060892e39b54e518"
+    },
+    {
+      "path": "Data Doc/GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json",
+      "hash": "2bfb40ea57409e048dc52d889f6a39998debd8813494b34279ab9ec87d1c457a"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json",
+      "hash": "00bff67d4b4235e3826134089ee506d65fc401108dd482675b47c4040d197db5"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RETRIEVAL_RETENTION_EVIDENCE.json",
+      "hash": "f5dfbe44d4d6aae249e32de2be140248c2656ed617ac703c404129d76a5fcf9b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ROUTE_POLICY_AUDIT_EVIDENCE.json",
+      "hash": "a85648d40784f0f5cc0cfcc4e62b891d761e5eb98135501980daaf2d4e301c11"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json",
+      "hash": "c048c447b06b2a70c397f3065ab6f55658893c1ca73a50fd4bb58ab1a2728395"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
+      "hash": "5f5869b1aee152f1b3a28ec0e2f43db081335dad74441e46c3950b7907534b9f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json",
+      "hash": "08887d861bbac041e4d4e46d0a12700f7b8d5f78306f15e0fdbc12b1b37c8225"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_DIFF_EVIDENCE.json",
+      "hash": "80905dc4c72ee90e21d0a5e584eb4dd6df379abfa445be144bc5a1367dcfa20b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_RETRIEVAL_EVIDENCE.json",
+      "hash": "be16c47e1ab9abb963e17af05967c3c027b65c55e566d670f2f83d80c8f181f8"
+    },
+    {
+      "path": "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json",
+      "hash": "55511a9874024d056c5b046edb1b9dadc2501b17ee6ae85016109463f7cc5120"
+    },
+    {
+      "path": "Data Doc/GOAL_001_TOOL_RESOURCE_OBSERVATION_EVIDENCE.json",
+      "hash": "ac420930cd7775c9f0425399dcf1cff451ff4c370953664107b0d4a261d3611e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json",
+      "hash": "5c1cb8930d83573eb41627c357ef8480b520f31d693a017cf61e5216d42d3640"
+    },
+    {
+      "path": "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_EVIDENCE.json",
+      "hash": "e0530ea101f4c9ec21f3df40d312b4e19e99acf111367f1e6d7addcb134f7952"
+    },
+    {
+      "path": "Data Doc/GOAL_001_VERSIONED_KNOWLEDGE_GATE_RECEIPT.json",
+      "hash": "70175aa0966307634ac53e93c90e525faa58b89ad4ed8c2b514b8a2b1a9e6bf9"
+    }
+  ],
+  "statements": [
+    "Registro da revisão 35: Registro da revisão 34: Registro da revisão 33: Registro da revisão 32: Registro da revisão 31: Registro da revisão 30: Registro da revisão 29: Registro da revisão 28: Registro da revisão 27: Registro da revisão 26: Registro da revisão 25: Registro da revisão 24: Registro da revisão 23: Registro da revisão 22: Registro da revisão 21: Registro da revisão 20: Registro da revisão 19: O comparador de eficiência aceita as 30 medições versionadas do registro e conserva reduções indeterminadas para baseline zero. Os 2.464 caminhos do inventário atual reutilizam 1.706 análises, com 758 análises únicas (69,24% menos chamadas). A inicialização PostgreSQL descartável observou 18,43 s para 0,77 s, com limites explícitos. O CLI regression captura fingerprint e separa recibos e skips; o modo suplementar evitou 28 casos repetidos e o reteste web exclusivo executou 53 de 163 casos; cenários de tokens não são cobrança medida. O planejamento interativo Forge passou a usar o TBM na etapa interactive-planning, validando a estimativa textual visível e registrando diferenças de totais cumulativos do protocolo App Server com referência de thread e turno. Ausência de baseline permanece desconhecida, e consumo excedido solicita uma interrupção única. O gateway foi testado com transporte simulado; a medição de uma conversa real continua pendente. A estimativa evita despacho quando excede a política e o registro de consumo permanece explícito para o provedor simulado. Os dois pontos calculados sem mapeamento manual passam a zero por declaração de candidatos; cinco destinos válidos. Não mede tokens de provedor. Capacidades de runtime e identificadores passaram a módulos puros de domínio, sem imports de framework ou filesystem. A fachada preserva as 18 funções públicas e exceções existentes. Os resultados dos testes de Forge e Gastro e quatro typechecks foram preservados. O inventário identificou 2.598 de 4.120 nós com responsabilidade, zero ciclos e violações. Duas fontes UI foram revisadas como apresentação e os módulos puros têm diretório de domínio. As fachadas mistas permanecem sob revisão. O OAM real passou a expor sete contadores de leitura e reutilização dos recibos locais. Na janela de 720 horas houve 621 bytes lidos em três inspeções, 5.298 de 7.626 análises reaproveitadas e 622 de 1.009 observações reaproveitadas. A regressão PostgreSQL preservou escopo e desconhecidos, com quatro fontes disponíveis no OAM. O PCE separa mudanças de recibo com material revisado idêntico de alterações efetivas de afirmações ou referências. O histórico íntegro fornece hashes exatos ligados aos digests da baseline e observação; duas revisões desnecessárias foram evitadas por host Forge e Workspace, com duas mudanças efetivas preservadas. Fontes indisponíveis continuam a bloquear a conciliação. A comparação usa a regra anterior baseada exclusivamente no digest como cenário determinístico e registra quatro versões evitadas, sem estimar economia de tokens. O Context Compactor preserva material obrigatório e seleções já entregues, preenchendo a capacidade restante com recortes lexicais e ranqueamento semântico autorizado de trechos literais. A prova com modelo local real reduziu um bloco de 955 para 181 bytes estimados; a captura é reaplicada sem novas consultas ao provedor. A telemetria do manifesto persiste oito contadores de volume e método, com escopo filtrado. O requisito 21 foi validado e a cobertura principal avançou para 55/67. O registro de economia mede bytes de material renderizado e duas consultas locais evitadas no replay, sem inferir tokens faturados.",
+    "Registro da revisão 35: Registro da revisão 34: Registro da revisão 33: Registro da revisão 32: Registro da revisão 31: Registro da revisão 30: Registro da revisão 29: Registro da revisão 28: Registro da revisão 27: Registro da revisão 26: Registro da revisão 25: Registro da revisão 24: Registro da revisão 23: Registro da revisão 22: Registro da revisão 21: Registro da revisão 20: O inventário de ciclos da baseline observou 212 arquivos físicos, com 71 análises TypeScript únicas e 141 reutilizações (66,51% menos operações nesse recorte). O comparador de eficiência registra a medição sem atribuir uma contagem de tokens faturáveis. Duas cópias idênticas do sincronizador Trello foram reduzidas a uma fonte canônica. Scanner de catálogo detecta reexportações estáticas de valores por fachada. A economia de locais de implementação é de 50%, sem medição de tokens faturados.",
+    "Registro da revisão 35: Registro da revisão 34: Registro da revisão 33: Registro da revisão 32: Registro da revisão 31: Registro da revisão 30: Registro da revisão 29: Registro da revisão 28: Registro da revisão 27: Registro da revisão 26: Registro da revisão 25: Registro da revisão 24: Registro da revisão 23: Registro da revisão 22: Registro da revisão 21: O PCR reúsa uma observação para referências que pertencem a várias categorias: 82 vínculos declarados em cinco escopos foram deduplicados em 55 fontes únicas, estimando 32,93% menos operações nesse cenário. O número de tokens faturáveis continua sem medição equivalente. As quatro cópias de composição de fonte e bloco foram reduzidas a uma implementação, com 12 comparações de igualdade. Os metadados de conhecimento são calculados uma vez por compilação. As medidas são contagens de operações.",
+    "Registro da revisão 35: Registro da revisão 34: Registro da revisão 33: Registro da revisão 32: Registro da revisão 31: Registro da revisão 30: Registro da revisão 29: Registro da revisão 28: Registro da revisão 27: Registro da revisão 26: Registro da revisão 25: Registro da revisão 24: Registro da revisão 23: Registro da revisão 22: O inventário focal com o mesmo sourceFingerprint e relações completas do arquivo reduziu 11.653 para 2.583 bytes de resposta JSON compacta (77,83%). O registro de eficiência aceita a unidade bytes. Não foi medido um baseline de tokens de IA. A análise real de 177 arquivos reaproveitou 140 pares, reduzindo 1042 entradas de revisão para 221 grupos, e avaliou cinco células únicas de 25 cobertas. São contagens determinísticas, sem medição de tokens faturados. A colaboração recebe o executor e os tipos do contrato público de IA. Codex implementa as portas de IA e mantém aliases dos tipos públicos anteriores. Prompts depende de PromptExecutor e DTOs de Core. A preparação e a persistência permanecem sob a responsabilidade do host. O inventário classifica a composição Nest da IA como adaptador, a seleção de modelo do Rumo como domínio e a assistência OLX como aplicação. As regras de ciclos e fronteiras seguem ativas.",
+    "Registro da revisão 35: Registro da revisão 34: Registro da revisão 33: Registro da revisão 32: Registro da revisão 31: Registro da revisão 30: Registro da revisão 29: Registro da revisão 28: Registro da revisão 27: Registro da revisão 26: Registro da revisão 25: Registro da revisão 24: Registro da revisão 23: A verificação coordenada de arquivos mantém digest fora do escopo e processa grandes arquivos por stream, retendo corpo apenas do escopo autorizado. O arquivo sintético de 105 MB passou, e alteração indevida continuou detectada. O corpus lexical usa limite seletivo, sem falhar pelo número de trechos. A migração determinística verificou 198 fontes e sincronizou 350 projeções, preservando 81 declarações do cliente. O planejamento elimina 929 revisões físicas repetidas nos grupos restantes; contagens de operações, sem medição de tokens.",
+    "Registro da revisão 35: Registro da revisão 34: Registro da revisão 33: Registro da revisão 32: Registro da revisão 31: Registro da revisão 30: Registro da revisão 29: Registro da revisão 28: Registro da revisão 27: Registro da revisão 26: Registro da revisão 25: Registro da revisão 24: O fluxo genérico de edição diminuiu de quatro implementações para uma, redução determinística de 75% nos pontos de alteração manual. Foram removidas 382 linhas duplicadas dos hosts, substituídas por 54 de composição e 130 canônicas. O plugin Prompts 1.0.30 centraliza admissão, coordenação física, revalidação do contexto, streaming, finalização, cancelamento e resposta de prompts, compartilhados pelas quatro fachadas. A prova com PostgreSQL descartável confirmou admissão única, duas etapas da mesma sessão e manifestos, cancelamento anterior ao provedor e proteção de worker. Dois lotes de 101 fragmentos geraram duas gravações de saída; antes a fonte programava 101 gravações por lote. Eventos de streaming permaneceram individuais. A comparação é de operações e não de tokens medidos.",
+    "Registro da revisão 35: Registro da revisão 34: Registro da revisão 33: Registro da revisão 32: Registro da revisão 31: Registro da revisão 30: Registro da revisão 29: Registro da revisão 28: Registro da revisão 27: Registro da revisão 26: Registro da revisão 25: O planejamento de cobertura recebe escopo principal ou subetapas, conserva a autorização de leitura e processo e retorna contagens separadas. O broker confirmou 67 requisitos principais e 104 subetapas. A captura de escopo divulga contagem e volume de arquivos resumidos por hash e conteúdo retido, além de duração, respeitando o orçamento de evidência. A fixture de 105 MiB manteve cinco bytes autorizados no resultado e detectou modificação fora da área permitida. DA e PCE reconhecem a proveniência declarada do modelo de domínio, propagam impacto para os artefatos gerados e consumidores estáticos e sinalizam hashes divergentes para análise. A fixture confirma seleção localizada, e a revisão semântica permanece explícita.",
+    "Registro da revisão 35: Registro da revisão 34: Registro da revisão 33: Registro da revisão 32: Registro da revisão 31: Registro da revisão 30: Registro da revisão 29: Registro da revisão 28: Registro da revisão 27: Registro da revisão 26: O inventário declara cópias de texto equivalentes no mesmo caminho por SHA-256 e exclui projeções já registradas. Doze fontes canônicas governam 33 alvos com bytes preservados; a redução de pontos de manutenção da amostra é 63,64%. O broker lê somente cópias no projeto autorizado e as restantes exigem revisão de propriedade. A seleção e admissão do revisor são determinísticas. Em cinco cenários PostgreSQL com provedor simulado, quatro evitaram uma chamada adicional; o consumo externo real não foi medido. O registro de eficiência histórica mantém suas medições. O recibo de recuperação contextual executa somente a inserção. O amostrador periódico mantém a limpeza de 30 dias em lotes de até 1.000 linhas. O ensaio isolado preservou os registros recentes e confirmou zero planos de exclusão na gravação de 100 recibos.",
+    "Registro da revisão 35: Registro da revisão 34: Registro da revisão 33: Registro da revisão 32: Registro da revisão 31: Registro da revisão 30: Registro da revisão 29: Registro da revisão 28: Registro da revisão 27: O inventário ampliado reconhece migrations SQL como infraestrutura pela declaração de diretório e cinco módulos canônicos foram revisados. São 2.550 de 4.100 nós classificados, com 1.550 ainda mistos ou sem papel; os gates de ciclos e fronteiras declaradas estão aprovados. A gramática normativa resolve equivalência e conflito sem consulta a modelo. O E5 local recebeu cinco afirmações em uma chamada real em fixture, com zero chamada adicional na repetição idêntica. O fixture de 101 solicitações demonstra coalescência em um lote. Lote de 128 recibos exercitado no coletor, uma inserção em comparação com cenário de 128 inserções individuais (99,22% menos chamadas). É comparação de operações, não de tokens faturados. Pluggy reaproveita serialização de autenticação nas tentativas.",
+    "Registro da revisão 35: Registro da revisão 34: Registro da revisão 33: Registro da revisão 32: Registro da revisão 31: Registro da revisão 30: Registro da revisão 29: Registro da revisão 28: A consulta global de observabilidade coleta memória e CPU reais dos quatro processos Node de API; consultas filtradas omitem medidas globais. O Workspace calcula CPU média entre amostras contínuas e taxas médias por conexão, com ausência explícita de medidas. A prova autenticada confirma quatro fontes e sete relações com recibos. O inventário identifica módulos exclusivamente de tipos e agrupa 1.495 ocorrências sem papel identificado em 453 grupos de responsabilidade por projeção verificada (69,7% menos locais de revisão). A ferramenta local retorna o grupo dentro do escopo autorizado; o papel das implementações mistas requer avaliação. O ponto de entrada CLI inicia a leitura de CPU sob solicitação de observação de impacto, estado ou conhecimento. O cálculo evita atribuir o consumo do banco, APIs ou subprocessos.",
+    "Registro da revisão 35: Registro da revisão 34: Registro da revisão 33: Registro da revisão 32: Registro da revisão 31: Registro da revisão 30: Registro da revisão 29: O planejador de revisão OKE agrupa fontes obsoletas por caminho e hashes esperados/observados, mantém versões de referência distintas e retorna apenas metadados. Na observação equivalem 45 referências a 11 revisões de fonte e 775.710 bytes de inventário a 18.145 bytes de plano integral. A ação foi executada por Card técnico sem modelo, com recibo OAM observado e configuração da fixture restaurada. Dois manifests de pacote passaram de 85755 para 761 bytes de material candidato, redução de 99,11%, com hash integral preservado. Esta medição de bytes não constitui consumo faturado de tokens. Quatro implementações do ajuste de IA do quadro foram reduzidas a uma fonte canônica. As fachadas foram reduzidas de 2304 a 1658 linhas, contagem de código que não mede tokens.",
+    "Registro da revisão 35: Registro da revisão 34: Registro da revisão 33: Registro da revisão 32: Registro da revisão 31: Registro da revisão 30: O CLI preserva os 23 comandos e 18 módulos, com carregadores preguiçosos de importações literais reconhecidas pelo analisador; 18 arestas foram acrescentadas e os gates de ciclos e fronteiras passaram. A medida verificável de redução do mapeamento manual de destinos do CLI é 18 para zero; não mede tokens reais. A consulta de histórico de recursos tem cache single-flight de 60 segundos, com uma consulta para 101 chamadas concorrentes no fixture, em comparação com uma consulta individual por chamada. A coleta tem um bucket de cinco minutos por processo e retenção de 30 dias, sem inferência de economia de tokens. Nove pontos Google/Microsoft compartilham o medidor de JSON. Relatórios de perdas mantêm um identificador para reenvio idempotente.",
+    "Registro da revisão 35: Registro da revisão 34: Registro da revisão 33: Registro da revisão 32: Registro da revisão 31: A atualização funcional sem a opção de rotas reutiliza a matriz anteriormente referenciada por cada catálogo, validando-a novamente. A primeira atualização do lote havia removido as rotas derivadas; a matriz foi restaurada e as associações verificadas em todos os produtos. A repetição reutilizou os quatro catálogos integralmente e a verificação de fontes aprovou os quatro. A admissão interativa usa consulta única de metadados para histórico e baseline, dispensando consulta na primeira tentativa. A fixture de banco e a de gateway confirmaram a exclusão de recusas, o bloqueio de saldo ou tentativas e de falha de persistência sem chamada externa. BackupService.options reutiliza a lista de conexões do proprietário durante a chamada. Na fixture com Drive habilitado as leituras passaram de quatro para duas com resposta idêntica.",
+    "Registro da revisão 35: Registro da revisão 34: Registro da revisão 33: Registro da revisão 32: A comparação de três solicitações sintéticas equivalentes ao provedor simulado observou três despachos sem limite e dois com bloqueio prévio. Nenhum token de provedor real foi consumido. Em 101 gatilhos concorrentes equivalentes, o método de baseline executado iniciou 101 ciclos de despacho e o novo plugin iniciou um. A economia desta operação é 99,01%, sem inferir consumo de tokens, I/O físico ou latência de produção. Os recibos de recuperação contextual registram trabalho lexical e vetorial, cache, latência, volume, seleção, requisições e modelo E5. A prova E5 local e PostgreSQL descartável confirmou dois hits de cache e redução de duas para uma requisição na repetição, com impressão digital idêntica. As medições observadas foram registradas em operações, sem atribuir economia de tokens ao provedor.",
+    "Registro da revisão 35: Registro da revisão 34: Registro da revisão 33: A assistência documental Rumo OLX recebe sete parágrafos pertinentes do contrato canônico revisado. O perfil explícito é aceito apenas no runtime Rumo e para texto documental sem ferramentas. Mudança de hash do contrato retorna automaticamente à política integral. A fixture entregou o mesmo pedido com 39.901 e 4.056 bytes, redução de 89,83%, sem medir tokens reais ou qualidade de modelo. O orçamento registra hashes e bytes da política entregue. Na medição local equivalente, quatro pares de catálogos autenticados levaram 2,040 s em sequência e 0,386 s concorrentemente, redução observada de 81,08%; cada runtime reutilizou uma autenticação. O registro informa tempo observado e não tokens. O DA comprova decisões puras de switch literal e comparações com parâmetros finitos. A observação real dos cinco arquivos encaminhou nove símbolos à revisão.",
+    "A revisão 59 (6dfee32d6aba312d9ce665180b7efcaeb39bc7de76ee556f41278fe141385e9c) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "8a66482a3d7418a42be6b4bbb6b81e88647bffcf0b92c5a3158325be5eb9586d"
+}

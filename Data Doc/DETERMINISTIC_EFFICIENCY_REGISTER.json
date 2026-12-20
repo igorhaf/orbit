@@ -763,6 +763,83 @@
       "evidence": [
         "Data Doc/GOAL_001_BACKUP_PORTS_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "retrieval-telemetry-request-prune-plans",
+      "scope": "Planos de exclusão executados no caminho de 100 gravações de recibos de recuperação contextual, em PostgreSQL isolado.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 100,
+      "after": 0,
+      "evidence": [
+        "Data Doc/GOAL_001_RETRIEVAL_RETENTION_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "knowledge-index-unchanged-documents-elapsed",
+      "scope": "Mediana de cinco processos por variante ao verificar 900 documentos sintéticos iguais com o índice SQLite aquecido.",
+      "unit": "seconds",
+      "basis": "observed",
+      "before": 0.30522395799999996,
+      "after": 0.234202856,
+      "evidence": [
+        "Data Doc/GOAL_001_INDEX_REUSE_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "knowledge-index-unchanged-documents-peak-rss",
+      "scope": "Mediana do pico RSS do Node ao verificar 900 documentos sintéticos iguais, convertida de KiB em bytes.",
+      "unit": "bytes",
+      "basis": "observed",
+      "before": 173486080,
+      "after": 116330496,
+      "evidence": [
+        "Data Doc/GOAL_001_INDEX_REUSE_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "knowledge-index-unchanged-json-serialized-bytes",
+      "scope": "Tamanho lógico do JSON substituído em uma indexação de 900 documentos sintéticos sem mudanças.",
+      "unit": "bytes",
+      "basis": "observed-count",
+      "before": 13817605,
+      "after": 0,
+      "evidence": [
+        "Data Doc/GOAL_001_INDEX_REUSE_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "knowledge-index-incremental-chunk-hashes",
+      "scope": "Cálculo de hashes de trechos no SQLite em um passe que altera um documento de 900.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 2700.0,
+      "after": 3.0,
+      "evidence": [
+        "Data Doc/GOAL_001_INDEX_INCREMENTAL_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "knowledge-index-incremental-elapsed",
+      "scope": "Mediana de cinco indexações por versão ao alterar um documento de 900.",
+      "unit": "seconds",
+      "basis": "observed",
+      "before": 0.318931104,
+      "after": 0.281339284,
+      "evidence": [
+        "Data Doc/GOAL_001_INDEX_INCREMENTAL_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "knowledge-index-incremental-process-cpu",
+      "scope": "Mediana de CPU local da CLI em cinco indexações por versão ao alterar um documento de 900.",
+      "unit": "seconds",
+      "basis": "observed",
+      "before": 0.366478,
+      "after": 0.324337,
+      "evidence": [
+        "Data Doc/GOAL_001_INDEX_INCREMENTAL_EVIDENCE.json"
+      ]
     }
   ]
 }

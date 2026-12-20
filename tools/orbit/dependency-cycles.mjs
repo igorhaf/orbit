@@ -145,7 +145,7 @@ export function auditDependencyCycles(root,ts,nodes,edges,canonical){
 const coreRoles={
   domain:['access/privileges.ts','access/profile-simulation-core.ts','access/editorial-permissions.ts','execution/context-retention.ts','execution/knowledge-graph.ts','execution/knowledge-consistency.ts','execution/knowledge-semantics.ts','git/rules.ts','plugins/common/identifiers.ts','plugins/card-layout-values.ts','execution/agent-resolution-policy.ts','execution/token-budget.ts','execution/model-router.ts','execution/context-compiler.ts','execution/discovery-review.ts','plugins/card-impact-policy.ts'],
   ports:['execution/knowledge-semantic-port.ts','execution/context-manifest.ts','delivery/contracts.ts','calendar/types.ts','mail/types.ts','orbit-architecture-contract.ts','execution/knowledge-record-contract.js','prompt-question.ts','prompt-result.ts','execution/local-tool-contract.ts','database-port.ts','backup-archives.ts','execution/discovery-review-store.ts','execution/context-bridge-contract.ts','execution/discovery-journal-contract.ts','execution/host-operations.ts','plugins/contract.ts','plugins/notification-contract.ts','plugins/ai-port.ts','backup-destinations.ts','execution/types.ts','execution/forge-run-contract.ts','execution/knowledge-history-contract.ts','execution/context-delivery.ts'],
-  application:['execution/agent-resolution.ts','execution/project-registry.ts','execution/context-builder.ts','execution/context-compactor.ts','execution/execution-decision.ts','execution/execution.service.ts','execution/discovery-review-application.ts','execution/execution-recovery.ts','backup-service.ts','execution/context-runtime.ts','execution/context-bridge.ts','execution/knowledge-host.ts'],
+  application:['execution/agent-resolution.ts','execution/project-registry.ts','execution/context-builder.ts','execution/execution-decision.ts','execution/execution.service.ts','execution/discovery-review-application.ts','execution/execution-recovery.ts','backup-service.ts','execution/context-runtime.ts','execution/context-bridge.ts','execution/knowledge-host.ts'],
   adapters:['google/credentials.ts','execution/knowledge-semantic-advisory.ts','plugins/local-tools.plugin.ts','execution/local-tool-executor.ts','execution/host-adapters.ts','execution/executor-composition.ts','backup-archive-adapter.ts','google/drive-backup.plugin.ts','plugins/ai/codex-provider.ts','execution/codex-executor.ts','execution/plugin-action-executor.ts','execution/context-bridge-adapter.ts','execution/context-bridge-mcp.ts','execution/forge-run-service-client.ts','plugins/external-project-spider/crawler.ts','plugins/external-project-spider/secure-web-request.ts','plugins/plugin-settings-host.ts'],
   infrastructure:['execution/context-technical-state.ts','db.ts','database-backup.ts','config-backup.ts','attachment-backup.ts','vault-backup.ts','execution/discovery-journal-repository.ts','execution/discovery-review-repository.ts','execution/context-bridge-repository.ts','execution/managed-process.ts','execution/workspace-process.ts','plugins/plugin-settings-boundary.ts','generate-web-push-keys.ts'],
 };
@@ -173,6 +173,13 @@ reviewedRoles.set('packages/orbit-core/src/plugins/trello/trello.plugin.ts','dec
 reviewedRoles.set('packages/orbit-core/src/plugins/ai/ai.plugin.ts','adapters');
 reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-assistant-model.ts','domain');
 reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts','application');
+reviewedRoles.set('packages/orbit-core/src/execution/knowledge-lexical.js','domain');
+reviewedRoles.set('packages/orbit-core/src/execution/knowledge-lexical-loader.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/execution/knowledge-retrieval.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/execution/context-compactor.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/execution/knowledge-observations.ts','infrastructure');
+reviewedRoles.set('packages/orbit-core/src/execution/knowledge-runtime.ts','adapters');
+reviewedRoles.set('packages/orbit-prompts/src/card-prompt-run-repository.ts','infrastructure');
 export function responsibilityLayer(path){
   const reviewed=reviewedRoles.get(path);
   if(reviewed)return {layer:reviewed,authority:'reviewed-source-role'};

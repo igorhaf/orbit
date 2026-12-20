@@ -1,0 +1,209 @@
+{
+  "capturedAt": "2026-12-19T15:00:12.714203+00:00",
+  "base": "22abb1156df05b8af7f659da7fc1d2685575ef1b",
+  "gate": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-19T15:00:06.662Z",
+    "fingerprint": "aa0fcbc6a15839d15ace59c8e940969c1cb2344bfbfaa4e7e3707fe0c4d93dbb",
+    "versions": {
+      "core": "1.19.215",
+      "ui": "1.5.1",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "22abb1156df05b8af7f659da7fc1d2685575ef1b"
+  },
+  "tests": {
+    "tooling": {
+      "pass": 12,
+      "fail": 0,
+      "skipped": 0
+    },
+    "oam": {
+      "pass": 29,
+      "fail": 0,
+      "skipped": 0
+    },
+    "web": {
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0
+    },
+    "gate": {
+      "pass": 588,
+      "fail": 0,
+      "skipped": 4
+    }
+  },
+  "typechecks": [
+    "Forge API",
+    "Workspace Web"
+  ],
+  "live": {
+    "status": "available",
+    "windowHours": 1,
+    "verified": [
+      {
+        "component": "da",
+        "eventId": "a539f61e-a352-4425-afff-73f89d6cb58a",
+        "phase": "semantic_impact_analyzed",
+        "durationMs": 2259,
+        "sampled": true,
+        "processResources": {
+          "cliCpuUserMicros": 3238171,
+          "cliCpuSystemMicros": 146632,
+          "cliFilesystemInputs": 0,
+          "cliFilesystemOutputs": 0,
+          "cliPeakRssKiB": 183340
+        },
+        "windowTotals": {
+          "cliCpuUserMicros": {
+            "sum": 5994171,
+            "known": 2
+          },
+          "cliCpuSystemMicros": {
+            "sum": 281379,
+            "known": 2
+          },
+          "cliFilesystemInputs": {
+            "sum": 0,
+            "known": 1
+          },
+          "cliFilesystemOutputs": {
+            "sum": 0,
+            "known": 1
+          },
+          "cliPeakRssKiB": {
+            "max": 183340,
+            "known": 1
+          }
+        }
+      },
+      {
+        "component": "psr",
+        "eventId": "83a51d3f-782e-4bb5-bcf7-c125b211d33b",
+        "phase": "snapshot_observed",
+        "durationMs": 6427,
+        "sampled": true,
+        "processResources": {
+          "cliCpuUserMicros": 8255853,
+          "cliCpuSystemMicros": 666878,
+          "cliFilesystemInputs": 0,
+          "cliFilesystemOutputs": 0,
+          "cliPeakRssKiB": 438676
+        },
+        "windowTotals": {
+          "cliCpuUserMicros": {
+            "sum": 16939340,
+            "known": 2
+          },
+          "cliCpuSystemMicros": {
+            "sum": 1279353,
+            "known": 2
+          },
+          "cliFilesystemInputs": {
+            "sum": 0,
+            "known": 1
+          },
+          "cliFilesystemOutputs": {
+            "sum": 0,
+            "known": 1
+          },
+          "cliPeakRssKiB": {
+            "max": 438676,
+            "known": 1
+          }
+        }
+      },
+      {
+        "component": "oke",
+        "eventId": "0db14fb1-64f5-4b0d-8fdf-357f0e70745d",
+        "phase": "index_updated",
+        "durationMs": 8549,
+        "sampled": true,
+        "processResources": {
+          "cliCpuUserMicros": 3117308,
+          "cliCpuSystemMicros": 979346,
+          "cliFilesystemInputs": 328,
+          "cliFilesystemOutputs": 244552,
+          "cliPeakRssKiB": 630104
+        },
+        "windowTotals": {
+          "cliCpuUserMicros": {
+            "sum": 4155009,
+            "known": 2
+          },
+          "cliCpuSystemMicros": {
+            "sum": 1202101,
+            "known": 2
+          },
+          "cliFilesystemInputs": {
+            "sum": 328,
+            "known": 1
+          },
+          "cliFilesystemOutputs": {
+            "sum": 244552,
+            "known": 1
+          },
+          "cliPeakRssKiB": {
+            "max": 630104,
+            "known": 1
+          }
+        }
+      }
+    ]
+  },
+  "indexing": {
+    "indexed": 5387,
+    "chunks": 20220,
+    "reused": 5346,
+    "updated": 41,
+    "skipped": 1138
+  },
+  "desiredState": {
+    "runtimeHealth": "aligned",
+    "discrepancies": 0
+  },
+  "functional": [
+    {
+      "runtime": "dev",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json"
+    },
+    {
+      "runtime": "prod",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json"
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json"
+    },
+    {
+      "runtime": "rumo",
+      "staleRules": 0,
+      "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json"
+    }
+  ],
+  "sourceHashes": {
+    "tools/orbit/cli.mjs": "4f252133b07045799ec72e88054f31674b443adc10db0374000bf03c1a0dd874",
+    "tools/orbit/architecture-observation.mjs": "1c40135079b4a64948187ad3026af31b88a0b4a6791734fd9892ec07ecb835b9",
+    "forge/app/apps/api/src/architecture-operations.ts": "76074fcf47c0ec5c95ebe616d5e1e226320b8389e70dae5059fdc9c401876834",
+    "forge/app/apps/api/src/architecture-observability.spec.ts": "9a898f4ff2c077c8967015df88f6311324a281cb3a3c17da87b5b3a08aecc15d",
+    "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx": "760ef0b47505a7bf48521bc8ea18d7521a4d474c9030d93a537c08d09baf1536",
+    "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts": "34d1bd3c3ac9079cd054911a0f0a100cbebd086aa1278509b440487c6ba37b16"
+  },
+  "limitations": [
+    "O pico de RSS é o máximo desde o início do processo Node da CLI até a coleta. Inclui a inicialização.",
+    "O I/O é a diferença dos contadores Linux fsRead e fsWrite por operação. Os contadores não representam bytes de arquivo nem chamadas de rede.",
+    "A medição exclui subprocessos e a publicação da telemetria. A execução dos bancos e APIs exige métricas próprias.",
+    "A compatibilidade cobre recibos históricos sem recursos, Forge com CPU somente e Forge com recursos atuais.",
+    "A agregação foi verificada pela API real do OAM. A apresentação foi verificada por testes e tipos, sem inspeção visual.",
+    "Os valores medidos constituem uma linha de base. Não quantificam economia de recursos ou tokens."
+  ]
+}

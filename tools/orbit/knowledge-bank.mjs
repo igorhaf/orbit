@@ -11,7 +11,7 @@ const require = createRequire(import.meta.url);
 const schemaVersion = 2;
 const digest = text => createHash('sha256').update(text).digest('hex');
 
-function indexStamp(path) {
+export function knowledgeIndexStamp(path) {
   const info = statSync(path, { bigint: true });
   return [info.dev, info.ino, info.size, info.mtimeNs, info.ctimeNs].map(String).join(':');
 }
@@ -97,8 +97,8 @@ function scopeCounts(db) {
 
 /** Materialized local read model. The source index and reviewed JSON remain
  * authoritative; the bank is updated transactionally and is safe to rebuild. */
-export function syncKnowledgeBank(path, sourceIndexPath, index, scopeSignature) {
-  const stamp = indexStamp(sourceIndexPath);
+export function syncKnowledgeBank(path, sourceIndexPath, index, scopeSignature, priorGeneration = null) {
+  const stamp = knowledgeIndexStamp(sourceIndexPath);
   const db = openDatabase(path);
   let inTransaction = false;
   try {
@@ -106,6 +106,10 @@ export function syncKnowledgeBank(path, sourceIndexPath, index, scopeSignature) 
     db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; BEGIN IMMEDIATE;');
     inTransaction = true;
     const migrated = schema(db);
+    const prior = priorGeneration && !migrated ? metadata(db) : null;
+    const reusableGeneration = prior && prior.indexStamp === priorGeneration.stamp
+      && prior.indexedAt === priorGeneration.indexedAt
+      && prior.scopeSignature === scopeSignature && prior.algorithm === lexicalAlgorithm;
     const old = new Map(db.prepare('SELECT path, source_hash, runtime, chunk_fingerprint FROM documents').all().map(row => [row.path, row]));
     const insertDocument = db.prepare('INSERT INTO documents(path, source_hash, runtime, label_length, chunk_fingerprint) VALUES(?,?,?,?,?)');
     const updateDocument = db.prepare('UPDATE documents SET source_hash=?,runtime=?,chunk_fingerprint=? WHERE path=?');
@@ -116,10 +120,20 @@ export function syncKnowledgeBank(path, sourceIndexPath, index, scopeSignature) 
     const insertChunk = db.prepare('INSERT INTO chunks(path,start_line,end_line,body_id) VALUES(?,?,?,?)');
     const clearChunks = db.prepare('DELETE FROM chunks WHERE path=?');
     let reused = 0, updated = 0, reclassified = 0, newBodies = 0, removed = 0;
+    let hashedChunks = 0, reusedChunkHashes = 0;
     const knownBodies = new Map();
     for (const document of index.documents) {
       const previous = old.get(document.path);
       old.delete(document.path);
+      // The CLI has rechecked the current source and reused the exact old document.
+      // Reuse its postings only when this transaction sees that same index generation.
+      if (reusableGeneration && priorGeneration.documents.get(document.path) === document
+        && previous?.source_hash === document.hash && previous.runtime === document.runtime) {
+        reused++;
+        reusedChunkHashes += document.chunks.length;
+        continue;
+      }
+      hashedChunks += document.chunks.length;
       const chunks = document.chunks.map(chunk => ({ ...chunk, bodyHash: digest(chunk.text) }));
       const fingerprint = digest(JSON.stringify(chunks.map(({ start, end, bodyHash }) => [start, end, bodyHash])));
       if (previous?.source_hash === document.hash && previous.chunk_fingerprint === fingerprint) {
@@ -161,7 +175,7 @@ export function syncKnowledgeBank(path, sourceIndexPath, index, scopeSignature) 
     for (const path of old.keys()) { remove.run(path); removed++; }
     db.exec('DELETE FROM bodies WHERE NOT EXISTS(SELECT 1 FROM chunks WHERE chunks.body_id=bodies.id)');
     const upsert = db.prepare('INSERT INTO metadata(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value');
-    if (indexStamp(sourceIndexPath) !== stamp) throw new Error('Source index changed while updating the knowledge bank.');
+    if (knowledgeIndexStamp(sourceIndexPath) !== stamp) throw new Error('Source index changed while updating the knowledge bank.');
     for (const [key, value] of Object.entries({ indexStamp: stamp, scopeSignature, indexedAt: index.indexedAt, algorithm: lexicalAlgorithm })) upsert.run(key, value);
     const totals = counts(db);
     if (totals.documents !== index.documents.length || totals.chunks !== index.documents.reduce((sum, item) => sum + item.chunks.length, 0)) throw new Error('Knowledge bank inventory does not match the source index.');
@@ -172,7 +186,7 @@ export function syncKnowledgeBank(path, sourceIndexPath, index, scopeSignature) 
     // Reclaim the old text-key pages once after a successful migration.
     let compacted = false;
     if (migrated) try { db.exec('VACUUM; PRAGMA wal_checkpoint(TRUNCATE);'); compacted = true; } catch { /* Readers can keep the old pages until a later maintenance window. */ }
-    return { status: 'available', schemaVersion, ...totals, reused, updated, removed, reclassified, newBodies, migrated, compacted };
+    return { status: 'available', schemaVersion, ...totals, reused, updated, removed, reclassified, newBodies, migrated, compacted, hashedChunks, reusedChunkHashes };
   } catch (error) {
     if (inTransaction) try { db.exec('ROLLBACK'); } catch { /* Preserve the original database failure. */ }
     throw error;
@@ -186,7 +200,7 @@ export function openKnowledgeBank(path, sourceIndexPath, scopeSignature) {
     db.exec('BEGIN');
     if (db.prepare('PRAGMA user_version').get().user_version !== schemaVersion) throw new Error('Knowledge bank schema requires reindexing.');
     const meta = metadata(db);
-    if (meta.indexStamp !== indexStamp(sourceIndexPath) || meta.scopeSignature !== scopeSignature || meta.algorithm !== lexicalAlgorithm || typeof meta.indexedAt!=='string' || !Number.isFinite(Date.parse(meta.indexedAt))) {
+    if (meta.indexStamp !== knowledgeIndexStamp(sourceIndexPath) || meta.scopeSignature !== scopeSignature || meta.algorithm !== lexicalAlgorithm || typeof meta.indexedAt!=='string' || !Number.isFinite(Date.parse(meta.indexedAt))) {
       db.close();
       return null;
     }

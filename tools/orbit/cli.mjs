@@ -83,7 +83,14 @@ See docs/acceleration/README.md. Generators and migrations preview changes by de
     if (!Object.hasOwn(modules, command)) throw new Error(`Unknown command: ${command}. Use help.`);
     const config = loadWorkspaceConfig(root);
     const { execute, formatText } = await modules[command]();
-    const result = await execute(command, args, { root, config });
+    // This entry point runs one command in its own Node process.
+    const observeResources = ['impact', 'preflight', 'knowledge'].includes(command)
+      && (args.includes('--actor-bootstrap') || args.includes('--actor-email'));
+    const resourceStart = observeResources ? process.resourceUsage() : null;
+    const readOperationResources = resourceStart
+      ? () => ({ start: resourceStart, end: process.resourceUsage(), platform: process.platform })
+      : undefined;
+    const result = await execute(command, args, { root, config, readOperationResources });
     console.log(command === 'preflight' && !args.includes('--summary') && !args.includes('--state') && args[args.indexOf('--format') + 1] === 'text' && formatText ? formatText(result) : JSON.stringify(result, null, 2));
     if (result?.ok === false || (result?.check && result.check.status !== 'passed')) process.exitCode = 1;
   } catch (error) {

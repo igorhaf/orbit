@@ -1,3 +1,4 @@
+import type {KnowledgeRuntime} from '../ports/knowledge-runtime';
 import type {ContextObject} from './context-manifest';
 import type {ContextDeliveryDescriptor} from './context-delivery';
 import type {StoredBridgeAuditEvent} from './context-bridge-contract';
@@ -11,6 +12,7 @@ export type TechnicalCheckoutReference={baseCommit:string;reference:string;branc
 export type TechnicalContextState={git:ContextObject|null;checkout:ContextObject};
 export interface ExecutionHostOperations {
   composeExecutors:ExecutorComposition;
+  knowledgeRuntime:KnowledgeRuntime;
   registerLocalTools(plugins:PluginRegistry):void;
   contextTechnicalState(root:string,request?:TechnicalCheckoutReference):Promise<TechnicalContextState>;
   bridgeHistory(manifestId:string,limit:number):Promise<StoredBridgeAuditEvent[]>;
