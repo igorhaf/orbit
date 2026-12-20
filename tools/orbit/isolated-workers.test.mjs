@@ -15,6 +15,7 @@ process.env.TSX_TSCONFIG_PATH=join(root,'forge/app/apps/api/tsconfig.json');
 require('tsx/cjs/api').register();
 const ts=require('typescript');
 const {ProjectRegistry}=require(join(root,'forge/app/apps/api/src/execution/project-registry.ts'));
+const {knowledgeRecordAccess}=require(join(root,'forge/app/apps/api/src/execution/knowledge-record-host.ts'));
 const {CardExecutionService}=require(join(root,'forge/app/apps/api/src/execution/execution.service.ts'));
 const {composeExecutionHostOperations}=require(join(root,'forge/app/apps/api/src/execution/host-adapters.ts'));
 const {PluginRegistry}=require(join(root,'forge/app/apps/api/src/execution/registries.ts'));
@@ -76,7 +77,7 @@ test('actual queues route only to the pinned isolated checkout, preserving revis
  const events=[],features={cardBoard:async()=> 'board',notify:async()=>{},record:async()=>{}};
  const bus={boardChanged(){},promptProgress(_b,_c,event){events.push(event)}};
  const project={id:projectId,name:'Fixture',root:workspace,resourcesRoot:workspace,config:{},warnings:[],resources:[]};
- const projects=Object.assign(new ProjectRegistry(db),{get:async()=>project});
+ const projects=Object.assign(new ProjectRegistry(db,undefined,knowledgeRecordAccess),{get:async()=>project});
  const generic=new CardExecutionService(db,features,projects,bus,new PluginRegistry(),composeExecutionHostOperations(db));
  let terminal;
  Object.assign(generic.runs,{stage:async()=>{},finish:async(run,status,result,error)=>{terminal={status,result,error}}});

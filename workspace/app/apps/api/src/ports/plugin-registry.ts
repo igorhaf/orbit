@@ -30,6 +30,10 @@ export interface ExecutorRegistryPort {
   catalog():Array<Pick<Executor,'id'|'name'|'actions'>>;
 }
 
+/** Operational metadata only; action arguments and results stay inside the execution. */
+export type PluginOperationObservation={pluginId:string;actionId:string;projectId:string;cardId:string;runId:string;invoked:boolean;status:'recorded'|'failed'|'blocked'|'cancelled';durationMs:number};
+export type PluginOperationObserver=(observation:PluginOperationObservation)=>Promise<void>;
+
 /** Runtime-specific enforcement and JSON Schema validation behind explicit contracts. */
 export interface PluginRegistryHost {
   coreContract():CoreApiIdentity;
@@ -41,4 +45,5 @@ export interface PluginRegistryHost {
   assertCanEnable(runtimeId:string,pluginId:string,enabled:boolean):void;
   installationAllowed(runtimeId:string,pluginId:string,explicitlyInstalled:boolean):boolean;
   executionGuard(integration:Integration,input:ExecutionInput):Promise<()=>Promise<void>>;
+  observeOperation?:PluginOperationObserver;
 }

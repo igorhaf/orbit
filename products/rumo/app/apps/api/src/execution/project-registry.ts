@@ -10,7 +10,7 @@ import {ContextSource,hashContextText,hashContextValue} from './context-manifest
 import {orbitContextRuntime} from '../runtime-identity';
 import {orbitArchitecturePrompt} from '../orbit-architecture-prompt';
 import {canExposeProjectResourceKind} from '../domain/runtime-capabilities';
-import {assertCurrentKnowledgeRecordSource,readScopedKnowledgeResource,isKnowledgeReferencePath,assertFunctionalCatalogScope} from './knowledge-record-host';
+import {KNOWLEDGE_RECORD_ACCESS,type KnowledgeRecordAccess} from '../ports/knowledge-record-access';
 import {agentResolutionPolicy} from './agent-resolution-policy';
 import {projectRecoveryPolicy} from './execution-recovery';
 import type {KnowledgeRelation} from './knowledge-graph';
@@ -32,14 +32,14 @@ export const stringList=(value:unknown,name:string):string[]=>{if(value===undefi
 const projectReferenceKinds=['technology','business_rules','architecture_decisions','documentation','dependencies','features','contracts','versions'] as const;
 export type ProjectReferenceKind=typeof projectReferenceKinds[number];
 /** Explicit, bounded catalogue of project-owned paths. Bodies are retrieved by the Context Engine. */
-export function projectReferenceDeclarations(config:Record<string,unknown>){
+export function projectReferenceDeclarations(config:Record<string,unknown>,records:KnowledgeRecordAccess){
   const raw=config.project_context;
   if(raw===undefined)return [] as {path:string;categories:ProjectReferenceKind[]}[];
   if(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).some(key=>!projectReferenceKinds.includes(key as ProjectReferenceKind)))throw new Error('Referências de contexto do projeto inválidas.');
   const byPath=new Map<string,ProjectReferenceKind[]>();
   for(const kind of projectReferenceKinds)for(const path of stringList((raw as Record<string,unknown>)[kind],`project_context.${kind}`)){
-    if(!isKnowledgeReferencePath(path))throw new Error('Referência de contexto reservada ou inválida.');
-    assertFunctionalCatalogScope(path,orbitContextRuntime);
+    if(!records.isKnowledgeReferencePath(path))throw new Error('Referência de contexto reservada ou inválida.');
+    records.assertFunctionalCatalogScope(path,orbitContextRuntime);
     const categories=byPath.get(path)??[];categories.push(kind);byPath.set(path,categories);
   }
   if(byPath.size>30)throw new Error('Catálogo de referências do projeto excede 30 arquivos.');
@@ -49,8 +49,8 @@ const packageMetadataPolicy='package-manifest-metadata/1';
 /** The project references identify package metadata, while the CLI inventories the
  * full physical projection separately. Bind the original source even when its
  * mechanically generated projection list is not useful for lexical retrieval. */
-function declaredPackageReference(project:Project,path:string){
-  return /(?:^|\/)package\.json$/.test(path)&&projectReferenceDeclarations(project.config).some(ref=>ref.path===path&&ref.categories.some(kind=>['technology','dependencies','versions'].includes(kind)));
+function declaredPackageReference(project:Project,path:string,records:KnowledgeRecordAccess){
+  return /(?:^|\/)package\.json$/.test(path)&&projectReferenceDeclarations(project.config,records).some(ref=>ref.path===path&&ref.categories.some(kind=>['technology','dependencies','versions'].includes(kind)));
 }
 function packageMetadataMaterial(raw:string){
   const manifest=JSON.parse(raw) as Record<string,unknown>;
@@ -84,7 +84,7 @@ export type ProjectKnowledgeProvider={
 
 @Injectable()
 export class ProjectRegistry {
-  constructor(@Inject(DATABASE_PORT) private db:DatabasePort,@Optional() @Inject(PROJECT_KNOWLEDGE_PROVIDER) private knowledgeProvider?:ProjectKnowledgeProvider){}
+  constructor(@Inject(DATABASE_PORT) private db:DatabasePort,@Optional() @Inject(PROJECT_KNOWLEDGE_PROVIDER) private knowledgeProvider:ProjectKnowledgeProvider|undefined,@Inject(KNOWLEDGE_RECORD_ACCESS) readonly knowledgeRecords:KnowledgeRecordAccess){}
   async list(user:string){return this.db.query('SELECT id,name,local_path FROM ai_projects WHERE owner_id=$1 ORDER BY name',[user])}
   async get(id:string,user:string):Promise<Project>{
     const row=await this.db.one('SELECT id,name,local_path FROM ai_projects WHERE id=$1 AND owner_id=$2',[id,user]);
@@ -101,7 +101,7 @@ export class ProjectRegistry {
       if(config.default_executor!==undefined&&!identifier(config.default_executor))throw new Error('Executor padrão inválido.');
       agentResolutionPolicy(config);
       projectRecoveryPolicy(config);
-      projectReferenceDeclarations(config);
+      projectReferenceDeclarations(config,this.knowledgeRecords);
       if(config.permissions&&stringList(config.permissions,'permissions').some(x=>!permissions.includes(x as typeof permissions[number])))throw new Error('Permissão de projeto desconhecida.');
     }catch(error){warnings.push((error as Error).message);config={}}
     const contextWarnings=[...warnings];
@@ -151,7 +151,7 @@ export class ProjectRegistry {
     const resources=visible.map(({resource,rawHash,logicalPath,permissions,dependencies})=>({resource,reference:{id:`document:${resource.kind}/${resource.id}`,origin:'project_document',logicalPath,version:'sha256:'+rawHash,rawHash,scope:{runtimeId:orbitContextRuntime,projectId:project.id,actorId:user,workspaceId:scope.workspaceId??null},dependencies:dependencies.filter(id=>ids.has(id))},permissions}));
     const readable=allowed.has('filesystem.read');
     const configurationVersion=readable?project.configObservation?.hash??null:null;
-    const references=readable?projectReferenceDeclarations(project.config):[];
+    const references=readable?projectReferenceDeclarations(project.config,this.knowledgeRecords):[];
     const referenceScope={runtimeId:orbitContextRuntime,projectId:project.id,actorId:user,workspaceId:scope.workspaceId??null};
     const projectIdentity=project.config.project as {type?:unknown}|undefined;
     const context=readable&&references.length?{identity:{id:project.id,name:project.name,type:typeof projectIdentity?.type==='string'?projectIdentity.type:null,scope:referenceScope},references:references.map(({path,categories})=>({id:`file:${path}`,logicalPath:path,categories,availability:'declared' as const,configurationVersion,scope:referenceScope}))}:{};
@@ -164,7 +164,7 @@ export class ProjectRegistry {
     const matches=project.resources.filter(item=>item.id===id&&item.kind===kind);
     if(matches.length!==1)throw new Error(`${kind}/${id}: identidade de recurso ambígua.`);
     const resource=matches[0];
-    const text=await readScopedKnowledgeResource(project.resourcesRoot,`${kind}/${resource.file||id+(kind==='plugins'?'.yaml':'.md')}`,orbitContextRuntime);
+    const text=await this.knowledgeRecords.readScopedKnowledgeResource(project.resourcesRoot,`${kind}/${resource.file||id+(kind==='plugins'?'.yaml':'.md')}`,orbitContextRuntime);
     const parsed=/\.ya?ml$/.test(resource.file||'')||kind==='plugins'?{metadata:parseYaml(text),body:''}:parseMarkdown(text);
     if(parsed.metadata.id!==undefined&&parsed.metadata.id!==id)throw new Error(`${kind}/${id}: ID não corresponde ao arquivo.`);
     for(const field of ['skills','rules','knowledge','permissions'])stringList(parsed.metadata[field],field);
@@ -196,9 +196,9 @@ export class ProjectRegistry {
     if(logicalPath==='..'||logicalPath.startsWith('..'+sep)||isAbsolute(logicalPath))throw new Error('Caminho de contexto fora do projeto.');
     path=logicalPath.replaceAll('\\','/');
     let text:string|null=null,rawHash:string|null=null,compacted=false;
-    const packageReference=options.type==='reference'&&options.selectionReason==='knowledge_retrieval_candidate'&&declaredPackageReference(project,path);
+    const packageReference=options.type==='reference'&&options.selectionReason==='knowledge_retrieval_candidate'&&declaredPackageReference(project,path,this.knowledgeRecords);
     try{
-      const raw=await readScopedKnowledgeResource(project.root,path,orbitContextRuntime,packageReference?1_000_000:64_000);
+      const raw=await this.knowledgeRecords.readScopedKnowledgeResource(project.root,path,orbitContextRuntime,packageReference?1_000_000:64_000);
       rawHash=hashContextText(raw);
       if(packageReference){const material=packageMetadataMaterial(raw);text=material.text;compacted=material.compacted;}
       else text=raw;
@@ -265,10 +265,10 @@ export class ProjectRegistry {
       if(source.origin!=='project_file'&&source.origin!=='project_document'){observed.push(source);continue}
       if(!source.logicalPath)throw new Error('Fonte de contexto sem caminho lógico.');
       try{
-        if(source.type==='knowledge_record'||source.type==='functional_catalog')await assertCurrentKnowledgeRecordSource(project.root,source);
+        if(source.type==='knowledge_record'||source.type==='functional_catalog')await this.knowledgeRecords.assertCurrentKnowledgeRecordSource(project.root,source);
         const packageReference=source.provenance?.materialPolicy===packageMetadataPolicy;
-        if(packageReference&&(source.origin!=='project_file'||source.type!=='reference'||!declaredPackageReference(project,source.logicalPath)))throw new Error('Referência de metadados do pacote não está autorizada.');
-        const raw=await readScopedKnowledgeResource(project.root,source.logicalPath,orbitContextRuntime,packageReference?1_000_000:64_000);
+        if(packageReference&&(source.origin!=='project_file'||source.type!=='reference'||!declaredPackageReference(project,source.logicalPath,this.knowledgeRecords)))throw new Error('Referência de metadados do pacote não está autorizada.');
+        const raw=await this.knowledgeRecords.readScopedKnowledgeResource(project.root,source.logicalPath,orbitContextRuntime,packageReference?1_000_000:64_000);
         const body=packageReference?packageMetadataMaterial(raw).text:source.origin==='project_document'?(/\.ya?ml$/.test(source.logicalPath)?'':parseMarkdown(raw).body):raw;
         observed.push({...source,contentHash:source.id==='project:configuration'?hashContextValue(parseYaml(raw)):source.provenance?.selectionOnly?hashContextValue({skills:stringList(parseMarkdown(raw).metadata.skills,'skills')}):hashContextText(redact(body)),availability:'available',provenance:{...source.provenance,rawHash:hashContextText(raw)},observedAt:new Date().toISOString()});
       }catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;observed.push({...source,availability:'missing',contentHash:null,provenance:{...source.provenance,rawHash:null},observedAt:new Date().toISOString()})}

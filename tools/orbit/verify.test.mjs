@@ -48,11 +48,16 @@ test('verification plans commands, caches only success and invalidates changed s
   const args = ['--files', 'scripts/verify-plugin-compatibility.mjs'];
   const planned = await execute('check', args, context);
   assert.equal(planned.verificationStatus, 'planned');
+  assert.equal(planned.validation, undefined);
   assert.equal(planned.checks[0].status, 'planned');
   const first = await execute('check', [...args, '--run'], context);
   assert.equal(first.checks[0].status, 'passed');
+  assert.equal(first.validation.validationApprovals, 1);
+  assert.equal(first.validation.validationChecksExecuted, 1);
   const second = await execute('check', [...args, '--run'], context);
   assert.equal(second.checks[0].status, 'cached');
+  assert.equal(second.validation.validationChecksCached, 1);
+  assert.equal(second.validation.validationChecksExecuted, 0);
   assert.equal(readFileSync(resolve(context.root, '.orbit/local/counter'), 'utf8'), '1');
   writeFileSync(context.source, readFileSync(context.source, 'utf8') + '\n// new source version\n');
   const changed = await execute('check', [...args, '--run'], context);
@@ -96,6 +101,8 @@ test('a failed command is reported with actual evidence and never reused as a pa
     assert.equal(result.ok, false);
     assert.equal(result.verificationStatus, 'failed');
     assert.equal(result.checks[0].status, 'failed');
+    assert.equal(result.validation.validationFailures, 1);
+    assert.equal(result.validation.validationChecksFailed, 1);
     assert.match(result.checks[0].error, /expected failure/);
     const evidence = JSON.parse(readFileSync(resolve(context.root, result.checks[0].evidence), 'utf8'));
     assert.equal(evidence.exitCode, 2);

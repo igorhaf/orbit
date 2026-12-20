@@ -1,10 +1,14 @@
 import type {ModelCatalog, ModelCatalogOption} from '../execution/model-router';
 import type {ContextBridgeExecutorHandle} from '../execution/types';
 import type {ContextDeliveryContract} from '../execution/context-delivery';
-import type {ExecutionUsage, TokenBudgetPlan} from '../execution/token-budget';
-import type {AssistancePolicyScope} from '../orbit-architecture-prompt';
+import type {ExecutionUsage, TokenBudgetPlan, UsageCounts} from '../execution/token-budget';
+import type {AssistancePolicyScope,assistanceArchitecturePolicy} from '../orbit-architecture-prompt';
 
 export type {ModelCatalogOption};
+
+export type InteractiveThreadUsage=UsageCounts&{reasoningOutput:number;cacheWriteInput:number|null};
+export type AssistanceBudgetReceipt={schemaVersion:1;stage:'assist-text'|'assist-untrusted-text'|'interactive-planning';estimator:'utf8-text-bytes-upper-bound/1'|'utf8-visible-planning-context/1';policy:Omit<ReturnType<typeof assistanceArchitecturePolicy>,'text'>;inputEstimate:number;outputReserve:number;imageBytes:number;state:'planned'|'finished'|'rejected_before_dispatch';usage:ExecutionUsage|null;interactive?:{threadReference:string;turnReference:string|null;providerTotal:InteractiveThreadUsage|null;observedReasoningOutput:number|null;observedCacheWriteInput:number|null;budgetInterrupt?:'not_requested'|'requested'|'acknowledged'|'rejected'|'after_finish'}};
+
 
 // Optional plugin port; the card domain never invokes a specific AI provider.
 export const ORBIT_AI_CARD=Symbol('ORBIT_AI_CARD');

@@ -8,7 +8,7 @@ import type {ContextCompilerPolicy} from './context-compiler';
 import {defaultKnowledgeRetrievalPolicy,type KnowledgeCandidate,type KnowledgeRetrievalPolicy,type SemanticSelection,knowledgeQueryFromCard,knowledgeCompileInputs,knowledgeRetrievalMetadata} from '../application/knowledge-retrieval';
 import type {LexicalRetrievalObservation} from '../ports/knowledge-observation';
 import type {KnowledgeRuntime} from '../ports/knowledge-runtime';
-import {assertFunctionalCatalogScope,assertKnowledgeRecordReference,functionalCatalogDirectory,functionalKnowledgeGraph,isKnowledgeReferencePath,readCurrentKnowledgeRecord,readReviewedFunctionalCatalog,searchHistoricalKnowledgeRecord,HistoricalKnowledgeUnavailable} from './knowledge-record-host';
+import {HistoricalKnowledgeUnavailable,type CurrentKnowledgeRecord,type KnowledgeRecordAccess} from '../ports/knowledge-record-access';
 import {historicalKnowledgeRequest,type HistoricalKnowledgeRequest,type HistoricalKnowledgeContextResult} from './knowledge-history-contract';
 import type {DatabasePort} from '../database-port';
 import {embeddingModelKnown} from '../domain/embedding-models';
@@ -25,7 +25,7 @@ const active=(signal?:AbortSignal)=>{if(signal?.aborted)throw new Error('Prepara
 const semantic=(source:ContextSource)=>Object.fromEntries(Object.entries(source).filter(([key])=>key!=='observedAt'));
 
 /** Links are observations of explicit references. They do not establish impact. */
-function documentRelations(candidates:KnowledgeCandidate[]):KnowledgeRelation[]{
+function documentRelations(candidates:KnowledgeCandidate[],records:KnowledgeRecordAccess):KnowledgeRelation[]{
  const byPath=new Map(candidates.flatMap(({source})=>source.logicalPath?[[source.logicalPath,source.id] as const]:[]));
  const relations=new Map<string,KnowledgeRelation>();
  for(const {source,text} of candidates){
@@ -33,25 +33,25 @@ function documentRelations(candidates:KnowledgeCandidate[]):KnowledgeRelation[]{
   for(const match of text.matchAll(/\[[^\]\n]{1,512}\]\((?:<([^>\n]+)>|([^\s)]+))(?:\s+"[^"\n]*")?\)/g)){
    const raw=(match[1]??match[2]).split('#')[0];if(!raw||raw.includes(':')||raw.startsWith('/')||raw.includes('\\'))continue;
    let path:string;try{path=posix.normalize(posix.join(posix.dirname(source.logicalPath),decodeURIComponent(raw)));}catch{continue;}
-   if(!isKnowledgeReferencePath(path))continue;
+   if(!records.isKnowledgeReferencePath(path))continue;
    const target=byPath.get(path);if(target&&target!==source.id)relations.set(`${source.id}\0${target}`,{from:source.id,to:target,kind:'relates_to',origin:'source_reference'});
   }
  }
  return [...relations.values()];
 }
-function policy(project:Project){
+function policy(project:Project,access:KnowledgeRecordAccess){
  const raw=project.config.knowledge_retrieval===undefined?{}:project.config.knowledge_retrieval;
- const projectReferences=projectReferenceDeclarations(project.config);
+ const projectReferences=projectReferenceDeclarations(project.config,access);
  if(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).some(k=>!['documents','files','records','relations','graph','semantic_sources','functional_catalog'].includes(k)))throw new Error('Catálogo de conhecimento inválido.');
  const value=raw as Record<string,unknown>,documents=stringList(value.documents,'knowledge_retrieval.documents').sort(),files=[...new Set([...stringList(value.files,'knowledge_retrieval.files'),...projectReferences.map(reference=>reference.path)])].sort(),records=stringList(value.records,'knowledge_retrieval.records').sort();
  if(files.length>30)throw new Error('Catálogo combinado de conhecimento excede 30 arquivos.');
  if(value.functional_catalog!==undefined&&typeof value.functional_catalog!=='boolean')throw new Error('Ativação do catálogo funcional inválida.');
  const functionalRecord=value.functional_catalog===true?`${orbitContextRuntime}/functional-catalog`:undefined;
- const functionalOverview=functionalRecord?`${functionalCatalogDirectory(orbitContextRuntime)}/overview.md`:undefined;
+ const functionalOverview=functionalRecord?`${access.functionalCatalogDirectory(orbitContextRuntime)}/overview.md`:undefined;
  if(functionalRecord&&!records.includes(functionalRecord)){records.push(functionalRecord);records.sort();}
  for(const document of documents)if(!/^(knowledge|rules|skills)\/[a-z][a-z0-9_-]{0,79}$/.test(document))throw new Error('Documento de recuperação inválido.');
- for(const file of files){if(!isKnowledgeReferencePath(file))throw new Error('Arquivo de recuperação reservado ou inválido.');assertFunctionalCatalogScope(file,orbitContextRuntime);}
- for(const reference of records)assertKnowledgeRecordReference(reference,orbitContextRuntime);
+ for(const file of files){if(!access.isKnowledgeReferencePath(file))throw new Error('Arquivo de recuperação reservado ou inválido.');access.assertFunctionalCatalogScope(file,orbitContextRuntime);}
+ for(const reference of records)access.assertKnowledgeRecordReference(reference,orbitContextRuntime);
  if(value.graph!==undefined&&typeof value.graph!=='boolean')throw new Error('Ativação do grafo de conhecimento inválida.');
  const refs=new Set([...documents.map(ref=>'document:'+ref),...files.map(ref=>'file:'+ref),...records.map(ref=>'record:'+ref),...(functionalOverview?['file:'+functionalOverview]:[])]);
  const semanticSources=stringList(value.semantic_sources,'knowledge_retrieval.semantic_sources').sort();
@@ -75,11 +75,11 @@ async function agentKnowledgeRecord(options:KnowledgeHostOptions,reference:strin
  const {projects,project,user,signal}=options,scope={workspaceId:options.workspaceId??null};
  active(signal);
  await projects.revalidateSelection(project,user,[],scope);
- const configured=policy(project);
+ const configured=policy(project,projects.knowledgeRecords);
  const permitted=stringList(project.config.permissions,'permissions');
  if(!options.permissions.includes('filesystem.read')||permitted.length&&!permitted.includes('filesystem.read')||!configured.records?.includes(reference))return null;
  await projects.configurationSource(project,user,scope);
- const current=await readCurrentKnowledgeRecord(project.root,reference,orbitContextRuntime);
+ const current=await projects.knowledgeRecords.readCurrentKnowledgeRecord(project.root,reference,orbitContextRuntime);
  if(!current)return null;
  const evidence:AgentKnowledgeEvidence={reference,revision:current.record.revision,digest:current.record.digest,recordHash:current.rawHash,catalogPolicyHash:hashContextValue(configured)};
  const selected=await projects.fileSource(project,current.path,user,scope,{required:true,type:'knowledge_record',selectionReason:'agent_resolution:reviewed_knowledge'});
@@ -133,9 +133,9 @@ export function knowledgePolicyForManifest(manifest:ContextManifest|null,env:Nod
 export async function prepareKnowledgeCandidates(options:KnowledgeHostOptions):Promise<KnowledgeCandidateCatalog>{
  const {projects,project,user,signal}=options,scope={workspaceId:options.workspaceId??null};active(signal);
  await projects.revalidateSelection(project,user,[],scope);await projects.configurationSource(project,user,scope);active(signal);
- const configured=policy(project),policyHash=hashContextValue(configured),candidates:KnowledgeCandidate[]=[],references=new Map<string,string>(),reviewedSources=new Map<string,string[]>();
+ const configured=policy(project,projects.knowledgeRecords),policyHash=hashContextValue(configured),candidates:KnowledgeCandidate[]=[],references=new Map<string,string>(),reviewedSources=new Map<string,string[]>();
  const unavailableReviewedRecords:string[]=[],revisionComparisons:KnowledgeRevisionComparison[]=[],revisionAdvisories:KnowledgeSemanticAdvisory[]=[];
- let functionalRecord: {current:NonNullable<Awaited<ReturnType<typeof readCurrentKnowledgeRecord>>>;sourceId:string}|undefined;
+ let functionalRecord: {current:CurrentKnowledgeRecord;sourceId:string}|undefined;
  for(const reference of configured.documents){
   active(signal);const [kind,id]=reference.split('/') as ['knowledge'|'rules'|'skills',string],document=await projects.document(project,kind,id);active(signal);
   const required=stringList(document.metadata.permissions,'permissions');
@@ -156,7 +156,7 @@ export async function prepareKnowledgeCandidates(options:KnowledgeHostOptions):P
  }
  if(options.permissions.includes('filesystem.read'))for(const reference of configured.records??[]){
   active(signal);
-  const current=await readCurrentKnowledgeRecord(project.root,reference,orbitContextRuntime,options.comparisonBaselines?.get(reference),Boolean(options.comparisonAdvisory&&revisionAdvisories.length<2));
+  const current=await projects.knowledgeRecords.readCurrentKnowledgeRecord(project.root,reference,orbitContextRuntime,options.comparisonBaselines?.get(reference),Boolean(options.comparisonAdvisory&&revisionAdvisories.length<2));
   active(signal);
   if(!current){unavailableReviewedRecords.push(reference);continue;}
   if(current.comparison)revisionComparisons.push(current.comparison);
@@ -201,14 +201,14 @@ export async function prepareKnowledgeCandidates(options:KnowledgeHostOptions):P
  }
  let entities:KnowledgeGraphEntity[]=[],functionalGraph:KnowledgeCandidateCatalog['functionalGraph'];
  if(configured.graph){
-  relations.push(...documentRelations(ordered));
+  relations.push(...documentRelations(ordered,projects.knowledgeRecords));
   if(configured.functionalRecord){
-   const path=`${functionalCatalogDirectory(orbitContextRuntime)}/catalog.json`,expected=functionalRecord?.current.record.context.find(item=>item.path===path);
+   const path=`${projects.knowledgeRecords.functionalCatalogDirectory(orbitContextRuntime)}/catalog.json`,expected=functionalRecord?.current.record.context.find(item=>item.path===path);
    functionalGraph={status:'unavailable'};
    if(functionalRecord&&expected){
-    const raw=await readReviewedFunctionalCatalog(project.root,orbitContextRuntime,expected.hash);active(signal);
+    const raw=await projects.knowledgeRecords.readReviewedFunctionalCatalog(project.root,orbitContextRuntime,expected.hash);active(signal);
     const relatedSources=ordered.map(({source})=>({id:source.id,paths:reviewedSources.get(source.id)??(source.logicalPath?[source.logicalPath]:[])}));
-    const record=functionalRecord.current.record,projection=functionalKnowledgeGraph(JSON.parse(raw),orbitContextRuntime,functionalRecord.sourceId,[...record.sources,...record.context],relatedSources,hashContextText);
+    const record=functionalRecord.current.record,projection=projects.knowledgeRecords.functionalKnowledgeGraph(JSON.parse(raw),orbitContextRuntime,functionalRecord.sourceId,[...record.sources,...record.context],relatedSources,hashContextText);
     entities=projection.entities;relations.push(...projection.relations);
     functionalGraph={status:'current',recordDigest:record.digest,entities:entities.length,relations:projection.relations.length};
    }
@@ -231,12 +231,12 @@ export async function searchAuthorizedHistoricalKnowledge(options:KnowledgeHostO
  const {projects,project,user,signal}=options,scope={workspaceId:options.workspaceId??null};
  const check=async()=>{
   active(signal);await projects.revalidateSelection(project,user,[],scope);await projects.configurationSource(project,user,scope);active(signal);
-  const configured=policy(project);
+  const configured=policy(project,projects.knowledgeRecords);
   if(capturedPolicyHash!==undefined&&hashContextValue(configured)!==capturedPolicyHash)throw new Error('O catálogo de conhecimento capturado mudou.');
   if(!options.permissions.includes('filesystem.read')||!configured.records?.includes(request.reference))throw new HistoricalKnowledgeUnavailable('Registro histórico não disponível no catálogo autorizado.');
  };
  await check();
- const result=await searchHistoricalKnowledgeRecord(project.root,orbitContextRuntime,request);
+ const result=await projects.knowledgeRecords.searchHistoricalKnowledgeRecord(project.root,orbitContextRuntime,request);
  await check();
  return {...result,scope:{runtimeId:orbitContextRuntime,projectId:project.id,workspaceId:scope.workspaceId,cardId:options.demand?.cardId??null,cardRevision:options.demand?.cardRevision??null}};
 }

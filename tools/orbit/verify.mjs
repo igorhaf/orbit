@@ -1,3 +1,4 @@
+import { validationActorArguments, validationObservation, observeArchitecture } from './architecture-observation.mjs';
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
@@ -9,6 +10,21 @@ import {getVerificationSnapshot,verificationCommand,verificationScopes,milestone
 export {getVerificationSnapshot,verificationCommand,verificationScopes,verificationFileInScope,milestoneChecks,run} from './verification-runtime.mjs';
 
 export async function execute(command, args, context) {
+  const parsed = validationActorArguments(args);
+  const started = Date.now();
+  const result = await executeVerification(command, args, context);
+  if (!parsed.args.includes('--run')) return result;
+  const index = parsed.args.indexOf('--runtime');
+  const runtimeId = index < 0 ? null : parsed.args[index + 1];
+  const observation = validationObservation(result, { runtimeId });
+  // The internal tool receipt consumes the same counts as signed CLI telemetry.
+  const verification = { ...result, validation: observation.counters };
+  if (!parsed.actor) return verification;
+  const telemetry = await observeArchitecture(context, observation, parsed.actor, Date.now() - started);
+  return { ...verification, telemetry };
+}
+
+async function executeVerification(command, args, context) {
   const { root, config } = context;
   const index = args.indexOf('--runtime');
   const selected = index < 0 ? null : args[index + 1];

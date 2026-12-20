@@ -56,12 +56,12 @@ export function integrationComponentInProduct(component:string,product:string):b
   return product==='rumo'&&['olx_official','rumo_finance','olx_https','olx_browser'].includes(component);
 }
 export function isObservedIntegrationComponent(value:unknown):value is typeof observedIntegrationComponents[number]{return typeof value==='string'&&observedIntegrationComponents.some(component=>component===value);}
-const observabilityComponents=['orchestrator','recovery','arp','router','budget','operational_agents','prompt_engine','marketplace','delivery','gate','context-bridge','context-compiler','compactor','card_dependencies','card_succession','tools','independent_validation','lexical','graph','knowledge_record_host','memory','discovery_journal','discovery_review','dsr','semantic','psr','kr','oke','da',...componentEvidenceComponents,...observedIntegrationComponents];
+const observabilityComponents=['orchestrator','recovery','arp','router','budget','operational_agents','prompt_engine','marketplace','delivery','gate','context-bridge','context-compiler','compactor','card_dependencies','card_succession','tools','independent_validation','validation','lexical','graph','knowledge_record_host','memory','discovery_journal','discovery_review','dsr','semantic','psr','kr','oke','da',...componentEvidenceComponents,...observedIntegrationComponents];
 export function isObservabilityComponent(value:unknown):value is string{return typeof value==='string'&&observabilityComponents.includes(value)}
 export const observabilitySubsystems={
   execution:['orchestrator','recovery','arp','router','budget','operational_agents','prompt_engine','tools','independent_validation','card_dependencies','card_succession','cvm'],
   knowledge:['context-bridge','context-compiler','compactor','lexical','semantic','graph','memory','discovery_journal','discovery_review','kr','oke','knowledge_record_host','pcr','ce'],
-  reconciliation:['delivery','gate','psr','dsr','da','pce','plugin_architecture'],
+  reconciliation:['delivery','gate','validation','psr','dsr','da','pce','plugin_architecture','plugin_operations'],
   marketplace:['marketplace'],
   integrations:observedIntegrationComponents,
 } as const;
@@ -88,6 +88,7 @@ export function observabilityScopeSql(source:'forge'|'workspace'|'product',cardS
   const assistance=includeAssistance?"(observed.component='budget' AND starts_with(observed.id,observed.product||'_assistance_budget:')) OR ":'';
   return `${componentScope} AND (${cardScope} IS NULL OR observed.card_id=ANY(${cardScope}))
     AND (${mode} IS NULL OR ${mode}=CASE
+      ${source==='forge'&&includeAssistance?"WHEN observed.component='validation' AND (starts_with(observed.id,'forge_architecture:') OR right(observed.id,11)=':validation') THEN 'deterministic'":''}
       ${includeIntegration?"WHEN starts_with(observed.id,observed.product||'_integration_transport:') OR starts_with(observed.id,observed.product||'_integration_loss:') THEN 'deterministic'":''}
       WHEN ${assistance}EXISTS(SELECT 1 FROM card_runs run WHERE run.id=observed.run_id AND run.executor='codex')
         OR EXISTS(SELECT 1 FROM card_ai_runs prompt WHERE prompt.id=observed.run_id AND prompt.model IS NOT NULL)${remoteAssisted} THEN 'assisted'

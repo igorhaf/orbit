@@ -1,4 +1,6 @@
-import {compareNormativeKnowledge,unmatchedSemanticStatements,type KnowledgeSemanticCandidates} from './knowledge-semantics';
+import {HistoricalKnowledgeUnavailable,type CurrentKnowledgeRecord,type KnowledgeRecordAccess} from '../ports/knowledge-record-access';
+export {HistoricalKnowledgeUnavailable} from '../ports/knowledge-record-access';
+import {compareNormativeKnowledge,unmatchedSemanticStatements} from './knowledge-semantics';
 import { existsSync } from 'node:fs';
 import { readdir, readFile, realpath, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -6,7 +8,6 @@ import { createRequire } from 'node:module';
 import { hashContextText, hashContextValue, type ContextSource } from './context-manifest';
 import { safePath, redactContext } from './security';
 import type { KnowledgeRecord } from './knowledge-record-contract';
-import type { KnowledgeRevisionComparison } from './knowledge-consistency';
 import { chunkLexical, rankLexical } from './knowledge-lexical-loader';
 import { historicalKnowledgeRequest,type HistoricalKnowledgeRequest,type HistoricalKnowledgeResult } from './knowledge-history-contract';
 
@@ -86,7 +87,6 @@ export async function readReviewedFunctionalCatalog(root:string,runtime:string,e
   return raw;
 }
 
-type CurrentKnowledgeRecord = { record: KnowledgeRecord; path: string; rawHash: string; text: string; comparison?: KnowledgeRevisionComparison; semanticCandidates?: KnowledgeSemanticCandidates };
 type VerifiedRecordFile = { record: KnowledgeRecord; path: string; raw: string };
 /** Resolve the exact immutable chain once for either current or explicitly historical retrieval. */
 async function readVerifiedHistory(root:string,reference:string,runtime:string):Promise<VerifiedRecordFile[]> {
@@ -150,8 +150,6 @@ export async function readCurrentKnowledgeRecord(root: string, reference: string
   }
 }
 
-export class HistoricalKnowledgeUnavailable extends Error {}
-
 /** Historical statements never pass current-authority checks or return original source bodies. */
 export async function searchHistoricalKnowledgeRecord(root:string,runtime:string,request:HistoricalKnowledgeRequest):Promise<HistoricalKnowledgeResult> {
   if(!historicalKnowledgeRequest(request))throw new Error('Consulta histórica inválida.');
@@ -191,3 +189,9 @@ export async function assertCurrentKnowledgeRecordSource(root: string, source: C
     throw new Error('O registro de conhecimento mudou ou está obsoleto.');
   }
 }
+
+/** Immutable host adapter shared by all product composition roots. */
+export const knowledgeRecordAccess:KnowledgeRecordAccess=Object.freeze({
+  isKnowledgeReferencePath,assertFunctionalCatalogScope,assertKnowledgeRecordReference,functionalCatalogDirectory,functionalKnowledgeGraph,
+  readScopedKnowledgeResource,readCurrentKnowledgeRecord,readReviewedFunctionalCatalog,searchHistoricalKnowledgeRecord,assertCurrentKnowledgeRecordSource,
+});

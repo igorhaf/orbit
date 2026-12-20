@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.238",
+      "version": "1.19.244",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -884,6 +884,10 @@
           "target": "apps/api/src/execution/knowledge-record-host.ts"
         },
         {
+          "source": "src/ports/knowledge-record-access.ts",
+          "target": "apps/api/src/ports/knowledge-record-access.ts"
+        },
+        {
           "source": "src/execution/knowledge-history-contract.ts",
           "target": "apps/api/src/execution/knowledge-history-contract.ts"
         },
@@ -956,6 +960,10 @@
           "target": "apps/api/src/domain/project-check-policy.ts"
         },
         {
+          "source": "src/domain/validation-summary.ts",
+          "target": "apps/api/src/domain/validation-summary.ts"
+        },
+        {
           "source": "src/domain/core-compatibility-policy.ts",
           "target": "apps/api/src/domain/core-compatibility-policy.ts"
         },
@@ -977,7 +985,11 @@
         },
         {
           "source": "src/execution/editorial-authorization-generation.ts",
-          "target": "apps/api/src/execution/editorial-authorization-generation.ts",
+          "target": "apps/api/src/execution/editorial-authorization-generation.ts"
+        },
+        {
+          "source": "src/ports/editorial-authorization-generation.ts",
+          "target": "apps/api/src/ports/editorial-authorization-generation.ts",
           "runtimes": [
             "dev",
             "rumo",
@@ -1050,6 +1062,10 @@
         {
           "source": "src/ports/plugin-registry.ts",
           "target": "apps/api/src/ports/plugin-registry.ts"
+        },
+        {
+          "source": "src/infrastructure/plugin-operation-observations.ts",
+          "target": "apps/api/src/infrastructure/plugin-operation-observations.ts"
         },
         {
           "source": "src/execution/run-repository.ts",
@@ -3059,7 +3075,7 @@
     {
       "id": "@orbit/observability-source",
       "path": "packages/orbit-observability",
-      "version": "1.0.52",
+      "version": "1.0.56",
       "files": [
         {
           "source": "src/contract.ts",
@@ -3146,6 +3162,10 @@
         {
           "source": "sql/migrations/334_context_operation_observations.sql",
           "target": "apps/api/sql/migrations/334_context_operation_observations.sql"
+        },
+        {
+          "source": "sql/migrations/335_plugin_operation_observations.sql",
+          "target": "apps/api/sql/migrations/335_plugin_operation_observations.sql"
         }
       ]
     },
@@ -9236,6 +9256,714 @@
         {
           "path": "packages/orbit-prompts/src/card-prompt-run-repository.ts",
           "sha256": "07f9269720d09889b8814d5ffe176658e01e8ceb8d74380119def1f0410de0da"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/architecture-observability.ts",
+      "reason": "Forge agrega fontes, recibos locais e remotos e projeta eventos do Validation Engine com Card/run/revisão. Workspace mantém a consulta autorizada via gateway. A diferença adiciona a união de eventos, normalização de fontes e filtros sem deslocar o papel do agregador.",
+      "recordedAt": "2026-12-20T07:06:09.196842+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Agregador Forge",
+          "sha256": "7ee2cde8e598aecae3a17640c1fcf7bfdbaa8d9b1db163283c5026745cf87461"
+        },
+        {
+          "runtime": "prod",
+          "role": "Gateway Workspace autenticado",
+          "sha256": "272073537407246f37e3ea248057fbf01f94e3978e6eddf145f111e256f405c4"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_V51_EVIDENCE.json",
+          "sha256": "22fe175c9e2cbbe1a4b4bc47efae45eeed6ca830e417efd3c13152231b13e502"
+        },
+        {
+          "path": "packages/orbit-observability/src/contract.ts",
+          "sha256": "25ed0df5b46ffb3df5153b3ffc254382827a0fedbfa70a62281a3af962e0a4e6"
+        },
+        {
+          "path": "forge/app/apps/api/src/architecture-operations.ts",
+          "sha256": "80e6d678b2c71265a65a79170095f59ec02ef7da3e380de182c295a3754d9aa4"
+        },
+        {
+          "path": "Data Doc/GOAL_001_CARD_VALIDATION_EVIDENCE.json",
+          "sha256": "e3222337755c1be33e4f20b786fee33fb7d9bd058f3e30d76a83d6ae296437db"
+        },
+        {
+          "path": "forge/app/apps/api/src/architecture-observability.ts",
+          "sha256": "7ee2cde8e598aecae3a17640c1fcf7bfdbaa8d9b1db163283c5026745cf87461"
+        },
+        {
+          "path": "workspace/app/apps/api/src/architecture-observability.ts",
+          "sha256": "272073537407246f37e3ea248057fbf01f94e3978e6eddf145f111e256f405c4"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/calendar/calendar.spec.ts",
+      "reason": "Cópias exatas da revisão anterior. Forge e Rumo testam Trello e o calendário comum; Workspace e Gastro não expõem esse conector. As mudanças de composição inspecionadas mantêm a seleção de serviços por runtime.",
+      "recordedAt": "2026-12-20T07:06:09.196842+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Teste com Trello",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        },
+        {
+          "runtime": "prod",
+          "role": "Contrato sem Trello",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Contrato sem Trello",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Teste com Trello",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_V51_EVIDENCE.json",
+          "sha256": "22fe175c9e2cbbe1a4b4bc47efae45eeed6ca830e417efd3c13152231b13e502"
+        },
+        {
+          "path": "forge/app/apps/api/src/main.ts",
+          "sha256": "5ec6b82676209b7da14d92d741986aac926f4b1bf7fb8ab50851221f97a4f3ba"
+        },
+        {
+          "path": "workspace/app/apps/api/src/main.ts",
+          "sha256": "9eaf2358e3be4bf1b6267f50f3ca19a04428fb9ca3d45d0a3cc7b3fd4b4738d7"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/main.ts",
+          "sha256": "aab049adb48e8d6c4e8bce0174ef9af09dacf30fe851012c695bb6423ac2250d"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/main.ts",
+          "sha256": "a5e8454f1be72248965f4c9be29e985fa61c4eff2fa40df6f4827b17c59c82cf"
+        },
+        {
+          "path": "forge/app/apps/api/src/calendar/calendar.spec.ts",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        },
+        {
+          "path": "workspace/app/apps/api/src/calendar/calendar.spec.ts",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/calendar/calendar.spec.ts",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/calendar/calendar.spec.ts",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "reason": "As quatro raízes de composição mantêm serviços e regras do produto. O diff desde e0eabb56 adiciona portas de host, registro de plugins e proteção do coletor; Forge acrescenta agregação e duração das leituras de fontes e o filtro Validation Engine. Nenhuma política específica do Gastro, Rumo ou Workspace foi substituída.",
+      "recordedAt": "2026-12-20T07:06:09.196842+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Composição e coleta Forge",
+          "sha256": "5ec6b82676209b7da14d92d741986aac926f4b1bf7fb8ab50851221f97a4f3ba"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Política clínica e unidades",
+          "sha256": "a5e8454f1be72248965f4c9be29e985fa61c4eff2fa40df6f4827b17c59c82cf"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação Workspace e configuração local",
+          "sha256": "9eaf2358e3be4bf1b6267f50f3ca19a04428fb9ca3d45d0a3cc7b3fd4b4738d7"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Organização e integrações",
+          "sha256": "aab049adb48e8d6c4e8bce0174ef9af09dacf30fe851012c695bb6423ac2250d"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_V51_EVIDENCE.json",
+          "sha256": "22fe175c9e2cbbe1a4b4bc47efae45eeed6ca830e417efd3c13152231b13e502"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/host-operations.ts",
+          "sha256": "992ed910d7c410aa72127a4584828abae9cec89bceee9542e79ad87343698db4"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/plugin-registry.ts",
+          "sha256": "496118c17a441507e919434facf72a854bb5e8f23cfba6834487abbb06164d3d"
+        },
+        {
+          "path": "Data Doc/GOAL_001_CARD_VALIDATION_EVIDENCE.json",
+          "sha256": "e3222337755c1be33e4f20b786fee33fb7d9bd058f3e30d76a83d6ae296437db"
+        },
+        {
+          "path": "Data Doc/GOAL_001_OAM_SOURCE_LATENCY_EVIDENCE.json",
+          "sha256": "f13ac9c33c05dff79df1b37dc02513fa0da9c6c8af2a25681e4e26fe01e9040b"
+        },
+        {
+          "path": "forge/app/apps/api/src/main.ts",
+          "sha256": "5ec6b82676209b7da14d92d741986aac926f4b1bf7fb8ab50851221f97a4f3ba"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/main.ts",
+          "sha256": "a5e8454f1be72248965f4c9be29e985fa61c4eff2fa40df6f4827b17c59c82cf"
+        },
+        {
+          "path": "workspace/app/apps/api/src/main.ts",
+          "sha256": "9eaf2358e3be4bf1b6267f50f3ca19a04428fb9ca3d45d0a3cc7b3fd4b4738d7"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/main.ts",
+          "sha256": "aab049adb48e8d6c4e8bce0174ef9af09dacf30fe851012c695bb6423ac2250d"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/ai/prompt-sessions.ts",
+      "reason": "As quatro fachadas injetam a política de Bridge pelo host. Forge, Workspace e Rumo acrescentam a observação das tentativas de resolução de contexto; Gastro conserva a disponibilidade do próprio host e usa a mesma política. O diff desde 822d775d preserva os papéis locais.",
+      "recordedAt": "2026-12-20T07:06:09.196842+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "ca7758a8c79414304ff6d1a6587215c99c00a9a1faf523769ec84e7d852d7274",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "0bdd2f9cdd214dee368bbf5cb104c0c5cf7b0d9573d303bf414fe0f90cc0394d",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "dc4dd891d668d463aa41fd45378f5142c1ba6fe4e21bb17834824dd341e5cb4a",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "c2952c5018beaf61070407fa7300f5164f347996443be686b8d64f72adf2b947",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_V51_EVIDENCE.json",
+          "sha256": "22fe175c9e2cbbe1a4b4bc47efae45eeed6ca830e417efd3c13152231b13e502"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/context-bridge-host.ts",
+          "sha256": "58893af90d36a111fab571c7d7c221e6e91fc9ebd64506bf8b7c233fb42ce5ca"
+        },
+        {
+          "path": "packages/orbit-core/src/infrastructure/context-operation-observations.ts",
+          "sha256": "d81406bc37176f8997905d97806e876187fad0121abb38510483d6929635807a"
+        },
+        {
+          "path": "Data Doc/GOAL_001_CONTEXT_OPERATION_OBSERVATIONS_EVIDENCE.json",
+          "sha256": "ca9cfaad8823de4409a9a12d2fb6a03d9be0c7fdcef02cb05522f5dd220dbc94"
+        },
+        {
+          "path": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "ca7758a8c79414304ff6d1a6587215c99c00a9a1faf523769ec84e7d852d7274"
+        },
+        {
+          "path": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "0bdd2f9cdd214dee368bbf5cb104c0c5cf7b0d9573d303bf414fe0f90cc0394d"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "dc4dd891d668d463aa41fd45378f5142c1ba6fe4e21bb17834824dd341e5cb4a"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "c2952c5018beaf61070407fa7300f5164f347996443be686b8d64f72adf2b947"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+      "reason": "Forge executa o planejamento interativo e registra o resultado da solicitação de interrupção do orçamento. O diff desde 22abb115 modifica somente esse tratamento de ack/rejeição; Workspace mantém a coordenação, facetas e gateway.",
+      "recordedAt": "2026-12-20T07:06:09.196842+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Execução física e integração de engenharia",
+          "sha256": "01e2211e65a8e5f5cb0c18c662d180011240cd84c6a366ce2579b50a355d5ec1"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação, facetas e gateway",
+          "sha256": "74638c2486de1d4efb40af43dfb90a3d53aae47964c79f6c69177dc46f6c25ef"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_V51_EVIDENCE.json",
+          "sha256": "22fe175c9e2cbbe1a4b4bc47efae45eeed6ca830e417efd3c13152231b13e502"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/codex-ide/codex-ide.plugin.ts",
+          "sha256": "13d2c111d291b845ceaf4ca3e54e8fbea27cf6b89c528f717094b67489fb4eb1"
+        },
+        {
+          "path": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.spec.ts",
+          "sha256": "2d363079212203f3d8039ecc4610d19a1c8a0d5f05f102aa6c490a3d402782e5"
+        },
+        {
+          "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "sha256": "01e2211e65a8e5f5cb0c18c662d180011240cd84c6a366ce2579b50a355d5ec1"
+        },
+        {
+          "path": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "sha256": "74638c2486de1d4efb40af43dfb90a3d53aae47964c79f6c69177dc46f6c25ef"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/contract.spec.ts",
+      "reason": "Cópias exatas da revisão anterior de compatibilidade de plugins. Trello permanece registrado apenas nos hosts Forge e Rumo, e Workspace/Gastro exercitam o contrato sem esse conector. A evolução das portas de composição não muda essa distinção.",
+      "recordedAt": "2026-12-20T07:06:09.196842+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Teste com Trello",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        },
+        {
+          "runtime": "prod",
+          "role": "Contrato sem Trello",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Contrato sem Trello",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Teste com Trello",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_V51_EVIDENCE.json",
+          "sha256": "22fe175c9e2cbbe1a4b4bc47efae45eeed6ca830e417efd3c13152231b13e502"
+        },
+        {
+          "path": "forge/app/apps/api/src/main.ts",
+          "sha256": "5ec6b82676209b7da14d92d741986aac926f4b1bf7fb8ab50851221f97a4f3ba"
+        },
+        {
+          "path": "workspace/app/apps/api/src/main.ts",
+          "sha256": "9eaf2358e3be4bf1b6267f50f3ca19a04428fb9ca3d45d0a3cc7b3fd4b4738d7"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/main.ts",
+          "sha256": "aab049adb48e8d6c4e8bce0174ef9af09dacf30fe851012c695bb6423ac2250d"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/main.ts",
+          "sha256": "a5e8454f1be72248965f4c9be29e985fa61c4eff2fa40df6f4827b17c59c82cf"
+        },
+        {
+          "path": "forge/app/apps/api/src/plugins/contract.spec.ts",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        },
+        {
+          "path": "workspace/app/apps/api/src/plugins/contract.spec.ts",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/plugins/contract.spec.ts",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/contract.spec.ts",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/core-compatibility.spec.ts",
+      "reason": "Cópias exatas da revisão anterior. Testes dos contratos Core comuns por host; Workspace testa também os endpoints e autorização do plugin de gestão. Gate Core e conciliação canônica aprovados.",
+      "recordedAt": "2026-12-20T07:06:09.196842+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "2efe11b2d395533dd90bf41fa203c3b87311bf4c71142ce14ebc6b969c74023e",
+          "role": "Contratos comuns"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "2efe11b2d395533dd90bf41fa203c3b87311bf4c71142ce14ebc6b969c74023e",
+          "role": "Contratos comuns"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "dd39e0c4d366a709a12010ba6d2415b04559b970780eca0fcdb41389293fca69",
+          "role": "Contratos comuns e plugin administrativo"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "2efe11b2d395533dd90bf41fa203c3b87311bf4c71142ce14ebc6b969c74023e",
+          "role": "Contratos comuns"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_V51_EVIDENCE.json",
+          "sha256": "22fe175c9e2cbbe1a4b4bc47efae45eeed6ca830e417efd3c13152231b13e502"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/core-compatibility.ts",
+          "sha256": "4874515675257bf9fb3727d33fa9f2d921353765368fa8e0b289e240d406ec3c"
+        },
+        {
+          "path": "Data Doc/GOAL_001_CARD_VALIDATION_EVIDENCE.json",
+          "sha256": "e3222337755c1be33e4f20b786fee33fb7d9bd058f3e30d76a83d6ae296437db"
+        },
+        {
+          "path": "forge/app/apps/api/src/plugins/core-compatibility.spec.ts",
+          "sha256": "2efe11b2d395533dd90bf41fa203c3b87311bf4c71142ce14ebc6b969c74023e"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/plugins/core-compatibility.spec.ts",
+          "sha256": "2efe11b2d395533dd90bf41fa203c3b87311bf4c71142ce14ebc6b969c74023e"
+        },
+        {
+          "path": "workspace/app/apps/api/src/plugins/core-compatibility.spec.ts",
+          "sha256": "dd39e0c4d366a709a12010ba6d2415b04559b970780eca0fcdb41389293fca69"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/core-compatibility.spec.ts",
+          "sha256": "2efe11b2d395533dd90bf41fa203c3b87311bf4c71142ce14ebc6b969c74023e"
+        }
+      ]
+    },
+    {
+      "path": "apps/web/plugins/codex-ide/ActivityFeed.tsx",
+      "reason": "Cópias exatas da revisão anterior. Forge apresenta execução física, logs e artefatos; Workspace monitora a coordenação remota. A alteração do controlador Forge registra ack/rejeição do orçamento sem alterar arquivos de apresentação ou papéis de tela.",
+      "recordedAt": "2026-12-20T07:06:09.196842+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Monitor de execução física",
+          "sha256": "4834ebf87f3c3d9cb3d91912708338eed090a8c20b73d4d0fc7cd2a729ae17d2"
+        },
+        {
+          "runtime": "prod",
+          "role": "Monitor de coordenação",
+          "sha256": "7970300506ed47bec63678841210497c03d68edca6b37a687b139d8218ecaebb"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Data Doc/GOAL_001_RUNTIME_OWNERSHIP_V51_EVIDENCE.json",
+          "sha256": "22fe175c9e2cbbe1a4b4bc47efae45eeed6ca830e417efd3c13152231b13e502"
+        },
+        {
+          "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "sha256": "01e2211e65a8e5f5cb0c18c662d180011240cd84c6a366ce2579b50a355d5ec1"
+        },
+        {
+          "path": "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "sha256": "74638c2486de1d4efb40af43dfb90a3d53aae47964c79f6c69177dc46f6c25ef"
+        },
+        {
+          "path": "forge/app/apps/web/plugins/codex-ide/ActivityFeed.tsx",
+          "sha256": "4834ebf87f3c3d9cb3d91912708338eed090a8c20b73d4d0fc7cd2a729ae17d2"
+        },
+        {
+          "path": "workspace/app/apps/web/plugins/codex-ide/ActivityFeed.tsx",
+          "sha256": "7970300506ed47bec63678841210497c03d68edca6b37a687b139d8218ecaebb"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/architecture-observability.ts",
+      "reason": "O Forge continua agregador e normalizador de fontes assinadas. A evolução aceita a cobertura anterior da extensão de métricas e distingue a disponibilidade de operações de plugins. Workspace mantém o gateway e a autorização de escopo.",
+      "recordedAt": "2026-12-20T07:17:58.185721+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Agregador Forge",
+          "sha256": "73aecb33a2ca6c579a5d9db3c69328cdddf85c49383d90cd117f1878f094c213"
+        },
+        {
+          "runtime": "prod",
+          "role": "Gateway Workspace autenticado",
+          "sha256": "272073537407246f37e3ea248057fbf01f94e3978e6eddf145f111e256f405c4"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Data Doc/GOAL_001_PLUGIN_OPERATIONS_OWNERSHIP.json",
+          "sha256": "95ec42cd5ee8782d186f3fb7ad238e0814b25c2eb27c852eb5bede288e37dc71"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/plugin-registry.ts",
+          "sha256": "665721f56878a1e550ec4e54a7f3618d0cc96d30f676baaeaaab4190f399b80b"
+        },
+        {
+          "path": "packages/orbit-core/src/infrastructure/plugin-operation-observations.ts",
+          "sha256": "5a5a4d5e08c50fe098164218f7f68fc721b88eed0d01baed770f3ecf3cbb9a29"
+        },
+        {
+          "path": "packages/orbit-observability/src/component-evidence.ts",
+          "sha256": "88fe2716012189deb10dae7f7fcdc7987c163c21925be8e6ca5b1bc6c93f18f0"
+        },
+        {
+          "path": "Data Doc/GOAL_001_PLUGIN_OPERATIONS_EVIDENCE.json",
+          "sha256": "dceaaa7a9d52ffcb198bf3056a550660c43cb53e0302c88be386d469b98501d7"
+        },
+        {
+          "path": "forge/app/apps/api/src/architecture-observability.ts",
+          "sha256": "73aecb33a2ca6c579a5d9db3c69328cdddf85c49383d90cd117f1878f094c213"
+        },
+        {
+          "path": "workspace/app/apps/api/src/architecture-observability.ts",
+          "sha256": "272073537407246f37e3ea248057fbf01f94e3978e6eddf145f111e256f405c4"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/calendar/calendar.spec.ts",
+      "reason": "Cópias exatas da revisão anterior; a nova composição do observador não altera Trello, calendário ou as capacidades próprias de cada host.",
+      "recordedAt": "2026-12-20T07:17:58.185721+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Teste com Trello",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        },
+        {
+          "runtime": "prod",
+          "role": "Contrato sem Trello",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Contrato sem Trello",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Teste com Trello",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Data Doc/GOAL_001_PLUGIN_OPERATIONS_OWNERSHIP.json",
+          "sha256": "95ec42cd5ee8782d186f3fb7ad238e0814b25c2eb27c852eb5bede288e37dc71"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/plugin-registry.ts",
+          "sha256": "665721f56878a1e550ec4e54a7f3618d0cc96d30f676baaeaaab4190f399b80b"
+        },
+        {
+          "path": "packages/orbit-core/src/infrastructure/plugin-operation-observations.ts",
+          "sha256": "5a5a4d5e08c50fe098164218f7f68fc721b88eed0d01baed770f3ecf3cbb9a29"
+        },
+        {
+          "path": "packages/orbit-observability/src/component-evidence.ts",
+          "sha256": "88fe2716012189deb10dae7f7fcdc7987c163c21925be8e6ca5b1bc6c93f18f0"
+        },
+        {
+          "path": "Data Doc/GOAL_001_PLUGIN_OPERATIONS_EVIDENCE.json",
+          "sha256": "dceaaa7a9d52ffcb198bf3056a550660c43cb53e0302c88be386d469b98501d7"
+        },
+        {
+          "path": "forge/app/apps/api/src/calendar/calendar.spec.ts",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        },
+        {
+          "path": "workspace/app/apps/api/src/calendar/calendar.spec.ts",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/calendar/calendar.spec.ts",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/calendar/calendar.spec.ts",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        },
+        {
+          "path": "forge/app/apps/api/src/main.ts",
+          "sha256": "0416e02e639ac2e8a0e436d35a4b3eb2372b8ff032851d2c082709853528d412"
+        },
+        {
+          "path": "workspace/app/apps/api/src/main.ts",
+          "sha256": "da5a6656f9a7fc388c98ad0ce8a5425b4ed0acf7a4998c2b937f8b08ee9bef04"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/main.ts",
+          "sha256": "da3ba2640d14dbe9659f8e61f7379f92afee1c9c96fef9bed66273e9a2d9c63a"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/main.ts",
+          "sha256": "3b427beb962cd5dfc9b8cc27906ac0e275a903071ef2c8e5fabf3ff46de28c84"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "reason": "As quatro composições mantêm os serviços e políticas específicos de produto e acrescentam a mesma porta de observação das ações de plugins ao registro injetado pelo banco local.",
+      "recordedAt": "2026-12-20T07:17:58.185721+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Composição e coleta Forge",
+          "sha256": "0416e02e639ac2e8a0e436d35a4b3eb2372b8ff032851d2c082709853528d412"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Política clínica e unidades",
+          "sha256": "da3ba2640d14dbe9659f8e61f7379f92afee1c9c96fef9bed66273e9a2d9c63a"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação Workspace e configuração local",
+          "sha256": "da5a6656f9a7fc388c98ad0ce8a5425b4ed0acf7a4998c2b937f8b08ee9bef04"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Organização e integrações",
+          "sha256": "3b427beb962cd5dfc9b8cc27906ac0e275a903071ef2c8e5fabf3ff46de28c84"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Data Doc/GOAL_001_PLUGIN_OPERATIONS_OWNERSHIP.json",
+          "sha256": "95ec42cd5ee8782d186f3fb7ad238e0814b25c2eb27c852eb5bede288e37dc71"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/plugin-registry.ts",
+          "sha256": "665721f56878a1e550ec4e54a7f3618d0cc96d30f676baaeaaab4190f399b80b"
+        },
+        {
+          "path": "packages/orbit-core/src/infrastructure/plugin-operation-observations.ts",
+          "sha256": "5a5a4d5e08c50fe098164218f7f68fc721b88eed0d01baed770f3ecf3cbb9a29"
+        },
+        {
+          "path": "packages/orbit-observability/src/component-evidence.ts",
+          "sha256": "88fe2716012189deb10dae7f7fcdc7987c163c21925be8e6ca5b1bc6c93f18f0"
+        },
+        {
+          "path": "Data Doc/GOAL_001_PLUGIN_OPERATIONS_EVIDENCE.json",
+          "sha256": "dceaaa7a9d52ffcb198bf3056a550660c43cb53e0302c88be386d469b98501d7"
+        },
+        {
+          "path": "forge/app/apps/api/src/main.ts",
+          "sha256": "0416e02e639ac2e8a0e436d35a4b3eb2372b8ff032851d2c082709853528d412"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/main.ts",
+          "sha256": "da3ba2640d14dbe9659f8e61f7379f92afee1c9c96fef9bed66273e9a2d9c63a"
+        },
+        {
+          "path": "workspace/app/apps/api/src/main.ts",
+          "sha256": "da5a6656f9a7fc388c98ad0ce8a5425b4ed0acf7a4998c2b937f8b08ee9bef04"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/main.ts",
+          "sha256": "3b427beb962cd5dfc9b8cc27906ac0e275a903071ef2c8e5fabf3ff46de28c84"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/contract.spec.ts",
+      "reason": "Cópias exatas da revisão anterior. As composições locais adicionam apenas o observador de operações; o conjunto de conectores e a distinção dos contratos Trello permanecem.",
+      "recordedAt": "2026-12-20T07:17:58.185721+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Teste com Trello",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        },
+        {
+          "runtime": "prod",
+          "role": "Contrato sem Trello",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Contrato sem Trello",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Teste com Trello",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Data Doc/GOAL_001_PLUGIN_OPERATIONS_OWNERSHIP.json",
+          "sha256": "95ec42cd5ee8782d186f3fb7ad238e0814b25c2eb27c852eb5bede288e37dc71"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/plugin-registry.ts",
+          "sha256": "665721f56878a1e550ec4e54a7f3618d0cc96d30f676baaeaaab4190f399b80b"
+        },
+        {
+          "path": "packages/orbit-core/src/infrastructure/plugin-operation-observations.ts",
+          "sha256": "5a5a4d5e08c50fe098164218f7f68fc721b88eed0d01baed770f3ecf3cbb9a29"
+        },
+        {
+          "path": "packages/orbit-observability/src/component-evidence.ts",
+          "sha256": "88fe2716012189deb10dae7f7fcdc7987c163c21925be8e6ca5b1bc6c93f18f0"
+        },
+        {
+          "path": "Data Doc/GOAL_001_PLUGIN_OPERATIONS_EVIDENCE.json",
+          "sha256": "dceaaa7a9d52ffcb198bf3056a550660c43cb53e0302c88be386d469b98501d7"
+        },
+        {
+          "path": "forge/app/apps/api/src/plugins/contract.spec.ts",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        },
+        {
+          "path": "workspace/app/apps/api/src/plugins/contract.spec.ts",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/plugins/contract.spec.ts",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/contract.spec.ts",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        },
+        {
+          "path": "forge/app/apps/api/src/main.ts",
+          "sha256": "0416e02e639ac2e8a0e436d35a4b3eb2372b8ff032851d2c082709853528d412"
+        },
+        {
+          "path": "workspace/app/apps/api/src/main.ts",
+          "sha256": "da5a6656f9a7fc388c98ad0ce8a5425b4ed0acf7a4998c2b937f8b08ee9bef04"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/main.ts",
+          "sha256": "da3ba2640d14dbe9659f8e61f7379f92afee1c9c96fef9bed66273e9a2d9c63a"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/main.ts",
+          "sha256": "3b427beb962cd5dfc9b8cc27906ac0e275a903071ef2c8e5fabf3ff46de28c84"
         }
       ]
     }

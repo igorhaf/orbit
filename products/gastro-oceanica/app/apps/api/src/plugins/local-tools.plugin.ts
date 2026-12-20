@@ -3,7 +3,7 @@ import type {PluginDefinition} from './contract';
 import {inspectLocalFile,inspectGitStatus,inspectGitDiff,localDependencyInventory,localCoveragePlan,localEfficiency,localKnowledgeReviewPlan,localValidation,localTemplatePlan} from '../execution/local-tool-executor';
 
 export const localToolsPlugin:PluginDefinition={
- id:'local-tools',name:'Ferramentas locais',version:'1.1.1',description:'Operações determinísticas autorizadas de engenharia e inspeção.',dependencies:['filesystem'],
+ id:'local-tools',name:'Ferramentas locais',version:'1.1.2',description:'Operações determinísticas autorizadas de engenharia e inspeção.',dependencies:['filesystem'],
  capabilities:[{id:'inspect',name:'Inspeção de fontes',permissions:['filesystem.read']},{id:'analyze',name:'Análise determinística',permissions:['filesystem.read','process.execute']},{id:'validate',name:'Executar validação',permissions:['filesystem.read','filesystem.write','process.execute']}],
  actions:[
   {id:'inspect-file',name:'Inspecionar arquivo',permissions:['filesystem.read'],requiredCapabilities:['inspect'],inputSchema:{type:'object',properties:{path:{type:'string',minLength:1,maxLength:1000}},required:['path'],additionalProperties:false},async execute(config,context){return inspectLocalFile(context.execution,config.path)}},

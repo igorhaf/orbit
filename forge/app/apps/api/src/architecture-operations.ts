@@ -1,3 +1,4 @@
+import {isValidationSummary,validationCounterNames} from './domain/validation-summary';
 import {linkedObservationJoin,linkedObservationColumns} from './architecture-run-link';
 import {HttpException} from '@nestjs/common';
 import type {Db} from './db';
@@ -12,7 +13,9 @@ const behaviorCounters=['classifiedBehaviorChanges','unclassifiedBehaviorChanges
 const semanticCounters=['semanticResolvedSymbols','semanticEquivalentSymbols','semanticChangedSymbols','semanticReviewRequired','semanticGuardProofs','semanticPartitionCases','semanticEvaluatedCases','semanticReviewGroups','semanticAvoidedReviews','structuralPairsParsed','structuralPairsReused'] as const;
 const pceImpactCounters=['pceDependencyEdges','pceKnowledgeConflicts'] as const;
 const pluginInventoryCounters=['pluginAvailableCapabilities','pluginDependencyReferences','pluginBlocked','pluginVersionDivergences'] as const;
+const validationCounters=validationCounterNames;
 const contracts={
+  validation:{core_validation_observed:validationCounters,verification_observed:validationCounters},
   pce:{dependency_cycles_observed:['pceCycleAnalyses','pceDependencyEdges','pceSourceCycles','pceBoundaryViolations']},
   psr:{snapshot_observed:psrCounters,runtime_health_observed:[...psrCounters,...runtimeHealthCounters],runtime_lifecycle_observed:[...psrCounters,...runtimeHealthCounters,...pluginLifecycleCounters]},
   kr:{record_reconciled:['createdRecords','updatedRecords','reusedRecords','reviewedSources','changedSources']},
@@ -54,6 +57,12 @@ export function validateArchitectureObservation(value:unknown):ArchitectureObser
     measured.some(name=>!isCount(counters[name]))||hasCliRss&&counters[cliRssCounter]===0)
     throw new HttpException('Contadores arquiteturais inválidos.',400);
   const c=value.counters as Record<string,number|null>;
+  if(value.component==='validation'){
+    const summary=Object.fromEntries(validationCounters.map(name=>[name,c[name]]));
+    if(!isValidationSummary(summary)||(value.phase==='core_validation_observed'&&summary.validationChecksCached!==0)||
+      value.status!==(summary.validationApprovals===1?'recorded':'blocked'))
+      throw new HttpException('Contadores de validação inconsistentes.',400);
+  }
   if(hasIndexHashes){
     const {hashedIndexChunks,reusedIndexChunkHashes,chunks}=counters;
     if(value.component!=='oke'||value.phase!=='index_updated'||!isCount(chunks)
@@ -101,7 +110,7 @@ export async function recordArchitectureObservation(db:Db,access:Pick<AccessServ
 }
 
 const since="now()-($6::int * interval '1 hour')";
-const validOperation=`event='architecture.observation' AND details->>'eventId' ~ '^[a-f0-9-]{36}$' AND ((details->>'component'='psr' AND details->>'phase' IN ('snapshot_observed','runtime_health_observed','runtime_lifecycle_observed')) OR (details->>'component'='kr' AND details->>'phase'='record_reconciled') OR (details->>'component'='oke' AND details->>'phase' IN ('index_updated','knowledge_retrieved')) OR (details->>'component'='da' AND details->>'phase' IN ('impact_analyzed','structural_impact_analyzed','behavioral_impact_analyzed','semantic_impact_analyzed'))) AND details->>'status' IN ('recorded','partial','not_verified','blocked')`;
+const validOperation=`event='architecture.observation' AND details->>'eventId' ~ '^[a-f0-9-]{36}$' AND ((details->>'component'='validation' AND details->>'phase' IN ('core_validation_observed','verification_observed')) OR (details->>'component'='psr' AND details->>'phase' IN ('snapshot_observed','runtime_health_observed','runtime_lifecycle_observed')) OR (details->>'component'='kr' AND details->>'phase'='record_reconciled') OR (details->>'component'='oke' AND details->>'phase' IN ('index_updated','knowledge_retrieved')) OR (details->>'component'='da' AND details->>'phase' IN ('impact_analyzed','structural_impact_analyzed','behavioral_impact_analyzed','semantic_impact_analyzed'))) AND details->>'status' IN ('recorded','partial','not_verified','blocked')`;
 const capturedDiff=`output #>> '{fileScopeEvidence,status}'='available' AND output->>'fileScopeEvidenceHash' ~ '^[a-f0-9]{64}$' AND jsonb_typeof(output #> '{fileScopeEvidence,files}')='array' AND finished_at IS NOT NULL`;
 /** DA derives its Card/run observation from the persisted Forge remote execution receipt. */
 export function architectureOperationEventsSql(){return `SELECT ('forge_architecture:'||(details->>'eventId'))::text,details->>'component',details->>'phase',details->>'status',${linkedObservationColumns},NULL::text,NULL::text,NULL::text,created_at,CASE WHEN details->>'durationMs' ~ '^[0-9]{1,10}$' THEN CASE WHEN (details->>'durationMs')::numeric<=1000000000 THEN (details->>'durationMs')::int END END,NULL::int,NULL::int,NULL::uuid,'forge'::text
@@ -143,26 +152,60 @@ const toolResourceCounters=`CASE WHEN o.item #>> '{value,tool}'<>'inspect-file' 
  AND ${resourceFields.map(field=>`(${resourceField(field)}) IS NOT NULL`).join(' AND ')}
  AND (${resourceField('userCpuMs')})%10=0 AND (${resourceField('systemCpuMs')})%10=0 AND (${resourceField('peakRssKiB')})>0
  THEN jsonb_build_object(${Object.entries(resourceFieldNames).map(([field,name])=>`'${name}',${resourceField(field)}`).join(',')}) ELSE '{}'::jsonb END`;
+const validationCount=(name:string)=>`CASE WHEN jsonb_typeof(o.item #> '{value,validation,${name}}')='number'
+  AND o.item #>> '{value,validation,${name}}' ~ '^([0-9]{1,9}|1000000000)$' THEN (o.item #>> '{value,validation,${name}}')::bigint END`;
+const validationFields=validationCounters.map(name=>`'${name}'`).join(',');
+const validationValue=(name:typeof validationCounters[number])=>`v."${name}"`;
+const planned=validationValue('validationChecksPlanned'),executed=validationValue('validationChecksExecuted'),passed=validationValue('validationChecksPassed'),failed=validationValue('validationChecksFailed'),cached=validationValue('validationChecksCached'),blocked=validationValue('validationChecksBlocked'),approved=validationValue('validationApprovals'),failures=validationValue('validationFailures'),impediments=validationValue('validationImpediments');
+const validToolValidation=`CASE WHEN jsonb_typeof(o.item #> '{value,validation}')='object'
+  THEN ((o.item #> '{value,validation}')-ARRAY[${validationFields}])='{}'::jsonb ELSE false END
+  AND ${validationCounters.map(name=>`${validationValue(name)} IS NOT NULL`).join(' AND ')}
+  AND ${planned}=${passed}+${failed}+${cached}+${blocked} AND ${executed}=${passed}+${failed}
+  AND ${approved}+${failures}+${impediments}=1 AND ${failures}=(${failed}>0)::int
+  AND (${approved}=0 OR ${planned}>0 AND ${blocked}=0 AND ${failed}=0 AND o.item #>> '{value,exitCode}'='0')`;
+// Historical completed receipts retained at most 50 checks. Use the actual list only when it is complete.
+const legacyChecks=`CASE WHEN o.item #>> '{value,tool}'='validation-run' AND o.item #> '{value,validation}' IS NULL
+  AND jsonb_typeof(o.item #> '{value,data,checks}')='array' THEN CASE WHEN jsonb_array_length(o.item #> '{value,data,checks}')<=50
+  THEN o.item #> '{value,data,checks}' ELSE '[]'::jsonb END ELSE '[]'::jsonb END`;
+const legacyCheckCount=toolMeasurement('checkCount');
+const legacyValidation=`o.item #> '{value,validation}' IS NULL AND o.item #>> '{value,status}'='completed'
+  AND o.item #>> '{value,exitCode}'='0' AND o.item #> '{value,data,ok}'='true'::jsonb
+  AND o.item #>> '{value,data,verificationStatus}'='passed'
+  AND CASE WHEN jsonb_typeof(o.item #> '{value,data,checks}')='array' THEN jsonb_array_length(o.item #> '{value,data,checks}')=legacy.total ELSE false END
+  AND ${legacyCheckCount}=legacy.total AND legacy.total=legacy.passed+legacy.cached`;
+const validationEvidence=`CASE WHEN o.item #>> '{value,tool}'='validation-run' THEN CASE
+  WHEN ${validToolValidation} THEN (o.item #> '{value,validation}')||jsonb_build_object('validationUnknownAttempts',0)
+  WHEN ${legacyValidation} THEN jsonb_build_object('validationChecksPlanned',legacy.total,'validationChecksExecuted',legacy.passed,
+    'validationChecksPassed',legacy.passed,'validationChecksFailed',0,'validationChecksCached',legacy.cached,'validationChecksBlocked',0,
+    'validationApprovals',(legacy.total>0)::int,'validationFailures',0,'validationImpediments',(legacy.total=0)::int,'validationUnknownAttempts',0)
+  ELSE jsonb_build_object('validationUnknownAttempts',1) END ELSE '{}'::jsonb END`;
 const toolMeasurementNames=['toolFileBytesRead','toolSourceFiles','toolSourcesParsed','toolSourcesReused','toolKnowledgeSourceChecks','toolKnowledgeUniqueSources','toolKnowledgeReusedSources',...Object.values(resourceFieldNames)];
 /** Derive bounded tool telemetry from persisted outputs, without exposing result bodies. */
 export const localToolReceiptsCte=`local_tool_receipts AS MATERIALIZED (
   SELECT (r.product||'_local_tool:'||r.run_id||':'||o.ordinality)::text AS id,r.product,r.run_id,r.card_id,r.project_id,r.card_revision,r.agent,r.finished_at,
     o.item #>> '{value,tool}' AS tool,o.item #>> '{value,status}' AS status,(o.item #>> '{value,durationMs}')::int AS duration_ms,
     CASE WHEN o.item #>> '{value,exitCode}' ~ '^[0-9]{1,3}$' THEN (o.item #>> '{value,exitCode}')::int END AS exit_code,
-    (o.item #>> '{value,inputBytes}')::int AS input_bytes,(o.item #>> '{value,resultBytes}')::int AS result_bytes,(${toolMeasurementCounters})||(${toolResourceCounters}) AS measurements
+    (o.item #>> '{value,inputBytes}')::int AS input_bytes,(o.item #>> '{value,resultBytes}')::int AS result_bytes,(${toolMeasurementCounters})||(${toolResourceCounters}) AS measurements,${validationEvidence} AS validation_counters
   FROM (
     SELECT 'forge'::text AS product,id AS run_id,card_id,project_id,card_revision,agent,finished_at,output FROM card_runs WHERE finished_at>=${since}
     UNION ALL
     SELECT 'workspace'::text,source_run_id,source_card_id,source_project_id,card_revision,input->>'agent',finished_at,output FROM workspace_codex_runs WHERE finished_at>=${since}
   ) r CROSS JOIN LATERAL jsonb_array_elements(CASE WHEN jsonb_typeof(r.output->'outputs')='array' THEN r.output->'outputs' ELSE '[]'::jsonb END) WITH ORDINALITY o(item,ordinality)
+  CROSS JOIN LATERAL (SELECT ${validationCounters.map(name=>`${validationCount(name)} AS "${name}"`).join(',')}) v
+  CROSS JOIN LATERAL (SELECT count(*)::int AS total,count(*) FILTER(WHERE value->>'status'='passed')::int AS passed,
+    count(*) FILTER(WHERE value->>'status'='cached')::int AS cached FROM jsonb_array_elements(${legacyChecks}) value) legacy
   WHERE o.item->>'type'='local-tool' AND o.item #>> '{value,schemaVersion}'='1' AND o.item #>> '{value,status}' IN ('completed','failed')
     AND o.item #>> '{value,tool}' IN ('inspect-file','git-status','git-diff-summary','dependency-inventory','coverage-plan','knowledge-review-plan','efficiency','validation-plan','validation-run','template-plan')
     AND o.item #>> '{value,durationMs}' ~ '^[0-9]{1,9}$' AND o.item #>> '{value,inputBytes}' ~ '^[0-9]{1,5}$' AND o.item #>> '{value,resultBytes}' ~ '^[0-9]{1,5}$'
 )`;
 export const localToolEventsSql=`SELECT id,'tools','local_tool_'||tool,CASE WHEN status='completed' THEN 'success' ELSE 'failed' END,card_id,run_id,project_id,card_revision,agent,NULL::text,NULL::text,finished_at,duration_ms,NULL::int,exit_code,NULL::uuid,product FROM local_tool_receipts`;
+export const localValidationEventsSql=`SELECT id||':validation','validation',CASE WHEN validation_counters ? 'validationApprovals' THEN 'tool_validation_observed' ELSE 'tool_validation_unclassified' END,
+  CASE WHEN validation_counters->>'validationApprovals'='1' THEN 'recorded' WHEN validation_counters ? 'validationApprovals' OR status='failed' THEN 'blocked' ELSE 'not_verified' END,
+  card_id,run_id,project_id,card_revision,agent,NULL::text,NULL::text,finished_at,duration_ms,NULL::int,exit_code,NULL::uuid,product
+  FROM local_tool_receipts WHERE tool='validation-run'`;
 const scopeCounters={durationMs:'scopeResultDurationMs',hashedFiles:'scopeResultHashedFiles',hashedBytes:'scopeResultHashedBytes',retainedFiles:'scopeResultRetainedFiles',retainedBytes:'scopeResultRetainedBytes'};
 const scopeCounterSql=Object.entries(scopeCounters).map(([key,name])=>`'${name}',r.output #> '{fileScopeEvidence,measurements,result,${key}}'`).join(',');
-const counterNames=[...new Set(Object.values(contracts).flatMap(phases=>Object.values(phases).flat())),...indexHashCounters,...cliCpuCounters,...cliIoCounters,cliRssCounter,'filesObserved','completeCaptures','truncatedCaptures','toolsExecuted','toolInputBytes','toolResultBytes','toolFailures',...toolMeasurementNames,...Object.values(scopeCounters)];
+const counterNames=[...new Set(Object.values(contracts).flatMap(phases=>Object.values(phases).flat())),...indexHashCounters,...cliCpuCounters,...cliIoCounters,cliRssCounter,'filesObserved','completeCaptures','truncatedCaptures','toolsExecuted','toolInputBytes','toolResultBytes','toolFailures','validationUnknownAttempts',...toolMeasurementNames,...Object.values(scopeCounters)];
 const counterSqlNames=counterNames.map(name=>`'${name}'`).join(',');
 const peakSqlNames=peakCounters.map(name=>`'${name}'`).join(',');
 export type OperationCounters=Record<string,{sum:number|null;known:number;max?:number|null;latest:number|null;latestAt:string}>;
@@ -176,6 +219,9 @@ export const operationWindowCtes=`operation_receipts AS (
   UNION ALL
   SELECT f.product,f.component,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,f.observed_at),f.observed_at,f.id,jsonb_build_object('toolsExecuted',1,'toolFailures',CASE WHEN r.status='failed' THEN 1 ELSE 0 END,'toolInputBytes',r.input_bytes,'toolResultBytes',r.result_bytes)||r.measurements
   FROM filtered f JOIN local_tool_receipts r ON r.id=f.id WHERE f.component='tools'
+  UNION ALL
+  SELECT f.product,f.component,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,f.observed_at),f.observed_at,f.id,r.validation_counters||r.measurements
+  FROM filtered f JOIN local_tool_receipts r ON r.id||':validation'=f.id WHERE f.component='validation' AND r.tool='validation-run'
 ), operation_counter_values AS (
   SELECT product,component,bucket,observed_at,id,entry.key,CASE WHEN entry.value::text ~ '^[0-9]{1,10}$' THEN CASE WHEN (entry.value::text)::numeric<=1000000000 THEN (entry.value::text)::bigint END END AS value
   FROM operation_receipts CROSS JOIN LATERAL jsonb_each(CASE WHEN jsonb_typeof(counters)='object' THEN counters ELSE '{}'::jsonb END) entry WHERE entry.key IN (${counterSqlNames})

@@ -10,7 +10,7 @@ import {defaultKnowledgeRetrievalPolicy} from './knowledge-retrieval';
 import {defaultContextCompilerPolicy,compileContext} from './context-compiler';
 import {createContextManifest,hashContextText} from './context-manifest';
 import type {Db} from '../db';
-import {knowledgeRecordContract} from './knowledge-record-host';
+import {knowledgeRecordAccess,knowledgeRecordContract} from './knowledge-record-host';
 import type {KnowledgeRecord} from './knowledge-record-contract';
 import {orbitContextRuntime} from '../orbit-architecture';
 import {canExposeProjectResourceKind} from './runtime-code-policy';
@@ -19,7 +19,7 @@ import {compareKnowledgeSelection,reviewedKnowledgeProvenance,priorKnowledgeRevi
 const developmentDocuments=canExposeProjectResourceKind(orbitContextRuntime,'knowledge');
 const searchRef=developmentDocuments?'document:knowledge/search':'file:docs/search.md';
 const configured=developmentDocuments?'knowledge_retrieval:\n  documents: [knowledge/search, knowledge/private]\n  files: [docs/reference.md]\n':'knowledge_retrieval:\n  files: [docs/reference.md, docs/search.md]\n';
-async function fixture(config=configured,provider?:ProjectKnowledgeProvider){
+async function fixture(config=configured,provider?:ProjectKnowledgeProvider,records=knowledgeRecordAccess){
  const root=await mkdtemp(join(tmpdir(),'orbit07a-host-'));await mkdir(join(root,'.orbit/knowledge'),{recursive:true});await mkdir(join(root,'docs'));
  await writeFile(join(root,'.orbit/orbit.yaml'),'permissions: [filesystem.read]\n'+config);
  await writeFile(join(root,'.orbit/knowledge/search.md'),'# Agendamento\n\nCalendário institucional e agenda de cursos. api_key=fixturesecret');
@@ -28,7 +28,7 @@ async function fixture(config=configured,provider?:ProjectKnowledgeProvider){
  await writeFile(join(root,'docs/reference.md'),'# Referência\n\nCalendário das turmas e encontros.');
  await writeFile(join(root,'docs/search.md'),'# Agenda\n\nCalendário institucional. api_key=fixturesecret');
  const state={authorized:true};const db={one:async(_sql:string,p:string[])=>state.authorized&&p[1]==='actor'?{id:'project',name:'Fixture',local_path:root}:null} as unknown as Db;
- const projects=new ProjectRegistry(db,provider),project=await projects.get('project','actor');
+ const projects=new ProjectRegistry(db,provider,records),project=await projects.get('project','actor');
  const options={projects,project,user:'actor',workspaceId:'workspace',permissions:['filesystem.read']};
  const identity={runtimeId:projects.contextSource(project,'actor',{workspaceId:'workspace'},{id:'unused',type:'test',origin:'test',resourceId:'unused',version:'1',contentHash:hashContextText('x'),availability:'available',required:false,selectionReason:'fixture',dependencies:[],trust:'documental'}).scope.runtimeId,projectId:'project',workspaceId:'workspace',actorId:'actor',queue:'card_runs' as const,runId:'run',cardId:'card',cardRevision:1,executor:'fixture',executionType:'card_execution'};
  return {root,state,projects,project,options,identity,cleanup:()=>rm(root,{recursive:true,force:true})};
@@ -61,7 +61,7 @@ test('project registry categorizes unique authorized references and the compiler
 });
 
 test('project reference declarations reject reserved paths, unknown categories and excess sources',()=>{
- for(const project_context of [{contracts:['.env']},{contracts:['../outside.md']},{bad:['docs/a.md']},{documentation:Array.from({length:30},(_,index)=>`docs/doc-${index}.md`),contracts:['extra.ts']}])assert.throws(()=>projectReferenceDeclarations({project_context}),/inválid|reservada|excede/);
+ for(const project_context of [{contracts:['.env']},{contracts:['../outside.md']},{bad:['docs/a.md']},{documentation:Array.from({length:30},(_,index)=>`docs/doc-${index}.md`),contracts:['extra.ts']}])assert.throws(()=>projectReferenceDeclarations({project_context},knowledgeRecordAccess),/inválid|reservada|excede/);
 });
 
 test('R9/R10 full catalog modification and removal invalidate prior snapshot',async()=>{
@@ -333,5 +333,22 @@ test('declared package metadata remains retrievable above the ordinary file boun
   const observed=await f.projects.revalidateSelection(f.project,'actor',[candidate.source],{workspaceId:'workspace'});assert.equal(observed[0].contentHash,candidate.source.contentHash);assert.equal(observed[0].provenance?.rawHash,candidate.source.provenance?.rawHash);
   manifest.orbit.files[999].target='changed.ts';await writeFile(join(f.root,'package.json'),JSON.stringify(manifest,null,2));
   await assert.rejects(()=>revalidateKnowledgeCandidates(f.options,catalog),/mudou|indisponível/);
+ }finally{await f.cleanup();}
+});
+
+
+test('project preparation and revalidation use the injected record access contract',async()=>{
+ const calls:string[]=[];let material='Injected reference';
+ const reader={...knowledgeRecordAccess, async readScopedKnowledgeResource(root:string,path:string,runtime:string,maxBytes?:number){
+  if(path==='docs/reference.md'){calls.push(path);return material;}
+  return knowledgeRecordAccess.readScopedKnowledgeResource(root,path,runtime,maxBytes);
+ },async readCurrentKnowledgeRecord(_root:string,reference:string){calls.push(reference);return null;}};
+ const f=await fixture('knowledge_retrieval:\n  files: [docs/reference.md]\n  records: [shared/agenda]\n',undefined,reader);
+ try{
+  const catalog=await prepareKnowledgeCandidates(f.options);
+  assert.equal(catalog.candidates[0].text,material);assert.deepEqual(catalog.unavailableReviewedRecords,['shared/agenda']);
+  assert.ok(calls.includes('docs/reference.md')&&calls.includes('shared/agenda'));
+  await revalidateKnowledgeCandidates(f.options,catalog);
+  material='Changed injected reference';await assert.rejects(()=>revalidateKnowledgeCandidates(f.options,catalog),/corpus.*mudou/);
  }finally{await f.cleanup();}
 });

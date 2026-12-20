@@ -30,7 +30,7 @@ if (command === 'help' || command === '--help') {
   catalog [--runtime id]                 Discover real plugin definitions and contracts
   catalog --functional [--runtime id] [--routes delta.json] [--write|--verify]  Observe signed functional manifests and generate product-scoped knowledge
   catalog --dependencies [--runtime id] [--path file] [--details] [--architecture] [--cycles] [--verify-cycles] [--verify-boundaries] [--role-plan relative.json | --proposed-layer layer] [--actor-bootstrap|--actor-email email]  Inventory code, layers and declared dependencies
-  core verify [--run]                    Validate Forge plugins against the latest isolated Core
+  core verify [--run] [--actor-bootstrap|--actor-email email]  Validate Forge plugins against the latest isolated Core
   core refresh-scaffold [--write]         Refresh the existing scaffold candidate's source hashes and versions
   regression [--run] [--only tooling|core|products|web|supplemental] [--runtime id]
                                           Regressão versionada com PostgreSQL descartável e recibos locais
@@ -65,7 +65,7 @@ if (command === 'help' || command === '--help') {
   evals compare --suite <file.json> --observations <file.json>  Evaluate recorded AI cases and comparable model results
   plan --spec <file.json>               Assess independent tasks, time and token estimates
   plan --coverage <matrix.json> --classification <classification.json> [--scope main|sub] Group reviewed deterministic requirements
-  check [--milestone] [--run]           Plan checks or run selected checks sequentially
+  check [--milestone] [--run] [--actor-bootstrap|--actor-email email]  Plan checks or run selected checks sequentially
   delivery init|check|evidence|report    Record a milestone and actual verification evidence
   integration inspect --milestone id --files path,... [--promotion --spec relative.json] [--write]
                                           Decide whether current reviewed evidence authorizes the candidate
@@ -84,7 +84,7 @@ See docs/acceleration/README.md. Generators and migrations preview changes by de
     const config = loadWorkspaceConfig(root);
     const { execute, formatText } = await modules[command]();
     // This entry point runs one command in its own Node process.
-    const observeResources = ['impact', 'preflight', 'knowledge'].includes(command)
+    const observeResources = ['impact', 'preflight', 'knowledge', 'core', 'verify', 'check'].includes(command)
       && (args.includes('--actor-bootstrap') || args.includes('--actor-email'));
     const resourceStart = observeResources ? process.resourceUsage() : null;
     const readOperationResources = resourceStart

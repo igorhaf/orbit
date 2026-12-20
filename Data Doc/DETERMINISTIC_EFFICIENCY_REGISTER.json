@@ -961,6 +961,39 @@
       "evidence": [
         "Data Doc/GOAL_001_OAM_SOURCE_LATENCY_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "validation-check-cache-command-reuse",
+      "scope": "Duas execuções reais do check focal plugin-compatibility com chave de verificação e hash do recibo idênticos. A segunda reutiliza a evidência aprovada. A comparação de duração inclui a análise de impacto e é uma amostra, sem estimativa de tokens.",
+      "evidence": [
+        "Data Doc/GOAL_001_VALIDATION_ENGINE_ACTIVATION.json"
+      ],
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 1,
+      "after": 0
+    },
+    {
+      "id": "validation-check-cache-observed-elapsed",
+      "scope": "Duas execuções reais do check focal plugin-compatibility com chave de verificação e hash do recibo idênticos. A segunda reutiliza a evidência aprovada. A comparação de duração inclui a análise de impacto e é uma amostra, sem estimativa de tokens.",
+      "evidence": [
+        "Data Doc/GOAL_001_VALIDATION_ENGINE_ACTIVATION.json"
+      ],
+      "unit": "seconds",
+      "basis": "observed",
+      "before": 16.034,
+      "after": 6.743
+    },
+    {
+      "id": "native-card-validation-cache-command-reuse",
+      "scope": "Dois runs nativos Forge do mesmo Card e revisão, com um comando planejado em cada run, usaram a evidência idêntica produzida pelo broker real. Os recibos observaram dois reaproveitamentos e zero novas execuções de comandos; a comparação é de contagens planejadas e executadas, sem estimativa de tokens.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 2,
+      "after": 0,
+      "evidence": [
+        "Data Doc/GOAL_001_CARD_VALIDATION_EVIDENCE.json"
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 import type {Executor,ExecutionInput,Integration,Output,Plugin,PluginAction} from '../execution/types';
 import {pluginOutputSchema,type ActionDefinition,type CapabilityDefinition,type PluginActionContext} from '../plugins/contract';
 import {resolvePluginDependencies,validatePluginManifest} from '../domain/plugin-manifest';
-import type {ExecutorRegistryPort,PluginRegistryHost,PluginRegistryPort} from '../ports/plugin-registry';
+import type {ExecutorRegistryPort,PluginRegistryHost,PluginRegistryPort,PluginOperationObservation} from '../ports/plugin-registry';
 
 export class ExecutorRegistry implements ExecutorRegistryPort {
   private items=new Map<string,Executor>();
@@ -111,16 +111,33 @@ export class PluginRegistryApplication implements PluginRegistryPort {
     return action as PluginAction;
   }
   async execute(integration:Integration,input:ExecutionInput,services?:PluginActionContext['services']):Promise<Output>{
-    const assertActive=await this.host.executionGuard(integration,input);
-    // Preserve the public execution contract and isolate the host-owned delivery handles.
-    const execution={...Object.fromEntries(Object.entries(input).filter(([key])=>!['contextDelivery','contextBridge'].includes(key))),permissions:[...input.permissions],...(input.writeScope?{writeScope:[...input.writeScope]}:{})} as NonNullable<PluginActionContext['execution']>;
-    const action=this.validate(integration,input.permissions);
-    await this.authorizeAction?.(integration.plugin,integration.action,input.userId);
-    await assertActive();
-    if(!this.isEnabled(integration.plugin))throw new Error(`O plugin ${integration.plugin} está desativado.`);
-    const output=await action.execute(integration.config||{},{userId:input.userId,projectId:input.projectId,cardId:input.cardId,runId:input.runId,connectionId:integration.connection_id,execution,services,logger:{info(){},warn(){}}});
-    await assertActive();
-    if(!this.host.validateSchema(pluginOutputSchema,output)||action.outputSchema&&!this.host.validateSchema(action.outputSchema,output))throw new Error('Saída do plugin inválida.');return output;
+    const started=performance.now();
+    let invoked=false,status:PluginOperationObservation['status']='blocked';
+    // Use only registered manifest identifiers, even on rejected requests.
+    const plugin=this.items.get(integration.plugin);
+    const actionId=plugin?.actions?.find(action=>action.id===integration.action)?.id??'unregistered';
+    try{
+      const assertActive=await this.host.executionGuard(integration,input);
+      // Preserve the public execution contract and isolate the host-owned delivery handles.
+      const execution={...Object.fromEntries(Object.entries(input).filter(([key])=>!['contextDelivery','contextBridge'].includes(key))),permissions:[...input.permissions],...(input.writeScope?{writeScope:[...input.writeScope]}:{})} as NonNullable<PluginActionContext['execution']>;
+      const action=this.validate(integration,input.permissions);
+      await this.authorizeAction?.(integration.plugin,integration.action,input.userId);
+      await assertActive();
+      if(!this.isEnabled(integration.plugin))throw new Error(`O plugin ${integration.plugin} está desativado.`);
+      invoked=true;
+      const output=await action.execute(integration.config||{},{userId:input.userId,projectId:input.projectId,cardId:input.cardId,runId:input.runId,connectionId:integration.connection_id,execution,services,logger:{info(){},warn(){}}});
+      await assertActive();
+      if(!this.host.validateSchema(pluginOutputSchema,output)||action.outputSchema&&!this.host.validateSchema(action.outputSchema,output))throw new Error('Saída do plugin inválida.');
+      status='recorded';return output;
+    }catch(error){
+      status=input.signal?.aborted?'cancelled':invoked?'failed':'blocked';
+      throw error;
+    }finally{
+      if(this.host.observeOperation){
+        const observation:PluginOperationObservation={pluginId:plugin?.id??'unregistered',actionId,projectId:input.projectId,cardId:input.cardId,runId:input.runId,invoked,status,durationMs:Math.round(performance.now()-started)};
+        try{await this.host.observeOperation(observation);}catch{ /* Observation failure cannot replace the operation result. */ }
+      }
+    }
   }
   /** Operational discovery is scoped to effective permissions and the enabled dependency graph. */
   discover(permissions:readonly string[],allowedPlugins?:readonly string[]){

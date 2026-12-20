@@ -20,7 +20,7 @@ import {executionContextIdentity,manifestForExecution,relevantPluginSources} fro
 import {contextTechnicalState} from './context-technical-state';
 import {defaultContextCompilerPolicy} from './context-compiler';
 import {hashContextText,type StoredContextManifest} from './context-manifest';
-import {knowledgeRecordContract,functionalCatalogDirectory} from './knowledge-record-host';
+import {knowledgeRecordAccess,knowledgeRecordContract,functionalCatalogDirectory} from './knowledge-record-host';
 import {orbitContextRuntime} from '../orbit-architecture';
 import type {Db} from '../db';
 import type {WorkspaceWriteLease} from './workspace-coordinator';
@@ -49,7 +49,7 @@ async function fixture(ai=false,knowledge=false,functional=false){
   return [];
  };
  const db={query,one:async(sql:string)=>sql.includes('FROM cards')?{...card,card_revision:state.revision}:sql.includes('ai_projects')&&state.authorized?{id:projectId,name:'Fixture',local_path:root}:null} as unknown as Db;
- const projects=new ProjectRegistry(db),plugins=new PluginRegistry();if(ai)plugins.register({id:'ai',name:'Fixture AI contract',version:'1.0.0',actions:[]});
+ const projects=new ProjectRegistry(db,undefined,knowledgeRecordAccess),plugins=new PluginRegistry();if(ai)plugins.register({id:'ai',name:'Fixture AI contract',version:'1.0.0',actions:[]});
  const project=await projects.get(projectId,user),built=await new ContextBuilder(db,projects,knowledgeRuntime,createOperationalMemoryReader(db),createCardContextReader(db),contextCompilerPolicyFromHost,createContextOperationObserver(db)).build(project,config,card,user,{workspaceId:workspace,compilerPolicy:defaultContextCompilerPolicy()});
  const identity=executionContextIdentity('card_runs',randomUUID(),card,projectId,user,'fixture','card_execution');
  const manifest=manifestForExecution(identity,{...built,configuration:bridgeConfiguration(built.configuration,contextBridgePolicyFromHost(built.configuration.contextCompilation)),sources:[...built.sources,...(ai?relevantPluginSources(identity,plugins,['ai']):[])]},await contextTechnicalState(root));

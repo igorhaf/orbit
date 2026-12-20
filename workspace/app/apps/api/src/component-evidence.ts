@@ -7,6 +7,7 @@ export const componentEvidenceCounters={
   ce:['ceResolvedContexts','ceRevalidations','ceIncompatibleContexts','ceUnavailableContexts','ceAdditionalRetrievals','ceAdditionalRetrievalFailures','ceResolutionAttempts','ceResolutionFailures','ceResolutionSuccesses'],
   cvm:['cvmBaseRevisions','cvmBaseChanges','cvmFacetRevisions','cvmFacetChanges','cvmSuccessionPredecessors','cvmSuccessionSuccessors','cvmDemandConflicts'],
   pce:['pceImpactAnalyses','pceAffectedFiles','pceAffectedPluginReferences','pceRecommendedChecks','pceUnknownFiles','pceContractChanges','pceDependencyEdges','pceKnowledgeConflicts','pceCycleAnalyses','pceSourceCycles','pceBoundaryViolations'],
+  plugin_operations:['pluginOperationsAttempted','pluginOperationsInvoked','pluginOperationsSucceeded','pluginOperationFailures','pluginOperationBlocks','pluginOperationCancellations'],
   plugin_architecture:['pluginCatalogsObserved','pluginActive','pluginEligible','pluginInstalled','pluginLifecycleDivergences','pluginAvailableCapabilities','pluginDependencyReferences','pluginBlocked','pluginVersionDivergences'],
 } as const;
 export const componentEvidenceComponents=Object.keys(componentEvidenceCounters);
@@ -15,7 +16,7 @@ export function isComponentEvidenceComponent(value:unknown):value is keyof typeo
 export function componentEvidenceSupportsProduct(component:string,product:string):boolean{
   if(!isComponentEvidenceComponent(component))return false;
   if(product==='forge')return true;
-  if(component==='cvm')return ['workspace','rumo','gastro-oceanica'].includes(product);
+  if(component==='cvm'||component==='plugin_operations')return ['workspace','rumo','gastro-oceanica'].includes(product);
   return (component==='pcr'||component==='ce')&&['workspace','rumo'].includes(product);
 }
 
@@ -35,6 +36,12 @@ export function componentEvidenceCtes(source:'forge'|'workspace'|'product',scope
   const scoped=(record:string,hasRun:boolean)=>`($1::uuid IS NULL OR ${record}.card_id=$1::uuid) AND ($${cardScope}::uuid[] IS NULL OR ${record}.card_id=ANY($${cardScope}::uuid[])) AND ($2::uuid IS NULL${hasRun?` OR ${record}.run_id=$2::uuid`:''})`;
   const contextEnabled=source==='product'?"$7::text='rumo'":'true';
   const eventId=(part:string,id:string)=>`(${product}||'_${part}:'||${id})::text`;
+  const remote=source==='forge'?`LEFT JOIN workspace_codex_runs remote ON remote.source_run_id=o.run_id AND remote.source_card_id=o.card_id AND remote.forge_project_id=o.project_id`:'';
+  const operationProduct=source==='forge'?`CASE WHEN remote.source_run_id IS NOT NULL THEN 'workspace'::text ELSE ${product} END`:product;
+  const operationProject=source==='forge'?'COALESCE(remote.source_project_id,o.project_id)':'o.project_id';
+  const operationRevision=source==='forge'?'COALESCE(remote.card_revision,execution.card_revision)':'execution.card_revision';
+  const operationAgent=source==='forge'?"COALESCE(remote.input->>'agent',execution.agent)":'execution.agent';
+  const operationModel=source==='forge'?"COALESCE(remote.input->>'model',execution.input->>'selected_model')":"execution.input->>'selected_model'";
   // Numeric zero is meaningful only where an operation actually measured that counter.
   return `component_evidence(id,component,phase,status,card_id,run_id,project_id,card_revision,agent,model,effort,observed_at,duration_ms,attempt,exit_code,step_id,product,counters) AS MATERIALIZED (
     SELECT ${eventId('base_revision',"r.card_id::text||':'||r.revision")},'cvm',CASE WHEN r.revision>1 THEN 'base_revision_changed' ELSE 'base_revision_recorded' END,'recorded',r.card_id,${emptyIdentity.replace('NULL::bigint','r.revision::bigint')},r.created_at,NULL::int,${emptyAttempt},${product},jsonb_build_object('cvmBaseRevisions',1,'cvmBaseChanges',(r.revision>1)::int)
@@ -74,6 +81,11 @@ export function componentEvidenceCtes(source:'forge'|'workspace'|'product',scope
       ELSE jsonb_build_object('ceResolutionAttempts',1,'ceResolutionFailures',(o.status='failed')::int,'ceResolutionSuccesses',(o.status='recorded')::int) END
     FROM context_operation_observations o LEFT JOIN card_runs execution ON o.queue='card_runs' AND execution.id=o.run_id LEFT JOIN card_ai_runs prompt ON o.queue='card_ai_runs' AND prompt.id=o.run_id
     WHERE ${wants('pcr','ce')} AND ${contextEnabled} AND ${scoped('o',true)} AND o.observed_at>=${since} AND ($3::text IS NULL OR $3=o.component)
+    UNION ALL
+    SELECT (${operationProduct}||'_plugin_operation:'||o.id)::text,'plugin_operations',left(o.plugin_id||':'||o.action_id,100),o.status,o.card_id,o.run_id,${operationProject},${operationRevision},${operationAgent},${operationModel},NULL::text,o.observed_at,o.duration_ms,${emptyAttempt},${operationProduct},
+      jsonb_build_object('pluginOperationsAttempted',1,'pluginOperationsInvoked',o.invoked::int,'pluginOperationsSucceeded',(o.status='recorded')::int,'pluginOperationFailures',(o.status='failed')::int,'pluginOperationBlocks',(o.status='blocked')::int,'pluginOperationCancellations',(o.status='cancelled')::int)
+    FROM plugin_operation_observations o LEFT JOIN card_runs execution ON execution.id=o.run_id AND execution.card_id=o.card_id AND execution.project_id=o.project_id ${remote}
+    WHERE ${wants('plugin_operations')} AND ${scoped('o',true)} AND o.observed_at>=${since}
     ${forgeReceipts?`UNION ALL ${forgeReceipts}`:''}
   ), component_evidence_filtered AS MATERIALIZED (
     SELECT * FROM component_evidence observed WHERE ($1::uuid IS NULL OR card_id=$1::uuid) AND ($2::uuid IS NULL OR run_id=$2::uuid) AND ($3::text IS NULL OR component=$3::text) AND ($4::text IS NULL OR agent=$4::text) AND ($5::text IS NULL OR model=$5::text) ${scopeSql} ${source==='forge'?'AND ($7::text IS NULL OR product=$7::text)':''}
@@ -88,7 +100,7 @@ export function componentEvidenceCtes(source:'forge'|'workspace'|'product',scope
   ), component_evidence_counters AS (SELECT product,component,bucket,jsonb_object_agg(key,metric) AS counters FROM component_evidence_counter_sums GROUP BY product,component,bucket)`;
 }
 export function componentEvidenceSelect(source:'forge'|'workspace'|'product'){
-  const components=source==='forge'?"'[\"pcr\",\"ce\",\"cvm\",\"pce\",\"plugin_architecture\"]'::jsonb":source==='workspace'?"'[\"pcr\",\"ce\",\"cvm\"]'::jsonb":"CASE WHEN $7::text='rumo' THEN '[\"pcr\",\"ce\",\"cvm\"]'::jsonb ELSE '[\"cvm\"]'::jsonb END";
+  const components=source==='forge'?"'[\"pcr\",\"ce\",\"cvm\",\"pce\",\"plugin_architecture\",\"plugin_operations\"]'::jsonb":source==='workspace'?"'[\"pcr\",\"ce\",\"cvm\",\"plugin_operations\"]'::jsonb":"CASE WHEN $7::text='rumo' THEN '[\"pcr\",\"ce\",\"cvm\",\"plugin_operations\"]'::jsonb ELSE '[\"cvm\",\"plugin_operations\"]'::jsonb END";
   return `jsonb_build_object('schema','${componentEvidenceSchema}','components',${components},
   'events',(SELECT COALESCE(jsonb_agg(to_jsonb(r)-'counters' ORDER BY observed_at DESC,id DESC),'[]'::jsonb) FROM component_evidence_recent r),
   'metrics',(SELECT COALESCE(jsonb_agg(to_jsonb(b)||jsonb_build_object('operationCounters',c.counters) ORDER BY b.bucket,b.product,b.component),'[]'::jsonb) FROM component_evidence_buckets b JOIN component_evidence_counters c USING(product,component,bucket))) AS "componentEvidence"`;

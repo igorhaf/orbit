@@ -491,7 +491,7 @@ for (const environment of environments) {
   const checks = [
     ['plugins/contract.ts', /coreCompatibility\?: import\(["']\.\.\/domain\/core-compatibility-policy["']\)\.CoreCompatibility/],
     ['plugins/sdk.ts', /assertCoreCompatibility\(definition\)/],
-    ['execution/registries.ts', /assertCoreCompatibility\s*,[\s\S]*super\(runtimeId,\s*registryHost\(\)\)/],
+    ['execution/registries.ts', /assertCoreCompatibility\s*,[\s\S]*super\(runtimeId,\s*registryHost\(observeOperation\)\)/],
     ['application/plugin-registry.ts', /this\.host\.assertCoreCompatibility\(plugin\)/],
     ['execution/execution.service.ts', /@Inject\(PLUGIN_REGISTRY\)/],
     ['main.ts', /provide:\s*PLUGIN_REGISTRY,\s*useExisting:\s*PluginRegistry/],

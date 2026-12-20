@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {evaluateTokenBudget,planAssistanceTokenBudget,providerUsageCounts,revisionBudgetHistory,type ExecutionUsage,type PriorBudgetAttempt,type TokenBudgetPlan,type UsageCounts} from '../../execution/token-budget';
 import {assistanceArchitecturePolicy} from '../../orbit-architecture-prompt';
-import type {AssistanceBudgetReceipt,InteractiveThreadUsage} from '../ai/codex-provider';
+import type {AssistanceBudgetReceipt,InteractiveThreadUsage} from '../ai-port';
 
 export const planningReference=(id:string)=>createHash('sha256').update(id).digest('hex');
 export const emptyPlanningTotal:InteractiveThreadUsage={input:0,cachedInput:0,output:0,total:0,reasoningOutput:0,cacheWriteInput:0};

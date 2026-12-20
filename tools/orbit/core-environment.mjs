@@ -1,3 +1,4 @@
+import { validationActorArguments, validationObservation, observeArchitecture } from './architecture-observation.mjs';
 import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, mkdtempSync, rmSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -197,7 +198,17 @@ function run(commandPlan, root, fixtureDirectory) {
   return { id: commandPlan.id, status: result.status === 0 ? 'passed' : 'failed', exitCode: result.status };
 }
 
-export async function execute(_command, args, { root, config }) {
+export async function execute(command, args, context) {
+  if (args[0] !== 'verify') return executeCore(command, args, context);
+  const parsed = validationActorArguments(args);
+  const started = Date.now();
+  const result = await executeCore(command, parsed.args, context);
+  if (!parsed.actor || !parsed.args.includes('--run')) return result;
+  const telemetry = await observeArchitecture(context, validationObservation(result, { core: true }), parsed.actor, Date.now() - started);
+  return { ...result, telemetry };
+}
+
+async function executeCore(_command, args, { root, config }) {
   if (args[0] === 'refresh-scaffold') {
     if (args.slice(1).some(arg => arg !== '--write')) throw new Error('Use: core refresh-scaffold [--write].');
     const core = packageFor(config);

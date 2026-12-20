@@ -22,6 +22,7 @@ const {AccessService,AccessGuard}=require(join(root,'forge/app/apps/api/src/acce
 const {WorkspacesService}=require(join(root,'forge/app/apps/api/src/workspaces/workspaces.plugin.ts'));
 const jwt=require('jsonwebtoken');
 const {ProjectRegistry}=require(join(host,'project-registry.ts'));
+const {knowledgeRecordAccess}=require(join(host,'knowledge-record-host.ts'));
 const {prepareKnowledgeCandidates,prepareProjectKnowledge,revalidateKnowledgeCandidates}=require(join(host,'knowledge-host.ts'));
 const {knowledgeRuntime}=require(join(host,'knowledge-runtime.ts'));
 const {defaultKnowledgeRetrievalPolicy}=require(join(host,'knowledge-retrieval.ts'));
@@ -72,7 +73,7 @@ test('Discovery Review activates versioned authority and explicitly publishes on
   const originalText='A função determinística do fixture pode ser revisada.';
   writeFileSync(join(projectRoot,'fixture.md'),originalText);
   await pool.query('INSERT INTO ai_projects VALUES($1,$2,$3,$4)',[binding.projectId,proposer,'Fixture',projectRoot]);
-  const sourceProjects=new ProjectRegistry(db);
+  const sourceProjects=new ProjectRegistry(db,undefined,knowledgeRecordAccess);
   const sourceProject=await sourceProjects.get(binding.projectId,proposer);
   const {source}=await sourceProjects.fileSource(sourceProject,'fixture.md',proposer,{workspaceId:group});
   const capturedIdentity={...source.scope,queue:binding.queue,runId:binding.runId,cardId:binding.cardId,cardRevision:1,executor:'fixture',executionType:'card_execution'};
@@ -174,7 +175,7 @@ test('Discovery Review activates versioned authority and explicitly publishes on
   await assert.rejects(pool.query('UPDATE discovery_review_publications SET content_hash=$1',['e'.repeat(64)]),{code:'23514'});
 
   const provider=runtime.knowledgeProvider();
-  const projects=new ProjectRegistry(db,provider),project=await projects.get(binding.projectId,proposer);
+  const projects=new ProjectRegistry(db,provider,knowledgeRecordAccess),project=await projects.get(binding.projectId,proposer);
   const options={knowledgeRuntime,projects,project,user:proposer,workspaceId:group,permissions:['filesystem.read'],demand:{cardId:binding.cardId,cardRevision:1}};
   const catalog=await prepareKnowledgeCandidates(options);
   assert.equal(catalog.candidates.length,1);

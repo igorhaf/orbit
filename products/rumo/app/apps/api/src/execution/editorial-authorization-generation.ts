@@ -1,10 +1,7 @@
 import type {ContextQueryResult,ContextQueryResultClient} from './context-manifest';
 
-export type EditorialAuthorizationGenerationRef=Readonly<{domainId:string;revision:string}>;
-export type EditorialAuthorizationGeneration=EditorialAuthorizationGenerationRef & Readonly<{
- authorizationState:'unavailable';
- configurationVerification:'unknown';
-}>;
+import type {EditorialAuthorizationGeneration,EditorialAuthorizationGenerationRef} from '../ports/editorial-authorization-generation';
+export type {EditorialAuthorizationGeneration,EditorialAuthorizationGenerationRef} from '../ports/editorial-authorization-generation';
 
 type Connection=ContextQueryResultClient & {release:(discard?:boolean)=>void};
 type Pool={connect:()=>Promise<Connection>};

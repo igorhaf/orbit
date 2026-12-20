@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {psrObservation,knowledgeObservation,impactObservation,observationActor,observeArchitecture,operationResources} from './architecture-observation.mjs';
+import {psrObservation,knowledgeObservation,impactObservation,observationActor,observeArchitecture,operationResources,validationObservation,validationActorArguments} from './architecture-observation.mjs';
 
 test('PSR reports observed counts, preserving missing plugin observations and status',()=>{
  const state={status:'NOT_VERIFIED',git:{workingTreeChangeCount:3},runtimes:[{id:'dev',projectionSummary:{total:5,divergent:1,digest:'a'},observed:{telemetry:{status:'available'}}}],runtimeOwnership:{pending:[],reviewed:[{}]},observabilityProbe:{}};
@@ -131,3 +131,22 @@ test('OKE reports only complete hash measurements and preserves CLI resources on
   assert.equal(observation.status,'recorded');
   assert.deepEqual(observation.unpersistedProjectionCounters,{hashedIndexChunks:3,reusedIndexChunkHashes:2697});
 });
+
+ test('validation counts executed, cached, failed and impeded checks without publishing output', () => {
+   const checks = [{id:'first',status:'passed'}, {id:'cached',status:'cached'}, {id:'last',status:'failed',error:'private output'}, {id:'pending',status:'planned'}];
+   const failed = validationObservation({ok:false,verificationStatus:'failed',checks},{runtimeId:'dev'});
+   assert.deepEqual(failed.counters,{validationChecksPlanned:4,validationChecksExecuted:2,validationChecksPassed:1,validationChecksFailed:1,validationChecksCached:1,validationChecksBlocked:1,validationApprovals:0,validationFailures:1,validationImpediments:0});
+   assert.doesNotMatch(JSON.stringify(failed),/private output/);
+   const approved = validationObservation({ok:true,verificationStatus:'passed',checks:checks.slice(0,2)});
+   assert.equal(approved.counters.validationApprovals,1);
+   const blocked = validationObservation({ok:false,verificationStatus:'blocked',stages:[{commands:[{id:'core'}]}]},{core:true});
+   assert.equal(blocked.counters.validationImpediments,1);
+   assert.equal(blocked.counters.validationChecksBlocked,1);
+   const changed = validationObservation({ok:false,verificationStatus:'failed',stages:[{commands:[{id:'core'}]}],commandResults:[{id:'core',status:'passed'}]},{core:true});
+   assert.equal(changed.counters.validationImpediments,1);
+   assert.equal(changed.counters.validationChecksBlocked,0);
+   assert.equal(validationObservation({ok:true,verificationStatus:'passed',checks:[]}).counters.validationApprovals,0);
+   assert.deepEqual(validationActorArguments(['verify','--actor-bootstrap','--run']),{args:['verify','--run'],actor:{actorBootstrap:true,actorEmail:undefined}});
+   assert.throws(()=>validationActorArguments(['verify','--actor-email']));
+   assert.throws(()=>validationActorArguments(['verify','--actor-bootstrap','--actor-bootstrap']));
+ });

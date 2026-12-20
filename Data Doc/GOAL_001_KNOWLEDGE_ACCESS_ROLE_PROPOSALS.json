@@ -1,0 +1,16 @@
+{
+  "packages/orbit-core/src/execution/knowledge-record-host.ts": "adapters",
+  "packages/orbit-core/src/alexa-orbit/interpretation.ts": "adapters",
+  "packages/orbit-core/src/tool-diagnostics.ts": "application",
+  "workspace/app/apps/api/src/plugins/environment-management/runtime/model.ts": "infrastructure",
+  "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts": "domain",
+  "workspace/app/apps/api/src/architecture-run-owner.ts": "adapters",
+  "products/rumo/app/apps/api/src/plugins/nutrition-engine.ts": "adapters",
+  "packages/orbit-core/scaffold/api/src/plugin-registry.ts": "infrastructure",
+  "packages/orbit-core/scaffold/api/src/access.ts": "infrastructure",
+  "workspace/app/apps/api/src/plugins/environment-management/runtime/provisioning.ts": "adapters",
+  "workspace/app/apps/api/src/plugins/environment-management/runtime/release-operations.ts": "adapters",
+  "products/rumo/app/apps/api/src/plugins/rumo-task-reminders.ts": "infrastructure",
+  "workspace/app/apps/api/src/plugins/environment-management/runtime/rag-monitoring.ts": "infrastructure",
+  "packages/orbit-core/src/execution/editorial-plugin-settings-recovery.ts": "application"
+}

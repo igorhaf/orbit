@@ -74,8 +74,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/registries.ts",
-          "line": 23,
-          "sha256": "26688520cf9b06fd21bbcb40553e12002c80ea9d2c642275880f3fd61e030be7"
+          "line": 24,
+          "sha256": "4cf5dae59460da88a392723a154f704d83c06d49c3ae0dc9e42aa57d814ec47d"
         }
       ]
     },
@@ -136,22 +136,22 @@
       "pluginIds": [
         "cards"
       ],
-      "statement": "Forge agrega observações de conexão a partir dos recibos persistidos, preservando os filtros autorizados e as medições ausentes. Recebe metadados das fontes assinadas e rejeita conexões não reconhecidas ou duplicadas; os corpos da execução não cruzam a fronteira de observabilidade. As fontes assinadas fornecem recursos atuais dos processos de API somente no escopo global. O painel calcula CPU entre amostras contínuas e taxas médias por conexão na janela solicitada. A CLI mede CPU do seu processo em operações observadas de estado, impacto e conhecimento. O OAM soma essas medições por componente, separadas de CPU de API e dos recibos Linux de subprocessos. O processo dedicado da CLI também informa o pico de RSS desde a inicialização e, em Linux, os contadores de I/O local no intervalo. O painel retorna o maior pico de RSS e soma os contadores de I/O conhecidos. O OAM soma os hashes de trechos recalculados e reaproveitados nas indexações do OKE. O percentual no Workspace usa somente recibos com os dois contadores observados. Forge mede a duração da leitura de cada fonte assinada, distingue transporte recebido, recusado ou indisponível e expõe esse estado junto à validação de métricas.",
+      "statement": "Forge agrega recibos de conexões persistidos com filtros autorizados e medições ausentes. Fontes assinadas fornecem metadados; conexões desconhecidas ou duplicadas são rejeitadas e corpos de execução não cruzam a fronteira de observabilidade. Recursos atuais das APIs são globais; o painel calcula CPU entre amostras contínuas e taxas médias por conexão. A CLI mede CPU própria em estado, impacto, conhecimento e validação, separada da API e de subprocessos Linux. O OAM soma CPU e I/O local conhecidos e conserva o maior pico RSS do processo. Na indexação OKE soma hashes recalculados e reaproveitados; o percentual usa recibos com ambos os contadores. A duração e o estado recebido, recusado ou indisponível da leitura assinada são observados separadamente das métricas. Validação CLI executada com ator autorizado publica totais de verificações planejadas, executadas, aprovadas, falhas, reaproveitadas e impedidas, além do resultado e duração da tentativa, sem conteúdo de comandos ou testes. O registro de plugins mede invocações, conclusão, falhas, bloqueios e cancelamentos sem dados da ação, com correlação ao Card quando disponível.",
       "sources": [
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 443,
-          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d"
+          "line": 444,
+          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5"
         },
         {
           "path": "forge/app/apps/api/src/architecture-observability.ts",
-          "line": 183,
-          "sha256": "e1553e33f5cfb509ef7836a688625b557fba393051a661dbf8b6c475b4eddd97"
+          "line": 185,
+          "sha256": "73aecb33a2ca6c579a5d9db3c69328cdddf85c49383d90cd117f1878f094c213"
         },
         {
           "path": "tools/orbit/architecture-observation.mjs",
-          "line": 57,
-          "sha256": "75778b3aa1e796c03654e69e9b6a3aab701528660629ba8c0335df423dc08985"
+          "line": 97,
+          "sha256": "cf43725d1d016893e2535100c1cca0591308b634b55545b5233120bf53af3549"
         }
       ]
     },
@@ -190,8 +190,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 430,
-          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d"
+          "line": 431,
+          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5"
         },
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
@@ -334,8 +334,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 178,
-          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d"
+          "line": 179,
+          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5"
         }
       ]
     },
@@ -385,22 +385,22 @@
         "local-tools",
         "filesystem"
       ],
-      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação, templates e revisão do conhecimento. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas, cópias equivalentes e fontes desatualizadas do OKE, com hashes e resultados limitados. O OAM agrega bytes efetivamente lidos por inspeção de arquivo e contagens de fontes analisadas ou reaproveitadas em inventários de dependências e planos de revisão OKE, somente a partir de recibos válidos do escopo filtrado. O PSR registra o ciclo de vida de plugins com contadores de elegibilidade, instalação e alinhamento dos ambientes, apresentados no OAM federado. Comandos Git e CLI registram CPU, pico RSS e operações de I/O por recibo quando há medição Linux; o OAM totaliza CPU e conserva o maior pico. O planejamento de validação retorna contagens de provas e fila semântica deduplicada e limitada; as interpretações fora do domínio comprovado requerem revisão.",
+      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação, templates e revisão do conhecimento. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas, cópias equivalentes e fontes desatualizadas do OKE, com hashes e resultados limitados. O OAM agrega bytes efetivamente lidos por inspeção de arquivo e contagens de fontes analisadas ou reaproveitadas em inventários de dependências e planos de revisão OKE, somente a partir de recibos válidos do escopo filtrado. O PSR registra o ciclo de vida de plugins com contadores de elegibilidade, instalação e alinhamento dos ambientes, apresentados no OAM federado. Comandos Git e CLI registram CPU, pico RSS e operações de I/O por recibo quando há medição Linux; o OAM totaliza CPU e conserva o maior pico. O planejamento de validação retorna contagens de provas e fila semântica deduplicada e limitada; as interpretações fora do domínio comprovado requerem revisão. A validação nativa Forge conserva contadores completos no recibo do Card mesmo em falha, com correlação no OAM. Recibos antigos incompletos ficam sem classificação.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
           "line": 5,
-          "sha256": "f1575ae46e8c63e0bc342b3ae8b181d13d51c417237d4b7d7b6f2869d7d20a31"
+          "sha256": "35029be210bac97ec99a6474cf473ec90c196a6343d86eb49e356e3d07b2fcca"
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
-          "line": 19,
-          "sha256": "05062bf02c32a3168f70298e7de201abd7975fdcc536e32783716c34beebaa64"
+          "line": 20,
+          "sha256": "58c35b625c39c89dd2bc159b0437a1de0288dc2524b2277cef04149095aafae6"
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
-          "line": 124,
-          "sha256": "7e2ed54041373e797e62b3fc24c316894568c7598a26947b2e46ace1c3c9e40d"
+          "line": 126,
+          "sha256": "b47117b2de5759938309fbbd8d8955d73e5fcfc275134a211d697636f8d4d603"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
@@ -409,8 +409,8 @@
         },
         {
           "path": "forge/app/apps/api/src/architecture-operations.ts",
-          "line": 148,
-          "sha256": "8943ca8988160c7802728a52019915ba743fb78955e05e6762696c8d63a0c5c7"
+          "line": 184,
+          "sha256": "80e6d678b2c71265a65a79170095f59ec02ef7da3e380de182c295a3754d9aa4"
         },
         {
           "path": "packages/orbit-core/src/execution/process-resource-contract.ts",
@@ -511,7 +511,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 89,
-          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d"
+          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5"
         }
       ]
     },
@@ -536,7 +536,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 87,
-          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d"
+          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5"
         },
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
@@ -630,8 +630,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 617,
-          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d"
+          "line": 618,
+          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5"
         }
       ]
     },

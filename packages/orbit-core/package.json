@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.238",
+  "version": "1.19.244",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -831,6 +831,10 @@
         "target": "apps/api/src/execution/knowledge-record-host.ts"
       },
       {
+        "source": "src/ports/knowledge-record-access.ts",
+        "target": "apps/api/src/ports/knowledge-record-access.ts"
+      },
+      {
         "source": "src/execution/knowledge-history-contract.ts",
         "target": "apps/api/src/execution/knowledge-history-contract.ts"
       },
@@ -903,6 +907,10 @@
         "target": "apps/api/src/domain/project-check-policy.ts"
       },
       {
+        "source": "src/domain/validation-summary.ts",
+        "target": "apps/api/src/domain/validation-summary.ts"
+      },
+      {
         "source": "src/domain/core-compatibility-policy.ts",
         "target": "apps/api/src/domain/core-compatibility-policy.ts"
       },
@@ -924,7 +932,11 @@
       },
       {
         "source": "src/execution/editorial-authorization-generation.ts",
-        "target": "apps/api/src/execution/editorial-authorization-generation.ts",
+        "target": "apps/api/src/execution/editorial-authorization-generation.ts"
+      },
+      {
+        "source": "src/ports/editorial-authorization-generation.ts",
+        "target": "apps/api/src/ports/editorial-authorization-generation.ts",
         "runtimes": [
           "dev",
           "rumo",
@@ -997,6 +1009,10 @@
       {
         "source": "src/ports/plugin-registry.ts",
         "target": "apps/api/src/ports/plugin-registry.ts"
+      },
+      {
+        "source": "src/infrastructure/plugin-operation-observations.ts",
+        "target": "apps/api/src/infrastructure/plugin-operation-observations.ts"
       },
       {
         "source": "src/execution/run-repository.ts",

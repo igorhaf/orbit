@@ -7,12 +7,13 @@ import type {PluginDefinition} from '../plugins/contract';
 import {readResource,noSecrets} from './security';
 import {assertAiCodeDevelopmentPluginCanBeEnabled,canExposeAiCodeDevelopmentPlugin,canExposeAssistiveAiPlugin,canExposeCentralIntegrationPlugin} from './runtime-code-policy';
 import {PluginRegistryApplication} from '../application/plugin-registry';
-import type {PluginRegistryHost} from '../ports/plugin-registry';
+import type {PluginRegistryHost,PluginOperationObserver} from '../ports/plugin-registry';
 export {ExecutorRegistry} from '../application/plugin-registry';
 
-function registryHost():PluginRegistryHost{
+function registryHost(observeOperation?:PluginOperationObserver):PluginRegistryHost{
   const ajv=new Ajv({allErrors:true}).addFormat('textarea',{type:'string',validate:()=>true});
   return {
+    observeOperation,
     assertCoreCompatibility,
     coreContract:()=>({...coreVersion}),
     compileSchema:schema=>{ajv.compile(schema);},
@@ -35,7 +36,7 @@ function registryHost():PluginRegistryHost{
 }
 
 export class PluginRegistry extends PluginRegistryApplication {
-  constructor(runtimeId='unknown'){super(runtimeId,registryHost());}
+  constructor(runtimeId='unknown',observeOperation?:PluginOperationObserver){super(runtimeId,registryHost(observeOperation));}
 }
 
 export function resolvePluginRoute(registry: Pick<PluginRegistry, 'routePlugins' | 'isEnabled'>, path: string, hostOwner?:string) {

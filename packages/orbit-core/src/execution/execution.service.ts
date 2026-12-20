@@ -2,7 +2,7 @@ import {KNOWLEDGE_SEMANTIC_ADVISER,type KnowledgeSemanticAdviser} from './knowle
 import {newOperationalMemorySelection,operationalMemorySelection} from '../application/operational-memory';
 import {discoveryCategories} from './discovery-journal-contract';
 import {inspectKnowledgeGraph,KnowledgeGraphSourceUnavailable,knowledgePolicyForManifest,semanticSelectionForManifest,prepareKnowledgeCandidates,searchAuthorizedHistoricalKnowledge,reviewedAgentKnowledge,withAgentKnowledgeSource} from './knowledge-host';
-import {HistoricalKnowledgeUnavailable} from './knowledge-record-host';
+import {HistoricalKnowledgeUnavailable} from '../ports/knowledge-record-access';
 import {historicalKnowledgeRequest} from './knowledge-history-contract';
 import {compareKnowledgeSelection,knowledgeComparisonBaselines,priorKnowledgeReview,reviewedKnowledgeProvenance} from './knowledge-consistency';
 import {contextRetentionPolicy} from './context-retention';

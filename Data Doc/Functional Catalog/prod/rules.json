@@ -14,13 +14,13 @@
       "sources": [
         {
           "path": "workspace/app/apps/api/src/main.ts",
-          "line": 296,
-          "sha256": "9eaf2358e3be4bf1b6267f50f3ca19a04428fb9ca3d45d0a3cc7b3fd4b4738d7"
+          "line": 297,
+          "sha256": "da5a6656f9a7fc388c98ad0ce8a5425b4ed0acf7a4998c2b937f8b08ee9bef04"
         },
         {
           "path": "workspace/app/apps/api/src/main.ts",
-          "line": 301,
-          "sha256": "9eaf2358e3be4bf1b6267f50f3ca19a04428fb9ca3d45d0a3cc7b3fd4b4738d7"
+          "line": 302,
+          "sha256": "da5a6656f9a7fc388c98ad0ce8a5425b4ed0acf7a4998c2b937f8b08ee9bef04"
         }
       ]
     },
@@ -34,13 +34,13 @@
       "sources": [
         {
           "path": "workspace/app/apps/api/src/main.ts",
-          "line": 373,
-          "sha256": "9eaf2358e3be4bf1b6267f50f3ca19a04428fb9ca3d45d0a3cc7b3fd4b4738d7"
+          "line": 374,
+          "sha256": "da5a6656f9a7fc388c98ad0ce8a5425b4ed0acf7a4998c2b937f8b08ee9bef04"
         },
         {
           "path": "workspace/app/apps/api/src/main.ts",
-          "line": 384,
-          "sha256": "9eaf2358e3be4bf1b6267f50f3ca19a04428fb9ca3d45d0a3cc7b3fd4b4738d7"
+          "line": 385,
+          "sha256": "da5a6656f9a7fc388c98ad0ce8a5425b4ed0acf7a4998c2b937f8b08ee9bef04"
         }
       ]
     },
@@ -91,8 +91,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
-          "line": 19,
-          "sha256": "05062bf02c32a3168f70298e7de201abd7975fdcc536e32783716c34beebaa64"
+          "line": 20,
+          "sha256": "58c35b625c39c89dd2bc159b0437a1de0288dc2524b2277cef04149095aafae6"
         },
         {
           "path": "packages/orbit-core/src/execution/forge-run-contract.ts",
@@ -188,12 +188,12 @@
         "environment-management",
         "cards"
       ],
-      "statement": "O OAM associa medições a relações arquiteturais por recibos persistidos de fronteira. A agregação respeita produto, Card, quadro, execução, componente, modelo, agente e janela. Bytes desconhecidos permanecem nulos, e eventos de componentes adjacentes não comprovam uma transferência. O Workspace apresenta histórico das conexões e dos componentes, com separação da amostra de eventos e contadores por janela. As fontes assinadas fornecem recursos atuais dos processos de API somente no escopo global. O painel calcula CPU entre amostras contínuas e taxas médias por conexão na janela solicitada. A CLI mede CPU do seu processo em operações observadas de estado, impacto e conhecimento. O OAM soma essas medições por componente, separadas de CPU de API e dos recibos Linux de subprocessos. O processo dedicado da CLI também informa o pico de RSS desde a inicialização e, em Linux, os contadores de I/O local no intervalo. O painel retorna o maior pico de RSS e soma os contadores de I/O conhecidos. O OAM soma os hashes de trechos recalculados e reaproveitados nas indexações do OKE. O percentual no Workspace usa somente recibos com os dois contadores observados. A duração da última leitura por fonte assinada e seu estado de transporte são apresentados como observações atuais, separados da disponibilidade das métricas.",
+      "statement": "O OAM associa recibos persistidos de fronteira às relações e respeita filtros de produto, Card, quadro, execução, componente, modelo, agente e janela. Bytes desconhecidos são nulos; eventos adjacentes não provam transferências. O Workspace separa amostras de eventos de históricos e contadores por janela. Recursos atuais das APIs são globais; o painel calcula CPU entre amostras contínuas e taxas médias por conexão. A CLI mede CPU própria em estado, impacto, conhecimento e validação, separada da API e de subprocessos Linux. O OAM soma CPU e I/O local conhecidos e conserva o maior pico RSS do processo. Na indexação OKE soma hashes recalculados e reaproveitados; o percentual usa recibos com ambos os contadores. A duração e o estado recebido, recusado ou indisponível da leitura assinada são observados separadamente das métricas. Validação CLI executada com ator autorizado publica totais de verificações planejadas, executadas, aprovadas, falhas, reaproveitadas e impedidas, além do resultado e duração da tentativa, sem conteúdo de comandos ou testes. O registro de plugins mede invocações, conclusão, falhas, bloqueios e cancelamentos sem dados da ação, com correlação ao Card quando disponível.",
       "sources": [
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 443,
-          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d"
+          "line": 444,
+          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5"
         },
         {
           "path": "workspace/app/apps/api/src/architecture-observability.ts",
@@ -203,12 +203,12 @@
         {
           "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
           "line": 70,
-          "sha256": "c4ef7bd457091cd7d392afeb2dc1ab15fbcca7e27f365010e6f49cea5a490e00"
+          "sha256": "f31707a68a2bfb9101052e8856b5fa4ab14a885928bc6d22b062ede7460318b4"
         },
         {
           "path": "tools/orbit/architecture-observation.mjs",
-          "line": 57,
-          "sha256": "75778b3aa1e796c03654e69e9b6a3aab701528660629ba8c0335df423dc08985"
+          "line": 97,
+          "sha256": "cf43725d1d016893e2535100c1cca0591308b634b55545b5233120bf53af3549"
         }
       ]
     },
@@ -247,8 +247,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 430,
-          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d"
+          "line": 431,
+          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5"
         },
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
@@ -391,8 +391,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 178,
-          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d"
+          "line": 179,
+          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5"
         }
       ]
     },
@@ -442,22 +442,22 @@
         "local-tools",
         "filesystem"
       ],
-      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação, templates e revisão do conhecimento. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas, cópias equivalentes e fontes desatualizadas do OKE, com hashes e resultados limitados. O OAM agrega bytes efetivamente lidos por inspeção de arquivo e contagens de fontes analisadas ou reaproveitadas em inventários de dependências e planos de revisão OKE, somente a partir de recibos válidos do escopo filtrado. O PSR registra o ciclo de vida de plugins com contadores de elegibilidade, instalação e alinhamento dos ambientes, apresentados no OAM federado. Comandos Git e CLI registram CPU, pico RSS e operações de I/O por recibo quando há medição Linux; o OAM totaliza CPU e conserva o maior pico. O planejamento de validação retorna contagens de provas e fila semântica deduplicada e limitada; as interpretações fora do domínio comprovado requerem revisão.",
+      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação, templates e revisão do conhecimento. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas, cópias equivalentes e fontes desatualizadas do OKE, com hashes e resultados limitados. O OAM agrega bytes efetivamente lidos por inspeção de arquivo e contagens de fontes analisadas ou reaproveitadas em inventários de dependências e planos de revisão OKE, somente a partir de recibos válidos do escopo filtrado. O PSR registra o ciclo de vida de plugins com contadores de elegibilidade, instalação e alinhamento dos ambientes, apresentados no OAM federado. Comandos Git e CLI registram CPU, pico RSS e operações de I/O por recibo quando há medição Linux; o OAM totaliza CPU e conserva o maior pico. O planejamento de validação retorna contagens de provas e fila semântica deduplicada e limitada; as interpretações fora do domínio comprovado requerem revisão. A validação nativa Forge conserva contadores completos no recibo do Card mesmo em falha, com correlação no OAM. Recibos antigos incompletos ficam sem classificação.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
           "line": 5,
-          "sha256": "f1575ae46e8c63e0bc342b3ae8b181d13d51c417237d4b7d7b6f2869d7d20a31"
+          "sha256": "35029be210bac97ec99a6474cf473ec90c196a6343d86eb49e356e3d07b2fcca"
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
-          "line": 19,
-          "sha256": "05062bf02c32a3168f70298e7de201abd7975fdcc536e32783716c34beebaa64"
+          "line": 20,
+          "sha256": "58c35b625c39c89dd2bc159b0437a1de0288dc2524b2277cef04149095aafae6"
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
-          "line": 124,
-          "sha256": "7e2ed54041373e797e62b3fc24c316894568c7598a26947b2e46ace1c3c9e40d"
+          "line": 126,
+          "sha256": "b47117b2de5759938309fbbd8d8955d73e5fcfc275134a211d697636f8d4d603"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
@@ -467,7 +467,7 @@
         {
           "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "line": 100,
-          "sha256": "cd0c3ba0e206499876b34e068db5755aadcc2fd59286396393b9aea8ac478279"
+          "sha256": "7c25e445ac3fa44a0297adfafe7f67a7fd2f5cbf964360f8b868eba2db8abb78"
         },
         {
           "path": "packages/orbit-core/src/execution/process-resource-contract.ts",
@@ -568,7 +568,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 89,
-          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d"
+          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5"
         }
       ]
     },
@@ -647,8 +647,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 617,
-          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d"
+          "line": 618,
+          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5"
         }
       ]
     },

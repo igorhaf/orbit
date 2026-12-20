@@ -1,3 +1,4 @@
+import {knowledgeRecordAccess} from './knowledge-record-host';
 import {createContextOperationObserver} from '../infrastructure/context-operation-observations';
 import {contextCompilerPolicyFromHost} from './context-compiler-host';
 import {createCardContextReader} from '../card-contexts';
@@ -56,7 +57,7 @@ test('resource registries build selected context and reject traversal and symlin
     await writeFile(join(root,'context.txt'),'File context');await writeFile(join(root,'.env'),'DO NOT READ');
     await symlink('/etc',join(root,'escape'));
     const project:Project={id:'project',name:'Project',root,resourcesRoot:root,config:{permissions:['filesystem.read']},warnings:[],resources:[{id:'developer',name:'Developer',kind:'agents'},{id:'review',name:'Review',kind:'skills'},{id:'coding',name:'Coding',kind:'rules'},{id:'selected',name:'Selected',kind:'knowledge'}]};
-    const registry=new ProjectRegistry({} as Db);
+    const registry=new ProjectRegistry({} as Db,undefined,knowledgeRecordAccess);
     assert.equal((await new AgentRegistry(registry).resolve(project,'developer')).body,'Agent instructions');
     assert.equal((await new SkillRegistry(registry).resolve(project,'review')).id,'review');
     const config={...emptyConfig(),agent:'developer',permissions:['filesystem.read'],context:{knowledge:['selected'],files:['context.txt']}};
@@ -87,7 +88,7 @@ test('project resources support optional directories, yml files and actionable d
     await writeFile(join(root,'.orbit','orbit.yaml'),'agents: [developer]\nskills: [missing]\n');
     await writeFile(join(root,'.orbit','agents','developer.md'),'---\nid: developer\nname: Developer\nskills: [review]\n---\nAgent');
     await writeFile(join(root,'.orbit','skills','review.yml'),'id: review\nname: Review\n');
-    const registry=new ProjectRegistry({one:async()=>({id:'project',name:'Project',local_path:root})} as unknown as Db),project=await registry.get('project','user');
+    const registry=new ProjectRegistry({one:async()=>({id:'project',name:'Project',local_path:root})} as unknown as Db,undefined,knowledgeRecordAccess),project=await registry.get('project','user');
     assert.equal(project.resources.find(resource=>resource.id==='developer')?.name,'Developer');
     assert.equal((await registry.document(project,'skills','review')).name,'Review');
     assert.ok(project.warnings.some(warning=>warning.includes('skills: recurso missing')));
@@ -104,7 +105,7 @@ test('project skill prompts combine defaults, agent skills and card-specific ski
     await writeFile(join(root,'.orbit','agents','developer.md'),'---\nid: developer\nskills: [agent-skill, shared]\n---\nAgent');
     await writeFile(join(root,'.orbit','agents','qa.md'),'---\nid: qa\nskills: [card-agent]\n---\nQA agent');
     for(const id of ['shared','execution','agent-skill','card-specific','card-agent'])await writeFile(join(root,'.orbit','skills',`${id}.md`),`---\nid: ${id}\n---\nInstructions for ${id}`);
-    const registry=new ProjectRegistry({one:async()=>({id:'project',name:'Project',local_path:root})} as unknown as Db);
+    const registry=new ProjectRegistry({one:async()=>({id:'project',name:'Project',local_path:root})} as unknown as Db,undefined,knowledgeRecordAccess);
     const result=await registry.skillPrompt('project','user',['card-specific','execution'],'qa');
     assert.deepEqual(result.skills,['shared','execution','card-specific','agent-skill','card-agent']);
     for(const skill of result.skills)assert.ok(result.text.includes(`Instructions for ${skill}`));

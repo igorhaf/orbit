@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T06:48:36.904035+00:00",
+  "baselineCommit": "461cd550a68b60ecebe69b5a5e9b757bea2d3b63",
+  "status": "partial",
+  "implementation": {
+    "cli": [
+      "tools/orbit/core-environment.mjs",
+      "tools/orbit/verify.mjs",
+      "tools/orbit/architecture-observation.mjs"
+    ],
+    "gateway": "forge/app/apps/api/src/architecture-operations.ts",
+    "contract": "packages/orbit-observability/src/contract.ts",
+    "observabilityVersion": "1.0.54",
+    "architectureProjection": "workspace/app/apps/web/public/architecture-registry.json",
+    "semantics": "Uma tentativa de validação executada por CLI com ator explícito registra contadores de comandos planejados, executados, aprovados, falhos, reaproveitados e impedidos. A aprovação do resultado exige ao menos uma verificação concluída e nenhuma falha ou verificação pendente. Uma divergência de fontes após comandos aprovados constitui impedimento. Sem execução, não há observação. A telemetria não altera o resultado da validação."
+  },
+  "verification": {
+    "tooling": {
+      "passed": 17,
+      "failed": 0
+    },
+    "forgeContract": {
+      "passed": 8,
+      "failed": 0
+    },
+    "postgresIsolated": {
+      "passed": 25,
+      "failed": 0,
+      "databaseVersion": "18.7",
+      "initialFailureCorrected": "O filtro SQL assumia coluna component em uma consulta mínima usada em teste. Restrito à projeção Forge que possui a identidade completa."
+    },
+    "forgeTypeScript": "passed",
+    "forgeLint": "passed",
+    "registryProjection": "passed",
+    "realCheckFirstAttempt": {
+      "verificationStatus": "passed",
+      "checks": 1,
+      "telemetry": "gateway-http-400",
+      "reason": "API Forge ainda executava revisão anterior, durante recarga automática enfileirada."
+    },
+    "coreGate": {
+      "status": "passed",
+      "commands": [
+        {
+          "id": "forge-plugin-reconciliation",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "forge-canonical-projection",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "forge-architecture-cycles",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "core-host-registry-contract",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "core-only-tests",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "gastro-oceanica-api-lint",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "gastro-oceanica-api-build",
+          "status": "passed",
+          "exitCode": 0
+        }
+      ],
+      "testsPassed": 594,
+      "testsSkipped": 4,
+      "failed": 0,
+      "telemetry": {
+        "status": "recorded",
+        "eventId": "56f090e0-950d-488a-a68f-8bb790c88190",
+        "observation": {
+          "schemaVersion": 1,
+          "eventId": "56f090e0-950d-488a-a68f-8bb790c88190",
+          "durationMs": 116479,
+          "component": "validation",
+          "phase": "core_validation_observed",
+          "status": "recorded",
+          "runtimeId": null,
+          "referenceHash": "5a937756f8614a41a6746a93b4eda0a0e56217f3a702fafdb0433c6b6892f9ac",
+          "counters": {
+            "validationChecksPlanned": 7,
+            "validationChecksExecuted": 7,
+            "validationChecksPassed": 7,
+            "validationChecksFailed": 0,
+            "validationChecksCached": 0,
+            "validationChecksBlocked": 0,
+            "validationApprovals": 1,
+            "validationFailures": 0,
+            "validationImpediments": 0,
+            "cliCpuUserMicros": 4222257,
+            "cliCpuSystemMicros": 511945,
+            "cliFilesystemInputs": 0,
+            "cliFilesystemOutputs": 8,
+            "cliPeakRssKiB": 350140
+          }
+        }
+      },
+      "approvalReceipt": {
+        "format": 1,
+        "status": "passed",
+        "timestamp": "2026-12-20T06:47:20.351Z",
+        "fingerprint": "24e588272d541b409d4857e046331175e38ca56324f7bbdd04d3bd503ee81b9f",
+        "versions": {
+          "core": "1.19.238",
+          "ui": "1.5.1",
+          "coreApi": {
+            "version": "1.0.1",
+            "pluginApiVersion": 1,
+            "releaseFormat": 1
+          }
+        },
+        "commitBase": "461cd550a68b60ecebe69b5a5e9b757bea2d3b63"
+      }
+    },
+    "realCachedCheck": {
+      "status": "passed",
+      "check": "plugin-compatibility",
+      "checkStatus": "cached",
+      "telemetry": {
+        "status": "recorded",
+        "eventId": "02675f49-4e65-48ff-b927-8183b9913be5",
+        "observation": {
+          "schemaVersion": 1,
+          "eventId": "02675f49-4e65-48ff-b927-8183b9913be5",
+          "durationMs": 6743,
+          "component": "validation",
+          "phase": "verification_observed",
+          "status": "recorded",
+          "runtimeId": "dev",
+          "referenceHash": "1804fb95bc6e980140b7089d644cee592cf33020a945e8948836a2d6eacfb567",
+          "counters": {
+            "validationChecksPlanned": 1,
+            "validationChecksExecuted": 0,
+            "validationChecksPassed": 0,
+            "validationChecksFailed": 0,
+            "validationChecksCached": 1,
+            "validationChecksBlocked": 0,
+            "validationApprovals": 1,
+            "validationFailures": 0,
+            "validationImpediments": 0,
+            "cliCpuUserMicros": 8729161,
+            "cliCpuSystemMicros": 612428,
+            "cliFilesystemInputs": 0,
+            "cliFilesystemOutputs": 0,
+            "cliPeakRssKiB": 207676
+          }
+        }
+      }
+    },
+    "signedOam": {
+      "status": "available",
+      "operationMode": "deterministic",
+      "events": [
+        {
+          "id": "forge_architecture:56f090e0-950d-488a-a68f-8bb790c88190",
+          "agent": null,
+          "model": null,
+          "phase": "core_validation_observed",
+          "effort": null,
+          "run_id": null,
+          "status": "recorded",
+          "attempt": null,
+          "card_id": null,
+          "product": "forge",
+          "step_id": null,
+          "component": "validation",
+          "exit_code": null,
+          "project_id": null,
+          "duration_ms": 116479,
+          "observed_at": "2026-12-20T03:47:21.499989-03:00",
+          "card_revision": null
+        },
+        {
+          "id": "forge_architecture:02675f49-4e65-48ff-b927-8183b9913be5",
+          "agent": null,
+          "model": null,
+          "phase": "verification_observed",
+          "effort": null,
+          "run_id": null,
+          "status": "recorded",
+          "attempt": null,
+          "card_id": null,
+          "product": "forge",
+          "step_id": null,
+          "component": "validation",
+          "exit_code": null,
+          "project_id": null,
+          "duration_ms": 6743,
+          "observed_at": "2026-12-20T03:47:03.874439-03:00",
+          "card_revision": null
+        }
+      ],
+      "metrics": [
+        {
+          "bucket": "2026-12-20T03:00:00-03:00",
+          "events": 2,
+          "product": "forge",
+          "failures": 0,
+          "component": "validation",
+          "knownDurations": 2,
+          "averageDurationMs": 61611,
+          "operationCounters": {
+            "cliPeakRssKiB": {
+              "max": 350140,
+              "sum": null,
+              "known": 2,
+              "latest": 350140,
+              "latestAt": "2026-12-20T03:47:21.499989-03:00"
+            },
+            "cliCpuUserMicros": {
+              "sum": 12951418,
+              "known": 2,
+              "latest": 4222257,
+              "latestAt": "2026-12-20T03:47:21.499989-03:00"
+            },
+            "cliCpuSystemMicros": {
+              "sum": 1124373,
+              "known": 2,
+              "latest": 511945,
+              "latestAt": "2026-12-20T03:47:21.499989-03:00"
+            },
+            "validationFailures": {
+              "sum": 0,
+              "known": 2,
+              "latest": 0,
+              "latestAt": "2026-12-20T03:47:21.499989-03:00"
+            },
+            "cliFilesystemInputs": {
+              "sum": 0,
+              "known": 2,
+              "latest": 0,
+              "latestAt": "2026-12-20T03:47:21.499989-03:00"
+            },
+            "validationApprovals": {
+              "sum": 2,
+              "known": 2,
+              "latest": 1,
+              "latestAt": "2026-12-20T03:47:21.499989-03:00"
+            },
+            "cliFilesystemOutputs": {
+              "sum": 8,
+              "known": 2,
+              "latest": 8,
+              "latestAt": "2026-12-20T03:47:21.499989-03:00"
+            },
+            "validationImpediments": {
+              "sum": 0,
+              "known": 2,
+              "latest": 0,
+              "latestAt": "2026-12-20T03:47:21.499989-03:00"
+            },
+            "validationChecksCached": {
+              "sum": 1,
+              "known": 2,
+              "latest": 0,
+              "latestAt": "2026-12-20T03:47:21.499989-03:00"
+            },
+            "validationChecksFailed": {
+              "sum": 0,
+              "known": 2,
+              "latest": 0,
+              "latestAt": "2026-12-20T03:47:21.499989-03:00"
+            },
+            "validationChecksPassed": {
+              "sum": 7,
+              "known": 2,
+              "latest": 7,
+              "latestAt": "2026-12-20T03:47:21.499989-03:00"
+            },
+            "validationChecksBlocked": {
+              "sum": 0,
+              "known": 2,
+              "latest": 0,
+              "latestAt": "2026-12-20T03:47:21.499989-03:00"
+            },
+            "validationChecksPlanned": {
+              "sum": 8,
+              "known": 2,
+              "latest": 7,
+              "latestAt": "2026-12-20T03:47:21.499989-03:00"
+            },
+            "validationChecksExecuted": {
+              "sum": 7,
+              "known": 2,
+              "latest": 7,
+              "latestAt": "2026-12-20T03:47:21.499989-03:00"
+            }
+          }
+        }
+      ]
+    },
+    "functionalCatalogs": [
+      {
+        "runtime": "dev",
+        "staleRules": 0
+      },
+      {
+        "runtime": "prod",
+        "staleRules": 0
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "staleRules": 0
+      },
+      {
+        "runtime": "rumo",
+        "staleRules": 0
+      }
+    ]
+  },
+  "remaining": [
+    "Reconciliar registros OKE afetados pelas fontes e pelos catálogos.",
+    "Projetar resultados próprios de validação nas ferramentas internas vinculadas à execução de Cards.",
+    "Falhas e impedimentos validados em PostgreSQL isolado; nenhuma falha operacional provocada para gerar métricas."
+  ]
+}

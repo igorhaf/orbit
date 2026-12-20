@@ -13,6 +13,46 @@ export function observationActor(options) {
   return actorBootstrap||actorEmail?{actorBootstrap,actorEmail}:null;
 }
 
+/** Count the verification outcomes actually returned by the local runner. */
+export function validationObservation(result, { core = false, runtimeId = null } = {}) {
+  const planned = core ? result.stages.flatMap(stage => stage.commands) : result.checks;
+  const outcomes = core ? result.commandResults ?? [] : planned;
+  const passed = outcomes.filter(check => check.status === 'passed').length;
+  const failed = outcomes.filter(check => check.status === 'failed').length;
+  const cached = outcomes.filter(check => check.status === 'cached').length;
+  const blocked = planned.length - passed - failed - cached;
+  const approved = result.ok && result.verificationStatus === 'passed' && planned.length > 0 && blocked === 0 && failed === 0;
+  const counters = {
+    validationChecksPlanned: planned.length,
+    validationChecksExecuted: passed + failed,
+    validationChecksPassed: passed,
+    validationChecksFailed: failed,
+    validationChecksCached: cached,
+    validationChecksBlocked: blocked,
+    validationApprovals: Number(approved),
+    validationFailures: Number(failed > 0),
+    validationImpediments: Number(!approved && failed === 0),
+  };
+  return { component: 'validation', phase: core ? 'core_validation_observed' : 'verification_observed',
+    status: approved ? 'recorded' : 'blocked', runtimeId,
+    referenceHash: digest({ status: result.verificationStatus, checks: outcomes.map(check => ({ id: check.id, status: check.status, key: check.key, evidenceHash: check.evidenceHash })), counters }), counters };
+}
+
+/** Parse explicit actors without treating malformed options as anonymous runs. */
+export function validationActorArguments(args) {
+  const remaining = [];
+  const options = {};
+  for (let index = 0; index < args.length; index++) {
+    const arg = args[index];
+    if (arg === '--actor-bootstrap' || arg === '--actor-email') {
+      const name = arg.slice(2);
+      if (Object.hasOwn(options, name)) throw new Error('Ator de observação duplicado.');
+      options[name] = arg === '--actor-bootstrap' ? true : args[++index] ?? false;
+    } else remaining.push(arg);
+  }
+  return { args: remaining, actor: observationActor(options) };
+}
+
 export function psrObservation(state) {
   const from=state.runtimes,projected=from.map(r=>r.projectionSummary),live=from.filter(r=>r.observed?.livePluginState?.status==='available');
   const observed=from.filter(r=>r.observed?.telemetry?.status==='available');

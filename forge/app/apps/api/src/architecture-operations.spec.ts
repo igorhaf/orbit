@@ -87,3 +87,13 @@ test('OKE index hash counters represent the complete projection and reject misma
   {...observation,counters:{...observation.counters,hashedIndexChunks:0,reusedIndexChunkHashes:7}},
  ]) assert.throws(()=>validateArchitectureObservation(invalid));
 });
+
+ test('validation receipts reject invented approvals and inconsistent planned, executed and cached counts',()=>{
+   const valid={...observation,component:'validation',phase:'verification_observed',runtimeId:null,counters:{validationChecksPlanned:3,validationChecksExecuted:2,validationChecksPassed:2,validationChecksFailed:0,validationChecksCached:1,validationChecksBlocked:0,validationApprovals:1,validationFailures:0,validationImpediments:0}};
+   assert.deepEqual(validateArchitectureObservation(valid),valid);
+   for(const counters of [{validationChecksExecuted:3},{validationChecksBlocked:1},{validationApprovals:0},{validationFailures:1},{validationChecksPassed:null}])assert.throws(()=>validateArchitectureObservation({...valid,counters:{...valid.counters,...counters}}));
+   assert.throws(()=>validateArchitectureObservation({...valid,phase:'core_validation_observed'}));
+   assert.throws(()=>validateArchitectureObservation({...valid,status:'blocked'}));
+   const blocked={...valid,status:'blocked',phase:'core_validation_observed',counters:{...valid.counters,validationChecksExecuted:0,validationChecksPassed:0,validationChecksCached:0,validationChecksBlocked:3,validationApprovals:0,validationImpediments:1}};
+   assert.deepEqual(validateArchitectureObservation(blocked),blocked);
+ });

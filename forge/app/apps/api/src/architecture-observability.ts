@@ -2,7 +2,7 @@ import {componentEvidenceCtes,componentEvidenceSelect,isComponentEvidenceCompone
 import {runtimeResourceHistory,normalizeRuntimeResourceHistory,type RuntimeResourceHistory} from './runtime-resource-history';
 import {captureRuntimeResources,globalRuntimeResourceScope,normalizeRuntimeResources,type RuntimeResourceSample,contextTransferEventsSql,compactionWindowCtes,normalizeCompactionCounters,normalizeRetrievalCounters,mergeRemoteResourceCounters,connectionMeasurements,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,normalizeConnectionWindow,budgetWindowCtes,normalizeBudgetWindow,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,retrievalObservationEventsSql,retrievalWindowCtes,modelBudgetEventsSql,recoveryEventsSql,modelCostReceiptsCtes,normalizeModelCostReceipt,type ModelCostReceipt,operationalAgentEventsSql,isObservabilityComponent,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql,integrationTransportEventsSql,integrationTransportWindowCtes,isObservedIntegrationComponent,integrationComponentInProduct,normalizeIntegrationCounters,normalizeComponentEvidenceCounters} from './product-observability-contract';
 import type { Db } from './db';
-import {architectureOperationEventsSql,operationWindowCtes,localToolReceiptsCte,localToolEventsSql,type OperationCounters,architectureComponentReceiptsSql} from './architecture-operations';
+import {architectureOperationEventsSql,operationWindowCtes,localToolReceiptsCte,localToolEventsSql,localValidationEventsSql,type OperationCounters,architectureComponentReceiptsSql} from './architecture-operations';
 import {dsrEventsSql,dsrWindowCtes,type ReconciliationWindow} from './dsr-observability';
 
 export type ArchitectureProduct='forge'|'workspace'|'rumo'|'gastro-oceanica';
@@ -78,6 +78,8 @@ export async function architectureSnapshot(db: Db, cardId: string | null = null,
           AND r.input @> '{"integrations":[{"plugin":"filesystem","action":"read"}]}'::jsonb
         UNION ALL
         ${localToolEventsSql}
+        UNION ALL
+        ${localValidationEventsSql}
         UNION ALL
         SELECT ('workspace_validation:'||source_run_id)::text,'independent_validation','filesystem_read_verified','success',source_card_id,source_run_id,source_project_id,card_revision,
           input->>'agent',NULL::text,NULL::text,finished_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'workspace'::text
@@ -241,12 +243,17 @@ export function mergeProductSnapshots(local:Awaited<ReturnType<typeof architectu
     const payload=extension&&typeof extension==='object'&&!Array.isArray(extension)?extension as Record<string,unknown>:null;
     const expectedComponents=componentEvidenceComponents.filter(component=>componentEvidenceSupportsProduct(component,product));
     const declared=Array.isArray(payload?.components)?payload.components:[];
-    const validCoverage=declared.length===expectedComponents.length&&expectedComponents.every(component=>declared.includes(component));
+    // Version-one extensions deployed before plugin operations remain valid for their original components.
+    const legacyComponents=expectedComponents.filter(component=>component!=='plugin_operations');
+    const exactCoverage=(components:string[])=>declared.length===components.length&&components.every(component=>declared.includes(component));
+    const validCoverage=exactCoverage(expectedComponents)||exactCoverage(legacyComponents);
     const extended=payload?.schema===componentEvidenceSchema&&Object.keys(payload).length===4&&validCoverage?normalizedSource(product,{schema:'orbit-observability-source/1',product,events:payload.events,metrics:payload.metrics},true):null;
-    const additional=extended&&extended.events.every(row=>expectedComponents.includes(row.component))&&extended.metrics?.every(row=>expectedComponents.includes(row.component))?extended:null;
-    componentEvidenceSourceStatus[sourceKey[product]]=additional?.metrics?'available':'unavailable';
+    const additional=extended&&extended.events.every(row=>declared.includes(row.component))&&extended.metrics?.every(row=>declared.includes(row.component))?extended:null;
+    const requestedComponentAvailable=!isComponentEvidenceComponent(local.component)||declared.includes(local.component);
+    const componentAvailable=additional?.metrics&&requestedComponentAvailable;
+    componentEvidenceSourceStatus[sourceKey[product]]=componentAvailable?exactCoverage(expectedComponents)||isComponentEvidenceComponent(local.component)?'available':'partial':'unavailable';
     if(local.resourceScope==='global'){runtimeResources[product]=source?.runtimeResource??null;runtimeHistory[product]=source?.runtimeHistory??null;}
-    const status=source&&(!isComponentEvidenceComponent(local.component)||additional?.metrics)?'available':'unavailable';sourceStatus[sourceKey[product]]=status;metricSourceStatus[sourceKey[product]]=(isComponentEvidenceComponent(local.component)?additional?.metrics:source?.metrics)?'available':'unavailable';connectionSourceStatus[sourceKey[product]]=source?.connections?'available':'unavailable';statuses.push(status);
+    const status=source&&(!isComponentEvidenceComponent(local.component)||componentAvailable)?'available':'unavailable';sourceStatus[sourceKey[product]]=status;metricSourceStatus[sourceKey[product]]=(isComponentEvidenceComponent(local.component)?componentAvailable:source?.metrics)?'available':'unavailable';connectionSourceStatus[sourceKey[product]]=source?.connections?'available':'unavailable';statuses.push(status);
     if(additional?.metrics){collected.push(...additional.events);metrics.push(...additional.metrics);}
     if(source){collected.push(...source.events);if(source.metrics)metrics.push(...source.metrics);if(source.connections)connections.push(...source.connections);if(source.modelCostReceipts)modelCostReceipts.push(...source.modelCostReceipts)}
   }

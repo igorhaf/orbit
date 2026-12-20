@@ -1,7 +1,7 @@
 import type {
   ModelCatalogOption, PromptFileChange, PromptActivity, PromptUsageTracking, AiActivityContext,
   PromptExecution as CodexExecution, PromptImage as CodexPromptImage, PromptProgress as Progress,
-  TextAssistance, UntrustedTextAssistance, PromptExecutor,
+  TextAssistance, UntrustedTextAssistance, PromptExecutor, AssistanceBudgetReceipt,
 } from '../ai-port';
 import type {ContextBridgeExecutorHandle} from '../../execution/context-bridge';
 import {CodexMcpDiagnostics,prepareCodexContextBridge} from '../../execution/codex-context-bridge';
@@ -25,7 +25,7 @@ import { aiCodeAssistanceUnavailableMessage, assertAiTextAssistanceExecution, as
 import { captureFileScope } from '../../execution/file-scope';
 import {runProjectChecks} from '../../execution/project-checks';
 import {redact} from '../../execution/security';
-import {providerUsageCounts,planAssistanceTokenBudget,TokenBudgetTracker,validateTokenBudget,type ExecutionUsage,type UsageCounts} from '../../execution/token-budget';
+import {providerUsageCounts,planAssistanceTokenBudget,TokenBudgetTracker,validateTokenBudget,type ExecutionUsage} from '../../execution/token-budget';
 
 const MAX_OUTPUT = 20_000;
 const stripAnsi=(value:string)=>value.replace(new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`,'g'),'');
@@ -58,8 +58,7 @@ export function parseCodexProviderUsage(line:string):CodexProviderUsage|null {
   } catch {return null}
 }
 export const UNTRUSTED_TEXT_TOOL_ARGS=['--disable','shell_tool','--disable','unified_exec','--disable','code_mode','--disable','code_mode_tool_search','--disable','code_mode_host'] as const;
-export type InteractiveThreadUsage=UsageCounts&{reasoningOutput:number;cacheWriteInput:number|null};
-export type AssistanceBudgetReceipt={schemaVersion:1;stage:'assist-text'|'assist-untrusted-text'|'interactive-planning';estimator:'utf8-text-bytes-upper-bound/1'|'utf8-visible-planning-context/1';policy:Omit<ReturnType<typeof assistanceArchitecturePolicy>,'text'>;inputEstimate:number;outputReserve:number;imageBytes:number;state:'planned'|'finished'|'rejected_before_dispatch';usage:ExecutionUsage|null;interactive?:{threadReference:string;turnReference:string|null;providerTotal:InteractiveThreadUsage|null;observedReasoningOutput:number|null;observedCacheWriteInput:number|null;budgetInterrupt?:'not_requested'|'requested'|'acknowledged'|'rejected'|'after_finish'}};
+export type {InteractiveThreadUsage,AssistanceBudgetReceipt} from '../ai-port';
 export type AiActivityEvent=AiActivityContext&{id:string;status:'running'|'success'|'error';updatedAt:string;content?:string|null;providerUsage?:CodexProviderUsage|null;budgetReceipt?:AssistanceBudgetReceipt};
 export const codexErrorMessage=(detail:string) => {
   if (detail === 'A execução perdeu a autorização antes do despacho ao Codex.') return detail;

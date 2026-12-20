@@ -152,3 +152,26 @@ test('action execution preserves public context and validates the default output
   assert.deepEqual(await registry.execute({plugin:'operation',action:'read',config:{}},input),{type:'text',value:'ok'});
   await assert.rejects(()=>registry.execute({plugin:'operation',action:'invalid',config:{}},input),/Saída do plugin inválida/);
 });
+
+
+test('plugin operation observer distinguishes execution, rejection and cancellation without private bodies',async()=>{
+  const observations:import('../ports/plugin-registry').PluginOperationObservation[]=[];
+  const registry=new PluginRegistry('dev',async event=>{observations.push(event);throw Error('observer unavailable')});
+  const controller=new AbortController();
+  const input={runId:'fixture-run',cardId:'fixture-card',projectId:'fixture-project',userId:'actor',title:'private title',prompt:'private prompt',projectRoot:'.',workingDirectory:'.',permissions:['fixture.read'],action:'execute',integrations:[],signal:controller.signal};
+  registry.register({id:'fixture',name:'Fixture',version:'1.0.0',actions:[
+    {id:'success',name:'Success',permissions:['fixture.read'],inputSchema:{type:'object'},async execute(){return {type:'text',value:'private body'}}},
+    {id:'failure',name:'Failure',permissions:['fixture.read'],inputSchema:{type:'object'},async execute(){throw Error('private failure')}},
+    {id:'cancel',name:'Cancel',permissions:['fixture.read'],inputSchema:{type:'object'},async execute(){controller.abort();throw Error('cancelled')}},
+  ]});
+  assert.deepEqual(await registry.execute({plugin:'fixture',action:'success'},input),{type:'text',value:'private body'});
+  await assert.rejects(()=>registry.execute({plugin:'fixture',action:'failure'},input),/private failure/);
+  await assert.rejects(()=>registry.execute({plugin:'fixture',action:'success'},{...input,permissions:[]}),/Permissão/);
+  await assert.rejects(()=>registry.execute({plugin:'fixture',action:'private-unregistered'},input),/Capacidade/);
+  await assert.rejects(()=>registry.execute({plugin:'fixture',action:'cancel'},input),/cancelled/);
+  assert.deepEqual(observations.map(({status,invoked,actionId})=>({status,invoked,actionId})),[
+    {status:'recorded',invoked:true,actionId:'success'},{status:'failed',invoked:true,actionId:'failure'},
+    {status:'blocked',invoked:false,actionId:'success'},{status:'blocked',invoked:false,actionId:'unregistered'},{status:'cancelled',invoked:true,actionId:'cancel'}]);
+  assert.ok(observations.every(event=>event.durationMs>=0));
+  assert.doesNotMatch(JSON.stringify(observations),/private/);
+});

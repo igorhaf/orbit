@@ -1,0 +1,1100 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T07:03:09.014335+00:00",
+  "status": "validation-native-card-observed",
+  "baselineCommit": "461cd550a68b60ecebe69b5a5e9b757bea2d3b63",
+  "versions": {
+    "core": "1.19.239",
+    "observability": "1.0.55",
+    "localTools": "1.1.2"
+  },
+  "implementation": {
+    "summary": "tools/orbit/verify.mjs produz um resumo único para a CLI assinada e o executor interno. O contrato numérico do domínio Core valida a coerência e o recibo preserva o resumo mesmo quando o comando retorna falha. O Forge correlaciona resultados persistidos com Card, execução, revisão, duração e recursos opcionais; recibos históricos completos têm contagens reconstruídas, recibos ausentes, truncados ou inválidos são explicitamente não classificados. O Workspace apresenta o contador de tentativas sem resultado classificável.",
+    "sources": [
+      "tools/orbit/verify.mjs",
+      "packages/orbit-core/src/domain/validation-summary.ts",
+      "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "packages/orbit-core/src/execution/local-tool-executor.ts",
+      "forge/app/apps/api/src/architecture-operations.ts",
+      "forge/app/apps/api/src/architecture-observability.ts",
+      "packages/orbit-observability/src/contract.ts"
+    ]
+  },
+  "nativeCard": {
+    "pluginVersion": "1.1.2",
+    "cardId": "f5c44d18-cda6-4ccd-a1fc-e800cbca8bc0",
+    "facetRevision": 1,
+    "runs": [
+      {
+        "runId": "0cd1bd0a-b273-47e7-8f3b-5bf03c455d49",
+        "status": "success",
+        "stage": "result",
+        "cardRevision": 1,
+        "tools": [
+          {
+            "tool": "validation-run",
+            "status": "completed",
+            "durationMs": 3310,
+            "exitCode": 0,
+            "validation": {
+              "validationFailures": 0,
+              "validationApprovals": 1,
+              "validationImpediments": 0,
+              "validationChecksCached": 1,
+              "validationChecksFailed": 0,
+              "validationChecksPassed": 0,
+              "validationChecksBlocked": 0,
+              "validationChecksPlanned": 1,
+              "validationChecksExecuted": 0
+            },
+            "checks": [
+              {
+                "id": "plugin-compatibility",
+                "status": "cached",
+                "evidenceHash": "cf6d2a2706307a7f51473f56cae0a40758b513d5df8e4d0b975de3c3abbfa649"
+              }
+            ]
+          }
+        ],
+        "telemetry": {
+          "status": "available",
+          "events": [
+            {
+              "component": "validation",
+              "phase": "tool_validation_observed",
+              "status": "recorded",
+              "cardId": "f5c44d18-cda6-4ccd-a1fc-e800cbca8bc0",
+              "runId": "0cd1bd0a-b273-47e7-8f3b-5bf03c455d49",
+              "revision": 1
+            }
+          ],
+          "metrics": [
+            {
+              "events": 1,
+              "failures": 0,
+              "operationCounters": {
+                "toolCpuUserMs": {
+                  "sum": 4090,
+                  "known": 1,
+                  "latest": 4090,
+                  "latestAt": "2026-12-20T03:58:39.094988-03:00"
+                },
+                "toolPeakRssKiB": {
+                  "max": 232032,
+                  "sum": null,
+                  "known": 1,
+                  "latest": 232032,
+                  "latestAt": "2026-12-20T03:58:39.094988-03:00"
+                },
+                "toolCpuSystemMs": {
+                  "sum": 500,
+                  "known": 1,
+                  "latest": 500,
+                  "latestAt": "2026-12-20T03:58:39.094988-03:00"
+                },
+                "validationFailures": {
+                  "sum": 0,
+                  "known": 1,
+                  "latest": 0,
+                  "latestAt": "2026-12-20T03:58:39.094988-03:00"
+                },
+                "validationApprovals": {
+                  "sum": 1,
+                  "known": 1,
+                  "latest": 1,
+                  "latestAt": "2026-12-20T03:58:39.094988-03:00"
+                },
+                "toolFilesystemInputs": {
+                  "sum": 0,
+                  "known": 1,
+                  "latest": 0,
+                  "latestAt": "2026-12-20T03:58:39.094988-03:00"
+                },
+                "toolFilesystemOutputs": {
+                  "sum": 0,
+                  "known": 1,
+                  "latest": 0,
+                  "latestAt": "2026-12-20T03:58:39.094988-03:00"
+                },
+                "validationImpediments": {
+                  "sum": 0,
+                  "known": 1,
+                  "latest": 0,
+                  "latestAt": "2026-12-20T03:58:39.094988-03:00"
+                },
+                "validationChecksCached": {
+                  "sum": 1,
+                  "known": 1,
+                  "latest": 1,
+                  "latestAt": "2026-12-20T03:58:39.094988-03:00"
+                },
+                "validationChecksFailed": {
+                  "sum": 0,
+                  "known": 1,
+                  "latest": 0,
+                  "latestAt": "2026-12-20T03:58:39.094988-03:00"
+                },
+                "validationChecksPassed": {
+                  "sum": 0,
+                  "known": 1,
+                  "latest": 0,
+                  "latestAt": "2026-12-20T03:58:39.094988-03:00"
+                },
+                "validationChecksBlocked": {
+                  "sum": 0,
+                  "known": 1,
+                  "latest": 0,
+                  "latestAt": "2026-12-20T03:58:39.094988-03:00"
+                },
+                "validationChecksPlanned": {
+                  "sum": 1,
+                  "known": 1,
+                  "latest": 1,
+                  "latestAt": "2026-12-20T03:58:39.094988-03:00"
+                },
+                "validationChecksExecuted": {
+                  "sum": 0,
+                  "known": 1,
+                  "latest": 0,
+                  "latestAt": "2026-12-20T03:58:39.094988-03:00"
+                },
+                "validationUnknownAttempts": {
+                  "sum": 0,
+                  "known": 1,
+                  "latest": 0,
+                  "latestAt": "2026-12-20T03:58:39.094988-03:00"
+                }
+              }
+            }
+          ]
+        },
+        "model": null,
+        "aiUsage": null,
+        "sourceHashUnchanged": true
+      },
+      {
+        "runId": "cf346397-882e-4323-9817-f2f436b936f7",
+        "status": "success",
+        "stage": "result",
+        "cardRevision": 1,
+        "tools": [
+          {
+            "tool": "validation-run",
+            "status": "completed",
+            "durationMs": 3451,
+            "exitCode": 0,
+            "validation": {
+              "validationFailures": 0,
+              "validationApprovals": 1,
+              "validationImpediments": 0,
+              "validationChecksCached": 1,
+              "validationChecksFailed": 0,
+              "validationChecksPassed": 0,
+              "validationChecksBlocked": 0,
+              "validationChecksPlanned": 1,
+              "validationChecksExecuted": 0
+            },
+            "checks": [
+              {
+                "id": "plugin-compatibility",
+                "status": "cached",
+                "evidenceHash": "cf6d2a2706307a7f51473f56cae0a40758b513d5df8e4d0b975de3c3abbfa649"
+              }
+            ]
+          }
+        ],
+        "telemetry": {
+          "status": "available",
+          "events": [
+            {
+              "component": "validation",
+              "phase": "tool_validation_observed",
+              "status": "recorded",
+              "cardId": "f5c44d18-cda6-4ccd-a1fc-e800cbca8bc0",
+              "runId": "cf346397-882e-4323-9817-f2f436b936f7",
+              "revision": 1
+            }
+          ],
+          "metrics": [
+            {
+              "events": 1,
+              "failures": 0,
+              "operationCounters": {
+                "toolCpuUserMs": {
+                  "sum": 4310,
+                  "known": 1,
+                  "latest": 4310,
+                  "latestAt": "2026-12-20T03:59:15.778869-03:00"
+                },
+                "toolPeakRssKiB": {
+                  "max": 233156,
+                  "sum": null,
+                  "known": 1,
+                  "latest": 233156,
+                  "latestAt": "2026-12-20T03:59:15.778869-03:00"
+                },
+                "toolCpuSystemMs": {
+                  "sum": 480,
+                  "known": 1,
+                  "latest": 480,
+                  "latestAt": "2026-12-20T03:59:15.778869-03:00"
+                },
+                "validationFailures": {
+                  "sum": 0,
+                  "known": 1,
+                  "latest": 0,
+                  "latestAt": "2026-12-20T03:59:15.778869-03:00"
+                },
+                "validationApprovals": {
+                  "sum": 1,
+                  "known": 1,
+                  "latest": 1,
+                  "latestAt": "2026-12-20T03:59:15.778869-03:00"
+                },
+                "toolFilesystemInputs": {
+                  "sum": 0,
+                  "known": 1,
+                  "latest": 0,
+                  "latestAt": "2026-12-20T03:59:15.778869-03:00"
+                },
+                "toolFilesystemOutputs": {
+                  "sum": 0,
+                  "known": 1,
+                  "latest": 0,
+                  "latestAt": "2026-12-20T03:59:15.778869-03:00"
+                },
+                "validationImpediments": {
+                  "sum": 0,
+                  "known": 1,
+                  "latest": 0,
+                  "latestAt": "2026-12-20T03:59:15.778869-03:00"
+                },
+                "validationChecksCached": {
+                  "sum": 1,
+                  "known": 1,
+                  "latest": 1,
+                  "latestAt": "2026-12-20T03:59:15.778869-03:00"
+                },
+                "validationChecksFailed": {
+                  "sum": 0,
+                  "known": 1,
+                  "latest": 0,
+                  "latestAt": "2026-12-20T03:59:15.778869-03:00"
+                },
+                "validationChecksPassed": {
+                  "sum": 0,
+                  "known": 1,
+                  "latest": 0,
+                  "latestAt": "2026-12-20T03:59:15.778869-03:00"
+                },
+                "validationChecksBlocked": {
+                  "sum": 0,
+                  "known": 1,
+                  "latest": 0,
+                  "latestAt": "2026-12-20T03:59:15.778869-03:00"
+                },
+                "validationChecksPlanned": {
+                  "sum": 1,
+                  "known": 1,
+                  "latest": 1,
+                  "latestAt": "2026-12-20T03:59:15.778869-03:00"
+                },
+                "validationChecksExecuted": {
+                  "sum": 0,
+                  "known": 1,
+                  "latest": 0,
+                  "latestAt": "2026-12-20T03:59:15.778869-03:00"
+                },
+                "validationUnknownAttempts": {
+                  "sum": 0,
+                  "known": 1,
+                  "latest": 0,
+                  "latestAt": "2026-12-20T03:59:15.778869-03:00"
+                }
+              }
+            }
+          ]
+        },
+        "model": null,
+        "aiUsage": null,
+        "sourceHashUnchanged": true
+      }
+    ],
+    "cardRevision": 1,
+    "configured": true
+  },
+  "isolatedPostgres": {
+    "passed": 26,
+    "failed": 0,
+    "actualBrokerSummary": {
+      "validationChecksPlanned": 1,
+      "validationChecksExecuted": 1,
+      "validationChecksPassed": 1,
+      "validationChecksFailed": 0,
+      "validationChecksCached": 0,
+      "validationChecksBlocked": 0,
+      "validationApprovals": 1,
+      "validationFailures": 0,
+      "validationImpediments": 0
+    },
+    "assertions": [
+      "O broker executou a CLI autorizada com resultado real.",
+      "Resumo moderno íntegro, falha, histórico completo, histórico truncado, resumo incoerente, escalar inválido e falha sem resumo projetados com escopo.",
+      "Card, run e revisão preservados; acesso fora do escopo retorna zero; componente tools permanece disponível."
+    ]
+  },
+  "tooling": {
+    "passed": 16,
+    "failed": 0
+  },
+  "forgeApi": {
+    "typecheck": "passed",
+    "lint": "passed"
+  },
+  "coreGate": {
+    "status": "passed",
+    "testsPassed": 594,
+    "testsSkipped": 4,
+    "testsFailed": 0,
+    "commands": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-architecture-cycles",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "telemetry": {
+      "status": "recorded",
+      "eventId": "8fbb38db-fcfe-4df4-867e-27787b41e57d",
+      "observation": {
+        "schemaVersion": 1,
+        "eventId": "8fbb38db-fcfe-4df4-867e-27787b41e57d",
+        "durationMs": 92364,
+        "component": "validation",
+        "phase": "core_validation_observed",
+        "status": "recorded",
+        "runtimeId": null,
+        "referenceHash": "5a937756f8614a41a6746a93b4eda0a0e56217f3a702fafdb0433c6b6892f9ac",
+        "counters": {
+          "validationChecksPlanned": 7,
+          "validationChecksExecuted": 7,
+          "validationChecksPassed": 7,
+          "validationChecksFailed": 0,
+          "validationChecksCached": 0,
+          "validationChecksBlocked": 0,
+          "validationApprovals": 1,
+          "validationFailures": 0,
+          "validationImpediments": 0,
+          "cliCpuUserMicros": 2048248,
+          "cliCpuSystemMicros": 279449,
+          "cliFilesystemInputs": 0,
+          "cliFilesystemOutputs": 8,
+          "cliPeakRssKiB": 342068
+        }
+      }
+    },
+    "approvalReceipt": {
+      "format": 1,
+      "status": "passed",
+      "timestamp": "2026-12-20T07:01:25.328Z",
+      "fingerprint": "2f2aa756daee86de2f875a5ec78d4cf3e54b8690f3aa95c35528673edcfd96a0",
+      "versions": {
+        "core": "1.19.239",
+        "ui": "1.5.1",
+        "coreApi": {
+          "version": "1.0.1",
+          "pluginApiVersion": 1,
+          "releaseFormat": 1
+        }
+      },
+      "commitBase": "461cd550a68b60ecebe69b5a5e9b757bea2d3b63"
+    }
+  },
+  "signedOam": {
+    "ok": true,
+    "operation": "observability-verify",
+    "verifiedAt": "2026-12-20T07:01:34.664Z",
+    "hours": 720,
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "sourceReadObservations": {
+      "forge": {
+        "elapsedMs": 146,
+        "status": "received"
+      },
+      "workspace": {
+        "elapsedMs": 297,
+        "status": "received"
+      },
+      "rumo": {
+        "elapsedMs": 57,
+        "status": "received"
+      },
+      "gastro-oceanica": {
+        "elapsedMs": 56,
+        "status": "received"
+      }
+    },
+    "sampleEvents": 100,
+    "sampleLimit": 100,
+    "metricBuckets": 105,
+    "metricEvents": 3246,
+    "connectionSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "instrumentedConnections": 9,
+    "observedConnections": 7,
+    "connectionBuckets": 21,
+    "connectionCoverage": [
+      "ce>cc",
+      "cc>manifest",
+      "cc>orchestrator",
+      "orchestrator>codex",
+      "manifest>bridge",
+      "bridge>mcp",
+      "lexical>ce",
+      "graph>ce",
+      "hybrid>cc"
+    ],
+    "connections": [
+      {
+        "product": "forge",
+        "edge": "cc>manifest",
+        "operations": 2,
+        "knownBytes": 0,
+        "bytes": null,
+        "knownItems": 2,
+        "items": 2
+      },
+      {
+        "product": "forge",
+        "edge": "ce>cc",
+        "operations": 2,
+        "knownBytes": 2,
+        "bytes": 182072,
+        "knownItems": 2,
+        "items": 16
+      },
+      {
+        "product": "forge",
+        "edge": "graph>ce",
+        "operations": 2,
+        "knownBytes": 2,
+        "bytes": 13556,
+        "knownItems": 2,
+        "items": 12
+      },
+      {
+        "product": "workspace",
+        "edge": "bridge>mcp",
+        "operations": 2,
+        "knownBytes": 2,
+        "bytes": 3606,
+        "knownItems": 2,
+        "items": 2
+      },
+      {
+        "product": "workspace",
+        "edge": "cc>manifest",
+        "operations": 19,
+        "knownBytes": 0,
+        "bytes": null,
+        "knownItems": 19,
+        "items": 19
+      },
+      {
+        "product": "workspace",
+        "edge": "cc>orchestrator",
+        "operations": 3,
+        "knownBytes": 3,
+        "bytes": 178004,
+        "knownItems": 3,
+        "items": 3
+      },
+      {
+        "product": "workspace",
+        "edge": "ce>cc",
+        "operations": 19,
+        "knownBytes": 19,
+        "bytes": 957221,
+        "knownItems": 19,
+        "items": 173
+      },
+      {
+        "product": "workspace",
+        "edge": "manifest>bridge",
+        "operations": 3,
+        "knownBytes": 0,
+        "bytes": null,
+        "knownItems": 3,
+        "items": 3
+      },
+      {
+        "product": "workspace",
+        "edge": "orchestrator>codex",
+        "operations": 3,
+        "knownBytes": 3,
+        "bytes": 179093,
+        "knownItems": 3,
+        "items": 3
+      },
+      {
+        "product": "workspace",
+        "edge": "graph>ce",
+        "operations": 13,
+        "knownBytes": 13,
+        "bytes": 86840,
+        "knownItems": 13,
+        "items": 78
+      }
+    ],
+    "componentObservations": [
+      {
+        "product": "workspace",
+        "component": "da",
+        "buckets": 2,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "independent_validation",
+        "buckets": 3,
+        "events": 6,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "orchestrator",
+        "buckets": 9,
+        "events": 212,
+        "failures": 8,
+        "knownDurations": 18,
+        "averageDurationMs": 11414
+      },
+      {
+        "product": "workspace",
+        "component": "tools",
+        "buckets": 4,
+        "events": 23,
+        "failures": 1,
+        "knownDurations": 17,
+        "averageDurationMs": 1415
+      },
+      {
+        "product": "forge",
+        "component": "da",
+        "buckets": 3,
+        "events": 13,
+        "failures": 0,
+        "knownDurations": 13,
+        "averageDurationMs": 4961
+      },
+      {
+        "product": "forge",
+        "component": "dsr",
+        "buckets": 1,
+        "events": 5,
+        "failures": 0,
+        "knownDurations": 5,
+        "averageDurationMs": 7697
+      },
+      {
+        "product": "forge",
+        "component": "gate",
+        "buckets": 1,
+        "events": 1,
+        "failures": 1,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "kr",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 2,
+        "averageDurationMs": 132
+      },
+      {
+        "product": "forge",
+        "component": "oke",
+        "buckets": 2,
+        "events": 46,
+        "failures": 0,
+        "knownDurations": 46,
+        "averageDurationMs": 5427
+      },
+      {
+        "product": "forge",
+        "component": "psr",
+        "buckets": 3,
+        "events": 10,
+        "failures": 0,
+        "knownDurations": 10,
+        "averageDurationMs": 8274
+      },
+      {
+        "product": "forge",
+        "component": "arp",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "card_dependencies",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "compactor",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "context-compiler",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "graph",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "lexical",
+        "buckets": 1,
+        "events": 13,
+        "failures": 0,
+        "knownDurations": 11,
+        "averageDurationMs": 29
+      },
+      {
+        "product": "forge",
+        "component": "orchestrator",
+        "buckets": 1,
+        "events": 22,
+        "failures": 0,
+        "knownDurations": 2,
+        "averageDurationMs": 14106
+      },
+      {
+        "product": "forge",
+        "component": "tools",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 2,
+        "averageDurationMs": 3381
+      },
+      {
+        "product": "forge",
+        "component": "validation",
+        "buckets": 1,
+        "events": 5,
+        "failures": 0,
+        "knownDurations": 5,
+        "averageDurationMs": 44469
+      },
+      {
+        "product": "forge",
+        "component": "cvm",
+        "buckets": 2,
+        "events": 4,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "pce",
+        "buckets": 3,
+        "events": 14,
+        "failures": 0,
+        "knownDurations": 14,
+        "averageDurationMs": 4901
+      },
+      {
+        "product": "forge",
+        "component": "plugin_architecture",
+        "buckets": 3,
+        "events": 8,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "ce",
+        "buckets": 1,
+        "events": 17,
+        "failures": 0,
+        "knownDurations": 11,
+        "averageDurationMs": 927
+      },
+      {
+        "product": "forge",
+        "component": "pcr",
+        "buckets": 1,
+        "events": 4,
+        "failures": 0,
+        "knownDurations": 2,
+        "averageDurationMs": 2
+      },
+      {
+        "product": "workspace",
+        "component": "cvm",
+        "buckets": 11,
+        "events": 1972,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "ce",
+        "buckets": 7,
+        "events": 354,
+        "failures": 0,
+        "knownDurations": 7,
+        "averageDurationMs": 2122
+      },
+      {
+        "product": "workspace",
+        "component": "pcr",
+        "buckets": 7,
+        "events": 346,
+        "failures": 0,
+        "knownDurations": 2,
+        "averageDurationMs": 2
+      },
+      {
+        "product": "workspace",
+        "component": "card_dependencies",
+        "buckets": 4,
+        "events": 20,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "compactor",
+        "buckets": 4,
+        "events": 19,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "context-bridge",
+        "buckets": 2,
+        "events": 16,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "context-compiler",
+        "buckets": 4,
+        "events": 22,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "knowledge_record_host",
+        "buckets": 2,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "lexical",
+        "buckets": 4,
+        "events": 32,
+        "failures": 0,
+        "knownDurations": 13,
+        "averageDurationMs": 266
+      },
+      {
+        "product": "workspace",
+        "component": "arp",
+        "buckets": 3,
+        "events": 14,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "budget",
+        "buckets": 1,
+        "events": 5,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "graph",
+        "buckets": 3,
+        "events": 13,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "memory",
+        "buckets": 1,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "recovery",
+        "buckets": 1,
+        "events": 2,
+        "failures": 2,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "router",
+        "buckets": 1,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "rumo",
+        "component": "cvm",
+        "buckets": 1,
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "gastro-oceanica",
+        "component": "cvm",
+        "buckets": 1,
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      }
+    ],
+    "resourceObservations": [
+      {
+        "product": "forge",
+        "historyStatus": "available",
+        "samples": 343,
+        "knownIoIntervals": 299,
+        "readBytes": 1454080,
+        "writeBytes": 110592,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      },
+      {
+        "product": "workspace",
+        "historyStatus": "available",
+        "samples": 341,
+        "knownIoIntervals": 288,
+        "readBytes": 79097856,
+        "writeBytes": 950272,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      },
+      {
+        "product": "rumo",
+        "historyStatus": "available",
+        "samples": 344,
+        "knownIoIntervals": 291,
+        "readBytes": 406171648,
+        "writeBytes": 458752,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      },
+      {
+        "product": "gastro-oceanica",
+        "historyStatus": "available",
+        "samples": 344,
+        "knownIoIntervals": 291,
+        "readBytes": 65531904,
+        "writeBytes": 458752,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      }
+    ],
+    "resourceHistoryComplete": true,
+    "countsAre": "events-in-window-not-unique-operations",
+    "registryCoverage": {
+      "nodes": 131,
+      "nodesWithDeclaredEventBindings": 47,
+      "nodesWithObservedBoundEvents": 29,
+      "relations": 268,
+      "relationsWithInstrumentedReceipts": 9,
+      "relationsWithObservedReceipts": 7
+    }
+  },
+  "runtimeHealth": {
+    "status": "aligned",
+    "scope": [
+      "dev",
+      "prod",
+      "gastro-oceanica",
+      "rumo"
+    ],
+    "authority": "local-http-authenticated-catalog-lifecycle-read-only-db"
+  },
+  "databaseIsolation": {
+    "scope": [
+      "dev",
+      "prod",
+      "gastro-oceanica",
+      "rumo"
+    ],
+    "status": "distinct",
+    "observedCount": 4
+  },
+  "runtimeCatalogs": [
+    {
+      "runtime": "dev",
+      "status": "available",
+      "versionDifferences": []
+    },
+    {
+      "runtime": "prod",
+      "status": "available",
+      "versionDifferences": []
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "status": "available",
+      "versionDifferences": []
+    },
+    {
+      "runtime": "rumo",
+      "status": "available",
+      "versionDifferences": []
+    }
+  ],
+  "functionalCatalogs": [
+    {
+      "runtime": "dev",
+      "staleRules": 0
+    },
+    {
+      "runtime": "prod",
+      "staleRules": 0
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "staleRules": 0
+    },
+    {
+      "runtime": "rumo",
+      "staleRules": 0
+    }
+  ],
+  "desiredState": {
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "promotionReady": false,
+    "discrepancies": [],
+    "psrStatus": "NOT_VERIFIED",
+    "ownershipPending": [
+      "apps/api/src/architecture-observability.ts",
+      "apps/api/src/calendar/calendar.spec.ts",
+      "apps/api/src/main.ts",
+      "apps/api/src/plugins/ai/prompt-sessions.ts",
+      "apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+      "apps/api/src/plugins/contract.spec.ts",
+      "apps/api/src/plugins/core-compatibility.spec.ts",
+      "apps/web/plugins/codex-ide/ActivityFeed.tsx"
+    ]
+  },
+  "limitations": [
+    "A prova nativa utilizou dois reaproveitamentos do mesmo recibo de validação. O comando real foi executado pelo broker no PostgreSQL isolado, não há falha deliberada em Card operacional.",
+    "Ainda é necessário revisar as oito declarações de propriedade divergentes e medir erros operacionais por plugin; os quatro runtimes têm saúde local alinhada e os quatro bancos são distintos."
+  ],
+  "workspaceWebTypecheck": "passed"
+}

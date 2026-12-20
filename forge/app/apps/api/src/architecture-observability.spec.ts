@@ -554,6 +554,16 @@ test('OAM totals CLI CPU and I/O, takes the peak RSS maximum and leaves legacy o
     assert.equal(Math.max(...peaks.map(row=>row.max??0)),72000);
     assert.ok(peaks.every(row=>row.sum===null));
     assert.equal(peaks.reduce((count,row)=>count+row.known,0),2);
+    const validation={validationChecksPlanned:2,validationChecksExecuted:2,validationChecksPassed:2,validationChecksFailed:0,validationChecksCached:0,validationChecksBlocked:0,validationApprovals:1,validationFailures:0,validationImpediments:0};
+    for(const [status,counts] of [['recorded',validation],['blocked',{...validation,validationChecksExecuted:0,validationChecksPassed:0,validationChecksBlocked:2,validationApprovals:0,validationImpediments:1}]] as const){
+      await recordArchitectureObservation(db,access,{operation:'architecture_observation',actorEmail:'fixture@example.invalid',observation:{schemaVersion:1,eventId:randomUUID(),durationMs:8,component:'validation',phase:'core_validation_observed',status,runtimeId:null,referenceHash:'c'.repeat(64),counters:counts}});
+    }
+    const validated=await architectureSnapshot(db,null,null,{hours:24,product:'forge',component:'validation',operationMode:'deterministic'});
+    assert.equal(validated.events.length,2);
+    const validationSum=(name:string)=>validated.metrics.reduce((total,row)=>total+(row.operationCounters?.[name]?.sum??0),0);
+    assert.equal(validationSum('validationApprovals'),1);
+    assert.equal(validationSum('validationImpediments'),1);
+    assert.equal(validationSum('validationChecksExecuted'),2);
     const index = {indexedDocuments:2,chunks:7,reusedDocuments:1,updatedDocuments:1,skippedDocuments:0};
     for (const counters of [
       index,
@@ -647,4 +657,89 @@ test('signed source read receipts preserve elapsed time and classify failures wi
   assert.equal(refused.response,null);assert.equal(refused.observation.status,'refused');assert.equal(refused.observation.serviceStatus,403);
   const unavailable=await observeProductSourceRead(async()=>{throw new Error('fixture-private')});
   assert.equal(unavailable.response,null);assert.equal(unavailable.observation.status,'unavailable');assert.doesNotMatch(JSON.stringify([refused,unavailable]),/fixture-private/);
+});
+
+ test('OAM projects actual Card validation tool receipts and preserves unknown historical attempts',{skip:!process.env.DATABASE_URL},async()=>{
+   const {Pool}=await import('pg'),{randomUUID}=await import('node:crypto'),{resolve}=await import('node:path');
+   const {PluginRegistry,filesystemPlugin}=await import('./execution/registries'),{localToolsPlugin}=await import('./plugins/local-tools.plugin');
+   const {verifyLocalToolReceipt,LocalToolExecutionError,localToolFailureOutput}=await import('./execution/local-tool-contract');
+   const {isValidationSummary}=await import('./domain/validation-summary');
+   const pool=new Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:3000}),client=await pool.connect();
+   try{
+     await client.query('BEGIN');
+     await client.query('CREATE TEMP TABLE card_runs ON COMMIT DROP AS SELECT * FROM public.card_runs WHERE false');
+     await client.query('CREATE TEMP TABLE workspace_codex_runs ON COMMIT DROP AS SELECT * FROM public.workspace_codex_runs WHERE false');
+     const [card,run,project,foreign]=Array.from({length:4},()=>randomUUID());
+     const root=resolve(__dirname,'../../../../..');
+     const registry=new PluginRegistry('dev');registry.register(filesystemPlugin());registry.register(localToolsPlugin);
+     const input={runId:run,cardId:card,userId:'fixture',projectId:project,title:'Fixture',prompt:'Validate',workingDirectory:root,projectRoot:root,permissions:['filesystem.read','filesystem.write','process.execute'],writeScope:['.orbit/cache/checks'],action:'execute' as const,integrations:[],signal:new AbortController().signal};
+     const actual=await registry.execute({plugin:'local-tools',action:'validation-run',config:{path:'scripts/verify-plugin-compatibility.mjs'}},input);
+     const receipt=verifyLocalToolReceipt(actual,'validation-run');
+     assert.ok(isValidationSummary(receipt.validation));assert.equal(receipt.validation.validationApprovals,1);
+     assert.ok(receipt.validation.validationChecksCached+receipt.validation.validationChecksPassed>0);
+     assert.throws(()=>verifyLocalToolReceipt({...actual,value:{...receipt,validation:{...receipt.validation,validationApprovals:2}}},'validation-run'),/Resumo de validação/);
+     assert.throws(()=>verifyLocalToolReceipt({...actual,value:{...receipt,validation:{...receipt.validation,secret:'private'}}},'validation-run'),/Resumo de validação/);
+     const metadata={...receipt.validation,validationChecksPlanned:2,validationChecksExecuted:1,validationChecksPassed:0,validationChecksFailed:1,validationChecksCached:0,validationChecksBlocked:1,validationApprovals:0,validationFailures:1,validationImpediments:0};
+     const failure=localToolFailureOutput(new LocalToolExecutionError('fixture private',{...receipt,status:'failed',data:null,resultBytes:0,exitCode:1,validation:metadata}))!.outputs[0];
+     const legacyData={ok:true,verificationStatus:'passed',checkCount:2,checks:[{id:'private-check',status:'passed'},{id:'private-cache',status:'cached'}]};
+     const legacy={...actual,value:{...receipt,validation:undefined,data:legacyData,resultBytes:Buffer.byteLength(JSON.stringify(legacyData))}};
+     const truncated={...legacy,value:{...legacy.value,data:{...legacyData,checkCount:55}}};
+     const invalid={...actual,value:{...receipt,validation:{...receipt.validation,validationApprovals:2}}};
+     const scalar={...actual,value:{...receipt,validation:'malformed-private'}};
+     const unknown={...failure,value:{...failure.value,validation:undefined}};
+     await client.query(`INSERT INTO card_runs(id,card_id,project_id,card_revision,agent,executor,action,status,stage,input,output,metadata,created_at,finished_at) VALUES ($1,$2,$3,4,'fixture','plugin','execute','success','completed','{}',$4,'{}',now(),now())`,[run,card,project,{outputs:[actual,failure,legacy,truncated,invalid,scalar,unknown]}]);
+     const db={query:async(sql:string,params:unknown[])=>(await client.query(sql,params)).rows} as unknown as Db;
+     const filters={hours:24,product:'forge' as const,component:'validation',operationMode:'deterministic' as const,cardScope:[card]};
+     const snapshot=await architectureSnapshot(db,card,run,filters);
+     assert.equal(snapshot.status,'available');assert.equal(snapshot.events.length,7);
+     assert.ok(snapshot.events.every(event=>event.card_id===card&&event.run_id===run&&Number(event.card_revision)===4));
+     const total=(name:string)=>snapshot.metrics.reduce((sum,row)=>sum+(row.operationCounters?.[name]?.sum??0),0);
+     const known=(name:string)=>snapshot.metrics.reduce((sum,row)=>sum+(row.operationCounters?.[name]?.known??0),0);
+     assert.equal(total('validationApprovals'),2);assert.equal(total('validationFailures'),1);
+     assert.equal(total('validationChecksCached'),receipt.validation.validationChecksCached+1);
+     assert.equal(total('validationChecksExecuted'),receipt.validation.validationChecksExecuted+2);
+     assert.equal(total('validationUnknownAttempts'),4);assert.equal(known('validationChecksPlanned'),3);
+     assert.doesNotMatch(JSON.stringify(snapshot),/private-check|private-cache|malformed-private/);
+     assert.equal((await architectureSnapshot(db,card,run,{...filters,cardScope:[foreign]})).events.length,0);
+     assert.equal((await architectureSnapshot(db,card,run,{...filters,component:'tools',operationMode:undefined})).events.length,7);
+     process.stdout.write(`Observed Card validation fixture: ${JSON.stringify(receipt.validation)}\n`);
+   }finally{await client.query('ROLLBACK');client.release();await pool.end();}
+ });
+
+
+test('plugin operation metadata persists through the registry and correlates native and remote runs',{skip:!process.env.DATABASE_URL},async()=>{
+  const {Pool}=await import('pg'),{randomUUID}=await import('node:crypto');
+  const {PluginRegistry}=await import('./execution/registries');
+  const {createPluginOperationObserver}=await import('./infrastructure/plugin-operation-observations');
+  const pool=new Pool({connectionString:process.env.DATABASE_URL,max:1}),client=await pool.connect();
+  try{
+    await client.query('BEGIN');
+    for(const table of ['card_runs','workspace_codex_runs'])await client.query(`CREATE TEMP TABLE ${table} ON COMMIT DROP AS SELECT * FROM public.${table} WHERE false`);
+    await client.query('CREATE TEMP TABLE plugin_operation_observations (LIKE public.plugin_operation_observations INCLUDING DEFAULTS) ON COMMIT DROP');
+    const [card,run,project,foreign,remoteRun,remoteCard,remoteProject,actor]=Array.from({length:8},()=>randomUUID());
+    await client.query(`INSERT INTO card_runs(id,card_id,project_id,card_revision,agent,executor,action,status,stage,input,metadata,created_at,finished_at) VALUES($1,$2,$3,4,'fixture','plugin','execute','success','completed','{}','{}',now(),now())`,[run,card,project]);
+    await client.query(`INSERT INTO workspace_codex_runs(source_run_id,source_runtime,source_card_id,source_project_id,actor_id,forge_project_id,card_revision,input,status,stage,created_at) VALUES($1,'prod',$2,$3,$4,$5,7,'{}','success','result',now())`,[remoteRun,remoteCard,remoteProject,actor,project]);
+    const db={query:async(sql:string,params:unknown[])=>(await client.query(sql,params)).rows} as unknown as Db;
+    const registry=new PluginRegistry('dev',createPluginOperationObserver(db));
+    registry.register({id:'fixture',name:'Fixture',version:'1.0.0',actions:[{id:'run',name:'Run',permissions:['fixture.run'],inputSchema:{type:'object'},async execute(config){if(config.fail)throw Error('fixture-private-error');return {type:'text',value:'fixture-private-output'}}}]});
+    const input={runId:run,cardId:card,projectId:project,userId:actor,title:'fixture-private',prompt:'fixture-private',workingDirectory:'.',projectRoot:'.',permissions:['fixture.run'],action:'execute' as const,integrations:[],signal:new AbortController().signal};
+    await registry.execute({plugin:'fixture',action:'run'},input);
+    await assert.rejects(()=>registry.execute({plugin:'fixture',action:'run',config:{fail:true}},input),/fixture-private-error/);
+    await assert.rejects(()=>registry.execute({plugin:'fixture',action:'run'},{...input,permissions:[]}),/Permissão/);
+    await registry.execute({plugin:'fixture',action:'run'},{...input,runId:remoteRun,cardId:remoteCard});
+    const filters={component:'plugin_operations',product:'forge' as const,hours:24,cardScope:[card]};
+    const snapshot=await architectureSnapshot(db,card,run,filters);
+    assert.equal(snapshot.status,'available');assert.equal(snapshot.events.length,3);
+    const total=(key:string)=>snapshot.metrics.reduce((sum,row)=>sum+(row.operationCounters?.[key]?.sum??0),0);
+    assert.equal(total('pluginOperationsAttempted'),3);assert.equal(total('pluginOperationsInvoked'),2);assert.equal(total('pluginOperationsSucceeded'),1);assert.equal(total('pluginOperationFailures'),1);assert.equal(total('pluginOperationBlocks'),1);
+    assert.ok(snapshot.events.every(row=>row.card_id===card&&row.run_id===run&&Number(row.card_revision)===4&&row.phase==='fixture:run'));
+    assert.doesNotMatch(JSON.stringify(snapshot),/fixture-private/);
+    assert.equal((await architectureSnapshot(db,card,run,{...filters,cardScope:[foreign]})).events.length,0);
+    const remote=await architectureSnapshot(db,remoteCard,remoteRun,{...filters,product:'workspace',cardScope:[remoteCard]});
+    assert.equal(remote.status,'available');assert.equal(remote.events.length,1);assert.equal(remote.events[0].project_id,remoteProject);assert.equal(Number(remote.events[0].card_revision),7);assert.equal(remote.events[0].product,'workspace');
+    const legacy={schema:'orbit-observability-source/1',product:'workspace',events:[],metrics:[],componentEvidence:{schema:'orbit-component-evidence/1',components:['pcr','ce','cvm'],events:[],metrics:[]}};
+    assert.equal(mergeProductSnapshots(remote,{workspace:legacy}).componentEvidenceSourceStatus.workspaceNative,'unavailable');
+    const upgraded={...legacy,componentEvidence:{...legacy.componentEvidence,components:['pcr','ce','cvm','plugin_operations'],events:[],metrics:[]}};
+    assert.equal(mergeProductSnapshots(remote,{workspace:upgraded}).componentEvidenceSourceStatus.workspaceNative,'available');
+  }finally{await client.query('ROLLBACK');client.release();await pool.end();}
 });

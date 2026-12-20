@@ -1,6 +1,6 @@
 # Catálogo funcional · rumo
 
-Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.238. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.241. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/rumo/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -93,7 +93,7 @@ Capacidades Consultar rastreios (spider.read) [plugin.external-project-spider.re
 ## filesystem · Arquivos do projeto
 
 Versão 1.0.0 · active. Descrição não declarada.
-Dependências nenhuma declarada.  Fonte products/rumo/app/apps/api/src/execution/registries.ts:67.
+Dependências nenhuma declarada.  Fonte products/rumo/app/apps/api/src/execution/registries.ts:68.
 Capacidades Ler arquivos (filesystem.read) [filesystem.read].
 Ações Ler arquivo (read) [filesystem.read].
 

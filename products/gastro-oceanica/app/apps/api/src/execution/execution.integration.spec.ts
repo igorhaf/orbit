@@ -24,7 +24,7 @@ import {callForgeRunGateway} from './forge-run-service-client';
 import {AccessService} from '../access/access';
 import {readDevelopmentSnapshot,writeCardFacet} from '../plugins/card-facet-store';
 import {prepareKnowledgeCandidates} from './knowledge-host';
-import {knowledgeRecordContract} from './knowledge-record-host';
+import {knowledgeRecordAccess,knowledgeRecordContract} from './knowledge-record-host';
 import {ContextManifestRepository,createContextManifest,hashContextText,hashContextValue} from './context-manifest';
 import type {KnowledgeRecord} from './knowledge-record-contract';
 import type {executionDecision} from './execution-decision';
@@ -80,7 +80,7 @@ test('Discovery Journal captures an authorized typed executor result through the
     await writeFile(join(root,'selected.txt'),'Synthetic reference for discovery.');
     const envelope={schemaVersion:1,kind:'orbit.discovery.proposals',proposals:[{category:'technical_observation',statement:'The fixture reference was read.',evidence:[{kind:'manifest_source',reference:'file:selected.txt'}]}]};
     Object.assign(process.env,{ORBIT_DISCOVERY_JOURNAL_ENABLED:'1',ORBIT_DISCOVERY_JOURNAL_PROJECTS:project,ORBIT_DISCOVERY_JOURNAL_TEXT_POLICY:'review_required',ORBIT_DISCOVERY_JOURNAL_REVIEWED_ENVELOPES:project+':'+hashContextValue(envelope)});
-    const access=new AccessService(db),features=new FeaturesService(db,undefined,access),projects=new ProjectRegistry(db);
+    const access=new AccessService(db),features=new FeaturesService(db,undefined,access),projects=new ProjectRegistry(db,undefined,knowledgeRecordAccess);
     service=new CardExecutionService(db,features,projects,new OrbitEvents(),new PluginRegistry(),composeExecutionHostOperations(db));
     service.executors.register({id:'fixture',name:'Fixture',actions:[{id:'observe',name:'Observe',permissions:['filesystem.read']}],execute:async input=>{
       assert.equal(await readFile(join(input.projectRoot,'selected.txt'),'utf8'),'Synthetic reference for discovery.');
@@ -139,7 +139,7 @@ test('PCE versions only a development facet with an observed reviewed knowledge 
       await writeFile(join(directory,record.digest+'.json'),JSON.stringify(record,null,2)+'\n');return record;
     }
     await writeFile(join(root,path),'Initial reviewed source.');const first=await publish('It is mandatory to validate access.');
-    const projects=new ProjectRegistry(db),project=await projects.get(projectId,user),access=new AccessService(db),features=new FeaturesService(db,undefined,access),service=new CardExecutionService(db,features,projects,new OrbitEvents(),new PluginRegistry(),composeExecutionHostOperations(db));
+    const projects=new ProjectRegistry(db,undefined,knowledgeRecordAccess),project=await projects.get(projectId,user),access=new AccessService(db),features=new FeaturesService(db,undefined,access),service=new CardExecutionService(db,features,projects,new OrbitEvents(),new PluginRegistry(),composeExecutionHostOperations(db));
     const workspaceId=(await db.one('SELECT workspace_id FROM boards WHERE id=$1',[board]))!.workspace_id??null;
     const catalog=await prepareKnowledgeCandidates({projects,project,user,workspaceId,permissions:['filesystem.read']});
     const runId=randomUUID();
@@ -208,7 +208,7 @@ test('executable cards preserve normal cards and persist audited runs',async t=>
   if(!canExecuteCodeLocally(orbitContextRuntime)){t.skip(`Local code execution is restricted in ${orbitContextRuntime}; Workspace dispatches development runs to Forge.`);return;}
   const db=new Db(),schema='execution_test_'+randomUUID().replaceAll('-',''),root=await mkdtemp(join('/dev/shm',`orbit-execution-test-${orbitContextRuntime}-${process.pid}-${randomUUID()}-`)),roots=[root];let projectRoot=root;
   await db.query(`CREATE SCHEMA ${schema}`);await db.pool.end();db.pool=new Pool({connectionString:process.env.DATABASE_URL,options:`-c search_path=${schema},public`});
-  const features=new FeaturesService(db),projects=new ProjectRegistry(db),plugins=new PluginRegistry(),service=new CardExecutionService(db,features,projects,new OrbitEvents(),plugins,composeExecutionHostOperations(db));
+  const features=new FeaturesService(db),projects=new ProjectRegistry(db,undefined,knowledgeRecordAccess),plugins=new PluginRegistry(),service=new CardExecutionService(db,features,projects,new OrbitEvents(),plugins,composeExecutionHostOperations(db));
   try{
     await db.query(await readFile(resolve(__dirname,'../../sql/schema.sql'),'utf8'));await db.query(await readFile(resolve(__dirname,'../../sql/pre-022-compat.sql'),'utf8'));
     await migrateVersions(db.pool);await migrateVersions(db.pool);assert.ok(((await db.one('SELECT count(*)::int n FROM schema_migrations'))?.n as number)>=2);
@@ -325,7 +325,7 @@ test('Workspace persiste despacho, falha, sincronização e cancelamento remoto'
   const secret='synthetic-gateway-secret-for-testing-only';const schema='execution_remote_test_'+randomUUID().replaceAll('-','');
   const root=await mkdtemp(join('/dev/shm','orbit-remote-fixture-'));const db=new Db();let created=false;
   const plugins=new PluginRegistry();plugins.register(definePlugin({id:'ai',name:'Synthetic AI',version:'1.0.0',capabilities:[],actions:[]}));
-  const service=new CardExecutionService(db,new FeaturesService(db),new ProjectRegistry(db),new OrbitEvents(),plugins,composeExecutionHostOperations(db));
+  const service=new CardExecutionService(db,new FeaturesService(db),new ProjectRegistry(db,undefined,knowledgeRecordAccess),new OrbitEvents(),plugins,composeExecutionHostOperations(db));
   let remoteStatus='running',failure=false,enqueueCalls=0;const recoveryDispatches:boolean[]=[];const operations:string[]=[];let localCalls=0;
   try{
     await db.query(`CREATE SCHEMA ${schema}`);created=true;await db.pool.end();db.pool=new Pool({connectionString:process.env.DATABASE_URL,options:`-c search_path=${schema},public`});
@@ -410,7 +410,7 @@ model_routing:
 `);
     const plugins=new PluginRegistry(),models={models:async()=>['fixture-small','fixture-large'].map(id=>({id,name:id,version:'fixture',reasoningEfforts:['medium'],defaultReasoningEffort:'medium',isDefault:id==='fixture-small'}))};
     plugins.register(definePlugin({id:'ai',name:'Synthetic AI',version:'1.0.0',capabilities:[],actions:[]}));
-    service=new CardExecutionService(db,new FeaturesService(db),new ProjectRegistry(db),new OrbitEvents(),plugins,composeExecutionHostOperations(db),undefined,undefined,undefined,undefined,models as never);
+    service=new CardExecutionService(db,new FeaturesService(db),new ProjectRegistry(db,undefined,knowledgeRecordAccess),new OrbitEvents(),plugins,composeExecutionHostOperations(db),undefined,undefined,undefined,undefined,models as never);
     const calls:{model?:string;prompt:string}[]=[];
     service.executors.get('codex').execute=async input=>{
       calls.push({model:input.model,prompt:input.prompt});

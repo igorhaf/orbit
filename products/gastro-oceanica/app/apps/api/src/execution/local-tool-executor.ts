@@ -1,3 +1,4 @@
+import {isValidationSummary,type ValidationSummary} from '../domain/validation-summary';
 import {createHash} from 'node:crypto';
 import {createReadStream,existsSync} from 'node:fs';
 import {realpath} from 'node:fs/promises';
@@ -32,18 +33,18 @@ function sanitizeToolData(value:unknown):unknown{
 
 /** Conceal body contents; persist a bounded, redacted result and measured duration. */
 type ToolExitObserver=(code:number|null,resources?:ProcessResourceReceipt)=>void;
-async function observedTool(tool:string,args:Record<string,unknown>,operation:(onExit:ToolExitObserver)=>Promise<unknown>):Promise<PluginOutput>{
-  const start=performance.now();let exitCode:number|null=null;let resources:ProcessResourceReceipt|undefined;
+async function observedTool(tool:string,args:Record<string,unknown>,operation:(onExit:ToolExitObserver,onValidation:(summary:ValidationSummary)=>void)=>Promise<unknown>):Promise<PluginOutput>{
+  const start=performance.now();let exitCode:number|null=null;let resources:ProcessResourceReceipt|undefined;let validation:ValidationSummary|undefined;
   const inputBytes=Buffer.byteLength(JSON.stringify(args));
   const duration=()=>Math.max(0,Math.round(performance.now()-start));
   try{
-    const data=await operation((code,measurement)=>{exitCode=code;resources=measurement});
+    const data=await operation((code,measurement)=>{exitCode=code;resources=measurement},summary=>{validation=summary});
     const raw=JSON.stringify(sanitizeToolData(data));
     if(Buffer.byteLength(raw)>resultLimit)throw new Error('O resultado excede o limite estruturado da ferramenta.');
-    const value:LocalToolResult={schemaVersion:1,tool,status:'completed',durationMs:duration(),inputBytes,resultBytes:Buffer.byteLength(raw),exitCode,...(resources?{resources}:{}),data:JSON.parse(raw)};
+    const value:LocalToolResult={schemaVersion:1,tool,status:'completed',durationMs:duration(),inputBytes,resultBytes:Buffer.byteLength(raw),exitCode,...(resources?{resources}:{}),...(validation?{validation}:{}),data:JSON.parse(raw)};
     return {type:'local-tool',label:tool,value};
   }catch(error){
-    throw new LocalToolExecutionError(redact((error as Error).message),{schemaVersion:1,tool,status:'failed',durationMs:duration(),inputBytes,resultBytes:0,exitCode,...(resources?{resources}:{}),data:null});
+    throw new LocalToolExecutionError(redact((error as Error).message),{schemaVersion:1,tool,status:'failed',durationMs:duration(),inputBytes,resultBytes:0,exitCode,...(resources?{resources}:{}),...(validation?{validation}:{}),data:null});
   }
 }
 
@@ -105,13 +106,14 @@ async function cliPath(input:PluginExecutionContext,path:unknown){
   const file=await projectFile(input,path,1_000_000);
   return relative(await realpath(input.projectRoot),file).replaceAll('\\','/');
 }
-async function runOrbitCli(input:PluginExecutionContext,args:string[],onExit:ToolExitObserver,timeoutMs=30000){
+async function runOrbitCli(input:PluginExecutionContext,args:string[],onExit:ToolExitObserver,timeoutMs=30000,onValidation?:(summary:ValidationSummary)=>void){
   const {root,cli}=await orbitCliRoot(input);
   const result=await runManagedProcess(process.execPath,[cli,...args],{cwd:root,env:{...isolatedProcessEnvironment(),PATH:`${dirname(process.execPath)}:/usr/bin:/bin`},signal:input.signal,timeoutMs,maxOutputBytes:cliOutputLimit,measureResources:true});
   onExit(result.code,result.resources);
   if(Buffer.byteLength(result.stdout)>=cliOutputLimit)throw new Error('A saída do CLI excedeu o limite de captura.');
   let data:Record<string,unknown>;
   try{data=JSON.parse(result.stdout)}catch{throw new Error('O CLI retornou uma resposta estruturada inválida.');}
+  if(onValidation&&isValidationSummary(data.validation)&&data.ok===(result.code===0))onValidation(data.validation);
   const isValidationPlan=args[0]==='check'&&!args.includes('--run')&&data.verificationStatus==='planned';
   if(!isValidationPlan&&(result.code!==0||data.ok===false)){
     const failed=Array.isArray(data.checks)?data.checks.filter(check=>check?.status==='failed').map(check=>check.id).slice(0,20):[];
@@ -162,11 +164,11 @@ export async function localKnowledgeReviewPlan(input:PluginExecutionContext|unde
 }
 export async function localValidation(input:PluginExecutionContext|undefined,path:unknown,execute:boolean){
   const scope=authorizedToolContext(input,execute?['filesystem.read','filesystem.write','process.execute']:['filesystem.read','process.execute']);
-  return observedTool(execute?'validation-run':'validation-plan',{path},async onExit=>{
+  return observedTool(execute?'validation-run':'validation-plan',{path},async (onExit,onValidation)=>{
     const file=await cliPath(scope,path);
     if(file.includes(','))throw new Error('Caminho inválido para seleção de validação.');
     if(execute&&!scope.writeScope?.length)throw new Error('Validação executável requer escopo de escrita autorizado.');
-    const result=await runOrbitCli(scope,['check','--files',file,...(execute?['--run']:[])],onExit,execute?300000:30000);
+    const result=await runOrbitCli(scope,['check','--files',file,...(execute?['--run']:[])],onExit,execute?300000:30000,execute?onValidation:undefined);
     const checks=sample(result.checks,50).map((check:Record<string,unknown>)=>({id:check.id,cwd:check.cwd,status:check.status,evidence:check.evidence,evidenceHash:check.evidenceHash,elapsedMs:check.elapsedMs}));
     const review=result.semanticReview as {groups:number;reviewRequired:number;avoidedReviews:number;entries:unknown[];truncated:boolean}|null|undefined;
     const semantic=(result.structural as {semanticAnalysis?:unknown}|null|undefined)?.semanticAnalysis;

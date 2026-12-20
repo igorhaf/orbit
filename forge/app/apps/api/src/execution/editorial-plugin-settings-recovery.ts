@@ -1,5 +1,4 @@
-import type {EditorialAuthorizationGenerationRepository} from './editorial-authorization-generation';
-import type {EditorialAuthorizationGeneration} from './editorial-authorization-generation';
+import type {PluginSettingObservationReader,EditorialAuthorizationGeneration} from '../ports/editorial-authorization-generation';
 
 type Registry={
  getById(id:string):unknown;
@@ -33,7 +32,7 @@ async function serialize<T>(repository:object,id:string,work:()=>Promise<T>):Pro
 
 /** Notifications are hints to observe SQL again. Their payload never supplies state. */
 export async function recoverEditorialPluginSetting(
- repository:EditorialAuthorizationGenerationRepository,registry:Registry,id:string,_notification?:unknown,defaultEnabled=true,
+ repository:PluginSettingObservationReader,registry:Registry,id:string,_notification?:unknown,defaultEnabled=true,
 ):Promise<PluginRecoveryResult>{
  return serialize(repository,id,async()=>{
   try{

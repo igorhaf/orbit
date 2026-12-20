@@ -1,0 +1,660 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T06:49:56.387045+00:00",
+  "signedOam": {
+    "ok": true,
+    "operation": "observability-verify",
+    "verifiedAt": "2026-12-20T06:47:52.756Z",
+    "hours": 720,
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "sourceReadObservations": {
+      "forge": {
+        "elapsedMs": 148,
+        "status": "received"
+      },
+      "workspace": {
+        "elapsedMs": 473,
+        "status": "received"
+      },
+      "rumo": {
+        "elapsedMs": 236,
+        "status": "received"
+      },
+      "gastro-oceanica": {
+        "elapsedMs": 230,
+        "status": "received"
+      }
+    },
+    "sampleEvents": 100,
+    "sampleLimit": 100,
+    "metricBuckets": 94,
+    "metricEvents": 3172,
+    "connectionSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "instrumentedConnections": 9,
+    "observedConnections": 7,
+    "connectionBuckets": 18,
+    "connectionCoverage": [
+      "ce>cc",
+      "cc>manifest",
+      "cc>orchestrator",
+      "orchestrator>codex",
+      "manifest>bridge",
+      "bridge>mcp",
+      "lexical>ce",
+      "graph>ce",
+      "hybrid>cc"
+    ],
+    "connections": [
+      {
+        "product": "workspace",
+        "edge": "bridge>mcp",
+        "operations": 2,
+        "knownBytes": 2,
+        "bytes": 3606,
+        "knownItems": 2,
+        "items": 2
+      },
+      {
+        "product": "workspace",
+        "edge": "cc>manifest",
+        "operations": 19,
+        "knownBytes": 0,
+        "bytes": null,
+        "knownItems": 19,
+        "items": 19
+      },
+      {
+        "product": "workspace",
+        "edge": "cc>orchestrator",
+        "operations": 3,
+        "knownBytes": 3,
+        "bytes": 178004,
+        "knownItems": 3,
+        "items": 3
+      },
+      {
+        "product": "workspace",
+        "edge": "ce>cc",
+        "operations": 19,
+        "knownBytes": 19,
+        "bytes": 957221,
+        "knownItems": 19,
+        "items": 173
+      },
+      {
+        "product": "workspace",
+        "edge": "manifest>bridge",
+        "operations": 3,
+        "knownBytes": 0,
+        "bytes": null,
+        "knownItems": 3,
+        "items": 3
+      },
+      {
+        "product": "workspace",
+        "edge": "orchestrator>codex",
+        "operations": 3,
+        "knownBytes": 3,
+        "bytes": 179093,
+        "knownItems": 3,
+        "items": 3
+      },
+      {
+        "product": "workspace",
+        "edge": "graph>ce",
+        "operations": 13,
+        "knownBytes": 13,
+        "bytes": 86840,
+        "knownItems": 13,
+        "items": 78
+      }
+    ],
+    "componentObservations": [
+      {
+        "product": "workspace",
+        "component": "da",
+        "buckets": 2,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "independent_validation",
+        "buckets": 3,
+        "events": 6,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "orchestrator",
+        "buckets": 9,
+        "events": 212,
+        "failures": 8,
+        "knownDurations": 18,
+        "averageDurationMs": 11414
+      },
+      {
+        "product": "workspace",
+        "component": "tools",
+        "buckets": 4,
+        "events": 23,
+        "failures": 1,
+        "knownDurations": 17,
+        "averageDurationMs": 1415
+      },
+      {
+        "product": "forge",
+        "component": "da",
+        "buckets": 3,
+        "events": 13,
+        "failures": 0,
+        "knownDurations": 13,
+        "averageDurationMs": 4961
+      },
+      {
+        "product": "forge",
+        "component": "dsr",
+        "buckets": 1,
+        "events": 5,
+        "failures": 0,
+        "knownDurations": 5,
+        "averageDurationMs": 7697
+      },
+      {
+        "product": "forge",
+        "component": "gate",
+        "buckets": 1,
+        "events": 1,
+        "failures": 1,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "kr",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 2,
+        "averageDurationMs": 132
+      },
+      {
+        "product": "forge",
+        "component": "oke",
+        "buckets": 2,
+        "events": 46,
+        "failures": 0,
+        "knownDurations": 46,
+        "averageDurationMs": 5427
+      },
+      {
+        "product": "forge",
+        "component": "psr",
+        "buckets": 3,
+        "events": 10,
+        "failures": 0,
+        "knownDurations": 10,
+        "averageDurationMs": 8274
+      },
+      {
+        "product": "forge",
+        "component": "validation",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 2,
+        "averageDurationMs": 61611
+      },
+      {
+        "product": "forge",
+        "component": "cvm",
+        "buckets": 1,
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "pce",
+        "buckets": 3,
+        "events": 14,
+        "failures": 0,
+        "knownDurations": 14,
+        "averageDurationMs": 4901
+      },
+      {
+        "product": "forge",
+        "component": "plugin_architecture",
+        "buckets": 3,
+        "events": 8,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "cvm",
+        "buckets": 11,
+        "events": 1972,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "ce",
+        "buckets": 7,
+        "events": 354,
+        "failures": 0,
+        "knownDurations": 7,
+        "averageDurationMs": 2122
+      },
+      {
+        "product": "workspace",
+        "component": "pcr",
+        "buckets": 7,
+        "events": 346,
+        "failures": 0,
+        "knownDurations": 2,
+        "averageDurationMs": 2
+      },
+      {
+        "product": "workspace",
+        "component": "card_dependencies",
+        "buckets": 4,
+        "events": 20,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "compactor",
+        "buckets": 4,
+        "events": 19,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "context-bridge",
+        "buckets": 2,
+        "events": 16,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "context-compiler",
+        "buckets": 4,
+        "events": 22,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "knowledge_record_host",
+        "buckets": 2,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "lexical",
+        "buckets": 4,
+        "events": 32,
+        "failures": 0,
+        "knownDurations": 13,
+        "averageDurationMs": 266
+      },
+      {
+        "product": "workspace",
+        "component": "arp",
+        "buckets": 3,
+        "events": 14,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "budget",
+        "buckets": 1,
+        "events": 5,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "graph",
+        "buckets": 3,
+        "events": 13,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "memory",
+        "buckets": 1,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "recovery",
+        "buckets": 1,
+        "events": 2,
+        "failures": 2,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "router",
+        "buckets": 1,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "rumo",
+        "component": "cvm",
+        "buckets": 1,
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "gastro-oceanica",
+        "component": "cvm",
+        "buckets": 1,
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      }
+    ],
+    "resourceObservations": [
+      {
+        "product": "forge",
+        "historyStatus": "available",
+        "samples": 341,
+        "knownIoIntervals": 298,
+        "readBytes": 1454080,
+        "writeBytes": 77824,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      },
+      {
+        "product": "workspace",
+        "historyStatus": "available",
+        "samples": 338,
+        "knownIoIntervals": 286,
+        "readBytes": 78942208,
+        "writeBytes": 860160,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      },
+      {
+        "product": "rumo",
+        "historyStatus": "available",
+        "samples": 341,
+        "knownIoIntervals": 289,
+        "readBytes": 405893120,
+        "writeBytes": 393216,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      },
+      {
+        "product": "gastro-oceanica",
+        "historyStatus": "available",
+        "samples": 340,
+        "knownIoIntervals": 288,
+        "readBytes": 61898752,
+        "writeBytes": 393216,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      }
+    ],
+    "resourceHistoryComplete": true,
+    "countsAre": "events-in-window-not-unique-operations",
+    "registryCoverage": {
+      "nodes": 131,
+      "nodesWithDeclaredEventBindings": 47,
+      "nodesWithObservedBoundEvents": 29,
+      "relations": 268,
+      "relationsWithInstrumentedReceipts": 9,
+      "relationsWithObservedReceipts": 7
+    }
+  },
+  "desiredState": {
+    "spec": "GOAL_001_PROJECTION_DESIRED_STATE_V50.json",
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "psrStatus": "NOT_VERIFIED",
+    "promotionReady": false,
+    "discrepancies": [],
+    "actionGraphStatus": "ACYCLIC",
+    "limitations": [
+      "live-state-not-fully-verified",
+      "catalog-excludes-hidden-plugins",
+      "automatic-actions-require-a-verified-write-plan",
+      "other-actions-require-independent-review"
+    ]
+  },
+  "deterministicReuse": {
+    "check": "plugin-compatibility",
+    "verificationKey": "b2e8e7c6b99cd8b52a6a7da6addb113945ef789671f9cde2b9923eff13829320",
+    "evidenceHash": "0948ce161a04e362be159acceb3fc7e092e4a7661a563579cabd8246ca305522",
+    "beforeStatus": "passed",
+    "afterStatus": "cached",
+    "commandsExecutedBefore": 1,
+    "commandsExecutedAfter": 0,
+    "beforeMs": 16034,
+    "afterMs": 6743,
+    "observedElapsedReductionPercent": 57.95,
+    "limitation": "Uma comparação real de duas execuções CLI com chave e evidência idênticas. Latência inclui análise de impacto e não equivale a benchmark controlado de CPU, de hardware ou de tokens."
+  },
+  "knowledgeReview": {
+    "schemaVersion": 1,
+    "results": [
+      {
+        "reference": "dev/forge-codex-mcp-execution",
+        "revision": 39,
+        "digest": "f94aaeb32af003e422df5788a33eecc80c069bda07696a55db6ba3dd2692bac3",
+        "path": "Data Doc/Knowledge Records/dev/forge-codex-mcp-execution/f94aaeb32af003e422df5788a33eecc80c069bda07696a55db6ba3dd2692bac3.json",
+        "status": "reviewed"
+      },
+      {
+        "reference": "dev/prompt-engine-reconciliation",
+        "revision": 50,
+        "digest": "2214f3949a32dbebea07fd126c38b3f07e74c3f3b4db225a90ab8fd9c4b3a9ef",
+        "path": "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/2214f3949a32dbebea07fd126c38b3f07e74c3f3b4db225a90ab8fd9c4b3a9ef.json",
+        "status": "reviewed"
+      },
+      {
+        "reference": "dev/runtime-integration-gate",
+        "revision": 18,
+        "digest": "edd76ba6ca4cbef80a1793c9478cdabe5d85b61575dc47b27c0cf2819bfd5b12",
+        "path": "Data Doc/Knowledge Records/dev/runtime-integration-gate/edd76ba6ca4cbef80a1793c9478cdabe5d85b61575dc47b27c0cf2819bfd5b12.json",
+        "status": "reviewed"
+      },
+      {
+        "reference": "prod/budget-window-observability",
+        "revision": 36,
+        "digest": "8667a3f981ab39e08221d080242401acb405947fa2168b2030caac0945bce0c1",
+        "path": "Data Doc/Knowledge Records/prod/budget-window-observability/8667a3f981ab39e08221d080242401acb405947fa2168b2030caac0945bce0c1.json",
+        "status": "reviewed"
+      },
+      {
+        "reference": "prod/workspace-deterministic-execution",
+        "revision": 35,
+        "digest": "ffd2681cfbeb151c048d60a258bc73c33b6d3d0d5fb260ca25aa75faaf8e5cac",
+        "path": "Data Doc/Knowledge Records/prod/workspace-deterministic-execution/ffd2681cfbeb151c048d60a258bc73c33b6d3d0d5fb260ca25aa75faaf8e5cac.json",
+        "status": "reviewed"
+      },
+      {
+        "reference": "prod/workspace-engineering-console",
+        "revision": 45,
+        "digest": "54bd48e02319f3812f3576e4ba8ba535246c69adee37b028ef92733eeadab102",
+        "path": "Data Doc/Knowledge Records/prod/workspace-engineering-console/54bd48e02319f3812f3576e4ba8ba535246c69adee37b028ef92733eeadab102.json",
+        "status": "reviewed"
+      },
+      {
+        "reference": "rumo/card-prompt-policy",
+        "revision": 34,
+        "digest": "33b3a228cf437bde1daf3b816168039d887da52d29baa6b0dd9acdb4d9f8ae78",
+        "path": "Data Doc/Knowledge Records/rumo/card-prompt-policy/33b3a228cf437bde1daf3b816168039d887da52d29baa6b0dd9acdb4d9f8ae78.json",
+        "status": "reviewed"
+      },
+      {
+        "reference": "shared/architecture-operations",
+        "revision": 58,
+        "digest": "313296f20ea80069601fdba16a63915d6ca2f165f59903fdc898186ef06b5b4e",
+        "path": "Data Doc/Knowledge Records/shared/architecture-operations/313296f20ea80069601fdba16a63915d6ca2f165f59903fdc898186ef06b5b4e.json",
+        "status": "reviewed"
+      },
+      {
+        "reference": "shared/architecture-registry-and-scaffold",
+        "revision": 75,
+        "digest": "91f8c0eac024255e84c6498f6ed4de99f169ca2a0edbf3601dd2be78abd7a820",
+        "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/91f8c0eac024255e84c6498f6ed4de99f169ca2a0edbf3601dd2be78abd7a820.json",
+        "status": "reviewed"
+      },
+      {
+        "reference": "shared/deterministic-coverage-planning",
+        "revision": 42,
+        "digest": "54c7f2c75fe2b249b9ba30e7c77c644063e217c902ff81566b18d14aa9adf847",
+        "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/54c7f2c75fe2b249b9ba30e7c77c644063e217c902ff81566b18d14aa9adf847.json",
+        "status": "reviewed"
+      },
+      {
+        "reference": "shared/deterministic-efficiency",
+        "revision": 79,
+        "digest": "e5252d97a2d24db9126698cc5effba4d12099d4f4cd7d6f52e79fdb46fe738b9",
+        "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/e5252d97a2d24db9126698cc5effba4d12099d4f4cd7d6f52e79fdb46fe738b9.json",
+        "status": "reviewed"
+      },
+      {
+        "reference": "shared/knowledge-reconciliation",
+        "revision": 68,
+        "digest": "e5a5f1c6cabafa88ed4e981ed2bfd64ffbffb4fa75705ebcf8d791c335579650",
+        "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/e5a5f1c6cabafa88ed4e981ed2bfd64ffbffb4fa75705ebcf8d791c335579650.json",
+        "status": "reviewed"
+      },
+      {
+        "reference": "shared/operational-memory",
+        "revision": 37,
+        "digest": "6e88c40357615ed1d52f7b8e70fed65b29e3b682d331d7adc7fa95caaf101baf",
+        "path": "Data Doc/Knowledge Records/shared/operational-memory/6e88c40357615ed1d52f7b8e70fed65b29e3b682d331d7adc7fa95caaf101baf.json",
+        "status": "reviewed"
+      },
+      {
+        "reference": "shared/product-registry-health",
+        "revision": 13,
+        "digest": "a35e732999a1463121532d08e86061582b472478271e8a9367d25b964b0de069",
+        "path": "Data Doc/Knowledge Records/shared/product-registry-health/a35e732999a1463121532d08e86061582b472478271e8a9367d25b964b0de069.json",
+        "status": "reviewed"
+      },
+      {
+        "reference": "shared/scaffold-inventory",
+        "revision": 56,
+        "digest": "0fe6bd850ff9505a83f1cf764a8b73071cec44233cb51da61770a835c2fcec4a",
+        "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/0fe6bd850ff9505a83f1cf764a8b73071cec44233cb51da61770a835c2fcec4a.json",
+        "status": "reviewed"
+      },
+      {
+        "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+        "revision": 61,
+        "digest": "90f767bae0cb407b6b91eeafbffb34dab24d3b44bca75aad2d1beb97d781bb53",
+        "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/90f767bae0cb407b6b91eeafbffb34dab24d3b44bca75aad2d1beb97d781bb53.json",
+        "status": "reviewed"
+      },
+      {
+        "reference": "shared/structural-diff",
+        "revision": 41,
+        "digest": "24337bf11ce717527aad6f397f570597ca4706a32ea10986d138df7e5bec0d12",
+        "path": "Data Doc/Knowledge Records/shared/structural-diff/24337bf11ce717527aad6f397f570597ca4706a32ea10986d138df7e5bec0d12.json",
+        "status": "reviewed"
+      }
+    ]
+  },
+  "functionalKnowledgeReview": {
+    "schemaVersion": 1,
+    "records": [
+      {
+        "runtime": "dev",
+        "path": "Data Doc/Knowledge Records/dev/functional-catalog/a443029526b1157878d95eedcc7da18988262d64aef7df09a48ee7838c1b1f18.json",
+        "revision": 71,
+        "digest": "a443029526b1157878d95eedcc7da18988262d64aef7df09a48ee7838c1b1f18",
+        "sources": 99,
+        "context": 1
+      },
+      {
+        "runtime": "prod",
+        "path": "Data Doc/Knowledge Records/prod/functional-catalog/d9a6078df2ee00348ce7f1346ff1f13479005bb0bcf9c821e3c2528a51ebe400.json",
+        "revision": 74,
+        "digest": "d9a6078df2ee00348ce7f1346ff1f13479005bb0bcf9c821e3c2528a51ebe400",
+        "sources": 83,
+        "context": 5
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/19c7cd470e814d2107fc2d0692f15b8b78b04bdfa8b182f7ef368a999a053392.json",
+        "revision": 71,
+        "digest": "19c7cd470e814d2107fc2d0692f15b8b78b04bdfa8b182f7ef368a999a053392",
+        "sources": 26,
+        "context": 5
+      },
+      {
+        "runtime": "rumo",
+        "path": "Data Doc/Knowledge Records/rumo/functional-catalog/129edea880af24beb58c75c6d6b079f3117a7c17f78ddfa2f665e03286dc1f9e.json",
+        "revision": 72,
+        "digest": "129edea880af24beb58c75c6d6b079f3117a7c17f78ddfa2f665e03286dc1f9e",
+        "sources": 54,
+        "context": 5
+      }
+    ],
+    "check": "passed"
+  },
+  "knowledgeCurrent": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  }
+}

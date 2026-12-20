@@ -12,6 +12,7 @@ process.env.TSX_TSCONFIG_PATH = resolve(app, 'apps/api/tsconfig.json');
 req('tsx/cjs/api').register();
 const { CardDependenciesService } = req(resolve(app, 'apps/api/src/plugins/cards-dependencies.ts'));
 const { ProjectRegistry } = req(resolve(app, 'apps/api/src/execution/project-registry.ts'));
+const {knowledgeRecordAccess} = req(resolve(app, 'apps/api/src/execution/knowledge-record-host.ts'));
 const { prepareKnowledgeCandidates, prepareProjectKnowledge, inspectKnowledgeGraph, revalidateKnowledgeCandidates } = req(resolve(app, 'apps/api/src/execution/knowledge-host.ts'));
 const { knowledgeRuntime } = req(resolve(app, 'apps/api/src/execution/knowledge-runtime.ts'));
 const { defaultKnowledgeRetrievalPolicy } = req(resolve(app, 'apps/api/src/execution/knowledge-retrieval.ts'));
@@ -99,7 +100,7 @@ test('Cards dependency knowledge is scoped, versioned and recovered by OKE and B
         assert.ok(bounded.sources[0].text.includes('"omittedVisibleCards":4'));
         let captureCount = 0;
         const delegate = service.knowledgeProvider(), provider = { ...delegate, capture: (input) => { captureCount++; return delegate.capture(input); } };
-        const projects = new ProjectRegistry(db, provider), project = await projects.get(projectId, actor);
+        const projects = new ProjectRegistry(db, provider,knowledgeRecordAccess), project = await projects.get(projectId, actor);
         const options = { knowledgeRuntime, projects, project, user: actor, workspaceId: group, permissions: ['filesystem.read'], demand: { cardId: cards.root, cardRevision: 2 } };
         const catalog = await prepareKnowledgeCandidates(options);
         assert.equal(catalog.candidates.length, 5);

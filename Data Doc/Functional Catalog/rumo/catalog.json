@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "rumo",
   "directory": "Data Doc/Functional Catalog/rumo",
-  "sourceCommit": "8a7ec96c29e59964ff63c6b77f0ec717c044b5d3",
-  "coreSourceVersion": "1.19.238",
+  "sourceCommit": "461cd550a68b60ecebe69b5a5e9b757bea2d3b63",
+  "coreSourceVersion": "1.19.241",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -2263,8 +2263,8 @@
       "contributions": {},
       "source": {
         "path": "products/rumo/app/apps/api/src/execution/registries.ts",
-        "line": 67,
-        "sha256": "26688520cf9b06fd21bbcb40553e12002c80ea9d2c642275880f3fd61e030be7"
+        "line": 68,
+        "sha256": "4cf5dae59460da88a392723a154f704d83c06d49c3ae0dc9e42aa57d814ec47d"
       },
       "sourceKind": "static-declaration",
       "routePolicies": []
@@ -5993,7 +5993,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 89,
-          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d",
+          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5",
           "status": "current"
         }
       ],
@@ -6098,6 +6098,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "cd3e28b520e95e268e1444efb0647e8d7f187c9e336b77cd1ae685e19a1ccdef",
-  "capturedAt": "2026-12-20T06:27:19.309Z"
+  "fingerprint": "5019e4ebe5b079a68dc8caffd193b135380455b9b7105f9610db3628c4429340",
+  "capturedAt": "2026-12-20T07:19:48.220Z"
 }

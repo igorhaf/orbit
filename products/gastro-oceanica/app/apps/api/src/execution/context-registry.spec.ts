@@ -1,3 +1,4 @@
+import {knowledgeRecordAccess} from './knowledge-record-host';
 import {createContextOperationObserver} from '../infrastructure/context-operation-observations';
 import {contextCompilerPolicyFromHost} from './context-compiler-host';
 import {createCardContextReader} from '../card-contexts';
@@ -25,7 +26,7 @@ async function fixture(){
   await writeFile(join(root,'.orbit/skills/unrelated.md'),'Unrelated content');
   await writeFile(join(root,'reference.txt'),'Reference content');
   const db={one:async(sql:string)=>sql.includes('ai_projects')?{id:'project',name:'Project',local_path:root}:null,query:async()=>[]} as unknown as Db;
-  const registry=new ProjectRegistry(db);
+  const registry=new ProjectRegistry(db,undefined,knowledgeRecordAccess);
   const project=await registry.get('project','actor');
   const config={...emptyConfig(),permissions:['filesystem.read'],context:{files:['reference.txt'],include_agents_md:true}};
   const card={id:'card',title:'Task',description:'Description',card_revision:1,workspace_id:'workspace'};

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-20T06:34:40.908Z",
+  "capturedAt": "2026-12-20T07:21:46.469Z",
   "windowHours": 720,
-  "source": "Data Doc/GOAL_001_OAM_SOURCE_LATENCY_ACTIVATION.json#signedOam",
+  "source": "Data Doc/GOAL_001_PLUGIN_OPERATIONS_ACTIVATION.json#signedOam",
   "summary": {
     "nodes": 131,
-    "nodesWithDeclaredEventBindings": 46,
-    "nodesWithObservedBoundEvents": 28,
+    "nodesWithDeclaredEventBindings": 47,
+    "nodesWithObservedBoundEvents": 29,
     "relations": 268,
     "relationsWithInstrumentedReceipts": 9,
     "relationsWithObservedReceipts": 7
@@ -87,14 +87,28 @@
     {
       "id": "validation",
       "label": "Core Validation",
-      "state": "not-directly-mapped",
-      "bindings": [],
-      "observations": [],
-      "reason": "Sem evento específico diretamente vinculado.",
+      "state": "receipts-observed",
+      "bindings": [
+        "validation"
+      ],
+      "observations": [
+        {
+          "product": "forge",
+          "component": "validation",
+          "buckets": 1,
+          "events": 7,
+          "failures": 0,
+          "knownDurations": 7,
+          "averageDurationMs": 61378
+        }
+      ],
+      "reason": null,
       "responsibility": "Validar compatibilidade canônica e scaffold.",
       "source": "tools/orbit/core-environment.mjs",
       "implementationStatus": "implemented",
-      "sourceFamilies": []
+      "sourceFamilies": [
+        "validation"
+      ]
     },
     {
       "id": "evals",
@@ -197,7 +211,8 @@
       "label": "Plugins",
       "state": "receipts-observed",
       "bindings": [
-        "plugin_architecture"
+        "plugin_architecture",
+        "plugin_operations"
       ],
       "observations": [
         {
@@ -208,6 +223,24 @@
           "failures": 0,
           "knownDurations": 0,
           "averageDurationMs": null
+        },
+        {
+          "product": "forge",
+          "component": "plugin_operations",
+          "buckets": 1,
+          "events": 2,
+          "failures": 1,
+          "knownDurations": 2,
+          "averageDurationMs": 4
+        },
+        {
+          "product": "workspace",
+          "component": "plugin_operations",
+          "buckets": 1,
+          "events": 1,
+          "failures": 0,
+          "knownDurations": 1,
+          "averageDurationMs": 2
         }
       ],
       "reason": null,
@@ -215,7 +248,8 @@
       "source": "packages",
       "implementationStatus": "implemented",
       "sourceFamilies": [
-        "plugin_architecture"
+        "plugin_architecture",
+        "plugin_operations"
       ]
     },
     {
@@ -289,8 +323,8 @@
         {
           "product": "forge",
           "component": "cvm",
-          "buckets": 1,
-          "events": 1,
+          "buckets": 2,
+          "events": 7,
           "failures": 0,
           "knownDurations": 0,
           "averageDurationMs": null
@@ -369,10 +403,10 @@
           "product": "forge",
           "component": "pce",
           "buckets": 3,
-          "events": 12,
+          "events": 14,
           "failures": 0,
-          "knownDurations": 12,
-          "averageDurationMs": 4553
+          "knownDurations": 14,
+          "averageDurationMs": 4901
         }
       ],
       "reason": null,
@@ -418,10 +452,19 @@
       ],
       "observations": [
         {
+          "product": "forge",
+          "component": "card_dependencies",
+          "buckets": 1,
+          "events": 4,
+          "failures": 0,
+          "knownDurations": 0,
+          "averageDurationMs": null
+        },
+        {
           "product": "workspace",
           "component": "card_dependencies",
           "buckets": 4,
-          "events": 20,
+          "events": 21,
           "failures": 0,
           "knownDurations": 0,
           "averageDurationMs": null
@@ -444,10 +487,19 @@
       ],
       "observations": [
         {
+          "product": "forge",
+          "component": "card_dependencies",
+          "buckets": 1,
+          "events": 4,
+          "failures": 0,
+          "knownDurations": 0,
+          "averageDurationMs": null
+        },
+        {
           "product": "workspace",
           "component": "card_dependencies",
           "buckets": 4,
-          "events": 20,
+          "events": 21,
           "failures": 0,
           "knownDurations": 0,
           "averageDurationMs": null
@@ -469,7 +521,7 @@
         "card_succession"
       ],
       "observations": [],
-      "reason": "Vínculo declarado; sem eventos observados nesta janela.",
+      "reason": "Nenhum recibo na janela observada.",
       "responsibility": "Preservar predecessoras e sucessoras de demandas.",
       "source": "packages/orbit-cards/src/cards-succession.ts",
       "implementationStatus": "partial",
@@ -486,10 +538,19 @@
       ],
       "observations": [
         {
+          "product": "forge",
+          "component": "pcr",
+          "buckets": 1,
+          "events": 7,
+          "failures": 0,
+          "knownDurations": 3,
+          "averageDurationMs": 2
+        },
+        {
           "product": "workspace",
           "component": "pcr",
           "buckets": 7,
-          "events": 346,
+          "events": 347,
           "failures": 0,
           "knownDurations": 2,
           "averageDurationMs": 2
@@ -512,13 +573,22 @@
       ],
       "observations": [
         {
+          "product": "forge",
+          "component": "ce",
+          "buckets": 1,
+          "events": 33,
+          "failures": 0,
+          "knownDurations": 22,
+          "averageDurationMs": 1036
+        },
+        {
           "product": "workspace",
           "component": "ce",
           "buckets": 7,
-          "events": 354,
+          "events": 361,
           "failures": 0,
-          "knownDurations": 7,
-          "averageDurationMs": 2122
+          "knownDurations": 13,
+          "averageDurationMs": 1688
         }
       ],
       "reason": null,
@@ -538,10 +608,19 @@
       ],
       "observations": [
         {
+          "product": "forge",
+          "component": "context-compiler",
+          "buckets": 1,
+          "events": 4,
+          "failures": 0,
+          "knownDurations": 0,
+          "averageDurationMs": null
+        },
+        {
           "product": "workspace",
           "component": "context-compiler",
           "buckets": 4,
-          "events": 22,
+          "events": 23,
           "failures": 0,
           "knownDurations": 0,
           "averageDurationMs": null
@@ -601,7 +680,7 @@
         "discovery_journal"
       ],
       "observations": [],
-      "reason": "Vínculo declarado; sem eventos observados nesta janela.",
+      "reason": "Nenhum recibo na janela observada.",
       "responsibility": "Capturar propostas estruturadas com escopo e evidências autorizadas.",
       "source": "packages/orbit-core/src/execution/discovery-journal-host.ts",
       "implementationStatus": "implemented",
@@ -617,7 +696,7 @@
         "discovery_review"
       ],
       "observations": [],
-      "reason": "Vínculo declarado; sem eventos observados nesta janela.",
+      "reason": "Nenhum recibo na janela observada.",
       "responsibility": "Registrar decisões editoriais e publicar recibos versionados de conhecimento elegível.",
       "source": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
       "implementationStatus": "implemented",
@@ -646,13 +725,22 @@
       ],
       "observations": [
         {
+          "product": "forge",
+          "component": "lexical",
+          "buckets": 1,
+          "events": 26,
+          "failures": 0,
+          "knownDurations": 22,
+          "averageDurationMs": 29
+        },
+        {
           "product": "workspace",
           "component": "lexical",
           "buckets": 4,
-          "events": 32,
+          "events": 39,
           "failures": 0,
-          "knownDurations": 13,
-          "averageDurationMs": 266
+          "knownDurations": 19,
+          "averageDurationMs": 193
         }
       ],
       "reason": null,
@@ -673,7 +761,7 @@
         "semantic"
       ],
       "observations": [],
-      "reason": "Vínculo declarado; sem eventos observados nesta janela.",
+      "reason": "Nenhum recibo na janela observada.",
       "responsibility": "Recuperar por similaridade semântica quando disponível e apropriada.",
       "source": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
       "implementationStatus": "implemented",
@@ -716,10 +804,19 @@
       ],
       "observations": [
         {
+          "product": "forge",
+          "component": "graph",
+          "buckets": 1,
+          "events": 4,
+          "failures": 0,
+          "knownDurations": 0,
+          "averageDurationMs": null
+        },
+        {
           "product": "workspace",
           "component": "graph",
           "buckets": 3,
-          "events": 13,
+          "events": 14,
           "failures": 0,
           "knownDurations": 0,
           "averageDurationMs": null
@@ -840,10 +937,19 @@
       ],
       "observations": [
         {
+          "product": "forge",
+          "component": "arp",
+          "buckets": 1,
+          "events": 4,
+          "failures": 0,
+          "knownDurations": 0,
+          "averageDurationMs": null
+        },
+        {
           "product": "workspace",
           "component": "arp",
           "buckets": 3,
-          "events": 14,
+          "events": 15,
           "failures": 0,
           "knownDurations": 0,
           "averageDurationMs": null
@@ -918,10 +1024,19 @@
       ],
       "observations": [
         {
+          "product": "forge",
+          "component": "compactor",
+          "buckets": 1,
+          "events": 4,
+          "failures": 0,
+          "knownDurations": 0,
+          "averageDurationMs": null
+        },
+        {
           "product": "workspace",
           "component": "compactor",
           "buckets": 4,
-          "events": 19,
+          "events": 20,
           "failures": 0,
           "knownDurations": 0,
           "averageDurationMs": null
@@ -945,10 +1060,19 @@
           "product": "workspace",
           "component": "orchestrator",
           "buckets": 9,
-          "events": 212,
+          "events": 221,
           "failures": 8,
-          "knownDurations": 18,
-          "averageDurationMs": 11414
+          "knownDurations": 19,
+          "averageDurationMs": 11032
+        },
+        {
+          "product": "forge",
+          "component": "orchestrator",
+          "buckets": 1,
+          "events": 43,
+          "failures": 1,
+          "knownDurations": 4,
+          "averageDurationMs": 11698
         }
       ],
       "reason": null,
@@ -967,7 +1091,7 @@
         "prompt_engine"
       ],
       "observations": [],
-      "reason": "Vínculo declarado; sem eventos observados nesta janela.",
+      "reason": "Nenhum recibo na janela observada.",
       "responsibility": "Gerenciar prompts e sessões com políticas do produto.",
       "source": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
       "implementationStatus": "partial",
@@ -989,10 +1113,19 @@
           "product": "workspace",
           "component": "orchestrator",
           "buckets": 9,
-          "events": 212,
+          "events": 221,
           "failures": 8,
-          "knownDurations": 18,
-          "averageDurationMs": 11414
+          "knownDurations": 19,
+          "averageDurationMs": 11032
+        },
+        {
+          "product": "forge",
+          "component": "orchestrator",
+          "buckets": 1,
+          "events": 43,
+          "failures": 1,
+          "knownDurations": 4,
+          "averageDurationMs": 11698
         },
         {
           "product": "workspace",
@@ -1031,7 +1164,7 @@
         "delivery"
       ],
       "observations": [],
-      "reason": "Vínculo declarado; sem eventos observados nesta janela.",
+      "reason": "Nenhum recibo na janela observada.",
       "responsibility": "Conduzir etapas de entrega e evidências.",
       "source": "forge/app/apps/api/src/delivery/runner.ts",
       "implementationStatus": "partial",
@@ -1063,10 +1196,19 @@
           "product": "workspace",
           "component": "tools",
           "buckets": 4,
-          "events": 23,
+          "events": 24,
           "failures": 1,
           "knownDurations": 17,
           "averageDurationMs": 1415
+        },
+        {
+          "product": "forge",
+          "component": "tools",
+          "buckets": 1,
+          "events": 4,
+          "failures": 1,
+          "knownDurations": 4,
+          "averageDurationMs": 1691
         }
       ],
       "reason": null,
@@ -1110,11 +1252,11 @@
         {
           "product": "forge",
           "component": "da",
-          "buckets": 2,
-          "events": 11,
+          "buckets": 3,
+          "events": 13,
           "failures": 0,
-          "knownDurations": 11,
-          "averageDurationMs": 4591
+          "knownDurations": 13,
+          "averageDurationMs": 4961
         }
       ],
       "reason": null,
@@ -1285,7 +1427,7 @@
         "integration_collector"
       ],
       "observations": [],
-      "reason": "Vínculo declarado; sem eventos observados nesta janela.",
+      "reason": "Nenhum recibo na janela observada.",
       "responsibility": "Persistir lotes de observações e contabilizar perdas do coletor.",
       "source": "packages/orbit-observability/src/integration-observation-collector.ts",
       "implementationStatus": "implemented",
@@ -1299,7 +1441,7 @@
         "google_calendar"
       ],
       "observations": [],
-      "reason": "Vínculo declarado; sem eventos observados nesta janela.",
+      "reason": "Nenhum recibo na janela observada.",
       "responsibility": "Operar agendas Google por conexão autorizada.",
       "source": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
       "implementationStatus": "implemented",
@@ -1313,7 +1455,7 @@
         "google_authorization"
       ],
       "observations": [],
-      "reason": "Vínculo declarado; sem eventos observados nesta janela.",
+      "reason": "Nenhum recibo na janela observada.",
       "responsibility": "Gerenciar consentimento e renovação Google.",
       "source": "packages/orbit-core/src/google/credentials.ts",
       "implementationStatus": "implemented",
@@ -1327,7 +1469,7 @@
         "microsoft_graph"
       ],
       "observations": [],
-      "reason": "Vínculo declarado; sem eventos observados nesta janela.",
+      "reason": "Nenhum recibo na janela observada.",
       "responsibility": "Operar os serviços Microsoft Graph pelos escopos concedidos.",
       "source": "packages/orbit-core/src/calendar/microsoft-graph.ts",
       "implementationStatus": "implemented",
@@ -1437,7 +1579,7 @@
         "trello"
       ],
       "observations": [],
-      "reason": "Vínculo declarado; sem eventos observados nesta janela.",
+      "reason": "Nenhum recibo na janela observada.",
       "responsibility": "Sincronizar cartões comuns com Trello por conexão autorizada, com controle de criação inconclusiva.",
       "source": "packages/orbit-core/src/plugins/trello",
       "implementationStatus": "implemented",
@@ -1451,7 +1593,7 @@
         "marketplace"
       ],
       "observations": [],
-      "reason": "Vínculo declarado; sem eventos observados nesta janela.",
+      "reason": "Nenhum recibo na janela observada.",
       "responsibility": "Integrar anúncios e operações OLX sob autorização.",
       "source": "products/rumo/app/apps/api/src/plugins/rumo-olx",
       "implementationStatus": "partial",
@@ -1663,7 +1805,7 @@
           "product": "workspace",
           "component": "independent_validation",
           "buckets": 3,
-          "events": 6,
+          "events": 7,
           "failures": 0,
           "knownDurations": 0,
           "averageDurationMs": null
@@ -1844,7 +1986,7 @@
         "spider"
       ],
       "observations": [],
-      "reason": "Vínculo declarado; sem eventos observados nesta janela.",
+      "reason": "Nenhum recibo na janela observada.",
       "responsibility": "Acessar projetos externos pelos contratos de integração.",
       "source": "forge/app/apps/api/src/plugins/external-project-spider",
       "implementationStatus": "partial",
@@ -1918,7 +2060,7 @@
         "operational_agents"
       ],
       "observations": [],
-      "reason": "Vínculo declarado; sem eventos observados nesta janela.",
+      "reason": "Nenhum recibo na janela observada.",
       "responsibility": "Configurar e executar agentes operacionais autorizados.",
       "source": "packages/orbit-prompts/src/operational-agents.ts",
       "implementationStatus": "implemented",
@@ -1946,7 +2088,7 @@
         "rumo_finance"
       ],
       "observations": [],
-      "reason": "Vínculo declarado; sem eventos observados nesta janela.",
+      "reason": "Nenhum recibo na janela observada.",
       "responsibility": "Consultar dados financeiros via Pluggy com autorização.",
       "source": "products/rumo/app/apps/api/src/plugins/pluggy-client.ts",
       "implementationStatus": "partial",
@@ -1996,7 +2138,7 @@
         "olx_browser"
       ],
       "observations": [],
-      "reason": "Vínculo declarado; sem eventos observados nesta janela.",
+      "reason": "Nenhum recibo na janela observada.",
       "responsibility": "Operar navegação OLX pelo adaptador de navegador.",
       "source": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts",
       "implementationStatus": "partial",
@@ -2022,7 +2164,7 @@
         "olx_https"
       ],
       "observations": [],
-      "reason": "Vínculo declarado; sem eventos observados nesta janela.",
+      "reason": "Nenhum recibo na janela observada.",
       "responsibility": "Realizar solicitações HTTPS permitidas do Spider.",
       "source": "forge/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts",
       "implementationStatus": "partial",
@@ -2084,7 +2226,7 @@
         "olx_official"
       ],
       "observations": [],
-      "reason": "Vínculo declarado; sem eventos observados nesta janela.",
+      "reason": "Nenhum recibo na janela observada.",
       "responsibility": "Encapsular chamadas à API oficial quando disponível.",
       "source": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
       "implementationStatus": "partial",
@@ -2484,13 +2626,22 @@
       "reason": null,
       "observations": [
         {
+          "product": "forge",
+          "edge": "ce>cc",
+          "operations": 4,
+          "knownBytes": 4,
+          "bytes": 278618,
+          "knownItems": 4,
+          "items": 34
+        },
+        {
           "product": "workspace",
           "edge": "ce>cc",
-          "operations": 19,
-          "knownBytes": 19,
-          "bytes": 957221,
-          "knownItems": 19,
-          "items": 173
+          "operations": 20,
+          "knownBytes": 20,
+          "bytes": 1008092,
+          "knownItems": 20,
+          "items": 182
         }
       ]
     },
@@ -2501,13 +2652,22 @@
       "reason": null,
       "observations": [
         {
-          "product": "workspace",
+          "product": "forge",
           "edge": "cc>manifest",
-          "operations": 19,
+          "operations": 4,
           "knownBytes": 0,
           "bytes": null,
-          "knownItems": 19,
-          "items": 19
+          "knownItems": 4,
+          "items": 4
+        },
+        {
+          "product": "workspace",
+          "edge": "cc>manifest",
+          "operations": 20,
+          "knownBytes": 0,
+          "bytes": null,
+          "knownItems": 20,
+          "items": 20
         }
       ]
     },
@@ -2689,13 +2849,22 @@
       "reason": null,
       "observations": [
         {
+          "product": "forge",
+          "edge": "graph>ce",
+          "operations": 4,
+          "knownBytes": 4,
+          "bytes": 26226,
+          "knownItems": 4,
+          "items": 24
+        },
+        {
           "product": "workspace",
           "edge": "graph>ce",
-          "operations": 13,
-          "knownBytes": 13,
-          "bytes": 86840,
-          "knownItems": 13,
-          "items": 78
+          "operations": 14,
+          "knownBytes": 14,
+          "bytes": 95594,
+          "knownItems": 14,
+          "items": 84
         }
       ]
     },
@@ -4344,6 +4513,26 @@
       "availableMetrics": "Catálogos, capacidades, dependências, bloqueios e divergências de versão.",
       "persistence": "Projeção numérica dos recibos persistidos no runtime responsável.",
       "retention": "A fonte original governa retenção; recibos independentes PCR/CE têm retenção de 30 dias."
+    },
+    "validation": {
+      "tables": [
+        "delivery_audit",
+        "card_runs",
+        "workspace_codex_runs"
+      ],
+      "availableMetrics": "Verificações planejadas, executadas, aprovadas, falhas, reaproveitadas e impedidas; resultado da tentativa, duração, CPU e I/O conhecidos. Tentativas sem resultado classificável.",
+      "persistence": "Recibos assinados da CLI e resultados persistidos de ferramentas de validação, com correlação Card/run/revisão. Histórico completo é reconstruído; incompletos são não classificados.",
+      "retention": "Janela OAM de até 720 horas; aplica-se a retenção da fonte delivery_audit."
+    },
+    "plugin_operations": {
+      "tables": [
+        "plugin_operation_observations",
+        "card_runs",
+        "workspace_codex_runs"
+      ],
+      "availableMetrics": "Tentativas, invocações, conclusões, falhas, bloqueios, cancelamentos, duração e identidade correlacionável.",
+      "persistence": "Porta opcional do registro de plugins nos quatro hosts, com metadados numéricos e identificadores registrados. Operações Workspace remotas são correlacionadas no Forge.",
+      "retention": "30 dias, remoção em lotes limitados."
     }
   },
   "phaseSample": [],
@@ -4507,26 +4696,86 @@
         "workspace:tools:deterministic_filesystem_read"
       ],
       "phaseSampleScope": "Amostra recente de até 100 eventos, separada dos totais persistidos por período. Amostra histórica de 2026-12-18T17:29:46.924964+00:00; os agregados atuais foram reconferidos em 2026-12-18T20:32:02.859Z. Nova reconferência de agregados 2026-12-19T00:10:41.804Z."
+    },
+    {
+      "capturedAt": "2026-12-20T06:34:40.908Z",
+      "source": "Data Doc/GOAL_001_OAM_SOURCE_LATENCY_ACTIVATION.json#signedOam",
+      "windowHours": 720,
+      "summary": {
+        "nodes": 131,
+        "nodesWithDeclaredEventBindings": 46,
+        "nodesWithObservedBoundEvents": 28,
+        "relations": 268,
+        "relationsWithInstrumentedReceipts": 9,
+        "relationsWithObservedReceipts": 7
+      },
+      "phaseSample": [],
+      "phaseSampleScope": "A CLI de verificação atual fornece agregados por componente; amostra de fases anterior preservada em historicalWindows."
+    },
+    {
+      "capturedAt": "2026-12-20T06:47:52.756Z",
+      "source": "Data Doc/GOAL_001_VALIDATION_ENGINE_ACTIVATION.json#signedOam",
+      "windowHours": 720,
+      "summary": {
+        "nodes": 131,
+        "nodesWithDeclaredEventBindings": 47,
+        "nodesWithObservedBoundEvents": 29,
+        "relations": 268,
+        "relationsWithInstrumentedReceipts": 9,
+        "relationsWithObservedReceipts": 7
+      },
+      "phaseSample": [],
+      "phaseSampleScope": "A CLI de verificação atual fornece agregados por componente; amostra de fases anterior preservada em historicalWindows."
+    },
+    {
+      "capturedAt": "2026-12-20T07:01:34.664Z",
+      "source": "Data Doc/GOAL_001_CARD_VALIDATION_EVIDENCE.json#signedOam",
+      "windowHours": 720,
+      "summary": {
+        "nodes": 131,
+        "nodesWithDeclaredEventBindings": 47,
+        "nodesWithObservedBoundEvents": 29,
+        "relations": 268,
+        "relationsWithInstrumentedReceipts": 9,
+        "relationsWithObservedReceipts": 7
+      },
+      "phaseSample": [],
+      "phaseSampleScope": "A CLI de verificação atual fornece agregados por componente; amostra de fases anterior preservada em historicalWindows."
+    },
+    {
+      "capturedAt": "2026-12-20T07:08:36.716Z",
+      "source": "Data Doc/GOAL_001_CARD_VALIDATION_ACTIVATION.json#signedOam",
+      "windowHours": 720,
+      "summary": {
+        "nodes": 131,
+        "nodesWithDeclaredEventBindings": 47,
+        "nodesWithObservedBoundEvents": 29,
+        "relations": 268,
+        "relationsWithInstrumentedReceipts": 9,
+        "relationsWithObservedReceipts": 7
+      },
+      "phaseSample": [],
+      "phaseSampleScope": "A CLI de verificação atual fornece agregados por componente; amostra de fases anterior preservada em historicalWindows."
     }
   ],
   "retiredNodesFromPreviousWindow": [],
   "latestSourceReadObservations": {
     "forge": {
-      "elapsedMs": 138,
+      "elapsedMs": 160,
       "status": "received"
     },
     "workspace": {
-      "elapsedMs": 285,
+      "elapsedMs": 276,
       "status": "received"
     },
     "rumo": {
-      "elapsedMs": 57,
+      "elapsedMs": 67,
       "status": "received"
     },
     "gastro-oceanica": {
-      "elapsedMs": 62,
+      "elapsedMs": 55,
       "status": "received"
     }
   },
-  "latestComponentCheckpoint": "Data Doc/GOAL_001_OAM_SOURCE_LATENCY_ACTIVATION.json"
+  "latestComponentCheckpoint": "Data Doc/GOAL_001_PLUGIN_OPERATIONS_ACTIVATION.json"
 }
