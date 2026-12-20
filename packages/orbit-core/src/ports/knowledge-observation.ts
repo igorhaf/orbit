@@ -6,6 +6,8 @@ export type LexicalRetrievalObservation = {
   chunkCacheMisses: number;
   selectedChunks: number;
   semanticReplays: number;
+  /** Synchronous preparation and initial lexical ranking; asynchronous authorization is excluded. */
+  threadCpuMicros?: number | null;
 };
 
 export type EmbeddingRankObservation = {

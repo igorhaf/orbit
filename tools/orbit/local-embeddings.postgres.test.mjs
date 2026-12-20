@@ -16,6 +16,7 @@ req('tsx/cjs/api').register();
 const api = resolve(app, 'apps/api/src');
 const { ProjectRegistry } = req(join(api, 'execution/project-registry.ts'));
 const { prepareProjectKnowledge } = req(join(api, 'execution/knowledge-host.ts'));
+const { knowledgeRuntime } = req(join(api, 'execution/knowledge-runtime.ts'));
 const { defaultKnowledgeRetrievalPolicy } = req(join(api, 'execution/knowledge-retrieval.ts'));
 const { defaultContextCompilerPolicy, compileContext, compilationMetadata } = req(join(api, 'execution/context-compiler.ts'));
 const { createContextManifest } = req(join(api, 'execution/context-manifest.ts'));
@@ -67,7 +68,7 @@ test('Real local hybrid retrieval prioritizes lexical/graph and preserves model-
     await pool.query(readFileSync(join(app,'apps/api/sql/migrations/326_embedding_model_identity.sql'),'utf8'));
     const projects = new ProjectRegistry(db), project = await projects.get(projectId,actor);
     const scope = { runtimeId:'dev',projectId,workspaceId,actorId:actor,queue:'card_runs',runId:randomUUID(),cardId,cardRevision:1,executor:'fixture',executionType:'card_execution' };
-    const options = {projects,project,user:actor,workspaceId,permissions:['filesystem.read','ai.read'],scope,compilerPolicy:defaultContextCompilerPolicy(),policy:defaultKnowledgeRetrievalPolicy(),db};
+    const options = {knowledgeRuntime,projects,project,user:actor,workspaceId,permissions:['filesystem.read','ai.read'],scope,compilerPolicy:defaultContextCompilerPolicy(),policy:defaultKnowledgeRetrievalPolicy(),db};
     const run = (title, semanticSelection) => prepareProjectKnowledge({...options,card:{id:cardId,card_revision:1,title,description:''},...(semanticSelection!==undefined?{semanticSelection}:{})});
     const initial = await health();
     const lexical = await run('irrigação');

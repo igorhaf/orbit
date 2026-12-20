@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "fixture": "isolated PostgreSQL 18 cluster and SQLite WAL outbox",
+  "crashes": [
+    {
+      "mode": "before",
+      "signal": "SIGKILL",
+      "db": {
+        "rows": 0,
+        "invalid": 0
+      },
+      "local": [
+        {
+          "id": "448e138a-3358-4e01-9707-fa5e431b0bae",
+          "invalid": 1
+        }
+      ]
+    },
+    {
+      "mode": "after",
+      "signal": "SIGKILL",
+      "db": {
+        "rows": 2,
+        "invalid": 3
+      },
+      "local": [
+        {
+          "id": "448e138a-3358-4e01-9707-fa5e431b0bae",
+          "invalid": 1
+        },
+        {
+          "id": "f4e9cead-0ba2-43c9-8893-4f3a5ff6ea9d",
+          "invalid": 2
+        }
+      ]
+    }
+  ],
+  "cleanup": true,
+  "recovery": {
+    "db": {
+      "rows": 2,
+      "invalid": 3
+    },
+    "duplicates": 0,
+    "pending": 0,
+    "expiredNotReinserted": true
+  },
+  "oam": {
+    "component": "integration_collector",
+    "events": 2,
+    "invalidReceipts": 3,
+    "normalized": true
+  },
+  "status": "PASS",
+  "capturedAt": "2026-12-20T03:40:42.219260+00:00",
+  "baselineCommit": "822d775de45c1cd668e4a5cd0e77d6c3a05cc7d0",
+  "versions": {
+    "core": "1.19.219",
+    "observability": "1.0.47"
+  },
+  "validation": {
+    "focusedTests": {
+      "passed": 5,
+      "failed": 0
+    },
+    "sharedCheck": "passed",
+    "cycles": "passed",
+    "boundaries": "passed",
+    "registryProjection": "passed"
+  },
+  "sources": {
+    "packages/orbit-observability/src/integration-loss-journal.ts": "19a43b7090220d332a1b9b089787f5616c0ab60bdf17639d5c9f7cec0fe4e94f",
+    "packages/orbit-observability/src/integration-observation-collector.ts": "b2d04d82efb6fd019bfce7f5bd0971955fbe8b93d1046760f49e5f47c7a641b1",
+    "packages/orbit-observability/src/integration-observation-collector.spec.ts": "1c7ccef07e30562e5d44618d4490644b53c6d58ba46e4a4ef191deeb392f9f63",
+    "packages/orbit-observability/src/contract.ts": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22",
+    "tools/orbit/dependency-cycles.mjs": "76163cd4db1fb11460dec2e4799df93cd7ebb106ad285746b0afa65735fe973b",
+    "tools/orbit/architecture/component-metadata.mjs": "a3fe293e1203231b635d650911df6281cdec60a6316b0dd35ddc51135c2ae2a1",
+    "forge/app/apps/api/src/main.ts": "343ef4ca79a5cbf6a30c07699cd0ae47e6a3354e3179eec1ed23a97352f49cc1",
+    "workspace/app/apps/api/src/main.ts": "25ee25ee031c67224e0568d2647a69d80d5b0544ff5a541bd172ad757c67a492",
+    "products/rumo/app/apps/api/src/main.ts": "cf61f10ab3c66f6ddd2c93625974ce176ede4f3cc9dcbf6df541491b83124986",
+    "products/gastro-oceanica/app/apps/api/src/main.ts": "036ea5be66beae4dbb3e1868a36250547750b3b5dccf6b6a9f3285d033a91b58"
+  },
+  "design": {
+    "storage": "SQLite WAL com synchronous=FULL, arquivo privado por runtime e hash do destino PostgreSQL, XDG_STATE_HOME ou ~/.local/state",
+    "records": "ID, instante e quatro contadores agregados; sem corpos, URLs ou segredos",
+    "flush": "intervalo de 5 segundos e encerramento, lote de até 128 relatórios, idempotência PostgreSQL por ID, confirmação local posterior",
+    "retention": "30 dias, exclusões de até 10.000 por ciclo de retenção de 5 minutos",
+    "optimization": "caminho record não faz I/O local; sem consulta ao diário em flush sem pendência ou retenção"
+  },
+  "limitations": [
+    "Perdas acumuladas no intervalo antes de um checkpoint ainda podem ser perdidas em uma queda abrupta. A durabilidade inicia na confirmação do SQLite.",
+    "Se o disco local estiver inacessível, mantém relatório em memória e tenta a gravação PostgreSQL; sem ambos não há confirmação durável.",
+    "Requer diretório de estado persistente para recuperação após substituição do host ou contêiner.",
+    "Prova usa fixture sintética, sem operações externas, e executa o SQL real de agregação OAM e sua normalização. Não é teste de navegador."
+  ],
+  "desiredState": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V38.json",
+  "registryProjectionSha256": "6b8379e65ace075bb6986077876a72e75079c639084f67b136eaac1f066f81a1",
+  "gate": {
+    "status": "passed",
+    "commands": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-architecture-cycles",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "tests": {
+      "tests": 593,
+      "pass": 589,
+      "fail": 0,
+      "skipped": 4
+    },
+    "approval": {
+      "format": 1,
+      "status": "passed",
+      "timestamp": "2026-12-20T03:40:43.454Z",
+      "fingerprint": "0071ec5912b1cb9743fb42a7d01493e50e2dc2bbe6cb58c6438ee028ab61a617",
+      "versions": {
+        "core": "1.19.219",
+        "ui": "1.5.1",
+        "coreApi": {
+          "version": "1.0.1",
+          "pluginApiVersion": 1,
+          "releaseFormat": 1
+        }
+      },
+      "commitBase": "822d775de45c1cd668e4a5cd0e77d6c3a05cc7d0"
+    }
+  }
+}

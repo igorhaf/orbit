@@ -1,5 +1,5 @@
 import {assertContextManifestIntegrity,canonicalContextJson,contextQueryRows,ContextManifestRepository,hashContextValue,type ContextQueryClient,type ContextSource} from './context-manifest';
-import {discoveryProposalHash,type DiscoveryProposalRecord} from './discovery-journal-repository';
+import {discoveryProposalHash,type DiscoveryProposalRecord} from './discovery-journal-contract';
 import type {ProjectRegistry} from './project-registry';
 import type {EditorialSourceScope} from './discovery-review-sources';
 import type {EvidenceObservation} from './discovery-editorial-authority';

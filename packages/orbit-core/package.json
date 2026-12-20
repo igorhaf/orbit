@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.218",
+  "version": "1.19.227",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -881,6 +881,86 @@
       {
         "source": "src/execution/registries.ts",
         "target": "apps/api/src/execution/registries.ts"
+      },
+      {
+        "source": "src/domain/plugin-manifest.ts",
+        "target": "apps/api/src/domain/plugin-manifest.ts"
+      },
+      {
+        "source": "src/execution/editorial-authorization-generation.ts",
+        "target": "apps/api/src/execution/editorial-authorization-generation.ts",
+        "runtimes": [
+          "dev",
+          "rumo",
+          "gastro-oceanica"
+        ]
+      },
+      {
+        "source": "src/execution/editorial-plugin-settings-orchestration.ts",
+        "target": "apps/api/src/execution/editorial-plugin-settings-orchestration.ts",
+        "runtimes": [
+          "dev",
+          "rumo",
+          "gastro-oceanica"
+        ]
+      },
+      {
+        "source": "src/execution/editorial-plugin-settings-writer.ts",
+        "target": "apps/api/src/execution/editorial-plugin-settings-writer.ts",
+        "runtimes": [
+          "dev",
+          "rumo",
+          "gastro-oceanica"
+        ]
+      },
+      {
+        "source": "src/execution/editorial-plugin-settings-recovery.ts",
+        "target": "apps/api/src/execution/editorial-plugin-settings-recovery.ts",
+        "runtimes": [
+          "dev",
+          "rumo",
+          "gastro-oceanica"
+        ]
+      },
+      {
+        "source": "src/ports/operational-memory.ts",
+        "target": "apps/api/src/ports/operational-memory.ts"
+      },
+      {
+        "source": "src/application/operational-memory.ts",
+        "target": "apps/api/src/application/operational-memory.ts"
+      },
+      {
+        "source": "src/domain/development-facet.ts",
+        "target": "apps/api/src/domain/development-facet.ts"
+      },
+      {
+        "source": "src/domain/write-scope.ts",
+        "target": "apps/api/src/domain/write-scope.ts"
+      },
+      {
+        "source": "src/ports/execution-run-store.ts",
+        "target": "apps/api/src/ports/execution-run-store.ts"
+      },
+      {
+        "source": "src/ports/synchronous-cpu-meter.ts",
+        "target": "apps/api/src/ports/synchronous-cpu-meter.ts"
+      },
+      {
+        "source": "src/adapters/thread-cpu-meter.ts",
+        "target": "apps/api/src/adapters/thread-cpu-meter.ts"
+      },
+      {
+        "source": "src/application/discovery-capture.ts",
+        "target": "apps/api/src/application/discovery-capture.ts"
+      },
+      {
+        "source": "src/application/plugin-registry.ts",
+        "target": "apps/api/src/application/plugin-registry.ts"
+      },
+      {
+        "source": "src/ports/plugin-registry.ts",
+        "target": "apps/api/src/ports/plugin-registry.ts"
       },
       {
         "source": "src/execution/run-repository.ts",

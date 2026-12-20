@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "rumo",
   "directory": "Data Doc/Functional Catalog/rumo",
-  "sourceCommit": "22abb1156df05b8af7f659da7fc1d2685575ef1b",
-  "coreSourceVersion": "1.19.218",
+  "sourceCommit": "822d775de45c1cd668e4a5cd0e77d6c3a05cc7d0",
+  "coreSourceVersion": "1.19.227",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -2263,8 +2263,8 @@
       "contributions": {},
       "source": {
         "path": "products/rumo/app/apps/api/src/execution/registries.ts",
-        "line": 338,
-        "sha256": "ff8d69551e2cdc57722b3e8172f73733377ad4a07b98b5e97f88abdebb840c63"
+        "line": 66,
+        "sha256": "b52228fc34a4ad65110245c3d5108caa9b7ceac233f8b8b41801f1b61eba585c"
       },
       "sourceKind": "static-declaration",
       "routePolicies": []
@@ -5908,8 +5908,8 @@
         },
         {
           "path": "packages/orbit-core/src/application/knowledge-retrieval.ts",
-          "line": 137,
-          "sha256": "c27d6ee2f3850d7246cbe3b2b45cc285ed62c38939c48c4207fb34e4cacfa03f",
+          "line": 94,
+          "sha256": "c4547090a895b2ffaf071f85b9eb8962683d9e7833bdfd1b45812ef8de306d8e",
           "status": "current"
         }
       ],
@@ -5975,7 +5975,7 @@
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
           "line": 172,
-          "sha256": "affbff0d8a6fbeb3b363266d8be19a3e6e8ba6c7b2790061afd73d6e4a5214a3",
+          "sha256": "c89270e71b47a7d11ae6c9a6eaa690fa97ff3fea90b01e0ffb52a30a86ace9ba",
           "status": "current"
         },
         {
@@ -5993,7 +5993,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 89,
-          "sha256": "69af18bb63c6ef9d897e87865b429f697cdc9c9f31793759159d911eb75e2a22",
+          "sha256": "f6d4e77e5cab18fe4d041eb0747b6144eef1ada64b58cc899d6e63ecf56669ba",
           "status": "current"
         }
       ],
@@ -6010,13 +6010,13 @@
         {
           "path": "packages/orbit-core/src/orbit-architecture-prompt.ts",
           "line": 87,
-          "sha256": "ac2e51acf9c87a34adeacea50762bb923610f4fce51598e1325b6715278463da",
+          "sha256": "04d92e703010c19134db8899411831865995781d8e42331fc0355da3a9ff1b69",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
           "line": 173,
-          "sha256": "affbff0d8a6fbeb3b363266d8be19a3e6e8ba6c7b2790061afd73d6e4a5214a3",
+          "sha256": "c89270e71b47a7d11ae6c9a6eaa690fa97ff3fea90b01e0ffb52a30a86ace9ba",
           "status": "current"
         },
         {
@@ -6098,6 +6098,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "1e02ae65b7fe691453839c436471d1dff94fce1dee05d7cbd1a697605ce6c4bf",
-  "capturedAt": "2026-12-20T03:19:35.519Z"
+  "fingerprint": "ae814447b16924c54389996d3038185f8903ddad20008b142e41f3f6e6c62e25",
+  "capturedAt": "2026-12-20T05:04:17.587Z"
 }

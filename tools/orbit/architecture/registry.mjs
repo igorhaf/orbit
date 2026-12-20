@@ -32,7 +32,7 @@ const entries = [
   ['pcr','Project Context Registry','partial','packages/orbit-core/src/execution/project-registry.ts'],
   ['ce','Context Engine','partial','forge/app/apps/api/src/execution/context-builder.ts'],
   ['cc','Context Compiler','implemented','forge/app/apps/api/src/execution/context-compiler.ts'],
-  ['memory','Memory Engine','implemented','packages/orbit-core/src/execution/operational-memory.ts'],
+  ['memory','Memory Engine','implemented','packages/orbit-core/src/application/operational-memory.ts'],
   ['context_retention','Knowledge Retention','implemented','packages/orbit-core/src/execution/context-retention.ts'],
   ['discovery_journal','Discovery Journal','implemented','packages/orbit-core/src/execution/discovery-journal-host.ts'],
   ['discovery_review','Discovery Review','implemented','packages/orbit-core/src/execution/discovery-review-runtime.ts'],

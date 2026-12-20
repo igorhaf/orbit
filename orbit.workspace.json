@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.218",
+      "version": "1.19.227",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -934,6 +934,86 @@
         {
           "source": "src/execution/registries.ts",
           "target": "apps/api/src/execution/registries.ts"
+        },
+        {
+          "source": "src/domain/plugin-manifest.ts",
+          "target": "apps/api/src/domain/plugin-manifest.ts"
+        },
+        {
+          "source": "src/execution/editorial-authorization-generation.ts",
+          "target": "apps/api/src/execution/editorial-authorization-generation.ts",
+          "runtimes": [
+            "dev",
+            "rumo",
+            "gastro-oceanica"
+          ]
+        },
+        {
+          "source": "src/execution/editorial-plugin-settings-orchestration.ts",
+          "target": "apps/api/src/execution/editorial-plugin-settings-orchestration.ts",
+          "runtimes": [
+            "dev",
+            "rumo",
+            "gastro-oceanica"
+          ]
+        },
+        {
+          "source": "src/execution/editorial-plugin-settings-writer.ts",
+          "target": "apps/api/src/execution/editorial-plugin-settings-writer.ts",
+          "runtimes": [
+            "dev",
+            "rumo",
+            "gastro-oceanica"
+          ]
+        },
+        {
+          "source": "src/execution/editorial-plugin-settings-recovery.ts",
+          "target": "apps/api/src/execution/editorial-plugin-settings-recovery.ts",
+          "runtimes": [
+            "dev",
+            "rumo",
+            "gastro-oceanica"
+          ]
+        },
+        {
+          "source": "src/ports/operational-memory.ts",
+          "target": "apps/api/src/ports/operational-memory.ts"
+        },
+        {
+          "source": "src/application/operational-memory.ts",
+          "target": "apps/api/src/application/operational-memory.ts"
+        },
+        {
+          "source": "src/domain/development-facet.ts",
+          "target": "apps/api/src/domain/development-facet.ts"
+        },
+        {
+          "source": "src/domain/write-scope.ts",
+          "target": "apps/api/src/domain/write-scope.ts"
+        },
+        {
+          "source": "src/ports/execution-run-store.ts",
+          "target": "apps/api/src/ports/execution-run-store.ts"
+        },
+        {
+          "source": "src/ports/synchronous-cpu-meter.ts",
+          "target": "apps/api/src/ports/synchronous-cpu-meter.ts"
+        },
+        {
+          "source": "src/adapters/thread-cpu-meter.ts",
+          "target": "apps/api/src/adapters/thread-cpu-meter.ts"
+        },
+        {
+          "source": "src/application/discovery-capture.ts",
+          "target": "apps/api/src/application/discovery-capture.ts"
+        },
+        {
+          "source": "src/application/plugin-registry.ts",
+          "target": "apps/api/src/application/plugin-registry.ts"
+        },
+        {
+          "source": "src/ports/plugin-registry.ts",
+          "target": "apps/api/src/ports/plugin-registry.ts"
         },
         {
           "source": "src/execution/run-repository.ts",
@@ -2927,7 +3007,7 @@
     {
       "id": "@orbit/observability-source",
       "path": "packages/orbit-observability",
-      "version": "1.0.45",
+      "version": "1.0.48",
       "files": [
         {
           "source": "src/contract.ts",
@@ -2982,12 +3062,20 @@
           "target": "apps/api/src/integration-observation-collector.ts"
         },
         {
+          "source": "src/integration-loss-journal.ts",
+          "target": "apps/api/src/integration-loss-journal.ts"
+        },
+        {
           "source": "src/integration-observation-collector.spec.ts",
           "target": "apps/api/src/integration-observation-collector.spec.ts"
         },
         {
           "source": "sql/migrations/331_integration_transport_observations.sql",
           "target": "apps/api/sql/migrations/331_integration_transport_observations.sql"
+        },
+        {
+          "source": "sql/migrations/333_integration_decode_cpu.sql",
+          "target": "apps/api/sql/migrations/333_integration_decode_cpu.sql"
         },
         {
           "source": "sql/migrations/332_integration_observation_coverage.sql",
@@ -2998,7 +3086,7 @@
     {
       "id": "@orbit/prompts-source",
       "path": "packages/orbit-prompts",
-      "version": "1.0.44",
+      "version": "1.0.46",
       "files": [
         {
           "source": "src/prompts.plugin.ts",

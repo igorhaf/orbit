@@ -485,6 +485,23 @@ export function contextTransferEventsSql(source:'forge'|'workspace'|'product'){
 const compactionCounterNames=['compactionOriginalEstimatedBytes','compactionDeliveredEstimatedBytes','compactionSavedEstimatedBytes','compactionLexicalBlocks','compactionSemanticBlocks','compactionSemanticAttempts','compactionExcerptOriginalEstimatedBytes','compactionExcerptDeliveredEstimatedBytes'] as const;
 const retrievalCounterNames={lexical:['lexicalCandidates','lexicalCorpusBytes','lexicalCacheHits','lexicalCacheMisses','lexicalSelectedChunks','semanticSelectionReplays'],semantic:['embeddingCacheHits','embeddingCacheMisses','embeddingRequests','embeddingPassages','embeddingQueries']} as const;
 export type CompactionCounters=Record<string,{sum:number|null;known:number;latest:number|null;latestAt:string}>;
+
+/** Keep the version-1 remote counter shape readable by existing Forge instances.
+ * The additive resource field is combined by consumers that understand it. */
+export function remoteOperationCounterProjection(kind:'retrieval'|'integration'){
+  const counters=`${kind}_buckets.counters`,key=kind==='retrieval'?lexicalCpuCounter:integrationCpuCounter;
+  return `CASE WHEN ${counters} IS NOT NULL THEN jsonb_build_object('operationCounters',${counters}-'${key}')||CASE WHEN ${counters} ? '${key}' THEN jsonb_build_object('resourceCounters',jsonb_build_object('${key}',${counters}->'${key}')) ELSE '{}'::jsonb END ELSE '{}'::jsonb END`;
+}
+export function mergeRemoteResourceCounters(base:unknown,resource:unknown,events:number,component:string):unknown{
+  if(resource===undefined)return base;
+  const key=component==='lexical'?lexicalCpuCounter:isObservedIntegrationComponent(component)&&component!=='olx_browser'&&component!=='integration_collector'?integrationCpuCounter:null;
+  if(!key||!base||typeof base!=='object'||Array.isArray(base)||Object.hasOwn(base,key))return null;
+  const normalized=normalizeNamedCounters(resource,events,[key]);
+  return normalized?{...base,...normalized}:null;
+}
+
+const lexicalCpuCounter='lexicalThreadCpuMicros';
+const integrationCpuCounter='providerDecodeCpuMicros';
 const integrationCounterNames=['providerHttpRequests','providerRetryAttempts','providerRequestBodyBytes','providerResponseBodyBytes','providerHttp2xx','providerHttp3xx','providerHttp4xx','providerHttp5xx','providerNoResponse'] as const;
 const browserCounters=['browserPublished','browserIntervention','browserFailed','browserInconclusive'] as const;
 const lossCounters=['collectorOverloadLosses','collectorInvalidReceipts','collectorShutdownLosses','collectorUnconfirmedWrites'] as const;
@@ -496,7 +513,7 @@ export function normalizeIntegrationCounters(raw:unknown,events:number,component
     const total=names.reduce((sum,name)=>sum+Number(counters[name].sum),0);
     return component==='olx_browser'?total===events?counters:null:total>=events?counters:null;
   }
-  const counters=normalizeNamedCounters(raw,events,integrationCounterNames);
+  const counters=normalizeNamedCounters(raw,events,raw&&typeof raw==='object'&&Object.hasOwn(raw,integrationCpuCounter)?[...integrationCounterNames,integrationCpuCounter]:integrationCounterNames);
   if(!counters||counters.providerHttpRequests.known!==events||counters.providerHttpRequests.sum!==events)return null;
   for(const name of ['providerRetryAttempts','providerHttp2xx','providerHttp3xx','providerHttp4xx','providerHttp5xx','providerNoResponse']){
     if(counters[name].known!==events||Number(counters[name].sum)>events)return null;
@@ -520,12 +537,12 @@ export function integrationTransportWindowCtes(){
   const lossId=id.replace('_integration_transport:','_integration_loss:');
   return `integration_receipts AS (
     SELECT f.product,f.component,f.id,f.observed_at,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,f.observed_at) AS bucket,
-      r.attempt,r.status_code,r.request_bytes,r.response_bytes,r.operation_result
+      r.attempt,r.status_code,r.request_bytes,r.response_bytes,r.operation_result,r.decode_cpu_micros
     FROM filtered f JOIN integration_transport_observations r ON r.id=${id} AND r.component=f.component
   ), integration_counter_values AS (
     SELECT product,component,id,observed_at,bucket,entry.key,entry.value FROM integration_receipts
     CROSS JOIN LATERAL (VALUES ('providerHttpRequests',1::bigint),('providerRetryAttempts',(attempt>1)::int::bigint),
-      ('providerRequestBodyBytes',request_bytes),('providerResponseBodyBytes',response_bytes),
+      ('providerRequestBodyBytes',request_bytes),('providerResponseBodyBytes',response_bytes),('providerDecodeCpuMicros',decode_cpu_micros),
       ('providerHttp2xx',COALESCE(status_code BETWEEN 200 AND 299,false)::int::bigint),
       ('providerHttp3xx',COALESCE(status_code BETWEEN 300 AND 399,false)::int::bigint),
       ('providerHttp4xx',COALESCE(status_code BETWEEN 400 AND 499,false)::int::bigint),
@@ -550,7 +567,8 @@ export function normalizeCompactionCounters(raw:unknown,events:number):Compactio
   return normalizeNamedCounters(raw,events,compactionCounterNames);
 }
 export function normalizeRetrievalCounters(raw:unknown,events:number,component:'lexical'|'semantic'):CompactionCounters|null{
-  return normalizeNamedCounters(raw,events,retrievalCounterNames[component]);
+  const names=retrievalCounterNames[component];
+  return normalizeNamedCounters(raw,events,component==='lexical'&&raw&&typeof raw==='object'&&Object.hasOwn(raw,lexicalCpuCounter)?[...names,lexicalCpuCounter]:names);
 }
 function normalizeNamedCounters(raw:unknown,events:number,names:readonly string[]):CompactionCounters|null{
   if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
@@ -577,6 +595,10 @@ export function retrievalWindowCtes(){
       CASE WHEN jsonb_typeof(entry.value)='number' AND entry.value #>> '{}' ~ '^([0-9]{1,9}|1000000000)$' THEN (entry.value #>> '{}')::bigint END AS value
     FROM retrieval_receipts CROSS JOIN LATERAL jsonb_each(counters) entry
     WHERE (component='lexical' AND entry.key IN (${names('lexical')})) OR (component='semantic' AND entry.key IN (${names('semantic')}))
+    UNION ALL
+    SELECT product,component,id,observed_at,bucket,'lexicalThreadCpuMicros',
+      CASE WHEN jsonb_typeof(counters->'lexicalThreadCpuMicros')='number' AND counters->>'lexicalThreadCpuMicros' ~ '^([0-9]{1,9}|1000000000)$' THEN (counters->>'lexicalThreadCpuMicros')::bigint END
+    FROM retrieval_receipts WHERE component='lexical'
   ), retrieval_counter_sums AS (
     SELECT product,component,bucket,key,jsonb_build_object('sum',sum(value),'known',count(value)::int,'latest',(array_agg(value ORDER BY observed_at DESC,id DESC))[1],'latestAt',max(observed_at)) AS metric
     FROM retrieval_counter_values GROUP BY product,component,bucket,key

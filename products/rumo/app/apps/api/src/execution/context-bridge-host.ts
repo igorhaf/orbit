@@ -10,7 +10,7 @@ import type {ContextCompilerPolicy} from './context-compiler';
 import type {ProjectRegistry,Project} from './project-registry';
 import {relevantPluginSources} from './context-runtime';
 import {contextTechnicalState} from './context-technical-state';
-import type {PluginRegistry} from './registries';
+import type {PluginCatalogPort} from '../ports/plugin-registry';
 import {currentWorkspaceWriteLease,assertWorkspaceWriteCoverage,type WorkspaceWriteLease} from './workspace-coordinator';
 import {bindActiveIsolatedCheckout} from './isolated-checkout';
 import {currentIsolatedExecution} from './isolated-execution-policy';
@@ -112,7 +112,7 @@ async function localGitSeal(root:string,git:ContextObject|null):Promise<string>{
 
 type CurrentCard={id:string;card_revision:number;workspace_id?:string|null;title:string|null;description:string|null};
 type BridgeAuthority=Pick<WorkspaceWriteLease,'owner'|'signal'|'assertActive'>;
-export type OpenContextBridgeInput={db:ContextQueryClient;projects:ProjectRegistry;plugins:PluginRegistry;record:StoredContextManifest;project:Project;signal:AbortSignal;card:()=>Promise<CurrentCard>} & (
+export type OpenContextBridgeInput={db:ContextQueryClient;projects:ProjectRegistry;plugins:PluginCatalogPort;record:StoredContextManifest;project:Project;signal:AbortSignal;card:()=>Promise<CurrentCard>} & (
   {lease:WorkspaceWriteLease;workerId:string;remote?:never}|{remote:BridgeAuthority;lease?:never;workerId?:never});
 /** Host-only authorization/observation. The adapter receives only a bound exchange closure. */
 export async function openContextBridge(input:OpenContextBridgeInput){

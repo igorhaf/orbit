@@ -4,7 +4,7 @@ import type {
   TextAssistance, UntrustedTextAssistance, PromptExecutor,
 } from '../ai-port';
 import type {ContextBridgeExecutorHandle} from '../../execution/context-bridge';
-import {prepareCodexContextBridge} from '../../execution/codex-context-bridge';
+import {CodexMcpDiagnostics,prepareCodexContextBridge} from '../../execution/codex-context-bridge';
 import {prepareContextDelivery,scopedPromptInstruction,type ContextDeliveryContract} from '../../execution/context-delivery';
 import {currentIsolatedExecution,assertIsolatedExecutionRoot,isolatedCodexPolicy,assertIsolatedChecks,isolatedProcessEnvironment} from '../../execution/isolated-execution-policy';
 import { extractPromptQuestion } from '../../prompt-question';
@@ -59,7 +59,7 @@ export function parseCodexProviderUsage(line:string):CodexProviderUsage|null {
 }
 export const UNTRUSTED_TEXT_TOOL_ARGS=['--disable','shell_tool','--disable','unified_exec','--disable','code_mode','--disable','code_mode_tool_search','--disable','code_mode_host'] as const;
 export type InteractiveThreadUsage=UsageCounts&{reasoningOutput:number;cacheWriteInput:number|null};
-export type AssistanceBudgetReceipt={schemaVersion:1;stage:'assist-text'|'assist-untrusted-text'|'interactive-planning';estimator:'utf8-text-bytes-upper-bound/1'|'utf8-visible-planning-context/1';policy:Omit<ReturnType<typeof assistanceArchitecturePolicy>,'text'>;inputEstimate:number;outputReserve:number;imageBytes:number;state:'planned'|'finished'|'rejected_before_dispatch';usage:ExecutionUsage|null;interactive?:{threadReference:string;turnReference:string|null;providerTotal:InteractiveThreadUsage|null;observedReasoningOutput:number|null;observedCacheWriteInput:number|null}};
+export type AssistanceBudgetReceipt={schemaVersion:1;stage:'assist-text'|'assist-untrusted-text'|'interactive-planning';estimator:'utf8-text-bytes-upper-bound/1'|'utf8-visible-planning-context/1';policy:Omit<ReturnType<typeof assistanceArchitecturePolicy>,'text'>;inputEstimate:number;outputReserve:number;imageBytes:number;state:'planned'|'finished'|'rejected_before_dispatch';usage:ExecutionUsage|null;interactive?:{threadReference:string;turnReference:string|null;providerTotal:InteractiveThreadUsage|null;observedReasoningOutput:number|null;observedCacheWriteInput:number|null;budgetInterrupt?:'not_requested'|'requested'|'acknowledged'|'rejected'|'after_finish'}};
 export type AiActivityEvent=AiActivityContext&{id:string;status:'running'|'success'|'error';updatedAt:string;content?:string|null;providerUsage?:CodexProviderUsage|null;budgetReceipt?:AssistanceBudgetReceipt};
 export const codexErrorMessage=(detail:string) => {
   if (detail === 'A execução perdeu a autorização antes do despacho ao Codex.') return detail;
@@ -329,6 +329,7 @@ export class CodexAiService implements TextAssistance, UntrustedTextAssistance, 
         child.stdin?.on('error', () => { /* The Codex process may exit before consuming the prompt. */ });
         child.stdin?.end(envelope);
         let stderr = '';
+        const mcpDiagnostics=mcp?new CodexMcpDiagnostics():undefined;
         let stdout = '';
         let receivedOutputDelta=false;
         const streamedItems=new Map<string,string>();
@@ -424,10 +425,11 @@ export class CodexAiService implements TextAssistance, UntrustedTextAssistance, 
             else if(update&&!update.fileChanges&&!update.activity)progress?.(update.message.slice(0,2000));
           }
         });
-        child.stderr?.on('data', (chunk: Buffer) => { armIdleTimeout();stderr = (stderr + chunk.toString()).slice(-2000); });
+        child.stderr?.on('data', (chunk: Buffer) => { armIdleTimeout();const text=chunk.toString();stderr = (stderr + text).slice(-2000);mcpDiagnostics?.add(text); });
         child.on('error', error => {console.error('[CodexAi] Falha ao iniciar o processo.',redact(error.message));finish(error)});
         child.on('close', code => {
           if(stdout){const usage=onUsage&&parseCodexProviderUsage(stdout);if(usage)onUsage?.(usage);if(onBudgetEvent){try{onBudgetEvent(JSON.parse(stdout))}catch{/* O provedor pode encerrar com uma linha incompleta. */}}}
+          for(const diagnostic of mcpDiagnostics?.finish()||[])progress?.(`Diagnóstico MCP: ${diagnostic}`);
           if(timedOut)finish(new Error(timeoutMessage));
           else if (code === 0) finish();
           else finish(new Error(stderr || 'O Codex não conseguiu concluir a solicitação.'));

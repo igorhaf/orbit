@@ -1,0 +1,722 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T04:31:38.423880+00:00",
+  "baselineCommit": "822d775de45c1cd668e4a5cd0e77d6c3a05cc7d0",
+  "versions": {
+    "core": "1.19.223",
+    "ui": "1.5.1"
+  },
+  "before": {
+    "classified": 3390,
+    "unclassified": 979,
+    "roles": {
+      "infrastructure": 978,
+      "ports": 155,
+      "domain": 156,
+      "adapters": 234,
+      "declarations": 103,
+      "application": 89,
+      "api": 24,
+      "test": 829,
+      "presentation": 748,
+      "engineering": 74
+    },
+    "authorities": {
+      "reviewed-source-role": 984,
+      "explicit-type-module": 23,
+      "forwarding-source-role": 5,
+      "declared-directory": 55,
+      "controller-entrypoint": 24,
+      "typescript-declaration": 27,
+      "test-source-convention": 829,
+      "framework-view-source": 604,
+      "stylesheet-source": 7,
+      "reviewed-data-source": 1,
+      "development-tool-source": 74,
+      "architecture-registry-projection": 1,
+      "database-migration-source": 733,
+      "version-contract-metadata": 5,
+      "reviewed-host-process": 10,
+      "database-schema-source": 8
+    }
+  },
+  "after": {
+    "classified": 3791,
+    "unclassified": 583,
+    "roles": {
+      "engineering": 101,
+      "infrastructure": 1121,
+      "ports": 163,
+      "domain": 177,
+      "adapters": 341,
+      "api": 47,
+      "declarations": 130,
+      "application": 112,
+      "test": 834,
+      "presentation": 765
+    },
+    "authorities": {
+      "runtime-build-tooling": 19,
+      "reviewed-source-role": 1351,
+      "explicit-type-module": 23,
+      "forwarding-source-role": 10,
+      "declared-directory": 60,
+      "controller-entrypoint": 24,
+      "typescript-declaration": 27,
+      "test-source-convention": 829,
+      "framework-view-source": 604,
+      "stylesheet-source": 7,
+      "runtime-host-configuration": 5,
+      "reviewed-data-source": 1,
+      "development-tool-source": 74,
+      "architecture-registry-projection": 1,
+      "database-migration-source": 733,
+      "version-contract-metadata": 5,
+      "reviewed-host-process": 10,
+      "database-schema-source": 8
+    }
+  },
+  "unclassifiedGroupsBefore": 341,
+  "unclassifiedGroupsAfter": 179,
+  "reviewedRoles": {
+    "packages/orbit-core/src/access/board-membership.ts": "domain",
+    "packages/orbit-core/src/cloudflare-tunnel/redaction.ts": "domain",
+    "packages/orbit-core/src/plugins/plugin-settings-policy.ts": "domain",
+    "products/gastro-oceanica/app/apps/api/src/gastro-ai-policy.ts": "domain",
+    "products/gastro-oceanica/app/apps/api/src/plugins/plugin-settings-policy.ts": "domain",
+    "products/rumo/app/apps/api/src/plugins/finance-engine.ts": "domain",
+    "packages/orbit-core/src/execution/process-resource-contract.ts": "ports",
+    "packages/orbit-core/src/plugins/external-project-spider/spider-contract.ts": "ports",
+    "packages/orbit-core/src/calendar/source-registry.ts": "application",
+    "packages/orbit-core/src/mail/provider-registry.ts": "application",
+    "packages/orbit-prompts/src/card-prompt-material.ts": "application",
+    "packages/orbit-prompts/src/assistant-engine.ts": "application",
+    "packages/orbit-core/src/managed-backup.ts": "adapters",
+    "packages/orbit-core/src/delivery/git-service.ts": "adapters",
+    "packages/orbit-core/src/calendar/microsoft-graph.ts": "adapters",
+    "packages/orbit-core/src/delivery/controller.ts": "api",
+    "packages/orbit-core/src/delivery/handlers.ts": "adapters",
+    "packages/orbit-core/src/vault-crypto.ts": "adapters",
+    "packages/orbit-core/src/alexa-orbit/alexa-orbit.plugin.ts": "adapters",
+    "packages/orbit-core/src/mail/connection-client.ts": "adapters",
+    "packages/orbit-core/src/cloudflare-tunnel/cloudflared-adapter.ts": "adapters",
+    "packages/orbit-core/src/calendar/microsoft-teams.plugin.ts": "adapters",
+    "packages/orbit-core/src/mail/gmail.plugin.ts": "adapters",
+    "packages/orbit-core/src/mail/outlook-mail.plugin.ts": "adapters",
+    "packages/orbit-core/src/alexa-orbit/security.ts": "adapters",
+    "packages/orbit-core/src/calendar/orbit-card-provider.ts": "adapters",
+    "packages/orbit-core/src/request-validation.ts": "adapters",
+    "packages/orbit-core/src/security/secure-https-target.ts": "adapters",
+    "packages/orbit-core/src/alexa-orbit/body-parser.ts": "adapters",
+    "packages/orbit-core/src/plugins/codex-ide/forge-run-gateway.ts": "adapters",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/api-connection.ts": "adapters",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts": "adapters",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts": "adapters",
+    "workspace/app/apps/api/src/plugins/codex-ide/forge-gateway.client.ts": "adapters",
+    "products/rumo/app/apps/api/src/plugins/rumo-cards-host.adapter.ts": "adapters",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts": "adapters",
+    "workspace/app/apps/api/src/architecture-observability.ts": "api",
+    "forge/app/apps/api/src/plugins/codex-ide/transport.ts": "adapters",
+    "forge/app/apps/api/src/product-observability-client.ts": "adapters",
+    "products/rumo/app/apps/api/src/plugins/pluggy-client.ts": "adapters",
+    "workspace/app/apps/api/src/plugins/environment-management/delivery-adapter.ts": "adapters",
+    "workspace/app/apps/api/src/plugins/environment-management/runtime/spider-operations.ts": "adapters",
+    "forge/app/apps/api/src/plugins/codex-ide/forge-gateway.ts": "adapters",
+    "forge/app/apps/api/src/plugins/external-project-spider/operations-auth.ts": "adapters",
+    "products/rumo/app/apps/api/src/plugins/pluggy-webhooks.ts": "adapters",
+    "packages/orbit-core/src/credential-store.ts": "infrastructure",
+    "packages/orbit-core/src/delivery/management.ts": "infrastructure",
+    "packages/orbit-core/src/backup.ts": "infrastructure",
+    "packages/orbit-core/src/execution/discovery-editorial-policy-store.ts": "infrastructure",
+    "packages/orbit-core/src/cloudflare-tunnel/process-manager.ts": "infrastructure",
+    "packages/orbit-core/src/migrate-integration-credentials.ts": "infrastructure",
+    "packages/orbit-core/src/migrate.ts": "infrastructure",
+    "packages/orbit-core/src/calendar/microsoft-subscriptions.ts": "infrastructure",
+    "packages/orbit-core/src/codex-limits.ts": "infrastructure",
+    "packages/orbit-cards/src/notebook-card.ts": "infrastructure",
+    "packages/orbit-core/src/plugins/notebooks-service.ts": "infrastructure",
+    "packages/orbit-core/src/data-protector.ts": "infrastructure",
+    "packages/orbit-core/src/seed.ts": "infrastructure",
+    "packages/orbit-core/src/plugins/records/documents.ts": "infrastructure",
+    "packages/orbit-core/src/execution/context-bridge-peer.ts": "infrastructure",
+    "packages/orbit-core/src/plugins/ai/knowledge-retention.ts": "infrastructure",
+    "packages/orbit-core/src/migrations.ts": "infrastructure",
+    "packages/orbit-core/src/access/login-history.ts": "infrastructure",
+    "packages/orbit-core/src/plugins/card-facet-proposals.ts": "infrastructure",
+    "packages/orbit-core/src/google-drive-backup.ts": "infrastructure",
+    "packages/orbit-core/src/comments/comment-bundle.ts": "infrastructure",
+    "products/gastro-oceanica/app/apps/api/scripts/seed-gastro-demo.ts": "infrastructure",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts": "infrastructure",
+    "workspace/app/apps/api/src/plugins/environment-management/runtime/host-monitor.ts": "infrastructure",
+    "packages/orbit-core/src/plugins/board-views/board-view.plugins.ts": "declarations",
+    "packages/orbit-core/src/plugins/environment-management/environment-management.plugin.ts": "declarations",
+    "packages/orbit-core/src/plugins/codex-ide/codex-ide.plugin.ts": "declarations",
+    "forge/app/apps/api/src/plugins/external-project-spider/definition.ts": "declarations",
+    "forge/app/apps/api/src/plugins/environment-management/environment-management-config.ts": "declarations",
+    "forge/app/apps/api/src/runtime-identity.ts": "declarations",
+    "products/gastro-oceanica/app/apps/api/src/runtime-identity.ts": "declarations",
+    "products/rumo/app/apps/api/src/plugins/external-project-spider/definition.ts": "declarations",
+    "products/rumo/app/apps/api/src/plugins/rumo-cards.ts": "declarations",
+    "products/rumo/app/apps/api/src/runtime-identity.ts": "declarations",
+    "workspace/app/apps/api/src/plugins/environment-management/environment-management-config.ts": "declarations",
+    "workspace/app/apps/api/src/runtime-identity.ts": "declarations",
+    "forge/app/apps/api/src/plugins/annotations/definition.ts": "declarations",
+    "products/gastro-oceanica/app/apps/api/src/plugins/annotations/definition.ts": "declarations",
+    "products/gastro-oceanica/app/apps/api/src/plugins/gastro-units/definition.ts": "declarations",
+    "products/rumo/app/apps/api/src/plugins/rumo-settings.ts": "declarations",
+    "workspace/app/apps/api/src/plugins/workspace-settings.ts": "declarations",
+    "forge/app/apps/api/src/plugins/external-project-spider/operations-route.ts": "declarations",
+    "products/gastro-oceanica/app/apps/api/src/professional-profile-catalog.ts": "declarations",
+    "packages/orbit-core/src/plugins/records/audit.ts": "api",
+    "packages/orbit-core/src/access/route-policy-audit.ts": "api",
+    "forge/app/apps/api/src/access/access.ts": "api",
+    "products/rumo/app/apps/api/src/access/access.ts": "api",
+    "products/gastro-oceanica/app/apps/api/src/access/access.ts": "api",
+    "workspace/app/apps/api/src/access/access.ts": "api",
+    "packages/orbit-prompts/src/operational-agent-host.ts": "api",
+    "packages/orbit-ui/src/lib/execution.ts": "presentation",
+    "forge/app/apps/web/components/branding-defaults.ts": "presentation",
+    "products/gastro-oceanica/app/apps/web/components/branding-defaults.ts": "presentation",
+    "products/rumo/app/apps/web/components/branding-defaults.ts": "presentation",
+    "workspace/app/apps/web/plugins/environment-management/architecture-graph.ts": "presentation",
+    "forge/app/apps/web/plugins/codex-ide/types.ts": "presentation",
+    "products/gastro-oceanica/app/apps/web/components/clinical-template-validation.ts": "presentation",
+    "products/gastro-oceanica/app/apps/web/lib/gastro-report-period.ts": "presentation",
+    "products/gastro-oceanica/app/apps/web/lib/gastro-role-presets.ts": "presentation",
+    "products/gastro-oceanica/app/apps/web/plugins/records/encounter-timer.ts": "presentation",
+    "products/rumo/app/apps/web/app/assistant/session-state.ts": "presentation",
+    "packages/orbit-core/src/dev-watch-core.mjs": "engineering",
+    "packages/orbit-core/src/integration-test-db.ts": "test",
+    "workspace/app/apps/api/src/card-facet-backfill.ts": "engineering",
+    "workspace/app/apps/api/src/card-facet-dual-backfill.ts": "engineering",
+    "workspace/app/apps/api/src/gastro-impact-backfill.ts": "engineering",
+    "packages/orbit-core/src/orbit-architecture-prompt.ts": "domain",
+    "packages/orbit-cards/src/cards-crud.ts": "infrastructure",
+    "packages/orbit-cards/src/cards-lists.ts": "infrastructure",
+    "packages/orbit-cards/src/cards-update.ts": "infrastructure",
+    "packages/orbit-core/src/plugins/trello/trello-sync.service.ts": "adapters",
+    "packages/orbit-core/src/plugins/external-project-spider/web-workflow.ts": "adapters",
+    "packages/orbit-core/src/execution/orbit-automation.ts": "adapters",
+    "packages/orbit-core/src/execution/editorial-authorization-generation.ts": "infrastructure",
+    "packages/orbit-core/src/execution/editorial-plugin-settings-writer.ts": "infrastructure",
+    "workspace/app/apps/api/src/plugins/codex-ide/transport.ts": "adapters",
+    "workspace/app/apps/web/plugins/codex-ide/reconciliation-execution.ts": "presentation",
+    "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts": "presentation",
+    "forge/app/apps/api/src/plugins/codex-ide/undo.ts": "infrastructure",
+    "workspace/app/apps/api/src/plugins/codex-ide/undo.ts": "infrastructure"
+  },
+  "reviewedPhysicalSites": 401,
+  "projectionEquality": [
+    {
+      "source": "packages/orbit-core/src/execution/editorial-authorization-generation.ts",
+      "sha256": "302c4800007d318e2d966fb186dc3237a30ae2b169634f926b5b9aefa27d5d12",
+      "sites": {
+        "dev": "forge/app/apps/api/src/execution/editorial-authorization-generation.ts",
+        "rumo": "products/rumo/app/apps/api/src/execution/editorial-authorization-generation.ts",
+        "gastro-oceanica": "products/gastro-oceanica/app/apps/api/src/execution/editorial-authorization-generation.ts"
+      }
+    },
+    {
+      "source": "packages/orbit-core/src/execution/editorial-plugin-settings-orchestration.ts",
+      "sha256": "e6263a6737e93a45cc3fecadc826ac6a4ce840d47980a69c8575d45045a4172c",
+      "sites": {
+        "dev": "forge/app/apps/api/src/execution/editorial-plugin-settings-orchestration.ts",
+        "rumo": "products/rumo/app/apps/api/src/execution/editorial-plugin-settings-orchestration.ts",
+        "gastro-oceanica": "products/gastro-oceanica/app/apps/api/src/execution/editorial-plugin-settings-orchestration.ts"
+      }
+    },
+    {
+      "source": "packages/orbit-core/src/execution/editorial-plugin-settings-writer.ts",
+      "sha256": "546da0573e7290f04b79fd385207ac044344be00fab04271916ba68424cb9428",
+      "sites": {
+        "dev": "forge/app/apps/api/src/execution/editorial-plugin-settings-writer.ts",
+        "rumo": "products/rumo/app/apps/api/src/execution/editorial-plugin-settings-writer.ts",
+        "gastro-oceanica": "products/gastro-oceanica/app/apps/api/src/execution/editorial-plugin-settings-writer.ts"
+      }
+    },
+    {
+      "source": "packages/orbit-core/src/execution/editorial-plugin-settings-recovery.ts",
+      "sha256": "4a6f3d2a864f90b40f8deb315ad42f6cfb0083a00aaf31eddddf634a735fd69f",
+      "sites": {
+        "dev": "forge/app/apps/api/src/execution/editorial-plugin-settings-recovery.ts",
+        "rumo": "products/rumo/app/apps/api/src/execution/editorial-plugin-settings-recovery.ts",
+        "gastro-oceanica": "products/gastro-oceanica/app/apps/api/src/execution/editorial-plugin-settings-recovery.ts"
+      }
+    }
+  ],
+  "efficiency": {
+    "manualSourcesBefore": 16,
+    "manualSourcesAfter": 4,
+    "repeatedSitesInDuplicateInventoryBefore": 43,
+    "repeatedSitesInDuplicateInventoryAfter": 35,
+    "remainingReviewGroupsBefore": 341,
+    "remainingReviewGroupsAfter": 179
+  },
+  "refactoring": {
+    "application": "packages/orbit-core/src/application/discovery-capture.ts",
+    "contract": "packages/orbit-core/src/execution/discovery-journal-contract.ts",
+    "adapter": "packages/orbit-core/src/execution/discovery-journal.ts",
+    "repository": "packages/orbit-core/src/execution/discovery-journal-repository.ts",
+    "changes": [
+      "Captura recebe política do host, autorização, observação e armazenamento por portas explícitas.",
+      "Hash, referências e tipos do repositório pertencem ao contrato público e são reexportados pelos caminhos históricos.",
+      "Preservadas as duas verificações de autorização, a nova checagem de política antes de persistir, códigos de erro e idempotência.",
+      "As quatro fontes editoriais idênticas são projetadas somente para Forge, Rumo e Gastro, seus consumidores anteriores."
+    ]
+  },
+  "pendingCandidateEdges": [
+    {
+      "from": "forge/app/apps/api/src/execution/context-builder.ts",
+      "to": "forge/app/apps/api/src/execution/operational-memory.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/operational-memory.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/execution-decision.ts",
+      "to": "forge/app/apps/api/src/plugins/card-facet-store.ts",
+      "canonicalTarget": "packages/orbit-core/src/plugins/card-facet-store.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/execution.service.ts",
+      "to": "forge/app/apps/api/src/orbit-events.ts",
+      "canonicalTarget": "packages/orbit-core/src/orbit-events.ts",
+      "candidateRole": "adapters"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/execution.service.ts",
+      "to": "forge/app/apps/api/src/plugins/card-facet-store.ts",
+      "canonicalTarget": "packages/orbit-core/src/plugins/card-facet-store.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/execution.service.ts",
+      "to": "forge/app/apps/api/src/execution/operational-memory.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/operational-memory.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/execution.service.ts",
+      "to": "forge/app/apps/api/src/execution/run-repository.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/run-repository.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/execution.service.ts",
+      "to": "forge/app/apps/api/src/execution/runtime-code-policy.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+      "candidateRole": "adapters"
+    },
+    {
+      "from": "forge/app/apps/api/src/execution/execution.service.ts",
+      "to": "forge/app/apps/api/src/execution/workspace-run-repository.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/workspace-run-repository.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "forge/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "forge/app/apps/api/src/execution/operational-memory.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/operational-memory.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/context-builder.ts",
+      "to": "packages/orbit-core/src/execution/operational-memory.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/operational-memory.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/execution-decision.ts",
+      "to": "packages/orbit-core/src/plugins/card-facet-store.ts",
+      "canonicalTarget": "packages/orbit-core/src/plugins/card-facet-store.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/execution.service.ts",
+      "to": "packages/orbit-core/src/orbit-events.ts",
+      "canonicalTarget": "packages/orbit-core/src/orbit-events.ts",
+      "candidateRole": "adapters"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/execution.service.ts",
+      "to": "packages/orbit-core/src/plugins/card-facet-store.ts",
+      "canonicalTarget": "packages/orbit-core/src/plugins/card-facet-store.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/execution.service.ts",
+      "to": "packages/orbit-core/src/execution/operational-memory.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/operational-memory.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/execution.service.ts",
+      "to": "packages/orbit-core/src/execution/run-repository.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/run-repository.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/execution.service.ts",
+      "to": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+      "candidateRole": "adapters"
+    },
+    {
+      "from": "packages/orbit-core/src/execution/execution.service.ts",
+      "to": "packages/orbit-core/src/execution/workspace-run-repository.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/workspace-run-repository.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/context-builder.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/operational-memory.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/operational-memory.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/execution-decision.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/plugins/card-facet-store.ts",
+      "canonicalTarget": "packages/orbit-core/src/plugins/card-facet-store.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/orbit-events.ts",
+      "canonicalTarget": "packages/orbit-core/src/orbit-events.ts",
+      "candidateRole": "adapters"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/plugins/card-facet-store.ts",
+      "canonicalTarget": "packages/orbit-core/src/plugins/card-facet-store.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/operational-memory.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/operational-memory.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/run-repository.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/run-repository.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/runtime-code-policy.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+      "candidateRole": "adapters"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/workspace-run-repository.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/workspace-run-repository.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/gastro-oceanica/app/apps/api/src/execution/operational-memory.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/operational-memory.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/context-builder.ts",
+      "to": "products/rumo/app/apps/api/src/execution/operational-memory.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/operational-memory.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/execution-decision.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/card-facet-store.ts",
+      "canonicalTarget": "packages/orbit-core/src/plugins/card-facet-store.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/execution.service.ts",
+      "to": "products/rumo/app/apps/api/src/orbit-events.ts",
+      "canonicalTarget": "packages/orbit-core/src/orbit-events.ts",
+      "candidateRole": "adapters"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/execution.service.ts",
+      "to": "products/rumo/app/apps/api/src/plugins/card-facet-store.ts",
+      "canonicalTarget": "packages/orbit-core/src/plugins/card-facet-store.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/execution.service.ts",
+      "to": "products/rumo/app/apps/api/src/execution/operational-memory.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/operational-memory.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/execution.service.ts",
+      "to": "products/rumo/app/apps/api/src/execution/run-repository.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/run-repository.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/execution.service.ts",
+      "to": "products/rumo/app/apps/api/src/execution/runtime-code-policy.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+      "candidateRole": "adapters"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/execution/execution.service.ts",
+      "to": "products/rumo/app/apps/api/src/execution/workspace-run-repository.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/workspace-run-repository.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "products/rumo/app/apps/api/src/execution/operational-memory.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/operational-memory.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/context-builder.ts",
+      "to": "workspace/app/apps/api/src/execution/operational-memory.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/operational-memory.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/execution-decision.ts",
+      "to": "workspace/app/apps/api/src/plugins/card-facet-store.ts",
+      "canonicalTarget": "packages/orbit-core/src/plugins/card-facet-store.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/execution.service.ts",
+      "to": "workspace/app/apps/api/src/orbit-events.ts",
+      "canonicalTarget": "packages/orbit-core/src/orbit-events.ts",
+      "candidateRole": "adapters"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/execution.service.ts",
+      "to": "workspace/app/apps/api/src/plugins/card-facet-store.ts",
+      "canonicalTarget": "packages/orbit-core/src/plugins/card-facet-store.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/execution.service.ts",
+      "to": "workspace/app/apps/api/src/execution/operational-memory.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/operational-memory.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/execution.service.ts",
+      "to": "workspace/app/apps/api/src/execution/run-repository.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/run-repository.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/execution.service.ts",
+      "to": "workspace/app/apps/api/src/execution/runtime-code-policy.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/runtime-code-policy.ts",
+      "candidateRole": "adapters"
+    },
+    {
+      "from": "workspace/app/apps/api/src/execution/execution.service.ts",
+      "to": "workspace/app/apps/api/src/execution/workspace-run-repository.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/workspace-run-repository.ts",
+      "candidateRole": "infrastructure"
+    },
+    {
+      "from": "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.ts",
+      "to": "workspace/app/apps/api/src/execution/operational-memory.ts",
+      "canonicalTarget": "packages/orbit-core/src/execution/operational-memory.ts",
+      "candidateRole": "infrastructure"
+    }
+  ],
+  "validation": {
+    "focusedTests": {
+      "tests": 30,
+      "pass": 30,
+      "fail": 0,
+      "skipped": 0
+    },
+    "catalogTests": {
+      "tests": 25,
+      "pass": 25,
+      "fail": 0,
+      "skipped": 0
+    },
+    "forgeTypecheck": "passed",
+    "postgres": {
+      "results": [
+        {
+          "status": "passed",
+          "postgresVersion": "180007",
+          "isolated": true,
+          "visibleCards": 5,
+          "visibleEdges": 5,
+          "excludedCards": 6,
+          "crossProductReferenceOnly": true,
+          "domainQueries": 2,
+          "retrievalCaptures": 2,
+          "searchCaptures": 2,
+          "accessChecks": 98,
+          "scopedResult": true,
+          "versionedFacet": true,
+          "historicalRun": true,
+          "budgetLedger": true,
+          "compiler": true,
+          "bridgeSearch": true,
+          "staleRejected": true,
+          "revocationRejected": true,
+          "impact": true
+        },
+        {
+          "evidenceReferences": 3,
+          "uniqueSourcesPerObservation": 1,
+          "postgresVersion": "180007",
+          "isolated": true,
+          "independentApproval": true,
+          "policyActivation": true,
+          "policyConflict": true,
+          "explicitPublication": true,
+          "idempotency": true,
+          "metadataTelemetry": true,
+          "authenticatedGuard": true,
+          "hostController": true,
+          "groupScope": true,
+          "history": true,
+          "lexicalRetrieval": true,
+          "compiler": true,
+          "staleEvidenceRejected": true,
+          "fileDriftRejected": true,
+          "revokedPolicyRejected": true,
+          "changedPolicyRejected": true,
+          "withdrawalRetainsHistory": true,
+          "scopeRejected": true
+        }
+      ],
+      "tests": {
+        "tests": 3,
+        "pass": 2,
+        "fail": 0,
+        "skipped": 1
+      },
+      "firstFailure": "Fixtures históricas não forneciam KnowledgeRuntime depois da separação da porta. Três chamadas foram alinhadas ao runtime real; nova execução aprovou as duas suítes com PostgreSQL 18, a terceira foi ignorada por indisponibilidade do provedor local."
+    },
+    "sharedCheck": true,
+    "cycleGate": "passed",
+    "boundaryGate": "passed",
+    "functionalCatalogs": [
+      {
+        "runtime": "dev",
+        "fingerprint": "b019b1e8e1121e32dea4e15306272969242e773d8242eff014918eeb56ac4900",
+        "staleRules": 0
+      },
+      {
+        "runtime": "prod",
+        "fingerprint": "d03407620fee0b3eda6bcd06599e2b5b7bacf7af514ed4259061f9b1ba833302",
+        "staleRules": 0
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "fingerprint": "b46713c338a7da93dc345d7a51219dfb9a21b638be46cde7512fa15f7c892158",
+        "staleRules": 0
+      },
+      {
+        "runtime": "rumo",
+        "fingerprint": "bdfb3e79b77b1ee402d64744df709b4a6c26255fdd9b2f846a41e62c9faa5f9d",
+        "staleRules": 0
+      }
+    ],
+    "registryProjection": "passed"
+  },
+  "gate": {
+    "status": "passed",
+    "commands": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-architecture-cycles",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "tests": {
+      "tests": 595,
+      "pass": 591,
+      "fail": 0,
+      "skipped": 4
+    },
+    "approval": {
+      "format": 1,
+      "status": "passed",
+      "timestamp": "2026-12-20T04:31:14.253Z",
+      "fingerprint": "5bddbda6d365141e26a12fb3ac8853f7d3a701a008dcb44f8cef8ca6b086c3fa",
+      "versions": {
+        "core": "1.19.223",
+        "ui": "1.5.1",
+        "coreApi": {
+          "version": "1.0.1",
+          "pluginApiVersion": 1,
+          "releaseFormat": 1
+        }
+      },
+      "commitBase": "822d775de45c1cd668e4a5cd0e77d6c3a05cc7d0"
+    },
+    "firstGate": "Todos os comandos passaram, mas a edição das fixtures durante a execução invalidou o fingerprint. Gate repetido após estabilização das fontes."
+  },
+  "desiredState": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V41.json",
+  "registryProjectionSha256": "3b8a174a8fb354de3ed0732951c80a5d7d815986969a6451fc38ff8d2fafd3e0",
+  "sourceHashes": {
+    "packages/orbit-core/src/application/discovery-capture.ts": "b0acc74e4cb90ee4fedb83f1c81d2b9a08ebda48a0fbdb04fa58c1ebb0ed3258",
+    "packages/orbit-core/src/execution/discovery-journal.ts": "1bcf285d6b03769ce953b7ad6afb59171d9e0d6b4922080d9dc9e203bd9db095",
+    "packages/orbit-core/src/execution/discovery-journal-contract.ts": "05a2718e1b1b906572b732769c23e99c8934d8f84e169770e891fafdb93fb551",
+    "packages/orbit-core/src/execution/discovery-journal-repository.ts": "1379e49b8c2569155a9ae20c93279b0479b4888ece254ee9bc23ec7875efe0cc",
+    "packages/orbit-core/src/execution/discovery-editorial-observation.ts": "7989e8a09cae2de267b003ab9c623a59070c5c9bc3e82a80e3280e0fcf42e543",
+    "packages/orbit-core/src/execution/discovery-journal.spec.ts": "b80855044820bcbcef45fa7f7daae9ce89d755f6e85a5a653af96d1dd98ffbec",
+    "packages/orbit-core/package.json": "1dd5739dd58b4efaa0f1d1d7bcaffc5c7ce1a2bf1f787c6ce9e8cc545fd26942",
+    "orbit.workspace.json": "a0dc323fff6a655713f87654436fd8cb348d0694c4eccc81b6d3a0180d810bab",
+    "tools/orbit/dependency-cycles.mjs": "3fb9846309ba32d45fb0522fbdea7277544e0ccec3ac5c23b67c078780ed2cfa",
+    "tools/orbit/catalog.test.mjs": "478ccb811091f5e91a30c202889156dcf4826579b7e34837db739f911231db40",
+    "tools/orbit/architecture/component-metadata.mjs": "b4ca57fc1175c09394acdb725a5188eb47eef5d36c99b8667c0e79154790524a",
+    "tools/orbit/discovery-review-authority.postgres.test.mjs": "3815a4497596a1f8b65c84725fafd6173d5e9b8a5ba8907f6803a4e25c9f5d90",
+    "tools/orbit/demand-knowledge.postgres.test.mjs": "278c467b2783cde990e412710dd9254db0698b21fadbc093a7796861caf30c8c",
+    "tools/orbit/local-embeddings.postgres.test.mjs": "0559b4769b832ca8cd4b1d30cbd1f7905e44bcc9c49e62839c3be9651f66cdc1",
+    "packages/orbit-core/src/execution/editorial-authorization-generation.ts": "302c4800007d318e2d966fb186dc3237a30ae2b169634f926b5b9aefa27d5d12",
+    "packages/orbit-core/src/execution/editorial-plugin-settings-orchestration.ts": "e6263a6737e93a45cc3fecadc826ac6a4ce840d47980a69c8575d45045a4172c",
+    "packages/orbit-core/src/execution/editorial-plugin-settings-writer.ts": "546da0573e7290f04b79fd385207ac044344be00fab04271916ba68424cb9428",
+    "packages/orbit-core/src/execution/editorial-plugin-settings-recovery.ts": "4a6f3d2a864f90b40f8deb315ad42f6cfb0083a00aaf31eddddf634a735fd69f"
+  },
+  "limitations": [
+    "583 fontes físicas em 179 grupos ainda precisam de classificação ou desacoplamento; os candidatos explícitos de dependência de infraestrutura são preservados no relatório para próxima revisão.",
+    "A fachada e o manifesto mantêm responsabilidades históricas de composição; a extração do caso de uso de captura não prova que todos os subsistemas tenham camadas puras.",
+    "A economia medida corresponde a contagem de fontes e revisões, sem extrapolação para tokens ou tempo de provedor.",
+    "Os testes PostgreSQL são isolados em versão 18. A suíte de recuperação híbrida depende do provedor local e foi ignorada. O DSR observa catálogos e OAM parcialmente."
+  ]
+}

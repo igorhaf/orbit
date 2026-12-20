@@ -15,3 +15,15 @@ for(const mode of ['forged_host','timeout'] as const)test(`F2/F7 entrypoint refu
  try{await new Promise<void>(resolve=>server.listen(path,resolve));await assert.rejects(runContextBridgeMcpEntrypoint({endpointPath:path,publicKey:keys.publicKey.export({format:'der',type:'spki'}).toString('base64'),limits},new PassThrough(),output));assert.equal(observed,'')}
  finally{await new Promise<void>(resolve=>server.close(()=>resolve()));await rm(directory,{recursive:true,force:true})}
 });
+
+test('Codex MCP diagnostics preserve split lines, redact secrets and bound retained messages',async()=>{
+ const {CodexMcpDiagnostics}=await import('./codex-context-bridge');
+ const diagnostics=new CodexMcpDiagnostics();
+ diagnostics.add('ordinary stderr\nMCP ser');
+ diagnostics.add('ver error token=synthetic-secret\n');
+ for(let n=0;n<9;n++)diagnostics.add(`MCP startup diagnostic ${n}\n`);
+ const messages=diagnostics.finish();
+ assert.equal(messages.length,6);
+ assert.match(messages[0],/MCP server error token=\[REDACTED\]/);
+ assert.ok(messages.every(message=>message.length<=350&&!message.includes('synthetic-secret')&&!message.includes('ordinary stderr')));
+});

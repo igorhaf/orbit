@@ -1,22 +1,25 @@
 import {randomUUID} from 'node:crypto';
 import type {DatabasePort} from './database-port';
+import type {IntegrationLossJournal,IntegrationLossReport} from './integration-loss-journal';
 import type {IntegrationObservation} from './plugins/integration-observation';
 import {isObservedIntegrationComponent} from './product-observability-contract';
 
 const flushIntervalMs=5000;
 const retentionIntervalMs=300000;
+const lossCheckpointIntervalMs=250;
 const capacity=1024;
 const batchSize=128;
 const count=(value:unknown):value is number=>typeof value==='number'&&Number.isSafeInteger(value)&&value>=0&&value<=1_000_000_000;
 const nullableCount=(value:unknown)=>value===null||count(value);
 const emptyLosses=()=>({overload:0,invalid:0,shutdown:0,unconfirmed:0});
 type LossKind=keyof ReturnType<typeof emptyLosses>;
-type LossReport=ReturnType<typeof emptyLosses>&{id:string;observedAt:string};
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 
 function valid(event:IntegrationObservation):boolean{
   const browser=event.component==='olx_browser';
   const result=event.operationResult;
+  const cpu=event.responseDecodeCpuMicros??null;
+  if(!nullableCount(cpu)||cpu!==null&&(browser||event.responseBytes===null))return false;
   if(browser ? event.method!=='BROWSER'||!result||!['published','intervention','failed','inconclusive'].includes(result)
     ||event.statusCode!==null||event.requestBytes!==null||event.responseBytes!==null||event.failed!==(result!=='published')
     : result!==undefined||event.method==='BROWSER')return false;
@@ -34,23 +37,44 @@ export class IntegrationObservationCollector {
   private timer:ReturnType<typeof setInterval>|undefined;
   private nextRetention=0;
   private stopped=false;
+  private drainTask:ReturnType<typeof setImmediate>|undefined;
+  private lossCheckpointTask:ReturnType<typeof setTimeout>|undefined;
+  private retryNotBefore=0;
   private dropped=0;
   private losses=emptyLosses();
-  private unconfirmedReport:LossReport|undefined;
-  constructor(private readonly db:Pick<DatabasePort,'query'>){}
+  private unconfirmedReport:IntegrationLossReport|undefined;
+  private journalPending=true;
+  constructor(private readonly db:Pick<DatabasePort,'query'>,private readonly journal?:IntegrationLossJournal){}
 
   readonly record=(event:IntegrationObservation)=>{
     if(this.stopped){this.lose('shutdown');return;}
     if(!valid(event)){this.lose('invalid');return;}
     if(this.queue.length>=capacity){this.lose('overload');return;}
     // Construct a fixed payload; extra fields from a caller never enter the queue.
-    const {id,component,method,attempt,observedAt,durationMs,statusCode,requestBytes,responseBytes,failed,operationResult}=event;
-    this.queue.push({id,component,method,attempt,observedAt,durationMs,statusCode,requestBytes,responseBytes,failed,operationResult});
+    const {id,component,method,attempt,observedAt,durationMs,statusCode,requestBytes,responseBytes,failed,operationResult,responseDecodeCpuMicros}=event;
+    this.queue.push({id,component,method,attempt,observedAt,durationMs,statusCode,requestBytes,responseBytes,failed,operationResult,responseDecodeCpuMicros});
+    this.scheduleDrain();
   };
 
   private lose(kind:LossKind,amount=1){
     this.dropped+=amount;
     this.losses[kind]=Math.min(1_000_000_000,this.losses[kind]+amount);
+    this.scheduleLossCheckpoint();
+  }
+
+  // A full batch can drain on the next event-loop turn; low-volume traffic keeps
+  // the periodic batch window. Failed inserts back off to the periodic cadence.
+  private scheduleDrain(){
+    if(!this.timer||this.stopped||this.active||this.drainTask||this.queue.length<batchSize||Date.now()<this.retryNotBefore)return;
+    this.drainTask=setImmediate(()=>{this.drainTask=undefined;void this.flush();});
+    this.drainTask.unref();
+  }
+
+  // Coalesce losses independently of PostgreSQL and outside the producing call.
+  private scheduleLossCheckpoint(){
+    if(!this.timer||this.stopped||!this.journal||this.lossCheckpointTask)return;
+    this.lossCheckpointTask=setTimeout(()=>{this.lossCheckpointTask=undefined;this.checkpointLosses();},lossCheckpointIntervalMs);
+    this.lossCheckpointTask.unref();
   }
 
   stats(){return {queued:this.queue.length,dropped:this.dropped};}
@@ -64,39 +88,76 @@ export class IntegrationObservationCollector {
   async onModuleDestroy(){
     this.stopped=true;
     if(this.timer)clearInterval(this.timer);
+    if(this.drainTask)clearImmediate(this.drainTask);
+    if(this.lossCheckpointTask)clearTimeout(this.lossCheckpointTask);
     await this.active;
     while(this.queue.length)await this.flush();
     await this.flush();
+    this.journal?.close();
   }
 
   flush():Promise<void>{
+    this.checkpointLosses();
     if(this.active)return this.active;
     const batch=this.queue.splice(0,batchSize),prune=Date.now()>=this.nextRetention;
-    if(!batch.length&&!prune&&!this.unconfirmedReport&&!Object.values(this.losses).some(Boolean))return Promise.resolve();
+    if(!batch.length&&!prune&&!this.unconfirmedReport&&!Object.values(this.losses).some(Boolean)&&!(this.journal&&this.journalPending))return Promise.resolve();
     if(prune)this.nextRetention=Date.now()+retentionIntervalMs;
-    this.active=this.persist(batch,prune).finally(()=>{this.active=undefined;});
+    this.active=this.persist(batch,prune).finally(()=>{this.active=undefined;this.scheduleDrain();});
     return this.active;
   }
 
   private async persist(batch:IntegrationObservation[],prune:boolean){
     if(batch.length)try{
-      await this.db.query(`INSERT INTO integration_transport_observations(id,component,method,attempt,observed_at,duration_ms,status_code,request_bytes,response_bytes,failed,operation_result)
-        SELECT id,component,method,attempt,"observedAt","durationMs","statusCode","requestBytes","responseBytes",failed,"operationResult"
-        FROM jsonb_to_recordset($1::jsonb) AS e(id uuid,component text,method text,attempt integer,"observedAt" timestamptz,"durationMs" integer,"statusCode" integer,"requestBytes" bigint,"responseBytes" bigint,failed boolean,"operationResult" text)
+      await this.db.query(`INSERT INTO integration_transport_observations(id,component,method,attempt,observed_at,duration_ms,status_code,request_bytes,response_bytes,failed,operation_result,decode_cpu_micros)
+        SELECT id,component,method,attempt,"observedAt","durationMs","statusCode","requestBytes","responseBytes",failed,"operationResult","responseDecodeCpuMicros"
+        FROM jsonb_to_recordset($1::jsonb) AS e(id uuid,component text,method text,attempt integer,"observedAt" timestamptz,"durationMs" integer,"statusCode" integer,"requestBytes" bigint,"responseBytes" bigint,failed boolean,"operationResult" text,"responseDecodeCpuMicros" bigint)
         ON CONFLICT(id) DO NOTHING`,[JSON.stringify(batch)]);
-    }catch{this.lose('unconfirmed',batch.length);}
-    await this.persistLossReport();
+      this.retryNotBefore=0;
+    }catch{this.retryNotBefore=Date.now()+flushIntervalMs;this.lose('unconfirmed',batch.length);}
+    await this.persistLossReport(prune);
     if(prune)await this.db.query(`WITH expired AS (SELECT id FROM integration_transport_observations WHERE observed_at<now()-interval '30 days' ORDER BY observed_at,id LIMIT 10000 FOR UPDATE SKIP LOCKED),
       expired_losses AS (SELECT id FROM integration_observation_losses WHERE observed_at<now()-interval '30 days' ORDER BY observed_at,id LIMIT 10000 FOR UPDATE SKIP LOCKED),
       pruned_losses AS (DELETE FROM integration_observation_losses r USING expired_losses e WHERE r.id=e.id)
       DELETE FROM integration_transport_observations r USING expired e WHERE r.id=e.id`).catch(()=>undefined);
   }
 
-  private async persistLossReport(){
+  private sealLosses(){
     if(!this.unconfirmedReport&&Object.values(this.losses).some(Boolean)){
       this.unconfirmedReport={id:randomUUID(),observedAt:new Date().toISOString(),...this.losses};
       this.losses=emptyLosses();
     }
+  }
+
+  private checkpointLosses(){
+    if(!this.journal)return;
+    this.sealLosses();
+    if(!this.unconfirmedReport)return;
+    try{
+      this.journal.append(this.unconfirmedReport);
+      this.unconfirmedReport=undefined;
+      this.journalPending=true;
+    }catch{/* Preserve the exact ID for a later retry or direct database confirmation. */}
+  }
+
+  private async persistLossReport(prune:boolean){
+    this.sealLosses();
+    this.checkpointLosses();
+    if(this.journal&&(this.journalPending||prune)){
+      try{
+        if(prune)this.journal.prune(new Date(Date.now()-30*24*60*60*1000).toISOString());
+        const reports=this.journal.pending(batchSize);
+        if(reports.length){
+          await this.db.query(`INSERT INTO integration_observation_losses(id,observed_at,overload_count,invalid_count,shutdown_count,unconfirmed_count)
+            SELECT id,"observedAt",overload,invalid,shutdown,unconfirmed
+            FROM jsonb_to_recordset($1::jsonb) AS report(id uuid,"observedAt" timestamptz,overload integer,invalid integer,shutdown integer,unconfirmed integer)
+            ON CONFLICT(id) DO NOTHING`,[JSON.stringify(reports)]);
+          this.journal.acknowledge(reports.map(report=>report.id));
+        }
+        this.journalPending=reports.length>0&&this.journal.pending(1).length>0;
+      }catch{this.journalPending=true;}
+    }
+    // If the local journal cannot accept a report, retain its identity in memory.
+    // PostgreSQL confirmation is still sufficient to release it.
     const report=this.unconfirmedReport;
     if(!report)return;
     try{

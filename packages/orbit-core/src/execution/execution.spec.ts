@@ -1,5 +1,6 @@
 import {knowledgeRuntime} from './knowledge-runtime';
 import 'reflect-metadata';
+import {composeExecutionHostOperations} from './host-adapters';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import { canUseAiCodeDevelopment } from './runtime-code-policy';
@@ -56,14 +57,14 @@ test('resource registries build selected context and reject traversal and symlin
     assert.equal((await new AgentRegistry(registry).resolve(project,'developer')).body,'Agent instructions');
     assert.equal((await new SkillRegistry(registry).resolve(project,'review')).id,'review');
     const config={...emptyConfig(),agent:'developer',permissions:['filesystem.read'],context:{knowledge:['selected'],files:['context.txt']}};
-    const built=await new ContextBuilder({query:async()=>[]} as unknown as Db,registry,knowledgeRuntime).build(project,config,{id:'id',title:'Task',description:'Description'},'user');
+    const built=await new ContextBuilder({query:async()=>[]} as unknown as Db,registry,knowledgeRuntime,async()=>null).build(project,config,{id:'id',title:'Task',description:'Description'},'user');
     assert.ok(built.prompt.includes('Selected knowledge'));assert.ok(built.prompt.includes('Mandatory rules'));assert.ok(!built.prompt.includes('MUST NOT LOAD'));assert.equal(built.resources.length,5);
-    const defaults=await new ContextBuilder({query:async()=>[]} as unknown as Db,registry,knowledgeRuntime).build({...project,config:{...project.config,skills:['review']}},{...config,agent:null,skills:[]},{id:'id',title:'Task',description:'Description'},'user');
+    const defaults=await new ContextBuilder({query:async()=>[]} as unknown as Db,registry,knowledgeRuntime,async()=>null).build({...project,config:{...project.config,skills:['review']}},{...config,agent:null,skills:[]},{id:'id',title:'Task',description:'Description'},'user');
     assert.deepEqual(defaults.skills,['review']);
     assert.match(defaults.prompt,/CONTRATO OBRIGATÓRIO DE ARQUITETURA ORBIT/);
     assert.ok(defaults.prompt.includes('Review instructions'));
     const references=[{id:'parent',title:'Parent purpose',description:'Current acceptance criteria'},{id:'second',title:'Second context',description:'Supporting details'}];
-    const linked=await new ContextBuilder({query:async()=>references,one:async()=>{throw new Error('Duplicate reference was loaded twice')}} as unknown as Db,registry,knowledgeRuntime).build(project,{...config,context:{...config.context,cards:['parent']}},{id:'id',title:'Task',description:'Description'},'user');
+    const linked=await new ContextBuilder({query:async()=>references,one:async()=>{throw new Error('Duplicate reference was loaded twice')}} as unknown as Db,registry,knowledgeRuntime,async()=>null).build(project,{...config,context:{...config.context,cards:['parent']}},{id:'id',title:'Task',description:'Description'},'user');
     assert.ok(linked.prompt.includes('Current acceptance criteria'));
     assert.ok(linked.prompt.includes('Supporting details'));
     assert.equal(linked.prompt.split('[[ORBIT_CONTEXTS]]').length,2);
@@ -72,8 +73,8 @@ test('resource registries build selected context and reject traversal and symlin
     await assert.rejects(()=>safePath(root,'../'));
     await assert.rejects(()=>safePath(root,'escape/passwd'));
     await assert.rejects(()=>safePath(root,'.env'));
-    await assert.rejects(()=>new ContextBuilder({query:async()=>[]} as unknown as Db,registry,knowledgeRuntime).build(project,{...config,permissions:['filesystem.write']},{id:'id',title:'Task',description:''},'user'));
-    await assert.rejects(()=>new ContextBuilder({query:async()=>[]} as unknown as Db,registry,knowledgeRuntime).build(project,{...config,permissions:['process.execute']},{id:'id',title:'Task',description:''},'user'),/Projeto não autoriza process\.execute/);
+    await assert.rejects(()=>new ContextBuilder({query:async()=>[]} as unknown as Db,registry,knowledgeRuntime,async()=>null).build(project,{...config,permissions:['filesystem.write']},{id:'id',title:'Task',description:''},'user'));
+    await assert.rejects(()=>new ContextBuilder({query:async()=>[]} as unknown as Db,registry,knowledgeRuntime,async()=>null).build(project,{...config,permissions:['process.execute']},{id:'id',title:'Task',description:''},'user'),/Projeto não autoriza process\.execute/);
   }finally{await rm(root,{recursive:true,force:true})}
 });
 test('project resources support optional directories, yml files and actionable diagnostics', {skip: !codeDevelopmentEnabled && 'project agents and skills are unavailable in assistive-only runtimes'}, async()=>{
@@ -146,7 +147,7 @@ test('archived run history enforces board membership, kind and vault without all
       throw new Error(sql);
     },query:async(sql:string)=>sql.includes('card_run_logs')?logs:sql.includes('SELECT r.id,r.agent')?[stored]:sql.includes('forge_remote')?[]:outputs};
     const service=Object.create(CardExecutionService.prototype) as InstanceType<typeof CardExecutionService>;
-    Object.assign(service,{features:new FeaturesService(db as unknown as Db),db});
+    Object.assign(service,{features:new FeaturesService(db as unknown as Db),db,hostOperations:composeExecutionHostOperations(db as unknown as Db)});
     const result=await service.runDetail(id,'member') as Awaited<ReturnType<typeof service.runDetail>> & {output:unknown;freshness:unknown};
     assert.equal(result.status,status);assert.deepEqual(result.output,stored.output);assert.equal(result.freshness,'stale');assert.deepEqual(result.logs,logs);assert.deepEqual(result.outputs,outputs);
     const details=await service.details(cardId,'member');
@@ -165,6 +166,7 @@ test('archived run history enforces board membership, kind and vault without all
 test('product runtimes reject code execution before card, configuration or executor access',{skip:codeDevelopmentEnabled},async()=>{
   const {CardExecutionService}=await import('./execution.service');
   const service=Object.create(CardExecutionService.prototype) as InstanceType<typeof CardExecutionService>;
+  Object.assign(service,{hostOperations:composeExecutionHostOperations({} as Db)});
   for(const dependency of ['card','config','db','projects','executors']){
     Object.defineProperty(service,dependency,{get:()=>assert.fail(`Touched ${dependency} before rejecting code execution`)});
   }
@@ -180,8 +182,9 @@ test('enqueue rejects missing, incomplete or stale facets before config or proje
   const {CardExecutionService}=await import('./execution.service');
   const service=Object.create(CardExecutionService.prototype) as InstanceType<typeof CardExecutionService>;
   for(const row of [null,{...development,revision:3},{...development,content:{}},{...development,content:{...development.content,acceptance_criteria:[' ']}}]){
+    const db={one:async(sql:string)=>{assert.match(sql,/f\.facet='development'/);return row}};
     Object.assign(service,{
-      db:{one:async(sql:string)=>{assert.match(sql,/f\.facet='development'/);return row}},
+      db,hostOperations:composeExecutionHostOperations(db as unknown as Db),
       card:async()=>({card_revision:1}),
       config:async()=>assert.fail('Config accessed before facet validation'),
     });
@@ -193,8 +196,9 @@ test('enqueue rejects missing, incomplete or stale facets before config or proje
 test('enqueue replay binds the original actor, mode and technical revision',{skip:!codeDevelopmentEnabled},async()=>{
   const {CardExecutionService}=await import('./execution.service');
   const service=Object.create(CardExecutionService.prototype) as InstanceType<typeof CardExecutionService>;
+  const db={one:async(sql:string)=>{assert.match(sql,/FROM card_runs/);return {id:'original',status:'success',user_id:'actor',card_revision:3,facet_revision:'2',workspace_mode:null}}};
   Object.assign(service,{
-    db:{one:async(sql:string)=>{assert.match(sql,/FROM card_runs/);return {id:'original',status:'success',user_id:'actor',card_revision:3,facet_revision:'2',workspace_mode:null}}},
+    db,hostOperations:composeExecutionHostOperations(db as unknown as Db),
     card:async()=>({card_revision:4}),
   });
   const request={request_key:'same',expected_development_facet_revision:2,expected_card_revision:3};
@@ -244,9 +248,10 @@ test('Forge authorization rejects altered identity and current facet drift even 
     developmentFacetRevision:2,developmentFacetHash:development.content_hash,contextManifestId:uuid,contextManifestHash:digest,promptHash:digest,dispatchDigest:digest};
   const stored={status:'queued',card_revision:7,metadata:{forge_remote:{dispatch_digest:digest,context_manifest_hash:digest,context_manifest_id:uuid,prompt_hash:digest,
     development_facet_revision:development.revision,development_facet_hash:development.content_hash}},input:{context_manifest_id:uuid,development_facet:development}};
+  const db={one:async(sql:string)=>sql.includes('FROM card_facets')?{...development,revision:3}:stored};
   Object.assign(service,{
     plugins:{isEnabled:()=>true},features:{cardBoard:async()=>uuid},card:async()=>({id:uuid,card_revision:7}),
-    db:{one:async(sql:string)=>sql.includes('FROM card_facets')?{...development,revision:3}:stored},
+    db,hostOperations:composeExecutionHostOperations(db as unknown as Db),
     config:async()=>assert.fail('Stale runs must fail before context reconstruction'),
   });
   await assert.rejects(service.authorizeForgeRun({...payload,developmentFacetHash:'b'.repeat(64)}),{status:409});
@@ -272,11 +277,12 @@ test('optional execution snapshots are captured transactionally and require thei
 
 test('the execution service accepts an authorized host executor composition',async()=>{
   const {CardExecutionService}=await import('./execution.service');
-  const {composeExecutionHostOperations}=await import('./host-adapters');
   const executors=new ExecutorRegistry();
   executors.register({id:'fixture',name:'Fixture',actions:[],async execute(){return {summary:'ok',outputs:[]}}});
   const plugins=new PluginRegistry();
-  const service=new CardExecutionService({} as Db,{} as never,{} as never,{} as never,plugins,composeExecutionHostOperations({} as Db),undefined,undefined,undefined,undefined,undefined,(registered)=>{assert.equal(registered,plugins);return executors;});
+  const host=composeExecutionHostOperations({} as Db);
+  const service=new CardExecutionService({} as Db,{} as never,{} as never,{} as never,plugins,host,undefined,undefined,undefined,undefined,undefined,(registered)=>{assert.equal(registered,plugins);return executors;});
   assert.equal(service.executors,executors);
+  assert.equal(service.runs,host.runs);assert.equal(service.workspaceRuns,host.workspaceRuns);
   assert.ok(plugins.list().some(plugin=>plugin.id==='filesystem'));
 });

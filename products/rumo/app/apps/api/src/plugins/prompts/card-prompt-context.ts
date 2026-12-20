@@ -9,8 +9,8 @@ import {contextCompilerPolicyFromHost} from '../../execution/context-compiler-ho
 import {contextBridgePolicyFromHost,type ContextBridgeHostPolicy} from '../../execution/context-bridge-host';
 import {knowledgeRetrievalMetadata,mergeKnowledgeSources} from '../../application/knowledge-retrieval';
 import type {prepareProjectKnowledge} from '../../execution/knowledge-host';
-import type {retrieveOperationalMemory} from '../../execution/operational-memory';
-import type {PluginRegistry} from '../../execution/registries';
+import type {OperationalMemoryReader} from '../../ports/operational-memory';
+import type {PluginCatalogPort} from '../../ports/plugin-registry';
 import type {PromptChecklistRow,PromptConversationRow} from './card-prompt-material';
 
 export type CardPromptContextMaterial={
@@ -38,7 +38,7 @@ export type CardPromptContextMaterial={
 };
 
 /** The host authorizes and loads material; the plugin owns its common source identities. */
-export function cardPromptSources(material:CardPromptContextMaterial,registry:PluginRegistry,compilerEnabled:boolean):ContextSource[]{
+export function cardPromptSources(material:CardPromptContextMaterial,registry:PluginCatalogPort,compilerEnabled:boolean):ContextSource[]{
   const {scope,card,workspaceId,architecture,guidance,configured,skillConfig,skills,projectInternal,linked,checklists,conversation,images,additional,previousQuestion}=material;
   const {title,description,card_revision,...controls}=card;
   const cardId=scope.cardId;
@@ -91,7 +91,7 @@ export async function compileCardPromptContext(input:{
   turn:number;
   bridgePolicy:ContextBridgeHostPolicy|null|undefined;
   retrieve:()=>Promise<Awaited<ReturnType<typeof prepareProjectKnowledge>>|null>;
-  memory:()=>ReturnType<typeof retrieveOperationalMemory>;
+  memory:()=>ReturnType<OperationalMemoryReader>;
   completeSources?:(sources:ContextSource[])=>Promise<ContextSource[]>;
 }){
   const {material,sources,compilerPolicy,turn}=input;

@@ -8,7 +8,7 @@ import {Executor,ExecutionInput} from './types';
 import {redact} from './security';
 import {prepareOrbitCodexHome} from '../codex-home';
 import {prepareContextDelivery,codexExecutionEnvelope} from './context-delivery';
-import {prepareCodexContextBridge} from './codex-context-bridge';
+import {CodexMcpDiagnostics,prepareCodexContextBridge} from './codex-context-bridge';
 import {TokenBudgetTracker,validateTokenBudget} from './token-budget';
 import {managedCodexAgentArgs} from './runtime-code-policy';
 
@@ -74,19 +74,19 @@ export class CodexExecutor implements Executor {
       };
       await new Promise<void>((resolve,reject)=>{
         const child=spawnWorkspaceProcess(process.env.CODEX_BIN||'codex',codexExecutionArgs(!!currentIsolatedExecution(),input.action==='implement-feature'&&input.permissions.includes('filesystem.write'),input.workingDirectory,output,input.model,mcp?.config),{env:childEnvironment,stdio:['pipe','pipe','pipe'],detached:process.platform!=='win32'});
-        let reason:string|undefined,stderr='',bridgeFailure=false,finished=false;const mcpDiagnostics:string[]=[];let hardStop:ReturnType<typeof setTimeout>|undefined;
+        let reason:string|undefined,stderr='',bridgeFailure=false,finished=false;const mcpDiagnostics=mcp?new CodexMcpDiagnostics():undefined;let hardStop:ReturnType<typeof setTimeout>|undefined;
         const stop=()=>{if(reason||finished)return;reason=usage.receipt().budgetStatus==='exceeded'?'Orçamento de IA excedido; intervenção necessária.':bridgeFailure?'Canal MCP não foi autenticado.':input.signal.aborted?'Execução cancelada.':'Tempo limite excedido.';try{process.kill(-child.pid!,'SIGTERM')}catch{child.kill('SIGTERM')}hardStop=setTimeout(()=>{try{process.kill(-child.pid!,'SIGKILL')}catch{child.kill('SIGKILL')}},2000);hardStop.unref()};
         input.signal.addEventListener('abort',stop,{once:true});
         const timer=setTimeout(stop,Math.min(Number(process.env.ORBIT_EXECUTION_TIMEOUT_MS)||300000,900000));
         const onBridgeRevoked=()=>{bridgeFailure=true;stop()};
         if(mcp){mcp.signal.addEventListener('abort',onBridgeRevoked,{once:true});void mcp.authorize(child.pid).catch(onBridgeRevoked);if(mcp.signal.aborted)onBridgeRevoked();}
-        child.stderr?.on('data',(chunk:Buffer)=>{const text=chunk.toString();stderr=(stderr+text).slice(-2000);if(mcp)for(const line of text.split(/\r?\n/))if(mcpDiagnostics.length<6&&/MCP server|MCP startup|MCP client|Orbita MCP|tools\/list|MCP error/i.test(line))mcpDiagnostics.push(redact(line).slice(0,350))});
+        child.stderr?.on('data',(chunk:Buffer)=>{const text=chunk.toString();stderr=(stderr+text).slice(-2000);mcpDiagnostics?.add(text)});
         child.stdout?.on('data',(chunk:Buffer)=>{stdout+=chunk.toString();const lines=stdout.split(/\r?\n/);stdout=lines.pop()||'';for(const line of lines)consumeLine(line);if(usage.receipt().budgetStatus==='exceeded')stop()});
         child.stdin?.on('error',()=>{});
         child.stdin?.end(envelope);
         const cleanup=()=>{finished=true;clearTimeout(timer);if(hardStop)clearTimeout(hardStop);input.signal.removeEventListener('abort',stop);mcp?.signal.removeEventListener('abort',onBridgeRevoked)};
         child.on('error',error=>{cleanup();reject(new Error((error as NodeJS.ErrnoException).code==='ENOENT'?'Codex não encontrado no servidor.':'Não foi possível iniciar o executor.'))});
-        child.on('close',code=>{cleanup();if(stdout.trim())consumeLine(stdout);if(assistantDelta.trim())report(`Codex: ${assistantDelta.slice(0,1000)}`);for(const diagnostic of mcpDiagnostics)report(`Diagnóstico MCP: ${diagnostic}`);void progressTail.then(()=>{if(reason)reject(new Error(reason));else if(progressFailure)reject(new Error('Não foi possível registrar o progresso real da execução no Workspace.'));else if(code!==0)reject(new Error(`Codex terminou com código ${code}: ${redact(stderr)}`));else resolve()})});
+        child.on('close',code=>{cleanup();if(stdout.trim())consumeLine(stdout);if(assistantDelta.trim())report(`Codex: ${assistantDelta.slice(0,1000)}`);for(const diagnostic of mcpDiagnostics?.finish()||[])report(`Diagnóstico MCP: ${diagnostic}`);void progressTail.then(()=>{if(reason)reject(new Error(reason));else if(progressFailure)reject(new Error('Não foi possível registrar o progresso real da execução no Workspace.'));else if(code!==0)reject(new Error(`Codex terminou com código ${code}: ${redact(stderr)}`));else resolve()})});
         if(input.signal.aborted)stop();
       });
       const receipt=usage.receipt();

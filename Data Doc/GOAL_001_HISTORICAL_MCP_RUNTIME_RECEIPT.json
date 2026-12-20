@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T04:20:49.500998+00:00",
+  "desiredState": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V40.json",
+  "receipt": {
+    "schemaVersion": 1,
+    "operation": "desired-state-reconciliation",
+    "readOnly": true,
+    "written": false,
+    "authority": "approved",
+    "desiredSource": "GOAL 001 · Sucessão de V39 com política de MCP autorizada e diagnósticos compartilhados.",
+    "psrGit": {
+      "head": "822d775de45c1cd668e4a5cd0e77d6c3a05cc7d0",
+      "branch": "main",
+      "workingTreeChangeCount": 201
+    },
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "independentDesiredState": true,
+    "psrStatus": "NOT_VERIFIED",
+    "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+    "promotionReady": false,
+    "runtimeHealth": {
+      "status": "aligned",
+      "scope": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ],
+      "authority": "local-http-authenticated-catalog-lifecycle-read-only-db"
+    },
+    "observabilityEvidence": {
+      "status": "available",
+      "observedAt": "2026-12-20T04:16:47.570Z",
+      "hours": 24,
+      "sources": [
+        {
+          "runtime": "dev",
+          "source": "forge",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-20T04:16:47.570Z"
+        },
+        {
+          "runtime": "prod",
+          "source": "workspaceNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-20T04:16:47.570Z"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "source": "gastroNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-20T04:16:47.570Z"
+        },
+        {
+          "runtime": "rumo",
+          "source": "rumoNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-20T04:16:47.570Z"
+        }
+      ]
+    },
+    "discrepancies": [],
+    "actions": [],
+    "actionOrder": [],
+    "actionGraphStatus": "ACYCLIC",
+    "limitations": [
+      "live-state-not-fully-verified",
+      "catalog-excludes-hidden-plugins",
+      "automatic-actions-require-a-verified-write-plan",
+      "other-actions-require-independent-review"
+    ]
+  },
+  "limitation": "Forge não foi deliberadamente reiniciado; alinhamento declarado e observação parcial não comprovam promoção operacional."
+}

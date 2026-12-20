@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T05:05:29.632908+00:00",
+  "baselineCommit": "822d775de45c1cd668e4a5cd0e77d6c3a05cc7d0",
+  "versions": {
+    "core": "1.19.227",
+    "observability": "1.0.48"
+  },
+  "implementation": [
+    "CPU de thread em microssegundos apenas durante preparação lexical e ranking síncrono, decodificação UTF-8 e parse JSON síncronos; ausência de suporte resulta em valor desconhecido.",
+    "Métricas compatíveis com fontes antigas por resourceCounters opcional; conservação do fingerprint e da privacidade.",
+    "Drenagem de lotes completos via setImmediate, com limite 128 e fila 1024; recuo após falha e checkpoint de perdas coalescido em 250 ms."
+  ],
+  "migration": [
+    {
+      "phase": "preflight",
+      "distinctDatabases": 4
+    },
+    {
+      "runtime": "dev",
+      "target": "a6b1c00c3e3aa4a82e550b5923a1de74314ed2f963f6f81ac64ea260fa0e0ff5",
+      "status": "applied",
+      "migration": "333_integration_decode_cpu.sql",
+      "checksum": "7de6b0a4c9174ff8f696618a8bd3752b8e9bf7c1d1ae14fbe38c429fad2790f6",
+      "rowsPreserved": true,
+      "legacyColumnNullable": true
+    },
+    {
+      "runtime": "prod",
+      "target": "8575689acac819df0eeb119c41f6996934f5e0966c4595a8952066b012a4cc3b",
+      "status": "applied",
+      "migration": "333_integration_decode_cpu.sql",
+      "checksum": "7de6b0a4c9174ff8f696618a8bd3752b8e9bf7c1d1ae14fbe38c429fad2790f6",
+      "rowsPreserved": true,
+      "legacyColumnNullable": true
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "target": "fa002651cd44f9238606ff4730a74e1e4870c99c1f79000dacf9b54a4316012a",
+      "status": "applied",
+      "migration": "333_integration_decode_cpu.sql",
+      "checksum": "7de6b0a4c9174ff8f696618a8bd3752b8e9bf7c1d1ae14fbe38c429fad2790f6",
+      "rowsPreserved": true,
+      "legacyColumnNullable": true
+    },
+    {
+      "runtime": "rumo",
+      "target": "a54d3112a94168fe43ae8c16041575e04c466aec0180bdedf132f0820a9b3c67",
+      "status": "applied",
+      "migration": "333_integration_decode_cpu.sql",
+      "checksum": "7de6b0a4c9174ff8f696618a8bd3752b8e9bf7c1d1ae14fbe38c429fad2790f6",
+      "rowsPreserved": true,
+      "legacyColumnNullable": true
+    }
+  ],
+  "postgresFixture": {
+    "postgresVersion": "180007",
+    "isolated": true,
+    "legacyRowsPreserved": 1,
+    "negativeAndWithheldRejected": true,
+    "http": {
+      "events": 2,
+      "cpuKnown": 1,
+      "cpuMicros": 321
+    },
+    "lexical": {
+      "events": 2,
+      "cpuKnown": 1,
+      "cpuMicros": 222
+    },
+    "unknownLegacy": {
+      "known": 0,
+      "sum": null
+    },
+    "normalizers": true,
+    "legacyWireShape": true,
+    "ok": true
+  },
+  "validation": {
+    "focused": {
+      "passed": 49,
+      "failed": 0,
+      "skipped": 12,
+      "scope": "testes focados anteriores à correção exclusiva de tipagem do teste"
+    },
+    "oamPostgres": {
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "PostgreSQL 18 isolado, CPU real por thread em operações sintéticas controladas e recibos históricos desconhecidos"
+    },
+    "typescriptFourApis": {
+      "status": "passed",
+      "scope": "noEmit"
+    },
+    "coreGate": {
+      "format": 1,
+      "status": "passed",
+      "timestamp": "2026-12-20T05:05:19.401Z",
+      "fingerprint": "90034ea5c892e105f72892f72d804ba0ef169ce6911bc6bda339373e32f0c2ab",
+      "versions": {
+        "core": "1.19.227",
+        "ui": "1.5.1",
+        "coreApi": {
+          "version": "1.0.1",
+          "pluginApiVersion": 1,
+          "releaseFormat": 1
+        }
+      },
+      "commitBase": "822d775de45c1cd668e4a5cd0e77d6c3a05cc7d0",
+      "tests": {
+        "passed": 593,
+        "failed": 0,
+        "skipped": 4
+      }
+    },
+    "functionalRules": {
+      "stale": 0,
+      "runtimeCount": 4
+    }
+  },
+  "inventory": {
+    "nodes": 4414,
+    "edges": 11758,
+    "cycleGate": "passed",
+    "boundaryGate": "passed",
+    "unclassified": 553,
+    "distinctUnclassified": 173
+  },
+  "desiredState": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V43.json",
+  "runtimeReceipt": "Data Doc/GOAL_001_TELEMETRY_THREAD_CPU_RUNTIME_RECEIPT.json",
+  "sourceHashes": {
+    "packages/orbit-core/src/adapters/thread-cpu-meter.ts": "1287ef48ebc0c68952ed0ddfadd88b3e63782c217cacaa54400a432cc16db4a5",
+    "packages/orbit-core/src/ports/synchronous-cpu-meter.ts": "9dd727aea88b3f907da9da96a94603487c276053e266052f4383fcd2cacf82c6",
+    "packages/orbit-core/src/application/knowledge-retrieval.ts": "c4547090a895b2ffaf071f85b9eb8962683d9e7833bdfd1b45812ef8de306d8e",
+    "packages/orbit-core/src/execution/knowledge-observations.ts": "f9e57dfc5a685eece6caaf947aed6249f63cf3c74c236f3517de0bdae17693be",
+    "packages/orbit-core/src/plugins/integration-observation.ts": "328cb59c632daedf8f87da34b25e186d68a18205e89d2457163a68b150d91c38",
+    "packages/orbit-observability/src/integration-observation-collector.ts": "b291acbde6fe6996f2f081756bdebffa94728dd6e41dee66f934264360640489",
+    "packages/orbit-observability/src/contract.ts": "f6d4e77e5cab18fe4d041eb0747b6144eef1ada64b58cc899d6e63ecf56669ba",
+    "packages/orbit-observability/sql/migrations/333_integration_decode_cpu.sql": "7de6b0a4c9174ff8f696618a8bd3752b8e9bf7c1d1ae14fbe38c429fad2790f6",
+    "forge/app/apps/api/src/architecture-observability.spec.ts": "ef249e223e988d4995571c61a5a1c1f328699fa8a1b5662464be0e21fdc01b2a",
+    "forge/app/apps/api/src/architecture-observability.ts": "0468e798246385038784b05cf0b9173bf30b51ff33634f22d986301d4f41b46d",
+    "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts": "27c6e8a4b53b50fad37eebb303e1ebb29ce9cf42f8365661aa72a5f343320375",
+    "workspace/app/apps/web/public/architecture-registry.json": "f64ac426bcefc26ec15c8e484d611b53c7574985b0d1463b89cd8fe4a448fae6"
+  },
+  "limitations": [
+    "CPU de rede, espera assíncrona, fornecedor, navegador e RSS individual indisponíveis; não atribuir métricas do processo a uma operação.",
+    "Medições OAM feitas com fixtures locais; migração aditiva em quatro bancos operacionais com linhas preservadas, projeção nova sem reinício deliberado.",
+    "Checkpoint é agendamento coalescido, sujeito a atraso do event loop e falhas simultâneas de disco/banco; não garante persistência antes de SIGKILL.",
+    "Persistem lacunas de atribuição e retenção de outras fontes, conforme matriz 42/43."
+  ]
+}

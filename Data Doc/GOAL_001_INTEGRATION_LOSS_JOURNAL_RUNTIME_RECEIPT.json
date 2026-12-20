@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "desiredState": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V38.json",
+  "status": "DESIRED_CHECKS_ALIGNED",
+  "discrepancies": [],
+  "psrStatus": "NOT_VERIFIED",
+  "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+  "promotionReady": false,
+  "observabilityEvidence": {
+    "status": "available",
+    "observedAt": "2026-12-20T03:41:01.188Z",
+    "hours": 24,
+    "sources": [
+      {
+        "runtime": "dev",
+        "source": "forge",
+        "status": "available",
+        "metricStatus": "available",
+        "observedAt": "2026-12-20T03:41:01.188Z"
+      },
+      {
+        "runtime": "prod",
+        "source": "workspaceNative",
+        "status": "available",
+        "metricStatus": "available",
+        "observedAt": "2026-12-20T03:41:01.188Z"
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "source": "gastroNative",
+        "status": "available",
+        "metricStatus": "available",
+        "observedAt": "2026-12-20T03:41:01.188Z"
+      },
+      {
+        "runtime": "rumo",
+        "source": "rumoNative",
+        "status": "available",
+        "metricStatus": "available",
+        "observedAt": "2026-12-20T03:41:01.188Z"
+      }
+    ]
+  },
+  "limitations": [
+    "live-state-not-fully-verified",
+    "catalog-excludes-hidden-plugins",
+    "automatic-actions-require-a-verified-write-plan",
+    "other-actions-require-independent-review"
+  ],
+  "health": {
+    "dev": 200,
+    "prod": 200,
+    "rumo": 200,
+    "gastro-oceanica": 200
+  },
+  "journalFilesObserved": {
+    "dev": 0,
+    "prod": 1,
+    "rumo": 1,
+    "gastro-oceanica": 1
+  },
+  "journalFileMode": "0600",
+  "deploymentLimitation": "Forge segue com o processo anterior à alteração, sem reinicialização explícita. A implementação foi validada no controlador projetado e fixture isolada. Os outros três hosts criaram o diário privado após a atualização automática."
+}

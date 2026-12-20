@@ -18,8 +18,10 @@ test('interactive budget subtracts cumulative counters, avoids duplicate events 
  assert.equal(budget.observe('turn',total(120,25,45,9)),'interrupt');
  assert.equal(budget.observe('turn',total(130,25,46,10)),'observed');
  assert.equal(budget.finish('turn'),true);
+ assert.equal(budget.receipt().interactive?.budgetInterrupt,'requested');
+ assert.equal(budget.settleInterrupt('rejected'),true);assert.equal(budget.settleInterrupt('acknowledged'),false);
  const receipt=budget.receipt();assert.equal(receipt.usage?.budgetStatus,'exceeded');assert.deepEqual(receipt.usage?.observed,{input:30,cachedInput:5,output:16,total:46});
- assert.equal(receipt.interactive?.observedReasoningOutput,5);assert.equal(receipt.interactive?.providerTotal?.total,176);
+ assert.equal(receipt.interactive?.budgetInterrupt,'rejected');assert.equal(receipt.interactive?.observedReasoningOutput,5);assert.equal(receipt.interactive?.providerTotal?.total,176);
 });
 
 test('interactive budget preserves unknown baselines, invalid counter updates and pre-dispatch rejection',()=>{
@@ -27,6 +29,8 @@ test('interactive budget preserves unknown baselines, invalid counter updates an
  assert.equal(resumed.receipt().usage?.status,'unknown');assert.equal(resumed.receipt().usage?.budgetStatus,'unverified');assert.equal(resumed.terminalTotal()?.total,160);
  const reset=new PlanningBudget('reset',200,resumed.terminalTotal());reset.authorize();reset.bind('next');reset.observe('next',total(10,0,2,0));reset.finish('next');assert.equal(reset.receipt().usage?.status,'unknown');assert.equal(reset.terminalTotal(),null);
  const denied=new PlanningBudget('denied',200,emptyPlanningTotal);assert.throws(()=>denied.authorize('{"max_input":1}'),/orçamento estimado/i);assert.equal(denied.receipt().state,'rejected_before_dispatch');assert.equal(denied.receipt().usage,null);
+ const late=new PlanningBudget('late',200,emptyPlanningTotal);late.authorize('{\"max_output\":1}');late.bind('turn');late.finish('turn');
+ assert.equal(late.observe('turn',total(100,0,2,0)),'observed');assert.equal(late.receipt().interactive?.budgetInterrupt,'after_finish');assert.equal(late.receipt().usage?.budgetStatus,'exceeded');
  const disconnected=new PlanningBudget('disconnected',200,emptyPlanningTotal);disconnected.authorize();disconnected.bind('turn');disconnected.observe('turn',total(5,0,2,0));disconnected.finish();assert.equal(disconnected.receipt().usage?.status,'partial');assert.equal(disconnected.receipt().usage?.completedTurns,0);assert.equal(disconnected.terminalTotal(),null);
 });
 
@@ -81,9 +85,9 @@ test('Forge interactive gateway persists the budget receipt and performs a singl
   failWrite=true;
   await assert.rejects(()=>internal.turn('actor',thread,'Planeje a próxima etapa.'),/registrar o orçamento/);assert.deepEqual(calls,[]);
   failWrite=false;
-  await internal.turn('actor',thread,'Planeje a próxima etapa.');await c.writes;
+  await internal.turn('actor',thread,'Planeje a próxima etapa.');await new Promise(resolve=>setImmediate(resolve));await c.writes;
   assert.deepEqual(calls,['turn/start','turn/interrupt']);
-  const records=writes.map(row=>JSON.parse(String(row[12])));assert.equal(records[0].state,'rejected_before_dispatch');assert.equal(records.at(-1).usage.budgetStatus,'exceeded');
+  const records=writes.map(row=>JSON.parse(String(row[12])));assert.equal(records[0].state,'rejected_before_dispatch');assert.equal(records.at(-1).usage.budgetStatus,'exceeded');assert.equal(records.at(-1).interactive.budgetInterrupt,'acknowledged');
   assert.equal(records.at(-1).usage.observed.total,55);assert.equal(writes.at(-1)?.[6],'error');assert.equal(writes.at(-1)?.[7],null);
   process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET='{"max_attempts":1}';
   await assert.rejects(()=>internal.turn('actor',thread,'Planeje outra etapa.'),/tentativas/);

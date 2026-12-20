@@ -169,6 +169,7 @@ reviewedRoles.set('packages/orbit-observability/src/runtime-resource-history.ts'
 reviewedRoles.set('packages/orbit-core/src/plugins/trello/trello-client.ts','adapters');
 reviewedRoles.set('packages/orbit-core/src/plugins/integration-observation.ts','adapters');
 reviewedRoles.set('packages/orbit-observability/src/integration-observation-collector.ts','infrastructure');
+reviewedRoles.set('packages/orbit-observability/src/integration-loss-journal.ts','infrastructure');
 reviewedRoles.set('packages/orbit-core/src/plugins/trello/trello.plugin.ts','declarations');
 reviewedRoles.set('packages/orbit-core/src/plugins/ai/ai.plugin.ts','adapters');
 reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-assistant-model.ts','domain');
@@ -177,9 +178,252 @@ reviewedRoles.set('packages/orbit-core/src/execution/knowledge-lexical.js','doma
 reviewedRoles.set('packages/orbit-core/src/execution/knowledge-lexical-loader.ts','adapters');
 reviewedRoles.set('packages/orbit-core/src/execution/knowledge-retrieval.ts','adapters');
 reviewedRoles.set('packages/orbit-core/src/execution/context-compactor.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/execution/registries.ts','adapters');
+for(const path of [
+  'packages/orbit-cards/src/cards-search.ts',
+  'packages/orbit-cards/src/cards-archive.ts',
+  'packages/orbit-cards/src/cards-board-cards.ts',
+  'packages/orbit-cards/src/cards-board-create.ts',
+  'packages/orbit-cards/src/cards-board-delete.ts',
+  'packages/orbit-cards/src/cards-board-get.ts',
+  'packages/orbit-cards/src/cards-board-list.ts',
+  'packages/orbit-cards/src/cards-board-state.ts',
+  'packages/orbit-cards/src/cards-board-update.ts',
+  'packages/orbit-cards/src/cards-copy-content.ts',
+  'packages/orbit-cards/src/cards-history.ts',
+  'packages/orbit-cards/src/cards-list-copy.ts',
+  'packages/orbit-cards/src/cards-list-lifecycle.ts',
+  'packages/orbit-cards/src/cards-board-copy.ts',
+  'packages/orbit-cards/src/cards-content.ts',
+  'packages/orbit-cards/src/cards-card-mutation.ts',
+  'packages/orbit-cards/src/cards-card-batch.ts',
+])reviewedRoles.set(path,'infrastructure');
+for(const path of [
+  'packages/orbit-cards/src/cards.plugin.ts',
+  'forge/app/apps/api/src/plugins/environment-management/platform-operations.plugin.ts',
+  'workspace/app/apps/api/src/plugins/environment-management/ai-economy.plugin.ts',
+])reviewedRoles.set(path,'declarations');
+for(const path of [
+  'products/rumo/app/apps/api/src/plugins/rumo-assistant.plugin.ts',
+  'products/rumo/app/apps/api/src/plugins/rumo-nutrition.plugin.ts',
+  'products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.plugin.ts',
+])reviewedRoles.set(path,'adapters');
+for(const path of [
+  'packages/orbit-core/src/cloudflare-tunnel/configuration.ts',
+  'packages/orbit-core/src/mail/security.ts',
+  'packages/orbit-core/src/card-rules.ts',
+  'packages/orbit-core/src/plugins/board-views/required-views.ts',
+  'packages/orbit-core/src/git/review.ts',
+  'packages/orbit-core/src/migration-backup-policy.ts',
+  'packages/orbit-core/src/execution/prompt-run-mode.ts',
+  'packages/orbit-cards/src/card-dependency-graph.ts',
+  'packages/orbit-prompts/src/agent-selection.ts',
+])reviewedRoles.set(path,'domain');
+for(const path of [
+  'packages/orbit-core/src/access/access-policy.ts',
+  'packages/orbit-cards/src/cards-host.contract.ts',
+])reviewedRoles.set(path,'ports');
+for(const path of [
+  'packages/orbit-core/src/execution/development-policy.ts',
+  'packages/orbit-prompts/src/session-lifecycle.ts',
+])reviewedRoles.set(path,'application');
+for(const path of [
+  'packages/orbit-core/src/plugins/ai/embeddings.ts',
+  'packages/orbit-core/src/delivery/executors.ts',
+  'packages/orbit-core/src/dropbox/dropbox.client.ts',
+  'packages/orbit-core/src/github/github.client.ts',
+  'packages/orbit-core/src/public-api-url.ts',
+  'packages/orbit-core/src/google/redirect-uri.ts',
+  'packages/orbit-core/src/access/profile-simulation-context.ts',
+  'packages/orbit-core/src/access/environment-inventory-auth.ts',
+  'packages/orbit-core/src/calendar/microsoft-timezones.ts',
+  'packages/orbit-core/src/git/pipeline.ts',
+  'packages/orbit-core/src/notebook-markdown.ts',
+  'packages/orbit-core/src/notebook-sanitizer.ts',
+  'packages/orbit-core/src/execution/plugin-action-executor.ts',
+  'packages/orbit-observability/src/product-native-observability.ts',
+])reviewedRoles.set(path,'adapters');
+for(const path of [
+  'packages/orbit-core/src/secrets.ts',
+  'packages/orbit-core/src/keyring-crypto.ts',
+  'packages/orbit-core/src/codex-home.ts',
+  'packages/orbit-core/src/execution/workspace-root.ts',
+  'packages/orbit-core/src/access/bootstrap-root.ts',
+  'packages/orbit-core/src/plugins/webhook-delivery-claim.ts',
+  'packages/orbit-core/src/plugins/webhook-event-enqueue.ts',
+  'packages/orbit-core/src/plugins/ai/activity-repository.ts',
+  'packages/orbit-prompts/src/operational-agent-events.ts',
+])reviewedRoles.set(path,'infrastructure');
+for(const path of [
+  'packages/orbit-core/src/plugins/software-development/software-development.plugin.ts',
+  'packages/orbit-core/src/plugins/labels/labels.plugin.ts',
+  'packages/orbit-core/src/plugins/notebooks.ts',
+  'packages/orbit-core/src/plugins/process-board/process-board.plugin.ts',
+  'packages/orbit-core/src/plugins/settings.ts',
+  'packages/orbit-core/src/plugins/workspace-vault.ts',
+  'packages/orbit-cards/src/workspace-cards.plugin.ts',
+  'packages/orbit-prompts/src/prompts.plugin.ts',
+])reviewedRoles.set(path,'declarations');
 reviewedRoles.set('packages/orbit-core/src/execution/knowledge-observations.ts','infrastructure');
 reviewedRoles.set('packages/orbit-core/src/execution/knowledge-runtime.ts','adapters');
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-run-repository.ts','infrastructure');
+// Responsibilities reviewed from the source declarations, imports and implementation.
+for(const path of [
+  "forge/app/apps/api/src/plugins/codex-ide/forge-gateway.ts",
+  "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
+  "forge/app/apps/api/src/plugins/external-project-spider/operations-auth.ts",
+  "forge/app/apps/api/src/product-observability-client.ts",
+  "packages/orbit-core/src/alexa-orbit/alexa-orbit.plugin.ts",
+  "packages/orbit-core/src/alexa-orbit/body-parser.ts",
+  "packages/orbit-core/src/alexa-orbit/security.ts",
+  "packages/orbit-core/src/calendar/microsoft-graph.ts",
+  "packages/orbit-core/src/calendar/microsoft-teams.plugin.ts",
+  "packages/orbit-core/src/calendar/orbit-card-provider.ts",
+  "packages/orbit-core/src/cloudflare-tunnel/cloudflared-adapter.ts",
+  "packages/orbit-core/src/delivery/git-service.ts",
+  "packages/orbit-core/src/delivery/handlers.ts",
+  "packages/orbit-core/src/execution/orbit-automation.ts",
+  "packages/orbit-core/src/mail/connection-client.ts",
+  "packages/orbit-core/src/mail/gmail.plugin.ts",
+  "packages/orbit-core/src/mail/outlook-mail.plugin.ts",
+  "packages/orbit-core/src/managed-backup.ts",
+  "packages/orbit-core/src/plugins/codex-ide/forge-run-gateway.ts",
+  "packages/orbit-core/src/plugins/external-project-spider/web-workflow.ts",
+  "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+  "packages/orbit-core/src/request-validation.ts",
+  "packages/orbit-core/src/security/secure-https-target.ts",
+  "packages/orbit-core/src/vault-crypto.ts",
+  "products/rumo/app/apps/api/src/plugins/pluggy-client.ts",
+  "products/rumo/app/apps/api/src/plugins/pluggy-webhooks.ts",
+  "products/rumo/app/apps/api/src/plugins/rumo-cards-host.adapter.ts",
+  "products/rumo/app/apps/api/src/plugins/rumo-olx/api-connection.ts",
+  "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts",
+  "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts",
+  "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
+  "workspace/app/apps/api/src/plugins/codex-ide/forge-gateway.client.ts",
+  "workspace/app/apps/api/src/plugins/codex-ide/transport.ts",
+  "workspace/app/apps/api/src/plugins/environment-management/delivery-adapter.ts",
+  "workspace/app/apps/api/src/plugins/environment-management/runtime/spider-operations.ts",
+])reviewedRoles.set(path,'adapters');
+for(const path of [
+  "forge/app/apps/api/src/access/access.ts",
+  "packages/orbit-core/src/access/route-policy-audit.ts",
+  "packages/orbit-core/src/delivery/controller.ts",
+  "packages/orbit-core/src/plugins/records/audit.ts",
+  "packages/orbit-prompts/src/operational-agent-host.ts",
+  "products/gastro-oceanica/app/apps/api/src/access/access.ts",
+  "products/rumo/app/apps/api/src/access/access.ts",
+  "workspace/app/apps/api/src/access/access.ts",
+  "workspace/app/apps/api/src/architecture-observability.ts",
+])reviewedRoles.set(path,'api');
+for(const path of [
+  "packages/orbit-core/src/calendar/source-registry.ts",
+  "packages/orbit-core/src/mail/provider-registry.ts",
+  "packages/orbit-prompts/src/assistant-engine.ts",
+  "packages/orbit-prompts/src/card-prompt-material.ts",
+])reviewedRoles.set(path,'application');
+for(const path of [
+  "forge/app/apps/api/src/plugins/annotations/definition.ts",
+  "forge/app/apps/api/src/plugins/environment-management/environment-management-config.ts",
+  "forge/app/apps/api/src/plugins/external-project-spider/definition.ts",
+  "forge/app/apps/api/src/plugins/external-project-spider/operations-route.ts",
+  "forge/app/apps/api/src/runtime-identity.ts",
+  "packages/orbit-core/src/plugins/board-views/board-view.plugins.ts",
+  "packages/orbit-core/src/plugins/codex-ide/codex-ide.plugin.ts",
+  "packages/orbit-core/src/plugins/environment-management/environment-management.plugin.ts",
+  "products/gastro-oceanica/app/apps/api/src/plugins/annotations/definition.ts",
+  "products/gastro-oceanica/app/apps/api/src/plugins/gastro-units/definition.ts",
+  "products/gastro-oceanica/app/apps/api/src/professional-profile-catalog.ts",
+  "products/gastro-oceanica/app/apps/api/src/runtime-identity.ts",
+  "products/rumo/app/apps/api/src/plugins/external-project-spider/definition.ts",
+  "products/rumo/app/apps/api/src/plugins/rumo-cards.ts",
+  "products/rumo/app/apps/api/src/plugins/rumo-settings.ts",
+  "products/rumo/app/apps/api/src/runtime-identity.ts",
+  "workspace/app/apps/api/src/plugins/environment-management/environment-management-config.ts",
+  "workspace/app/apps/api/src/plugins/workspace-settings.ts",
+  "workspace/app/apps/api/src/runtime-identity.ts",
+])reviewedRoles.set(path,'declarations');
+for(const path of [
+  "packages/orbit-core/src/access/board-membership.ts",
+  "packages/orbit-core/src/cloudflare-tunnel/redaction.ts",
+  "packages/orbit-core/src/orbit-architecture-prompt.ts",
+  "packages/orbit-core/src/plugins/plugin-settings-policy.ts",
+  "products/gastro-oceanica/app/apps/api/src/gastro-ai-policy.ts",
+  "products/gastro-oceanica/app/apps/api/src/plugins/plugin-settings-policy.ts",
+  "products/rumo/app/apps/api/src/plugins/finance-engine.ts",
+])reviewedRoles.set(path,'domain');
+for(const path of [
+  "packages/orbit-core/src/dev-watch-core.mjs",
+  "workspace/app/apps/api/src/card-facet-backfill.ts",
+  "workspace/app/apps/api/src/card-facet-dual-backfill.ts",
+  "workspace/app/apps/api/src/gastro-impact-backfill.ts",
+])reviewedRoles.set(path,'engineering');
+for(const path of [
+  "forge/app/apps/api/src/plugins/codex-ide/undo.ts",
+  "packages/orbit-cards/src/cards-crud.ts",
+  "packages/orbit-cards/src/cards-lists.ts",
+  "packages/orbit-cards/src/cards-update.ts",
+  "packages/orbit-cards/src/notebook-card.ts",
+  "packages/orbit-core/src/access/login-history.ts",
+  "packages/orbit-core/src/backup.ts",
+  "packages/orbit-core/src/calendar/microsoft-subscriptions.ts",
+  "packages/orbit-core/src/cloudflare-tunnel/process-manager.ts",
+  "packages/orbit-core/src/codex-limits.ts",
+  "packages/orbit-core/src/comments/comment-bundle.ts",
+  "packages/orbit-core/src/credential-store.ts",
+  "packages/orbit-core/src/data-protector.ts",
+  "packages/orbit-core/src/delivery/management.ts",
+  "packages/orbit-core/src/execution/context-bridge-peer.ts",
+  "packages/orbit-core/src/execution/discovery-editorial-policy-store.ts",
+  "packages/orbit-core/src/execution/editorial-authorization-generation.ts",
+  "packages/orbit-core/src/execution/editorial-plugin-settings-writer.ts",
+  "packages/orbit-core/src/google-drive-backup.ts",
+  "packages/orbit-core/src/migrate-integration-credentials.ts",
+  "packages/orbit-core/src/migrate.ts",
+  "packages/orbit-core/src/migrations.ts",
+  "packages/orbit-core/src/plugins/ai/knowledge-retention.ts",
+  "packages/orbit-core/src/plugins/card-facet-proposals.ts",
+  "packages/orbit-core/src/plugins/notebooks-service.ts",
+  "packages/orbit-core/src/plugins/records/documents.ts",
+  "packages/orbit-core/src/seed.ts",
+  "products/gastro-oceanica/app/apps/api/scripts/seed-gastro-demo.ts",
+  "products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts",
+  "workspace/app/apps/api/src/plugins/codex-ide/undo.ts",
+  "workspace/app/apps/api/src/plugins/environment-management/runtime/host-monitor.ts",
+])reviewedRoles.set(path,'infrastructure');
+for(const path of [
+  "packages/orbit-core/src/execution/process-resource-contract.ts",
+  "packages/orbit-core/src/plugins/external-project-spider/spider-contract.ts",
+])reviewedRoles.set(path,'ports');
+for(const path of [
+  "forge/app/apps/web/components/branding-defaults.ts",
+  "forge/app/apps/web/plugins/codex-ide/types.ts",
+  "packages/orbit-ui/src/lib/execution.ts",
+  "products/gastro-oceanica/app/apps/web/components/branding-defaults.ts",
+  "products/gastro-oceanica/app/apps/web/components/clinical-template-validation.ts",
+  "products/gastro-oceanica/app/apps/web/lib/gastro-report-period.ts",
+  "products/gastro-oceanica/app/apps/web/lib/gastro-role-presets.ts",
+  "products/gastro-oceanica/app/apps/web/plugins/records/encounter-timer.ts",
+  "products/rumo/app/apps/web/app/assistant/session-state.ts",
+  "products/rumo/app/apps/web/components/branding-defaults.ts",
+  "workspace/app/apps/web/plugins/codex-ide/reconciliation-execution.ts",
+  "workspace/app/apps/web/plugins/environment-management/architecture-graph.ts",
+  "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
+])reviewedRoles.set(path,'presentation');
+for(const path of [
+  "packages/orbit-core/src/integration-test-db.ts",
+])reviewedRoles.set(path,'test');
+// The execution use cases obtain these concrete boundaries through the host ports.
+for(const path of [
+  'packages/orbit-core/src/execution/operational-memory.ts',
+  'packages/orbit-core/src/execution/run-repository.ts',
+  'packages/orbit-core/src/execution/workspace-run-repository.ts',
+  'packages/orbit-core/src/plugins/card-facet-store.ts',
+])reviewedRoles.set(path,'infrastructure');
+for(const path of [
+  'packages/orbit-core/src/execution/runtime-code-policy.ts',
+  'packages/orbit-core/src/orbit-events.ts',
+])reviewedRoles.set(path,'adapters');
 export function responsibilityLayer(path){
   const reviewed=reviewedRoles.get(path);
   if(reviewed)return {layer:reviewed,authority:'reviewed-source-role'};
@@ -199,6 +443,8 @@ export function responsibilityLayer(path){
   // Files containing host services or mixed responsibilities still require review.
   if(/(?:\/apps\/web\/|^packages\/orbit-ui\/(?:src|app|components|plugins)\/|^packages\/orbit-core\/scaffold\/web\/app\/).*\.tsx$/.test(path))return {layer:'presentation',authority:'framework-view-source'};
   if(/(?:\/apps\/api\/src\/|^packages\/orbit-core\/src\/).*\.controller\.ts$/.test(path))return {layer:'api',authority:'controller-entrypoint'};
+  if(/\/apps\/(?:api|web)\/(?:eslint\.config\.mjs|postcss\.config\.mjs|check-core-projections\.mjs|dev-watch\.mjs)$/.test(path))return {layer:'engineering',authority:'runtime-build-tooling'};
+  if(/(?:\/apps\/web\/|^packages\/orbit-core\/scaffold\/web\/)next\.config\.ts$/.test(path))return {layer:'infrastructure',authority:'runtime-host-configuration'};
   if(/^(?:tools\/orbit|scripts)\//.test(path))return {layer:'engineering',authority:'development-tool-source'};
   return null;
 }

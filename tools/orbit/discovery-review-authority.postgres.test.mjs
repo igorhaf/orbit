@@ -23,6 +23,7 @@ const {WorkspacesService}=require(join(root,'forge/app/apps/api/src/workspaces/w
 const jwt=require('jsonwebtoken');
 const {ProjectRegistry}=require(join(host,'project-registry.ts'));
 const {prepareKnowledgeCandidates,prepareProjectKnowledge,revalidateKnowledgeCandidates}=require(join(host,'knowledge-host.ts'));
+const {knowledgeRuntime}=require(join(host,'knowledge-runtime.ts'));
 const {defaultKnowledgeRetrievalPolicy}=require(join(host,'knowledge-retrieval.ts'));
 const {defaultContextCompilerPolicy,compileContext}=require(join(host,'context-compiler.ts'));
 const {hashContextValue,hashContextText,createContextManifest}=require(join(host,'context-manifest.ts'));
@@ -174,7 +175,7 @@ test('Discovery Review activates versioned authority and explicitly publishes on
 
   const provider=runtime.knowledgeProvider();
   const projects=new ProjectRegistry(db,provider),project=await projects.get(binding.projectId,proposer);
-  const options={projects,project,user:proposer,workspaceId:group,permissions:['filesystem.read'],demand:{cardId:binding.cardId,cardRevision:1}};
+  const options={knowledgeRuntime,projects,project,user:proposer,workspaceId:group,permissions:['filesystem.read'],demand:{cardId:binding.cardId,cardRevision:1}};
   const catalog=await prepareKnowledgeCandidates(options);
   assert.equal(catalog.candidates.length,1);
   assert.equal(catalog.candidates[0].source.type,'approved_discovery');

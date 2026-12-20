@@ -1,3 +1,4 @@
+import {startThreadCpuMeter} from '../adapters/thread-cpu-meter';
 import { ProjectKnowledgeRetrieval } from '../application/knowledge-retrieval';
 import type { DatabasePort } from '../database-port';
 import type { SemanticRanker } from '../ports/knowledge-lexical-engine';
@@ -25,7 +26,7 @@ function semanticRanker(db:Pick<DatabasePort,'query'>,scope:ContextManifestIdent
 
 export const knowledgeRuntime: KnowledgeRuntime = Object.freeze({
   lexicalEngine: knowledgeLexicalEngine,
-  retrieval: new ProjectKnowledgeRetrieval(knowledgeLexicalEngine),
+  retrieval: new ProjectKnowledgeRetrieval(knowledgeLexicalEngine,startThreadCpuMeter),
   semanticRanker,
   recordObservation: recordKnowledgeObservation,
 });

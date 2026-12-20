@@ -148,8 +148,8 @@
         },
         {
           "path": "packages/orbit-core/src/application/knowledge-retrieval.ts",
-          "line": 137,
-          "sha256": "c27d6ee2f3850d7246cbe3b2b45cc285ed62c38939c48c4207fb34e4cacfa03f"
+          "line": 94,
+          "sha256": "c4547090a895b2ffaf071f85b9eb8962683d9e7833bdfd1b45812ef8de306d8e"
         }
       ]
     },

@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "plugin-lifecycle-discovery",
+  "revision": 21,
+  "previousDigest": "102e3703cb40207fa6c50a16f8e352ba39d2fc2ec45d466e4fbff1018e77d74d",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-20T04:47:51.381Z",
+  "contentHash": "367cd9ee184da84f7858712ecd73dd3fb61552a19c0144038bbb9cc259b3ebc3",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g001-execution-ports-shared-plugin-lifecycle-discovery",
+    "mode": "implementation",
+    "reviewFingerprint": "72ad0bf1fcc0e8d391f3a58aa149c9d2025e4ce22a5f290ab9d3f8f61955139e",
+    "reviewedAt": "2026-12-20T04:47:51.238Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "fd5760e17fa4cf075b90f45052fac885dd2a4ad8e9944315920472dc856c63f3",
+    "requirementsHash": "c90b0bd795f092a93d9f0c8cbf1152136c8959d4b0aa6c2ff5e98419e8fca4a9",
+    "acceptanceHash": "aa53451d121342ee638c0c8f773ce05f4acfbfe2ebf134378a80d7cc9a450569",
+    "limitationsHash": "f31444bbcb3faa6b25e290d6cd0e87c4fd7506039a07bda88a891df4af5d9f15",
+    "checks": [
+      {
+        "id": "472ba5ba-1b27-42d1-b4b8-30fe978362b1",
+        "evidenceHash": "cd3ae175fb4e9f21079ede0e94fb8c9872942d654de1594a559db957eaffee81",
+        "executedAt": "2026-12-20T04:47:51.227Z",
+        "sourceFingerprint": "4ee7548adecb2774e7a3ab26199d33b896d662a0b6c82ef31228108ca98935ab",
+        "status": "passed"
+      }
+    ],
+    "commit": "822d775de45c1cd668e4a5cd0e77d6c3a05cc7d0",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/application/plugin-registry.ts",
+      "hash": "63243dab3522b233671ec1c92ee3c1f3490076015f3931843c40a50775309c98",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/domain/plugin-manifest.ts",
+      "hash": "fe83c076172a9879b3097f3447937b2d45a091dbce99b088113e4b7d0c94cf55",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "9b556ef0c1dcefa66b4dc9c0fea42d018f6592d4345296400794147f84844a3a",
+      "previousHash": "ce6f0f799a5f35e84a77e4a8e8ba4a667f6a6c02294e262d81a54e47fa0feb31",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/host-operations.ts",
+      "hash": "a1437b73e69b70d7a3d4b1f2e93110b4d094402e12d99c0b3e1d11e651042e1f",
+      "previousHash": "14f80c91e93939ff5b63927dbf4fd50dd4014ef9b323fe7a5da9fe6d5a1662eb",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/registries.ts",
+      "hash": "b52228fc34a4ad65110245c3d5108caa9b7ceac233f8b8b41801f1b61eba585c",
+      "previousHash": "5cd59eedc69dd98bf21aa975a97a7d4f960ddd3af15275c247321cb4937dac75",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/board-views/board-views.ts",
+      "hash": "49ac7b22514006c967cc0bf592bacf0ed39ea7ef7f9012b70369cdc1a37ca165",
+      "previousHash": "49ac7b22514006c967cc0bf592bacf0ed39ea7ef7f9012b70369cdc1a37ca165",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
+      "hash": "48d5744fbe831ce597f97baa2e5b3c32119fb093906a669c27bf7c6a308f9feb",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
+      "hash": "2bb370382263e99de3f77d23f0089a750eab205e92516548f063139006146da4",
+      "previousHash": "2bb370382263e99de3f77d23f0089a750eab205e92516548f063139006146da4",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/plugin-settings.ts",
+      "hash": "a9e9f7fbe678f83c40e9ae1a7c9fc00fdf5a9b4f3797071734d47efc44fde9a9",
+      "previousHash": "a9e9f7fbe678f83c40e9ae1a7c9fc00fdf5a9b4f3797071734d47efc44fde9a9",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/software-development/software-development.plugin.ts",
+      "hash": "ce9ba633a788a18088f20a413201b1ffe5700ff9312fd83abb65ed3fbf6524de",
+      "previousHash": "ce9ba633a788a18088f20a413201b1ffe5700ff9312fd83abb65ed3fbf6524de",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/webhooks.ts",
+      "hash": "23db8ebe0634f10e393c92ee282b29204ed0ddc1fcb40f94983ce618fc13b798",
+      "previousHash": "23db8ebe0634f10e393c92ee282b29204ed0ddc1fcb40f94983ce618fc13b798",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/ports/plugin-registry.ts",
+      "hash": "e67ab6052ecbd05221ba4f6c5abffa787a032d97a7b85a53be77ece916b0c01c",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/prompts.plugin.ts",
+      "hash": "e3807546f2ad39d4418d8c75cf999fc26f7194df8f50fa0db74ecc6e6f8663f4",
+      "previousHash": "e3807546f2ad39d4418d8c75cf999fc26f7194df8f50fa0db74ecc6e6f8663f4",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-ui/src/components/plugin-installation-manager.tsx",
+      "hash": "9edcef1b5577ca1a98297cb2be99e160142ce034f89fefc7789b786bbe9ed4a0",
+      "previousHash": "7593a2f337f3aa59868475e9cdd3672b25845fc3042929752035325606d5c16f",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_AGENT_CATALOG_CHECKPOINT.json",
+      "hash": "7f9b672fc3659319cc76927fac3284ac048822bd79c68e13330afd0eba5ed1f9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+      "hash": "62c7ff36b27ce5c66843eba530eeae7e8e9d046efd3356584823172412c67343"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json",
+      "hash": "ab30b9fd14de5c6a80ffd0c0cbe115c871e48ef92dc826fd221292876e4fa98c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
+      "hash": "06c0da4138da9292a3c68425429f693fe8160b8f1cdd09db6711e2bbc8bec53e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json",
+      "hash": "7d5acd7f67d7cb1c8363deb1f656790f92f2b27062a45c28ced694ce08c3ff8b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EXECUTION_PORTS_RECONCILIATION_EVIDENCE.json",
+      "hash": "9caf1a76dc4b08d6efc5a7d50cdad511b9e07303a0b17d1574a19a9c7ce5a430"
+    },
+    {
+      "path": "Data Doc/GOAL_001_KNOWLEDGE_PORTS_EVIDENCE.json",
+      "hash": "ceca7a6cecb57774c94f132d8af137cefb8639bfe7ec52641170163ea6bbaead"
+    },
+    {
+      "path": "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json",
+      "hash": "0836caa114deee7212dbe34f0ac4c80232eafe74f41fd20ddc18f8ce89b5eba2"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LIFECYCLE_CONTRACT_GATE_RECEIPT.json",
+      "hash": "db7f980cc7d3c7ad11bf3d5d43c2d92174c55010c5f8e2fab418f5da6157f43c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+      "hash": "13a4438c99a13641e4361bfd847d9e2a4d4a4732f8cff7208964b83fc0a22797"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCE_KNOWLEDGE_EQUIVALENCE_EVIDENCE.json",
+      "hash": "92cd2473b8755f1b83e52e42658b29bf57a845f2d3f4192e64ab3b05e9432c04"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+      "hash": "a65218f2f0271d605d2f64c953129429c7cd94ab4745d613fd5e5f93a57c67c3"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_EVIDENCE.json",
+      "hash": "a277905d28681d48eabe75d075e7d40fd191d0dc943850f9ebcd9b571e31557e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_GATE_RECEIPT.json",
+      "hash": "a8a323824c3f2b644d7be7167a21e6a99844233c8250ef1988ff599f02aacba8"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_INSTALLATION_ROUTE_DELTA.json",
+      "hash": "cb5a3fe7f284c7a9cd8753e58b9106fae7022e6dd5198ff6a3501ddcedef5b65"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_CONSOLIDATION_EVIDENCE.json",
+      "hash": "fccfd0b3a2f3ddf47327d0a66dde120f91e6f3fe36d484afc54c47f7e1943e7f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_EVIDENCE.json",
+      "hash": "760a8069c7c01b84177a2b177e11e49d6a9b2d9c80b6f8d5ad708f298d8f338f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PUBLIC_CONTRACT_WORKFLOW_RECEIPT.json",
+      "hash": "a22f3db848ac75b0aa5c505a76b91a1e313cabac9be098bfe021d6e4607285ef"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    },
+    {
+      "path": "Data Doc/GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json",
+      "hash": "2bfb40ea57409e048dc52d889f6a39998debd8813494b34279ab9ec87d1c457a"
+    },
+    {
+      "path": "Data Doc/GOAL_001_REGISTRY_LAYER_RECONCILIATION_EVIDENCE.json",
+      "hash": "bdbccc8c2d795e4627d5a9df7eceafdd406409ec5729c0b27e263a97782133cb"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json",
+      "hash": "00bff67d4b4235e3826134089ee506d65fc401108dd482675b47c4040d197db5"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json",
+      "hash": "08887d861bbac041e4d4e46d0a12700f7b8d5f78306f15e0fdbc12b1b37c8225"
+    },
+    {
+      "path": "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json",
+      "hash": "55511a9874024d056c5b046edb1b9dadc2501b17ee6ae85016109463f7cc5120"
+    },
+    {
+      "path": "Data Doc/GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json",
+      "hash": "5c1cb8930d83573eb41627c357ef8480b520f31d693a017cf61e5216d42d3640"
+    }
+  ],
+  "statements": [
+    "A descoberta de ações, capacidades e visualizações usa composição do host, dependências, estado e permissões efetivas. A instalação e configuração preservam dados e dependências, com reautorização antes do uso. As quatro composições funcionais foram revisadas; o histórico das provas de instalação e reativação conserva seu escopo e limites.",
+    "A descoberta retorna o schema comum de saída quando não há schema declarado, preservando o manifesto assinado. O registro valida envelope e schema específico e a ação conserva o contrato público de execução sem handles privados.",
+    "A composição dos executores é fornecida pelo host sem reintroduzir dependência concreta no serviço. O registro e os contratos de lifecycle continuam autorizados e os quatro catálogos funcionais foram novamente verificados.",
+    "O plugin base local-tools integra o broker, com capacidades inspect, analyze e validate, nove ações e dependência explícita de filesystem. A exposição respeita runtime, projeto, capacidade e permissões efetivas.",
+    "A ação template-plan aceita modelo declarativo de plugin, limitado ao arquivo autorizado. A prévia conserva contrato estruturado e o registro criador não é automático. A execução obtém filas, memória, leitura/validação de facetas e políticas por portas da composição. O evento de mudança de quadro usa a instância existente pelo novo token. Recuperação e despacho reais em PostgreSQL com executor controlado passaram. O contrato do host expõe filas, leitura operacional, validação de facetas e política; os adaptadores são compostos fora do serviço.",
+    "O planejamento de cobertura recebe escopo principal ou subetapas, conserva a autorização de leitura e processo e retorna contagens separadas. O broker confirmou 67 requisitos principais e 104 subetapas.",
+    "O plano de orçamento captura a etapa utilizada pelas execuções técnicas, turnos de prompts e agentes operacionais. Limites específicos só restringem os limites globais, e o histórico acumulado e os recibos sem medição conservam sua autoridade. A prova focal verifica bloqueio, compatibilidade histórica e estágio do recibo.",
+    "O planejador de revisão OKE agrupa fontes obsoletas por caminho e hashes esperados/observados, mantém versões de referência distintas e retorna apenas metadados. Na observação equivalem 45 referências a 11 revisões de fonte e 775.710 bytes de inventário a 18.145 bytes de plano integral. A ação foi executada por Card técnico sem modelo, com recibo OAM observado e configuração da fixture restaurada.",
+    "O PCE separa mudanças de recibo com material revisado idêntico de alterações efetivas de afirmações ou referências. O histórico íntegro fornece hashes exatos ligados aos digests da baseline e observação; duas revisões desnecessárias foram evitadas por host Forge e Workspace, com duas mudanças efetivas preservadas. Fontes indisponíveis continuam a bloquear a conciliação.",
+    "O Context Compactor preserva material obrigatório e seleções já entregues, preenchendo a capacidade restante com recortes lexicais e ranqueamento semântico autorizado de trechos literais. A prova com modelo local real reduziu um bloco de 955 para 181 bytes estimados; a captura é reaplicada sem novas consultas ao provedor. A telemetria do manifesto persiste oito contadores de volume e método, com escopo filtrado. O requisito 21 foi validado e a cobertura principal avançou para 55/67.",
+    "O serviço PCE usa um contrato opcional de sugestão semântica, fornecido pelos hosts de IA. Os gates do Core e da fronteira arquitetural passaram após a injeção, mantendo o perfil sem IA independente.",
+    "A atualização Core 1.19.197 e Observability 1.0.40 sincronizou os quatro runtimes. A migração 329 e os gates locais passaram; 46 diferenças de propriedade revisadas, zero pendências e zero discrepâncias no DSR V21. Os diagramas servidos correspondem à projeção, com aprovação de 574 testes unitários do Core.",
+    "A colaboração é capacidade optativa fornecida pelo host Forge; a descoberta e autorização existentes permanecem independentes da convocação. O DSR V23 identificou zero divergências.",
+    "O gerenciador de instalação de plugins usa imports de contrato e transporte separados. A verificação AST preservou as declarações e os símbolos de origem; a regressão Web passou.",
+    "A execução recebe KnowledgeRuntime da porta do host e passa o contrato ao construtor do contexto. A composição de execução entrega o contrato KnowledgeRuntime. A execução injeta a porta PLUGIN_REGISTRY; o host compõe ferramentas e executores. A compatibilidade e as verificações de autoridade permanecem nos adaptadores. Testes focados e Core aprovados. O contrato do host depende das interfaces de catálogo e executor em vez do registro concreto. Manifesto validado no domínio, registro coordenado na aplicação, Ajv e autoridade no adaptador. O resolvedor preservou a ordem para 167 manifestos, reduzindo as consultas ao mapa de 521 a 410.",
+    "A revisão 20 (102e3703cb40207fa6c50a16f8e352ba39d2fc2ec45d466e4fbff1018e77d74d) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "dac1037650b5b5ff51a4e0d70cf8a5052643b79644eac7c4f690adac205d2f7d"
+}

@@ -1,19 +1,20 @@
 import {assertDevelopmentSnapshot,readDevelopmentSnapshot,type DevelopmentFacetSnapshot} from '../plugins/card-facet-store';
-import type {IsolatedCheckoutRequest} from './isolated-checkout';
+import type {IsolatedCheckoutRequest,Run,RunStore} from '../ports/execution-run-store';
+export type {Run} from '../ports/execution-run-store';
 import {orbitContextRuntime} from '../orbit-architecture';
 import {assertLocalCodeExecutionAllowed} from './runtime-code-policy';
 import {randomUUID} from 'node:crypto';
 import {assertCardRevision} from '../card-versions';
 import { enforceCodexQuota } from '../codex-limits';
 import {PoolClient} from 'pg';
-import {Db} from '../db';
+import type {DatabasePort} from '../database-port';
 import {ExecutionConfig,ExecutionResult,Output} from './types';
 import {redact,scrub} from './security';
-export type Run={worker_id?:string|null;card_revision?:number|null;id:string;card_id:string;project_id:string;user_id:string;agent:string|null;executor:string;action:string;status:string;stage:string;input:{config:ExecutionConfig;card:{id:string;title:string;description?:string;card_revision?:number};development_facet?:DevelopmentFacetSnapshot;resources?:unknown;checkout_request?:IsolatedCheckoutRequest;context_manifest_id?:string;selected_model?:string|null;requested_model?:string|null;execution_decision?:unknown;execution_snapshots?:Record<string,unknown>;execution_recovery?:import('./execution-recovery').RecoveryAttempt;recovery_policy?:import('./execution-recovery').RecoveryPolicy};cancel_requested:boolean};
 
-export class RunRepository {
+
+export class RunRepository implements RunStore {
   readonly workerId=`orbit-core:${process.pid}:${randomUUID()}`;
-  constructor(private db:Db){}
+  constructor(private db:DatabasePort){}
   async enqueue(client:PoolClient,card:{id:string;title:string;card_revision:number},user:string,config:ExecutionConfig,key:string,facet:DevelopmentFacetSnapshot,checkoutRequest?:IsolatedCheckoutRequest,onInserted?:(client:PoolClient,run:Run)=>Promise<void>){
     await client.query('SELECT pg_advisory_xact_lock(hashtext($1))',[card.id]);
     const previous=(await client.query('SELECT * FROM card_runs WHERE card_id=$1 AND request_key=$2',[card.id,key])).rows[0];if(previous)return previous;

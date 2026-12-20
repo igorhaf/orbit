@@ -840,6 +840,61 @@
       "evidence": [
         "Data Doc/GOAL_001_INDEX_INCREMENTAL_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "plugin-dependency-lookups-observed-catalogs",
+      "scope": "Consultas ao mapa de dependências para todos os 167 manifestos nos quatro catálogos assinados, com mesma ordem resolvida.",
+      "unit": "operations",
+      "basis": "observed",
+      "before": 521,
+      "after": 410,
+      "evidence": [
+        "Data Doc/GOAL_001_REGISTRY_LAYER_RECONCILIATION_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "plugin-dependency-lookups-shared-dag",
+      "scope": "Consultas ao mapa em grafo sintético de 26 manifestos com dependências compartilhadas em 12 níveis, mesma ordem resolvida.",
+      "unit": "operations",
+      "basis": "observed",
+      "before": 12287,
+      "after": 26,
+      "evidence": [
+        "Data Doc/GOAL_001_REGISTRY_LAYER_RECONCILIATION_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "editorial-settings-canonical-projection-physical-sources",
+      "scope": "Pontos de manutenção das quatro fontes editoriais de configuração, idênticas nos três runtimes e cânone.",
+      "unit": "source observations",
+      "basis": "observed",
+      "before": 16,
+      "after": 4,
+      "evidence": [
+        "Data Doc/GOAL_001_DISCOVERY_LAYER_RECONCILIATION_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "execution-application-direct-boundaries-reviewed",
+      "scope": "Contagem determinística de importações diretas no grafo estático da aplicação para os seis alvos candidatos. Cada operação de importação física contada corresponde a uma aresta; não mede chamadas em execução nem tokens.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 44,
+      "after": 0,
+      "evidence": [
+        "Data Doc/GOAL_001_EXECUTION_PORTS_RECONCILIATION_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "integration-loss-checkpoint-scheduled-interval",
+      "scope": "Intervalo nominal de agendamento do checkpoint em baixa carga; comparação de configuração, não latência medida ou economia de tokens. Teste confirmou checkpoint independente de gravação PostgreSQL pendente.",
+      "unit": "seconds",
+      "basis": "scenario",
+      "before": 5,
+      "after": 0.25,
+      "evidence": [
+        "Data Doc/GOAL_001_TELEMETRY_THREAD_CPU_EVIDENCE.json"
+      ]
     }
   ]
 }

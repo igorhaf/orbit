@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "authority": "approved",
+  "source": "GOAL 001 · Sucessão de V41 com portas de armazenamento, memória e eventos de execução.",
+  "sharedPackages": [
+    {
+      "id": "@orbit/core-source",
+      "version": "1.19.225"
+    },
+    {
+      "id": "@orbit/ui-source",
+      "version": "1.5.1"
+    },
+    {
+      "id": "@orbit/cards-source",
+      "version": "1.2.21"
+    },
+    {
+      "id": "@orbit/observability-source",
+      "version": "1.0.47"
+    },
+    {
+      "id": "@orbit/prompts-source",
+      "version": "1.0.46"
+    }
+  ],
+  "runtimes": [
+    {
+      "id": "dev",
+      "telemetry": {
+        "sourceAvailable": true,
+        "metricsAvailable": true
+      },
+      "webPort": 3001,
+      "apiPort": 4001
+    },
+    {
+      "id": "prod",
+      "telemetry": {
+        "sourceAvailable": true,
+        "metricsAvailable": true
+      },
+      "webPort": 3000,
+      "apiPort": 4000
+    },
+    {
+      "id": "rumo",
+      "telemetry": {
+        "sourceAvailable": true,
+        "metricsAvailable": true
+      },
+      "webPort": 3012,
+      "apiPort": 4012
+    },
+    {
+      "id": "gastro-oceanica",
+      "telemetry": {
+        "sourceAvailable": true,
+        "metricsAvailable": true
+      },
+      "webPort": 3011,
+      "apiPort": 4011
+    }
+  ]
+}

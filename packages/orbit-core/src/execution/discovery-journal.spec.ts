@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {createContextManifest,hashContextValue,hashContextText,type ContextSource,type StoredContextManifest} from './context-manifest';
 import {DiscoveryJournal,validateDiscoveryEnvelope,discoveryArtifacts,discoveryConfiguration,discoveryPolicyFromHost,discoveryPolicyForRecord,discoveryIngestionReviewed,discoveryCapturePolicy,type DiscoveryProposalEnvelope,type DiscoveryCaptureAuthority} from './discovery-journal';
-import {discoveryCategories,type DiscoveryBinding,type DiscoverySubmission,type StoredDiscovery} from './discovery-journal-repository';
+import {discoveryCategories,DiscoveryJournalStoreError,type DiscoveryBinding,type DiscoverySubmission,type StoredDiscovery} from './discovery-journal-repository';
+import {DiscoveryCapture} from '../application/discovery-capture';
+import {DiscoveryJournalStoreError as ContractStoreError} from './discovery-journal-contract';
 
 const clone=<T>(v:T):T=>JSON.parse(JSON.stringify(v));
 const rebuild=(manifest:StoredContextManifest['manifest'],identity=manifest.identity,sources=manifest.sources)=>createContextManifest({identity,sources,configuration:manifest.configuration,git:manifest.git,checkout:manifest.checkout,assemblyPolicy:manifest.assemblyPolicy,material:manifest.material});
@@ -148,4 +150,22 @@ test('J7 a hostile declaration cannot approve itself or alter its ingestion clas
 
 test('J14 legacy disabled record does not call authority, evidence or repository even after host enablement',async t=>{
  const f=fixture(t,{enabled:false});f.authority.authorize=async()=>assert.fail('disabled capture must not authorize');f.authority.observe=async()=>assert.fail('disabled capture must not read');const receipt=await f.journal.capture(f.authority,f.artifact);assert.equal(receipt.state,'disabled');assert.equal(receipt.proposalCount,0);assert.equal(f.calls.length,0);
+});
+
+
+test('capture application uses the supplied authority and storage contract independently of host configuration',async t=>{
+ const f=fixture(t);
+ process.env.ORBIT_DISCOVERY_JOURNAL_ENABLED='0';
+ let checks=0,writes=0,allowed=true;
+ const capture=new DiscoveryCapture({capture:async()=>{writes++;throw new ContractStoreError('discovery_idempotency_conflict')}},{
+  policyForRecord:()=>{checks++;return allowed?discoveryCapturePolicy:null},
+  ingestionReviewed:()=>true,
+  validateEnvelope:()=>clone(f.envelope),
+ });
+ assert.equal(ContractStoreError,DiscoveryJournalStoreError);
+ const conflict=await capture.capture(f.authority,f.artifact);
+ assert.equal(conflict.state,'rejected');assert.equal(conflict.code,'discovery_idempotency_conflict');assert.equal(checks,2);assert.equal(writes,1);
+ f.authority.observe=async()=>{allowed=false;return clone(f.source)};
+ const revoked=await capture.capture(f.authority,f.artifact);
+ assert.equal(revoked.state,'rejected');assert.equal(revoked.code,'discovery_host_policy_changed');assert.equal(writes,1);
 });

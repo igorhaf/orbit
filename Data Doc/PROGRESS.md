@@ -1836,3 +1836,60 @@ Core 1.19.218 e Prompts 1.0.43 projetam a separação entre casos de uso, contra
 Prompts 1.0.44 extraiu a persistência de fila, sessão, resultado e comentários. O PostgreSQL isolado confirmou a transição completa e o rollback quando outro worker é dono da execução.
 
 [Evidências](GOAL_001_PROMPT_RUN_STORAGE_EVIDENCE.json)
+
+### GOAL 001 · Orçamento interativo com provedor real (2026-12-20)
+
+Dois turnos sintéticos do Codex App Server foram executados pelo controlador Forge com PostgreSQL isolado. O primeiro consumiu 21.670 tokens (26 de saída) e o segundo 21.757 (48 de saída com limite de 3). O segundo foi registrado como erro por excesso e a terceira tentativa foi bloqueada antes do despacho. O RPC de interrupção foi recusado quando o turno já estava encerrando. O schema do provedor não oferece limite de saída em `turn/start`. Core 1.19.219 registra a solicitação, o resultado RPC e a ocorrência de consumo após fechamento no recibo; 5 testes focados, typecheck Forge, projeções e gates arquiteturais aprovaram. Aceite de um RPC não comprova interrupção terminal. O requisito 20 permanece parcial. O ensaio isolado usou dados sintéticos e não alterou produtos operacionais. A chamada real antecede a revisão de recibo, validada em testes locais.
+
+[Evidência do provedor e da revisão](GOAL_001_INTERACTIVE_REAL_PROVIDER_EVIDENCE.json)
+
+Gate Core final aprovado, com 589 aprovações, 0 falhas e 4 ignorados. Quatro produtos sem divergências nos critérios observados do estado desejado V37; observabilidade disponível, PSR integral ainda não homologado. Onze registros foram reconciliados e o plano OKE confirmou 29 registros atuais, sem fontes vencidas. [Recibo do gate](GOAL_001_INTERACTIVE_REAL_PROVIDER_GATE_RECEIPT.json) · [Recibo de conhecimento](GOAL_001_INTERACTIVE_REAL_PROVIDER_KR_RECEIPT.json).
+
+### GOAL 001 · Diário durável de perdas de telemetria (2026-12-20)
+
+Observability 1.0.47 habilita em Forge, Workspace, Rumo e Gastro um diário SQLite WAL privado, por runtime e destino de banco. A confirmação local antecede o envio PostgreSQL. O coletor conserva IDs até confirmação, recupera lotes de 128 e aplica retenção de 30 dias. Entradas normais e perdas acumuladas não executam I/O no caminho da integração; o checkpoint periódico grava somente quando há relatório. Dois processos de teste foram encerrados com SIGKILL antes do INSERT e após o commit sem confirmação. O PostgreSQL descartável recuperou dois relatórios e três perdas sem duplicação, a projeção OAM normalizou os mesmos valores e a retenção descartou o relatório vencido. Cinco testes focados aprovados. Permanecem a janela anterior ao checkpoint e indisponibilidade simultânea de disco e banco; o requisito 42 continua parcial pelas demais fontes e atribuição de recursos.
+
+[Evidência](GOAL_001_INTEGRATION_LOSS_JOURNAL_EVIDENCE.json)
+
+Gate Core aprovado com 589 aprovações, nenhuma falha e 4 ignorados. Os quatro endpoints de saúde responderam HTTP 200; V38 sem divergências nos critérios observados, PSR integral ainda não homologado. Diário privado observado em Workspace, Rumo e Gastro; a API Forge continua com o processo anterior e requer recarga para adoção operacional. Nove registros técnicos e quatro catálogos funcionais reconciliados, total de 29 registros OKE atuais. O agrupamento determinístico reduziu 14 referências de revisão a quatro fontes únicas, evitando dez leituras repetidas. [Recibo do OKE](GOAL_001_INTEGRATION_LOSS_JOURNAL_KR_RECEIPT.json) · [Recibo dos ambientes](GOAL_001_INTEGRATION_LOSS_JOURNAL_RUNTIME_RECEIPT.json).
+
+### GOAL 001 · Registro de plugins em camadas e revisão de responsabilidades (2026-12-20)
+
+Core 1.19.220 e Prompts 1.0.45 separam manifesto e dependências no domínio, coordenação na aplicação, contratos públicos nas portas e a composição de Ajv, compatibilidade e segurança de execução no adaptador. As 117 linhas de invariantes de manifesto foram preservadas, com substituição de identificadores e injeção da validação de schema. Os quatro hosts ligam a porta de registro à mesma instância do adaptador. Fontes classificadas passaram de 3.064/4.349 para 3.390/4.369; 306 locais físicos e 67 grupos saíram da fila de revisão, restando 979 locais em 341 grupos. Gates de ciclos e fronteiras aprovados. O resolvedor preservou a ordem de dependências nos 167 manifestos observados, reduzindo as consultas ao mapa de 521 para 410 (21,3%); caso sintético de 26 manifestos reduziu 12.287 para 26. A medição conta operações, sem atribuição de economia direta de tokens. Testes focados 35 aprovados, zero falhas e um ignorado. O verificador de compatibilidade foi atualizado para a ligação explícita entre aplicação e adaptador.
+
+[Evidências e papéis revisados](GOAL_001_REGISTRY_LAYER_RECONCILIATION_EVIDENCE.json)
+
+Gate Core final aprovado com 589 aprovações, zero falhas e quatro ignorados; typecheck Forge, Workspace e Rumo aprovado. Gastro compilado pelo gate. Os quatro catálogos assinados tiveram zero regras vencidas, V39 sem divergências nos critérios observados e 29 registros atuais no OKE. A revisão de 45 referências reduziu-se a 10 grupos reais, evitando 35 análises repetidas. A API Forge não foi reiniciada deliberadamente neste marco. PSR integral continua pendente. [Recibo de conhecimento](GOAL_001_REGISTRY_LAYER_KR_RECEIPT.json) · [Recibo dos ambientes](GOAL_001_REGISTRY_LAYER_RUNTIME_RECEIPT.json).
+
+### GOAL 001 · Prompt histórico e colaboração com provedor real (2026-12-20)
+
+Core 1.19.221 concilia a política ativa e os diagnósticos do MCP nos executores. Em PostgreSQL descartável, o principal e o revisor distintos obtiveram recibos de consumo real com total cumulativo de 32.010 tokens, dentro da cota 110.000; replay idempotente e checkout preservado. O MCP foi descoberto e autenticado no Codex real, inclusive sob lease; o teste local do payload confirmou os cinco schemas do servidor. O modelo real histórico não executou context.describe nas tentativas de desafio, incluindo a instrução com namespace qualificado. A execução histórica não está homologada quanto à consulta dinâmica real. Uma tentativa excedeu o limite de tokens e revogou o Bridge. Recuperação automática do mesmo run por provedor real continua pendente. Testes focados 36 aprovados, dois ignorados; gate Core aprovado com 590 aprovações e quatro ignorados. [Evidência](GOAL_001_HISTORICAL_MCP_REAL_COLLABORATION_EVIDENCE.json)
+
+A conciliação complementar de conhecimento concluiu oito revisões em cinco grupos de fontes, evitando nove revisões repetidas. Os 29 registros atuais passaram sem desatualização. O DSR V40 registrou zero divergências, observação operacional parcial e PSR pendente. Evidências em `GOAL_001_HISTORICAL_MCP_REAL_COLLABORATION_KR_RECEIPT.json` e `GOAL_001_HISTORICAL_MCP_RUNTIME_RECEIPT.json`.
+
+
+### 2026-12-20 · Camadas de captura e fontes editoriais
+
+Core 1.19.223: captura de descobertas isolada como caso de uso, com política, verificação de autorização, armazenamento e observação fornecidos por portas. Quatro fontes canônicas editoriais substituíram 16 pontos de manutenção por quatro, preservando os 12 destinos existentes byte a byte. Inventário de 3.791/4.374 fontes classificadas, 583 fontes em 179 grupos pendentes (antes 979/341). Os gates de ciclos e fronteiras classificadas passaram. As dependências candidatas ainda mistas têm referências individuais no relatório. PostgreSQL 18 descartável aprovou a recuperação por dependências e a revisão/publicação de descobertas; a recuperação híbrida local foi ignorada devido a indisponibilidade do provedor. Gate Core: 591 aprovações, 4 ignorados e nenhuma falha; Forge TSC, catálogo e projeções aprovados. DSR V41 com zero divergências e observação parcial. A cobertura integral do Goal permanece 57/67 (85,1%).
+
+Evidências em `GOAL_001_DISCOVERY_LAYER_RECONCILIATION_EVIDENCE.json` e `GOAL_001_DISCOVERY_LAYER_RUNTIME_RECEIPT.json`.
+
+Conciliação OKE concluída com oito revisões complementares em seis grupos de fonte, nove revisões redundantes evitadas e 29 registros atuais verificados sem desatualização. Recibo `GOAL_001_DISCOVERY_LAYER_KR_RECEIPT.json`.
+
+
+### 2026-12-20 · Portas de execução e memória operacional
+
+Core 1.19.225 e Prompts 1.0.46: portas de memória, filas, facetas, políticas de execução e eventos ligadas à composição dos quatro runtimes. As 44 importações diretas anteriormente identificadas foram eliminadas; 64 instruções SQL preservadas byte a byte. O inventário classifica 3.846/4.399 fontes, restando 553 físicas em 173 grupos. Gates de ciclo e fronteiras classificados aprovados. PostgreSQL 18 isolado aprovou 36 testes integrados de Forge e Workspace, incluindo recuperação, persistência, concorrência, cancelamento e despacho autorizado. A prova de memória confirmou isolamento e revogação de associação. O gate Core aprovou 592 testes, 4 ignorados. A seção 48 foi validada pelos sete eixos exigidos em seu texto, preservando a limitação da falha de provedor externo e o contrato de recuperação por cadeia de tentativas. Cobertura do Goal: 58/67 (86,6%). DSR V42 com zero divergências e observação operacional parcial.
+
+Evidências em `GOAL_001_EXECUTION_PORTS_RECONCILIATION_EVIDENCE.json` e `GOAL_001_EXECUTION_PORTS_RUNTIME_RECEIPT.json`.
+
+A verificação da matriz encontrou uma referência antiga `calendar` no requisito 49. O vínculo foi conciliado com os três componentes reais do Registry. O verificador aprovou 67 requisitos principais, 104 sub-requisitos e 22 etapas integradas, mantendo o Goal ativo.
+
+A conciliação OKE concluiu 20 revisões em 15 grupos de fontes. A abordagem agrupada evitou 48 revisões redundantes de fonte. Os 29 registros atuais passaram sem desatualização. Recibo `GOAL_001_EXECUTION_PORTS_KR_RECEIPT.json`.
+
+
+### 2026-12-20 · CPU de thread e drenagem de telemetria
+
+Core 1.19.227 e Observability 1.0.48. Medição síncrona lexical e JSON preserva autorização, privacidade, compatibilidade de recibos antigos e identidade de contexto. Drenagem adaptativa em lotes de 128 e checkpoint coalescido em 250 ms reduzem espera nominal e pressão da fila. Migração 333 aplicada nos quatro bancos distintos, preservando linhas. PostgreSQL 18 isolado aprovou 23 testes OAM; 49 testes focados passaram, 12 foram ignorados pela configuração. Quatro APIs passaram na verificação TypeScript. Os gates estáticos de ciclos e fronteiras passaram (4.414 fontes, 553 sem classificação em 173 grupos). DSR V43 sem divergências, observação operacional parcial. Os requisitos 42 e 43 permanecem parciais pelas métricas/retensão remanescentes. Cobertura global 58/67 (86,6%). Evidências em `GOAL_001_TELEMETRY_THREAD_CPU_EVIDENCE.json` e `GOAL_001_TELEMETRY_THREAD_CPU_RUNTIME_RECEIPT.json`.
+
+Gate Forge → Core aprovado com 593 testes aprovados, quatro ignorados e zero falhas, incluindo lint e build de Gastro. Conciliação KR: 16 revisões e quatro catálogos funcionais, zero regras desatualizadas; 29 registros atuais e zero grupos pendentes. Recibo `GOAL_001_TELEMETRY_THREAD_CPU_KR_RECEIPT.json`.

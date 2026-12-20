@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "desiredState": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V39.json",
+  "state": "DESIRED_CHECKS_ALIGNED",
+  "psrStatus": "NOT_VERIFIED",
+  "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+  "promotionReady": false,
+  "discrepancies": [],
+  "observabilityEvidence": {
+    "status": "available",
+    "observedAt": "2026-12-20T03:56:55.162Z",
+    "hours": 24,
+    "sources": [
+      {
+        "runtime": "dev",
+        "source": "forge",
+        "status": "available",
+        "metricStatus": "available",
+        "observedAt": "2026-12-20T03:56:55.162Z"
+      },
+      {
+        "runtime": "prod",
+        "source": "workspaceNative",
+        "status": "available",
+        "metricStatus": "available",
+        "observedAt": "2026-12-20T03:56:55.162Z"
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "source": "gastroNative",
+        "status": "available",
+        "metricStatus": "available",
+        "observedAt": "2026-12-20T03:56:55.162Z"
+      },
+      {
+        "runtime": "rumo",
+        "source": "rumoNative",
+        "status": "available",
+        "metricStatus": "available",
+        "observedAt": "2026-12-20T03:56:55.162Z"
+      }
+    ]
+  },
+  "limitations": [
+    "live-state-not-fully-verified",
+    "catalog-excludes-hidden-plugins",
+    "automatic-actions-require-a-verified-write-plan",
+    "other-actions-require-independent-review"
+  ],
+  "healthObserved": {
+    "dev": 200,
+    "prod": 200,
+    "rumo": 200,
+    "gastro-oceanica": 200
+  },
+  "deploymentLimitation": "Não houve recarga deliberada da API Forge no marco; o processo anterior permanecia ativo. Os critérios observados do DSR não comprovam promoção integral."
+}

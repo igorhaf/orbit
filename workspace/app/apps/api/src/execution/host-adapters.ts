@@ -1,5 +1,11 @@
+import {RunRepository} from './run-repository';
+import {WorkspaceRunRepository} from './workspace-run-repository';
+import {assertDevelopmentSnapshot,readDevelopmentSnapshot} from '../plugins/card-facet-store';
+import {assertAiCodeDevelopmentAllowed,assertLocalCodeExecutionAllowed} from './runtime-code-policy';
+import {createOperationalMemoryReader} from './operational-memory';
 import {knowledgeRuntime} from './knowledge-runtime';
 import {localToolsPlugin} from '../plugins/local-tools.plugin';
+import {filesystemPlugin} from './registries';
 import type {DatabasePort} from '../database-port';
 import type {ExecutionHostOperations} from './host-operations';
 import {composeExecutionAdapters} from './executor-composition';
@@ -12,7 +18,12 @@ export function composeExecutionHostOperations(db:DatabasePort):ExecutionHostOpe
   return {
     composeExecutors:composeExecutionAdapters,
     knowledgeRuntime,
-    registerLocalTools:plugins=>plugins.register(localToolsPlugin),
+    operationalMemory:createOperationalMemoryReader(db),
+    runs:new RunRepository(db),
+    workspaceRuns:new WorkspaceRunRepository(db),
+    readDevelopmentSnapshot:cardId=>readDevelopmentSnapshot(db,cardId),
+    assertDevelopmentSnapshot,assertAiCodeDevelopmentAllowed,assertLocalCodeExecutionAllowed,
+    registerLocalTools:plugins=>{plugins.register(filesystemPlugin());plugins.register(localToolsPlugin);},
     contextTechnicalState,
     bridgeHistory:(manifestId,limit)=>bridge.history(manifestId,limit),
     authorizeWorkspaceRun,callForgeRunGateway,callWorkspaceGateway,

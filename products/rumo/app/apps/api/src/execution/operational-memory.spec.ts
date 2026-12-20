@@ -4,6 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {createContextManifest,hashContextText,type ContextManifestIdentity} from './context-manifest';
 import {newOperationalMemorySelection,operationalMemorySelection,retrieveOperationalMemory} from './operational-memory';
 import type {Db} from '../db';
+import {selectOperationalMemory} from '../application/operational-memory';
 
 const scope:ContextManifestIdentity={runtimeId:'dev',projectId:randomUUID(),workspaceId:randomUUID(),actorId:randomUUID(),queue:'card_runs',runId:'pending',cardId:randomUUID(),cardRevision:3,executor:'codex',executionType:'card_execution'};
 const selection=newOperationalMemorySelection();
@@ -30,4 +31,19 @@ test('replay preserves the captured cutoff and old manifests omit memory',async(
   const db={query:async()=>{throw Error('Unexpected query')}} as unknown as Db;
   assert.equal(await retrieveOperationalMemory(db,scope,null),null);
   assert.equal(await retrieveOperationalMemory(db,{...scope,workspaceId:null},selection),null);
+});
+
+
+test('memory use case enforces scope, cutoff, principal provenance and bounds through a source port',async()=>{
+  const valid=fixture(),future={...fixture(),finished_at:new Date('2099-01-01')};
+  const wrongQueueStatus={...fixture(),status:'error'};
+  const reviewer=fixture();
+  reviewer.manifest=createContextManifest({...reviewer.manifest,configuration:{collaborationAgent:{strategy:'registered_review'}}});
+  reviewer.integrity_hash=reviewer.manifest.integrityHash;
+  const tooMany=[valid,future,wrongQueueStatus,reviewer,fixture({projectId:randomUUID()}),fixture({cardRevision:3}),fixture()];
+  let calls=0;
+  const result=await selectOperationalMemory(async(s,selected,limit)=>{calls++;assert.deepEqual(s,scope);assert.deepEqual(selected,selection);assert.equal(limit,6);return tooMany;},value=>value==='fixture-model'?'[REDACTED]':value,scope,selection);
+  assert.equal(calls,1);assert.equal(result?.metadata.candidateCount,6);assert.equal(result?.metadata.selectedCount,1);
+  assert.equal(result?.sources[0].resourceId,valid.id);assert.ok(result?.blocks[0].text.includes('[REDACTED]'));
+  assert.equal(await selectOperationalMemory(async()=>{throw Error('Unexpected read')},value=>value,scope,null),null);
 });

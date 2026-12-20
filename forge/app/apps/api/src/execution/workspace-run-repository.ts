@@ -1,16 +1,12 @@
 import {createHash,randomUUID} from 'node:crypto';
-import {Db} from '../db';
+import type {DatabasePort} from '../database-port';
 import {redact,scrub} from './security';
-import {validateWriteScope} from './file-scope';
 
-import {assertForgeExecutor,forgeRunDispatchDigest,type ForgeRunDispatch} from './forge-run-contract';
+import {forgeRunDispatchDigest,validateWorkspaceRunInput} from './forge-run-contract';
+import type {WorkspaceRun,WorkspaceRunInput,WorkspaceRunOutput,WorkspaceRunStore} from '../ports/execution-run-store';
+export {validateWorkspaceRunInput} from './forge-run-contract';
+export type {WorkspaceRun,WorkspaceRunInput} from '../ports/execution-run-store';
 
-export type WorkspaceRunInput=ForgeRunDispatch;
-export type WorkspaceRun={source_run_id:string;source_card_id:string;source_project_id:string;actor_id:string;forge_project_id:string;card_revision:number;context_manifest_id:string;context_manifest_hash:string;prompt_hash:string;dispatch_digest:string;input:WorkspaceRunInput;status:string;stage:string;worker_id:string|null;cancel_requested:boolean};
-
-const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const sha256=/^[0-9a-f]{64}$/;
-const permissions=new Set(['ai.read','ai.write','filesystem.read','filesystem.write','process.execute']);
 function canonical(value:unknown):string{
   if(Array.isArray(value))return `[${value.map(canonical).join(',')}]`;
   if(value&&typeof value==='object')return `{${Object.entries(value).sort(([a],[b])=>a.localeCompare(b)).map(([key,item])=>`${JSON.stringify(key)}:${canonical(item)}`).join(',')}}`;
@@ -34,37 +30,10 @@ export function verifiedRunOutput(value:unknown){
   }
   return output;
 }
-export function validateWorkspaceRunInput(value:unknown):WorkspaceRunInput{
-  if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('Snapshot de execução inválido.');
-  const input=value as Record<string,unknown>;
-  const keys=['sourceRuntime','sourceRunId','sourceCardId','sourceProjectId','actorId','cardRevision','developmentFacetRevision','developmentFacetHash','contextManifestId','contextManifestHash','promptHash','dispatchDigest','title','prompt','workingDirectory','action','permissions','writeScope','model','agent','executor','integrations','contextDeliveryHash','projectChecksHash','recoveryEnabled'];
-  if(Object.keys(input).some(key=>!keys.includes(key))||input.sourceRuntime!=='prod'||
-    ![input.sourceRunId,input.sourceCardId,input.sourceProjectId,input.actorId,input.contextManifestId].every(item=>typeof item==='string'&&uuid.test(item))||
-    !Number.isSafeInteger(input.cardRevision)||Number(input.cardRevision)<1||
-    !Number.isSafeInteger(input.developmentFacetRevision)||Number(input.developmentFacetRevision)<1||
-    ![input.developmentFacetHash,input.contextManifestHash,input.promptHash,input.dispatchDigest].every(item=>typeof item==='string'&&sha256.test(item))||
-    typeof input.title!=='string'||!input.title.trim()||input.title.length>500||typeof input.prompt!=='string'||!input.prompt.trim()||Buffer.byteLength(input.prompt,'utf8')>750_000||
-    typeof input.workingDirectory!=='string'||input.workingDirectory.length>1000||input.workingDirectory.includes('\0')||input.workingDirectory.includes('\\')||input.workingDirectory.startsWith('/')||
-    (input.model!==undefined&&(typeof input.model!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,159}$/.test(input.model)))||
-    (input.agent!==undefined&&(typeof input.agent!=='string'||!/^[a-z][a-z0-9_-]{0,79}$/.test(input.agent)))||
-    [input.contextDeliveryHash,input.projectChecksHash].some(hash=>hash!==undefined&&(typeof hash!=='string'||!sha256.test(hash)))||
-    (input.recoveryEnabled!==undefined&&(input.recoveryEnabled!==true||input.executor==='plugin'))||
-    (input.executor==='plugin'&&input.contextDeliveryHash!==undefined)||
-    (input.executor!==undefined&&input.executor!=='codex'&&input.executor!=='plugin')||
-    (input.integrations!==undefined&&!Array.isArray(input.integrations))||!Array.isArray(input.permissions)||input.permissions.length>10||input.permissions.some(permission=>typeof permission!=='string'||!permissions.has(permission))||
-    (!Array.isArray(input.writeScope)||!input.writeScope.length||input.writeScope.length>100||input.writeScope.some(path=>typeof path!=='string'||!path||path.length>1000))){
-    throw new Error('Snapshot de execução fora do contrato.');
-  }
-  const parsed=input as unknown as WorkspaceRunInput;
-  assertForgeExecutor(parsed);
-  if(parsed.writeScope!==undefined)parsed.writeScope=validateWriteScope(parsed.writeScope);
-  if(workspaceRunDigest(parsed)!==parsed.dispatchDigest || createHash('sha256').update(parsed.prompt).digest('hex')!==parsed.promptHash)throw new Error('Fingerprint da execução inválido.');
-  return parsed;
-}
 
-export class WorkspaceRunRepository{
+export class WorkspaceRunRepository implements WorkspaceRunStore{
   readonly workerId=`forge-workspace-run:${process.pid}:${randomUUID()}`;
-  constructor(private db:Db){}
+  constructor(private db:DatabasePort){}
   async enqueue(input:WorkspaceRunInput,forgeProjectId:string){
     input=validateWorkspaceRunInput(input);
     const previous=await this.db.one<WorkspaceRun>('SELECT * FROM workspace_codex_runs WHERE source_run_id=$1',[input.sourceRunId]);
@@ -102,7 +71,7 @@ export class WorkspaceRunRepository{
     const row=await this.db.one<{cancel_requested:boolean}>("UPDATE workspace_codex_runs SET heartbeat_at=now() WHERE source_run_id=$1 AND status='running' AND worker_id=$2 RETURNING cancel_requested",[id,this.workerId]);
     if(!row)signal.abort(new Error('A execução remota deixou de pertencer ao worker.'));else if(row.cancel_requested)signal.abort(new Error('Execução cancelada pelo Workspace.'));
   }
-  async finish(id:string,status:'success'|'failed'|'cancelled',output?:{summary:string;outputs:{type:string;label?:string;value:unknown}[];fileScopeEvidence?:unknown},error?:string){
+  async finish(id:string,status:'success'|'failed'|'cancelled',output?:WorkspaceRunOutput,error?:string){
     const client=await this.db.pool.connect();try{
       await client.query('BEGIN');const lock=(await client.query('SELECT status,cancel_requested,worker_id FROM workspace_codex_runs WHERE source_run_id=$1 FOR UPDATE',[id])).rows[0];
       if(!lock||lock.worker_id!==this.workerId||lock.status!=='running'){await client.query('COMMIT');return}

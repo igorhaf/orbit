@@ -4,6 +4,7 @@ import type {Db} from './db';
 import {architectureSnapshot,mergeProductSnapshots,mergeWorkspaceNativeSnapshot} from './architecture-observability';
 import {captureRuntimeResources,normalizeRuntimeResources,normalizeModelCostReceipt} from './product-observability-contract';
 import {IntegrationObservationCollector} from './integration-observation-collector';
+import {observedJsonRequest,type IntegrationObservation} from './plugins/integration-observation';
 import {randomUUID} from 'node:crypto';
 
 const event={id:'forge:1',component:'orchestrator',phase:'queued',status:'queued',card_id:null,run_id:null,project_id:null,card_revision:1,agent:null,model:null,effort:null,observed_at:'2026-12-17T10:00:00.000Z',duration_ms:null,attempt:null,exit_code:null,step_id:null,product:'forge'};
@@ -20,7 +21,11 @@ test('transport evidence uses the actual SQL collector, idempotency, retention a
     const db={query:async(sql:string,params?:unknown[]) => (await client.query(sql,params)).rows} as unknown as Db;
     const collector=new IntegrationObservationCollector(db);
     const base={component:'trello',method:'GET' as const,attempt:1,observedAt:new Date(Date.now()-10000).toISOString(),durationMs:20,statusCode:200,requestBytes:0,responseBytes:80,failed:false};
-    const first={...base,id:randomUUID()};
+    let measured:IntegrationObservation|undefined;
+    const body=JSON.stringify('x'.repeat(78));
+    await observedJsonRequest(event=>{measured=event;},'trello','https://fixture.invalid',{},async(_response,json)=>json(),{fetcher:async()=>new Response(body)});
+    assert.ok(measured);assert.equal(measured.responseBytes,80);
+    const first={...measured,observedAt:base.observedAt};
     collector.record(first);collector.record(first);
     collector.record({...base,id:randomUUID(),attempt:2,statusCode:429,responseBytes:null,failed:true});
     collector.record({...base,id:randomUUID(),observedAt:new Date(Date.now()-31*86400000).toISOString()});
@@ -39,12 +44,15 @@ test('transport evidence uses the actual SQL collector, idempotency, retention a
     assert.equal(counters.providerHttpRequests.sum,2);assert.equal(counters.providerRetryAttempts.sum,1);
     assert.equal(counters.providerResponseBodyBytes.sum,80);assert.equal(counters.providerResponseBodyBytes.known,1);
     assert.equal(counters.providerHttp4xx.sum,1);
+    assert.equal(counters.providerDecodeCpuMicros.sum,measured.responseDecodeCpuMicros);
+    assert.equal(counters.providerDecodeCpuMicros.known,measured.responseDecodeCpuMicros===null?0:1);
     const restricted=await architectureSnapshot(db,null,null,{product:'forge',component:'trello',hours:24,cardScope:[randomUUID()]});
     assert.equal(restricted.events.length,0);assert.equal(restricted.metrics.length,0);
     const assisted=await architectureSnapshot(db,null,null,{product:'forge',component:'trello',hours:24,operationMode:'assisted'});
     assert.equal(assisted.events.length,0);
     const rumo=await architectureSnapshot(db,null,null,{product:'rumo',component:'olx_official',hours:24});
-    const remote={schema:'orbit-observability-source/1',product:'rumo',events:[],metrics:[{...snapshot.metrics[0],product:'rumo',component:'olx_official'}]};
+    const {providerDecodeCpuMicros,...legacyCounters}=counters;
+    const remote={schema:'orbit-observability-source/1',product:'rumo',events:[],metrics:[{...snapshot.metrics[0],product:'rumo',component:'olx_official',operationCounters:legacyCounters,resourceCounters:{providerDecodeCpuMicros}}]};
     assert.deepEqual(mergeProductSnapshots(rumo,{rumo:remote}).metrics[0].operationCounters,counters);
     assert.equal(mergeProductSnapshots(rumo,{rumo:{...remote,metrics:[{...remote.metrics[0],operationCounters:{...counters,arbitrary:{sum:1,known:1}}}]}}).status,'unavailable');
   }finally{await client.query('ROLLBACK');client.release();await pool.end();}
@@ -462,7 +470,14 @@ test('retrieval observations aggregate measured cache work, preserve nulls, and 
     const db={query:async(sql:string,params:unknown[]=[]) => (await client.query(sql,params)).rows} as unknown as Db;
     const scope:import('./execution/context-manifest').ContextManifestIdentity={cardId:card,runId:run,projectId:project,cardRevision:1,queue:'card_runs',workspaceId:null,actorId:randomUUID(),runtimeId:'dev',executor:'codex',executionType:'card_execution'};
     const lexical={durationMs:10,candidateCount:2,corpusBytes:40,chunkCacheHits:0,chunkCacheMisses:2,selectedChunks:1,semanticReplays:0};
-    await recordKnowledgeObservation(db,scope,{component:'lexical',purpose:'initial',measurement:lexical});
+    const {ProjectKnowledgeRetriever,defaultKnowledgeRetrievalPolicy}=await import('./execution/knowledge-retrieval');
+    const {hashContextText}=await import('./execution/context-manifest');
+    const text='calendário turmas de autorização';
+    let measured:import('./execution/knowledge-retrieval').LexicalRetrievalObservation|undefined;
+    const source:import('./execution/context-manifest').ContextSource={schemaVersion:1,id:'document:fixture',type:'document',origin:'project_document',resourceId:'fixture',ownerId:scope.actorId,scope:{runtimeId:scope.runtimeId,projectId:scope.projectId,workspaceId:scope.workspaceId,actorId:scope.actorId},version:'1',contentHash:hashContextText(text),availability:'available',required:false,selectionReason:'fixture',dependencies:[],trust:'documental'};
+    await new ProjectKnowledgeRetriever().retrieve({identity:scope,query:{text:'calendário turmas',fields:['title'],cardId:card,cardRevision:1},candidates:[{source,text,authorizationPolicy:'fixture'}],policy:defaultKnowledgeRetrievalPolicy(),authorize:async()=>true,observe:value=>{measured=value;}});
+    assert.ok(measured);
+    await recordKnowledgeObservation(db,scope,{component:'lexical',purpose:'initial',measurement:measured});
     await recordKnowledgeObservation(db,scope,{component:'lexical',purpose:'dynamic',measurement:{...lexical,chunkCacheHits:2,chunkCacheMisses:0}});
     await recordKnowledgeObservation(db,{...scope,cardId:foreign},{component:'lexical',purpose:'initial',measurement:{...lexical,corpusBytes:999}});
     const semantic={model:localEmbeddingModel.id,durationMs:18,cacheHits:2,cacheMisses:0,requests:1,embeddedPassages:0,embeddedQueries:1,status:'recorded' as const};
@@ -471,7 +486,8 @@ test('retrieval observations aggregate measured cache work, preserve nulls, and 
     const snapshot=await architectureSnapshot(db,card,run,{component:'lexical',hours:24});
     assert.equal(snapshot.status,'available');assert.equal(snapshot.events.length,2);
     const counters=snapshot.metrics[0].operationCounters!;
-    assert.equal(counters.lexicalCorpusBytes.sum,80);assert.equal(counters.lexicalCacheHits.sum,2);assert.equal(counters.lexicalCacheMisses.sum,2);
+    assert.equal(counters.lexicalCorpusBytes.sum,measured.corpusBytes+40);assert.equal(counters.lexicalCacheHits.sum,measured.chunkCacheHits+2);assert.equal(counters.lexicalCacheMisses.sum,measured.chunkCacheMisses);
+    assert.equal(counters.lexicalThreadCpuMicros.sum,measured.threadCpuMicros);assert.equal(counters.lexicalThreadCpuMicros.known,measured.threadCpuMicros===null?0:1);
     assert.equal(snapshot.metrics[0].knownDurations,2);
     const vectors=await architectureSnapshot(db,card,run,{component:'semantic',model:localEmbeddingModel.id,hours:24});
     assert.equal(vectors.status,'available');assert.equal(vectors.events.length,2);

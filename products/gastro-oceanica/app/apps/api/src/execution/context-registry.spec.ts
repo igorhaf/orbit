@@ -1,4 +1,5 @@
 import {knowledgeRuntime} from './knowledge-runtime';
+import {createOperationalMemoryReader} from './operational-memory';
 import 'reflect-metadata';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
@@ -25,7 +26,7 @@ async function fixture(){
   const project=await registry.get('project','actor');
   const config={...emptyConfig(),permissions:['filesystem.read'],context:{files:['reference.txt'],include_agents_md:true}};
   const card={id:'card',title:'Task',description:'Description',card_revision:1,workspace_id:'workspace'};
-  return {root,db,registry,project,config,card,builder:new ContextBuilder(db,registry,knowledgeRuntime),cleanup:()=>rm(root,{recursive:true,force:true})};
+  return {root,db,registry,project,config,card,builder:new ContextBuilder(db,registry,knowledgeRuntime,createOperationalMemoryReader(db)),cleanup:()=>rm(root,{recursive:true,force:true})};
 }
 
 test('compiled builder preserves mandatory material beyond legacy redaction limits and blocks insufficient budget',async()=>{
@@ -213,7 +214,7 @@ test('related card revisions are captured and concurrent revision changes fail c
     const related={id:'related',title:'Related',description:'Shared reference',url_token:'selection',workspace_id:'workspace',card_revision:4};
     let current={...related};
     const db={query:async()=>[{...related}],one:async()=>({...current})} as unknown as Db;
-    const builder=new ContextBuilder(db,f.registry,knowledgeRuntime);
+    const builder=new ContextBuilder(db,f.registry,knowledgeRuntime,createOperationalMemoryReader(db));
     const first=await builder.build(f.project,f.config,f.card,'actor');
     assert.equal(first.sources.find(source=>source.id==='card:related')?.version,'4');
     current={...related,card_revision:5};
@@ -225,7 +226,7 @@ test('related card revisions are captured and concurrent revision changes fail c
 test('selected related cards cannot cross the authorized workspace',async()=>{
   const f=await fixture();try{
     const db={query:async()=>[{id:'related',title:'Private',description:'Private reference',url_token:'selection',workspace_id:'another-workspace',card_revision:1}]} as unknown as Db;
-    await assert.rejects(()=>new ContextBuilder(db,f.registry,knowledgeRuntime).build(f.project,f.config,f.card,'actor'),/fora do workspace autorizado/);
+    await assert.rejects(()=>new ContextBuilder(db,f.registry,knowledgeRuntime,createOperationalMemoryReader(db)).build(f.project,f.config,f.card,'actor'),/fora do workspace autorizado/);
   }finally{await f.cleanup()}
 });
 

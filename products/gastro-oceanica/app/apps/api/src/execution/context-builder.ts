@@ -14,11 +14,11 @@ import type {ContextCompilationResult} from './context-compiler';
 import {knowledgePolicyFromHost,prepareProjectKnowledge,semanticSelectionForManifest} from './knowledge-host';
 import {type KnowledgeRetrievalPolicy,knowledgeRetrievalMetadata,mergeKnowledgeSources} from '../application/knowledge-retrieval';
 import {orbitArchitecturePrompt} from '../orbit-architecture';
-import {operationalMemorySelection,retrieveOperationalMemory} from './operational-memory';
+import type {MemorySelection,OperationalMemoryReader} from '../ports/operational-memory';
 
 export class ContextBuilder {
-  constructor(private db:DatabasePort,private projects:ProjectRegistry,private knowledgeRuntime:KnowledgeRuntime){}
-  async build(project:Project,config:ExecutionConfig,card:{id:string;title:string;description:string;card_revision?:number;workspace_id?:string},user:string,scope:ContextSelectionScope&{compilerPolicy?:ContextCompilerPolicy|null;knowledgePolicy?:KnowledgeRetrievalPolicy|null;memorySelection?:ReturnType<typeof operationalMemorySelection>;semanticSelection?:ReturnType<typeof semanticSelectionForManifest>;compactionSelection?:ReturnType<typeof contextCompactionForManifest>;observationRunId?:string}={workspaceId:card.workspace_id}){
+  constructor(private db:DatabasePort,private projects:ProjectRegistry,private knowledgeRuntime:KnowledgeRuntime,private operationalMemory:OperationalMemoryReader){}
+  async build(project:Project,config:ExecutionConfig,card:{id:string;title:string;description:string;card_revision?:number;workspace_id?:string},user:string,scope:ContextSelectionScope&{compilerPolicy?:ContextCompilerPolicy|null;knowledgePolicy?:KnowledgeRetrievalPolicy|null;memorySelection?:MemorySelection|null;semanticSelection?:ReturnType<typeof semanticSelectionForManifest>;compactionSelection?:ReturnType<typeof contextCompactionForManifest>;observationRunId?:string}={workspaceId:card.workspace_id}){
     const compilerPolicy=scope.compilerPolicy===undefined?contextCompilerPolicyFromHost():scope.compilerPolicy;
     const knowledgePolicy=scope.knowledgePolicy===undefined?knowledgePolicyFromHost(compilerPolicy):scope.knowledgePolicy;
     const redactMaterial=compilerPolicy?redactContext:redact;
@@ -113,7 +113,7 @@ export class ContextBuilder {
     sources.push(this.projects.contextSource(project,user,scope,{id:'execution:configuration',type:'configuration',origin:'execution_configuration',resourceId:card.id,version:'1',contentHash:hashContextValue(configuration),availability:'available',required:true,selectionReason:'effective_execution_configuration',dependencies:[],trust:'observation'}));
     let compilation:ContextCompilationResult|undefined;
     if(compilerPolicy){
-      const memory=resolvedExecutor==='codex'?await retrieveOperationalMemory(this.db,{...sources[0].scope,queue:'card_runs',runId:'pending',cardId:card.id,cardRevision:card.card_revision??null,executor:resolvedExecutor,executionType:'card_execution'},scope.memorySelection??null):null;
+      const memory=resolvedExecutor==='codex'?await this.operationalMemory({...sources[0].scope,queue:'card_runs',runId:'pending',cardId:card.id,cardRevision:card.card_revision??null,executor:resolvedExecutor,executionType:'card_execution'},scope.memorySelection??null):null;
       if(memory){sources.push(...memory.sources);compileBlocks.push(...memory.blocks);configuration.operationalMemory=memory.metadata;}
       compileBlocks.push({id:'technical:execution',section:'technical',sourceIds:[...(sources.find(source=>source.id==='project:configuration')?.availability==='available'?['project:configuration']:[]),'execution:configuration'],text:JSON.stringify({runtimeId:sources[0].scope.runtimeId,projectId:project.id,workspaceId:sources[0].scope.workspaceId,executor:resolvedExecutor,permissions:config.permissions,writeScope:config.context.write_scope??null}),required:true,priority:'direct',kind:'structured'});
       const identity={...sources[0].scope,queue:'card_runs' as const,runId:'pending',cardId:card.id,cardRevision:card.card_revision??null,executor:resolvedExecutor,executionType:'card_execution' as const};

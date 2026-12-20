@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T04:32:33.798383+00:00",
+  "evidence": "Data Doc/GOAL_001_DISCOVERY_LAYER_RECONCILIATION_EVIDENCE.json",
+  "initialReview": {
+    "current": 21,
+    "stale": 8,
+    "sourceReferences": 15,
+    "uniqueReviewGroups": 6,
+    "avoidedRepeatedSourceReviews": 9,
+    "unavailableGroups": 0
+  },
+  "reviews": [
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 49,
+      "digest": "f077d20cc3ee11df7325ed8662efeec989d50cdfb45334969be57ec872512fa9",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/f077d20cc3ee11df7325ed8662efeec989d50cdfb45334969be57ec872512fa9.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 65,
+      "digest": "9739b7ee24d6152b1bad83783bd0d86242011276513b4eb297919246ac547377",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/9739b7ee24d6152b1bad83783bd0d86242011276513b4eb297919246ac547377.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/context-governance",
+      "revision": 33,
+      "digest": "19e358975bfaddf6286188545297c3c4222ff284bf7eea94a332a14957e27962",
+      "path": "Data Doc/Knowledge Records/shared/context-governance/19e358975bfaddf6286188545297c3c4222ff284bf7eea94a332a14957e27962.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-coverage-planning",
+      "revision": 36,
+      "digest": "78ecd07502d0ce2dfdffb2148c34375ed0cf95f2cd4a89933a23c3010aab4220",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/78ecd07502d0ce2dfdffb2148c34375ed0cf95f2cd4a89933a23c3010aab4220.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 70,
+      "digest": "ca329c7ddb75c2b0fed19e0a473f9af439a43f3236c7b3b57109a16fbc1f72b3",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/ca329c7ddb75c2b0fed19e0a473f9af439a43f3236c7b3b57109a16fbc1f72b3.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/scaffold-inventory",
+      "revision": 47,
+      "digest": "b3697ca83728729f4cbd763ac80386aecedb5cb703292d556a801e5f72a2fddc",
+      "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/b3697ca83728729f4cbd763ac80386aecedb5cb703292d556a801e5f72a2fddc.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+      "revision": 52,
+      "digest": "62d27592f116543d2f1353a302ea9114eea7676b3b1e421e0870e8e515748926",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/62d27592f116543d2f1353a302ea9114eea7676b3b1e421e0870e8e515748926.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/structural-diff",
+      "revision": 35,
+      "digest": "f571a6dce990487f28928b5f710ef7de950397fe10f93c9e448b084f17b0aa3a",
+      "path": "Data Doc/Knowledge Records/shared/structural-diff/f571a6dce990487f28928b5f710ef7de950397fe10f93c9e448b084f17b0aa3a.json",
+      "status": "reviewed"
+    }
+  ],
+  "functional": {
+    "schemaVersion": 1,
+    "records": [
+      {
+        "runtime": "dev",
+        "path": "Data Doc/Knowledge Records/dev/functional-catalog/5ce67fe7994a485e29488e5acc0177461420bce0b1c02f0e34bcbabcfbecdb79.json",
+        "revision": 67,
+        "digest": "5ce67fe7994a485e29488e5acc0177461420bce0b1c02f0e34bcbabcfbecdb79",
+        "sources": 99,
+        "context": 1
+      },
+      {
+        "runtime": "prod",
+        "path": "Data Doc/Knowledge Records/prod/functional-catalog/56c8771739da1ee42d64ee6e8fc3f6e02d72737be5d8433e36d24533185dea33.json",
+        "revision": 65,
+        "digest": "56c8771739da1ee42d64ee6e8fc3f6e02d72737be5d8433e36d24533185dea33",
+        "sources": 83,
+        "context": 5
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/a39eaf00679ed2f88e0e10195a16fff49280e85bb8ce9ad5cf0431e71f501c60.json",
+        "revision": 62,
+        "digest": "a39eaf00679ed2f88e0e10195a16fff49280e85bb8ce9ad5cf0431e71f501c60",
+        "sources": 26,
+        "context": 5
+      },
+      {
+        "runtime": "rumo",
+        "path": "Data Doc/Knowledge Records/rumo/functional-catalog/572c6e44a90b81ee593bf640cee64a84bf73103bb6c5d590bb0ff017f34e048c.json",
+        "revision": 63,
+        "digest": "572c6e44a90b81ee593bf640cee64a84bf73103bb6c5d590bb0ff017f34e048c",
+        "sources": 54,
+        "context": 5
+      }
+    ],
+    "check": "passed"
+  },
+  "finalReview": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  }
+}

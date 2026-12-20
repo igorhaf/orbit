@@ -1,5 +1,5 @@
 import {ContextCompatibility,ContextManifest,ContextManifestIdentity,ContextManifestRepository,ContextObject,ContextScope,ContextSource,CurrentContextObservation,StoredContextManifest,compareContextManifest,createContextManifest,hashContextText,hashContextValue,assertContextManifestIntegrity} from './context-manifest';
-import type {PluginRegistry} from './registries';
+import type {PluginCatalogPort} from '../ports/plugin-registry';
 import {coreVersion,inheritedCoreCompatibility} from '../plugins/core-compatibility';
 import {orbitContextRuntime} from '../orbit-architecture';
 
@@ -11,7 +11,7 @@ export function observedContextSource(scope:ContextScope,id:string,type:string,v
 export function executionContextIdentity(queue:'card_runs'|'card_ai_runs',runId:string,card:{id:string;card_revision?:number|null;workspace_id?:string|null},projectId:string,user:string,executor:string,executionType:string):ContextManifestIdentity{
   return {queue,runId,cardId:card.id,cardRevision:card.card_revision??null,workspaceId:card.workspace_id??null,projectId,actorId:user,runtimeId:orbitContextRuntime,executor,executionType};
 }
-export function relevantPluginSources(scope:ContextScope,registry:PluginRegistry,ids:string[]):ContextSource[]{
+export function relevantPluginSources(scope:ContextScope,registry:PluginCatalogPort,ids:string[]):ContextSource[]{
   return [...new Set(ids.flatMap(id=>{try{return registry.dependencyChain(id)}catch{return [id]}}))].sort().map(id=>{
     try{
       const plugin=registry.getById(id),enabled=registry.isEnabled(id);

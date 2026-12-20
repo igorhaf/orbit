@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {isRemoteReadPath,remoteLocalToolPermissions} from './local-tool-contract';
 import type {Integration} from './types';
+import {validateWriteScope} from '../domain/write-scope';
 
 export type ForgeRunDispatch={
   sourceRuntime:'prod';sourceRunId:string;sourceCardId:string;sourceProjectId:string;actorId:string;
@@ -39,4 +40,35 @@ export function forgeRunDispatchDigest(value:ForgeRunDispatch){
   const body:Partial<ForgeRunDispatch>={...value};
   delete body.dispatchDigest;
   return createHash('sha256').update(canonical(body)).digest('hex');
+}
+
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const sha256=/^[0-9a-f]{64}$/;
+const permissions=new Set(['ai.read','ai.write','filesystem.read','filesystem.write','process.execute']);
+export function validateWorkspaceRunInput(value:unknown):ForgeRunDispatch{
+  if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('Snapshot de execução inválido.');
+  const input=value as Record<string,unknown>;
+  const keys=['sourceRuntime','sourceRunId','sourceCardId','sourceProjectId','actorId','cardRevision','developmentFacetRevision','developmentFacetHash','contextManifestId','contextManifestHash','promptHash','dispatchDigest','title','prompt','workingDirectory','action','permissions','writeScope','model','agent','executor','integrations','contextDeliveryHash','projectChecksHash','recoveryEnabled'];
+  if(Object.keys(input).some(key=>!keys.includes(key))||input.sourceRuntime!=='prod'||
+    ![input.sourceRunId,input.sourceCardId,input.sourceProjectId,input.actorId,input.contextManifestId].every(item=>typeof item==='string'&&uuid.test(item))||
+    !Number.isSafeInteger(input.cardRevision)||Number(input.cardRevision)<1||
+    !Number.isSafeInteger(input.developmentFacetRevision)||Number(input.developmentFacetRevision)<1||
+    ![input.developmentFacetHash,input.contextManifestHash,input.promptHash,input.dispatchDigest].every(item=>typeof item==='string'&&sha256.test(item))||
+    typeof input.title!=='string'||!input.title.trim()||input.title.length>500||typeof input.prompt!=='string'||!input.prompt.trim()||Buffer.byteLength(input.prompt,'utf8')>750_000||
+    typeof input.workingDirectory!=='string'||input.workingDirectory.length>1000||input.workingDirectory.includes('\0')||input.workingDirectory.includes('\\')||input.workingDirectory.startsWith('/')||
+    (input.model!==undefined&&(typeof input.model!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,159}$/.test(input.model)))||
+    (input.agent!==undefined&&(typeof input.agent!=='string'||!/^[a-z][a-z0-9_-]{0,79}$/.test(input.agent)))||
+    [input.contextDeliveryHash,input.projectChecksHash].some(hash=>hash!==undefined&&(typeof hash!=='string'||!sha256.test(hash)))||
+    (input.recoveryEnabled!==undefined&&(input.recoveryEnabled!==true||input.executor==='plugin'))||
+    (input.executor==='plugin'&&input.contextDeliveryHash!==undefined)||
+    (input.executor!==undefined&&input.executor!=='codex'&&input.executor!=='plugin')||
+    (input.integrations!==undefined&&!Array.isArray(input.integrations))||!Array.isArray(input.permissions)||input.permissions.length>10||input.permissions.some(permission=>typeof permission!=='string'||!permissions.has(permission))||
+    (!Array.isArray(input.writeScope)||!input.writeScope.length||input.writeScope.length>100||input.writeScope.some(path=>typeof path!=='string'||!path||path.length>1000))){
+    throw new Error('Snapshot de execução fora do contrato.');
+  }
+  const parsed=input as unknown as ForgeRunDispatch;
+  assertForgeExecutor(parsed);
+  if(parsed.writeScope!==undefined)parsed.writeScope=validateWriteScope(parsed.writeScope);
+  if(forgeRunDispatchDigest(parsed)!==parsed.dispatchDigest || createHash('sha256').update(parsed.prompt).digest('hex')!==parsed.promptHash)throw new Error('Fingerprint da execução inválido.');
+  return parsed;
 }

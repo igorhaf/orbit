@@ -9,10 +9,11 @@ export async function recordKnowledgeObservation(db:Pick<DatabasePort,'query'>|u
   if(!db)return;
   const {component,purpose,measurement}=observation;
   const {durationMs}=measurement;
+  const count=(item:unknown)=>item===null||typeof item==='number'&&Number.isSafeInteger(item)&&item>=0&&item<=1_000_000_000;
   const counters=observation.component==='lexical'?{
     lexicalCandidates:observation.measurement.candidateCount,lexicalCorpusBytes:observation.measurement.corpusBytes,
     lexicalCacheHits:observation.measurement.chunkCacheHits,lexicalCacheMisses:observation.measurement.chunkCacheMisses,
-    lexicalSelectedChunks:observation.measurement.selectedChunks,semanticSelectionReplays:observation.measurement.semanticReplays,
+    lexicalSelectedChunks:observation.measurement.selectedChunks,semanticSelectionReplays:observation.measurement.semanticReplays,lexicalThreadCpuMicros:count(observation.measurement.threadCpuMicros)?observation.measurement.threadCpuMicros:null,
   }:{
     embeddingCacheHits:observation.measurement.cacheHits,embeddingCacheMisses:observation.measurement.cacheMisses,
     embeddingRequests:observation.measurement.requests,embeddingPassages:observation.measurement.embeddedPassages,
@@ -20,7 +21,6 @@ export async function recordKnowledgeObservation(db:Pick<DatabasePort,'query'>|u
   };
   const model=observation.component==='semantic'?observation.measurement.model:null;
   const status=observation.component==='semantic'?observation.measurement.status:'recorded';
-  const count=(item:unknown)=>item===null||typeof item==='number'&&Number.isSafeInteger(item)&&item>=0&&item<=1_000_000_000;
   if(!count(durationMs)||!Object.values(counters).every(count))return;
   try{
     // RuntimeResourceSampler applies the rolling retention policy in bounded batches.

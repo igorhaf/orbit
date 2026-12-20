@@ -121,7 +121,12 @@ export class CodexIdeService implements OnModuleDestroy{
   if(planning&&event.method==='thread/tokenUsage/updated'&&typeof turnId==='string'){
    const total=(event.params?.tokenUsage as Payload|undefined)?.total;
    const observation=planning.budget.observe(turnId,total);
-   if(observation==='interrupt')void c.rpc.call('turn/interrupt',{threadId,turnId}).catch(()=>undefined);
+   if(observation==='interrupt'){
+    const settle=(outcome:'acknowledged'|'rejected')=>{
+     if(planning.budget.settleInterrupt(outcome))void this.persistPlanning(c,planning).catch(()=>undefined);
+    };
+    void c.rpc.call('turn/interrupt',{threadId,turnId}).then(()=>settle('acknowledged'),()=>settle('rejected'));
+   }
    if(observation!=='ignored')this.persistPlanning(c,planning);
   }
   let turns=c.history.get(threadId);

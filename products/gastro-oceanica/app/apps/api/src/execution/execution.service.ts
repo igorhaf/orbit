@@ -1,5 +1,5 @@
 import {KNOWLEDGE_SEMANTIC_ADVISER,type KnowledgeSemanticAdviser} from './knowledge-semantic-port';
-import {newOperationalMemorySelection,operationalMemorySelection} from './operational-memory';
+import {newOperationalMemorySelection,operationalMemorySelection} from '../application/operational-memory';
 import {discoveryConfiguration} from './discovery-journal';
 import {captureExecutionDiscoveries,readExecutionDiscoveries} from './discovery-journal-host';
 import {discoveryCategories} from './discovery-journal-contract';
@@ -33,7 +33,7 @@ import {withIsolatedExecution} from './isolated-execution-policy';
 import type {WorkspaceWriteLease} from './workspace-coordinator';
 import {withWorkspaceWriteLease} from './workspace-coordinator';
 import {cardRevisionFreshnessSql,type RevisionFreshness} from '../card-versions';
-import {assertDevelopmentSnapshot,developmentDemand,readDevelopmentSnapshot,type DevelopmentFacetSnapshot} from '../plugins/card-facet-store';
+import {developmentDemand,type DevelopmentFacetSnapshot} from '../domain/development-facet';
 import {CardLayoutsService} from '../plugins/card-layouts';
 import {runProjectChecks,validateProjectChecks} from './project-checks';
 import {captureFileScope,validateWriteScope} from './file-scope';
@@ -41,23 +41,21 @@ import {HttpException,Inject,Injectable,OnModuleInit,OnModuleDestroy,Optional} f
 import {createHash,randomUUID} from 'node:crypto';
 import {DATABASE_PORT,type DatabasePort} from '../database-port';
 import {FeaturesService} from '../features';
-import {OrbitEvents} from '../orbit-events';
 import {isId} from './security';
 import {ProjectRegistry,stringList} from './project-registry';
 import {compilerPolicyForManifest} from './context-compiler-host';
 import type {ContextCompilerPolicy} from './context-compiler';
 import {ContextBuilder} from './context-builder';
-import {type ExecutorRegistry,PluginRegistry,filesystemPlugin} from './registries';
-import {EXECUTION_HOST_OPERATIONS,EXECUTOR_COMPOSITION,type ExecutorComposition,type ExecutionHostOperations,type TechnicalContextState} from './host-operations';
+import {PLUGIN_REGISTRY,type ExecutorRegistryPort,type PluginRegistryPort} from '../ports/plugin-registry';
+import {BOARD_CHANGE_PUBLISHER,EXECUTION_HOST_OPERATIONS,EXECUTOR_COMPOSITION,type BoardChangePublisher,type ExecutorComposition,type ExecutionHostOperations,type TechnicalContextState} from './host-operations';
 import {contextDeliveryDescriptor,prepareContextDelivery,codexExecutionEnvelope} from './context-delivery';
-import {assertAiCodeDevelopmentAllowed,assertLocalCodeExecutionAllowed,canExecuteCodeLocally} from './runtime-code-policy';
-import {Run,RunRepository} from './run-repository';
+import {canExecuteCodeLocally} from '../domain/runtime-capabilities';
+import type {Run,RunStore,WorkspaceRunStore,WorkspaceRun,WorkspaceRunInput} from '../ports/execution-run-store';
 import {emptyConfig,ExecutionConfig,ExecutionInput,ExecutionResult,permissions} from './types';
 import {validateConfig} from './config';
 import {containsSecretText,readResource,redact,safePath} from './security';
 import {PluginNotifications} from '../plugins/notifications';
-import {assertForgeExecutor,forgeRunDispatchDigest,ForgeRunDispatch} from './forge-run-contract';
-import {WorkspaceRunRepository,WorkspaceRun,WorkspaceRunInput,validateWorkspaceRunInput} from './workspace-run-repository';
+import {assertForgeExecutor,forgeRunDispatchDigest,validateWorkspaceRunInput,ForgeRunDispatch} from './forge-run-contract';
 
 function assertIsolatedChecksForEnqueue(value:unknown){if(validateProjectChecks(value).length)throw new Error('Verificações requerem provisionamento seguro antes de executar em worktree isolada.');}
 
@@ -94,18 +92,17 @@ export type ExecutionSnapshotContributor={id:string;capture:(client:PoolClient,c
 
 @Injectable()
 export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
-  readonly contextManifests:ContextManifestRepository;readonly executors:ExecutorRegistry;readonly plugins:PluginRegistry;readonly runs:RunRepository;readonly workspaceRuns:WorkspaceRunRepository;readonly context:ContextBuilder;
+  readonly contextManifests:ContextManifestRepository;readonly executors:ExecutorRegistryPort;readonly plugins:PluginRegistryPort;readonly runs:RunStore;readonly workspaceRuns:WorkspaceRunStore;readonly context:ContextBuilder;
   private timer?:ReturnType<typeof setInterval>;private active=false;private stopping=false;private nextRecoveryPollAt=0;
   private controllers=new Map<string,AbortController>();
   private workspaceRunControllers=new Map<string,AbortController>();
   private remoteContextBridges=new Map<string,{actorId:string;dispatchDigest:string;owner:string;bridge:Awaited<ReturnType<typeof openContextBridge>>;controller:AbortController;expiry:ReturnType<typeof setTimeout>}>();
   private notifications:PluginNotifications;
-  constructor(@Inject(DATABASE_PORT) private db:DatabasePort,@Inject(FeaturesService) private features:FeaturesService,@Inject(ProjectRegistry) private projects:ProjectRegistry,@Inject(OrbitEvents) private events:OrbitEvents,@Inject(PluginRegistry) plugins:PluginRegistry,@Inject(EXECUTION_HOST_OPERATIONS) private hostOperations:ExecutionHostOperations,@Optional() @Inject(PluginNotifications) notifications?:PluginNotifications,@Optional() @Inject(CardLayoutsService) private layouts?:CardLayoutsService,@Optional() @Inject(EXECUTION_SNAPSHOT_CONTRIBUTORS) private snapshotContributors?:ExecutionSnapshotContributor[],@Optional() @Inject(AGENT_SEMANTIC_SUGGESTER) private semanticAgentSuggester?:AgentSemanticSuggester,@Optional() @Inject(MODEL_CATALOG) private modelCatalog?:ModelCatalog,@Optional() @Inject(EXECUTOR_COMPOSITION) executorComposition?:ExecutorComposition,@Optional() @Inject(KNOWLEDGE_SEMANTIC_ADVISER) private knowledgeSemanticAdviser?:KnowledgeSemanticAdviser){
+  constructor(@Inject(DATABASE_PORT) private db:DatabasePort,@Inject(FeaturesService) private features:FeaturesService,@Inject(ProjectRegistry) private projects:ProjectRegistry,@Inject(BOARD_CHANGE_PUBLISHER) private events:BoardChangePublisher,@Inject(PLUGIN_REGISTRY) plugins:PluginRegistryPort,@Inject(EXECUTION_HOST_OPERATIONS) private hostOperations:ExecutionHostOperations,@Optional() @Inject(PluginNotifications) notifications?:PluginNotifications,@Optional() @Inject(CardLayoutsService) private layouts?:CardLayoutsService,@Optional() @Inject(EXECUTION_SNAPSHOT_CONTRIBUTORS) private snapshotContributors?:ExecutionSnapshotContributor[],@Optional() @Inject(AGENT_SEMANTIC_SUGGESTER) private semanticAgentSuggester?:AgentSemanticSuggester,@Optional() @Inject(MODEL_CATALOG) private modelCatalog?:ModelCatalog,@Optional() @Inject(EXECUTOR_COMPOSITION) executorComposition?:ExecutorComposition,@Optional() @Inject(KNOWLEDGE_SEMANTIC_ADVISER) private knowledgeSemanticAdviser?:KnowledgeSemanticAdviser){
     this.plugins=plugins;this.contextManifests=new ContextManifestRepository(db);
     this.notifications=notifications||new PluginNotifications(this.db);
-    this.runs=new RunRepository(db);this.workspaceRuns=new WorkspaceRunRepository(db);this.context=new ContextBuilder(db,projects,this.hostOperations.knowledgeRuntime);
+    this.runs=this.hostOperations.runs;this.workspaceRuns=this.hostOperations.workspaceRuns;this.context=new ContextBuilder(db,projects,this.hostOperations.knowledgeRuntime,this.hostOperations.operationalMemory);
     this.executors=(executorComposition??this.hostOperations.composeExecutors)(this.plugins,this.notifications);
-    this.plugins.register(filesystemPlugin());
     this.hostOperations.registerLocalTools(this.plugins);
   }
   private async captureExecutionSnapshots(client:PoolClient,runId:string,cardId:string){
@@ -238,7 +235,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     if(!record)throw new HttpException('A execução não possui manifesto verificável.',409);
     const manifest=record.manifest,identity=manifest.identity;
     if(identity.runtimeId!==orbitContextRuntime||identity.projectId!==project.id||identity.cardId!==id||identity.actorId!==user||identity.workspaceId!==(card.workspace_id??null)||identity.cardRevision!==card.card_revision)throw new HttpException('Contexto fora do escopo autorizado.',403);
-    const facet=await readDevelopmentSnapshot(this.db,id),captured=run.development_facet;
+    const facet=await this.hostOperations.readDevelopmentSnapshot(id),captured=run.development_facet;
     if(!facet||!captured||!Number.isSafeInteger(captured.revision)||captured.revision<1||facet.content_hash!==captured.content_hash)throw new HttpException('A faceta de Desenvolvimento não corresponde à execução.',409);
     const previous=priorKnowledgeReview(facet.provenance.knowledge_consistency);
     if(facet.revision!==captured.revision&&(!previous||previous.runId!==runId||previous.manifestId!==record.id||previous.manifestHash!==manifest.integrityHash||previous.cardRevision!==card.card_revision||previous.capturedFacetRevision!==captured.revision||previous.reviewedFacetRevision+1!==facet.revision||previous.developmentFacetHash!==facet.content_hash))throw new HttpException('A demanda foi revisada após esta execução.',409);
@@ -246,7 +243,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     const advisoryAllowed=includeAdvisory&&selected&&!!this.knowledgeSemanticAdviser&&process.env.ORBIT_KNOWLEDGE_SEMANTIC_ENABLED==='1'&&process.env.ORBIT_EMBEDDINGS_PROVIDER==='local'&&!!identity.workspaceId&&config.permissions.includes('ai.read')&&Boolean(this.features.access&&await this.features.access.has(user,'ai.read'));
     const current=selected?await prepareKnowledgeCandidates({projects:this.projects,project,user,workspaceId:card.workspace_id,permissions:config.permissions,comparisonBaselines:knowledgeComparisonBaselines(manifest,previous),...(advisoryAllowed?{comparisonAdvisory:(candidates)=>this.knowledgeSemanticAdviser!(identity,candidates)}:{})}):null;
     const review=compareKnowledgeSelection({manifest,manifestId:record.id,cardRevision:card.card_revision,developmentFacetRevision:facet.revision,developmentFacetHash:facet.content_hash,currentSources:current?.candidates.map(item=>item.source)??[],previous,comparisons:current?.revisionComparisons});
-    const latestCard=await this.card(id,user),latestFacet=await readDevelopmentSnapshot(this.db,id);
+    const latestCard=await this.card(id,user),latestFacet=await this.hostOperations.readDevelopmentSnapshot(id);
     if(latestCard.card_revision!==card.card_revision||latestCard.workspace_id!==card.workspace_id||latestFacet?.revision!==facet.revision||hashContextValue(await this.config(id))!==hashContextValue(config))throw new HttpException('A demanda mudou durante a consulta.',409);
     return {...review,...(current?.revisionAdvisories?.length?{semanticAdvisories:current.revisionAdvisories}:{}),canReconcile:review.status==='changed'&&Boolean(this.features.access&&await this.features.access.boardPermission(card.board_id,user,'boards.write'))};
   }
@@ -377,7 +374,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     if(typeof actorId!=='string'||!uuid.test(actorId)||typeof sourceRunId!=='string'||!uuid.test(sourceRunId)||typeof sourceCardId!=='string'||!uuid.test(sourceCardId)||typeof sourceProjectId!=='string'||!uuid.test(sourceProjectId)||typeof contextManifestId!=='string'||!uuid.test(contextManifestId)||!Number.isSafeInteger(payload.cardRevision)||Number(payload.cardRevision)<1||![contextManifestHash,promptHash,dispatchDigest].every(value=>typeof value==='string'&&sha.test(value)))throw new HttpException('Identidade de execução inválida.',400);
     const hasFacetIdentity=payload.developmentFacetRevision!==undefined||payload.developmentFacetHash!==undefined;
     if(hasFacetIdentity&&(!Number.isSafeInteger(payload.developmentFacetRevision)||Number(payload.developmentFacetRevision)<1||typeof payload.developmentFacetHash!=='string'||!sha.test(payload.developmentFacetHash)))throw new HttpException('Identidade da faceta inválida.',400);
-    assertAiCodeDevelopmentAllowed(orbitContextRuntime);
+    this.hostOperations.assertAiCodeDevelopmentAllowed(orbitContextRuntime);
     if(!this.plugins.isEnabled('ai'))throw new HttpException('A execução exige o plugin de IA ativo no Workspace.',409);
     await this.features.cardBoard(sourceCardId,actorId);await this.layouts?.assertExecutionAllowed(sourceCardId,actorId);
     const run=await this.db.one<AuthorizedCardRun>('SELECT * FROM card_runs WHERE id=$1 AND card_id=$2 AND project_id=$3 AND user_id=$4',[sourceRunId,sourceCardId,sourceProjectId,actorId]);
@@ -388,8 +385,8 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     if(!capturedFacet || remote.development_facet_revision!==capturedFacet.revision||remote.development_facet_hash!==capturedFacet.content_hash || hasFacetIdentity&&(capturedFacet.revision!==payload.developmentFacetRevision||capturedFacet.content_hash!==payload.developmentFacetHash))throw new HttpException('Snapshot de Desenvolvimento divergente.',409);
     await this.verifyExecutionSnapshots(sourceCardId,run.input?.execution_snapshots);
     const currentCard=await this.card(sourceCardId,actorId,true);
-    const facet=await readDevelopmentSnapshot(this.db,sourceCardId);
-    assertDevelopmentSnapshot(facet,capturedFacet.revision,capturedFacet);
+    const facet=await this.hostOperations.readDevelopmentSnapshot(sourceCardId);
+    this.hostOperations.assertDevelopmentSnapshot(facet,capturedFacet.revision,capturedFacet);
     const card={...currentCard,title:redact(currentCard.title),description:developmentDemand(facet)};
     if(card.card_revision!==payload.cardRevision)throw new HttpException('O cartão mudou desde a captura da execução.',409);
     const snapshot=run.input?.card;
@@ -410,7 +407,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     if(hashContextText(resolved.context.prompt)!==promptHash||record.manifest.material.promptHash!==promptHash)throw new HttpException('O contexto compilado mudou desde a captura.',409);
     const observed=await this.preparedContextManifest(sourceRunId,resolved.project,resolved.context,config,card,actorId,undefined,undefined,record.manifest);
     if(compareContextManifest(record.manifest,currentContext(observed)).status!=='compatible')throw new HttpException('As fontes do contexto mudaram; gere uma nova execução.',409);
-    assertDevelopmentSnapshot(await readDevelopmentSnapshot(this.db,sourceCardId),capturedFacet.revision,capturedFacet);
+    this.hostOperations.assertDevelopmentSnapshot(await this.hostOperations.readDevelopmentSnapshot(sourceCardId),capturedFacet.revision,capturedFacet);
     const contextDelivery=contextDeliveryDescriptor(record.manifest,compilerPolicy,contextBridgePolicyForManifest(record.manifest)?.limits.maxTotalBytes);
     const projectChecks=validateProjectChecks(resolved.project.config.post_execution_checks);
     if(payload.operation==='record_delivery'){
@@ -444,8 +441,8 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         await this.layouts?.assertExecutionAllowed(sourceCardId,actorId);
       };
       const currentDemand=async()=>{
-        const current=await this.card(sourceCardId,actorId,true),revision=await readDevelopmentSnapshot(this.db,sourceCardId);
-        assertDevelopmentSnapshot(revision,capturedFacet.revision,capturedFacet);
+        const current=await this.card(sourceCardId,actorId,true),revision=await this.hostOperations.readDevelopmentSnapshot(sourceCardId);
+        this.hostOperations.assertDevelopmentSnapshot(revision,capturedFacet.revision,capturedFacet);
         return {...current,title:redact(current.title),description:developmentDemand(revision)};
       };
       try{
@@ -528,7 +525,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     try{
       if(queue==='card_runs'&&run.input){
         if(run.input.checkout_request)await validateIsolationRequest({...project,workspace_id:card.workspace_id},run.input.checkout_request);
-        const facet=await readDevelopmentSnapshot(this.db,card.id);
+        const facet=await this.hostOperations.readDevelopmentSnapshot(card.id);
         if(!run.input.development_facet || !facet)throw new Error('Snapshot de Desenvolvimento indisponível.');
         const technicalCard={...card,title:redact(card.title),description:developmentDemand(facet)};
         const config=revalidateExecutionConfiguration(await this.config(run.card_id),run.input.config,record.manifest),resolved=await this.resolved(config,technicalCard,user,compilerPolicyForManifest(record.manifest),knowledgePolicyForManifest(record.manifest),operationalMemorySelection(record.manifest),semanticSelectionForManifest(record.manifest),contextCompactionForManifest(record.manifest));
@@ -575,9 +572,9 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     return [...technical,...prompts];
   }
   async enqueue(id:string,user:string,body:{request_key?:string;workspace_mode?:'isolated';expected_card_revision?:number;expected_development_facet_revision?:number;model?:string},recovery?:RecoveryAttempt){
-    assertAiCodeDevelopmentAllowed(orbitContextRuntime);
+    this.hostOperations.assertAiCodeDevelopmentAllowed(orbitContextRuntime);
     const remote=String(orbitContextRuntime)==='prod';
-    if(!remote)assertLocalCodeExecutionAllowed(orbitContextRuntime);
+    if(!remote)this.hostOperations.assertLocalCodeExecutionAllowed(orbitContextRuntime);
     const card=await this.card(id,user,true);
     if(body.workspace_mode!==undefined&&body.workspace_mode!=='isolated')throw new HttpException('Modo de workspace inválido.',400);
     if(remote&&body.workspace_mode==='isolated')throw new HttpException({code:'forge_isolated_checkout_unavailable',message:'Esta execução requer workspace compartilhado; checkout isolado remoto ainda não está habilitado.'},409);
@@ -600,8 +597,8 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       if(previous)return replay(previous);
     }
     await this.layouts?.assertExecutionAllowed(id,user);
-    const facet=await readDevelopmentSnapshot(this.db,id);
-    assertDevelopmentSnapshot(facet,revision);
+    const facet=await this.hostOperations.readDevelopmentSnapshot(id);
+    this.hostOperations.assertDevelopmentSnapshot(facet,revision);
     if(body.expected_card_revision!==undefined&&card.card_revision!==body.expected_card_revision)throw new HttpException('O cartão mudou desde a revisão solicitada.',409);
     const initialConfig=await this.config(id),config=applyRecoveryGuidance(structuredClone(initialConfig),recovery??null);
     if(!config.enabled)throw new HttpException('Habilite a execução neste cartão.',409);
@@ -672,7 +669,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       if(compareContextManifest(preparedManifest,currentContext(confirmed)).status!=='compatible')throw new Error('O contexto mudou durante a preparação; reconciliação necessária.');
       if(checkoutRequest)await validateIsolationRequest({...prepared.project,workspace_id:card.workspace_id},checkoutRequest);
     }catch(error){if(recovery&&error instanceof HttpException)throw error;throw new HttpException({message:redact((error as Error).message)},400)}
-    assertDevelopmentSnapshot(await readDevelopmentSnapshot(this.db,id),revision,facet);
+    this.hostOperations.assertDevelopmentSnapshot(await this.hostOperations.readDevelopmentSnapshot(id),revision,facet);
     const client=await this.db.pool.connect();let remoteDispatch:ForgeRunDispatch|undefined,committed=false;try{
       await client.query('BEGIN');
       await client.query('SELECT pg_advisory_xact_lock(hashtext($1))',[id]);
@@ -717,7 +714,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       await client.query('COMMIT');committed=true;this.events.boardChanged(card.board_id,'orbit');
       if(remoteDispatch){
         try{
-          assertDevelopmentSnapshot(await readDevelopmentSnapshot(this.db,id),revision,facet);
+          this.hostOperations.assertDevelopmentSnapshot(await this.hostOperations.readDevelopmentSnapshot(id),revision,facet);
           const accepted=await this.hostOperations.callForgeRunGateway({actorId:user,actorEmail:await this.hostOperations.verifiedRunActorEmail(user),projectId:remoteDispatch.sourceProjectId,operation:'run_enqueue',run:remoteDispatch}) as {id?:string;status?:string};
           if(accepted?.id!==run.id)throw new Error('O Forge retornou um identificador diferente.');
           await this.db.query("UPDATE card_runs SET metadata=jsonb_set(COALESCE(metadata,'{}'::jsonb),'{forge_remote,state}','\"dispatched\"'::jsonb,true) WHERE id=$1 AND status='queued'",[run.id]);
@@ -753,7 +750,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     throw new HttpException('Execução não pode ser cancelada neste estado.',409);
   }
   async processRun(run:Run){
-    assertLocalCodeExecutionAllowed(orbitContextRuntime);
+    this.hostOperations.assertLocalCodeExecutionAllowed(orbitContextRuntime);
     const controller=new AbortController();this.controllers.set(run.id,controller);
     let aiUsage:ExecutionUsage|undefined;
     let recoveryWorkspaceState:RecoveryDiagnostic['workspaceState']='unverified';
@@ -769,7 +766,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       await this.runs.stage(run.id,'context',`Agente: ${run.agent||'nenhum'}; executor: ${run.executor}; skills: ${run.input.config.skills.join(', ')||'nenhuma'}.`);
       const capturedFacet=run.input.development_facet;
       if(!capturedFacet||!matchesAuthorizedCardSnapshot(run.input.card,card,run.card_revision)||card.card_revision!==run.card_revision)throw new Error('Snapshot de Desenvolvimento ausente ou desatualizado.');
-      assertDevelopmentSnapshot(await readDevelopmentSnapshot(this.db,run.card_id),capturedFacet.revision,capturedFacet);
+      this.hostOperations.assertDevelopmentSnapshot(await this.hostOperations.readDevelopmentSnapshot(run.card_id),capturedFacet.revision,capturedFacet);
       await this.verifyExecutionSnapshots(run.card_id,run.input.execution_snapshots);
       assertExecutionWriteScope(run.input.config);
       const capturedCard={...run.input.card,description:developmentDemand(capturedFacet),card_revision:run.card_revision??undefined,workspace_id:card.workspace_id};
@@ -820,7 +817,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       const verifyScope=readOnlyCodex?await captureFileScope(project.root,[]):input.writeScope===undefined?null:await captureFileScope(project.root,input.writeScope);
       const checks=validateProjectChecks(project.config.post_execution_checks);
       try{
-      if(contextRecord&&contextBridgePolicyForManifest(contextRecord.manifest)){activeBridge=await openContextBridge({db:this.db,projects:this.projects,plugins:this.plugins,record:contextRecord,project,lease,workerId:this.runs.workerId,signal:input.signal,card:async()=>{const card=await this.card(run.card_id,run.user_id,true),facet=await readDevelopmentSnapshot(this.db,run.card_id);assertDevelopmentSnapshot(facet,capturedFacet.revision,capturedFacet);return {...card,title:redact(card.title),description:developmentDemand(facet)}}});input.contextBridge=activeBridge.handle;}
+      if(contextRecord&&contextBridgePolicyForManifest(contextRecord.manifest)){activeBridge=await openContextBridge({db:this.db,projects:this.projects,plugins:this.plugins,record:contextRecord,project,lease,workerId:this.runs.workerId,signal:input.signal,card:async()=>{const card=await this.card(run.card_id,run.user_id,true),facet=await this.hostOperations.readDevelopmentSnapshot(run.card_id);this.hostOperations.assertDevelopmentSnapshot(facet,capturedFacet.revision,capturedFacet);return {...card,title:redact(card.title),description:developmentDemand(facet)}}});input.contextBridge=activeBridge.handle;}
       await lease.assertActive();
       const currentClaim=await this.db.one("SELECT cancel_requested FROM card_runs WHERE id=$1 AND worker_id=$2 AND status='running'",[run.id,this.runs.workerId]);
       if(!currentClaim)throw new Error('A execução deixou de pertencer ao worker.');
@@ -829,7 +826,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       revalidateExecutionConfiguration(await this.config(run.card_id),run.input.config,contextRecord?.manifest??null);
       const currentCard=await this.card(run.card_id,run.user_id,true);
       if(currentCard.card_revision!==run.card_revision||currentCard.board_id!==card.board_id||currentCard.workspace_id!==card.workspace_id)throw new Error('A identidade do cartão mudou antes da execução.');
-      assertDevelopmentSnapshot(await readDevelopmentSnapshot(this.db,run.card_id),capturedFacet.revision,capturedFacet);
+      this.hostOperations.assertDevelopmentSnapshot(await this.hostOperations.readDevelopmentSnapshot(run.card_id),capturedFacet.revision,capturedFacet);
       await this.verifyExecutionSnapshots(run.card_id,run.input.execution_snapshots);
       input.signal?.throwIfAborted();
       result=await executor.execute(input);
@@ -850,8 +847,8 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         const activeCard=await this.card(run.card_id,run.user_id),authorized=await this.projects.get(project.id,run.user_id);
         const currentProject=project.authorizationRoot?{...authorized,root:project.root,resourcesRoot:project.resourcesRoot,authorizationRoot:authorized.root}:authorized;
         const currentConfig=revalidateExecutionConfiguration(await this.config(run.card_id),run.input.config,contextRecord.manifest);
-        const facet=await readDevelopmentSnapshot(this.db,run.card_id);
-        assertDevelopmentSnapshot(facet,capturedFacet.revision,capturedFacet);
+        const facet=await this.hostOperations.readDevelopmentSnapshot(run.card_id);
+        this.hostOperations.assertDevelopmentSnapshot(facet,capturedFacet.revision,capturedFacet);
         const observed=await this.context.build(currentProject,currentConfig,{...activeCard,title:redact(activeCard.title),description:developmentDemand(facet)},run.user_id,{workspaceId:activeCard.workspace_id,compilerPolicy:compilerPolicyForManifest(contextRecord.manifest),knowledgePolicy:knowledgePolicyForManifest(contextRecord.manifest),memorySelection:operationalMemorySelection(contextRecord.manifest),semanticSelection:semanticSelectionForManifest(contextRecord.manifest),compactionSelection:contextCompactionForManifest(contextRecord.manifest),observationRunId:run.id});
         return this.preparedContextManifest(run.id,currentProject,observed,currentConfig,activeCard,run.user_id,checkoutRequest,undefined,contextRecord.manifest);
       });
@@ -926,9 +923,9 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       if(card){this.events.boardChanged(card.board_id,'orbit');await this.features.notify(parent.user_id,card.board_id,parent.card_id,'card_execution','Recuperação requer intervenção','A execução não pode prosseguir automaticamente. Revise os recibos e a demanda.');}
     };
     try{
-      const card=await this.card(parent.card_id,parent.user_id,true),facet=await readDevelopmentSnapshot(this.db,parent.card_id);
+      const card=await this.card(parent.card_id,parent.user_id,true),facet=await this.hostOperations.readDevelopmentSnapshot(parent.card_id);
       if(!parent.input.development_facet||card.card_revision!==parent.card_revision){await intervention('revision_changed');return;}
-      assertDevelopmentSnapshot(facet,parent.input.development_facet.revision,parent.input.development_facet);
+      this.hostOperations.assertDevelopmentSnapshot(facet,parent.input.development_facet.revision,parent.input.development_facet);
       const record=parent.input.context_manifest_id?await this.contextManifests.get(parent.input.context_manifest_id):null;
       if(!record||record.manifest.identity.actorId!==parent.user_id||record.manifest.identity.projectId!==parent.project_id||record.manifest.identity.cardId!==parent.card_id||record.manifest.identity.workspaceId!==(card.workspace_id??null)){await intervention('missing_execution_authority');return;}
       assertExecutionDecision(parent.input.execution_decision,{runId:parent.id,cardRevision:card.card_revision,facet,config:parent.input.config,manifestId:record.id,manifest:record.manifest,selectedModel:parent.input.selected_model});
@@ -982,7 +979,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     }catch(error){console.error('Execution worker:',redact((error as Error).message))}finally{this.active=false}
   }
   private async processWorkspaceRun(run:WorkspaceRun){
-    assertLocalCodeExecutionAllowed(orbitContextRuntime);
+    this.hostOperations.assertLocalCodeExecutionAllowed(orbitContextRuntime);
     const controller=new AbortController(),id=run.source_run_id;
     this.workspaceRunControllers.set(id,controller);
     const heartbeat=setInterval(()=>void this.workspaceRuns.heartbeat(id,controller).catch(()=>controller.abort(new Error('A comunicação de ownership da execução remota foi interrompida.'))),2000);heartbeat.unref();

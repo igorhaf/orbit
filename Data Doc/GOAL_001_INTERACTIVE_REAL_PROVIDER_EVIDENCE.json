@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "provenance": "real Codex App Server via Forge interactive controller",
+  "fixture": "synthetic-only, isolated PostgreSQL cluster and temporary read-only Git checkout, private auth link, no MCP",
+  "runs": [
+    {
+      "label": "within",
+      "limit": 1024,
+      "elapsedMs": 8566,
+      "db": {
+        "status": "success",
+        "input": "21644",
+        "output": "26",
+        "total": "21670",
+        "receipt": {
+          "stage": "interactive-planning",
+          "state": "finished",
+          "usage": {
+            "plan": {
+              "stage": "interactive-planning",
+              "limits": {
+                "input": null,
+                "total": null,
+                "output": 1024,
+                "attempts": null
+              },
+              "revision": {
+                "attempts": 0,
+                "maxActual": null,
+                "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "maxEstimated": null,
+                "priorObserved": null,
+                "priorEstimated": null,
+                "plannedAttempts": 0,
+                "measuredAttempts": 0
+              },
+              "inputEstimate": 39908,
+              "outputReserve": 512,
+              "schemaVersion": 1
+            },
+            "unit": "provider_tokens",
+            "status": "observed",
+            "observed": {
+              "input": 21644,
+              "total": 21670,
+              "output": 26,
+              "cachedInput": 11648
+            },
+            "budgetStatus": "within_limit",
+            "measuredTurns": 1,
+            "schemaVersion": 1,
+            "completedTurns": 1,
+            "revisionObserved": {
+              "known": {
+                "input": 21644,
+                "total": 21670,
+                "output": 26,
+                "cachedInput": 11648
+              },
+              "status": "observed",
+              "attempts": 1,
+              "measuredAttempts": 1
+            }
+          },
+          "policy": {
+            "kind": "full",
+            "fullBytes": 39750,
+            "sourceSha256": "c813a8a9d7a0184d8ef9edb3cfcd5b4edf696dcab9d13644aaf16c0ba26eda05",
+            "deliveredBytes": 39750,
+            "deliveredSha256": "c813a8a9d7a0184d8ef9edb3cfcd5b4edf696dcab9d13644aaf16c0ba26eda05"
+          },
+          "estimator": "utf8-visible-planning-context/1",
+          "imageBytes": 0,
+          "interactive": {
+            "providerTotal": {
+              "input": 21644,
+              "total": 21670,
+              "output": 26,
+              "cachedInput": 11648,
+              "cacheWriteInput": 0,
+              "reasoningOutput": 0
+            },
+            "turnReference": "6f6d36d672cb79a72c993e2b5a6624b9a8f20d3e076e0c9dba2a90eeaf4cd343",
+            "threadReference": "cb5e7ac13a6760d93d9551e474e857b9fcce6744f4c7e4eea92ef4d13878cf29",
+            "observedCacheWriteInput": 0,
+            "observedReasoningOutput": 0
+          },
+          "inputEstimate": 39908,
+          "outputReserve": 512,
+          "schemaVersion": 1
+        },
+        "content_omitted": true
+      },
+      "trace": [
+        {
+          "method": "turn/start",
+          "result": "acknowledged",
+          "elapsedMs": 13
+        },
+        {
+          "method": "turn/started",
+          "status": "inProgress",
+          "elapsedMs": 246
+        },
+        {
+          "method": "thread/tokenUsage/updated",
+          "elapsedMs": 8095
+        },
+        {
+          "method": "turn/completed",
+          "status": "completed",
+          "elapsedMs": 8118
+        }
+      ]
+    },
+    {
+      "label": "exceeded",
+      "limit": 3,
+      "elapsedMs": 3983,
+      "db": {
+        "status": "error",
+        "input": "21709",
+        "output": "48",
+        "total": "21757",
+        "receipt": {
+          "stage": "interactive-planning",
+          "state": "finished",
+          "usage": {
+            "plan": {
+              "stage": "interactive-planning",
+              "limits": {
+                "input": null,
+                "total": null,
+                "output": 3,
+                "attempts": null
+              },
+              "revision": {
+                "attempts": 1,
+                "maxActual": null,
+                "historyHash": "b3ab96c40d69350ef1738e02893cbd6d13a3215ab9a393aa708bd87a8dce57cb",
+                "maxEstimated": null,
+                "priorObserved": {
+                  "input": 21644,
+                  "total": 21670,
+                  "output": 26,
+                  "cachedInput": 11648
+                },
+                "priorEstimated": 40420,
+                "plannedAttempts": 1,
+                "measuredAttempts": 1
+              },
+              "inputEstimate": 40666,
+              "outputReserve": 3,
+              "schemaVersion": 1
+            },
+            "unit": "provider_tokens",
+            "status": "observed",
+            "observed": {
+              "input": 21709,
+              "total": 21757,
+              "output": 48,
+              "cachedInput": 21641
+            },
+            "budgetStatus": "exceeded",
+            "measuredTurns": 1,
+            "schemaVersion": 1,
+            "completedTurns": 1,
+            "revisionObserved": {
+              "known": {
+                "input": 43353,
+                "total": 43427,
+                "output": 74,
+                "cachedInput": 33289
+              },
+              "status": "observed",
+              "attempts": 2,
+              "measuredAttempts": 2
+            }
+          },
+          "policy": {
+            "kind": "full",
+            "fullBytes": 39750,
+            "sourceSha256": "c813a8a9d7a0184d8ef9edb3cfcd5b4edf696dcab9d13644aaf16c0ba26eda05",
+            "deliveredBytes": 39750,
+            "deliveredSha256": "c813a8a9d7a0184d8ef9edb3cfcd5b4edf696dcab9d13644aaf16c0ba26eda05"
+          },
+          "estimator": "utf8-visible-planning-context/1",
+          "imageBytes": 0,
+          "interactive": {
+            "providerTotal": {
+              "input": 43353,
+              "total": 43427,
+              "output": 74,
+              "cachedInput": 33289,
+              "cacheWriteInput": 0,
+              "reasoningOutput": 0
+            },
+            "turnReference": "d55c3b5f3eb43f4e5a30ae1ad0650f6fdf43264645046518d264cfbc6376c953",
+            "threadReference": "cb5e7ac13a6760d93d9551e474e857b9fcce6744f4c7e4eea92ef4d13878cf29",
+            "observedCacheWriteInput": 0,
+            "observedReasoningOutput": 0
+          },
+          "inputEstimate": 40666,
+          "outputReserve": 3,
+          "schemaVersion": 1
+        },
+        "content_omitted": true
+      },
+      "trace": [
+        {
+          "method": "turn/start",
+          "result": "acknowledged",
+          "elapsedMs": 715
+        },
+        {
+          "method": "turn/started",
+          "status": "inProgress",
+          "elapsedMs": 728
+        },
+        {
+          "method": "thread/tokenUsage/updated",
+          "elapsedMs": 3397
+        },
+        {
+          "method": "turn/interrupt",
+          "result": "rejected",
+          "elapsedMs": 3397
+        },
+        {
+          "method": "turn/completed",
+          "status": "completed",
+          "elapsedMs": 3401
+        }
+      ]
+    }
+  ],
+  "cleanup": true,
+  "defaultModel": "gpt-6.3-astra",
+  "accumulatedRejected": true,
+  "capturedAt": "2026-12-20T03:29:39.527212+00:00",
+  "baselineCommit": "822d775de45c1cd668e4a5cd0e77d6c3a05cc7d0",
+  "baselineSourceHashes": {
+    "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts": "2e78a1adce2616f2cd50df948a1607ed4c18852d00a8532cd398f70116669d9d",
+    "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts": "4569f595055a99e09ad922a7e09cbd65ddda147fc0052728c4936a75421ccc76",
+    "forge/app/apps/api/src/plugins/codex-ide/planning-budget.spec.ts": "f1cc7f3c7e368c4a2fd8e473723f051324c55e2977cbfcb116d9b1e6cc015f49",
+    "forge/app/apps/api/src/plugins/codex-ide/transport.ts": "5a43b0aaf8e8f4afb93bd6f733ad1c53db8c1a70460c55c79ed654effa81886b",
+    "packages/orbit-core/src/plugins/ai/codex-provider.ts": "affbff0d8a6fbeb3b363266d8be19a3e6e8ba6c7b2790061afd73d6e4a5214a3"
+  },
+  "currentSourceHashes": {
+    "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts": "01e2211e65a8e5f5cb0c18c662d180011240cd84c6a366ce2579b50a355d5ec1",
+    "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts": "4ab82c2a114186daf1353a60e64fc9f0adc2f63665a660e518aef41a1d05d0f5",
+    "forge/app/apps/api/src/plugins/codex-ide/planning-budget.spec.ts": "479b0b487accca42eb9c84f62461f4f66a47ba55eeb9ce47d50e89536fa3efec",
+    "forge/app/apps/api/src/plugins/codex-ide/transport.ts": "5a43b0aaf8e8f4afb93bd6f733ad1c53db8c1a70460c55c79ed654effa81886b",
+    "packages/orbit-core/src/plugins/ai/codex-provider.ts": "dfca64201ab35eaecff1570532ce0975aeb4f7591b01154101364257ff173172"
+  },
+  "scope": "PASS indica as verificações do harness; a interrupção do provedor foi recusada e o turno encerrou como completed. A medição e o bloqueio de nova tentativa foram reais.",
+  "protocol": {
+    "turnStartFields": [
+      "approvalPolicy",
+      "approvalsReviewer",
+      "clientUserMessageId",
+      "cwd",
+      "disabledPluginIds",
+      "effort",
+      "input",
+      "model",
+      "outputSchema",
+      "parentTurnId",
+      "personality",
+      "rootTurnId",
+      "sandboxPolicy",
+      "serviceTier",
+      "serviceTierForTurn",
+      "summary",
+      "threadId",
+      "toolOutput",
+      "turnTrigger"
+    ],
+    "providerOutputCapExposed": false,
+    "source": "Schema gerado pelo CLI Codex instalado: TurnStartParams.json"
+  },
+  "currentChange": {
+    "coreVersion": "1.19.219",
+    "receiptField": "interactive.budgetInterrupt",
+    "states": [
+      "not_requested",
+      "requested",
+      "acknowledged",
+      "rejected",
+      "after_finish"
+    ],
+    "validation": {
+      "focusedTests": {
+        "passed": 5,
+        "failed": 0
+      },
+      "forgeTypecheck": "passed",
+      "sharedCheck": "passed",
+      "architectureCycles": "passed",
+      "architectureBoundaries": "passed"
+    },
+    "limitation": "O teste real precedeu a mudança de recibo. A máquina de estados e o gateway após a mudança foram verificados com eventos controlados. Aceite do RPC não prova interrupção terminal.",
+    "firstCoreAttempt": {
+      "verificationStatus": "failed",
+      "blockers": [
+        {
+          "code": "core-input-changed",
+          "message": "Fontes de aprovação mudaram durante a validação."
+        }
+      ],
+      "commands": [
+        {
+          "id": "forge-plugin-reconciliation",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "forge-canonical-projection",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "forge-architecture-cycles",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "core-host-registry-contract",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "core-only-tests",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "gastro-oceanica-api-lint",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "gastro-oceanica-api-build",
+          "status": "passed",
+          "exitCode": 0
+        }
+      ],
+      "tests": {
+        "passed": 589,
+        "failed": 0,
+        "skipped": 4
+      },
+      "reason": "O inventário e catálogos foram atualizados durante o gate. Reexecução após o fechamento dos artefatos é necessária."
+    }
+  },
+  "limitations": [
+    "O App Server enviou consumo após a geração; o limite observável não impediu consumo acima da cota de saída. O RPC foi recusado no turno excedido.",
+    "Sem MCP, sem arquivos de produto ou dados reais, sem colaboração entre agentes.",
+    "Nenhuma economia causal de tokens foi medida. Cache do provedor observado e incluído nos contadores de entrada."
+  ],
+  "desiredState": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V37.json",
+  "registryProjectionSha256": "d305528432fe913148b2ccc5c53621db4446752e29f0c4c2329630889f5494cd"
+}

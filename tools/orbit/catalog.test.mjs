@@ -452,10 +452,16 @@ test('reviewed non-TypeScript assets have explicit responsibility without invent
     'workspace/app/apps/web/public/architecture-registry.json':'declarations',
     'packages/orbit-core/src/execution/workspace-supervisor.py':'infrastructure',
     'packages/orbit-core/src/execution/context-bridge-peer.py':'adapters',
+    'packages/orbit-core/src/application/discovery-capture.ts':'application',
+    'packages/orbit-core/src/execution/discovery-journal-contract.ts':'ports',
+    'forge/app/apps/api/check-core-projections.mjs':'engineering',
+    'workspace/app/apps/web/next.config.ts':'infrastructure',
+    'products/rumo/app/apps/web/postcss.config.mjs':'engineering',
     'products/rumo/app/apps/api/src/plugins/nutrition-data/taco-4a-edicao.json':'infrastructure',
   };
   for(const [file,layer] of Object.entries(cases))assert.equal(responsibilityLayer(file)?.layer,layer,file);
   assert.equal(responsibilityLayer('products/rumo/app/apps/api/src/unreviewed.py'),null);
+  assert.equal(responsibilityLayer('products/rumo/app/apps/api/src/postcss.config.mjs'),null);
 });
 
 

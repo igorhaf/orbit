@@ -1,0 +1,1284 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T04:18:38.436345+00:00",
+  "baselineCommit": "822d775de45c1cd668e4a5cd0e77d6c3a05cc7d0",
+  "versions": {
+    "core": "1.19.221",
+    "prompts": "1.0.45",
+    "observability": "1.0.47"
+  },
+  "changes": [
+    "A política de arquitetura e AGENTS agora descrevem o binding MCP stdio autorizado, preservando a recusa de checkout isolado e de produtos assistivos.",
+    "Os executores técnico e histórico compartilham coletor de até seis diagnósticos MCP redigidos, com tratamento de linhas fragmentadas."
+  ],
+  "sourceHashes": {
+    "AGENTS.md": "1e21e39731bfc5c80cdfd8da4f861fe01401d9d5e4b778e3cceea1db4edcd4ba",
+    "packages/orbit-core/src/orbit-architecture-prompt.ts": "04d92e703010c19134db8899411831865995781d8e42331fc0355da3a9ff1b69",
+    "packages/orbit-core/src/execution/codex-context-bridge.ts": "e955c8c6e04e90baaa3020d4eec9470f8b966bfcd941c040101ef66a621fbd42",
+    "packages/orbit-core/src/execution/codex-executor.ts": "d8c915b245aaaa72ba92f10ffe19c090cb35152404c3fbd24a6a5033e88884f2",
+    "packages/orbit-core/src/plugins/ai/codex-provider.ts": "c89270e71b47a7d11ae6c9a6eaa690fa97ff3fea90b01e0ffb52a30a86ace9ba",
+    "packages/orbit-core/src/execution/context-bridge-mcp-entry.spec.ts": "2f30ce7417c34d8ad48aacd46f9488a4c6050d67529761855fce504c3ff845f9",
+    "packages/orbit-prompts/src/card-prompt-collaboration.ts": "f7d386101c0a60523626744f56fd3dd2da6e3e97e20d43e969d8469bf0439a95",
+    "packages/orbit-prompts/src/card-prompt-execution.ts": "b304fa68b421ef0fabd0277ae5e3653833c6537bbad5f5fd571d7e65e47b8b56"
+  },
+  "realProviderAttempts": {
+    "preDispatch": "Recusado por reserva estimada de resposta acima do limite do projeto; nenhuma chamada ao provedor. Ajustada a reserva sintética para 2048.",
+    "budgetRejected": {
+      "schemaVersion": 1,
+      "status": "FAIL",
+      "fixture": "synthetic-only; isolated PostgreSQL 18, disposable Git checkout, authenticated real Codex CLI with fixture-only shell/code-mode/web disabled, historical shared lease and bound read-only MCP",
+      "cleanup": true,
+      "providerCalls": 1,
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "runReference": "2ba3372449b80844e09cb65f9f88f7a14cf4218bf76d6a541ee07d7492030621",
+      "compiledPromptSha256": "9802a9a7d44732f5a0289f262ca277f213a3ad077bfc77cb7113a5bbdd8f8f2d",
+      "compiledPromptBytes": 43802,
+      "runStatus": "error",
+      "error": "Supervisor terminou sem comprovação de drenagem.",
+      "bridge": "stdio_peer_bound",
+      "usage": {
+        "plan": {
+          "stage": "prompt",
+          "limits": {
+            "input": 100000,
+            "total": 102048,
+            "output": 2048,
+            "attempts": null
+          },
+          "revision": {
+            "attempts": 0,
+            "maxActual": null,
+            "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "maxEstimated": null,
+            "priorObserved": null,
+            "priorEstimated": null,
+            "plannedAttempts": 0,
+            "measuredAttempts": 0
+          },
+          "inputEstimate": 71802,
+          "outputReserve": 2048,
+          "schemaVersion": 1
+        },
+        "unit": "provider_tokens",
+        "status": "observed",
+        "observed": {
+          "input": 142485,
+          "total": 142727,
+          "output": 242,
+          "cachedInput": 130411
+        },
+        "budgetStatus": "exceeded",
+        "measuredTurns": 1,
+        "schemaVersion": 1,
+        "completedTurns": 1,
+        "revisionObserved": {
+          "known": {
+            "input": 142485,
+            "total": 142727,
+            "output": 242,
+            "cachedInput": 130411
+          },
+          "status": "observed",
+          "attempts": 1,
+          "measuredAttempts": 1
+        }
+      },
+      "events": [
+        {
+          "phase": "bridge_created",
+          "capability": null,
+          "status": "active",
+          "returned_bytes": 0,
+          "charged_bytes": 0,
+          "reason": null
+        },
+        {
+          "phase": "revoked",
+          "capability": null,
+          "status": "revoked",
+          "returned_bytes": 0,
+          "charged_bytes": 0,
+          "reason": "execution_cancelled"
+        }
+      ],
+      "failure": {
+        "name": "AssertionError",
+        "message": "Supervisor terminou sem comprovação de drenagem.\n\n'error' !== 'success'\n"
+      }
+    },
+    "discoveredWithoutQuery": {
+      "schemaVersion": 1,
+      "status": "FAIL",
+      "fixture": "synthetic-only; isolated PostgreSQL 18, disposable Git checkout, authenticated real Codex CLI with fixture-only shell/code-mode/web disabled, historical shared lease and bound read-only MCP",
+      "cleanup": true,
+      "providerCalls": 2,
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "runReference": "9c3b336d3dcc7fcfcf6521d703a223bf1acd20fa16ed0e7efff9465d75594235",
+      "compiledPromptSha256": "f7bb8703bb44f5da51cefc6cb2c118d2090b59adabe5f1e9f2c80493a0ba89d8",
+      "compiledPromptBytes": 44339,
+      "diagnostics": [
+        "Context Bridge: catálogo MCP autorizado e consultado."
+      ],
+      "reviewPromptSha256": "928f624c87d5f28170c652b787ef91c9fe117272e4cf5c03b0987ffb3662f877",
+      "reviewPromptBytes": 1491,
+      "runStatus": "success",
+      "error": null,
+      "bridge": "stdio_peer_bound",
+      "usage": {
+        "plan": {
+          "stage": "prompt",
+          "limits": {
+            "input": 160000,
+            "total": 162048,
+            "output": 2048,
+            "attempts": null
+          },
+          "revision": {
+            "attempts": 0,
+            "maxActual": 190000,
+            "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "maxEstimated": null,
+            "priorObserved": null,
+            "priorEstimated": null,
+            "plannedAttempts": 0,
+            "measuredAttempts": 0
+          },
+          "inputEstimate": 55363,
+          "outputReserve": 2048,
+          "schemaVersion": 1
+        },
+        "unit": "provider_tokens",
+        "status": "observed",
+        "observed": {
+          "input": 20295,
+          "total": 20305,
+          "output": 10,
+          "cachedInput": 0
+        },
+        "budgetStatus": "within_limit",
+        "measuredTurns": 1,
+        "schemaVersion": 1,
+        "completedTurns": 1,
+        "revisionObserved": {
+          "known": {
+            "input": 20295,
+            "total": 20305,
+            "output": 10,
+            "cachedInput": 0
+          },
+          "status": "observed",
+          "attempts": 1,
+          "measuredAttempts": 1
+        }
+      },
+      "events": [
+        {
+          "phase": "bridge_created",
+          "capability": null,
+          "status": "active",
+          "returned_bytes": 0,
+          "charged_bytes": 0,
+          "reason": null
+        },
+        {
+          "phase": "closed",
+          "capability": null,
+          "status": "closed",
+          "returned_bytes": 0,
+          "charged_bytes": 0,
+          "reason": "run_finished"
+        }
+      ],
+      "failure": {
+        "name": "AssertionError",
+        "message": "The expression evaluated to a falsy value:\n\n  assert.ok(result.events.some(e=>e.phase==='response_emitted'&&e.capability==='context.describe'&&e.status==='ok'))\n"
+      }
+    },
+    "registeredCollaboration": {
+      "schemaVersion": 1,
+      "status": "FAIL",
+      "fixture": "synthetic-only; isolated PostgreSQL 18, disposable Git checkout, authenticated real Codex CLI with fixture-only shell/code-mode/web disabled, historical shared lease and bound read-only MCP",
+      "cleanup": true,
+      "providerCalls": 2,
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "runReference": "2c684bc92fb6401149064b986a0f5e45db2acc137a9846724320b36c007396b3",
+      "expectedBridgeHash": "8c267bf1219c93cbcf5924fe4fda4b03de24154737b354accbf832652f1ced1c",
+      "compiledPromptSha256": "aa9d05c191d0a656dae750000e2287abbe04b439abd77e2af61f7cca3c88efa1",
+      "compiledPromptBytes": 44405,
+      "diagnostics": [
+        "Context Bridge: catálogo MCP autorizado e consultado."
+      ],
+      "reviewPromptSha256": "f3bf411d0d4fedfb98299280d26ac1ee1c1f5146bc587ce211492b3ab08b68a4",
+      "reviewPromptBytes": 1560,
+      "runStatus": "success",
+      "error": null,
+      "bridge": "stdio_peer_bound",
+      "usage": {
+        "plan": {
+          "stage": "prompt",
+          "limits": {
+            "input": 80000,
+            "total": 82048,
+            "output": 2048,
+            "attempts": null
+          },
+          "revision": {
+            "attempts": 0,
+            "maxActual": 110000,
+            "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "maxEstimated": null,
+            "priorObserved": null,
+            "priorEstimated": null,
+            "plannedAttempts": 0,
+            "measuredAttempts": 0
+          },
+          "inputEstimate": 55429,
+          "outputReserve": 2048,
+          "schemaVersion": 1
+        },
+        "unit": "provider_tokens",
+        "status": "observed",
+        "observed": {
+          "input": 20314,
+          "total": 20326,
+          "output": 12,
+          "cachedInput": 8448
+        },
+        "budgetStatus": "within_limit",
+        "measuredTurns": 1,
+        "schemaVersion": 1,
+        "completedTurns": 1,
+        "revisionObserved": {
+          "known": {
+            "input": 20314,
+            "total": 20326,
+            "output": 12,
+            "cachedInput": 8448
+          },
+          "status": "observed",
+          "attempts": 1,
+          "measuredAttempts": 1
+        }
+      },
+      "events": [
+        {
+          "phase": "bridge_created",
+          "capability": null,
+          "status": "active",
+          "returned_bytes": 0,
+          "charged_bytes": 0,
+          "reason": null
+        },
+        {
+          "phase": "closed",
+          "capability": null,
+          "status": "closed",
+          "returned_bytes": 0,
+          "charged_bytes": 0,
+          "reason": "run_finished"
+        }
+      ],
+      "outputMatchedBridge": false,
+      "collaboration": {
+        "agent": "reviewer",
+        "usage": {
+          "plan": {
+            "stage": "review-code",
+            "limits": {
+              "input": 24000,
+              "total": 24512,
+              "output": 512,
+              "attempts": null
+            },
+            "revision": {
+              "attempts": 1,
+              "maxActual": 110000,
+              "historyHash": "f332a1d54022aa632bda9da02433696b8582257df90d274280ac1021aaf9d615",
+              "maxEstimated": null,
+              "priorObserved": {
+                "input": 20314,
+                "total": 20326,
+                "output": 12,
+                "cachedInput": 8448
+              },
+              "priorEstimated": 57477,
+              "plannedAttempts": 1,
+              "measuredAttempts": 1
+            },
+            "inputEstimate": 1560,
+            "outputReserve": 512,
+            "schemaVersion": 1
+          },
+          "unit": "provider_tokens",
+          "status": "observed",
+          "observed": {
+            "input": 11635,
+            "total": 11684,
+            "output": 49,
+            "cachedInput": 8448
+          },
+          "budgetStatus": "within_limit",
+          "measuredTurns": 1,
+          "schemaVersion": 1,
+          "completedTurns": 1,
+          "revisionObserved": {
+            "known": {
+              "input": 31949,
+              "total": 32010,
+              "output": 61,
+              "cachedInput": 16896
+            },
+            "status": "observed",
+            "attempts": 2,
+            "measuredAttempts": 2
+          }
+        },
+        "completed": true
+      },
+      "oam": {
+        "status": "available",
+        "events": [
+          {
+            "phase": "closed",
+            "status": "closed",
+            "component": "context-bridge"
+          },
+          {
+            "phase": "bridge_created",
+            "status": "active",
+            "component": "context-bridge"
+          }
+        ]
+      },
+      "checkoutPreserved": true,
+      "idempotencyVerified": true,
+      "failure": {
+        "name": "AssertionError",
+        "message": "The expression evaluated to a falsy value:\n\n  assert.ok(result.events.some(e=>e.phase==='response_emitted'&&e.capability==='context.describe'&&e.status==='ok'))\n"
+      }
+    },
+    "qualifiedToolChallenge": {
+      "schemaVersion": 1,
+      "status": "FAIL",
+      "fixture": "synthetic-only; isolated PostgreSQL 18, disposable Git checkout, authenticated real Codex CLI with fixture-only shell/code-mode/web disabled, historical shared lease and bound read-only MCP",
+      "cleanup": true,
+      "providerCalls": 1,
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "runReference": "19dec9cc4638b9f027cdf08192d11590ac17fc1a716659e574e8f70626b51578",
+      "expectedBridgeHash": "1a3505e9e5814290f16ec8c31387e5f9d34f8b5bfb93f7cc7925a7dd7acc76dd",
+      "compiledPromptSha256": "cd09bdf61aa242c61ea5791c6bed6ebcc243c31879d76205bc78153652642e3e",
+      "compiledPromptBytes": 44321,
+      "diagnostics": [
+        "Context Bridge: catálogo MCP autorizado e consultado."
+      ],
+      "runStatus": "success",
+      "error": null,
+      "bridge": "stdio_peer_bound",
+      "usage": {
+        "plan": {
+          "stage": "prompt",
+          "limits": {
+            "input": 80000,
+            "total": 82048,
+            "output": 2048,
+            "attempts": null
+          },
+          "revision": {
+            "attempts": 0,
+            "maxActual": 110000,
+            "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "maxEstimated": null,
+            "priorObserved": null,
+            "priorEstimated": null,
+            "plannedAttempts": 0,
+            "measuredAttempts": 0
+          },
+          "inputEstimate": 55345,
+          "outputReserve": 2048,
+          "schemaVersion": 1
+        },
+        "unit": "provider_tokens",
+        "status": "observed",
+        "observed": {
+          "input": 40686,
+          "total": 40785,
+          "output": 99,
+          "cachedInput": 28737
+        },
+        "budgetStatus": "within_limit",
+        "measuredTurns": 1,
+        "schemaVersion": 1,
+        "completedTurns": 1,
+        "revisionObserved": {
+          "known": {
+            "input": 40686,
+            "total": 40785,
+            "output": 99,
+            "cachedInput": 28737
+          },
+          "status": "observed",
+          "attempts": 1,
+          "measuredAttempts": 1
+        }
+      },
+      "events": [
+        {
+          "phase": "bridge_created",
+          "capability": null,
+          "status": "active",
+          "returned_bytes": 0,
+          "charged_bytes": 0,
+          "reason": null
+        },
+        {
+          "phase": "closed",
+          "capability": null,
+          "status": "closed",
+          "returned_bytes": 0,
+          "charged_bytes": 0,
+          "reason": "run_finished"
+        }
+      ],
+      "outputUnavailable": true,
+      "outputMatchedBridge": false,
+      "oam": {
+        "status": "available",
+        "events": [
+          {
+            "phase": "closed",
+            "status": "closed",
+            "component": "context-bridge"
+          },
+          {
+            "phase": "bridge_created",
+            "status": "active",
+            "component": "context-bridge"
+          }
+        ]
+      },
+      "checkoutPreserved": true,
+      "idempotencyVerified": true,
+      "failure": {
+        "name": "AssertionError",
+        "message": "The expression evaluated to a falsy value:\n\n  assert.ok(result.events.some(e=>e.phase==='response_emitted'&&e.capability==='context.describe'&&e.status==='ok'))\n"
+      }
+    }
+  },
+  "localDiagnostics": {
+    "discovery": [
+      {
+        "variant": "restricted",
+        "methods": [
+          "initialize",
+          "capabilities/list"
+        ],
+        "stderr": [],
+        "servers": [
+          {
+            "name": "orbit_context_bridge",
+            "tools": [
+              "orbit_context_describe",
+              "orbit_sources_dependencies",
+              "orbit_sources_list",
+              "orbit_context_compatibility",
+              "orbit_sources_read"
+            ],
+            "authStatus": "unsupported"
+          }
+        ],
+        "discovered": true
+      },
+      {
+        "variant": "normal",
+        "methods": [
+          "initialize",
+          "capabilities/list"
+        ],
+        "stderr": [],
+        "servers": [
+          {
+            "name": "orbit_context_bridge",
+            "tools": [
+              "orbit_sources_list",
+              "orbit_sources_read",
+              "orbit_context_compatibility",
+              "orbit_sources_dependencies",
+              "orbit_context_describe"
+            ],
+            "authStatus": "unsupported"
+          }
+        ],
+        "discovered": true
+      }
+    ],
+    "exec-discovery": [
+      {
+        "variant": "exact-historical",
+        "methods": [
+          "initialize",
+          "capabilities/list"
+        ],
+        "discovered": true,
+        "events": [
+          {
+            "type": "thread.started"
+          },
+          {
+            "type": "item.completed",
+            "item": "error"
+          },
+          {
+            "type": "turn.started"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "turn.failed"
+          }
+        ],
+        "stderr": [],
+        "terminal": {
+          "code": 1,
+          "signal": null
+        },
+        "localProviderRequests": 6
+      },
+      {
+        "variant": "no-ignore-config",
+        "methods": [
+          "initialize",
+          "capabilities/list"
+        ],
+        "discovered": true,
+        "events": [
+          {
+            "type": "thread.started"
+          },
+          {
+            "type": "item.completed",
+            "item": "error"
+          },
+          {
+            "type": "turn.started"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "turn.failed"
+          }
+        ],
+        "stderr": [],
+        "terminal": {
+          "code": 1,
+          "signal": null
+        },
+        "localProviderRequests": 6
+      }
+    ],
+    "supervised-discovery": {
+      "fixture": "historical supervisor, local provider that refuses inference, real Codex MCP startup, synthetic bridge descriptor",
+      "methods": [
+        "initialize",
+        "capabilities/list"
+      ],
+      "stderr": [],
+      "events": [
+        {
+          "type": "thread.started"
+        },
+        {
+          "type": "item.completed",
+          "item": "error"
+        },
+        {
+          "type": "turn.started"
+        },
+        {
+          "type": "error"
+        },
+        {
+          "type": "error"
+        },
+        {
+          "type": "error"
+        },
+        {
+          "type": "error"
+        },
+        {
+          "type": "error"
+        },
+        {
+          "type": "error"
+        },
+        {
+          "type": "turn.failed"
+        }
+      ],
+      "authorized": true,
+      "discoveryCallback": true,
+      "terminal": {
+        "code": 1,
+        "signal": null
+      },
+      "discovered": true,
+      "leaseReleased": true,
+      "localProviderRequests": 6
+    },
+    "tool-exposure": [
+      {
+        "variant": "exact-historical",
+        "methods": [
+          "initialize",
+          "capabilities/list"
+        ],
+        "discovered": true,
+        "events": [
+          {
+            "type": "thread.started"
+          },
+          {
+            "type": "item.completed",
+            "item": "error"
+          },
+          {
+            "type": "turn.started"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "turn.failed"
+          }
+        ],
+        "stderr": [],
+        "terminal": {
+          "code": 1,
+          "signal": null
+        },
+        "localProviderRequests": 6,
+        "toolSchemas": [
+          {
+            "tools": [
+              {
+                "type": "function",
+                "name": "list_mcp_resources"
+              },
+              {
+                "type": "function",
+                "name": "list_mcp_resource_templates"
+              },
+              {
+                "type": "function",
+                "name": "read_mcp_resource"
+              },
+              {
+                "type": "function",
+                "name": "request_user_input"
+              },
+              {
+                "type": "function",
+                "name": "view_image"
+              },
+              {
+                "type": "namespace",
+                "name": "mcp__orbit_context_bridge",
+                "tools": [
+                  {
+                    "type": "function",
+                    "name": "orbit_context_compatibility"
+                  },
+                  {
+                    "type": "function",
+                    "name": "orbit_context_describe"
+                  },
+                  {
+                    "type": "function",
+                    "name": "orbit_sources_dependencies"
+                  },
+                  {
+                    "type": "function",
+                    "name": "orbit_sources_list"
+                  },
+                  {
+                    "type": "function",
+                    "name": "orbit_sources_read"
+                  }
+                ]
+              },
+              {
+                "type": "function",
+                "name": "get_goal"
+              },
+              {
+                "type": "function",
+                "name": "create_goal"
+              },
+              {
+                "type": "function",
+                "name": "update_goal"
+              }
+            ],
+            "toolChoice": "auto"
+          }
+        ]
+      },
+      {
+        "variant": "shell-only",
+        "methods": [
+          "initialize",
+          "capabilities/list"
+        ],
+        "discovered": true,
+        "events": [
+          {
+            "type": "thread.started"
+          },
+          {
+            "type": "item.completed",
+            "item": "error"
+          },
+          {
+            "type": "turn.started"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "turn.failed"
+          }
+        ],
+        "stderr": [],
+        "terminal": {
+          "code": 1,
+          "signal": null
+        },
+        "localProviderRequests": 6,
+        "toolSchemas": [
+          {
+            "tools": [
+              {
+                "type": "function",
+                "name": "list_mcp_resources"
+              },
+              {
+                "type": "function",
+                "name": "list_mcp_resource_templates"
+              },
+              {
+                "type": "function",
+                "name": "read_mcp_resource"
+              },
+              {
+                "type": "function",
+                "name": "request_user_input"
+              },
+              {
+                "type": "function",
+                "name": "view_image"
+              },
+              {
+                "type": "namespace",
+                "name": "mcp__orbit_context_bridge",
+                "tools": [
+                  {
+                    "type": "function",
+                    "name": "orbit_context_compatibility"
+                  },
+                  {
+                    "type": "function",
+                    "name": "orbit_context_describe"
+                  },
+                  {
+                    "type": "function",
+                    "name": "orbit_sources_dependencies"
+                  },
+                  {
+                    "type": "function",
+                    "name": "orbit_sources_list"
+                  },
+                  {
+                    "type": "function",
+                    "name": "orbit_sources_read"
+                  }
+                ]
+              },
+              {
+                "type": "function",
+                "name": "get_goal"
+              },
+              {
+                "type": "function",
+                "name": "create_goal"
+              },
+              {
+                "type": "function",
+                "name": "update_goal"
+              }
+            ],
+            "toolChoice": "auto"
+          }
+        ]
+      },
+      {
+        "variant": "normal-technical",
+        "methods": [
+          "initialize",
+          "capabilities/list"
+        ],
+        "discovered": true,
+        "events": [
+          {
+            "type": "thread.started"
+          },
+          {
+            "type": "item.completed",
+            "item": "error"
+          },
+          {
+            "type": "turn.started"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "turn.failed"
+          }
+        ],
+        "stderr": [],
+        "terminal": {
+          "code": 1,
+          "signal": null
+        },
+        "localProviderRequests": 6,
+        "toolSchemas": [
+          {
+            "tools": [
+              {
+                "type": "function",
+                "name": "exec_command"
+              },
+              {
+                "type": "function",
+                "name": "write_stdin"
+              },
+              {
+                "type": "function",
+                "name": "list_mcp_resources"
+              },
+              {
+                "type": "function",
+                "name": "list_mcp_resource_templates"
+              },
+              {
+                "type": "function",
+                "name": "read_mcp_resource"
+              },
+              {
+                "type": "function",
+                "name": "request_user_input"
+              },
+              {
+                "type": "function",
+                "name": "view_image"
+              },
+              {
+                "type": "namespace",
+                "name": "mcp__orbit_context_bridge",
+                "tools": [
+                  {
+                    "type": "function",
+                    "name": "orbit_context_compatibility"
+                  },
+                  {
+                    "type": "function",
+                    "name": "orbit_context_describe"
+                  },
+                  {
+                    "type": "function",
+                    "name": "orbit_sources_dependencies"
+                  },
+                  {
+                    "type": "function",
+                    "name": "orbit_sources_list"
+                  },
+                  {
+                    "type": "function",
+                    "name": "orbit_sources_read"
+                  }
+                ]
+              },
+              {
+                "type": "function",
+                "name": "get_goal"
+              },
+              {
+                "type": "function",
+                "name": "create_goal"
+              },
+              {
+                "type": "function",
+                "name": "update_goal"
+              }
+            ],
+            "toolChoice": "auto"
+          }
+        ]
+      }
+    ],
+    "unprefixed-exposure": [
+      {
+        "variant": "exact-historical",
+        "methods": [
+          "initialize",
+          "capabilities/list"
+        ],
+        "discovered": true,
+        "events": [
+          {
+            "type": "thread.started"
+          },
+          {
+            "type": "item.completed",
+            "item": "error"
+          },
+          {
+            "type": "item.completed",
+            "item": "error"
+          },
+          {
+            "type": "turn.started"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "error"
+          },
+          {
+            "type": "turn.failed"
+          }
+        ],
+        "stderr": [],
+        "terminal": {
+          "code": 1,
+          "signal": null
+        },
+        "localProviderRequests": 6,
+        "toolSchemas": [
+          {
+            "tools": [
+              {
+                "type": "function",
+                "name": "list_mcp_resources"
+              },
+              {
+                "type": "function",
+                "name": "list_mcp_resource_templates"
+              },
+              {
+                "type": "function",
+                "name": "read_mcp_resource"
+              },
+              {
+                "type": "function",
+                "name": "request_user_input"
+              },
+              {
+                "type": "function",
+                "name": "view_image"
+              },
+              {
+                "type": "namespace",
+                "name": "orbit_context_bridge",
+                "tools": [
+                  {
+                    "type": "function",
+                    "name": "orbit_context_compatibility"
+                  },
+                  {
+                    "type": "function",
+                    "name": "orbit_context_describe"
+                  },
+                  {
+                    "type": "function",
+                    "name": "orbit_sources_dependencies"
+                  },
+                  {
+                    "type": "function",
+                    "name": "orbit_sources_list"
+                  },
+                  {
+                    "type": "function",
+                    "name": "orbit_sources_read"
+                  }
+                ]
+              },
+              {
+                "type": "function",
+                "name": "get_goal"
+              },
+              {
+                "type": "function",
+                "name": "create_goal"
+              },
+              {
+                "type": "function",
+                "name": "update_goal"
+              }
+            ],
+            "toolChoice": "auto"
+          }
+        ]
+      }
+    ]
+  },
+  "knownProviderTokens": {
+    "budgetRejected": 142727,
+    "discoveredWithoutQueryPrincipal": 20305,
+    "registeredCollaborationTotal": 32010,
+    "qualifiedToolChallenge": 40785,
+    "missingMeasurement": "O recibo do segundo turno da tentativa descoberta sem consulta não foi capturado pela fixture, embora duas chamadas tenham ocorrido."
+  },
+  "validation": {
+    "focusedTests": {
+      "pass": 36,
+      "fail": 0,
+      "skipped": 2
+    },
+    "coreGate": {
+      "status": "passed",
+      "tests": {
+        "tests": 594,
+        "pass": 590,
+        "fail": 0,
+        "skipped": 4
+      },
+      "commands": [
+        {
+          "id": "forge-plugin-reconciliation",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "forge-canonical-projection",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "forge-architecture-cycles",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "core-host-registry-contract",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "core-only-tests",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "gastro-oceanica-api-lint",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "gastro-oceanica-api-build",
+          "status": "passed",
+          "exitCode": 0
+        }
+      ],
+      "approval": {
+        "format": 1,
+        "status": "passed",
+        "timestamp": "2026-12-20T04:14:26.114Z",
+        "fingerprint": "6eb750aa5d89ee90ff8e19c5f1b4a27e4f7dcdb349853896173eed517d5a778d",
+        "versions": {
+          "core": "1.19.221",
+          "ui": "1.5.1",
+          "coreApi": {
+            "version": "1.0.1",
+            "pluginApiVersion": 1,
+            "releaseFormat": 1
+          }
+        },
+        "commitBase": "822d775de45c1cd668e4a5cd0e77d6c3a05cc7d0"
+      }
+    },
+    "sharedCheck": "passed",
+    "registryProjection": "passed",
+    "architecture": "passed",
+    "functionalCatalogs": [
+      {
+        "runtime": "dev",
+        "observedAt": "2026-12-20T04:13:03.660Z",
+        "fingerprint": "f9860d85e7420dddf610e4073df6c7b08a67aa86bdb8a40366f5f34b65a8f3a1",
+        "plugins": 63,
+        "active": 45,
+        "recordKinds": 18,
+        "actions": 73,
+        "reviewedRules": 24,
+        "staleRules": 0,
+        "overviewBytes": 59672,
+        "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "prod",
+        "observedAt": "2026-12-20T04:13:03.693Z",
+        "fingerprint": "bf7cd54ba0eacbb123cec013ca9c342a6f1b65a522ef29d07e31ac0592d60361",
+        "plugins": 36,
+        "active": 36,
+        "recordKinds": 18,
+        "actions": 12,
+        "reviewedRules": 23,
+        "staleRules": 0,
+        "overviewBytes": 43389,
+        "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/prod/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "observedAt": "2026-12-20T04:13:03.741Z",
+        "fingerprint": "9c3ab5c5dbc0ccd778df9fc3d6ddd7a3a101e5899e0b3b448e9784a43f6599e4",
+        "plugins": 31,
+        "active": 31,
+        "recordKinds": 35,
+        "actions": 1,
+        "reviewedRules": 8,
+        "staleRules": 0,
+        "overviewBytes": 36906,
+        "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+        "reused": false
+      },
+      {
+        "runtime": "rumo",
+        "observedAt": "2026-12-20T04:13:03.774Z",
+        "fingerprint": "19dc36f32365c0850696e323c038acc8a34f4ea050334ad384a55680bac78c33",
+        "plugins": 37,
+        "active": 37,
+        "recordKinds": 18,
+        "actions": 2,
+        "reviewedRules": 15,
+        "staleRules": 0,
+        "overviewBytes": 33374,
+        "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/rumo/overview.md",
+        "reused": false
+      }
+    ]
+  },
+  "conclusions": {
+    "registeredCollaboration": "Validated: two real provider turns, separate reviewer manifest and usage receipt, observed total 32.010 tokens, same revision budget, idempotent replay, read-only fixture preserved.",
+    "historicalMcpDiscovery": "Validated in actual CLI, both app-server and exec with six local requests refused before inference, supervised peer authentication and read-only namespace transmitted in local Responses requests. Discovery also real in historical prompt runs.",
+    "historicalMcpQuery": "Not validated in the real historical provider run. The model returned MCP_INDISPONIVEL even when the tool schema was observed in the local CLI request. The historical run had no response_emitted event. A prior technical Card run did observe actual MCP tool completion."
+  },
+  "limitations": [
+    "Os ensaios de provedor usam fixture sintética, PostgreSQL isolado e wrapper que desabilita shell, execução unificada, Code Mode e busca web. Os diagnósticos de schema usam servidor local que recusa inferência, sem chamada real de modelo.",
+    "A terceira tentativa real com ferramenta qualificada ainda não executou a consulta. Não há evidência para atribuir a causa interna ao modelo ou gateway. Não repetir sem mudança de evidência ou versão do provedor.",
+    "As medições reais pertencem a demandas/configurações distintas; não permitem atribuição causal de economia de tokens.",
+    "O primeiro encerramento real por excesso resultou em revogação e quarentena do checkout descartável. O marcador exclusivo da fixture foi removido após confirmar que o processo terminou e a raiz foi destruída. Recuperação automática do mesmo run por provedor real continua não homologada.",
+    "A política capturada em manifestos anteriores permanece imutável. Mudança de política pode exigir nova preparação conforme a verificação existente."
+  ],
+  "desiredState": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V40.json",
+  "registryProjectionSha256": "70dacc5f21550500faf1ccddfcfc3e19055726c011fdcae913031c43613db247"
+}

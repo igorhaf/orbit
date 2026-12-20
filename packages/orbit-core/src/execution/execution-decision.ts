@@ -1,5 +1,5 @@
 import {hashContextValue, type ContextManifest} from './context-manifest';
-import type {DevelopmentFacetSnapshot} from '../plugins/card-facet-store';
+import type {DevelopmentFacetSnapshot} from '../domain/development-facet';
 import type {ExecutionConfig} from './types';
 import {agentResolutionStrategies} from './agent-resolution-policy';
 import {identifier,isId} from '../domain/identifiers';

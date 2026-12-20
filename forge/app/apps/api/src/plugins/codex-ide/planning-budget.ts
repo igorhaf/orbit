@@ -61,7 +61,7 @@ export class PlanningBudget {
   private state:AssistanceBudgetReceipt['state']='rejected_before_dispatch';
   private turnId:string|null=null;
   private completed=false;
-  private interrupted=false;
+  private budgetInterrupt:NonNullable<NonNullable<AssistanceBudgetReceipt['interactive']>['budgetInterrupt']>='not_requested';
   private outputEstimate=512;
 
   constructor(threadId:string,visibleContextBytes:number,private readonly baseline:InteractiveThreadUsage|null,private readonly history?:ReturnType<typeof revisionBudgetHistory>){
@@ -91,8 +91,16 @@ export class PlanningBudget {
     }
     if(this.latest&&Object.keys(next).every(key=>next[key as keyof InteractiveThreadUsage]===this.latest?.[key as keyof InteractiveThreadUsage]))return 'ignored';
     this.latest=next;
-    if(this.state==='planned'&&this.usage()?.budgetStatus==='exceeded'&&!this.interrupted){this.interrupted=true;return 'interrupt';}
+    if(this.usage()?.budgetStatus==='exceeded'&&this.budgetInterrupt==='not_requested'){
+      this.budgetInterrupt=this.state==='planned'?'requested':'after_finish';
+      if(this.budgetInterrupt==='requested')return 'interrupt';
+    }
     return 'observed';
+  }
+
+  settleInterrupt(outcome:'acknowledged'|'rejected'){
+    if(this.budgetInterrupt!=='requested')return false;
+    this.budgetInterrupt=outcome;return true;
   }
 
   finish(turnId?:string){
@@ -120,6 +128,6 @@ export class PlanningBudget {
     const policy={kind,sourceSha256,deliveredSha256,fullBytes,deliveredBytes};
     const delta=this.observed();
     return {schemaVersion:1,stage:'interactive-planning',estimator:'utf8-visible-planning-context/1',policy,inputEstimate:this.inputEstimate,outputReserve:this.outputEstimate,imageBytes:0,state:this.state,usage:this.usage(),
-      interactive:{threadReference:this.threadReference,turnReference:this.turnId?planningReference(this.turnId):null,providerTotal:this.terminalTotal(),observedReasoningOutput:delta?.reasoningOutput??null,observedCacheWriteInput:delta?.cacheWriteInput??null}};
+      interactive:{threadReference:this.threadReference,turnReference:this.turnId?planningReference(this.turnId):null,providerTotal:this.terminalTotal(),observedReasoningOutput:delta?.reasoningOutput??null,observedCacheWriteInput:delta?.cacheWriteInput??null,budgetInterrupt:this.budgetInterrupt}};
   }
 }

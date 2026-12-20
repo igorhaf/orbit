@@ -1,6 +1,7 @@
 import {canonicalContextJson,hashContextText,hashContextValue,type ContextManifestIdentity,type ContextSource,type ContextObject} from '../execution/context-manifest';
 import type {ContextCompileBlock} from '../execution/context-compiler';
 import type {KnowledgeLexicalEngine,SemanticRanker} from '../ports/knowledge-lexical-engine';
+import type {SynchronousCpuMeter} from '../ports/synchronous-cpu-meter';
 import type {LexicalRetrievalObservation} from '../ports/knowledge-observation';
 import {buildKnowledgeGraph,traverseKnowledgeGraph,graphEntitySources,type KnowledgeGraph,type KnowledgeGraphEntity,type KnowledgeGraphPath,type KnowledgeRelation} from '../execution/knowledge-graph';
 export type KnowledgeCandidate={source:ContextSource;text:string;authorizationPolicy:string};
@@ -28,7 +29,7 @@ export function knowledgeCorpusHash(scope:Pick<ContextManifestIdentity,'runtimeI
  return hashContextValue({scope,policy,sources,...(graph?{graphHash:graph.hash}:{})});
 }
 export class ProjectKnowledgeRetrieval {
- constructor(private readonly lexical: KnowledgeLexicalEngine) {}
+ constructor(private readonly lexical: KnowledgeLexicalEngine,private readonly cpuMeter?:SynchronousCpuMeter) {}
  private cache=new Map<string,Map<string,{tokens:string[]}>>();
  clear(){this.cache.clear()}
  async retrieve(input:{identity:ContextManifestIdentity;query:{text:string;fields:string[];cardRevision:number|null;cardId?:string};candidates:KnowledgeCandidate[];relations?:KnowledgeRelation[];entities?:KnowledgeGraphEntity[];policy:KnowledgeRetrievalPolicy;authorize:(candidate:KnowledgeCandidate)=>Promise<boolean>;signal?:AbortSignal;checkout?:ContextObject;semantic?:SemanticRetrieval;observe?:(value:LexicalRetrievalObservation)=>void}):Promise<KnowledgeResult>{
@@ -45,6 +46,8 @@ export class ProjectKnowledgeRetrieval {
   const size=Buffer.byteLength(candidate.text);volume+=size;if(size>policy.maxDocumentBytes||volume>policy.maxCorpusBytes||candidates.length>=policy.maxCandidates)throw new Error('Knowledge corpus exceeds limits.');
   candidates.push(candidate);
  }
+ let stopCpu:(()=>number|null)|undefined;
+ if(input.observe)try{stopCpu=this.cpuMeter?.();}catch{/* Observation is optional. */}
  candidates.sort((a,b)=>compare(a.source.id,b.source.id));if(new Set(candidates.map(c=>c.source.id)).size!==candidates.length)throw new Error('Duplicate knowledge source identity.');
  const documents:Array<{id:string;text:string;label:string;tokens:string[];cacheKey:string;chunk:Omit<KnowledgeChunk,'rank'|'score'>}>=[],warnings:string[]=[];
  const considered=candidates.map(knowledgeCandidateEvidence);
@@ -74,7 +77,10 @@ export class ProjectKnowledgeRetrieval {
   next.clear();for(const document of uniqueDocuments)next.set(document.cacheKey,{tokens:document.tokens});
   warnings.push(`chunk_corpus_bounded:${before}:${uniqueDocuments.length}`);
  }
- const ranked=rankLexical(query.text,uniqueDocuments,{tieBreak:(a,b)=>compare(a.id,b.id)});const selected:KnowledgeChunk[]=[],perDoc=new Map<string,number>(),seen=new Set<string>();
+ const ranked=rankLexical(query.text,uniqueDocuments,{tieBreak:(a,b)=>compare(a.id,b.id)});
+ let threadCpuMicros:number|null=null;
+ try{threadCpuMicros=stopCpu?.()??null;}catch{/* Observation is optional. */}
+ const selected:KnowledgeChunk[]=[],perDoc=new Map<string,number>(),seen=new Set<string>();
  const relationSources=new Map<string,ContextSource>();
  const byId=new Map(candidates.map(candidate=>[candidate.source.id,candidate]));
  const select=async(c:Omit<KnowledgeChunk,'rank'|'score'>,score:number,graphPath?:KnowledgeGraphPath)=>{
@@ -145,7 +151,7 @@ export class ProjectKnowledgeRetrieval {
  }
  const stable={schemaVersion:1 as const,algorithm:semantic&&selected.length?'orbit-bm25-semantic/1':graph?'orbit-bm25-graph/1':lexicalAlgorithm,policy,corpusHash,queryId:'knowledge-query:'+queryHash,queryHash,queryFields:query.fields,cardId:identity.cardId,cardRevision:query.cardRevision,candidateCount:candidates.length,considered,...(graph?{graph}:{}),...(semantic?{semantic}:{}),selected,...(relationSources.size?{relationSources:[...relationSources.values()].sort((a,b)=>compare(a.id,b.id))}:{}),status:!documents.length?'insufficient_corpus' as const:!selected.length?'no_match' as const:'matched' as const,limitations:[...(graph?[graph.edges.some(edge=>['source_reference','functional_catalog'].includes(edge.origin))?'authorized_observed_and_reviewed_relations':'declared_and_reviewed_relations_only','graph_expansion_depth_2']:[semantic&&selected.length?'semantic_fallback_bounded':'lexical_not_semantic']),'retrieved_data_not_instructions','not_complete_dependency_discovery'],warnings:[...new Set(warnings)]};
  const fingerprint=hashContextValue({...stable,selected:selected.map(item=>({...Object.fromEntries(Object.entries(item).filter(([key])=>key!=='source')),sourceId:item.source.id,sourceVersion:item.source.version}))});
- input.observe?.({durationMs:lexicalDuration,candidateCount:candidates.length,corpusBytes:volume,chunkCacheHits:cacheHits,chunkCacheMisses:cacheMisses,selectedChunks:lexicalSelected,semanticReplays:Number(!!semantic&&!!input.semantic?.captured)});
+ input.observe?.({durationMs:lexicalDuration,candidateCount:candidates.length,corpusBytes:volume,chunkCacheHits:cacheHits,chunkCacheMisses:cacheMisses,selectedChunks:lexicalSelected,semanticReplays:Number(!!semantic&&!!input.semantic?.captured),threadCpuMicros});
  return JSON.parse(canonicalContextJson({...stable,fingerprint}));
  }
 }

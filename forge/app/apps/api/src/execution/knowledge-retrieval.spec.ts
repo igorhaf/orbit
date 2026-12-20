@@ -141,7 +141,7 @@ test('retrieval observation writes one receipt without running retention in the 
     ['card_runs', null, 'card', 'project', 1, 'lexical', 'dynamic', null, 'recorded', 4]);
   assert.deepEqual(JSON.parse(String(writes[0].params[11])), {
     lexicalCandidates: 7, lexicalCorpusBytes: 120, lexicalCacheHits: 3,
-    lexicalCacheMisses: 4, lexicalSelectedChunks: 2, semanticSelectionReplays: 0,
+    lexicalCacheMisses: 4, lexicalSelectedChunks: 2, semanticSelectionReplays: 0, lexicalThreadCpuMicros: null,
   });
 });
 
@@ -162,4 +162,24 @@ test('injected lexical engine and compatibility host preserve selection and fing
   assert.deepEqual(await injected.retrieve(input),expected);
   assert.equal(rankingCalls,1);
   assert.equal((await injected.retrieve({...input,authorize:async()=>false})).selected.length,0);
+});
+
+
+test('lexical resource measurement covers an uninterrupted section and leaves context identity unchanged',async()=>{
+ const {ProjectKnowledgeRetrieval}=await import('../application/knowledge-retrieval');
+ const {knowledgeLexicalEngine}=await import('./knowledge-lexical-loader');
+ const candidateSources=[candidate('cpu','calendário turmas de autorização')];
+ let active=false,starts=0,ends=0,authorizeCalls=0;
+ const measurements:Array<number|null|undefined>=[];
+ const engine=new ProjectKnowledgeRetrieval(knowledgeLexicalEngine,()=>{starts++;active=true;return ()=>{assert.equal(active,true);active=false;ends++;return 321;};});
+ const input={identity,query,candidates:candidateSources,policy,authorize:async()=>{assert.equal(active,false);authorizeCalls++;await Promise.resolve();return true;}};
+ const result=await engine.retrieve({...input,observe:value=>measurements.push(value.threadCpuMicros)});
+ const baseline=await engine.retrieve(input);
+ assert.equal(result.fingerprint,baseline.fingerprint);assert.deepEqual(result.selected,baseline.selected);
+ assert.deepEqual([...measurements],[321]);assert.equal(starts,1);assert.equal(ends,1);assert.ok(authorizeCalls>2);
+ const unavailable=new ProjectKnowledgeRetrieval(knowledgeLexicalEngine,()=>{throw new Error('unsupported accounting');});
+ assert.equal((await unavailable.retrieve({...input,observe:value=>measurements.push(value.threadCpuMicros)})).fingerprint,baseline.fingerprint);
+ assert.equal(measurements.at(-1),null);
+ const real: Array<number|null|undefined>=[];await new ProjectKnowledgeRetriever().retrieve({...input,observe:value=>real.push(value.threadCpuMicros)});
+ if(typeof process.threadCpuUsage==='function')assert.ok(typeof real[0]==='number'&&real[0]>=0);
 });

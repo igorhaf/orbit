@@ -1,6 +1,6 @@
 {
   "name": "@orbit/observability-source",
-  "version": "1.0.45",
+  "version": "1.0.48",
   "private": true,
   "description": "Optional read-only product telemetry adapters for the Forge OAM.",
   "files": [
@@ -63,12 +63,20 @@
         "target": "apps/api/src/integration-observation-collector.ts"
       },
       {
+        "source": "src/integration-loss-journal.ts",
+        "target": "apps/api/src/integration-loss-journal.ts"
+      },
+      {
         "source": "src/integration-observation-collector.spec.ts",
         "target": "apps/api/src/integration-observation-collector.spec.ts"
       },
       {
         "source": "sql/migrations/331_integration_transport_observations.sql",
         "target": "apps/api/sql/migrations/331_integration_transport_observations.sql"
+      },
+      {
+        "source": "sql/migrations/333_integration_decode_cpu.sql",
+        "target": "apps/api/sql/migrations/333_integration_decode_cpu.sql"
       },
       {
         "source": "sql/migrations/332_integration_observation_coverage.sql",

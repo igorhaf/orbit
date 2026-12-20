@@ -6,13 +6,8 @@ import {runManagedProcess} from './managed-process';
 import {currentWorkspaceWriteLease,withWorkspaceWriteLease,WorkspaceWriteLease} from './workspace-coordinator';
 import {contextQueryRows,type ContextQueryClient,type ContextQueryRow} from './context-manifest';
 
-/** Checkout identity belongs to the host/Core, never to an agent's prompt. */
-export type IsolatedCheckoutRequest={
-  version:1;mode:'isolated';projectId:string;workspaceId?:string;sourceRoot:string;repositoryRoot:string;
-  projectSubdirectory:string;commonDir:string;reference:string;branch:string|null;baseCommit:string;
-  sourceIdentity:PhysicalIdentity;repositoryIdentity:PhysicalIdentity;commonIdentity:PhysicalIdentity;capturedAt:string;
-};
-export type PhysicalIdentity={dev:number;ino:number};
+import type {IsolatedCheckoutRequest,PhysicalIdentity} from '../ports/execution-run-store';
+export type {IsolatedCheckoutRequest,PhysicalIdentity} from '../ports/execution-run-store';
 export type IsolatedCheckoutIdentity={queue:'card_runs'|'card_ai_runs';runId:string;cardId:string;cardRevision:number|null;projectId:string;authorizedProjectRoot:string;workspaceId?:string;request:IsolatedCheckoutRequest;signal?:AbortSignal;continuation?:boolean;onState?:(state:string)=>void};
 export type IsolatedCheckoutState='preparing'|'ready'|'running'|'ended'|'awaiting_answer'|'preserved'|'blocked'|'quarantined'|'discard_eligible';
 export type IsolatedCheckout={id:string;root:string;worktreeRoot:string;runDirectory:string;owner:string;baseCommit:string;deferForAnswer():void};

@@ -6,6 +6,7 @@ import type {ContextDeliveryContract} from './context-delivery';
 import {createContextBridgePeer,readContextBridgePeerIdentity} from './context-bridge-peer';
 import {currentIsolatedExecution} from './isolated-execution-policy';
 import {currentWorkspaceWriteLease} from './workspace-coordinator';
+import {redact} from './security';
 
 /** One supervised Codex invocation receives one bound MCP endpoint. Both Card
  * execution adapters share this bootstrap and the same discovery requirement. */
@@ -47,4 +48,27 @@ export async function prepareCodexContextBridge(bridge:ContextBridgeExecutorHand
     },
     close:()=>peer.close(),
   };
+}
+
+/** Keep only bounded, redacted MCP diagnostics. Provider stdout remains separate. */
+export class CodexMcpDiagnostics {
+  private tail='';
+  private lines:string[]=[];
+
+  add(text:string){
+    if(this.lines.length>=6)return;
+    const lines=(this.tail+text).split(/\r?\n/);
+    this.tail=(lines.pop()||'').slice(-2000);
+    for(const line of lines)this.collect(line);
+  }
+
+  private collect(line:string){
+    if(this.lines.length<6&&/MCP server|MCP startup|MCP client|Orbita MCP|tools\/list|MCP error/i.test(line))this.lines.push(redact(line).slice(0,350));
+  }
+
+  finish(){
+    this.collect(this.tail);
+    this.tail='';
+    return [...this.lines];
+  }
 }
