@@ -2,24 +2,24 @@ import type {KnowledgeRuntime} from '../ports/knowledge-runtime';
 import {createHash} from 'node:crypto';
 import {relative,join} from 'node:path';
 import type {DatabasePort} from '../database-port';
-import {CardContextReference,cardContextsPrompt,linkedCardContexts} from '../card-contexts';
+import {cardContextsPrompt} from '../application/card-context-material';
+import type {CardContextReader} from '../ports/card-context-reader';
 import {AgentRegistry,Project,ProjectRegistry,SkillRegistry,stringList,ContextSelectionScope} from './project-registry';
 import {ExecutionConfig} from './types';
 import {safePath,redact,redactContext} from './security';
 import {ContextSource,hashContextText,hashContextValue} from './context-manifest';
 import {compilationMetadata,type ContextCompileBlock,type ContextCompilerPolicy} from './context-compiler';
-import {contextCompilerPolicyFromHost} from './context-compiler-host';
 import {compileWithCompaction,contextCompactionForManifest} from '../application/context-compactor';
 import type {ContextCompilationResult} from './context-compiler';
 import {knowledgePolicyFromHost,prepareProjectKnowledge,semanticSelectionForManifest} from './knowledge-host';
 import {type KnowledgeRetrievalPolicy,knowledgeRetrievalMetadata,mergeKnowledgeSources} from '../application/knowledge-retrieval';
-import {orbitArchitecturePrompt} from '../orbit-architecture';
+import {orbitArchitecturePrompt} from '../orbit-architecture-prompt';
 import type {MemorySelection,OperationalMemoryReader} from '../ports/operational-memory';
 
 export class ContextBuilder {
-  constructor(private db:DatabasePort,private projects:ProjectRegistry,private knowledgeRuntime:KnowledgeRuntime,private operationalMemory:OperationalMemoryReader){}
+  constructor(private db:DatabasePort,private projects:ProjectRegistry,private knowledgeRuntime:KnowledgeRuntime,private operationalMemory:OperationalMemoryReader,private cardContexts:CardContextReader,private readCompilerPolicy:()=>ContextCompilerPolicy|null){}
   async build(project:Project,config:ExecutionConfig,card:{id:string;title:string;description:string;card_revision?:number;workspace_id?:string},user:string,scope:ContextSelectionScope&{compilerPolicy?:ContextCompilerPolicy|null;knowledgePolicy?:KnowledgeRetrievalPolicy|null;memorySelection?:MemorySelection|null;semanticSelection?:ReturnType<typeof semanticSelectionForManifest>;compactionSelection?:ReturnType<typeof contextCompactionForManifest>;observationRunId?:string}={workspaceId:card.workspace_id}){
-    const compilerPolicy=scope.compilerPolicy===undefined?contextCompilerPolicyFromHost():scope.compilerPolicy;
+    const compilerPolicy=scope.compilerPolicy===undefined?this.readCompilerPolicy():scope.compilerPolicy;
     const knowledgePolicy=scope.knowledgePolicy===undefined?knowledgePolicyFromHost(compilerPolicy):scope.knowledgePolicy;
     const redactMaterial=compilerPolicy?redactContext:redact;
     const fatalWarnings=project.contextWarnings??project.warnings;
@@ -83,11 +83,11 @@ export class ContextBuilder {
       const selected=await this.projects.fileSource(project,path,user,scope);if(selected.text===null)throw new Error('Arquivo de contexto indisponível.');
       sources.push(selected.source);add('file',path,selected.text,undefined,selected.source.id);
     }
-    const linked=await linkedCardContexts(this.db,card.id,user);
+    const linked=await this.cardContexts.linked(card.id,user);
     const linkedIds=new Set(linked.map(reference=>reference.id));
     for(const id of config.context.cards||[]){
       if(linkedIds.has(id))continue;
-      const referenced=await this.db.one<CardContextReference>(`SELECT c.id,c.title,c.description,c.url_token,c.card_revision,b.workspace_id FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id JOIN authorized_board_members m ON m.board_id=b.id WHERE c.id=$1 AND m.user_id=$2 AND b.closed_at IS NULL AND c.archived_at IS NULL AND l.archived_at IS NULL AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[id,user]);
+      const referenced=await this.cardContexts.configured(id,user);
       if(!referenced)throw new Error('Cartão de contexto indisponível.');
       linked.push(referenced);linkedIds.add(id);
     }
@@ -104,7 +104,7 @@ export class ContextBuilder {
     await this.projects.assertSelectionUnchanged(project,user,sources,scope);
     for(const reference of linked){
       if(!Number.isSafeInteger(reference.card_revision))continue;
-      const current=await this.db.one<CardContextReference>(`SELECT c.id,c.title,c.description,c.card_revision FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id JOIN authorized_board_members m ON m.board_id=b.id WHERE c.id=$1 AND m.user_id=$2 AND b.closed_at IS NULL AND c.archived_at IS NULL AND l.archived_at IS NULL AND NOT EXISTS(SELECT 1 FROM vault_items v WHERE v.card_id=c.id)`,[reference.id,user]);
+      const current=await this.cardContexts.revalidate(reference.id,user);
       if(!current||current.card_revision!==reference.card_revision||current.title!==reference.title||current.description!==reference.description)throw new Error('Um cartão relacionado mudou durante a composição do contexto.');
     }
     const retrieval=knowledgePolicy?await prepareProjectKnowledge({knowledgeRuntime:this.knowledgeRuntime,projects:this.projects,project,user,scope:{...sources[0].scope,queue:'card_runs',runId:scope.observationRunId??'pending',cardId:card.id,cardRevision:card.card_revision??null,executor:resolvedExecutor,executionType:'card_execution'},permissions:config.permissions,compilerPolicy,policy:knowledgePolicy,card,db:this.db,semanticSelection:scope.semanticSelection}):null;

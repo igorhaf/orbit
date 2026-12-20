@@ -1,4 +1,4 @@
-import {cardRevisionFreshnessSql} from '../../card-versions';
+import {cardRevisionFreshnessSql} from '../../infrastructure/card-revision-query';
 import {diagnoseToolFailures,type ToolCommandActivity} from '../../tool-diagnostics';
 import type {PoolClient} from 'pg';
 import type {DatabasePort} from '../../database-port';

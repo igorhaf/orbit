@@ -73,6 +73,9 @@ test('envio determinístico preserva o fingerprint e limita as capacidades a lei
 test('permite ferramentas estruturadas remotas de leitura e rejeita execução de comandos ou permissões excedentes',()=>{
   const input=snapshot({executor:'plugin',action:'execute',permissions:['filesystem.read','process.execute'],integrations:[{plugin:'local-tools',action:'dependency-inventory',config:{path:'README.md'}}]});
   assert.deepEqual(validateWorkspaceRunInput(input),input);
+  const preview=snapshot({...input,integrations:[{plugin:'local-tools',action:'dependency-inventory',config:{path:'src/legacy.ts',proposedLayer:'application'}}]});
+  assert.deepEqual(validateWorkspaceRunInput(preview),preview);
+  assert.throws(()=>validateWorkspaceRunInput(snapshot({...input,integrations:[{plugin:'local-tools',action:'dependency-inventory',config:{path:'src/legacy.ts',proposedLayer:'arbitrary'}}]})));
   const model=snapshot({...input,integrations:[{plugin:'local-tools',action:'template-plan',config:{kind:'plugin',id:'modeled-task',model:'Data Doc/model.json'}}]});
   assert.deepEqual(validateWorkspaceRunInput(model),model);
   const coverage=snapshot({...input,integrations:[{plugin:'local-tools',action:'coverage-plan',config:{matrix:'Data Doc/matrix.json',classification:'Data Doc/strategy.json',scope:'main'}}]});

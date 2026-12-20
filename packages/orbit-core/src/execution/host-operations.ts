@@ -1,5 +1,9 @@
+import type {IsolatedExecutionContext} from '../ports/execution-isolation';
+import type {ContextManifest} from './context-manifest';
+import type {ContextCompilerPolicy} from './context-compiler';
 import type {RunStore,WorkspaceRunStore} from '../ports/execution-run-store';
 import type {DevelopmentFacetSnapshot} from '../domain/development-facet';
+import type {CardContextReader} from '../ports/card-context-reader';
 import type {OperationalMemoryReader} from '../ports/operational-memory';
 import type {KnowledgeRuntime} from '../ports/knowledge-runtime';
 import type {ContextObject} from './context-manifest';
@@ -17,8 +21,13 @@ export type TechnicalCheckoutReference={baseCommit:string;reference:string;branc
 export type TechnicalContextState={git:ContextObject|null;checkout:ContextObject};
 export interface ExecutionHostOperations {
   composeExecutors:ExecutorComposition;
+  currentCompilerPolicy():ContextCompilerPolicy|null;
+  compilerPolicyForManifest(manifest:ContextManifest|null):ContextCompilerPolicy|null;
+  runProjectChecks(root:string,checks:string[][],timeout?:number,signal?:AbortSignal):Promise<void>;
+  withIsolatedExecution<T>(context:IsolatedExecutionContext,callback:()=>Promise<T>):Promise<T>;
   knowledgeRuntime:KnowledgeRuntime;
   operationalMemory:OperationalMemoryReader;
+  cardContexts:CardContextReader;
   runs:RunStore;
   workspaceRuns:WorkspaceRunStore;
   readDevelopmentSnapshot(cardId:string):Promise<DevelopmentFacetSnapshot|null>;

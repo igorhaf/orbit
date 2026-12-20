@@ -1,6 +1,6 @@
 import type {RecoveryDiagnostic} from './types';
 import {hashContextValue, type ContextManifest} from './context-manifest';
-import {ProjectCheckFailure} from './project-checks';
+import {ProjectCheckFailure} from '../domain/project-check-policy';
 import {identifier,isId} from './security';
 import type {ExecutionConfig} from './types';
 import type {ExecutionUsage} from './token-budget';

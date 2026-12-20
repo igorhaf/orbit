@@ -10,7 +10,10 @@ const daCounters=['changedFiles','impactedFiles','affectedRuntimes','affectedPlu
 const structuralCounters=['changedSymbols','contractChanges','implementationChanges','structuralUnavailable','changedMigrations','projectedFiles','unitTests','integrationTests','browserTests','toolingTests'] as const;
 const behaviorCounters=['classifiedBehaviorChanges','unclassifiedBehaviorChanges','conditionChanges','returnChanges','errorHandlingChanges','callChanges','assignmentChanges','asyncControlChanges'] as const;
 const semanticCounters=['semanticResolvedSymbols','semanticEquivalentSymbols','semanticChangedSymbols','semanticReviewRequired','semanticGuardProofs','semanticPartitionCases','semanticEvaluatedCases','semanticReviewGroups','semanticAvoidedReviews','structuralPairsParsed','structuralPairsReused'] as const;
+const pceImpactCounters=['pceDependencyEdges','pceKnowledgeConflicts'] as const;
+const pluginInventoryCounters=['pluginAvailableCapabilities','pluginDependencyReferences','pluginBlocked','pluginVersionDivergences'] as const;
 const contracts={
+  pce:{dependency_cycles_observed:['pceCycleAnalyses','pceDependencyEdges','pceSourceCycles','pceBoundaryViolations']},
   psr:{snapshot_observed:psrCounters,runtime_health_observed:[...psrCounters,...runtimeHealthCounters],runtime_lifecycle_observed:[...psrCounters,...runtimeHealthCounters,...pluginLifecycleCounters]},
   kr:{record_reconciled:['createdRecords','updatedRecords','reusedRecords','reviewedSources','changedSources']},
   oke:{index_updated:['indexedDocuments','chunks','reusedDocuments','updatedDocuments','skippedDocuments'],knowledge_retrieved:['retrievedChunks','staleChunks','reviewedChunks','estimatedTokens']},
@@ -37,11 +40,14 @@ export function validateArchitectureObservation(value:unknown):ArchitectureObser
   const hasCliIo=cliIoCounters.some(name=>Object.hasOwn(counters,name));
   const hasCliRss=Object.hasOwn(counters,cliRssCounter);
   const hasIndexHashes=indexHashCounters.some(name=>Object.hasOwn(counters,name));
+  const hasPceImpact=value.component==='da'&&pceImpactCounters.some(name=>Object.hasOwn(counters,name));
+  const hasPluginInventory=pluginInventoryCounters.some(name=>Object.hasOwn(counters,name));
+  if(hasPluginInventory&&value.component!=='psr')throw new HttpException('Contadores fora do componente de origem.',400);
   const measured=[
     ...(hasCliCpu?cliCpuCounters:[]),...(hasCliIo?cliIoCounters:[]),...(hasCliRss?[cliRssCounter]:[]),
     ...(hasIndexHashes?indexHashCounters:[]),
   ];
-  const expected=names?[...names,...measured]:undefined;
+  const expected=names?[...names,...measured,...(hasPceImpact?pceImpactCounters:[]),...(hasPluginInventory?pluginInventoryCounters:[])]:undefined;
   if(!expected||Object.keys(counters).length!==expected.length||
     expected.some(name=>!Object.hasOwn(counters,name))||
     Object.values(counters).some(item=>item!==null&&!isCount(item))||
@@ -103,6 +109,19 @@ export function architectureOperationEventsSql(){return `SELECT ('forge_architec
   UNION ALL
   SELECT ('workspace_diff:'||source_run_id)::text,'da','diff_captured',CASE WHEN output #>> '{fileScopeEvidence,truncated}'='true' THEN 'partial' ELSE 'recorded' END,source_card_id,source_run_id,source_project_id,card_revision,input->>'agent',input->>'model',NULL::text,finished_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'workspace'::text
   FROM workspace_codex_runs WHERE ${capturedDiff} AND finished_at>=${since}`;}
+/** PCE impact and plugin lifecycle observations share the already persisted DA/PSR
+ * receipt. Component-specific counters are projected from that same evidence. */
+export function architectureComponentReceiptsSql(){
+  const direct=`event='architecture.observation' AND details->>'eventId' ~ '^[a-f0-9-]{36}$' AND details->>'component'='pce' AND details->>'phase'='dependency_cycles_observed' AND details->>'status' IN ('recorded','partial','not_verified','blocked')`;
+  const duration=`CASE WHEN details->>'durationMs' ~ '^[0-9]{1,10}$' THEN CASE WHEN (details->>'durationMs')::numeric<=1000000000 THEN (details->>'durationMs')::int END END`;
+  return `SELECT ('forge_pce:'||(details->>'eventId'))::text,'pce',CASE WHEN details->>'component'='pce' THEN 'dependency_cycles_observed' ELSE 'impact_review_observed' END,details->>'status',${linkedObservationColumns},NULL::text,NULL::text,NULL::text,created_at,${duration},NULL::int,NULL::int,NULL::uuid,'forge'::text,
+      CASE WHEN details->>'component'='pce' THEN details->'counters' ELSE jsonb_build_object('pceImpactAnalyses',1,'pceAffectedFiles',details #> '{counters,impactedFiles}','pceAffectedPluginReferences',details #> '{counters,affectedPluginReferences}','pceRecommendedChecks',details #> '{counters,recommendedChecks}','pceUnknownFiles',details #> '{counters,unknownFiles}','pceContractChanges',details #> '{counters,contractChanges}','pceDependencyEdges',details #> '{counters,pceDependencyEdges}','pceKnowledgeConflicts',details #> '{counters,pceKnowledgeConflicts}') END
+    FROM delivery_audit ${linkedObservationJoin} WHERE created_at>=${since} AND ($3::text IS NULL OR $3='pce') AND ((${validOperation} AND details->>'component'='da') OR (${direct}))
+    UNION ALL
+    SELECT ('forge_plugin_architecture:'||(details->>'eventId'))::text,'plugin_architecture','plugin_catalog_observed',details->>'status',${linkedObservationColumns},NULL::text,NULL::text,NULL::text,created_at,NULL::int,NULL::int,NULL::int,NULL::uuid,'forge'::text,
+      jsonb_build_object('pluginCatalogsObserved',details #> '{counters,liveCatalogs}','pluginActive',details #> '{counters,activePlugins}','pluginEligible',details #> '{counters,eligiblePlugins}','pluginInstalled',details #> '{counters,installedPlugins}','pluginLifecycleDivergences',details #> '{counters,divergentPluginLifecycles}','pluginAvailableCapabilities',details #> '{counters,pluginAvailableCapabilities}','pluginDependencyReferences',details #> '{counters,pluginDependencyReferences}','pluginBlocked',details #> '{counters,pluginBlocked}','pluginVersionDivergences',details #> '{counters,pluginVersionDivergences}')
+    FROM delivery_audit ${linkedObservationJoin} WHERE created_at>=${since} AND ($3::text IS NULL OR $3='plugin_architecture') AND ${validOperation} AND details->>'component'='psr' AND details #>> '{counters,liveCatalogs}' ~ '^[1-9][0-9]{0,8}$'`;
+}
 // These counters describe measured application-level reads and reused analyses.
 // Only successful receipts of the corresponding tool can supply them.
 const toolMeasurement=(path:string)=>`CASE WHEN jsonb_typeof(o.item #> '{value,data,${path}}')='number' AND o.item #>> '{value,data,${path}}' ~ '^[0-9]{1,9}$' THEN (o.item #>> '{value,data,${path}}')::int END`;

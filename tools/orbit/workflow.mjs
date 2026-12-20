@@ -236,10 +236,10 @@ async function action(state, payload, context) {
   }
   if(spec.command==='catalog'){
     if(!state.permissions.includes('filesystem.read'))throw failure('Dependency inventory requires filesystem.read.','permission-denied');
-    if(spec.args.length!==3||spec.args[0]!=='--dependencies'||spec.args[1]!=='--path')throw failure('Dependency inventory requires an explicit source path.','invalid-action');
+    if(!(spec.args.length===3||spec.args.length===5&&spec.args[3]==='--proposed-layer')||spec.args[0]!=='--dependencies'||spec.args[1]!=='--path')throw failure('Dependency inventory requires an explicit source path.','invalid-action');
     const path=spec.args[2];
     if(ignored.test(path)||!pathWithin(state.projectPath,safePath(context.root,path)))throw failure('Dependency inventory path is outside the authorized project.','scope-denied');
-    const result=dependencyInventory(context.root,context.config,{path,projectRoot:state.projectPath});
+    const result=dependencyInventory(context.root,context.config,{path,projectRoot:state.projectPath,proposedLayer:spec.args[4]});
     state.actions.push({at:now(),command:'catalog',args:spec.args,writePaths:[],status:'inspected',summary:{files:result.scan.files,parsed:result.scan.parsed,edges:result.edges}});
     const {layerEdges,ownerEdges,externalImports,...focused}=result;
     return {ok:true,id:state.id,result:focused,changedFiles:[]};

@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.227",
+      "version": "1.19.231",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -934,6 +934,42 @@
         {
           "source": "src/execution/registries.ts",
           "target": "apps/api/src/execution/registries.ts"
+        },
+        {
+          "source": "src/domain/card-revision.ts",
+          "target": "apps/api/src/domain/card-revision.ts"
+        },
+        {
+          "source": "src/infrastructure/card-revision-query.ts",
+          "target": "apps/api/src/infrastructure/card-revision-query.ts"
+        },
+        {
+          "source": "src/ports/execution-isolation.ts",
+          "target": "apps/api/src/ports/execution-isolation.ts"
+        },
+        {
+          "source": "src/application/context-compiler-policy.ts",
+          "target": "apps/api/src/application/context-compiler-policy.ts"
+        },
+        {
+          "source": "src/domain/project-check-policy.ts",
+          "target": "apps/api/src/domain/project-check-policy.ts"
+        },
+        {
+          "source": "src/domain/core-compatibility-policy.ts",
+          "target": "apps/api/src/domain/core-compatibility-policy.ts"
+        },
+        {
+          "source": "src/ports/card-context-reader.ts",
+          "target": "apps/api/src/ports/card-context-reader.ts"
+        },
+        {
+          "source": "src/application/card-context-material.ts",
+          "target": "apps/api/src/application/card-context-material.ts"
+        },
+        {
+          "source": "src/domain/access-throttling.ts",
+          "target": "apps/api/src/domain/access-throttling.ts"
         },
         {
           "source": "src/domain/plugin-manifest.ts",
@@ -3007,11 +3043,21 @@
     {
       "id": "@orbit/observability-source",
       "path": "packages/orbit-observability",
-      "version": "1.0.48",
+      "version": "1.0.50",
       "files": [
         {
           "source": "src/contract.ts",
           "target": "apps/api/src/product-observability-contract.ts",
+          "runtimes": [
+            "dev",
+            "prod",
+            "rumo",
+            "gastro-oceanica"
+          ]
+        },
+        {
+          "source": "src/component-evidence.ts",
+          "target": "apps/api/src/component-evidence.ts",
           "runtimes": [
             "dev",
             "prod",
@@ -3086,7 +3132,7 @@
     {
       "id": "@orbit/prompts-source",
       "path": "packages/orbit-prompts",
-      "version": "1.0.46",
+      "version": "1.0.49",
       "files": [
         {
           "source": "src/prompts.plugin.ts",

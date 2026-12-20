@@ -42,7 +42,16 @@ export function psrObservation(state) {
   }
   const phase=lifecycleObserved?'runtime_lifecycle_observed':health?'runtime_health_observed':'snapshot_observed';
   const status=state.status==='BLOCK'?'blocked':health?state.runtimeHealth.status==='aligned'?'recorded':state.runtimeHealth.status==='divergent'?'partial':'not_verified':state.status==='NOT_VERIFIED'?'not_verified':'recorded';
-  return {component:'psr',phase,status,runtimeId:from.length===1?from[0].id:null,referenceHash:digest({git:state.git,projectionDigests:projected.map(p=>p.digest),status:state.status,phase,...(health?{runtimeHealth:state.runtimeHealth.status}:{}),counters}),counters};
+  const visible=live.flatMap(runtime=>runtime.observed.livePluginState.plugins??[]);
+  const completeCatalogs=live.length>0&&live.every(runtime=>runtime.observed.livePluginState.visiblePluginCount===runtime.observed.livePluginState.plugins?.length)
+    &&visible.every(plugin=>Array.isArray(plugin.capabilities)&&Array.isArray(plugin.dependencies));
+  const projectionCounters=completeCatalogs?{
+    pluginAvailableCapabilities:visible.filter(plugin=>plugin.status==='active').reduce((total,plugin)=>total+plugin.capabilities.length,0),
+    pluginDependencyReferences:visible.reduce((total,plugin)=>total+plugin.dependencies.length,0),
+    pluginBlocked:visible.filter(plugin=>plugin.status==='blocked').length,
+    pluginVersionDivergences:live.every(runtime=>Array.isArray(runtime.observed.livePluginState.versionDifferences))?live.reduce((total,runtime)=>total+runtime.observed.livePluginState.versionDifferences.length,0):null,
+  }:undefined;
+  return {component:'psr',phase,status,runtimeId:from.length===1?from[0].id:null,referenceHash:digest({git:state.git,projectionDigests:projected.map(p=>p.digest),status:state.status,phase,...(health?{runtimeHealth:state.runtimeHealth.status}:{}),counters}),counters,...(projectionCounters?{projectionCounters}:{})};
 }
 
 export function knowledgeObservation(action,result) {
@@ -81,9 +90,17 @@ export function impactObservation(result) {
   if(behavior)Object.assign(counters,{classifiedBehaviorChanges:structural.summary.behavioralChanges,unclassifiedBehaviorChanges:structural.summary.behaviorUnclassified,conditionChanges:behavior.conditions,returnChanges:behavior.returns,errorHandlingChanges:behavior.errors,callChanges:behavior.calls,assignmentChanges:behavior.assignments,asyncControlChanges:behavior.asyncControl});
   const semantic=structural?.summary?.semanticAnalysis;
   if(semantic)Object.assign(counters,{semanticResolvedSymbols:semantic.proved,semanticEquivalentSymbols:semantic.equivalent,semanticChangedSymbols:semantic.proved-semantic.equivalent,semanticReviewRequired:semantic.reviewRequired,semanticGuardProofs:semantic.guardProofs,semanticPartitionCases:semantic.partitionCases,semanticEvaluatedCases:semantic.evaluatedCases,semanticReviewGroups:semantic.reviewGroups,semanticAvoidedReviews:semantic.avoidedReviews,structuralPairsParsed:semantic.parsedPairs,structuralPairsReused:semantic.reusedPairs});
-  return {component:'da',phase:semantic?'semantic_impact_analyzed':behavior?'behavioral_impact_analyzed':structural?'structural_impact_analyzed':'impact_analyzed',status:result.conservative||structural&&structural.status!=='analyzed'?'partial':'recorded',runtimeId:null,referenceHash:digest({files:result.files,impactedFiles:result.impactedFiles,structural:structural?digest(structural):null,counters}),counters};
+  const summary=result.knowledgeImpact?.summary;
+  const projectionCounters={pceDependencyEdges:Array.isArray(result.dependencyTrace)?result.dependencyTrace.length:null,pceKnowledgeConflicts:result.knowledgeImpact?.status==='observed'&&summary?summary.stale+summary.missing:null};
+  return {component:'da',phase:semantic?'semantic_impact_analyzed':behavior?'behavioral_impact_analyzed':structural?'structural_impact_analyzed':'impact_analyzed',status:result.conservative||structural&&structural.status!=='analyzed'?'partial':'recorded',runtimeId:null,referenceHash:digest({files:result.files,impactedFiles:result.impactedFiles,structural:structural?digest(structural):null,counters}),counters,...(result.knowledgeImpact?{projectionCounters}:{})};
 }
 
+export function dependencyCycleObservation(result){
+  const audit=result.cycleAudit;
+  if(!audit)throw new Error('A observação de ciclos exige inventário com ciclos.');
+  const counters={pceCycleAnalyses:1,pceDependencyEdges:result.edges,pceSourceCycles:audit.sourceGraph.cycles,pceBoundaryViolations:audit.layerViolations.length};
+  return {component:'pce',phase:'dependency_cycles_observed',status:result.ok===false?'partial':'recorded',runtimeId:result.runtime==='all'?null:result.runtime,referenceHash:digest({fingerprint:result.sourceFingerprint,counters}),counters};
+}
 const boundedResource = value => Number.isSafeInteger(value) && value >= 0 && value <= 1_000_000_000;
 const validDelta = (start, end) => Number.isSafeInteger(start) && start >= 0
   && Number.isSafeInteger(end) && boundedResource(end - start);

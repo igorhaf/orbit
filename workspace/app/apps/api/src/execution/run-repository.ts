@@ -4,7 +4,8 @@ export type {Run} from '../ports/execution-run-store';
 import {orbitContextRuntime} from '../orbit-architecture';
 import {assertLocalCodeExecutionAllowed} from './runtime-code-policy';
 import {randomUUID} from 'node:crypto';
-import {assertCardRevision} from '../card-versions';
+import {assertCardRevision,type RevisionFreshness} from '../domain/card-revision';
+import {cardRevisionFreshnessSql} from '../infrastructure/card-revision-query';
 import { enforceCodexQuota } from '../codex-limits';
 import {PoolClient} from 'pg';
 import type {DatabasePort} from '../database-port';
@@ -12,9 +13,22 @@ import {ExecutionConfig,ExecutionResult,Output} from './types';
 import {redact,scrub} from './security';
 
 
+const executionFreshnessSql=`CASE
+  WHEN r.input->'development_facet' IS NULL THEN 'unversioned'
+  WHEN NOT EXISTS (
+    SELECT 1 FROM card_facets f JOIN card_facet_revisions v
+    ON v.card_id=f.card_id AND v.facet=f.facet AND v.revision=f.revision
+    WHERE f.card_id=c.id AND f.facet='development'
+    AND f.revision::text=r.input->'development_facet'->>'revision'
+    AND v.content_hash=r.input->'development_facet'->>'content_hash'
+  ) THEN 'stale'
+  ELSE ${cardRevisionFreshnessSql('r','c')} END`;
+
 export class RunRepository implements RunStore {
   readonly workerId=`orbit-core:${process.pid}:${randomUUID()}`;
   constructor(private db:DatabasePort){}
+  history(id:string){return this.db.query(`SELECT r.id,r.agent,r.executor,r.action,r.input->>'selected_model' AS model,r.status,r.stage,r.output,r.error,r.created_at,r.started_at,r.finished_at,r.cancel_requested,r.metadata->'write_coordination' AS write_coordination,r.card_revision,r.finished_card_revision,c.card_revision AS current_card_revision,${executionFreshnessSql} AS freshness FROM card_runs r JOIN cards c ON c.id=r.card_id WHERE r.card_id=$1 ORDER BY r.created_at DESC LIMIT 50`,[id]);}
+  detail(id:string){return this.db.one<Run&{current_card_revision:number;freshness:RevisionFreshness}>(`SELECT r.*,c.card_revision AS current_card_revision,${executionFreshnessSql} AS freshness FROM card_runs r JOIN cards c ON c.id=r.card_id WHERE r.id=$1`,[id]);}
   async enqueue(client:PoolClient,card:{id:string;title:string;card_revision:number},user:string,config:ExecutionConfig,key:string,facet:DevelopmentFacetSnapshot,checkoutRequest?:IsolatedCheckoutRequest,onInserted?:(client:PoolClient,run:Run)=>Promise<void>){
     await client.query('SELECT pg_advisory_xact_lock(hashtext($1))',[card.id]);
     const previous=(await client.query('SELECT * FROM card_runs WHERE card_id=$1 AND request_key=$2',[card.id,key])).rows[0];if(previous)return previous;

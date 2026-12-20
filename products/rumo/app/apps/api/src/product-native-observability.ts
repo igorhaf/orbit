@@ -1,3 +1,4 @@
+import {componentEvidenceCtes,componentEvidenceSelect,type ComponentEvidencePayload} from './component-evidence';
 import {runtimeResourceHistory,type RuntimeResourceHistory} from './runtime-resource-history';
 import type {QueryResultRow} from 'pg';
 import {captureRuntimeResources,type RuntimeResourceSample,contextTransferEventsSql,compactionWindowCtes,type CompactionCounters,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,budgetWindowCtes,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,retrievalObservationEventsSql,retrievalWindowCtes,modelBudgetEventsSql,recoveryEventsSql,modelCostReceiptsCtes,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql,integrationTransportEventsSql,integrationTransportWindowCtes,remoteOperationCounterProjection} from './product-observability-contract';
@@ -9,7 +10,7 @@ export type SourceEvent={id:string;component:string;phase:string;status:string;c
 export type SourceMetric={product:SourceProduct;component:string;bucket:string;events:number;failures:number;knownDurations:number;averageDurationMs:number|null;budget?:BudgetWindowMetric;operationCounters?:CompactionCounters;resourceCounters?:CompactionCounters};
 
 /** Optional product adapter. Only fixed metadata columns cross the signed service boundary. */
-export async function productNativeSnapshot(db:ReadDb,product:SourceProduct,filters:SourceFilters):Promise<{events:SourceEvent[];metrics:SourceMetric[];connections:ConnectionWindowMetric[];modelCostReceipts:unknown[];runtimeResource?:RuntimeResourceSample;runtimeHistory?:RuntimeResourceHistory}>{
+export async function productNativeSnapshot(db:ReadDb,product:SourceProduct,filters:SourceFilters):Promise<{events:SourceEvent[];metrics:SourceMetric[];connections:ConnectionWindowMetric[];modelCostReceipts:unknown[];componentEvidence?:ComponentEvidencePayload<SourceEvent,SourceMetric>;runtimeResource?:RuntimeResourceSample;runtimeHistory?:RuntimeResourceHistory}>{
   const {cardId=null,runId=null,component=null,agent=null,model=null,hours,cardScope=null,operationMode=null,subsystem=null}=filters;
   const discoveryAvailability=product==='rumo'&&(!component||component==='discovery_review')?(await db.query<{available:boolean;publication_available:boolean}>(discoveryReviewAvailabilitySql))[0]:undefined;
   const includeDiscoveryReview=discoveryAvailability?.available===true;
@@ -63,7 +64,7 @@ export async function productNativeSnapshot(db:ReadDb,product:SourceProduct,filt
       AND ($3::text IS NULL OR component=$3::text) AND ($4::text IS NULL OR agent=$4::text) AND ($5::text IS NULL OR model=$5::text)
       ${observabilityScopeSql('product',8,9,10,product==='rumo',true)}
   `;
-  const rows=await db.query<{events:SourceEvent[];metrics:SourceMetric[];connections:ConnectionWindowMetric[];modelCostReceipts:unknown[]}>(`
+  const rows=await db.query<{events:SourceEvent[];metrics:SourceMetric[];connections:ConnectionWindowMetric[];modelCostReceipts:unknown[];componentEvidence:ComponentEvidencePayload<SourceEvent,SourceMetric>}>(`
     WITH filtered AS MATERIALIZED (${observedSql}),
       ${modelCostReceiptsCtes('product')},
       ${connectionWindowCtes()},
@@ -71,6 +72,7 @@ export async function productNativeSnapshot(db:ReadDb,product:SourceProduct,filt
       ${retrievalWindowCtes()},
       ${budgetWindowCtes(product==='rumo')},
       ${integrationTransportWindowCtes()},
+      ${componentEvidenceCtes('product',observabilityScopeSql('product',8,9,10,product==='rumo',true))},
     recent AS (SELECT * FROM filtered ORDER BY observed_at DESC,id DESC LIMIT 100),
     bucketed AS (
       SELECT product,component,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,observed_at) AS bucket,
@@ -83,6 +85,7 @@ export async function productNativeSnapshot(db:ReadDb,product:SourceProduct,filt
     SELECT (SELECT COALESCE(jsonb_agg(to_jsonb(recent) ORDER BY observed_at DESC,id DESC),'[]'::jsonb) FROM recent) AS events,
       (SELECT COALESCE(jsonb_agg(to_jsonb(bucketed)||CASE WHEN budget_buckets.budget IS NOT NULL THEN jsonb_build_object('budget',budget_buckets.budget) ELSE '{}'::jsonb END||CASE WHEN compaction_buckets.counters IS NOT NULL THEN jsonb_build_object('operationCounters',compaction_buckets.counters) ELSE '{}'::jsonb END||${remoteOperationCounterProjection('retrieval')}||${remoteOperationCounterProjection('integration')} ORDER BY bucketed.bucket,bucketed.product,bucketed.component),'[]'::jsonb) FROM bucketed LEFT JOIN budget_buckets ON bucketed.component='budget' AND budget_buckets.product=bucketed.product AND budget_buckets.bucket=bucketed.bucket LEFT JOIN compaction_buckets ON bucketed.component='compactor' AND compaction_buckets.product=bucketed.product AND compaction_buckets.bucket=bucketed.bucket LEFT JOIN retrieval_buckets ON retrieval_buckets.component=bucketed.component AND retrieval_buckets.product=bucketed.product AND retrieval_buckets.bucket=bucketed.bucket LEFT JOIN integration_buckets ON integration_buckets.product=bucketed.product AND integration_buckets.component=bucketed.component AND integration_buckets.bucket=bucketed.bucket) AS metrics,
       ${connectionWindowSelect},
+      ${componentEvidenceSelect('product')},
       (SELECT COALESCE(jsonb_agg(to_jsonb(cost) ORDER BY "observedAt" DESC,"eventId" DESC),'[]'::jsonb) FROM (SELECT * FROM model_cost_receipts ORDER BY "observedAt" DESC,"eventId" DESC LIMIT 100) cost) AS "modelCostReceipts"
   `,[cardId,runId,component,agent,model,hours,product,cardScope,operationMode,subsystem?observabilitySubsystems[subsystem]:null]);
   const snapshot=rows[0],runtimeResource=captureRuntimeResources(filters),runtimeHistory=await runtimeResourceHistory(db,filters,hours);return {...(snapshot?{...snapshot,connections:snapshot.connections??[],modelCostReceipts:snapshot.modelCostReceipts??[]}:{events:[],metrics:[],connections:[],modelCostReceipts:[]}),...(runtimeResource?{runtimeResource}:{}),...(runtimeHistory?{runtimeHistory}:{})};

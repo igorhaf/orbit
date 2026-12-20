@@ -582,3 +582,47 @@ test('OAM totals CLI CPU and I/O, takes the peak RSS maximum and leaves legacy o
     await pool.end();
   }
 });
+
+test('component evidence projects persisted revisions, context and audit receipts with isolated scope',{skip:!process.env.DATABASE_URL},async()=>{
+  const {Pool}=await import('pg');
+  const {ContextManifestRepository,createContextManifest,hashContextText}=await import('./execution/context-manifest');
+  const {validateArchitectureObservation}=await import('./architecture-operations');
+  const pool=new Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:3000}),client=await pool.connect();
+  try{
+    await client.query('BEGIN');
+    for(const table of ['card_revisions','card_facet_revisions','card_successions','context_run_manifests','context_manifest_verifications','context_bridge_events','delivery_audit'])await client.query(`CREATE TEMP TABLE ${table} ON COMMIT DROP AS SELECT * FROM public.${table} WHERE false`);
+    await client.query('ALTER TABLE context_run_manifests ALTER COLUMN created_at SET DEFAULT now()');
+    const [card,foreign,project,run,actor,bridge]=Array.from({length:6},()=>randomUUID());
+    const db={query:async(sql:string,params:unknown[]=[]) => (await client.query(sql,params)).rows} as unknown as Db;
+    for(const [id,revision] of [[card,1],[card,2],[foreign,1]])await client.query('INSERT INTO card_revisions(card_id,revision,created_at) VALUES($1,$2,now())',[id,revision]);
+    await client.query("INSERT INTO card_facet_revisions(card_id,facet,revision,created_at) VALUES($1,'development',2,now())",[card]);
+    await client.query('INSERT INTO card_successions(predecessor_id,predecessor_revision,successor_id,successor_revision,created_at) VALUES($1,2,$2,1,now())',[card,foreign]);
+    const identity:import('./execution/context-manifest').ContextManifestIdentity={queue:'card_runs',runId:run,cardId:card,cardRevision:2,projectId:project,workspaceId:null,actorId:actor,runtimeId:'dev',executor:'codex',executionType:'card_execution'};
+    const scope={runtimeId:'dev',projectId:project,workspaceId:null,actorId:actor};
+    const source:import('./execution/context-manifest').ContextSource={schemaVersion:1,id:`card:${card}`,type:'demand',origin:'card',resourceId:card,ownerId:actor,scope,version:'2',contentHash:hashContextText('fixture-private-body'),availability:'available',required:true,selectionReason:'fixture',dependencies:[],trust:'documental'};
+    const manifest=createContextManifest({identity,sources:[source],configuration:{},git:null,checkout:null,assemblyPolicy:'fixture',material:{contextHash:hashContextText('fixture-private-body'),promptHash:hashContextText('fixture-private-body')}});
+    const repository=new ContextManifestRepository(db),record=await repository.store(client,manifest);
+    await repository.observe(record.id,{phase:'pre_execution',compatibility:{status:'changed',changes:[`source:card:${card}`],reasons:['fixture-private-reason']}});
+    for(const [seq,request,capability,phase,status,delay] of [[1,'a','sources.read','request_received',null,3000],[2,'a','sources.read','response_emitted','ok',2000],[3,'b','knowledge.search','request_received',null,1500],[4,'b','knowledge.search','response_prepared','ok',1000]]){
+      await client.query(`INSERT INTO context_bridge_events(id,event_sequence,bridge_id,queue,run_id,card_id,project_id,card_revision,phase,request_id,capability,status,observed_at) VALUES($1,$2,$3,'card_runs',$4,$5,$6,2,$7,$8,$9,$10,now()-($11::int*interval '1 millisecond'))`,[randomUUID(),seq,bridge,run,card,project,phase,request,capability,status,delay]);
+    }
+    const base={schemaVersion:1,durationMs:20,status:'recorded',runtimeId:null,referenceHash:'a'.repeat(64)};
+    const receipts=[{component:'da',phase:'impact_analyzed',counters:{changedFiles:1,impactedFiles:3,affectedRuntimes:1,affectedPluginReferences:2,recommendedChecks:1,unknownFiles:0,pceDependencyEdges:2,pceKnowledgeConflicts:1}}, {component:'pce',phase:'dependency_cycles_observed',counters:{pceCycleAnalyses:1,pceDependencyEdges:5,pceSourceCycles:2,pceBoundaryViolations:0}}, {component:'psr',phase:'snapshot_observed',counters:{runtimes:1,projections:3,projectionDivergences:0,ownershipPending:0,ownershipReviewed:1,workingTreeChanges:0,liveCatalogs:1,activePlugins:2,observedSources:null,pluginAvailableCapabilities:4,pluginDependencyReferences:2,pluginBlocked:1,pluginVersionDivergences:0}}];
+    for(const receipt of receipts){const valid=validateArchitectureObservation({...base,eventId:randomUUID(),...receipt});await client.query("INSERT INTO delivery_audit(event,details,created_at,actor_id) VALUES('architecture.observation',$1,now(),$2)",[valid,actor]);}
+    const total=(snapshot:Awaited<ReturnType<typeof architectureSnapshot>>,counter:string)=>snapshot.metrics.reduce((sum,row)=>sum+(row.operationCounters?.[counter]?.sum??0),0);
+    const filters={product:'forge' as const,hours:24,cardScope:[card]};
+    const cvm=await architectureSnapshot(db,card,null,{...filters,component:'cvm'});assert.equal(cvm.status,'available');assert.equal(total(cvm,'cvmBaseRevisions'),2);assert.equal(total(cvm,'cvmBaseChanges'),1);assert.equal(total(cvm,'cvmFacetChanges'),1);assert.equal(total(cvm,'cvmSuccessionPredecessors'),1);assert.equal(total(cvm,'cvmDemandConflicts'),1);assert.equal(total(cvm,'cvmSuccessionSuccessors'),0);
+    const pcr=await architectureSnapshot(db,card,run,{...filters,component:'pcr'});assert.equal(pcr.status,'available');assert.equal(total(pcr,'pcrCapturedReferences'),1);assert.equal(total(pcr,'pcrChangedReferences'),1);assert.equal(total(pcr,'pcrSourceQueries'),1);assert.equal(total(pcr,'pcrReferenceReads'),1);
+    const ce=await architectureSnapshot(db,card,run,{...filters,component:'ce'});assert.equal(ce.status,'available');assert.equal(total(ce,'ceResolvedContexts'),1);assert.equal(total(ce,'ceAdditionalRetrievals'),1);assert.equal(total(ce,'ceIncompatibleContexts'),1);assert.ok(ce.events.some(event=>event.phase==='additional_retrieval'&&event.duration_ms===500));
+    const pce=await architectureSnapshot(db,null,null,{component:'pce',product:'forge',hours:24});assert.equal(pce.status,'available');assert.equal(total(pce,'pceImpactAnalyses'),1);assert.equal(total(pce,'pceAffectedFiles'),3);assert.equal(total(pce,'pceSourceCycles'),2);assert.equal(total(pce,'pceDependencyEdges'),7);
+    const plugins=await architectureSnapshot(db,null,null,{component:'plugin_architecture',product:'forge',hours:24});assert.equal(plugins.status,'available');assert.equal(total(plugins,'pluginAvailableCapabilities'),4);assert.equal(total(plugins,'pluginBlocked'),1);
+    const denied=await architectureSnapshot(db,card,run,{...filters,cardScope:[foreign],component:'pcr'});assert.equal(denied.events.length,0);assert.equal(denied.metrics.length,0);
+    assert.doesNotMatch(JSON.stringify({cvm,pcr,ce,pce,plugins}),/fixture-private/);
+    const extension={schema:'orbit-component-evidence/1',components:['pcr','ce','cvm'],events:pcr.events.map(row=>({...row,product:'workspace',id:row.id.replace('forge_','workspace_')})),metrics:pcr.metrics.map(row=>({...row,product:'workspace'}))};
+    const remote={schema:'orbit-observability-source/1',product:'workspace',events:[],metrics:[],componentEvidence:extension};
+    const local=await architectureSnapshot(db,card,run,{product:'workspace',component:'pcr',hours:24});
+    const merged=mergeProductSnapshots(local,{workspace:remote});assert.equal(merged.componentEvidenceSourceStatus.workspaceNative,'available');assert.deepEqual(merged.metrics.find(row=>row.product==='workspace')?.operationCounters,pcr.metrics[0].operationCounters);
+    const legacy=mergeProductSnapshots(local,{workspace:{schema:remote.schema,product:'workspace',events:[],metrics:[]}});assert.equal(legacy.componentEvidenceSourceStatus.workspaceNative,'unavailable');
+    const invalid=mergeProductSnapshots(local,{workspace:{...remote,componentEvidence:{...extension,metrics:[{...extension.metrics[0],operationCounters:{arbitrary:{sum:1,known:1}}}]}}});assert.equal(invalid.componentEvidenceSourceStatus.workspaceNative,'unavailable');
+  }finally{await client.query('ROLLBACK');client.release();await pool.end()}
+});

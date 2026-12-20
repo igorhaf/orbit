@@ -56,9 +56,11 @@ test('card revisions migration and helpers preserve history in an isolated nativ
   assert.ok(existsSync(migrationPath), 'Stage 02 migration must exist before this fixture is run');
   const ts = require('typescript');
   const helpers = {};
-  const compiled = ts.transpileModule(readFileSync(join(root, 'packages/orbit-core/src/card-versions.ts'), 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } });
-  // Compile the pure helper in memory; no tsx cache or application module is loaded.
-  runInNewContext(compiled.outputText, { exports: helpers });
+  // Compile the two pure source modules in memory; no application or runtime is loaded.
+  for(const file of ['domain/card-revision.ts','infrastructure/card-revision-query.ts']){
+    const compiled=ts.transpileModule(readFileSync(join(root,'packages/orbit-core/src',file),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}});
+    runInNewContext(compiled.outputText,{exports:helpers});
+  }
   await pool.query(`
     CREATE TABLE cards (
       id uuid PRIMARY KEY, title text NOT NULL, description text NOT NULL DEFAULT '',

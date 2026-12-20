@@ -489,7 +489,7 @@ for (const environment of environments) {
   const app = runtimeApp(environment);
   const base = resolve(app, 'apps/api/src');
   const checks = [
-    ['plugins/contract.ts', /coreCompatibility\?: import\(["']\.\/core-compatibility["']\)\.CoreCompatibility/],
+    ['plugins/contract.ts', /coreCompatibility\?: import\(["']\.\.\/domain\/core-compatibility-policy["']\)\.CoreCompatibility/],
     ['plugins/sdk.ts', /assertCoreCompatibility\(definition\)/],
     ['execution/registries.ts', /assertCoreCompatibility\s*,[\s\S]*super\(runtimeId,\s*registryHost\(\)\)/],
     ['application/plugin-registry.ts', /this\.host\.assertCoreCompatibility\(plugin\)/],

@@ -15,7 +15,7 @@ type RuntimeResource={source:'node-api-process';observedAt:string;rssBytes:numbe
 type RuntimeHistory={sampleMinutes:number;retentionDays:number;buckets:Array<{bucket:string;samples:number;averageRssBytes:number;knownCpuIntervals:number;cpuMicros:number|null;knownIoIntervals:number;readBytes:number|null;writeBytes:number|null}>;databaseCache:{source:'pg_stat_database';observedAt:string;blocksRead:number;blocksHit:number;statsReset:string|null}|null};
 type ObservedEvent={id:string;component:string;phase:string;status:string;card_id:string|null;run_id:string|null;project_id:string|null;card_revision:number|null;agent:string|null;model:string|null;effort:string|null;observed_at:string;duration_ms:number|null;attempt:number|null;exit_code:number|null;step_id:string|null;product:ObservableProduct};
 type ModelCostReceipt={eventId:string;product:ObservableProduct;cardId:string|null;runId:string|null;model:string|null;observedAt:string;estimatedCost:number|null;unit:null;kind:'model_router_estimate'};
-type Telemetry={status:'available'|'partial'|'unavailable';observedAt:string;cardId:string|null;runId:string|null;component:string|null;agent:string|null;model:string|null;product:ObservableProduct|null;hours:number;boardId:string|null;operationMode:string|null;subsystem:string|null;events:ObservedEvent[];metrics?:WindowMetric[];connections?:ConnectionMetric[];modelCostReceipts?:ModelCostReceipt[];connectionSourceStatus?:Record<string,string>;metricSourceStatus?:Record<string,string>;sampleLimit:number;window:string;sourceStatus?:Record<string,string>;runtimeResources?:Partial<Record<ObservableProduct,RuntimeResource|null>>;runtimeHistory?:Partial<Record<ObservableProduct,RuntimeHistory|null>>;runtimeCpuRates?:Record<string,number|null>};
+type Telemetry={status:'available'|'partial'|'unavailable';observedAt:string;cardId:string|null;runId:string|null;component:string|null;agent:string|null;model:string|null;product:ObservableProduct|null;hours:number;boardId:string|null;operationMode:string|null;subsystem:string|null;events:ObservedEvent[];metrics?:WindowMetric[];connections?:ConnectionMetric[];modelCostReceipts?:ModelCostReceipt[];connectionSourceStatus?:Record<string,string>;metricSourceStatus?:Record<string,string>;componentEvidenceSourceStatus?:Record<string,string>;sampleLimit:number;window:string;sourceStatus?:Record<string,string>;runtimeResources?:Partial<Record<ObservableProduct,RuntimeResource|null>>;runtimeHistory?:Partial<Record<ObservableProduct,RuntimeHistory|null>>;runtimeCpuRates?:Record<string,number|null>};
 const telemetryNode:Record<string,string>=Object.fromEntries(registry.nodes.flatMap(node=>node.instrumentation.components.map(component=>[component,node.id])));
 const cardIdPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const byId=new Map(registry.nodes.map(node=>[node.id,node]));
@@ -81,6 +81,7 @@ export function ArchitectureRegistryPanel({health}:{health:RuntimeHealth}){
  const mib=(bytes:number)=>(bytes/1048576).toLocaleString('pt-BR',{maximumFractionDigits:1});
  const tokens=(value:number|null)=>value===null?'Indisponível':value.toLocaleString('pt-BR');
  const missingMetricSources=telemetry?.metricSourceStatus?Object.entries(telemetry.metricSourceStatus).filter(([,status])=>status!=='available').map(([source])=>source):[];
+ const missingComponentSources=telemetry?.componentEvidenceSourceStatus?Object.entries(telemetry.componentEvidenceSourceStatus).filter(([,status])=>status==='unavailable').map(([source])=>source):[];
  const eventsForNode=(id:string)=>observed.filter(event=>id==='workspace_remote_runs'?event.product==='workspace'&&(event.id.startsWith('workspace:')||event.id.startsWith('workspace_log:')):id==='workspace_native_runs'?event.product==='workspace'&&(event.id.startsWith('workspace_native:')||event.id.startsWith('workspace_native_log:')||event.id.startsWith('workspace_prompt:')):id==='rumo_native_runs'?event.product==='rumo':id==='gastro_native_runs'?event.product==='gastro-oceanica':id==='olx_chat'?event.product==='rumo'&&event.component==='marketplace'&&event.phase.startsWith('olx_chat_'):id==='olx_ledger'?event.product==='rumo'&&event.component==='marketplace'&&!event.phase.startsWith('olx_chat_'):(telemetryNode[event.component]||event.component)===id);
  const missingSources=telemetry?.sourceStatus?Object.entries(telemetry.sourceStatus).filter(([,status])=>status!=='available').map(([source])=>source):[];
  const inputs=active?.incoming||[];
@@ -132,9 +133,9 @@ export function ArchitectureRegistryPanel({health}:{health:RuntimeHealth}){
    {architectureOperations.length>0&&<section aria-label="Métricas de estado, impacto e conhecimento" className="rounded-lg border border-[#dfe1e6] p-3 text-sm">
     <h3 className="font-bold">Estado, impacto e conhecimento</h3>
     <p className="mb-3 text-xs text-[#596780]">
-     Os indicadores de estado do PSR mostram a captura mais recente. A CPU e o I/O da CLI somam medições do processo local.
+     Os indicadores de estado do PSR e de plugins mostram a captura mais recente. A CPU e o I/O da CLI somam medições do processo local.
      O RSS mostra o maior pico desde o início do processo, em uma série própria para a CLI e outra para subprocessos.
-     Cada indicador informa a quantidade de medições conhecidas.
+     Cada indicador informa a quantidade de medições conhecidas. {missingComponentSources.length>0&&`Métricas complementares indisponíveis: ${missingComponentSources.join(', ')}.`}
     </p>
     <div className="grid gap-3 lg:grid-cols-2">{architectureOperations.map(group=>{
      const reuse=group.component==='oke'?indexHashReuse(group.values):null;
@@ -144,7 +145,7 @@ export function ArchitectureRegistryPanel({health}:{health:RuntimeHealth}){
       <dl className="mt-2 grid gap-1">{Object.entries(group.values).map(([key,value])=><div key={key} className="grid grid-cols-[1fr_auto] gap-2">
        <dt>{architectureCounterLabels[key]||key}</dt>
        <dd className="text-right font-medium">
-        {tokens(value.max!==undefined?value.max:group.component==='psr'&&!key.startsWith('cli')&&value.latestAt?value.latest??null:value.sum)}
+        {tokens(value.max!==undefined?value.max:(group.component==='psr'&&!key.startsWith('cli')||group.component==='plugin_architecture')&&value.latestAt?value.latest??null:value.sum)}
         {' '}<span className="text-xs font-normal text-[#596780]">({value.known})</span>
        </dd>
       </div>)}</dl>

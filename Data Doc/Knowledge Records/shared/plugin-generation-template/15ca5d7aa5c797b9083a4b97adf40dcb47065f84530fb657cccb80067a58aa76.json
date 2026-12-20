@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "plugin-generation-template",
+  "revision": 7,
+  "previousDigest": "f27d7ebc973a4e5da98d4413adc36568788323a725c94227c720c4d929cb7ec2",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-20T05:32:53.717Z",
+  "contentHash": "537e330a29fc388dfc72312d70eccf5e9f70c9d54be058f5b64f4eee2d558ca2",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g001-host-boundaries-shared-plugin-generation-template",
+    "mode": "implementation",
+    "reviewFingerprint": "bf17c0b66b980344309f43b4e4d0fdd631a560a91d87c003541357290237977b",
+    "reviewedAt": "2026-12-20T05:32:53.643Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "96693545404ff90b0cabdac6ede19f0f59e5f6db3c92ecb1f0a752494810c4d1",
+    "requirementsHash": "28caf1faa29d0e9413695a7260f65f90e06330468325c1d286d89fbcd9b07544",
+    "acceptanceHash": "8d5390ec5a790135f5e7951af96b688264b81150c2e446c0d6a5c5c5f74aecd7",
+    "limitationsHash": "8bf0e3b12dc8bbdf37232ab9c2c774e9f48634d5f5420793bcda7bcbaf300a93",
+    "checks": [
+      {
+        "id": "de11c0a0-25b0-48b7-a272-9ca74dded5d4",
+        "evidenceHash": "e64c2ea078d5b10457d9f5c559966e5a4b7616fd17aefd08217a4bc65d373773",
+        "executedAt": "2026-12-20T05:32:53.639Z",
+        "sourceFingerprint": "7becbd3121e6dae5e8e3978d5ff4cb78ad22462160e8e6758fcd86225d96239b",
+        "status": "passed"
+      }
+    ],
+    "commit": "2457099f64badf29eb472d72bc829c58f38960e1",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/core-version.json",
+      "hash": "2b44c9f58519701d62fb59173f8ea2f2d40f46dad639aa94328b165322d84584",
+      "previousHash": "2b44c9f58519701d62fb59173f8ea2f2d40f46dad639aa94328b165322d84584",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/contract.ts",
+      "hash": "58a764eec91f96d476501e805af69d4c11222cfdeaaba1b80ca68fcbbef5d5d6",
+      "previousHash": "fb88e43ff863f742ee38045690542aeafad475caf62f5db0bc3a55439bf6e4fa",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/domain-model.mjs",
+      "hash": "1bbb0535776cb253cf4b673e338f370251b3998099da56f6b7c3e41b0e8f8fb0",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/generate.mjs",
+      "hash": "270aaba24292a922c73b10f6d64e781f2ef52509325583d1803078e5d2549c18",
+      "previousHash": "abe6a1451ed3cabc49e1388b9a9c3d6e2ea56f6491c9820591253fd31dc43e45",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/knowledge-reconciliation.mjs",
+      "hash": "ba6bf02d89fb7d8b8871212e60d41c77b6a85038ff1122f19ad4b1112d05c2d6",
+      "previousHash": "b001c55f5308dfc87b3442e9c0d811e67fd45860b3448a495c0148c2fbb426eb",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+      "hash": "62c7ff36b27ce5c66843eba530eeae7e8e9d046efd3356584823172412c67343"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
+      "hash": "06c0da4138da9292a3c68425429f693fe8160b8f1cdd09db6711e2bbc8bec53e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json",
+      "hash": "7d5acd7f67d7cb1c8363deb1f656790f92f2b27062a45c28ced694ce08c3ff8b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_HOST_AND_REVISION_BOUNDARIES_EVIDENCE.json",
+      "hash": "fe3a97c3ebe62a12142a9d89401cca14db0953e4b72fff6434745ddc79dd4bca"
+    },
+    {
+      "path": "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json",
+      "hash": "0836caa114deee7212dbe34f0ac4c80232eafe74f41fd20ddc18f8ce89b5eba2"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json",
+      "hash": "d5f971288c7092dbe197e90e62976a7cb460d1cfc9c7f32cc4d7784bab41616e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_GATE_RECEIPT.json",
+      "hash": "168186aeb49e321f3b459c43dc9e6e6c84b0cb8c58bcd03dc17e1232d2f1f9ee"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+      "hash": "a65218f2f0271d605d2f64c953129429c7cd94ab4745d613fd5e5f93a57c67c3"
+    }
+  ],
+  "statements": [
+    "O gerador de plugin valida o registro OKE compartilhado contra o código de geração, a versão e o contrato canônico de plugin. O manifesto conserva revisão, digest, autoridade e hashes da fonte. O modelo de exemplo conserva as limitações e o contrato; declarações do OKE não são interpoladas. Registro explicitamente solicitado e obsoleto, ausente ou estrangeiro bloqueia a geração; a ausência de registro opcional é declarada.",
+    "O SDK passou a definir o contrato genérico de saída de plugin, validado pelo registro. O template anterior compila contra o SDK real; o teste focal da geração valida o diretório de resolução TypeScript e as condições de exemplo e produção.",
+    "O scaffold do produto gerado inclui referências categorizadas de tecnologias, documentação, contratos e versões quando os arquivos estão presentes. A geração de plugin mantém o contrato anterior e o teste da estrutura gerada passou.",
+    "O gerador aceita modelo de domínio JSON com schema, exemplo, estados e transições, produz definição compatível com SDK e manifesto com origem e hashes. A fixture foi registrada no PluginRegistry real e o LTE produziu uma prévia de seis arquivos sem criar plugin no runtime.",
+    "DA e PCE reconhecem a proveniência declarada do modelo de domínio, propagam impacto para os artefatos gerados e consumidores estáticos e sinalizam hashes divergentes para análise. A fixture confirma seleção localizada, e a revisão semântica permanece explícita.",
+    "O planejador de revisão OKE agrupa fontes obsoletas por caminho e hashes esperados/observados, mantém versões de referência distintas e retorna apenas metadados. Na observação equivalem 45 referências a 11 revisões de fonte e 775.710 bytes de inventário a 18.145 bytes de plano integral. A ação foi executada por Card técnico sem modelo, com recibo OAM observado e configuração da fixture restaurada.",
+    "CoreCompatibility pertence ao contrato puro de domínio; o registro conserva o contrato e a leitura de versão do host.",
+    "A revisão 6 (f27d7ebc973a4e5da98d4413adc36568788323a725c94227c720c4d929cb7ec2) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "15ca5d7aa5c797b9083a4b97adf40dcb47065f84530fb657cccb80067a58aa76"
+}

@@ -1,4 +1,5 @@
-import type {PoolClient} from 'pg';
+import type {PoolClient,QueryResultRow} from 'pg';
+import type {RevisionFreshness} from '../domain/card-revision';
 import type {DevelopmentFacetSnapshot} from '../domain/development-facet';
 import type {ExecutionConfig,ExecutionResult} from '../execution/types';
 import type {ForgeRunDispatch} from '../execution/forge-run-contract';
@@ -15,6 +16,8 @@ export type WorkspaceRunInput=ForgeRunDispatch;
 export type WorkspaceRun={source_run_id:string;source_card_id:string;source_project_id:string;actor_id:string;forge_project_id:string;card_revision:number;context_manifest_id:string;context_manifest_hash:string;prompt_hash:string;dispatch_digest:string;input:WorkspaceRunInput;status:string;stage:string;worker_id:string|null;cancel_requested:boolean};
 
 export interface RunStore {
+  history(cardId:string):Promise<QueryResultRow[]>;
+  detail(id:string):Promise<Run&{current_card_revision:number;freshness:RevisionFreshness}|null>;
   readonly workerId:string;
   enqueue(client:PoolClient,card:{id:string;title:string;card_revision:number},user:string,config:ExecutionConfig,key:string,facet:DevelopmentFacetSnapshot,checkoutRequest?:IsolatedCheckoutRequest,onInserted?:(client:PoolClient,run:Run)=>Promise<void>):Promise<Run>;
   log(client:PoolClient,id:string,stage:string,message:string):Promise<void>;

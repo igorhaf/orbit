@@ -1,3 +1,4 @@
+import {componentEvidenceComponents,componentEvidenceCounters,isComponentEvidenceComponent} from './component-evidence';
 import {readFileSync} from 'node:fs';
 export const productObservabilityPath='/internal/forge/observability';
 export const productObservabilityAudience='orbit-forge-observability';
@@ -55,12 +56,12 @@ export function integrationComponentInProduct(component:string,product:string):b
   return product==='rumo'&&['olx_official','rumo_finance','olx_https','olx_browser'].includes(component);
 }
 export function isObservedIntegrationComponent(value:unknown):value is typeof observedIntegrationComponents[number]{return typeof value==='string'&&observedIntegrationComponents.some(component=>component===value);}
-const observabilityComponents=['orchestrator','recovery','arp','router','budget','operational_agents','prompt_engine','marketplace','delivery','gate','context-bridge','context-compiler','compactor','card_dependencies','card_succession','tools','independent_validation','lexical','graph','knowledge_record_host','memory','discovery_journal','discovery_review','dsr','semantic','psr','kr','oke','da',...observedIntegrationComponents];
+const observabilityComponents=['orchestrator','recovery','arp','router','budget','operational_agents','prompt_engine','marketplace','delivery','gate','context-bridge','context-compiler','compactor','card_dependencies','card_succession','tools','independent_validation','lexical','graph','knowledge_record_host','memory','discovery_journal','discovery_review','dsr','semantic','psr','kr','oke','da',...componentEvidenceComponents,...observedIntegrationComponents];
 export function isObservabilityComponent(value:unknown):value is string{return typeof value==='string'&&observabilityComponents.includes(value)}
 export const observabilitySubsystems={
-  execution:['orchestrator','recovery','arp','router','budget','operational_agents','prompt_engine','tools','independent_validation','card_dependencies','card_succession'],
-  knowledge:['context-bridge','context-compiler','compactor','lexical','semantic','graph','memory','discovery_journal','discovery_review','kr','oke','knowledge_record_host'],
-  reconciliation:['delivery','gate','psr','dsr','da'],
+  execution:['orchestrator','recovery','arp','router','budget','operational_agents','prompt_engine','tools','independent_validation','card_dependencies','card_succession','cvm'],
+  knowledge:['context-bridge','context-compiler','compactor','lexical','semantic','graph','memory','discovery_journal','discovery_review','kr','oke','knowledge_record_host','pcr','ce'],
+  reconciliation:['delivery','gate','psr','dsr','da','pce','plugin_architecture'],
   marketplace:['marketplace'],
   integrations:observedIntegrationComponents,
 } as const;
@@ -569,6 +570,12 @@ export function normalizeCompactionCounters(raw:unknown,events:number):Compactio
 export function normalizeRetrievalCounters(raw:unknown,events:number,component:'lexical'|'semantic'):CompactionCounters|null{
   const names=retrievalCounterNames[component];
   return normalizeNamedCounters(raw,events,component==='lexical'&&raw&&typeof raw==='object'&&Object.hasOwn(raw,lexicalCpuCounter)?[...names,lexicalCpuCounter]:names);
+}
+export function normalizeComponentEvidenceCounters(raw:unknown,events:number,component:string):CompactionCounters|null{
+  if(!isComponentEvidenceComponent(component)||!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+  const names=Object.keys(raw),allowed:readonly string[]=componentEvidenceCounters[component];
+  if(!names.length||names.some(name=>!allowed.includes(name)))return null;
+  return normalizeNamedCounters(raw,events,names);
 }
 function normalizeNamedCounters(raw:unknown,events:number,names:readonly string[]):CompactionCounters|null{
   if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;

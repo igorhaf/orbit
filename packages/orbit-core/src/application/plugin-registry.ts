@@ -13,6 +13,7 @@ export class PluginRegistryApplication implements PluginRegistryPort {
   private items=new Map<string,Plugin>();
   private disabled=new Set<string>();
   constructor(private readonly runtimeId:string,private readonly host:PluginRegistryHost){}
+  coreContract(){return this.host.coreContract();}
   private authorizeAction?:(plugin:string,action:string,user:string)=>Promise<void>;
   setAuthorizer(authorize:(plugin:string,action:string,user:string)=>Promise<void>){this.authorizeAction=authorize}
   register(plugin:Plugin){

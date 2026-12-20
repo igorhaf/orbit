@@ -895,6 +895,39 @@
       "evidence": [
         "Data Doc/GOAL_001_TELEMETRY_THREAD_CPU_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "responsibility-preview-canonical-conflicts",
+      "scope": "Contagem de 69 importações físicas conflitantes em uma proposta de seis fontes, agrupadas em 19 relações canônicas por mesmos papéis. A revisão de cada grupo conserva as ocorrências; não mede tokens efetivamente gastos.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 69,
+      "after": 19,
+      "evidence": [
+        "Data Doc/GOAL_001_ACCESS_CONTEXT_BOUNDARIES_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "host-boundary-imports-eliminated",
+      "scope": "Contagem das importações físicas conflitantes no preview dos seis componentes de host antes da extração e no gate classificado após a extração. Não mede chamadas ou tokens.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 69,
+      "after": 0,
+      "evidence": [
+        "Data Doc/GOAL_001_HOST_AND_REVISION_BOUNDARIES_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "bridge-discovery-preview-grouped-conflicts",
+      "scope": "Preview de 15 fontes, 14 importações conflitantes de Bridge e Discovery em três relações canônicas. Quantidade de unidades de revisão, sem estimativa de tokens.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 14,
+      "after": 3,
+      "evidence": [
+        "Data Doc/GOAL_001_HOST_AND_REVISION_BOUNDARIES_EVIDENCE.json"
+      ]
     }
   ]
 }

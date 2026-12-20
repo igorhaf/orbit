@@ -3,6 +3,9 @@ import {isAbsolute} from 'node:path';
 import type {Integration} from './types';
 import type {PluginOutput} from '../plugins/contract';
 
+export const responsibilityPreviewLayers=['presentation','api','application','domain','ports','adapters','infrastructure','declarations','engineering','test'] as const;
+export function isResponsibilityPreviewLayer(value:unknown):value is typeof responsibilityPreviewLayers[number]{return responsibilityPreviewLayers.some(layer=>layer===value);}
+
 const isolatedReadActions=new Set(['inspect-file','git-status','git-diff-summary']);
 export function isIsolatedLocalTool(plugin:string,action:string){
   return plugin==='local-tools'&&isolatedReadActions.has(action);
@@ -20,6 +23,7 @@ export function remoteLocalToolPermissions(integration:Integration):string[]|nul
   const keys=Object.keys(config);
   let valid=false;
   switch(integration.action){
+    case 'dependency-inventory':valid=isRemoteReadPath(config.path)&&(keys.length===1||keys.length===2&&isResponsibilityPreviewLayer(config.proposedLayer));break;
     case 'git-status':valid=keys.length===0;break;
     case 'git-diff-summary':valid=keys.length===0||keys.length===1&&typeof config.staged==='boolean';break;
     case 'coverage-plan':valid=(keys.length===2&&config.scope===undefined||keys.length===3&&(config.scope==='main'||config.scope==='sub'))&&isRemoteReadPath(config.matrix)&&isRemoteReadPath(config.classification);break;

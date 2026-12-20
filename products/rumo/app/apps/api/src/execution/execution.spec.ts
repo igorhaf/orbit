@@ -1,3 +1,5 @@
+import {contextCompilerPolicyFromHost} from './context-compiler-host';
+import {createCardContextReader} from '../card-contexts';
 import {knowledgeRuntime} from './knowledge-runtime';
 import 'reflect-metadata';
 import {composeExecutionHostOperations} from './host-adapters';
@@ -57,14 +59,14 @@ test('resource registries build selected context and reject traversal and symlin
     assert.equal((await new AgentRegistry(registry).resolve(project,'developer')).body,'Agent instructions');
     assert.equal((await new SkillRegistry(registry).resolve(project,'review')).id,'review');
     const config={...emptyConfig(),agent:'developer',permissions:['filesystem.read'],context:{knowledge:['selected'],files:['context.txt']}};
-    const built=await new ContextBuilder({query:async()=>[]} as unknown as Db,registry,knowledgeRuntime,async()=>null).build(project,config,{id:'id',title:'Task',description:'Description'},'user');
+    const built=await fixtureContextBuilder({query:async()=>[]} as unknown as Db,registry,knowledgeRuntime,async()=>null).build(project,config,{id:'id',title:'Task',description:'Description'},'user');
     assert.ok(built.prompt.includes('Selected knowledge'));assert.ok(built.prompt.includes('Mandatory rules'));assert.ok(!built.prompt.includes('MUST NOT LOAD'));assert.equal(built.resources.length,5);
-    const defaults=await new ContextBuilder({query:async()=>[]} as unknown as Db,registry,knowledgeRuntime,async()=>null).build({...project,config:{...project.config,skills:['review']}},{...config,agent:null,skills:[]},{id:'id',title:'Task',description:'Description'},'user');
+    const defaults=await fixtureContextBuilder({query:async()=>[]} as unknown as Db,registry,knowledgeRuntime,async()=>null).build({...project,config:{...project.config,skills:['review']}},{...config,agent:null,skills:[]},{id:'id',title:'Task',description:'Description'},'user');
     assert.deepEqual(defaults.skills,['review']);
     assert.match(defaults.prompt,/CONTRATO OBRIGATÓRIO DE ARQUITETURA ORBIT/);
     assert.ok(defaults.prompt.includes('Review instructions'));
     const references=[{id:'parent',title:'Parent purpose',description:'Current acceptance criteria'},{id:'second',title:'Second context',description:'Supporting details'}];
-    const linked=await new ContextBuilder({query:async()=>references,one:async()=>{throw new Error('Duplicate reference was loaded twice')}} as unknown as Db,registry,knowledgeRuntime,async()=>null).build(project,{...config,context:{...config.context,cards:['parent']}},{id:'id',title:'Task',description:'Description'},'user');
+    const linked=await fixtureContextBuilder({query:async()=>references,one:async()=>{throw new Error('Duplicate reference was loaded twice')}} as unknown as Db,registry,knowledgeRuntime,async()=>null).build(project,{...config,context:{...config.context,cards:['parent']}},{id:'id',title:'Task',description:'Description'},'user');
     assert.ok(linked.prompt.includes('Current acceptance criteria'));
     assert.ok(linked.prompt.includes('Supporting details'));
     assert.equal(linked.prompt.split('[[ORBIT_CONTEXTS]]').length,2);
@@ -73,8 +75,8 @@ test('resource registries build selected context and reject traversal and symlin
     await assert.rejects(()=>safePath(root,'../'));
     await assert.rejects(()=>safePath(root,'escape/passwd'));
     await assert.rejects(()=>safePath(root,'.env'));
-    await assert.rejects(()=>new ContextBuilder({query:async()=>[]} as unknown as Db,registry,knowledgeRuntime,async()=>null).build(project,{...config,permissions:['filesystem.write']},{id:'id',title:'Task',description:''},'user'));
-    await assert.rejects(()=>new ContextBuilder({query:async()=>[]} as unknown as Db,registry,knowledgeRuntime,async()=>null).build(project,{...config,permissions:['process.execute']},{id:'id',title:'Task',description:''},'user'),/Projeto não autoriza process\.execute/);
+    await assert.rejects(()=>fixtureContextBuilder({query:async()=>[]} as unknown as Db,registry,knowledgeRuntime,async()=>null).build(project,{...config,permissions:['filesystem.write']},{id:'id',title:'Task',description:''},'user'));
+    await assert.rejects(()=>fixtureContextBuilder({query:async()=>[]} as unknown as Db,registry,knowledgeRuntime,async()=>null).build(project,{...config,permissions:['process.execute']},{id:'id',title:'Task',description:''},'user'),/Projeto não autoriza process\.execute/);
   }finally{await rm(root,{recursive:true,force:true})}
 });
 test('project resources support optional directories, yml files and actionable diagnostics', {skip: !codeDevelopmentEnabled && 'project agents and skills are unavailable in assistive-only runtimes'}, async()=>{
@@ -286,3 +288,7 @@ test('the execution service accepts an authorized host executor composition',asy
   assert.equal(service.runs,host.runs);assert.equal(service.workspaceRuns,host.workspaceRuns);
   assert.ok(plugins.list().some(plugin=>plugin.id==='filesystem'));
 });
+
+function fixtureContextBuilder(db:ConstructorParameters<typeof ContextBuilder>[0],registry:ConstructorParameters<typeof ContextBuilder>[1],knowledge:ConstructorParameters<typeof ContextBuilder>[2],memory:ConstructorParameters<typeof ContextBuilder>[3]){
+  return new ContextBuilder(db,registry,knowledge,memory,createCardContextReader(db),contextCompilerPolicyFromHost);
+}

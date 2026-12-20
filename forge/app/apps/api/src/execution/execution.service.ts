@@ -21,7 +21,7 @@ import {capturedTokenBudget,planTokenBudget,recordedPromptBudgetHistorySql,revis
 import {executionContextIdentity,manifestForExecution,relevantPluginSources,currentContext,verifyRunContext,finalRunContext,contextManifestDto,contextJson} from './context-runtime';
 import type {IsolatedCheckoutRequest} from './isolated-checkout';
 import type {Project} from './project-registry';
-import {orbitContextRuntime} from '../orbit-architecture';
+import {orbitContextRuntime} from '../runtime-identity';
 import {relative,resolve} from 'node:path';
 import {createReadStream} from 'node:fs';
 import {realpath} from 'node:fs/promises';
@@ -29,13 +29,11 @@ import {isIsolatedLocalTool,isRemoteLocalToolAction,verifyLocalToolReceipt,local
 import {isDeepStrictEqual} from 'node:util';
 import type {PoolClient} from 'pg';
 import {captureIsolationRequest,validateIsolationRequest,withIsolatedCheckout} from './isolated-checkout';
-import {withIsolatedExecution} from './isolated-execution-policy';
 import type {WorkspaceWriteLease} from './workspace-coordinator';
 import {withWorkspaceWriteLease} from './workspace-coordinator';
-import {cardRevisionFreshnessSql,type RevisionFreshness} from '../card-versions';
 import {developmentDemand,type DevelopmentFacetSnapshot} from '../domain/development-facet';
 import {CardLayoutsService} from '../plugins/card-layouts';
-import {runProjectChecks,validateProjectChecks} from './project-checks';
+import {validateProjectChecks} from '../domain/project-check-policy';
 import {captureFileScope,validateWriteScope} from './file-scope';
 import {HttpException,Inject,Injectable,OnModuleInit,OnModuleDestroy,Optional} from '@nestjs/common';
 import {createHash,randomUUID} from 'node:crypto';
@@ -43,7 +41,6 @@ import {DATABASE_PORT,type DatabasePort} from '../database-port';
 import {FeaturesService} from '../features';
 import {isId} from './security';
 import {ProjectRegistry,stringList} from './project-registry';
-import {compilerPolicyForManifest} from './context-compiler-host';
 import type {ContextCompilerPolicy} from './context-compiler';
 import {ContextBuilder} from './context-builder';
 import {PLUGIN_REGISTRY,type ExecutorRegistryPort,type PluginRegistryPort} from '../ports/plugin-registry';
@@ -58,17 +55,6 @@ import {PluginNotifications} from '../plugins/notifications';
 import {assertForgeExecutor,forgeRunDispatchDigest,validateWorkspaceRunInput,ForgeRunDispatch} from './forge-run-contract';
 
 function assertIsolatedChecksForEnqueue(value:unknown){if(validateProjectChecks(value).length)throw new Error('Verificações requerem provisionamento seguro antes de executar em worktree isolada.');}
-
-const executionFreshnessSql=`CASE
-  WHEN r.input->'development_facet' IS NULL THEN 'unversioned'
-  WHEN NOT EXISTS (
-    SELECT 1 FROM card_facets f JOIN card_facet_revisions v
-    ON v.card_id=f.card_id AND v.facet=f.facet AND v.revision=f.revision
-    WHERE f.card_id=c.id AND f.facet='development'
-    AND f.revision::text=r.input->'development_facet'->>'revision'
-    AND v.content_hash=r.input->'development_facet'->>'content_hash'
-  ) THEN 'stale'
-  ELSE ${cardRevisionFreshnessSql('r','c')} END`;
 
 function assertExecutionWriteScope(config:ExecutionConfig){
   try{
@@ -101,7 +87,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
   constructor(@Inject(DATABASE_PORT) private db:DatabasePort,@Inject(FeaturesService) private features:FeaturesService,@Inject(ProjectRegistry) private projects:ProjectRegistry,@Inject(BOARD_CHANGE_PUBLISHER) private events:BoardChangePublisher,@Inject(PLUGIN_REGISTRY) plugins:PluginRegistryPort,@Inject(EXECUTION_HOST_OPERATIONS) private hostOperations:ExecutionHostOperations,@Optional() @Inject(PluginNotifications) notifications?:PluginNotifications,@Optional() @Inject(CardLayoutsService) private layouts?:CardLayoutsService,@Optional() @Inject(EXECUTION_SNAPSHOT_CONTRIBUTORS) private snapshotContributors?:ExecutionSnapshotContributor[],@Optional() @Inject(AGENT_SEMANTIC_SUGGESTER) private semanticAgentSuggester?:AgentSemanticSuggester,@Optional() @Inject(MODEL_CATALOG) private modelCatalog?:ModelCatalog,@Optional() @Inject(EXECUTOR_COMPOSITION) executorComposition?:ExecutorComposition,@Optional() @Inject(KNOWLEDGE_SEMANTIC_ADVISER) private knowledgeSemanticAdviser?:KnowledgeSemanticAdviser){
     this.plugins=plugins;this.contextManifests=new ContextManifestRepository(db);
     this.notifications=notifications||new PluginNotifications(this.db);
-    this.runs=this.hostOperations.runs;this.workspaceRuns=this.hostOperations.workspaceRuns;this.context=new ContextBuilder(db,projects,this.hostOperations.knowledgeRuntime,this.hostOperations.operationalMemory);
+    this.runs=this.hostOperations.runs;this.workspaceRuns=this.hostOperations.workspaceRuns;this.context=new ContextBuilder(db,projects,this.hostOperations.knowledgeRuntime,this.hostOperations.operationalMemory,this.hostOperations.cardContexts,this.hostOperations.currentCompilerPolicy);
     this.executors=(executorComposition??this.hostOperations.composeExecutors)(this.plugins,this.notifications);
     this.hostOperations.registerLocalTools(this.plugins);
   }
@@ -290,7 +276,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
   }
   async details(id:string,user:string){
     await this.features.cardBoard(id,user,{allowArchivedHistory:true});await this.syncForgeRuns(id,user);
-    const config=await this.config(id),runs=await this.db.query(`SELECT r.id,r.agent,r.executor,r.action,r.input->>'selected_model' AS model,r.status,r.stage,r.output,r.error,r.created_at,r.started_at,r.finished_at,r.cancel_requested,r.metadata->'write_coordination' AS write_coordination,r.card_revision,r.finished_card_revision,c.card_revision AS current_card_revision,${executionFreshnessSql} AS freshness FROM card_runs r JOIN cards c ON c.id=r.card_id WHERE r.card_id=$1 ORDER BY r.created_at DESC LIMIT 50`,[id]);
+    const config=await this.config(id),runs=await this.hostOperations.runs.history(id);
     const outputs=await this.db.query('SELECT id,run_id,position,type,label,value,created_at FROM card_outputs WHERE card_id=$1 ORDER BY created_at DESC,position',[id]);
     return {execution:config,result:runs[0]?{status:runs[0].status,...runs[0].output,error:runs[0].error,card_revision:runs[0].card_revision,current_card_revision:runs[0].current_card_revision,freshness:runs[0].freshness}:{status:'idle'},runs,outputs};
   }
@@ -298,7 +284,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     if(!isId(id))throw new HttpException('Run inválido.',400);
     if(!/^\d{1,20}$/.test(afterLogId))throw new HttpException('Cursor de eventos inválido.',400);
     const owner=await this.db.one<{card_id:string}>('SELECT card_id FROM card_runs WHERE id=$1',[id]);if(!owner)throw new HttpException('Run não encontrado.',404);await this.features.cardBoard(owner.card_id,user,{allowArchivedHistory:true});await this.syncForgeRun(id,user);
-    const run=await this.db.one<Run&{current_card_revision:number;freshness:RevisionFreshness}>(`SELECT r.*,c.card_revision AS current_card_revision,${executionFreshnessSql} AS freshness FROM card_runs r JOIN cards c ON c.id=r.card_id WHERE r.id=$1`,[id]);if(!run)throw new HttpException('Run não encontrado.',404);
+    const run=await this.hostOperations.runs.detail(id);if(!run)throw new HttpException('Run não encontrado.',404);
     const logs=await this.db.query<{id:string|number;stage:string;message:string;created_at:string}>('SELECT id,stage,message,created_at FROM card_run_logs WHERE run_id=$1 AND id>$2::bigint ORDER BY id LIMIT 500',[id,afterLogId]);
     return {...run,logs,logsCursor:logs.length?String(logs[logs.length-1]!.id):afterLogId,logsHasMore:logs.length===500,outputs:await this.db.query('SELECT id,position,type,label,value,created_at FROM card_outputs WHERE run_id=$1 ORDER BY position',[id])}
   }
@@ -402,7 +388,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     try{config=revalidateExecutionConfiguration(currentConfig,run.input.config,record.manifest);assertForgeExecutor(config)}catch(error){throw new HttpException(redact((error as Error).message),409)}
     const identity=record.manifest.identity;
     if(identity.runtimeId!==orbitContextRuntime||identity.projectId!==sourceProjectId||identity.cardId!==sourceCardId||identity.actorId!==actorId||identity.cardRevision!==payload.cardRevision||identity.workspaceId!==(card.workspace_id??null))throw new HttpException('Manifesto fora do escopo atual.',403);
-    const compilerPolicy=compilerPolicyForManifest(record.manifest);
+    const compilerPolicy=this.hostOperations.compilerPolicyForManifest(record.manifest);
     const resolved=await this.resolved(config,card,actorId,compilerPolicy,knowledgePolicyForManifest(record.manifest),operationalMemorySelection(record.manifest),semanticSelectionForManifest(record.manifest),contextCompactionForManifest(record.manifest));
     if(hashContextText(resolved.context.prompt)!==promptHash||record.manifest.material.promptHash!==promptHash)throw new HttpException('O contexto compilado mudou desde a captura.',409);
     const observed=await this.preparedContextManifest(sourceRunId,resolved.project,resolved.context,config,card,actorId,undefined,undefined,record.manifest);
@@ -528,7 +514,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         const facet=await this.hostOperations.readDevelopmentSnapshot(card.id);
         if(!run.input.development_facet || !facet)throw new Error('Snapshot de Desenvolvimento indisponível.');
         const technicalCard={...card,title:redact(card.title),description:developmentDemand(facet)};
-        const config=revalidateExecutionConfiguration(await this.config(run.card_id),run.input.config,record.manifest),resolved=await this.resolved(config,technicalCard,user,compilerPolicyForManifest(record.manifest),knowledgePolicyForManifest(record.manifest),operationalMemorySelection(record.manifest),semanticSelectionForManifest(record.manifest),contextCompactionForManifest(record.manifest));
+        const config=revalidateExecutionConfiguration(await this.config(run.card_id),run.input.config,record.manifest),resolved=await this.resolved(config,technicalCard,user,this.hostOperations.compilerPolicyForManifest(record.manifest),knowledgePolicyForManifest(record.manifest),operationalMemorySelection(record.manifest),semanticSelectionForManifest(record.manifest),contextCompactionForManifest(record.manifest));
         const observed=await this.preparedContextManifest(id,project,resolved.context,config,card,user,run.input.checkout_request,undefined,record.manifest);
         live=compareContextManifest(record.manifest,currentContext(observed));
       }else{
@@ -702,7 +688,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         }
         if(remote){
           const workingDirectory=relative(prepared.project.root,prepared.context.workingDirectory).split('\\').join('/')||'.';
-          const delivery=contextDeliveryDescriptor(record.manifest,compilerPolicyForManifest(record.manifest),contextBridgePolicyForManifest(record.manifest)?.limits.maxTotalBytes);
+          const delivery=contextDeliveryDescriptor(record.manifest,this.hostOperations.compilerPolicyForManifest(record.manifest),contextBridgePolicyForManifest(record.manifest)?.limits.maxTotalBytes);
           const projectChecks=validateProjectChecks(prepared.project.config.post_execution_checks);
           const dispatchBase:Omit<ForgeRunDispatch,'dispatchDigest'>={sourceRuntime:'prod',sourceRunId:inserted.id,sourceCardId:card.id,sourceProjectId:prepared.project.id,actorId:user,cardRevision:card.card_revision,developmentFacetRevision:facet.revision,developmentFacetHash:facet.content_hash,contextManifestId:record.id,contextManifestHash:record.manifest.integrityHash,promptHash:hashContextText(prepared.context.prompt),title:technicalCard.title,prompt:prepared.context.prompt,workingDirectory,action:config.action as ForgeRunDispatch['action'],permissions:config.permissions,...(config.executor==='plugin'?{executor:'plugin' as const,integrations:config.integrations}:{}),...(config.agent?{agent:config.agent}:{}),...(selectedModel?{model:selectedModel}:{}),...(config.context.write_scope?{writeScope:config.context.write_scope}:{}),...(delivery?{contextDeliveryHash:hashContextValue(delivery)}:{}),projectChecksHash:hashContextValue(projectChecks),...(recoveryPolicy&&config.executor==='codex'?{recoveryEnabled:true as const}:{})};
           remoteDispatch={...dispatchBase,dispatchDigest:''};remoteDispatch.dispatchDigest=forgeRunDispatchDigest(remoteDispatch);
@@ -774,7 +760,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       if((run.input.context_manifest_id||run.input.execution_decision)&&!contextRecord)throw new Error('Manifesto vinculado à execução está indisponível.');
       if(contextRecord)assertExecutionDecision(run.input.execution_decision,{runId:run.id,cardRevision:run.card_revision!,facet:capturedFacet,config:run.input.config,manifestId:contextRecord.id,manifest:contextRecord.manifest,selectedModel:run.input.selected_model});
       let compilerPolicy:ContextCompilerPolicy|null;let knowledgePolicy:KnowledgeRetrievalPolicy|null;
-      try{compilerPolicy=compilerPolicyForManifest(contextRecord?.manifest??null);}
+      try{compilerPolicy=this.hostOperations.compilerPolicyForManifest(contextRecord?.manifest??null);}
       catch(error){if(contextRecord)await this.contextManifests.observe(contextRecord.id,{phase:'started',compatibility:{status:'changed',changes:['compilation:policy'],reasons:['A política de compilação do host mudou ou foi desativada.']}});throw error;}
       try{knowledgePolicy=knowledgePolicyForManifest(contextRecord?.manifest??null);}
       catch(error){if(contextRecord)await this.contextManifests.observe(contextRecord.id,{phase:'started',compatibility:{status:'changed',changes:['knowledge:policy'],reasons:['A política capturada de recuperação mudou ou foi desativada.']}});throw error;}
@@ -800,7 +786,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         const authorized=await this.projects.get(project.id,run.user_id);
         if(authorized.root!==(project.authorizationRoot||project.root))throw new Error('A raiz autorizada do projeto mudou durante a espera.');
         const selectedProject=project.authorizationRoot?{...authorized,authorizationRoot:authorized.root,root:project.root,resourcesRoot:project.resourcesRoot}:authorized;
-        context=await this.context.build(selectedProject,run.input.config,capturedCard,run.user_id,{workspaceId:card.workspace_id,compilerPolicy:compilerPolicyForManifest(contextRecord?.manifest??null),knowledgePolicy:knowledgePolicyForManifest(contextRecord?.manifest??null),memorySelection:operationalMemorySelection(contextRecord?.manifest),semanticSelection:semanticSelectionForManifest(contextRecord?.manifest),compactionSelection:contextCompactionForManifest(contextRecord?.manifest),observationRunId:run.id});
+        context=await this.context.build(selectedProject,run.input.config,capturedCard,run.user_id,{workspaceId:card.workspace_id,compilerPolicy:this.hostOperations.compilerPolicyForManifest(contextRecord?.manifest??null),knowledgePolicy:knowledgePolicyForManifest(contextRecord?.manifest??null),memorySelection:operationalMemorySelection(contextRecord?.manifest),semanticSelection:semanticSelectionForManifest(contextRecord?.manifest),compactionSelection:contextCompactionForManifest(contextRecord?.manifest),observationRunId:run.id});
         const activeCard=await this.card(run.card_id,run.user_id);
         if(activeCard.card_revision!==run.card_revision||activeCard.workspace_id!==card.workspace_id)throw new Error('A demanda ou workspace mudou antes da entrega do contexto.');
         const observed=await this.preparedContextManifest(run.id,project,context,run.input.config,capturedCard,run.user_id,checkoutRequest,undefined,contextRecord.manifest);
@@ -833,7 +819,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       if(run.executor!=='plugin')for(const integration of run.input.config.integrations){if(controller.signal.aborted)throw new Error('Execução cancelada.');await this.runs.stage(run.id,'plugin',`Executando ${integration.plugin}.${integration.action}.`);result.outputs.push(await this.plugins.execute(integration,input,{notifications:{publish:(notification)=>this.notifications.publish(integration.plugin,input.userId,notification)}}))}
       if(!result||typeof result.summary!=='string'||!Array.isArray(result.outputs)||result.outputs.length>30||JSON.stringify(result).length>200000)throw new Error('Resultado do executor inválido.');
         if(verifyScope)await verifyScope();
-        if(checks.length){await this.runs.stage(run.id,'verification','Executando verificações obrigatórias do projeto.');await runProjectChecks(project.root,checks,90000,input.signal);}
+        if(checks.length){await this.runs.stage(run.id,'verification','Executando verificações obrigatórias do projeto.');await this.hostOperations.runProjectChecks(project.root,checks,90000,input.signal);}
         if(controller.signal.aborted)throw new Error('Execução cancelada.');
         if(verifyScope)await verifyScope();
       }catch(error){
@@ -849,7 +835,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         const currentConfig=revalidateExecutionConfiguration(await this.config(run.card_id),run.input.config,contextRecord.manifest);
         const facet=await this.hostOperations.readDevelopmentSnapshot(run.card_id);
         this.hostOperations.assertDevelopmentSnapshot(facet,capturedFacet.revision,capturedFacet);
-        const observed=await this.context.build(currentProject,currentConfig,{...activeCard,title:redact(activeCard.title),description:developmentDemand(facet)},run.user_id,{workspaceId:activeCard.workspace_id,compilerPolicy:compilerPolicyForManifest(contextRecord.manifest),knowledgePolicy:knowledgePolicyForManifest(contextRecord.manifest),memorySelection:operationalMemorySelection(contextRecord.manifest),semanticSelection:semanticSelectionForManifest(contextRecord.manifest),compactionSelection:contextCompactionForManifest(contextRecord.manifest),observationRunId:run.id});
+        const observed=await this.context.build(currentProject,currentConfig,{...activeCard,title:redact(activeCard.title),description:developmentDemand(facet)},run.user_id,{workspaceId:activeCard.workspace_id,compilerPolicy:this.hostOperations.compilerPolicyForManifest(contextRecord.manifest),knowledgePolicy:knowledgePolicyForManifest(contextRecord.manifest),memorySelection:operationalMemorySelection(contextRecord.manifest),semanticSelection:semanticSelectionForManifest(contextRecord.manifest),compactionSelection:contextCompactionForManifest(contextRecord.manifest),observationRunId:run.id});
         return this.preparedContextManifest(run.id,currentProject,observed,currentConfig,activeCard,run.user_id,checkoutRequest,undefined,contextRecord.manifest);
       });
       await lease.assertActive();
@@ -863,8 +849,8 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         }},async(checkout,lease)=>{
           const original=project;
           project={...original,authorizationRoot:original.root,root:checkout.root,resourcesRoot:resolve(checkout.root,relative(original.root,original.resourcesRoot))};
-          context=await this.context.build(project,run.input.config,capturedCard,run.user_id,{workspaceId:card.workspace_id,compilerPolicy:compilerPolicyForManifest(contextRecord?.manifest??null),knowledgePolicy:knowledgePolicyForManifest(contextRecord?.manifest??null),memorySelection:operationalMemorySelection(contextRecord?.manifest),semanticSelection:semanticSelectionForManifest(contextRecord?.manifest),compactionSelection:contextCompactionForManifest(contextRecord?.manifest),observationRunId:run.id});
-          await withIsolatedExecution({runId:run.id,queue:'card_runs',root:checkout.root,baseCommit:checkoutRequest.baseCommit,cardRevision:run.card_revision??null},()=>executeProtected(lease));
+          context=await this.context.build(project,run.input.config,capturedCard,run.user_id,{workspaceId:card.workspace_id,compilerPolicy:this.hostOperations.compilerPolicyForManifest(contextRecord?.manifest??null),knowledgePolicy:knowledgePolicyForManifest(contextRecord?.manifest??null),memorySelection:operationalMemorySelection(contextRecord?.manifest),semanticSelection:semanticSelectionForManifest(contextRecord?.manifest),compactionSelection:contextCompactionForManifest(contextRecord?.manifest),observationRunId:run.id});
+          await this.hostOperations.withIsolatedExecution({runId:run.id,queue:'card_runs',root:checkout.root,baseCommit:checkoutRequest.baseCommit,cardRevision:run.card_revision??null},()=>executeProtected(lease));
         });
       }else{
       await withWorkspaceWriteLease(this.db,{queue:'card_runs',runId:run.id,cardId:run.card_id,projectId:project.id,projectRoot:project.root,workingDirectory:context.workingDirectory,signal:controller.signal,onState:phase=>{
@@ -1077,7 +1063,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
           if(receipts.length)output.outputs.push({type:'verification',label:'Recibos de ferramentas verificados',value:{kind:'local_tool_receipts',receipts}});
           if(Buffer.byteLength(JSON.stringify(output))>199744)throw new Error('Resultado verificado excede o limite.');
         }
-        if(!deterministic&&targetChecks.length){if(verifyScope)await verifyScope();await this.workspaceRuns.stage(id,'verification','Executando verificações obrigatórias do projeto no Forge.');await runProjectChecks(project.root,targetChecks,90000,AbortSignal.any([controller.signal,lease.signal]));if(verifyScope)await verifyScope();}
+        if(!deterministic&&targetChecks.length){if(verifyScope)await verifyScope();await this.workspaceRuns.stage(id,'verification','Executando verificações obrigatórias do projeto no Forge.');await this.hostOperations.runProjectChecks(project.root,targetChecks,90000,AbortSignal.any([controller.signal,lease.signal]));if(verifyScope)await verifyScope();}
         try{
           const budget=Math.min(64000,199744-Buffer.byteLength(JSON.stringify(output))-128);
           output.fileScopeEvidence=verifyScope&&budget>=512?await verifyScope.evidence(budget):{version:1,status:'unavailable',reason:deterministic?'read_only_action_no_diff_capture':verifyScope?'result_limit':'write_scope_missing'};

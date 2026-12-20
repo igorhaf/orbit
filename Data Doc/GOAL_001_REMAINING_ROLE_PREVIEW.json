@@ -1,0 +1,8 @@
+{
+  "packages/orbit-core/src/execution/context-compiler-host.ts": "adapters",
+  "packages/orbit-core/src/execution/isolated-execution-policy.ts": "adapters",
+  "packages/orbit-core/src/execution/project-checks.ts": "adapters",
+  "packages/orbit-core/src/orbit-architecture-host.ts": "adapters",
+  "packages/orbit-core/src/orbit-architecture.ts": "adapters",
+  "packages/orbit-core/src/plugins/core-compatibility.ts": "infrastructure"
+}

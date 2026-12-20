@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "operation": "desired-state-reconciliation",
+  "readOnly": true,
+  "written": false,
+  "authority": "approved",
+  "desiredSource": "GOAL 001 · Sucessão V44 com portas de verificação, isolamento, política do compilador, identidade Core e histórico de revisões.",
+  "psrGit": {
+    "head": "2457099f64badf29eb472d72bc829c58f38960e1",
+    "branch": "main",
+    "workingTreeChangeCount": 282
+  },
+  "state": "DESIRED_CHECKS_ALIGNED",
+  "independentDesiredState": true,
+  "psrStatus": "NOT_VERIFIED",
+  "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+  "promotionReady": false,
+  "observabilityEvidence": {
+    "status": "available",
+    "observedAt": "2026-12-20T05:30:18.948Z",
+    "hours": 24,
+    "sources": [
+      {
+        "runtime": "dev",
+        "source": "forge",
+        "status": "available",
+        "metricStatus": "available",
+        "observedAt": "2026-12-20T05:30:18.948Z"
+      },
+      {
+        "runtime": "prod",
+        "source": "workspaceNative",
+        "status": "available",
+        "metricStatus": "available",
+        "observedAt": "2026-12-20T05:30:18.948Z"
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "source": "gastroNative",
+        "status": "available",
+        "metricStatus": "available",
+        "observedAt": "2026-12-20T05:30:18.948Z"
+      },
+      {
+        "runtime": "rumo",
+        "source": "rumoNative",
+        "status": "available",
+        "metricStatus": "available",
+        "observedAt": "2026-12-20T05:30:18.948Z"
+      }
+    ]
+  },
+  "discrepancies": [],
+  "actions": [],
+  "actionOrder": [],
+  "actionGraphStatus": "ACYCLIC",
+  "limitations": [
+    "live-state-not-fully-verified",
+    "catalog-excludes-hidden-plugins",
+    "automatic-actions-require-a-verified-write-plan",
+    "other-actions-require-independent-review"
+  ]
+}

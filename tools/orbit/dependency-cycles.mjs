@@ -114,6 +114,38 @@ const forbiddenLayerDependencies={
   presentation:new Set(['api','application','domain','infrastructure']),
 };
 
+const responsibilityLayers=new Set(['presentation','api','application','domain','ports','adapters','infrastructure','declarations','engineering','test']);
+
+/** Evaluate proposed source roles on the already observed graph. The actual
+ * classification and approval gate remain unchanged. Identical projections share
+ * one proposed role and one violation group. */
+export function previewResponsibilityRoles(nodes,edges,groups,proposals,canonical,forwarding){
+  if(!proposals||typeof proposals!=='object'||Array.isArray(proposals)||Object.keys(proposals).length<1||Object.keys(proposals).length>1000)throw new Error('Invalid responsibility role proposals.');
+  const bySource=new Map(groups.map(group=>[group.source,group]));
+  const proposed=new Map();
+  for(const [source,role] of Object.entries(proposals)){
+    const group=bySource.get(source);
+    if(!group||!responsibilityLayers.has(role))throw new Error('Role proposals must identify an unclassified canonical source and a known layer.');
+    for(const site of group.sites)proposed.set(site,role);
+  }
+  const hypothetical=new Map([...nodes].map(([path,node])=>[path,{...node}]));
+  for(const [path,layer] of proposed)hypothetical.get(path).responsibilityLayer={layer,authority:'proposed-source-role'};
+  const inferredForwarders=resolveForwardingRoles(hypothetical,edges,new Map(forwarding));
+  const affected=path=>!nodes.get(path)?.responsibilityLayer&&!!hypothetical.get(path)?.responsibilityLayer;
+  const roleOf=path=>hypothetical.get(path)?.responsibilityLayer?.layer;
+  const violations=new Map();let physicalViolations=0;
+  for(const edge of edges){
+    if(edge.kind!=='import'||!affected(edge.from)&&!affected(edge.to))continue;
+    const fromLayer=roleOf(edge.from),toLayer=roleOf(edge.to);
+    if(!forbiddenLayerDependencies[fromLayer]?.has(toLayer))continue;
+    physicalViolations++;
+    const from=canonical(edge.from),to=canonical(edge.to),key=JSON.stringify([from,to,fromLayer,toLayer]);
+    const group=violations.get(key)??{from,to,fromLayer,toLayer,occurrences:0};group.occurrences++;violations.set(key,group);
+  }
+  const entries=[...violations.values()].sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to));
+  return {status:physicalViolations?'conflicts':'no_conflicts_observed',proposedSources:Object.keys(proposals).length,proposedSites:proposed.size,inferredForwarders,physicalViolations,violationGroups:entries.length,entries:entries.slice(0,20),truncated:entries.length>20,authority:'hypothetical-role-preview'};
+}
+
 export function auditDependencyCycles(root,ts,nodes,edges,canonical){
   const imports=edges.filter(edge=>edge.kind==='import');
   const structural=dependencyCycles(imports);
@@ -166,6 +198,7 @@ reviewedRoles.set('packages/orbit-prompts/src/card-prompt-store.ts','infrastruct
 reviewedRoles.set('packages/orbit-prompts/src/prompt-project-directories.ts','adapters');
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-context.ts','application');
 reviewedRoles.set('packages/orbit-observability/src/runtime-resource-history.ts','infrastructure');
+reviewedRoles.set('packages/orbit-observability/src/component-evidence.ts','infrastructure');
 reviewedRoles.set('packages/orbit-core/src/plugins/trello/trello-client.ts','adapters');
 reviewedRoles.set('packages/orbit-core/src/plugins/integration-observation.ts','adapters');
 reviewedRoles.set('packages/orbit-observability/src/integration-observation-collector.ts','infrastructure');
@@ -424,6 +457,79 @@ for(const path of [
   'packages/orbit-core/src/execution/runtime-code-policy.ts',
   'packages/orbit-core/src/orbit-events.ts',
 ])reviewedRoles.set(path,'adapters');
+// Reviewed host composition and separated context/access adapters.
+for(const path of [
+  'forge/app/apps/api/src/access/access-host-policy.ts',
+  'forge/app/apps/api/src/branding-defaults.ts',
+  'forge/app/apps/api/src/main.ts',
+  'forge/app/apps/api/src/plugins/card-impact-host-policy.ts',
+  'forge/app/apps/api/src/seed-host-policy.ts',
+  'packages/orbit-core/scaffold/api/src/main.ts',
+  'packages/orbit-core/src/access/login-attempts.ts',
+  'packages/orbit-core/src/access/login-factors.ts',
+  'packages/orbit-core/src/access/profile-simulation-plugins.ts',
+  'packages/orbit-core/src/access/request-rate-limits.ts',
+  'packages/orbit-core/src/boards/legacy-collection-board-policy.ts',
+  'packages/orbit-core/src/branding-seed.ts',
+  'packages/orbit-core/src/cloudflare-tunnel/integration.ts',
+  'packages/orbit-core/src/execution/codex-context-bridge.ts',
+  'packages/orbit-core/src/execution/context-bridge-mcp-entry.ts',
+  'packages/orbit-core/src/execution/discovery-publication-knowledge.ts',
+  'packages/orbit-core/src/execution/editorial-authorization-snapshot.ts',
+  'packages/orbit-core/src/plugins/ai/agent-suggestion.ts',
+  'packages/orbit-core/src/plugins/ai/routes.ts',
+  'packages/orbit-core/src/plugins/project-boards/project-boards.plugin.ts',
+  'packages/orbit-core/src/plugins/sdk.ts',
+  'packages/orbit-core/src/plugins/vault/vault.plugin.ts',
+  'packages/orbit-core/src/vault-integration-credentials.ts',
+  'products/gastro-oceanica/app/apps/api/src/access/access-host-policy.ts',
+  'products/gastro-oceanica/app/apps/api/src/branding-defaults.ts',
+  'products/gastro-oceanica/app/apps/api/src/main.ts',
+  'products/gastro-oceanica/app/apps/api/src/plugins/card-impact-host-policy.ts',
+  'products/gastro-oceanica/app/apps/api/src/seed-host-policy.ts',
+  'products/rumo/app/apps/api/src/access/access-host-policy.ts',
+  'products/rumo/app/apps/api/src/branding-defaults.ts',
+  'products/rumo/app/apps/api/src/main.ts',
+  'products/rumo/app/apps/api/src/plugins/card-impact-host-policy.ts',
+  'products/rumo/app/apps/api/src/seed-host-policy.ts',
+  'workspace/app/apps/api/src/access/access-host-policy.ts',
+  'workspace/app/apps/api/src/access/login-flow.ts',
+  'workspace/app/apps/api/src/main.ts',
+  'workspace/app/apps/api/src/plugins/card-impact-host-policy.ts',
+  'workspace/app/apps/api/src/seed-host-policy.ts',
+])reviewedRoles.set(path,'adapters');
+for(const path of [
+  'packages/orbit-core/src/plugins/records/catalog.ts',
+])reviewedRoles.set(path,'declarations');
+for(const path of [
+  'packages/orbit-core/src/plugins/records/ownership.ts',
+])reviewedRoles.set(path,'domain');
+for(const path of [
+  'packages/orbit-core/src/card-contexts.ts',
+  'packages/orbit-core/src/migration-equivalence.ts',
+  'packages/orbit-core/src/seed-policy.ts',
+])reviewedRoles.set(path,'infrastructure');
+reviewedRoles.set('packages/orbit-core/src/execution/context-compiler-host.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/execution/isolated-execution-policy.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/execution/project-checks.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/orbit-architecture-host.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/orbit-architecture.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/plugins/core-compatibility.ts','infrastructure');
+reviewedRoles.set('packages/orbit-core/src/runtime-identity.ts','declarations');
+reviewedRoles.set('packages/orbit-core/src/card-versions.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/execution/discovery-review-sources.ts','application');
+reviewedRoles.set('packages/orbit-core/src/execution/knowledge-bridge.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/execution/discovery-review-access-host.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/execution/discovery-editorial-observation.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/git/integration-gate.ts','adapters');
+reviewedRoles.set('forge/app/apps/api/src/architecture-observability.ts','adapters');
+reviewedRoles.set('workspace/app/apps/api/src/workspace-native-observability.ts','adapters');
+reviewedRoles.set('products/rumo/app/apps/api/src/rumo-marketplace-observability.ts','adapters');
+reviewedRoles.set('forge/app/apps/api/src/architecture-operations.ts','adapters');
+reviewedRoles.set('forge/app/apps/api/src/dsr-observability.ts','adapters');
+reviewedRoles.set('forge/app/apps/api/src/architecture-run-link.ts','adapters');
+reviewedRoles.set('products/gastro-oceanica/app/apps/api/src/gastro-clinic-calendar.ts','adapters');
+reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-operational-events.ts','adapters');
 export function responsibilityLayer(path){
   const reviewed=reviewedRoles.get(path);
   if(reviewed)return {layer:reviewed,authority:'reviewed-source-role'};

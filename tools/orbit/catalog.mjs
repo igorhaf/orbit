@@ -1,6 +1,7 @@
-import { impactObservation, observationActor, observeArchitecture } from './architecture-observation.mjs';
+import { safePath } from './shared.mjs';
+import { dependencyCycleObservation, impactObservation, observationActor, observeArchitecture } from './architecture-observation.mjs';
 import { analyzeStructuralDiff } from './diff-analysis.mjs';
-import { auditDependencyCycles,responsibilityLayer,explicitTypeOnlyModule,forwardingSpecifiers,resolveForwardingRoles } from './dependency-cycles.mjs';
+import { auditDependencyCycles,responsibilityLayer,explicitTypeOnlyModule,forwardingSpecifiers,resolveForwardingRoles,previewResponsibilityRoles } from './dependency-cycles.mjs';
 import { inspectDomainModelImpact } from './domain-model.mjs';
 import {runtimeModuleDependencies,runtimeModuleCandidates} from './runtime-module-dependencies.mjs';
 import { readFileSync, existsSync, readdirSync, statSync, lstatSync, realpathSync, mkdirSync, writeFileSync, renameSync } from 'node:fs';
@@ -790,7 +791,15 @@ export async function execute(command, args, context) {
       if(args.includes('--path')&&!path||args.includes('--runtime')&&!runtime)throw new Error('Dependency inventory requires an explicit option value.');
       const architecture=args.includes('--architecture')
         ? JSON.parse(readFileSync(resolve(context.root,'workspace/app/apps/web/public/architecture-registry.json'),'utf8')).nodes : undefined;
-      return dependencyInventory(context.root,context.config,{runtime,path,details:args.includes('--details'),architecture,cycles:args.includes('--cycles'),verifyCycles:args.includes('--verify-cycles'),verifyBoundaries:args.includes('--verify-boundaries')});
+      const rolePlan=option(args,'--role-plan'),proposedLayer=option(args,'--proposed-layer');
+      if(args.includes('--role-plan')&&!rolePlan||args.includes('--proposed-layer')&&(!proposedLayer||!path)||rolePlan&&proposedLayer)throw new Error('Role preview requires a plan or one source and proposed layer.');
+      let roleProposals;
+      if(rolePlan){const file=safePath(context.root,rolePlan);if(!lstatSync(file).isFile()||lstatSync(file).size>256_000)throw new Error('Role plan requires a bounded JSON file.');roleProposals=JSON.parse(readFileSync(file,'utf8'));}
+      if(args.includes('--actor-email')&&!option(args,'--actor-email'))throw new Error('--actor-email exige um valor.');
+      const actor=observationActor({'actor-bootstrap':args.includes('--actor-bootstrap')?true:undefined,'actor-email':option(args,'--actor-email')});
+      const started=Date.now();
+      const result=dependencyInventory(context.root,context.config,{runtime,path,details:args.includes('--details'),architecture,cycles:args.includes('--cycles')||!!actor,verifyCycles:args.includes('--verify-cycles'),verifyBoundaries:args.includes('--verify-boundaries'),roleProposals,proposedLayer});
+      return actor?{...result,telemetry:await observeArchitecture(context,dependencyCycleObservation(result),actor,Date.now()-started)}:result;
     }
     return buildCatalog(context.root, context.config, option(args, '--runtime'));
   }
@@ -800,7 +809,7 @@ export async function execute(command, args, context) {
     const started=Date.now(),result=analyzeImpact(context.root,context.config,changedFiles(context.root,args),{reference:option(args,'--base')||'HEAD'});
     const {observeKnowledgeImpact}=await import('./knowledge-impact.mjs');
     const knowledgeImpact=await observeKnowledgeImpact(context,result);
-    return actor?{...result,knowledgeImpact,telemetry:await observeArchitecture(context,impactObservation(result),actor,Date.now()-started)}:{...result,knowledgeImpact};
+    return actor?{...result,knowledgeImpact,telemetry:await observeArchitecture(context,impactObservation({...result,knowledgeImpact}),actor,Date.now()-started)}:{...result,knowledgeImpact};
   }
   throw new Error(`Unsupported catalog command: ${command}`);
 }
@@ -814,7 +823,7 @@ export function runtimeImports(root, runtime) {
 
 /** Inventory compile-time, projection and declared plugin dependencies with
  * physical ownership and an optional bounded file-level neighborhood. */
-export function dependencyInventory(root,config,{runtime,path,details=false,projectRoot=root,architecture,cycles=false,verifyCycles=false,verifyBoundaries=false}={}){
+export function dependencyInventory(root,config,{runtime,path,details=false,projectRoot=root,architecture,cycles=false,verifyCycles=false,verifyBoundaries=false,roleProposals,proposedLayer}={}){
   const selected=config.runtimes.filter(item=>!runtime||item.id===runtime);
   if(runtime&&!selected.length)throw new Error('Unknown runtime for dependency inventory.');
   if(!inside(root,projectRoot)||path&&!inside(projectRoot,resolve(root,path)))throw new Error('Dependency inventory path escapes the authorized project.');
@@ -1023,6 +1032,14 @@ export function dependencyInventory(root,config,{runtime,path,details=false,proj
   const result={schemaVersion:1,operation:'dependency-inventory',readOnly:true,runtime:runtime||'all',scan:scan.counts(),sourceFingerprint:scan.fingerprint(),nodes:nodes.size,edges:edges.length,edgeCounts,layerEdges:aggregate(grouped),ownerEdges:aggregate(ownerGroups),unresolvedLocalCount:unresolvedAfterProjection.length,computedModuleReview:{...computedModuleSummary(computed),...(details?{sites:computed}:{})},resolvedThroughProjection,outsideProjectCount:boundaries.length,pluginCatalogsOmitted,externalImports:Object.fromEntries([...external.entries()].sort(([a],[b])=>a.localeCompare(b))),limitations:['Literal imports, declared plugin dependencies and configured module candidates are inventoried. Configured candidates are conservative edges; actual target execution, indirect loaders, database and remote interactions require separate evidence.','Layer labels reflect observed file paths. Roles use declared layers, reviewed sources and pure forwarders with one resolved target layer.']};
   result.duplicateCandidates={groups:duplicateCandidates.length,repeatedSites:duplicateCandidates.reduce((total,group)=>total+group.copies.length-1,0),...(details?{candidates:duplicateCandidates}:{}),basis:'same relative path and source text SHA-256, excluded existing projections; compatibility still requires review'};
   result.responsibilityReview={inferredForwarders,sourceSites:reviewByPath.size,distinctSources:roleReview.length,unobservedNodes:unobservedRoles,avoidedDuplicateReviews:reviewByPath.size-roleReview.length,...(details?{groups:roleReview}:{}),basis:'unclassified source nodes; identical declared projections grouped for one responsibility review'};
+  if(roleProposals!==undefined||proposedLayer!==undefined){
+    if(proposedLayer!==undefined){
+      const source=reviewByPath.get(slash(relative(root,resolve(root,path??''))))?.source;
+      if(!source||roleProposals!==undefined)throw new Error('Role preview requires an unclassified source.');
+      roleProposals={[source]:proposedLayer};
+    }
+    result.rolePreview=previewResponsibilityRoles(nodes,edges,roleReview,roleProposals,canonical,forwarding);
+  }
   if(path){
     const file=slash(relative(root,resolve(root,path)));
     if(!nodes.has(file))throw new Error('Requested path is outside the inventoried source graph.');

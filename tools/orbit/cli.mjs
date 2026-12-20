@@ -29,7 +29,7 @@ if (command === 'help' || command === '--help') {
   dsr reconcile --spec relative.json [--runtime id] [--write] [--dispatch --actor-bootstrap]  Apply approved projections or dispatch bound Cards
   catalog [--runtime id]                 Discover real plugin definitions and contracts
   catalog --functional [--runtime id] [--routes delta.json] [--write|--verify]  Observe signed functional manifests and generate product-scoped knowledge
-  catalog --dependencies [--runtime id] [--path file] [--details] [--architecture] [--cycles] [--verify-cycles] [--verify-boundaries]  Inventory code, layers and declared dependencies
+  catalog --dependencies [--runtime id] [--path file] [--details] [--architecture] [--cycles] [--verify-cycles] [--verify-boundaries] [--role-plan relative.json | --proposed-layer layer] [--actor-bootstrap|--actor-email email]  Inventory code, layers and declared dependencies
   core verify [--run]                    Validate Forge plugins against the latest isolated Core
   core refresh-scaffold [--write]         Refresh the existing scaffold candidate's source hashes and versions
   regression [--run] [--only tooling|core|products|web|supplemental] [--runtime id]

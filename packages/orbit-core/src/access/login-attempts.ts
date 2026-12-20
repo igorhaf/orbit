@@ -2,15 +2,13 @@ import {createHmac} from 'node:crypto';
 import {Injectable} from '@nestjs/common';
 import * as bcrypt from 'bcryptjs';
 import type {Db} from '../db';
+import {nextLoginBucketState,type LoginBucketState} from '../domain/access-throttling';
+export {nextLoginBucketState,type LoginBucketState} from '../domain/access-throttling';
 
-const WINDOW_MS=15*60*1000;
-const BLOCK_MS=15*60*1000;
 const ACCOUNT_LIMIT=5;
 const ORIGIN_LIMIT=20;
 const MAX_AGE='24 hours';
 const DUMMY_PASSWORD_HASH=bcrypt.hashSync('orbit-invalid-account-dummy-password',12);
-
-export type LoginBucketState={failure_count:number;window_started_at:Date|string;blocked_until:Date|string|null};
 
 export function loginBucketDigest(kind:'account'|'origin',value:string,pepper:string){
   return createHmac('sha256',pepper).update(`${kind}\0${value}`).digest('hex');
@@ -26,18 +24,6 @@ export async function authenticateLoginAccount(db:Pick<Db,'one'>,email:string,pa
   const row=await db.one<LoginAccount&{password_hash:string}>('SELECT id,name,email,avatar_url,preferences,password_hash,is_root,disabled,email_verified,session_version,mfa_enabled FROM users WHERE email=$1',[email]);
   const passwordMatches=await loginPasswordMatches(row?.password_hash,password);
   return row&&!row.disabled&&row.email_verified!==false&&passwordMatches?row:null;
-}
-
-export function nextLoginBucketState(current:LoginBucketState|null,now:number,limit:number){
-  const started=current?new Date(current.window_started_at).getTime():NaN;
-  const blocked=current?.blocked_until?new Date(current.blocked_until).getTime():NaN;
-  const reset=!current||now-started>=WINDOW_MS||(Number.isFinite(blocked)&&blocked<=now);
-  const failure_count=reset?1:current.failure_count+1;
-  return {
-    failure_count,
-    window_started_at:new Date(reset?now:started),
-    blocked_until:failure_count>=limit?new Date(now+BLOCK_MS):null,
-  };
 }
 
 @Injectable()
@@ -58,15 +44,18 @@ export class LoginAttemptLimiter {
     const client=await this.db.pool.connect();
     try{
       await client.query('BEGIN');
-      const now=new Date((await client.query<{now:Date}>('SELECT clock_timestamp() AS now')).rows[0].now).getTime();
       for(const bucket of buckets){
         await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[bucket.hash]);
       }
       const currentStates=[] as Array<LoginBucketState|null>;
       for(const bucket of buckets){
         const current=(await client.query<LoginBucketState>('SELECT failure_count,window_started_at,blocked_until FROM auth_login_attempts WHERE bucket_hash=$1 FOR UPDATE',[bucket.hash])).rows[0]||null;
-        if(current?.blocked_until&&new Date(current.blocked_until).getTime()>now){await client.query('ROLLBACK');return false;}
         currentStates.push(current);
+      }
+      // Read time after obtaining the locks so queued attempts use the current window.
+      const now=new Date((await client.query<{now:Date}>('SELECT clock_timestamp() AS now')).rows[0].now).getTime();
+      if(currentStates.some(current=>current?.blocked_until&&new Date(current.blocked_until).getTime()>now)){
+        await client.query('ROLLBACK');return false;
       }
       for(let index=0;index<buckets.length;index++){
         const bucket=buckets[index],current=currentStates[index];

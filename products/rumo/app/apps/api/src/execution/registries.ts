@@ -1,7 +1,7 @@
 import {isIsolatedLocalTool} from './local-tool-contract';
 import {currentIsolatedExecution,assertIsolatedExecutionRoot} from './isolated-execution-policy';
 import {currentWorkspaceWriteLease} from './workspace-coordinator';
-import {assertCoreCompatibility} from '../plugins/core-compatibility';
+import {assertCoreCompatibility,coreVersion} from '../plugins/core-compatibility';
 import Ajv from 'ajv';
 import type {PluginDefinition} from '../plugins/contract';
 import {readResource,noSecrets} from './security';
@@ -14,6 +14,7 @@ function registryHost():PluginRegistryHost{
   const ajv=new Ajv({allErrors:true}).addFormat('textarea',{type:'string',validate:()=>true});
   return {
     assertCoreCompatibility,
+    coreContract:()=>({...coreVersion}),
     compileSchema:schema=>{ajv.compile(schema);},
     validateSchema:(schema,value)=>Boolean(ajv.validate(schema,value)),
     schemaErrors:()=>ajv.errorsText(),

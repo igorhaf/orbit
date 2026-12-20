@@ -1,3 +1,4 @@
+import {componentEvidenceSupportsProduct,isComponentEvidenceComponent} from './component-evidence';
 import { RoutePolicyAuditController } from './access/route-policy-audit';
 import { restorePluginLifecycle } from './plugins/plugin-lifecycle';
 import {parseProductObservabilityRequest,isObservabilityCardScope} from './product-observability-contract';
@@ -1110,7 +1111,7 @@ async function bootstrap() {
           const local=architectureSnapshot(db,cardId,runId,filters);
           if(filters.product==='forge')return local;
           const sourceRequest={actorEmail:request.actorEmail,...request.filters};
-          const products=filters.product?[filters.product]:['workspace','rumo','gastro-oceanica'] as const;
+          const products=(filters.product?[filters.product]:['workspace','rumo','gastro-oceanica'] as const).filter(product=>!isComponentEvidenceComponent(filters.component)||componentEvidenceSupportsProduct(filters.component,product));
           const sources=Promise.all(products.map(async product=>[product,await (product==='workspace'?callWorkspaceGateway({...sourceRequest,operation:'observability_read'},5_000):readProductObservability(product,sourceRequest)).catch(()=>null)] as const));
           return mergeProductSnapshots(await local,Object.fromEntries(await sources));
         }

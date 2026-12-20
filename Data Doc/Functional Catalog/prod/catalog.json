@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "prod",
   "directory": "Data Doc/Functional Catalog/prod",
-  "sourceCommit": "822d775de45c1cd668e4a5cd0e77d6c3a05cc7d0",
-  "coreSourceVersion": "1.19.227",
+  "sourceCommit": "2457099f64badf29eb472d72bc829c58f38960e1",
+  "coreSourceVersion": "1.19.231",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -2644,8 +2644,8 @@
       "contributions": {},
       "source": {
         "path": "workspace/app/apps/api/src/execution/registries.ts",
-        "line": 66,
-        "sha256": "b52228fc34a4ad65110245c3d5108caa9b7ceac233f8b8b41801f1b61eba585c"
+        "line": 67,
+        "sha256": "26688520cf9b06fd21bbcb40553e12002c80ea9d2c642275880f3fd61e030be7"
       },
       "sourceKind": "static-declaration",
       "routePolicies": []
@@ -2846,7 +2846,7 @@
     {
       "id": "local-tools",
       "name": "Ferramentas locais",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Operações determinísticas autorizadas de engenharia e inspeção.",
       "status": "active",
       "enabled": true,
@@ -2961,6 +2961,21 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 1000
+              },
+              "proposedLayer": {
+                "type": "string",
+                "enum": [
+                  "presentation",
+                  "api",
+                  "application",
+                  "domain",
+                  "ports",
+                  "adapters",
+                  "infrastructure",
+                  "declarations",
+                  "engineering",
+                  "test"
+                ]
               }
             },
             "required": [
@@ -3154,8 +3169,8 @@
       "contributions": {},
       "source": {
         "path": "workspace/app/apps/api/src/plugins/local-tools.plugin.ts",
-        "line": 4,
-        "sha256": "48d5744fbe831ce597f97baa2e5b3c32119fb093906a669c27bf7c6a308f9feb"
+        "line": 5,
+        "sha256": "f1575ae46e8c63e0bc342b3ae8b181d13d51c417237d4b7d7b6f2869d7d20a31"
       },
       "sourceKind": "static-declaration",
       "routePolicies": []
@@ -5654,8 +5669,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
-          "line": 16,
-          "sha256": "3bd3ea36d1d9406c2cfc61ae2edf786e6fb46ee8fd7161f4106c735c1d969edb",
+          "line": 19,
+          "sha256": "05062bf02c32a3168f70298e7de201abd7975fdcc536e32783716c34beebaa64",
           "status": "current"
         },
         {
@@ -5706,14 +5721,14 @@
         },
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
-          "line": 211,
-          "sha256": "247cbe8c5ac4f254215e79a346db297e78a79cd35ebd10631530054de5a30c36",
+          "line": 212,
+          "sha256": "e14c27c099329d58846e8d26ee981dd999e82a5016cbab5dc0a2b9986f082cf5",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 190,
-          "sha256": "803082db47e852a029aa9977e49184e6b4c8c2465f71c736c1179035c2d32d25",
+          "sha256": "3e50d956c6fafa2412bb0f4c4cf6bb5ddd8f3992abc02fa7891e637a9f8ffd01",
           "status": "current"
         }
       ],
@@ -5771,8 +5786,8 @@
       "sources": [
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 447,
-          "sha256": "f6d4e77e5cab18fe4d041eb0747b6144eef1ada64b58cc899d6e63ecf56669ba",
+          "line": 443,
+          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d",
           "status": "current"
         },
         {
@@ -5784,13 +5799,13 @@
         {
           "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
           "line": 69,
-          "sha256": "c9e0a01f146003915a30ef0cf2e1900ebbc72afcf09f3e67a57a70f25499a92c",
+          "sha256": "20ff349d426cb1b6e7b1076a6a557c68a615274681e92a5d001ea8fe6e2e7482",
           "status": "current"
         },
         {
           "path": "tools/orbit/architecture-observation.mjs",
-          "line": 56,
-          "sha256": "cbb07aaf9658c4e02677eff803ee2464f57ab5920b7c9fcff977652d854ad494",
+          "line": 57,
+          "sha256": "75778b3aa1e796c03654e69e9b6a3aab701528660629ba8c0335df423dc08985",
           "status": "current"
         }
       ],
@@ -5819,7 +5834,7 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 259,
-          "sha256": "803082db47e852a029aa9977e49184e6b4c8c2465f71c736c1179035c2d32d25",
+          "sha256": "3e50d956c6fafa2412bb0f4c4cf6bb5ddd8f3992abc02fa7891e637a9f8ffd01",
           "status": "current"
         },
         {
@@ -5836,14 +5851,14 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 429,
-          "sha256": "f6d4e77e5cab18fe4d041eb0747b6144eef1ada64b58cc899d6e63ecf56669ba",
+          "line": 430,
+          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
-          "line": 52,
-          "sha256": "247cbe8c5ac4f254215e79a346db297e78a79cd35ebd10631530054de5a30c36",
+          "line": 53,
+          "sha256": "e14c27c099329d58846e8d26ee981dd999e82a5016cbab5dc0a2b9986f082cf5",
           "status": "current"
         }
       ],
@@ -5860,13 +5875,13 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 229,
-          "sha256": "803082db47e852a029aa9977e49184e6b4c8c2465f71c736c1179035c2d32d25",
+          "sha256": "3e50d956c6fafa2412bb0f4c4cf6bb5ddd8f3992abc02fa7891e637a9f8ffd01",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 188,
-          "sha256": "9b556ef0c1dcefa66b4dc9c0fea42d018f6592d4345296400794147f84844a3a",
+          "line": 174,
+          "sha256": "76e6f7608d25be811184c324f9f6907596960167183bc68782e92f04f73400fd",
           "status": "current"
         },
         {
@@ -5907,7 +5922,7 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 94,
-          "sha256": "803082db47e852a029aa9977e49184e6b4c8c2465f71c736c1179035c2d32d25",
+          "sha256": "3e50d956c6fafa2412bb0f4c4cf6bb5ddd8f3992abc02fa7891e637a9f8ffd01",
           "status": "current"
         },
         {
@@ -5936,7 +5951,7 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 217,
-          "sha256": "803082db47e852a029aa9977e49184e6b4c8c2465f71c736c1179035c2d32d25",
+          "sha256": "3e50d956c6fafa2412bb0f4c4cf6bb5ddd8f3992abc02fa7891e637a9f8ffd01",
           "status": "current"
         },
         {
@@ -5987,13 +6002,13 @@
         {
           "path": "packages/orbit-core/src/execution/execution-recovery.ts",
           "line": 59,
-          "sha256": "321de9786a72d794eb51edd624fdb08c40aec5a5220844d43d69cf77fb34b2a4",
+          "sha256": "763606fba78f74ac69969cb47d8f7f371f50591443662b4d555bd918cb81cf49",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 905,
-          "sha256": "9b556ef0c1dcefa66b4dc9c0fea42d018f6592d4345296400794147f84844a3a",
+          "line": 891,
+          "sha256": "76e6f7608d25be811184c324f9f6907596960167183bc68782e92f04f73400fd",
           "status": "current"
         },
         {
@@ -6004,8 +6019,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 177,
-          "sha256": "f6d4e77e5cab18fe4d041eb0747b6144eef1ada64b58cc899d6e63ecf56669ba",
+          "line": 178,
+          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d",
           "status": "current"
         }
       ],
@@ -6021,14 +6036,14 @@
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
-          "line": 161,
-          "sha256": "247cbe8c5ac4f254215e79a346db297e78a79cd35ebd10631530054de5a30c36",
+          "line": 162,
+          "sha256": "e14c27c099329d58846e8d26ee981dd999e82a5016cbab5dc0a2b9986f082cf5",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 156,
-          "sha256": "9b556ef0c1dcefa66b4dc9c0fea42d018f6592d4345296400794147f84844a3a",
+          "line": 142,
+          "sha256": "76e6f7608d25be811184c324f9f6907596960167183bc68782e92f04f73400fd",
           "status": "current"
         },
         {
@@ -6039,20 +6054,20 @@
         },
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
-          "line": 34,
-          "sha256": "247cbe8c5ac4f254215e79a346db297e78a79cd35ebd10631530054de5a30c36",
+          "line": 35,
+          "sha256": "e14c27c099329d58846e8d26ee981dd999e82a5016cbab5dc0a2b9986f082cf5",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 148,
-          "sha256": "803082db47e852a029aa9977e49184e6b4c8c2465f71c736c1179035c2d32d25",
+          "sha256": "3e50d956c6fafa2412bb0f4c4cf6bb5ddd8f3992abc02fa7891e637a9f8ffd01",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
           "line": 35,
-          "sha256": "352dd6cd8c92e25cdbe31eaad76a79e4bfc9e474074a1e4751c3e994d405abb8",
+          "sha256": "88360aa3e8c5ca58217934c72b814897e04bb5ea18d8287971fdb8c58191c477",
           "status": "current"
         }
       ],
@@ -6068,32 +6083,32 @@
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
-          "line": 4,
-          "sha256": "48d5744fbe831ce597f97baa2e5b3c32119fb093906a669c27bf7c6a308f9feb",
+          "line": 5,
+          "sha256": "f1575ae46e8c63e0bc342b3ae8b181d13d51c417237d4b7d7b6f2869d7d20a31",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
-          "line": 16,
-          "sha256": "3bd3ea36d1d9406c2cfc61ae2edf786e6fb46ee8fd7161f4106c735c1d969edb",
+          "line": 19,
+          "sha256": "05062bf02c32a3168f70298e7de201abd7975fdcc536e32783716c34beebaa64",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
-          "line": 34,
-          "sha256": "e73207610ce82f63aab093aa88a43d45e3f59a9ed1f3b38d706d6bf641ede94e",
+          "line": 124,
+          "sha256": "7e2ed54041373e797e62b3fc24c316894568c7598a26947b2e46ace1c3c9e40d",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 1063,
-          "sha256": "9b556ef0c1dcefa66b4dc9c0fea42d018f6592d4345296400794147f84844a3a",
+          "line": 1049,
+          "sha256": "76e6f7608d25be811184c324f9f6907596960167183bc68782e92f04f73400fd",
           "status": "current"
         },
         {
           "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
-          "line": 111,
-          "sha256": "27c6e8a4b53b50fad37eebb303e1ebb29ce9cf42f8365661aa72a5f343320375",
+          "line": 100,
+          "sha256": "15770ae8c2b0a0b1aed681d78816ea89cfce89dad93544aed3e52ade725075cf",
           "status": "current"
         },
         {
@@ -6127,7 +6142,7 @@
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
           "line": 116,
-          "sha256": "352dd6cd8c92e25cdbe31eaad76a79e4bfc9e474074a1e4751c3e994d405abb8",
+          "sha256": "88360aa3e8c5ca58217934c72b814897e04bb5ea18d8287971fdb8c58191c477",
           "status": "current"
         }
       ],
@@ -6155,7 +6170,7 @@
         {
           "path": "tools/orbit/workflow.mjs",
           "line": 261,
-          "sha256": "91ef6a92639b7f5f7f4f5e4eb061f29c1d1cedcba50d699c6c549ed8faf799f2",
+          "sha256": "8b9b3fd709d92343277bb70e712e5e2af5800f29c3f34196b87835fbd54631b3",
           "status": "current"
         }
       ],
@@ -6211,7 +6226,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 89,
-          "sha256": "f6d4e77e5cab18fe4d041eb0747b6144eef1ada64b58cc899d6e63ecf56669ba",
+          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d",
           "status": "current"
         }
       ],
@@ -6239,8 +6254,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 227,
-          "sha256": "9b556ef0c1dcefa66b4dc9c0fea42d018f6592d4345296400794147f84844a3a",
+          "line": 213,
+          "sha256": "76e6f7608d25be811184c324f9f6907596960167183bc68782e92f04f73400fd",
           "status": "current"
         },
         {
@@ -6299,13 +6314,13 @@
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
           "line": 122,
-          "sha256": "352dd6cd8c92e25cdbe31eaad76a79e4bfc9e474074a1e4751c3e994d405abb8",
+          "sha256": "88360aa3e8c5ca58217934c72b814897e04bb5ea18d8287971fdb8c58191c477",
           "status": "current"
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 610,
-          "sha256": "f6d4e77e5cab18fe4d041eb0747b6144eef1ada64b58cc899d6e63ecf56669ba",
+          "line": 617,
+          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d",
           "status": "current"
         }
       ],
@@ -6321,13 +6336,13 @@
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
           "line": 28,
-          "sha256": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94",
+          "sha256": "99aba6633e93dd8659c80b0241958da32b60f2a57578fdfc6b5a3448c60ca89a",
           "status": "current"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
           "line": 74,
-          "sha256": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94",
+          "sha256": "99aba6633e93dd8659c80b0241958da32b60f2a57578fdfc6b5a3448c60ca89a",
           "status": "current"
         },
         {
@@ -6351,13 +6366,13 @@
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
           "line": 17,
-          "sha256": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94",
+          "sha256": "99aba6633e93dd8659c80b0241958da32b60f2a57578fdfc6b5a3448c60ca89a",
           "status": "current"
         }
       ],
       "status": "current"
     }
   ],
-  "fingerprint": "3bd8fd78353f9c19a16789e2553e657a4ce57c15b8d16871f14f107d44d3647a",
-  "capturedAt": "2026-12-20T05:04:17.497Z"
+  "fingerprint": "87f842502ff2da10fa0e947c430ac8c9af2302982c069060079b46a582c5d27e",
+  "capturedAt": "2026-12-20T05:48:23.404Z"
 }

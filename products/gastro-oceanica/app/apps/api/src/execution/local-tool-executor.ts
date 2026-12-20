@@ -3,7 +3,7 @@ import {createReadStream,existsSync} from 'node:fs';
 import {realpath} from 'node:fs/promises';
 import {dirname,relative,resolve} from 'node:path';
 import type {PluginExecutionContext,PluginOutput} from '../plugins/contract';
-import {LocalToolExecutionError,type LocalToolResult} from './local-tool-contract';
+import {isResponsibilityPreviewLayer,LocalToolExecutionError,type LocalToolResult} from './local-tool-contract';
 import {assertIsolatedExecutionRoot,currentIsolatedExecution,isolatedProcessEnvironment} from './isolated-execution-policy';
 import type {ProcessResourceReceipt} from './process-resource-contract';
 import {runManagedProcess} from './managed-process';
@@ -121,17 +121,18 @@ async function runOrbitCli(input:PluginExecutionContext,args:string[],onExit:Too
 }
 const sample=(value:unknown,limit=30)=>Array.isArray(value)?value.slice(0,limit):[];
 
-export async function localDependencyInventory(input:PluginExecutionContext|undefined,path:unknown){
+export async function localDependencyInventory(input:PluginExecutionContext|undefined,path:unknown,proposedLayer?:unknown){
   const scope=authorizedToolContext(input,['filesystem.read','process.execute']);
-  return observedTool('dependency-inventory',{path},async onExit=>{
-    const result=await runOrbitCli(scope,['catalog','--dependencies','--path',await cliPath(scope,path)],onExit);
+  if(proposedLayer!==undefined&&!isResponsibilityPreviewLayer(proposedLayer))throw new Error('Camada proposta inválida.');
+  return observedTool('dependency-inventory',{path,...(proposedLayer?{proposedLayer}:{})},async onExit=>{
+    const result=await runOrbitCli(scope,['catalog','--dependencies','--path',await cliPath(scope,path),...(proposedLayer?['--proposed-layer',proposedLayer]:[])],onExit);
     const neighborhood=result.neighborhood as Record<string,unknown>;
     const computed=neighborhood.computedModuleReview as {count:number;configuredSites?:number;unresolvedSites?:number;sites:unknown[];truncated:boolean}|undefined;
     const computedSites=computed?sample(computed.sites,20).map(site=>{
       const value=site as Record<string,unknown>,candidates=Array.isArray(value.candidates)?value.candidates:[];
       return {...value,candidates:sample(candidates,20),candidateCount:candidates.length,candidatesTruncated:candidates.length>20};
     }):[];
-    return {sourceFingerprint:result.sourceFingerprint,scan:result.scan,node:neighborhood.node,outgoingCount:neighborhood.outgoingCount,incomingCount:neighborhood.incomingCount,outgoing:sample(neighborhood.outgoing,20),incoming:sample(neighborhood.incoming,20),publicDeclarations:sample(neighborhood.publicDeclarations,20),unresolved:sample(neighborhood.unresolved,20),computedModuleReview:computed?{count:computed.count,configuredSites:computed.configuredSites??null,unresolvedSites:computed.unresolvedSites??null,sites:computedSites,truncated:computed.truncated||computed.count>20}:null,duplicateCopies:sample(neighborhood.duplicateCopies,20),responsibilityReview:neighborhood.responsibilityReview??null};
+    return {sourceFingerprint:result.sourceFingerprint,scan:result.scan,node:neighborhood.node,outgoingCount:neighborhood.outgoingCount,incomingCount:neighborhood.incomingCount,outgoing:sample(neighborhood.outgoing,20),incoming:sample(neighborhood.incoming,20),publicDeclarations:sample(neighborhood.publicDeclarations,20),unresolved:sample(neighborhood.unresolved,20),computedModuleReview:computed?{count:computed.count,configuredSites:computed.configuredSites??null,unresolvedSites:computed.unresolvedSites??null,sites:computedSites,truncated:computed.truncated||computed.count>20}:null,duplicateCopies:sample(neighborhood.duplicateCopies,20),responsibilityReview:neighborhood.responsibilityReview??null,...(result.rolePreview?{rolePreview:result.rolePreview}:{})};
   });
 }
 export async function localCoveragePlan(input:PluginExecutionContext|undefined,matrix:unknown,classification:unknown,coverageScope?:unknown){

@@ -480,3 +480,27 @@ test('catalog resolves named facade reexports and reports circular registration 
   assert.equal(plugin.path,api+'plugins/definition.ts');
   assert.ok(result.diagnostics.some(item=>item.code==='unresolved-plugin-registration'&&item.expression==='cyclePlugin'));
 });
+
+test('role preview evaluates one canonical source across projections without approving a role',t=>{
+  const {root,write,runtime}=fixture(t),dev=runtime(),prod=runtime('prod');
+  const canonical='packages/core/src/reader.ts',source='export const read=()=>1;';
+  write(canonical,source);
+  for(const item of [dev,prod]){
+    write(`${item.app}/apps/api/src/reader.ts`,source);
+    write(`${item.app}/apps/api/src/forward-reader.ts`,"export {read} from './reader';");
+    write(`${item.app}/apps/api/src/application/use.ts`,"import {read} from '../forward-reader'; export const use=()=>read();");
+  }
+  const config={runtimes:[dev,prod],sharedPackages:[{id:'core',path:'packages/core',files:[{source:'src/reader.ts',target:'apps/api/src/reader.ts'}]}]};
+  const result=dependencyInventory(root,config,{details:true,verifyBoundaries:true,roleProposals:{[canonical]:'infrastructure'}});
+  assert.equal(result.boundaryGate,'passed');
+  assert.equal(result.rolePreview.status,'conflicts');
+  assert.equal(result.rolePreview.proposedSites,3);
+  assert.equal(result.rolePreview.physicalViolations,2);
+  assert.equal(result.rolePreview.inferredForwarders,2);
+  assert.ok(result.responsibilityReview.groups.some(group=>group.source===canonical));
+  assert.equal(result.nodeInventory.find(node=>node.path===canonical).responsibilityLayer,undefined);
+  const alternative=dependencyInventory(root,config,{path:`${prod.app}/apps/api/src/reader.ts`,proposedLayer:'ports'});
+  assert.equal(alternative.rolePreview.status,'no_conflicts_observed');
+  assert.equal(alternative.rolePreview.proposedSites,3);
+  assert.throws(()=>dependencyInventory(root,config,{roleProposals:{[canonical]:'unknown'}}),/known layer/);
+});

@@ -1,3 +1,7 @@
+import {contextCompilerPolicyFromHost,compilerPolicyForManifest} from './context-compiler-host';
+import {runProjectChecks} from './project-checks';
+import {withIsolatedExecution} from './isolated-execution-policy';
+import {createCardContextReader} from '../card-contexts';
 import {RunRepository} from './run-repository';
 import {WorkspaceRunRepository} from './workspace-run-repository';
 import {assertDevelopmentSnapshot,readDevelopmentSnapshot} from '../plugins/card-facet-store';
@@ -17,8 +21,11 @@ export function composeExecutionHostOperations(db:DatabasePort):ExecutionHostOpe
   const bridge=new ContextBridgeRepository(db);
   return {
     composeExecutors:composeExecutionAdapters,
+    currentCompilerPolicy:()=>contextCompilerPolicyFromHost(),
+    compilerPolicyForManifest,runProjectChecks,withIsolatedExecution,
     knowledgeRuntime,
     operationalMemory:createOperationalMemoryReader(db),
+    cardContexts:createCardContextReader(db),
     runs:new RunRepository(db),
     workspaceRuns:new WorkspaceRunRepository(db),
     readDevelopmentSnapshot:cardId=>readDevelopmentSnapshot(db,cardId),

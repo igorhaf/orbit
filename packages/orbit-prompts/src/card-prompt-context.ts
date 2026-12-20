@@ -1,11 +1,11 @@
 import {createHash} from 'node:crypto';
-import {cardContextsPrompt,type CardContextReference} from '../../card-contexts';
+import {cardContextsPrompt} from '../../application/card-context-material';
+import type {CardContextReference} from '../../ports/card-context-reader';
 import {questionGuidance} from '../../prompt-question';
 import {redact,redactContext} from '../../execution/security';
 import {contextJson,observedContextSource,relevantPluginSources} from '../../execution/context-runtime';
 import {hashContextText,hashContextValue,type ContextManifestIdentity,type ContextSource,type ContextJson} from '../../execution/context-manifest';
 import {compileContext,compilationMetadata,type ContextCompileBlock,type ContextCompilerPolicy} from '../../execution/context-compiler';
-import {contextCompilerPolicyFromHost} from '../../execution/context-compiler-host';
 import {contextBridgePolicyFromHost,type ContextBridgeHostPolicy} from '../../execution/context-bridge-host';
 import {knowledgeRetrievalMetadata,mergeKnowledgeSources} from '../../application/knowledge-retrieval';
 import type {prepareProjectKnowledge} from '../../execution/knowledge-host';
@@ -88,6 +88,7 @@ export async function compileCardPromptContext(input:{
   material:CardPromptContextMaterial;
   sources:ContextSource[];
   compilerPolicy:ContextCompilerPolicy;
+  readCompilerPolicy:()=>ContextCompilerPolicy|null;
   turn:number;
   bridgePolicy:ContextBridgeHostPolicy|null|undefined;
   retrieve:()=>Promise<Awaited<ReturnType<typeof prepareProjectKnowledge>>|null>;
@@ -95,7 +96,7 @@ export async function compileCardPromptContext(input:{
   completeSources?:(sources:ContextSource[])=>Promise<ContextSource[]>;
 }){
   const {material,sources,compilerPolicy,turn}=input;
-  const activePolicy=contextCompilerPolicyFromHost();
+  const activePolicy=input.readCompilerPolicy();
   if(!activePolicy||hashContextValue(activePolicy)!==hashContextValue(compilerPolicy))throw new Error('A política de compilação do host mudou; reconciliação necessária.');
   const blocks=cardPromptBlocks(material);
   const retrieval=await input.retrieve();

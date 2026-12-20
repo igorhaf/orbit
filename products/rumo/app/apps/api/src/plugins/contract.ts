@@ -274,7 +274,7 @@ export type PluginContribution = {
 };
 
 export type PluginDefinition = {
-  coreCompatibility?: import("./core-compatibility").CoreCompatibility;
+  coreCompatibility?: import("../domain/core-compatibility-policy").CoreCompatibility;
   id: string;
   name: string;
   version: string;

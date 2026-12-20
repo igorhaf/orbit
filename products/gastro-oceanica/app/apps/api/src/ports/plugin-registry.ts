@@ -1,9 +1,11 @@
+import type {CoreApiIdentity} from '../domain/core-compatibility-policy';
 import type {Executor,ExecutionInput,Integration,Output,Plugin,PluginAction} from '../execution/types';
 import type {ActionDefinition,CapabilityDefinition,JsonSchema,PluginActionContext} from '../plugins/contract';
 
 export const PLUGIN_REGISTRY=Symbol.for('orbit.plugin-registry');
 
 export interface PluginCatalogPort {
+  coreContract():CoreApiIdentity;
   getById(id:string):Plugin;
   isEnabled(id:string):boolean;
   dependencyChain(id:string,requireRegistered?:boolean,trail?:string[]):string[];
@@ -30,6 +32,7 @@ export interface ExecutorRegistryPort {
 
 /** Runtime-specific enforcement and JSON Schema validation behind explicit contracts. */
 export interface PluginRegistryHost {
+  coreContract():CoreApiIdentity;
   assertCoreCompatibility(plugin:Plugin):void;
   compileSchema(schema:JsonSchema):void;
   validateSchema(schema:JsonSchema,value:unknown):boolean;

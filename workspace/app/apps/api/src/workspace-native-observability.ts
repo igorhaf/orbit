@@ -1,3 +1,4 @@
+import {componentEvidenceCtes,componentEvidenceSelect,type ComponentEvidencePayload} from './component-evidence';
 import {runtimeResourceHistory} from './runtime-resource-history';
 import type {Db} from './db';
 import {captureRuntimeResources,contextTransferEventsSql,compactionWindowCtes,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,budgetWindowCtes,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,retrievalObservationEventsSql,retrievalWindowCtes,modelBudgetEventsSql,recoveryEventsSql,modelCostReceiptsCtes,operationalAgentEventsSql,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql,integrationTransportEventsSql,integrationTransportWindowCtes,remoteOperationCounterProjection} from './product-observability-contract';
@@ -72,7 +73,7 @@ export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityF
       AND ($3::text IS NULL OR component=$3::text) AND ($4::text IS NULL OR agent=$4::text) AND ($5::text IS NULL OR model=$5::text)
       ${observabilityScopeSql('workspace',7,8,9,true,true)}
   `;
-  const rows=await db.query<{events:unknown[];metrics:unknown[];connections:ConnectionWindowMetric[];modelCostReceipts:unknown[]}>(`
+  const rows=await db.query<{events:unknown[];metrics:unknown[];connections:ConnectionWindowMetric[];modelCostReceipts:unknown[];componentEvidence:ComponentEvidencePayload<unknown,unknown>}>(`
     WITH filtered AS MATERIALIZED (${observedSql}),
       ${modelCostReceiptsCtes('workspace')},
       ${connectionWindowCtes()},
@@ -80,6 +81,7 @@ export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityF
       ${retrievalWindowCtes()},
       ${budgetWindowCtes(true)},
       ${integrationTransportWindowCtes()},
+      ${componentEvidenceCtes('workspace',observabilityScopeSql('workspace',7,8,9,true,true))},
     recent AS (SELECT * FROM filtered ORDER BY observed_at DESC,id DESC LIMIT 100),
     bucketed AS (
       SELECT product,component,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,observed_at) AS bucket,
@@ -92,6 +94,7 @@ export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityF
     SELECT (SELECT COALESCE(jsonb_agg(to_jsonb(recent) ORDER BY observed_at DESC,id DESC),'[]'::jsonb) FROM recent) AS events,
       (SELECT COALESCE(jsonb_agg(to_jsonb(bucketed)||CASE WHEN budget_buckets.budget IS NOT NULL THEN jsonb_build_object('budget',budget_buckets.budget) ELSE '{}'::jsonb END||CASE WHEN compaction_buckets.counters IS NOT NULL THEN jsonb_build_object('operationCounters',compaction_buckets.counters) ELSE '{}'::jsonb END||${remoteOperationCounterProjection('retrieval')}||${remoteOperationCounterProjection('integration')} ORDER BY bucketed.bucket,bucketed.product,bucketed.component),'[]'::jsonb) FROM bucketed LEFT JOIN budget_buckets ON bucketed.component='budget' AND budget_buckets.product=bucketed.product AND budget_buckets.bucket=bucketed.bucket LEFT JOIN compaction_buckets ON bucketed.component='compactor' AND compaction_buckets.product=bucketed.product AND compaction_buckets.bucket=bucketed.bucket LEFT JOIN retrieval_buckets ON retrieval_buckets.component=bucketed.component AND retrieval_buckets.product=bucketed.product AND retrieval_buckets.bucket=bucketed.bucket LEFT JOIN integration_buckets ON integration_buckets.product=bucketed.product AND integration_buckets.component=bucketed.component AND integration_buckets.bucket=bucketed.bucket) AS metrics,
       ${connectionWindowSelect},
+      ${componentEvidenceSelect('workspace')},
       (SELECT COALESCE(jsonb_agg(to_jsonb(cost) ORDER BY "observedAt" DESC,"eventId" DESC),'[]'::jsonb) FROM (SELECT * FROM model_cost_receipts ORDER BY "observedAt" DESC,"eventId" DESC LIMIT 100) cost) AS "modelCostReceipts"
   `,[cardId,runId,component,agent,model,hours,cardScope,operationMode,subsystem?observabilitySubsystems[subsystem]:null]);
   const runtimeResource=captureRuntimeResources(filters),runtimeHistory=await runtimeResourceHistory(db,filters,hours);return {...(rows[0]??{events:[],metrics:[],connections:[],modelCostReceipts:[]}),...(runtimeResource?{runtimeResource}:{}),...(runtimeHistory?{runtimeHistory}:{})};

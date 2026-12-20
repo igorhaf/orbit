@@ -391,7 +391,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
         questionMode,model,effort,multipleAgents,projectChecks};
       const sources=cardPromptSources(material,this.pluginRegistry,Boolean(compilerPolicy));
       if(compilerPolicy){
-        const compiled=await compileCardPromptContext({material,sources,compilerPolicy,turn:compilationTurn,bridgePolicy,
+        const compiled=await compileCardPromptContext({material,sources,compilerPolicy,readCompilerPolicy:contextCompilerPolicyFromHost,turn:compilationTurn,bridgePolicy,
           retrieve:async()=>knowledgePolicy?prepareProjectKnowledge({knowledgeRuntime,projects:this.projectRegistry!,project:selectedProject,user:userId,scope:{...scope,runId:observationRunId??scope.runId},permissions:configured?.permissions??[],compilerPolicy,policy:knowledgePolicy,card:activeCard,db:this.db,semanticSelection}):null,
           memory:()=>retrieveOperationalMemory(this.db,scope,memorySelection)});
         semanticSelection=compiled.semanticSelection;bridgePolicy=compiled.bridgePolicy;

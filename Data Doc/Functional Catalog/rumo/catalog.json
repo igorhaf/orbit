@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "rumo",
   "directory": "Data Doc/Functional Catalog/rumo",
-  "sourceCommit": "822d775de45c1cd668e4a5cd0e77d6c3a05cc7d0",
-  "coreSourceVersion": "1.19.227",
+  "sourceCommit": "2457099f64badf29eb472d72bc829c58f38960e1",
+  "coreSourceVersion": "1.19.231",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -2263,8 +2263,8 @@
       "contributions": {},
       "source": {
         "path": "products/rumo/app/apps/api/src/execution/registries.ts",
-        "line": 66,
-        "sha256": "b52228fc34a4ad65110245c3d5108caa9b7ceac233f8b8b41801f1b61eba585c"
+        "line": 67,
+        "sha256": "26688520cf9b06fd21bbcb40553e12002c80ea9d2c642275880f3fd61e030be7"
       },
       "sourceKind": "static-declaration",
       "routePolicies": []
@@ -5903,7 +5903,7 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 217,
-          "sha256": "803082db47e852a029aa9977e49184e6b4c8c2465f71c736c1179035c2d32d25",
+          "sha256": "3e50d956c6fafa2412bb0f4c4cf6bb5ddd8f3992abc02fa7891e637a9f8ffd01",
           "status": "current"
         },
         {
@@ -5993,7 +5993,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 89,
-          "sha256": "f6d4e77e5cab18fe4d041eb0747b6144eef1ada64b58cc899d6e63ecf56669ba",
+          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d",
           "status": "current"
         }
       ],
@@ -6038,13 +6038,13 @@
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
           "line": 28,
-          "sha256": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94",
+          "sha256": "99aba6633e93dd8659c80b0241958da32b60f2a57578fdfc6b5a3448c60ca89a",
           "status": "current"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
           "line": 74,
-          "sha256": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94",
+          "sha256": "99aba6633e93dd8659c80b0241958da32b60f2a57578fdfc6b5a3448c60ca89a",
           "status": "current"
         },
         {
@@ -6062,7 +6062,7 @@
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
           "line": 17,
-          "sha256": "a67324aafcdfbe0627f05b02257514039f15cd2175e9ed34c16598a3752c1a94",
+          "sha256": "99aba6633e93dd8659c80b0241958da32b60f2a57578fdfc6b5a3448c60ca89a",
           "status": "current"
         }
       ],
@@ -6098,6 +6098,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "ae814447b16924c54389996d3038185f8903ddad20008b142e41f3f6e6c62e25",
-  "capturedAt": "2026-12-20T05:04:17.587Z"
+  "fingerprint": "2a850d6089a483e2d74cd36f4c8e81b4f2ac347b49a7de897ca8b5ef69d84274",
+  "capturedAt": "2026-12-20T05:48:24.067Z"
 }

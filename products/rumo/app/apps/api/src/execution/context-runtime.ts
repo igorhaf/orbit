@@ -1,7 +1,7 @@
 import {ContextCompatibility,ContextManifest,ContextManifestIdentity,ContextManifestRepository,ContextObject,ContextScope,ContextSource,CurrentContextObservation,StoredContextManifest,compareContextManifest,createContextManifest,hashContextText,hashContextValue,assertContextManifestIntegrity} from './context-manifest';
 import type {PluginCatalogPort} from '../ports/plugin-registry';
-import {coreVersion,inheritedCoreCompatibility} from '../plugins/core-compatibility';
-import {orbitContextRuntime} from '../orbit-architecture';
+import {inheritedCoreCompatibility} from '../domain/core-compatibility-policy';
+import {orbitContextRuntime} from '../runtime-identity';
 
 /** Only host-observed values enter these records. No source body is persisted here. */
 export const contextJson=(value:unknown):ContextObject=>JSON.parse(JSON.stringify(value)) as ContextObject;
@@ -15,7 +15,7 @@ export function relevantPluginSources(scope:ContextScope,registry:PluginCatalogP
   return [...new Set(ids.flatMap(id=>{try{return registry.dependencyChain(id)}catch{return [id]}}))].sort().map(id=>{
     try{
       const plugin=registry.getById(id),enabled=registry.isEnabled(id);
-      return observedContextSource(scope,`plugin:${id}`,'plugin_contract',{id,version:plugin.version,coreContract:coreVersion,coreCompatibility:plugin.coreCompatibility??inheritedCoreCompatibility,parentPlugin:plugin.parentPlugin??null,dependencies:plugin.dependencies??[],capabilities:plugin.capabilities??[],actions:(plugin.actions??[]).map(action=>({id:action.id,permissions:action.permissions??[],requiredCapabilities:action.requiredCapabilities??[],inputSchema:action.inputSchema,outputSchema:action.outputSchema??null}))},{origin:'plugin_registry',version:plugin.version,availability:enabled?'available':'unavailable',dependencies:(plugin.dependencies??[]).map(value=>'plugin:'+value),selectionReason:'execution_plugin_dependency'});
+      return observedContextSource(scope,`plugin:${id}`,'plugin_contract',{id,version:plugin.version,coreContract:registry.coreContract(),coreCompatibility:plugin.coreCompatibility??inheritedCoreCompatibility,parentPlugin:plugin.parentPlugin??null,dependencies:plugin.dependencies??[],capabilities:plugin.capabilities??[],actions:(plugin.actions??[]).map(action=>({id:action.id,permissions:action.permissions??[],requiredCapabilities:action.requiredCapabilities??[],inputSchema:action.inputSchema,outputSchema:action.outputSchema??null}))},{origin:'plugin_registry',version:plugin.version,availability:enabled?'available':'unavailable',dependencies:(plugin.dependencies??[]).map(value=>'plugin:'+value),selectionReason:'execution_plugin_dependency'});
     }catch{return observedContextSource(scope,`plugin:${id}`,'plugin_contract',{id},{origin:'plugin_registry',availability:'unavailable',contentHash:null,version:null,selectionReason:'execution_plugin_dependency'})}
   });
 }

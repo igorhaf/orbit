@@ -1,10 +1,8 @@
 import {createHmac} from 'node:crypto';
 import {Inject,Injectable} from '@nestjs/common';
 import {Db} from '../db';
-
-export type RequestRateScope={kind:'identity'|'origin';value:string;limit:number};
-export type RequestRateDecision={allowed:boolean;retryAfterSeconds:number};
-export type RequestRateState={request_count:number;window_started_at:Date|string};
+import {assertRequestRatePolicy,requestRateDecision,type RequestRateDecision,type RequestRateScope,type RequestRateState} from '../domain/access-throttling';
+export {requestRateDecision,type RequestRateDecision,type RequestRateScope,type RequestRateState} from '../domain/access-throttling';
 
 export function configuredRequestLimit(name:string,fallback:number){
   const value=process.env[name];
@@ -18,13 +16,6 @@ export function requestRateBucket(operation:string,scope:RequestRateScope,pepper
   return createHmac('sha256',pepper).update(`${operation}\0${scope.kind}\0${scope.value.trim().slice(0,256)}`).digest('hex');
 }
 
-export function requestRateDecision(states:Array<{state:RequestRateState|null;limit:number}>,now:number,windowMs:number):RequestRateDecision{
-  const denied=states.filter(({state,limit})=>state&&now-new Date(state.window_started_at).getTime()<windowMs&&state.request_count>=limit);
-  if(!denied.length)return {allowed:true,retryAfterSeconds:0};
-  const resetAt=Math.max(...denied.map(({state})=>new Date(state!.window_started_at).getTime()+windowMs));
-  return {allowed:false,retryAfterSeconds:Math.max(1,Math.ceil((resetAt-now)/1000))};
-}
-
 @Injectable()
 export class RequestRateLimiter{
   private lastCleanup=0;
@@ -32,7 +23,7 @@ export class RequestRateLimiter{
   private get pepper(){return process.env.JWT_SECRET||''}
 
   async consume(operation:string,scopes:RequestRateScope[],windowMs:number):Promise<RequestRateDecision>{
-    if(!/^[a-z][a-z0-9_.-]{1,79}$/.test(operation)||!scopes.length||!Number.isSafeInteger(windowMs)||windowMs<1000||windowMs>86_400_000||scopes.some(scope=>!scope.value.trim()||!Number.isSafeInteger(scope.limit)||scope.limit<1||scope.limit>100_000))throw new Error('Política de limite de requisições inválida.');
+    assertRequestRatePolicy(operation,scopes,windowMs);
     if(this.pepper.length<32)throw new Error('Chave de proteção de limites de requisição indisponível.');
     const buckets=scopes.map(scope=>({hash:requestRateBucket(operation,scope,this.pepper),limit:scope.limit})).sort((a,b)=>a.hash.localeCompare(b.hash));
     const client=await this.db.pool.connect();

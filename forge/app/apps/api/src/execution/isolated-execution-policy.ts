@@ -2,8 +2,8 @@ import {AsyncLocalStorage} from 'node:async_hooks';
 import {realpath} from 'node:fs/promises';
 import {isAbsolute,relative} from 'node:path';
 
-/** Host authority, never derived from a prompt or from a plugin declaration. */
-export type IsolatedExecutionContext={runId:string;queue:'card_runs'|'card_ai_runs';root:string;baseCommit:string;cardRevision:number|null};
+import type {IsolatedExecutionContext} from '../ports/execution-isolation';
+export type {IsolatedExecutionContext} from '../ports/execution-isolation';
 const execution=new AsyncLocalStorage<IsolatedExecutionContext>();
 export const currentIsolatedExecution=()=>execution.getStore();
 export async function withIsolatedExecution<T>(context:IsolatedExecutionContext,callback:()=>Promise<T>):Promise<T>{

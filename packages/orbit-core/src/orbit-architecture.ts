@@ -1,8 +1,8 @@
 // Host-neutral reference used by package tests; runtime identity is supplied by the host.
 import {createOrbitArchitecture,orbitFieldError} from './orbit-architecture-contract';
-export const orbitContextRuntime = process.env.ORBIT_TEST_RUNTIME || 'unknown';
-export const orbitProductName = 'Orbita';
-export const orbitArchitecture=createOrbitArchitecture(['title','background','workspace_id','project_environment_id','project_environment_name'] as const);
+import {boardCreationFields} from './runtime-identity';
+export {orbitContextRuntime,orbitProductName} from './runtime-identity';
+export const orbitArchitecture=createOrbitArchitecture(boardCreationFields);
 class OrbitArchitectureInputError extends Error {
   readonly status = 400;
   getStatus() { return this.status; }

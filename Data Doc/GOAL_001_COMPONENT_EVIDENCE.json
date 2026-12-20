@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T05:49:07.222671+00:00",
+  "baseline": "2457099f",
+  "sharedVersion": "1.0.50",
+  "componentEvidence": {
+    "pcr": "Referências e disponibilidade capturadas no manifesto, leituras solicitadas e emitidas, mudanças verificadas.",
+    "ce": "Resolução registrada no manifesto, verificação, recuperação adicional e duração entre recebimento e preparação.",
+    "cvm": "Revisões base e facetas, sucessões e confronto de versão de demanda capturada.",
+    "pce": "Recibos DA de impacto e recibos específicos de ciclos, contadores opcionais de dependências e conflitos registrados.",
+    "plugin_architecture": "Recibos PSR de catálogo, instalação, elegibilidade e divergências, com contadores adicionais condicionados à presença do inventário."
+  },
+  "implementation": {
+    "source": "packages/orbit-observability/src/component-evidence.ts",
+    "composition": [
+      "forge/app/apps/api/src/architecture-observability.ts",
+      "forge/app/apps/api/src/architecture-operations.ts",
+      "workspace/app/apps/api/src/workspace-native-observability.ts",
+      "packages/orbit-observability/src/product-native-observability.ts",
+      "tools/orbit/architecture-observation.mjs",
+      "tools/orbit/architecture/component-metadata.mjs"
+    ],
+    "storage": "Projeção de revisões e sucessões, manifestos e verificações, eventos do Bridge e auditoria de entrega. Nenhuma nova tabela ou migração.",
+    "compatibility": "Extensão versionada e aditiva nas fontes assinadas. Ausência ou invalidez sinalizada, sem invalidar métricas legadas. Escopo e aplicabilidade do produto preservados; Gastro somente CVM."
+  },
+  "validation": {
+    "isolatedPostgres18": {
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0
+    },
+    "tooling": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    "apiTypeScript": {
+      "passed": 4,
+      "failed": 0
+    },
+    "registryFlows": 25,
+    "registryProjection": "passed",
+    "dependencyInventory": {
+      "nodes": 4465,
+      "unclassifiedSources": 362,
+      "groups": 110,
+      "cycleGate": "passed",
+      "boundaryGate": "passed"
+    },
+    "dsr": {
+      "state": "DESIRED_CHECKS_ALIGNED",
+      "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "discrepancies": []
+    },
+    "operationalDatabaseReadOnly": [
+      {
+        "runtime": "dev",
+        "exitCode": 0,
+        "receipt": {
+          "runtime": "dev",
+          "product": "forge",
+          "readOnly": true,
+          "results": [
+            {
+              "component": "pcr",
+              "available": true,
+              "events": 0,
+              "buckets": 0,
+              "windowEvents": 0,
+              "queryElapsedMs": 766
+            },
+            {
+              "component": "ce",
+              "available": true,
+              "events": 0,
+              "buckets": 0,
+              "windowEvents": 0,
+              "queryElapsedMs": 60
+            },
+            {
+              "component": "cvm",
+              "available": true,
+              "events": 1,
+              "buckets": 1,
+              "windowEvents": 1,
+              "queryElapsedMs": 47
+            },
+            {
+              "component": "pce",
+              "available": true,
+              "events": 11,
+              "buckets": 2,
+              "windowEvents": 11,
+              "queryElapsedMs": 47
+            },
+            {
+              "component": "plugin_architecture",
+              "available": true,
+              "events": 7,
+              "buckets": 2,
+              "windowEvents": 7,
+              "queryElapsedMs": 48
+            }
+          ]
+        },
+        "diagnostics": []
+      },
+      {
+        "runtime": "prod",
+        "exitCode": 0,
+        "receipt": {
+          "runtime": "prod",
+          "product": "workspace",
+          "readOnly": true,
+          "results": [
+            {
+              "component": "pcr",
+              "available": true,
+              "coverage": [
+                "pcr",
+                "ce",
+                "cvm"
+              ],
+              "events": 100,
+              "buckets": 6,
+              "windowEvents": 343,
+              "queryElapsedMs": 329
+            },
+            {
+              "component": "ce",
+              "available": true,
+              "coverage": [
+                "pcr",
+                "ce",
+                "cvm"
+              ],
+              "events": 100,
+              "buckets": 6,
+              "windowEvents": 347,
+              "queryElapsedMs": 106
+            },
+            {
+              "component": "cvm",
+              "available": true,
+              "coverage": [
+                "pcr",
+                "ce",
+                "cvm"
+              ],
+              "events": 100,
+              "buckets": 11,
+              "windowEvents": 1972,
+              "queryElapsedMs": 221
+            }
+          ]
+        },
+        "diagnostics": []
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "exitCode": 0,
+        "receipt": {
+          "runtime": "gastro-oceanica",
+          "product": "gastro-oceanica",
+          "readOnly": true,
+          "results": [
+            {
+              "component": "cvm",
+              "available": true,
+              "coverage": [
+                "cvm"
+              ],
+              "events": 1,
+              "buckets": 1,
+              "windowEvents": 1,
+              "queryElapsedMs": 292
+            }
+          ]
+        },
+        "diagnostics": []
+      },
+      {
+        "runtime": "rumo",
+        "exitCode": 0,
+        "receipt": {
+          "runtime": "rumo",
+          "product": "rumo",
+          "readOnly": true,
+          "results": [
+            {
+              "component": "pcr",
+              "available": true,
+              "coverage": [
+                "pcr",
+                "ce",
+                "cvm"
+              ],
+              "events": 0,
+              "buckets": 0,
+              "windowEvents": 0,
+              "queryElapsedMs": 281
+            },
+            {
+              "component": "ce",
+              "available": true,
+              "coverage": [
+                "pcr",
+                "ce",
+                "cvm"
+              ],
+              "events": 0,
+              "buckets": 0,
+              "windowEvents": 0,
+              "queryElapsedMs": 31
+            },
+            {
+              "component": "cvm",
+              "available": true,
+              "coverage": [
+                "pcr",
+                "ce",
+                "cvm"
+              ],
+              "events": 1,
+              "buckets": 1,
+              "windowEvents": 1,
+              "queryElapsedMs": 24
+            }
+          ]
+        },
+        "diagnostics": []
+      }
+    ]
+  },
+  "limitations": [
+    "A execução do SQL local nos quatro bancos operacionais não comprova ativação da nova extensão nas APIs já em execução.",
+    "Os períodos sem eventos preservam ausência de amostra.",
+    "Registro PCR fora de manifesto e resolução CE que falhe antes da captura ainda sem recibo próprio.",
+    "Duração primária da resolução CE, disponibilidade dos provedores de plugins e novas observações PCE na API ativa ainda sem comprovação.",
+    "Forge ativo conserva versão histórica do plugin local-tools; DSR operacional parcial."
+  ]
+}

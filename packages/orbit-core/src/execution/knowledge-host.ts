@@ -3,7 +3,7 @@ import type {KnowledgeSemanticCandidates} from './knowledge-semantics';
 import {canonicalContextJson,hashContextValue,hashContextText,type ContextManifest,type ContextObject,type ContextSource,type ContextManifestIdentity} from './context-manifest';
 import {ProjectRegistry,type Project,type DemandKnowledgeIdentity,stringList,projectReferenceDeclarations} from './project-registry';
 import {redactContext} from './security';
-import {compilerPolicyForManifest} from './context-compiler-host';
+import {compilerPolicyForEnvironment} from '../application/context-compiler-policy';
 import type {ContextCompilerPolicy} from './context-compiler';
 import {defaultKnowledgeRetrievalPolicy,type KnowledgeCandidate,type KnowledgeRetrievalPolicy,type SemanticSelection,knowledgeQueryFromCard,knowledgeCompileInputs,knowledgeRetrievalMetadata} from '../application/knowledge-retrieval';
 import type {LexicalRetrievalObservation} from '../ports/knowledge-observation';
@@ -12,7 +12,7 @@ import {assertFunctionalCatalogScope,assertKnowledgeRecordReference,functionalCa
 import {historicalKnowledgeRequest,type HistoricalKnowledgeRequest,type HistoricalKnowledgeContextResult} from './knowledge-history-contract';
 import type {DatabasePort} from '../database-port';
 import {embeddingModelKnown} from '../domain/embedding-models';
-import {orbitContextRuntime} from '../orbit-architecture';
+import {orbitContextRuntime} from '../runtime-identity';
 import {buildKnowledgeGraph,knowledgeRelationKinds,traverseKnowledgeGraph,type KnowledgeGraph,type KnowledgeGraphEntity,type KnowledgeRelation} from './knowledge-graph';
 import {posix} from 'node:path';
 import type {AgentKnowledgeSelector} from './agent-resolution-policy';
@@ -123,7 +123,7 @@ export function knowledgePolicyForManifest(manifest:ContextManifest|null,env:Nod
  const captured=manifest?.configuration.knowledgeRetrieval;
  if(captured===undefined)return null;
  if(!captured||typeof captured!=='object'||Array.isArray(captured)||captured.schemaVersion!==1||!captured.policy||typeof captured.policy!=='object'||Array.isArray(captured.policy))throw new Error('Contrato de recuperação capturado inválido.');
- const current=knowledgePolicyFromHost(compilerPolicyForManifest(manifest,env),env);
+ const current=knowledgePolicyFromHost(compilerPolicyForEnvironment(manifest,env),env);
  if(!current||canonicalContextJson(current)!==canonicalContextJson(captured.policy))throw new Error('A política de recuperação do host mudou; reconciliação necessária.');
  return current;
 }

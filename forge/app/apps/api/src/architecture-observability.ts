@@ -1,7 +1,8 @@
+import {componentEvidenceCtes,componentEvidenceSelect,isComponentEvidenceComponent,componentEvidenceSupportsProduct,componentEvidenceComponents,componentEvidenceSchema,type ComponentEvidencePayload} from './component-evidence';
 import {runtimeResourceHistory,normalizeRuntimeResourceHistory,type RuntimeResourceHistory} from './runtime-resource-history';
-import {captureRuntimeResources,globalRuntimeResourceScope,normalizeRuntimeResources,type RuntimeResourceSample,contextTransferEventsSql,compactionWindowCtes,normalizeCompactionCounters,normalizeRetrievalCounters,mergeRemoteResourceCounters,connectionMeasurements,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,normalizeConnectionWindow,budgetWindowCtes,normalizeBudgetWindow,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,retrievalObservationEventsSql,retrievalWindowCtes,modelBudgetEventsSql,recoveryEventsSql,modelCostReceiptsCtes,normalizeModelCostReceipt,type ModelCostReceipt,operationalAgentEventsSql,isObservabilityComponent,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql,integrationTransportEventsSql,integrationTransportWindowCtes,isObservedIntegrationComponent,integrationComponentInProduct,normalizeIntegrationCounters} from './product-observability-contract';
+import {captureRuntimeResources,globalRuntimeResourceScope,normalizeRuntimeResources,type RuntimeResourceSample,contextTransferEventsSql,compactionWindowCtes,normalizeCompactionCounters,normalizeRetrievalCounters,mergeRemoteResourceCounters,connectionMeasurements,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,normalizeConnectionWindow,budgetWindowCtes,normalizeBudgetWindow,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,retrievalObservationEventsSql,retrievalWindowCtes,modelBudgetEventsSql,recoveryEventsSql,modelCostReceiptsCtes,normalizeModelCostReceipt,type ModelCostReceipt,operationalAgentEventsSql,isObservabilityComponent,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql,integrationTransportEventsSql,integrationTransportWindowCtes,isObservedIntegrationComponent,integrationComponentInProduct,normalizeIntegrationCounters,normalizeComponentEvidenceCounters} from './product-observability-contract';
 import type { Db } from './db';
-import {architectureOperationEventsSql,operationWindowCtes,localToolReceiptsCte,localToolEventsSql,type OperationCounters} from './architecture-operations';
+import {architectureOperationEventsSql,operationWindowCtes,localToolReceiptsCte,localToolEventsSql,type OperationCounters,architectureComponentReceiptsSql} from './architecture-operations';
 import {dsrEventsSql,dsrWindowCtes,type ReconciliationWindow} from './dsr-observability';
 
 export type ArchitectureProduct='forge'|'workspace'|'rumo'|'gastro-oceanica';
@@ -119,7 +120,7 @@ export async function architectureSnapshot(db: Db, cardId: string | null = null,
         ${observabilityScopeSql('forge',8,9,10,true,true)}
         AND ($7::text IS NULL OR product=$7::text)
     `;
-    const rows=await db.query<{events:SourceEvent[];metrics:SourceMetric[];connections:ConnectionWindowMetric[];modelCostReceipts:unknown[]}>(`
+    const rows=await db.query<{events:SourceEvent[];metrics:SourceMetric[];connections:ConnectionWindowMetric[];modelCostReceipts:unknown[];componentEvidence:ComponentEvidencePayload<SourceEvent,SourceMetric>}>(`
       WITH ${localToolReceiptsCte}, filtered AS MATERIALIZED (${observedSql}),
       ${modelCostReceiptsCtes('forge')},
       ${connectionWindowCtes()},
@@ -129,6 +130,7 @@ export async function architectureSnapshot(db: Db, cardId: string | null = null,
       ${dsrWindowCtes},
       ${operationWindowCtes},
       ${integrationTransportWindowCtes()},
+      ${componentEvidenceCtes('forge',observabilityScopeSql('forge',8,9,10,true,true),architectureComponentReceiptsSql())},
       recent AS (SELECT * FROM filtered ORDER BY observed_at DESC,id DESC LIMIT 100),
       bucketed AS (
         SELECT product,component,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,observed_at) AS bucket,
@@ -141,13 +143,16 @@ export async function architectureSnapshot(db: Db, cardId: string | null = null,
       SELECT (SELECT COALESCE(jsonb_agg(to_jsonb(recent) ORDER BY observed_at DESC,id DESC),'[]'::jsonb) FROM recent) AS events,
         (SELECT COALESCE(jsonb_agg(to_jsonb(bucketed)||CASE WHEN budget_buckets.budget IS NOT NULL THEN jsonb_build_object('budget',budget_buckets.budget) ELSE '{}'::jsonb END||CASE WHEN dsr_buckets.reconciliation IS NOT NULL THEN jsonb_build_object('reconciliation',dsr_buckets.reconciliation) ELSE '{}'::jsonb END||CASE WHEN operation_buckets.counters IS NOT NULL THEN jsonb_build_object('operationCounters',operation_buckets.counters) ELSE '{}'::jsonb END||CASE WHEN compaction_buckets.counters IS NOT NULL THEN jsonb_build_object('operationCounters',compaction_buckets.counters) ELSE '{}'::jsonb END||CASE WHEN retrieval_buckets.counters IS NOT NULL THEN jsonb_build_object('operationCounters',retrieval_buckets.counters) ELSE '{}'::jsonb END||CASE WHEN integration_buckets.counters IS NOT NULL THEN jsonb_build_object('operationCounters',integration_buckets.counters) ELSE '{}'::jsonb END ORDER BY bucketed.bucket,bucketed.product,bucketed.component),'[]'::jsonb) FROM bucketed LEFT JOIN budget_buckets ON bucketed.component='budget' AND budget_buckets.product=bucketed.product AND budget_buckets.bucket=bucketed.bucket LEFT JOIN dsr_buckets ON bucketed.component='dsr' AND bucketed.product='forge' AND dsr_buckets.bucket=bucketed.bucket LEFT JOIN operation_buckets ON operation_buckets.product=bucketed.product AND operation_buckets.component=bucketed.component AND operation_buckets.bucket=bucketed.bucket LEFT JOIN compaction_buckets ON bucketed.component='compactor' AND compaction_buckets.product=bucketed.product AND compaction_buckets.bucket=bucketed.bucket LEFT JOIN retrieval_buckets ON retrieval_buckets.component=bucketed.component AND retrieval_buckets.product=bucketed.product AND retrieval_buckets.bucket=bucketed.bucket LEFT JOIN integration_buckets ON integration_buckets.product=bucketed.product AND integration_buckets.component=bucketed.component AND integration_buckets.bucket=bucketed.bucket) AS metrics,
       ${connectionWindowSelect},
+      ${componentEvidenceSelect('forge')},
       (SELECT COALESCE(jsonb_agg(to_jsonb(cost) ORDER BY "observedAt" DESC,"eventId" DESC),'[]'::jsonb) FROM (SELECT * FROM model_cost_receipts ORDER BY "observedAt" DESC,"eventId" DESC LIMIT 100) cost) AS "modelCostReceipts"
     `,[cardId,runId,component,agent,model,hours,product,cardScope,operationMode,subsystem?observabilitySubsystems[subsystem]:null]);
-    const {events,metrics,connections=[],modelCostReceipts:rawCosts=[]}=rows[0]??{events:[],metrics:[],connections:[],modelCostReceipts:[]};
+    const {events:legacyEvents,metrics:legacyMetrics,connections=[],modelCostReceipts:rawCosts=[],componentEvidence}=rows[0]??{events:[],metrics:[],connections:[],modelCostReceipts:[],componentEvidence:undefined};
+    const events=[...legacyEvents,...(componentEvidence?.events??[])].sort((a,b)=>Date.parse(b.observed_at)-Date.parse(a.observed_at)||b.id.localeCompare(a.id)).slice(0,100);
+    const metrics=[...legacyMetrics,...(componentEvidence?.metrics??[])];
     const modelCostReceipts=rawCosts.map(row=>normalizeModelCostReceipt(row,'forge')).filter((row):row is ModelCostReceipt=>row!==null);
     const counts = events.reduce<Record<string,number>>((result,event)=>{result[event.component]=(result[event.component]||0)+1;return result},{});
     await history;
-    return {schema:'orbit-observability/1',status:'available' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,boardId,operationMode,subsystem,events,metrics,connections,modelCostReceipts,counts,source:'forge-db',countsAre:'sample' as const,resourceScope,runtimeResources,runtimeHistory};
+    return {schema:'orbit-observability/1',status:'available' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,boardId,operationMode,subsystem,events,metrics,connections,modelCostReceipts,counts,source:'forge-db',countsAre:'sample' as const,resourceScope,runtimeResources,runtimeHistory,componentEvidenceAvailable:!!componentEvidence};
   } catch {
     await history;
     return {schema:'orbit-observability/1',status:'unavailable' as const,observedAt,window,sampleLimit:100,cardId,runId,component,agent,model,product,hours,boardId,operationMode,subsystem,events:[],metrics:[] as SourceMetric[],connections:[] as ConnectionWindowMetric[],modelCostReceipts:[] as ModelCostReceipt[],counts:{},source:'forge-db',countsAre:'sample' as const,resourceScope,runtimeResources,runtimeHistory};
@@ -160,7 +165,7 @@ type RemoteProduct=Exclude<ArchitectureProduct,'forge'>;
 const sourceKey:Record<RemoteProduct,string>={workspace:'workspaceNative',rumo:'rumoNative','gastro-oceanica':'gastroNative'};
 
 /** Normalize bounded signed sources. Unknown fields and sensitive payloads never reach Workspace. */
-function normalizedSource(product:RemoteProduct,remote:unknown):{events:SourceEvent[];metrics:SourceMetric[]|null;connections:ConnectionWindowMetric[]|null;modelCostReceipts:ModelCostReceipt[]|null;runtimeResource:RuntimeResourceSample|null;runtimeHistory:RuntimeResourceHistory|null}|null{
+function normalizedSource(product:RemoteProduct,remote:unknown,extended=false):{events:SourceEvent[];metrics:SourceMetric[]|null;connections:ConnectionWindowMetric[]|null;modelCostReceipts:ModelCostReceipt[]|null;runtimeResource:RuntimeResourceSample|null;runtimeHistory:RuntimeResourceHistory|null}|null{
   const source=remote&&typeof remote==='object'&&!Array.isArray(remote)?remote as Record<string,unknown>:null;
   if(source?.schema!=='orbit-observability-source/1'||source.product!==product||!Array.isArray(source.events)||source.events.length>100)return null;
   const events:SourceEvent[]=[];
@@ -168,7 +173,7 @@ function normalizedSource(product:RemoteProduct,remote:unknown):{events:SourceEv
     if(!value||typeof value!=='object'||Array.isArray(value))return null;
     const event=value as Record<string,unknown>;
     if(event.product!==product||typeof event.id!=='string'||!event.id.startsWith(product+'_')||event.id.length>110||
-      !isObservabilityComponent(event.component)||isObservedIntegrationComponent(event.component)&&!integrationComponentInProduct(event.component,product)||typeof event.phase!=='string'||event.phase.length>100||typeof event.status!=='string'||event.status.length>100||
+      !isObservabilityComponent(event.component)||isComponentEvidenceComponent(event.component)!==extended||isObservedIntegrationComponent(event.component)&&!integrationComponentInProduct(event.component,product)||typeof event.phase!=='string'||event.phase.length>100||typeof event.status!=='string'||event.status.length>100||
       typeof event.observed_at!=='string'||!Number.isFinite(Date.parse(event.observed_at))||
       ['card_id','run_id','project_id','agent','model','effort','step_id'].some(key=>event[key]!==null&&event[key]!==undefined&&(typeof event[key]!=='string'||event[key].length>100))||
       ['card_revision','duration_ms','attempt','exit_code'].some(key=>event[key]!==null&&event[key]!==undefined&&(!Number.isInteger(event[key])||Math.abs(Number(event[key]))>1_000_000_000)))return null;
@@ -199,7 +204,7 @@ function normalizedSource(product:RemoteProduct,remote:unknown):{events:SourceEv
   for(const value of source.metrics){
     if(!value||typeof value!=='object'||Array.isArray(value))return null;
     const row=value as Record<string,unknown>;
-    if(row.product!==product||!isObservabilityComponent(row.component)||typeof row.bucket!=='string'||!Number.isFinite(Date.parse(row.bucket))||
+    if(row.product!==product||!isObservabilityComponent(row.component)||isComponentEvidenceComponent(row.component)!==extended||typeof row.bucket!=='string'||!Number.isFinite(Date.parse(row.bucket))||
       ['events','failures','knownDurations'].some(key=>!Number.isSafeInteger(row[key])||Number(row[key])<0||Number(row[key])>1_000_000_000)||
       Number(row.failures)>Number(row.events)||Number(row.knownDurations)>Number(row.events)||
       row.averageDurationMs!==null&&(!Number.isSafeInteger(row.averageDurationMs)||Number(row.averageDurationMs)<0||Number(row.averageDurationMs)>1_000_000_000))return null;
@@ -210,36 +215,47 @@ function normalizedSource(product:RemoteProduct,remote:unknown):{events:SourceEv
     if(integration&&!integrationComponentInProduct(String(row.component),product))return null;
     const rawCounters=mergeRemoteResourceCounters(row.operationCounters,row.resourceCounters,Number(row.events),String(row.component));
     if(row.resourceCounters!==undefined&&!rawCounters)return null;
-    const operationCounters=rawCounters===undefined?null:row.component==='compactor'?normalizeCompactionCounters(rawCounters,Number(row.events)):retrieval?normalizeRetrievalCounters(rawCounters,Number(row.events),row.component as 'lexical'|'semantic'):integration?normalizeIntegrationCounters(rawCounters,Number(row.events),String(row.component)):null;
-    if((row.component==='compactor'||retrieval||integration)&&row.operationCounters!==undefined&&!operationCounters)return null;
+    const operationCounters=extended?normalizeComponentEvidenceCounters(rawCounters,Number(row.events),String(row.component)):rawCounters===undefined?null:row.component==='compactor'?normalizeCompactionCounters(rawCounters,Number(row.events)):retrieval?normalizeRetrievalCounters(rawCounters,Number(row.events),row.component as 'lexical'|'semantic'):integration?normalizeIntegrationCounters(rawCounters,Number(row.events),String(row.component)):null;
+    if(extended&&!operationCounters||(row.component==='compactor'||retrieval||integration)&&row.operationCounters!==undefined&&!operationCounters)return null;
     metrics.push({product,component:String(row.component),bucket:row.bucket,events:Number(row.events),failures:Number(row.failures),knownDurations:Number(row.knownDurations),averageDurationMs:row.averageDurationMs===null?null:Number(row.averageDurationMs),...(budget?{budget}:{}),...(operationCounters?{operationCounters}:{})});
   }
   return {events,metrics,connections,modelCostReceipts,runtimeResource,runtimeHistory};
 }
 
 export function mergeProductSnapshots(local:Awaited<ReturnType<typeof architectureSnapshot>>,responses:Partial<Record<RemoteProduct,unknown>>){
-  const requested:RemoteProduct[]=local.product&&local.product!=='forge'?[local.product]:local.product==='forge'?[]:['workspace','rumo','gastro-oceanica'];
+  const requestedProducts:RemoteProduct[]=local.product&&local.product!=='forge'?[local.product]:local.product==='forge'?[]:['workspace','rumo','gastro-oceanica'];
+  const requested=requestedProducts.filter(product=>!isComponentEvidenceComponent(local.component)||componentEvidenceSupportsProduct(local.component,product));
   const sourceStatus:Record<string,string>={};
   const metricSourceStatus:Record<string,string>={};
+  const componentEvidenceSourceStatus:Record<string,string>=Object.fromEntries(requestedProducts.filter(product=>!requested.includes(product)).map(product=>[sourceKey[product],'not-applicable']));
   const connectionSourceStatus:Record<string,string>={};
   const runtimeResources:Partial<Record<ArchitectureProduct,RuntimeResourceSample|null>>=local.resourceScope==='global'?{...local.runtimeResources}:{};
   const runtimeHistory:Partial<Record<ArchitectureProduct,RuntimeResourceHistory|null>>=local.resourceScope==='global'?{...local.runtimeHistory}:{};
   const statuses:string[]=[];
   const collected:SourceEvent[]=[];
   const metrics:SourceMetric[]=[],connections:ConnectionWindowMetric[]=[],modelCostReceipts:ModelCostReceipt[]=[];
-  if(local.product!=='rumo'&&local.product!=='gastro-oceanica'){sourceStatus.forge=local.status;metricSourceStatus.forge=local.status;connectionSourceStatus.forge=local.status;statuses.push(local.status);if(local.status==='available'){collected.push(...local.events);metrics.push(...local.metrics);connections.push(...local.connections);modelCostReceipts.push(...local.modelCostReceipts)}}
+  if(local.product!=='rumo'&&local.product!=='gastro-oceanica'){sourceStatus.forge=local.status;metricSourceStatus.forge=local.status;componentEvidenceSourceStatus.forge=('componentEvidenceAvailable' in local&&local.componentEvidenceAvailable)?'available':'unavailable';connectionSourceStatus.forge=local.status;statuses.push(local.status);if(local.status==='available'){collected.push(...local.events);metrics.push(...local.metrics);connections.push(...local.connections);modelCostReceipts.push(...local.modelCostReceipts)}}
   for(const product of requested){
     const source=normalizedSource(product,responses[product]);
+    const extension=source?(responses[product] as {componentEvidence?:unknown}).componentEvidence:undefined;
+    const payload=extension&&typeof extension==='object'&&!Array.isArray(extension)?extension as Record<string,unknown>:null;
+    const expectedComponents=componentEvidenceComponents.filter(component=>componentEvidenceSupportsProduct(component,product));
+    const declared=Array.isArray(payload?.components)?payload.components:[];
+    const validCoverage=declared.length===expectedComponents.length&&expectedComponents.every(component=>declared.includes(component));
+    const extended=payload?.schema===componentEvidenceSchema&&Object.keys(payload).length===4&&validCoverage?normalizedSource(product,{schema:'orbit-observability-source/1',product,events:payload.events,metrics:payload.metrics},true):null;
+    const additional=extended&&extended.events.every(row=>expectedComponents.includes(row.component))&&extended.metrics?.every(row=>expectedComponents.includes(row.component))?extended:null;
+    componentEvidenceSourceStatus[sourceKey[product]]=additional?.metrics?'available':'unavailable';
     if(local.resourceScope==='global'){runtimeResources[product]=source?.runtimeResource??null;runtimeHistory[product]=source?.runtimeHistory??null;}
-    const status=source?'available':'unavailable';sourceStatus[sourceKey[product]]=status;metricSourceStatus[sourceKey[product]]=source?.metrics?'available':'unavailable';connectionSourceStatus[sourceKey[product]]=source?.connections?'available':'unavailable';statuses.push(status);
+    const status=source&&(!isComponentEvidenceComponent(local.component)||additional?.metrics)?'available':'unavailable';sourceStatus[sourceKey[product]]=status;metricSourceStatus[sourceKey[product]]=(isComponentEvidenceComponent(local.component)?additional?.metrics:source?.metrics)?'available':'unavailable';connectionSourceStatus[sourceKey[product]]=source?.connections?'available':'unavailable';statuses.push(status);
+    if(additional?.metrics){collected.push(...additional.events);metrics.push(...additional.metrics);}
     if(source){collected.push(...source.events);if(source.metrics)metrics.push(...source.metrics);if(source.connections)connections.push(...source.connections);if(source.modelCostReceipts)modelCostReceipts.push(...source.modelCostReceipts)}
   }
   const unique=new Map<string,SourceEvent>();
   for(const event of collected)unique.set(`${event.product}:${event.id}`,event);
   const events=[...unique.values()].sort((a,b)=>Date.parse(String(b.observed_at))-Date.parse(String(a.observed_at))||b.id.localeCompare(a.id)).slice(0,100);
   const counts=events.reduce<Record<string,number>>((result,event)=>{result[event.component]=(result[event.component]||0)+1;return result},{});
-  const status=statuses.every(item=>item==='available')?'available' as const:statuses.some(item=>item==='available')?'partial' as const:'unavailable' as const;
-  return {...local,status,events,metrics,connections,modelCostReceipts:modelCostReceipts.sort((a,b)=>Date.parse(b.observedAt)-Date.parse(a.observedAt)||b.eventId.localeCompare(a.eventId)).slice(0,100),counts,source:'federated-signed-sources',sourceStatus,metricSourceStatus,connectionSourceStatus,connectionCoverage:Object.keys(connectionMeasurements),runtimeResources,runtimeHistory};
+  const status=statuses.length&&statuses.every(item=>item==='available')?'available' as const:statuses.some(item=>item==='available')?'partial' as const:'unavailable' as const;
+  return {...local,status,events,metrics,connections,modelCostReceipts:modelCostReceipts.sort((a,b)=>Date.parse(b.observedAt)-Date.parse(a.observedAt)||b.eventId.localeCompare(a.eventId)).slice(0,100),counts,source:'federated-signed-sources',sourceStatus,metricSourceStatus,componentEvidenceSourceStatus,connectionSourceStatus,connectionCoverage:Object.keys(connectionMeasurements),runtimeResources,runtimeHistory};
 }
 
 /** Compatibility helper for the existing Workspace-only tests and callers. */
