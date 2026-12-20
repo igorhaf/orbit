@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T06:26:59.661825+00:00",
+  "gitBase": "8a7ec96c",
+  "versions": {
+    "core": "1.19.238",
+    "observability": "1.0.52",
+    "prompts": "1.0.50"
+  },
+  "diagnostic": {
+    "signedBefore": [
+      {
+        "round": 1,
+        "product": "rumo",
+        "error": "TimeoutError",
+        "elapsedMs": 20004
+      },
+      {
+        "round": 1,
+        "product": "gastro-oceanica",
+        "status": 200,
+        "elapsedMs": 331,
+        "events": 0,
+        "metricBuckets": 0
+      },
+      {
+        "round": 2,
+        "product": "rumo",
+        "error": "TimeoutError",
+        "elapsedMs": 20001
+      },
+      {
+        "round": 2,
+        "product": "gastro-oceanica",
+        "status": 200,
+        "elapsedMs": 154,
+        "events": 0,
+        "metricBuckets": 0
+      },
+      {
+        "round": 3,
+        "product": "rumo",
+        "status": 200,
+        "elapsedMs": 1921,
+        "events": 0,
+        "metricBuckets": 0
+      },
+      {
+        "round": 3,
+        "product": "gastro-oceanica",
+        "status": 200,
+        "elapsedMs": 33,
+        "events": 0,
+        "metricBuckets": 0
+      },
+      {
+        "round": 4,
+        "product": "rumo",
+        "status": 200,
+        "elapsedMs": 436,
+        "events": 0,
+        "metricBuckets": 0
+      },
+      {
+        "round": 4,
+        "product": "gastro-oceanica",
+        "status": 200,
+        "elapsedMs": 30,
+        "events": 0,
+        "metricBuckets": 0
+      }
+    ],
+    "signedAfterExistingSupervisorReload": [
+      {
+        "round": 1,
+        "product": "rumo",
+        "status": 200,
+        "elapsedMs": 994,
+        "events": 0,
+        "metricBuckets": 0
+      },
+      {
+        "round": 1,
+        "product": "gastro-oceanica",
+        "status": 200,
+        "elapsedMs": 128,
+        "events": 0,
+        "metricBuckets": 0
+      },
+      {
+        "round": 2,
+        "product": "rumo",
+        "status": 200,
+        "elapsedMs": 124,
+        "events": 0,
+        "metricBuckets": 0
+      },
+      {
+        "round": 2,
+        "product": "gastro-oceanica",
+        "status": 200,
+        "elapsedMs": 120,
+        "events": 0,
+        "metricBuckets": 0
+      },
+      {
+        "round": 3,
+        "product": "rumo",
+        "status": 200,
+        "elapsedMs": 124,
+        "events": 0,
+        "metricBuckets": 0
+      },
+      {
+        "round": 3,
+        "product": "gastro-oceanica",
+        "status": 200,
+        "elapsedMs": 123,
+        "events": 0,
+        "metricBuckets": 0
+      },
+      {
+        "round": 4,
+        "product": "rumo",
+        "status": 200,
+        "elapsedMs": 136,
+        "events": 0,
+        "metricBuckets": 0
+      },
+      {
+        "round": 4,
+        "product": "gastro-oceanica",
+        "status": 200,
+        "elapsedMs": 121,
+        "events": 0,
+        "metricBuckets": 0
+      }
+    ],
+    "databaseReadOnlyProfiles": [
+      {
+        "runtime": "gastro-oceanica",
+        "exitCode": 0,
+        "receipt": {
+          "product": "gastro-oceanica",
+          "setting": {
+            "jit": "on",
+            "cost": "100000",
+            "version": "180007"
+          },
+          "results": [
+            {
+              "jit": "default",
+              "elapsedMs": 89,
+              "statements": [
+                {
+                  "kind": "main",
+                  "elapsedMs": 33,
+                  "planningMs": 16.36,
+                  "executionMs": 1.923,
+                  "jit": null,
+                  "planRows": 1,
+                  "totalCost": 9664.21
+                },
+                {
+                  "kind": "resources",
+                  "elapsedMs": 5
+                }
+              ],
+              "resultHash": "279bf8afa212463b3c490552da7e01646b1e5a3957d4db22e978b7b0c0be7135",
+              "events": 0,
+              "metrics": 0
+            },
+            {
+              "jit": "off",
+              "elapsedMs": 49,
+              "statements": [
+                {
+                  "kind": "main",
+                  "elapsedMs": 20,
+                  "planningMs": 13.206,
+                  "executionMs": 0.989,
+                  "jit": null,
+                  "planRows": 1,
+                  "totalCost": 9664.21
+                },
+                {
+                  "kind": "resources",
+                  "elapsedMs": 3
+                }
+              ],
+              "resultHash": "279bf8afa212463b3c490552da7e01646b1e5a3957d4db22e978b7b0c0be7135",
+              "events": 0,
+              "metrics": 0
+            }
+          ],
+          "identical": true
+        },
+        "diagnostics": []
+      },
+      {
+        "runtime": "rumo",
+        "exitCode": 0,
+        "receipt": {
+          "product": "rumo",
+          "setting": {
+            "jit": "on",
+            "cost": "100000",
+            "version": "180007"
+          },
+          "results": [
+            {
+              "jit": "default",
+              "elapsedMs": 167,
+              "statements": [
+                {
+                  "kind": "metadata",
+                  "elapsedMs": 1
+                },
+                {
+                  "kind": "main",
+                  "elapsedMs": 41,
+                  "planningMs": 17.906,
+                  "executionMs": 2.457,
+                  "jit": null,
+                  "planRows": 1,
+                  "totalCost": 17142.24
+                },
+                {
+                  "kind": "resources",
+                  "elapsedMs": 4
+                },
+                {
+                  "kind": "marketplace",
+                  "elapsedMs": 4
+                }
+              ],
+              "resultHash": "e6c998aa4f9dd679d7a3fb6ae221d1854056b7e1654005b36cff4123e494bff0",
+              "events": 0,
+              "metrics": 0
+            },
+            {
+              "jit": "off",
+              "elapsedMs": 57,
+              "statements": [
+                {
+                  "kind": "metadata",
+                  "elapsedMs": 0
+                },
+                {
+                  "kind": "main",
+                  "elapsedMs": 22,
+                  "planningMs": 14.653,
+                  "executionMs": 1.242,
+                  "jit": null,
+                  "planRows": 1,
+                  "totalCost": 17142.24
+                },
+                {
+                  "kind": "resources",
+                  "elapsedMs": 3
+                },
+                {
+                  "kind": "marketplace",
+                  "elapsedMs": 2
+                }
+              ],
+              "resultHash": "e6c998aa4f9dd679d7a3fb6ae221d1854056b7e1654005b36cff4123e494bff0",
+              "events": 0,
+              "metrics": 0
+            }
+          ],
+          "identical": true
+        },
+        "diagnostics": []
+      }
+    ],
+    "existingSupervisorObservations": {
+      "rumo": [
+        "03:04:54 compilação pendente",
+        "03:15:35 falha de build com instância anterior mantida",
+        "03:15:36 nova compilação",
+        "03:19:49 API recarregada automaticamente pelo supervisor existente"
+      ],
+      "timezone": "America/Recife",
+      "pidBefore": 2958591,
+      "pidAfter": 2981194
+    },
+    "conclusion": "A consulta SQL atual em leitura levou dezenas de milissegundos e não ativou JIT; os dois timeouts reais do Rumo coincidiram com o período de recompilação e troca do processo. Depois da recarga os oito pedidos assinados foram aprovados. Não houve reinício manual de serviços ou alteração de parâmetros PostgreSQL.",
+    "dsrV48AfterReload": {
+      "state": "DESIRED_CHECKS_ALIGNED",
+      "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "discrepancies": [],
+      "observabilityEvidence": {
+        "status": "available",
+        "observedAt": "2026-12-20T06:20:40.694Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-20T06:20:40.694Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-20T06:20:40.694Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-20T06:20:40.694Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-20T06:20:40.694Z"
+          }
+        ]
+      }
+    }
+  },
+  "signedComponentSources": {
+    "firstAttempt": [
+      {
+        "product": "workspace",
+        "component": "pcr",
+        "status": 200,
+        "elapsedMs": 966,
+        "schema": "orbit-component-evidence/1",
+        "coverage": [
+          "pcr",
+          "ce",
+          "cvm"
+        ],
+        "events": 100,
+        "metricEvents": 343,
+        "counterNames": [
+          "pcrCapturedReferences",
+          "pcrAvailableReferences",
+          "pcrUnavailableReferences"
+        ]
+      },
+      {
+        "product": "workspace",
+        "component": "ce",
+        "status": 200,
+        "elapsedMs": 95,
+        "schema": "orbit-component-evidence/1",
+        "coverage": [
+          "pcr",
+          "ce",
+          "cvm"
+        ],
+        "events": 100,
+        "metricEvents": 347,
+        "counterNames": [
+          "ceResolvedContexts",
+          "ceRevalidations",
+          "ceUnavailableContexts",
+          "ceAdditionalRetrievals",
+          "ceIncompatibleContexts",
+          "ceAdditionalRetrievalFailures"
+        ]
+      },
+      {
+        "product": "workspace",
+        "component": "cvm",
+        "status": 200,
+        "elapsedMs": 83,
+        "schema": "orbit-component-evidence/1",
+        "coverage": [
+          "pcr",
+          "ce",
+          "cvm"
+        ],
+        "events": 100,
+        "metricEvents": 1972,
+        "counterNames": [
+          "cvmBaseChanges",
+          "cvmBaseRevisions",
+          "cvmFacetChanges",
+          "cvmFacetRevisions"
+        ]
+      },
+      {
+        "product": "rumo",
+        "component": "pcr",
+        "error": "TypeError",
+        "elapsedMs": 5
+      },
+      {
+        "product": "rumo",
+        "component": "ce",
+        "error": "TypeError",
+        "elapsedMs": 2
+      },
+      {
+        "product": "rumo",
+        "component": "cvm",
+        "error": "TypeError",
+        "elapsedMs": 2
+      },
+      {
+        "product": "gastro-oceanica",
+        "component": "cvm",
+        "status": 200,
+        "elapsedMs": 63,
+        "schema": "orbit-component-evidence/1",
+        "coverage": [
+          "cvm"
+        ],
+        "events": 1,
+        "metricEvents": 1,
+        "counterNames": [
+          "cvmBaseChanges",
+          "cvmBaseRevisions"
+        ]
+      }
+    ],
+    "stableAttempt": [
+      {
+        "product": "workspace",
+        "component": "pcr",
+        "status": 200,
+        "elapsedMs": 181,
+        "schema": "orbit-component-evidence/1",
+        "coverage": [
+          "pcr",
+          "ce",
+          "cvm"
+        ],
+        "events": 100,
+        "metricEvents": 343,
+        "counterNames": [
+          "pcrCapturedReferences",
+          "pcrAvailableReferences",
+          "pcrUnavailableReferences"
+        ]
+      },
+      {
+        "product": "workspace",
+        "component": "ce",
+        "status": 200,
+        "elapsedMs": 293,
+        "schema": "orbit-component-evidence/1",
+        "coverage": [
+          "pcr",
+          "ce",
+          "cvm"
+        ],
+        "events": 100,
+        "metricEvents": 347,
+        "counterNames": [
+          "ceResolvedContexts",
+          "ceRevalidations",
+          "ceUnavailableContexts",
+          "ceAdditionalRetrievals",
+          "ceIncompatibleContexts",
+          "ceAdditionalRetrievalFailures"
+        ]
+      },
+      {
+        "product": "workspace",
+        "component": "cvm",
+        "status": 200,
+        "elapsedMs": 72,
+        "schema": "orbit-component-evidence/1",
+        "coverage": [
+          "pcr",
+          "ce",
+          "cvm"
+        ],
+        "events": 100,
+        "metricEvents": 1972,
+        "counterNames": [
+          "cvmBaseChanges",
+          "cvmBaseRevisions",
+          "cvmFacetChanges",
+          "cvmFacetRevisions"
+        ]
+      },
+      {
+        "product": "rumo",
+        "component": "pcr",
+        "status": 200,
+        "elapsedMs": 64,
+        "schema": "orbit-component-evidence/1",
+        "coverage": [
+          "pcr",
+          "ce",
+          "cvm"
+        ],
+        "events": 0,
+        "metricEvents": 0,
+        "counterNames": []
+      },
+      {
+        "product": "rumo",
+        "component": "ce",
+        "status": 200,
+        "elapsedMs": 42,
+        "schema": "orbit-component-evidence/1",
+        "coverage": [
+          "pcr",
+          "ce",
+          "cvm"
+        ],
+        "events": 0,
+        "metricEvents": 0,
+        "counterNames": []
+      },
+      {
+        "product": "rumo",
+        "component": "cvm",
+        "status": 200,
+        "elapsedMs": 51,
+        "schema": "orbit-component-evidence/1",
+        "coverage": [
+          "pcr",
+          "ce",
+          "cvm"
+        ],
+        "events": 1,
+        "metricEvents": 1,
+        "counterNames": [
+          "cvmBaseChanges",
+          "cvmBaseRevisions"
+        ]
+      },
+      {
+        "product": "gastro-oceanica",
+        "component": "cvm",
+        "status": 200,
+        "elapsedMs": 49,
+        "schema": "orbit-component-evidence/1",
+        "coverage": [
+          "cvm"
+        ],
+        "events": 1,
+        "metricEvents": 1,
+        "counterNames": [
+          "cvmBaseChanges",
+          "cvmBaseRevisions"
+        ]
+      }
+    ],
+    "result": "Sete consultas assinadas a PCR/CE/CVM nos três produtos retornaram 200 e a extensão orbit-component-evidence/1. As fontes sem registros retornaram contagens zero, sem simular tráfego."
+  },
+  "implementation": {
+    "supervisor": "A aquisição exclusiva flock precede a leitura da revisão de código do build. Mudanças enquanto a compilação espera o lock entram na mesma compilação; mudanças durante o build invalidam a revisão conforme antes. O descritor permanece aberto no supervisor e é herdado pelo comando npm, preservando exclusividade. As duas verificações de fila ativa continuam obrigatórias.",
+    "transport": "Forge mede o tempo de ida e volta de cada solicitação às fontes, durações locais e estados de transporte (resposta, recusa, indisponibilidade). A extensão é metadado aditivo, sem mensagens privadas. A CLI valida o formato; DSR preserva a observação conhecida por fonte e Workspace exibe a latência da última consulta. A disponibilidade semântica de dados continua definida pelo validador de fontes.",
+    "files": [
+      "packages/orbit-core/src/dev-watch-core.mjs",
+      "forge/app/apps/api/dev-watch.spec.ts",
+      "forge/app/apps/api/src/product-observability-client.ts",
+      "forge/app/apps/api/src/main.ts",
+      "tools/orbit/observability.mjs",
+      "tools/orbit/preflight.mjs",
+      "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx"
+    ]
+  },
+  "validation": {
+    "supervisor": {
+      "passed": 4,
+      "failed": 0,
+      "realFlock": true
+    },
+    "tooling": {
+      "passed": 18,
+      "failed": 0
+    },
+    "postgres18": {
+      "passed": 25,
+      "failed": 0,
+      "isolated": true
+    },
+    "typescript": {
+      "forgeApi": "passed",
+      "workspaceWeb": "passed"
+    },
+    "registry": {
+      "flows": 25,
+      "projection": "passed"
+    },
+    "architecture": {
+      "cycleGate": "passed",
+      "boundaryGate": "passed",
+      "nodes": 4490,
+      "unclassified": 317
+    }
+  },
+  "limitations": [
+    "O supervisor existente recarregou automaticamente os produtos conforme sua configuração; novos supervisores precisam carregar a correção quando o ciclo de vida for autorizado.",
+    "As novas medições de latência da federação foram validadas na implementação e em testes, mas a API Forge em execução continua com a versão anterior.",
+    "A comparação JIT on/off usou uma consulta aquecida na segunda execução; isso não prova ganho causal de desativar JIT.",
+    "A redução de builds redundantes foi demonstrada pelo cenário de revisões enquanto aguardam lock. Economia de tempo/CPU em operação ainda não foi medida."
+  ]
+}

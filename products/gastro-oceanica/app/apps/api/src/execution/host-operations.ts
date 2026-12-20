@@ -1,3 +1,6 @@
+import type {ExecutionWorkspaceHost} from '../ports/workspace-write-lease';
+import type {ExecutionContextHost} from '../ports/execution-context-host';
+import type {ContextOperationObserver} from '../ports/context-operation-observer';
 import type {IsolatedExecutionContext} from '../ports/execution-isolation';
 import type {ContextManifest} from './context-manifest';
 import type {ContextCompilerPolicy} from './context-compiler';
@@ -28,6 +31,9 @@ export interface ExecutionHostOperations {
   knowledgeRuntime:KnowledgeRuntime;
   operationalMemory:OperationalMemoryReader;
   cardContexts:CardContextReader;
+  contextObservations:ContextOperationObserver;
+  contextHost:ExecutionContextHost;
+  workspaceHost:ExecutionWorkspaceHost;
   runs:RunStore;
   workspaceRuns:WorkspaceRunStore;
   readDevelopmentSnapshot(cardId:string):Promise<DevelopmentFacetSnapshot|null>;

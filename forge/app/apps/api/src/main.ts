@@ -93,7 +93,7 @@ import {architectureRunBinding,linkArchitectureRun} from './architecture-run-lin
 import {recordArchitectureObservation} from './architecture-operations';
 import {recordDsrObservation} from './dsr-observability';
 import {callWorkspaceGateway} from './execution/forge-run-service-client';
-import {readProductObservability} from './product-observability-client';
+import {readProductObservability,observeProductSourceRead} from './product-observability-client';
 import { BrandingController } from './branding';
 import { NestFactory } from '@nestjs/core';
 import {readFile} from 'node:fs/promises';
@@ -1108,12 +1108,17 @@ async function bootstrap() {
           await access.require(actor.id,'monitoring.read');
           const {cardId=null,runId=null,...sourceFilters}=request.filters;
           const filters={...sourceFilters,boardId:typeof boardId==='string'?boardId:null,product:product==='forge'?'forge' as const:product==='workspace'?'workspace' as const:product==='rumo'?'rumo' as const:product==='gastro-oceanica'?'gastro-oceanica' as const:null};
-          const local=architectureSnapshot(db,cardId,runId,filters);
-          if(filters.product==='forge')return local;
+          const localStarted=performance.now();
+          const local=architectureSnapshot(db,cardId,runId,filters).then(snapshot=>({snapshot,observation:{elapsedMs:Math.round(performance.now()-localStarted),status:snapshot.status==='available'?'received' as const:'unavailable' as const}}));
+          if(filters.product==='forge'){
+            const {snapshot,observation}=await local;
+            return {...snapshot,sourceReadObservations:{forge:observation}};
+          }
           const sourceRequest={actorEmail:request.actorEmail,...request.filters};
           const products=(filters.product?[filters.product]:['workspace','rumo','gastro-oceanica'] as const).filter(product=>!isComponentEvidenceComponent(filters.component)||componentEvidenceSupportsProduct(filters.component,product));
-          const sources=Promise.all(products.map(async product=>[product,await (product==='workspace'?callWorkspaceGateway({...sourceRequest,operation:'observability_read'},5_000):readProductObservability(product,sourceRequest)).catch(()=>null)] as const));
-          return mergeProductSnapshots(await local,Object.fromEntries(await sources));
+          const sources=Promise.all(products.map(async product=>[product,await observeProductSourceRead(()=>product==='workspace'?callWorkspaceGateway({...sourceRequest,operation:'observability_read'},5_000):readProductObservability(product,sourceRequest))] as const));
+          const [localResult,remoteResults]=await Promise.all([local,sources]);
+          return {...mergeProductSnapshots(localResult.snapshot,Object.fromEntries(remoteResults.map(([product,result])=>[product,result.response]))),sourceReadObservations:{...(!filters.product||filters.product==='workspace'?{forge:localResult.observation}:{}),...Object.fromEntries(remoteResults.map(([product,result])=>[product,result.observation]))}};
         }
         return app.get(CodexIdeService).gateway(payload);
       },

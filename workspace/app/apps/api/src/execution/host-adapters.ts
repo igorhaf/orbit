@@ -1,3 +1,10 @@
+import {discoveryConfiguration} from './discovery-journal';
+import {captureIsolationRequest,validateIsolationRequest,withIsolatedCheckout} from './isolated-checkout';
+import {withWorkspaceWriteLease} from './workspace-coordinator';
+import {captureFileScope} from './file-scope';
+import {cardContextBridgePolicyFromHost,contextBridgePolicyForManifest,bridgeConfiguration,openContextBridge} from './context-bridge-host';
+import {captureExecutionDiscoveries,readExecutionDiscoveries} from './discovery-journal-host';
+import {createContextOperationObserver} from '../infrastructure/context-operation-observations';
 import {contextCompilerPolicyFromHost,compilerPolicyForManifest} from './context-compiler-host';
 import {runProjectChecks} from './project-checks';
 import {withIsolatedExecution} from './isolated-execution-policy';
@@ -26,6 +33,9 @@ export function composeExecutionHostOperations(db:DatabasePort):ExecutionHostOpe
     knowledgeRuntime,
     operationalMemory:createOperationalMemoryReader(db),
     cardContexts:createCardContextReader(db),
+    contextObservations:createContextOperationObserver(db),
+    contextHost:{cardBridgePolicy:cardContextBridgePolicyFromHost,bridgePolicyForManifest:contextBridgePolicyForManifest,bridgeConfiguration,openBridge:openContextBridge,discoveryConfiguration,captureDiscoveries:captureExecutionDiscoveries,readDiscoveries:readExecutionDiscoveries},
+    workspaceHost:{captureIsolation:captureIsolationRequest,validateIsolation:validateIsolationRequest,withIsolatedCheckout:(identity,callback)=>withIsolatedCheckout(db,identity,callback),withWriteLease:(request,callback)=>withWorkspaceWriteLease(db,request,callback),captureFileScope},
     runs:new RunRepository(db),
     workspaceRuns:new WorkspaceRunRepository(db),
     readDevelopmentSnapshot:cardId=>readDevelopmentSnapshot(db,cardId),

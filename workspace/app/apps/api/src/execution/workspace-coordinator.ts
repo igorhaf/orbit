@@ -1,5 +1,7 @@
+import type {WorkspaceWriteLease,WorkspaceWriteLeaseRequest} from '../ports/workspace-write-lease';
+export type {WorkspaceWriteLease,WorkspaceWriteLeaseRequest} from '../ports/workspace-write-lease';
 import {AsyncLocalStorage} from 'node:async_hooks';
-import {ChildProcess,execFile} from 'node:child_process';
+import {execFile} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
 import {constants} from 'node:fs';
 import {FileHandle,open,realpath,stat,statfs,readFile,mkdir,readdir,unlink,lstat,link} from 'node:fs/promises';
@@ -16,8 +18,6 @@ const directory=()=>`/tmp/orbit-write-coordination-${process.getuid?.()}`;
 type Resource={path:string;dev:number;ino:number};
 type Client={query:(sql:string,params?:unknown[])=>Promise<{rows:Record<string,unknown>[]}>;on:(event:'error',listener:(error:Error)=>void)=>unknown;removeListener:(event:'error',listener:(error:Error)=>void)=>unknown;release:(destroy?:boolean)=>void};
 type Database={pool:{connect:()=>Promise<Client>}};
-export type WorkspaceWriteLeaseRequest={queue:string;runId:string;cardId:string|null;projectId:string;projectRoot:string;workingDirectory?:string;signal?:AbortSignal;onState?:(state:string)=>void};
-export interface WorkspaceWriteLease {owner:string;resource:string;signal:AbortSignal;assertActive():Promise<void>;descriptors():number[];trackProcess(child:ChildProcess):void;poison(reason:string):void}
 export function currentWorkspaceWriteLease(){return storage.getStore()}
 export async function assertWorkspaceWriteCoverage(path:string){const lease=storage.getStore();if(!lease)throw new WorkspaceCoordinationError('Proteção compartilhada ausente.');await lease.assertActive();const target=await realpath(path);if(!(coverage.get(lease)||[]).some(root=>contains(root.path,target)))throw new WorkspaceCoordinationError('A operação está fora da área física protegida.');}
 export class WorkspaceCoordinationError extends Error{constructor(message:string,readonly code='WORKSPACE_COORDINATION_CONFLICT'){super(message);this.name='WorkspaceCoordinationError'}}

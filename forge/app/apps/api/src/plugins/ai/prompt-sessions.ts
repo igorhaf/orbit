@@ -1,3 +1,4 @@
+import {observeContextResolution} from '../../infrastructure/context-operation-observations';
 import {knowledgeRuntime} from '../../execution/knowledge-runtime';
 import {CardPromptConfiguration,effectiveCardPromptSettings,requireCommentPromptSettings,promptProjectName,promptUuid} from '../prompts/card-prompt-configuration';
 import {listPromptProjectDirectories,createPromptProjectDirectory,resolvePromptLocalPath} from '../prompts/prompt-project-directories';
@@ -20,7 +21,7 @@ import {cardChecklistPrompt,cardConversationPrompt,cardExecutionGuidance,cardIma
 import {discoveryConfiguration} from '../../execution/discovery-journal';
 import {knowledgePolicyFromHost,knowledgePolicyForManifest,prepareProjectKnowledge,semanticSelectionForManifest,reviewedAgentKnowledge,withAgentKnowledgeSource} from '../../execution/knowledge-host';
 import {type KnowledgeRetrievalPolicy} from '../../execution/knowledge-retrieval';
-import {contextBridgePolicyFromHost,contextBridgePolicyForManifest,bridgeConfiguration,type ContextBridgeHostPolicy} from '../../execution/context-bridge-host';
+import {readPromptBridgePolicy,contextBridgePolicyFromHost,contextBridgePolicyForManifest,bridgeConfiguration,type ContextBridgeHostPolicy} from '../../execution/context-bridge-host';
 import {type ContextCompilerPolicy} from '../../execution/context-compiler';
 import {contextCompilerPolicyFromHost,compilerPolicyForManifest} from '../../execution/context-compiler-host';
 import {ContextManifestRepository,ContextSource,StoredContextManifest,compareContextManifest,hashContextText} from '../../execution/context-manifest';
@@ -335,7 +336,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
       try{return planCardPrompt({config:project.config,action,stage:resume?'prompt-resume':initialQuestion?'prompt-question':'prompt',model,catalog,material,writeScope:initialQuestion?[]:writeScope,compilerPolicy,previousRouting:previousRoute,previousAttempts,budgetEnabled:useBudget})}
       catch(error){return fail(errorMessage(error),409);}
     };
-    const collectContext=async(captured=false,approvedRoot?:string,observationRunId?:string):Promise<{sources:ContextSource[];configuration:ReturnType<typeof contextJson>;assemblyPolicy:string;prompt:string}>=>{
+    const collectContext=async(captured=false,approvedRoot?:string,observationRunId?:string):Promise<{sources:ContextSource[];configuration:ReturnType<typeof contextJson>;assemblyPolicy:string;prompt:string}>=>observeContextResolution(this.db,{projectId:currentProject.id,queue:'card_ai_runs',cardId,cardRevision:card.card_revision,runId:observationRunId},async()=>{
       if(!this.projectRegistry||!this.pluginRegistry)throw new Error('Registries de contexto indisponíveis.');
       if(!this.pluginRegistry.isEnabled('prompts'))throw new Error('O plugin Prompts foi desativado durante a execução.');
       const registered=await this.projectRegistry.get(currentProject.id,userId);
@@ -374,7 +375,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
         return withAgentKnowledgeSource({projects:this.projectRegistry!,project:selectedProject,user:userId,workspaceId:activeCard.workspace_id,permissions},currentSources,principal?.knowledge);
       };
       if(compilerPolicy){
-        const compiled=await compileCardPromptContext({material,sources,compilerPolicy,readCompilerPolicy:contextCompilerPolicyFromHost,turn:compilationTurn,bridgePolicy,
+        const compiled=await compileCardPromptContext({material,sources,compilerPolicy,readCompilerPolicy:contextCompilerPolicyFromHost,readBridgePolicy:readPromptBridgePolicy,turn:compilationTurn,bridgePolicy,
           retrieve:async()=>knowledgePolicy?prepareProjectKnowledge({knowledgeRuntime,projects:this.projectRegistry!,project:selectedProject,user:userId,scope:{...scope,runId:observationRunId??scope.runId},permissions:configured?.permissions??[],compilerPolicy,policy:knowledgePolicy,card:activeCard,db:this.db,semanticSelection}):null,
           memory:()=>retrieveOperationalMemory(this.db,scope,memorySelection),
           completeSources:agentKnowledgeSources});
@@ -383,7 +384,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
       }
       if(bridgePolicy===undefined)bridgePolicy=contextBridgePolicyFromHost(undefined);
       return {sources:await agentKnowledgeSources(sources),configuration:promptConfiguration(routePrompt(selectedProject,prompt),collaboration),assemblyPolicy:'orbit-prompt-sessions/1',prompt};
-    };
+    });
     let preparedContext:Awaited<ReturnType<typeof collectContext>>|undefined;
     if(traceEnabled){
       preparedContext=await collectContext(true);

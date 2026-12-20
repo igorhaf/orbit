@@ -136,22 +136,22 @@
       "pluginIds": [
         "cards"
       ],
-      "statement": "Forge agrega observações de conexão a partir dos recibos persistidos, preservando os filtros autorizados e as medições ausentes. Recebe metadados das fontes assinadas e rejeita conexões não reconhecidas ou duplicadas; os corpos da execução não cruzam a fronteira de observabilidade. As fontes assinadas fornecem recursos atuais dos processos de API somente no escopo global. O painel calcula CPU entre amostras contínuas e taxas médias por conexão na janela solicitada. A CLI mede CPU do seu processo em operações observadas de estado, impacto e conhecimento. O OAM soma essas medições por componente, separadas de CPU de API e dos recibos Linux de subprocessos. O processo dedicado da CLI também informa o pico de RSS desde a inicialização e, em Linux, os contadores de I/O local no intervalo. O painel retorna o maior pico de RSS e soma os contadores de I/O conhecidos. O OAM soma os hashes de trechos recalculados e reaproveitados nas indexações do OKE. O percentual no Workspace usa somente recibos com os dois contadores observados.",
+      "statement": "Forge agrega observações de conexão a partir dos recibos persistidos, preservando os filtros autorizados e as medições ausentes. Recebe metadados das fontes assinadas e rejeita conexões não reconhecidas ou duplicadas; os corpos da execução não cruzam a fronteira de observabilidade. As fontes assinadas fornecem recursos atuais dos processos de API somente no escopo global. O painel calcula CPU entre amostras contínuas e taxas médias por conexão na janela solicitada. A CLI mede CPU do seu processo em operações observadas de estado, impacto e conhecimento. O OAM soma essas medições por componente, separadas de CPU de API e dos recibos Linux de subprocessos. O processo dedicado da CLI também informa o pico de RSS desde a inicialização e, em Linux, os contadores de I/O local no intervalo. O painel retorna o maior pico de RSS e soma os contadores de I/O conhecidos. O OAM soma os hashes de trechos recalculados e reaproveitados nas indexações do OKE. O percentual no Workspace usa somente recibos com os dois contadores observados. Forge mede a duração da leitura de cada fonte assinada, distingue transporte recebido, recusado ou indisponível e expõe esse estado junto à validação de métricas.",
       "sources": [
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 447,
-          "sha256": "f6d4e77e5cab18fe4d041eb0747b6144eef1ada64b58cc899d6e63ecf56669ba"
+          "line": 443,
+          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d"
         },
         {
           "path": "forge/app/apps/api/src/architecture-observability.ts",
-          "line": 179,
-          "sha256": "0468e798246385038784b05cf0b9173bf30b51ff33634f22d986301d4f41b46d"
+          "line": 183,
+          "sha256": "e1553e33f5cfb509ef7836a688625b557fba393051a661dbf8b6c475b4eddd97"
         },
         {
           "path": "tools/orbit/architecture-observation.mjs",
-          "line": 56,
-          "sha256": "cbb07aaf9658c4e02677eff803ee2464f57ab5920b7c9fcff977652d854ad494"
+          "line": 57,
+          "sha256": "75778b3aa1e796c03654e69e9b6a3aab701528660629ba8c0335df423dc08985"
         }
       ]
     },
@@ -190,8 +190,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 429,
-          "sha256": "f6d4e77e5cab18fe4d041eb0747b6144eef1ada64b58cc899d6e63ecf56669ba"
+          "line": 430,
+          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d"
         },
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
@@ -215,8 +215,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 174,
-          "sha256": "76e6f7608d25be811184c324f9f6907596960167183bc68782e92f04f73400fd"
+          "line": 172,
+          "sha256": "eda93f476fea4bf8bec98c6378d6bf4f76667a2f7ed5196fce1bbb12f11af703"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.controller.ts",
@@ -324,8 +324,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 891,
-          "sha256": "76e6f7608d25be811184c324f9f6907596960167183bc68782e92f04f73400fd"
+          "line": 889,
+          "sha256": "eda93f476fea4bf8bec98c6378d6bf4f76667a2f7ed5196fce1bbb12f11af703"
         },
         {
           "path": "packages/orbit-core/src/execution/execution-decision.ts",
@@ -334,8 +334,8 @@
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 177,
-          "sha256": "f6d4e77e5cab18fe4d041eb0747b6144eef1ada64b58cc899d6e63ecf56669ba"
+          "line": 178,
+          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d"
         }
       ]
     },
@@ -354,8 +354,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 142,
-          "sha256": "76e6f7608d25be811184c324f9f6907596960167183bc68782e92f04f73400fd"
+          "line": 140,
+          "sha256": "eda93f476fea4bf8bec98c6378d6bf4f76667a2f7ed5196fce1bbb12f11af703"
         },
         {
           "path": "packages/orbit-core/src/execution/agent-resolution.ts",
@@ -374,8 +374,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
-          "line": 35,
-          "sha256": "88360aa3e8c5ca58217934c72b814897e04bb5ea18d8287971fdb8c58191c477"
+          "line": 39,
+          "sha256": "10eaea1d91aca899147ce1a617bcdae6c2336c2d5415c1f5f53655280c0ed171"
         }
       ]
     },
@@ -404,13 +404,13 @@
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 1049,
-          "sha256": "76e6f7608d25be811184c324f9f6907596960167183bc68782e92f04f73400fd"
+          "line": 1047,
+          "sha256": "eda93f476fea4bf8bec98c6378d6bf4f76667a2f7ed5196fce1bbb12f11af703"
         },
         {
           "path": "forge/app/apps/api/src/architecture-operations.ts",
-          "line": 101,
-          "sha256": "781ca7c98375a1970a7fba6af4f796bd8ccb1de0705b67d68d89e8492740a874"
+          "line": 148,
+          "sha256": "8943ca8988160c7802728a52019915ba743fb78955e05e6762696c8d63a0c5c7"
         },
         {
           "path": "packages/orbit-core/src/execution/process-resource-contract.ts",
@@ -438,8 +438,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
-          "line": 116,
-          "sha256": "88360aa3e8c5ca58217934c72b814897e04bb5ea18d8287971fdb8c58191c477"
+          "line": 120,
+          "sha256": "10eaea1d91aca899147ce1a617bcdae6c2336c2d5415c1f5f53655280c0ed171"
         }
       ]
     },
@@ -511,7 +511,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 89,
-          "sha256": "f6d4e77e5cab18fe4d041eb0747b6144eef1ada64b58cc899d6e63ecf56669ba"
+          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d"
         }
       ]
     },
@@ -536,7 +536,7 @@
         {
           "path": "packages/orbit-observability/src/contract.ts",
           "line": 87,
-          "sha256": "f6d4e77e5cab18fe4d041eb0747b6144eef1ada64b58cc899d6e63ecf56669ba"
+          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d"
         },
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
@@ -580,8 +580,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 213,
-          "sha256": "76e6f7608d25be811184c324f9f6907596960167183bc68782e92f04f73400fd"
+          "line": 211,
+          "sha256": "eda93f476fea4bf8bec98c6378d6bf4f76667a2f7ed5196fce1bbb12f11af703"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-semantics.ts",
@@ -625,13 +625,13 @@
         },
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
-          "line": 122,
-          "sha256": "88360aa3e8c5ca58217934c72b814897e04bb5ea18d8287971fdb8c58191c477"
+          "line": 126,
+          "sha256": "10eaea1d91aca899147ce1a617bcdae6c2336c2d5415c1f5f53655280c0ed171"
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",
-          "line": 610,
-          "sha256": "f6d4e77e5cab18fe4d041eb0747b6144eef1ada64b58cc899d6e63ecf56669ba"
+          "line": 617,
+          "sha256": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d"
         }
       ]
     },

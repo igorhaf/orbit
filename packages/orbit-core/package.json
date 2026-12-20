@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.231",
+  "version": "1.19.238",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -2127,6 +2127,22 @@
       {
         "source": "src/ports/knowledge-runtime.ts",
         "target": "apps/api/src/ports/knowledge-runtime.ts"
+      },
+      {
+        "source": "src/infrastructure/context-operation-observations.ts",
+        "target": "apps/api/src/infrastructure/context-operation-observations.ts"
+      },
+      {
+        "source": "src/ports/context-operation-observer.ts",
+        "target": "apps/api/src/ports/context-operation-observer.ts"
+      },
+      {
+        "source": "src/ports/workspace-write-lease.ts",
+        "target": "apps/api/src/ports/workspace-write-lease.ts"
+      },
+      {
+        "source": "src/ports/execution-context-host.ts",
+        "target": "apps/api/src/ports/execution-context-host.ts"
       }
     ]
   }

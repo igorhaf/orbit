@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "rumo",
+  "key": "card-prompt-policy",
+  "revision": 33,
+  "previousDigest": "7bc61ef591437cb8726179c6644925b25370e72cc2550ccfb9a10ec648045bed",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-20T06:11:48.725Z",
+  "contentHash": "9a00eee6d05b64bc63f65beec19e8c64d74de8fbbba8a0d78894499a3870f289",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g001-context-host-boundary-rumo-card-prompt-policy",
+    "mode": "implementation",
+    "reviewFingerprint": "627159b74249df27c59722d8f2f59b9bc884c1bf6c5e76efb42a48d8a33477f4",
+    "reviewedAt": "2026-12-20T06:11:47.740Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "377dd631988b651e15723467662ce03e7e7270e18550df50e5c686798fef2257",
+    "requirementsHash": "304f959a5f70a417cd735e37959de1d9cb0a5bc52827c15ae18eda26120911e0",
+    "acceptanceHash": "78d7941a56f8be53672caf06620b4b8bc38a026ae2200ac8431b4b4b192cf443",
+    "limitationsHash": "e4fa6daf72cd46a5ad8827add893bb7e9c2c9e7470266916d3f7f99476355b43",
+    "checks": [
+      {
+        "id": "c7e1d064-bb2c-4069-80e5-cb041f4e40a5",
+        "evidenceHash": "d199ba18d9d0b617b86e32dc3fdc742fc3474321ff72b0c9924a2c267122b799",
+        "executedAt": "2026-12-20T06:11:47.727Z",
+        "sourceFingerprint": "c187174c3107e6a1b61ff1c9794ff7fa8288ba00464ef08b3e7a67774e20a3c2",
+        "status": "passed"
+      }
+    ],
+    "commit": "8a7ec96c29e59964ff63c6b77f0ec717c044b5d3",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/context-technical-state.ts",
+      "hash": "ea472761e301b78317ec5ab01035dd6a4a88a457769567b6a575a3e42f1bb68f",
+      "previousHash": "ea472761e301b78317ec5ab01035dd6a4a88a457769567b6a575a3e42f1bb68f",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/token-budget.ts",
+      "hash": "cdf2a07a824cfd607e48bc05591406791a485b4e125f19e86e66f20e1f317e8d",
+      "previousHash": "6ef2b1881b7d7e6070df7de92a4c8c2d13b5beaafb826d776cc327c017c1b89c",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/orbit-architecture-prompt.ts",
+      "hash": "04d92e703010c19134db8899411831865995781d8e42331fc0355da3a9ff1b69",
+      "previousHash": "952d89f5cd585da04966536339f712e18e98827a2313a30a8e591cbcc18427d4",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai-port.ts",
+      "hash": "370b9a55ccefa22f3fc61043adf69fdac725ed9341450bcb131b342f8bf07d42",
+      "previousHash": "366fc1c2a09680162fd917721e7c52cce3eae7bdfb4aed618915e473944af517",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+      "hash": "c89270e71b47a7d11ae6c9a6eaa690fa97ff3fea90b01e0ffb52a30a86ace9ba",
+      "previousHash": "ad2d7be990ef4c9368bce8bcf89f1f099658015e0f4ce28ec51db1f89ee897d9",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "ec571bfa5564f57a3a3dcd149dbc0d4fa10a02b5c7741e7e9a663a6dbbea2f9d",
+      "previousHash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/sql/migrations/323_prompt_turn_usage.sql",
+      "hash": "c8a5a8a03651fa37ead0470c2b32e2fbc121f7839f54eef4fedbe2fbf868b8ae",
+      "previousHash": "c8a5a8a03651fa37ead0470c2b32e2fbc121f7839f54eef4fedbe2fbf868b8ae",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "hash": "d9cded5250e06a4984abd2c4fe8f9b4a4584ea0aadc6f7234e767c86ef1a6ec0",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
+      "hash": "b304fa68b421ef0fabd0277ae5e3653833c6537bbad5f5fd571d7e65e47b8b56",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-policy.ts",
+      "hash": "9a9c228e68216e37ff89ec8e621116684003b799a5600c359b82c27c9cf48dea",
+      "previousHash": "12be36136ea72f7b1efc1b9add6e033cc38353b129540eabc5819154c41db48c",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-queue.ts",
+      "hash": "ce32dfba121cfe16d3f5e0c784dff3022072660b12a74fa0c018e731bb1de393",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-store.ts",
+      "hash": "99aba6633e93dd8659c80b0241958da32b60f2a57578fdfc6b5a3448c60ca89a",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "hash": "c2952c5018beaf61070407fa7300f5164f347996443be686b8d64f72adf2b947",
+      "previousHash": "9be132f20bbe716d2fa0e98aa2e887389d3f8964eb032a4f323f3337c0719920",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_ACCESS_CONTEXT_BOUNDARIES_EVIDENCE.json",
+      "hash": "30b09194cb228b7e58cc85b05f4dd4080d2439a834160c58bddda2e86d13f88a"
+    },
+    {
+      "path": "Data Doc/GOAL_001_AI_PORTS_EVIDENCE.json",
+      "hash": "a7c4ba7a7f1d1ad7062636cb7225ac5560d695e3b433de739cd199bc8ba61390"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+      "hash": "62c7ff36b27ce5c66843eba530eeae7e8e9d046efd3356584823172412c67343"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json",
+      "hash": "0705d6881459ff24010f8ffcb1188feef2e1a34ebb83fc928069d40cf3627c53"
+    },
+    {
+      "path": "Data Doc/GOAL_001_COMPONENT_EVIDENCE.json",
+      "hash": "bf75ffd81afa2a77f83ff633cd794207b71c86370d9a9cfb4224cc3f1fd17b96"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json",
+      "hash": "ab30b9fd14de5c6a80ffd0c0cbe115c871e48ef92dc826fd221292876e4fa98c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_HOST_BOUNDARIES_EVIDENCE.json",
+      "hash": "7fc925789d4d62314dbff0109e96b83e5778f3910ea1e9aa62036f39451a3972"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_OPERATION_OBSERVATIONS_EVIDENCE.json",
+      "hash": "ca9cfaad8823de4409a9a12d2fb6a03d9be0c7fdcef02cb05522f5dd220dbc94"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json",
+      "hash": "c2cb689b19b7a88f55897d3ac2a4ec56b8f0c8e551e733806d09ff350bbada19"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EXECUTION_PORTS_RECONCILIATION_EVIDENCE.json",
+      "hash": "9caf1a76dc4b08d6efc5a7d50cdad511b9e07303a0b17d1574a19a9c7ce5a430"
+    },
+    {
+      "path": "Data Doc/GOAL_001_HISTORICAL_MCP_REAL_COLLABORATION_EVIDENCE.json",
+      "hash": "30bcd2d4962b7cc065530373567b5b6aca7dd1f6dcb798bdcf976caa5cb976f2"
+    },
+    {
+      "path": "Data Doc/GOAL_001_HOST_AND_REVISION_BOUNDARIES_EVIDENCE.json",
+      "hash": "fe3a97c3ebe62a12142a9d89401cca14db0953e4b72fff6434745ddc79dd4bca"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json",
+      "hash": "925add671431bb264a38f1332e1acd12ffd66ed2e5cbccb8c27da0d1bc596bbd"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_TRANSPORT_OBSERVABILITY_EVIDENCE.json",
+      "hash": "03e191f5703f13b7a03e7cf800dd344001971984c86acf087193a5be930a7743"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTERACTIVE_CUMULATIVE_BUDGET_EVIDENCE.json",
+      "hash": "722aa0e45ebb6d3e9b768475c613a0bf769a6fc3f2dcf8aea3212d27b2fe0585"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json",
+      "hash": "328725daadc4e11c00a4a8d82c064e007e4a58eeb07e3ff1b60150597e7a7f75"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTERACTIVE_REAL_PROVIDER_EVIDENCE.json",
+      "hash": "98e403467cf4a2145cd2c94154b4482c0e80952678066f303cf5cd0acdad6b6d"
+    },
+    {
+      "path": "Data Doc/GOAL_001_KNOWLEDGE_PORTS_EVIDENCE.json",
+      "hash": "ceca7a6cecb57774c94f132d8af137cefb8639bfe7ec52641170163ea6bbaead"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+      "hash": "a65218f2f0271d605d2f64c953129429c7cd94ab4745d613fd5e5f93a57c67c3"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json",
+      "hash": "eebd532a08983dd91e4b25900e47e43ef7de5afd1d382b9c4f61812f03cce239"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json",
+      "hash": "9842237d5b7e246cf9d3826467264e54e32048cc5f16acbbe5e683521714e68b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json",
+      "hash": "cb57421c0615204810722a7f837cd7f6638e0ed63555ddb2ff60fc0ff185ae48"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_QUEUE_EVIDENCE.json",
+      "hash": "50ee6c4ab57092a8d2297c9b0b293ac82f5701e9e7e5b06b22fa74300b52bdba"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_RUN_STORAGE_EVIDENCE.json",
+      "hash": "77148a6497183de680bc2cb384780b3e3e360a017281ad709f9c1f751a08d3e1"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    },
+    {
+      "path": "Data Doc/GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json",
+      "hash": "2bfb40ea57409e048dc52d889f6a39998debd8813494b34279ab9ec87d1c457a"
+    },
+    {
+      "path": "Data Doc/GOAL_001_REGISTRY_LAYER_RECONCILIATION_EVIDENCE.json",
+      "hash": "bdbccc8c2d795e4627d5a9df7eceafdd406409ec5729c0b27e263a97782133cb"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json",
+      "hash": "00bff67d4b4235e3826134089ee506d65fc401108dd482675b47c4040d197db5"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json",
+      "hash": "c048c447b06b2a70c397f3065ab6f55658893c1ca73a50fd4bb58ab1a2728395"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
+      "hash": "5f5869b1aee152f1b3a28ec0e2f43db081335dad74441e46c3950b7907534b9f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json",
+      "hash": "55511a9874024d056c5b046edb1b9dadc2501b17ee6ae85016109463f7cc5120"
+    },
+    {
+      "path": "Data Doc/GOAL_001_TELEMETRY_THREAD_CPU_EVIDENCE.json",
+      "hash": "d8126eb18bc8963457924240bcdaaf99d9b424c0ef0fa1fc153d1ae566b7577f"
+    }
+  ],
+  "statements": [
+    "Rumo conserva sua execução textual assistiva, a autorização do provedor e os recibos de orçamento vinculados à revisão. As rotas históricas de prompt continuam sob as políticas do runtime, sem habilitar engenharia local de código. A prova histórica de consumo em PostgreSQL e os testes API do marco anterior mantêm suas limitações de provedor. O diagnóstico MCP compartilhado registra eventos iniciais de forma limitada e redigida. A colaboração real mediu dois recibos cumulativos. A política arquitetural admite MCP somente no modo compartilhado autorizado com lease, manifesto, identidade verificada e reserva. O modo isolado mantém MCP vazio.",
+    "O contrato de catálogo de modelos agora pertence ao Core e o provedor existente conserva o alias compatível. As funções operacionais e evidências anteriores são rastreáveis pela revisão anterior. O Rumo reutiliza fontes, blocos, merge de conhecimento e compilação do plugin Prompts, incluindo a correlação runId da recuperação. O replay de comentário é restrito ao autor. Os testes focais e de tipos passaram. Formatação de referências migrou para o caso de uso compartilhado, preservando seleção e dados.",
+    "O Rumo conserva o fluxo de prompt, com observação Git no adapter do host e referências de tecnologia, regras, funcionalidades e contratos na configuração do projeto. As regras operacionais existentes foram preservadas. Codex implementa as portas de IA e mantém aliases dos tipos públicos anteriores. Prompts depende de PromptExecutor e DTOs de Core. A preparação e a persistência permanecem sob a responsabilidade do host. A política de Prompts consulta o contrato de catálogo de modelos de Core.",
+    "O plano de orçamento captura a etapa utilizada pelas execuções técnicas, turnos de prompts e agentes operacionais. Limites específicos só restringem os limites globais, e o histórico acumulado e os recibos sem medição conservam sua autoridade. A prova focal verifica bloqueio, compatibilidade histórica e estágio do recibo. O coordenador delega persistência, propriedade do worker e bloqueio FIFO ao repositório. A publicação de comentários mantém a transação e o rollback comprovados no PostgreSQL.",
+    "A consulta global de observabilidade coleta memória e CPU reais dos quatro processos Node de API; consultas filtradas omitem medidas globais. O Workspace calcula CPU média entre amostras contínuas e taxas médias por conexão, com ausência explícita de medidas. A prova autenticada confirma quatro fontes e sete relações com recibos. Core 1.19.219 mantém o contrato anterior de assistência e adiciona o resultado opcional do pedido de interrupção ao recibo interativo. O estado registrado não substitui o evento terminal.",
+    "A assistência textual genérica usa o TBM por etapa assist-text e assist-untrusted-text, com estimativa textual, reserva e recibo de turnos completos/parciais. Políticas são configuráveis no ambiente e a ausência de consumo retorna desconhecido. A migração 327 preserva linhas antigas. Os turnos interativos do app-server ainda exigem conciliação. A agregação OAM de Forge, Workspace e Rumo integra recibos de assistência por janela e filtros. Cada fixture PostgreSQL observou três operações, uma medida, uma sem uso por bloqueio prévio e uma desconhecida bloqueada. As fontes operacionais ficaram disponíveis; Gastro não monta a assistência.",
+    "A assistência documental Rumo OLX recebe sete parágrafos pertinentes do contrato canônico revisado. O perfil explícito é aceito apenas no runtime Rumo e para texto documental sem ferramentas. Mudança de hash do contrato retorna automaticamente à política integral. A fixture entregou o mesmo pedido com 39.901 e 4.056 bytes, redução de 89,83%, sem medir tokens reais ou qualidade de modelo. O orçamento registra hashes e bytes da política entregue. Coleta de contexto dos prompts mede tentativas e falhas em Forge, Workspace e Rumo, sem mudar configuração contextual ou resultado.",
+    "O planejamento interativo Forge passou a usar o TBM na etapa interactive-planning, validando a estimativa textual visível e registrando diferenças de totais cumulativos do protocolo App Server com referência de thread e turno. Ausência de baseline permanece desconhecida, e consumo excedido solicita uma interrupção única. O gateway foi testado com transporte simulado; a medição de uma conversa real continua pendente. A política de assistência textual conserva suas etapas e limites.",
+    "O Context Compactor preserva material obrigatório e seleções já entregues, preenchendo a capacidade restante com recortes lexicais e ranqueamento semântico autorizado de trechos literais. A prova com modelo local real reduziu um bloco de 955 para 181 bytes estimados; a captura é reaplicada sem novas consultas ao provedor. A telemetria do manifesto persiste oito contadores de volume e método, com escopo filtrado. O requisito 21 foi validado e a cobertura principal avançou para 55/67.",
+    "O host Rumo usa o mesmo despachante de comentários com a chave durável e o controle de pausa. Os quatro casos da projeção, lint e typecheck passaram. A prova PostgreSQL compartilhada não requer fornecedor externo. A fonte nativa Rumo conserva o isolamento por produto e Card ao agregar recibos de calendário, navegador e OLX público. A montagem de contexto usa PluginCatalogPort, preservando a recuperação de manifesto e dependências. Recebe leitor de política atual do host e revalida antes de recuperar; material, critérios e resultados preservados nas fixtures. Expressão SQL de freshness passa à infraestrutura, preservando a consulta e os parâmetros das sessões. Hosts de prompt fornecem o leitor de política de compilação já utilizado, preservando a validação de continuidade.",
+    "O contrato de observabilidade incorpora I/O do processo como campo opcional compatível. O orçamento próprio de prompts permanece independente. A composição Rumo preserva os novos metadados globais junto aos recibos do marketplace. O Prompt Engine usa as funções de compilação de conhecimento diretamente da aplicação. A fachada de Prompts fornece a composição de conhecimento ao preparar o contexto. A política específica do host permanece ativa. A extensão versionada de evidências integra os cinco componentes e mantém agregados legados; validação estrita de contadores e escopo.",
+    "A função de assistência permite histórico cumulativo explícito com reserva ajustada ao saldo. O escopo de planejamento interativo pertence ao Forge; a validação de contratos compartilhados do Core 1.19.196 passou. Rumo usa as rotinas compartilhadas de projeto, configuração e histórico. Assistente e resolução de agentes conservam a configuração do produto. O contexto de prompts usa o tipo da porta de memória, preservando o retorno e a composição específica dos hosts.",
+    "Os recibos de recuperação contextual registram trabalho lexical e vetorial, cache, latência, volume, seleção, requisições e modelo E5. A prova E5 local e PostgreSQL descartável confirmou dois hits de cache e redução de duas para uma requisição na repetição, com impressão digital idêntica. A telemetria tem retenção operacional de 30 dias isolada dos manifestos e dados de negócio; as regras de seleção e autorização histórica permanecem verificadas. Leitor de política de Bridge fornecido pelo host, com a mesma revalidação de política capturada. Quatro hosts conectam o leitor da política do Bridge ao compilador comum.",
+    "O plugin Prompts 1.0.30 centraliza admissão, coordenação física, revalidação do contexto, streaming, finalização, cancelamento e resposta de prompts, compartilhados pelas quatro fachadas. A prova com PostgreSQL descartável confirmou admissão única, duas etapas da mesma sessão e manifestos, cancelamento anterior ao provedor e proteção de worker. As autorizações, seleção e configurações específicas continuam nos hosts, e Workspace preserva a execução remota. Colaboração linear registrada e homologação MCP externo ainda parciais.",
+    "O Rumo preserva as sete linhas da política documental reduzida revisada, com hash fonte atualizado; o executor compartilhado recebe colaboração somente por capacidade de host. Os 12 testes de política passaram. A fonte Rumo agrega recibos de integração em uma categoria determinística própria, filtrada pelo mesmo contrato de escopo. O contrato de prompts e orçamento não foi alterado. OAM normaliza CPU síncrona lexical e JSON em microssegundos e usa resourceCounters aditivo no contrato federado; recibos legados retêm valores desconhecidos.",
+    "A revisão 32 (7bc61ef591437cb8726179c6644925b25370e72cc2550ccfb9a10ec648045bed) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "42824cb8fa3daa6e48d240a9496f5193389060526ef9830dc66e6c71f08e5dc3"
+}

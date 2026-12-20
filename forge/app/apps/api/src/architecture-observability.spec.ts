@@ -587,13 +587,22 @@ test('component evidence projects persisted revisions, context and audit receipt
   const {Pool}=await import('pg');
   const {ContextManifestRepository,createContextManifest,hashContextText}=await import('./execution/context-manifest');
   const {validateArchitectureObservation}=await import('./architecture-operations');
+  const {observeContextCatalog,observeContextResolution}=await import('./infrastructure/context-operation-observations');
   const pool=new Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:3000}),client=await pool.connect();
   try{
     await client.query('BEGIN');
     for(const table of ['card_revisions','card_facet_revisions','card_successions','context_run_manifests','context_manifest_verifications','context_bridge_events','delivery_audit'])await client.query(`CREATE TEMP TABLE ${table} ON COMMIT DROP AS SELECT * FROM public.${table} WHERE false`);
     await client.query('ALTER TABLE context_run_manifests ALTER COLUMN created_at SET DEFAULT now()');
+    await client.query('CREATE TEMP TABLE context_operation_observations (LIKE public.context_operation_observations INCLUDING DEFAULTS INCLUDING CONSTRAINTS) ON COMMIT DROP');
     const [card,foreign,project,run,actor,bridge]=Array.from({length:6},()=>randomUUID());
     const db={query:async(sql:string,params:unknown[]=[]) => (await client.query(sql,params)).rows} as unknown as Db;
+    const catalog={resources:[{secret:'fixture-private-catalog'}],references:[{}]};
+    assert.equal(await observeContextCatalog(db,{projectId:project},()=>catalog),catalog);
+    await assert.rejects(()=>observeContextCatalog(db,{projectId:project},()=>{throw new Error('fixture-private-catalog-error');}),/fixture-private-catalog-error/);
+    const resolution={projectId:project,queue:'card_runs' as const,runId:run,cardId:card,cardRevision:2};
+    assert.equal(await observeContextResolution(db,resolution,async()=>42),42);
+    await assert.rejects(()=>observeContextResolution(db,resolution,async()=>{throw new Error('fixture-private-context-error');}),/fixture-private-context-error/);
+    await observeContextResolution(db,{...resolution,runId:'pending',cardId:foreign},async()=>true);
     for(const [id,revision] of [[card,1],[card,2],[foreign,1]])await client.query('INSERT INTO card_revisions(card_id,revision,created_at) VALUES($1,$2,now())',[id,revision]);
     await client.query("INSERT INTO card_facet_revisions(card_id,facet,revision,created_at) VALUES($1,'development',2,now())",[card]);
     await client.query('INSERT INTO card_successions(predecessor_id,predecessor_revision,successor_id,successor_revision,created_at) VALUES($1,2,$2,1,now())',[card,foreign]);
@@ -613,11 +622,12 @@ test('component evidence projects persisted revisions, context and audit receipt
     const filters={product:'forge' as const,hours:24,cardScope:[card]};
     const cvm=await architectureSnapshot(db,card,null,{...filters,component:'cvm'});assert.equal(cvm.status,'available');assert.equal(total(cvm,'cvmBaseRevisions'),2);assert.equal(total(cvm,'cvmBaseChanges'),1);assert.equal(total(cvm,'cvmFacetChanges'),1);assert.equal(total(cvm,'cvmSuccessionPredecessors'),1);assert.equal(total(cvm,'cvmDemandConflicts'),1);assert.equal(total(cvm,'cvmSuccessionSuccessors'),0);
     const pcr=await architectureSnapshot(db,card,run,{...filters,component:'pcr'});assert.equal(pcr.status,'available');assert.equal(total(pcr,'pcrCapturedReferences'),1);assert.equal(total(pcr,'pcrChangedReferences'),1);assert.equal(total(pcr,'pcrSourceQueries'),1);assert.equal(total(pcr,'pcrReferenceReads'),1);
-    const ce=await architectureSnapshot(db,card,run,{...filters,component:'ce'});assert.equal(ce.status,'available');assert.equal(total(ce,'ceResolvedContexts'),1);assert.equal(total(ce,'ceAdditionalRetrievals'),1);assert.equal(total(ce,'ceIncompatibleContexts'),1);assert.ok(ce.events.some(event=>event.phase==='additional_retrieval'&&event.duration_ms===500));
+    const globalPcr=await architectureSnapshot(db,null,null,{product:'forge',component:'pcr',hours:24});assert.equal(total(globalPcr,'pcrCatalogQueries'),2);assert.equal(total(globalPcr,'pcrCatalogFailures'),1);assert.equal(total(globalPcr,'pcrCatalogVisibleSources'),1);assert.equal(total(globalPcr,'pcrCatalogDeclaredReferences'),1);assert.equal(total(pcr,'pcrCatalogQueries'),0);
+    const ce=await architectureSnapshot(db,card,run,{...filters,component:'ce'});assert.equal(ce.status,'available');assert.equal(total(ce,'ceResolvedContexts'),1);assert.equal(total(ce,'ceAdditionalRetrievals'),1);assert.equal(total(ce,'ceIncompatibleContexts'),1);assert.equal(total(ce,'ceResolutionAttempts'),2);assert.equal(total(ce,'ceResolutionFailures'),1);assert.equal(total(ce,'ceResolutionSuccesses'),1);assert.equal(ce.events.filter(event=>event.phase==='resolution_attempt'&&event.duration_ms!==null).length,2);assert.ok(ce.events.some(event=>event.phase==='additional_retrieval'&&event.duration_ms===500));
     const pce=await architectureSnapshot(db,null,null,{component:'pce',product:'forge',hours:24});assert.equal(pce.status,'available');assert.equal(total(pce,'pceImpactAnalyses'),1);assert.equal(total(pce,'pceAffectedFiles'),3);assert.equal(total(pce,'pceSourceCycles'),2);assert.equal(total(pce,'pceDependencyEdges'),7);
     const plugins=await architectureSnapshot(db,null,null,{component:'plugin_architecture',product:'forge',hours:24});assert.equal(plugins.status,'available');assert.equal(total(plugins,'pluginAvailableCapabilities'),4);assert.equal(total(plugins,'pluginBlocked'),1);
     const denied=await architectureSnapshot(db,card,run,{...filters,cardScope:[foreign],component:'pcr'});assert.equal(denied.events.length,0);assert.equal(denied.metrics.length,0);
-    assert.doesNotMatch(JSON.stringify({cvm,pcr,ce,pce,plugins}),/fixture-private/);
+    assert.doesNotMatch(JSON.stringify({cvm,pcr,globalPcr,ce,pce,plugins}),/fixture-private/);
     const extension={schema:'orbit-component-evidence/1',components:['pcr','ce','cvm'],events:pcr.events.map(row=>({...row,product:'workspace',id:row.id.replace('forge_','workspace_')})),metrics:pcr.metrics.map(row=>({...row,product:'workspace'}))};
     const remote={schema:'orbit-observability-source/1',product:'workspace',events:[],metrics:[],componentEvidence:extension};
     const local=await architectureSnapshot(db,card,run,{product:'workspace',component:'pcr',hours:24});
@@ -625,4 +635,16 @@ test('component evidence projects persisted revisions, context and audit receipt
     const legacy=mergeProductSnapshots(local,{workspace:{schema:remote.schema,product:'workspace',events:[],metrics:[]}});assert.equal(legacy.componentEvidenceSourceStatus.workspaceNative,'unavailable');
     const invalid=mergeProductSnapshots(local,{workspace:{...remote,componentEvidence:{...extension,metrics:[{...extension.metrics[0],operationCounters:{arbitrary:{sum:1,known:1}}}]}}});assert.equal(invalid.componentEvidenceSourceStatus.workspaceNative,'unavailable');
   }finally{await client.query('ROLLBACK');client.release();await pool.end()}
+});
+
+test('signed source read receipts preserve elapsed time and classify failures without private diagnostics',async()=>{
+  const {observeProductSourceRead}=await import('./product-observability-client');
+  const {HttpException}=await import('@nestjs/common');
+  const payload={schema:'fixture'};
+  const received=await observeProductSourceRead(async()=>payload);
+  assert.equal(received.response,payload);assert.equal(received.observation.status,'received');assert.ok(received.observation.elapsedMs>=0);
+  const refused=await observeProductSourceRead(async()=>{throw new HttpException('fixture-private',403)});
+  assert.equal(refused.response,null);assert.equal(refused.observation.status,'refused');assert.equal(refused.observation.serviceStatus,403);
+  const unavailable=await observeProductSourceRead(async()=>{throw new Error('fixture-private')});
+  assert.equal(unavailable.response,null);assert.equal(unavailable.observation.status,'unavailable');assert.doesNotMatch(JSON.stringify([refused,unavailable]),/fixture-private/);
 });

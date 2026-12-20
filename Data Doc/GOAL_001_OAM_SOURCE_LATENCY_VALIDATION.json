@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T06:37:33.229381+00:00",
+  "coreGate": {
+    "status": "passed",
+    "testsPassed": 594,
+    "failed": 0,
+    "skipped": 4,
+    "receipt": {
+      "format": 1,
+      "status": "passed",
+      "timestamp": "2026-12-20T06:37:13.681Z",
+      "fingerprint": "a44edb819438e9028364a9883279d3414e421c19451539e5b4c1f910463412c9",
+      "versions": {
+        "core": "1.19.238",
+        "ui": "1.5.1",
+        "coreApi": {
+          "version": "1.0.1",
+          "pluginApiVersion": 1,
+          "releaseFormat": 1
+        }
+      },
+      "commitBase": "8a7ec96c29e59964ff63c6b77f0ec717c044b5d3"
+    },
+    "gastroLint": "passed",
+    "gastroBuild": "passed",
+    "priorRun": "Gate anterior aprovou todos os comandos antes da correção do lint que impedia a recarga Forge; reexecutado após a correção."
+  },
+  "focused": {
+    "supervisorPassed": 4,
+    "toolingPassed": 18,
+    "isolatedPostgresPassed": 25,
+    "planningBudgetPassed": 4,
+    "forgeApiTypeScript": "passed",
+    "workspaceWebTypeScript": "passed",
+    "forgeChangedFilesLint": "passed",
+    "workspaceChangedFilesLint": "passed"
+  },
+  "sharedReview": [
+    {
+      "reference": "dev/forge-codex-mcp-execution",
+      "revision": 38,
+      "digest": "79a6f3586825b808d6f15938015c51f6d627f9012291072f28d9a416f07604ec",
+      "path": "Data Doc/Knowledge Records/dev/forge-codex-mcp-execution/79a6f3586825b808d6f15938015c51f6d627f9012291072f28d9a416f07604ec.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "dev/prompt-engine-reconciliation",
+      "revision": 49,
+      "digest": "cb7f1a92b506baadc4ab8aed65876b9b4cbf0913666bdc9b1caaad7480c6aa0b",
+      "path": "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/cb7f1a92b506baadc4ab8aed65876b9b4cbf0913666bdc9b1caaad7480c6aa0b.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/budget-window-observability",
+      "revision": 35,
+      "digest": "551c95a2f78be9e6161a023056e5c79f4ff7646e145df4a7acae453f49d0cae4",
+      "path": "Data Doc/Knowledge Records/prod/budget-window-observability/551c95a2f78be9e6161a023056e5c79f4ff7646e145df4a7acae453f49d0cae4.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/workspace-engineering-console",
+      "revision": 44,
+      "digest": "f6fd72c7fee2f0d8ece5246db1122deed236e2f19c79a7ad5db3198175ab6850",
+      "path": "Data Doc/Knowledge Records/prod/workspace-engineering-console/f6fd72c7fee2f0d8ece5246db1122deed236e2f19c79a7ad5db3198175ab6850.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 57,
+      "digest": "e20707fbc0d180ce99e029b9843533b20331332e220634bbc30d978c4ef9c4b6",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/e20707fbc0d180ce99e029b9843533b20331332e220634bbc30d978c4ef9c4b6.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 74,
+      "digest": "ce4e568c47ba5665f8f3d2a918f83d884ebd91bacfe8c6175b2a978efba6ca15",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/ce4e568c47ba5665f8f3d2a918f83d884ebd91bacfe8c6175b2a978efba6ca15.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 78,
+      "digest": "513c27168a22e6631c3971fd6ba229ed82944b76fd8ed97863dff5aea48054fd",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/513c27168a22e6631c3971fd6ba229ed82944b76fd8ed97863dff5aea48054fd.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/knowledge-reconciliation",
+      "revision": 67,
+      "digest": "a086eebc98c4cc284c93b8c8a1f26dc9896990da74e29d3a1e4282e541e62e25",
+      "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/a086eebc98c4cc284c93b8c8a1f26dc9896990da74e29d3a1e4282e541e62e25.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/product-registry-health",
+      "revision": 12,
+      "digest": "ede195d3e5b557d461c546315b4c74bef08c28f747a8b37f5831e33d9176d5dc",
+      "path": "Data Doc/Knowledge Records/shared/product-registry-health/ede195d3e5b557d461c546315b4c74bef08c28f747a8b37f5831e33d9176d5dc.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/scaffold-inventory",
+      "revision": 55,
+      "digest": "6f26b579e1d087f220240b2e44a33525d588664dd39ae562b311774342d91905",
+      "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/6f26b579e1d087f220240b2e44a33525d588664dd39ae562b311774342d91905.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+      "revision": 60,
+      "digest": "a112900642bc968ab414696a7d3eecfbbef758c46cd6cd9e63711319f50a2b7f",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/a112900642bc968ab414696a7d3eecfbbef758c46cd6cd9e63711319f50a2b7f.json",
+      "status": "reviewed"
+    }
+  ],
+  "functionalReview": {
+    "products": {
+      "schemaVersion": 1,
+      "records": [
+        {
+          "runtime": "prod",
+          "path": "Data Doc/Knowledge Records/prod/functional-catalog/a532c314c15fa01584dd69d5066cde2d01fc5aea221c3c85713d2957943eb154.json",
+          "revision": 73,
+          "digest": "a532c314c15fa01584dd69d5066cde2d01fc5aea221c3c85713d2957943eb154",
+          "sources": 83,
+          "context": 5
+        },
+        {
+          "runtime": "rumo",
+          "path": "Data Doc/Knowledge Records/rumo/functional-catalog/5e4fe49ce148860fbe488ce2ce2493232a947b810672665a6329a6972dd58a53.json",
+          "revision": 71,
+          "digest": "5e4fe49ce148860fbe488ce2ce2493232a947b810672665a6329a6972dd58a53",
+          "sources": 54,
+          "context": 5
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/1277b482533880e1d064578acb8a23474e88855c1eef92e0a7e6456f4059438d.json",
+          "revision": 70,
+          "digest": "1277b482533880e1d064578acb8a23474e88855c1eef92e0a7e6456f4059438d",
+          "sources": 26,
+          "context": 5
+        }
+      ],
+      "check": "passed"
+    },
+    "forge": {
+      "schemaVersion": 1,
+      "records": [
+        {
+          "runtime": "dev",
+          "path": "Data Doc/Knowledge Records/dev/functional-catalog/645d0005c3b8800ad4c859c998d64943cb363adb8b23efc9571522297f232687.json",
+          "revision": 70,
+          "digest": "645d0005c3b8800ad4c859c998d64943cb363adb8b23efc9571522297f232687",
+          "sources": 99,
+          "context": 1
+        }
+      ],
+      "check": "passed"
+    }
+  },
+  "knowledgeStatus": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  },
+  "operationalEvidence": "Data Doc/GOAL_001_OAM_SOURCE_LATENCY_ACTIVATION.json",
+  "deterministicEvidence": "Data Doc/GOAL_001_OAM_SOURCE_LATENCY_EVIDENCE.json",
+  "remaining": [
+    "Métricas específicas Core Validation e disponibilidade de provedores em avaliação. O supervisor atualizado ainda não foi recarregado, pois seu processo existente leu a versão anterior quando iniciado.",
+    "Outros requisitos parciais permanecem conforme matriz."
+  ]
+}

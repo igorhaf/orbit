@@ -62,7 +62,9 @@ export async function persistRuntimeResourceSample(db:ReadDb,instanceId:string,s
   // Retention is confined to operational telemetry. Bounded batches avoid large deletes.
   await db.query(`WITH expired AS (SELECT instance_id,bucket FROM runtime_resource_samples WHERE observed_at<now()-interval '30 days' ORDER BY observed_at LIMIT 1000 FOR UPDATE SKIP LOCKED),
     expired_retrieval AS (SELECT id FROM context_retrieval_observations WHERE observed_at<now()-interval '30 days' ORDER BY observed_at,id LIMIT 1000 FOR UPDATE SKIP LOCKED),
-    pruned_retrieval AS (DELETE FROM context_retrieval_observations r USING expired_retrieval e WHERE r.id=e.id)
+    pruned_retrieval AS (DELETE FROM context_retrieval_observations r USING expired_retrieval e WHERE r.id=e.id),
+    expired_context_operations AS (SELECT id FROM context_operation_observations WHERE observed_at<now()-interval '30 days' ORDER BY observed_at,id LIMIT 1000 FOR UPDATE SKIP LOCKED),
+    pruned_context_operations AS (DELETE FROM context_operation_observations r USING expired_context_operations e WHERE r.id=e.id)
     DELETE FROM runtime_resource_samples r USING expired e WHERE r.instance_id=e.instance_id AND r.bucket=e.bucket`);
 }
 

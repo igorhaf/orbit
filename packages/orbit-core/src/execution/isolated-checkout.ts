@@ -1,3 +1,5 @@
+import type {IsolatedCheckoutIdentity,IsolatedCheckout,IsolatedCheckoutProject as Project} from '../ports/workspace-write-lease';
+export type {IsolatedCheckoutIdentity,IsolatedCheckout} from '../ports/workspace-write-lease';
 import {createHash,randomUUID} from 'node:crypto';
 import {constants} from 'node:fs';
 import {access,lstat,mkdir,open,readFile,readlink,realpath,rename,stat,statfs} from 'node:fs/promises';
@@ -8,12 +10,9 @@ import {contextQueryRows,type ContextQueryClient,type ContextQueryRow} from './c
 
 import type {IsolatedCheckoutRequest,PhysicalIdentity} from '../ports/execution-run-store';
 export type {IsolatedCheckoutRequest,PhysicalIdentity} from '../ports/execution-run-store';
-export type IsolatedCheckoutIdentity={queue:'card_runs'|'card_ai_runs';runId:string;cardId:string;cardRevision:number|null;projectId:string;authorizedProjectRoot:string;workspaceId?:string;request:IsolatedCheckoutRequest;signal?:AbortSignal;continuation?:boolean;onState?:(state:string)=>void};
 export type IsolatedCheckoutState='preparing'|'ready'|'running'|'ended'|'awaiting_answer'|'preserved'|'blocked'|'quarantined'|'discard_eligible';
-export type IsolatedCheckout={id:string;root:string;worktreeRoot:string;runDirectory:string;owner:string;baseCommit:string;deferForAnswer():void};
 export type IsolatedCheckoutEvidence={baseCommit:string;headCommit:string;initialStatus:'clean'|'preserved_continuation';statusPorcelain:string;statusEncoding:'nul-escaped';changes:{path:string;previousPath?:string;indexStatus:string;worktreeStatus:string;kind:string}[];untracked:{path:string;sha256:string;size:number;type:string}[];artifact:{path:string;sha256:string;size:number};fingerprint:string;executorStatus:string;integration:'not_integrated';attribution:'executor_and_auxiliary_tools_unseparated';capturedAt:string};
 type Database=Parameters<typeof withWorkspaceWriteLease>[0]&ContextQueryClient;
-type Project={id:string;root:string;workspace_id?:string};
 type StoredIdentity={version:1;queue:string;runId:string;cardId:string;cardRevision:number|null;projectId:string;workspaceId?:string;request:IsolatedCheckoutRequest;owner:string;runDirectory:string;worktreeRoot:string;root:string;worktreeIdentity?:PhysicalIdentity;rootIdentity?:PhysicalIdentity;storageIdentity:PhysicalIdentity;runDirectoryIdentity?:PhysicalIdentity;gitDirectory?:string;gitDirectoryIdentity?:PhysicalIdentity;gitPointerHash?:string};
 function isRecord(value:unknown):value is Record<string,unknown>{return Boolean(value)&&typeof value==='object'&&!Array.isArray(value)}
 function parseStoredIdentity(value:unknown):StoredIdentity{if(!isRecord(value))throw new IsolatedCheckoutError('Identidade física registrada indisponível.');return JSON.parse(stable(value)) as StoredIdentity}

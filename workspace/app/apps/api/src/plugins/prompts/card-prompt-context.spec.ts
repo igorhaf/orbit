@@ -1,3 +1,4 @@
+import {readPromptBridgePolicy} from '../../execution/context-bridge-host';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {cardPromptSources,cardPromptBlocks,compileCardPromptContext,sharedPromptCompilationMatches,type CardPromptContextMaterial} from './card-prompt-context';
@@ -48,7 +49,7 @@ test('shared compiler returns the exact native compilation and rejects mismatche
   const expected=compileContext({identity:m.scope,turn:1,sources:authorized,blocks:cardPromptBlocks(m),policy:compilerPolicy});
   assert.equal(expected.status,'ready');
   let reads=0;
-  const input={material:m,sources:authorized,compilerPolicy,readCompilerPolicy:contextCompilerPolicyFromHost,turn:1,bridgePolicy:null,
+  const input={material:m,sources:authorized,compilerPolicy,readCompilerPolicy:contextCompilerPolicyFromHost,readBridgePolicy:readPromptBridgePolicy,turn:1,bridgePolicy:null,
     retrieve:async()=>{reads++;return null;},memory:async()=>null};
   const actual=await compileCardPromptContext(input);
   assert.equal(actual.prompt,expected.text);

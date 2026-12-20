@@ -1,4 +1,5 @@
 import { watch, watchFile, unwatchFile } from 'node:fs';
+import { open } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { spawn } from 'node:child_process';
 import { Client } from 'pg';
@@ -9,6 +10,27 @@ export function watchSharedProjectionLock(path, onChange, interval = 1000) {
   };
   watchFile(path, { interval, persistent: false }, listener);
   return () => unwatchFile(path, listener);
+}
+
+/** Acquire the shared flock before sampling the revision. The lock belongs to
+ * the open file description and remains held through the complete build. */
+export async function buildCurrentDevelopmentRevision(lockPath,readRevision,build) {
+  const run = async descriptor => {
+    const revision = readRevision();
+    return { revision, built: await build(descriptor) };
+  };
+  if (!lockPath) return run(undefined);
+  const handle = await open(lockPath, 'a', 0o600);
+  try {
+    await new Promise((resolveLock,rejectLock) => {
+      const lock = spawn('flock', ['--exclusive', '3'], { stdio: ['ignore', 'ignore', 'inherit', handle.fd] });
+      lock.once('error', rejectLock);
+      lock.once('exit', code => code === 0 ? resolveLock() : rejectLock(new Error('Não foi possível adquirir o lock de compilação.')));
+    });
+    return await run(handle.fd);
+  } finally {
+    await handle.close();
+  }
 }
 
 export async function startDevelopmentApiSupervisor({apiRoot, includeRemoteRuns = false}) {
@@ -50,25 +72,28 @@ export async function startDevelopmentApiSupervisor({apiRoot, includeRemoteRuns 
     });
   }
 
-  function runApiBuild() {
-    return new Promise(resolveBuild => {
-      console.log('[DEV API] Compilando alterações…');
-      const buildLock = process.env.ORBIT_DEV_BUILD_LOCK;
-      const command = buildLock ? 'flock' : npm;
-      const args = buildLock
-        ? ['--exclusive', buildLock, npm, 'run', 'build', '-w', 'apps/api']
-        : ['run', 'build', '-w', 'apps/api'];
-      const build = spawn(command, args, {
-        cwd: appRoot,
-        env: process.env,
-        stdio: 'inherit',
+  async function runApiBuild() {
+    try {
+      return await buildCurrentDevelopmentRevision(process.env.ORBIT_DEV_BUILD_LOCK, () => changeRevision, descriptor => {
+        if (stopping) return false;
+        return new Promise(resolveBuild => {
+          console.log('[DEV API] Compilando alterações…');
+          const build = spawn(npm, ['run', 'build', '-w', 'apps/api'], {
+            cwd: appRoot,
+            env: process.env,
+            stdio: descriptor === undefined ? 'inherit' : ['inherit', 'inherit', 'inherit', descriptor],
+          });
+          build.once('error', error => {
+            console.error('[DEV API] Não foi possível iniciar o build.', error);
+            resolveBuild(false);
+          });
+          build.once('exit', code => resolveBuild(code === 0));
+        });
       });
-      build.once('error', error => {
-        console.error('[DEV API] Não foi possível iniciar o build.', error);
-        resolveBuild(false);
-      });
-      build.once('exit', code => resolveBuild(code === 0));
-    });
+    } catch (error) {
+      console.error('[DEV API] Não foi possível obter o lock de compilação.', error);
+      return { revision: changeRevision, built: false };
+    }
   }
 
   async function hasActiveCardWork() {
@@ -150,8 +175,10 @@ export async function startDevelopmentApiSupervisor({apiRoot, includeRemoteRuns 
     }
 
     rebuilding = true;
-    const builtRevision = changeRevision;
-    const built = compiledRevision === builtRevision || await runApiBuild();
+    const { revision: builtRevision, built } = compiledRevision === changeRevision
+      ? { revision: changeRevision, built: true }
+      : await runApiBuild();
+    if (stopping) return;
     if (!built) {
       console.error('[DEV API] Build falhou; a instância atual continua ativa. Corrija o erro para tentar novamente.');
       restartPending = builtRevision !== changeRevision;
@@ -233,12 +260,14 @@ export async function startDevelopmentApiSupervisor({apiRoot, includeRemoteRuns 
 
   console.log('[DEV API] Observando apps/api/src e o lock das projeções; alterações aguardam a fila de cartões ficar livre.');
   rebuilding = true;
-  const initialRevision = changeRevision;
-  if (await runApiBuild()) { compiledRevision = initialRevision; launchApi(); }
+  const { revision: initialRevision, built } = await runApiBuild();
+  if (stopping) return;
+  if (built) { compiledRevision = initialRevision; launchApi(); }
   else {
     console.error('[DEV API] Build inicial falhou; tentando iniciar a última versão compilada.');
     launchApi();
   }
   rebuilding = false;
-  if (initialRevision !== changeRevision) { restartPending = true; scheduleCheck(); }
+  restartPending = initialRevision !== changeRevision;
+  if (restartPending) scheduleCheck();
 }

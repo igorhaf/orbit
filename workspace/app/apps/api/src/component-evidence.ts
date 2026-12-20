@@ -3,8 +3,8 @@
 export const componentEvidenceSchema='orbit-component-evidence/1';
 export type ComponentEvidencePayload<Event,Metric>={schema:typeof componentEvidenceSchema;components:string[];events:Event[];metrics:Metric[]};
 export const componentEvidenceCounters={
-  pcr:['pcrCapturedReferences','pcrAvailableReferences','pcrUnavailableReferences','pcrSourceQueries','pcrReferenceReads','pcrChangedReferences'],
-  ce:['ceResolvedContexts','ceRevalidations','ceIncompatibleContexts','ceUnavailableContexts','ceAdditionalRetrievals','ceAdditionalRetrievalFailures'],
+  pcr:['pcrCapturedReferences','pcrAvailableReferences','pcrUnavailableReferences','pcrSourceQueries','pcrReferenceReads','pcrChangedReferences','pcrCatalogQueries','pcrCatalogFailures','pcrCatalogVisibleSources','pcrCatalogDeclaredReferences'],
+  ce:['ceResolvedContexts','ceRevalidations','ceIncompatibleContexts','ceUnavailableContexts','ceAdditionalRetrievals','ceAdditionalRetrievalFailures','ceResolutionAttempts','ceResolutionFailures','ceResolutionSuccesses'],
   cvm:['cvmBaseRevisions','cvmBaseChanges','cvmFacetRevisions','cvmFacetChanges','cvmSuccessionPredecessors','cvmSuccessionSuccessors','cvmDemandConflicts'],
   pce:['pceImpactAnalyses','pceAffectedFiles','pceAffectedPluginReferences','pceRecommendedChecks','pceUnknownFiles','pceContractChanges','pceDependencyEdges','pceKnowledgeConflicts','pceCycleAnalyses','pceSourceCycles','pceBoundaryViolations'],
   plugin_architecture:['pluginCatalogsObserved','pluginActive','pluginEligible','pluginInstalled','pluginLifecycleDivergences','pluginAvailableCapabilities','pluginDependencyReferences','pluginBlocked','pluginVersionDivergences'],
@@ -68,6 +68,12 @@ export function componentEvidenceCtes(source:'forge'|'workspace'|'product',scope
     FROM context_bridge_events b LEFT JOIN card_runs execution ON b.queue='card_runs' AND execution.id=b.run_id LEFT JOIN card_ai_runs prompt ON b.queue='card_ai_runs' AND prompt.id=b.run_id
     LEFT JOIN LATERAL (SELECT request.observed_at FROM context_bridge_events request WHERE request.bridge_id=b.bridge_id AND request.request_id=b.request_id AND request.phase='request_received' AND request.event_sequence<b.event_sequence ORDER BY request.event_sequence DESC LIMIT 1) started ON true
     WHERE ${wants('ce')} AND ${contextEnabled} AND ${scoped('b',true)} AND b.observed_at>=${since} AND b.phase='response_prepared' AND b.capability='knowledge.search'
+    UNION ALL
+    SELECT ${eventId('context_operation','o.id')},o.component,CASE WHEN o.component='pcr' THEN 'catalog_query' ELSE 'resolution_attempt' END,o.status,o.card_id,o.run_id,o.project_id,o.card_revision,execution.agent,COALESCE(execution.input->>'selected_model',prompt.model::text),prompt.effort::text,o.observed_at,o.duration_ms,${emptyAttempt},${product},
+      CASE WHEN o.component='pcr' THEN jsonb_build_object('pcrCatalogQueries',1,'pcrCatalogFailures',(o.status='failed')::int,'pcrCatalogVisibleSources',o.visible_sources,'pcrCatalogDeclaredReferences',o.declared_references)
+      ELSE jsonb_build_object('ceResolutionAttempts',1,'ceResolutionFailures',(o.status='failed')::int,'ceResolutionSuccesses',(o.status='recorded')::int) END
+    FROM context_operation_observations o LEFT JOIN card_runs execution ON o.queue='card_runs' AND execution.id=o.run_id LEFT JOIN card_ai_runs prompt ON o.queue='card_ai_runs' AND prompt.id=o.run_id
+    WHERE ${wants('pcr','ce')} AND ${contextEnabled} AND ${scoped('o',true)} AND o.observed_at>=${since} AND ($3::text IS NULL OR $3=o.component)
     ${forgeReceipts?`UNION ALL ${forgeReceipts}`:''}
   ), component_evidence_filtered AS MATERIALIZED (
     SELECT * FROM component_evidence observed WHERE ($1::uuid IS NULL OR card_id=$1::uuid) AND ($2::uuid IS NULL OR run_id=$2::uuid) AND ($3::text IS NULL OR component=$3::text) AND ($4::text IS NULL OR agent=$4::text) AND ($5::text IS NULL OR model=$5::text) ${scopeSql} ${source==='forge'?'AND ($7::text IS NULL OR product=$7::text)':''}

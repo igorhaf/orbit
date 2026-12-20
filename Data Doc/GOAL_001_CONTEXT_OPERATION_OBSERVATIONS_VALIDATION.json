@@ -1,0 +1,686 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T06:01:35.794379+00:00",
+  "gate": {
+    "status": "passed",
+    "testsPassed": 594,
+    "failed": 0,
+    "skipped": 4,
+    "receipt": {
+      "format": 1,
+      "status": "passed",
+      "timestamp": "2026-12-20T05:59:57.215Z",
+      "fingerprint": "f69e7fa96a0b7a22c098cd74a4810603cf40ad966ce6113908a11a50d24435ea",
+      "versions": {
+        "core": "1.19.234",
+        "ui": "1.5.1",
+        "coreApi": {
+          "version": "1.0.1",
+          "pluginApiVersion": 1,
+          "releaseFormat": 1
+        }
+      },
+      "commitBase": "8a7ec96c29e59964ff63c6b77f0ec717c044b5d3"
+    },
+    "gastroLint": "passed",
+    "gastroBuild": "passed"
+  },
+  "dsr": [
+    {
+      "state": "DIVERGENT",
+      "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "discrepancies": [
+        {
+          "id": "D0001",
+          "kind": "telemetry-unavailable",
+          "runtime": "gastro-oceanica",
+          "subject": "sourceAvailable",
+          "expected": "available",
+          "actual": "unavailable",
+          "evidence": "PSR.runtimes.gastro-oceanica.observed.telemetry.status",
+          "disposition": "inspect"
+        },
+        {
+          "id": "D0002",
+          "kind": "telemetry-unavailable",
+          "runtime": "gastro-oceanica",
+          "subject": "metricsAvailable",
+          "expected": "available",
+          "actual": "unavailable",
+          "evidence": "PSR.runtimes.gastro-oceanica.observed.telemetry.metricStatus",
+          "disposition": "inspect"
+        }
+      ],
+      "observabilityEvidence": {
+        "status": "partial",
+        "observedAt": "2026-12-20T05:57:49.305Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-20T05:57:49.305Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-20T05:57:49.305Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "unavailable",
+            "metricStatus": "unavailable",
+            "observedAt": "2026-12-20T05:57:49.305Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-20T05:57:49.305Z"
+          }
+        ]
+      }
+    },
+    {
+      "state": "DIVERGENT",
+      "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "discrepancies": [
+        {
+          "id": "D0001",
+          "kind": "telemetry-unavailable",
+          "runtime": "rumo",
+          "subject": "sourceAvailable",
+          "expected": "available",
+          "actual": "unavailable",
+          "evidence": "PSR.runtimes.rumo.observed.telemetry.status",
+          "disposition": "inspect"
+        },
+        {
+          "id": "D0002",
+          "kind": "telemetry-unavailable",
+          "runtime": "rumo",
+          "subject": "metricsAvailable",
+          "expected": "available",
+          "actual": "unavailable",
+          "evidence": "PSR.runtimes.rumo.observed.telemetry.metricStatus",
+          "disposition": "inspect"
+        },
+        {
+          "id": "D0003",
+          "kind": "telemetry-unavailable",
+          "runtime": "gastro-oceanica",
+          "subject": "sourceAvailable",
+          "expected": "available",
+          "actual": "unavailable",
+          "evidence": "PSR.runtimes.gastro-oceanica.observed.telemetry.status",
+          "disposition": "inspect"
+        },
+        {
+          "id": "D0004",
+          "kind": "telemetry-unavailable",
+          "runtime": "gastro-oceanica",
+          "subject": "metricsAvailable",
+          "expected": "available",
+          "actual": "unavailable",
+          "evidence": "PSR.runtimes.gastro-oceanica.observed.telemetry.metricStatus",
+          "disposition": "inspect"
+        }
+      ],
+      "observabilityEvidence": {
+        "status": "partial",
+        "observedAt": "2026-12-20T05:59:08.951Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-20T05:59:08.951Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-20T05:59:08.951Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "unavailable",
+            "metricStatus": "unavailable",
+            "observedAt": "2026-12-20T05:59:08.951Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "unavailable",
+            "metricStatus": "unavailable",
+            "observedAt": "2026-12-20T05:59:08.951Z"
+          }
+        ]
+      }
+    },
+    {
+      "state": "DIVERGENT",
+      "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+      "promotionReady": false,
+      "discrepancies": [
+        {
+          "id": "D0001",
+          "kind": "telemetry-unavailable",
+          "runtime": "rumo",
+          "subject": "sourceAvailable",
+          "expected": "available",
+          "actual": "unavailable",
+          "evidence": "PSR.runtimes.rumo.observed.telemetry.status",
+          "disposition": "inspect"
+        },
+        {
+          "id": "D0002",
+          "kind": "telemetry-unavailable",
+          "runtime": "rumo",
+          "subject": "metricsAvailable",
+          "expected": "available",
+          "actual": "unavailable",
+          "evidence": "PSR.runtimes.rumo.observed.telemetry.metricStatus",
+          "disposition": "inspect"
+        }
+      ],
+      "observabilityEvidence": {
+        "status": "partial",
+        "observedAt": "2026-12-20T06:00:24.618Z",
+        "hours": 24,
+        "sources": [
+          {
+            "runtime": "dev",
+            "source": "forge",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-20T06:00:24.618Z"
+          },
+          {
+            "runtime": "prod",
+            "source": "workspaceNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-20T06:00:24.618Z"
+          },
+          {
+            "runtime": "gastro-oceanica",
+            "source": "gastroNative",
+            "status": "available",
+            "metricStatus": "available",
+            "observedAt": "2026-12-20T06:00:24.618Z"
+          },
+          {
+            "runtime": "rumo",
+            "source": "rumoNative",
+            "status": "unavailable",
+            "metricStatus": "unavailable",
+            "observedAt": "2026-12-20T06:00:24.618Z"
+          }
+        ]
+      }
+    }
+  ],
+  "standaloneSignedOam": {
+    "ok": true,
+    "operation": "observability-verify",
+    "verifiedAt": "2026-12-20T06:00:14.616Z",
+    "hours": 24,
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "sampleEvents": 58,
+    "sampleLimit": 100,
+    "metricBuckets": 22,
+    "metricEvents": 58,
+    "connectionSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "instrumentedConnections": 9,
+    "observedConnections": 3,
+    "connectionBuckets": 3,
+    "connectionCoverage": [
+      "ce>cc",
+      "cc>manifest",
+      "cc>orchestrator",
+      "orchestrator>codex",
+      "manifest>bridge",
+      "bridge>mcp",
+      "lexical>ce",
+      "graph>ce",
+      "hybrid>cc"
+    ],
+    "connections": [
+      {
+        "product": "workspace",
+        "edge": "cc>manifest",
+        "operations": 1,
+        "knownBytes": 0,
+        "bytes": null,
+        "knownItems": 1,
+        "items": 1
+      },
+      {
+        "product": "workspace",
+        "edge": "ce>cc",
+        "operations": 1,
+        "knownBytes": 1,
+        "bytes": 47464,
+        "knownItems": 1,
+        "items": 8
+      },
+      {
+        "product": "workspace",
+        "edge": "graph>ce",
+        "operations": 1,
+        "knownBytes": 1,
+        "bytes": 5835,
+        "knownItems": 1,
+        "items": 6
+      }
+    ],
+    "componentObservations": [
+      {
+        "product": "forge",
+        "component": "oke",
+        "buckets": 7,
+        "events": 23,
+        "failures": 0,
+        "knownDurations": 23,
+        "averageDurationMs": 5700
+      },
+      {
+        "product": "forge",
+        "component": "psr",
+        "buckets": 2,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 3,
+        "averageDurationMs": 7208
+      },
+      {
+        "product": "forge",
+        "component": "da",
+        "buckets": 4,
+        "events": 7,
+        "failures": 0,
+        "knownDurations": 7,
+        "averageDurationMs": 4051
+      },
+      {
+        "product": "workspace",
+        "component": "orchestrator",
+        "buckets": 2,
+        "events": 9,
+        "failures": 0,
+        "knownDurations": 1,
+        "averageDurationMs": 9603
+      },
+      {
+        "product": "workspace",
+        "component": "tools",
+        "buckets": 1,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 3,
+        "averageDurationMs": 1988
+      },
+      {
+        "product": "workspace",
+        "component": "arp",
+        "buckets": 1,
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "card_dependencies",
+        "buckets": 1,
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "compactor",
+        "buckets": 1,
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "context-compiler",
+        "buckets": 1,
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "graph",
+        "buckets": 1,
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "lexical",
+        "buckets": 1,
+        "events": 8,
+        "failures": 0,
+        "knownDurations": 7,
+        "averageDurationMs": 45
+      }
+    ],
+    "resourceObservations": [
+      {
+        "product": "forge",
+        "historyStatus": "available",
+        "samples": 305,
+        "knownIoIntervals": 272,
+        "readBytes": 901120,
+        "writeBytes": 0,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      },
+      {
+        "product": "workspace",
+        "historyStatus": "available",
+        "samples": 305,
+        "knownIoIntervals": 263,
+        "readBytes": 57622528,
+        "writeBytes": 651264,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      },
+      {
+        "product": "rumo",
+        "historyStatus": "available",
+        "samples": 306,
+        "knownIoIntervals": 267,
+        "readBytes": 199667712,
+        "writeBytes": 327680,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      },
+      {
+        "product": "gastro-oceanica",
+        "historyStatus": "available",
+        "samples": 307,
+        "knownIoIntervals": 264,
+        "readBytes": 22372352,
+        "writeBytes": 294912,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      }
+    ],
+    "resourceHistoryComplete": true,
+    "countsAre": "events-in-window-not-unique-operations",
+    "registryCoverage": {
+      "nodes": 131,
+      "nodesWithDeclaredEventBindings": 46,
+      "nodesWithObservedBoundEvents": 13,
+      "relations": 268,
+      "relationsWithInstrumentedReceipts": 9,
+      "relationsWithObservedReceipts": 3
+    }
+  },
+  "sharedReview": [
+    {
+      "reference": "dev/forge-codex-mcp-execution",
+      "revision": 35,
+      "digest": "1be5d2af1689dceed617f2920846317c376d4d7944c01e1d9067bed7ec46dc4d",
+      "path": "Data Doc/Knowledge Records/dev/forge-codex-mcp-execution/1be5d2af1689dceed617f2920846317c376d4d7944c01e1d9067bed7ec46dc4d.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "dev/prompt-engine-reconciliation",
+      "revision": 47,
+      "digest": "f233d878a7cd1387b0a896c206eec35f6884c528f27764ca68ba4045db1d6376",
+      "path": "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/f233d878a7cd1387b0a896c206eec35f6884c528f27764ca68ba4045db1d6376.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "dev/runtime-integration-gate",
+      "revision": 17,
+      "digest": "0ace9e28c3d0bf15ac2c875028144545bfbbd5f9522df1336944318fa1d44709",
+      "path": "Data Doc/Knowledge Records/dev/runtime-integration-gate/0ace9e28c3d0bf15ac2c875028144545bfbbd5f9522df1336944318fa1d44709.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/budget-window-observability",
+      "revision": 34,
+      "digest": "f07f010fa01edce598bf05c42e464140ffdafc302e93bbc6b7fe8ee025c1f60d",
+      "path": "Data Doc/Knowledge Records/prod/budget-window-observability/f07f010fa01edce598bf05c42e464140ffdafc302e93bbc6b7fe8ee025c1f60d.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/workspace-deterministic-execution",
+      "revision": 32,
+      "digest": "8356ba238137972535b8c1478ea1aa6e2447c0aeda25de0e4ebd6b39ca760f61",
+      "path": "Data Doc/Knowledge Records/prod/workspace-deterministic-execution/8356ba238137972535b8c1478ea1aa6e2447c0aeda25de0e4ebd6b39ca760f61.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/workspace-engineering-console",
+      "revision": 42,
+      "digest": "9bfdab29bc878555bcc976f2522edfb13bd59d7e5300dc283df7dd26f9f74107",
+      "path": "Data Doc/Knowledge Records/prod/workspace-engineering-console/9bfdab29bc878555bcc976f2522edfb13bd59d7e5300dc283df7dd26f9f74107.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "rumo/card-prompt-policy",
+      "revision": 32,
+      "digest": "7bc61ef591437cb8726179c6644925b25370e72cc2550ccfb9a10ec648045bed",
+      "path": "Data Doc/Knowledge Records/rumo/card-prompt-policy/7bc61ef591437cb8726179c6644925b25370e72cc2550ccfb9a10ec648045bed.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 55,
+      "digest": "6bec7d07d927491742448b5043fb812c62b7e3da2e8b816de2e1546ff1b4fdb5",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/6bec7d07d927491742448b5043fb812c62b7e3da2e8b816de2e1546ff1b4fdb5.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 71,
+      "digest": "ecb2fe222bfeebff62e85c403ae39d253dbba7f2bafdacf4c5f1fe4ccadcc2fc",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/ecb2fe222bfeebff62e85c403ae39d253dbba7f2bafdacf4c5f1fe4ccadcc2fc.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/context-governance",
+      "revision": 38,
+      "digest": "c83306982a20bd918ea28d4b22e8dde86aeef59eaf4510263e65047658a7c7ce",
+      "path": "Data Doc/Knowledge Records/shared/context-governance/c83306982a20bd918ea28d4b22e8dde86aeef59eaf4510263e65047658a7c7ce.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 76,
+      "digest": "5321a50d2e516a46c54889cd807628ce833339a252f69672f6dbd9e138f3ff29",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/5321a50d2e516a46c54889cd807628ce833339a252f69672f6dbd9e138f3ff29.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/integrated-execution-read",
+      "revision": 31,
+      "digest": "487b50ffc95a2810f4ec767d1e9699f8c36ccb21d94d092266eb7c0978cfd737",
+      "path": "Data Doc/Knowledge Records/shared/integrated-execution-read/487b50ffc95a2810f4ec767d1e9699f8c36ccb21d94d092266eb7c0978cfd737.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/integrated-run-result",
+      "revision": 22,
+      "digest": "a270f49a37b2269804d0ea8be109419a77aa145c37110bc2beeb4848ef90e1ba",
+      "path": "Data Doc/Knowledge Records/shared/integrated-run-result/a270f49a37b2269804d0ea8be109419a77aa145c37110bc2beeb4848ef90e1ba.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/knowledge-reconciliation",
+      "revision": 65,
+      "digest": "c822860eab0bbfc640c3617567b39488367411353bce631746c4cbb971c0240d",
+      "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/c822860eab0bbfc640c3617567b39488367411353bce631746c4cbb971c0240d.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/live-model-evals",
+      "revision": 26,
+      "digest": "c135de50ab3a62c16f7c9f2960527d82565b9fdd6ce9f5cbe76303eeba383892",
+      "path": "Data Doc/Knowledge Records/shared/live-model-evals/c135de50ab3a62c16f7c9f2960527d82565b9fdd6ce9f5cbe76303eeba383892.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/operational-memory",
+      "revision": 35,
+      "digest": "a96d60e50a4808efabd9e743d14fed13796a754aef27bfc1ff1d8102c54e88d7",
+      "path": "Data Doc/Knowledge Records/shared/operational-memory/a96d60e50a4808efabd9e743d14fed13796a754aef27bfc1ff1d8102c54e88d7.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/plugin-lifecycle-discovery",
+      "revision": 24,
+      "digest": "4201818392bc86b657228efb6efc9ac1be331dbb79c40562ff102265dabe0404",
+      "path": "Data Doc/Knowledge Records/shared/plugin-lifecycle-discovery/4201818392bc86b657228efb6efc9ac1be331dbb79c40562ff102265dabe0404.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/scaffold-inventory",
+      "revision": 52,
+      "digest": "d4a83097ad90df816db4e2d49e25e8f6c05148d7c8a07df82192a776b275cbc0",
+      "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/d4a83097ad90df816db4e2d49e25e8f6c05148d7c8a07df82192a776b275cbc0.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+      "revision": 58,
+      "digest": "c927bf9869d6dc4192f6e0fc684f2123f81e2789aae3daf1e5b53213e2f41f84",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/c927bf9869d6dc4192f6e0fc684f2123f81e2789aae3daf1e5b53213e2f41f84.json",
+      "status": "reviewed"
+    }
+  ],
+  "functionalReview": {
+    "schemaVersion": 1,
+    "records": [
+      {
+        "runtime": "prod",
+        "path": "Data Doc/Knowledge Records/prod/functional-catalog/4ac918e83acf660be806047e2d498c8ad1143a42306701ff08bc3a075a7f0f11.json",
+        "revision": 71,
+        "digest": "4ac918e83acf660be806047e2d498c8ad1143a42306701ff08bc3a075a7f0f11",
+        "sources": 83,
+        "context": 5
+      },
+      {
+        "runtime": "rumo",
+        "path": "Data Doc/Knowledge Records/rumo/functional-catalog/2d82baeba563750e3d9808910ae41a73aaa86ba98783a72025d0e40984ca6297.json",
+        "revision": 69,
+        "digest": "2d82baeba563750e3d9808910ae41a73aaa86ba98783a72025d0e40984ca6297",
+        "sources": 54,
+        "context": 5
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/fc63c1e9d0a9157d04f604be88180618856bdfc29ff1d4ab7a856d320c46ce44.json",
+        "revision": 68,
+        "digest": "fc63c1e9d0a9157d04f604be88180618856bdfc29ff1d4ab7a856d320c46ce44",
+        "sources": 26,
+        "context": 5
+      }
+    ],
+    "check": "passed"
+  },
+  "functionalObservations": [
+    {
+      "runtime": "prod",
+      "observedAt": "2026-12-20T05:58:04.839Z",
+      "fingerprint": "3e2fffee44043efe6d588fd3251eb17483ebf11f7184134ac997946e09c9ae0c",
+      "plugins": 36,
+      "active": 36,
+      "recordKinds": 18,
+      "actions": 12,
+      "reviewedRules": 23,
+      "staleRules": 0,
+      "overviewBytes": 43389,
+      "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/prod/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "rumo",
+      "observedAt": "2026-12-20T05:57:43.224Z",
+      "fingerprint": "19f55d0e406ca6748bc2f8a7a831812fc7ff51356c1525e43c56ae970c1f5921",
+      "plugins": 37,
+      "active": 37,
+      "recordKinds": 18,
+      "actions": 2,
+      "reviewedRules": 15,
+      "staleRules": 0,
+      "overviewBytes": 33373,
+      "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/rumo/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "observedAt": "2026-12-20T05:57:49.211Z",
+      "fingerprint": "6d3f3d4814632ad958e8f8c091b5eaa5e91ee2e95228ae22252fce0390c0caf9",
+      "plugins": 31,
+      "active": 31,
+      "recordKinds": 35,
+      "actions": 1,
+      "reviewedRules": 8,
+      "staleRules": 0,
+      "overviewBytes": 36905,
+      "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+      "reused": false
+    }
+  ],
+  "knowledgeStatus": {
+    "current": 28,
+    "stale": 1,
+    "sourceReferences": 17,
+    "uniqueReviewGroups": 17,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  },
+  "remaining": [
+    "A verificação OAM isolada retornou as quatro fontes disponíveis; nas três verificações DSR consecutivas houve disponibilidade intermitente das fontes Rumo e Gastro. A divergência permanece aberta.",
+    "dev/functional-catalog: versão ativa de local-tools divergente da fonte.",
+    "Nova extensão operacional depende do ciclo de vida da aplicação."
+  ]
+}

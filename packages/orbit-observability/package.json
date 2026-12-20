@@ -1,6 +1,6 @@
 {
   "name": "@orbit/observability-source",
-  "version": "1.0.50",
+  "version": "1.0.52",
   "private": true,
   "description": "Optional read-only product telemetry adapters for the Forge OAM.",
   "files": [
@@ -91,6 +91,10 @@
       {
         "source": "sql/migrations/332_integration_observation_coverage.sql",
         "target": "apps/api/sql/migrations/332_integration_observation_coverage.sql"
+      },
+      {
+        "source": "sql/migrations/334_context_operation_observations.sql",
+        "target": "apps/api/sql/migrations/334_context_operation_observations.sql"
       }
     ]
   }

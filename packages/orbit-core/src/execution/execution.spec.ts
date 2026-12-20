@@ -1,3 +1,4 @@
+import {createContextOperationObserver} from '../infrastructure/context-operation-observations';
 import {contextCompilerPolicyFromHost} from './context-compiler-host';
 import {createCardContextReader} from '../card-contexts';
 import {knowledgeRuntime} from './knowledge-runtime';
@@ -290,5 +291,5 @@ test('the execution service accepts an authorized host executor composition',asy
 });
 
 function fixtureContextBuilder(db:ConstructorParameters<typeof ContextBuilder>[0],registry:ConstructorParameters<typeof ContextBuilder>[1],knowledge:ConstructorParameters<typeof ContextBuilder>[2],memory:ConstructorParameters<typeof ContextBuilder>[3]){
-  return new ContextBuilder(db,registry,knowledge,memory,createCardContextReader(db),contextCompilerPolicyFromHost);
+  return new ContextBuilder(db,registry,knowledge,memory,createCardContextReader(db),contextCompilerPolicyFromHost,createContextOperationObserver(db));
 }

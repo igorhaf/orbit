@@ -11,7 +11,7 @@ import {cardChecklistPrompt,cardConversationPrompt,cardExecutionGuidance,cardIma
 import {discoveryConfiguration} from '../../execution/discovery-journal';
 import {knowledgePolicyFromHost,knowledgePolicyForManifest,prepareProjectKnowledge,semanticSelectionForManifest} from '../../execution/knowledge-host';
 import {type KnowledgeRetrievalPolicy} from '../../execution/knowledge-retrieval';
-import {contextBridgePolicyFromHost,contextBridgePolicyForManifest,bridgeConfiguration,type ContextBridgeHostPolicy} from '../../execution/context-bridge-host';
+import {readPromptBridgePolicy,contextBridgePolicyFromHost,contextBridgePolicyForManifest,bridgeConfiguration,type ContextBridgeHostPolicy} from '../../execution/context-bridge-host';
 import {type ContextCompilerPolicy} from '../../execution/context-compiler';
 import {contextCompilerPolicyFromHost,compilerPolicyForManifest} from '../../execution/context-compiler-host';
 import {ContextManifestRepository,ContextSource,StoredContextManifest,compareContextManifest,hashContextText} from '../../execution/context-manifest';
@@ -299,7 +299,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
         questionMode,model,effort,multipleAgents,projectChecks};
       const sources=cardPromptSources(material,this.pluginRegistry,Boolean(compilerPolicy));
       if(compilerPolicy){
-        const compiled=await compileCardPromptContext({material,sources,compilerPolicy,readCompilerPolicy:contextCompilerPolicyFromHost,turn:compilationTurn,bridgePolicy,
+        const compiled=await compileCardPromptContext({material,sources,compilerPolicy,readCompilerPolicy:contextCompilerPolicyFromHost,readBridgePolicy:readPromptBridgePolicy,turn:compilationTurn,bridgePolicy,
           retrieve:async()=>knowledgePolicy?prepareProjectKnowledge({knowledgeRuntime,projects:this.projectRegistry!,project:selectedProject,user:userId,scope:{...scope,runId:observationRunId??scope.runId},permissions:configured?.permissions??[],compilerPolicy,policy:knowledgePolicy,card:activeCard,db:this.db,semanticSelection}):null,
           memory:()=>retrieveOperationalMemory(this.db,scope,selectedProject.config.operational_memory===true?memorySelection:null)});
         semanticSelection=compiled.semanticSelection;bridgePolicy=compiled.bridgePolicy;

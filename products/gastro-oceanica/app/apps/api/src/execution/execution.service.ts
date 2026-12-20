@@ -1,7 +1,5 @@
 import {KNOWLEDGE_SEMANTIC_ADVISER,type KnowledgeSemanticAdviser} from './knowledge-semantic-port';
 import {newOperationalMemorySelection,operationalMemorySelection} from '../application/operational-memory';
-import {discoveryConfiguration} from './discovery-journal';
-import {captureExecutionDiscoveries,readExecutionDiscoveries} from './discovery-journal-host';
 import {discoveryCategories} from './discovery-journal-contract';
 import {inspectKnowledgeGraph,KnowledgeGraphSourceUnavailable,knowledgePolicyForManifest,semanticSelectionForManifest,prepareKnowledgeCandidates,searchAuthorizedHistoricalKnowledge,reviewedAgentKnowledge,withAgentKnowledgeSource} from './knowledge-host';
 import {HistoricalKnowledgeUnavailable} from './knowledge-record-host';
@@ -10,7 +8,8 @@ import {compareKnowledgeSelection,knowledgeComparisonBaselines,priorKnowledgeRev
 import {contextRetentionPolicy} from './context-retention';
 import {contextCompactionForManifest} from '../application/context-compactor';
 import type {KnowledgeRetrievalPolicy} from '../application/knowledge-retrieval';
-import {cardContextBridgePolicyFromHost,contextBridgePolicyForManifest,bridgeConfiguration,openContextBridge,type ContextBridgeExecutorHandle} from './context-bridge-host';
+import type {OpenedContextBridge} from '../ports/execution-context-host';
+import type {ContextBridgeExecutorHandle} from './types';
 import {ContextManifestRepository,compareContextManifest,ContextManifest,createContextManifest,hashContextText,hashContextValue,assertContextManifestIntegrity,type ContextObject} from './context-manifest';
 import {assertExecutionDecision,executionDecision,revalidateExecutionConfiguration} from './execution-decision';
 import {AGENT_SEMANTIC_SUGGESTER,principalAgentHistorySql,resolveExecutionAgent,authorizedRecoverySpecialist,specialistRecoveryResolution,type AgentHistory,type AgentResolutionReceipt,type AgentSemanticSuggester} from './agent-resolution';
@@ -19,7 +18,7 @@ import {applyRecoveryGuidance,capturedRecoveryAttempt,diagnoseRecoveryFailure,pl
 import {MODEL_CATALOG,modelRoutingPolicy,resolveExecutionModel,priorModelCapacityEvidence,type ModelCatalog,type ModelRoutingReceipt,type ModelHistory,type ModelCapacityAttempt} from './model-router';
 import {capturedTokenBudget,planTokenBudget,recordedPromptBudgetHistorySql,revisionBudgetHistory,type TokenBudgetPlan,type ExecutionUsage} from './token-budget';
 import {executionContextIdentity,manifestForExecution,relevantPluginSources,currentContext,verifyRunContext,finalRunContext,contextManifestDto,contextJson} from './context-runtime';
-import type {IsolatedCheckoutRequest} from './isolated-checkout';
+import type {IsolatedCheckoutRequest} from '../ports/execution-run-store';
 import type {Project} from './project-registry';
 import {orbitContextRuntime} from '../runtime-identity';
 import {relative,resolve} from 'node:path';
@@ -28,13 +27,11 @@ import {realpath} from 'node:fs/promises';
 import {isIsolatedLocalTool,isRemoteLocalToolAction,verifyLocalToolReceipt,localToolFailureOutput} from './local-tool-contract';
 import {isDeepStrictEqual} from 'node:util';
 import type {PoolClient} from 'pg';
-import {captureIsolationRequest,validateIsolationRequest,withIsolatedCheckout} from './isolated-checkout';
-import type {WorkspaceWriteLease} from './workspace-coordinator';
-import {withWorkspaceWriteLease} from './workspace-coordinator';
+import type {WorkspaceWriteLease} from '../ports/workspace-write-lease';
 import {developmentDemand,type DevelopmentFacetSnapshot} from '../domain/development-facet';
 import {CardLayoutsService} from '../plugins/card-layouts';
 import {validateProjectChecks} from '../domain/project-check-policy';
-import {captureFileScope,validateWriteScope} from './file-scope';
+import {validateWriteScope} from '../domain/write-scope';
 import {HttpException,Inject,Injectable,OnModuleInit,OnModuleDestroy,Optional} from '@nestjs/common';
 import {createHash,randomUUID} from 'node:crypto';
 import {DATABASE_PORT,type DatabasePort} from '../database-port';
@@ -82,12 +79,12 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
   private timer?:ReturnType<typeof setInterval>;private active=false;private stopping=false;private nextRecoveryPollAt=0;
   private controllers=new Map<string,AbortController>();
   private workspaceRunControllers=new Map<string,AbortController>();
-  private remoteContextBridges=new Map<string,{actorId:string;dispatchDigest:string;owner:string;bridge:Awaited<ReturnType<typeof openContextBridge>>;controller:AbortController;expiry:ReturnType<typeof setTimeout>}>();
+  private remoteContextBridges=new Map<string,{actorId:string;dispatchDigest:string;owner:string;bridge:OpenedContextBridge;controller:AbortController;expiry:ReturnType<typeof setTimeout>}>();
   private notifications:PluginNotifications;
   constructor(@Inject(DATABASE_PORT) private db:DatabasePort,@Inject(FeaturesService) private features:FeaturesService,@Inject(ProjectRegistry) private projects:ProjectRegistry,@Inject(BOARD_CHANGE_PUBLISHER) private events:BoardChangePublisher,@Inject(PLUGIN_REGISTRY) plugins:PluginRegistryPort,@Inject(EXECUTION_HOST_OPERATIONS) private hostOperations:ExecutionHostOperations,@Optional() @Inject(PluginNotifications) notifications?:PluginNotifications,@Optional() @Inject(CardLayoutsService) private layouts?:CardLayoutsService,@Optional() @Inject(EXECUTION_SNAPSHOT_CONTRIBUTORS) private snapshotContributors?:ExecutionSnapshotContributor[],@Optional() @Inject(AGENT_SEMANTIC_SUGGESTER) private semanticAgentSuggester?:AgentSemanticSuggester,@Optional() @Inject(MODEL_CATALOG) private modelCatalog?:ModelCatalog,@Optional() @Inject(EXECUTOR_COMPOSITION) executorComposition?:ExecutorComposition,@Optional() @Inject(KNOWLEDGE_SEMANTIC_ADVISER) private knowledgeSemanticAdviser?:KnowledgeSemanticAdviser){
     this.plugins=plugins;this.contextManifests=new ContextManifestRepository(db);
     this.notifications=notifications||new PluginNotifications(this.db);
-    this.runs=this.hostOperations.runs;this.workspaceRuns=this.hostOperations.workspaceRuns;this.context=new ContextBuilder(db,projects,this.hostOperations.knowledgeRuntime,this.hostOperations.operationalMemory,this.hostOperations.cardContexts,this.hostOperations.currentCompilerPolicy);
+    this.runs=this.hostOperations.runs;this.workspaceRuns=this.hostOperations.workspaceRuns;this.context=new ContextBuilder(db,projects,this.hostOperations.knowledgeRuntime,this.hostOperations.operationalMemory,this.hostOperations.cardContexts,this.hostOperations.currentCompilerPolicy,this.hostOperations.contextObservations);
     this.executors=(executorComposition??this.hostOperations.composeExecutors)(this.plugins,this.notifications);
     this.hostOperations.registerLocalTools(this.plugins);
   }
@@ -136,7 +133,8 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       const workspaceId=includeContext&&boardId?(await this.db.one<{workspace_id:string}>('SELECT workspace_id FROM boards WHERE id=$1',[boardId]))?.workspace_id??null:null;
       if(includeContext&&!allowed.has('filesystem.read'))throw new HttpException('Sem permissão para consultar fontes do projeto.',403);
       const git=includeContext?(await this.hostOperations.contextTechnicalState(project.root)).git:undefined;
-      contextRegistry=this.projects.contextCatalog(project,user,[...allowed],{workspaceId},git);
+      const readCatalog=()=>this.projects.contextCatalog(project,user,[...allowed],{workspaceId},git);
+      contextRegistry=allowed.has('filesystem.read')?await this.hostOperations.contextObservations.catalog({projectId:project.id},readCatalog):readCatalog();
       if(includeContext)knowledge=await inspectKnowledgeGraph({projects:this.projects,project,user,workspaceId,permissions:[...allowed]});
     }else if(includeContext)throw new HttpException('Selecione um projeto com configuração válida.',409);
     const resources=contextRegistry?.resources.map(({resource})=>{
@@ -394,7 +392,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     const observed=await this.preparedContextManifest(sourceRunId,resolved.project,resolved.context,config,card,actorId,undefined,undefined,record.manifest);
     if(compareContextManifest(record.manifest,currentContext(observed)).status!=='compatible')throw new HttpException('As fontes do contexto mudaram; gere uma nova execução.',409);
     this.hostOperations.assertDevelopmentSnapshot(await this.hostOperations.readDevelopmentSnapshot(sourceCardId),capturedFacet.revision,capturedFacet);
-    const contextDelivery=contextDeliveryDescriptor(record.manifest,compilerPolicy,contextBridgePolicyForManifest(record.manifest)?.limits.maxTotalBytes);
+    const contextDelivery=contextDeliveryDescriptor(record.manifest,compilerPolicy,this.hostOperations.contextHost.bridgePolicyForManifest(record.manifest)?.limits.maxTotalBytes);
     const projectChecks=validateProjectChecks(resolved.project.config.post_execution_checks);
     if(payload.operation==='record_delivery'){
       if(!contextDelivery||config.executor!=='codex')throw new HttpException('Entrega compilada não autorizada.',409);
@@ -413,7 +411,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       }catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}
     }
     if(payload.operation==='bridge_open'){
-      const owner=payload.ownerId,policy=contextBridgePolicyForManifest(record.manifest);
+      const owner=payload.ownerId,policy=this.hostOperations.contextHost.bridgePolicyForManifest(record.manifest);
       if(String(orbitContextRuntime)!=='prod'||!isId(owner)||!policy||policy.codexIntegration!=='stdio_peer_bound'||!contextDelivery||config.executor!=='codex'||this.remoteContextBridges.size>=32)throw new HttpException('Bridge remoto indisponível para esta execução.',409);
       const claimed=await this.db.query(`UPDATE card_runs SET metadata=jsonb_set(metadata,'{forge_remote,bridge_owner}',to_jsonb($2::text),true)
         WHERE id=$1 AND status IN ('queued','running') AND NOT cancel_requested AND metadata #>> '{forge_remote,dispatch_digest}'=$3 AND metadata #>> '{forge_remote,bridge_owner}' IS NULL RETURNING id`,[sourceRunId,owner,dispatchDigest]);
@@ -432,7 +430,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         return {...current,title:redact(current.title),description:developmentDemand(revision)};
       };
       try{
-        const bridge=await openContextBridge({db:this.db,projects:this.projects,plugins:this.plugins,record,project:resolved.project,remote:{owner,signal:controller.signal,assertActive},signal:controller.signal,card:currentDemand});
+        const bridge=await this.hostOperations.contextHost.openBridge({db:this.db,projects:this.projects,plugins:this.plugins,record,project:resolved.project,remote:{owner,signal:controller.signal,assertActive},signal:controller.signal,card:currentDemand});
         const expiry=setTimeout(()=>void this.closeRemoteContextBridge(sourceRunId,'remote_expired').catch(()=>undefined),930_000);expiry.unref();
         this.remoteContextBridges.set(sourceRunId,{actorId,dispatchDigest:String(dispatchDigest),owner,bridge,controller,expiry});
         return {authorized:true,dispatchDigest,bridge:bridge.handle.descriptor};
@@ -473,9 +471,9 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
   private async preparedContextManifest(runId:string,project:Project,context:Awaited<ReturnType<ContextBuilder['build']>>,config:ExecutionConfig,card:{id:string;card_revision?:number|null;workspace_id?:string|null},user:string,request?:IsolatedCheckoutRequest,technical?:TechnicalContextState,bridgeManifest?:ContextManifest|null,agentResolution?:AgentResolutionReceipt,modelRouting?:ModelRoutingReceipt,tokenBudget?:TokenBudgetPlan,requestedConfigHash?:string,recovery?:RecoveryAttempt):Promise<ContextManifest>{
     const identity=executionContextIdentity('card_runs',runId,card,project.id,user,config.executor||context.executor,'card_execution');
     const plugins=relevantPluginSources(identity,this.plugins,[...config.integrations.map(item=>item.plugin),...(config.executor==='codex'?['ai']:[])]);
-    const bridgePolicy=bridgeManifest===undefined?(identity.executor==='codex'?cardContextBridgePolicyFromHost(context.configuration.contextCompilation,undefined,context.configuration.knowledgeRetrieval):null):contextBridgePolicyForManifest(bridgeManifest);
+    const bridgePolicy=bridgeManifest===undefined?(identity.executor==='codex'?this.hostOperations.contextHost.cardBridgePolicy(context.configuration.contextCompilation,undefined,context.configuration.knowledgeRetrieval):null):this.hostOperations.contextHost.bridgePolicyForManifest(bridgeManifest);
     const capturedAgent=agentResolution??bridgeManifest?.configuration.agentResolution as unknown as AgentResolutionReceipt|undefined;
-    const configuration:ContextObject=discoveryConfiguration(bridgeConfiguration(context.configuration,bridgePolicy),project.id,bridgeManifest===undefined?undefined:bridgeManifest?{manifest:bridgeManifest}:null);
+    const configuration:ContextObject=this.hostOperations.contextHost.discoveryConfiguration(this.hostOperations.contextHost.bridgeConfiguration(context.configuration,bridgePolicy),project.id,bridgeManifest===undefined?undefined:bridgeManifest?{manifest:bridgeManifest}:null);
     if(capturedAgent)configuration.agentResolution=contextJson(capturedAgent);
     const capturedModel=modelRouting??bridgeManifest?.configuration.modelRouting;
     if(capturedModel)configuration.modelRouting=contextJson(capturedModel);
@@ -510,7 +508,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     let live;
     try{
       if(queue==='card_runs'&&run.input){
-        if(run.input.checkout_request)await validateIsolationRequest({...project,workspace_id:card.workspace_id},run.input.checkout_request);
+        if(run.input.checkout_request)await this.hostOperations.workspaceHost.validateIsolation({...project,workspace_id:card.workspace_id},run.input.checkout_request);
         const facet=await this.hostOperations.readDevelopmentSnapshot(card.id);
         if(!run.input.development_facet || !facet)throw new Error('Snapshot de Desenvolvimento indisponível.');
         const technicalCard={...card,title:redact(card.title),description:developmentDemand(facet)};
@@ -542,7 +540,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     if(identity.runtimeId!==orbitContextRuntime||identity.actorId!==user||identity.projectId!==run.project_id||identity.cardId!==run.card_id||identity.workspaceId!==(card.workspace_id??null))throw new HttpException('Descobertas fora do escopo.',403);
     const limit=filters.limit===undefined?50:Number(filters.limit),offset=filters.offset===undefined?0:Number(filters.offset);
     if(!Number.isSafeInteger(limit)||limit<1||limit>100||!Number.isSafeInteger(offset)||offset<0||offset>10000||filters.category!==undefined&&!discoveryCategories.includes(filters.category as typeof discoveryCategories[number]))throw new HttpException('Filtro inválido.',400);
-    try{return await readExecutionDiscoveries(this.db,record,user,{limit,offset,...(filters.category?{category:filters.category as typeof discoveryCategories[number]}:{})})}catch{throw new HttpException('Journal indisponível para consulta autorizada.',503)}
+    try{return await this.hostOperations.contextHost.readDiscoveries(this.db,record,user,{limit,offset,...(filters.category?{category:filters.category as typeof discoveryCategories[number]}:{})})}catch{throw new HttpException('Journal indisponível para consulta autorizada.',503)}
   }
   private async previousBudgetAttempts(cardId:string,cardRevision:number,facetRevision:number,projectId:string,client?:PoolClient):Promise<ModelCapacityAttempt[]>{
     const sql=`SELECT r.id,r.status,r.input->>'selected_model' AS model,r.output->'aiUsage' AS usage,m.manifest #> '{configuration,tokenBudget}' AS plan,
@@ -591,7 +589,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     assertExecutionWriteScope(config);
     const technicalCard={...card,title:redact(card.title),description:developmentDemand(facet)};
     if(remote){try{assertForgeExecutor({...config,model:selectedModel})}catch(error){throw new HttpException({code:'forge_executor_unavailable',message:redact((error as Error).message)},409)}}
-    let checkoutRequest:Awaited<ReturnType<typeof captureIsolationRequest>>|undefined;
+    let checkoutRequest:IsolatedCheckoutRequest|undefined;
     let prepared:Awaited<ReturnType<CardExecutionService['resolved']>>;
     let preparedManifest:ContextManifest;
     let agentResolution:AgentResolutionReceipt;
@@ -603,7 +601,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       if(body.workspace_mode==='isolated'){
         if(!config.project_id)throw new Error('Selecione um projeto.');
         if(!card.workspace_id)throw new Error('Workspace organizacional não identificado para este card.');
-        checkoutRequest=await captureIsolationRequest({...await this.projects.get(config.project_id,user),workspace_id:card.workspace_id});
+        checkoutRequest=await this.hostOperations.workspaceHost.captureIsolation({...await this.projects.get(config.project_id,user),workspace_id:card.workspace_id});
       }
       if(!config.project_id)throw new Error('Selecione um projeto.');
       const sourceProject=await this.projects.get(config.project_id,user);
@@ -653,7 +651,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       const checked=await this.resolved(config,technicalCard,user,undefined,undefined,operationalMemorySelection(preparedManifest),semanticSelectionForManifest(preparedManifest),contextCompactionForManifest(preparedManifest));
       const confirmed=await this.preparedContextManifest('pending',checked.project,checked.context,config,card,user,checkoutRequest,undefined,undefined,agentResolution,modelRouting,tokenBudget,hashContextValue(initialConfig),recovery);
       if(compareContextManifest(preparedManifest,currentContext(confirmed)).status!=='compatible')throw new Error('O contexto mudou durante a preparação; reconciliação necessária.');
-      if(checkoutRequest)await validateIsolationRequest({...prepared.project,workspace_id:card.workspace_id},checkoutRequest);
+      if(checkoutRequest)await this.hostOperations.workspaceHost.validateIsolation({...prepared.project,workspace_id:card.workspace_id},checkoutRequest);
     }catch(error){if(recovery&&error instanceof HttpException)throw error;throw new HttpException({message:redact((error as Error).message)},400)}
     this.hostOperations.assertDevelopmentSnapshot(await this.hostOperations.readDevelopmentSnapshot(id),revision,facet);
     const client=await this.db.pool.connect();let remoteDispatch:ForgeRunDispatch|undefined,committed=false;try{
@@ -688,7 +686,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         }
         if(remote){
           const workingDirectory=relative(prepared.project.root,prepared.context.workingDirectory).split('\\').join('/')||'.';
-          const delivery=contextDeliveryDescriptor(record.manifest,this.hostOperations.compilerPolicyForManifest(record.manifest),contextBridgePolicyForManifest(record.manifest)?.limits.maxTotalBytes);
+          const delivery=contextDeliveryDescriptor(record.manifest,this.hostOperations.compilerPolicyForManifest(record.manifest),this.hostOperations.contextHost.bridgePolicyForManifest(record.manifest)?.limits.maxTotalBytes);
           const projectChecks=validateProjectChecks(prepared.project.config.post_execution_checks);
           const dispatchBase:Omit<ForgeRunDispatch,'dispatchDigest'>={sourceRuntime:'prod',sourceRunId:inserted.id,sourceCardId:card.id,sourceProjectId:prepared.project.id,actorId:user,cardRevision:card.card_revision,developmentFacetRevision:facet.revision,developmentFacetHash:facet.content_hash,contextManifestId:record.id,contextManifestHash:record.manifest.integrityHash,promptHash:hashContextText(prepared.context.prompt),title:technicalCard.title,prompt:prepared.context.prompt,workingDirectory,action:config.action as ForgeRunDispatch['action'],permissions:config.permissions,...(config.executor==='plugin'?{executor:'plugin' as const,integrations:config.integrations}:{}),...(config.agent?{agent:config.agent}:{}),...(selectedModel?{model:selectedModel}:{}),...(config.context.write_scope?{writeScope:config.context.write_scope}:{}),...(delivery?{contextDeliveryHash:hashContextValue(delivery)}:{}),projectChecksHash:hashContextValue(projectChecks),...(recoveryPolicy&&config.executor==='codex'?{recoveryEnabled:true as const}:{})};
           remoteDispatch={...dispatchBase,dispatchDigest:''};remoteDispatch.dispatchDigest=forgeRunDispatchDigest(remoteDispatch);
@@ -795,15 +793,15 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       }
       await this.db.query('UPDATE card_runs SET input=input || $2::jsonb WHERE id=$1',[run.id,JSON.stringify({resources:context.resources})]);
       await this.runs.stage(run.id,'resources',`Recursos carregados: ${context.resources.map(x=>x.kind+':'+x.id).join(', ')||'apenas o cartão'}.`);
-      const input:ExecutionInput={...(contextRecord&&run.executor==='codex'?{usageBudget:capturedTokenBudget(contextRecord.manifest),onUsage:(receipt:ExecutionUsage)=>{aiUsage=receipt}}:{}),runId:run.id,cardId:run.card_id,userId:run.user_id,projectId:project.id,title:run.input.card.title,prompt:context.prompt,workingDirectory:context.workingDirectory,projectRoot:project.root,permissions:run.input.config.permissions,action:run.action,integrations:run.input.config.integrations,signal:AbortSignal.any([controller.signal,lease.signal]),...(run.input.selected_model?{model:run.input.selected_model}:{}),writeScope:run.input.config.context.write_scope,...(context.compilation&&contextRecord&&run.executor==='codex'?{contextDelivery:{compiledHash:context.compilation.compiledHash,policy:context.compilation.policy,...(contextRecord.manifest.configuration.contextBridge?{dynamicContextBudgetBytes:contextBridgePolicyForManifest(contextRecord.manifest)!.limits.maxTotalBytes}:{}),onDelivery:async(receipt:import('./context-manifest').ContextObject)=>{await this.contextManifests.observe(contextRecord.id,{phase:'delivered',compatibility:{status:'compatible',changes:[],reasons:['Material compilado verificado na fronteira do adaptador.']},delivery:receipt})}}}:{})};
+      const input:ExecutionInput={...(contextRecord&&run.executor==='codex'?{usageBudget:capturedTokenBudget(contextRecord.manifest),onUsage:(receipt:ExecutionUsage)=>{aiUsage=receipt}}:{}),runId:run.id,cardId:run.card_id,userId:run.user_id,projectId:project.id,title:run.input.card.title,prompt:context.prompt,workingDirectory:context.workingDirectory,projectRoot:project.root,permissions:run.input.config.permissions,action:run.action,integrations:run.input.config.integrations,signal:AbortSignal.any([controller.signal,lease.signal]),...(run.input.selected_model?{model:run.input.selected_model}:{}),writeScope:run.input.config.context.write_scope,...(context.compilation&&contextRecord&&run.executor==='codex'?{contextDelivery:{compiledHash:context.compilation.compiledHash,policy:context.compilation.policy,...(contextRecord.manifest.configuration.contextBridge?{dynamicContextBudgetBytes:this.hostOperations.contextHost.bridgePolicyForManifest(contextRecord.manifest)!.limits.maxTotalBytes}:{}),onDelivery:async(receipt:import('./context-manifest').ContextObject)=>{await this.contextManifests.observe(contextRecord.id,{phase:'delivered',compatibility:{status:'compatible',changes:[],reasons:['Material compilado verificado na fronteira do adaptador.']},delivery:receipt})}}}:{})};
       await this.runs.stage(run.id,'executor',`Iniciando ${run.executor}.${run.action}.`);
       if(controller.signal.aborted)throw new Error('Execução cancelada.');
-      let result:ExecutionResult;let activeBridge:Awaited<ReturnType<typeof openContextBridge>>|undefined;
+      let result:ExecutionResult;let activeBridge:OpenedContextBridge|undefined;
       const readOnlyCodex=run.executor==='codex'&&run.action!=='implement-feature';
-      const verifyScope=readOnlyCodex?await captureFileScope(project.root,[]):input.writeScope===undefined?null:await captureFileScope(project.root,input.writeScope);
+      const verifyScope=readOnlyCodex?await this.hostOperations.workspaceHost.captureFileScope(project.root,[]):input.writeScope===undefined?null:await this.hostOperations.workspaceHost.captureFileScope(project.root,input.writeScope);
       const checks=validateProjectChecks(project.config.post_execution_checks);
       try{
-      if(contextRecord&&contextBridgePolicyForManifest(contextRecord.manifest)){activeBridge=await openContextBridge({db:this.db,projects:this.projects,plugins:this.plugins,record:contextRecord,project,lease,workerId:this.runs.workerId,signal:input.signal,card:async()=>{const card=await this.card(run.card_id,run.user_id,true),facet=await this.hostOperations.readDevelopmentSnapshot(run.card_id);this.hostOperations.assertDevelopmentSnapshot(facet,capturedFacet.revision,capturedFacet);return {...card,title:redact(card.title),description:developmentDemand(facet)}}});input.contextBridge=activeBridge.handle;}
+      if(contextRecord&&this.hostOperations.contextHost.bridgePolicyForManifest(contextRecord.manifest)){activeBridge=await this.hostOperations.contextHost.openBridge({db:this.db,projects:this.projects,plugins:this.plugins,record:contextRecord,project,lease,workerId:this.runs.workerId,signal:input.signal,card:async()=>{const card=await this.card(run.card_id,run.user_id,true),facet=await this.hostOperations.readDevelopmentSnapshot(run.card_id);this.hostOperations.assertDevelopmentSnapshot(facet,capturedFacet.revision,capturedFacet);return {...card,title:redact(card.title),description:developmentDemand(facet)}}});input.contextBridge=activeBridge.handle;}
       await lease.assertActive();
       const currentClaim=await this.db.one("SELECT cancel_requested FROM card_runs WHERE id=$1 AND worker_id=$2 AND status='running'",[run.id,this.runs.workerId]);
       if(!currentClaim)throw new Error('A execução deixou de pertencer ao worker.');
@@ -839,12 +837,12 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         return this.preparedContextManifest(run.id,currentProject,observed,currentConfig,activeCard,run.user_id,checkoutRequest,undefined,contextRecord.manifest);
       });
       await lease.assertActive();
-      await captureExecutionDiscoveries({db:this.db,projects:this.projects,record:contextRecord,project,lease,workerId:this.runs.workerId,signal:input.signal,output:result.outputs,authorizeCard:()=>this.card(run.card_id,run.user_id)});
+      await this.hostOperations.contextHost.captureDiscoveries({db:this.db,projects:this.projects,record:contextRecord,project,lease,workerId:this.runs.workerId,signal:input.signal,output:result.outputs,authorizeCard:()=>this.card(run.card_id,run.user_id)});
       completedResult=result;
       };
       if(checkoutRequest){
-        await validateIsolationRequest({...project,workspace_id:card.workspace_id},checkoutRequest);
-        await withIsolatedCheckout(this.db,{queue:'card_runs',authorizedProjectRoot:project.root,runId:run.id,cardId:run.card_id,cardRevision:run.card_revision??null,projectId:project.id,workspaceId:card.workspace_id,request:checkoutRequest,signal:controller.signal,onState:phase=>{
+        await this.hostOperations.workspaceHost.validateIsolation({...project,workspace_id:card.workspace_id},checkoutRequest);
+        await this.hostOperations.workspaceHost.withIsolatedCheckout({queue:'card_runs',authorizedProjectRoot:project.root,runId:run.id,cardId:run.card_id,cardRevision:run.card_revision??null,projectId:project.id,workspaceId:card.workspace_id,request:checkoutRequest,signal:controller.signal,onState:phase=>{
           coordinationWrites=coordinationWrites.then(()=>this.db.query("UPDATE card_runs SET metadata=jsonb_set(metadata,'{write_coordination}',COALESCE(metadata->'write_coordination','{}'::jsonb)||$2::jsonb) WHERE id=$1 AND worker_id=$3",[run.id,JSON.stringify({phase,mode:'isolated'}),this.runs.workerId])).catch(()=>controller.abort(new Error('Persistência da coordenação isolada falhou.')));
         }},async(checkout,lease)=>{
           const original=project;
@@ -853,7 +851,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
           await this.hostOperations.withIsolatedExecution({runId:run.id,queue:'card_runs',root:checkout.root,baseCommit:checkoutRequest.baseCommit,cardRevision:run.card_revision??null},()=>executeProtected(lease));
         });
       }else{
-      await withWorkspaceWriteLease(this.db,{queue:'card_runs',runId:run.id,cardId:run.card_id,projectId:project.id,projectRoot:project.root,workingDirectory:context.workingDirectory,signal:controller.signal,onState:phase=>{
+      await this.hostOperations.workspaceHost.withWriteLease({queue:'card_runs',runId:run.id,cardId:run.card_id,projectId:project.id,projectRoot:project.root,workingDirectory:context.workingDirectory,signal:controller.signal,onState:phase=>{
         coordinationWrites=coordinationWrites.then(async()=>{
           await this.db.query("UPDATE card_runs SET metadata=jsonb_set(metadata,'{write_coordination}',COALESCE(metadata->'write_coordination','{}'::jsonb)||$2::jsonb) WHERE id=$1 AND worker_id=$3",[run.id,JSON.stringify({phase,requested_root:project.root}),this.runs.workerId]);
           if(phase==='waiting_workspace'||phase==='active_workspace')await this.runs.stage(run.id,phase,phase==='waiting_workspace'?'Aguardando exclusividade física do workspace.':'Exclusividade física adquirida.');
@@ -1012,9 +1010,9 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       const action=executor.actions.find(item=>item.id===input.action);
       if(!action||action.permissions.some(permission=>!input.permissions.includes(permission)))throw new Error('A ação do executor exige permissões que não foram autorizadas.');
       await this.workspaceRuns.stage(id,'context','Manifesto e contexto autorizados pelo Workspace.');
-      await withWorkspaceWriteLease(this.db,{queue:'workspace_remote_runs',runId:id,cardId:input.sourceCardId,projectId:project.id,projectRoot:project.root,workingDirectory,signal:controller.signal},async lease=>{
+      await this.hostOperations.workspaceHost.withWriteLease({queue:'workspace_remote_runs',runId:id,cardId:input.sourceCardId,projectId:project.id,projectRoot:project.root,workingDirectory,signal:controller.signal},async lease=>{
         await this.workspaceRuns.stage(id,'executor',deterministic?'Executando ferramentas determinísticas na raiz validada do Forge.':'Executando Codex na raiz validada do Forge.');
-        const verifyScope=deterministic?null:input.action!=='implement-feature'?await captureFileScope(project.root,[]):input.writeScope?.length?await captureFileScope(project.root,input.writeScope):null;
+        const verifyScope=deterministic?null:input.action!=='implement-feature'?await this.hostOperations.workspaceHost.captureFileScope(project.root,[]):input.writeScope?.length?await this.hostOperations.workspaceHost.captureFileScope(project.root,input.writeScope):null;
         try{
         await lease.assertActive();await reauthorize();await lease.assertActive();
         controller.signal.throwIfAborted();

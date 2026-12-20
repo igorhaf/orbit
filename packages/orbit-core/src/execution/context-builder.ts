@@ -1,3 +1,4 @@
+import type {ContextOperationObserver} from '../ports/context-operation-observer';
 import type {KnowledgeRuntime} from '../ports/knowledge-runtime';
 import {createHash} from 'node:crypto';
 import {relative,join} from 'node:path';
@@ -17,8 +18,11 @@ import {orbitArchitecturePrompt} from '../orbit-architecture-prompt';
 import type {MemorySelection,OperationalMemoryReader} from '../ports/operational-memory';
 
 export class ContextBuilder {
-  constructor(private db:DatabasePort,private projects:ProjectRegistry,private knowledgeRuntime:KnowledgeRuntime,private operationalMemory:OperationalMemoryReader,private cardContexts:CardContextReader,private readCompilerPolicy:()=>ContextCompilerPolicy|null){}
+  constructor(private db:DatabasePort,private projects:ProjectRegistry,private knowledgeRuntime:KnowledgeRuntime,private operationalMemory:OperationalMemoryReader,private cardContexts:CardContextReader,private readCompilerPolicy:()=>ContextCompilerPolicy|null,private observations:ContextOperationObserver){}
   async build(project:Project,config:ExecutionConfig,card:{id:string;title:string;description:string;card_revision?:number;workspace_id?:string},user:string,scope:ContextSelectionScope&{compilerPolicy?:ContextCompilerPolicy|null;knowledgePolicy?:KnowledgeRetrievalPolicy|null;memorySelection?:MemorySelection|null;semanticSelection?:ReturnType<typeof semanticSelectionForManifest>;compactionSelection?:ReturnType<typeof contextCompactionForManifest>;observationRunId?:string}={workspaceId:card.workspace_id}){
+    return this.observations.resolution({projectId:project.id,queue:'card_runs',cardId:card.id,cardRevision:card.card_revision,runId:scope.observationRunId},()=>this.resolve(project,config,card,user,scope));
+  }
+  private async resolve(project:Project,config:ExecutionConfig,card:{id:string;title:string;description:string;card_revision?:number;workspace_id?:string},user:string,scope:ContextSelectionScope&{compilerPolicy?:ContextCompilerPolicy|null;knowledgePolicy?:KnowledgeRetrievalPolicy|null;memorySelection?:MemorySelection|null;semanticSelection?:ReturnType<typeof semanticSelectionForManifest>;compactionSelection?:ReturnType<typeof contextCompactionForManifest>;observationRunId?:string}={workspaceId:card.workspace_id}){
     const compilerPolicy=scope.compilerPolicy===undefined?this.readCompilerPolicy():scope.compilerPolicy;
     const knowledgePolicy=scope.knowledgePolicy===undefined?knowledgePolicyFromHost(compilerPolicy):scope.knowledgePolicy;
     const redactMaterial=compilerPolicy?redactContext:redact;

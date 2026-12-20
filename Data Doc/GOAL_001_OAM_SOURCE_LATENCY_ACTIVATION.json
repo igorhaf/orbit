@@ -1,0 +1,1059 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T06:36:02.666996+00:00",
+  "gitBase": "8a7ec96c",
+  "versions": {
+    "core": "1.19.238",
+    "observability": "1.0.52",
+    "prompts": "1.0.50"
+  },
+  "activation": {
+    "blockingLint": "Duas ocorrências de no-useless-escape em forge/app/apps/api/src/plugins/codex-ide/planning-budget.spec.ts impediam o build completo do Forge. Removidas as barras redundantes mantendo o mesmo literal JSON.",
+    "supervisor": "O supervisor já existente compilou, iniciou a API e confirmou recarga automática. Nenhum comando de parada ou reinício foi executado.",
+    "forgePidBefore": 2762639,
+    "forgePidAfter": 2992329,
+    "planningBudgetTests": {
+      "passed": 4,
+      "failed": 0
+    },
+    "forgeBuild": "passed-by-existing-supervisor"
+  },
+  "signedOam": {
+    "ok": true,
+    "operation": "observability-verify",
+    "verifiedAt": "2026-12-20T06:34:40.908Z",
+    "hours": 720,
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "sourceReadObservations": {
+      "forge": {
+        "elapsedMs": 138,
+        "status": "received"
+      },
+      "workspace": {
+        "elapsedMs": 285,
+        "status": "received"
+      },
+      "rumo": {
+        "elapsedMs": 57,
+        "status": "received"
+      },
+      "gastro-oceanica": {
+        "elapsedMs": 62,
+        "status": "received"
+      }
+    },
+    "sampleEvents": 100,
+    "sampleLimit": 100,
+    "metricBuckets": 92,
+    "metricEvents": 3166,
+    "connectionSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "instrumentedConnections": 9,
+    "observedConnections": 7,
+    "connectionBuckets": 18,
+    "connectionCoverage": [
+      "ce>cc",
+      "cc>manifest",
+      "cc>orchestrator",
+      "orchestrator>codex",
+      "manifest>bridge",
+      "bridge>mcp",
+      "lexical>ce",
+      "graph>ce",
+      "hybrid>cc"
+    ],
+    "connections": [
+      {
+        "product": "workspace",
+        "edge": "bridge>mcp",
+        "operations": 2,
+        "knownBytes": 2,
+        "bytes": 3606,
+        "knownItems": 2,
+        "items": 2
+      },
+      {
+        "product": "workspace",
+        "edge": "cc>manifest",
+        "operations": 19,
+        "knownBytes": 0,
+        "bytes": null,
+        "knownItems": 19,
+        "items": 19
+      },
+      {
+        "product": "workspace",
+        "edge": "cc>orchestrator",
+        "operations": 3,
+        "knownBytes": 3,
+        "bytes": 178004,
+        "knownItems": 3,
+        "items": 3
+      },
+      {
+        "product": "workspace",
+        "edge": "ce>cc",
+        "operations": 19,
+        "knownBytes": 19,
+        "bytes": 957221,
+        "knownItems": 19,
+        "items": 173
+      },
+      {
+        "product": "workspace",
+        "edge": "manifest>bridge",
+        "operations": 3,
+        "knownBytes": 0,
+        "bytes": null,
+        "knownItems": 3,
+        "items": 3
+      },
+      {
+        "product": "workspace",
+        "edge": "orchestrator>codex",
+        "operations": 3,
+        "knownBytes": 3,
+        "bytes": 179093,
+        "knownItems": 3,
+        "items": 3
+      },
+      {
+        "product": "workspace",
+        "edge": "graph>ce",
+        "operations": 13,
+        "knownBytes": 13,
+        "bytes": 86840,
+        "knownItems": 13,
+        "items": 78
+      }
+    ],
+    "componentObservations": [
+      {
+        "product": "workspace",
+        "component": "da",
+        "buckets": 2,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "independent_validation",
+        "buckets": 3,
+        "events": 6,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "orchestrator",
+        "buckets": 9,
+        "events": 212,
+        "failures": 8,
+        "knownDurations": 18,
+        "averageDurationMs": 11414
+      },
+      {
+        "product": "workspace",
+        "component": "tools",
+        "buckets": 4,
+        "events": 23,
+        "failures": 1,
+        "knownDurations": 17,
+        "averageDurationMs": 1415
+      },
+      {
+        "product": "forge",
+        "component": "da",
+        "buckets": 2,
+        "events": 11,
+        "failures": 0,
+        "knownDurations": 11,
+        "averageDurationMs": 4591
+      },
+      {
+        "product": "forge",
+        "component": "dsr",
+        "buckets": 1,
+        "events": 5,
+        "failures": 0,
+        "knownDurations": 5,
+        "averageDurationMs": 7697
+      },
+      {
+        "product": "forge",
+        "component": "gate",
+        "buckets": 1,
+        "events": 1,
+        "failures": 1,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "kr",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 2,
+        "averageDurationMs": 132
+      },
+      {
+        "product": "forge",
+        "component": "oke",
+        "buckets": 2,
+        "events": 46,
+        "failures": 0,
+        "knownDurations": 46,
+        "averageDurationMs": 5427
+      },
+      {
+        "product": "forge",
+        "component": "psr",
+        "buckets": 3,
+        "events": 10,
+        "failures": 0,
+        "knownDurations": 10,
+        "averageDurationMs": 8274
+      },
+      {
+        "product": "forge",
+        "component": "cvm",
+        "buckets": 1,
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "pce",
+        "buckets": 3,
+        "events": 12,
+        "failures": 0,
+        "knownDurations": 12,
+        "averageDurationMs": 4553
+      },
+      {
+        "product": "forge",
+        "component": "plugin_architecture",
+        "buckets": 3,
+        "events": 8,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "cvm",
+        "buckets": 11,
+        "events": 1972,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "ce",
+        "buckets": 7,
+        "events": 354,
+        "failures": 0,
+        "knownDurations": 7,
+        "averageDurationMs": 2122
+      },
+      {
+        "product": "workspace",
+        "component": "pcr",
+        "buckets": 7,
+        "events": 346,
+        "failures": 0,
+        "knownDurations": 2,
+        "averageDurationMs": 2
+      },
+      {
+        "product": "workspace",
+        "component": "card_dependencies",
+        "buckets": 4,
+        "events": 20,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "compactor",
+        "buckets": 4,
+        "events": 19,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "context-bridge",
+        "buckets": 2,
+        "events": 16,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "context-compiler",
+        "buckets": 4,
+        "events": 22,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "knowledge_record_host",
+        "buckets": 2,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "lexical",
+        "buckets": 4,
+        "events": 32,
+        "failures": 0,
+        "knownDurations": 13,
+        "averageDurationMs": 266
+      },
+      {
+        "product": "workspace",
+        "component": "arp",
+        "buckets": 3,
+        "events": 14,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "budget",
+        "buckets": 1,
+        "events": 5,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "graph",
+        "buckets": 3,
+        "events": 13,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "memory",
+        "buckets": 1,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "recovery",
+        "buckets": 1,
+        "events": 2,
+        "failures": 2,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "router",
+        "buckets": 1,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "rumo",
+        "component": "cvm",
+        "buckets": 1,
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "gastro-oceanica",
+        "component": "cvm",
+        "buckets": 1,
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      }
+    ],
+    "resourceObservations": [
+      {
+        "product": "forge",
+        "historyStatus": "available",
+        "samples": 337,
+        "knownIoIntervals": 295,
+        "readBytes": 901120,
+        "writeBytes": 0,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      },
+      {
+        "product": "workspace",
+        "historyStatus": "available",
+        "samples": 335,
+        "knownIoIntervals": 284,
+        "readBytes": 78921728,
+        "writeBytes": 860160,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      },
+      {
+        "product": "rumo",
+        "historyStatus": "available",
+        "samples": 338,
+        "knownIoIntervals": 287,
+        "readBytes": 405893120,
+        "writeBytes": 393216,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      },
+      {
+        "product": "gastro-oceanica",
+        "historyStatus": "available",
+        "samples": 337,
+        "knownIoIntervals": 286,
+        "readBytes": 61898752,
+        "writeBytes": 393216,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      }
+    ],
+    "resourceHistoryComplete": true,
+    "countsAre": "events-in-window-not-unique-operations",
+    "registryCoverage": {
+      "nodes": 131,
+      "nodesWithDeclaredEventBindings": 46,
+      "nodesWithObservedBoundEvents": 28,
+      "relations": 268,
+      "relationsWithInstrumentedReceipts": 9,
+      "relationsWithObservedReceipts": 7
+    }
+  },
+  "dsr": {
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+    "promotionReady": false,
+    "discrepancies": [],
+    "observabilityEvidence": {
+      "status": "available",
+      "observedAt": "2026-12-20T06:30:35.302Z",
+      "hours": 24,
+      "sources": [
+        {
+          "runtime": "dev",
+          "source": "forge",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-20T06:30:35.302Z",
+          "sourceRead": {
+            "elapsedMs": 79,
+            "status": "received"
+          }
+        },
+        {
+          "runtime": "prod",
+          "source": "workspaceNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-20T06:30:35.302Z",
+          "sourceRead": {
+            "elapsedMs": 76,
+            "status": "received"
+          }
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "source": "gastroNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-20T06:30:35.302Z",
+          "sourceRead": {
+            "elapsedMs": 56,
+            "status": "received"
+          }
+        },
+        {
+          "runtime": "rumo",
+          "source": "rumoNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-20T06:30:35.302Z",
+          "sourceRead": {
+            "elapsedMs": 67,
+            "status": "received"
+          }
+        }
+      ]
+    }
+  },
+  "catalogs": {
+    "dev": {
+      "runtime": "dev",
+      "observedAt": "2026-12-20T06:31:29.180Z",
+      "fingerprint": "b06d17ccf28c3cc0f6ed49ee59a9a5021afdda86d2acd2f3d1eb01870ef92907",
+      "plugins": 63,
+      "active": 45,
+      "recordKinds": 18,
+      "actions": 73,
+      "reviewedRules": 24,
+      "staleRules": 0,
+      "overviewBytes": 59843,
+      "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+      "reused": false
+    },
+    "knowledgeStatus": {
+      "current": 29,
+      "stale": 0,
+      "sourceReferences": 0,
+      "uniqueReviewGroups": 0,
+      "avoidedRepeatedSourceReviews": 0,
+      "unavailableGroups": 0
+    }
+  },
+  "actualPceObservation": {
+    "status": "recorded",
+    "eventId": "1802d02a-6b1d-4483-a143-ce4cb5fdde0b",
+    "observation": {
+      "schemaVersion": 1,
+      "eventId": "1802d02a-6b1d-4483-a143-ce4cb5fdde0b",
+      "durationMs": 4133,
+      "component": "pce",
+      "phase": "dependency_cycles_observed",
+      "status": "recorded",
+      "runtimeId": null,
+      "referenceHash": "cc184fb29ef0ee5291f20d7475094238700e219848807c7a7f271797b5c9415b",
+      "counters": {
+        "pceCycleAnalyses": 1,
+        "pceDependencyEdges": 12031,
+        "pceSourceCycles": 0,
+        "pceBoundaryViolations": 0
+      }
+    }
+  },
+  "actualPsrObservation": {
+    "status": "recorded",
+    "eventId": "a7dd28ed-1e55-42dd-b386-992b7a3b21b6",
+    "observation": {
+      "schemaVersion": 1,
+      "eventId": "a7dd28ed-1e55-42dd-b386-992b7a3b21b6",
+      "durationMs": 5318,
+      "component": "psr",
+      "phase": "snapshot_observed",
+      "status": "not_verified",
+      "runtimeId": null,
+      "referenceHash": "1ed93ccd0fccf6b654a4c0b1ced5071ca86c0fba6d53dbfc18253797a5eee1b1",
+      "counters": {
+        "runtimes": 4,
+        "projections": 2809,
+        "projectionDivergences": 0,
+        "ownershipPending": 8,
+        "ownershipReviewed": 38,
+        "workingTreeChanges": 236,
+        "liveCatalogs": 4,
+        "activePlugins": 149,
+        "observedSources": 4,
+        "cliCpuUserMicros": 7966885,
+        "cliCpuSystemMicros": 415748,
+        "cliFilesystemInputs": 0,
+        "cliFilesystemOutputs": 0,
+        "cliPeakRssKiB": 336404,
+        "pluginAvailableCapabilities": 307,
+        "pluginDependencyReferences": 138,
+        "pluginBlocked": 11,
+        "pluginVersionDivergences": 0
+      }
+    }
+  },
+  "componentSnapshotsBeforeDeterministicRun": [
+    {
+      "component": "pcr",
+      "status": 200,
+      "elapsedMs": 688,
+      "snapshotStatus": "available",
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available"
+      },
+      "componentEvidenceSourceStatus": {
+        "gastroNative": "not-applicable",
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available"
+      },
+      "sourceReadObservations": {
+        "forge": {
+          "elapsedMs": 55,
+          "status": "received"
+        },
+        "workspace": {
+          "elapsedMs": 100,
+          "status": "received"
+        },
+        "rumo": {
+          "elapsedMs": 39,
+          "status": "received"
+        }
+      },
+      "sampleEvents": 100,
+      "metricEvents": 343,
+      "totals": {
+        "pcrCapturedReferences": 3359,
+        "pcrAvailableReferences": 3343,
+        "pcrUnavailableReferences": 16
+      }
+    },
+    {
+      "component": "ce",
+      "status": 200,
+      "elapsedMs": 1041,
+      "snapshotStatus": "available",
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available"
+      },
+      "componentEvidenceSourceStatus": {
+        "gastroNative": "not-applicable",
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available"
+      },
+      "sourceReadObservations": {
+        "forge": {
+          "elapsedMs": 59,
+          "status": "received"
+        },
+        "workspace": {
+          "elapsedMs": 94,
+          "status": "received"
+        },
+        "rumo": {
+          "elapsedMs": 41,
+          "status": "received"
+        }
+      },
+      "sampleEvents": 100,
+      "metricEvents": 347,
+      "totals": {
+        "ceResolvedContexts": 343,
+        "ceRevalidations": 3,
+        "ceUnavailableContexts": 0,
+        "ceAdditionalRetrievals": 1,
+        "ceIncompatibleContexts": 0,
+        "ceAdditionalRetrievalFailures": 0
+      }
+    },
+    {
+      "component": "cvm",
+      "status": 200,
+      "elapsedMs": 128,
+      "snapshotStatus": "available",
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      },
+      "componentEvidenceSourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      },
+      "sourceReadObservations": {
+        "forge": {
+          "elapsedMs": 62,
+          "status": "received"
+        },
+        "workspace": {
+          "elapsedMs": 88,
+          "status": "received"
+        },
+        "rumo": {
+          "elapsedMs": 70,
+          "status": "received"
+        },
+        "gastro-oceanica": {
+          "elapsedMs": 76,
+          "status": "received"
+        }
+      },
+      "sampleEvents": 100,
+      "metricEvents": 1975,
+      "totals": {
+        "cvmBaseChanges": 327,
+        "cvmBaseRevisions": 830,
+        "cvmFacetChanges": 258,
+        "cvmFacetRevisions": 1145
+      }
+    },
+    {
+      "component": "pce",
+      "status": 200,
+      "elapsedMs": 89,
+      "snapshotStatus": "available",
+      "sourceStatus": {
+        "forge": "available"
+      },
+      "componentEvidenceSourceStatus": {
+        "workspaceNative": "not-applicable",
+        "rumoNative": "not-applicable",
+        "gastroNative": "not-applicable",
+        "forge": "available"
+      },
+      "sourceReadObservations": {
+        "forge": {
+          "elapsedMs": 36,
+          "status": "received"
+        }
+      },
+      "sampleEvents": 12,
+      "metricEvents": 12,
+      "totals": {
+        "pceUnknownFiles": 0,
+        "pceAffectedFiles": 988,
+        "pceImpactAnalyses": 11,
+        "pceContractChanges": 86,
+        "pceRecommendedChecks": 70,
+        "pceAffectedPluginReferences": 97,
+        "pceSourceCycles": 0,
+        "pceCycleAnalyses": 1,
+        "pceDependencyEdges": 12031,
+        "pceBoundaryViolations": 0
+      }
+    },
+    {
+      "component": "plugin_architecture",
+      "status": 200,
+      "elapsedMs": 122,
+      "snapshotStatus": "available",
+      "sourceStatus": {
+        "forge": "available"
+      },
+      "componentEvidenceSourceStatus": {
+        "workspaceNative": "not-applicable",
+        "rumoNative": "not-applicable",
+        "gastroNative": "not-applicable",
+        "forge": "available"
+      },
+      "sourceReadObservations": {
+        "forge": {
+          "elapsedMs": 34,
+          "status": "received"
+        }
+      },
+      "sampleEvents": 8,
+      "metricEvents": 8,
+      "totals": {
+        "pluginActive": 1180,
+        "pluginCatalogsObserved": 32,
+        "pluginEligible": 183,
+        "pluginInstalled": 167,
+        "pluginLifecycleDivergences": 0,
+        "pluginBlocked": 11,
+        "pluginVersionDivergences": 0,
+        "pluginDependencyReferences": 138,
+        "pluginAvailableCapabilities": 307
+      }
+    }
+  ],
+  "componentSnapshotsAfterDeterministicRun": [
+    {
+      "component": "pcr",
+      "status": 200,
+      "elapsedMs": 396,
+      "snapshotStatus": "available",
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available"
+      },
+      "componentEvidenceSourceStatus": {
+        "gastroNative": "not-applicable",
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available"
+      },
+      "sourceReadObservations": {
+        "forge": {
+          "elapsedMs": 56,
+          "status": "received"
+        },
+        "workspace": {
+          "elapsedMs": 104,
+          "status": "received"
+        },
+        "rumo": {
+          "elapsedMs": 55,
+          "status": "received"
+        }
+      },
+      "sampleEvents": 100,
+      "metricEvents": 346,
+      "totals": {
+        "pcrCapturedReferences": 3370,
+        "pcrAvailableReferences": 3354,
+        "pcrUnavailableReferences": 16,
+        "pcrCatalogQueries": 2,
+        "pcrCatalogFailures": 0,
+        "pcrCatalogVisibleSources": 24,
+        "pcrCatalogDeclaredReferences": 22
+      }
+    },
+    {
+      "component": "ce",
+      "status": 200,
+      "elapsedMs": 137,
+      "snapshotStatus": "available",
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available"
+      },
+      "componentEvidenceSourceStatus": {
+        "gastroNative": "not-applicable",
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available"
+      },
+      "sourceReadObservations": {
+        "forge": {
+          "elapsedMs": 46,
+          "status": "received"
+        },
+        "workspace": {
+          "elapsedMs": 89,
+          "status": "received"
+        },
+        "rumo": {
+          "elapsedMs": 39,
+          "status": "received"
+        }
+      },
+      "sampleEvents": 100,
+      "metricEvents": 354,
+      "totals": {
+        "ceResolvedContexts": 344,
+        "ceRevalidations": 3,
+        "ceUnavailableContexts": 0,
+        "ceAdditionalRetrievals": 1,
+        "ceIncompatibleContexts": 0,
+        "ceAdditionalRetrievalFailures": 0,
+        "ceResolutionAttempts": 6,
+        "ceResolutionFailures": 0,
+        "ceResolutionSuccesses": 6
+      }
+    },
+    {
+      "component": "cvm",
+      "status": 200,
+      "elapsedMs": 137,
+      "snapshotStatus": "available",
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      },
+      "componentEvidenceSourceStatus": {
+        "forge": "available",
+        "workspaceNative": "available",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      },
+      "sourceReadObservations": {
+        "forge": {
+          "elapsedMs": 52,
+          "status": "received"
+        },
+        "workspace": {
+          "elapsedMs": 76,
+          "status": "received"
+        },
+        "rumo": {
+          "elapsedMs": 40,
+          "status": "received"
+        },
+        "gastro-oceanica": {
+          "elapsedMs": 60,
+          "status": "received"
+        }
+      },
+      "sampleEvents": 100,
+      "metricEvents": 1975,
+      "totals": {
+        "cvmBaseChanges": 327,
+        "cvmBaseRevisions": 830,
+        "cvmFacetChanges": 258,
+        "cvmFacetRevisions": 1145
+      }
+    },
+    {
+      "component": "pce",
+      "status": 200,
+      "elapsedMs": 111,
+      "snapshotStatus": "available",
+      "sourceStatus": {
+        "forge": "available"
+      },
+      "componentEvidenceSourceStatus": {
+        "workspaceNative": "not-applicable",
+        "rumoNative": "not-applicable",
+        "gastroNative": "not-applicable",
+        "forge": "available"
+      },
+      "sourceReadObservations": {
+        "forge": {
+          "elapsedMs": 32,
+          "status": "received"
+        }
+      },
+      "sampleEvents": 12,
+      "metricEvents": 12,
+      "totals": {
+        "pceUnknownFiles": 0,
+        "pceAffectedFiles": 988,
+        "pceImpactAnalyses": 11,
+        "pceContractChanges": 86,
+        "pceRecommendedChecks": 70,
+        "pceAffectedPluginReferences": 97,
+        "pceSourceCycles": 0,
+        "pceCycleAnalyses": 1,
+        "pceDependencyEdges": 12031,
+        "pceBoundaryViolations": 0
+      }
+    },
+    {
+      "component": "plugin_architecture",
+      "status": 200,
+      "elapsedMs": 140,
+      "snapshotStatus": "available",
+      "sourceStatus": {
+        "forge": "available"
+      },
+      "componentEvidenceSourceStatus": {
+        "workspaceNative": "not-applicable",
+        "rumoNative": "not-applicable",
+        "gastroNative": "not-applicable",
+        "forge": "available"
+      },
+      "sourceReadObservations": {
+        "forge": {
+          "elapsedMs": 32,
+          "status": "received"
+        }
+      },
+      "sampleEvents": 8,
+      "metricEvents": 8,
+      "totals": {
+        "pluginActive": 1180,
+        "pluginCatalogsObserved": 32,
+        "pluginEligible": 183,
+        "pluginInstalled": 167,
+        "pluginLifecycleDivergences": 0,
+        "pluginBlocked": 11,
+        "pluginVersionDivergences": 0,
+        "pluginDependencyReferences": 138,
+        "pluginAvailableCapabilities": 307
+      }
+    }
+  ],
+  "contextOperationEvidence": {
+    "firstCatalog": [
+      {
+        "kind": "catalog",
+        "authorized": true,
+        "visibleSources": 12,
+        "declaredReferences": 11
+      }
+    ],
+    "execution": [
+      {
+        "kind": "catalog",
+        "authorized": true,
+        "visibleSources": 12,
+        "declaredReferences": 11
+      },
+      {
+        "kind": "validation-demand",
+        "revision": 3,
+        "cardRevision": 1,
+        "previousCardRevision": 1,
+        "previousFacetRevision": 1,
+        "preservedObjective": true,
+        "preservedAcceptance": true
+      },
+      {
+        "kind": "deterministic-run",
+        "runId": "b4f59643-9fda-4a49-9f44-49bbe8f36a5e",
+        "status": "success",
+        "executor": "plugin",
+        "model": null,
+        "unchangedReadme": true,
+        "verifiedHash": true,
+        "receipt": [
+          {
+            "component": "ce",
+            "status": "recorded",
+            "count": 6,
+            "measured": 6
+          },
+          {
+            "component": "pcr",
+            "status": "recorded",
+            "count": 1,
+            "measured": 1
+          }
+        ]
+      }
+    ],
+    "initialRunCheck": "A faceta de desenvolvimento avançou de revisão 1 para 3 desde a validação anterior; o primeiro script recusou a execução por exigir a revisão antiga. A revisão atual foi reconsultada; objetivo de leitura determinística de README, critério zero chamadas de modelo e configuração estritamente filesystem.read permaneceram. Autorizada a execução com a revisão atual, sem editar o cartão.",
+    "databaseReceipt": "A consulta ao banco do Workspace confirmou seis tentativas CE com duração conhecida e uma consulta PCR para a janela do segundo teste."
+  },
+  "remaining": [
+    "A correção do supervisor de desenvolvimento que coalesce builds será carregada quando o processo supervisor for reiniciado pelo ciclo de vida autorizado.",
+    "Métricas de validação Core e disponibilidade operacional dos provedores externos ainda precisam de avaliação específica; as fontes assinadas, PCE, catálogo de plugins e PCR/CE foram comprovados na API ativa.",
+    "DSR ficou alinhado em V49, porém a observação operacional global ainda é parcial e promotionReady é false."
+  ]
+}

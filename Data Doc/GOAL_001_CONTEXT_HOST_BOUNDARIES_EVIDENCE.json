@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T06:11:01.583443+00:00",
+  "gitBase": "8a7ec96c",
+  "versions": {
+    "core": "1.19.236",
+    "prompts": "1.0.50",
+    "observability": "1.0.52"
+  },
+  "implementation": {
+    "core": "O host compõe contratos de política, abertura de Bridge, leitura/captura de descobertas, coordenação de escrita, checkout e verificação de escopo. O serviço de execução usa os contratos, sem importar as implementações desses hosts.",
+    "prompt": "O compilador compartilhado de prompts recebe o leitor de política do Bridge do runtime, revalidando a política capturada com as mesmas condições de ambiente. Forge, Workspace, Rumo e Gastro conectam o mesmo leitor.",
+    "compatibility": "Os tipos públicos de protocolo, limites, política e checkout continuam disponíveis pelos antigos módulos de exportação. Nenhuma mudança de esquema, regra de negócio Gastro ou conteúdo de contexto.",
+    "ports": [
+      "packages/orbit-core/src/ports/execution-context-host.ts",
+      "packages/orbit-core/src/ports/workspace-write-lease.ts",
+      "packages/orbit-core/src/execution/context-bridge-contract.ts",
+      "packages/orbit-core/src/execution/host-operations.ts"
+    ],
+    "composition": [
+      "packages/orbit-core/src/execution/host-adapters.ts",
+      "packages/orbit-core/src/execution/execution.service.ts",
+      "packages/orbit-prompts/src/card-prompt-context.ts"
+    ]
+  },
+  "previousPreview": {
+    "reported": {
+      "status": "conflicts",
+      "proposedSources": 15,
+      "proposedSites": 43,
+      "inferredForwarders": 0,
+      "physicalViolations": 14,
+      "violationGroups": 3,
+      "entries": [
+        {
+          "from": "packages/orbit-core/src/execution/execution.service.ts",
+          "to": "packages/orbit-core/src/execution/context-bridge-host.ts",
+          "fromLayer": "application",
+          "toLayer": "adapters",
+          "occurrences": 5
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.service.ts",
+          "to": "packages/orbit-core/src/execution/discovery-journal-host.ts",
+          "fromLayer": "application",
+          "toLayer": "adapters",
+          "occurrences": 5
+        },
+        {
+          "from": "packages/orbit-prompts/src/card-prompt-context.ts",
+          "to": "packages/orbit-core/src/execution/context-bridge-host.ts",
+          "fromLayer": "application",
+          "toLayer": "adapters",
+          "occurrences": 4
+        }
+      ],
+      "truncated": false,
+      "authority": "hypothetical-role-preview"
+    },
+    "physicalAfter": 0,
+    "groupsAfter": 0,
+    "method": "Os três pares de dependência propostos anteriormente não constam no novo preview nem no gate. As importações de host foram substituídas por chamadas através de contratos compostos."
+  },
+  "extendedPreview": {
+    "before": {
+      "status": "conflicts",
+      "proposedSources": 12,
+      "proposedSites": 60,
+      "inferredForwarders": 0,
+      "physicalViolations": 35,
+      "violationGroups": 7,
+      "entries": [
+        {
+          "from": "packages/orbit-core/src/execution/execution.service.ts",
+          "to": "packages/orbit-core/src/execution/discovery-journal.ts",
+          "fromLayer": "application",
+          "toLayer": "adapters",
+          "occurrences": 5
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.service.ts",
+          "to": "packages/orbit-core/src/execution/file-scope.ts",
+          "fromLayer": "application",
+          "toLayer": "infrastructure",
+          "occurrences": 5
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.service.ts",
+          "to": "packages/orbit-core/src/execution/isolated-checkout.ts",
+          "fromLayer": "application",
+          "toLayer": "infrastructure",
+          "occurrences": 5
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.service.ts",
+          "to": "packages/orbit-core/src/execution/knowledge-record-host.ts",
+          "fromLayer": "application",
+          "toLayer": "adapters",
+          "occurrences": 5
+        },
+        {
+          "from": "packages/orbit-core/src/execution/execution.service.ts",
+          "to": "packages/orbit-core/src/execution/workspace-coordinator.ts",
+          "fromLayer": "application",
+          "toLayer": "infrastructure",
+          "occurrences": 5
+        },
+        {
+          "from": "packages/orbit-core/src/execution/knowledge-host.ts",
+          "to": "packages/orbit-core/src/execution/knowledge-record-host.ts",
+          "fromLayer": "application",
+          "toLayer": "adapters",
+          "occurrences": 5
+        },
+        {
+          "from": "packages/orbit-core/src/execution/project-registry.ts",
+          "to": "packages/orbit-core/src/execution/knowledge-record-host.ts",
+          "fromLayer": "application",
+          "toLayer": "adapters",
+          "occurrences": 5
+        }
+      ],
+      "truncated": false,
+      "authority": "hypothetical-role-preview"
+    },
+    "after": {
+      "status": "conflicts",
+      "proposedSources": 10,
+      "proposedSites": 50,
+      "inferredForwarders": 0,
+      "physicalViolations": 15,
+      "violationGroups": 3,
+      "entries": [
+        {
+          "from": "packages/orbit-core/src/execution/execution.service.ts",
+          "to": "packages/orbit-core/src/execution/knowledge-record-host.ts",
+          "fromLayer": "application",
+          "toLayer": "adapters",
+          "occurrences": 5
+        },
+        {
+          "from": "packages/orbit-core/src/execution/knowledge-host.ts",
+          "to": "packages/orbit-core/src/execution/knowledge-record-host.ts",
+          "fromLayer": "application",
+          "toLayer": "adapters",
+          "occurrences": 5
+        },
+        {
+          "from": "packages/orbit-core/src/execution/project-registry.ts",
+          "to": "packages/orbit-core/src/execution/knowledge-record-host.ts",
+          "fromLayer": "application",
+          "toLayer": "adapters",
+          "occurrences": 5
+        }
+      ],
+      "truncated": false,
+      "authority": "hypothetical-role-preview"
+    },
+    "resolvedPhysical": 20,
+    "resolvedGroups": 4,
+    "note": "A prévia inicial incluía dois candidatos Alexa, retirados da aprovação por conterem responsabilidades mistas; nenhum deles tinha conflito no resultado inicial. Os 20 conflitos eliminados são quatro pares distintos de execução com checkout, coordenação, escopo de arquivos e política de descobertas."
+  },
+  "roleAssignments": {
+    "packages/orbit-core/src/execution/context-bridge-host.ts": "adapters",
+    "packages/orbit-core/src/execution/discovery-journal-host.ts": "adapters",
+    "packages/orbit-core/src/execution/discovery-review-runtime.ts": "adapters",
+    "packages/orbit-core/src/execution/workspace-coordinator.ts": "infrastructure",
+    "packages/orbit-core/src/execution/isolated-checkout.ts": "infrastructure",
+    "packages/orbit-core/src/execution/file-scope.ts": "infrastructure",
+    "packages/orbit-core/src/execution/discovery-journal.ts": "adapters",
+    "packages/orbit-core/src/execution/discovery-editorial-authority.ts": "infrastructure",
+    "packages/orbit-core/src/monitoring.ts": "adapters"
+  },
+  "inventory": {
+    "before": {
+      "nodes": 4480,
+      "classified": 4118,
+      "unclassified": 362,
+      "groups": 110
+    },
+    "after": {
+      "nodes": 4490,
+      "classified": 4173,
+      "unclassified": 317,
+      "groups": 101,
+      "percentClassified": 92.94,
+      "cycleGate": "passed",
+      "boundaryGate": "passed"
+    }
+  },
+  "validation": {
+    "focused": {
+      "passed": 70,
+      "failed": 0,
+      "skipped": 1,
+      "initialEnvironmentError": "/tmp continha marcador Git de uma execução anterior. Sete fixtures do Bridge falharam por raiz Git inválida; execução com TMPDIR=/var/tmp preservou a máquina e aprovou 70 testes."
+    },
+    "postgres18": {
+      "dev": {
+        "passed": 42,
+        "failed": 0,
+        "skipped": 1
+      },
+      "workspace": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 3
+      },
+      "isolated": true
+    },
+    "apiTypeScript": {
+      "passed": 4,
+      "failed": 0,
+      "note": "Primeira compilação Gastro identificou o leitor de política ausente no ponto de composição; corrigido e revalidado."
+    },
+    "registry": {
+      "flows": 25,
+      "projection": "passed"
+    }
+  },
+  "remaining": [
+    "317 fontes em 101 grupos ainda sem papel identificado.",
+    "Três grupos (15 ocorrências físicas) do acesso ao leitor de registros OKE precisam de desacoplamento adicional.",
+    "CardPromptExecution ainda mistura coordenação e adaptadores, mantendo a revisão de papéis aberta.",
+    "Novos contratos nos runtimes ativos dependem da atualização de ciclo de vida autorizada; não houve reinício."
+  ]
+}

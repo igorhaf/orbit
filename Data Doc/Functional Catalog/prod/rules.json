@@ -188,7 +188,7 @@
         "environment-management",
         "cards"
       ],
-      "statement": "O OAM associa medições a relações arquiteturais por recibos persistidos de fronteira. A agregação respeita produto, Card, quadro, execução, componente, modelo, agente e janela. Bytes desconhecidos permanecem nulos, e eventos de componentes adjacentes não comprovam uma transferência. O Workspace apresenta histórico das conexões e dos componentes, com separação da amostra de eventos e contadores por janela. As fontes assinadas fornecem recursos atuais dos processos de API somente no escopo global. O painel calcula CPU entre amostras contínuas e taxas médias por conexão na janela solicitada. A CLI mede CPU do seu processo em operações observadas de estado, impacto e conhecimento. O OAM soma essas medições por componente, separadas de CPU de API e dos recibos Linux de subprocessos. O processo dedicado da CLI também informa o pico de RSS desde a inicialização e, em Linux, os contadores de I/O local no intervalo. O painel retorna o maior pico de RSS e soma os contadores de I/O conhecidos. O OAM soma os hashes de trechos recalculados e reaproveitados nas indexações do OKE. O percentual no Workspace usa somente recibos com os dois contadores observados.",
+      "statement": "O OAM associa medições a relações arquiteturais por recibos persistidos de fronteira. A agregação respeita produto, Card, quadro, execução, componente, modelo, agente e janela. Bytes desconhecidos permanecem nulos, e eventos de componentes adjacentes não comprovam uma transferência. O Workspace apresenta histórico das conexões e dos componentes, com separação da amostra de eventos e contadores por janela. As fontes assinadas fornecem recursos atuais dos processos de API somente no escopo global. O painel calcula CPU entre amostras contínuas e taxas médias por conexão na janela solicitada. A CLI mede CPU do seu processo em operações observadas de estado, impacto e conhecimento. O OAM soma essas medições por componente, separadas de CPU de API e dos recibos Linux de subprocessos. O processo dedicado da CLI também informa o pico de RSS desde a inicialização e, em Linux, os contadores de I/O local no intervalo. O painel retorna o maior pico de RSS e soma os contadores de I/O conhecidos. O OAM soma os hashes de trechos recalculados e reaproveitados nas indexações do OKE. O percentual no Workspace usa somente recibos com os dois contadores observados. A duração da última leitura por fonte assinada e seu estado de transporte são apresentados como observações atuais, separados da disponibilidade das métricas.",
       "sources": [
         {
           "path": "packages/orbit-observability/src/contract.ts",
@@ -202,8 +202,8 @@
         },
         {
           "path": "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
-          "line": 69,
-          "sha256": "20ff349d426cb1b6e7b1076a6a557c68a615274681e92a5d001ea8fe6e2e7482"
+          "line": 70,
+          "sha256": "c4ef7bd457091cd7d392afeb2dc1ab15fbcca7e27f365010e6f49cea5a490e00"
         },
         {
           "path": "tools/orbit/architecture-observation.mjs",
@@ -272,8 +272,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 174,
-          "sha256": "76e6f7608d25be811184c324f9f6907596960167183bc68782e92f04f73400fd"
+          "line": 172,
+          "sha256": "eda93f476fea4bf8bec98c6378d6bf4f76667a2f7ed5196fce1bbb12f11af703"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.controller.ts",
@@ -381,8 +381,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 891,
-          "sha256": "76e6f7608d25be811184c324f9f6907596960167183bc68782e92f04f73400fd"
+          "line": 889,
+          "sha256": "eda93f476fea4bf8bec98c6378d6bf4f76667a2f7ed5196fce1bbb12f11af703"
         },
         {
           "path": "packages/orbit-core/src/execution/execution-decision.ts",
@@ -411,8 +411,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 142,
-          "sha256": "76e6f7608d25be811184c324f9f6907596960167183bc68782e92f04f73400fd"
+          "line": 140,
+          "sha256": "eda93f476fea4bf8bec98c6378d6bf4f76667a2f7ed5196fce1bbb12f11af703"
         },
         {
           "path": "packages/orbit-core/src/execution/agent-resolution.ts",
@@ -431,8 +431,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
-          "line": 35,
-          "sha256": "88360aa3e8c5ca58217934c72b814897e04bb5ea18d8287971fdb8c58191c477"
+          "line": 39,
+          "sha256": "10eaea1d91aca899147ce1a617bcdae6c2336c2d5415c1f5f53655280c0ed171"
         }
       ]
     },
@@ -461,13 +461,13 @@
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 1049,
-          "sha256": "76e6f7608d25be811184c324f9f6907596960167183bc68782e92f04f73400fd"
+          "line": 1047,
+          "sha256": "eda93f476fea4bf8bec98c6378d6bf4f76667a2f7ed5196fce1bbb12f11af703"
         },
         {
           "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
           "line": 100,
-          "sha256": "15770ae8c2b0a0b1aed681d78816ea89cfce89dad93544aed3e52ade725075cf"
+          "sha256": "cd0c3ba0e206499876b34e068db5755aadcc2fd59286396393b9aea8ac478279"
         },
         {
           "path": "packages/orbit-core/src/execution/process-resource-contract.ts",
@@ -495,8 +495,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
-          "line": 116,
-          "sha256": "88360aa3e8c5ca58217934c72b814897e04bb5ea18d8287971fdb8c58191c477"
+          "line": 120,
+          "sha256": "10eaea1d91aca899147ce1a617bcdae6c2336c2d5415c1f5f53655280c0ed171"
         }
       ]
     },
@@ -592,8 +592,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 213,
-          "sha256": "76e6f7608d25be811184c324f9f6907596960167183bc68782e92f04f73400fd"
+          "line": 211,
+          "sha256": "eda93f476fea4bf8bec98c6378d6bf4f76667a2f7ed5196fce1bbb12f11af703"
         },
         {
           "path": "workspace/app/apps/web/plugins/environment-management/KnowledgeImpactPanel.tsx",
@@ -642,8 +642,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
-          "line": 122,
-          "sha256": "88360aa3e8c5ca58217934c72b814897e04bb5ea18d8287971fdb8c58191c477"
+          "line": 126,
+          "sha256": "10eaea1d91aca899147ce1a617bcdae6c2336c2d5415c1f5f53655280c0ed171"
         },
         {
           "path": "packages/orbit-observability/src/contract.ts",

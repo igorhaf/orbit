@@ -1,3 +1,4 @@
+import {createContextOperationObserver} from '../infrastructure/context-operation-observations';
 import {contextCompilerPolicyFromHost} from './context-compiler-host';
 import {createCardContextReader} from '../card-contexts';
 import {knowledgeRuntime} from './knowledge-runtime';
@@ -28,7 +29,7 @@ async function fixture(){
   const project=await registry.get('project','actor');
   const config={...emptyConfig(),permissions:['filesystem.read'],context:{files:['reference.txt'],include_agents_md:true}};
   const card={id:'card',title:'Task',description:'Description',card_revision:1,workspace_id:'workspace'};
-  return {root,db,registry,project,config,card,builder:new ContextBuilder(db,registry,knowledgeRuntime,createOperationalMemoryReader(db),createCardContextReader(db),contextCompilerPolicyFromHost),cleanup:()=>rm(root,{recursive:true,force:true})};
+  return {root,db,registry,project,config,card,builder:new ContextBuilder(db,registry,knowledgeRuntime,createOperationalMemoryReader(db),createCardContextReader(db),contextCompilerPolicyFromHost,createContextOperationObserver(db)),cleanup:()=>rm(root,{recursive:true,force:true})};
 }
 
 test('compiled builder preserves mandatory material beyond legacy redaction limits and blocks insufficient budget',async()=>{
@@ -84,12 +85,17 @@ test('project catalog observes each document once, retains versions and filters 
     assert.equal(reads.length,7);
     assert.throws(()=>f.registry.contextCatalog(project,'another-actor',['filesystem.read']),/escopo/);
     assert.equal(f.registry.contextCatalog(project,'actor',[]).resources.length,0);
+    const observations:unknown[][]=[];
+    const observer=createContextOperationObserver({query:async(_sql,params)=>{observations.push(params??[]);return [];}});
     const service:CardExecutionService=Object.assign(Object.create(CardExecutionService.prototype),{
-      projects:f.registry,features:{access:{effective:async()=>['filesystem.read']}},
+      hostOperations:{contextObservations:observer},projects:f.registry,features:{access:{effective:async()=>['filesystem.read']}},
       plugins:{discover:()=>[],isEnabled:()=>true},
       executors:{catalog:()=>[{id:'codex',name:'Codex',actions:[{id:'implement-feature',name:'Implement',permissions:['filesystem.read']},{id:'review-code',name:'Review',permissions:['filesystem.read']},{id:'write',name:'Write',permissions:['filesystem.write']}]}]},
     });
     const executableCatalog=await service.catalog('actor','00000000-0000-4000-8000-000000000001');
+    assert.equal(observations.length,1);
+    assert.equal(observations[0][1],'pcr');
+    assert.equal(observations[0][9],6);
     const selected=executableCatalog.project?.resources.find(resource=>resource.id==='developer');
     assert.ok(selected&&'authorizedActions' in selected);
     assert.deepEqual(selected.authorizedActions,[{executor:'codex',action:'implement-feature',permissions:['filesystem.read']}]);
@@ -216,7 +222,7 @@ test('related card revisions are captured and concurrent revision changes fail c
     const related={id:'related',title:'Related',description:'Shared reference',url_token:'selection',workspace_id:'workspace',card_revision:4};
     let current={...related};
     const db={query:async()=>[{...related}],one:async()=>({...current})} as unknown as Db;
-    const builder=new ContextBuilder(db,f.registry,knowledgeRuntime,createOperationalMemoryReader(db),createCardContextReader(db),contextCompilerPolicyFromHost);
+    const builder=new ContextBuilder(db,f.registry,knowledgeRuntime,createOperationalMemoryReader(db),createCardContextReader(db),contextCompilerPolicyFromHost,createContextOperationObserver(db));
     const first=await builder.build(f.project,f.config,f.card,'actor');
     assert.equal(first.sources.find(source=>source.id==='card:related')?.version,'4');
     current={...related,card_revision:5};
@@ -228,7 +234,7 @@ test('related card revisions are captured and concurrent revision changes fail c
 test('selected related cards cannot cross the authorized workspace',async()=>{
   const f=await fixture();try{
     const db={query:async()=>[{id:'related',title:'Private',description:'Private reference',url_token:'selection',workspace_id:'another-workspace',card_revision:1}]} as unknown as Db;
-    await assert.rejects(()=>new ContextBuilder(db,f.registry,knowledgeRuntime,createOperationalMemoryReader(db),createCardContextReader(db),contextCompilerPolicyFromHost).build(f.project,f.config,f.card,'actor'),/fora do workspace autorizado/);
+    await assert.rejects(()=>new ContextBuilder(db,f.registry,knowledgeRuntime,createOperationalMemoryReader(db),createCardContextReader(db),contextCompilerPolicyFromHost,createContextOperationObserver(db)).build(f.project,f.config,f.card,'actor'),/fora do workspace autorizado/);
   }finally{await f.cleanup()}
 });
 

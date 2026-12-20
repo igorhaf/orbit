@@ -1,17 +1,17 @@
+import type {ContextBridgeHostPolicy,PromptBridgePolicyReader,OpenContextBridgeInput,CurrentContextCard as CurrentCard} from '../ports/execution-context-host';
+export type {ContextBridgeHostPolicy,OpenContextBridgeInput} from '../ports/execution-context-host';
 import type {ContextBridgeExecutorHandle} from './context-bridge';
 import {relative,resolve,dirname,join} from 'node:path';
 import {realpath,stat,lstat,readFile} from 'node:fs/promises';
 import {ContextBridge,contextBridgeProtocol,bridgeKnowledgeAuditMetadata,bridgeHistoryAuditMetadata,type ContextBridgeLimits,type ContextBridgeAuditEvent} from './context-bridge';
 import {ContextBridgeAdapter} from './context-bridge-adapter';
 import {ContextBridgeRepository} from './context-bridge-repository';
-import {ContextManifestRepository,assertContextManifestIntegrity,canonicalContextJson,contextQueryRows,hashContextValue,type ContextObject,type ContextJson,type ContextSource,type StoredContextManifest,type ContextManifest,type ContextQueryClient} from './context-manifest';
+import {ContextManifestRepository,assertContextManifestIntegrity,canonicalContextJson,contextQueryRows,hashContextValue,type ContextObject,type ContextJson,type ContextSource,type ContextManifest} from './context-manifest';
 import {compilerPolicyForManifest} from './context-compiler-host';
 import type {ContextCompilerPolicy} from './context-compiler';
-import type {ProjectRegistry,Project} from './project-registry';
 import {relevantPluginSources} from './context-runtime';
 import {contextTechnicalState} from './context-technical-state';
-import type {PluginCatalogPort} from '../ports/plugin-registry';
-import {currentWorkspaceWriteLease,assertWorkspaceWriteCoverage,type WorkspaceWriteLease} from './workspace-coordinator';
+import {currentWorkspaceWriteLease,assertWorkspaceWriteCoverage} from './workspace-coordinator';
 import {bindActiveIsolatedCheckout} from './isolated-checkout';
 import {currentIsolatedExecution} from './isolated-execution-policy';
 import {redact,redactContext} from './security';
@@ -24,7 +24,6 @@ import {knowledgePolicyFromHost,knowledgePolicyForManifest} from './knowledge-ho
 import {localEmbeddingModel} from '../plugins/ai/embeddings';
 import type {Db} from '../db';
 
-export type ContextBridgeHostPolicy={schemaVersion:1;protocol:typeof contextBridgeProtocol;transport:'local-bound-adapter';codexIntegration:'not_homologated'|'stdio_peer_bound';limits:ContextBridgeLimits;knowledge?:KnowledgeBridgePolicy};
 export type {ContextBridgeExecutorHandle} from './context-bridge';
 const object=(value:unknown):value is ContextObject=>Boolean(value&&typeof value==='object'&&!Array.isArray(value));
 /** Same host-env opt-in convention as03B/05, never a prompt-controlled flag. */
@@ -55,6 +54,9 @@ export function contextBridgePolicyFromHost(compilation:ContextJson|undefined,en
   }
   return {schemaVersion:1,protocol:contextBridgeProtocol,transport:'local-bound-adapter',codexIntegration:codex==='1'?'stdio_peer_bound':'not_homologated',limits,...(knowledge?{knowledge}:{})};
 }
+/** A captured prompt without dynamic knowledge cannot acquire it from a newer host policy. */
+export const readPromptBridgePolicy:PromptBridgePolicyReader=(compilation,knowledgeMetadata,captured)=>
+  contextBridgePolicyFromHost(compilation,captured&&!captured.knowledge?{...process.env,ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED:'0'}:undefined,knowledgeMetadata);
 /** Card execution and prompt sessions have independent adapter approval. */
 function cardBridgeEnvironment(env:NodeJS.ProcessEnv):NodeJS.ProcessEnv{
   const selected={...env};
@@ -110,10 +112,6 @@ async function localGitSeal(root:string,git:ContextObject|null):Promise<string>{
  }
 }
 
-type CurrentCard={id:string;card_revision:number;workspace_id?:string|null;title:string|null;description:string|null};
-type BridgeAuthority=Pick<WorkspaceWriteLease,'owner'|'signal'|'assertActive'>;
-export type OpenContextBridgeInput={db:ContextQueryClient;projects:ProjectRegistry;plugins:PluginCatalogPort;record:StoredContextManifest;project:Project;signal:AbortSignal;card:()=>Promise<CurrentCard>} & (
-  {lease:WorkspaceWriteLease;workerId:string;remote?:never}|{remote:BridgeAuthority;lease?:never;workerId?:never});
 /** Host-only authorization/observation. The adapter receives only a bound exchange closure. */
 export async function openContextBridge(input:OpenContextBridgeInput){
   const {db,projects,plugins,record,project}=input,lease=input.remote??input.lease,manifest=record.manifest,identity=manifest.identity;

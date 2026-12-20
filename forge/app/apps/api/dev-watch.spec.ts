@@ -50,3 +50,29 @@ test('watcher detects atomic replacement of the projection lock without scanning
     await changed;
   }finally{clearTimeout(timeout);stop();await rm(directory,{recursive:true,force:true});}
 });
+
+test('shared build lock samples the newest revision only after acquiring the slot',{skip:process.platform!=='linux'},async()=>{
+  const directory=await mkdtemp(resolve(tmpdir(),'orbit-build-slot-'));
+  const path=resolve(directory,'build.lock');
+  const {buildCurrentDevelopmentRevision}=await import('./dev-watch-core.mjs');
+  const {execFile}=await import('node:child_process');
+  const {promisify}=await import('node:util');
+  let revision=1;
+  let release!:()=>void;
+  let acquired!:()=>void;
+  const entered=new Promise<void>(done=>{acquired=done});
+  const hold=new Promise<void>(done=>{release=done});
+  const first=buildCurrentDevelopmentRevision(path,()=>revision,async()=>{acquired();await hold;return true});
+  let second:ReturnType<typeof buildCurrentDevelopmentRevision>|undefined;
+  try{
+    await entered;
+    await assert.rejects(promisify(execFile)('flock',['--nonblock',path,'true']),error=>Boolean(error&&typeof error==='object'&&'code' in error&&error.code===1));
+    revision=2;
+    second=buildCurrentDevelopmentRevision(path,()=>revision,async()=>true);
+    revision=3;
+    release();
+    assert.deepEqual(await first,{revision:1,built:true});
+    assert.deepEqual(await second,{revision:3,built:true});
+    await promisify(execFile)('flock',['--nonblock',path,'true']);
+  }finally{release();await first.catch(()=>undefined);await second?.catch(()=>undefined);await rm(directory,{recursive:true,force:true})}
+});

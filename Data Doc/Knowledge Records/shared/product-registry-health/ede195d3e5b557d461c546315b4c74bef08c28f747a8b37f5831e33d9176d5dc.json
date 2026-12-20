@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "product-registry-health",
+  "revision": 12,
+  "previousDigest": "6b642e23bc8855d6fd5648b6f023874b825ffd0c8024de70e4232996c31f28ab",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-20T06:28:27.997Z",
+  "contentHash": "c48c3a16d19f96e95f66ee7409b6c49a58d611e56ac5b8e4cb365b7fb0e2d364",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g001-oam-rt-shared-product-registry-health",
+    "mode": "implementation",
+    "reviewFingerprint": "d50fc40de22f6a3fa428612db2c6657c393b53cc7f4613f845f13253583f2745",
+    "reviewedAt": "2026-12-20T06:28:27.082Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "014a588d54f09c233168e6d3e997f61434b79849c53362ae1a64199fd67021ee",
+    "requirementsHash": "cb5802d44048fc3b2b70396582e258218e4aec94fbffee73f26c4530d9a34196",
+    "acceptanceHash": "ddc8071e838358216c9fe020d9b79405f796f9c87f197163412dc3f6005cd33d",
+    "limitationsHash": "e4fa6daf72cd46a5ad8827add893bb7e9c2c9e7470266916d3f7f99476355b43",
+    "checks": [
+      {
+        "id": "73c7f2e0-4ee5-4aff-b984-3d809f6cec6c",
+        "evidenceHash": "25bf621d7d866f3a42c472ef8c0442b4cbfbb875b0bfe5143be876c90d48fded",
+        "executedAt": "2026-12-20T06:28:27.073Z",
+        "sourceFingerprint": "6c668a19652d9ca92145fa9a5f4beb02d9647bdf779bad6925f7f49c5ed60cd3",
+        "status": "passed"
+      }
+    ],
+    "commit": "8a7ec96c29e59964ff63c6b77f0ec717c044b5d3",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "tools/orbit/architecture-observation.mjs",
+      "hash": "75778b3aa1e796c03654e69e9b6a3aab701528660629ba8c0335df423dc08985",
+      "previousHash": "86e0256a49d07ff56f6f0e03218769323d192811859e8bc59f1e1f5ce78efafc",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/plugin-state.mjs",
+      "hash": "2051df05ef0cb26e336a845037f9f8c1566bd9c69b90efe3e43f149290d79d7e",
+      "previousHash": "26e1ec452c4667681adf1408dfa2368ff862fdbe7d66e77f0d419b45407a5eac",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/preflight.mjs",
+      "hash": "afd6a72e71fa81d46d254e0833176a10de5b9f9ee8308bc88d98071253910e70",
+      "previousHash": "8b7ce74c326329f513c0920792d705f4873c7c6a6d725208612577648095218e",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/runtime-health.mjs",
+      "hash": "aac9ed7bb5b026bd2162c210fe9f7d1366513a7424d6367aecd67543e62448f1",
+      "previousHash": "740be3c3b433df7423c1ae548866d39051334de7540aaf84fd16956aa44bf1a0",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_CLI_CPU_EVIDENCE.json",
+      "hash": "df20607607a788e30e50630d5944376ed2e5c3ad5e8b69dc1ce4bb8e5ea4c0b5"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CLI_RESOURCES_EVIDENCE.json",
+      "hash": "c4f891d64e180a2c908cb7578910a9c1382139c9f6d9ea766e390fa424fda668"
+    },
+    {
+      "path": "Data Doc/GOAL_001_COMPONENT_EVIDENCE.json",
+      "hash": "bf75ffd81afa2a77f83ff633cd794207b71c86370d9a9cfb4224cc3f1fd17b96"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json",
+      "hash": "5984c2c51438f0af4ef7c5036e2aa9a41a90a3d2cc182aec4cc29e6551a3934f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INDEX_HASH_OAM_EVIDENCE.json",
+      "hash": "0d781c0bb5c10197b6aa2e21243b2bca48f78c5198eb401895733ae62ad24745"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OAM_SOURCE_LATENCY_EVIDENCE.json",
+      "hash": "f13ac9c33c05dff79df1b37dc02513fa0da9c6c8af2a25681e4e26fe01e9040b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCE_DSR_EVIDENCE.json",
+      "hash": "56c321a710dfefe15a63379314e5035ed29f6ab7132c6b5c7e13f83e7c3c750b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json",
+      "hash": "fad6045a364f82e97e6440ae30bfdb0a46f32b58966b2fac1ea7d0a39ee5ad93"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_STATE_FINAL_VALIDATION.json",
+      "hash": "b3a5a1631c743b26b35eaec0e2a6bfef56eaf9e2089ddf03a102c6717b9a4cf7"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PRODUCT_REGISTRY_EVIDENCE.json",
+      "hash": "9c29fc5332c559da18228c29ef731d48810b98a301b7f29d488f014736c8b7bd"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json",
+      "hash": "08887d861bbac041e4d4e46d0a12700f7b8d5f78306f15e0fdbc12b1b37c8225"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_DIFF_EVIDENCE.json",
+      "hash": "80905dc4c72ee90e21d0a5e584eb4dd6df379abfa445be144bc5a1367dcfa20b"
+    }
+  ],
+  "statements": [
+    "O PSR passou a registrar hashes de contratos e IDs de ações e capacidades, além de saúde HTTP, identidade de Core, overrides e ledger PostgreSQL somente leitura. As quatro aplicações foram associadas a seus caminhos, portas, catálogos e bancos distintos.",
+    "O Workspace descobre produtos gerados com arquivos do host e manifestos coerentes, e valida os projetos pela existência de uma instância. Um scaffold limpo de teste foi gerado pelo endpoint real, localizado, repetido e removido, sem criar projeto órfão.",
+    "O Forge recebe fase PSR runtime_health_observed com seis contadores limitados, exibidos no Workspace por consulta real e verificação programática do navegador.",
+    "A nova observação de saúde local confirmou os quatro runtimes alinhados, seus quatro bancos distintos e o Product Registry alinhado. O PCE identificou a divergência de hash na fonte architecture-observation.mjs; a alteração de DA não remove a fase PSR, verificada pela suíte de observabilidade.",
+    "Core 1.19.187 está conciliado. O diagnóstico normal de runtime confirma quatro ambientes, bancos distintos e ledgers alinhados, sem certificar promoção integral. Os dois carregamentos calculados do runtime-health usam declarações compartilhadas com o analisador, com cinco candidatos válidos e zero chamadas observadas sem candidato. São arestas conservadoras de configuração, sem afirmar execução eager. O impacto selecionou runtime-health.test.mjs.",
+    "O DSR V19 observou os quatro runtimes e retornou zero discrepâncias e ações, com PSR não verificado. A fase comportamental do DA foi registrada no OAM, preservando o contrato dos recibos anteriores.",
+    "O PSR verificou quatro APIs, serviços Web, ledgers e identidades Core, bancos distintos, 183 plugins elegíveis, 167 instalados e 4 ciclos de vida alinhados. O veredito local foi WARN/ok=true e a verificação de provedores externos continua independente.",
+    "A avaliação de saúde retorna ausência de verificação quando a configuração persistida está indisponível e preserva divergências efetivas. Os 45 testes finais e o DSR V22 confirmaram a correção, com zero discrepâncias locais e os gates de fronteiras e ciclos aprovados.",
+    "O Automation Gate segue consumindo as fontes atuais, o DSR V25 observou quatro runtimes alinhados, quatro fontes OAM disponíveis e zero discrepâncias. Promoção permanece independente.",
+    "Observações tipadas aceitam CPU do processo da CLI em microssegundos. Clientes sem a leitura do processo continuam emitindo o recibo anterior. O Forge anterior recebe o formato anterior depois de rejeitar os novos campos.",
+    "A CLI inclui pico de RSS desde sua inicialização e deltas de operações de I/O em Linux. O envio conserva compatibilidade com Forge que aceita só CPU ou o recibo original.",
+    "O recibo de indexação do OKE leva dois contadores opcionais de hashes. O cliente preserva o recibo anterior no Forge legado e conserva os novos valores localmente.",
+    "Derivação determinística de contadores de dependência, conflitos e catálogos, preservando compatibilidade.",
+    "PSR e DSR recebem observação conhecida de leitura por fonte com formato validado.",
+    "A revisão 11 (6b642e23bc8855d6fd5648b6f023874b825ffd0c8024de70e4232996c31f28ab) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "ede195d3e5b557d461c546315b4c74bef08c28f747a8b37f5831e33d9176d5dc"
+}

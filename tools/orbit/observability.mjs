@@ -42,6 +42,11 @@ export function signedRequest(origin,secret,payload,allowLoopback){
   }});
 }
 
+export function normalizeSourceReadObservation(row){
+  if(!row||!['received','unavailable','refused'].includes(row.status)||!Number.isSafeInteger(row.elapsedMs)||row.elapsedMs<0||row.elapsedMs>1_000_000_000)return null;
+  return {elapsedMs:row.elapsedMs,status:row.status,...(row.status==='refused'&&[400,401,403,404,409,429].includes(row.serviceStatus)?{serviceStatus:row.serviceStatus}:{})};
+}
+
 export function summarize(value,hours,registeredEdges){
   if(!value||typeof value!=='object'||value.schema!=='orbit-observability/1'||
     !['available','partial','unavailable'].includes(value.status)||!Array.isArray(value.events)||!Array.isArray(value.metrics)||
@@ -94,9 +99,14 @@ export function summarize(value,hours,registeredEdges){
   }
   const resourceHistoryComplete=resourceObservations.every(row=>row.historyStatus==='available'&&row.databaseCacheAvailable&&row.processIoAvailable);
   const connectionsVerifiable=Array.isArray(value.connections)&&coverage.length>0&&Object.values(connectionSourceStatus).every(status=>status==='available');
+  const sourceReadObservations={};
+  for(const product of allowedProducts){
+    const row=normalizeSourceReadObservation(value.sourceReadObservations?.[product]);
+    if(row)sourceReadObservations[product]=row;
+  }
   const ok=value.status==='available'&&Object.values(sourceStatus).every(status=>status==='available')&&Object.values(metricSourceStatus).every(status=>status==='available')&&connectionsVerifiable;
   return {ok,operation:'observability-verify',verifiedAt:new Date().toISOString(),hours,status:value.status,
-    sourceStatus,metricSourceStatus,sampleEvents:value.events.length,sampleLimit:value.sampleLimit,
+    sourceStatus,metricSourceStatus,sourceReadObservations,sampleEvents:value.events.length,sampleLimit:value.sampleLimit,
     metricBuckets:value.metrics.length,metricEvents,connectionSourceStatus,instrumentedConnections:coverage.length,observedConnections:new Set(connections.map(row=>row.edge)).size,connectionBuckets:connections.length,connectionCoverage:coverage,connections:[...summaries.values()],componentObservations,resourceObservations,resourceHistoryComplete,countsAre:'events-in-window-not-unique-operations'};
 }
 

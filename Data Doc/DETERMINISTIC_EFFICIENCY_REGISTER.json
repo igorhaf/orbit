@@ -928,6 +928,39 @@
       "evidence": [
         "Data Doc/GOAL_001_HOST_AND_REVISION_BOUNDARIES_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "bridge-discovery-preview-imports-eliminated",
+      "scope": "Três relações físicas da prévia anterior do Bridge e captura de descobertas após composição por porta. Unidade é ocorrência de importação; não mede consumo de IA.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 14,
+      "after": 0,
+      "evidence": [
+        "Data Doc/GOAL_001_CONTEXT_HOST_BOUNDARIES_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "context-workspace-host-preview-imports-eliminated",
+      "scope": "Sete relações físicas na prévia de papéis, depois da separação de política, checkout, coordenação e escopo. Restam três relações com o leitor de registros. Unidade é ocorrência de importação.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 35,
+      "after": 15,
+      "evidence": [
+        "Data Doc/GOAL_001_CONTEXT_HOST_BOUNDARIES_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "supervisor-build-revision-coalescing",
+      "scope": "Cenário determinístico com mudança de revisão enquanto um build aguarda flock: capturar revisão antes do lock provoca nova compilação após o primeiro build; capturar ao obter o lock inclui as revisões pendentes no mesmo build. A fixture com flock real confirma que a revisão mais recente é lida após a exclusão. Contagem condicional de builds, não medição de CPU ou tokens em produção.",
+      "unit": "operations",
+      "basis": "deterministic-count",
+      "before": 2,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_OAM_SOURCE_LATENCY_EVIDENCE.json"
+      ]
     }
   ]
 }

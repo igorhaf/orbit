@@ -49,3 +49,10 @@ test('resource verification reports real intervals and cache separately without 
   assert.equal(summarize(base,24).resourceHistoryComplete,false);
   assert.throws(()=>summarize({...base,runtimeHistory:{forge:{...history,buckets:[row,row]}}},24),/Amostra de recursos/);
 });
+
+test('verification preserves measured source latency and refusal without arbitrary error data',()=>{
+  const base={schema:'orbit-observability/1',status:'partial',sampleLimit:100,events:[],metrics:[]};
+  const result=summarize({...base,sourceReadObservations:{rumo:{elapsedMs:5021,status:'unavailable',secret:'private'},workspace:{elapsedMs:84,status:'received'},'gastro-oceanica':{elapsedMs:25,status:'refused',serviceStatus:403},forge:{elapsedMs:-1,status:'received'},other:{elapsedMs:2,status:'received'}}},24);
+  assert.deepEqual(result.sourceReadObservations,{workspace:{elapsedMs:84,status:'received'},rumo:{elapsedMs:5021,status:'unavailable'},'gastro-oceanica':{elapsedMs:25,status:'refused',serviceStatus:403}});
+  assert.doesNotMatch(JSON.stringify(result),/private/);
+});

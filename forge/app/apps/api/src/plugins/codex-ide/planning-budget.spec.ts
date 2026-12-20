@@ -29,7 +29,7 @@ test('interactive budget preserves unknown baselines, invalid counter updates an
  assert.equal(resumed.receipt().usage?.status,'unknown');assert.equal(resumed.receipt().usage?.budgetStatus,'unverified');assert.equal(resumed.terminalTotal()?.total,160);
  const reset=new PlanningBudget('reset',200,resumed.terminalTotal());reset.authorize();reset.bind('next');reset.observe('next',total(10,0,2,0));reset.finish('next');assert.equal(reset.receipt().usage?.status,'unknown');assert.equal(reset.terminalTotal(),null);
  const denied=new PlanningBudget('denied',200,emptyPlanningTotal);assert.throws(()=>denied.authorize('{"max_input":1}'),/orçamento estimado/i);assert.equal(denied.receipt().state,'rejected_before_dispatch');assert.equal(denied.receipt().usage,null);
- const late=new PlanningBudget('late',200,emptyPlanningTotal);late.authorize('{\"max_output\":1}');late.bind('turn');late.finish('turn');
+ const late=new PlanningBudget('late',200,emptyPlanningTotal);late.authorize('{"max_output":1}');late.bind('turn');late.finish('turn');
  assert.equal(late.observe('turn',total(100,0,2,0)),'observed');assert.equal(late.receipt().interactive?.budgetInterrupt,'after_finish');assert.equal(late.receipt().usage?.budgetStatus,'exceeded');
  const disconnected=new PlanningBudget('disconnected',200,emptyPlanningTotal);disconnected.authorize();disconnected.bind('turn');disconnected.observe('turn',total(5,0,2,0));disconnected.finish();assert.equal(disconnected.receipt().usage?.status,'partial');assert.equal(disconnected.receipt().usage?.completedTurns,0);assert.equal(disconnected.terminalTotal(),null);
 });

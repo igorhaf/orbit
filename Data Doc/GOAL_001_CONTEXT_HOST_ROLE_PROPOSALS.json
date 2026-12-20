@@ -1,0 +1,12 @@
+{
+  "packages/orbit-core/src/execution/context-bridge-host.ts": "adapters",
+  "packages/orbit-core/src/execution/discovery-journal-host.ts": "adapters",
+  "packages/orbit-core/src/execution/discovery-review-runtime.ts": "adapters",
+  "packages/orbit-core/src/execution/workspace-coordinator.ts": "infrastructure",
+  "packages/orbit-core/src/execution/isolated-checkout.ts": "infrastructure",
+  "packages/orbit-core/src/execution/file-scope.ts": "infrastructure",
+  "packages/orbit-core/src/execution/knowledge-record-host.ts": "adapters",
+  "packages/orbit-core/src/execution/discovery-journal.ts": "adapters",
+  "packages/orbit-core/src/execution/discovery-editorial-authority.ts": "infrastructure",
+  "packages/orbit-core/src/monitoring.ts": "adapters"
+}

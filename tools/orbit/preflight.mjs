@@ -1,3 +1,4 @@
+import { normalizeSourceReadObservation } from './observability.mjs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
@@ -248,10 +249,13 @@ export function withObservabilityReceipt(state, receipt) {
     ...state,
     runtimes: state.runtimes.map(runtime => {
       const source = telemetrySources[runtime.id] || null;
+      const product=runtime.id==='dev'?'forge':runtime.id==='prod'?'workspace':runtime.id;
+      const sourceRead=normalizeSourceReadObservation(receipt.sourceReadObservations?.[product]);
       return { ...runtime, observed: {
         ...runtime.observed,
         telemetry: { source, status: source ? safeStatus(receipt.sourceStatus?.[source]) : 'missing',
-          metricStatus: source ? safeStatus(receipt.metricSourceStatus?.[source]) : 'missing', observedAt },
+          metricStatus: source ? safeStatus(receipt.metricSourceStatus?.[source]) : 'missing', observedAt,
+          ...(sourceRead?{sourceRead}:{}) },
       } };
     }),
     observabilityProbe: { ok: receipt.ok === true, status: ['available', 'partial', 'unavailable'].includes(receipt.status) ? receipt.status : 'unavailable',

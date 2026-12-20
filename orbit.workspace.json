@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.231",
+      "version": "1.19.238",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -2180,6 +2180,22 @@
         {
           "source": "src/ports/knowledge-runtime.ts",
           "target": "apps/api/src/ports/knowledge-runtime.ts"
+        },
+        {
+          "source": "src/infrastructure/context-operation-observations.ts",
+          "target": "apps/api/src/infrastructure/context-operation-observations.ts"
+        },
+        {
+          "source": "src/ports/context-operation-observer.ts",
+          "target": "apps/api/src/ports/context-operation-observer.ts"
+        },
+        {
+          "source": "src/ports/workspace-write-lease.ts",
+          "target": "apps/api/src/ports/workspace-write-lease.ts"
+        },
+        {
+          "source": "src/ports/execution-context-host.ts",
+          "target": "apps/api/src/ports/execution-context-host.ts"
         }
       ]
     },
@@ -3043,7 +3059,7 @@
     {
       "id": "@orbit/observability-source",
       "path": "packages/orbit-observability",
-      "version": "1.0.50",
+      "version": "1.0.52",
       "files": [
         {
           "source": "src/contract.ts",
@@ -3126,13 +3142,17 @@
         {
           "source": "sql/migrations/332_integration_observation_coverage.sql",
           "target": "apps/api/sql/migrations/332_integration_observation_coverage.sql"
+        },
+        {
+          "source": "sql/migrations/334_context_operation_observations.sql",
+          "target": "apps/api/sql/migrations/334_context_operation_observations.sql"
         }
       ]
     },
     {
       "id": "@orbit/prompts-source",
       "path": "packages/orbit-prompts",
-      "version": "1.0.49",
+      "version": "1.0.50",
       "files": [
         {
           "source": "src/prompts.plugin.ts",

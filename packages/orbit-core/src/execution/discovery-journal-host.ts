@@ -1,18 +1,17 @@
+import type {CaptureExecutionDiscoveriesInput,DiscoveryCaptureSummary,DiscoveryHistory} from '../ports/execution-context-host';
 import {realpath,stat} from 'node:fs/promises';
 import {relative,resolve} from 'node:path';
 import {orbitContextRuntime} from '../orbit-architecture';
 import {ContextManifestRepository,assertContextManifestIntegrity,contextQueryRows,type ContextQueryClient,type StoredContextManifest,type ContextSource} from './context-manifest';
 import {DiscoveryJournal,discoveryArtifacts,discoveryIngestionReviewed,type DiscoveryCaptureReceipt} from './discovery-journal';
 import {DiscoveryJournalRepository,type DiscoveryReadFilter} from './discovery-journal-repository';
-import {type Project,ProjectRegistry} from './project-registry';
-import {currentWorkspaceWriteLease,assertWorkspaceWriteCoverage,type WorkspaceWriteLease} from './workspace-coordinator';
+import {currentWorkspaceWriteLease,assertWorkspaceWriteCoverage} from './workspace-coordinator';
 import {currentIsolatedExecution} from './isolated-execution-policy';
 import {bindActiveIsolatedCheckout} from './isolated-checkout';
 
-type CaptureInput={db:ContextQueryClient;projects:ProjectRegistry;record:StoredContextManifest|null;project:Project;lease:WorkspaceWriteLease;workerId:string;signal:AbortSignal;output:unknown;authorizeCard:()=>Promise<{id:string;card_revision:number;workspace_id?:string|null}>};
 const object=(value:unknown):value is Record<string,unknown>=>Boolean(value&&typeof value==='object'&&!Array.isArray(value));
 const rows=async(db:ContextQueryClient,sql:string,p:unknown[]):Promise<Record<string,unknown>[]>=>contextQueryRows(await db.query(sql,p));
-function captureSummary(value:unknown){
+function captureSummary(value:unknown):DiscoveryCaptureSummary{
  if(!object(value)||value.schemaVersion!==1||!Array.isArray(value.receipts))return {state:'unavailable_or_not_recorded'};
  const manifestId=typeof value.manifestId==='string'&&/^[0-9a-f-]{36}$/.test(value.manifestId)?value.manifestId:null;
  const turn=typeof value.turn==='number'&&Number.isSafeInteger(value.turn)?value.turn:null;
@@ -28,7 +27,7 @@ function captureSummary(value:unknown){
 }
 /** An internal host hook, not a write API. Failures are capture receipts and never
  * rewrite the executor's technical output or its lifecycle status. */
-async function captureProtectedDiscoveries(input:CaptureInput):Promise<DiscoveryCaptureReceipt[]>{
+async function captureProtectedDiscoveries(input:CaptureExecutionDiscoveriesInput):Promise<DiscoveryCaptureReceipt[]>{
  const receipt=(state:DiscoveryCaptureReceipt['state'],code?:string):DiscoveryCaptureReceipt=>({schemaVersion:1,state,proposalCount:0,...(code?{code}:{}),artifactAvailability:'host_observed_not_durable',semanticApproval:false});
  const {record,db,project,lease,signal,projects}=input;
  if(!record?.manifest.configuration.discoveryJournal)return [receipt('disabled')];
@@ -62,7 +61,7 @@ async function captureProtectedDiscoveries(input:CaptureInput):Promise<Discovery
 }
 /** The caller already authorized card membership, project ownership, runtime and
  * run actor. Every request is reauthorized before this method; no global list. */
-export async function readExecutionDiscoveries(db:ContextQueryClient,record:StoredContextManifest,actorId:string,filter:DiscoveryReadFilter={}){
+export async function readExecutionDiscoveries(db:ContextQueryClient,record:StoredContextManifest,actorId:string,filter:DiscoveryReadFilter={}):Promise<DiscoveryHistory>{
  const i=record.manifest.identity;
  if(i.runtimeId!==orbitContextRuntime||i.actorId!==actorId)throw Error('discovery_read_forbidden');
  const repository=new DiscoveryJournalRepository(db),records=await repository.list({runtimeId:i.runtimeId,projectId:i.projectId,workspaceId:i.workspaceId,actorId,queue:record.queue,runId:record.runId,cardId:i.cardId},filter);
@@ -73,7 +72,7 @@ export async function readExecutionDiscoveries(db:ContextQueryClient,record:Stor
  return {schemaVersion:1,latestCapture,records:records.map(r=>({...r,statement:discoveryIngestionReviewed(i.projectId,r.artifactHash)?r.statement:null,statementVisibility:discoveryIngestionReviewed(i.projectId,r.artifactHash)?'reviewed_for_ingestion_not_semantically_approved':'withheld_pending_authorized_review',evidence:r.evidence.map(e=>({...e,state:'historical_reference',recordedState:e.state,availability:'not_revalidated'})),semanticApproval:false})),countsByCategory:counts,countsScope:'returned_page_only',limit:filter.limit??50,offset:filter.offset??0,hasMore:records.length===(filter.limit??50),state:'proposed',compatibility:'historical_not_revalidated',approvalWorkflow:'not_implemented'};
 }
 
-export async function captureExecutionDiscoveries(input:CaptureInput):Promise<DiscoveryCaptureReceipt[]>{
+export async function captureExecutionDiscoveries(input:CaptureExecutionDiscoveriesInput):Promise<DiscoveryCaptureReceipt[]>{
  const receipts=await captureProtectedDiscoveries(input);
  if(input.record?.manifest.configuration.discoveryJournal){
   const value={schemaVersion:1,manifestId:input.record.id,turn:input.record.turn,receipts};

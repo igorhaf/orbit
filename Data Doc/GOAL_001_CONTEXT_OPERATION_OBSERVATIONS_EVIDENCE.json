@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T05:59:42.811459+00:00",
+  "gitBase": "8a7ec96c",
+  "versions": {
+    "core": "1.19.234",
+    "observability": "1.0.52"
+  },
+  "implementation": {
+    "pcr": "Consulta do catálogo de fontes em CardExecutionService.catalog após as verificações de escopo, somente para filesystem.read. Registra consultas, falhas, fontes visíveis e referências declaradas com duração real.",
+    "ce": "Porta ContextOperationObserver aplicada à construção de contexto no host de execução e à coleta dos prompts Forge, Workspace e Rumo. Cada tentativa concluída, inclusive falha anterior ao manifesto, gera um recibo com duração e identidade conhecida.",
+    "privacy": "Colunas fixas, números e identidades de projeto, Card e execução. Sem conteúdo, hashes de identificação de fonte, comandos, credenciais ou razões de erro.",
+    "storage": "Migração aditiva 334; retenção de 30 dias com lotes de até 1.000 linhas, SKIP LOCKED. Manifests permanecem com identidade e material originais.",
+    "efficiency": "A observação reutiliza o catálogo autorizado e o resultado da execução já produzidos; não solicita documentos novamente nem cria chamada de IA. Uma inserção de metadados por operação observada, com erro de observação sem alteração do retorno ou erro original.",
+    "rollout": "Consumidor Forge novo reconhece os novos contadores e os recibos antigos. Em uma versão intermediária 1.0.50, novos campos podem causar indisponibilidade da extensão do produto; atualizar primeiro o consumidor Forge no próximo ciclo de vida autorizado. A fonte legada permanece separada.",
+    "files": [
+      "packages/orbit-core/src/ports/context-operation-observer.ts",
+      "packages/orbit-core/src/infrastructure/context-operation-observations.ts",
+      "packages/orbit-core/src/execution/host-adapters.ts",
+      "packages/orbit-core/src/execution/context-builder.ts",
+      "packages/orbit-core/src/execution/execution.service.ts",
+      "packages/orbit-observability/sql/migrations/334_context_operation_observations.sql",
+      "packages/orbit-observability/src/component-evidence.ts",
+      "packages/orbit-observability/src/runtime-resource-history.ts",
+      "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts"
+    ]
+  },
+  "validation": {
+    "postgres18Isolated": {
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "fixture": [
+        "PCR catálogo OK/falha com contadores reais; exclusão do catálogo sem Card no filtro de Card/run",
+        "CE tentativa OK/falha com duração, outro Card pendente excluído",
+        "Privacidade, agregação e fontes assinadas preservadas"
+      ]
+    },
+    "focused": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 1,
+      "initialRunnerError": "O primeiro comando de testes foi executado fora do diretório do tsconfig API e falhou ao transformar decorators; o comando no diretório correto revelou um mock incompleto de host, corrigido e revalidado."
+    },
+    "apiTypeScript": {
+      "passed": 4,
+      "failed": 0
+    },
+    "registry": {
+      "flows": 25,
+      "projection": "passed"
+    },
+    "architecture": {
+      "nodes": 4480,
+      "unclassifiedSources": 362,
+      "groups": 110,
+      "cycleGate": "passed",
+      "boundaryGate": "passed"
+    },
+    "operationalMigration": [
+      {
+        "phase": "preflight",
+        "distinctDatabases": 4
+      },
+      {
+        "runtime": "dev",
+        "target": "a6b1c00c3e3aa4a82e550b5923a1de74314ed2f963f6f81ac64ea260fa0e0ff5",
+        "status": "applied",
+        "migration": "334_context_operation_observations.sql",
+        "checksum": "42878581afa9d2866086da5e8c399b4d41b65b9615d857882af721d818690a64",
+        "newTable": true,
+        "existingRowsUnmodified": true,
+        "indexes": 4
+      },
+      {
+        "runtime": "prod",
+        "target": "8575689acac819df0eeb119c41f6996934f5e0966c4595a8952066b012a4cc3b",
+        "status": "applied",
+        "migration": "334_context_operation_observations.sql",
+        "checksum": "42878581afa9d2866086da5e8c399b4d41b65b9615d857882af721d818690a64",
+        "newTable": true,
+        "existingRowsUnmodified": true,
+        "indexes": 4
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "target": "fa002651cd44f9238606ff4730a74e1e4870c99c1f79000dacf9b54a4316012a",
+        "status": "applied",
+        "migration": "334_context_operation_observations.sql",
+        "checksum": "42878581afa9d2866086da5e8c399b4d41b65b9615d857882af721d818690a64",
+        "newTable": true,
+        "existingRowsUnmodified": true,
+        "indexes": 4
+      },
+      {
+        "runtime": "rumo",
+        "target": "a54d3112a94168fe43ae8c16041575e04c466aec0180bdedf132f0820a9b3c67",
+        "status": "applied",
+        "migration": "334_context_operation_observations.sql",
+        "checksum": "42878581afa9d2866086da5e8c399b4d41b65b9615d857882af721d818690a64",
+        "newTable": true,
+        "existingRowsUnmodified": true,
+        "indexes": 4
+      }
+    ],
+    "operationalReadOnlyProjection": [
+      {
+        "runtime": "dev",
+        "exitCode": 0,
+        "receipt": {
+          "runtime": "dev",
+          "product": "forge",
+          "readOnly": true,
+          "results": [
+            {
+              "component": "pcr",
+              "available": true,
+              "events": 0,
+              "buckets": 0,
+              "windowEvents": 0,
+              "queryElapsedMs": 2023
+            },
+            {
+              "component": "ce",
+              "available": true,
+              "events": 0,
+              "buckets": 0,
+              "windowEvents": 0,
+              "queryElapsedMs": 102
+            },
+            {
+              "component": "cvm",
+              "available": true,
+              "events": 1,
+              "buckets": 1,
+              "windowEvents": 1,
+              "queryElapsedMs": 86
+            },
+            {
+              "component": "pce",
+              "available": true,
+              "events": 11,
+              "buckets": 2,
+              "windowEvents": 11,
+              "queryElapsedMs": 88
+            },
+            {
+              "component": "plugin_architecture",
+              "available": true,
+              "events": 7,
+              "buckets": 2,
+              "windowEvents": 7,
+              "queryElapsedMs": 78
+            }
+          ]
+        },
+        "diagnostics": []
+      },
+      {
+        "runtime": "prod",
+        "exitCode": 0,
+        "receipt": {
+          "runtime": "prod",
+          "product": "workspace",
+          "readOnly": true,
+          "results": [
+            {
+              "component": "pcr",
+              "available": true,
+              "coverage": [
+                "pcr",
+                "ce",
+                "cvm"
+              ],
+              "events": 100,
+              "buckets": 6,
+              "windowEvents": 343,
+              "queryElapsedMs": 394
+            },
+            {
+              "component": "ce",
+              "available": true,
+              "coverage": [
+                "pcr",
+                "ce",
+                "cvm"
+              ],
+              "events": 100,
+              "buckets": 6,
+              "windowEvents": 347,
+              "queryElapsedMs": 141
+            },
+            {
+              "component": "cvm",
+              "available": true,
+              "coverage": [
+                "pcr",
+                "ce",
+                "cvm"
+              ],
+              "events": 100,
+              "buckets": 11,
+              "windowEvents": 1972,
+              "queryElapsedMs": 104
+            }
+          ]
+        },
+        "diagnostics": []
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "exitCode": 0,
+        "receipt": {
+          "runtime": "gastro-oceanica",
+          "product": "gastro-oceanica",
+          "readOnly": true,
+          "results": [
+            {
+              "component": "cvm",
+              "available": true,
+              "coverage": [
+                "cvm"
+              ],
+              "events": 1,
+              "buckets": 1,
+              "windowEvents": 1,
+              "queryElapsedMs": 484
+            }
+          ]
+        },
+        "diagnostics": []
+      },
+      {
+        "runtime": "rumo",
+        "exitCode": 0,
+        "receipt": {
+          "runtime": "rumo",
+          "product": "rumo",
+          "readOnly": true,
+          "results": [
+            {
+              "component": "pcr",
+              "available": true,
+              "coverage": [
+                "pcr",
+                "ce",
+                "cvm"
+              ],
+              "events": 0,
+              "buckets": 0,
+              "windowEvents": 0,
+              "queryElapsedMs": 517
+            },
+            {
+              "component": "ce",
+              "available": true,
+              "coverage": [
+                "pcr",
+                "ce",
+                "cvm"
+              ],
+              "events": 0,
+              "buckets": 0,
+              "windowEvents": 0,
+              "queryElapsedMs": 87
+            },
+            {
+              "component": "cvm",
+              "available": true,
+              "coverage": [
+                "pcr",
+                "ce",
+                "cvm"
+              ],
+              "events": 1,
+              "buckets": 1,
+              "windowEvents": 1,
+              "queryElapsedMs": 51
+            }
+          ]
+        },
+        "diagnostics": []
+      }
+    ]
+  },
+  "limitations": [
+    "Nenhum evento artificial novo foi inserido nos quatro bancos operacionais. Recibos PCR/CE novos foram comprovados em fixture isolada, e SQL atual consultado nos quatro bancos reais.",
+    "APIs em execução ainda precisam carregar as projeções para expor as novas medidas em tráfego real.",
+    "Disponibilidade efetiva de provedores, novas observações PCE via API ativa, outras fontes de recursos e demais requisitos parciais continuam pendentes."
+  ]
+}

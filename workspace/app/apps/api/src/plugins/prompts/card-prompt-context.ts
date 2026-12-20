@@ -6,7 +6,7 @@ import {redact,redactContext} from '../../execution/security';
 import {contextJson,observedContextSource,relevantPluginSources} from '../../execution/context-runtime';
 import {hashContextText,hashContextValue,type ContextManifestIdentity,type ContextSource,type ContextJson} from '../../execution/context-manifest';
 import {compileContext,compilationMetadata,type ContextCompileBlock,type ContextCompilerPolicy} from '../../execution/context-compiler';
-import {contextBridgePolicyFromHost,type ContextBridgeHostPolicy} from '../../execution/context-bridge-host';
+import type {ContextBridgeHostPolicy,PromptBridgePolicyReader} from '../../ports/execution-context-host';
 import {knowledgeRetrievalMetadata,mergeKnowledgeSources} from '../../application/knowledge-retrieval';
 import type {prepareProjectKnowledge} from '../../execution/knowledge-host';
 import type {OperationalMemoryReader} from '../../ports/operational-memory';
@@ -91,6 +91,7 @@ export async function compileCardPromptContext(input:{
   readCompilerPolicy:()=>ContextCompilerPolicy|null;
   turn:number;
   bridgePolicy:ContextBridgeHostPolicy|null|undefined;
+  readBridgePolicy:PromptBridgePolicyReader;
   retrieve:()=>Promise<Awaited<ReturnType<typeof prepareProjectKnowledge>>|null>;
   memory:()=>ReturnType<OperationalMemoryReader>;
   completeSources?:(sources:ContextSource[])=>Promise<ContextSource[]>;
@@ -108,8 +109,8 @@ export async function compileCardPromptContext(input:{
   if(compilation.status!=='ready')throw new Error('Compilação de contexto bloqueada: '+compilation.blockers.join('; '));
   const metadata=compilationMetadata(compilation);
   const knowledge=retrieval?{...retrieval.metadata,...knowledgeRetrievalMetadata(retrieval.result,compilation)}:undefined;
-  const bridgePolicy=input.bridgePolicy===undefined?contextBridgePolicyFromHost(metadata,undefined,knowledge):input.bridgePolicy;
-  if(bridgePolicy&&hashContextValue(contextBridgePolicyFromHost(metadata,bridgePolicy.knowledge?process.env:{...process.env,ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED:'0'},knowledge))!==hashContextValue(bridgePolicy))throw new Error('A política do Bridge mudou durante a execução.');
+  const bridgePolicy=input.bridgePolicy===undefined?input.readBridgePolicy(metadata,knowledge):input.bridgePolicy;
+  if(bridgePolicy&&hashContextValue(input.readBridgePolicy(metadata,knowledge,bridgePolicy))!==hashContextValue(bridgePolicy))throw new Error('A política do Bridge mudou durante a execução.');
   return {
     sources:completeSources,prompt:compilation.text,bridgePolicy,semanticSelection:retrieval?.result.semantic??null,
     configuration:{contextCompilation:metadata,...(memory?{operationalMemory:memory.metadata}:{}),...(knowledge?{knowledgeRetrieval:knowledge}:{})},

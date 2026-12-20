@@ -530,6 +530,15 @@ reviewedRoles.set('forge/app/apps/api/src/dsr-observability.ts','adapters');
 reviewedRoles.set('forge/app/apps/api/src/architecture-run-link.ts','adapters');
 reviewedRoles.set('products/gastro-oceanica/app/apps/api/src/gastro-clinic-calendar.ts','adapters');
 reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-operational-events.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/execution/context-bridge-host.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/execution/discovery-journal-host.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/execution/discovery-review-runtime.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/execution/workspace-coordinator.ts','infrastructure');
+reviewedRoles.set('packages/orbit-core/src/execution/isolated-checkout.ts','infrastructure');
+reviewedRoles.set('packages/orbit-core/src/execution/file-scope.ts','infrastructure');
+reviewedRoles.set('packages/orbit-core/src/execution/discovery-journal.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/execution/discovery-editorial-authority.ts','infrastructure');
+reviewedRoles.set('packages/orbit-core/src/monitoring.ts','adapters');
 export function responsibilityLayer(path){
   const reviewed=reviewedRoles.get(path);
   if(reviewed)return {layer:reviewed,authority:'reviewed-source-role'};
