@@ -10,7 +10,7 @@ const modules = {
   generate: () => import('./generate.mjs'), migrate: () => import('./generate.mjs'),
   reconcile: () => import('./reconcile.mjs'), core: () => import('./core-environment.mjs'),
   knowledge: () => import('./knowledge.mjs'), metrics: () => import('./knowledge.mjs'), delivery: () => import('./knowledge.mjs'),
-  preflight: () => import('./preflight.mjs'), shared: () => import('./shared.mjs'), plan: () => import('./plan.mjs'),
+  'planning-map': () => import('./planning-map.mjs'), preflight: () => import('./preflight.mjs'), shared: () => import('./shared.mjs'), plan: () => import('./plan.mjs'),
   check: () => import('./verify.mjs'), verify: () => import('./verify.mjs'), observability: () => import('./observability.mjs'),
   embeddings: () => import('./local-embeddings.mjs'), 'architecture-run': () => import('./architecture-run.mjs'),
   pce: () => import('./consistency.mjs'), dsr: () => import('./desired-state.mjs'), evals: () => import('./evals.mjs'),
@@ -24,6 +24,7 @@ if (command === 'help' || command === '--help') {
   preflight --state --observe --actor-bootstrap|--actor-email email  Attach time-bounded OAM source availability; --record persists bounded PSR metrics
   preflight --state --plugin-config           Read persisted plugin overrides without certifying effective registry
   preflight --state --live-plugins            Read authenticated in-memory plugin and installation catalogs using configured test ROOT credentials
+  planning-map [--write]                Audit or reconcile explicit Workspace–Forge planning mappings
   preflight --state --live-health             Check local HTTP, plugin lifecycle, catalog identity, migration ledger and database isolation
   dsr inspect [--spec relative.json] [--runtime id] [--observe --actor-bootstrap|--actor-email email] [--live-plugins|--live-health]  Compare desired contracts with PSR
   dsr reconcile --spec relative.json [--runtime id] [--write] [--dispatch --actor-bootstrap]  Apply approved projections or dispatch bound Cards

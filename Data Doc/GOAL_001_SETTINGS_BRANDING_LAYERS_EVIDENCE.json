@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T12:20:22.114779+00:00",
+  "baseline": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+  "status": "validated-isolated-postgres-files-and-signed-functional-contracts",
+  "versions": {
+    "core": "1.19.282",
+    "observability": "1.0.67"
+  },
+  "changes": [
+    "Configuração do ambiente separada em contrato de armazenamento API/web, regras de validação de campos, aplicação de alterações, adaptador de registros de plugins/cofre/backup e persistência de arquivos. O controlador conserva assinatura, rotas, autorização existente e mensagens.",
+    "Identidade visual de grupos separada em regras de contraste, URL e domínio, porta de armazenamento, autorização e DNS, coordenação de uso, repositório PostgreSQL e controlador. A fachada legado preserva exports.",
+    "Verificador de compatibilidade passou a verificar as chaves de ambiente no domínio efetivo e aplica a verificação de agnosticismo a todas as novas fontes da identidade visual. O registro arquitetural explicita as portas e casos de uso."
+  ],
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/env-settings.ts",
+      "sha256": "13b43379d18d73f3735d37a074b9a37217117e53cf3fa1888655ca7194ecc003"
+    },
+    {
+      "path": "packages/orbit-core/src/ports/environment-settings.ts",
+      "sha256": "71d04975c38fdd2f0deccf97282e4630a239667f3df8b8eacbe22be2d7ece6b2"
+    },
+    {
+      "path": "packages/orbit-core/src/domain/environment-settings.ts",
+      "sha256": "b06f66b87e54f4020dd9d4b1c8dfc8a168c7154244a652b4e5b394018df6f4bc"
+    },
+    {
+      "path": "packages/orbit-core/src/application/environment-settings.ts",
+      "sha256": "773d8d0a085e6f5cbe5935c7c4b1f6e005dff123fca4b64e30a9152cf4710a6f"
+    },
+    {
+      "path": "packages/orbit-core/src/infrastructure/environment-settings-store.ts",
+      "sha256": "b2d76b669612d0dd9e3ba56e7a2b9dca4fb86435f190c6bc98255df2d926e907"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/environment-settings.ts",
+      "sha256": "e95bbc9027c826a30f386eee7a767e96f3845894fc83568cdcde7bde534c8bae"
+    },
+    {
+      "path": "packages/orbit-core/src/workspaces/workspace-branding.ts",
+      "sha256": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98"
+    },
+    {
+      "path": "packages/orbit-core/src/workspaces/workspace-branding.controller.ts",
+      "sha256": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d"
+    },
+    {
+      "path": "packages/orbit-core/src/workspaces/workspace-branding.definition.ts",
+      "sha256": "0c690c986ed416036f4234e013cf9081a967389ac86948530d5b1b6db0e28ea7"
+    },
+    {
+      "path": "packages/orbit-core/src/ports/workspace-branding.ts",
+      "sha256": "0b85b3c9f5f3eaa08d34d4059bdb61b51ddf88d19ef24621bec8efc16751a638"
+    },
+    {
+      "path": "packages/orbit-core/src/domain/workspace-branding.ts",
+      "sha256": "fd7452f59d85f154676129e07e142c2ba6e9b8f3b6d5abd23f10c07b645b3076"
+    },
+    {
+      "path": "packages/orbit-core/src/application/workspace-branding.ts",
+      "sha256": "2d0140e1cc8fe3d9f2cfb8ac9430e11020e01fdd908e3488ae5da3e530f98ad0"
+    },
+    {
+      "path": "packages/orbit-core/src/infrastructure/workspace-branding-store.ts",
+      "sha256": "f6042e1a684cdb371d26899a3d0bdbbd30f49ae54597f126ff60a72d96c40912"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/workspace-branding.ts",
+      "sha256": "b23efdce9e4cdc9178285ebb7acc53c58990a58ab76c0876fa76da5246f7ffec"
+    },
+    {
+      "path": "packages/orbit-core/src/env-settings.spec.ts",
+      "sha256": "fa19cc2199abe07c3298e578f6cde8493dd6e174770ddb8ef6e58c851a61b460"
+    },
+    {
+      "path": "packages/orbit-core/src/workspaces/workspace-branding.spec.ts",
+      "sha256": "612f77b8aa5fc01d1add70bd9f63bce60367a0fe8c9abb7ccdd61bd25417a48e"
+    },
+    {
+      "path": "tools/orbit/dependency-cycles.mjs",
+      "sha256": "1e79b9002c0c04b017f881aedc9c72f8ac42548bdc2117ddd6d8d2727ee3480f"
+    },
+    {
+      "path": "tools/orbit/architecture/component-metadata.mjs",
+      "sha256": "d410090dca6535a5ddab58845efa48abb6bb27cadd70005dd3326c5e6756e99b"
+    },
+    {
+      "path": "scripts/verify-plugin-compatibility.mjs",
+      "sha256": "1155929c2d6b37488f03dbd332d12c641a1ad189d935a2a31bcef6b83fe3eb00"
+    },
+    {
+      "path": "orbit.workspace.json",
+      "sha256": "b3c9f665bc8d02305fb9be4fc921a63b0e289a44ce502240db54dcc33ca44abe"
+    },
+    {
+      "path": "packages/orbit-core/package.json",
+      "sha256": "d566b09db49af29de0ba3559bf11d0193bb7b1cff719785e1aec2055803b210c"
+    }
+  ],
+  "validation": {
+    "focusedTests": {
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0
+    },
+    "typecheckForge": "passed",
+    "isolatedPostgresAndFiles": {
+      "database": "isolated socket-only fixture",
+      "brandingDefaults": true,
+      "authorizationScope": true,
+      "verifiedHostOnly": true,
+      "domainReset": true,
+      "archivedHostExcluded": true,
+      "audit": true,
+      "apiWebSplit": true,
+      "secretMasking": true,
+      "filePermissions": true,
+      "preservedUnrelated": true,
+      "typedPluginSettings": true,
+      "backupAfterWrites": true,
+      "noExternalCalls": true
+    },
+    "signedFunctionalContracts": {
+      "dev": {
+        "pluginContractsEqual": true,
+        "routeContractEqual": true,
+        "coreRoutesEqual": true,
+        "coreVersion": "1.19.282"
+      },
+      "prod": {
+        "pluginContractsEqual": true,
+        "routeContractEqual": true,
+        "coreRoutesEqual": true,
+        "coreVersion": "1.19.282"
+      },
+      "rumo": {
+        "pluginContractsEqual": true,
+        "routeContractEqual": true,
+        "coreRoutesEqual": true,
+        "coreVersion": "1.19.282"
+      },
+      "gastro-oceanica": {
+        "pluginContractsEqual": true,
+        "routeContractEqual": true,
+        "coreRoutesEqual": true,
+        "coreVersion": "1.19.282"
+      }
+    },
+    "inventory": {
+      "nodes": 5103,
+      "sourceSites": 168,
+      "distinctSources": 59,
+      "cycles": 0,
+      "unresolvedLocalCount": 0,
+      "boundaryGate": "passed"
+    },
+    "sharedProjection": "passed",
+    "compatibility": "passed",
+    "recoveries": [
+      "A primeira chamada dos testes apontava para executáveis em node_modules da API; executadas com os binários do workspace de dependências.",
+      "Typecheck inicial identificou o estado error=null válido no retorno do backup; a porta foi corrigida e recompilada.",
+      "Primeira coleta de catálogo durante recarga não conseguiu acesso HTTP; repetição após saúde alinhada confirmou os quatro contratos.",
+      "Primeiro gate detectou a versão anterior do scaffold; atualização por core refresh-scaffold e nova execução."
+    ]
+  },
+  "limitations": [
+    "As alterações de configurações foram demonstradas com arquivos descartáveis e backup por porta sintética; nenhuma configuração operacional foi alterada.",
+    "DNS foi simulado no cenário controlado, sem consulta ou registro em domínio externo.",
+    "A prova usou autorização sintética para o cenário PostgreSQL; os testes focais cobrem a fronteira de autorização, proteção HTTPS, contraste e resolução pública. Não representa homologação operacional de domínio externo."
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T13:17:18.883800+00:00",
+  "baseline": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+  "status": "validated-isolated-postgres-and-focused-regressions",
+  "versions": {
+    "core": "1.19.291",
+    "observability": "1.0.67"
+  },
+  "changes": [
+    "Recuperação de senha, convite e troca de e-mail separados em regras de domínio, casos de uso, portas de persistência e adaptadores de criptografia, SMTP e PostgreSQL. Serialização por conta e, no convite, pelo endereço normalizado. A recuperação confirma o endereço sob bloqueio; consumo dos tokens revalida a elegibilidade após adquirir o bloqueio.",
+    "MFA separado em domínio, casos de uso, porta, armazenamento e adaptador. Emissão verifica a versão de sessão autenticada, inclusive login social. A tentativa inválida é persistida antes do erro; mudanças de estado consomem desafios pendentes. Interfaces públicas anteriores preservadas."
+  ],
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/ports/account-auth.ts",
+      "sha256": "3cb95fd4d085710e77c0d04660e93e2ef2da5065d7703c420c5f18a0f35b81af"
+    },
+    {
+      "path": "packages/orbit-core/src/ports/mfa.ts",
+      "sha256": "f64acab1ff02fcaa8f0ed0dcd1cd88286bebd674f1270a76b37ba9d3db921906"
+    },
+    {
+      "path": "packages/orbit-core/src/application/account-auth-lifecycle.ts",
+      "sha256": "c21baaf50a25ad615648ea67df4bd4e54a1b2f533b182b1995ea2e2b5a4736c8"
+    },
+    {
+      "path": "packages/orbit-core/src/application/account-email-change.ts",
+      "sha256": "c6897cd361a2849cb89dedf5dcba1373cce02bd53e17cfdeb922df65d0dddb90"
+    },
+    {
+      "path": "packages/orbit-core/src/application/mfa.ts",
+      "sha256": "e86aa2719b370580ab846e1ddc3d2f6668bdc8783ac022e0e342b75018ae1dac"
+    },
+    {
+      "path": "packages/orbit-core/src/domain/account-auth.ts",
+      "sha256": "5152a1b791b065ba33db78115745023d32517dbc1955db6c41acb99be45ba34e"
+    },
+    {
+      "path": "packages/orbit-core/src/domain/mfa.ts",
+      "sha256": "34d76baccdc5aa723d27e0e5cc9d0b8047fbf9ae6028d0c8cdc63b77ea619b53"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/account-auth.ts",
+      "sha256": "d3bce311d7c08a20d8c1af8dbffee21cf5b021cf782704a99c603e4c4cf7608d"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/mfa.ts",
+      "sha256": "93ddf5ecb238b3ee4f4100470a1154524e663035045d5f8612046f943ca3c441"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/smtp-auth-mailer.ts",
+      "sha256": "b044c12f09fc92f0a08de1ab661fe4f37607ab764579e08123e764edfbfd1345"
+    },
+    {
+      "path": "packages/orbit-core/src/infrastructure/account-auth-store.ts",
+      "sha256": "29fa6dbef60dc768292d069085a088f9cd8cfc086147759abda6836e486f54af"
+    },
+    {
+      "path": "packages/orbit-core/src/infrastructure/mfa-store.ts",
+      "sha256": "43be814dd98f6ae7caf5dbb61ced31418c005c1fe5e612fac7b77721430763ef"
+    },
+    {
+      "path": "packages/orbit-core/src/access/auth-lifecycle.ts",
+      "sha256": "7415de01b42f1e71c1b2c6f0d9739ed52eea6cd4d9007423c285a02d292bb1d3"
+    },
+    {
+      "path": "packages/orbit-core/src/access/auth-email-change.ts",
+      "sha256": "aea7775ec8916704c06c30fd906475de757ea14a2776517a8a52c70875c68e61"
+    },
+    {
+      "path": "packages/orbit-core/src/access/mfa.ts",
+      "sha256": "57c00288cfb48d16e1faba444229b7b337665ac484ff67c9b361133893ddb7ba"
+    },
+    {
+      "path": "packages/orbit-core/src/access/login-attempts.ts",
+      "sha256": "d74848936d88a9eda317a0dc33e85761dd1a10ed320e7612775019e67fa0ad39"
+    },
+    {
+      "path": "packages/orbit-core/src/access/login-factors.ts",
+      "sha256": "3e9d2b2c0f7ab41976ffe4c34b4859f2d0010343b9323b3e2dfb6ce034def84b"
+    },
+    {
+      "path": "packages/orbit-core/src/access/auth-lifecycle.spec.ts",
+      "sha256": "2defa27d3fe472e5f18315ed4a718960894185e6ab2a375918e00b2421f60023"
+    },
+    {
+      "path": "packages/orbit-core/src/access/auth-email-change.spec.ts",
+      "sha256": "ee433e9abfe4d83c26f041b5186ebc490155c628b119315500bae158e5f2e22d"
+    },
+    {
+      "path": "packages/orbit-core/src/access/mfa-contract.spec.ts",
+      "sha256": "8a7bd67a14eda1b259f891765b56f5cbfbfb3717cebde05b6834cfd214d246d2"
+    },
+    {
+      "path": "packages/orbit-core/src/access/login-attempts.spec.ts",
+      "sha256": "1e8acf360a3882ee3181f5f37f2f8fe685ce64bd59257738ac0c5e6f0aa6a5b8"
+    },
+    {
+      "path": "packages/orbit-core/src/access/login-factors.spec.ts",
+      "sha256": "061a25533841cfc6ba9442e2bfb222e273fb2234e60793c6a8512b361302c9ad"
+    },
+    {
+      "path": "forge/app/apps/api/src/main.ts",
+      "sha256": "370dbeb875753480f1592bcb0fbb8d372197eb64367e14297feb6e31a966b96e"
+    },
+    {
+      "path": "workspace/app/apps/api/src/main.ts",
+      "sha256": "dfefb7b1f7757e3cabcc0a44560cc3dc2ee65e9c4feb9223895191e202e66481"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/main.ts",
+      "sha256": "5c63b4cf79c7aa8c8829d95c3b3462e829825dff23135a3473ad1330a66d3ce4"
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/main.ts",
+      "sha256": "c207c6657ecc7cb0baa5c7591e66344efcd8a0351c91ee53708e4e750f1f1819"
+    }
+  ],
+  "validation": {
+    "focusedForge": {
+      "passed": 30,
+      "failed": 0,
+      "note": "Executado antes da transferência do tipo LoginAccount para a porta de conta. Revalidação das projeções em curso."
+    },
+    "isolatedPostgres": {
+      "database": "isolated socket-only PostgreSQL",
+      "concurrentRecoverySingleToken": true,
+      "concurrentPasswordRedemptionSingleWinner": true,
+      "smtpRecoveryFailureInvalidation": true,
+      "concurrentInvitationSingleAccountAndRole": true,
+      "invitationRollback": true,
+      "mfaStaleSessionRejected": true,
+      "mfaFiveAttemptsPersisted": true,
+      "mfaConcurrentRedemptionSingleWinner": true,
+      "emailChangeInvalidatesPriorMfa": true,
+      "mfaStateChangeConsumesOutstandingChallenges": true
+    },
+    "inventory": {
+      "nodes": 5289,
+      "sourceSites": 133,
+      "distinctSources": 52,
+      "boundaryGate": "passed",
+      "importGate": "passed",
+      "cycles": 0
+    }
+  },
+  "limitations": [
+    "Gate integrado, catálogos assinados e observações dos quatro runtimes ainda em revalidação. SMTP real, login social com fornecedor externo e MFA humano não foram executados. Nenhum dado operacional foi modificado pela prova PostgreSQL."
+  ]
+}

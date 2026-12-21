@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T10:15:46.871174+00:00",
+  "base": "d2c63cd9",
+  "dirty": true,
+  "previousLocalAnalyzer": "9a0d52e85725501272bff12feaf1626c34e9355f12bd05e3df7c37e7fcb70dec",
+  "sources": {
+    "tools/orbit/diff-analysis.mjs": "2ebdbf25d61b514be43d6920db9ab23673be891dbab7c3a5c69cda681f4440b9",
+    "tools/orbit/diff-module-targets.mjs": "25dd41f60af5c6156f66158cde692b434df0d3482c82bb2d4e8864de6236762b",
+    "tools/orbit/diff-analysis.test.mjs": "448f17bd3fc48373e73d7ade5418c2eaf11fb235f6002feac2368e69045a78f7"
+  },
+  "method": "Mesmo Git temporário para as duas versões por cenário, fachada idêntica, origem alterada. Ordem dos oito casos no final de diff-analysis.test.mjs. Cada par traz antes e depois. Nenhum evento sintético enviado ao Forge.",
+  "comparisons": [
+    [
+      {
+        "unconfirmedExportSites": 2,
+        "changedOriginAliases": 0
+      },
+      {
+        "unconfirmedExportSites": 0,
+        "changedOriginAliases": 1
+      }
+    ],
+    [
+      {
+        "unconfirmedExportSites": 2,
+        "changedOriginAliases": 0
+      },
+      {
+        "unconfirmedExportSites": 0,
+        "changedOriginAliases": 1
+      }
+    ],
+    [
+      {
+        "unconfirmedExportSites": 2,
+        "changedOriginAliases": 0
+      },
+      {
+        "unconfirmedExportSites": 0,
+        "changedOriginAliases": 1
+      }
+    ],
+    [
+      {
+        "unconfirmedExportSites": 2,
+        "changedOriginAliases": 0
+      },
+      {
+        "unconfirmedExportSites": 2,
+        "changedOriginAliases": 0
+      }
+    ],
+    [
+      {
+        "unconfirmedExportSites": 2,
+        "changedOriginAliases": 0
+      },
+      {
+        "unconfirmedExportSites": 2,
+        "changedOriginAliases": 0
+      }
+    ],
+    [
+      {
+        "unconfirmedExportSites": 2,
+        "changedOriginAliases": 0
+      },
+      {
+        "unconfirmedExportSites": 2,
+        "changedOriginAliases": 0
+      }
+    ],
+    [
+      {
+        "unconfirmedExportSites": 2,
+        "changedOriginAliases": 0
+      },
+      {
+        "unconfirmedExportSites": 2,
+        "changedOriginAliases": 0
+      }
+    ],
+    [
+      {
+        "unconfirmedExportSites": 2,
+        "changedOriginAliases": 0
+      },
+      {
+        "unconfirmedExportSites": 2,
+        "changedOriginAliases": 0
+      }
+    ]
+  ],
+  "unconfirmedSites": [
+    16,
+    10
+  ],
+  "limit": "O ganho de 37,5% mede somente pontos de exportação inconclusivos nessa amostra. Não mede tempo, economia de tokens, proporção de código seguro nem redução das revisões semânticas. Sem equivalência automática."
+}

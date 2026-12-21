@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T12:47:13.455945+00:00",
+  "baseline": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+  "status": "validated-isolated-postgres-and-signed-functional-contracts",
+  "versions": {
+    "core": "1.19.285",
+    "observability": "1.0.67"
+  },
+  "changes": [
+    "Plugin de grupos separado em domínio de tipos de recurso e papéis, aplicação de autorização e mutações, porta de armazenamento e autoridade, repositório PostgreSQL, adaptador de acesso e declaração/controlador. Registro de escopos, disponibilidade, RBAC e compartilhamento nativos preservados. Movimentação de quadro condicionada à origem e proprietário autorizados para recusar concorrência antes de revogar permissões ou auditar.",
+    "Assistência de IA a cartões separada em domínio de validação, composição de prompts e deduplicação, casos de uso, portas de armazenamento, autorização, contexto, configurações e modelo, repositório e adaptador. Formatos de prompt, ações, seleção de modelos, escopo e mensagens mantidos. O histórico de checklist normaliza cada sugestão uma vez, serializa a comparação numa transação curta por cartão e insere o lote inteiro preservando inclusive entradas repetidas e excluídas. Chamadas de modelo ficam fora da transação.",
+    "Dois testes de regressão adicionados às suítes canônicas existentes para movimentação concorrente e preservação do histórico."
+  ],
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/workspaces/workspaces.plugin.ts",
+      "sha256": "0900afd833e01d97441b18f0740953e694b6d303d0d5299b5c4c298e79dbc174"
+    },
+    {
+      "path": "packages/orbit-core/src/workspaces/workspaces.definition.ts",
+      "sha256": "349d9f07c0967f1c3e569f1a522a82916b38ec585064987e6984b6db904ab659"
+    },
+    {
+      "path": "packages/orbit-core/src/workspaces/workspaces.controller.ts",
+      "sha256": "0abe4a23935cbb0b5c0da401f8947542c87d5e684a0f940b316ed520db39f859"
+    },
+    {
+      "path": "packages/orbit-core/src/ports/workspace-groups.ts",
+      "sha256": "f963d569f749a1c8de58b42b42c93063b2bb987e07fe2e51baa6c922241ce23d"
+    },
+    {
+      "path": "packages/orbit-core/src/domain/workspace-groups.ts",
+      "sha256": "b0c9b7738efa082f9ca5b71d7cc6b93a2563a47075d7613f73d0fb407542b910"
+    },
+    {
+      "path": "packages/orbit-core/src/application/workspace-groups.ts",
+      "sha256": "6548599c32e0eb71675756c687a5eacf6d19e15700e51714d2bffa83a75e52c8"
+    },
+    {
+      "path": "packages/orbit-core/src/infrastructure/workspace-group-store.ts",
+      "sha256": "c30910b7a81705aad0828d7de33292a01916b81b783cbfd48b8e67baa17afe3c"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/workspace-groups.ts",
+      "sha256": "9be7c9f1fbcad330242b31f3a42e8736293aaef900d2e084d014ecc968506914"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/card-service.ts",
+      "sha256": "4e856ae696167cb58844f3edbe0499c3a310f7a4e3969eb514fc5a5b85bf955d"
+    },
+    {
+      "path": "packages/orbit-core/src/ports/ai-card-assistance.ts",
+      "sha256": "227136ad9e61653b4c75578feb8fb15953e96c15204d33f725a1151eef888ab6"
+    },
+    {
+      "path": "packages/orbit-core/src/domain/ai-card-assistance.ts",
+      "sha256": "001150d336ae61b2ce436df5398dc91ade9f2f1bec863a3a026743196c66e183"
+    },
+    {
+      "path": "packages/orbit-core/src/application/ai-card-assistance.ts",
+      "sha256": "3987e49472062a9e2ac5df88c510808a61c51f6321ba5d3b2f3068c803d644df"
+    },
+    {
+      "path": "packages/orbit-core/src/infrastructure/ai-card-assistance-store.ts",
+      "sha256": "db0497aa0af4c40110b8b0cfe0303354cfa5c9a8a6455fd90902072c1c9cc4e3"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/ai-card-assistance.ts",
+      "sha256": "a22bce24d41658db66bcf5020a914ad65296012987d1942bb062a2b23cbe7bc4"
+    },
+    {
+      "path": "packages/orbit-core/src/access/access-contract.spec.ts",
+      "sha256": "ee980b199a3efc866566d95f81a9b4abeb531c3e51230b14bd045470a8676e29"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/ai.plugin.spec.ts",
+      "sha256": "b5a2bc0e7ed793406e5cf9daad20c2e855c219f4f63b349c1089c83f9563a747"
+    },
+    {
+      "path": "tools/orbit/dependency-cycles.mjs",
+      "sha256": "1c20f84275520e92d3f9f4c4fd421807c933c926e11965d01e0c2f59fe87e95c"
+    },
+    {
+      "path": "tools/orbit/architecture/component-metadata.mjs",
+      "sha256": "55e2c5fd5d4a9c6e86036517e2c7a209c2016e41fe37ed64e4aa163241c1294e"
+    },
+    {
+      "path": "orbit.workspace.json",
+      "sha256": "d7515f8206134832a8df5afb431ab074d826afdaeaa7d362ab0807482cae0bb3"
+    },
+    {
+      "path": "packages/orbit-core/package.json",
+      "sha256": "0d707fc0c9c9747f029c71446916b3e1262c055923c504c98f5b75241a3f441f"
+    }
+  ],
+  "validation": {
+    "focusedTests": {
+      "passed": 65,
+      "failed": 0,
+      "skipped": 0
+    },
+    "isolatedPostgresIntegrationTests": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "typecheckForge": "passed",
+    "compatibility": "passed",
+    "isolatedPostgresFixture": {
+      "database": "isolated socket-only fixture",
+      "ownerProtected": true,
+      "managerAndMemberScope": true,
+      "resourceOwnerRequired": true,
+      "readWriteGrant": true,
+      "archivedGroupExcluded": true,
+      "revocation": true,
+      "boardSourceCompareAndSet": true,
+      "historyConcurrency": true,
+      "excludedHistoryPreserved": true,
+      "allHistoryRowsPreserved": true,
+      "nonChecklistHistoryUnchanged": true,
+      "modelCalls": 5,
+      "checklistStatements": {
+        "historyReads": 2,
+        "historyBatchInserts": 2,
+        "cardLocks": 2
+      },
+      "baselineGitReplay": true,
+      "priorHistoryInsertStatements": 60,
+      "priorHistoryReadStatements": 2,
+      "batchedHistoryInsertStatements": 2,
+      "provider": "synthetic"
+    },
+    "signedFunctionalContracts": {
+      "dev": {
+        "pluginContractsEqual": true,
+        "routeContractEqual": true,
+        "coreRoutesEqual": true,
+        "coreVersion": "1.19.285"
+      },
+      "prod": {
+        "pluginContractsEqual": true,
+        "routeContractEqual": true,
+        "coreRoutesEqual": true,
+        "coreVersion": "1.19.285"
+      },
+      "rumo": {
+        "pluginContractsEqual": true,
+        "routeContractEqual": true,
+        "coreRoutesEqual": true,
+        "coreVersion": "1.19.285"
+      },
+      "gastro-oceanica": {
+        "pluginContractsEqual": true,
+        "routeContractEqual": true,
+        "coreRoutesEqual": true,
+        "coreVersion": "1.19.285"
+      }
+    },
+    "inventory": {
+      "nodes": 5164,
+      "sourceSites": 158,
+      "distinctSources": 57,
+      "cycles": 0,
+      "unresolvedLocalCount": 0,
+      "boundaryGate": "passed"
+    },
+    "recoveries": [
+      "A inclusão de regressão no contrato compartilhado de acesso invalidou a evidência de propriedade anterior; os hashes das quatro implementações específicas foram conferidos e a revisão de propriedade atualizada sem descartar histórico."
+    ]
+  },
+  "limitations": [
+    "A prova comparou o código Git da baseline com a implementação atual em PostgreSQL descartável e provedor de IA sintético. Não houve inferência externa paga, alterações de dados de produto ou migrações operacionais.",
+    "A redução medida foi de 60 para duas instruções INSERT no histórico para duas gerações de 30 itens, preservando 61 linhas totais, incluindo o item preexistente excluído. A comparação mede INSERTs e não latência integral, tokens ou outras instruções da transação.",
+    "O bloqueio serializa as gerações de IA para o mesmo cartão; as demais operações manuais de checklist mantêm seus contratos e mecanismos preexistentes."
+  ]
+}

@@ -392,18 +392,24 @@ test('OAM aggregates observed file reads and reuse of local tool analyses withou
     const withResources=(item:ReturnType<typeof tool>,userCpuMs:number,peakRssKiB:number,extra={})=>({...item,value:{...item.value,exitCode:0,resources:{source:'linux-command-rusage',userCpuMs,systemCpuMs:10,peakRssKiB,filesystemInputs:2,filesystemOutputs:3,...extra}}});
     const outputs=[tool('inspect-file',{bytes:123,path:'fixture-private-path'}),tool('inspect-file',{bytes:'500'}),tool('inspect-file',{bytes:4},'failed'),
       withResources(tool('dependency-inventory',{scan:{files:10,parsed:3,reused:7}}),120,2000),withResources(tool('dependency-inventory',{scan:{files:8,parsed:6,reused:6}}),100,9999,{secret:'invalid-private-resource'}),
-      withResources(tool('knowledge-review-plan',{observations:{sourceChecks:15,uniqueSourceObservations:4,reusedSourceObservations:11}}),40,3000)];
+      withResources(tool('knowledge-review-plan',{observations:{sourceChecks:15,uniqueSourceObservations:4,reusedSourceObservations:11}}),40,3000),
+      tool('validation-plan',{semanticReview:{reviewRequired:82,groups:70,avoidedReviews:12,relocationGroups:12,relocationReviewSites:24,entries:[{symbol:'fixture-private-relocation'}]}}),
+      tool('validation-run',{semanticReview:{reviewRequired:4,groups:3,avoidedReviews:1,relocationGroups:1,relocationReviewSites:3}}),
+      tool('validation-plan',{semanticReview:{reviewRequired:2,groups:2,avoidedReviews:0}})];
     await client.query(`INSERT INTO card_runs(id,card_id,project_id,card_revision,agent,executor,action,status,stage,input,output,metadata,created_at,finished_at) VALUES
       ($1,$3,$5,1,'fixture','plugin','execute','completed','completed','{}',$6,'{}',now(),now()),
       ($2,$4,$5,1,'fixture','plugin','execute','completed','completed','{}',$7,'{}',now(),now())`,[run,foreignRun,card,foreign,project,{outputs},{outputs:[tool('inspect-file',{bytes:999})]}]);
     const db={query:async(sql:string,params:unknown[])=>(await client.query(sql,params)).rows} as unknown as Db;
     const snapshot=await architectureSnapshot(db,card,run,{hours:24,product:'forge',component:'tools',cardScope:[card]});
-    assert.equal(snapshot.status,'available');assert.equal(snapshot.events.length,6);
+    assert.equal(snapshot.status,'available');assert.equal(snapshot.events.length,9);
     const metrics=snapshot.metrics.find(row=>row.component==='tools')?.operationCounters;assert.ok(metrics);
     assert.deepEqual([metrics.toolFileBytesRead.sum,metrics.toolFileBytesRead.known],[123,1]);
     assert.deepEqual([metrics.toolSourceFiles.sum,metrics.toolSourcesParsed.sum,metrics.toolSourcesReused.sum,metrics.toolSourcesReused.known],[10,3,7,1]);
     assert.deepEqual([metrics.toolKnowledgeSourceChecks.sum,metrics.toolKnowledgeUniqueSources.sum,metrics.toolKnowledgeReusedSources.sum],[15,4,11]);
-    assert.equal(metrics.toolsExecuted.sum,6);assert.equal(metrics.toolFailures.sum,1);
+    assert.deepEqual([metrics.toolSemanticReviewRequired.sum,metrics.toolSemanticReviewGroups.sum,metrics.toolSemanticAvoidedReviews.sum],[88,75,13]);
+    assert.deepEqual([metrics.toolRelocationGroups.sum,metrics.toolRelocationGroups.known,metrics.toolRelocationReviewSites.sum],[12,1,24]);
+    assert.doesNotMatch(JSON.stringify(snapshot),/fixture-private-relocation/);
+    assert.equal(metrics.toolsExecuted.sum,9);assert.equal(metrics.toolFailures.sum,1);
     assert.deepEqual([metrics.toolCpuUserMs.sum,metrics.toolCpuUserMs.known,metrics.toolCpuSystemMs.sum],[160,2,20]);
     assert.deepEqual([metrics.toolPeakRssKiB.sum,metrics.toolPeakRssKiB.max,metrics.toolPeakRssKiB.known],[null,3000,2]);
     assert.deepEqual([metrics.toolFilesystemInputs.sum,metrics.toolFilesystemOutputs.sum],[4,6]);assert.doesNotMatch(JSON.stringify(snapshot),/invalid-private-resource/);
@@ -741,5 +747,87 @@ test('plugin operation metadata persists through the registry and correlates nat
     assert.equal(mergeProductSnapshots(remote,{workspace:legacy}).componentEvidenceSourceStatus.workspaceNative,'unavailable');
     const upgraded={...legacy,componentEvidence:{...legacy.componentEvidence,components:['pcr','ce','cvm','plugin_operations'],events:[],metrics:[]}};
     assert.equal(mergeProductSnapshots(remote,{workspace:upgraded}).componentEvidenceSourceStatus.workspaceNative,'available');
+    const {createProviderProcessObserver}=await import('./infrastructure/provider-process-observations');
+    const observe=createProviderProcessObserver(db);
+    const identity={source:'technical' as const,runId:remoteRun,cardId:remoteCard,projectId:remoteProject,cardRevision:7,model:'fixture-model',durationMs:50,status:'completed' as const};
+    const resource={source:'linux-command-rusage' as const,userCpuMs:20,systemCpuMs:10,peakRssKiB:1000,filesystemInputs:0,filesystemOutputs:2};
+    const observation={...identity,id:randomUUID(),resources:resource};
+    await observe(observation);await observe(observation);
+    await observe({...identity,id:randomUUID(),resources:{...resource,peakRssKiB:2000}});
+    await observe({...identity,id:randomUUID(),resources:null,status:'interrupted'});
+    const providerFilters={...filters,component:'provider_process',product:'workspace' as const,cardScope:[remoteCard],operationMode:'assisted' as const};
+    const measured=await architectureSnapshot(db,remoteCard,remoteRun,providerFilters);
+    assert.equal(measured.status,'available');assert.equal(measured.events.length,3);assert.ok(measured.events.every(row=>row.product==='workspace'&&row.project_id===remoteProject));
+    const resources=measured.metrics[0]?.operationCounters;
+    assert.equal(resources?.providerProcesses.sum,3);assert.equal(resources?.providerProcessResourcesKnown.sum,2);assert.equal(resources?.providerProcessCpuUserMs.sum,40);assert.equal(resources?.providerProcessPeakRssKiB.max,2000);
+    assert.equal((await architectureSnapshot(db,remoteCard,remoteRun,{...providerFilters,cardScope:[foreign]})).events.length,0);
+    const signedProvider={...legacy,componentEvidence:{...legacy.componentEvidence,components:['pcr','ce','cvm','plugin_operations','provider_process'],events:[],metrics:measured.metrics}};
+    const mergedProvider=mergeProductSnapshots(measured,{workspace:signedProvider});
+    assert.equal(mergedProvider.componentEvidenceSourceStatus.workspaceNative,'available');
+    assert.ok(mergedProvider.metrics.some(row=>row.operationCounters?.providerProcessPeakRssKiB?.max===2000));
+    assert.equal(mergeProductSnapshots(measured,{workspace:upgraded}).componentEvidenceSourceStatus.workspaceNative,'unavailable');
+    const interactiveRun=randomUUID();
+    const interactive={source:'interactive' as const,runId:interactiveRun,cardId:card,projectId:project,cardRevision:4,durationMs:100,status:'completed' as const};
+    await observe({...interactive,id:randomUUID(),resources:{source:'linux-process-interval',measurementStatus:'observed',userCpuMs:30,systemCpuMs:10,rssBoundaryMaxKiB:1500,readKiB:4,writeKiB:null}});
+    await observe({...interactive,id:randomUUID(),resources:{source:'linux-process-interval',measurementStatus:'observed',userCpuMs:20,systemCpuMs:5,rssBoundaryMaxKiB:2500,readKiB:6,writeKiB:2}});
+    await observe({...interactive,id:randomUUID(),resources:{source:'linux-process-interval',measurementStatus:'overlap'}});
+    const intervals=await architectureSnapshot(db,card,interactiveRun,{...filters,component:'provider_process',operationMode:'assisted'});
+    assert.equal(intervals.status,'available');assert.equal(intervals.events.length,3);
+    const counters=intervals.metrics[0]?.operationCounters;
+    assert.equal(counters?.providerInteractiveTurns.sum,3);assert.equal(counters?.providerInteractiveResourcesKnown.sum,2);assert.equal(counters?.providerInteractiveOverlaps.sum,1);assert.equal(counters?.providerInteractiveCpuUserMs.sum,50);assert.equal(counters?.providerInteractiveRssBoundaryMaxKiB.max,2500);assert.equal(counters?.providerInteractiveWriteKiB.known,1);assert.equal(counters?.providerProcesses,undefined);
+
+
   }finally{await client.query('ROLLBACK');client.release();await pool.end();}
+});
+
+test('Rumo browser resource counters traverse the actual federated metric normalizer',async()=>{
+ const db={query:async()=>[{events:[],metrics:[]}]} as unknown as Db;
+ const local=await architectureSnapshot(db,null,null,{hours:24,product:'rumo',component:'olx_browser'});
+ const measured=(sum:number|null,known=1)=>({sum,known,latest:sum,latestAt:'2026-12-17T10:00:00.000Z'});
+ const operationCounters={browserPublished:measured(1),browserIntervention:measured(0),browserFailed:measured(0),browserInconclusive:measured(0)};
+ const browserResourceCounters={browserRequestsStarted:measured(3),browserRequestsFinished:measured(2),browserRequestsFailed:measured(1),browserRequestsSized:measured(2),browserRequestBodyBytes:measured(12),browserResponseBodyBytes:measured(47),browserCpuSamples:measured(2),browserObservedCpuMicros:measured(400000),browserRssSamples:measured(2),browserSampledPeakRssKiB:{...measured(346932),max:346932}};
+ const sourceMetric={...metric,product:'rumo',component:'olx_browser',events:1,failures:0,knownDurations:1,operationCounters,browserResourceCounters};
+ const remote={schema:'orbit-observability-source/1',product:'rumo',events:[],metrics:[sourceMetric]};
+ const result=mergeProductSnapshots(local,{rumo:remote});assert.equal(result.metricSourceStatus.rumoNative,'available');
+ assert.equal(result.metrics[0].operationCounters?.browserObservedCpuMicros.sum,400000);
+ assert.equal(result.metrics[0].operationCounters?.browserSampledPeakRssKiB.max,346932);
+ const bad=mergeProductSnapshots(local,{rumo:{...remote,metrics:[{...sourceMetric,browserResourceCounters:{...browserResourceCounters,browserRequestsSized:measured(3)}}]}});
+ assert.equal(bad.status,'unavailable');
+ const {browserResourceCounters:omitted,...legacy}=sourceMetric;
+ assert.deepEqual(omitted,browserResourceCounters);
+ assert.equal(mergeProductSnapshots(local,{rumo:{...remote,metrics:[legacy]}}).metrics[0].operationCounters?.browserPublished.sum,1);
+});
+
+test('Rumo authentication and session-check metadata stay separate in the federated OAM',async()=>{
+ const db={query:async()=>[{events:[],metrics:[]}]} as unknown as Db;
+ const local=await architectureSnapshot(db,null,null,{hours:24,product:'rumo'});
+ const measured=(sum:number|null,known=1)=>({sum,known,latest:sum,latestAt:'2026-12-17T10:00:00.000Z'});
+ const missing=measured(null,0);
+ const auth={...metric,product:'rumo',component:'olx_session',events:1,failures:0,knownDurations:1,operationCounters:{browserSessionCaptured:measured(1),browserSessionClosed:measured(0),browserSessionFailed:measured(0)},browserResourceCounters:{browserRequestsStarted:measured(2),browserRequestsFinished:measured(2),browserRequestsFailed:measured(0),browserRequestsSized:measured(0),browserRequestBodyBytes:missing,browserResponseBodyBytes:missing,browserCpuSamples:measured(3),browserObservedCpuMicros:measured(240000),browserRssSamples:measured(3),browserSampledPeakRssKiB:{...measured(356832),max:356832}}};
+ const check={...metric,product:'rumo',component:'olx_session_check',events:1,failures:1,knownDurations:1,operationCounters:{providerHttpRequests:measured(1),providerRetryAttempts:measured(0),providerRequestBodyBytes:missing,providerResponseBodyBytes:missing,providerHttp2xx:measured(0),providerHttp3xx:measured(1),providerHttp4xx:measured(0),providerHttp5xx:measured(0),providerNoResponse:measured(0),sessionCheckValid:measured(0),sessionCheckExpired:measured(1),sessionCheckUnknown:measured(0)},resourceCounters:{providerDecodeCpuMicros:missing}};
+ const remote={schema:'orbit-observability-source/1',product:'rumo',events:[],metrics:[auth,check]};
+ const result=mergeProductSnapshots(local,{rumo:remote});assert.equal(result.metricSourceStatus.rumoNative,'available');
+ assert.equal(result.metrics.find(r=>r.component==='olx_session')?.operationCounters?.browserRequestBodyBytes.known,0);
+ assert.equal(result.metrics.find(r=>r.component==='olx_session_check')?.operationCounters?.sessionCheckExpired.sum,1);
+ const bad=mergeProductSnapshots(local,{rumo:{...remote,metrics:[auth,{...check,operationCounters:{...check.operationCounters,providerResponseBodyBytes:measured(80)}}]}});
+ assert.equal(bad.status,'unavailable');
+});
+
+test('federated transport admits shared plugin and embedding receipts, while product-specific sources stay isolated',async()=>{
+ const db={query:async()=>[{events:[],metrics:[]}]} as unknown as Db;
+ const measured=(sum:number|null,known=1)=>({sum,known,latest:sum,latestAt:'2026-12-17T10:00:00.000Z'});
+ const operationCounters={providerHttpRequests:measured(1),providerRetryAttempts:measured(0),providerRequestBodyBytes:measured(100),providerResponseBodyBytes:measured(200),providerHttp2xx:measured(1),providerHttp3xx:measured(0),providerHttp4xx:measured(0),providerHttp5xx:measured(0),providerNoResponse:measured(0)};
+ const shared=['dropbox','github','gmail','outlook_mail','webhooks','google_drive','github_actions','gitlab_ci','bamboo','alexa_certificate','embedding_local','embedding_openai','forge_gateway','workspace_gateway','cloudflare_ready'];
+ for(const product of ['workspace','rumo','gastro-oceanica'] as const){
+  const local=await architectureSnapshot(db,null,null,{hours:24,product});
+  const components=[...shared,...(product==='gastro-oceanica'?[]:['meta_whatsapp']),...(product==='rumo'?['usda_fooddata']:[])];
+  const events=components.map((component,index)=>({id:`${product}_integration_transport:00000000-0000-4000-8000-${String(index+1).padStart(12,'0')}`,product,component,phase:'http_post',status:'recorded',observed_at:'2026-12-17T10:00:00.000Z',duration_ms:20}));
+  const metrics=components.map(component=>({...metric,product,component,events:1,failures:0,knownDurations:1,averageDurationMs:20,operationCounters}));
+  const remote={schema:'orbit-observability-source/1',product,events,metrics};
+  const result=mergeProductSnapshots(local,{[product]:remote});
+  assert.equal(result.status,'available');assert.deepEqual(result.metrics.map(row=>row.component).sort(),components.sort());
+  const sourceKey=product==='workspace'?'workspaceNative':product==='rumo'?'rumoNative':'gastroNative';
+  if(product!=='rumo')assert.equal(mergeProductSnapshots(local,{[product]:{...remote,metrics:[{...metrics[0],component:'usda_fooddata'}]}}).metricSourceStatus[sourceKey],'unavailable');
+  if(product==='gastro-oceanica')assert.equal(mergeProductSnapshots(local,{[product]:{...remote,metrics:[{...metrics[0],component:'meta_whatsapp'}]}}).metricSourceStatus[sourceKey],'unavailable');
+ }
 });

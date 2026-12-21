@@ -1,3 +1,4 @@
+import * as resourceSecurity from './security';
 import {knowledgeRuntime} from './knowledge-runtime';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -40,9 +41,9 @@ async function fixture(graph=false,history=false){
  const saved={compiler:process.env.ORBIT_CONTEXT_COMPILER_ENABLED,retrieval:process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED,bridge:process.env.ORBIT_CONTEXT_BRIDGE_ENABLED,dynamic:process.env.ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED,history:process.env.ORBIT_CONTEXT_BRIDGE_HISTORY_ENABLED};
  process.env.ORBIT_CONTEXT_COMPILER_ENABLED='1';process.env.ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED='1';process.env.ORBIT_CONTEXT_BRIDGE_ENABLED='1';process.env.ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED='1';process.env.ORBIT_CONTEXT_BRIDGE_HISTORY_ENABLED=history?'1':'0';
  const state={authorized:true,active:true,authorizations:0};const db={one:async()=>state.authorized?{id:'project',name:'Fixture',local_path:directory}:null} as unknown as Db;
- const projects=new ProjectRegistry(db,undefined,knowledgeRecordAccess),project=await projects.get('project','actor');
+ const projects=new ProjectRegistry(db,undefined,knowledgeRecordAccess,resourceSecurity),project=await projects.get('project','actor');
  const identity={...projects.contextSource(project,'actor',{workspaceId:'workspace'},{id:'none',type:'reference',origin:'test',resourceId:'none',version:'1',contentHash:hashContextText('x'),availability:'available',required:false,selectionReason:'fixture',dependencies:[],trust:'documental'}).scope,queue:'card_runs' as const,runId:'run',cardId:'card',cardRevision:1,executor:'fixture',executionType:'card_execution'};
- const compiler=defaultContextCompilerPolicy(),retrieval=await prepareProjectKnowledge({knowledgeRuntime,projects,project,user:'actor',scope:identity,permissions:['filesystem.read'],compilerPolicy:compiler,policy:defaultKnowledgeRetrievalPolicy(),card:{id:'card',title:'Calendário',description:'Calendário',card_revision:1}});
+ const compiler=defaultContextCompilerPolicy(),retrieval=await prepareProjectKnowledge({redactText:resourceSecurity.redactContext,knowledgeRuntime,projects,project,user:'actor',scope:identity,permissions:['filesystem.read'],compilerPolicy:compiler,policy:defaultKnowledgeRetrievalPolicy(),card:{id:'card',title:'Calendário',description:'Calendário',card_revision:1}});
  const compiled=compileContext({identity,sources:retrieval.sources,blocks:retrieval.blocks,policy:compiler});assert.equal(compiled.status,'ready');
  const knowledge={...retrieval.metadata},compilation=compilationMetadata(compiled),bridge=contextBridgePolicyFromHost(compilation,process.env,knowledge);
  const manifest=createContextManifest({identity,sources:retrieval.sources,configuration:{contextCompilation:compilation,knowledgeRetrieval:knowledge,contextBridge:JSON.parse(JSON.stringify(bridge))},git:{status:'not_applicable'},checkout:{mode:'shared'},assemblyPolicy:compiler.id,material:{contextHash:compiled.compiledHash,promptHash:compiled.compiledHash}});

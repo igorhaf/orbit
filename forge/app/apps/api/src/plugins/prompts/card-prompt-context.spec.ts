@@ -1,3 +1,4 @@
+import * as resourceSecurity from '../../execution/security';
 import {readPromptBridgePolicy} from '../../execution/context-bridge-host';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
@@ -22,8 +23,8 @@ test('card prompt keeps required current instruction, optional history and sourc
   const m=material();
   // Runtime card controls are observed without discarding host-specific properties.
   Object.assign(m.card,{ai_model:'model',workspace_id:'group'});
-  const sources=cardPromptSources(m,registry(),true);
-  const blocks=cardPromptBlocks(m);
+  const sources=cardPromptSources(m,registry(),true,resourceSecurity);
+  const blocks=cardPromptBlocks(m,resourceSecurity);
   const ids=sources.map(source=>source.id);
   assert.ok(ids.includes('prompt:previous-question'));
   assert.ok(ids.includes('prompt:images'));
@@ -33,9 +34,9 @@ test('card prompt keeps required current instruction, optional history and sourc
   assert.equal(blocks.find(block=>block.id==='history-0')?.required,false);
   assert.equal(blocks.find(block=>block.id==='related-related')?.required,false);
   for(const block of blocks)for(const id of block.sourceIds)assert.ok(ids.includes(id),id);
-  assert.ok(!cardPromptSources(m,registry(),false).some(source=>source.id==='prompt:previous-question'));
+  assert.ok(!cardPromptSources(m,registry(),false,resourceSecurity).some(source=>source.id==='prompt:previous-question'));
   m.linked[0].workspace_id='other-group';
-  assert.throws(()=>cardPromptSources(m,registry(),true),/fora do workspace/);
+  assert.throws(()=>cardPromptSources(m,registry(),true,resourceSecurity),/fora do workspace/);
 });
 
 test('shared compiler returns the exact native compilation and rejects mismatched policy before retrieval',async t=>{
@@ -43,13 +44,13 @@ test('shared compiler returns the exact native compilation and rejects mismatche
   t.after(()=>{process.env=env;});
   process.env={...env,ORBIT_CONTEXT_COMPILER_ENABLED:'1'};
   const compilerPolicy=contextCompilerPolicyFromHost()!;
-  const m=material(), sources=cardPromptSources(m,registry(),true);
+  const m=material(), sources=cardPromptSources(m,registry(),true,resourceSecurity);
   // The fixture registry has no installed AI; the actual host separately checks capability.
   const authorized=sources.filter(source=>source.origin!=='plugin_registry');
-  const expected=compileContext({identity:m.scope,turn:1,sources:authorized,blocks:cardPromptBlocks(m),policy:compilerPolicy});
+  const expected=compileContext({identity:m.scope,turn:1,sources:authorized,blocks:cardPromptBlocks(m,resourceSecurity),policy:compilerPolicy});
   assert.equal(expected.status,'ready');
   let reads=0;
-  const input={material:m,sources:authorized,compilerPolicy,readCompilerPolicy:contextCompilerPolicyFromHost,readBridgePolicy:readPromptBridgePolicy,turn:1,bridgePolicy:null,
+  const input={material:m,resourceSecurity,sources:authorized,compilerPolicy,readCompilerPolicy:contextCompilerPolicyFromHost,readBridgePolicy:readPromptBridgePolicy,turn:1,bridgePolicy:null,
     retrieve:async()=>{reads++;return null;},memory:async()=>null};
   const actual=await compileCardPromptContext(input);
   assert.equal(actual.prompt,expected.text);
@@ -60,7 +61,7 @@ test('shared compiler returns the exact native compilation and rejects mismatche
 });
 
 test('observed card source and recovered references share the same scope',()=>{
-  const m=material(), sources=cardPromptSources(m,registry(),true);
+  const m=material(), sources=cardPromptSources(m,registry(),true,resourceSecurity);
   const card=sources.find(source=>source.id==='card:card')!;
   assert.deepEqual(card.scope,{runtimeId:'dev',projectId:'project',workspaceId:'group',actorId:'actor'});
   assert.equal(card.version,'7');

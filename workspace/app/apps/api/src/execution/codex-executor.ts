@@ -1,5 +1,6 @@
 import {currentIsolatedExecution,assertIsolatedExecutionRoot,isolatedCodexPolicy,isolatedProcessEnvironment,assertIsolatedExecutionDirectory} from './isolated-execution-policy';
-import {spawnWorkspaceProcess} from './workspace-process';
+import {spawnProviderProcess} from './provider-process';
+import type {ProviderProcessObserver} from '../ports/provider-process-observation';
 import {currentWorkspaceWriteLease,assertWorkspaceWriteCoverage} from './workspace-coordinator';
 import {mkdtemp,readFile,rm} from 'node:fs/promises';
 import {basename,join} from 'node:path';
@@ -28,7 +29,7 @@ export class CodexExecutor implements Executor {
     {id:'implement-feature',name:'Implementar tarefa',permissions:['filesystem.read','filesystem.write','process.execute']},
     {id:'review-code',name:'Revisar',permissions:['filesystem.read','process.execute']},
   ];
-  constructor(private available:()=>boolean=()=>true){}
+  constructor(private available:()=>boolean=()=>true,private readonly processObserver?:ProviderProcessObserver){}
   async execute(input:ExecutionInput){
     if(input.contextBridge&&(!input.contextBridge.codexMcp||currentIsolatedExecution()))throw new Error('Context Bridge Codex não homologado para este checkout.');
     const lease=currentWorkspaceWriteLease();
@@ -42,6 +43,7 @@ export class CodexExecutor implements Executor {
     const directory=await mkdtemp(join(tmpdir(),'orbit-run-')),output=join(directory,'result.txt');
     let mcp:Awaited<ReturnType<typeof prepareCodexContextBridge>>|undefined;
     const usage=new TokenBudgetTracker(budget);
+    let processCompletion=Promise.resolve();
     try{
       const env:NodeJS.ProcessEnv={};
       for(const key of ['PATH','HOME','CODEX_HOME','TMPDIR','LANG','LC_ALL'])if(process.env[key])env[key]=process.env[key];
@@ -73,7 +75,8 @@ export class CodexExecutor implements Executor {
         }catch{/* Ignora linhas parciais ou diagnósticos que não sejam eventos Codex. */}
       };
       await new Promise<void>((resolve,reject)=>{
-        const child=spawnWorkspaceProcess(process.env.CODEX_BIN||'codex',codexExecutionArgs(!!currentIsolatedExecution(),input.action==='implement-feature'&&input.permissions.includes('filesystem.write'),input.workingDirectory,output,input.model,mcp?.config),{env:childEnvironment,stdio:['pipe','pipe','pipe'],detached:process.platform!=='win32'});
+        const measured=spawnProviderProcess(process.env.CODEX_BIN||'codex',codexExecutionArgs(!!currentIsolatedExecution(),input.action==='implement-feature'&&input.permissions.includes('filesystem.write'),input.workingDirectory,output,input.model,mcp?.config),{env:childEnvironment,stdio:['pipe','pipe','pipe'],detached:process.platform!=='win32'},{source:'technical',runId:input.runId,cardId:input.cardId,projectId:input.projectId,actorId:input.userId,model:input.model,...input.providerProcessContext},this.processObserver);
+        const {child}=measured;processCompletion=measured.completion;
         let reason:string|undefined,stderr='',bridgeFailure=false,finished=false;const mcpDiagnostics=mcp?new CodexMcpDiagnostics():undefined;let hardStop:ReturnType<typeof setTimeout>|undefined;
         const stop=()=>{if(reason||finished)return;reason=usage.receipt().budgetStatus==='exceeded'?'Orçamento de IA excedido; intervenção necessária.':bridgeFailure?'Canal MCP não foi autenticado.':input.signal.aborted?'Execução cancelada.':'Tempo limite excedido.';try{process.kill(-child.pid!,'SIGTERM')}catch{child.kill('SIGTERM')}hardStop=setTimeout(()=>{try{process.kill(-child.pid!,'SIGKILL')}catch{child.kill('SIGKILL')}},2000);hardStop.unref()};
         input.signal.addEventListener('abort',stop,{once:true});
@@ -95,6 +98,6 @@ export class CodexExecutor implements Executor {
       const text=redact((await readFile(output,'utf8')).trim());
       if(!text)throw new Error('O executor não retornou resultado.');
       return {summary:text.slice(0,1000),outputs:[{type:'text',label:'Resposta',value:text}],aiUsage:receipt};
-    }finally{input.onUsage?.(usage.receipt());try{await mcp?.close()}finally{await rm(directory,{recursive:true,force:true})}}
+    }finally{await processCompletion;input.onUsage?.(usage.receipt());try{await mcp?.close()}finally{await rm(directory,{recursive:true,force:true})}}
   }
 }

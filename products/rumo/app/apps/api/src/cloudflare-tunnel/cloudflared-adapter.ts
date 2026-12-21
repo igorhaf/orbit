@@ -1,3 +1,4 @@
+import {observedJsonRequest,type IntegrationObserver} from '../plugins/integration-observation';
 import {spawn, execFile, ChildProcess} from 'node:child_process';
 import {promisify} from 'node:util';
 import {access, readFile, realpath, readlink, readdir} from 'node:fs/promises';
@@ -34,7 +35,7 @@ async function identity(pid: number) {
   } catch {return null;}
 }
 export class CloudflaredAdapter implements ProcessAdapter {
-  constructor(private execute: (binary:string,args:string[],options:{timeout:number;maxBuffer:number;shell:false;cwd?:string})=>Promise<{stdout:string;stderr:string}> = (binary,args,options)=>promisify(execFile)(binary,args,options)) {}
+  constructor(private execute: (binary:string,args:string[],options:{timeout:number;maxBuffer:number;shell:false;cwd?:string})=>Promise<{stdout:string;stderr:string}> = (binary,args,options)=>promisify(execFile)(binary,args,options),private observer?:IntegrationObserver) {}
   async detect(path: string): Promise<Detection> {
     const candidates = path === 'auto' ? (process.env.PATH || '').split(':').filter(Boolean).map(folder => join(folder,'cloudflared')) : [path];
     for (const candidate of candidates) {
@@ -109,7 +110,12 @@ export class CloudflaredAdapter implements ProcessAdapter {
     return null;
   }
   async ready(expected: ProcessIdentity) {
-    try {const result = await fetch(`http://127.0.0.1:${expected.metricsPort}/ready`,{signal:AbortSignal.timeout(1500)});return result.status === 200;} catch {return false;}
+    try {
+      return await observedJsonRequest(this.observer,'cloudflare_ready',`http://127.0.0.1:${expected.metricsPort}/ready`,{signal:AbortSignal.timeout(1500)},async response=>{
+        if(response.status!==200)throw new Error('Cloudflared indisponível.');
+        return true;
+      });
+    } catch {return false;}
   }
 }
 export const safeProcessError = (error: unknown, token: string) => redact(error instanceof Error ? error.message : 'Falha no processo cloudflared.',token).slice(0,300);

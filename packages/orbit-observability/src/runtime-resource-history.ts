@@ -1,6 +1,8 @@
 import {randomUUID} from 'node:crypto';
 import type {DatabasePort} from './database-port';
-import {captureRuntimeResources,globalRuntimeResourceScope,type ResourceScope,type RuntimeResourceSample} from './product-observability-contract';
+import {captureRuntimeResources} from './infrastructure/process-resources';
+import {globalRuntimeResourceScope} from './domain/observability';
+import type {ResourceScope,RuntimeResourceSample} from './ports/observability';
 
 export const resourceSampleMinutes=5;
 export const resourceRetentionDays=30;
@@ -66,7 +68,9 @@ export async function persistRuntimeResourceSample(db:ReadDb,instanceId:string,s
     expired_context_operations AS (SELECT id FROM context_operation_observations WHERE observed_at<now()-interval '30 days' ORDER BY observed_at,id LIMIT 1000 FOR UPDATE SKIP LOCKED),
     pruned_context_operations AS (DELETE FROM context_operation_observations r USING expired_context_operations e WHERE r.id=e.id),
     expired_plugin_operations AS (SELECT id FROM plugin_operation_observations WHERE observed_at<now()-interval '30 days' ORDER BY observed_at,id LIMIT 1000 FOR UPDATE SKIP LOCKED),
-    pruned_plugin_operations AS (DELETE FROM plugin_operation_observations r USING expired_plugin_operations e WHERE r.id=e.id)
+    pruned_plugin_operations AS (DELETE FROM plugin_operation_observations r USING expired_plugin_operations e WHERE r.id=e.id),
+    expired_provider_processes AS (SELECT id FROM provider_process_observations WHERE observed_at<now()-interval '30 days' ORDER BY observed_at,id LIMIT 1000 FOR UPDATE SKIP LOCKED),
+    pruned_provider_processes AS (DELETE FROM provider_process_observations r USING expired_provider_processes e WHERE r.id=e.id)
     DELETE FROM runtime_resource_samples r USING expired e WHERE r.instance_id=e.instance_id AND r.bucket=e.bucket`);
 }
 

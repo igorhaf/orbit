@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T11:17:22.864524+00:00",
+  "baseline": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+  "status": "validated-focused-fixtures-and-operational-migrations",
+  "versions": {
+    "core": "1.19.272",
+    "observability": "1.0.63"
+  },
+  "components": [
+    "dropbox",
+    "github",
+    "gmail",
+    "outlook_mail",
+    "webhooks"
+  ],
+  "changes": [
+    "Clientes e callbacks OAuth Dropbox e GitHub, renovação Microsoft e operações de Gmail/Outlook, transporte de webhooks com tentativa real do ledger.",
+    "Bytes de corpos consumidos, estado HTTP, tempos, decodificação JSON quando disponível. OAuth e perfis omitem volumes e CPU. Nenhum conteúdo, URL, token, cabeçalho ou identidade no recibo.",
+    "OAM registra cinco nós e vínculos de coleta. A migração 340 amplia a restrição de componentes sem modificar linhas existentes."
+  ],
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/plugins/integration-observation.ts",
+      "sha256": "bfb27fedad09f7ab983569d9f05c5b98361461bf52c6e118f3d280640f137292"
+    },
+    {
+      "path": "packages/orbit-core/src/dropbox/dropbox.client.ts",
+      "sha256": "1eb2bfdc3a8c034786465aece4fed4d4f3463cfb74237b27e3760bc131d222d5"
+    },
+    {
+      "path": "packages/orbit-core/src/dropbox/dropbox.plugin.ts",
+      "sha256": "6adc41d005a76e424e5376eab8c412c85bbfe1ef9ebc15d4958a18a53c50a016"
+    },
+    {
+      "path": "packages/orbit-core/src/github/github.client.ts",
+      "sha256": "1df0c64b59a4c46938e5332a98702c6801f48af2192cedbaf4bd037439da4f2f"
+    },
+    {
+      "path": "packages/orbit-core/src/github/github.plugin.ts",
+      "sha256": "87b68457e0c4fb25f1b27c68d40f1f217c0cee43edd5a59e7c411078095d0657"
+    },
+    {
+      "path": "packages/orbit-core/src/mail/connection-client.ts",
+      "sha256": "3fdf474b335574faa4d062be1ce5518fc318133736057b498a2b1b5cde14b6e0"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/webhooks.ts",
+      "sha256": "780a537b30b04a390f785744779e4fcf4a7ccfca30276393d5325cbc8661ab95"
+    },
+    {
+      "path": "packages/orbit-core/src/dropbox/dropbox.spec.ts",
+      "sha256": "f6423bfa762eac62364a27c2b710ba576349940d4f6392d76d87c1f2959070a0"
+    },
+    {
+      "path": "packages/orbit-core/src/github/github.spec.ts",
+      "sha256": "7a298e0316e198f01ca05970dc0e0513270138ec0e6ec18d343cd4d91f6042d0"
+    },
+    {
+      "path": "packages/orbit-core/src/mail/mail.spec.ts",
+      "sha256": "2567f38fabc063d03f9ed57cb1d9cc8d2f6fb0b306289e2282ed4e982e09a83d"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/webhook-delivery-claim.spec.ts",
+      "sha256": "c5c60a8e447e7c5bed3dc1ae5c245f2c952a05baab21f080e1725ebbacb8d937"
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "sha256": "d86586785b57b39837f7ea6a8eef5bab22042c6d4603febd5aaa34fddb2acb7e"
+    },
+    {
+      "path": "packages/orbit-observability/sql/migrations/340_integration_provider_coverage.sql",
+      "sha256": "f4470c647444ebdf400a581cd2a18d308b5ff67291cc6fc7cba36592f77d3f71"
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "sha256": "1c9710d73be32bc9d5ece79f3fdfdc3e309524819e7d208a42f7d5e54689e4b2"
+    }
+  ],
+  "validation": {
+    "focusedForge": {
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    "postgresFixture": {
+      "database": "isolated socket-only fixture",
+      "rows": [
+        {
+          "component": "dropbox",
+          "attempts": 2,
+          "known_request": 1,
+          "known_response": 1,
+          "known_cpu": 1
+        },
+        {
+          "component": "github",
+          "attempts": 2,
+          "known_request": 1,
+          "known_response": 1,
+          "known_cpu": 1
+        },
+        {
+          "component": "gmail",
+          "attempts": 2,
+          "known_request": 1,
+          "known_response": 1,
+          "known_cpu": 1
+        },
+        {
+          "component": "outlook_mail",
+          "attempts": 2,
+          "known_request": 1,
+          "known_response": 1,
+          "known_cpu": 1
+        },
+        {
+          "component": "webhooks",
+          "attempts": 2,
+          "known_request": 1,
+          "known_response": 1,
+          "known_cpu": 1
+        }
+      ],
+      "metricComponents": [
+        "dropbox",
+        "github",
+        "gmail",
+        "outlook_mail",
+        "webhooks"
+      ],
+      "knownAndUnknownRetained": true,
+      "normalized": true
+    },
+    "operationalMigrations": [
+      {
+        "database": "orbit_native_dev",
+        "migration": "340_integration_provider_coverage.sql",
+        "checksum": "f4470c647444ebdf400a581cd2a18d308b5ff67291cc6fc7cba36592f77d3f71",
+        "validatedConstraint": true,
+        "pendingBefore": [
+          "340_integration_provider_coverage.sql"
+        ],
+        "existingRows": 0,
+        "existingRowsPreserved": true
+      },
+      {
+        "database": "orbit_native_prod",
+        "migration": "340_integration_provider_coverage.sql",
+        "checksum": "f4470c647444ebdf400a581cd2a18d308b5ff67291cc6fc7cba36592f77d3f71",
+        "validatedConstraint": true,
+        "pendingBefore": [
+          "340_integration_provider_coverage.sql"
+        ],
+        "existingRows": 0,
+        "existingRowsPreserved": true
+      },
+      {
+        "database": "orbit_rumo",
+        "migration": "340_integration_provider_coverage.sql",
+        "checksum": "f4470c647444ebdf400a581cd2a18d308b5ff67291cc6fc7cba36592f77d3f71",
+        "validatedConstraint": true,
+        "pendingBefore": [
+          "340_integration_provider_coverage.sql"
+        ],
+        "existingRows": 0,
+        "existingRowsPreserved": true
+      },
+      {
+        "database": "orbit_gastro_oceanica",
+        "migration": "340_integration_provider_coverage.sql",
+        "checksum": "f4470c647444ebdf400a581cd2a18d308b5ff67291cc6fc7cba36592f77d3f71",
+        "validatedConstraint": true,
+        "pendingBefore": [
+          "340_integration_provider_coverage.sql"
+        ],
+        "existingRows": 0,
+        "existingRowsPreserved": true
+      }
+    ]
+  },
+  "limitations": [
+    "Respostas sintéticas testaram os clientes e o transporte HTTPS de webhook; PostgreSQL isolado testou coleta e agregação dos cinco componentes. Não houve chamadas a serviços externos reais.",
+    "Sem medição de cabeçalhos, bytes de TLS, corpos não consumidos, recursos remotos ou GPU. Não se quantificou economia de tokens.",
+    "Ainda há transportes independentes fora da cobertura e vínculos com operações assíncronas por validar."
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T13:32:26.196096+00:00",
+  "baseline": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+  "status": "validated-disposable-postgres-and-focused-regressions",
+  "versions": {
+    "core": "1.19.294",
+    "observability": "1.0.67"
+  },
+  "changes": [
+    "Login social OIDC separado em registro de provedores configuráveis, porta de fluxo, validação de identidade, gateway de protocolo, aplicação e armazenamento. Consumo único de state via UPDATE condicional atômico, redirecionamentos de troca de código recusados e requisições simultâneas de descoberta compartilhadas no mesmo gateway. Vinculação de identidade é serializada e preserva elegibilidade e auditoria.",
+    "Checklists, campos personalizados e contextos de cartão separados em regras, portas, aplicação, repositório, adaptador e controller. Abordagem em lote para inclusão de itens, reordenação e links de contexto. Alterações independentes de campos do item usam dados atuais sob bloqueio por cartão; conversão única, limpeza de valores de dropdown e exclusão transacionais. Agrupamento de itens de checklist em uma passagem. A fachada prompt-sessions.ts foi revisada como encaminhador explícito, sem classificar as quatro implementações concretas."
+  ],
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/ports/social-login.ts",
+      "sha256": "f6ce1efba5539f7fb20285b6ba830cc88e6a551f9cb1e9020e73d17e163ad830"
+    },
+    {
+      "path": "packages/orbit-core/src/application/social-login.ts",
+      "sha256": "67a4a32d88a0d28ef6c87dacb5b35735f2f41a7d4faa40056e426ac9f8ed7862"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/social-login.ts",
+      "sha256": "8dbdd351a85e2f5358275aa1a9f39289d7183a871f6485051ea67612cbcf492e"
+    },
+    {
+      "path": "packages/orbit-core/src/ports/card-extensions.ts",
+      "sha256": "f8826fcb4d4a4d8d8d757ce9625ca79e29ab68827fbd5af89e04608ee6130328"
+    },
+    {
+      "path": "packages/orbit-core/src/application/card-extensions.ts",
+      "sha256": "0a0de3775ecba90ff6f6210596239d7a272d6df441b137858260b788081e6331"
+    },
+    {
+      "path": "packages/orbit-core/src/domain/card-extensions.ts",
+      "sha256": "903d55b845a34320aaba2464f46b864a4ea3544ad0ba8792185b716070d7137a"
+    },
+    {
+      "path": "packages/orbit-core/src/infrastructure/card-extensions-store.ts",
+      "sha256": "13e14fd03996617fd60ac35ff66286ab6ba5cc388e1ba794ff43be32d990600a"
+    },
+    {
+      "path": "packages/orbit-core/src/api/card-extensions.controller.ts",
+      "sha256": "f6f517a2d5184a33d12e241c3444c826361c9be8cf2a07753bd75a5b9e3a6216"
+    },
+    {
+      "path": "packages/orbit-core/src/domain/social-login.ts",
+      "sha256": "220c459f8f0b2bea95c388f73f039491b555bcb531955aba80467ea9bd899ea0"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/social-provider-registry.ts",
+      "sha256": "60f1733a19eabf2872ec4c234178ed65dd97d87ebc39f7743a02e8bc40457644"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/oidc-social-gateway.ts",
+      "sha256": "bf62f9d59926ee6f502761bc50ea8b455fff0e15cb3407ffc1a745d841c3db87"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/card-extensions.ts",
+      "sha256": "039e1790718a5c3f1a331a99d8852dca76107fd2e3a9393fa50c0b8d015ed501"
+    },
+    {
+      "path": "packages/orbit-core/src/prompt-sessions.ts",
+      "sha256": "05d47a9d63b220b2278d11ea8d50890bcce962648777c730b64fccee618de127"
+    },
+    {
+      "path": "packages/orbit-core/src/infrastructure/social-login-store.ts",
+      "sha256": "881d8805b2262c19132ec23b4d80685132203b506e007d8714637326bc6e657d"
+    },
+    {
+      "path": "packages/orbit-core/src/access/social-login.ts",
+      "sha256": "08c965a9ff095348d7467b36917316383ab1b5478b3532f74c3f5931227adc86"
+    },
+    {
+      "path": "packages/orbit-core/src/access/social-login.spec.ts",
+      "sha256": "a35f3c09aaf7850593e3550598d173432ac1b1b130b9fa64e968be45b7be9ab9"
+    },
+    {
+      "path": "packages/orbit-core/src/card-extensions.ts",
+      "sha256": "679c0e510948fcaff40d82d33c9cfc24ccc2479b53b5cde5af162a55efe60271"
+    },
+    {
+      "path": "packages/orbit-core/src/card-contexts.spec.ts",
+      "sha256": "4a4554561fb11e5e7dc8b41ebe9acf3c0b974aec29be2a9017cafbf007f450b6"
+    },
+    {
+      "path": "packages/orbit-core/src/card-contexts.integration.spec.ts",
+      "sha256": "5f42284f66df286570d718c088566f9e43a36c4581ea956aeb7f0b5fe217c83c"
+    },
+    {
+      "path": "tools/orbit/dependency-cycles.mjs",
+      "sha256": "dc7f3dc6e84ff518286f942e272e1de5321b295119e759a24362e25924c05f27"
+    }
+  ],
+  "validation": {
+    "isolatedOidcPostgres": {
+      "database": "isolated socket-only PostgreSQL",
+      "baselineGitReplay": true,
+      "sameAccount": true,
+      "concurrentDiscoveryBefore": 2,
+      "concurrentDiscoveryAfter": 1,
+      "flowAndIdentityTransactionStatementsBefore": 6,
+      "flowAndIdentityTransactionStatementsAfter": 3,
+      "flowSingleWinner": true,
+      "oneProviderExchange": true,
+      "concurrentLinkSingleIdentity": true,
+      "oneLinkAudit": true,
+      "disabledAccountDenied": true,
+      "noExternalNetwork": true
+    },
+    "isolatedCardPostgres": {
+      "database": "isolated socket-only PostgreSQL",
+      "baselineGitReplay": true,
+      "checklistInsertBefore": 20,
+      "checklistInsertAfter": 1,
+      "checklistReorderBefore": 40,
+      "checklistReorderAfter": 1,
+      "contextInsertBefore": 5,
+      "contextInsertAfter": 1,
+      "orderedRowsEquivalent": true,
+      "concurrentAppendNoDuplicatePositions": true,
+      "concurrentIndependentEditsPreserved": true,
+      "dropdownRemovedValueCleaned": true,
+      "concurrentConvertSingleWinner": true
+    },
+    "cardContextIntegration": {
+      "passed": 1,
+      "failed": 0
+    },
+    "focusedForge": {
+      "passed": 19,
+      "failed": 0,
+      "note": "Executado na projeção 1.19.293 antes dos ajustes finais de tipos e regressão de integração."
+    },
+    "inventory": {
+      "nodes": 5354,
+      "sourceSites": 118,
+      "distinctSources": 49,
+      "boundaryGate": "passed",
+      "importGate": "passed",
+      "cycles": 0
+    }
+  },
+  "limitations": [
+    "OIDC com provedor HTTPS sintético e fixture local; login real via fornecedor externo segue pendente. Nenhuma operação externa ou alteração de dados operacionais. Gate e catálogo assinado serão registrados na ativação."
+  ]
+}

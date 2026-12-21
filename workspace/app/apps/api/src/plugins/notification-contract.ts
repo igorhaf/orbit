@@ -9,6 +9,8 @@ export type PluginNotificationInput = {
   targetUrl?: string | null;
 };
 
+export type PluginNotificationPublication={ pluginId:string;userId:string;kind:string;title:string;body:string;targetUrl:string|null;boardId:string|null;cardId:string|null };
+
 /** Core notification publisher: independent of any specific product or card. */
 export async function publishPluginNotification<T>(
   pluginId: string,
@@ -16,7 +18,7 @@ export async function publishPluginNotification<T>(
   input: PluginNotificationInput,
   store: {
     notificationsEnabled(userId: string): Promise<boolean>;
-    insert(params: { pluginId: string; userId: string; kind: string; title: string; body: string; targetUrl: string | null; boardId: string | null; cardId: string | null }): Promise<T>;
+    insert(params: PluginNotificationPublication): Promise<T>;
   },
 ): Promise<T | null> {
   if (!/^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/.test(pluginId)) throw new Error('ID de plugin inválido.');

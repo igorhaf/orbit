@@ -1,8 +1,9 @@
-import { Body, Controller, Get, HttpException, Inject, Injectable, Param, Patch, Post, Query, Req } from "@nestjs/common";
+import { Body, Controller, Get, HttpException, Inject, Injectable, Optional, Param, Patch, Post, Query, Req } from "@nestjs/common";
 import type { Request } from "express";
 import { randomUUID } from "node:crypto";
 import { Db } from "../db";
 import { AccessService, type AccessRequest } from "../access/access";
+import { INTEGRATION_OBSERVER, observedJsonRequest, type IntegrationObserver } from "./integration-observation";
 import { PluginRegistry } from "../execution/registries";
 import { openProtectedField, sealProtectedField } from "../data-protector";
 import { calculateAnthropometrics, calculateMealNutrition, searchTacoFoods, type NutritionFoodInput } from "./nutrition-engine";
@@ -39,7 +40,7 @@ type NutritionContextData = { knowledge: DashboardFact[]; meals: Array<{ id: str
 
 @Injectable()
 export class RumoNutritionService {
-  constructor(@Inject(Db) private readonly db: Db, @Inject(AccessService) private readonly access: AccessService, @Inject(PluginRegistry) private readonly plugins: PluginRegistry) {}
+  constructor(@Inject(Db) private readonly db: Db, @Inject(AccessService) private readonly access: AccessService, @Inject(PluginRegistry) private readonly plugins: PluginRegistry, @Optional() @Inject(INTEGRATION_OBSERVER) private readonly observer?: IntegrationObserver) {}
 
   private async authorize(userId: string, permission: "read" | "write") {
     if (this.access.isProfileSimulation(userId)) invalid("Dados nutricionais reais não são acessíveis durante a simulação de perfil.", 403);
@@ -280,12 +281,22 @@ export class RumoNutritionService {
     if (query.length < 2) return { available: false, reason: "Informe o nome do alimento para consultar a composição nutricional.", results: [] };
     const url = new URL("https://api.nal.usda.gov/fdc/v1/foods/search"); url.searchParams.set("query", query); url.searchParams.set("pageSize", "5"); url.searchParams.set("dataType", "Foundation,SR Legacy"); url.searchParams.set("api_key", apiKey);
     const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 4000); timer.unref();
-    let response: Response;
-    try { response = await fetch(url, { signal: controller.signal, headers: { Accept: "application/json" } }); }
-    catch { return { available: false, reason: "Fonte USDA temporariamente indisponível; nenhum valor nutricional foi estimado.", results: [] }; }
-    finally { clearTimeout(timer); }
-    if (!response.ok) return { available: false, reason: response.status === 429 ? "Limite temporário de consultas USDA atingido." : "Não foi possível consultar a fonte USDA.", results: [] };
-    const payload = await response.json() as { foods?: Array<{ fdcId?: number; description?: string; dataType?: string; foodNutrients?: Array<{ nutrientName?: string; value?: number; unitName?: string }> }> };
+    let received = false;
+    type FoodResponse = { foods?: Array<{ fdcId?: number; description?: string; dataType?: string; foodNutrients?: Array<{ nutrientName?: string; value?: number; unitName?: string }> }> };
+    let result: { payload: FoodResponse } | { reason: string };
+    try {
+      result = await observedJsonRequest(this.observer, "usda_fooddata", url, { signal: controller.signal, headers: { Accept: "application/json" } }, async (response, json) => {
+        received = true;
+        clearTimeout(timer);
+        if (!response.ok) return { reason: response.status === 429 ? "Limite temporário de consultas USDA atingido." : "Não foi possível consultar a fonte USDA." };
+        return { payload: await json() as FoodResponse };
+      });
+    } catch (error) {
+      if (received) throw error;
+      return { available: false, reason: "Fonte USDA temporariamente indisponível; nenhum valor nutricional foi estimado.", results: [] };
+    } finally { clearTimeout(timer); }
+    if ("reason" in result) return { available: false, reason: result.reason, results: [] };
+    const payload = result.payload;
     const nutrients = new Map([["Energy", "energyKcal"], ["Energy (Atwater General Factors)", "energyKcal"], ["Protein", "proteinG"], ["Carbohydrate, by difference", "carbohydrateG"], ["Total lipid (fat)", "fatG"], ["Fiber, total dietary", "fiberG"], ["Sodium, Na", "sodiumMg"], ["Calcium, Ca", "calciumMg"], ["Iron, Fe", "ironMg"], ["Potassium, K", "potassiumMg"], ["Magnesium, Mg", "magnesiumMg"], ["Vitamin C, total ascorbic acid", "vitaminCMg"], ["Vitamin D (D2 + D3)", "vitaminDMcg"], ["Vitamin B-12", "vitaminB12Mcg"], ["Cholesterol", "cholesterolMg"], ["Fatty acids, total saturated", "saturatedFatG"]]);
     const results = (payload.foods || []).slice(0, 5).map(food => {
       const values: Record<string, { value: number; unit: string }> = {};

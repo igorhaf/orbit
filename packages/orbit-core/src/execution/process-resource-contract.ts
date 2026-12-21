@@ -30,3 +30,27 @@ export function parseProcessResources(text: string): ProcessResourceReceipt | un
   };
   return isProcessResourceReceipt(receipt) ? receipt : undefined;
 }
+
+/** Difference between two samples of one live Linux app-server process.
+ * CPU excludes child CPU; RSS is the larger boundary sample, not a peak. */
+export type InteractiveProcessResources = {
+  source:'linux-process-interval';
+  measurementStatus:'observed';
+  userCpuMs:number;
+  systemCpuMs:number;
+  rssBoundaryMaxKiB:number;
+  readKiB:number|null;
+  writeKiB:number|null;
+}|{
+  source:'linux-process-interval';
+  measurementStatus:'overlap'|'unavailable'|'interrupted';
+};
+
+export function isInteractiveProcessResources(value:unknown):value is InteractiveProcessResources {
+  if(!value||typeof value!=='object'||Array.isArray(value))return false;
+  const row=value as Record<string,unknown>;
+  if(row.source!=='linux-process-interval')return false;
+  if(row.measurementStatus!=='observed')return ['overlap','unavailable','interrupted'].includes(String(row.measurementStatus))&&Object.keys(row).length===2;
+  const count=(n:unknown):n is number=>typeof n==='number'&&Number.isSafeInteger(n)&&n>=0&&n<=1_000_000_000;
+  return Object.keys(row).length===7&&count(row.userCpuMs)&&count(row.systemCpuMs)&&count(row.rssBoundaryMaxKiB)&&row.rssBoundaryMaxKiB>0&&[row.readKiB,row.writeKiB].every(n=>n===null||count(n));
+}

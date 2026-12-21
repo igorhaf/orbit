@@ -44,7 +44,8 @@ export function modelRoutingPolicy(value:unknown,action:string):RoutingPolicy{
 /** The same demand and requested configuration may reuse only recorded provider
  * capacity failures from sealed earlier decisions. A failed test or timeout alone
  * supplies no evidence that a larger model would help. */
-export function priorModelCapacityEvidence(attempts:ModelCapacityAttempt[],promptHash:string,requestedConfigHash:string):ModelCapacityEvidence|undefined{
+export function priorModelCapacityEvidence(attempts:ModelCapacityAttempt[],promptHash:string,requestedConfigHash:string,policy:RoutingPolicy):ModelCapacityEvidence|undefined{
+  const policyHash=hashContextValue(policy);
   let result:ModelCapacityEvidence|undefined;
   for(const row of attempts){
     if(row.status!=='failed'||row.promptHash!==promptHash||row.requestedConfigHash!==requestedConfigHash||!isId(row.id)||!row.decisionHash||!(/^[a-f0-9]{64}$/.test(row.decisionHash)))continue;
@@ -52,7 +53,7 @@ export function priorModelCapacityEvidence(attempts:ModelCapacityAttempt[],promp
     const usage=row.usage as {schemaVersion?:unknown;capacityFailure?:CapacityFailure}|null;
     const failure=usage?.capacityFailure;
     if(usage?.schemaVersion!==1||failure?.kind!=='context_window_exceeded'||failure.source!=='codex_error_event'||!['provider_code','explicit_diagnostic'].includes(failure.evidence))continue;
-    if(route?.schemaVersion!==1||!row.model||!modelId.test(row.model)||route.selected!==row.model||typeof route.contextWindow!=='number'||!Number.isSafeInteger(route.contextWindow)||route.contextWindow<1||route.contextWindow>10_000_000)continue;
+    if(route?.schemaVersion!==1||route.policyHash!==policyHash||!row.model||!modelId.test(row.model)||route.selected!==row.model||typeof route.contextWindow!=='number'||!Number.isSafeInteger(route.contextWindow)||route.contextWindow<1||route.contextWindow>10_000_000)continue;
     if(!result||route.contextWindow>=result.contextWindow)result={runId:row.id,model:row.model,contextWindow:route.contextWindow,decisionHash:row.decisionHash,reason:failure.kind};
   }
   return result;

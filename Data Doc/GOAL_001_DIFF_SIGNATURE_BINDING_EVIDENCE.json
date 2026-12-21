@@ -1,0 +1,1640 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T10:33:08.859898+00:00",
+  "baseline": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+  "coreSourceVersion": "1.19.266",
+  "localToolsVersion": "1.1.3",
+  "sourceHashes": {
+    "tools/orbit/diff-analysis.mjs": "874927a4c7109c1adb7b4888dd70455b19d10fd8b4c15035bc8eddeea1e30591",
+    "tools/orbit/diff-analysis.test.mjs": "8c484c1b8d45dc92ce63b7556607b2bc962914dee7df930fa253531a9fb97b8c",
+    "tools/orbit/architecture-observation.mjs": "fd5a428f80256906abee5faf00705396d21513928f5cd05cb1bd5efd5fa8db3c",
+    "tools/orbit/architecture-observation.test.mjs": "7c89191f944d6923fae1c95a4430592ea6fbeb54bbe3703cd5a5c3ac8b050ab9",
+    "forge/app/apps/api/src/architecture-operations.ts": "77c5868f63d5e251385c36aa5f48476e0f361d310fe5451683b2024a36016aa4",
+    "forge/app/apps/api/src/architecture-operations.spec.ts": "19c18d31e87de38f49128be032b4bf389d70a18cf17aa1f725f6ea147bc8d589",
+    "forge/app/apps/api/src/architecture-observability.spec.ts": "10863bf6279cb647fd32a07a9cd954c5e49e76c6de736e5632aa800b1034a027",
+    "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts": "fb1c541f6d146164c55cb3f0728b23efbb4bbe43e7f64e1c0664d6753a25142f",
+    "packages/orbit-core/src/execution/local-tool-executor.ts": "3ddd9057c73a7234b020abb8a3d52da3b718f2db4e14e98351f4577b79f30b97"
+  },
+  "scope": [
+    "packages/orbit-cards/src/card-type-policy.ts",
+    "packages/orbit-cards/src/card-types-base.ts",
+    "packages/orbit-cards/src/card-types-host.ts",
+    "packages/orbit-cards/src/card-types.controller.ts",
+    "packages/orbit-core/src/adapters/execution-secret-redaction.ts",
+    "packages/orbit-core/src/alexa-orbit/interpretation.ts",
+    "packages/orbit-core/src/alexa-orbit/model.ts",
+    "packages/orbit-core/src/application/board-membership.ts",
+    "packages/orbit-core/src/application/instance-branding.ts",
+    "packages/orbit-core/src/application/tool-diagnostics.ts",
+    "packages/orbit-core/src/boards/board-membership.ts",
+    "packages/orbit-core/src/branding-seed.ts",
+    "packages/orbit-core/src/branding.ts",
+    "packages/orbit-core/src/domain/appointment-instant.ts",
+    "packages/orbit-core/src/domain/board-sharing.ts",
+    "packages/orbit-core/src/domain/browser-resource-observation.ts",
+    "packages/orbit-core/src/domain/execution-configuration.ts",
+    "packages/orbit-core/src/domain/execution-input-validation.ts",
+    "packages/orbit-core/src/domain/execution-resource-policy.ts",
+    "packages/orbit-core/src/domain/instance-branding.ts",
+    "packages/orbit-core/src/domain/record-rules.ts",
+    "packages/orbit-core/src/execution/agent-resolution.ts",
+    "packages/orbit-core/src/execution/codex-executor.ts",
+    "packages/orbit-core/src/execution/config.ts",
+    "packages/orbit-core/src/execution/context-builder.ts",
+    "packages/orbit-core/src/execution/discovery-review-runtime.ts",
+    "packages/orbit-core/src/execution/execution-recovery.ts",
+    "packages/orbit-core/src/execution/execution.service.ts",
+    "packages/orbit-core/src/execution/executor-composition.ts",
+    "packages/orbit-core/src/execution/host-adapters.ts",
+    "packages/orbit-core/src/execution/host-operations.ts",
+    "packages/orbit-core/src/execution/knowledge-bridge.ts",
+    "packages/orbit-core/src/execution/knowledge-host.ts",
+    "packages/orbit-core/src/execution/local-tool-contract.ts",
+    "packages/orbit-core/src/execution/local-tool-executor.ts",
+    "packages/orbit-core/src/execution/model-router.ts",
+    "packages/orbit-core/src/execution/process-resource-contract.ts",
+    "packages/orbit-core/src/execution/project-registry.ts",
+    "packages/orbit-core/src/execution/provider-process.ts",
+    "packages/orbit-core/src/execution/security.ts",
+    "packages/orbit-core/src/execution/types.ts",
+    "packages/orbit-core/src/execution/workspace-process.ts",
+    "packages/orbit-core/src/infrastructure/board-membership-store.ts",
+    "packages/orbit-core/src/infrastructure/execution-resource-files.ts",
+    "packages/orbit-core/src/infrastructure/instance-branding-store.ts",
+    "packages/orbit-core/src/infrastructure/interactive-process-resources.ts",
+    "packages/orbit-core/src/infrastructure/provider-process-observations.ts",
+    "packages/orbit-core/src/orbit-architecture-host.ts",
+    "packages/orbit-core/src/orbit-architecture.ts",
+    "packages/orbit-core/src/plugins/ai-port.ts",
+    "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+    "packages/orbit-core/src/plugins/integration-observation.ts",
+    "packages/orbit-core/src/plugins/local-tools.plugin.ts",
+    "packages/orbit-core/src/plugins/records/rules.ts",
+    "packages/orbit-core/src/ports/board-membership.ts",
+    "packages/orbit-core/src/ports/execution-resource-security.ts",
+    "packages/orbit-core/src/ports/instance-branding.ts",
+    "packages/orbit-core/src/ports/provider-process-observation.ts",
+    "packages/orbit-core/src/tool-diagnostics.ts",
+    "packages/orbit-prompts/src/card-prompt-budget.ts",
+    "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+    "packages/orbit-prompts/src/card-prompt-context.ts",
+    "packages/orbit-prompts/src/card-prompt-execution.ts",
+    "packages/orbit-prompts/src/card-prompt-policy.ts",
+    "packages/orbit-prompts/src/card-prompt-run-port.ts",
+    "packages/orbit-prompts/src/card-prompt-run-repository.ts",
+    "packages/orbit-prompts/src/card-prompt-store.ts"
+  ],
+  "actualDiff": {
+    "status": "analyzed",
+    "summary": {
+      "analyzedFiles": 67,
+      "unavailableFiles": 0,
+      "changedSymbols": 390,
+      "contractChanges": 258,
+      "implementationChanges": 370,
+      "behavioralChanges": 228,
+      "behaviorUnclassified": 142,
+      "behaviorCategories": {
+        "conditions": 129,
+        "returns": 159,
+        "errors": 58,
+        "calls": 211,
+        "assignments": 161,
+        "asyncControl": 73
+      },
+      "migrations": 0,
+      "semanticAnalysis": {
+        "proved": 0,
+        "equivalent": 0,
+        "expanded": 0,
+        "narrowed": 0,
+        "mixed": 0,
+        "outputChanged": 0,
+        "reviewRequired": 390,
+        "guardProofs": 0,
+        "scopedBodyProofs": 0,
+        "signatureOnlyReviews": 20,
+        "signatureReviewRequired": 20,
+        "partitionCases": 0,
+        "evaluatedCases": 0,
+        "reviewGroups": 346,
+        "avoidedReviews": 44,
+        "relocationGroups": 44,
+        "relocationReviewSites": 88,
+        "relocationBasis": {
+          "exact-named-declaration": 36,
+          "exact-member-declaration": 8,
+          "identical-named-body": 0,
+          "identical-member-body": 0
+        },
+        "bindingCandidatesObserved": 8,
+        "parsedPairs": 67,
+        "reusedPairs": 0
+      }
+    },
+    "semanticReductionPercent": 11.28,
+    "reviewSample": [
+      {
+        "paths": [
+          "packages/orbit-core/src/boards/board-membership.ts"
+        ],
+        "symbol": "BoardMembershipHost",
+        "kind": "TypeAliasDeclaration",
+        "reason": "declaration-signature-changed",
+        "behavior": [],
+        "beforeLines": [
+          18
+        ],
+        "beforeEndLines": [
+          23
+        ],
+        "afterLines": [
+          7
+        ],
+        "afterEndLines": [
+          7
+        ],
+        "pathCount": 1
+      },
+      {
+        "paths": [
+          "packages/orbit-cards/src/card-types-base.ts",
+          "packages/orbit-cards/src/card-types.controller.ts"
+        ],
+        "symbol": "CardTypesController.board",
+        "kind": "MethodDeclaration",
+        "reason": "relocation-context-review",
+        "behavior": [
+          "returns",
+          "calls",
+          "asyncControl"
+        ],
+        "beforeLines": [
+          44
+        ],
+        "beforeEndLines": [
+          44
+        ],
+        "afterLines": [
+          10
+        ],
+        "afterEndLines": [
+          10
+        ],
+        "relocation": {
+          "id": "f8ec4e0d26a286abecf25a16c6ddddeccf1d13fe89eb05c980f576f178f01949",
+          "basis": "exact-member-declaration",
+          "status": "candidate",
+          "requiresBindingReview": true,
+          "signatureChanged": false,
+          "receiverChanged": false,
+          "source": {
+            "symbol": "CardTypesController.board",
+            "paths": [
+              "packages/orbit-cards/src/card-types-base.ts"
+            ],
+            "lines": [
+              44
+            ],
+            "endLines": [
+              44
+            ],
+            "pathCount": 1
+          },
+          "destination": {
+            "symbol": "CardTypesController.board",
+            "paths": [
+              "packages/orbit-cards/src/card-types.controller.ts"
+            ],
+            "lines": [
+              10
+            ],
+            "endLines": [
+              10
+            ],
+            "pathCount": 1
+          },
+          "bindingObservation": {
+            "status": "lexical-import-observed",
+            "sourceImports": 4,
+            "destinationImports": 4,
+            "changedImportBindings": 0,
+            "relativeImportBindings": 0,
+            "sourceOutsideDeclarations": 3,
+            "destinationOutsideDeclarations": 2,
+            "receiverAccess": true
+          }
+        },
+        "pathCount": 2
+      },
+      {
+        "paths": [
+          "packages/orbit-cards/src/card-type-policy.ts"
+        ],
+        "symbol": "CardTypePolicyError.constructor",
+        "kind": "Constructor",
+        "reason": "declaration-added-or-removed",
+        "behavior": [
+          "calls"
+        ],
+        "beforeLines": [],
+        "beforeEndLines": [],
+        "afterLines": [
+          8
+        ],
+        "afterEndLines": [
+          8
+        ],
+        "pathCount": 1
+      },
+      {
+        "paths": [
+          "packages/orbit-core/src/boards/board-membership.ts"
+        ],
+        "symbol": "BoardMembershipService",
+        "kind": "class",
+        "reason": "declaration-signature-changed",
+        "behavior": [],
+        "beforeLines": [
+          37
+        ],
+        "beforeEndLines": [
+          165
+        ],
+        "afterLines": [
+          10
+        ],
+        "afterEndLines": [
+          14
+        ],
+        "pathCount": 1
+      },
+      {
+        "paths": [
+          "packages/orbit-cards/src/card-types-base.ts",
+          "packages/orbit-cards/src/card-types.controller.ts"
+        ],
+        "symbol": "CardTypesController.card",
+        "kind": "MethodDeclaration",
+        "reason": "relocation-context-review",
+        "behavior": [
+          "returns",
+          "calls"
+        ],
+        "beforeLines": [
+          45
+        ],
+        "beforeEndLines": [
+          45
+        ],
+        "afterLines": [
+          11
+        ],
+        "afterEndLines": [
+          11
+        ],
+        "relocation": {
+          "id": "41fad3db76705bf8982c351176e47fb3704572570fcf5ff4b994fb78a429fbff",
+          "basis": "exact-member-declaration",
+          "status": "candidate",
+          "requiresBindingReview": true,
+          "signatureChanged": false,
+          "receiverChanged": false,
+          "source": {
+            "symbol": "CardTypesController.card",
+            "paths": [
+              "packages/orbit-cards/src/card-types-base.ts"
+            ],
+            "lines": [
+              45
+            ],
+            "endLines": [
+              45
+            ],
+            "pathCount": 1
+          },
+          "destination": {
+            "symbol": "CardTypesController.card",
+            "paths": [
+              "packages/orbit-cards/src/card-types.controller.ts"
+            ],
+            "lines": [
+              11
+            ],
+            "endLines": [
+              11
+            ],
+            "pathCount": 1
+          },
+          "bindingObservation": {
+            "status": "lexical-import-observed",
+            "sourceImports": 4,
+            "destinationImports": 4,
+            "changedImportBindings": 0,
+            "relativeImportBindings": 0,
+            "sourceOutsideDeclarations": 3,
+            "destinationOutsideDeclarations": 2,
+            "receiverAccess": true
+          }
+        },
+        "pathCount": 2
+      },
+      {
+        "paths": [
+          "packages/orbit-cards/src/card-type-policy.ts"
+        ],
+        "symbol": "CardTypeDeclaration",
+        "kind": "TypeAliasDeclaration",
+        "reason": "declaration-added-or-removed",
+        "behavior": [],
+        "beforeLines": [],
+        "beforeEndLines": [],
+        "afterLines": [
+          3
+        ],
+        "afterEndLines": [
+          3
+        ],
+        "pathCount": 1
+      },
+      {
+        "paths": [
+          "packages/orbit-core/src/execution/codex-executor.ts"
+        ],
+        "symbol": "CodexExecutor.constructor",
+        "kind": "Constructor",
+        "reason": "declaration-signature-changed",
+        "behavior": [],
+        "beforeLines": [
+          31
+        ],
+        "beforeEndLines": [
+          31
+        ],
+        "afterLines": [
+          32
+        ],
+        "afterEndLines": [
+          32
+        ],
+        "pathCount": 1
+      },
+      {
+        "paths": [
+          "packages/orbit-cards/src/card-types-base.ts",
+          "packages/orbit-cards/src/card-types.controller.ts"
+        ],
+        "symbol": "CardTypesController.config",
+        "kind": "MethodDeclaration",
+        "reason": "relocation-context-review",
+        "behavior": [
+          "returns",
+          "calls"
+        ],
+        "beforeLines": [
+          47
+        ],
+        "beforeEndLines": [
+          47
+        ],
+        "afterLines": [
+          13
+        ],
+        "afterEndLines": [
+          13
+        ],
+        "relocation": {
+          "id": "bd4098d1399cc0fb0f41b950813f795258e68522fc79efba7d2a679bb7e2c7c3",
+          "basis": "exact-member-declaration",
+          "status": "candidate",
+          "requiresBindingReview": true,
+          "signatureChanged": false,
+          "receiverChanged": false,
+          "source": {
+            "symbol": "CardTypesController.config",
+            "paths": [
+              "packages/orbit-cards/src/card-types-base.ts"
+            ],
+            "lines": [
+              47
+            ],
+            "endLines": [
+              47
+            ],
+            "pathCount": 1
+          },
+          "destination": {
+            "symbol": "CardTypesController.config",
+            "paths": [
+              "packages/orbit-cards/src/card-types.controller.ts"
+            ],
+            "lines": [
+              13
+            ],
+            "endLines": [
+              13
+            ],
+            "pathCount": 1
+          },
+          "bindingObservation": {
+            "status": "lexical-import-observed",
+            "sourceImports": 3,
+            "destinationImports": 3,
+            "changedImportBindings": 0,
+            "relativeImportBindings": 0,
+            "sourceOutsideDeclarations": 3,
+            "destinationOutsideDeclarations": 2,
+            "receiverAccess": true
+          }
+        },
+        "pathCount": 2
+      },
+      {
+        "paths": [
+          "packages/orbit-cards/src/card-type-policy.ts"
+        ],
+        "symbol": "CardTypeOptions",
+        "kind": "TypeAliasDeclaration",
+        "reason": "declaration-added-or-removed",
+        "behavior": [],
+        "beforeLines": [],
+        "beforeEndLines": [],
+        "afterLines": [
+          5
+        ],
+        "afterEndLines": [
+          5
+        ],
+        "pathCount": 1
+      },
+      {
+        "paths": [
+          "packages/orbit-core/src/execution/context-builder.ts"
+        ],
+        "symbol": "ContextBuilder.constructor",
+        "kind": "Constructor",
+        "reason": "declaration-signature-changed",
+        "behavior": [],
+        "beforeLines": [
+          21
+        ],
+        "beforeEndLines": [
+          21
+        ],
+        "afterLines": [
+          21
+        ],
+        "afterEndLines": [
+          21
+        ],
+        "pathCount": 1
+      },
+      {
+        "paths": [
+          "packages/orbit-cards/src/card-types-base.ts",
+          "packages/orbit-cards/src/card-types.controller.ts"
+        ],
+        "symbol": "CardTypesController.select",
+        "kind": "MethodDeclaration",
+        "reason": "relocation-context-review",
+        "behavior": [
+          "conditions",
+          "returns",
+          "calls",
+          "asyncControl"
+        ],
+        "beforeLines": [
+          46
+        ],
+        "beforeEndLines": [
+          46
+        ],
+        "afterLines": [
+          12
+        ],
+        "afterEndLines": [
+          12
+        ],
+        "relocation": {
+          "id": "2a561ef07a0d073327ea8e79cc535073ac6e35994bbaf9292ea5e36974db11ef",
+          "basis": "exact-member-declaration",
+          "status": "candidate",
+          "requiresBindingReview": true,
+          "signatureChanged": false,
+          "receiverChanged": false,
+          "source": {
+            "symbol": "CardTypesController.select",
+            "paths": [
+              "packages/orbit-cards/src/card-types-base.ts"
+            ],
+            "lines": [
+              46
+            ],
+            "endLines": [
+              46
+            ],
+            "pathCount": 1
+          },
+          "destination": {
+            "symbol": "CardTypesController.select",
+            "paths": [
+              "packages/orbit-cards/src/card-types.controller.ts"
+            ],
+            "lines": [
+              12
+            ],
+            "endLines": [
+              12
+            ],
+            "pathCount": 1
+          },
+          "bindingObservation": {
+            "status": "lexical-import-observed",
+            "sourceImports": 5,
+            "destinationImports": 6,
+            "changedImportBindings": 1,
+            "relativeImportBindings": 1,
+            "sourceOutsideDeclarations": 4,
+            "destinationOutsideDeclarations": 2,
+            "receiverAccess": true
+          }
+        },
+        "pathCount": 2
+      },
+      {
+        "paths": [
+          "packages/orbit-cards/src/card-type-policy.ts"
+        ],
+        "symbol": "CardTypeSetting",
+        "kind": "TypeAliasDeclaration",
+        "reason": "declaration-added-or-removed",
+        "behavior": [],
+        "beforeLines": [],
+        "beforeEndLines": [],
+        "afterLines": [
+          4
+        ],
+        "afterEndLines": [
+          4
+        ],
+        "pathCount": 1
+      },
+      {
+        "paths": [
+          "packages/orbit-core/src/execution/execution.service.ts"
+        ],
+        "symbol": "matchesAuthorizedCardSnapshot",
+        "kind": "function",
+        "reason": "declaration-signature-changed",
+        "behavior": [],
+        "beforeLines": [
+          67
+        ],
+        "beforeEndLines": [
+          69
+        ],
+        "afterLines": [
+          66
+        ],
+        "afterEndLines": [
+          68
+        ],
+        "pathCount": 1
+      },
+      {
+        "paths": [
+          "packages/orbit-cards/src/card-types-base.ts",
+          "packages/orbit-cards/src/card-types.controller.ts"
+        ],
+        "symbol": "CardTypesController.setConfig",
+        "kind": "MethodDeclaration",
+        "reason": "relocation-context-review",
+        "behavior": [
+          "returns",
+          "calls",
+          "asyncControl"
+        ],
+        "beforeLines": [
+          48
+        ],
+        "beforeEndLines": [
+          48
+        ],
+        "afterLines": [
+          14
+        ],
+        "afterEndLines": [
+          14
+        ],
+        "relocation": {
+          "id": "ba72402022b2f5ce5e5e0ae100dadb20571e072fd29953e8de779c661388af79",
+          "basis": "exact-member-declaration",
+          "status": "candidate",
+          "requiresBindingReview": true,
+          "signatureChanged": false,
+          "receiverChanged": false,
+          "source": {
+            "symbol": "CardTypesController.setConfig",
+            "paths": [
+              "packages/orbit-cards/src/card-types-base.ts"
+            ],
+            "lines": [
+              48
+            ],
+            "endLines": [
+              48
+            ],
+            "pathCount": 1
+          },
+          "destination": {
+            "symbol": "CardTypesController.setConfig",
+            "paths": [
+              "packages/orbit-cards/src/card-types.controller.ts"
+            ],
+            "lines": [
+              14
+            ],
+            "endLines": [
+              14
+            ],
+            "pathCount": 1
+          },
+          "bindingObservation": {
+            "status": "lexical-import-observed",
+            "sourceImports": 4,
+            "destinationImports": 4,
+            "changedImportBindings": 0,
+            "relativeImportBindings": 0,
+            "sourceOutsideDeclarations": 3,
+            "destinationOutsideDeclarations": 2,
+            "receiverAccess": true
+          }
+        },
+        "pathCount": 2
+      },
+      {
+        "paths": [
+          "packages/orbit-cards/src/card-type-policy.ts"
+        ],
+        "symbol": "CardTypePolicyError",
+        "kind": "class",
+        "reason": "declaration-added-or-removed",
+        "behavior": [],
+        "beforeLines": [],
+        "beforeEndLines": [],
+        "afterLines": [
+          7
+        ],
+        "afterEndLines": [
+          9
+        ],
+        "pathCount": 1
+      },
+      {
+        "paths": [
+          "packages/orbit-core/src/execution/host-operations.ts"
+        ],
+        "symbol": "ExecutionHostOperations",
+        "kind": "InterfaceDeclaration",
+        "reason": "declaration-signature-changed",
+        "behavior": [],
+        "beforeLines": [
+          25
+        ],
+        "beforeEndLines": [
+          51
+        ],
+        "afterLines": [
+          26
+        ],
+        "afterEndLines": [
+          53
+        ],
+        "pathCount": 1
+      },
+      {
+        "paths": [
+          "packages/orbit-cards/src/card-types-base.ts",
+          "packages/orbit-cards/src/card-types.controller.ts"
+        ],
+        "symbol": "CardTypesController.user",
+        "kind": "MethodDeclaration",
+        "reason": "relocation-context-review",
+        "behavior": [
+          "conditions",
+          "returns",
+          "calls",
+          "asyncControl"
+        ],
+        "beforeLines": [
+          43
+        ],
+        "beforeEndLines": [
+          43
+        ],
+        "afterLines": [
+          9
+        ],
+        "afterEndLines": [
+          9
+        ],
+        "relocation": {
+          "id": "c9b952913ad750432e2b2cda89fdecfbd8f73268ff4d98b0b5c903259229d71e",
+          "basis": "exact-member-declaration",
+          "status": "candidate",
+          "requiresBindingReview": true,
+          "signatureChanged": false,
+          "receiverChanged": false,
+          "source": {
+            "symbol": "CardTypesController.user",
+            "paths": [
+              "packages/orbit-cards/src/card-types-base.ts"
+            ],
+            "lines": [
+              43
+            ],
+            "endLines": [
+              43
+            ],
+            "pathCount": 1
+          },
+          "destination": {
+            "symbol": "CardTypesController.user",
+            "paths": [
+              "packages/orbit-cards/src/card-types.controller.ts"
+            ],
+            "lines": [
+              9
+            ],
+            "endLines": [
+              9
+            ],
+            "pathCount": 1
+          },
+          "bindingObservation": {
+            "status": "lexical-import-observed",
+            "sourceImports": 1,
+            "destinationImports": 1,
+            "changedImportBindings": 0,
+            "relativeImportBindings": 0,
+            "sourceOutsideDeclarations": 1,
+            "destinationOutsideDeclarations": 1,
+            "receiverAccess": true
+          }
+        },
+        "pathCount": 2
+      },
+      {
+        "paths": [
+          "packages/orbit-cards/src/card-type-policy.ts"
+        ],
+        "symbol": "cardTypeOptions",
+        "kind": "function",
+        "reason": "declaration-added-or-removed",
+        "behavior": [
+          "conditions",
+          "returns",
+          "calls"
+        ],
+        "beforeLines": [],
+        "beforeEndLines": [],
+        "afterLines": [
+          20
+        ],
+        "afterEndLines": [
+          22
+        ],
+        "pathCount": 1
+      },
+      {
+        "paths": [
+          "packages/orbit-core/src/execution/knowledge-host.ts"
+        ],
+        "symbol": "KnowledgeHostOptions",
+        "kind": "TypeAliasDeclaration",
+        "reason": "declaration-signature-changed",
+        "behavior": [],
+        "beforeLines": [
+          22
+        ],
+        "beforeEndLines": [
+          22
+        ],
+        "afterLines": [
+          22
+        ],
+        "afterEndLines": [
+          22
+        ],
+        "pathCount": 1
+      },
+      {
+        "paths": [
+          "packages/orbit-cards/src/card-types-base.ts",
+          "packages/orbit-cards/src/card-types-host.ts"
+        ],
+        "symbol": "CardTypesService.cardType",
+        "kind": "MethodDeclaration",
+        "reason": "relocation-context-review",
+        "behavior": [
+          "conditions",
+          "returns",
+          "calls",
+          "assignments",
+          "asyncControl"
+        ],
+        "beforeLines": [
+          17
+        ],
+        "beforeEndLines": [
+          17
+        ],
+        "afterLines": [
+          24
+        ],
+        "afterEndLines": [
+          24
+        ],
+        "relocation": {
+          "id": "343842683d734ef968a15d735166e7b092c2237981899919655ac1a5cd4bdda7",
+          "basis": "exact-member-declaration",
+          "status": "candidate",
+          "requiresBindingReview": true,
+          "signatureChanged": false,
+          "receiverChanged": false,
+          "source": {
+            "symbol": "CardTypesService.cardType",
+            "paths": [
+              "packages/orbit-cards/src/card-types-base.ts"
+            ],
+            "lines": [
+              17
+            ],
+            "endLines": [
+              17
+            ],
+            "pathCount": 1
+          },
+          "destination": {
+            "symbol": "CardTypesService.cardType",
+            "paths": [
+              "packages/orbit-cards/src/card-types-host.ts"
+            ],
+            "lines": [
+              24
+            ],
+            "endLines": [
+              24
+            ],
+            "pathCount": 1
+          },
+          "bindingObservation": {
+            "status": "lexical-import-observed",
+            "sourceImports": 0,
+            "destinationImports": 0,
+            "changedImportBindings": 0,
+            "relativeImportBindings": 0,
+            "sourceOutsideDeclarations": 3,
+            "destinationOutsideDeclarations": 3,
+            "receiverAccess": true
+          }
+        },
+        "pathCount": 2
+      },
+      {
+        "paths": [
+          "packages/orbit-cards/src/card-type-policy.ts"
+        ],
+        "symbol": "cardTypePlugins",
+        "kind": "function",
+        "reason": "declaration-added-or-removed",
+        "behavior": [
+          "conditions",
+          "returns",
+          "calls",
+          "assignments"
+        ],
+        "beforeLines": [],
+        "beforeEndLines": [],
+        "afterLines": [
+          39
+        ],
+        "afterEndLines": [
+          43
+        ],
+        "pathCount": 1
+      },
+      {
+        "paths": [
+          "packages/orbit-core/src/execution/project-registry.ts"
+        ],
+        "symbol": "ProjectRegistry.constructor",
+        "kind": "Constructor",
+        "reason": "declaration-signature-changed",
+        "behavior": [],
+        "beforeLines": [
+          87
+        ],
+        "beforeEndLines": [
+          87
+        ],
+        "afterLines": [
+          89
+        ],
+        "afterEndLines": [
+          89
+        ],
+        "pathCount": 1
+      },
+      {
+        "paths": [
+          "packages/orbit-cards/src/card-types-base.ts",
+          "packages/orbit-cards/src/card-types-host.ts"
+        ],
+        "symbol": "CardTypesService.config",
+        "kind": "MethodDeclaration",
+        "reason": "relocation-context-review",
+        "behavior": [
+          "conditions",
+          "returns",
+          "calls",
+          "assignments",
+          "asyncControl"
+        ],
+        "beforeLines": [
+          30
+        ],
+        "beforeEndLines": [
+          30
+        ],
+        "afterLines": [
+          34
+        ],
+        "afterEndLines": [
+          34
+        ],
+        "relocation": {
+          "id": "534dab4fd8aaeb466e317cb4da8742f25c5564f9555b9aecfcd62d5b8746a1bf",
+          "basis": "exact-member-declaration",
+          "status": "candidate",
+          "requiresBindingReview": true,
+          "signatureChanged": false,
+          "receiverChanged": false,
+          "source": {
+            "symbol": "CardTypesService.config",
+            "paths": [
+              "packages/orbit-cards/src/card-types-base.ts"
+            ],
+            "lines": [
+              30
+            ],
+            "endLines": [
+              30
+            ],
+            "pathCount": 1
+          },
+          "destination": {
+            "symbol": "CardTypesService.config",
+            "paths": [
+              "packages/orbit-cards/src/card-types-host.ts"
+            ],
+            "lines": [
+              34
+            ],
+            "endLines": [
+              34
+            ],
+            "pathCount": 1
+          },
+          "bindingObservation": {
+            "status": "lexical-import-observed",
+            "sourceImports": 0,
+            "destinationImports": 0,
+            "changedImportBindings": 0,
+            "relativeImportBindings": 0,
+            "sourceOutsideDeclarations": 5,
+            "destinationOutsideDeclarations": 5,
+            "receiverAccess": true
+          }
+        },
+        "pathCount": 2
+      },
+      {
+        "paths": [
+          "packages/orbit-cards/src/card-type-policy.ts"
+        ],
+        "symbol": "configuredCardTypes",
+        "kind": "function",
+        "reason": "declaration-added-or-removed",
+        "behavior": [
+          "conditions",
+          "returns",
+          "calls",
+          "assignments"
+        ],
+        "beforeLines": [],
+        "beforeEndLines": [],
+        "afterLines": [
+          15
+        ],
+        "afterEndLines": [
+          19
+        ],
+        "pathCount": 1
+      }
+    ],
+    "candidateStatus": "review-required",
+    "impact": {
+      "affectedFiles": 2947,
+      "runtimes": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ],
+      "recommendedChecks": 10,
+      "knowledgeImpact": {
+        "selected": 0,
+        "current": 20,
+        "stale": 8,
+        "missing": 0,
+        "requiresReview": 27
+      }
+    }
+  },
+  "liveObservation": {
+    "status": "recorded",
+    "eventId": "3d7c1529-c05f-4f92-a9d2-e99e33aeec24",
+    "observation": {
+      "schemaVersion": 1,
+      "eventId": "3d7c1529-c05f-4f92-a9d2-e99e33aeec24",
+      "durationMs": 5412,
+      "component": "da",
+      "phase": "semantic_impact_analyzed",
+      "status": "partial",
+      "runtimeId": null,
+      "referenceHash": "cfa1aa5e913799585f205cbf52161a76f6a9aef0ffdb90d713f07346e935f54d",
+      "counters": {
+        "changedFiles": 67,
+        "impactedFiles": 2947,
+        "affectedRuntimes": 4,
+        "affectedPluginReferences": 242,
+        "recommendedChecks": 10,
+        "unknownFiles": 0,
+        "changedSymbols": 390,
+        "contractChanges": 258,
+        "implementationChanges": 370,
+        "structuralUnavailable": 0,
+        "changedMigrations": 0,
+        "projectedFiles": 2106,
+        "unitTests": 641,
+        "integrationTests": 75,
+        "browserTests": 13,
+        "toolingTests": 5,
+        "classifiedBehaviorChanges": 228,
+        "unclassifiedBehaviorChanges": 142,
+        "conditionChanges": 129,
+        "returnChanges": 159,
+        "errorHandlingChanges": 58,
+        "callChanges": 211,
+        "assignmentChanges": 161,
+        "asyncControlChanges": 73,
+        "semanticResolvedSymbols": 0,
+        "semanticEquivalentSymbols": 0,
+        "semanticChangedSymbols": 0,
+        "semanticReviewRequired": 390,
+        "semanticGuardProofs": 0,
+        "semanticPartitionCases": 0,
+        "semanticEvaluatedCases": 0,
+        "semanticReviewGroups": 346,
+        "semanticAvoidedReviews": 44,
+        "structuralPairsParsed": 67,
+        "structuralPairsReused": 0,
+        "cliCpuUserMicros": 7953211,
+        "cliCpuSystemMicros": 449018,
+        "cliFilesystemInputs": 0,
+        "cliFilesystemOutputs": 184,
+        "cliPeakRssKiB": 373828,
+        "pceDependencyEdges": 2880,
+        "pceKnowledgeConflicts": 8,
+        "semanticRelocationGroups": 44,
+        "semanticRelocationReviewSites": 88,
+        "semanticSignatureOnlyReviews": 20,
+        "semanticSignatureReviews": 20,
+        "semanticScopedBodyProofs": 0,
+        "semanticExactMemberRelocations": 8,
+        "semanticNamedBodyRelocations": 0,
+        "semanticMemberBodyRelocations": 0,
+        "semanticBindingCandidatesObserved": 8
+      }
+    }
+  },
+  "signedOam": {
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "operationCounters": {
+      "semanticResolvedSymbols": {
+        "sum": 0,
+        "known": 1,
+        "latest": 0,
+        "latestAt": "2026-12-20T07:31:51.14066-03:00"
+      },
+      "semanticEquivalentSymbols": {
+        "sum": 0,
+        "known": 1,
+        "latest": 0,
+        "latestAt": "2026-12-20T07:31:51.14066-03:00"
+      },
+      "semanticChangedSymbols": {
+        "sum": 0,
+        "known": 1,
+        "latest": 0,
+        "latestAt": "2026-12-20T07:31:51.14066-03:00"
+      },
+      "semanticReviewRequired": {
+        "sum": 390,
+        "known": 1,
+        "latest": 390,
+        "latestAt": "2026-12-20T07:31:51.14066-03:00"
+      },
+      "semanticGuardProofs": {
+        "sum": 0,
+        "known": 1,
+        "latest": 0,
+        "latestAt": "2026-12-20T07:31:51.14066-03:00"
+      },
+      "semanticPartitionCases": {
+        "sum": 0,
+        "known": 1,
+        "latest": 0,
+        "latestAt": "2026-12-20T07:31:51.14066-03:00"
+      },
+      "semanticEvaluatedCases": {
+        "sum": 0,
+        "known": 1,
+        "latest": 0,
+        "latestAt": "2026-12-20T07:31:51.14066-03:00"
+      },
+      "semanticReviewGroups": {
+        "sum": 346,
+        "known": 1,
+        "latest": 346,
+        "latestAt": "2026-12-20T07:31:51.14066-03:00"
+      },
+      "semanticAvoidedReviews": {
+        "sum": 44,
+        "known": 1,
+        "latest": 44,
+        "latestAt": "2026-12-20T07:31:51.14066-03:00"
+      },
+      "semanticRelocationGroups": {
+        "sum": 44,
+        "known": 1,
+        "latest": 44,
+        "latestAt": "2026-12-20T07:31:51.14066-03:00"
+      },
+      "semanticRelocationReviewSites": {
+        "sum": 88,
+        "known": 1,
+        "latest": 88,
+        "latestAt": "2026-12-20T07:31:51.14066-03:00"
+      },
+      "semanticSignatureOnlyReviews": {
+        "sum": 20,
+        "known": 1,
+        "latest": 20,
+        "latestAt": "2026-12-20T07:31:51.14066-03:00"
+      },
+      "semanticSignatureReviews": {
+        "sum": 20,
+        "known": 1,
+        "latest": 20,
+        "latestAt": "2026-12-20T07:31:51.14066-03:00"
+      },
+      "semanticScopedBodyProofs": {
+        "sum": 0,
+        "known": 1,
+        "latest": 0,
+        "latestAt": "2026-12-20T07:31:51.14066-03:00"
+      },
+      "semanticExactMemberRelocations": {
+        "sum": 8,
+        "known": 1,
+        "latest": 8,
+        "latestAt": "2026-12-20T07:31:51.14066-03:00"
+      },
+      "semanticNamedBodyRelocations": {
+        "sum": 0,
+        "known": 1,
+        "latest": 0,
+        "latestAt": "2026-12-20T07:31:51.14066-03:00"
+      },
+      "semanticMemberBodyRelocations": {
+        "sum": 0,
+        "known": 1,
+        "latest": 0,
+        "latestAt": "2026-12-20T07:31:51.14066-03:00"
+      },
+      "semanticBindingCandidatesObserved": {
+        "sum": 8,
+        "known": 1,
+        "latest": 8,
+        "latestAt": "2026-12-20T07:31:51.14066-03:00"
+      }
+    }
+  },
+  "internalTool": {
+    "status": "passed",
+    "version": "1.1.3",
+    "resultBytes": 6076,
+    "verificationStatus": "planned",
+    "semanticAnalysis": {
+      "proved": 0,
+      "equivalent": 0,
+      "expanded": 0,
+      "narrowed": 0,
+      "mixed": 0,
+      "outputChanged": 0,
+      "reviewRequired": 82,
+      "guardProofs": 0,
+      "scopedBodyProofs": 0,
+      "signatureOnlyReviews": 7,
+      "signatureReviewRequired": 7,
+      "partitionCases": 0,
+      "evaluatedCases": 0,
+      "reviewGroups": 73,
+      "avoidedReviews": 9,
+      "relocationGroups": 9,
+      "relocationReviewSites": 18,
+      "relocationBasis": {
+        "exact-named-declaration": 1,
+        "exact-member-declaration": 8,
+        "identical-named-body": 0,
+        "identical-member-body": 0
+      },
+      "bindingCandidatesObserved": 9,
+      "parsedPairs": 8,
+      "reusedPairs": 0
+    },
+    "semanticReview": {
+      "groups": 73,
+      "reviewRequired": 82,
+      "avoidedReviews": 9,
+      "relocationGroups": 9,
+      "relocationReviewSites": 18,
+      "entries": [
+        {
+          "paths": [
+            "packages/orbit-prompts/src/card-prompt-collaboration.ts"
+          ],
+          "symbol": "prepareRegisteredReview",
+          "kind": "function",
+          "reason": "declaration-signature-changed",
+          "behavior": [],
+          "beforeLines": [
+            78
+          ],
+          "beforeEndLines": [
+            112
+          ],
+          "afterLines": [
+            77
+          ],
+          "afterEndLines": [
+            111
+          ],
+          "pathCount": 1
+        },
+        {
+          "paths": [
+            "packages/orbit-cards/src/card-types-base.ts",
+            "packages/orbit-cards/src/card-types.controller.ts"
+          ],
+          "symbol": "CardTypesController.board",
+          "kind": "MethodDeclaration",
+          "reason": "relocation-context-review",
+          "behavior": [
+            "returns",
+            "calls",
+            "asyncControl"
+          ],
+          "beforeLines": [
+            44
+          ],
+          "beforeEndLines": [
+            44
+          ],
+          "afterLines": [
+            10
+          ],
+          "afterEndLines": [
+            10
+          ],
+          "relocation": {
+            "id": "f8ec4e0d26a286abecf25a16c6ddddeccf1d13fe89eb05c980f576f178f01949",
+            "basis": "exact-member-declaration",
+            "status": "candidate",
+            "requiresBindingReview": true,
+            "signatureChanged": false,
+            "receiverChanged": false,
+            "source": {
+              "symbol": "CardTypesController.board",
+              "paths": [
+                "packages/orbit-cards/src/card-types-base.ts"
+              ],
+              "lines": [
+                44
+              ],
+              "endLines": [
+                44
+              ],
+              "pathCount": 1
+            },
+            "destination": {
+              "symbol": "CardTypesController.board",
+              "paths": [
+                "packages/orbit-cards/src/card-types.controller.ts"
+              ],
+              "lines": [
+                10
+              ],
+              "endLines": [
+                10
+              ],
+              "pathCount": 1
+            },
+            "bindingObservation": {
+              "status": "lexical-import-observed",
+              "sourceImports": 4,
+              "destinationImports": 4,
+              "changedImportBindings": 0,
+              "relativeImportBindings": 0,
+              "sourceOutsideDeclarations": 3,
+              "destinationOutsideDeclarations": 2,
+              "receiverAccess": true
+            }
+          },
+          "pathCount": 2
+        },
+        {
+          "paths": [
+            "packages/orbit-cards/src/card-type-policy.ts"
+          ],
+          "symbol": "CardTypePolicyError.constructor",
+          "kind": "Constructor",
+          "reason": "declaration-added-or-removed",
+          "behavior": [
+            "calls"
+          ],
+          "beforeLines": [],
+          "beforeEndLines": [],
+          "afterLines": [
+            8
+          ],
+          "afterEndLines": [
+            8
+          ],
+          "pathCount": 1
+        },
+        {
+          "paths": [
+            "packages/orbit-prompts/src/card-prompt-execution.ts"
+          ],
+          "symbol": "CardPromptExecutionHost",
+          "kind": "TypeAliasDeclaration",
+          "reason": "declaration-signature-changed",
+          "behavior": [],
+          "beforeLines": [
+            24
+          ],
+          "beforeEndLines": [
+            39
+          ],
+          "afterLines": [
+            19
+          ],
+          "afterEndLines": [
+            36
+          ],
+          "pathCount": 1
+        },
+        {
+          "paths": [
+            "packages/orbit-cards/src/card-types-base.ts",
+            "packages/orbit-cards/src/card-types.controller.ts"
+          ],
+          "symbol": "CardTypesController.card",
+          "kind": "MethodDeclaration",
+          "reason": "relocation-context-review",
+          "behavior": [
+            "returns",
+            "calls"
+          ],
+          "beforeLines": [
+            45
+          ],
+          "beforeEndLines": [
+            45
+          ],
+          "afterLines": [
+            11
+          ],
+          "afterEndLines": [
+            11
+          ],
+          "relocation": {
+            "id": "41fad3db76705bf8982c351176e47fb3704572570fcf5ff4b994fb78a429fbff",
+            "basis": "exact-member-declaration",
+            "status": "candidate",
+            "requiresBindingReview": true,
+            "signatureChanged": false,
+            "receiverChanged": false,
+            "source": {
+              "symbol": "CardTypesController.card",
+              "paths": [
+                "packages/orbit-cards/src/card-types-base.ts"
+              ],
+              "lines": [
+                45
+              ],
+              "endLines": [
+                45
+              ],
+              "pathCount": 1
+            },
+            "destination": {
+              "symbol": "CardTypesController.card",
+              "paths": [
+                "packages/orbit-cards/src/card-types.controller.ts"
+              ],
+              "lines": [
+                11
+              ],
+              "endLines": [
+                11
+              ],
+              "pathCount": 1
+            },
+            "bindingObservation": {
+              "status": "lexical-import-observed",
+              "sourceImports": 4,
+              "destinationImports": 4,
+              "changedImportBindings": 0,
+              "relativeImportBindings": 0,
+              "sourceOutsideDeclarations": 3,
+              "destinationOutsideDeclarations": 2,
+              "receiverAccess": true
+            }
+          },
+          "pathCount": 2
+        },
+        {
+          "paths": [
+            "packages/orbit-cards/src/card-type-policy.ts"
+          ],
+          "symbol": "CardTypeDeclaration",
+          "kind": "TypeAliasDeclaration",
+          "reason": "declaration-added-or-removed",
+          "behavior": [],
+          "beforeLines": [],
+          "beforeEndLines": [],
+          "afterLines": [
+            3
+          ],
+          "afterEndLines": [
+            3
+          ],
+          "pathCount": 1
+        },
+        {
+          "paths": [
+            "packages/orbit-prompts/src/card-prompt-execution.ts"
+          ],
+          "symbol": "ProgressEvent",
+          "kind": "TypeAliasDeclaration",
+          "reason": "declaration-signature-changed",
+          "behavior": [],
+          "beforeLines": [
+            76
+          ],
+          "beforeEndLines": [
+            76
+          ],
+          "afterLines": [
+            73
+          ],
+          "afterEndLines": [
+            73
+          ],
+          "pathCount": 1
+        },
+        {
+          "paths": [
+            "packages/orbit-cards/src/card-types-base.ts",
+            "packages/orbit-cards/src/card-types.controller.ts"
+          ],
+          "symbol": "CardTypesController.config",
+          "kind": "MethodDeclaration",
+          "reason": "relocation-context-review",
+          "behavior": [
+            "returns",
+            "calls"
+          ],
+          "beforeLines": [
+            47
+          ],
+          "beforeEndLines": [
+            47
+          ],
+          "afterLines": [
+            13
+          ],
+          "afterEndLines": [
+            13
+          ],
+          "relocation": {
+            "id": "bd4098d1399cc0fb0f41b950813f795258e68522fc79efba7d2a679bb7e2c7c3",
+            "basis": "exact-member-declaration",
+            "status": "candidate",
+            "requiresBindingReview": true,
+            "signatureChanged": false,
+            "receiverChanged": false,
+            "source": {
+              "symbol": "CardTypesController.config",
+              "paths": [
+                "packages/orbit-cards/src/card-types-base.ts"
+              ],
+              "lines": [
+                47
+              ],
+              "endLines": [
+                47
+              ],
+              "pathCount": 1
+            },
+            "destination": {
+              "symbol": "CardTypesController.config",
+              "paths": [
+                "packages/orbit-cards/src/card-types.controller.ts"
+              ],
+              "lines": [
+                13
+              ],
+              "endLines": [
+                13
+              ],
+              "pathCount": 1
+            },
+            "bindingObservation": {
+              "status": "lexical-import-observed",
+              "sourceImports": 3,
+              "destinationImports": 3,
+              "changedImportBindings": 0,
+              "relativeImportBindings": 0,
+              "sourceOutsideDeclarations": 3,
+              "destinationOutsideDeclarations": 2,
+              "receiverAccess": true
+            }
+          },
+          "pathCount": 2
+        }
+      ],
+      "truncated": true
+    }
+  },
+  "tests": {
+    "tooling": {
+      "pass": 26,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "forge": {
+      "pass": 22,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 15
+    },
+    "web": {
+      "pass": 10,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "forgeLint": "passed",
+    "forgeRuntimeBuild": "observed recompiled by supervisor",
+    "forgeTypecheck": "passed",
+    "webTypecheck": "passed"
+  },
+  "limitations": [
+    "Lexical import resolution uses the current syntax module alone, no dependency reads or external model calls. Only the first 24 detailed review entries receive lexical analysis, and the sample rotates signature, relocation and behavior categories. No claims of binding equivalence, runtime behavior or contract approval are made.",
+    "The initial signed request used an older Forge validator, which correctly fell back to a behavioral receipt without changing measured counts. Two unused bindings in test sources prevented the watcher build; both were made explicit assertions. The final full semantic observation was accepted by the recompiled runtime.",
+    "The first internal tool attempt exceeded its existing eight-path bound. The final registered plugin test used eight actual source paths and stayed below the existing result bound.",
+    "Reduction is measured review grouping, not measured model token savings. A body proof is scoped and does not approve a changed signature. Promotion of the whole working tree and other complex behavioral effects remain pending."
+  ]
+}

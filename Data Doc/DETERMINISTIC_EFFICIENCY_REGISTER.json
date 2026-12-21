@@ -994,6 +994,667 @@
       "evidence": [
         "Data Doc/GOAL_001_CARD_VALIDATION_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "knowledge-access-role-review-groups",
+      "scope": "Inventário arquitetural determinístico antes e depois da revisão de 14 grupos e das correções de contratos; fontes sem papel por hash canônico. A contagem representa trabalho de revisão remanescente, sem inferência de economia de tokens.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 101,
+      "after": 87,
+      "evidence": [
+        "Data Doc/GOAL_001_KNOWLEDGE_ACCESS_EVIDENCE.json",
+        "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json"
+      ]
+    },
+    {
+      "id": "configuration-branding-prompt-role-groups",
+      "scope": "Classificação observada antes e depois da separação das regras de configuração, identidade visual, conversão de horários e orçamento de prompts. Contagem de grupos remanescentes, sem estimativa de tokens.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 87,
+      "after": 83,
+      "evidence": [
+        "Data Doc/GOAL_001_CONFIGURATION_BRANDING_PROMPT_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "planning-project-map-stale-aliases",
+      "scope": "Inspeção e conciliação determinística por identidade e caminho canônico, com verificação e reaplicação idempotente. Contagem de aliases que apontavam para projetos inexistentes.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 7,
+      "after": 0,
+      "evidence": [
+        "Data Doc/GOAL_001_PLANNING_MAP_ACTIVATION_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "board-record-responsibility-groups",
+      "scope": "Grupos canônicos sem papel após separar persistência de compartilhamento e regras de Records. Contagem de grupos, sem inferência de economia de tokens.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 83,
+      "after": 81,
+      "evidence": [
+        "Data Doc/GOAL_001_BOARD_RECORD_LAYER_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "diff-relocation-review-groups",
+      "scope": "Mesmos sete arquivos do compartilhamento e Records, mesma baseline Git. Pareamento AST das relocações candidatas sem remover a revisão de vínculos.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 82,
+      "after": 70,
+      "evidence": [
+        "Data Doc/GOAL_001_DIFF_RELOCATION_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "diff-signature-member-review-groups",
+      "scope": "67 fontes canônicas alteradas, baseline d2c63cd9. Pareamentos AST preservam a revisão de vínculos e assinatura; agrupamento medido entre 390 ocorrências individuais e 346 grupos, sem inferência de economia de tokens.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 390,
+      "after": 346,
+      "evidence": [
+        "Data Doc/GOAL_001_DIFF_SIGNATURE_BINDING_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "prompt-card-role-review-groups",
+      "scope": "Inventário de responsabilidades antes e depois das portas de Prompts e separação da política de tipos de Card. Contagem de grupos de fonte sem classificação integral.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 80,
+      "after": 74,
+      "evidence": [
+        "Data Doc/GOAL_001_PROMPT_CARD_LAYER_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "shared-service-layer-role-groups",
+      "scope": "Grupos de responsabilidade sem classificação integral antes e depois da extração de cinco casos de uso compartilhados em Core 1.19.267. Contagem de trabalho de revisão, sem equivalência presumida de tokens.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 74,
+      "after": 69,
+      "evidence": [
+        "Data Doc/GOAL_001_SHARED_SERVICE_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "plugin-lifecycle-vector-role-groups",
+      "scope": "Grupos de responsabilidade sem classificação integral antes e depois da extração do ciclo de vida, da configuração de plugins, do writer coordenado e do índice vetorial. Contagem de grupos de fonte, sem equivalência presumida de tokens.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 69,
+      "after": 65,
+      "evidence": [
+        "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_VECTOR_LABEL_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "integration-provider-coverage-grouped-reviews",
+      "scope": "Agrupamento local da revisão das fontes afetadas pela cobertura de integrações, comparação de referências com grupos de fonte únicos. Não equivale a tokens economizados.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 38,
+      "after": 17,
+      "evidence": [
+        "Data Doc/GOAL_001_INTEGRATION_PROVIDER_COVERAGE_KR_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "additional-provider-observations-grouped-reviews",
+      "scope": "Agrupamento local das referências de conhecimento atualizadas após ampliação de sete origens de telemetria. Contagem de referências e grupos de fonte, sem equivalência presumida de tokens.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 49,
+      "after": 19,
+      "evidence": [
+        "Data Doc/GOAL_001_ADDITIONAL_PROVIDER_OBSERVATIONS_KR_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "semantic-gateway-observations-grouped-reviews",
+      "scope": "Referências de conhecimento agrupadas por fonte após conciliação da telemetria semântica e dos gateways. Contagem de operações de revisão, sem equivalência presumida em tokens.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 59,
+      "after": 23,
+      "evidence": [
+        "Data Doc/GOAL_001_SEMANTIC_GATEWAY_OBSERVATIONS_KR_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "semantic-runtime-warm-passage-transport",
+      "scope": "Fixture do host semântico com uma passagem e uma consulta, comparando a primeira recuperação fria à recuperação dinâmica com a passagem em cache. Não extrapola o resultado a outros corpora.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 2,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_SEMANTIC_GATEWAY_OBSERVATIONS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "external-integration-notification-role-groups",
+      "scope": "Grupos pendentes de responsabilidades arquiteturais após separação de Dropbox, GitHub, webhooks e notificações.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 65,
+      "after": 61,
+      "evidence": [
+        "Data Doc/GOAL_001_EXTERNAL_INTEGRATION_NOTIFICATION_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "external-integration-notification-source-sites",
+      "scope": "Ocorrências de responsabilidades pendentes após a mesma separação.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 198,
+      "after": 178,
+      "evidence": [
+        "Data Doc/GOAL_001_EXTERNAL_INTEGRATION_NOTIFICATION_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "external-integration-notification-grouped-reviews",
+      "scope": "Referências agrupadas por fonte na revisão de conhecimento deste lote. Contagem de operações reais, sem estimativa de tokens.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 49,
+      "after": 20,
+      "evidence": [
+        "Data Doc/GOAL_001_EXTERNAL_INTEGRATION_NOTIFICATION_LAYERS_KR_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "settings-branding-role-groups",
+      "scope": "Grupos de responsabilidades pendentes após separação das configurações de ambiente e identidade visual de grupos.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 61,
+      "after": 59,
+      "evidence": [
+        "Data Doc/GOAL_001_SETTINGS_BRANDING_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "settings-branding-source-sites",
+      "scope": "Ocorrências de responsabilidades pendentes após a mesma separação.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 178,
+      "after": 168,
+      "evidence": [
+        "Data Doc/GOAL_001_SETTINGS_BRANDING_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "settings-branding-grouped-reviews",
+      "scope": "Referências agrupadas por fonte na revisão do lote de configurações e identidade visual. Contagem observada do plano, sem estimativa de tokens.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 22,
+      "after": 15,
+      "evidence": [
+        "Data Doc/GOAL_001_SETTINGS_BRANDING_LAYERS_KR_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "diff-relative-module-target-content-reuse",
+      "scope": "Na análise real das oito fontes de identidade visual, 12 instâncias físicas de arquivos de destino foram lidas e reduzidas a três conteúdos distintos de análise AST por hash/extensão. A comparação é de operações de análise de conteúdo, não de tokens.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 12,
+      "after": 3,
+      "evidence": [
+        "Data Doc/GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "diff-module-target-grouped-knowledge-reviews",
+      "scope": "Referências agrupadas por fonte no plano de revisão do lote do Diff Analyzer. Contagem de operações, sem inferência de tokens.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 20,
+      "after": 10,
+      "evidence": [
+        "Data Doc/GOAL_001_DIFF_MODULE_TARGET_KR_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "workspace-groups-ai-role-groups",
+      "scope": "Grupos pendentes de responsabilidades após separação de grupos e assistência de IA a cartões.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 59,
+      "after": 57,
+      "evidence": [
+        "Data Doc/GOAL_001_WORKSPACE_GROUP_AI_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "workspace-groups-ai-source-sites",
+      "scope": "Ocorrências pendentes de responsabilidades após a mesma separação.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 168,
+      "after": 158,
+      "evidence": [
+        "Data Doc/GOAL_001_WORKSPACE_GROUP_AI_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "ai-checklist-history-batch-inserts",
+      "scope": "Duas respostas de 30 sugestões em PostgreSQL isolado: replay da implementação Git e execução atual preservam 61 linhas com o item excluído preexistente. Contagem observada de comandos INSERT, sem extrapolar para latência ou tokens.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 60,
+      "after": 2,
+      "evidence": [
+        "Data Doc/GOAL_001_WORKSPACE_GROUP_AI_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "workspace-groups-ai-grouped-reviews",
+      "scope": "Referências agrupadas por fonte no plano de revisão de grupos e assistência de IA. Contagem de operações, sem estimativa de tokens.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 22,
+      "after": 15,
+      "evidence": [
+        "Data Doc/GOAL_001_WORKSPACE_GROUP_AI_LAYERS_KR_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "tunnel-delivery-role-groups",
+      "scope": "Grupos pendentes após separação das responsabilidades de Tunnel e Delivery.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 57,
+      "after": 55,
+      "evidence": [
+        "Data Doc/GOAL_001_TUNNEL_DELIVERY_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "tunnel-delivery-source-sites",
+      "scope": "Ocorrências pendentes após a mesma separação.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 158,
+      "after": 148,
+      "evidence": [
+        "Data Doc/GOAL_001_TUNNEL_DELIVERY_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "delivery-run-step-snapshot-batch-inserts",
+      "scope": "Replay Git e versão atual no PostgreSQL descartável, com uma pipeline de 20 etapas e criação de snapshots equivalentes; instruções INSERT efetivamente contadas.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 20,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_TUNNEL_DELIVERY_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "delivery-output-redactor-credential-reads",
+      "scope": "Prova de três textos redigidos com consulta de credenciais por texto versus redator compartilhado. Saídas equivalentes e consultas efetivamente contadas.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 3,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_TUNNEL_DELIVERY_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "tunnel-delivery-grouped-reviews",
+      "scope": "Referências agrupadas por fonte no plano de revisão de Tunnel e Delivery. Contagem de operações, sem estimativa de tokens.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 23,
+      "after": 12,
+      "evidence": [
+        "Data Doc/GOAL_001_TUNNEL_DELIVERY_LAYERS_KR_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "account-auth-mfa-role-groups",
+      "scope": "Grupos pendentes após separação de autenticação, e-mail e MFA.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 55,
+      "after": 52,
+      "evidence": [
+        "Data Doc/GOAL_001_ACCOUNT_AUTH_MFA_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "account-auth-mfa-source-sites",
+      "scope": "Ocorrências pendentes após a mesma separação.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 148,
+      "after": 133,
+      "evidence": [
+        "Data Doc/GOAL_001_ACCOUNT_AUTH_MFA_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "account-auth-mfa-grouped-reviews",
+      "scope": "Referências agrupadas por fonte no plano de revisão. Contagem de operações, sem estimativa de tokens.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 20,
+      "after": 13,
+      "evidence": [
+        "Data Doc/GOAL_001_ACCOUNT_AUTH_MFA_LAYERS_KR_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "social-card-extensions-role-groups",
+      "scope": "Grupos pendentes após login social e extensões de cartão.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 52,
+      "after": 49,
+      "evidence": [
+        "Data Doc/GOAL_001_SOCIAL_CARD_EXTENSIONS_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "social-card-extensions-source-sites",
+      "scope": "Ocorrências pendentes após a mesma revisão.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 133,
+      "after": 118,
+      "evidence": [
+        "Data Doc/GOAL_001_SOCIAL_CARD_EXTENSIONS_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "oidc-discovery-concurrent",
+      "scope": "Duas inicializações concorrentes com mesmo emissor, replay Git e gateway atual em fixture.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 2,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_SOCIAL_CARD_EXTENSIONS_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "oidc-flow-and-identity-transaction-statements",
+      "scope": "Comandos SQL e controle transacional efetivamente contados no resgate de state e consulta/vinculação já existente.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 6,
+      "after": 3,
+      "evidence": [
+        "Data Doc/GOAL_001_SOCIAL_CARD_EXTENSIONS_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "checklist-item-insert-batch",
+      "scope": "Vinte itens em PostgreSQL descartável, replay Git e implementação atual, linhas ordenadas equivalentes.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 20,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_SOCIAL_CARD_EXTENSIONS_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "checklist-item-reorder-batch",
+      "scope": "Reordenação dos mesmos vinte itens em PostgreSQL descartável, replay Git e implementação atual, posições equivalentes.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 40,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_SOCIAL_CARD_EXTENSIONS_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "card-context-link-insert-batch",
+      "scope": "Cinco referências manuais em PostgreSQL descartável, replay Git e implementação atual, vínculos e posições equivalentes.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 5,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_SOCIAL_CARD_EXTENSIONS_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "social-card-extensions-grouped-reviews",
+      "scope": "Referências agrupadas por fonte na revisão complementar; contagem de operações, sem estimativa de tokens.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 17,
+      "after": 10,
+      "evidence": [
+        "Data Doc/GOAL_001_SOCIAL_CARD_EXTENSIONS_LAYERS_KR_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "access-engine-role-groups",
+      "scope": "Grupos pendentes após separar o motor e guard de acesso.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 49,
+      "after": 48,
+      "evidence": [
+        "Data Doc/GOAL_001_ACCESS_ENGINE_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "access-engine-source-sites",
+      "scope": "Ocorrências pendentes após a mesma separação.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 118,
+      "after": 113,
+      "evidence": [
+        "Data Doc/GOAL_001_ACCESS_ENGINE_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "access-engine-global-grants-batch",
+      "scope": "Criação de conta com seis perfis em PostgreSQL descartável, replay Git, concessões equivalentes.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 6,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_ACCESS_ENGINE_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "access-engine-scoped-grants-batch",
+      "scope": "Atribuição dos seis perfis a escopo registrado em PostgreSQL descartável, replay Git, concessões equivalentes.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 6,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_ACCESS_ENGINE_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "access-engine-has-account-read",
+      "scope": "Decisão de privilégio global de conta não ROOT; leituras SQL efetivamente contadas em PostgreSQL descartável.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 6,
+      "after": 5,
+      "evidence": [
+        "Data Doc/GOAL_001_ACCESS_ENGINE_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "access-engine-grouped-reviews",
+      "scope": "Referências agrupadas por fonte na revisão complementar; contagem de operações, sem estimativa de tokens.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 19,
+      "after": 11,
+      "evidence": [
+        "Data Doc/GOAL_001_ACCESS_ENGINE_LAYERS_KR_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "feature-service-inbox",
+      "scope": "Atribuição de quatro cartões à Inbox em PostgreSQL isolado com replay Git.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 16,
+      "after": 4,
+      "evidence": [
+        "Data Doc/GOAL_001_FEATURE_SERVICE_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "feature-service-favorites",
+      "scope": "Atualizações de posição de quatro favoritos em PostgreSQL isolado com replay Git.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 4,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_FEATURE_SERVICE_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "feature-service-watch-status",
+      "scope": "Leituras do estado de observação em PostgreSQL isolado com replay Git.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 4,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_FEATURE_SERVICE_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "feature-service-recipients",
+      "scope": "Leituras para obter destinatários em PostgreSQL isolado com replay Git.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 3,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_FEATURE_SERVICE_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "feature-service-review",
+      "scope": "Referências agrupadas por fonte na revisão técnica e funcional.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 34,
+      "after": 14,
+      "evidence": [
+        "Data Doc/GOAL_001_FEATURE_SERVICE_LAYERS_KR_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "telemetry-layers-reviewed-references",
+      "scope": "Referências de conhecimento reaproveitadas por grupo de fonte após separar a telemetria, sem inferência de tokens.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 49,
+      "after": 13,
+      "evidence": [
+        "Data Doc/GOAL_001_TELEMETRY_LAYERS_KR_RECEIPT.json"
+      ]
+    },
+    {
+      "id": "card-links-batch",
+      "scope": "Instruções INSERT para gravar quatro dependências na mesma revisão.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 4,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_CARD_LINK_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "card-links-lineage",
+      "scope": "Linhas transferidas para verificar um ciclo em duas cadeias independentes com quatro sucessões.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 4,
+      "after": 2,
+      "evidence": [
+        "Data Doc/GOAL_001_CARD_LINK_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "diff-barrel-ast-reuse",
+      "scope": "Análises sintáticas de alvos na fixture de reexportações convergentes, comparando uma análise por arquivo lido com cache por extensão e conteúdo.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 12,
+      "after": 7,
+      "evidence": [
+        "Data Doc/GOAL_001_DIFF_BARRELS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "cms-classification-batch",
+      "scope": "Instruções INSERT para cinco termos de uma entrada no CMS, incluindo um repetido. Referência por contagem do laço anterior, resultado por fixture PostgreSQL.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 5,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_CMS_MAIL_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "diff-namespace-static",
+      "scope": "Pontos de exportação sem confirmação em oito cenários pareados de namespace com fachadas idênticas, dois pontos por cenário. A revisão semântica permanece.",
+      "unit": "source observations",
+      "basis": "observed-count",
+      "before": 16,
+      "after": 10,
+      "evidence": [
+        "Data Doc/GOAL_001_DIFF_NAMESPACE_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "whatsapp-claim-due",
+      "scope": "Comandos PostgreSQL para reservar dez lembretes WhatsApp. Contagem pelo código anterior e atual para o lote completo observado em banco descartável.",
+      "unit": "queries",
+      "basis": "observed-count",
+      "before": 13,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_WHATSAPP_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "card-layout-registry-list",
+      "scope": "Chamadas locais ao registro de plugins para decorar quatro lotes de 100 cartões, um por ambiente. Dados sintéticos e resultados equivalentes.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 900,
+      "after": 4,
+      "evidence": [
+        "Data Doc/GOAL_001_CARD_LAYOUT_LAYERS_EVIDENCE.json"
+      ]
     }
   ]
 }

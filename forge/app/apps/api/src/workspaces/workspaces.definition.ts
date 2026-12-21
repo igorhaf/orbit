@@ -1,0 +1,3 @@
+import type {PluginDefinition} from '../plugins/contract';
+
+export const workspacesPlugin:PluginDefinition={id:'workspaces',name:'Grupos',version:'1.0.0',scope:'workspace',configurable:true,description:'Grupos organizam quadros e membros com permissões do RBAC central.',capabilities:[{id:'workspaces.read',name:'Visualizar grupos',permissions:['workspaces.read']},{id:'workspaces.write',name:'Criar grupos',permissions:['workspaces.write']},{id:'workspaces.manage',name:'Administrar compartilhamento',permissions:['workspaces.manage']}],contributions:{navigation:[{id:'workspaces',label:'Grupos',href:'/workspaces'}],settings:[{id:'workspaces',label:'Configurar grupos',href:'/workspaces'}]}};

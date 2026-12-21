@@ -504,3 +504,20 @@ test('role preview evaluates one canonical source across projections without app
   assert.equal(alternative.rolePreview.proposedSites,3);
   assert.throws(()=>dependencyInventory(root,config,{roleProposals:{[canonical]:'unknown'}}),/known layer/);
 });
+
+test('boundary verification rejects a missing local import in one physical runtime projection',t=>{
+  const {root,write,runtime}=fixture(t),dev=runtime(),prod=runtime('prod');
+  const source="import type { Policy } from './ports/policy'; export const check=(value:Policy)=>value;";
+  const port='export interface Policy { allowed:boolean }';
+  write('packages/core/src/check.ts',source);write('packages/core/src/ports/policy.ts',port);
+  for(const item of [dev,prod])write(`${item.app}/apps/api/src/check.ts`,source);
+  write(`${dev.app}/apps/api/src/ports/policy.ts`,port);
+  const mapping={source:'src/ports/policy.ts',target:'apps/api/src/ports/policy.ts',runtimes:['dev']};
+  const config={runtimes:[dev,prod],sharedPackages:[{id:'core',path:'packages/core',files:[{source:'src/check.ts',target:'apps/api/src/check.ts'},mapping]}]};
+  const failed=dependencyInventory(root,config,{verifyBoundaries:true});
+  assert.equal(failed.boundaryGate,'passed');assert.equal(failed.importGate,'failed');assert.equal(failed.ok,false);
+  assert.deepEqual(failed.unresolvedImportSample,[{from:`${prod.app}/apps/api/src/check.ts`,specifier:'./ports/policy'}]);
+  mapping.runtimes.push('prod');write(`${prod.app}/apps/api/src/ports/policy.ts`,port);
+  const passed=dependencyInventory(root,config,{verifyBoundaries:true});
+  assert.equal(passed.importGate,'passed');assert.equal(passed.unresolvedLocalCount,0);assert.equal(passed.ok,true);
+});

@@ -1,3 +1,4 @@
+import * as resourceSecurity from './security';
 import {knowledgeRecordAccess} from './knowledge-record-host';
 import {createContextOperationObserver} from '../infrastructure/context-operation-observations';
 import {contextCompilerPolicyFromHost} from './context-compiler-host';
@@ -7,6 +8,7 @@ import 'reflect-metadata';
 import {composeExecutionHostOperations} from './host-adapters';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import {HttpException} from '@nestjs/common';
 import { canUseAiCodeDevelopment } from './runtime-code-policy';
 import { orbitContextRuntime } from '../orbit-architecture';
 const codeDevelopmentEnabled = canUseAiCodeDevelopment(orbitContextRuntime);
@@ -18,6 +20,7 @@ import {ExecutorRegistry,PluginRegistry,filesystemPlugin} from './registries';
 import {validateConfig} from './config';
 import {emptyConfig,ExecutionInput} from './types';
 import {safePath,noSecrets,scrub,redact,redactFileChanges,containsSecretText} from './security';
+import {containsSecretText as policyContainsSecret,redactContext as policyRedact} from '../domain/execution-resource-policy';
 import {Db} from '../db';
 import {ContextBuilder} from './context-builder';
 
@@ -32,7 +35,7 @@ test('configuration is optional, constrained and rejects secrets',()=>{
   assert.equal(validateConfig({}).enabled,false);
   assert.throws(()=>validateConfig({...emptyConfig(),permissions:['root']}));
   assert.throws(()=>validateConfig({...emptyConfig(),executor:'codex; rm -rf /'}));
-  assert.throws(()=>validateConfig({...emptyConfig(),invented_workflow:'automatic'}),/Campos fora da arquitetura/);
+  assert.throws(()=>validateConfig({...emptyConfig(),invented_workflow:'automatic'}),error=>error instanceof HttpException&&error.getStatus()===400&&error.message.includes('Campos fora da arquitetura'));
   assert.throws(()=>validateConfig({...emptyConfig(),context:{legacy_prompt:'invented'}}),/Campos fora da arquitetura/);
   assert.throws(()=>noSecrets({nested:{apiKey:'secret'}}));
   assert.deepEqual(scrub({token:'123',value:'Bearer abc.def.ghi'}),{token:'[REDACTED]',value:'Bearer [REDACTED]'});
@@ -42,6 +45,10 @@ test('configuration is optional, constrained and rejects secrets',()=>{
   assert.equal(containsSecretText('Referência: [contexto](/board/11111111-1111-4111-8111-111111111111?card=22222222-2222-4222-8222-222222222222&token=33333333-3333-4333-8333-333333333333)'),false);
   assert.equal(containsSecretText('https://external.example/board/11111111-1111-4111-8111-111111111111?card=22222222-2222-4222-8222-222222222222&token=33333333-3333-4333-8333-333333333333'),true);
   assert.equal(containsSecretText('token=private-value-123456'),true);
+  const environment={FIXTURE_TOKEN:'synthetic-marker-123',NORMAL_VALUE:'ordinary-marker-456',SHORT_KEY:'short'};
+  assert.equal(policyContainsSecret('output synthetic-marker-123',environment),true);
+  assert.equal(policyContainsSecret('output ordinary-marker-456 short',environment),false);
+  assert.equal(policyRedact('synthetic-marker-123 ordinary-marker-456 short',environment),'[REDACTED] ordinary-marker-456 short');
   assert.equal(redact('PRIVATE_KEY="private-marker"').includes('private-marker'),false);
   assert.equal(redactFileChanges([{path:'config.ts',kind:'update',diff:'+API_TOKEN=private-marker'}])[0].diff,'+API_TOKEN=[REDACTED]');
 });
@@ -57,7 +64,7 @@ test('resource registries build selected context and reject traversal and symlin
     await writeFile(join(root,'context.txt'),'File context');await writeFile(join(root,'.env'),'DO NOT READ');
     await symlink('/etc',join(root,'escape'));
     const project:Project={id:'project',name:'Project',root,resourcesRoot:root,config:{permissions:['filesystem.read']},warnings:[],resources:[{id:'developer',name:'Developer',kind:'agents'},{id:'review',name:'Review',kind:'skills'},{id:'coding',name:'Coding',kind:'rules'},{id:'selected',name:'Selected',kind:'knowledge'}]};
-    const registry=new ProjectRegistry({} as Db,undefined,knowledgeRecordAccess);
+    const registry=new ProjectRegistry({} as Db,undefined,knowledgeRecordAccess,resourceSecurity);
     assert.equal((await new AgentRegistry(registry).resolve(project,'developer')).body,'Agent instructions');
     assert.equal((await new SkillRegistry(registry).resolve(project,'review')).id,'review');
     const config={...emptyConfig(),agent:'developer',permissions:['filesystem.read'],context:{knowledge:['selected'],files:['context.txt']}};
@@ -88,7 +95,7 @@ test('project resources support optional directories, yml files and actionable d
     await writeFile(join(root,'.orbit','orbit.yaml'),'agents: [developer]\nskills: [missing]\n');
     await writeFile(join(root,'.orbit','agents','developer.md'),'---\nid: developer\nname: Developer\nskills: [review]\n---\nAgent');
     await writeFile(join(root,'.orbit','skills','review.yml'),'id: review\nname: Review\n');
-    const registry=new ProjectRegistry({one:async()=>({id:'project',name:'Project',local_path:root})} as unknown as Db,undefined,knowledgeRecordAccess),project=await registry.get('project','user');
+    const registry=new ProjectRegistry({one:async()=>({id:'project',name:'Project',local_path:root})} as unknown as Db,undefined,knowledgeRecordAccess,resourceSecurity),project=await registry.get('project','user');
     assert.equal(project.resources.find(resource=>resource.id==='developer')?.name,'Developer');
     assert.equal((await registry.document(project,'skills','review')).name,'Review');
     assert.ok(project.warnings.some(warning=>warning.includes('skills: recurso missing')));
@@ -105,7 +112,7 @@ test('project skill prompts combine defaults, agent skills and card-specific ski
     await writeFile(join(root,'.orbit','agents','developer.md'),'---\nid: developer\nskills: [agent-skill, shared]\n---\nAgent');
     await writeFile(join(root,'.orbit','agents','qa.md'),'---\nid: qa\nskills: [card-agent]\n---\nQA agent');
     for(const id of ['shared','execution','agent-skill','card-specific','card-agent'])await writeFile(join(root,'.orbit','skills',`${id}.md`),`---\nid: ${id}\n---\nInstructions for ${id}`);
-    const registry=new ProjectRegistry({one:async()=>({id:'project',name:'Project',local_path:root})} as unknown as Db,undefined,knowledgeRecordAccess);
+    const registry=new ProjectRegistry({one:async()=>({id:'project',name:'Project',local_path:root})} as unknown as Db,undefined,knowledgeRecordAccess,resourceSecurity);
     const result=await registry.skillPrompt('project','user',['card-specific','execution'],'qa');
     assert.deepEqual(result.skills,['shared','execution','card-specific','agent-skill','card-agent']);
     for(const skill of result.skills)assert.ok(result.text.includes(`Instructions for ${skill}`));
@@ -125,15 +132,14 @@ test('snapshot authorization binds the card identity and redacted title to its b
   const {matchesAuthorizedCardSnapshot}=await import('./execution.service');
   const card={id:'card',title:'Remover password: exemplo'};
   const snapshot={id:card.id,title:redact(card.title),card_revision:7};
-  assert.equal(matchesAuthorizedCardSnapshot(snapshot,card,7),true);
-  assert.equal(matchesAuthorizedCardSnapshot(snapshot,card,8),false);
-  assert.equal(matchesAuthorizedCardSnapshot(snapshot,{...card,title:'Outro'},7),false);
+  assert.equal(matchesAuthorizedCardSnapshot(snapshot,card,7,redact),true);
+  assert.equal(matchesAuthorizedCardSnapshot(snapshot,card,8,redact),false);
+  assert.equal(matchesAuthorizedCardSnapshot(snapshot,{...card,title:'Outro'},7,redact),false);
 });
 
 test('archived run history enforces board membership, kind and vault without allowing mutations', async()=>{
   const {CardExecutionService}=await import('./execution.service');
   const {FeaturesService}=await import('../features');
-  const {HttpException}=await import('@nestjs/common');
   const hasStatus=(status:number)=>(error:unknown)=>error instanceof HttpException && error.getStatus()===status;
   const id='11111111-1111-4111-8111-111111111111', cardId='22222222-2222-4222-8222-222222222222', boardId='33333333-3333-4333-8333-333333333333';
   for(const status of ['success','failed','cancelled'])for(const archived of ['card','list']){
@@ -292,5 +298,5 @@ test('the execution service accepts an authorized host executor composition',asy
 });
 
 function fixtureContextBuilder(db:ConstructorParameters<typeof ContextBuilder>[0],registry:ConstructorParameters<typeof ContextBuilder>[1],knowledge:ConstructorParameters<typeof ContextBuilder>[2],memory:ConstructorParameters<typeof ContextBuilder>[3]){
-  return new ContextBuilder(db,registry,knowledge,memory,createCardContextReader(db),contextCompilerPolicyFromHost,createContextOperationObserver(db));
+  return new ContextBuilder(db,registry,knowledge,memory,createCardContextReader(db),contextCompilerPolicyFromHost,createContextOperationObserver(db),resourceSecurity);
 }

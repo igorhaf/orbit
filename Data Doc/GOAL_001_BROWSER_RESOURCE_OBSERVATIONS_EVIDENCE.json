@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-20T09:52:56.545717+00:00",
+  "baseline": {
+    "branch": "main",
+    "head": "d2c63cd9",
+    "core": "1.19.265",
+    "observability": "1.0.61",
+    "workingTree": "local changes preserved"
+  },
+  "fixture": {
+    "postgresVersion": "18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)",
+    "isolated": true,
+    "localBrowser": true,
+    "externalRequests": false,
+    "syntheticPublicationOutcome": true,
+    "measurement": {
+      "browserRequestsStarted": 3,
+      "browserRequestsFinished": 2,
+      "browserRequestsFailed": 1,
+      "browserRequestsSized": 2,
+      "browserRequestBodyBytes": 12,
+      "browserResponseBodyBytes": 47,
+      "browserCpuSamples": 2,
+      "browserObservedCpuMicros": 400000,
+      "browserRssSamples": 2,
+      "browserSampledPeakRssKiB": 346932
+    },
+    "legacyRowPreserved": true,
+    "invalidRejected": 2,
+    "wireCompatibility": true,
+    "aggregateKnown": 1,
+    "aggregateEvents": 2
+  },
+  "operationalMigrations": [
+    {
+      "app": "forge",
+      "database": "orbit_native_dev",
+      "migration": true,
+      "columns": 10,
+      "before": 0,
+      "after": 0,
+      "existingRowsPreserved": true
+    },
+    {
+      "app": "workspace",
+      "database": "orbit_native_prod",
+      "migration": true,
+      "columns": 10,
+      "before": 0,
+      "after": 0,
+      "existingRowsPreserved": true
+    },
+    {
+      "app": "products/rumo",
+      "database": "orbit_rumo",
+      "migration": true,
+      "columns": 10,
+      "before": 0,
+      "after": 0,
+      "existingRowsPreserved": true
+    },
+    {
+      "app": "products/gastro-oceanica",
+      "database": "orbit_gastro_oceanica",
+      "migration": true,
+      "columns": 10,
+      "before": 0,
+      "after": 0,
+      "existingRowsPreserved": true
+    }
+  ],
+  "focusedTests": {
+    "passed": 23,
+    "failed": 0,
+    "skipped": 15,
+    "note": "database-dependent tests skipped in focused suite; isolated PostgreSQL and Chromium receipt verified separately"
+  },
+  "rumoTypecheck": "passed",
+  "sourceHashes": [
+    {
+      "path": "packages/orbit-core/src/domain/browser-resource-observation.ts",
+      "sha256": "89ae7b8d046d1aa72a63a2329fa7eba89dd1dc8867fa0d880d18b7567efc0b7c"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/integration-observation.ts",
+      "sha256": "9faaf6502be4318d524c30395a9ee47f1d61f16f96f334a04eb0f3053883c3cc"
+    },
+    {
+      "path": "packages/orbit-observability/src/browser-resource-meter.ts",
+      "sha256": "4fd95cf42b3df69538c04feaa08a0364b47c5e49603db26e6bbc7b744ad10ecd"
+    },
+    {
+      "path": "packages/orbit-observability/src/integration-observation-collector.ts",
+      "sha256": "ac41535acd557ce9aaac75ad9fe5a0506c7a717160427af7af300673863d6ae9"
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "sha256": "7325dfa9b605c0a8f5db881673d982167587b1fe44efc23274a30471d4d5967f"
+    },
+    {
+      "path": "packages/orbit-observability/sql/migrations/338_browser_resource_observations.sql",
+      "sha256": "793faac880e3d7e7b8b74555fd8d153650892152a37408cb00590cc5d4d43cb7"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-resource-observation.ts",
+      "sha256": "1e064b354bb62ab2be757a3460d69cc566ed752565c98d6ddf0a9b8848f7ba45"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts",
+      "sha256": "57a571026060c5bcc4de0ffb1fc4c150905e533aee3a629e65fe78fda51b481a"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.ts",
+      "sha256": "bccaa55df73277a1bcc57875452c013d1582d86f16a21fa56cc6e423beec672c"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
+      "sha256": "dc91084018a571dd2eed438878ab852182eb35594caf5ab24221561f5624b362"
+    }
+  ],
+  "limitations": [
+    "Dedicated browser only: publication and editing. Manual authentication window and session-check transport remain separate pending observations.",
+    "Browser CPU is a measured lower bound; short-lived processes and remote/GPU resource consumption are unavailable. RSS includes shared pages and is a sampled peak. Body-byte measurements may be incomplete; request size count is retained.",
+    "No real OLX publication, remote login or external request was performed. Operational collector contains no synthetic events from the fixture.",
+    "Scope remains global per product because receipts do not carry an authorized per-card or per-run identity."
+  ]
+}

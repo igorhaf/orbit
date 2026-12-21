@@ -275,6 +275,7 @@ export function withOperationalVerdict(state) {
     findings: verified ? runtime.findings.filter(finding => finding.code !== 'live-plugin-state') : runtime.findings }));
   const globalFindings = [...state.globalFindings];
   if (!verified) globalFindings.push({ status: state.runtimeHealth.status === 'divergent' ? 'BLOCK' : 'NOT_VERIFIED', code: 'local-runtime-health', count: null });
+  if (state.planningMap && state.planningMap.status !== 'aligned') globalFindings.push({status:state.planningMap.status==='divergent'?'BLOCK':state.planningMap.status==='stale'?'WARN':'NOT_VERIFIED',code:'planning-project-map',count:state.planningMap.activeChanges??null});
   if (state.observabilityProbe && state.observabilityProbe.ok !== true)
     globalFindings.push({ status: 'NOT_VERIFIED', code: 'requested-observability-unavailable', count: null });
   const status = aggregate([...globalFindings, ...runtimes.flatMap(runtime => runtime.findings)]);
@@ -326,7 +327,12 @@ export async function execute(command, args, context) {
     }
     if (liveHealth) {
       const { withRuntimeHealth } = await import('./runtime-health.mjs');
-      receipt = withOperationalVerdict(await withRuntimeHealth(receipt, context.root, context.config));
+      receipt = await withRuntimeHealth(receipt, context.root, context.config);
+      if(receipt.runtimes.some(item=>['dev','prod'].includes(item.id))&&['dev','prod'].every(id=>context.config.runtimes.some(item=>item.id===id))){
+        try{const {execute:inspectPlanningMap,summarizePlanningMap}=await import('./planning-map.mjs');receipt.planningMap=summarizePlanningMap(await inspectPlanningMap('planning-map',[],context));}
+        catch{receipt.planningMap={status:'unavailable',authority:'local-database-and-explicit-config'};}
+      }
+      receipt = withOperationalVerdict(receipt);
     }
     if(record)receipt.telemetry=await observeArchitecture(context,psrObservation(receipt),{actorBootstrap,actorEmail},Date.now()-started);
     return receipt;

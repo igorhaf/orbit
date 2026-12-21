@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "initial": {
+    "current": 22,
+    "stale": 7,
+    "sourceReferences": 10,
+    "uniqueReviewGroups": 8,
+    "avoidedRepeatedSourceReviews": 2,
+    "unavailableGroups": 0
+  },
+  "technicalPlan": {
+    "current": 23,
+    "stale": 6,
+    "sourceReferences": 10,
+    "uniqueReviewGroups": 4,
+    "avoidedRepeatedSourceReviews": 6,
+    "unavailableGroups": 0
+  },
+  "technical": [
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 87,
+      "digest": "2ce6f98b4f6823acd09d8f2504cec67332c0d96906e0715ca56d38d2c1f6d38f",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/2ce6f98b4f6823acd09d8f2504cec67332c0d96906e0715ca56d38d2c1f6d38f.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 105,
+      "digest": "ede0674e0d25fdf4962905299c0849ec8c7b0099d6ab7bf0deb14de21edb760d",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/ede0674e0d25fdf4962905299c0849ec8c7b0099d6ab7bf0deb14de21edb760d.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 111,
+      "digest": "5d16acdd40a6cb3c19d9ece2dc190117d5f124ec7014a737e3ba719a41193a97",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/5d16acdd40a6cb3c19d9ece2dc190117d5f124ec7014a737e3ba719a41193a97.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/scaffold-inventory",
+      "revision": 82,
+      "digest": "7dcbd118a27ae8bf81d82fdf48c3f171c50a0553a1c68738ccd33f44f2b0cc62",
+      "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/7dcbd118a27ae8bf81d82fdf48c3f171c50a0553a1c68738ccd33f44f2b0cc62.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+      "revision": 91,
+      "digest": "b8badf0df552d27543c880b7de75714f14a27f8f65cf97581a13f400e5655787",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/b8badf0df552d27543c880b7de75714f14a27f8f65cf97581a13f400e5655787.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/structural-diff",
+      "revision": 64,
+      "digest": "bb599c03e88a7b49e6e4bd3292e3e1303672b06962baf1ed3a4030e8fc9ac93c",
+      "path": "Data Doc/Knowledge Records/shared/structural-diff/bb599c03e88a7b49e6e4bd3292e3e1303672b06962baf1ed3a4030e8fc9ac93c.json",
+      "status": "reviewed"
+    }
+  ],
+  "functional": [
+    {
+      "runtime": "dev",
+      "path": "Data Doc/Knowledge Records/dev/functional-catalog/e5506c54e7a0fa16f33959c7220c606041d7dca858743d713b1753f2e07b0af8.json",
+      "revision": 102,
+      "digest": "e5506c54e7a0fa16f33959c7220c606041d7dca858743d713b1753f2e07b0af8",
+      "sources": 99,
+      "context": 1
+    },
+    {
+      "runtime": "prod",
+      "path": "Data Doc/Knowledge Records/prod/functional-catalog/c874ab96752312b360ece4ec1fb606d74781f501eb8250b5ccccaff887704f0c.json",
+      "revision": 106,
+      "digest": "c874ab96752312b360ece4ec1fb606d74781f501eb8250b5ccccaff887704f0c",
+      "sources": 84,
+      "context": 5
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/473a3eb638d732fad2da3f2d1c0388df8cb245c6075f34093ccde514ba4a0eba.json",
+      "revision": 100,
+      "digest": "473a3eb638d732fad2da3f2d1c0388df8cb245c6075f34093ccde514ba4a0eba",
+      "sources": 26,
+      "context": 5
+    },
+    {
+      "runtime": "rumo",
+      "path": "Data Doc/Knowledge Records/rumo/functional-catalog/f48ca2478d1ce053f3e567e270bb9433ea2a959fc78a2ebbf1f6d162154b3da6.json",
+      "revision": 101,
+      "digest": "f48ca2478d1ce053f3e567e270bb9433ea2a959fc78a2ebbf1f6d162154b3da6",
+      "sources": 56,
+      "context": 5
+    }
+  ],
+  "finalPlan": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  }
+}

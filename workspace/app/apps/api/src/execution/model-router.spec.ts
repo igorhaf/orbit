@@ -32,10 +32,12 @@ test('Without verified profiles use the live provider default and retain unknown
 test('Escalation requires a persisted capacity failure for the same material and config',()=>{
   const first=resolveExecutionModel(base);
   const attempt:ModelCapacityAttempt={id:'7b727d7b-b1f0-4d14-9d34-ad117cce0123',status:'failed',model:'small',route:first,plan:null,usage:{schemaVersion:1,capacityFailure:{kind:'context_window_exceeded',source:'codex_error_event',evidence:'provider_code'}},decisionHash:'a'.repeat(64),promptHash:'prompt',requestedConfigHash:'config'};
-  assert.equal(priorModelCapacityEvidence([attempt],'different','config'),undefined);
-  assert.equal(priorModelCapacityEvidence([{...attempt,status:'success'}],'prompt','config'),undefined);
-  assert.equal(priorModelCapacityEvidence([{...attempt,usage:null}],'prompt','config'),undefined);
-  const evidence=priorModelCapacityEvidence([attempt],'prompt','config');assert.ok(evidence);
+  assert.equal(priorModelCapacityEvidence([attempt],'different','config',policy),undefined);
+  assert.equal(priorModelCapacityEvidence([{...attempt,status:'success'}],'prompt','config',policy),undefined);
+  assert.equal(priorModelCapacityEvidence([{...attempt,usage:null}],'prompt','config',policy),undefined);
+  assert.equal(priorModelCapacityEvidence([attempt],'prompt','config',{...policy,minimumTier:2}),undefined);
+  assert.equal(priorModelCapacityEvidence([{...attempt,route:{...first,policyHash:'a'.repeat(64)}}],'prompt','config',policy),undefined);
+  const evidence=priorModelCapacityEvidence([attempt],'prompt','config',policy);assert.ok(evidence);
   const next=resolveExecutionModel({...base,capacityEvidence:evidence});assert.equal(next.selected,'large');assert.equal(next.strategy,'capacity_escalation');assert.equal(next.escalation?.runId,attempt.id);
   assert.equal(resolveExecutionModel({...base,requested:'small',capacityEvidence:evidence}).strategy,'manual');
   assert.throws(()=>resolveExecutionModel({...base,catalog:[option('small')],capacityEvidence:evidence}),/maior janela/);

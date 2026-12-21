@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T10:31:57.662434+00:00",
+  "base": "main d2c63cd9 dirty",
+  "sources": {
+    "packages/orbit-core/src/plugins/card-layouts.spec.ts": "5423e3fe5163cc0a3249dce22e84dea60e851cd0d567b4176d870d67a80dc1dd",
+    "packages/orbit-core/src/plugins/card-layouts.ts": "7c80ff7310d8137a71ababc2796509e14a436ae7c4897277ebe271699b382d4c",
+    "packages/orbit-core/src/adapters/card-layouts.ts": "624b5ce171c73ad1b8ca8cba470d098342b9871a35339f5d75ba054311409f8e",
+    "packages/orbit-core/src/api/card-layouts.controller.ts": "90d584ee8fb6a18a17123fb8dc711e739af6a20be5d6c4a8a512770431308d41",
+    "packages/orbit-core/src/application/card-layouts.ts": "6749592abb68dc2444d81c7abe14c09f590c3255d3025f7447fcb2d4915044cb",
+    "packages/orbit-core/src/domain/card-layouts.ts": "7397f5af4f770c94df9d546f36525ef22094d8e33f9751169b6ddec15404a86b",
+    "packages/orbit-core/src/infrastructure/card-layouts.ts": "aa67919157acec9b65b31492d6192506a669454472316fc734258f0ec13f44aa",
+    "packages/orbit-core/src/ports/card-layouts.ts": "a23da8f6f4f6bc966eaec8c6da28c895e3dbc0d32ded4a60373975dedf5be41f",
+    "workspace/app/apps/api/src/adapters/card-layouts.ts": "e19732f6f1c45414e8862dd438aa2e57e28b676bcfdf7dcca1d7f94926528566",
+    "workspace/app/apps/api/src/infrastructure/project-card-layouts.ts": "ff79a7ef157e0f93c23bbfac6d89a09688bf8d0b176e784a9cf5e64ceae226f9",
+    "packages/orbit-core/src/execution/execution.service.ts": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+    "tools/orbit/dependency-cycles.mjs": "df16d26fd80289a76774f169c49a038f607d518625504c9343279eb715a307e9",
+    "forge/app/apps/api/src/main.ts": "1a574ecba42999a904c3e9121db07958ae7da737a21d504cc86980c6cccd4fd1",
+    "workspace/app/apps/api/src/main.ts": "65752ef56dbcfa37d0c321ed2c63665fdd6bd42394ab48af9251d29a47a29b14",
+    "products/gastro-oceanica/app/apps/api/src/main.ts": "ab8cc428985c4409459ab4b4ba9a612f4a58d046d9467bc3610a1f8796f27280",
+    "products/rumo/app/apps/api/src/main.ts": "9d9ca45517218fa83b84416fc3647456732961075583727c02b3ee1dba8059e2"
+  },
+  "previous": {
+    "core": "a07e9c680b3d2167e3df7912f8ded99912be76f6b669d6539ade8db9efd494e3",
+    "workspace": "94b42343a11bae51bbabd8334bf72de690181d5e335a7a30e8e18b1a86f05ed3"
+  },
+  "versions": "1.19.303 intermediária rejeitada por cinco arestas entre a aplicação e o adaptador. 1.19.304 introduz CardExecutionGuard e vincula a instância existente de cada host.",
+  "checks": {
+    "forge": {
+      "pass": 48,
+      "fail": 0,
+      "skipped": 0
+    },
+    "workspace": {
+      "pass": 76,
+      "fail": 0,
+      "skipped": 1
+    },
+    "rumo": {
+      "pass": 48,
+      "fail": 0,
+      "skipped": 0
+    },
+    "gastro-oceanica": {
+      "pass": 46,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "skip": "O caso de recusa de Codex IDE para produtos é inaplicável ao Workspace de engenharia.",
+  "pg": [
+    {
+      "extended": false,
+      "writes": 1,
+      "history": 2,
+      "aiOverride": false,
+      "fieldsPreserved": true
+    },
+    {
+      "extended": true,
+      "writes": 1,
+      "history": 2,
+      "aiOverride": false,
+      "fieldsPreserved": true
+    }
+  ],
+  "method": "PostgreSQL descartável. Referências mínimas, tabelas de layout de 073–075 e migração 224. A segunda execução acrescentou 231 e 244. Dois escritores na mesma revisão e tentativa posterior de sugestão por IA.",
+  "paired": [
+    {
+      "app": "forge",
+      "cards": 100,
+      "equal": true,
+      "before": 200,
+      "after": 1
+    },
+    {
+      "app": "workspace",
+      "cards": 100,
+      "equal": true,
+      "before": 300,
+      "after": 1
+    },
+    {
+      "app": "products/rumo",
+      "cards": 100,
+      "equal": true,
+      "before": 200,
+      "after": 1
+    },
+    {
+      "app": "products/gastro-oceanica",
+      "cards": 100,
+      "equal": true,
+      "before": 200,
+      "after": 1
+    }
+  ],
+  "workload": "100 cartões e 100 impactos por ambiente em ordem inversa, tipo e campo com selo. Mesmo conjunto fornecido à versão anterior transpilada e à nova versão compilada. Comparação profunda do resultado e contagem de registry.list(). Sem acesso externo ao Forge, sem dados operacionais."
+}

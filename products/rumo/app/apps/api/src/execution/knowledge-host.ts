@@ -2,7 +2,7 @@ import type {KnowledgeSemanticAdvisory} from './knowledge-semantic-port';
 import type {KnowledgeSemanticCandidates} from './knowledge-semantics';
 import {canonicalContextJson,hashContextValue,hashContextText,type ContextManifest,type ContextObject,type ContextSource,type ContextManifestIdentity} from './context-manifest';
 import {ProjectRegistry,type Project,type DemandKnowledgeIdentity,stringList,projectReferenceDeclarations} from './project-registry';
-import {redactContext} from './security';
+
 import {compilerPolicyForEnvironment} from '../application/context-compiler-policy';
 import type {ContextCompilerPolicy} from './context-compiler';
 import {defaultKnowledgeRetrievalPolicy,type KnowledgeCandidate,type KnowledgeRetrievalPolicy,type SemanticSelection,knowledgeQueryFromCard,knowledgeCompileInputs,knowledgeRetrievalMetadata} from '../application/knowledge-retrieval';
@@ -19,7 +19,7 @@ import type {AgentKnowledgeSelector} from './agent-resolution-policy';
 import type {AgentKnowledgeEvidence} from './agent-resolution';
 import type {KnowledgeRevisionComparison} from './knowledge-consistency';
 
-export type KnowledgeHostOptions={projects:ProjectRegistry;project:Project;user:string;workspaceId?:string|null;permissions:string[];signal?:AbortSignal;demand?:DemandKnowledgeIdentity;comparisonBaselines?:ReadonlyMap<string,string>;comparisonAdvisory?:(candidates:KnowledgeSemanticCandidates)=>Promise<KnowledgeSemanticAdvisory>};
+export type KnowledgeHostOptions={redactText:(value:string)=>string;projects:ProjectRegistry;project:Project;user:string;workspaceId?:string|null;permissions:string[];signal?:AbortSignal;demand?:DemandKnowledgeIdentity;comparisonBaselines?:ReadonlyMap<string,string>;comparisonAdvisory?:(candidates:KnowledgeSemanticCandidates)=>Promise<KnowledgeSemanticAdvisory>};
 export type KnowledgeCandidateCatalog={schemaVersion:1;policyId:'orbit-knowledge-catalog/1';policyHash:string;catalogHash:string;candidates:KnowledgeCandidate[];graph?:KnowledgeGraph;functionalGraph?:{status:'current'|'unavailable';recordDigest?:string;entities?:number;relations?:number};semanticSourceIds?:string[];unavailableReviewedRecords?:string[];revisionComparisons?:KnowledgeRevisionComparison[];revisionAdvisories?:KnowledgeSemanticAdvisory[]};
 const active=(signal?:AbortSignal)=>{if(signal?.aborted)throw new Error('Preparação do conhecimento interrompida.');};
 const semantic=(source:ContextSource)=>Object.fromEntries(Object.entries(source).filter(([key])=>key!=='observedAt'));
@@ -142,7 +142,7 @@ export async function prepareKnowledgeCandidates(options:KnowledgeHostOptions):P
   // Unauthorized resources affect neither result bodies nor public counts.
   if(required.some(permission=>!options.permissions.includes(permission)))continue;
   const source={...projects.documentSource(project,document,user,scope,'knowledge_candidate'),version:'sha256:'+document.hash,required:false,trust:'documental' as const,selectionReason:'knowledge_retrieval_candidate'};
-  candidates.push({source,text:redactContext(document.body),authorizationPolicy:configured.id+':'+policyHash});
+  candidates.push({source,text:options.redactText(document.body),authorizationPolicy:configured.id+':'+policyHash});
   references.set('document:'+reference,source.id);
  }
  const declaredReferences=new Map((configured.projectReferences??[]).map(reference=>[reference.path,reference.categories]));
@@ -151,7 +151,7 @@ export async function prepareKnowledgeCandidates(options:KnowledgeHostOptions):P
   if(selected.text===null)throw new Error('Arquivo configurado para recuperação indisponível.');
   const categories=declaredReferences.get(path);
   const source={...selected.source,version:'sha256:'+String(selected.source.provenance?.rawHash),...(categories?{provenance:{...selected.source.provenance,projectReferenceKinds:categories}}:{})};
-  candidates.push({source,text:redactContext(selected.text),authorizationPolicy:configured.id+':'+policyHash});
+  candidates.push({source,text:options.redactText(selected.text),authorizationPolicy:configured.id+':'+policyHash});
   references.set('file:'+path,selected.source.id);
  }
  if(options.permissions.includes('filesystem.read'))for(const reference of configured.records??[]){
@@ -177,7 +177,7 @@ export async function prepareKnowledgeCandidates(options:KnowledgeHostOptions):P
    const overviewSource={...selectedOverview.source,version:'sha256:'+expected.hash,provenance:{...selectedOverview.source.provenance,
     knowledgeRecordReference:reference,knowledgeRecordDigest:current.record.digest,knowledgeRecordRevision:current.record.revision,knowledgeRecordAuthority:current.record.authority}};
    const previous=candidates.findIndex(candidate=>candidate.source.id===overviewSource.id);
-   const candidate={source:overviewSource,text:redactContext(selectedOverview.text),authorizationPolicy:configured.id+':'+policyHash};
+   const candidate={source:overviewSource,text:options.redactText(selectedOverview.text),authorizationPolicy:configured.id+':'+policyHash};
    if(previous>=0)candidates[previous]=candidate;else candidates.push(candidate);
    references.set('file:'+path,overviewSource.id);
   }

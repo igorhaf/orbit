@@ -1,6 +1,6 @@
 {
   "name": "@orbit/cards-source",
-  "version": "1.2.21",
+  "version": "1.2.25",
   "private": true,
   "description": "AI-independent base Cards plugin and Workspace card specialization.",
   "files": [
@@ -137,6 +137,56 @@
       {
         "source": "src/card-types-base.ts",
         "target": "apps/api/src/plugins/card-types-base.ts"
+      },
+      {
+        "source": "src/card-type-policy.ts",
+        "target": "apps/api/src/domain/card-type-policy.ts"
+      },
+      {
+        "source": "src/card-types-host.ts",
+        "target": "apps/api/src/plugins/card-types-host.ts"
+      },
+      {
+        "source": "src/card-types.controller.ts",
+        "target": "apps/api/src/plugins/card-types.controller.ts"
+      },
+      {
+        "source": "src/workspace-reconciliation-label-policy.ts",
+        "target": "apps/api/src/domain/workspace-reconciliation-label-policy.ts",
+        "runtimes": [
+          "prod"
+        ]
+      },
+      {
+        "source": "src/workspace-reconciliation-labels.ts",
+        "target": "apps/api/src/plugins/workspace-reconciliation-labels.ts",
+        "runtimes": [
+          "prod"
+        ]
+      },
+      {
+        "source": "src/adapters/card-links.ts",
+        "target": "apps/api/src/plugins/adapters/card-links.ts"
+      },
+      {
+        "source": "src/api/card-links.controller.ts",
+        "target": "apps/api/src/plugins/api/card-links.controller.ts"
+      },
+      {
+        "source": "src/application/card-links.ts",
+        "target": "apps/api/src/plugins/application/card-links.ts"
+      },
+      {
+        "source": "src/domain/card-links.ts",
+        "target": "apps/api/src/plugins/domain/card-links.ts"
+      },
+      {
+        "source": "src/infrastructure/card-links.ts",
+        "target": "apps/api/src/plugins/infrastructure/card-links.ts"
+      },
+      {
+        "source": "src/ports/card-links.ts",
+        "target": "apps/api/src/plugins/ports/card-links.ts"
       }
     ]
   }

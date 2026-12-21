@@ -25,7 +25,7 @@ test('conversion defaults description to the task title, retains deadline and li
       return {board_id:board,archived_at:null};
     },
     pool:{connect:async()=>({
-      query:async(sql:string,params:unknown[]=[])=>{calls.push({sql,params});return {rows:sql.includes('SELECT id FROM checklist_items')?[{id:itemId}]:sql.includes('INSERT INTO cards(')?[{id:child,title:params[1],description:params[2],due_date:params[3]}]:[]}},
+      query:async(sql:string,params:unknown[]=[])=>{calls.push({sql,params});return {rows:sql.includes('SELECT * FROM checklist_items')?[{id:itemId,card_id:parent,checklist_id:checklist,text:'Ship feature',due_date:deadline}]:sql.includes('INSERT INTO cards(')?[{id:child,title:params[1],description:params[2],due_date:params[3]}]:[]}},
       release:()=>undefined,
     })},
   } as unknown as Db;

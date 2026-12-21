@@ -7,7 +7,7 @@ import {cardContextsPrompt} from '../application/card-context-material';
 import type {CardContextReader} from '../ports/card-context-reader';
 import {AgentRegistry,Project,ProjectRegistry,SkillRegistry,stringList,ContextSelectionScope} from './project-registry';
 import {ExecutionConfig} from './types';
-import {safePath,redact,redactContext} from './security';
+import type {ExecutionResourceSecurity} from '../ports/execution-resource-security';
 import {ContextSource,hashContextText,hashContextValue} from './context-manifest';
 import {compilationMetadata,type ContextCompileBlock,type ContextCompilerPolicy} from './context-compiler';
 import {compileWithCompaction,contextCompactionForManifest} from '../application/context-compactor';
@@ -18,14 +18,14 @@ import {orbitArchitecturePrompt} from '../orbit-architecture-prompt';
 import type {MemorySelection,OperationalMemoryReader} from '../ports/operational-memory';
 
 export class ContextBuilder {
-  constructor(private db:DatabasePort,private projects:ProjectRegistry,private knowledgeRuntime:KnowledgeRuntime,private operationalMemory:OperationalMemoryReader,private cardContexts:CardContextReader,private readCompilerPolicy:()=>ContextCompilerPolicy|null,private observations:ContextOperationObserver){}
+  constructor(private db:DatabasePort,private projects:ProjectRegistry,private knowledgeRuntime:KnowledgeRuntime,private operationalMemory:OperationalMemoryReader,private cardContexts:CardContextReader,private readCompilerPolicy:()=>ContextCompilerPolicy|null,private observations:ContextOperationObserver,private resourceSecurity:ExecutionResourceSecurity){}
   async build(project:Project,config:ExecutionConfig,card:{id:string;title:string;description:string;card_revision?:number;workspace_id?:string},user:string,scope:ContextSelectionScope&{compilerPolicy?:ContextCompilerPolicy|null;knowledgePolicy?:KnowledgeRetrievalPolicy|null;memorySelection?:MemorySelection|null;semanticSelection?:ReturnType<typeof semanticSelectionForManifest>;compactionSelection?:ReturnType<typeof contextCompactionForManifest>;observationRunId?:string}={workspaceId:card.workspace_id}){
     return this.observations.resolution({projectId:project.id,queue:'card_runs',cardId:card.id,cardRevision:card.card_revision,runId:scope.observationRunId},()=>this.resolve(project,config,card,user,scope));
   }
   private async resolve(project:Project,config:ExecutionConfig,card:{id:string;title:string;description:string;card_revision?:number;workspace_id?:string},user:string,scope:ContextSelectionScope&{compilerPolicy?:ContextCompilerPolicy|null;knowledgePolicy?:KnowledgeRetrievalPolicy|null;memorySelection?:MemorySelection|null;semanticSelection?:ReturnType<typeof semanticSelectionForManifest>;compactionSelection?:ReturnType<typeof contextCompactionForManifest>;observationRunId?:string}={workspaceId:card.workspace_id}){
     const compilerPolicy=scope.compilerPolicy===undefined?this.readCompilerPolicy():scope.compilerPolicy;
     const knowledgePolicy=scope.knowledgePolicy===undefined?knowledgePolicyFromHost(compilerPolicy):scope.knowledgePolicy;
-    const redactMaterial=compilerPolicy?redactContext:redact;
+    const redactMaterial=compilerPolicy?this.resourceSecurity.redactContext:this.resourceSecurity.redact;
     const fatalWarnings=project.contextWarnings??project.warnings;
     if(fatalWarnings.length)throw new Error('Corrija a configuração do projeto: '+fatalWarnings.join('; '));
     if(project.config.require_write_scope===true&&config.context.write_scope===undefined)throw new Error('Este projeto exige um escopo de arquivos por demanda.');
@@ -111,7 +111,7 @@ export class ContextBuilder {
       const current=await this.cardContexts.revalidate(reference.id,user);
       if(!current||current.card_revision!==reference.card_revision||current.title!==reference.title||current.description!==reference.description)throw new Error('Um cartão relacionado mudou durante a composição do contexto.');
     }
-    const retrieval=knowledgePolicy?await prepareProjectKnowledge({knowledgeRuntime:this.knowledgeRuntime,projects:this.projects,project,user,scope:{...sources[0].scope,queue:'card_runs',runId:scope.observationRunId??'pending',cardId:card.id,cardRevision:card.card_revision??null,executor:resolvedExecutor,executionType:'card_execution'},permissions:config.permissions,compilerPolicy,policy:knowledgePolicy,card,db:this.db,semanticSelection:scope.semanticSelection}):null;
+    const retrieval=knowledgePolicy?await prepareProjectKnowledge({redactText:this.resourceSecurity.redactContext,knowledgeRuntime:this.knowledgeRuntime,projects:this.projects,project,user,scope:{...sources[0].scope,queue:'card_runs',runId:scope.observationRunId??'pending',cardId:card.id,cardRevision:card.card_revision??null,executor:resolvedExecutor,executionType:'card_execution'},permissions:config.permissions,compilerPolicy,policy:knowledgePolicy,card,db:this.db,semanticSelection:scope.semanticSelection}):null;
     if(retrieval){mergeKnowledgeSources(sources,retrieval.sources);compileBlocks.push(...retrieval.blocks);}
     const configuration:Record<string,import('./context-manifest').ContextJson>={executionConfigHash:hashContextValue({...config,executor:resolvedExecutor}),projectConfigurationHash:hashContextValue(project.config),workingDirectory:config.working_directory,writeScope:config.context.write_scope??null,permissions:config.permissions,skills,rules,knowledge,...(omittedDefaultSkills.length?{omittedDefaultSkills}:{})};
     sources.push(this.projects.contextSource(project,user,scope,{id:'execution:configuration',type:'configuration',origin:'execution_configuration',resourceId:card.id,version:'1',contentHash:hashContextValue(configuration),availability:'available',required:true,selectionReason:'effective_execution_configuration',dependencies:[],trust:'observation'}));
@@ -137,6 +137,6 @@ export class ContextBuilder {
       prompt=compilation.text;configuration.contextCompilation=compilationMetadata(compilation);
       if(retrieval)configuration.knowledgeRetrieval={...retrieval.metadata,...knowledgeRetrievalMetadata(retrieval.result,compilation)};
     }
-    return {prompt,resources,skills,sources,assemblyPolicy:compilerPolicy?'orbit-context-compiler/1':'orbit-context-builder/1',configuration,...(compilation?{compilation}:{}),workingDirectory:await safePath(project.root,config.working_directory,'directory'),executor:resolvedExecutor};
+    return {prompt,resources,skills,sources,assemblyPolicy:compilerPolicy?'orbit-context-compiler/1':'orbit-context-builder/1',configuration,...(compilation?{compilation}:{}),workingDirectory:await this.resourceSecurity.safePath(project.root,config.working_directory,'directory'),executor:resolvedExecutor};
   }
 }

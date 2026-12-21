@@ -130,9 +130,32 @@ export function impactObservation(result) {
   if(behavior)Object.assign(counters,{classifiedBehaviorChanges:structural.summary.behavioralChanges,unclassifiedBehaviorChanges:structural.summary.behaviorUnclassified,conditionChanges:behavior.conditions,returnChanges:behavior.returns,errorHandlingChanges:behavior.errors,callChanges:behavior.calls,assignmentChanges:behavior.assignments,asyncControlChanges:behavior.asyncControl});
   const semantic=structural?.summary?.semanticAnalysis;
   if(semantic)Object.assign(counters,{semanticResolvedSymbols:semantic.proved,semanticEquivalentSymbols:semantic.equivalent,semanticChangedSymbols:semantic.proved-semantic.equivalent,semanticReviewRequired:semantic.reviewRequired,semanticGuardProofs:semantic.guardProofs,semanticPartitionCases:semantic.partitionCases,semanticEvaluatedCases:semantic.evaluatedCases,semanticReviewGroups:semantic.reviewGroups,semanticAvoidedReviews:semantic.avoidedReviews,structuralPairsParsed:semantic.parsedPairs,structuralPairsReused:semantic.reusedPairs});
+  const relocationCounters=semantic&&boundedResource(semantic.relocationGroups)&&boundedResource(semantic.relocationReviewSites)
+    ? {semanticRelocationGroups:semantic.relocationGroups,semanticRelocationReviewSites:semantic.relocationReviewSites}
+    : undefined;
+  const semanticDetails=semantic&&relocationCounters?{
+    semanticSignatureOnlyReviews:semantic.signatureOnlyReviews,semanticSignatureReviews:semantic.signatureReviewRequired,semanticScopedBodyProofs:semantic.scopedBodyProofs,
+    semanticExactMemberRelocations:semantic.relocationBasis?.['exact-member-declaration'],semanticNamedBodyRelocations:semantic.relocationBasis?.['identical-named-body'],semanticMemberBodyRelocations:semantic.relocationBasis?.['identical-member-body'],semanticBindingCandidatesObserved:semantic.bindingCandidatesObserved,
+  }:null;
+  const semanticDetailCounters=semanticDetails&&Object.values(semanticDetails).every(boundedResource)?semanticDetails:undefined;
+  const target=semantic?.moduleTargets;
+  const moduleTargetDetails=target&&semanticDetailCounters?{
+    ...(target.namedReexportSites===undefined?{}:{
+      semanticModuleNamedReexportSites:target.namedReexportSites,semanticModuleReexportCycleSites:target.reexportCycleSites,
+      semanticModuleReexportLimitedSites:target.reexportLimitedSites,semanticModuleChangedOriginAliases:target.changedOriginAliases,
+      semanticModuleReexportTargetsRead:target.reexportTargetsRead,
+    }),
+    semanticModuleAliases:target.relativeAliases,semanticModuleSites:target.sourceSites+target.destinationSites,
+    semanticModuleResolvedSites:target.resolvedSites,semanticModuleAmbiguousSites:target.ambiguousSites,semanticModuleUnavailableSites:target.unavailableSites,semanticModuleLimitedSites:target.limitedSites,
+    semanticModuleDirectExportSites:target.directExportSites,semanticModuleUnconfirmedExportSites:target.unconfirmedExportSites,
+    semanticModuleIdenticalAliases:target.identicalContentAliases,semanticModuleChangedAliases:target.changedContentAliases,semanticModuleMixedAliases:target.mixedContentAliases,semanticModuleUnresolvedAliases:target.unresolvedAliases,
+    semanticModuleSameSpecifierChangedAliases:target.sameSpecifierChangedContentAliases,
+    semanticModulePhysicalTargetsRead:target.physicalTargetsRead,semanticModuleUniqueTargetContents:target.uniqueTargetContents,semanticModuleReusedTargetContents:target.reusedTargetContents,
+  }:null;
+  const moduleTargetCounters=moduleTargetDetails&&Object.values(moduleTargetDetails).every(boundedResource)?moduleTargetDetails:undefined;
   const summary=result.knowledgeImpact?.summary;
   const projectionCounters={pceDependencyEdges:Array.isArray(result.dependencyTrace)?result.dependencyTrace.length:null,pceKnowledgeConflicts:result.knowledgeImpact?.status==='observed'&&summary?summary.stale+summary.missing:null};
-  return {component:'da',phase:semantic?'semantic_impact_analyzed':behavior?'behavioral_impact_analyzed':structural?'structural_impact_analyzed':'impact_analyzed',status:result.conservative||structural&&structural.status!=='analyzed'?'partial':'recorded',runtimeId:null,referenceHash:digest({files:result.files,impactedFiles:result.impactedFiles,structural:structural?digest(structural):null,counters}),counters,...(result.knowledgeImpact?{projectionCounters}:{})};
+  return {component:'da',phase:semantic?'semantic_impact_analyzed':behavior?'behavioral_impact_analyzed':structural?'structural_impact_analyzed':'impact_analyzed',status:result.conservative||structural&&structural.status!=='analyzed'?'partial':'recorded',runtimeId:null,referenceHash:digest({files:result.files,impactedFiles:result.impactedFiles,structural:structural?digest(structural):null,counters}),counters,...(result.knowledgeImpact?{projectionCounters}:{}),...(relocationCounters?{relocationCounters}:{}),...(semanticDetailCounters?{semanticDetailCounters}:{}),...(moduleTargetCounters?{moduleTargetCounters}:{})};
 }
 
 export function dependencyCycleObservation(result){
@@ -160,16 +183,41 @@ export function operationResources({ start, end, platform }) {
 export async function observeArchitecture(context, data, actor, durationMs, dependencies) {
   const measured = context.readOperationResources?.();
   const { cpu, additional } = measured ? operationResources(measured) : { cpu: {}, additional: {} };
-  const { projectionCounters, ...event } = data;
-  const base = { schemaVersion: 1, eventId: randomUUID(), durationMs, ...event };
+  const { projectionCounters, semanticDetailCounters, moduleTargetCounters, relocationCounters: originalRelocationCounters, ...event } = data;
+  let relocationCounters=originalRelocationCounters;
+  let base = { schemaVersion: 1, eventId: randomUUID(), durationMs, ...event };
   const withCounters = counters => ({ ...base, counters: { ...base.counters, ...counters } });
   const hasCpu = Object.keys(cpu).length > 0;
   const hasAdditional = Object.keys(additional).length > 0;
   const publish = observation => publishForgeObservation(context, 'architecture_observation', observation, actor, dependencies);
 
-  let observation = withCounters({ ...cpu, ...additional, ...projectionCounters });
+  let observation = withCounters({ ...cpu, ...additional, ...projectionCounters, ...relocationCounters, ...semanticDetailCounters, ...moduleTargetCounters });
   let receipt = await publish(observation);
   const unpersisted = {};
+  if (moduleTargetCounters && receipt.reason === 'gateway-http-400') {
+    unpersisted.unpersistedModuleTargetCounters=moduleTargetCounters;
+    observation=withCounters({ ...cpu,...additional,...projectionCounters,...relocationCounters,...semanticDetailCounters });
+    receipt=await publish(observation);
+  }
+  if (semanticDetailCounters && receipt.reason === 'gateway-http-400') {
+    unpersisted.unpersistedSemanticDetailCounters=semanticDetailCounters;
+    if(semanticDetailCounters.semanticSignatureOnlyReviews>0){
+      // The historical semantic invariant counts only body changes. Preserve
+      // the exact structural/behavioral observation instead of changing counts.
+      const semanticNames=['semanticResolvedSymbols','semanticEquivalentSymbols','semanticChangedSymbols','semanticReviewRequired','semanticGuardProofs','semanticPartitionCases','semanticEvaluatedCases','semanticReviewGroups','semanticAvoidedReviews','structuralPairsParsed','structuralPairsReused'];
+      unpersisted.unpersistedSemanticCounters=Object.fromEntries(semanticNames.map(name=>[name,base.counters[name]]));
+      unpersisted.unpersistedRelocationCounters=relocationCounters;
+      base={...base,phase:'behavioral_impact_analyzed',counters:Object.fromEntries(Object.entries(base.counters).filter(([name])=>!semanticNames.includes(name)))};
+      relocationCounters=undefined;
+    }
+    observation=withCounters({ ...cpu,...additional,...projectionCounters,...relocationCounters });
+    receipt=await publish(observation);
+  }
+  if (relocationCounters && receipt.reason === 'gateway-http-400') {
+    observation = withCounters({ ...cpu, ...additional, ...projectionCounters });
+    receipt = await publish(observation);
+    unpersisted.unpersistedRelocationCounters = relocationCounters;
+  }
   if (projectionCounters && receipt.reason === 'gateway-http-400') {
     observation = withCounters({ ...cpu, ...additional });
     receipt = await publish(observation);

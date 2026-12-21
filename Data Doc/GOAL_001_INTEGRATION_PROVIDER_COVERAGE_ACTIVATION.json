@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T11:21:05.362471+00:00",
+  "implementationEvidence": "Data Doc/GOAL_001_INTEGRATION_PROVIDER_COVERAGE_EVIDENCE.json",
+  "ownership": {
+    "reviewed": 46,
+    "pending": []
+  },
+  "coreGate": {
+    "status": "passed",
+    "commands": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-architecture-cycles",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "telemetry": {
+      "status": "recorded",
+      "eventId": "ba6991a4-7b85-404a-a393-e1e7b52ebe55",
+      "observation": {
+        "schemaVersion": 1,
+        "eventId": "ba6991a4-7b85-404a-a393-e1e7b52ebe55",
+        "durationMs": 80877,
+        "component": "validation",
+        "phase": "core_validation_observed",
+        "status": "recorded",
+        "runtimeId": null,
+        "referenceHash": "5a937756f8614a41a6746a93b4eda0a0e56217f3a702fafdb0433c6b6892f9ac",
+        "counters": {
+          "validationChecksPlanned": 7,
+          "validationChecksExecuted": 7,
+          "validationChecksPassed": 7,
+          "validationChecksFailed": 0,
+          "validationChecksCached": 0,
+          "validationChecksBlocked": 0,
+          "validationApprovals": 1,
+          "validationFailures": 0,
+          "validationImpediments": 0,
+          "cliCpuUserMicros": 2011636,
+          "cliCpuSystemMicros": 266008,
+          "cliFilesystemInputs": 0,
+          "cliFilesystemOutputs": 8,
+          "cliPeakRssKiB": 346564
+        }
+      }
+    },
+    "testCounts": {
+      "passed": 604,
+      "failed": 0,
+      "skipped": 4
+    },
+    "initialAttempt": "Sete comandos passaram, mas o gate recusou aprovação por alteração concorrente da revisão de propriedade. Reexecutado com as fontes estáveis."
+  },
+  "dsr": {
+    "spec": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V67.json",
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "discrepancies": []
+  },
+  "signedOam": {
+    "ok": true,
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "registryCoverage": {
+      "nodes": 136,
+      "nodesWithDeclaredEventBindings": 54,
+      "nodesWithObservedBoundEvents": 31,
+      "relations": 274,
+      "relationsWithInstrumentedReceipts": 9,
+      "relationsWithObservedReceipts": 7
+    },
+    "newProviderOperationalEvents": 0
+  },
+  "inventory": {
+    "nodes": 4893,
+    "sourceSites": 198,
+    "distinctSources": 65,
+    "cycles": 0,
+    "unresolvedLocalCount": 0,
+    "boundaryGate": "passed"
+  },
+  "projection": {
+    "nodes": 136,
+    "relations": 274,
+    "views": 25
+  },
+  "functionalCatalog": [
+    {
+      "runtime": "dev",
+      "staleRules": 0,
+      "overviewBytes": 59960
+    },
+    {
+      "runtime": "prod",
+      "staleRules": 0,
+      "overviewBytes": 43638
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "staleRules": 0,
+      "overviewBytes": 36905
+    },
+    {
+      "runtime": "rumo",
+      "staleRules": 0,
+      "overviewBytes": 33645
+    }
+  ],
+  "limitations": [
+    "Eventos externos reais não executados; fixture PostgreSQL comprovou persistência e agregação.",
+    "Nenhuma inferência paga; ausência de estimativa de economia de tokens.",
+    "60/67 requisitos principais, §42 permanece parcial."
+  ]
+}

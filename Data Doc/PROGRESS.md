@@ -1982,3 +1982,356 @@ Evidências em `GOAL_001_PLUGIN_OPERATIONS_EVIDENCE.json`, `GOAL_001_PLUGIN_OPER
 Core 1.19.244. A leitura de registros de conhecimento passou a ser injetada por uma porta compartilhada nos quatro hosts. Os contratos de orçamento de assistência e observação editorial foram extraídos dos adaptadores concretos. Os cálculos nutricionais do Rumo passaram ao domínio, mantendo o catálogo e a interface no adaptador. A revisão de 14 grupos arquiteturais está registrada em `GOAL_001_KNOWLEDGE_ACCESS_ROLE_PROPOSALS.json`.
 
 Inventário atual consultado pela CLI com verificações de ciclos e fronteiras aprovadas. Restam 288 fontes em 87 grupos para revisão. TypeScript do Forge e 62 testes focados passaram. A nova rodada de validação integral, atualização dos registros OKE, propriedade e evidências DSR permanece em andamento. A cobertura consolidada continua 59/67 (88,1%). Este checkpoint registra o estado de desenvolvimento enviado ao Git.
+
+
+### 2026-12-20 · Fronteiras de leitura de conhecimento e revisão arquitetural (§4)
+
+Core 1.19.245. A operação de leitura e revalidação de registros versionados foi injetada via `KnowledgeRecordAccess` nas quatro raízes de composição, preservando a validação e o isolamento no adaptador de arquivos. A geração de autorização editorial usa contrato de leitura próprio; os recibos de orçamento de assistência pertencem à porta de IA. As regras determinísticas de cálculo nutricional foram movidas ao domínio do Rumo, com o catálogo TACO no adaptador e a interface existente preservada. A correção posterior removeu uma importação de tipo sem uso apontada pelo lint.
+
+O inventário confirma 4.228 de 4.516 fontes classificadas (93,62%), com 288 fontes em 87 grupos restantes. Foram avaliados 14 grupos e eliminadas 21 ocorrências físicas incompatíveis (15 existentes e seis prospectivas), com gates de ciclos e fronteiras aprovados. O PostgreSQL 18 isolado comprovou recuperação de dependências, escopo de acesso, histórico, revogação e recusa de fontes desatualizadas em dois testes; 62 testes focados, quatro nutricionais e 15 testes de ferramentas passaram. Os quatro catálogos funcionais registram zero regras desatualizadas. Os 46 caminhos de propriedade foram revisados e a inspeção DSR V53 confirmou saúde local alinhada, zero divergências desejadas após recuperação da disponibilidade de leitura Gastro, com quatro fontes OAM disponíveis.
+
+Evidências em `GOAL_001_KNOWLEDGE_ACCESS_EVIDENCE.json`, `GOAL_001_CURRENT_ARCHITECTURE_INVENTORY.json` e `GOAL_001_PROJECTION_DESIRED_STATE_V53.json`. A cobertura principal permanece 59/67 (88,1%).
+
+Gate Core final aprovado com sete comandos, 596 testes aprovados e quatro ignorados, recibo atualizado. OKE revalidado com 29 registros vigentes e zero desatualizado, incluindo quatro catálogos funcionais. A nova inspeção OAM mantém quatro fontes disponíveis, 47 nós instrumentados, 29 observados e sete relações com recibos. Ativação e registros em `GOAL_001_KNOWLEDGE_ACCESS_ACTIVATION.json` e `GOAL_001_KNOWLEDGE_ACCESS_KR_RECEIPT.json`.
+
+A projeção do inventário final foi regenerada, os 25 fluxos conferidos e o gate de aprovação repetido com essa projeção. Sete comandos aprovados, 596 testes aprovados, quatro ignorados. Recibo `GOAL_001_KNOWLEDGE_ACCESS_PROJECTION_RECEIPT.json`.
+
+
+### 2026-12-20 · Configuração de execução, identidade visual e orçamento de prompts (§4)
+
+Core 1.19.247 e Prompts 1.0.51. A validação de configuração de execução utiliza regras de domínio (lista, identificadores, rejeição de credenciais, escopo de escrita e campos permitidos), preservando a tradução dos erros HTTP e a fachada anterior. A identidade visual da instância usa um caso de uso, regras de domínio e porta de persistência, preservando a autorização ROOT, defaults específicos de cada produto, campos e SQL. A conversão de horários normalizados da Alexa foi extraída ao domínio, preservando a representação do protocolo. O orçamento de prompts separa planejamento e validação de catálogo da leitura de histórico e persistência idempotente de recibos por turno. Forge e Rumo usam diretamente as fontes responsáveis e a fachada anterior permanece compatível.
+
+Inventário determinístico com 4.288 de 4.559 fontes classificadas (94,06%), 271 fontes em 83 grupos restantes. Quatro grupos existentes revisados e um novo domínio de orçamento classificado. Gate de ciclos e fronteiras aprovado. 63 testes focados aprovados e um ignorado, lint e TypeScript Forge/Rumo aprovados. A consulta real pública de identidade visual retornou HTTP 200 no Forge, Rumo e Gastro com os seis campos previstos; os testes de autorização e persistência usaram fixtures. Workspace conserva a identidade e composição próprias.
+
+Gate Core aprovou sete comandos e 598 testes, quatro ignorados. Os 46 caminhos de propriedade mantêm revisão vigente. DSR V54 confirmou zero divergências desejadas, saúde alinhada e OAM com quatro fontes disponíveis, 47 nós instrumentados, 29 observados e sete relações com recibos. Quatro catálogos funcionais apresentam zero regras desatualizadas. As evidências estão em `GOAL_001_CONFIGURATION_BRANDING_PROMPT_EVIDENCE.json`, `GOAL_001_CONFIGURATION_BRANDING_PROMPT_ACTIVATION.json` e `GOAL_001_PROJECTION_DESIRED_STATE_V54.json`. Cobertura do Goal permanece 59/67 (88,1%).
+
+OKE revalidado com 29 registros vigentes, zero desatualizado, comprovado em `GOAL_001_CONFIGURATION_BRANDING_PROMPT_KR_RECEIPT.json`.
+
+
+### 2026-12-20 · Recursos dos processos locais do provedor (§42)
+
+Core 1.19.248, Prompts 1.0.52 e Observability 1.0.58. A medição opcional reutiliza o supervisor Linux e `wait4`, mantendo o comando, as proteções de lease e a limpeza de descendentes. O supervisor transmite somente contadores de recursos por descritor privado, não herdado pelo comando. As rotas técnica, de prompts e de assistência recebem um observador de processo, com identidade de run, Card, revisão, agente, modelo e turno quando disponíveis. Um evento por processo, inclusive tentativas de retomada; recepção de recursos incompleta permanece desconhecida. A migração aditiva 336 foi aplicada com checksum nos quatro bancos distintos, com retenção de 30 dias em lotes e índices de correlação.
+
+Chamada real autenticada de assistência de e-mail sintético no Forge retornou HTTP 201. O recibo `provider_process` foi correlacionado ao registro de atividade e observado no OAM com 12.388 ms de duração, 720 ms de CPU em modo usuário, 590 ms de CPU de sistema, pico de RSS de 218.952 KiB e 286.696/30.816 operações de entrada/saída de sistema de arquivos. O maior RSS é agregado por máximo, e as contagens sem medição não são assumidas como zero. O modelo configurado Luna High reportou 29.394 tokens totais nessa chamada; a amostra mede consumo real, sem comparação causal de economia. A instrumentação não mede recursos do servidor remoto de inferência.
+
+PostgreSQL 18 isolado aprovou 27 testes, incluindo atribuição Workspace remota, idempotência, agregação CPU/RSS, escopo por Card e normalização federada. Os testes focados aprovaram 27 e ignoraram dois, com TypeScript Forge, Rumo e Workspace web e lint aprovados. Gate Core final aprovou sete comandos, 600 testes e quatro ignorados. Os quatro catálogos funcionais têm zero regras desatualizadas. DSR V55 alinhado, zero divergências desejadas, 46 caminhos de propriedade revisados e quatro fontes OAM disponíveis. A projeção arquitetural mantém 25 fluxos, agora com 48 nós instrumentados e 31 observados, incluindo vínculos compartilhados do processo com Codex e Prompt Engine. A chamada real desta etapa comprova assistência; execução técnica e histórica foram exercitadas por testes de componentes e persistência isolada, sem chamadas externas adicionais específicas.
+
+Evidências `GOAL_001_PROVIDER_PROCESS_RESOURCE_EVIDENCE.json`, `GOAL_001_PROVIDER_PROCESS_RESOURCE_ACTIVATION.json`, `GOAL_001_PROJECTION_DESIRED_STATE_V55.json`. A seção 42 mantém pendências de medição do app-server interativo persistente, navegador, rede, operações assíncronas, recursos remotos e retenção das demais fontes. Cobertura geral permanece 59/67 (88,1%).
+
+OKE revalidado com 29 registros vigentes e zero desatualizado. Recibo `GOAL_001_PROVIDER_PROCESS_RESOURCE_KR_RECEIPT.json`.
+
+
+### 2026-12-20 · Intervalos do app-server Codex interativo (§42 e §46)
+
+Core 1.19.250 e Observability 1.0.60. O transporte persistente coleta amostras do PID Linux antes do despacho e na confirmação terminal do turno, sem iniciar um novo processo por turno. CPU direta, contadores de I/O do processo e maior RSS das duas fronteiras são registrados. Outro turno simultâneo ou RPC não relacionado torna a janela sobreposta e os recursos desconhecidos. Perda de conexão, identidade de PID ou ausência de amostra preserva indisponibilidade explícita. O encerramento de conexão finaliza a observação e os recibos de planejamento pendentes. A migração 337 estende as restrições da tabela de observações existente, com os mesmos índices, idempotência e retenção de 30 dias, sem alterar registros anteriores. Aplicada nos quatro bancos distintos. Os contadores próprios de intervalos interativos permanecem separados dos contadores de processos CLI concluídos.
+
+Teste de provedor real gpt-6.3-astra pelo controlador e transporte Forge em fixture PostgreSQL 18 isolada retornou turno concluído, registro de atividade sem conteúdo e recibo correlacionado ao OAM. Duração observada do intervalo 5.044 ms, 150 ms de CPU em modo usuário, 40 ms de sistema, maior RSS entre as amostras de 193.696 KiB e leitura/escrita contabilizadas de 1.484/5.056 KiB. Consumo de provedor 21.730 tokens. A amostra não permite estimar economia causal. O ambiente sintético foi removido após a execução. Quatorze testes focados e 27 testes de PostgreSQL isolado aprovados, TypeScript Forge/Workspace Web e lint aprovados.
+
+A tentativa real pelo Workspace falhou com HTTP 503 antes de qualquer despacho de provedor. Consultas autenticadas e leitura do registro de projetos confirmam que o ambiente `orbit` possui projeto de IA com caminho `/home/meada/projetos/orbit/workspace/app/apps/api`, cujo UUID possui entrada no mapa explícito do Forge apontando para projeto inexistente. Não há projeto Forge do proprietário ROOT com o caminho exato. A resolução exige cadastro/associação explícita e revisão das entradas antigas, sem recorrer a ampliação silenciosa de escopo. A disponibilidade de runtimes e a conciliação DSR de versões não comprovam a validade desse mapa operacional.
+
+Evidência `GOAL_001_INTERACTIVE_PROVIDER_RESOURCE_EVIDENCE.json`. A seção 42 mantém recursos de navegador, rede, operações assíncronas, hardware remoto e demais retenções pendentes. A seção 46 mantém a consulta MCP efetiva por provedor externo histórico e a nova conciliação operacional do planejamento. Cobertura consolidada 59/67 (88,1%).
+
+Gate Core aprovou sete comandos, 603 testes e quatro ignorados. DSR V56 sem divergências de versões/host, quatro fontes OAM disponíveis e projeção de 25 fluxos conferida. OKE com 29 registros vigentes e zero desatualizado. Ativação e revisão em `GOAL_001_INTERACTIVE_PROVIDER_RESOURCE_ACTIVATION.json` e `GOAL_001_INTERACTIVE_PROVIDER_RESOURCE_KR_RECEIPT.json`. O inventário de associações em `GOAL_001_PLANNING_MAP_REVIEW.json` detalha um vínculo ativo ausente e sete entradas mapeadas cujo projeto Forge não existe.
+
+### 2026-12-20 · Associação de projetos de planejamento (§46)
+
+Comando determinístico `planning-map` inspeciona a identidade, o caminho físico e os vínculos ativos entre os projetos de IA do Workspace e os do Forge. O modo explícito de escrita cria apenas o contexto ROOT ausente de caminho exato, confirma os registros em ambos os bancos e publica atomicamente a configuração. Seis aliases inativos obsoletos foram removidos e dois válidos preservados. Registros históricos permanecem disponíveis. A segunda execução constatou três associações válidas, uma ativa, sem escritas. A configuração nativa de desenvolvimento é relida pelo gateway com cache por identidade e metadados do arquivo; produção mantém a configuração do processo. PSR e DSR V57 verificam a associação sem escrita.
+
+Sessão sintética real pelo Workspace concluída, um despacho de provedor e evento Forge OAM correlacionado. Intervalo observado de 4.336 ms, CPU usuário/sistema 150/50 ms, RSS de fronteira 201.348 KiB, leitura/escrita 12/5.308 KiB. Consumo do provedor 28.558 tokens. Os dados da amostra não comprovam economia causal. A validação da consulta efetiva do MCP por provedor histórico continua pendente. Evidência `GOAL_001_PLANNING_MAP_ACTIVATION_EVIDENCE.json`.
+
+Gate Core aprovado em sete comandos, 603 testes, quatro ignorados. Catálogos funcionais com zero regras desatualizadas, 46 revisões de propriedade e nenhuma pendência, quatro fontes OAM disponíveis. DSR V57 alinhado para o mapa e demais requisitos declarados, zero divergências, com avisos de árvore Git e imports diretos de IA. Onze registros de conhecimento reconciliados e quatro catálogos revisados, plano final sem grupos desatualizados. Recibos `GOAL_001_PLANNING_MAP_ACTIVATION.json` e `GOAL_001_PLANNING_MAP_KR_RECEIPT.json`.
+
+### 2026-12-20 · Separação de responsabilidades de compartilhamento e Records (§4)
+
+Core 1.19.253 (a revisão 1.19.251 intermediária foi seguida pela projeção dos testes de regras). O compartilhamento de quadros passa por caso de uso, política de domínio, porta transacional e adaptador PostgreSQL. O comportamento do construtor e das rotas existentes foi preservado, inclusive autorização, bloqueio de quadros especiais, repetição idempotente, isolamento de Grupos, rollback e auditoria após confirmação. Em Records, os invariantes e transições foram extraídos para o domínio, enquanto o adaptador mantém Ajv e `HttpException`. Regras e campos dos produtos foram preservados.
+
+39 testes focados, lint e TypeScript aprovados. PostgreSQL 18 em instância descartável validou o fluxo de compartilhamento direto/remoção, view de autorização, acesso herdado e eventos. O teste de integração existente de Records executou todas as migrações e preservou autorização, histórico e idempotência. Instância removida após execução. Gate de ciclos e dependências sem violações. A lista de responsabilidades mistas passou de 83 para 81 grupos e de 271 para 261 ocorrências físicas. Evidência `GOAL_001_BOARD_RECORD_LAYER_EVIDENCE.json`.
+
+O build inicial da revisão 1.19.252 expôs uma fixture com tipagem incompleta; a versão 1.19.253 corrige o caso. O gate final aprovou sete comandos, 604 testes e quatro ignorados. Projeção de 25 fluxos verificada, 46 revisões de propriedade sem pendência, quatro fontes OAM disponíveis, DSR V58 zero discrepâncias e mapa Workspace–Forge alinhado. Sete registros técnicos e quatro catálogos funcionais revisados; 29 registros vigentes e nenhum desatualizado. O DA identificou 82 símbolos sujeitos a revisão em sete arquivos (84 símbolos alterados, 115 arquivos impactados e 68 projetados), sem provar equivalência de relocações entre arquivos. Os recibos `GOAL_001_BOARD_RECORD_LAYER_ACTIVATION.json` e `GOAL_001_BOARD_RECORD_LAYER_KR_RECEIPT.json` consolidam as evidências.
+
+### 2026-12-20 · Relocações de símbolos, validação interna e integridade de imports (§32, §4)
+
+Diff Analyzer agrupa remoção e adição entre módulos quando há correspondência inequívoca de declaração nomeada, assinatura e implementação AST. Cópias idênticas compartilham análise; os dois extremos mantêm posições, contratos e indicação de revisão de vínculos. Não há prova de equivalência semântica para símbolos movidos. Na refatoração anterior, sete arquivos na mesma baseline continuaram apresentando 82 ocorrências para revisão, agrupadas em 70 trabalhos (12 evitados, 14,63% de redução na contagem de grupos). Os resultados não estimam economia causal de tokens. A operação registrada no OAM Forge foi recuperada com 12 grupos e 24 ocorrências candidatas, preservando o contrato histórico de contadores.
+
+Local Tools 1.1.3 permite `validation-plan`/`validation-run` selecionar um caminho ou lista limitada a oito caminhos, com verificação e escopo existentes. O Workspace continua apenas com planejamento remoto autorizado. Recibo real da ferramenta interna no monorepo retornou 70 grupos, 12 candidatos e 7.132 bytes, com prioridade para relocações na fila limitada. PostgreSQL 18 descartável validou a agregação de contadores dos recibos das ferramentas e descartou contadores inconsistentes, sem publicar conteúdo dos resultados. 23 testes de ferramentas, 24 de runtime (um ignorado), 27 de PostgreSQL e 10 de Web passaram.
+
+A divergência de catálogo vivo do Workspace expôs falha preexistente de compilação: `ports/editorial-authorization-generation.ts` fora da projeção prod, apesar do consumidor comum. Corrigida em Core 1.19.255; a revisão 1.19.254 já continha o Local Tools. O gate arquitetural agora reprova imports locais sem resolução. Inventário final zero imports não resolvidos, ciclos e fronteiras aprovados; 28 testes adicionais do catálogo e Core passaram. Sem reinício manual da API. Evidência `GOAL_001_DIFF_RELOCATION_EVIDENCE.json`.
+
+Gate Core final com sete comandos aprovados, 604 testes e quatro ignorados. A compilação nativa do Workspace foi concluída após completar a projeção; catálogo vivo atualizado. PSR confirmou novamente saúde alinhada dos quatro ambientes após dois timeouts transitórios Web durante recarga, 46 revisões de propriedade sem pendências. DSR V59 sem discrepâncias e mapa de planejamento alinhado, quatro fontes OAM disponíveis, 25 fluxos projetados. Catálogos funcionais sem regras desatualizadas. Vinte registros técnicos e quatro catálogos revisados; três registros exigiram nova entrega devido ao limite canônico de escopo compartilhado, corrigida sem referenciar fonte específica de Forge como fonte comum. Recibos `GOAL_001_DIFF_RELOCATION_ACTIVATION.json` e `GOAL_001_DIFF_RELOCATION_KR_RECEIPT.json`.
+
+### 2026-12-20 · Isolamento de orçamento, escalonamento real e notificações antecipadas (§20)
+
+Core 1.19.256 restringe as tentativas técnicas anteriores ao projeto autorizado e vincula a evidência de capacidade à política de modelos vigente. Em PostgreSQL 18 descartável, uma tentativa de outro projeto, na mesma revisão, não afetou admissão ou escalonamento do projeto atual. O catálogo real ofereceu nove modelos, e a leitura operacional registrou 331 execuções técnicas retidas sem falhas de capacidade ou escalonamentos registrados. A fixture usou perfis sintéticos de capacidade/custo com identificadores verificados no catálogo: após falha de capacidade simulada do `gpt-5.6-luna`, a seleção automática `capacity_escalation` despachou `gpt-6-luna` pelo executor Codex real autenticado. O run concluiu, confirmou a resposta e registrou 22.023 tokens (22.015 entrada, 11.392 cache, 8 saída), dentro do limite desta execução, com histórico cumulativo parcial explícito. O OAM correlacionou seleção, orçamento e consumo. O primeiro evento de falha permanece explicitamente sintético.
+
+O Forge guarda totais cumulativos antecipados de forma limitada, atribuindo-os somente ao turno confirmado pelo App Server. Terminal anterior ao retorno RPC não reabre a execução; medições anteriores ao vínculo continuam associadas ao turno correto. Uma chamada real adicional no App Server, PostgreSQL e projeto descartáveis ultrapassou o limite de saída 3: 42 tokens de saída, 21.735 tokens totais, RPC de interrupção reconhecido e terminal do provedor `completed`. Órbita registrou `exceeded`, atividade de erro e interrupção `acknowledged`. A intervenção real está comprovada; o reconhecimento não prova que o provedor cessou geração antes do limite. O schema experimental da versão 0.175.0 não expõe limite por turno em `TurnStartParams`; `tokenBudget` pertence ao Goal experimental da thread, cuja configuração não é imposta ao planejamento. O controle do Órbita permanece por admissão, acompanhamento medido e intervenção, com a limitação externa documentada. Evidência `GOAL_001_BUDGET_SCOPE_AND_ESCALATION_EVIDENCE.json`, sem alterações em dados operacionais.
+
+O teste de recuperação automática existente em PostgreSQL isolado confirmou a cadeia de tentativas e intervenção com a política vigente. Gate Core aprovado (sete comandos, 604 testes, quatro ignorados); typecheck e lint Forge e cinco testes direcionados de planejamento aprovados. PSR alinhou saúde dos quatro ambientes e 46 revisões de propriedade sem pendência, DSR V60 zero discrepâncias, quatro origens OAM disponíveis. Quinze registros técnicos e quatro catálogos funcionais reconciliados. A matriz passa a 60/67 requisitos validados (89,6%): §20 foi avaliado conforme seus critérios explícitos de admissão, limites, medição, escalonamento e bloqueio/intervenção. A garantia de teto rígido do provedor permanece indisponível, como descrito na evidência.
+
+
+### 2026-12-20 — Consulta histórica MCP com Astra (§46)
+
+Em PostgreSQL 18 e checkout descartáveis, o Prompt Engine histórico executou `gpt-6.3-astra` Low pelo Codex CLI 0.175.0 autenticado. O catálogo MCP autorizado foi consultado, mas o modelo respondeu indisponibilidade sem invocar `context.describe`. O OAM registrou abertura e encerramento, o checkout foi preservado e a repetição idempotente não chamou o provedor. Consumo observado de 61.605 tokens (61.468 de entrada, 40.907 em cache e 137 de saída). A tentativa preliminar a partir das fontes terminou antes do despacho por ausência do entrypoint JavaScript, corrigida utilizando o build existente. Ambiente descartável removido. A pendência §46 continua aberta; repetir a mesma configuração não agrega evidência. Recibo `GOAL_001_HISTORICAL_MCP_ASTRA_EVIDENCE.json`.
+
+
+### 2026-12-20 — Segurança de recursos e inversão de dependências (§4 e §46)
+
+Core 1.19.264 e Prompts 1.0.53 separam a política de identificação e remoção de material sensível, acesso a recursos por filesystem e adaptação do ambiente. Os casos de uso de execução, resolução de agentes, compilação de contexto, registro de projetos, recuperação de conhecimento e diagnóstico de ferramentas recebem capacidades por contratos explícitos. Os quatro hosts de Prompts fornecem o redator na composição; as quatro APIs injetam a mesma porta em ProjectRegistry. A fachada de compatibilidade preserva as operações e assinaturas de segurança. A avaliação intermediária da fachada como adaptador revelou 39 dependências entre aplicação e adaptador, eliminadas na versão final. O inventário passou de 4366/4627 para 4396/4652 fontes classificadas, de 81 para 80 grupos pendentes e de 261 para 256 ocorrências físicas. Fronteiras classificadas, ciclos e resolução de imports aprovados.
+
+A suíte focal Forge aprovou 109 testes e ignorou um. O gate final aprovou sete comandos, 604 testes e quatro ignorados. A primeira execução focal exigiu TMPDIR=/var/tmp devido a um marcador Git externo em /tmp. A primeira tentativa do gate expôs três chamadas antigas da fachada Gastro, também presentes nas fachadas Rumo e Workspace, corrigidas e recompiladas. O ciclo transitório entre registro de projetos e contrato agregado de host foi substituído pelo token independente da porta. A validação preserva as políticas de autorização, caminhos, redação e escopo de IA. Não houve execução de modelo neste lote. Evidências `GOAL_001_EXECUTION_RESOURCE_SECURITY_EVIDENCE.json` e `GOAL_001_EXECUTION_RESOURCE_SECURITY_ACTIVATION.json`.
+
+
+DSR V61 confirmou zero discrepâncias, saúde e mapa Workspace–Forge alinhados, 46 revisões de propriedade sem pendência e quatro fontes OAM disponíveis. A compilação do registro e das fachadas Prompts foi observada nos quatro runtimes. O gate registrou telemetria de aprovação, preservando os dados de negócio. Foram reconciliados 19 registros técnicos e quatro catálogos funcionais, com 29 registros vigentes e zero desatualizados. Recibo `GOAL_001_EXECUTION_RESOURCE_SECURITY_KR_RECEIPT.json`. A cobertura permanece em 60/67 requisitos (89,6%).
+
+
+### 2026-12-20 — Tráfego e recursos locais de navegador (§42)
+
+Core 1.19.265 e Observability 1.0.61 instrumentam o navegador Chromium dedicado a publicações/edições Rumo OLX através de agregados de requisições e amostras de processos. O medidor limita concorrência e volume de leituras, não aguarda a coleta para concluir a operação e não captura URLs, cabeçalhos, corpos, credenciais ou identificadores de processo. Os campos aditivos federados preservam os contadores de resultado legados. A migração 338 foi aplicada pelo mecanismo versionado aos quatro bancos identificados, sem exclusão de dados de negócio. O coletor reaproveita a fila, deduplicação e retenção de 30 dias existentes.
+
+A prova real local com Chromium, servidor HTTP descartável e PostgreSQL 18.7 observou 3 requisições, 2 conclusões, 1 falha controlada e 2 tamanhos conhecidos: 12 bytes enviados e 47 recebidos nos corpos medidos. Duas amostras CDP resultaram em 400.000 µs de CPU observada e 346.932 KiB de maior RSS agregado amostrado. Valores são observações do processo local, com CPU como limite inferior e RSS incluindo páginas compartilhadas. A migração preservou um recibo legado desconhecido, rejeitou duas alterações incoerentes e a projeção federada preservou o formato anterior dos quatro contadores de resultado. Nenhuma conexão OLX ou publicação real foi feita e nenhum evento sintético foi inserido nas bases operacionais. Login manual e checagem de sessão continuam fora dessa instrumentação.
+
+Evidências `GOAL_001_BROWSER_RESOURCE_OBSERVATIONS_EVIDENCE.json` e `GOAL_001_BROWSER_RESOURCE_OBSERVATIONS_ACTIVATION.json`.
+
+
+O gate Core aprovou sete comandos, 604 testes e quatro ignorados. A suíte direcionada da API aprovou 23 testes e ignorou 15 dependentes de banco; a prova descartável executou de fato SQL, Chromium e validação de contrato. Dez testes de métricas Web e typecheck Rumo aprovados. DSR V62 sem discrepâncias, quatro fontes OAM disponíveis, 46 revisões de propriedade vigentes, 25 fluxos projetados e catálogo funcional sem regras desatualizadas. O OAM real não apresentou operação OLX na janela. Foram conciliados 15 registros técnicos e quatro funcionais (29 vigentes, zero desatualizados). Recibo `GOAL_001_BROWSER_RESOURCE_OBSERVATIONS_KR_RECEIPT.json`. A cobertura global continua 60/67 (89,6%).
+
+
+### 2026-12-20 — Observação da sessão OLX e checagem periódica (§42)
+
+Core 1.19.266 e Observability 1.0.62 registram separadamente a janela manual de autenticação OLX e o probe periódico de validade. O estado `captured` representa persistência cifrada, `closed` encerramento sem captura e `failed` tentativa de abertura malsucedida. O probe registra `valid`, `expired` ou `unknown`, com duração e classe HTTP. O observador do navegador dedicado coleta contagem de requisições, CPU local e RSS amostrado a cada cinco segundos; desabilita a leitura dos tamanhos dos corpos durante autenticação. O probe também mantém volumes desconhecidos e não registra URL, cabeçalhos, cookies, credenciais ou proprietário. Encerramento do navegador libera imediatamente a conexão ativa, permitindo reconectar, com proteção contra fechamento de outra sessão. A migração 339 estende os componentes e restrições sem reescrever recibos anteriores.
+
+A prova local real em Chromium e PostgreSQL 18.7 observou duas requisições iniciadas e concluídas, nenhum tamanho medido, três amostras de CPU (240.000 µs observados) e três de RSS (356.832 KiB de maior valor agregado amostrado). Duas requisições HTTP locais produziram estados expired e unknown, sem volume de autenticação. O PostgreSQL rejeitou três mutações incompatíveis e preservou o recibo antigo. Os testes do serviço exercitaram captura cifrada sintética, status válido, expiração, notificação única, estado desconhecido e encerramento do navegador, sem conexão OLX. A validade da sessão continua independente do resultado de captura. O banco Rumo não continha sessão cadastrada no momento da leitura operacional. Nenhuma autenticação real foi requisitada e nenhum recibo sintético foi inserido no ambiente de negócio.
+
+Evidências `GOAL_001_OLX_SESSION_OBSERVATIONS_EVIDENCE.json` e `GOAL_001_OLX_SESSION_OBSERVATIONS_ACTIVATION.json`.
+
+
+Gate Core aprovado: sete comandos, 604 testes e quatro ignorados. Suítes direcionadas: Rumo 14 aprovados, Forge 25 aprovados e 15 dependentes de banco ignorados, Web 10 aprovados; typecheck Rumo aprovado. A migração 339 foi aplicada e suas três restrições verificadas nos quatro bancos. DSR V63 zero discrepâncias, quatro fontes OAM disponíveis, 46 revisões de propriedade vigentes, 25 fluxos projetados. Treze registros técnicos e quatro catálogos funcionais conciliados (29 vigentes, nenhum desatualizado). Recibo `GOAL_001_OLX_SESSION_OBSERVATIONS_KR_RECEIPT.json`. A cobertura global permanece 60/67 (89,6%).
+
+
+### 2026-12-20 — Portas de Prompts e política agnóstica de tipos de Card (§4 e §46)
+
+Prompts 1.0.54 separa os casos de uso de execução e revisão colaborativa das operações do host e dos repositórios concretos. `CardPromptRunStore` e `CardPromptReviewStore` preservam fencing, transações, admissão, progresso agrupado e publicação atômica da resposta. Os quatro hosts compõem as operações de execução; Forge injeta a revisão registrada. Cards 1.2.23 separa `card-type-policy.ts`, `card-types-host.ts` e `card-types.controller.ts`, conservando as rotas, precedência de configuração global/quadro, autorização, IDs e extensão administrativa do Workspace. A projeção intermediária incompleta 1.2.22 foi corrigida na versão 1.2.23. Sem migração de dados.
+
+As duas provas em PostgreSQL 18 descartável usaram repositórios reais e provedor sintético. A primeira verificou admissão única, retomada do mesmo run, duas rajadas de 101 fragmentos com duas gravações, rejeição de worker obsoleto e cancelamento antes do provedor. A segunda comprovou cinco cenários de revisão, incluindo revisão sequencial com dois manifestos e dois recibos de uso e preservação do resultado principal após opt-out, orçamento insuficiente, mudança de agente ou consumo principal desconhecido. Nos quatro produtos passaram 23 testes de tipos e 49 de perguntas/retomadas. Nove testes focalizados de Prompts e os typechecks Forge e Workspace passaram. A primeira tentativa de perguntas em /tmp encontrou um marcador Git ancestral inválido; TMPDIR=/var/tmp resolveu o impedimento. Nenhum modelo externo foi chamado.
+
+O inventário abrange 4693 nós, com 241 ocorrências em 74 grupos pendentes (antes 256 em 80). Sem ciclos, imports locais não resolvidos ou violações nas fronteiras classificadas. Evidência `GOAL_001_PROMPT_CARD_LAYER_EVIDENCE.json`. Permanece a consulta efetiva MCP histórica por modelo externo e a classificação das fontes mistas. Cobertura global 60/67 (89,6%).
+
+Gate Core aprovado em sete comandos (604 testes passaram, quatro ignorados). DSR V64 zero discrepâncias, 46 revisões de propriedade vigentes, quatro fontes OAM disponíveis e registro arquitetural com 25 fluxos sincronizado. Catálogos funcionais sem regras desatualizadas. O checkpoint está alinhado localmente, com promoção integral pendente. Onze registros técnicos e quatro funcionais reconciliados, com 29 vigentes e nenhum desatualizado. Evidências `GOAL_001_PROMPT_CARD_LAYER_ACTIVATION.json` e `GOAL_001_PROMPT_CARD_LAYER_KR_RECEIPT.json`.
+
+
+### 2026-12-20 — Diff Analyzer: assinaturas, membros de classe e vínculos lexicais (§32)
+
+O DA passou a identificar candidatos de relocação de métodos e acessores, corpos idênticos com alteração de assinatura ou classe receptora, mantendo revisão obrigatória de vínculos, chamadas, inicialização e contrato. Relocações ambíguas continuam independentes. A análise de aliases usa o compilador TypeScript sobre o módulo já carregado, sem resolver ou ler dependências. A amostra de até 24 revisões alterna assinaturas, relocações e outros efeitos, preservando limites de memória e saída. Alterações exclusivas da assinatura entram na fila. Provas primitivas de retorno não aprovam assinaturas alteradas.
+
+Em 67 fontes canônicas alteradas em relação a `d2c63cd9`, o DA observou 390 símbolos (370 implementações e 20 mudanças exclusivas de assinatura), 258 contratos alterados ou sob revisão, 44 candidatos a relocação, incluindo oito métodos/acessores. Resultaram 346 grupos, evitando 44 revisões duplicadas, ou 11,28% das ocorrências dessa amostra. A contagem mede agrupamento de revisão, sem equivalência comprovada de comportamento ou economia medida de tokens. O mecanismo interno `local-tools/validation-plan` foi executado em oito fontes reais, com 82 símbolos sob revisão, 73 grupos e recibo de 6076 bytes. Fixture adicional comprovou mudança de assinatura, transferência entre classes, alias alterado e sombreamento.
+
+O Forge revalidou e persistiu sete novos contadores específicos do DA, disponibilizados na visão OAM do Workspace. O gateway antigo preservou uma observação comportamental válida na primeira tentativa. Após corrigir duas variáveis não utilizadas em testes, o supervisor recompilou a Forge e a observação semântica completa foi persistida; consulta autenticada confirmou os contadores 20, 8, 8 e 346 de assinaturas exclusivas, membros idênticos, vínculos observados e grupos. As suítes direcionadas passaram (26 tooling, 22 Forge, 10 Web; 15 dependentes de banco ignorados). Typechecks e lint focal aprovados. A validação não chama um modelo externo. Evidência `GOAL_001_DIFF_SIGNATURE_BINDING_EVIDENCE.json`. Permanece revisão dos efeitos complexos e promoção integral; cobertura global 60/67 (89,6%).
+
+Gate Core aprovado em sete comandos, 604 testes passaram e quatro foram ignorados. Projeção dos 25 fluxos sincronizada. DSR V64 permanece sem discrepâncias, 46 revisões de propriedade vigentes, quatro fontes OAM disponíveis, inventário com 74 grupos de responsabilidade pendentes e catálogos funcionais atuais. Oito registros técnicos e dois catálogos funcionais foram conciliados, totalizando 29 vigentes, nenhum desatualizado. Os catálogos Rumo e Gastro foram reutilizados. O registro determinístico de economia incorpora os resultados 390→346 grupos de revisão e 80→74 grupos arquiteturais. Evidências `GOAL_001_DIFF_SIGNATURE_BINDING_ACTIVATION.json` e `GOAL_001_DIFF_SIGNATURE_BINDING_KR_RECEIPT.json`.
+
+
+### 2026-12-20 — Casos de uso compartilhados: visualizações, etiquetas, filas, Cofre e acesso (§4)
+
+Core 1.19.267 separou cinco módulos em casos de uso, contratos de autorização e persistência, regras de domínio, repositórios PostgreSQL e adaptadores Nest. Visualizações preservam filtros privados, permissões específicas, hierarquia transacional e rejeição de ciclos. Etiquetas preservam limites, cor, tipo de cartão, autorização e conciliação exclusiva. Filas preservam pausa por proprietário, acesso ROOT e visibilidade. Cofre mantém exclusivamente nome e credenciais, com campos cifrados, isolamento por proprietário e proteção de referências. Administração preserva privilégios, grupos, exceções, versão de sessão e auditoria; os callbacks pós-commit ocorrem após liberar a conexão e continuam propagando falhas. A validação de etiquetas de conciliação rejeita chaves não declaradas. Rotas e formatos de erros anteriores foram preservados.
+
+Foram adicionados 26 arquivos ao pacote canônico, com 128 atualizações de projeção nos quatro produtos e sem nova migração. O inventário passou de 74 para 69 grupos pendentes, de 241 para 216 ocorrências e abrange 4823 nós. Sem ciclos, imports locais não resolvidos ou violações de fronteiras classificadas. Testes focais Forge: 54 aprovados, zero falhas. Typechecks Forge e Workspace e lint focal aprovados. A compilação Rumo revelou `prefer-const` em uma fixture preexistente da sessão OLX; foi corrigida, com três testes aprovados e sem alteração de regra. A prova em PostgreSQL 18 descartável percorreu os cinco módulos nos quatro runtimes com schemas e migrations reais. A preparação inicial do Workspace foi corrigida para respeitar sua invariante de ambiente vinculado a quadro em uma operação atômica. As provas abrangeram ciclo hierárquico e rollback, etiquetas arquivadas, visibilidade de filas, sessão e ROOT, credenciais cifradas e referências retidas. Nenhum dado de negócio dos ambientes operacionais foi alterado e nenhuma chamada externa de modelo foi realizada.
+
+Evidência `GOAL_001_SHARED_SERVICE_LAYERS_EVIDENCE.json`. A cobertura global permanece 60/67 requisitos (89,6%); cinco dos grupos arquiteturais pendentes foram resolvidos neste lote.
+
+Gate inicial executou os sete comandos com aprovação, mas recusou recibo por alteração simultânea das fontes de aprovação. Após estabilização, o gate completo passou em sete comandos, 604 testes aprovados, quatro ignorados e telemetria registrada. O DSR V65 confirmou zero discrepâncias após a recompilação do Rumo; quatro fontes OAM disponíveis, 46 revisões de propriedade vigentes, cinco novos casos de uso compilados nos quatro runtimes, 25 fluxos sincronizados e catálogos funcionais sem regras desatualizadas. Oito registros técnicos e quatro funcionais conciliados (29 vigentes, nenhum desatualizado). Evidências `GOAL_001_SHARED_SERVICE_LAYERS_ACTIVATION.json` e `GOAL_001_SHARED_SERVICE_LAYERS_KR_RECEIPT.json`.
+
+
+### 2026-12-20 — Ciclo de vida de plugins, índice vetorial e etiquetas especializadas (§4, §5, §16)
+
+Core 1.19.270 separa o catálogo e plano de instalação, os casos de uso e portas de ciclo de vida e o repositório PostgreSQL com guarda do último modo de quadro. A configuração de plugins separa o controlador HTTP, a coordenação da aplicação e a composição do host. A escrita editorial preserva a geração, a observação dentro do pin, a reconciliação após confirmação incerta, a ordem dos locks e as restrições preexistentes da ACL. Participação com pool privado permanece condicionada ao contrato PostgreSQL 16 da fronteira existente; a coordenação de aplicação foi exercitada por porta sintética e as primitivas de geração e ACL em PostgreSQL 18 descartável. Nenhum cutover foi habilitado. A recuperação vetorial usa portas de índice e provedor, regras de similaridade e cache delimitado. Cards 1.2.24 move nomes e cores de conciliação Codex para o Workspace, utilizando a capacidade base agnóstica de etiquetas exclusivas. Os demais produtos não recebem a especialização.
+
+A prova inicial do índice no Gastro encontrou a constraint legada que permitia apenas 1536 dimensões e modelo OpenAI original. A migração 326 compartilhada foi projetada e aplicada ao `orbit_gastro_oceanica`, com checksum correto e três constraints validadas. O cache anterior estava vazio, sua contagem e fingerprint foram preservados, a IA permanece desativada, e nenhuma configuração ou regra clínica foi alterada. As provas PostgreSQL isoladas dos quatro produtos passaram em instalação e remoção, recarga do registry, proteção concorrente da última visão de quadro, etiquetas exclusivas e cache vetorial por escopo com provedor sintético. No Workspace, a especialização Codex foi executada. Dois vetores foram reutilizados em uma consulta repetida, sem texto bruto persistido.
+
+O teste editorial canônico passou 43 testes em PostgreSQL 18, incluindo autorização real do host e isolamento de logins. O initdb inicial excedeu o limite e a segunda tentativa exigiu o tsconfig Nest para decorators; a configuração de testes usa `ORBIT_TEST_PG_BINDIR`, inicialização descartável sem sincronização inicial e limites compatíveis. A coordenação participant foi verificada em cinco cenários por porta sintética, incluindo recuperação uma única vez após confirmação incerta, proteção de instalação e encerramento idempotente. A suíte dirigida Forge passou 45 testes e as quatro suítes de calendário/contrato passaram 80. Typechecks Forge e Workspace e lint focal passaram. O import de tipo não usado em uma projeção intermediária foi corrigido. Inventário de 4888 nós, 198 ocorrências em 65 grupos de responsabilidades pendentes (antes 216 em 69), zero ciclos ou violações classificadas e zero imports locais não resolvidos.
+
+Evidência `GOAL_001_PLUGIN_LIFECYCLE_VECTOR_LABEL_LAYERS_EVIDENCE.json`. O Goal permanece com 60/67 requisitos validados (89,6%). Nenhuma inferência externa paga foi solicitada.
+
+Gate Core aprovado em sete comandos, 604 testes passaram, quatro ignorados, telemetria registrada. DSR V66 alinhado, zero discrepâncias, 46 revisões de propriedade sem pendência, quatro APIs com código recompilado e quatro fontes OAM disponíveis. Projeção de 25 fluxos sincronizada. Oito registros técnicos e quatro catálogos funcionais foram reconciliados (29 vigentes, nenhum desatualizado). Evidências `GOAL_001_PLUGIN_LIFECYCLE_VECTOR_LABEL_LAYERS_ACTIVATION.json` e `GOAL_001_PLUGIN_LIFECYCLE_VECTOR_LABEL_LAYERS_KR_RECEIPT.json`.
+
+
+### 2026-12-20 — Telemetria de integrações independentes (§42)
+
+Core 1.19.272 e Observability 1.0.63 passaram a observar Dropbox, GitHub, Gmail, Outlook Mail e Webhooks. O transporte comum registra latência, status e bytes efetivamente consumidos, incluindo texto GitHub, JSON e número de tentativas de webhook. A autorização OAuth e os perfis excluem medidas de corpo e CPU de decodificação. O receptor HTTPS conserva validação SSRF, limite de corpo e política de entrega. Nenhum recibo carrega URL, identidade, conteúdo ou credencial.
+
+Passaram 12 testes focais e uma prova PostgreSQL isolada com dez recibos e agregação normalizada dos cinco componentes. A migração 340 foi aplicada nos quatro bancos locais, com checksum, restrição validada e preservação das linhas anteriores. O gate Core passou sete comandos e 604 testes, quatro ignorados. A primeira execução recusou a aprovação após mudança concorrente da revisão de propriedade; a repetição estável aprovou. DSR V67 alinhado, 46 revisões vigentes e quatro fontes assinadas OAM disponíveis. O Architecture Registry contém 136 nós, 274 relações e 25 fluxos. O inventário registra 4893 nós, 198 ocorrências em 65 grupos pendentes, zero ciclos, imports locais não resolvidos ou violações de fronteira classificada.
+
+A revisão determinística agrupou 38 referências em 17 grupos, evitando 21 análises repetidas de fonte, sem estimar tokens. Permanecem operações externas reais, atribuição de outros transportes e recursos remotos. Nenhuma chamada paga de modelo foi realizada. Cobertura global permanece 60/67 requisitos validados (89,6%). Evidências `GOAL_001_INTEGRATION_PROVIDER_COVERAGE_EVIDENCE.json`, `GOAL_001_INTEGRATION_PROVIDER_COVERAGE_ACTIVATION.json` e `GOAL_001_INTEGRATION_PROVIDER_COVERAGE_KR_RECEIPT.json`.
+
+
+### 2026-12-20 — Transferências e provedores operacionais (§42)
+
+Core 1.19.274 e Observability 1.0.65 ampliam a medição HTTP para Google Drive, GitHub Actions, GitLab CI, Bamboo, Alexa, WhatsApp e USDA. Drive conserva o streaming e reconhece o HTTP 308 confirmado; WhatsApp omite volumes de mensagens. Migração 341 aplicada nos quatro bancos, com suporte a volumes acima de 1 GB. Fixtures de transporte, 49 testes focais Forge e 11 Rumo passaram; os três workers de lembrete WhatsApp preservaram sucesso e falha. O gate passou sete comandos e 604 testes, com quatro skips. Os conjuntos de testes têm sobreposição. Typechecks Forge e Rumo aprovados. DSR V68 alinhado, quatro fontes OAM disponíveis, 46 revisões de propriedade vigentes; os sete novos transportes ainda não possuem eventos operacionais reais. Registrados 12 KR técnicos e quatro funcionais. A revisão agrupou 49 referências em 19 grupos, evitando 30 revisões repetidas. Nenhuma inferência paga. Cobertura global 60/67 (89,6%). Evidências `GOAL_001_ADDITIONAL_PROVIDER_OBSERVATIONS_EVIDENCE.json`, `GOAL_001_ADDITIONAL_PROVIDER_OBSERVATIONS_ACTIVATION.json` e `GOAL_001_ADDITIONAL_PROVIDER_OBSERVATIONS_KR_RECEIPT.json`.
+
+
+### 2026-12-20 — Telemetria semântica e federação dos gateways (§42)
+
+Core 1.19.275 e Observability 1.0.67 medem embeddings local/OpenAI, gateways assinados Forge/Workspace e disponibilidade Cloudflared. Os quatro hosts vinculam o observador à recuperação inicial, à Bridge dinâmica e às sugestões de agentes. Em três chamadas diagnósticas reais ao provedor local, Forge, Workspace e Rumo retornaram 768 dimensões e os recibos foram persistidos; Gastro permaneceu desabilitado. A primeira leitura federada revelou a lista anterior de componentes autorizados. A correção foi seguida por teste específico e confirmação das três origens reais na leitura assinada OAM. A migração 342 foi validada nos quatro bancos. Passaram 68 testes focais, um skip exclusivo Workspace, 80 testes de contrato/calendário nos quatro hosts e uma prova de federação; os conjuntos podem se sobrepor ao gate. O gate final passou sete comandos e 604 testes, quatro ignorados, com Typechecks Forge, Workspace e Rumo e build Gastro aprovados. O teste de integração Core usou schemas temporários no PostgreSQL dev, verificando a limpeza posterior. DSR V69 alinhado, 46 revisões de propriedade vigentes, 29 KR reconciliados. A recuperação de uma passagem em cache reduziu requisições de embeddings de duas para uma no cenário medido. A revisão agrupou 59 referências em 23 grupos, evitando 36 revisões repetidas. Nenhuma inferência externa paga. Cobertura global 60/67 (89,6%). Evidências `GOAL_001_SEMANTIC_GATEWAY_OBSERVATIONS_EVIDENCE.json`, `GOAL_001_SEMANTIC_GATEWAY_OBSERVATIONS_ACTIVATION.json` e `GOAL_001_SEMANTIC_GATEWAY_OBSERVATIONS_KR_RECEIPT.json`.
+
+
+### 2026-12-20 — Camadas de integrações externas, webhooks e notificações (§4)
+
+Core 1.19.279 separa Dropbox, GitHub, webhooks e notificações em domínio, aplicação, portas, adaptadores e persistência. A execução acessa a publicação de notificações pela porta do host. O inventário passou de 198 ocorrências em 65 grupos pendentes para 178 em 61, com 5043 nós e zero ciclos, imports locais não resolvidos ou violações de fronteira classificada. Passaram 50 testes focais (um ignorado), 80 de contrato/calendário e prova PostgreSQL isolada de concorrência OAuth, isolamento e retomada de entregas. O gate aprovado contém sete comandos, 604 testes aprovados e quatro ignorados. A primeira tentativa encontrou uma expectativa textual obsoleta no verificador de compatibilidade, corrigida e revalidada. DSR V70 alinhado, quatro fontes OAM disponíveis e 46 revisões de propriedade vigentes. Cobertura global 60/67 (89,6%).
+
+Evidências `GOAL_001_EXTERNAL_INTEGRATION_NOTIFICATION_LAYERS_EVIDENCE.json` e `GOAL_001_EXTERNAL_INTEGRATION_NOTIFICATION_LAYERS_ACTIVATION.json`.
+
+Revisão de conhecimento: 18 registros técnicos e 4 funcionais conciliados; 49 referências agrupadas em 20 grupos, evitando 29 revisões repetidas. Evidência `GOAL_001_EXTERNAL_INTEGRATION_NOTIFICATION_LAYERS_KR_RECEIPT.json`.
+
+
+### 2026-12-20 — Camadas de configuração e identidade visual de grupos (§4)
+
+Core 1.19.282 separa configuração de ambiente e identidade visual de grupos. A porta de armazenamento permite coordenar arquivos API/web, regras de campos, referências ao cofre e backup; a identidade visual separa regras de contraste, domínio e logo, autorização, DNS, repositório PostgreSQL e transporte. 17 testes focais e a prova de arquivos e PostgreSQL isolados passaram, com Typecheck Forge aprovado. Os contratos de plugins e rotas assinados permanecem equivalentes nos quatro runtimes. O Typecheck inicial encontrou o retorno de erro nulo do backup, corrigido na porta. A coleta funcional repetida após recarga passou. O gate inicial exigiu refresh do scaffold e o gate final passou sete comandos, 604 testes aprovados, quatro ignorados. DSR V71 alinhado, quatro fontes OAM disponíveis e 46 revisões de propriedade vigentes. Inventário 5103 nós, 168 ocorrências em 59 grupos pendentes (antes 178 em 61), zero ciclos ou violações de fronteira classificadas e zero imports locais não resolvidos. Cobertura global 60/67 (89,6%).
+
+Evidências `GOAL_001_SETTINGS_BRANDING_LAYERS_EVIDENCE.json` e `GOAL_001_SETTINGS_BRANDING_LAYERS_ACTIVATION.json`.
+
+Reconciliação de conhecimento: 7 registros técnicos e 4 funcionais atualizados, 29 vigentes e nenhum desatualizado. O plano agrupou 22 referências em 15 grupos, evitando sete revisões repetidas. Evidência `GOAL_001_SETTINGS_BRANDING_LAYERS_KR_RECEIPT.json`.
+
+
+### 2026-12-20 — Diff Analyzer: destinos relativos por fonte e reaproveitamento de análise (§32)
+
+O DA passou a comparar destinos relativos diretos das importações de relocações em cada ocorrência física, com leitura da baseline Git e arquivos atuais regulares. O processamento limita referências, quantidade e bytes lidos, agrupa conteúdo por hash e extensão e mantém como revisão os casos ambíguos, destinos incompletos, reexports e conteúdo heterogêneo. Fixtures comprovam mudança de conteúdo mesmo com especificador igual, divergências entre projeções, arquivo ausente e múltiplos candidatos. No recorte real de oito fontes dos quatro runtimes (identidade visual), 28 ocorrências resolvidas, 12 arquivos lidos e três conteúdos analisados: nove análises reaproveitadas (75% das análises potenciais daquele conjunto). Três aliases heterogêneos e um sem contraparte relativa continuam em revisão. O broker de validação retornou o mesmo resultado em recibo de 12873 bytes; 16 novos contadores foram registrados e consultados no OAM autenticado. Passaram 28 testes de tooling, 23 Forge (15 ignorados), dez Web e typechecks/lint focais. Gate Core sete comandos, 604 aprovações e quatro ignorados. DSR V71 alinhado, 46 revisões de propriedade vigentes, quatro contratos e fontes assinadas equivalentes, 25 fluxos sincronizados. Inventário 5104 nós, 168 ocorrências em 59 grupos pendentes e zero violações classificadas, ciclos ou imports locais não resolvidos. Cobertura global 60/67 (89,6%).
+
+Evidências `GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json` e `GOAL_001_DIFF_MODULE_TARGET_ACTIVATION.json`.
+
+Reconciliação de conhecimento: sete registros técnicos e dois funcionais atualizados. 29 vigentes, nenhum desatualizado. As 20 referências foram agrupadas em dez grupos, evitando dez revisões repetidas. Evidência `GOAL_001_DIFF_MODULE_TARGET_KR_RECEIPT.json`.
+
+
+### 2026-12-20 — Grupos e assistência de IA a cartões (§4)
+
+Core 1.19.285 separa o plugin de grupos e a assistência de IA a cartões em domínio, aplicação, portas, repositórios e adaptadores. A movimentação de quadro verifica atomicamente a origem e proprietário autorizados, retornando conflito se tiverem mudado. O histórico de checklist conserva todas as sugestões recebidas e itens excluídos, normaliza cada sugestão uma vez e grava por lote numa transação curta, depois da resposta do modelo. Duas gerações concorrentes de 30 itens no PostgreSQL descartável retornaram 29 sugestões inéditas e zero repetidas, com 61 linhas de histórico preservadas. Replay real do código Git anterior no mesmo banco confirmou 60 INSERTs versus dois no código atual (redução de 96,7% dos comandos INSERT no cenário). Passaram 65 testes focais, duas integrações PostgreSQL de Records e Cofre e Typecheck Forge. Contratos assinados de plugins e rotas equivalentes nos quatro ambientes, catálogos sem regras desatualizadas. Inventário 5164 nós, 158 ocorrências em 57 grupos pendentes (antes 168/59), zero ciclos, imports locais não resolvidos e violações de fronteira classificadas. DSR V72 alinhado e quatro fontes OAM disponíveis. A primeira execução do gate teve sete comandos aprovados, mas recusou recibo devido à atualização concorrente da projeção do Architecture Registry; a repetição é efetuada com as fontes estabilizadas. Cobertura global 60/67 (89,6%).
+
+Evidência `GOAL_001_WORKSPACE_GROUP_AI_LAYERS_EVIDENCE.json`.
+
+Gate final Core aprovado em sete comandos, 605 testes aprovados, 4 ignorados, zero falhas e telemetria registrada. Os conjuntos focais e o gate têm sobreposição. Evidência `GOAL_001_WORKSPACE_GROUP_AI_LAYERS_ACTIVATION.json`.
+
+Reconciliação de conhecimento: sete registros técnicos e quatro funcionais atualizados, 29 vigentes e nenhum desatualizado. 22 referências agrupadas em 15 grupos, evitando sete revisões repetidas. Evidência `GOAL_001_WORKSPACE_GROUP_AI_LAYERS_KR_RECEIPT.json`.
+
+
+### 2026-12-20 — Camadas de Cloudflare Tunnel e Delivery versionado (§4)
+
+Core 1.19.288 separa Cloudflare Tunnel e Delivery Runner em portas, domínio, aplicação, repositórios e adaptadores. A sessão PostgreSQL detentora do advisory lock grava configuração e identidade. A prova descartável terminou a sessão antiga, adquiriu novo lease e verificou que o lease perdido não sobrescreve a identidade atual. Delivery revalida pipeline e lista de steps sob lock de edição após preflight, insere snapshots em lote e consome o snapshot persistido na execução e aprovação. Transições e auditoria relevantes são transacionais. A integração com Git local comprovou entrega, testes, bypass, rejeição, retry, recuperação, autorização e bloqueios; a regressão demonstra que edição concorrente recusa criação e alterações diretas de definição após início não mudam comando ou autorização do snapshot. Replay Git com 20 etapas constatou 20 para um INSERT mantendo snapshots iguais (95% menos INSERTs no cenário). Três chamadas individuais ao redator produziram o mesmo resultado que um redator compartilhado, com três para uma consulta de credencial. Passaram 29 testes focais, Typecheck Forge e uma integração Delivery em PostgreSQL/Git descartáveis. A primeira integração com regressão após fixture de credencial falhou porque a chave sintética já havia sido restaurada; reordenar os cenários preservou o teste de redaction e toda a integração passou. DSR V73 alinhado, 46 revisões de propriedade vigentes, quatro fontes OAM e contratos de plugins/rotas equivalentes. Inventário 5229 nós, 148 ocorrências em 55 grupos pendentes (antes 158/57), zero ciclos, imports locais não resolvidos e violações de fronteira classificadas. Cobertura global 60/67 (89,6%).
+
+Evidência `GOAL_001_TUNNEL_DELIVERY_LAYERS_EVIDENCE.json`.
+
+Gate Core aprovado em sete comandos, 605 testes aprovados, 4 ignorados, zero falhas e telemetria registrada. Os conjuntos focais e o gate têm sobreposição. Evidência `GOAL_001_TUNNEL_DELIVERY_LAYERS_ACTIVATION.json`.
+
+Reconciliação de conhecimento: nove registros técnicos e quatro funcionais atualizados, 29 vigentes e nenhum desatualizado. 23 referências agrupadas em 12 grupos, evitando 11 revisões repetidas. Evidência `GOAL_001_TUNNEL_DELIVERY_LAYERS_KR_RECEIPT.json`.
+
+
+## 2026-12-20 — Autenticação de conta, e-mail e MFA (Core 1.19.291)
+
+As fachadas compartilhadas de recuperação/convites, mudança de endereço e MFA mantêm as interfaces públicas. A aplicação depende de portas, com regras de domínio e adaptadores de PostgreSQL, SMTP e criptografia. Os quatro hosts propagam a versão autenticada da sessão para a emissão de MFA. A prova isolada confirmou token único em concorrência, consumo único, rollback de convite com falha de SMTP, cinco tentativas persistidas, invalidação de desafios antigos e revogação por alteração de estado. O tipo LoginAccount pertence agora à porta de conta, sem imports das camadas internas para adaptadores.
+
+Inventário 5289 nós, 133 ocorrências em 52 grupos pendentes (antes 148 em 55). Zero ciclos, imports locais não resolvidos e violações de fronteira. O gate integrado aprovou sete comandos, 607 testes e quatro ignorados, sem falhas. Os testes focais nos quatro ambientes somaram 200 aprovações (há sobreposição com o gate); os quatro typechecks passaram. DSR V74 alinhado, OAM assinado disponível, contratos de plugins e rotas equivalentes. SMTP real e login social/MFA com usuário externo ainda não foram homologados.
+
+Os 29 registros de conhecimento estão vigentes. O plano inicial agrupou 20 referências em 13 grupos, evitando sete revisões repetidas. O indicador é uma contagem de operações, sem extrapolação de economia de tokens. Cobertura formal 60/67 (89,6%); §4 continua parcial. Baseline Git main d2c63cd9, alterações locais.
+
+Evidências: `GOAL_001_ACCOUNT_AUTH_MFA_LAYERS_EVIDENCE.json`, `GOAL_001_ACCOUNT_AUTH_MFA_LAYERS_ACTIVATION.json`, `GOAL_001_ACCOUNT_AUTH_MFA_LAYERS_KR_RECEIPT.json`.
+
+
+## 2026-12-20 — Login social e extensões de cartão (Core 1.19.294)
+
+Login social OIDC separado em registro de provedores, gateway, domínio, portas, aplicação e armazenamento. Consumo único de state via atualização condicional atômica; concorrência de descoberta compartilhada por emissor. O gateway conserva PKCE, nonce, validação de assinatura e e-mail verificado, e impede redirecionamento na troca do código. PostgreSQL descartável confirmou vínculo único, auditoria única, conta desabilitada rejeitada e somente uma troca de código em callbacks concorrentes.
+
+Extensões de cartões separadas em controller, adaptador, casos de uso, regras e portas de persistência. A prova descartável com replay Git preservou valores e ordem ao incluir vinte itens (20 INSERTs para 1), reordenar os mesmos itens (40 UPDATEs para 1) e registrar cinco contextos (5 INSERTs para 1). As duas consultas simultâneas de descoberta OIDC passaram a uma; comandos de resgate e transação de identidade já vinculada passaram de 6 a 3. Inclusão concorrente, alterações independentes de campos, conversão única e limpeza de valor de dropdown verificadas. Esses resultados medem operações executadas, sem estimativa de tokens ou latência.
+
+Inventário 5354 nós, 118 ocorrências em 49 grupos pendentes (antes 133 em 52). A revisão inclui a fachada de encaminhamento prompt-sessions; suas implementações concretas continuam pendentes. Zero ciclos, violações de fronteiras classificadas e imports locais não resolvidos. Gate em sete comandos, 610 testes aprovados, 4 ignorados, zero falhas e telemetria registrada. Nos quatro ambientes, 76 testes focais aprovados e typechecks concluídos, com sobreposição ao gate. Uma prova de integração de cartões aprovada. DSR V75 alinhado, quatro contratos funcionais assinados equivalentes, 25 fluxos do Registry e OAM assinado reconciliados. A primeira observação OAM apresentou fonte Rumo indisponível; a repetição recuperou as quatro fontes. OIDC externo com autenticação humana permanece pendente.
+
+29 registros de conhecimento vigentes; agrupamento inicial de 17 referências em 10 grupos evitou sete revisões repetidas. Cobertura formal 60/67 (89,6%); §4 continua parcial. Baseline Git main d2c63cd9, alterações locais.
+
+Evidências: `GOAL_001_SOCIAL_CARD_EXTENSIONS_LAYERS_EVIDENCE.json`, `GOAL_001_SOCIAL_CARD_EXTENSIONS_LAYERS_ACTIVATION.json`, `GOAL_001_SOCIAL_CARD_EXTENSIONS_LAYERS_KR_RECEIPT.json`.
+
+
+## 2026-12-20 — Motor e admissão de acesso (Core 1.19.298)
+
+O motor e guard de acesso foram separados em políticas de rotas, decisões de permissões, casos de uso, portas, persistência e composição NestJS. As quatro fachadas físicas e suas políticas de host mantêm os hashes registrados. JWT, bcrypt, contexto de requisição e credenciais de serviços permanecem nas integrações de host. Grupos, concessões, exceções, revogações e precedência de recusas preservados. A autorização editorial usa o mesmo cálculo por meio de armazenamento vinculado à transação, sem bypass ROOT. O escopo estrito em simulação não consulta os privilégios reais.
+
+As transações de concessão escopada, edição de usuário e perfil persistem mudança, invalidam sessões e gravam auditoria juntas. O usuário protegido é revalidado sob bloqueio. O teste com replay Git em banco descartável comprovou rollback caso a auditoria falhe, revogação após commit e equivalência de concessões. A criação com seis perfis e a atribuição de seis perfis escopados passaram de seis INSERTs para um por operação (83,3% de redução de comandos); decisão de privilégio global passou de seis leituras para cinco (16,7%). Sem projeção de tokens.
+
+Inventário 5399 nós, 113 ocorrências em 48 grupos pendentes (antes 118 em 49), zero ciclos, violações de fronteiras e imports locais não resolvidos. A suíte PostgreSQL de autorização editorial aprovou 58 testes. Os quatro runtimes passaram em 172 testes focais e typechecks na versão anterior à remoção de um import de tipo inutilizado. Gate Core final 1.19.298 aprovado em sete comandos, 611 testes, quatro ignorados, nenhuma falha, telemetria registrada e aprovação vinculada ao inventário e Registry atuais. O primeiro gate encontrou regra estática de compatibilidade ainda apontando à fachada antiga; verificador manteve os predicados e passou a localizar as novas camadas. O segundo encontrou import de tipo inutilizado, já removido. DSR V76 alinhado, OAM com quatro fontes assinadas, contratos de plugins/rotas equivalentes, 25 fluxos disponíveis. Login externo permanece pendente.
+
+Os 29 registros de conhecimento estão vigentes. O plano inicial agrupou 19 referências em 11 grupos, evitando oito revisões repetidas. Cobertura formal 60/67 requisitos (89,6%); §4 continua parcial. Git main d2c63cd9, alterações locais.
+
+Evidências: `GOAL_001_ACCESS_ENGINE_LAYERS_EVIDENCE.json`, `GOAL_001_ACCESS_ENGINE_LAYERS_ACTIVATION.json`, `GOAL_001_ACCESS_ENGINE_LAYERS_KR_RECEIPT.json`.
+
+## 2026-12-20 — Serviços comuns, execução e reexportações (Core 1.19.301)
+
+Core 1.19.300 separou serviços comuns e agrupou consultas. Em 1.19.301 o teste do worker passou a montar a dependência de autorização real com banco sentinela, corrigindo o TypeError da primeira execução complementar. O gate final teve 611 aprovações, zero falhas e quatro casos pulados. Os quatro passaram separadamente no Rumo e no PostgreSQL isolado. A rodada 1.19.300 teve 204 aprovações focais e duas de integração, com possível sobreposição ao gate.
+
+O Diff Analyzer passou em 15 testes e as suítes de observação e validação em 18. OAM recebeu as quatro fontes após duas leituras do Rumo excederem cinco segundos. A última levou 909 ms no Rumo. O histórico de recursos segue incompleto. DSR V78 alinhado, 25 fluxos sincronizados e 29 registros vigentes. Git main d2c63cd9 com mudanças locais.
+
+Recibos em `GOAL_001_FEATURE_SERVICE_LAYERS_*.json`, `GOAL_001_WORKER_GUARD_*.json` e `GOAL_001_DIFF_NAMED_REEXPORT_EVIDENCE.json`.
+
+## 2026-12-20 — Reexportações no OAM
+
+O gate da projeção final foi repetido após a atualização do inventário. 611 aprovações, quatro casos pulados cobertos separadamente, zero falhas. Nas suítes focadas, 33 aprovações em ferramentas, oito no Forge e 11 no Workspace. O evento de sete fontes foi identificado no OAM com cinco métricas conhecidas. O broker de planejamento retornou 12081 bytes. Os 29 registros estão vigentes.
+
+A API Rumo voltou a exceder o tempo de resposta durante o build. API e compilador estavam em espera por memória no mesmo cgroup, com mais de 270 mil eventos high e nenhuma morte por OOM. Elevação temporária de memory.high de 768 para 1280 MiB somente durante o término do compilador, sem alterar memory.max (1536 MiB). Limite restaurado e verificado em 805306368 bytes. Health respondeu HTTP 200 em 174 ms após restauração. Preflight, DSR V78 e observabilidade dos quatro ambientes passaram. A contenção pode voltar em recompilações. Nenhum ajuste permanente ou reinício manual.
+
+Evidências em `GOAL_001_DIFF_REEXPORT_OAM_ACTIVATION.json` e `GOAL_001_DIFF_REEXPORT_OAM_KR_RECEIPT.json`.
+
+## 2026-12-20 — Camadas de telemetria e recursos do Rumo
+
+Na versão 1.0.68, faltou importar componentEvidenceSchema na montagem SQL. A compilação e cinco testes do Forge detectaram a falha. A versão 1.0.69 corrigiu a referência, foi projetada nos quatro ambientes e passou nas validações. Os testes focais tiveram 83 aprovações e 15 casos dependentes de PostgreSQL. A suíte com banco descartável aprovou 49 casos, incluindo os 15. Há sobreposição. A verificação Forge/Core aprovou 611 testes e os quatro casos pulados passaram em execução própria. As cópias dos produtos mantiveram os hashes nas três revisões de responsabilidade atualizadas.
+
+Para Rumo, a unidade de desenvolvimento versionada e a instalada recebem MemoryHigh de 1280 MiB em lugar de 768 MiB. MemoryMax segue em 1536 MiB e MemorySwapMax em 512 MiB. Após a recarga de configuração, o supervisor manteve seu PID. O watcher recompilou e recarregou a API em 62 segundos na rodada válida. A leitura assinada seguinte levou 63 ms. São amostras individuais. O ajuste não assegura ausência de contenção em cargas maiores. A verificação da unidade indicou aviso externo de StandardError em spice-vdagent.service, sem alteração nessa unidade.
+
+Catálogo Forge com 59922 de 60000 bytes após condensar três descrições e atualizar referências. O plano inicial agrupou 49 referências em 13 grupos e evitou 36 revisões repetidas. Isso mede revisões, sem inferência de tokens. 29 registros vigentes. Git main d2c63cd9 com alterações locais. Evidências em `GOAL_001_TELEMETRY_LAYERS_EVIDENCE.json`, `GOAL_001_TELEMETRY_LAYERS_ACTIVATION.json` e `GOAL_001_TELEMETRY_LAYERS_KR_RECEIPT.json`.
+
+
+## 2026-12-20 · Goal 001 · Cards 1.2.25
+
+Git main d2c63cd9 com alterações locais. Na fixture isolada, quatro vínculos exigiram um INSERT em lote com o mesmo conteúdo do histórico, redução de 75% nas instruções de inserção dos vínculos. A consulta de ciclo retornou duas das quatro linhas existentes. A revisão inicial agrupou 16 referências em seis grupos. As medidas não estimam tokens ou tempo. Foram conciliados quatro catálogos funcionais e nove registros técnicos, com 29 registros vigentes.
+
+Gate Forge/Core com 611 aprovações, 0 falhas e 4 casos omitidos na execução principal. Quatro casos passaram separadamente. Também passaram 24 testes focados e um integrado em PostgreSQL, sem somar execuções sobrepostas. DSR V80 alinhado, quatro ambientes com saúde alinhada, OAM assinado e 25 fluxos sincronizados. Sem inspeção visual ou homologação externa.
+
+Evidências em `GOAL_001_CARD_LINK_LAYERS_EVIDENCE.json`, `GOAL_001_CARD_LINK_LAYERS_ACTIVATION.json` e `GOAL_001_CARD_LINK_LAYERS_KR_RECEIPT.json`.
+
+
+## 2026-12-20 · Goal 001 · Origem de símbolos reexportados
+
+Git main d2c63cd9 com alterações locais. Na fixture de convergência, o cache por extensão e conteúdo evitou cinco análises sintáticas entre 12 leituras (41,7%). A revisão agrupou 11 referências em seis grupos. Não há extrapolação para tokens. Apenas o catálogo funcional do Workspace precisou de atualização. Cinco registros técnicos foram conciliados e os 29 registros estão vigentes.
+
+Forge/Core com 611 aprovações, 0 falhas e 4 casos omitidos na execução principal. Os quatro casos passaram separadamente. Também passaram 140 testes de ferramentas, 41 focados e oito do contrato Forge, com sobreposição. Quatro ambientes alinhados, DSR V80 sem divergências e 25 fluxos sincronizados. Sem inspeção visual.
+
+Evidências em `GOAL_001_DIFF_BARRELS_EVIDENCE.json`, `GOAL_001_DIFF_BARRELS_ACTIVATION.json` e `GOAL_001_DIFF_BARRELS_KR_RECEIPT.json`.
+
+
+## 2026-12-21 · Goal 001 · Core 1.19.302 · CMS e correio
+
+Git main d2c63cd9 com alterações locais. O CMS troca o laço por associação em lote. Na fixture com cinco termos, um repetido, foram quatro vínculos e uma instrução INSERT em vez de cinco (80% menos instruções de associação). Uma referência inexistente reverteu conteúdo, histórico e termos. Omitir a lista preserva vínculos e enviar uma lista vazia os remove. O CMS permanece desativado no Forge, sem tabelas de conteúdo. A migração 225 é inerte e sua menção a 325 para CMS está desatualizada. Apenas o banco temporário recebeu o esquema histórico. A revisão agrupou 19 referências em 12 grupos e conciliou quatro catálogos e sete registros técnicos. Os 29 registros estão vigentes. Sem extrapolação para tokens.
+
+Em 20/12, Forge/Core registrou 614 aprovações, 0 falhas e 4 casos omitidos, estes aprovados em execução isolada. Os nove testes focados passaram, com sobreposição. Em 21/12, aprovação Core vigente, DSR V81 alinhado, quatro ambientes saudáveis, OAM assinado e 25 fluxos sincronizados. Sem inspeção visual ou envio externo.
+
+Evidências em `GOAL_001_CMS_MAIL_LAYERS_EVIDENCE.json`, `GOAL_001_CMS_MAIL_LAYERS_ACTIVATION.json` e `GOAL_001_CMS_MAIL_LAYERS_KR_RECEIPT.json`.
+
+
+## 2026-12-21 — Goal 001 · Prompt Engine (§46) validado
+
+Sol direto falhou na invocação (44.399 tokens). Luna Low passou com descoberta aninhada (41.020 tokens, 28.563 de entrada em cache). A prova local simulada ficou fora dessa contagem. Ver `GOAL_001_HISTORICAL_MCP_NESTED_EVIDENCE.json` (main, base d2c63cd9).
+
+
+## 2026-12-21 — Goal 001 · Namespaces no Diff Analyzer
+
+Core com 614 aprovações, 0 falhas e 4 casos ignorados que passaram separadamente em PostgreSQL isolado. Passaram 35 testes do DA, 14 da observabilidade e oito comparações pareadas. OKE com 29 registros atuais. Evidências em `GOAL_001_DIFF_NAMESPACE_EVIDENCE.json`, `GOAL_001_DIFF_NAMESPACE_ACTIVATION.json` e `GOAL_001_DIFF_NAMESPACE_KR_RECEIPT.json` (main, base d2c63cd9).
+
+
+## 2026-12-21 · Goal 001 · Prompts 1.0.55 · Assistente WhatsApp
+
+Git main d2c63cd9 com alterações locais. Na base isolada, oito entregas duplicadas geraram uma entrada no histórico, a falha de histórico desfez a inclusão e quatro consumidores reservaram 23 lembretes distintos. Reservar dez lembretes passou de 13 comandos PostgreSQL para um, por contagem estrutural. Não foi medida economia de tokens.
+
+Forge/Core registrou 614 aprovações, 0 falhas e 4 casos omitidos, estes aprovados separadamente. Cinco testes por projeção e três verificações de rotas compiladas passaram. DSR V82 alinhado, quatro ambientes saudáveis, OAM assinado e 25 fluxos sincronizados. Sem envio externo à Meta.
+
+Evidências em `GOAL_001_WHATSAPP_LAYERS_EVIDENCE.json`, `GOAL_001_WHATSAPP_LAYERS_ACTIVATION.json` e `GOAL_001_WHATSAPP_LAYERS_KR_RECEIPT.json`.
+
+
+## 2026-12-21 · Goal 001 · Core 1.19.304 · Layouts de cartões
+
+Git main d2c63cd9 com alterações locais. A decoração em lote indexa layouts e impactos por cartão e obtém os plugins uma vez. Nos quatro lotes sintéticos de 100 cartões, as chamadas a registry.list() caíram de 900 para quatro, com igualdade profunda dos resultados. A contagem de chamadas locais não estima tempo, consultas SQL ou tokens.
+
+A primeira validação foi invalidada pela atualização das referências de composição. Após estabilizar as fontes, o Core registrou 614 aprovações, 0 falhas e 4 casos omitidos que passaram separadamente. As suítes focadas tiveram 218 aprovações, nenhuma falha e uma omissão por ser específica de produtos fora da engenharia. Nas quatro APIs compiladas, a porta aponta para o serviço existente e as verificações com dependências simuladas permitiram leitura e negaram escrita. DSR V83 alinhado e 29 registros atuais. Sem teste visual ou chamada real do catálogo remoto.
+
+Ver `GOAL_001_CARD_LAYOUT_LAYERS_EVIDENCE.json`, `GOAL_001_CARD_LAYOUT_LAYERS_ACTIVATION.json` e `GOAL_001_CARD_LAYOUT_LAYERS_KR_RECEIPT.json`.

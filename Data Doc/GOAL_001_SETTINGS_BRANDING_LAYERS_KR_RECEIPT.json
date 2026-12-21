@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "reviewPlan": {
+    "current": 18,
+    "stale": 11,
+    "sourceReferences": 22,
+    "uniqueReviewGroups": 15,
+    "avoidedRepeatedSourceReviews": 7,
+    "unavailableGroups": 0
+  },
+  "status": "reconciled",
+  "technical": [
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 79,
+      "digest": "4682e7cb713dfa27d2c890eebb613aab42c92db1e520ef202a3f824c0bc9b817",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/4682e7cb713dfa27d2c890eebb613aab42c92db1e520ef202a3f824c0bc9b817.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 97,
+      "digest": "9493b7d6ac03333b96faebd92a32c35c52bed9c2c8aca772f9b8f5e2bae7453c",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/9493b7d6ac03333b96faebd92a32c35c52bed9c2c8aca772f9b8f5e2bae7453c.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-coverage-planning",
+      "revision": 56,
+      "digest": "4b7b02d394d84d959f6dd8288e4412c2d1783c5d3adf142791eb4d05cb3ef639",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/4b7b02d394d84d959f6dd8288e4412c2d1783c5d3adf142791eb4d05cb3ef639.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 103,
+      "digest": "3dac28182418a2b8959c00576b4d48fa5dc3dc9a613b1d118a128fc65fc0abba",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/3dac28182418a2b8959c00576b4d48fa5dc3dc9a613b1d118a128fc65fc0abba.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/scaffold-inventory",
+      "revision": 75,
+      "digest": "046062f1e8ddb220bef2d02905dc87f4ee1e3c4d088ee83eedffd745ab2b0503",
+      "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/046062f1e8ddb220bef2d02905dc87f4ee1e3c4d088ee83eedffd745ab2b0503.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+      "revision": 83,
+      "digest": "052e976956f55a7f30986abd0889855ad5d5e2c3871a2d0fad4f7cca44ae8915",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/052e976956f55a7f30986abd0889855ad5d5e2c3871a2d0fad4f7cca44ae8915.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/structural-diff",
+      "revision": 56,
+      "digest": "92dc7ad2271308e2af6580a28b7057422d2bb3d65d08abdfb0ec54f9b8a17603",
+      "path": "Data Doc/Knowledge Records/shared/structural-diff/92dc7ad2271308e2af6580a28b7057422d2bb3d65d08abdfb0ec54f9b8a17603.json",
+      "status": "reviewed"
+    }
+  ],
+  "functional": [
+    {
+      "runtime": "dev",
+      "path": "Data Doc/Knowledge Records/dev/functional-catalog/348198999a3c0ef58ef0332318a09caa044efb6cb61cafb7b70c3a77b14f48d2.json",
+      "revision": 93,
+      "digest": "348198999a3c0ef58ef0332318a09caa044efb6cb61cafb7b70c3a77b14f48d2",
+      "sources": 99,
+      "context": 1
+    },
+    {
+      "runtime": "prod",
+      "path": "Data Doc/Knowledge Records/prod/functional-catalog/c6dd5ee8232e9c218d28c7958de1fb58d8c98c6af36b2a6a09e185bcf4557266.json",
+      "revision": 96,
+      "digest": "c6dd5ee8232e9c218d28c7958de1fb58d8c98c6af36b2a6a09e185bcf4557266",
+      "sources": 83,
+      "context": 5
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/9d3e0905f9bb753bedbb198e5034f154e2faa7a748838bc41180123b8015cfe5.json",
+      "revision": 92,
+      "digest": "9d3e0905f9bb753bedbb198e5034f154e2faa7a748838bc41180123b8015cfe5",
+      "sources": 26,
+      "context": 5
+    },
+    {
+      "runtime": "rumo",
+      "path": "Data Doc/Knowledge Records/rumo/functional-catalog/15830c9e1d40a385ef4af2710ce1e0d9107dccc1799f5291155c3fd9025264f5.json",
+      "revision": 93,
+      "digest": "15830c9e1d40a385ef4af2710ce1e0d9107dccc1799f5291155c3fd9025264f5",
+      "sources": 56,
+      "context": 5
+    }
+  ],
+  "finalReviewPlan": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  },
+  "referenceBoundRecovery": "Architecture operations manteve 99 fontes diretas e a evidência de ativação; os novos contratos estão referenciados no registry. A tentativa prévia excedeu o limite de 100 referências. A revisão anterior permanece no histórico."
+}

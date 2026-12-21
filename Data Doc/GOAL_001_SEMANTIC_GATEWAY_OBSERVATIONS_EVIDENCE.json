@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T11:43:39.718921+00:00",
+  "baseline": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+  "status": "validated-runtime-diagnostic-and-focused-fixtures",
+  "versions": {
+    "core": "1.19.275",
+    "observability": "1.0.67"
+  },
+  "components": [
+    "embedding_local",
+    "embedding_openai",
+    "forge_gateway",
+    "workspace_gateway",
+    "cloudflare_ready"
+  ],
+  "changes": [
+    "O observador injetado no módulo AI é exportado pelo composition root e associado aos hosts de recuperação semântica, Bridge dinâmico e agente de sugestão; a opção desabilitada continua sem requisições.",
+    "Recibos de embedding distinguem local e OpenAI, sem armazenar entradas, vetores, identidade ou credenciais. Validação da forma e das dimensões ocorre antes de confirmar sucesso.",
+    "Gateways assinados observam método, tamanho real do corpo assinado, resposta e estado, preservando assinatura, timeout, identidade e tratamento HTTP. Leituras OAM mantêm seu contrato específico de latência, evitando duplicação.",
+    "Cloudflared observa o probe local após a seleção do processo. Apenas HTTP 200 confirma disponibilidade.",
+    "A federação usa uma associação exaustiva de componente e produto. A primeira leitura real rejeitou os recibos de Workspace e Rumo porque a lista anterior de autorização de componentes ainda era restrita. A correção cobre todos os componentes compartilhados recentes e mantém a origem restrita dos componentes de OLX, USDA e WhatsApp."
+  ],
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/plugins/integration-observation.ts",
+      "sha256": "4f605a311e90cd68a48d52a865132560b7cf20047bef886ffdcf7bbfe40643bf"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/embeddings.ts",
+      "sha256": "8978d797eb313dd6b7a77a34243deb548686c3c730df11f5a3f169d1baf08aa8"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/ai.plugin.spec.ts",
+      "sha256": "d7bc4192412b580e1bf21f452f8d94ae02f2cf3cff49586364395bde4b12b389"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.spec.ts",
+      "sha256": "d3dd036e50b48403fb5b2bf2a83fc32de9432853d2ebaaae19868db5f29ece3a"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-runtime.ts",
+      "sha256": "1f2472bddcf2a41939a8fd878edf5913b40b46e3a6ee6ba7dec0584dc32d8578"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-bridge.ts",
+      "sha256": "a9b7cf594e5740fc6abd1a98d9983876a8fbee079ff3df1b5210d1bfb19796b1"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge-host.ts",
+      "sha256": "b9168f803999e065099a998c5a0f46a3f6e654db7a7684790c2001d7aa89566e"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/host-adapters.ts",
+      "sha256": "88a6a909d3fc76a22a58b6a90a4639727d0d500d00b33a7da19e19d2e70b25de"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/forge-run-service-client.ts",
+      "sha256": "aa8e652e5909d70b9e25fb8bc3305f5bc36a68434cd2cbf826df6d08b223c4fc"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.integration.spec.ts",
+      "sha256": "d3792bbb61dce9dfe3b00f665d8fa583f712bae1f088cfdbef43ba3d889db716"
+    },
+    {
+      "path": "packages/orbit-core/src/cloudflare-tunnel/cloudflared-adapter.ts",
+      "sha256": "7e8fe8a9f79ed8f21320049b77b757c47508f376cbb459d274bd3ce77da7f346"
+    },
+    {
+      "path": "packages/orbit-core/src/cloudflare-tunnel/cloudflare-tunnel.plugin.ts",
+      "sha256": "7409ca595f9fd17ff07aa5d5bd4f3631ff63a56c2ba21e3bd766941c86aed46c"
+    },
+    {
+      "path": "packages/orbit-core/src/cloudflare-tunnel/cloudflare-tunnel.spec.ts",
+      "sha256": "ad160e34c04d77215dbd7da9066d1a09f26640dc3b55e76320a4d0c81f04c9eb"
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "sha256": "8bd4806ec08e8a9ef75b175628927ce13281b1e00473d4e487d8b8139ad1109a"
+    },
+    {
+      "path": "packages/orbit-observability/sql/migrations/342_semantic_gateway_observations.sql",
+      "sha256": "b6bdd23c418238ae7b1d4d8e9fdc31d3b1b456e8f40c1ba726cc44327f5836f8"
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "sha256": "693fa6f3156bd6f9df92beb0ee71f92908c8e05f2fd3c5883f0024446f0227d3"
+    },
+    {
+      "path": "forge/app/apps/api/src/main.ts",
+      "sha256": "5894c5305726787a095739689ebb13841a277dfe390e9a7b1ff4c9ee79ceaaf4"
+    },
+    {
+      "path": "workspace/app/apps/api/src/main.ts",
+      "sha256": "97794040fffa52f6ab0d8ec51cfdc54544bd7173c0fe5c9a7bf8dbddf49d11b1"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/main.ts",
+      "sha256": "ba5c3907995b50cb570d68df14de7821fe58f771dfc61bdb153ea39cdd00b3c3"
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/main.ts",
+      "sha256": "698e0ddf890cf6c49950f6c9c1dd048aa1516f6fc3929600f0df93f2eebcca4a"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.spec.ts",
+      "sha256": "55cad03a0e4a493462b071c91aeebadc9e24a8b2e2309b0c781005341b0e6504"
+    }
+  ],
+  "validation": {
+    "focusedForge": {
+      "passed": 68,
+      "failed": 0,
+      "skipped": 1,
+      "note": "Cenário exclusivo Workspace ignorado; os cenários de integração Core executaram em schemas temporários no PostgreSQL dev, com zero schemas remanescentes. Nenhuma tabela de negócio usada."
+    },
+    "contractByRuntime": {
+      "dev": 21,
+      "prod": 19,
+      "rumo": 21,
+      "gastro-oceanica": 19
+    },
+    "typechecks": {
+      "forge": "passed",
+      "workspace": "passed",
+      "rumo": "passed"
+    },
+    "cacheFixture": {
+      "coldRequests": 2,
+      "warmRequests": 1,
+      "coldPassageMisses": 1,
+      "warmPassageHits": 1,
+      "avoidedRequests": 1
+    },
+    "signedGatewayFixtures": [
+      {
+        "runtime": "forge",
+        "signedRequests": 3,
+        "bodyBytesExact": true,
+        "credentialAndIdentityExcluded": true
+      },
+      {
+        "runtime": "workspace",
+        "signedRequests": 3,
+        "bodyBytesExact": true,
+        "credentialAndIdentityExcluded": true
+      },
+      {
+        "runtime": "products/rumo",
+        "signedRequests": 3,
+        "bodyBytesExact": true,
+        "credentialAndIdentityExcluded": true
+      },
+      {
+        "runtime": "products/gastro-oceanica",
+        "signedRequests": 3,
+        "bodyBytesExact": true,
+        "credentialAndIdentityExcluded": true
+      }
+    ],
+    "postgresFixture": {
+      "database": "isolated socket-only fixture",
+      "rows": [
+        {
+          "component": "cloudflare_ready",
+          "attempts": 2,
+          "known_request": 1,
+          "known_response": 1,
+          "known_cpu": 1
+        },
+        {
+          "component": "embedding_local",
+          "attempts": 2,
+          "known_request": 1,
+          "known_response": 1,
+          "known_cpu": 1
+        },
+        {
+          "component": "embedding_openai",
+          "attempts": 2,
+          "known_request": 1,
+          "known_response": 1,
+          "known_cpu": 1
+        },
+        {
+          "component": "forge_gateway",
+          "attempts": 2,
+          "known_request": 1,
+          "known_response": 1,
+          "known_cpu": 1
+        },
+        {
+          "component": "workspace_gateway",
+          "attempts": 2,
+          "known_request": 1,
+          "known_response": 1,
+          "known_cpu": 1
+        }
+      ],
+      "metricComponents": [
+        "cloudflare_ready",
+        "embedding_local",
+        "embedding_openai",
+        "forge_gateway",
+        "workspace_gateway"
+      ],
+      "knownAndUnknownRetained": true,
+      "normalized": true
+    },
+    "operationalMigrations": [
+      {
+        "bodyByteBoundsVerified": true,
+        "database": "orbit_native_dev",
+        "migration": "342_semantic_gateway_observations.sql",
+        "checksum": "b6bdd23c418238ae7b1d4d8e9fdc31d3b1b456e8f40c1ba726cc44327f5836f8",
+        "validatedConstraint": true,
+        "pendingBefore": [
+          "342_semantic_gateway_observations.sql"
+        ],
+        "existingRows": 0,
+        "existingRowsPreserved": true
+      },
+      {
+        "bodyByteBoundsVerified": true,
+        "database": "orbit_native_prod",
+        "migration": "342_semantic_gateway_observations.sql",
+        "checksum": "b6bdd23c418238ae7b1d4d8e9fdc31d3b1b456e8f40c1ba726cc44327f5836f8",
+        "validatedConstraint": true,
+        "pendingBefore": [
+          "342_semantic_gateway_observations.sql"
+        ],
+        "existingRows": 0,
+        "existingRowsPreserved": true
+      },
+      {
+        "bodyByteBoundsVerified": true,
+        "database": "orbit_rumo",
+        "migration": "342_semantic_gateway_observations.sql",
+        "checksum": "b6bdd23c418238ae7b1d4d8e9fdc31d3b1b456e8f40c1ba726cc44327f5836f8",
+        "validatedConstraint": true,
+        "pendingBefore": [
+          "342_semantic_gateway_observations.sql"
+        ],
+        "existingRows": 0,
+        "existingRowsPreserved": true
+      },
+      {
+        "bodyByteBoundsVerified": true,
+        "database": "orbit_gastro_oceanica",
+        "migration": "342_semantic_gateway_observations.sql",
+        "checksum": "b6bdd23c418238ae7b1d4d8e9fdc31d3b1b456e8f40c1ba726cc44327f5836f8",
+        "validatedConstraint": true,
+        "pendingBefore": [
+          "342_semantic_gateway_observations.sql"
+        ],
+        "existingRows": 0,
+        "existingRowsPreserved": true
+      }
+    ],
+    "actualLocalProviderDiagnostic": [
+      {
+        "database": "orbit_native_dev",
+        "available": true,
+        "requests": 1,
+        "dimensions": 768,
+        "receipt": {
+          "id": "1c9a707b-6146-48d3-925d-f525282d8f07",
+          "component": "embedding_local",
+          "status_code": 200,
+          "duration_ms": 6632,
+          "request_bytes": 189,
+          "response_bytes": 16261,
+          "failed": false
+        },
+        "localProvider": true,
+        "diagnosticPayload": true,
+        "externalProviderCalls": 0
+      },
+      {
+        "database": "orbit_native_prod",
+        "available": true,
+        "requests": 1,
+        "dimensions": 768,
+        "receipt": {
+          "id": "bb651baf-d23d-478e-9198-097a2664b0e9",
+          "component": "embedding_local",
+          "status_code": 200,
+          "duration_ms": 406,
+          "request_bytes": 189,
+          "response_bytes": 16261,
+          "failed": false
+        },
+        "localProvider": true,
+        "diagnosticPayload": true,
+        "externalProviderCalls": 0
+      },
+      {
+        "database": "orbit_rumo",
+        "available": true,
+        "requests": 1,
+        "dimensions": 768,
+        "receipt": {
+          "id": "ab717418-6f6c-42e1-b577-3fbce3ea7bd6",
+          "component": "embedding_local",
+          "status_code": 200,
+          "duration_ms": 148,
+          "request_bytes": 189,
+          "response_bytes": 16261,
+          "failed": false
+        },
+        "localProvider": true,
+        "diagnosticPayload": true,
+        "externalProviderCalls": 0
+      },
+      {
+        "database": "orbit_gastro_oceanica",
+        "available": false,
+        "requests": 0,
+        "configurationPreserved": true
+      }
+    ],
+    "federationRegression": {
+      "passed": 1,
+      "failed": 0,
+      "products": [
+        "workspace",
+        "rumo",
+        "gastro-oceanica"
+      ],
+      "sharedComponentsAccepted": 15,
+      "productRestrictionsPreserved": true,
+      "firstRealOamAttempt": "partial: signed Workspace and Rumo responses arrived but were rejected by previous component allowlist"
+    }
+  },
+  "limitations": [
+    "OpenAI, transações remotas de engenharia e Cloudflared foram exercitados por fixtures, sem chamadas externas. Os três recibos reais do provedor local provêm de consultas diagnósticas autorizadas, com texto sintético e sem dados de negócio.",
+    "O Gastro continua com embeddings desabilitados. Os recibos não estimam uso de GPU, CPU do processo remoto nem tokens; as métricas de cache são medidas separadamente pela recuperação.",
+    "Não houve inferência externa paga. Outras atribuições de recursos e retenções continuam no escopo parcial do requisito §42."
+  ]
+}

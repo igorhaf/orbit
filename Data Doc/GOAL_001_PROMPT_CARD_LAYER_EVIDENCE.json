@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-20T10:20:12.257857+00:00",
+  "baseline": {
+    "branch": "main",
+    "head": "d2c63cd9",
+    "core": "1.19.266",
+    "prompts": "1.0.54",
+    "cards": "1.2.23",
+    "workingTree": "preexisting local changes preserved"
+  },
+  "promptExecution": {
+    "database": "PostgreSQL 18 disposable socket with actual schema",
+    "admittedOnce": true,
+    "questionResumedSameRun": true,
+    "providerCallsSynthetic": 2,
+    "streamBursts": 2,
+    "streamFragmentsPerBurst": 101,
+    "streamWrites": 2,
+    "staleWorkerFenced": true,
+    "cancelledBeforeProvider": true,
+    "manifests": 2,
+    "events": [
+      "queued",
+      "queued",
+      "waiting_answer",
+      "queued",
+      "queued",
+      "success",
+      "queued"
+    ]
+  },
+  "registeredReview": {
+    "database": "PostgreSQL 18 disposable socket, actual schema and lease",
+    "provider": "synthetic",
+    "scenarios": [
+      {
+        "scenario": "success",
+        "providerCalls": 2,
+        "order": [
+          "principal:start",
+          "principal:end",
+          "review:start",
+          "review:end"
+        ],
+        "manifests": 2,
+        "usageReceipts": 2,
+        "collaborationEvents": [
+          {
+            "phase": "collaborator_admitted",
+            "status": "recorded",
+            "agent": "reviewer"
+          },
+          {
+            "phase": "collaborator_finished",
+            "status": "success",
+            "agent": "reviewer"
+          }
+        ],
+        "primaryStatus": "success"
+      },
+      {
+        "scenario": "opt-out",
+        "providerCalls": 1,
+        "order": [
+          "principal:start",
+          "principal:end"
+        ],
+        "manifests": 1,
+        "usageReceipts": 1,
+        "collaborationEvents": [],
+        "primaryStatus": "success"
+      },
+      {
+        "scenario": "budget-denied",
+        "providerCalls": 1,
+        "order": [
+          "principal:start",
+          "principal:end"
+        ],
+        "manifests": 1,
+        "usageReceipts": 1,
+        "collaborationEvents": [
+          {
+            "phase": "collaborator_skipped",
+            "status": "unavailable",
+            "agent": "reviewer"
+          }
+        ],
+        "primaryStatus": "success"
+      },
+      {
+        "scenario": "agent-drift",
+        "providerCalls": 1,
+        "order": [
+          "principal:start",
+          "principal:end"
+        ],
+        "manifests": 1,
+        "usageReceipts": 1,
+        "collaborationEvents": [
+          {
+            "phase": "collaborator_skipped",
+            "status": "unavailable",
+            "agent": "reviewer"
+          }
+        ],
+        "primaryStatus": "success"
+      },
+      {
+        "scenario": "unmeasured-primary",
+        "providerCalls": 1,
+        "order": [
+          "principal:start",
+          "principal:end"
+        ],
+        "manifests": 1,
+        "usageReceipts": 0,
+        "collaborationEvents": [
+          {
+            "phase": "collaborator_skipped",
+            "status": "unavailable",
+            "agent": "reviewer"
+          }
+        ],
+        "primaryStatus": "success"
+      }
+    ]
+  },
+  "focusedTests": {
+    "forge-app": {
+      "cardTypes": {
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "promptQuestion": {
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "workspace-app": {
+      "cardTypes": {
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "promptQuestion": {
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "products-rumo-app": {
+      "cardTypes": {
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "promptQuestion": {
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "products-gastro-oceanica-app": {
+      "cardTypes": {
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "promptQuestion": {
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "promptPortsTests": {
+    "pass": 9,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "typescript": {
+    "forge": "passed",
+    "workspace": "passed"
+  },
+  "architecture": {
+    "previousDistinctSources": 80,
+    "previousSourceSites": 256,
+    "distinctSources": 74,
+    "sourceSites": 241,
+    "sourceCycles": 0,
+    "eagerCycles": 0,
+    "layerViolations": [],
+    "unresolvedLocalImports": 0,
+    "gate": true
+  },
+  "sourceHashes": {
+    "packages/orbit-cards/src/card-type-policy.ts": "49332f79fe7406bf57c5373d891932b170da35aea72c9565aa96f6da8c22406d",
+    "packages/orbit-cards/src/card-types-host.ts": "67085d7177b24c2e87eb4f7c3cab2f9c0df482cdcbc7efce15627f2e4e2a2072",
+    "packages/orbit-cards/src/card-types-base.ts": "16ceaf320674cecf66b780da3b85d472eb9e282fc13cf06c12fadadbdbe521d9",
+    "packages/orbit-cards/src/card-types.controller.ts": "54ae3e255cedd5ac40b6394e25f06797805d6b707f6680f5535adbdcf1418a2e",
+    "packages/orbit-prompts/src/card-prompt-run-port.ts": "cbc8e7c178240b5386a3ccf4b6dde82bf54a2c13e82562ef6f990e92101fd701",
+    "packages/orbit-prompts/src/card-prompt-execution.ts": "cbf7b250edad82e0cf42b3a7a6c31ed9fb08118cbb8cc48d5ff7e80f304b0125",
+    "packages/orbit-prompts/src/card-prompt-collaboration.ts": "e24a19eac519824a88c5952f5e19e7aba08ae0fe84de860ecc90f21978add463",
+    "packages/orbit-prompts/src/card-prompt-run-repository.ts": "c3a176509590b6d89afea3554b14dd9ed5894467d1912f17531d42072d14c674",
+    "packages/orbit-prompts/src/card-prompt-store.ts": "efbc2e8b63ee262f603ed197d33abd01d73ed098850e7efdea9e4f0d287fd771",
+    "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts": "b8ff8aa011cfa58684122e0bc49523ccd2dcb2b7d31a1234c5246f13cabe84d5",
+    "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts": "a293d896d71cf3af065ab95d45dc17cd4c55b74059f6ce8c888f9e927af68a95",
+    "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts": "555e3a8eb9aa2c5afa187f49bffd3942acf32fcb74ac7a3902478032c1ac7885",
+    "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts": "77d815b2f7c016b4b6469f2ef1c20807c68cb971d7500377da748d2e7e61ea48"
+  },
+  "limitations": [
+    "Fixtures PostgreSQL 18 isoladas executaram repositórios reais e provedor sintético. Nenhuma inferência externa foi solicitada.",
+    "A primeira execução de testes de perguntas em /tmp encontrou um diretório .git ancestral inválido; repetição em TMPDIR=/var/tmp passou integralmente nos quatro produtos.",
+    "A consulta histórica efetiva via MCP por agente real permanece pendente. A cobertura das camadas ainda tem 74 grupos mistos.",
+    "A projeção inicial incompleta de Cards 1.2.22 foi substituída pela projeção integral 1.2.23, com os três novos arquivos nos quatro runtimes."
+  ]
+}

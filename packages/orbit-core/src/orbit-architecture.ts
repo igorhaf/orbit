@@ -9,6 +9,9 @@ class OrbitArchitectureInputError extends Error {
 }
 export function assertOrbitFields(input:unknown,allowed:readonly string[]){
   const error=orbitFieldError(input,allowed);
-  if(error)throw new OrbitArchitectureInputError(error.message);
+  if(error)throwOrbitFieldError(error);
+}
+export function throwOrbitFieldError(error:{message:string;plain:boolean}):never{
+  throw new OrbitArchitectureInputError(error.message);
 }
 export { orbitArchitecturePrompt } from './orbit-architecture-prompt';

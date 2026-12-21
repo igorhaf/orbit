@@ -30,6 +30,7 @@ function validate(desired) {
   if (!desired || desired.schemaVersion !== 1 || !['workspace-declaration', 'proposal', 'approved'].includes(desired.authority)
     || typeof desired.source !== 'string' || !desired.source || !Array.isArray(desired.runtimes)
     || !Array.isArray(desired.sharedPackages)) invalid('schema, authority, source and arrays are required');
+  if (desired.planningMap !== undefined && desired.planningMap !== true) invalid('planningMap must require an aligned project map');
   const ids = new Set();
   for (const runtime of desired.runtimes) {
     if (!runtime || !idPattern.test(runtime.id || '') || ids.has(runtime.id)) invalid('runtime IDs must be unique');
@@ -96,6 +97,7 @@ export function reconcileDesiredState(desired, psr, consistency) {
     discrepancies.push({ id, kind, runtime, subject, expected, actual, evidence, disposition });
     if (disposition === 'review') actions.push({ id: `A${id.slice(1)}`, discrepancy: id, kind: automatic ? 'sync-shared-projections' : 'review-source-contract', dependsOn: [], automatic, executionAllowed: false });
   };
+  if(desired.planningMap===true&&psr.planningMap?.status!=='aligned')add('planning-project-map',null,'workspace-forge','aligned',psr.planningMap?.status??'not-inspected','PSR.planningMap','inspect');
   const knownPackages = new Map(psr.declaredSharedPackages.map(pkg => [pkg.id, pkg.version]));
   for (const pkg of desired.sharedPackages) {
     const actual = knownPackages.get(pkg.id) ?? null;
@@ -204,6 +206,7 @@ export function reconcileDesiredState(desired, psr, consistency) {
       ? 'OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED' : psr.observabilityProbe ? 'OAM_PARTIALLY_OBSERVED'
         : psr.runtimes.some(runtime => runtime.observed?.livePluginState?.status === 'available') ? 'PLUGIN_CATALOG_PARTIALLY_OBSERVED' : 'NOT_VERIFIED', promotionReady: false,
     ...(psr.runtimeHealth ? { runtimeHealth: psr.runtimeHealth } : {}),
+    ...(psr.planningMap ? { planningMap: psr.planningMap } : {}),
     observabilityEvidence: psr.observabilityProbe ? {
       status: psr.observabilityProbe.status, observedAt: psr.observabilityProbe.observedAt, hours: psr.observabilityProbe.hours,
       sources: psr.runtimes.map(runtime => ({ runtime: runtime.id, ...runtime.observed.telemetry })),

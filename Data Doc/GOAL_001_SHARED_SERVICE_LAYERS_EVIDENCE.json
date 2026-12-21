@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T10:47:01.392608+00:00",
+  "baseline": {
+    "git": "d2c63cd9",
+    "core": "1.19.267",
+    "cards": "1.2.23",
+    "prompts": "1.0.54",
+    "observability": "1.0.62"
+  },
+  "components": [
+    "Board Views",
+    "Labels",
+    "Prompt queues",
+    "Vault",
+    "Access administration"
+  ],
+  "sourceHashes": {
+    "packages/orbit-core/src/ports/queue-management.ts": "410e27bde863fe5c60e5b38c01ba440175366b836cf91b632093efde9d73af9e",
+    "packages/orbit-core/src/domain/queue-settings.ts": "b0e40f1612ed2f992c3614486e3f29f415bda1c960d63a6813e142fcb9588eae",
+    "packages/orbit-core/src/application/queue-management.ts": "2f96b691dbe8ee16b9932c12c43a63120aba87b8beb94f8a450c1d1b22286a99",
+    "packages/orbit-core/src/infrastructure/queue-store.ts": "67e3c281e773cd3e23e696350b800ce35b6ea187d0075dce8a8984cee2cde9ab",
+    "packages/orbit-core/src/plugins/ai/queue-management.ts": "dc2e08d959fcab0a1ece3a670cf266d4c0c6faa5dc41427405520670fe0b6b5b",
+    "packages/orbit-core/src/domain/board-view-policy.ts": "4a346c5e3bc08996de509f2048254847a4fc57914079ae3c0180417c19512c6b",
+    "packages/orbit-core/src/ports/board-views.ts": "96a39e4b8d2e78b6e88e674baea2a74f268ead2dda3f1115de4ab72a2179118c",
+    "packages/orbit-core/src/infrastructure/board-view-store.ts": "18d4601db169162da67a98f9e8258eb0a07a430f02cfa7f99b356260ad2aad98",
+    "packages/orbit-core/src/application/board-views.ts": "26ab6ca87d8b41d8d805adf35356edf1e5709740f666698b384e208c870c0bd0",
+    "packages/orbit-core/src/plugins/board-views/board-views.ts": "e5b89b91cea613ee7aaac079d75f3b23c3e966afea527453cbcb5ba853de11e9",
+    "packages/orbit-core/src/plugins/board-views/board-views.service.ts": "fa9a96992f4800603c6a759b66afc22a5413e217b3b31cbaedff5966c8c32418",
+    "packages/orbit-core/src/plugins/board-views/board-views.controller.ts": "7cd0e8867a5a70235538e45f4ca604c2ced750ea948b03e6426467f88ce4c647",
+    "packages/orbit-core/src/domain/vault-credential-policy.ts": "32784b933863e4144242b43350c8418ac1d6407e6e2c02cf71528f793c0dfc2e",
+    "packages/orbit-core/src/ports/vault-items.ts": "7040daf80daec7eecb1a703d3847486cea378f4fd7f852c7160b154ddb4076a5",
+    "packages/orbit-core/src/application/vault-items.ts": "263560ca433c502761189c73c5a4f29841afbc16b3162b6b7a95a0f1f146634a",
+    "packages/orbit-core/src/infrastructure/vault-item-store.ts": "c5644aaee51b7a7b990ad4ae0e1317264f3c1bbcdb8a15099114aa7fd76a2d61",
+    "packages/orbit-core/src/plugins/vault/vault.service.ts": "f74588a37972ceba6bbd06afefc6bb0cff8da3bc3d7592c54167f2e7e8728a58",
+    "packages/orbit-core/src/credential-store.ts": "3d68c3cd9dd106261c1e918247658a7232a334051150db3aa95ed3d30601af30",
+    "packages/orbit-core/src/domain/label-policy.ts": "7627dfc33d6662e0052dbb1aac5f458ad2d359c1f143045a834ee0aa77266ad2",
+    "packages/orbit-core/src/ports/labels.ts": "50183b7b67477a88c9d225b9bd58961cd67123430d45f8b2d46bc8e0140ebf13",
+    "packages/orbit-core/src/infrastructure/label-store.ts": "a079426b226f01d1e3f89fb5d172c3838179ac1293b6b8af2ee3208863248a18",
+    "packages/orbit-core/src/application/labels.ts": "8e6e2e540ee1365141e51efcf5e80d5172f405c01ed519489134bb1cd2d6e201",
+    "packages/orbit-core/src/plugins/labels/labels.manager.ts": "596b9f5d4bdb328c6ba8055d87d559127e35ec840e722cb381fdcace0c0aa9ef",
+    "packages/orbit-core/src/plugins/labels/labels.service.ts": "b4f90be22fee5ee6ca37a061f2e61a9921b9fd4374f47e649b4ab4b436ccc5a5",
+    "packages/orbit-core/src/plugins/labels/labels.controller.ts": "2545aab83db71ac04ac3be60826f0d2174d5087722647c662ef43d073ec75797",
+    "packages/orbit-core/src/domain/access-administration-policy.ts": "7a76e384b155b38339f3b09d8835cc48ec2b3f27b7a961a9cf394cf141d060ff",
+    "packages/orbit-core/src/ports/access-administration.ts": "8987cbbfedcd8c51c3f2da858dfac1174a4394922bcc8fcb621e9a9aaf115a17",
+    "packages/orbit-core/src/application/access-administration.ts": "4b5ebcf80930bd46a7e41a3e06b333b12110b0569ae64ed9a04d1ab4232d12a5",
+    "packages/orbit-core/src/infrastructure/access-administration-store.ts": "620fc56ea077e6eb7241e2ef0642e5af965a3bf9f50c8fc30cd7889d4823f7ae",
+    "packages/orbit-core/src/access/management.ts": "2b8ce2dbfe3d2baf08003353fe9d5004d72f1fb3923c25f4ab7d184566a331f9",
+    "packages/orbit-core/src/access/management.service.ts": "4aee0a4eb6aefd114311a61311bda78dbf7dfba9b234f11374a6aff9f4aa5ee5",
+    "packages/orbit-core/src/access/management.controller.ts": "7a7c0d1efb33b1be3e7ecabe8abf8655966a149af18f355b49477655ea96c9e6",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.spec.ts": "e9a237df4303f0b6b3465cac6f32a89c01fb2ae3f88dfc9866d9bf84c776946e"
+  },
+  "projection": {
+    "newCanonicalFiles": 26,
+    "changedCanonicalFiles": 32,
+    "projectionUpdates": 128,
+    "packageIntegrity": "303dc2a73dae52000088ad1ce02f937e03423b4570ff24dd6f465d62df9b8237",
+    "runtimes": [
+      "dev",
+      "prod",
+      "rumo",
+      "gastro-oceanica"
+    ]
+  },
+  "architecture": {
+    "nodes": 4823,
+    "edges": 12943,
+    "previousGroups": 74,
+    "previousSites": 241,
+    "groups": 69,
+    "sites": 216,
+    "cycleGate": "passed",
+    "boundaryGate": "passed",
+    "importGate": "passed",
+    "unresolvedLocalImports": 0
+  },
+  "fixture": [
+    {
+      "runtime": "dev",
+      "status": "passed",
+      "database": "disposable PostgreSQL 18, actual schema and migrations",
+      "boardViews": [
+        "preferences",
+        "parent",
+        "cycle-rollback",
+        "clear"
+      ],
+      "labels": [
+        "create",
+        "update",
+        "toggle",
+        "archived-rollback",
+        "reconciliation-exclusive",
+        "delete"
+      ],
+      "queues": [
+        "root manages peer",
+        "non-root denied",
+        "actual queue visibility",
+        "delivery unpaused"
+      ],
+      "access": [
+        "group-deduplicated",
+        "missing group rolls back",
+        "settings",
+        "exceptions",
+        "root-protected",
+        "session-version",
+        "delete"
+      ],
+      "vault": [
+        "create-encrypted",
+        "constants",
+        "owner-isolation",
+        "credential-validation",
+        "reference-guard",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "runtime": "prod",
+      "status": "passed",
+      "database": "disposable PostgreSQL 18, actual schema and migrations",
+      "boardViews": [
+        "preferences",
+        "parent",
+        "cycle-rollback",
+        "clear"
+      ],
+      "labels": [
+        "create",
+        "update",
+        "toggle",
+        "archived-rollback",
+        "reconciliation-exclusive",
+        "delete"
+      ],
+      "queues": [
+        "root manages peer",
+        "non-root denied",
+        "actual queue visibility",
+        "delivery unpaused"
+      ],
+      "access": [
+        "group-deduplicated",
+        "missing group rolls back",
+        "settings",
+        "exceptions",
+        "root-protected",
+        "session-version",
+        "delete"
+      ],
+      "vault": [
+        "create-encrypted",
+        "constants",
+        "owner-isolation",
+        "credential-validation",
+        "reference-guard",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "runtime": "rumo",
+      "status": "passed",
+      "database": "disposable PostgreSQL 18, actual schema and migrations",
+      "boardViews": [
+        "preferences",
+        "parent",
+        "cycle-rollback",
+        "clear"
+      ],
+      "labels": [
+        "create",
+        "update",
+        "toggle",
+        "archived-rollback",
+        "reconciliation-exclusive",
+        "delete"
+      ],
+      "queues": [
+        "root manages peer",
+        "non-root denied",
+        "actual queue visibility",
+        "delivery unpaused"
+      ],
+      "access": [
+        "group-deduplicated",
+        "missing group rolls back",
+        "settings",
+        "exceptions",
+        "root-protected",
+        "session-version",
+        "delete"
+      ],
+      "vault": [
+        "create-encrypted",
+        "constants",
+        "owner-isolation",
+        "credential-validation",
+        "reference-guard",
+        "update",
+        "delete"
+      ]
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "status": "passed",
+      "database": "disposable PostgreSQL 18, actual schema and migrations",
+      "boardViews": [
+        "preferences",
+        "parent",
+        "cycle-rollback",
+        "clear"
+      ],
+      "labels": [
+        "create",
+        "update",
+        "toggle",
+        "archived-rollback",
+        "reconciliation-exclusive",
+        "delete"
+      ],
+      "queues": [
+        "root manages peer",
+        "non-root denied",
+        "actual queue visibility",
+        "delivery unpaused"
+      ],
+      "access": [
+        "group-deduplicated",
+        "missing group rolls back",
+        "settings",
+        "exceptions",
+        "root-protected",
+        "session-version",
+        "delete"
+      ],
+      "vault": [
+        "create-encrypted",
+        "constants",
+        "owner-isolation",
+        "credential-validation",
+        "reference-guard",
+        "update",
+        "delete"
+      ]
+    }
+  ],
+  "focusedTests": {
+    "pass": 54,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "typechecks": {
+    "dev": "passed",
+    "prod": "passed"
+  },
+  "lint": "passed",
+  "decisions": [
+    "Os adaptadores Nest mantêm as classes, rotas e formatos de erros existentes; casos de uso recebem portas de autorização e armazenamento, infraestrutura preserva SQL e ordem transacional.",
+    "A mutação de grupo, configuração de privilégios e exceções confirma e libera a conexão antes da revogação em memória e auditoria posterior, conservando os efeitos persistidos. Falha posterior continua visível.",
+    "Estado de etiqueta de conciliação agora valida propriedade própria da tabela de estados, preservando todos os estados previstos.",
+    "A validação de credenciais do Cofre usa regra pura com adaptação separada de mensagens HTTP de credencial e de item."
+  ],
+  "limitations": [
+    "Quatro bancos descartáveis com as migrations reais foram exercitados. As três primeiras tentativas do fixture Workspace precisaram respeitar o vínculo obrigatório entre ambiente e quadro e inserir ambos em um comando atômico. A quarta preparação executou todos os cenários; nenhum dado operacional foi modificado.",
+    "As fontes com domínio ou responsabilidades mistas remanescentes continuam fora de uma classificação integral. Nenhum provedor de IA externo foi acionado."
+  ],
+  "rumoBuildRecovery": {
+    "cause": "prefer-const em fixture de sessão OLX existente",
+    "correction": "Constante responseUrl explicitada; comportamento da sessão inalterado.",
+    "focusedTestsPassed": 3,
+    "lint": "passed"
+  }
+}

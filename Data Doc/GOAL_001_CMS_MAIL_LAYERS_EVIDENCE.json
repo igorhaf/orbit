@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "baseline": "d2c63cd9",
+  "version": "1.19.302",
+  "sources": {
+    "packages/orbit-core/src/adapters/cms.ts": "5e6c8250e5ba422faed7201dfca11105d523083a4d994bffc90f12527312c2d3",
+    "packages/orbit-core/src/adapters/mail.ts": "db7e32ffc9c9a5ec075953eebc1e320a4d53f703db736d7f52a1063992b24d57",
+    "packages/orbit-core/src/api/cms.controller.ts": "8c55c2c05b5f02c220902d7cb19c7a67e1b2d0eeb11cbc09fe767ee2f3de5f90",
+    "packages/orbit-core/src/api/mail.controller.ts": "377a4ab04786da6df146aa9dfd7397a294f3e587abf769910d5cfe2298b81542",
+    "packages/orbit-core/src/application/cms.spec.ts": "36dbde208442e4a17d4a65f1a6d7257bf3cf60ea8e3c0b747debaa4003ed6531",
+    "packages/orbit-core/src/application/cms.ts": "306aec85a3ce56edac7a9313bc001d80f158fd4c6452251316afa7b4622952c1",
+    "packages/orbit-core/src/application/mail.ts": "83da3f83e9b903a91098f24f59168b45cd1fb91604d7e6b3325babd94ce5b59c",
+    "packages/orbit-core/src/domain/cms.ts": "80f8ed42c67cba69c02645c7b74f930e8d654d77c11ff7461030131289e95125",
+    "packages/orbit-core/src/domain/mail.ts": "e0bbf2e1a10f58a4bd6f688c0ea850d88dda753cf08e8fc1a5bbc150c3cabdb5",
+    "packages/orbit-core/src/infrastructure/cms.ts": "1e556c7aedc677fb838adcceeb51456b350faafc722e88373ab08c74e19c53af",
+    "packages/orbit-core/src/infrastructure/mail.ts": "650053e5bd2d8336521231b08fc007866522e42dd6f764aeb1933a0795c26fe2",
+    "packages/orbit-core/src/ports/cms.ts": "cc776531ef3b4c4a0f6bfc5370d9292b64563666356c7c8e54c9f04154b29f76",
+    "packages/orbit-core/src/ports/mail.ts": "3228553149685de276b0a0f786a4b41eab1aa9cfbb3a01dba774f6ab86c3c51b",
+    "packages/orbit-core/src/mail/mail.service.ts": "1e74bd5dd0d9646e7251086cc50009ddddd0a74c2a722823ad600852959193ca",
+    "packages/orbit-core/src/plugins/cms.plugin.ts": "ecd7f56fecd6cdd6b29632cffa49fa21153248b3bf95803ca81aa5025d33ab1b",
+    "packages/orbit-core/src/mail/mail.spec.ts": "9024f4b6e8e2c5b8d33625773ba70a448381f99b6783232308b9578a21558678"
+  },
+  "isolatedPostgres": {
+    "termIds": 5,
+    "uniqueTerms": 4,
+    "firstInsertStatements": 1,
+    "rollback": true,
+    "history": true,
+    "mailRace": 8,
+    "created": 1
+  },
+  "schema": {
+    "source": "9b9c86ac^:products/adope/app/apps/api/sql/migrations/325_cms_toolkit.sql",
+    "sha256": "fa69cf449c4ad5de2794e401a3dfd450242aef12c19f691897d896e204a00567"
+  },
+  "checks": [
+    "9 testes no Forge em src/application/cms.spec.ts e src/mail/mail.spec.ts",
+    "Banco isolado com migrações atuais e esquema histórico apenas na fixture. Publicação, rascunho, revisão, conflito, navegação, rollback de associação, arquivo e oito conversões concorrentes do mesmo recurso com provedor simulado."
+  ],
+  "baselineWork": {
+    "termInsertStatements": 5,
+    "basis": "O laço antigo emitia um INSERT por item inclusive repetições."
+  },
+  "limitations": [
+    "O toolkit CMS permanece inativo no Forge. A consulta somente leitura não encontrou cms_entries nem cms_entry_terms no banco do Forge. A migração 225 é intencionalmente inerte e sua indicação de 325 para CMS não corresponde à árvore atual.",
+    "Sem envio real de e-mail ou alteração nas integrações. O bloqueio transacional serializa conversões da mesma identidade. Não cobre mudanças externas ao método de criação."
+  ]
+}

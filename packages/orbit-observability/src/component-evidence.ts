@@ -1,24 +1,5 @@
-/** Additional metrics derive from existing persisted receipts. The versioned
- * extension keeps older signed-source consumers able to read the legacy view. */
-export const componentEvidenceSchema='orbit-component-evidence/1';
-export type ComponentEvidencePayload<Event,Metric>={schema:typeof componentEvidenceSchema;components:string[];events:Event[];metrics:Metric[]};
-export const componentEvidenceCounters={
-  pcr:['pcrCapturedReferences','pcrAvailableReferences','pcrUnavailableReferences','pcrSourceQueries','pcrReferenceReads','pcrChangedReferences','pcrCatalogQueries','pcrCatalogFailures','pcrCatalogVisibleSources','pcrCatalogDeclaredReferences'],
-  ce:['ceResolvedContexts','ceRevalidations','ceIncompatibleContexts','ceUnavailableContexts','ceAdditionalRetrievals','ceAdditionalRetrievalFailures','ceResolutionAttempts','ceResolutionFailures','ceResolutionSuccesses'],
-  cvm:['cvmBaseRevisions','cvmBaseChanges','cvmFacetRevisions','cvmFacetChanges','cvmSuccessionPredecessors','cvmSuccessionSuccessors','cvmDemandConflicts'],
-  pce:['pceImpactAnalyses','pceAffectedFiles','pceAffectedPluginReferences','pceRecommendedChecks','pceUnknownFiles','pceContractChanges','pceDependencyEdges','pceKnowledgeConflicts','pceCycleAnalyses','pceSourceCycles','pceBoundaryViolations'],
-  plugin_operations:['pluginOperationsAttempted','pluginOperationsInvoked','pluginOperationsSucceeded','pluginOperationFailures','pluginOperationBlocks','pluginOperationCancellations'],
-  plugin_architecture:['pluginCatalogsObserved','pluginActive','pluginEligible','pluginInstalled','pluginLifecycleDivergences','pluginAvailableCapabilities','pluginDependencyReferences','pluginBlocked','pluginVersionDivergences'],
-} as const;
-export const componentEvidenceComponents=Object.keys(componentEvidenceCounters);
-export function isComponentEvidenceComponent(value:unknown):value is keyof typeof componentEvidenceCounters{return typeof value==='string'&&Object.hasOwn(componentEvidenceCounters,value);}
-
-export function componentEvidenceSupportsProduct(component:string,product:string):boolean{
-  if(!isComponentEvidenceComponent(component))return false;
-  if(product==='forge')return true;
-  if(component==='cvm'||component==='plugin_operations')return ['workspace','rumo','gastro-oceanica'].includes(product);
-  return (component==='pcr'||component==='ce')&&['workspace','rumo'].includes(product);
-}
+import {componentEvidenceCounters,componentEvidenceSchema} from './domain/component-evidence';
+export * from './domain/component-evidence';
 
 const since="now()-($6::int * interval '1 hour')";
 const emptyIdentity='NULL::uuid,NULL::uuid,NULL::bigint,NULL::text,NULL::text,NULL::text';
@@ -37,6 +18,8 @@ export function componentEvidenceCtes(source:'forge'|'workspace'|'product',scope
   const contextEnabled=source==='product'?"$7::text='rumo'":'true';
   const eventId=(part:string,id:string)=>`(${product}||'_${part}:'||${id})::text`;
   const remote=source==='forge'?`LEFT JOIN workspace_codex_runs remote ON remote.source_run_id=o.run_id AND remote.source_card_id=o.card_id AND remote.forge_project_id=o.project_id`:'';
+  const providerRemote=source==='forge'?`LEFT JOIN workspace_codex_runs remote_provider ON remote_provider.source_run_id=o.run_id AND remote_provider.source_card_id=o.card_id AND remote_provider.source_project_id=o.project_id`:'';
+  const providerProduct=source==='forge'?`CASE WHEN remote_provider.source_run_id IS NOT NULL THEN 'workspace'::text ELSE ${product} END`:product;
   const operationProduct=source==='forge'?`CASE WHEN remote.source_run_id IS NOT NULL THEN 'workspace'::text ELSE ${product} END`:product;
   const operationProject=source==='forge'?'COALESCE(remote.source_project_id,o.project_id)':'o.project_id';
   const operationRevision=source==='forge'?'COALESCE(remote.card_revision,execution.card_revision)':'execution.card_revision';
@@ -86,6 +69,12 @@ export function componentEvidenceCtes(source:'forge'|'workspace'|'product',scope
       jsonb_build_object('pluginOperationsAttempted',1,'pluginOperationsInvoked',o.invoked::int,'pluginOperationsSucceeded',(o.status='recorded')::int,'pluginOperationFailures',(o.status='failed')::int,'pluginOperationBlocks',(o.status='blocked')::int,'pluginOperationCancellations',(o.status='cancelled')::int)
     FROM plugin_operation_observations o LEFT JOIN card_runs execution ON execution.id=o.run_id AND execution.card_id=o.card_id AND execution.project_id=o.project_id ${remote}
     WHERE ${wants('plugin_operations')} AND ${scoped('o',true)} AND o.observed_at>=${since}
+    UNION ALL
+    SELECT (${providerProduct}||'_provider_process:'||o.id)::text,'provider_process',CASE WHEN o.turn IS NULL THEN o.source ELSE o.source||'_turn_'||o.turn END,CASE WHEN o.status='completed' THEN 'recorded' WHEN o.status='interrupted' THEN 'cancelled' ELSE 'failed' END,o.card_id,o.run_id,o.project_id,o.card_revision,o.agent,o.model,o.effort,o.observed_at,o.duration_ms,${emptyAttempt},${providerProduct},
+      CASE WHEN o.source='interactive' THEN jsonb_build_object('providerInteractiveTurns',1,'providerInteractiveResourcesKnown',COALESCE((o.resources->>'measurementStatus'='observed')::int,0),'providerInteractiveOverlaps',COALESCE((o.resources->>'measurementStatus'='overlap')::int,0),'providerInteractiveUnavailable',COALESCE((o.resources->>'measurementStatus'='unavailable')::int,(o.resources IS NULL)::int),'providerInteractiveInterrupted',COALESCE((o.resources->>'measurementStatus'='interrupted')::int,0),'providerInteractiveCpuUserMs',o.resources->'userCpuMs','providerInteractiveCpuSystemMs',o.resources->'systemCpuMs','providerInteractiveRssBoundaryMaxKiB',o.resources->'rssBoundaryMaxKiB','providerInteractiveReadKiB',o.resources->'readKiB','providerInteractiveWriteKiB',o.resources->'writeKiB')
+      ELSE jsonb_build_object('providerProcesses',1,'providerProcessResourcesKnown',(o.resources IS NOT NULL)::int,'providerProcessCpuUserMs',o.resources->'userCpuMs','providerProcessCpuSystemMs',o.resources->'systemCpuMs','providerProcessPeakRssKiB',o.resources->'peakRssKiB','providerProcessFilesystemInputs',o.resources->'filesystemInputs','providerProcessFilesystemOutputs',o.resources->'filesystemOutputs') END
+    FROM provider_process_observations o ${providerRemote}
+    WHERE ${wants('provider_process')} AND ${scoped('o',true)} AND o.observed_at>=${since}
     ${forgeReceipts?`UNION ALL ${forgeReceipts}`:''}
   ), component_evidence_filtered AS MATERIALIZED (
     SELECT * FROM component_evidence observed WHERE ($1::uuid IS NULL OR card_id=$1::uuid) AND ($2::uuid IS NULL OR run_id=$2::uuid) AND ($3::text IS NULL OR component=$3::text) AND ($4::text IS NULL OR agent=$4::text) AND ($5::text IS NULL OR model=$5::text) ${scopeSql} ${source==='forge'?'AND ($7::text IS NULL OR product=$7::text)':''}
@@ -96,11 +85,11 @@ export function componentEvidenceCtes(source:'forge'|'workspace'|'product',scope
     SELECT product,component,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,observed_at) AS bucket,observed_at,id,item.key,CASE WHEN jsonb_typeof(item.value)='number' AND item.value::text ~ '^([0-9]{1,9}|1000000000)$' THEN item.value::text::bigint END AS value
     FROM component_evidence_filtered CROSS JOIN LATERAL jsonb_each(counters) item WHERE item.key IN (${counterKeys})
   ), component_evidence_counter_sums AS (
-    SELECT product,component,bucket,key,jsonb_build_object('sum',sum(value),'known',count(value)::int,'latest',(array_agg(value ORDER BY observed_at DESC,id DESC))[1],'latestAt',max(observed_at)) AS metric FROM component_evidence_values GROUP BY product,component,bucket,key
+    SELECT product,component,bucket,key,jsonb_build_object('sum',sum(value),'known',count(value)::int,'latest',(array_agg(value ORDER BY observed_at DESC,id DESC))[1],'latestAt',max(observed_at))||CASE WHEN key IN ('providerProcessPeakRssKiB','providerInteractiveRssBoundaryMaxKiB') THEN jsonb_build_object('max',max(value)) ELSE '{}'::jsonb END AS metric FROM component_evidence_values GROUP BY product,component,bucket,key
   ), component_evidence_counters AS (SELECT product,component,bucket,jsonb_object_agg(key,metric) AS counters FROM component_evidence_counter_sums GROUP BY product,component,bucket)`;
 }
 export function componentEvidenceSelect(source:'forge'|'workspace'|'product'){
-  const components=source==='forge'?"'[\"pcr\",\"ce\",\"cvm\",\"pce\",\"plugin_architecture\",\"plugin_operations\"]'::jsonb":source==='workspace'?"'[\"pcr\",\"ce\",\"cvm\",\"plugin_operations\"]'::jsonb":"CASE WHEN $7::text='rumo' THEN '[\"pcr\",\"ce\",\"cvm\",\"plugin_operations\"]'::jsonb ELSE '[\"cvm\",\"plugin_operations\"]'::jsonb END";
+  const components=source==='forge'?"'[\"pcr\",\"ce\",\"cvm\",\"pce\",\"plugin_architecture\",\"plugin_operations\",\"provider_process\"]'::jsonb":source==='workspace'?"'[\"pcr\",\"ce\",\"cvm\",\"plugin_operations\",\"provider_process\"]'::jsonb":"CASE WHEN $7::text='rumo' THEN '[\"pcr\",\"ce\",\"cvm\",\"plugin_operations\",\"provider_process\"]'::jsonb ELSE '[\"cvm\",\"plugin_operations\",\"provider_process\"]'::jsonb END";
   return `jsonb_build_object('schema','${componentEvidenceSchema}','components',${components},
   'events',(SELECT COALESCE(jsonb_agg(to_jsonb(r)-'counters' ORDER BY observed_at DESC,id DESC),'[]'::jsonb) FROM component_evidence_recent r),
   'metrics',(SELECT COALESCE(jsonb_agg(to_jsonb(b)||jsonb_build_object('operationCounters',c.counters) ORDER BY b.bucket,b.product,b.component),'[]'::jsonb) FROM component_evidence_buckets b JOIN component_evidence_counters c USING(product,component,bucket))) AS "componentEvidence"`;

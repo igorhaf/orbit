@@ -31,6 +31,16 @@ test('workspace declaration is compared without claiming live health or approval
   assert.equal(blocked.psrStatus, 'BLOCK');
 });
 
+test('planning project map requires independent evidence of alignment', () => {
+  const desired = { schemaVersion: 1, authority: 'proposal', source: 'planning-map', planningMap: true, runtimes: [], sharedPackages: [] };
+  const missing = reconcileDesiredState(desired, psr);
+  assert.equal(missing.discrepancies.find(item => item.kind === 'planning-project-map')?.actual, 'not-inspected');
+  const aligned = reconcileDesiredState(desired, { ...psr, planningMap: { status: 'aligned' } });
+  assert.equal(aligned.discrepancies.length, 0);
+  const stale = reconcileDesiredState(desired, { ...psr, planningMap: { status: 'stale' } });
+  assert.equal(stale.discrepancies.find(item => item.kind === 'planning-project-map')?.actual, 'stale');
+});
+
 test('explicit desired contract yields traceable, review-only discrepancies', () => {
   const desired = { schemaVersion: 1, authority: 'proposal', source: 'proposal-1',
     sharedPackages: [{ id: '@orbit/core', version: '2.0.0' }], runtimes: [{ id: 'dev', apiPort: 4002, plugins: [

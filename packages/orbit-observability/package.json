@@ -1,6 +1,6 @@
 {
   "name": "@orbit/observability-source",
-  "version": "1.0.56",
+  "version": "1.0.69",
   "private": true,
   "description": "Optional read-only product telemetry adapters for the Forge OAM.",
   "files": [
@@ -99,6 +99,58 @@
       {
         "source": "sql/migrations/335_plugin_operation_observations.sql",
         "target": "apps/api/sql/migrations/335_plugin_operation_observations.sql"
+      },
+      {
+        "source": "sql/migrations/336_provider_process_observations.sql",
+        "target": "apps/api/sql/migrations/336_provider_process_observations.sql"
+      },
+      {
+        "source": "sql/migrations/337_interactive_provider_resources.sql",
+        "target": "apps/api/sql/migrations/337_interactive_provider_resources.sql"
+      },
+      {
+        "source": "sql/migrations/338_browser_resource_observations.sql",
+        "target": "apps/api/sql/migrations/338_browser_resource_observations.sql"
+      },
+      {
+        "source": "sql/migrations/339_olx_session_observations.sql",
+        "target": "apps/api/sql/migrations/339_olx_session_observations.sql"
+      },
+      {
+        "source": "sql/migrations/340_integration_provider_coverage.sql",
+        "target": "apps/api/sql/migrations/340_integration_provider_coverage.sql"
+      },
+      {
+        "source": "sql/migrations/341_additional_provider_observations.sql",
+        "target": "apps/api/sql/migrations/341_additional_provider_observations.sql"
+      },
+      {
+        "source": "sql/migrations/342_semantic_gateway_observations.sql",
+        "target": "apps/api/sql/migrations/342_semantic_gateway_observations.sql"
+      },
+      {
+        "source": "src/browser-resource-meter.ts",
+        "target": "apps/api/src/browser-resource-meter.ts"
+      },
+      {
+        "source": "src/domain/component-evidence.ts",
+        "target": "apps/api/src/domain/component-evidence.ts"
+      },
+      {
+        "source": "src/domain/observability.ts",
+        "target": "apps/api/src/domain/observability.ts"
+      },
+      {
+        "source": "src/ports/observability.ts",
+        "target": "apps/api/src/ports/observability.ts"
+      },
+      {
+        "source": "src/infrastructure/observability-queries.ts",
+        "target": "apps/api/src/infrastructure/observability-queries.ts"
+      },
+      {
+        "source": "src/infrastructure/process-resources.ts",
+        "target": "apps/api/src/infrastructure/process-resources.ts"
       }
     ]
   }

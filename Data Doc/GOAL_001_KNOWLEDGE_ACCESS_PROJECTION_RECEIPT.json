@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T07:46:34.253825+00:00",
+  "coreVersion": "1.19.245",
+  "status": "passed",
+  "tests": {
+    "pass": 596,
+    "fail": 0,
+    "skipped": 4
+  },
+  "commands": [
+    {
+      "id": "forge-plugin-reconciliation",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "forge-canonical-projection",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "forge-architecture-cycles",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-host-registry-contract",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "core-only-tests",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-lint",
+      "status": "passed",
+      "exitCode": 0
+    },
+    {
+      "id": "gastro-oceanica-api-build",
+      "status": "passed",
+      "exitCode": 0
+    }
+  ],
+  "telemetry": {
+    "status": "recorded",
+    "eventId": "098f81d7-a88e-4b57-b064-f80dfa1cc555",
+    "observation": {
+      "schemaVersion": 1,
+      "eventId": "098f81d7-a88e-4b57-b064-f80dfa1cc555",
+      "durationMs": 84612,
+      "component": "validation",
+      "phase": "core_validation_observed",
+      "status": "recorded",
+      "runtimeId": null,
+      "referenceHash": "5a937756f8614a41a6746a93b4eda0a0e56217f3a702fafdb0433c6b6892f9ac",
+      "counters": {
+        "validationChecksPlanned": 7,
+        "validationChecksExecuted": 7,
+        "validationChecksPassed": 7,
+        "validationChecksFailed": 0,
+        "validationChecksCached": 0,
+        "validationChecksBlocked": 0,
+        "validationApprovals": 1,
+        "validationFailures": 0,
+        "validationImpediments": 0,
+        "cliCpuUserMicros": 2029702,
+        "cliCpuSystemMicros": 269224,
+        "cliFilesystemInputs": 0,
+        "cliFilesystemOutputs": 8,
+        "cliPeakRssKiB": 340868
+      }
+    }
+  },
+  "approval": {
+    "format": 1,
+    "status": "passed",
+    "timestamp": "2026-12-20T07:46:15.668Z",
+    "fingerprint": "e9f37198e3d288f3c73d4c39a9ffda1eb35ee320a22c3c2ce416a7851c88c27b",
+    "versions": {
+      "core": "1.19.245",
+      "ui": "1.5.1",
+      "coreApi": {
+        "version": "1.0.1",
+        "pluginApiVersion": 1,
+        "releaseFormat": 1
+      }
+    },
+    "commitBase": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0"
+  },
+  "receiptSha256": "e398a4e78bf5ec45023b129d6f3116874c58aadb3e4e8926e58f0623dc802901",
+  "architectureProjectionSha256": "c87ec48272ee1d60909b44283c3538ba8bd834bd001a795e36a9f81a5551292e",
+  "inventorySha256": "80d781d8b92d5512b4ab6b5d9d15b6b915f7fd6ab1b7a347e4a6d669bc9ee308",
+  "priorActivation": "Data Doc/GOAL_001_KNOWLEDGE_ACCESS_ACTIVATION.json",
+  "reason": "Revalidar o gate após atualizar a projeção de diagrama com o inventário final; a revisão OKE permaneceu vigente."
+}

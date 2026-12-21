@@ -1,4 +1,4 @@
-import {Controller,Get,HttpException,Inject,Injectable,Query,Req,Res} from '@nestjs/common';
+import {Controller,Get,HttpException,Inject,Injectable,Optional,Query,Req,Res} from '@nestjs/common';
 import {Request,Response} from 'express';
 import {createWriteStream} from 'node:fs';
 import {Readable} from 'node:stream';
@@ -6,6 +6,7 @@ import {pipeline} from 'node:stream/promises';
 import type {BackupDestination,AttachmentBackupLocation} from '../backup-destinations';
 import type {BackupCopy} from '../backup-destinations';
 import {uploadFile} from '../google-drive-backup';
+import {INTEGRATION_OBSERVER, observedJsonRequest, type IntegrationObserver} from '../plugins/integration-observation';
 import {GoogleCredentials,GOOGLE_DRIVE_FILE_SCOPE} from './credentials';
 import type {PluginDefinition} from '../plugins/contract';
 import {FeaturesService} from '../features';
@@ -21,8 +22,8 @@ const folderLabel=(title:string,fallback:string,id:string)=>`${safeLabel(title,f
 const queryValue=(value:string)=>value.replaceAll('\\','\\\\').replaceAll("'","\\'");
 const environmentFolder=(name:string)=>process.env.ORBIT_ENV==='development'?name.replace(/^Orbit /,'Orbit DEV '):name;
 
-async function driveFailure(response:globalThis.Response,fallback:string):Promise<never>{
-  const body=await response.json().catch(()=>null) as {error?:{errors?:Array<{reason?:string}>}}|null;
+async function driveFailure(response:globalThis.Response,fallback:string,json:()=>Promise<unknown>):Promise<never>{
+  const body=await json().catch(()=>null) as {error?:{errors?:Array<{reason?:string}>}}|null;
   if(response.status===403&&body?.error?.errors?.some(error=>error.reason==='accessNotConfigured')){
     throw new HttpException('A API do Google Drive está desativada no projeto do cliente OAuth. Ative a Google Drive API no Google Cloud, aguarde alguns minutos e tente novamente.',502);
   }
@@ -33,16 +34,26 @@ async function driveFailure(response:globalThis.Response,fallback:string):Promis
 export class GoogleDriveBackupPlugin implements BackupDestination {
   readonly id='google_drive';readonly name='Google Drive';
   private folderJobs=new Map<string,Promise<string>>();
-  constructor(@Inject(GoogleCredentials) private google:GoogleCredentials){}
+  constructor(@Inject(GoogleCredentials) private google:GoogleCredentials,@Optional() @Inject(INTEGRATION_OBSERVER) private observer?:IntegrationObserver){}
+  private request<T>(url:string,init:RequestInit,consume:(response:globalThis.Response,json:()=>Promise<unknown>,text:()=>Promise<string>,recordStreamBytes:(bytes:number)=>void)=>Promise<T>){
+    return observedJsonRequest(this.observer,'google_drive',url,init,consume);
+  }
+  private metadata<T>(url:string,init:RequestInit,fallback:string){
+    return this.request(url,init,async(response,json)=>{
+      if(!response.ok)return driveFailure(response,fallback,json);
+      return await json() as T;
+    });
+  }
+  private mutation(url:string,init:RequestInit,fallback:string,allowMissing=false){
+    return this.request(url,init,async(response,json)=>{
+      if(!response.ok&&!(allowMissing&&response.status===404))return driveFailure(response,fallback,json);
+    });
+  }
   private async folder(token:string,name:'Orbit Backups'|'Orbit Vault Backups'|'Orbit Config Backups'|'Orbit Card Attachments'){
     const folderName=environmentFolder(name);
     const params=new URLSearchParams({q:`name = '${folderName}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`,fields:'files(id,name,mimeType)',pageSize:'20'});
-    const listing=await fetch(`${api}?${params}`,{headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(20000)});
-    if(!listing.ok)return driveFailure(listing,'Não foi possível localizar a pasta de backups no Google Drive.');
-    const files=await listing.json() as {files?:DriveFile[]};if(files.files?.[0]?.id)return files.files[0].id;
-    const created=await fetch(api,{method:'POST',headers:{authorization:`Bearer ${token}`,'content-type':'application/json'},body:JSON.stringify({name:folderName,mimeType:'application/vnd.google-apps.folder'}),signal:AbortSignal.timeout(20000)});
-    if(!created.ok)return driveFailure(created,'Não foi possível criar a pasta de backups no Google Drive.');
-    const folder=await created.json() as DriveFile;if(!folder.id)throw new HttpException('O Google Drive não confirmou a pasta de backups.',502);return folder.id;
+    const files=await this.metadata<{files?:DriveFile[]}>(`${api}?${params}`,{headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(20000)},'Não foi possível localizar a pasta de backups no Google Drive.');if(files.files?.[0]?.id)return files.files[0].id;
+    const folder=await this.metadata<DriveFile>(api,{method:'POST',headers:{authorization:`Bearer ${token}`,'content-type':'application/json'},body:JSON.stringify({name:folderName,mimeType:'application/vnd.google-apps.folder'}),signal:AbortSignal.timeout(20000)},'Não foi possível criar a pasta de backups no Google Drive.');if(!folder.id)throw new HttpException('O Google Drive não confirmou a pasta de backups.',502);return folder.id;
   }
   async upload(ownerId:string,connectionId:string,archivePath:string){
     const token=await this.google.token(ownerId,connectionId,[GOOGLE_DRIVE_FILE_SCOPE]);
@@ -67,20 +78,15 @@ export class GoogleDriveBackupPlugin implements BackupDestination {
   }
   private async ensureChildFolder(token:string,parentId:string,name:string,kind:string,entityId:string){
     const q=`'${queryValue(parentId)}' in parents and mimeType = 'application/vnd.google-apps.folder' and trashed = false and appProperties has { key='orbitKind' and value='${queryValue(kind)}' } and appProperties has { key='orbitEntityId' and value='${queryValue(entityId)}' }`;
-    const listing=await fetch(`${api}?${new URLSearchParams({q,fields:'files(id,name)',pageSize:'20'})}`,{headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(20000)});
-    if(!listing.ok)return driveFailure(listing,'Não foi possível localizar a pasta do cartão no Google Drive.');
-    const files=await listing.json() as {files?:DriveFile[]};
+    const files=await this.metadata<{files?:DriveFile[]}>(`${api}?${new URLSearchParams({q,fields:'files(id,name)',pageSize:'20'})}`,{headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(20000)},'Não foi possível localizar a pasta do cartão no Google Drive.');
     const existing=files.files?.[0];
     if(existing?.id){
       if(existing.name!==name){
-        const renamed=await fetch(`${api}/${encodeURIComponent(existing.id)}?fields=id,name`,{method:'PATCH',headers:{authorization:`Bearer ${token}`,'content-type':'application/json'},body:JSON.stringify({name}),signal:AbortSignal.timeout(20000)});
-        if(!renamed.ok)return driveFailure(renamed,'Não foi possível atualizar o nome da pasta do cartão no Google Drive.');
+        await this.mutation(`${api}/${encodeURIComponent(existing.id)}?fields=id,name`,{method:'PATCH',headers:{authorization:`Bearer ${token}`,'content-type':'application/json'},body:JSON.stringify({name}),signal:AbortSignal.timeout(20000)},'Não foi possível atualizar o nome da pasta do cartão no Google Drive.');
       }
       return existing.id;
     }
-    const created=await fetch(`${api}?fields=id,name`,{method:'POST',headers:{authorization:`Bearer ${token}`,'content-type':'application/json'},body:JSON.stringify({name,mimeType:'application/vnd.google-apps.folder',parents:[parentId],appProperties:{orbitKind:kind,orbitEntityId:entityId}}),signal:AbortSignal.timeout(20000)});
-    if(!created.ok)return driveFailure(created,'Não foi possível criar a pasta do cartão no Google Drive.');
-    const folder=await created.json() as DriveFile;
+    const folder=await this.metadata<DriveFile>(`${api}?fields=id,name`,{method:'POST',headers:{authorization:`Bearer ${token}`,'content-type':'application/json'},body:JSON.stringify({name,mimeType:'application/vnd.google-apps.folder',parents:[parentId],appProperties:{orbitKind:kind,orbitEntityId:entityId}}),signal:AbortSignal.timeout(20000)},'Não foi possível criar a pasta do cartão no Google Drive.');
     if(!folder.id)throw new HttpException('O Google Drive não confirmou a pasta do cartão.',502);
     return folder.id;
   }
@@ -100,31 +106,28 @@ export class GoogleDriveBackupPlugin implements BackupDestination {
     return {...await this.uploadPair(token,folder.folderId,archivePath),path:folder.path};
   }
   private async moveFile(token:string,fileId:string,folderId:string){
-    const metadata=await fetch(`${api}/${encodeURIComponent(fileId)}?fields=id,parents`,{headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(20000)});
-    if(!metadata.ok)return driveFailure(metadata,'Não foi possível localizar um arquivo de anexo no Google Drive.');
-    const file=await metadata.json() as {parents?:string[]};
+    const file=await this.metadata<{parents?:string[]}>(`${api}/${encodeURIComponent(fileId)}?fields=id,parents`,{headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(20000)},'Não foi possível localizar um arquivo de anexo no Google Drive.');
     if(file.parents?.includes(folderId))return null;
     const previous=file.parents?.[0]||null;
     const params=new URLSearchParams({addParents:folderId,fields:'id,parents'});
     if(file.parents?.length)params.set('removeParents',file.parents.join(','));
-    const moved=await fetch(`${api}/${encodeURIComponent(fileId)}?${params}`,{method:'PATCH',headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(20000)});
-    if(!moved.ok)return driveFailure(moved,'Não foi possível organizar um anexo no Google Drive.');
+    await this.mutation(`${api}/${encodeURIComponent(fileId)}?${params}`,{method:'PATCH',headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(20000)},'Não foi possível organizar um anexo no Google Drive.');
     return previous;
   }
   private async removeEmptyFolderTree(token:string,startId:string,rootId:string){
     let folderId=startId;
     for(let depth=0;depth<3&&folderId!==rootId;depth++){
-      const metadata=await fetch(`${api}/${encodeURIComponent(folderId)}?fields=id,parents,appProperties`,{headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(20000)});
-      if(metadata.status===404)return;
-      if(!metadata.ok)return driveFailure(metadata,'Não foi possível verificar uma pasta antiga de anexos.');
-      const folder=await metadata.json() as {parents?:string[];appProperties?:{orbitKind?:string}};
+      const folder=await this.request(`${api}/${encodeURIComponent(folderId)}?fields=id,parents,appProperties`,{headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(20000)},async(response,json)=>{
+        if(response.status===404)return null;
+        if(!response.ok)return driveFailure(response,'Não foi possível verificar uma pasta antiga de anexos.',json);
+        return await json() as {parents?:string[];appProperties?:{orbitKind?:string}};
+      });
+      if(!folder)return;
       if(!['section','card','board'].includes(folder.appProperties?.orbitKind||''))return;
       const q=`'${queryValue(folderId)}' in parents and trashed = false`;
-      const listing=await fetch(`${api}?${new URLSearchParams({q,fields:'files(id)',pageSize:'1'})}`,{headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(20000)});
-      if(!listing.ok)return driveFailure(listing,'Não foi possível verificar uma pasta antiga de anexos.');
-      if(((await listing.json()) as {files?:DriveFile[]}).files?.length)return;
-      const deleted=await fetch(`${api}/${encodeURIComponent(folderId)}`,{method:'DELETE',headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(20000)});
-      if(!deleted.ok&&deleted.status!==404)return driveFailure(deleted,'Não foi possível remover uma pasta vazia de anexos.');
+      const listing=await this.metadata<{files?:DriveFile[]}>(`${api}?${new URLSearchParams({q,fields:'files(id)',pageSize:'1'})}`,{headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(20000)},'Não foi possível verificar uma pasta antiga de anexos.');
+      if(listing.files?.length)return;
+      await this.mutation(`${api}/${encodeURIComponent(folderId)}`,{method:'DELETE',headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(20000)},'Não foi possível remover uma pasta vazia de anexos.',true);
       folderId=folder.parents?.[0]||rootId;
     }
   }
@@ -139,18 +142,21 @@ export class GoogleDriveBackupPlugin implements BackupDestination {
     return folder;
   }
   private async uploadPair(token:string,folderId:string,archivePath:string){
-    const archiveFileId=await uploadFile(token,folderId,archivePath,'application/octet-stream');
+    const archiveFileId=await uploadFile(token,folderId,archivePath,'application/octet-stream',this.observer);
     try{
-      const manifestFileId=await uploadFile(token,folderId,`${archivePath}.manifest.json`,'application/json');
+      const manifestFileId=await uploadFile(token,folderId,`${archivePath}.manifest.json`,'application/json',this.observer);
       return {archiveFileId,manifestFileId,folderId};
-    }catch(error){await fetch(`${api}/${encodeURIComponent(archiveFileId)}`,{method:'DELETE',headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(20000)}).catch(()=>undefined);throw error}
+    }catch(error){await this.request(`${api}/${encodeURIComponent(archiveFileId)}`,{method:'DELETE',headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(20000)},async()=>undefined).catch(()=>undefined);throw error}
   }
   async download(ownerId:string,connectionId:string,copy:BackupCopy,archivePath:string){
     const token=await this.google.token(ownerId,connectionId,[GOOGLE_DRIVE_FILE_SCOPE]);
     for(const [fileId,path] of [[copy.archiveFileId,archivePath],[copy.manifestFileId,`${archivePath}.manifest.json`]]){
-      const response=await fetch(`${api}/${encodeURIComponent(fileId)}?alt=media`,{headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(120000)});
-      if(!response.ok||!response.body)throw new HttpException('Não foi possível baixar o backup do Google Drive.',502);
-      await pipeline(Readable.fromWeb(response.body as Parameters<typeof Readable.fromWeb>[0]),createWriteStream(path,{mode:0o600,flags:'wx'}));
+      await this.request(`${api}/${encodeURIComponent(fileId)}?alt=media`,{headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(120000)},async(response,_json,_text,recordStreamBytes)=>{
+        if(!response.ok||!response.body)throw new HttpException('Não foi possível baixar o backup do Google Drive.',502);
+        const destination=createWriteStream(path,{mode:0o600,flags:'wx'});
+        await pipeline(Readable.fromWeb(response.body as Parameters<typeof Readable.fromWeb>[0]),destination);
+        recordStreamBytes(destination.bytesWritten);
+      });
     }
   }
 }

@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "gastro-oceanica",
+  "key": "functional-catalog",
+  "revision": 79,
+  "previousDigest": "7c5082aa60d89ebe867197f717cff68557f856c0350b36c0b6499b7bc8b33ad7",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-20T08:46:10.773Z",
+  "contentHash": "312f3d2ba1f109a1735bbc41f23011284783c4f9573a9700f1fc80d44bb0028d",
+  "category": "functional",
+  "delivery": {
+    "milestone": "g001-board-record-functional-gastro-oceanica-final",
+    "mode": "implementation",
+    "reviewFingerprint": "b6a33ff903dc04042b05feeffe5d9cc89f43fb05d47d969dc7278037292a2154",
+    "reviewedAt": "2026-12-20T08:46:10.572Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "f043e9a14678a2ac57ca6de0318141c1822d278f9748c078ac07d78a1d5a2a7e",
+    "requirementsHash": "82ad9651bcd816374003bab8d3b3e4ffff031bd6fca0e89470fe0d447cdbc905",
+    "acceptanceHash": "5d8052a138a8cd858655107bbd6d3ea258656dbdcef4ad1a78ff88eeb7875b78",
+    "limitationsHash": "826c2938d13d835d6e982f995975904807d6817ce581caa2fd795fd14f7afd95",
+    "checks": [
+      {
+        "id": "ca955d0d-9736-45dd-9b42-5bd9265f98df",
+        "evidenceHash": "3dcb3380c8d85e1f1d28afdbe5acb1b21025de73a3c382e9fb3a27635dcdbafc",
+        "executedAt": "2026-12-20T08:46:10.548Z",
+        "sourceFingerprint": "fa949185788fda658c9da0bf799b83c00bdacfc198790c3d49610ffe7e2cb439",
+        "status": "passed"
+      }
+    ],
+    "commit": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+    "dirtySources": false
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-cards/src/cards-update.ts",
+      "hash": "690c7229f092103cc512db78002da65560c51915c892199de482a60957d50907",
+      "previousHash": "f2af7d54fe24b37e103feacee47b37bf4fe6824e01e30b495cc96f416c348c04",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-cards/src/cards.plugin.ts",
+      "hash": "61f0bf9f9cbe88e65df12a1e2ccfba698cef68f3b8d0352227e28a7e741ac660",
+      "previousHash": "61f0bf9f9cbe88e65df12a1e2ccfba698cef68f3b8d0352227e28a7e741ac660",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/application/knowledge-retrieval.ts",
+      "hash": "c4547090a895b2ffaf071f85b9eb8962683d9e7833bdfd1b45812ef8de306d8e",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+      "hash": "56f1bd32d229b5349a79908b6b6759dda3ba41ae58c29555f0bf95b1b493b509",
+      "previousHash": "4b47099404c264cdbd4394b764f447e05018854aea9107c3b75c4daa6a0ee4da",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-record-contract.js",
+      "hash": "4ee457cde4dda637fd176eb749289cb859d503d59e4b09e84cdd2f8e611114a5",
+      "previousHash": "4ee457cde4dda637fd176eb749289cb859d503d59e4b09e84cdd2f8e611114a5",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/execution/registries.ts",
+      "hash": "4cf5dae59460da88a392723a154f704d83c06d49c3ae0dc9e42aa57d814ec47d",
+      "previousHash": "5cd59eedc69dd98bf21aa975a97a7d4f960ddd3af15275c247321cb4937dac75",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/gastro-clinic-scheduling.ts",
+      "hash": "c483317e14f4e0df5c4f46de3271585507897324716ad72e3bfad7b676f3f945",
+      "previousHash": "c483317e14f4e0df5c4f46de3271585507897324716ad72e3bfad7b676f3f945",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/gastro-clinic.plugin.ts",
+      "hash": "a48220c2c05ee1338b7ab24821a6aeeba04b6ecd8969656f85d97995a78d1c63",
+      "previousHash": "a48220c2c05ee1338b7ab24821a6aeeba04b6ecd8969656f85d97995a78d1c63",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts",
+      "hash": "14e7c5f9f3d02c4428ac895d53889560546f5c03852c30b77ab8367a26fc97b3",
+      "previousHash": "14e7c5f9f3d02c4428ac895d53889560546f5c03852c30b77ab8367a26fc97b3",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/gastro-inventory.plugin.ts",
+      "hash": "c01c74928e3ce1e73dacda8114fc3c3e0d177b685a14d6ba3f949fb1d3e3fe6e",
+      "previousHash": "c01c74928e3ce1e73dacda8114fc3c3e0d177b685a14d6ba3f949fb1d3e3fe6e",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/gastro-reports.plugin.ts",
+      "hash": "f55421664ceead14ada58e8558ca0bf09c2bd9a8f7bea67b09dd23914a431e2f",
+      "previousHash": "f55421664ceead14ada58e8558ca0bf09c2bd9a8f7bea67b09dd23914a431e2f",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/plugins/annotations/definition.ts",
+      "hash": "9e61982ad7b1603fbda363225268655f326ae09bcbba78f8fb2fe0036879a009",
+      "previousHash": "9e61982ad7b1603fbda363225268655f326ae09bcbba78f8fb2fe0036879a009",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/plugins/board-views/board-view.plugins.ts",
+      "hash": "fd3e278547ab76c9ca08762cff5a34559cd617f3d90d48ceb00d79e02109139e",
+      "previousHash": "fd3e278547ab76c9ca08762cff5a34559cd617f3d90d48ceb00d79e02109139e",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/plugins/cards.plugin.ts",
+      "hash": "61f0bf9f9cbe88e65df12a1e2ccfba698cef68f3b8d0352227e28a7e741ac660",
+      "previousHash": "61f0bf9f9cbe88e65df12a1e2ccfba698cef68f3b8d0352227e28a7e741ac660",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/plugins/gastro-clinic-sidebar.ts",
+      "hash": "677cedd58fa914ab3a3f37322985f06ca89f54843ce6323d50c2667366bb5ce7",
+      "previousHash": "677cedd58fa914ab3a3f37322985f06ca89f54843ce6323d50c2667366bb5ce7",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/plugins/gastro-units/definition.ts",
+      "hash": "7d0822648e75f16961c76f956010092177c4b32fcc6409df16b3d75622772148",
+      "previousHash": "7d0822648e75f16961c76f956010092177c4b32fcc6409df16b3d75622772148",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/plugins/gastro-units/units-api.ts",
+      "hash": "d2b4eca3f1ae6a5241c9f26513fe6680dcfd192dfb756ac7e765d87f6978aebf",
+      "previousHash": "d2b4eca3f1ae6a5241c9f26513fe6680dcfd192dfb756ac7e765d87f6978aebf",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/plugins/labels/labels.plugin.ts",
+      "hash": "f6a936067f1c8ec7f31ca134c4d3126a4011e38afef9073dfd4b5725b2e93236",
+      "previousHash": "f6a936067f1c8ec7f31ca134c4d3126a4011e38afef9073dfd4b5725b2e93236",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/plugins/notebooks.ts",
+      "hash": "728eea82c6d791773d4a556cca643ecc3814077b5211809b3dd5c6a54bae3d8d",
+      "previousHash": "728eea82c6d791773d4a556cca643ecc3814077b5211809b3dd5c6a54bae3d8d",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/plugins/process-board/process-board.plugin.ts",
+      "hash": "62888ebc28efd33b9d717b7af674df091dd50eeb8b83c1e95f004d73e4b0521c",
+      "previousHash": "62888ebc28efd33b9d717b7af674df091dd50eeb8b83c1e95f004d73e4b0521c",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/plugins/project-boards/project-boards.plugin.ts",
+      "hash": "59ccf51f1c66920afeab2b2de7c7148ade012106030c780b2e2e1c61c91d8bd3",
+      "previousHash": "59ccf51f1c66920afeab2b2de7c7148ade012106030c780b2e2e1c61c91d8bd3",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts",
+      "hash": "1261d8a6d9462be309a32d279854154776b6933420e56e070380509108ba941f",
+      "previousHash": "1261d8a6d9462be309a32d279854154776b6933420e56e070380509108ba941f",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/plugins/records/audit.ts",
+      "hash": "74b12049c9971fddbc18d23148f14d14929b7846d3c385eae381d7e8e3b33fd5",
+      "previousHash": "74b12049c9971fddbc18d23148f14d14929b7846d3c385eae381d7e8e3b33fd5",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/plugins/records/catalog.ts",
+      "hash": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+      "previousHash": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+      "hash": "1947a501ed5738b9135478ac87bf05c0aac4866a73d509e2d8e24e29738b7eed",
+      "previousHash": "1947a501ed5738b9135478ac87bf05c0aac4866a73d509e2d8e24e29738b7eed",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspaces.plugin.ts",
+      "hash": "5ec5961b0fef7a212c84823eacded3f54a2d1877bf93a7d128b40bb6c07eab5d",
+      "previousHash": "5ec5961b0fef7a212c84823eacded3f54a2d1877bf93a7d128b40bb6c07eab5d",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+      "hash": "38eb4e236aae02796864e0ea65396aaf170e8ab281d4f2332327eb55a1673013"
+    },
+    {
+      "path": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+      "hash": "43ea82e48c064bd5eb2db63d6479933d26695711439884ef328e18484fac4c1a"
+    },
+    {
+      "path": "Data Doc/Functional Catalog/gastro-oceanica/rules.json",
+      "hash": "9cb9559195277fbfe7c2842f3f2553add268ab753b457e43ff403cdb2d5f325a"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ROUTE_POLICY_GASTRO.json",
+      "hash": "bbeeff9d3714c3744446b6d10eb9d8ab0535b248e16d60455d00e0da0d7a530b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_TRELLO_ROUTE_DELTA.json",
+      "hash": "6c390133c2d2199a1f055968d30571d0d44f66e32343c14c9e7e9eeadeb095e2"
+    }
+  ],
+  "statements": [
+    "O inventário assinado de gastro-oceanica registrou 31 plugins instalados, 31 ativos, 35 tipos de registro e 1 ações. Os contratos, estados, permissões, relações e referências de fonte estão no catálogo funcional do produto. A fonte de recuperação é Data Doc/Functional Catalog/gastro-oceanica/overview.md; o catálogo estruturado preserva proveniência. Estados de fornecedores e dados de negócio não são consultados.",
+    "A administração de unidades exige ROOT. O contexto de unidade para usuário comum exige a associação de proprietário ou membro; a ausência de acesso resulta em rejeição.",
+    "A sugestão de agenda verifica serviço ativo do mesmo Grupo, determina a duração pela disponibilidade profissional ou pelo serviço e recusa dados de intervalos inválidos; considera consultas ocupadas e bloqueios ativos durante a janela de busca de 31 dias.",
+    "Os antecedentes de saúde têm permissões clínicas próprias de consulta e edição, declaradas separadamente das demais operações do plugin. Os tipos clínicos incluem paciente, atendimento, agenda, cobertura, lista de espera e bloqueios de horário.",
+    "Movimentos de estoque exigem quantidade inteira positiva e bloqueiam transacionalmente o produto. A saída não pode exceder o saldo do produto nem o saldo do lote selecionado. O arquivamento do produto exige saldo zero.",
+    "O lançamento financeiro é administrativo interno. A liquidação controla a linha sob bloqueio, rejeita valor acima do saldo aberto e registra o movimento com chave de operação, hash da requisição e ator.",
+    "O relatório de consultas realizadas agrega estados completed; o relatório de ausências utiliza no_show e agrupamento por paciente. As consultas de relatório trabalham com Grupo não arquivado e intervalo validado.",
+    "O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada. Quando o corpus autorizado excede o limite de trechos, a seleção determinística preserva uma representação por fonte e prioriza termos relevantes antes do BM25. O limite de bytes e documentos continua obrigatório.",
+    "O pacote opcional Cards executa a edição genérica, posicionamento de espelhos, normalização de agendamento, regras de datas, recorrência, persistência com revisão e efeitos delegados ao host. Os hosts mantêm suas políticas de acesso, classificação e eventos. A especialização de desenvolvimento conserva o autorun no Workspace, e os módulos operacionais mantêm suas regras próprias."
+  ],
+  "digest": "cfde5fb6fa96159f1355ab895577ec06510fb922de5ddf4e753ede42ff1c2237"
+}

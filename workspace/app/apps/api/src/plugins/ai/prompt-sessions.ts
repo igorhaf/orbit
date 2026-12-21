@@ -1,3 +1,6 @@
+import {composeExecutionHostOperations} from '../../execution/host-adapters';
+import {EXECUTION_HOST_OPERATIONS,type ExecutionHostOperations} from '../../execution/host-operations';
+import {CardPromptRunRepository} from '../prompts/card-prompt-run-repository';
 import {observeContextResolution} from '../../infrastructure/context-operation-observations';
 import {knowledgeRuntime} from '../../execution/knowledge-runtime';
 import {CardPromptConfiguration,effectiveCardPromptSettings,requireCommentPromptSettings,promptProjectName,promptUuid} from '../prompts/card-prompt-configuration';
@@ -28,7 +31,7 @@ import { orbitDevelopmentGuidance } from '../../execution/development-policy';
 import { assertOrbitFields, orbitArchitecture } from '../../orbit-architecture';
 import { questionGuidance } from '../../prompt-question';
 import {validateProjectChecks} from '../../execution/project-checks';
-import {redact} from '../../execution/security';
+import {redact,redactContext} from '../../execution/security';
 import { enforceCodexQuota } from '../../codex-limits';
 import { HttpException, Inject, Injectable, OnModuleDestroy, OnModuleInit, Optional } from '@nestjs/common';
 import {lstat,readFile,realpath,stat} from 'node:fs/promises';
@@ -56,10 +59,12 @@ const errorMessage=(error:unknown)=>{
 
 @Injectable()
 export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
+  private readonly executionHost:ExecutionHostOperations;
   private readonly configuration:CardPromptConfiguration;
   private readonly commentQueue:CardPromptQueue;
   private readonly workerId=`${process.env.ORBIT_ENV||'main'}:${process.pid}:${randomUUID()}`;
-  constructor(@Inject(Db) private db:Db,@Inject(FeaturesService) private features:FeaturesService,@Inject(CodexAiService) private codex:CodexAiService,@Inject(OrbitEvents) private events:OrbitEvents,@Optional() @Inject(ProjectRegistry) private projectRegistry?:ProjectRegistry,@Optional() @Inject(CardLayoutsService) private layouts?:CardLayoutsService,@Optional() @Inject(PluginRegistry) private pluginRegistry?:PluginRegistry){
+  constructor(@Inject(Db) private db:Db,@Inject(FeaturesService) private features:FeaturesService,@Inject(CodexAiService) private codex:CodexAiService,@Inject(OrbitEvents) private events:OrbitEvents,@Optional() @Inject(ProjectRegistry) private projectRegistry?:ProjectRegistry,@Optional() @Inject(CardLayoutsService) private layouts?:CardLayoutsService,@Optional() @Inject(PluginRegistry) private pluginRegistry?:PluginRegistry,@Optional() @Inject(EXECUTION_HOST_OPERATIONS) executionHost?:ExecutionHostOperations){
+    this.executionHost=executionHost??composeExecutionHostOperations(this.db);
     this.configuration=new CardPromptConfiguration(this.db,fail);
     this.commentQueue=new CardPromptQueue(this.db,{
       available:()=>String(orbitContextRuntime)!=='prod'&&this.codex.isAvailable(),
@@ -390,10 +395,10 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
         configured:configured??null,skillConfig:skillConfig??null,skills:skills??null,projectInternal:projectFlags.is_internal_orbit??false,
         linked,checklists,conversation,images,additional,previousQuestion:resume?.output??null,resuming:Boolean(resume),
         questionMode,model,effort,multipleAgents,projectChecks};
-      const sources=cardPromptSources(material,this.pluginRegistry,Boolean(compilerPolicy));
+      const sources=cardPromptSources(material,this.pluginRegistry,Boolean(compilerPolicy),{redact});
       if(compilerPolicy){
-        const compiled=await compileCardPromptContext({material,sources,compilerPolicy,readCompilerPolicy:contextCompilerPolicyFromHost,readBridgePolicy:readPromptBridgePolicy,turn:compilationTurn,bridgePolicy,
-          retrieve:async()=>knowledgePolicy?prepareProjectKnowledge({knowledgeRuntime,projects:this.projectRegistry!,project:selectedProject,user:userId,scope:{...scope,runId:observationRunId??scope.runId},permissions:configured?.permissions??[],compilerPolicy,policy:knowledgePolicy,card:activeCard,db:this.db,semanticSelection}):null,
+        const compiled=await compileCardPromptContext({material,resourceSecurity:{redactContext},sources,compilerPolicy,readCompilerPolicy:contextCompilerPolicyFromHost,readBridgePolicy:readPromptBridgePolicy,turn:compilationTurn,bridgePolicy,
+          retrieve:async()=>knowledgePolicy?prepareProjectKnowledge({redactText:redactContext,knowledgeRuntime,projects:this.projectRegistry!,project:selectedProject,user:userId,scope:{...scope,runId:observationRunId??scope.runId},permissions:configured?.permissions??[],compilerPolicy,policy:knowledgePolicy,card:activeCard,db:this.db,semanticSelection}):null,
           memory:()=>retrieveOperationalMemory(this.db,scope,memorySelection)});
         semanticSelection=compiled.semanticSelection;bridgePolicy=compiled.bridgePolicy;
         return {sources:compiled.sources,configuration:bridgeConfiguration({...promptConfiguration(),...compiled.configuration},bridgePolicy),assemblyPolicy:compilerPolicy.id,prompt:compiled.prompt};
@@ -436,7 +441,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     if(admission.kind==='replayed')return admission.run;
     const run={id:admission.id};
     void runCardPromptExecution({
-      host:{db:this.db,workerId:this.workerId,codex:this.codex,events:this.events,features:this.features,
+      host:{db:this.db,workerId:this.workerId,codex:this.codex,events:this.events,features:this.features,operations:this.executionHost,runs:new CardPromptRunRepository(this.db,run.id,this.workerId),
         projectRegistry:this.projectRegistry,pluginRegistry:this.pluginRegistry,readCard:()=>this.card(cardId,userId),
         queuePaused:()=>this.queuePaused(userId),quota:()=>this.quota(),localPath:value=>this.localPath(value),errorMessage,
         assertCardActive:async()=>this.assertCardActive((await this.card(cardId,userId)).card),

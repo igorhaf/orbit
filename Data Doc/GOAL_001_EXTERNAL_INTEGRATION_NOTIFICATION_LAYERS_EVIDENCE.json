@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T12:07:29.865486+00:00",
+  "baseline": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+  "status": "validated-isolated-postgres-and-signed-functional-contracts",
+  "versions": {
+    "core": "1.19.279",
+    "observability": "1.0.67"
+  },
+  "changes": [
+    "Dropbox e GitHub usam um caso de uso compartilhado de OAuth, estado consumido atomicamente e repositório explícito de conexões/recursos. Validadores e normalização GitHub foram extraídos ao domínio. Os adaptadores preservam a troca OAuth específica de cada fornecedor, assinaturas e autorização de Card; controllers, declarações do plugin e exports históricos permanecem disponíveis.",
+    "Webhooks têm domínio de envelope/eventos e política de retry, aplicação independente de PostgreSQL/HTTPS, porta de entrega, repositório com o claim existente, criptografia e transporte no adaptador.",
+    "Notificações separam publicação e filas Push/Email, políticas de conteúdo e retry, repositório e canais externos. A execução utiliza uma porta de publicação e a composição mantém o fallback de publicação via repositório, sem criar o worker de entregas.",
+    "Os quatro grupos de fontes originais foram substituídos por fachadas explícitas de reexportação. As novas fontes são classificadas pelo diretório de responsabilidade, enquanto as declarações e fachadas tiveram a função efetivamente revisada."
+  ],
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/ports/external-integration.ts",
+      "sha256": "d170ec717211cdf164dd39f6edbb1752f38b5bbfbc9b5559cb207f1f09538fc6"
+    },
+    {
+      "path": "packages/orbit-core/src/infrastructure/external-integration-store.ts",
+      "sha256": "8e72c9b92c8d7cad961b192f54222841cd84a4585d5f6148149eddc1a9a2f8f8"
+    },
+    {
+      "path": "packages/orbit-core/src/application/external-integration-authorization.ts",
+      "sha256": "2315207f4e8fcd9f0d278f6336a99f1f7163135977a5331cd039203337691bce"
+    },
+    {
+      "path": "packages/orbit-core/src/domain/external-integration-input.ts",
+      "sha256": "1c11750a30ab4c3af0e6c5ecf8ce964beebee524e0face437d40fbbd8e7ab137"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/external-integration-http.ts",
+      "sha256": "e1afbfd002c3417b834a67a07aebc01944c06e02d0349d3316e279706940c40a"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/dropbox-plugin.ts",
+      "sha256": "40c1f70f02e6f6cd83d09dcc2bf5d0264a8cd4b9a428d8c745640eb9049204c8"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/github-plugin.ts",
+      "sha256": "d3aaec4572057132a0845ec822eea8a0cbf3891c0f32606c9ce81d0614e739b3"
+    },
+    {
+      "path": "packages/orbit-core/src/application/dropbox-integration.ts",
+      "sha256": "adfd4ec1dcd98dd6a2f7ea2a465ed4513a1ece98816080c33c4e024f3d970d23"
+    },
+    {
+      "path": "packages/orbit-core/src/application/github-integration.ts",
+      "sha256": "0beeb2c3f614657e5533882b6dd93ad2e0aed2635a31ecb93934c2a09cd086fd"
+    },
+    {
+      "path": "packages/orbit-core/src/domain/github-resource.ts",
+      "sha256": "03e5168e09cddfa516131593b862c713481349a76c8aa028f69e9b2686a8b087"
+    },
+    {
+      "path": "packages/orbit-core/src/dropbox/dropbox.definition.ts",
+      "sha256": "9f5f813042a25b5a6181c2929afe7d71238585f46f553a7456aa90cc87fcd8b7"
+    },
+    {
+      "path": "packages/orbit-core/src/github/github.definition.ts",
+      "sha256": "35d32e3ef5cc9266140445d9fb773cd34fb5a4f9e4849f999bc6e64d62b7ce61"
+    },
+    {
+      "path": "packages/orbit-core/src/dropbox/dropbox.controller.ts",
+      "sha256": "4d6ba6026abe1eb3a873832ddb848e3fbfb617bd378a204cdb07aaabb817cb8d"
+    },
+    {
+      "path": "packages/orbit-core/src/github/github.controller.ts",
+      "sha256": "dd879773120815cb4f5b294d718acc8b5df98942f807f8a3a54cc97f7d22a6ea"
+    },
+    {
+      "path": "packages/orbit-core/src/domain/webhook-delivery.ts",
+      "sha256": "d9d7ae497786f55b65f0cecd73c79385ca7750bda1d423affe77b08540338bde"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/webhooks.definition.ts",
+      "sha256": "9ea7070235710c63d428b802598a78cea384d2282964d065b5cb76747417fba5"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/webhook-https.ts",
+      "sha256": "d2bc8003c840f8c36a06070067581c75cd7e8ab37e4e0d03ab8a530e62918696"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/webhook-crypto.ts",
+      "sha256": "dd311dfc5e37963be0b4d8964ca746753e14f92942f2a12b9480b36a5a8456dd"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/webhooks.controller.ts",
+      "sha256": "6e2d4162da97a6a745cc6a73035ef1864d0080b4f64a342a169be19f6f625499"
+    },
+    {
+      "path": "packages/orbit-core/src/ports/webhook-delivery.ts",
+      "sha256": "cde6154a17bba858079d6631947c7f64d9442c98f0591c2e03b1f1a1aaba222f"
+    },
+    {
+      "path": "packages/orbit-core/src/infrastructure/webhook-store.ts",
+      "sha256": "235074f359630dfd6af7a28070f5e9df2ee3993a805fa2e6126d198576afd269"
+    },
+    {
+      "path": "packages/orbit-core/src/application/webhook-delivery.ts",
+      "sha256": "948006043302c11b5a03279bd7af4c21681c7bc16eb4a8004050b80e337ecd41"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/webhook-service.ts",
+      "sha256": "2aaea1010002b4297ab2c15b76cee1cc66b6927050e347056112c8da09bad475"
+    },
+    {
+      "path": "packages/orbit-core/src/ports/notification-delivery.ts",
+      "sha256": "5bf07aa3a0a1ba92f7a6b5a287ce9ea5f14d97f60a3e4fc7c98c127ceeae139c"
+    },
+    {
+      "path": "packages/orbit-core/src/domain/notification-delivery.ts",
+      "sha256": "3092fb448c5e1c844ed017683e525f3dba7d5b1577fb793d89386908506e7a11"
+    },
+    {
+      "path": "packages/orbit-core/src/infrastructure/notification-delivery-store.ts",
+      "sha256": "918f3e62cd94077fe469b56ceba1a7169f638790d52039520482483a95cf73f6"
+    },
+    {
+      "path": "packages/orbit-core/src/application/notification-delivery.ts",
+      "sha256": "301f90b8205cc9f0b4d48c19310e8db40542ed8589032c9f32f9d500077c8708"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/plugin-notifications.ts",
+      "sha256": "14151b6c3e0a4f4efb4f26b1f3c82d3b5908afd5dcd837735caa2a56bfd1d5db"
+    },
+    {
+      "path": "packages/orbit-core/src/dropbox/dropbox.plugin.ts",
+      "sha256": "75ce319b14e52c99836a6ea53b912f76fe8d61a761cb1c3ec336ffb664eb6fd1"
+    },
+    {
+      "path": "packages/orbit-core/src/github/github.plugin.ts",
+      "sha256": "ae8406894b5aca4b67a6a02222577c172c3e166ca8c5b00928489afc85e25639"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/webhooks.ts",
+      "sha256": "a5e8870910739488edf7db6a2a70a86bf2529abdefa31ea4aaad45b87759290e"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/notifications.ts",
+      "sha256": "4d48bbf5252f329fdeb7848f50bf57f47a60462e6e10a67734298df37f3271bf"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/notification-contract.ts",
+      "sha256": "78af9bc974e2036119ce55b574f75fbd2aa2cd63df8d001e954a6a2de3ea0a70"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "sha256": "a2fe2315ba1350fcf731b02231b1b32ab44989511d445c4f41abda4952fb1138"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/host-operations.ts",
+      "sha256": "b4b31886dbdc94957497ce6e2f5566f8b782ae023633deee2961a6b4e0ef04d1"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/host-adapters.ts",
+      "sha256": "a98eefa51ccf8a6b684814e8147606d8811474c1995e8204c5de06a99c1cdbab"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/plugin-action-executor.ts",
+      "sha256": "4e5eb6fa7919875473ed885dda9c9bd25f44887c373fbcacd585ebb847effb91"
+    },
+    {
+      "path": "packages/orbit-core/src/dropbox/dropbox.spec.ts",
+      "sha256": "0a2be1119bb0b7f9a7babdebe5c82534a8eff108b55928ce56d27a8e463e76f1"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/webhook-delivery-claim.spec.ts",
+      "sha256": "2b6e94da16942225ead5529edd6f3148724bbe6f19607410932011120a00c9df"
+    },
+    {
+      "path": "forge/app/apps/api/src/main.ts",
+      "sha256": "174afce20921bfa82fc0803b0737c4110f9a3745ffd587e8c2f3c8d7b6188546"
+    },
+    {
+      "path": "workspace/app/apps/api/src/main.ts",
+      "sha256": "99962fa9f735f4a3c6f640744e6cdf5395d896d2cdd210363f8958d4e17ef042"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/main.ts",
+      "sha256": "bde6b5a65da6f85be4a15b4f5f5c6410fe4bbb1c1cc96153bde394c80b28cc11"
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/main.ts",
+      "sha256": "b8f8343cfea5518bc53495296d45b2ba5148125632b0d58a9b9e368b6662912d"
+    },
+    {
+      "path": "tools/orbit/dependency-cycles.mjs",
+      "sha256": "c6b33112abe40b1dbcd6ef17ea6ec4be90134071e3241311b4524f7cb6bf8d23"
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "sha256": "afe17704bcdc3a2487de4605a61943c07d57ebe62e0781f42dc7b8873516e32c"
+    },
+    {
+      "path": "scripts/verify-plugin-compatibility.mjs",
+      "sha256": "70555b41859fd1d4829af987099125ce2a6328e8d5877d03d8b7b950ff0e43c1"
+    }
+  ],
+  "validation": {
+    "focusedForge": {
+      "passed": 50,
+      "failed": 0,
+      "skipped": 1,
+      "reason": "Cenário de runtime de produto sem execução de código é inaplicável ao Forge."
+    },
+    "contractByRuntime": {
+      "dev": 21,
+      "prod": 19,
+      "rumo": 21,
+      "gastro-oceanica": 19
+    },
+    "typecheckForge": "passed",
+    "postgresFixture": {
+      "database": "isolated socket-only fixture",
+      "oauthStateRace": "one winner",
+      "providerIsolation": true,
+      "connectionUpsert": true,
+      "resourceLinkUpsert": true,
+      "githubDeliveryDeduplicated": true,
+      "webhookAtomicClaimAndRetry": true,
+      "pushEndpointOwnerIsolation": true,
+      "notificationQueuesClaimAndRetry": true,
+      "mailCancellation": true,
+      "noExternalCalls": true
+    },
+    "initialFixtureCorrection": "A primeira montagem solicitou versão zero de evento de webhook em vez da versão um exigida pelo contrato de enqueue. A prova foi corrigida e repetida em instância descartável.",
+    "signedFunctionalComparison": {
+      "dev": {
+        "pluginContractsEqual": true,
+        "routeContractEqual": true,
+        "coreRoutesEqual": true,
+        "coreVersion": "1.19.279"
+      },
+      "prod": {
+        "pluginContractsEqual": true,
+        "routeContractEqual": true,
+        "coreRoutesEqual": true,
+        "coreVersion": "1.19.279"
+      },
+      "rumo": {
+        "pluginContractsEqual": true,
+        "routeContractEqual": true,
+        "coreRoutesEqual": true,
+        "coreVersion": "1.19.279"
+      },
+      "gastro-oceanica": {
+        "pluginContractsEqual": true,
+        "routeContractEqual": true,
+        "coreRoutesEqual": true,
+        "coreVersion": "1.19.279"
+      }
+    },
+    "boundaryCorrection": "A primeira classificação das notificações expôs dependência anterior de execução na classe concreta. Implementada porta de publicação e fallback na composição; a verificação final não apresenta violação.",
+    "architectureBefore": {
+      "nodes": 4903,
+      "sourceSites": 198,
+      "distinctSources": 65
+    },
+    "architectureAfter": {
+      "nodes": 5043,
+      "sourceSites": 178,
+      "distinctSources": 61,
+      "sourceCycles": 0,
+      "unresolvedLocal": 0,
+      "boundaryGate": "passed"
+    },
+    "compatibilityGateCorrection": "A primeira execução do gate encontrou uma verificação textual que exigia a declaração antiga em plugins/notifications.ts. Atualizada a prova para conferir o reexport exato do contrato comum, o uso do publicador pela aplicação e a porta. A regra específica Suindá foi preservada. A verificação funcional passou nos quatro runtimes."
+  },
+  "limitations": [
+    "As operações externas foram simuladas. O PostgreSQL foi descartável, com migrações reais aplicadas. Não houve alteração de dados de negócio, esquema operacional, credenciais ou interfaces de produto.",
+    "A cobertura funcional de plugin e rotas foi comparada por contrato assinado nos quatro runtimes. Permanecem 61 grupos de responsabilidade para classificação ou separação."
+  ]
+}

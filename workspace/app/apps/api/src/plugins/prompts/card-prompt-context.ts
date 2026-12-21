@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {cardContextsPrompt} from '../../application/card-context-material';
 import type {CardContextReference} from '../../ports/card-context-reader';
 import {questionGuidance} from '../../prompt-question';
-import {redact,redactContext} from '../../execution/security';
+import type {ExecutionResourceSecurity} from '../../ports/execution-resource-security';
 import {contextJson,observedContextSource,relevantPluginSources} from '../../execution/context-runtime';
 import {hashContextText,hashContextValue,type ContextManifestIdentity,type ContextSource,type ContextJson} from '../../execution/context-manifest';
 import {compileContext,compilationMetadata,type ContextCompileBlock,type ContextCompilerPolicy} from '../../execution/context-compiler';
@@ -38,7 +38,7 @@ export type CardPromptContextMaterial={
 };
 
 /** The host authorizes and loads material; the plugin owns its common source identities. */
-export function cardPromptSources(material:CardPromptContextMaterial,registry:PluginCatalogPort,compilerEnabled:boolean):ContextSource[]{
+export function cardPromptSources(material:CardPromptContextMaterial,registry:PluginCatalogPort,compilerEnabled:boolean,{redact}:Pick<ExecutionResourceSecurity,'redact'>):ContextSource[]{
   const {scope,card,workspaceId,architecture,guidance,configured,skillConfig,skills,projectInternal,linked,checklists,conversation,images,additional,previousQuestion}=material;
   const {title,description,card_revision,...controls}=card;
   const cardId=scope.cardId;
@@ -60,7 +60,7 @@ export function cardPromptSources(material:CardPromptContextMaterial,registry:Pl
   ];
 }
 
-export function cardPromptBlocks(material:CardPromptContextMaterial):ContextCompileBlock[]{
+export function cardPromptBlocks(material:CardPromptContextMaterial,{redactContext}:Pick<ExecutionResourceSecurity,'redactContext'>):ContextCompileBlock[]{
   const {scope,card,architecture,guidance,configured,skills,linked,checklists,conversation,images,additional,previousQuestion,resuming,questionMode,model,effort,multipleAgents,projectChecks}=material;
   const {title,description}=card;
   const blocks:ContextCompileBlock[]=[];
@@ -86,6 +86,7 @@ export function cardPromptBlocks(material:CardPromptContextMaterial):ContextComp
 /** Compile the same authorized material for all hosts, with host-owned retrieval inputs. */
 export async function compileCardPromptContext(input:{
   material:CardPromptContextMaterial;
+  resourceSecurity:Pick<ExecutionResourceSecurity,'redactContext'>;
   sources:ContextSource[];
   compilerPolicy:ContextCompilerPolicy;
   readCompilerPolicy:()=>ContextCompilerPolicy|null;
@@ -99,7 +100,7 @@ export async function compileCardPromptContext(input:{
   const {material,sources,compilerPolicy,turn}=input;
   const activePolicy=input.readCompilerPolicy();
   if(!activePolicy||hashContextValue(activePolicy)!==hashContextValue(compilerPolicy))throw new Error('A política de compilação do host mudou; reconciliação necessária.');
-  const blocks=cardPromptBlocks(material);
+  const blocks=cardPromptBlocks(material,input.resourceSecurity);
   const retrieval=await input.retrieve();
   if(retrieval){mergeKnowledgeSources(sources,retrieval.sources);blocks.push(...retrieval.blocks);}
   const memory=await input.memory();

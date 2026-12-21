@@ -21,7 +21,7 @@ export type Output=PluginOutput;
 export type ContextBridgeExecutorHandle={descriptor:ContextObject;exchange:(request:unknown)=>Promise<unknown>;signal:AbortSignal;codexMcp?:true};
 export type RecoveryDiagnostic={schemaVersion:1;kind:'verification_failed'|'model_capacity'|'unclassified';workspaceState:'unchanged'|'changed'|'unverified';checkIndex:number|null};
 export type ExecutionResult={summary:string;outputs:Output[];aiUsage?:import('./token-budget').ExecutionUsage;recoveryDiagnostic?:RecoveryDiagnostic};
-export type ExecutionInput=PluginExecutionContext&{contextDelivery?:import('./context-delivery').ContextDeliveryContract;contextBridge?:ContextBridgeExecutorHandle};
+export type ExecutionInput=PluginExecutionContext&{providerProcessContext?:Partial<import('../ports/provider-process-observation').ProviderProcessContext>;contextDelivery?:import('./context-delivery').ContextDeliveryContract;contextBridge?:ContextBridgeExecutorHandle};
 export type Capability={id:string;name:string;permissions:string[]};
 export interface Executor {id:string;name:string;actions:Capability[];execute(input:ExecutionInput):Promise<ExecutionResult>}
 export type PluginAction=import('../plugins/contract').ActionDefinition&{execute:(config:Record<string,unknown>,context:import('../plugins/contract').PluginActionContext)=>Promise<Output>};

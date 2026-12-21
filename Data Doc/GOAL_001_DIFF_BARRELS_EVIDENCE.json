@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "baseline": "d2c63cd9",
+  "sources": {
+    "tools/orbit/diff-analysis.mjs": "9a0d52e85725501272bff12feaf1626c34e9355f12bd05e3df7c37e7fcb70dec",
+    "tools/orbit/diff-analysis.test.mjs": "125828cb93653cd167fea7957c7450eb4a7dfe20f8aad7c21bfc804700da0c8b",
+    "tools/orbit/diff-module-targets.mjs": "25dd41f60af5c6156f66158cde692b434df0d3482c82bb2d4e8864de6236762b",
+    "tools/orbit/architecture-observation.mjs": "3b6573556a29dde09d6fb2acf97aa6254241bcb087a60cbe5f51d0edf73cf768",
+    "forge/app/apps/api/src/architecture-operations.ts": "33c0c7df83e493fecbaf977148a6af800334462eb496c7a902242b9fb91e2515"
+  },
+  "localReplay": {
+    "method": "Fixture wildcards follow com dois snapshots Git. impactObservation produziu os contadores validados por validateArchitectureObservation localmente, sem inserir eventos simulados.",
+    "counters": {
+      "semanticModuleNamedReexportSites": 2,
+      "semanticModuleReexportCycleSites": 0,
+      "semanticModuleReexportLimitedSites": 0,
+      "semanticModuleChangedOriginAliases": 1,
+      "semanticModuleReexportTargetsRead": 10,
+      "semanticModuleAliases": 1,
+      "semanticModuleSites": 2,
+      "semanticModuleResolvedSites": 2,
+      "semanticModuleAmbiguousSites": 0,
+      "semanticModuleUnavailableSites": 0,
+      "semanticModuleLimitedSites": 0,
+      "semanticModuleDirectExportSites": 0,
+      "semanticModuleUnconfirmedExportSites": 0,
+      "semanticModuleIdenticalAliases": 1,
+      "semanticModuleChangedAliases": 0,
+      "semanticModuleMixedAliases": 0,
+      "semanticModuleUnresolvedAliases": 0,
+      "semanticModuleSameSpecifierChangedAliases": 0,
+      "semanticModulePhysicalTargetsRead": 12,
+      "semanticModuleUniqueTargetContents": 7,
+      "semanticModuleReusedTargetContents": 5
+    }
+  },
+  "actualImpact": {
+    "eventId": "62ae0d56-66cf-4728-9934-5f1822bd85eb",
+    "status": "recorded",
+    "reviewGroups": 27
+  },
+  "tests": [
+    "41 testes de análise de diff e observação",
+    "8 testes de contrato do Forge"
+  ],
+  "limitations": [
+    "Oito arestas por ponto de importação, incluindo ramificações. Limites globais de 256 alvos, 8 MB e 1024 consultas.",
+    "Sem execução dos módulos, sem inferência de equivalência ou contabilização de economia de tokens."
+  ]
+}

@@ -182,3 +182,78 @@ test('resource observation accepts legacy counters and keeps unavailable CPU dis
  assert.equal(mergeRemoteResourceCounters(remote,{providerDecodeCpuMicros:metric(18,1)},1,'trello'),null);
  assert.equal(mergeRemoteResourceCounters(http,{providerDecodeCpuMicros:metric(18,1)},1,'olx_browser'),null);
 });
+
+test('browser resource meter keeps measured and unknown traffic separate and excludes process identities',async()=>{
+ const {BrowserResourceMeter}=await import('./browser-resource-meter');
+ const {isBrowserResourceObservation}=await import('./domain/browser-resource-observation');
+ const meter=new BrowserResourceMeter();
+ meter.requestStarted();meter.requestStarted();meter.requestStarted();meter.requestStarted();
+ meter.requestFinished(async()=>({requestBodySize:17,responseBodySize:31}));
+ meter.requestFinished(async()=>{throw Error('request size unavailable')});
+ meter.requestFailed();
+ meter.observeProcesses([{id:11,cpuMicros:20,rssKiB:120},{id:12,cpuMicros:30,rssKiB:130}]);
+ meter.observeProcesses([{id:11,cpuMicros:40,rssKiB:150},{id:13,cpuMicros:5,rssKiB:null}]);
+ await new Promise<void>(resolve=>setImmediate(resolve));
+ const result=meter.finish();
+ assert.deepEqual(result,{browserRequestsStarted:4,browserRequestsFinished:2,browserRequestsFailed:1,browserRequestsSized:1,browserRequestBodyBytes:17,browserResponseBodyBytes:31,browserCpuSamples:2,browserObservedCpuMicros:75,browserRssSamples:1,browserSampledPeakRssKiB:250});
+ assert.ok(isBrowserResourceObservation(result));
+ meter.requestStarted();meter.observeProcesses([{id:14,cpuMicros:200,rssKiB:400}]);
+ assert.deepEqual(meter.finish(),result);
+ assert.equal(isBrowserResourceObservation({...result,browserRequestsSized:3}),false);
+ assert.equal(isBrowserResourceObservation({...result,secret:'forbidden'}),false);
+ const empty=new BrowserResourceMeter().finish();assert.equal(empty.browserRequestBodyBytes,null);assert.equal(empty.browserObservedCpuMicros,null);
+});
+
+test('browser receipts persist bounded aggregates and preserve both legacy and additive remote counters',async()=>{
+ const {mergeRemoteBrowserResourceCounters}=await import('./product-observability-contract');
+ const {BrowserResourceMeter}=await import('./browser-resource-meter');
+ const meter=new BrowserResourceMeter();meter.requestStarted();meter.requestFinished(async()=>({requestBodySize:0,responseBodySize:42}));meter.observeProcesses([{id:100,cpuMicros:50,rssKiB:123}]);
+ await new Promise<void>(resolve=>setImmediate(resolve));const resources=meter.finish();
+ const rows:IntegrationObservation[]=[];
+ const collector=new IntegrationObservationCollector({query:async(sql:string,params?:unknown[])=>{if(sql.startsWith('INSERT INTO integration_transport_observations'))rows.push(...JSON.parse(String(params?.[0])));return [];}});
+ const event:IntegrationObservation={id:randomUUID(),component:'olx_browser',method:'BROWSER',attempt:1,observedAt:new Date().toISOString(),durationMs:5,statusCode:null,requestBytes:null,responseBytes:null,failed:false,operationResult:'published',browserResources:resources};
+ collector.record(event);collector.record({...event,id:randomUUID(),browserResources:{...resources,browserRequestsFinished:2}});
+ collector.record({...event,id:randomUUID(),component:'trello',method:'GET',operationResult:undefined});
+ await collector.flush();assert.equal(rows.length,1);assert.deepEqual(rows[0].browserResources,resources);assert.equal(collector.stats().dropped,2);
+ const metric=(sum:number|null,known=1)=>({sum,known,latest:sum,latestAt:'2026-12-20T00:00:00Z'});
+ const base={browserPublished:metric(1),browserIntervention:metric(0),browserFailed:metric(0),browserInconclusive:metric(0)};
+ assert.ok(normalizeIntegrationCounters(base,1,'olx_browser'));
+ const remote=Object.fromEntries(Object.entries(resources).map(([key,value])=>[key,{...metric(value,value===null?0:1),...(key==='browserSampledPeakRssKiB'?{max:value}:{})}]));
+ const combined=mergeRemoteBrowserResourceCounters(base,remote,1,'olx_browser');
+ assert.equal(normalizeIntegrationCounters(combined,1,'olx_browser')?.browserSampledPeakRssKiB.max,123);
+ assert.equal(mergeRemoteBrowserResourceCounters(combined,remote,1,'olx_browser'),null);
+ assert.equal(mergeRemoteBrowserResourceCounters(base,remote,1,'trello'),null);
+ assert.equal(normalizeIntegrationCounters({...combined as object,browserRequestsSized:metric(2)},1,'olx_browser'),null);
+});
+
+test('authentication receipts keep body sizes unknown and separate session capture from validity checks',async()=>{
+ const {BrowserResourceMeter}=await import('./browser-resource-meter');
+ const meter=new BrowserResourceMeter();meter.requestStarted();meter.requestFinished();
+ const resources=meter.finish();const rows:IntegrationObservation[]=[];
+ const collector=new IntegrationObservationCollector({query:async(sql:string,params?:unknown[])=>{if(sql.startsWith('INSERT INTO integration_transport_observations'))rows.push(...JSON.parse(String(params?.[0])));return [];}});
+ const session:IntegrationObservation={id:randomUUID(),component:'olx_session',method:'BROWSER',attempt:1,observedAt:new Date().toISOString(),durationMs:10,statusCode:null,requestBytes:null,responseBytes:null,failed:false,operationResult:'captured',browserResources:resources};
+ const check:IntegrationObservation={id:randomUUID(),component:'olx_session_check',method:'GET',attempt:1,observedAt:new Date().toISOString(),durationMs:5,statusCode:302,requestBytes:null,responseBytes:null,failed:true,operationResult:'expired'};
+ collector.record(session);collector.record(check);
+ collector.record({...session,id:randomUUID(),browserResources:{...resources,browserRequestsSized:1,browserRequestBodyBytes:21,browserResponseBodyBytes:12}});
+ collector.record({...check,id:randomUUID(),responseBytes:42});collector.record({...check,id:randomUUID(),operationResult:'valid'});
+ await collector.flush();assert.equal(rows.length,2);assert.equal(collector.stats().dropped,3);assert.equal(rows[0].browserResources?.browserRequestsSized,0);assert.equal(rows[1].operationResult,'expired');
+ const metric=(sum:number|null,known=1)=>({sum,known,latest:sum,latestAt:'2026-12-20T00:00:00Z'});
+ const base={browserSessionCaptured:metric(1),browserSessionClosed:metric(0),browserSessionFailed:metric(0)};
+ const resourceCounters=Object.fromEntries(Object.entries(resources).map(([key,value])=>[key,{...metric(value,value===null?0:1),...(key==='browserSampledPeakRssKiB'?{max:value}:{})}]));
+ assert.ok(normalizeIntegrationCounters({...base,...resourceCounters},1,'olx_session'));
+ assert.equal(normalizeIntegrationCounters({...base,...resourceCounters,browserRequestsSized:metric(1),browserRequestBodyBytes:metric(10),browserResponseBodyBytes:metric(20)},1,'olx_session'),null);
+ const http={providerHttpRequests:metric(1),providerRetryAttempts:metric(0),providerRequestBodyBytes:metric(null,0),providerResponseBodyBytes:metric(null,0),providerDecodeCpuMicros:metric(null,0),providerHttp2xx:metric(0),providerHttp3xx:metric(1),providerHttp4xx:metric(0),providerHttp5xx:metric(0),providerNoResponse:metric(0),sessionCheckValid:metric(0),sessionCheckExpired:metric(1),sessionCheckUnknown:metric(0)};
+ assert.ok(normalizeIntegrationCounters(http,1,'olx_session_check'));
+ assert.equal(normalizeIntegrationCounters({...http,providerResponseBodyBytes:metric(123)},1,'olx_session_check'),null);
+});
+
+ test('completed streamed bodies can exceed one gigabyte without losing transport receipts',async()=>{
+  const batches:IntegrationObservation[]=[];
+  const collector=new IntegrationObservationCollector({query:async(sql:string,params?:unknown[])=>{if(sql.startsWith('INSERT INTO integration_transport_observations'))batches.push(...JSON.parse(String(params?.[0])));return [];}});
+  await observedJsonRequest(collector.record,'google_drive','https://fixture.invalid',{},async(_response,_json,_text,record)=>{record(4_000_000_001);},{fetcher:async()=>new Response(null)});
+  await collector.flush();
+  assert.equal(batches.length,1);
+  assert.equal(batches[0].responseBytes,4_000_000_001);
+  assert.equal(batches[0].responseDecodeCpuMicros,null);
+  assert.equal(collector.stats().dropped,0);
+});

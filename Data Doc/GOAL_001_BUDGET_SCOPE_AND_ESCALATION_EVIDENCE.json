@@ -1,0 +1,610 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T09:17:36.007144+00:00",
+  "baseline": "d2c63cd9",
+  "coreSourceVersion": "1.19.256",
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/model-router.ts",
+      "sha256": "c7810b4ab649384fa075f48f82ae28b9b980a77a8417d9556480699c525311f9"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/model-router.spec.ts",
+      "sha256": "e8ff0f7e61ac0c18c9963d9caf7bc408222689ceffb6ee6457e4c21362aa6468"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "sha256": "56db8f15b8c11d4f3c91df317794ace8a2522fc4044e90581fe62a0ad98bf53f"
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
+      "sha256": "080ffcb15e06ded2970bdf34ec0d8ddc2ff5802b0bba06b7f0fa0d37ff1a7927"
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.spec.ts",
+      "sha256": "8d6da04d38e3f9a3a780117a78a0bba7f5db7cb165563ee9025b4b2b1cab5876"
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+      "sha256": "3d640b58f0e13f1bf80626aa9738070565015ea0e9a8793274b68373d45c7f78"
+    }
+  ],
+  "readOnlyPriorAttemptAudit": {
+    "observedAt": "2026-12-20T09:08:20.709Z",
+    "results": [
+      {
+        "runtime": "dev",
+        "total": 0,
+        "capacity_failures": 0,
+        "escalations": 0
+      },
+      {
+        "runtime": "prod",
+        "total": 331,
+        "capacity_failures": 0,
+        "escalations": 0
+      }
+    ],
+    "models": [
+      {
+        "id": "gpt-6.3-astra",
+        "isDefault": true,
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ],
+        "defaultReasoningEffort": "medium"
+      },
+      {
+        "id": "gpt-6.2-astra",
+        "isDefault": false,
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ],
+        "defaultReasoningEffort": "low"
+      },
+      {
+        "id": "gpt-6.2-sol",
+        "isDefault": false,
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ],
+        "defaultReasoningEffort": "low"
+      },
+      {
+        "id": "gpt-6.1-terra",
+        "isDefault": false,
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ],
+        "defaultReasoningEffort": "low"
+      },
+      {
+        "id": "gpt-6.1-sol",
+        "isDefault": false,
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ],
+        "defaultReasoningEffort": "low"
+      },
+      {
+        "id": "gpt-6-astra",
+        "isDefault": false,
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ],
+        "defaultReasoningEffort": "medium"
+      },
+      {
+        "id": "gpt-6-sol",
+        "isDefault": false,
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra"
+        ],
+        "defaultReasoningEffort": "medium"
+      },
+      {
+        "id": "gpt-6-luna",
+        "isDefault": false,
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "defaultReasoningEffort": "medium"
+      },
+      {
+        "id": "gpt-5.6-luna",
+        "isDefault": false,
+        "reasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "defaultReasoningEffort": "medium"
+      }
+    ]
+  },
+  "realEscalation": {
+    "status": "passed",
+    "observedAt": "2026-12-20T09:11:06.848Z",
+    "database": "disposable-postgresql-18",
+    "catalog": "live",
+    "fixtureProfiles": true,
+    "first": {
+      "model": "gpt-5.6-luna",
+      "runId": "5016986b-971b-4540-81a4-753d474155d5",
+      "syntheticFailure": true,
+      "status": "failed",
+      "usage": {
+        "plan": {
+          "stage": "analyze",
+          "limits": {
+            "input": null,
+            "total": 250000,
+            "output": null,
+            "attempts": 2
+          },
+          "revision": {
+            "attempts": 0,
+            "maxActual": null,
+            "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "maxEstimated": 800000,
+            "priorObserved": null,
+            "priorEstimated": null,
+            "plannedAttempts": 0,
+            "measuredAttempts": 0
+          },
+          "inputEstimate": 69583,
+          "outputReserve": 16000,
+          "schemaVersion": 1
+        },
+        "unit": "provider_tokens",
+        "status": "unknown",
+        "observed": null,
+        "budgetStatus": "unverified",
+        "measuredTurns": 0,
+        "schemaVersion": 1,
+        "completedTurns": 0,
+        "capacityFailure": {
+          "kind": "context_window_exceeded",
+          "source": "codex_error_event",
+          "evidence": "provider_code"
+        },
+        "revisionObserved": {
+          "known": null,
+          "status": "unknown",
+          "attempts": 1,
+          "measuredAttempts": 0
+        }
+      }
+    },
+    "second": {
+      "model": "gpt-6-luna",
+      "runId": "5ff14523-463b-4b01-b0a0-6fc581c345cf",
+      "providerCall": true,
+      "status": "success",
+      "usage": {
+        "plan": {
+          "stage": "analyze",
+          "limits": {
+            "input": null,
+            "total": 250000,
+            "output": null,
+            "attempts": 2
+          },
+          "revision": {
+            "attempts": 1,
+            "maxActual": null,
+            "historyHash": "55f32853f3060f4618019f2e663f47d29232c165dfb1ed2e43350da1a8f2343e",
+            "maxEstimated": 800000,
+            "priorObserved": null,
+            "priorEstimated": 85583,
+            "plannedAttempts": 1,
+            "measuredAttempts": 0
+          },
+          "inputEstimate": 69583,
+          "outputReserve": 16000,
+          "schemaVersion": 1
+        },
+        "unit": "provider_tokens",
+        "status": "observed",
+        "observed": {
+          "input": 22015,
+          "total": 22023,
+          "output": 8,
+          "cachedInput": 11392
+        },
+        "budgetStatus": "within_limit",
+        "measuredTurns": 1,
+        "schemaVersion": 1,
+        "completedTurns": 1,
+        "revisionObserved": {
+          "known": {
+            "input": 22015,
+            "total": 22023,
+            "output": 8,
+            "cachedInput": 11392
+          },
+          "status": "partial",
+          "attempts": 2,
+          "measuredAttempts": 1
+        }
+      },
+      "route": {
+        "selected": "gpt-6-luna",
+        "strategy": "capacity_escalation",
+        "requested": null,
+        "escalation": {
+          "model": "gpt-5.6-luna",
+          "runId": "5016986b-971b-4540-81a4-753d474155d5",
+          "reason": "context_window_exceeded",
+          "decisionHash": "05e4f9e7f09f2fb1cc5e93055569ed1a4b2b72aafa6aeaff2a30dd035fc15732",
+          "contextWindow": 1000000
+        },
+        "policyHash": "239e199db3bab5dd0f0e2b675d9f9403a90d1c3cac7558b8efb6f1fe0a7abeb1",
+        "catalogHash": "7b7de94d56acbd1c15a571da2f217c9b1cbb4fdafed1b1d60373a78d707db592",
+        "minimumTier": 1,
+        "contextWindow": 2000000,
+        "estimatedCost": 0.171166,
+        "schemaVersion": 1,
+        "estimatedInput": 69583,
+        "estimatedOutput": 16000,
+        "observedHistory": null
+      },
+      "confirmation": true
+    },
+    "scope": {
+      "foreignRunExcluded": true,
+      "foreignRunId": "07947548-a113-4aad-8ae3-fbc627fde72b",
+      "syntheticCalls": 1
+    },
+    "routerEvents": [
+      {
+        "phase": "capacity_escalation",
+        "status": "selected"
+      }
+    ],
+    "budgetEvents": [
+      {
+        "phase": "revision_partial",
+        "status": "partial"
+      },
+      {
+        "phase": "observed",
+        "status": "within_limit"
+      },
+      {
+        "phase": "estimated",
+        "status": "recorded"
+      }
+    ]
+  },
+  "realInteractive": {
+    "schemaVersion": 1,
+    "status": "PASS",
+    "provenance": "real Codex App Server via Forge interactive controller",
+    "fixture": "synthetic-only, isolated PostgreSQL cluster and temporary read-only Git checkout, private auth link, no MCP",
+    "runs": [
+      {
+        "label": "exceeded",
+        "limit": 3,
+        "elapsedMs": 6541,
+        "db": {
+          "status": "error",
+          "input": "21693",
+          "output": "42",
+          "total": "21735",
+          "receipt": {
+            "stage": "interactive-planning",
+            "state": "finished",
+            "usage": {
+              "plan": {
+                "stage": "interactive-planning",
+                "limits": {
+                  "input": null,
+                  "total": null,
+                  "output": 3,
+                  "attempts": null
+                },
+                "revision": {
+                  "attempts": 0,
+                  "maxActual": null,
+                  "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                  "maxEstimated": null,
+                  "priorObserved": null,
+                  "priorEstimated": null,
+                  "plannedAttempts": 0,
+                  "measuredAttempts": 0
+                },
+                "inputEstimate": 40209,
+                "outputReserve": 3,
+                "schemaVersion": 1
+              },
+              "unit": "provider_tokens",
+              "status": "observed",
+              "observed": {
+                "input": 21693,
+                "total": 21735,
+                "output": 42,
+                "cachedInput": 11648
+              },
+              "budgetStatus": "exceeded",
+              "measuredTurns": 1,
+              "schemaVersion": 1,
+              "completedTurns": 1,
+              "revisionObserved": {
+                "known": {
+                  "input": 21693,
+                  "total": 21735,
+                  "output": 42,
+                  "cachedInput": 11648
+                },
+                "status": "observed",
+                "attempts": 1,
+                "measuredAttempts": 1
+              }
+            },
+            "policy": {
+              "kind": "full",
+              "fullBytes": 40073,
+              "sourceSha256": "88d650f4ab774ef95563a0316169ea3561ad456f0e802c9260cb237a2c14ef30",
+              "deliveredBytes": 40073,
+              "deliveredSha256": "88d650f4ab774ef95563a0316169ea3561ad456f0e802c9260cb237a2c14ef30"
+            },
+            "estimator": "utf8-visible-planning-context/1",
+            "imageBytes": 0,
+            "interactive": {
+              "providerTotal": {
+                "input": 21693,
+                "total": 21735,
+                "output": 42,
+                "cachedInput": 11648,
+                "cacheWriteInput": 0,
+                "reasoningOutput": 0
+              },
+              "turnReference": "b3ae0cae7cd8ddf4389d4f5e508f3cf549c46d20254e2f397ad26272ab81895d",
+              "budgetInterrupt": "acknowledged",
+              "threadReference": "8cc8e0daef474f3b9ac744165eee83c0e021ff485abdb91a48ccf9a700ebe682",
+              "observedCacheWriteInput": 0,
+              "observedReasoningOutput": 0
+            },
+            "inputEstimate": 40209,
+            "outputReserve": 3,
+            "schemaVersion": 1
+          },
+          "content_omitted": true
+        },
+        "trace": [
+          {
+            "method": "turn/start",
+            "result": "acknowledged",
+            "elapsedMs": 10
+          },
+          {
+            "method": "turn/started",
+            "status": "inProgress",
+            "elapsedMs": 120
+          },
+          {
+            "method": "thread/tokenUsage/updated",
+            "elapsedMs": 6031
+          },
+          {
+            "method": "turn/interrupt",
+            "result": "acknowledged",
+            "elapsedMs": 6032
+          },
+          {
+            "method": "turn/completed",
+            "status": "completed",
+            "elapsedMs": 6045
+          }
+        ]
+      }
+    ],
+    "cleanup": true,
+    "defaultModel": "gpt-6.3-astra",
+    "interactiveResources": [
+      {
+        "id": "92464809-3a06-4f10-8090-3a817e23c4b3",
+        "source": "interactive",
+        "run_id": "92464809-3a06-4f10-8090-3a817e23c4b3",
+        "status": "completed",
+        "duration_ms": 6036,
+        "resources": {
+          "source": "linux-process-interval",
+          "readKiB": 6828,
+          "writeKiB": 5208,
+          "userCpuMs": 210,
+          "systemCpuMs": 70,
+          "measurementStatus": "observed",
+          "rssBoundaryMaxKiB": 159160
+        }
+      }
+    ],
+    "oam": {
+      "events": [
+        {
+          "id": "forge_provider_process:92464809-3a06-4f10-8090-3a817e23c4b3",
+          "agent": null,
+          "model": null,
+          "phase": "interactive",
+          "effort": null,
+          "run_id": "92464809-3a06-4f10-8090-3a817e23c4b3",
+          "status": "recorded",
+          "attempt": null,
+          "card_id": null,
+          "product": "forge",
+          "step_id": null,
+          "component": "provider_process",
+          "exit_code": null,
+          "project_id": "b21deba2-a429-470c-88a2-e18f22da0418",
+          "duration_ms": 6036,
+          "observed_at": "2026-12-20T06:16:39.513761-03:00",
+          "card_revision": null
+        }
+      ],
+      "metrics": [
+        {
+          "bucket": "2026-12-20T06:00:00-03:00",
+          "events": 1,
+          "product": "forge",
+          "failures": 0,
+          "component": "provider_process",
+          "knownDurations": 1,
+          "averageDurationMs": 6036,
+          "operationCounters": {
+            "providerInteractiveTurns": {
+              "sum": 1,
+              "known": 1,
+              "latest": 1,
+              "latestAt": "2026-12-20T06:16:39.513761-03:00"
+            },
+            "providerInteractiveReadKiB": {
+              "sum": 6828,
+              "known": 1,
+              "latest": 6828,
+              "latestAt": "2026-12-20T06:16:39.513761-03:00"
+            },
+            "providerInteractiveOverlaps": {
+              "sum": 0,
+              "known": 1,
+              "latest": 0,
+              "latestAt": "2026-12-20T06:16:39.513761-03:00"
+            },
+            "providerInteractiveWriteKiB": {
+              "sum": 5208,
+              "known": 1,
+              "latest": 5208,
+              "latestAt": "2026-12-20T06:16:39.513761-03:00"
+            },
+            "providerInteractiveCpuUserMs": {
+              "sum": 210,
+              "known": 1,
+              "latest": 210,
+              "latestAt": "2026-12-20T06:16:39.513761-03:00"
+            },
+            "providerInteractiveCpuSystemMs": {
+              "sum": 70,
+              "known": 1,
+              "latest": 70,
+              "latestAt": "2026-12-20T06:16:39.513761-03:00"
+            },
+            "providerInteractiveInterrupted": {
+              "sum": 0,
+              "known": 1,
+              "latest": 0,
+              "latestAt": "2026-12-20T06:16:39.513761-03:00"
+            },
+            "providerInteractiveUnavailable": {
+              "sum": 0,
+              "known": 1,
+              "latest": 0,
+              "latestAt": "2026-12-20T06:16:39.513761-03:00"
+            },
+            "providerInteractiveResourcesKnown": {
+              "sum": 1,
+              "known": 1,
+              "latest": 1,
+              "latestAt": "2026-12-20T06:16:39.513761-03:00"
+            },
+            "providerInteractiveRssBoundaryMaxKiB": {
+              "max": 159160,
+              "sum": 159160,
+              "known": 1,
+              "latest": 159160,
+              "latestAt": "2026-12-20T06:16:39.513761-03:00"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "providerProtocol": {
+    "cliVersion": "0.175.0",
+    "experimentalSchemaSha256": "6624fbfa2a279ff5979bc82c4ed01c6f266e2600467437772d55a6845df6e7b6",
+    "turnStartFields": [
+      "additionalContext",
+      "approvalPolicy",
+      "approvalsReviewer",
+      "clientUserMessageId",
+      "collaborationMode",
+      "cwd",
+      "cyberAccessProgram",
+      "disabledPluginIds",
+      "effort",
+      "environments",
+      "input",
+      "model",
+      "multiAgentMode",
+      "outputSchema",
+      "parentTurnId",
+      "permissions",
+      "personality",
+      "responsesapiClientMetadata",
+      "responsesapiClientMetadataPatch",
+      "rootTurnId",
+      "runtimeWorkspaceRoots",
+      "sandboxPolicy",
+      "serviceTier",
+      "serviceTierForTurn",
+      "summary",
+      "threadId",
+      "toolOutput",
+      "turnTrigger"
+    ],
+    "perTurnOutputLimitAvailable": false,
+    "threadGoalTokenBudget": "Experimental goal-level contract, distinct from per-turn planning and not set implicitly."
+  },
+  "focused": {
+    "technicalTestsPassed": 26,
+    "technicalSkipped": 1,
+    "interactiveTestsPassed": 5,
+    "failures": 0
+  },
+  "limitations": [
+    "The first escalation failure is a controlled synthetic provider event; the second request used a real authenticated provider and current catalog. Fixture context windows and prices are synthetic and are not authoritative production model properties.",
+    "No natural provider capacity failure or escalation was found among 331 retained operational technical runs; inducing a large context overflow would consume resources without improving the controlled failure test.",
+    "Provider usage is reported late and TurnStartParams has no max-output field. Real interrupt acknowledgement was observed, followed by terminal completed; Orbit records the budget excess as error. This does not demonstrate a hard limit on provider-generated tokens.",
+    "The two fixture PostgreSQL instances and projects were removed. No operational business data were modified."
+  ]
+}

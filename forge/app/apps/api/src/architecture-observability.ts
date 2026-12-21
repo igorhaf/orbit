@@ -1,6 +1,6 @@
 import {componentEvidenceCtes,componentEvidenceSelect,isComponentEvidenceComponent,componentEvidenceSupportsProduct,componentEvidenceComponents,componentEvidenceSchema,type ComponentEvidencePayload} from './component-evidence';
 import {runtimeResourceHistory,normalizeRuntimeResourceHistory,type RuntimeResourceHistory} from './runtime-resource-history';
-import {captureRuntimeResources,globalRuntimeResourceScope,normalizeRuntimeResources,type RuntimeResourceSample,contextTransferEventsSql,compactionWindowCtes,normalizeCompactionCounters,normalizeRetrievalCounters,mergeRemoteResourceCounters,connectionMeasurements,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,normalizeConnectionWindow,budgetWindowCtes,normalizeBudgetWindow,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,retrievalObservationEventsSql,retrievalWindowCtes,modelBudgetEventsSql,recoveryEventsSql,modelCostReceiptsCtes,normalizeModelCostReceipt,type ModelCostReceipt,operationalAgentEventsSql,isObservabilityComponent,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql,integrationTransportEventsSql,integrationTransportWindowCtes,isObservedIntegrationComponent,integrationComponentInProduct,normalizeIntegrationCounters,normalizeComponentEvidenceCounters} from './product-observability-contract';
+import {captureRuntimeResources,globalRuntimeResourceScope,normalizeRuntimeResources,type RuntimeResourceSample,contextTransferEventsSql,compactionWindowCtes,normalizeCompactionCounters,normalizeRetrievalCounters,mergeRemoteResourceCounters,mergeRemoteBrowserResourceCounters,connectionMeasurements,connectionWindowCtes,connectionWindowSelect,type ConnectionWindowMetric,normalizeConnectionWindow,budgetWindowCtes,normalizeBudgetWindow,type BudgetWindowMetric,type ObservabilityOperationMode,type ObservabilitySubsystem,observabilitySubsystems,agentResolutionEventsSql,integrationGateEventsSql,knowledgeGraphEventsSql,operationalMemoryEventsSql,semanticRetrievalEventsSql,retrievalObservationEventsSql,retrievalWindowCtes,modelBudgetEventsSql,recoveryEventsSql,modelCostReceiptsCtes,normalizeModelCostReceipt,type ModelCostReceipt,operationalAgentEventsSql,isObservabilityComponent,discoveryEventsSql,discoveryReviewAvailabilitySql,observabilityScopeSql,integrationTransportEventsSql,integrationTransportWindowCtes,isObservedIntegrationComponent,integrationComponentInProduct,normalizeIntegrationCounters,normalizeComponentEvidenceCounters} from './product-observability-contract';
 import type { Db } from './db';
 import {architectureOperationEventsSql,operationWindowCtes,localToolReceiptsCte,localToolEventsSql,localValidationEventsSql,type OperationCounters,architectureComponentReceiptsSql} from './architecture-operations';
 import {dsrEventsSql,dsrWindowCtes,type ReconciliationWindow} from './dsr-observability';
@@ -215,8 +215,9 @@ function normalizedSource(product:RemoteProduct,remote:unknown,extended=false):{
     const retrieval=row.component==='lexical'||row.component==='semantic';
     const integration=isObservedIntegrationComponent(row.component);
     if(integration&&!integrationComponentInProduct(String(row.component),product))return null;
-    const rawCounters=mergeRemoteResourceCounters(row.operationCounters,row.resourceCounters,Number(row.events),String(row.component));
-    if(row.resourceCounters!==undefined&&!rawCounters)return null;
+    const resourceCounters=mergeRemoteResourceCounters(row.operationCounters,row.resourceCounters,Number(row.events),String(row.component));
+    const rawCounters=mergeRemoteBrowserResourceCounters(resourceCounters,row.browserResourceCounters,Number(row.events),String(row.component));
+    if((row.resourceCounters!==undefined||row.browserResourceCounters!==undefined)&&!rawCounters)return null;
     const operationCounters=extended?normalizeComponentEvidenceCounters(rawCounters,Number(row.events),String(row.component)):rawCounters===undefined?null:row.component==='compactor'?normalizeCompactionCounters(rawCounters,Number(row.events)):retrieval?normalizeRetrievalCounters(rawCounters,Number(row.events),row.component as 'lexical'|'semantic'):integration?normalizeIntegrationCounters(rawCounters,Number(row.events),String(row.component)):null;
     if(extended&&!operationCounters||(row.component==='compactor'||retrieval||integration)&&row.operationCounters!==undefined&&!operationCounters)return null;
     metrics.push({product,component:String(row.component),bucket:row.bucket,events:Number(row.events),failures:Number(row.failures),knownDurations:Number(row.knownDurations),averageDurationMs:row.averageDurationMs===null?null:Number(row.averageDurationMs),...(budget?{budget}:{}),...(operationCounters?{operationCounters}:{})});
@@ -243,10 +244,11 @@ export function mergeProductSnapshots(local:Awaited<ReturnType<typeof architectu
     const payload=extension&&typeof extension==='object'&&!Array.isArray(extension)?extension as Record<string,unknown>:null;
     const expectedComponents=componentEvidenceComponents.filter(component=>componentEvidenceSupportsProduct(component,product));
     const declared=Array.isArray(payload?.components)?payload.components:[];
-    // Version-one extensions deployed before plugin operations remain valid for their original components.
-    const legacyComponents=expectedComponents.filter(component=>component!=='plugin_operations');
+    // Older version-one extensions remain valid for the components they declared.
+    const legacyComponents=expectedComponents.filter(component=>component!=='provider_process');
+    const earliestComponents=legacyComponents.filter(component=>component!=='plugin_operations');
     const exactCoverage=(components:string[])=>declared.length===components.length&&components.every(component=>declared.includes(component));
-    const validCoverage=exactCoverage(expectedComponents)||exactCoverage(legacyComponents);
+    const validCoverage=exactCoverage(expectedComponents)||exactCoverage(legacyComponents)||exactCoverage(earliestComponents);
     const extended=payload?.schema===componentEvidenceSchema&&Object.keys(payload).length===4&&validCoverage?normalizedSource(product,{schema:'orbit-observability-source/1',product,events:payload.events,metrics:payload.metrics},true):null;
     const additional=extended&&extended.events.every(row=>declared.includes(row.component))&&extended.metrics?.every(row=>declared.includes(row.component))?extended:null;
     const requestedComponentAvailable=!isComponentEvidenceComponent(local.component)||declared.includes(local.component);

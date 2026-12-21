@@ -1,8 +1,9 @@
+import {isBrowserResourceObservation} from './domain/browser-resource-observation';
 import {randomUUID} from 'node:crypto';
 import type {DatabasePort} from './database-port';
 import type {IntegrationLossJournal,IntegrationLossReport} from './integration-loss-journal';
-import type {IntegrationObservation} from './plugins/integration-observation';
-import {isObservedIntegrationComponent} from './product-observability-contract';
+import {MAX_INTEGRATION_BODY_BYTES,type IntegrationObservation} from './plugins/integration-observation';
+import {isObservedIntegrationComponent} from './domain/observability';
 
 const flushIntervalMs=5000;
 const retentionIntervalMs=300000;
@@ -11,23 +12,32 @@ const capacity=1024;
 const batchSize=128;
 const count=(value:unknown):value is number=>typeof value==='number'&&Number.isSafeInteger(value)&&value>=0&&value<=1_000_000_000;
 const nullableCount=(value:unknown)=>value===null||count(value);
+const nullableBodyBytes=(value:unknown)=>value===null||typeof value==='number'&&Number.isSafeInteger(value)&&value>=0&&value<=MAX_INTEGRATION_BODY_BYTES;
 const emptyLosses=()=>({overload:0,invalid:0,shutdown:0,unconfirmed:0});
 type LossKind=keyof ReturnType<typeof emptyLosses>;
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 
 function valid(event:IntegrationObservation):boolean{
-  const browser=event.component==='olx_browser';
+  const browser=event.component==='olx_browser'||event.component==='olx_session';
+  const session=event.component==='olx_session';
+  const check=event.component==='olx_session_check';
   const result=event.operationResult;
   const cpu=event.responseDecodeCpuMicros??null;
-  if(!nullableCount(cpu)||cpu!==null&&(browser||event.responseBytes===null))return false;
-  if(browser ? event.method!=='BROWSER'||!result||!['published','intervention','failed','inconclusive'].includes(result)
-    ||event.statusCode!==null||event.requestBytes!==null||event.responseBytes!==null||event.failed!==(result!=='published')
-    : result!==undefined||event.method==='BROWSER')return false;
+  if(event.browserResources!==undefined&&(!browser||!isBrowserResourceObservation(event.browserResources)||session&&event.browserResources.browserRequestsSized!==0))return false;
+  if(!nullableCount(cpu)||cpu!==null&&(browser||check||event.responseBytes===null))return false;
+  if(browser){
+    const outcomes=session?['captured','closed','failed']:['published','intervention','failed','inconclusive'];
+    if(event.method!=='BROWSER'||!result||!outcomes.includes(result)||event.statusCode!==null||event.requestBytes!==null||event.responseBytes!==null||event.failed!==(session?result==='failed':result!=='published'))return false;
+  }else if(check){
+    const status=event.statusCode;
+    if(event.method!=='GET'||!result||!['valid','expired','unknown'].includes(result)||event.requestBytes!==null||event.responseBytes!==null||
+      event.failed!==(status===null||status<200||status>=300)||result==='valid'&&status!==200||result==='expired'&&(status===null||status!==401&&(status<300||status>=400)))return false;
+  }else if(result!==undefined||event.method==='BROWSER')return false;
   return uuid.test(event.id)&&event.component!=='integration_collector'&&isObservedIntegrationComponent(event.component)&&
     ['GET','POST','PUT','DELETE','PATCH','BROWSER'].includes(event.method)&&count(event.attempt)&&event.attempt>=1&&event.attempt<=100&&
     typeof event.observedAt==='string'&&Number.isFinite(Date.parse(event.observedAt))&&count(event.durationMs)&&
     (event.statusCode===null||count(event.statusCode)&&event.statusCode>=100&&event.statusCode<=599)&&
-    nullableCount(event.requestBytes)&&nullableCount(event.responseBytes)&&typeof event.failed==='boolean';
+    nullableBodyBytes(event.requestBytes)&&nullableBodyBytes(event.responseBytes)&&typeof event.failed==='boolean';
 }
 
 /** Bounded asynchronous sink. Provider calls never wait for the database. */
@@ -51,8 +61,8 @@ export class IntegrationObservationCollector {
     if(!valid(event)){this.lose('invalid');return;}
     if(this.queue.length>=capacity){this.lose('overload');return;}
     // Construct a fixed payload; extra fields from a caller never enter the queue.
-    const {id,component,method,attempt,observedAt,durationMs,statusCode,requestBytes,responseBytes,failed,operationResult,responseDecodeCpuMicros}=event;
-    this.queue.push({id,component,method,attempt,observedAt,durationMs,statusCode,requestBytes,responseBytes,failed,operationResult,responseDecodeCpuMicros});
+    const {id,component,method,attempt,observedAt,durationMs,statusCode,requestBytes,responseBytes,failed,operationResult,responseDecodeCpuMicros,browserResources}=event;
+    this.queue.push({id,component,method,attempt,observedAt,durationMs,statusCode,requestBytes,responseBytes,failed,operationResult,responseDecodeCpuMicros,browserResources:browserResources?{...browserResources}:undefined});
     this.scheduleDrain();
   };
 
@@ -108,9 +118,16 @@ export class IntegrationObservationCollector {
 
   private async persist(batch:IntegrationObservation[],prune:boolean){
     if(batch.length)try{
-      await this.db.query(`INSERT INTO integration_transport_observations(id,component,method,attempt,observed_at,duration_ms,status_code,request_bytes,response_bytes,failed,operation_result,decode_cpu_micros)
-        SELECT id,component,method,attempt,"observedAt","durationMs","statusCode","requestBytes","responseBytes",failed,"operationResult","responseDecodeCpuMicros"
-        FROM jsonb_to_recordset($1::jsonb) AS e(id uuid,component text,method text,attempt integer,"observedAt" timestamptz,"durationMs" integer,"statusCode" integer,"requestBytes" bigint,"responseBytes" bigint,failed boolean,"operationResult" text,"responseDecodeCpuMicros" bigint)
+      await this.db.query(`INSERT INTO integration_transport_observations(id,component,method,attempt,observed_at,duration_ms,status_code,request_bytes,response_bytes,failed,operation_result,decode_cpu_micros,
+          browser_requests_started,browser_requests_finished,browser_requests_failed,browser_requests_sized,browser_request_body_bytes,browser_response_body_bytes,
+          browser_cpu_samples,browser_observed_cpu_micros,browser_rss_samples,browser_sampled_peak_rss_kib)
+        SELECT id,component,method,attempt,"observedAt","durationMs","statusCode","requestBytes","responseBytes",failed,"operationResult","responseDecodeCpuMicros",
+          ("browserResources"->>'browserRequestsStarted')::bigint,("browserResources"->>'browserRequestsFinished')::bigint,
+          ("browserResources"->>'browserRequestsFailed')::bigint,("browserResources"->>'browserRequestsSized')::bigint,
+          ("browserResources"->>'browserRequestBodyBytes')::bigint,("browserResources"->>'browserResponseBodyBytes')::bigint,
+          ("browserResources"->>'browserCpuSamples')::bigint,("browserResources"->>'browserObservedCpuMicros')::bigint,
+          ("browserResources"->>'browserRssSamples')::bigint,("browserResources"->>'browserSampledPeakRssKiB')::bigint
+        FROM jsonb_to_recordset($1::jsonb) AS e(id uuid,component text,method text,attempt integer,"observedAt" timestamptz,"durationMs" integer,"statusCode" integer,"requestBytes" bigint,"responseBytes" bigint,failed boolean,"operationResult" text,"responseDecodeCpuMicros" bigint,"browserResources" jsonb)
         ON CONFLICT(id) DO NOTHING`,[JSON.stringify(batch)]);
       this.retryNotBefore=0;
     }catch{this.retryNotBefore=Date.now()+flushIntervalMs;this.lose('unconfirmed',batch.length);}

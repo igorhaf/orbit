@@ -49,7 +49,14 @@ export class DeliveryCredentialService {
   async list(userId:string){return this.db.query('SELECT id,name,kind,created_at FROM delivery_credentials WHERE owner_id=$1 ORDER BY name',[userId])}
   async secret(id:string,userId:string,kinds:string[]){const row=await this.db.one<Credential>('SELECT kind,encrypted_value FROM delivery_credentials WHERE id=$1 AND owner_id=$2',[id,userId]);if(!row||!kinds.includes(row.kind))throw new Error('Credencial não autorizada ou incompatível.');return this.openValue(row.encrypted_value,userId)}
   async resolve(id:string,userId:string,kinds:string[]){const row=await this.db.one<Credential>('SELECT kind,encrypted_value FROM delivery_credentials WHERE id=$1 AND owner_id=$2',[id,userId]);if(!row||!kinds.includes(row.kind))throw new Error('Credencial não autorizada ou incompatível.');return {kind:row.kind,value:await this.openValue(row.encrypted_value,userId)}}
-  async redact(userId:string,value:string){let output=redact(value);for(const row of await this.db.query<{encrypted_value:string}>('SELECT encrypted_value FROM delivery_credentials WHERE owner_id=$1',[userId])){const secret=await this.openValue(row.encrypted_value,userId);if(secret)output=output.split(secret).join('[REDACTED]')}return output.slice(0,64000)}
+  async redactor(userId:string){
+    const secrets:string[]=[];
+    for(const row of await this.db.query<{encrypted_value:string}>('SELECT encrypted_value FROM delivery_credentials WHERE owner_id=$1',[userId])){
+      const secret=await this.openValue(row.encrypted_value,userId);if(secret)secrets.push(secret);
+    }
+    return (value:string)=>{let output=redact(value);for(const secret of secrets)output=output.split(secret).join('[REDACTED]');return output.slice(0,64000);};
+  }
+  async redact(userId:string,value:string){return (await this.redactor(userId))(value);}
 }
 
 @Injectable()

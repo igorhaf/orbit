@@ -6,23 +6,12 @@ import {Db} from './db';
 import {decryptVaultPayload} from './vault-crypto';
 import {SecretVault} from './secrets';
 
-export type VaultCredential={id:string;name:string;constant?:string;value:string};
+import {validateCredentials,type VaultCredential} from './domain/vault-credential-policy';
+export type {VaultCredential} from './domain/vault-credential-policy';
 const uuid='[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
 const referencePattern=new RegExp(`^orbit-vault://(${uuid})/(${uuid})/(${uuid})$`,'i');
 const categories:Record<string,string>={site:'Sites e apps',api:'Tokens e APIs',ssh:'Chaves públicas e privadas',bank_test:'Dados bancários de teste',license:'Licenças e softwares',custom:'Outros textos'};
-export function credentials(value:unknown):VaultCredential[]{
-  if(value===undefined)return [];
-  if(!Array.isArray(value))throw new HttpException('Campos do cofre inválidos.',400);
-  const ids=new Set<string>();
-  return value.map(row=>{
-    if(!row||typeof row!=='object'||Array.isArray(row)||Object.keys(row).some(key=>!['id','name','constant','value'].includes(key)))throw new HttpException('Campo do cofre inválido.',400);
-    const entry=row as VaultCredential;
-    if(typeof entry.id!=='string'||!new RegExp(`^${uuid}$`,'i').test(entry.id)||ids.has(entry.id)||typeof entry.name!=='string'||entry.name.length>300||entry.constant!==undefined&&(typeof entry.constant!=='string'||entry.constant.length>120)||typeof entry.value!=='string'||entry.value.length>20000)throw new HttpException('Nome ou valor do cofre inválido.',400);
-    const constant=(entry.constant||'').trim();
-    if(constant&&!/^[A-Za-z_][A-Za-z0-9_]*$/.test(constant))throw new HttpException('A constante deve usar letras, números e sublinhado, começando por letra ou sublinhado.',400);
-    ids.add(entry.id);return {id:entry.id,name:entry.name,constant,value:entry.value};
-  });
-}
+export function credentials(value:unknown):VaultCredential[]{return validateCredentials(value,(message,status)=>{throw new HttpException(message,status)})}
 export function vaultReference(owner:string,item:string,credential:string){return `orbit-vault://${owner}/${item}/${credential}`}
 export function parseVaultReference(value:string){const found=referencePattern.exec(value);return found?{owner:found[1],item:found[2],credential:found[3]}:null}
 export async function vaultConstants(db:Db,owner:string){

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "dev",
   "directory": "Data Doc/Functional Catalog/dev",
-  "sourceCommit": "461cd550a68b60ecebe69b5a5e9b757bea2d3b63",
-  "coreSourceVersion": "1.19.241",
+  "sourceCommit": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+  "coreSourceVersion": "1.19.304",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -2170,9 +2170,9 @@
         ]
       },
       "source": {
-        "path": "forge/app/apps/api/src/cloudflare-tunnel/cloudflare-tunnel.plugin.ts",
-        "line": 113,
-        "sha256": "9a68a5cd1a20365300811e0c97c78becf135fab9efb0c256dfd845ed46f64718"
+        "path": "forge/app/apps/api/src/cloudflare-tunnel/cloudflare-tunnel.definition.ts",
+        "line": 6,
+        "sha256": "7f4a4b2a3b8926b4d6ac44213e49c663136f8eae9bcba31823cd1ecaa0d96249"
       },
       "sourceKind": "static-declaration",
       "routePolicies": []
@@ -2226,8 +2226,8 @@
       "contributions": {},
       "source": {
         "path": "forge/app/apps/api/src/plugins/cms/cms.plugin.ts",
-        "line": 32,
-        "sha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b"
+        "line": 19,
+        "sha256": "ecd7f56fecd6cdd6b29632cffa49fa21153248b3bf95803ca81aa5025d33ab1b"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -2461,8 +2461,8 @@
       "contributions": {},
       "source": {
         "path": "forge/app/apps/api/src/plugins/cms/cms.plugin.ts",
-        "line": 33,
-        "sha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b"
+        "line": 20,
+        "sha256": "ecd7f56fecd6cdd6b29632cffa49fa21153248b3bf95803ca81aa5025d33ab1b"
       },
       "sourceKind": "static-declaration",
       "routePolicies": []
@@ -2514,8 +2514,8 @@
       "contributions": {},
       "source": {
         "path": "forge/app/apps/api/src/plugins/cms/cms.plugin.ts",
-        "line": 35,
-        "sha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b"
+        "line": 22,
+        "sha256": "ecd7f56fecd6cdd6b29632cffa49fa21153248b3bf95803ca81aa5025d33ab1b"
       },
       "sourceKind": "static-declaration",
       "routePolicies": []
@@ -2567,8 +2567,8 @@
       "contributions": {},
       "source": {
         "path": "forge/app/apps/api/src/plugins/cms/cms.plugin.ts",
-        "line": 34,
-        "sha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b"
+        "line": 21,
+        "sha256": "ecd7f56fecd6cdd6b29632cffa49fa21153248b3bf95803ca81aa5025d33ab1b"
       },
       "sourceKind": "static-declaration",
       "routePolicies": []
@@ -2620,8 +2620,8 @@
       "contributions": {},
       "source": {
         "path": "forge/app/apps/api/src/plugins/cms/cms.plugin.ts",
-        "line": 36,
-        "sha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b"
+        "line": 23,
+        "sha256": "ecd7f56fecd6cdd6b29632cffa49fa21153248b3bf95803ca81aa5025d33ab1b"
       },
       "sourceKind": "static-declaration",
       "routePolicies": []
@@ -2664,8 +2664,8 @@
       "contributions": {},
       "source": {
         "path": "forge/app/apps/api/src/plugins/cms/cms.plugin.ts",
-        "line": 31,
-        "sha256": "a44d9f9f7d0dd1d1f9db09651d8f956d2a0767c5a073268a982c330997a8de3b"
+        "line": 18,
+        "sha256": "ecd7f56fecd6cdd6b29632cffa49fa21153248b3bf95803ca81aa5025d33ab1b"
       },
       "sourceKind": "static-declaration",
       "routePolicies": []
@@ -3598,9 +3598,9 @@
         ]
       },
       "source": {
-        "path": "forge/app/apps/api/src/dropbox/dropbox.plugin.ts",
-        "line": 65,
-        "sha256": "54e1dd8d0587fe0729ae139d78430fd1832b5fee7cc046edd34c725534ab3f02"
+        "path": "forge/app/apps/api/src/dropbox/dropbox.definition.ts",
+        "line": 8,
+        "sha256": "9f5f813042a25b5a6181c2929afe7d71238585f46f553a7456aa90cc87fcd8b7"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -4291,8 +4291,8 @@
       },
       "source": {
         "path": "forge/app/apps/api/src/git/git.plugin.ts",
-        "line": 307,
-        "sha256": "ee7e150ccc265dabee48421e4957af3f40bfaaf74b7748235334c38e65091684"
+        "line": 308,
+        "sha256": "27f566b13ad6b653dacfb46e9da7a94318a294b8a0960f29cd2ba4313be996b7"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -5104,9 +5104,9 @@
         ]
       },
       "source": {
-        "path": "forge/app/apps/api/src/github/github.plugin.ts",
-        "line": 86,
-        "sha256": "31f4b70fb9ddd26da34ae4564a31f892e461a6a588c514e55423971337cc3e81"
+        "path": "forge/app/apps/api/src/github/github.definition.ts",
+        "line": 8,
+        "sha256": "35d32e3ef5cc9266140445d9fb773cd34fb5a4f9e4849f999bc6e64d62b7ce61"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -5570,8 +5570,8 @@
       },
       "source": {
         "path": "forge/app/apps/api/src/mail/mail.service.ts",
-        "line": 171,
-        "sha256": "95af15bbe9be020ccae0d8deebc5fda52caf9f246a898cc6b1d6b02e6bbae33f"
+        "line": 35,
+        "sha256": "1e74bd5dd0d9646e7251086cc50009ddddd0a74c2a722823ad600852959193ca"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -6214,8 +6214,8 @@
       },
       "source": {
         "path": "forge/app/apps/api/src/google/drive-backup.plugin.ts",
-        "line": 158,
-        "sha256": "ecced5a68f5c3f49bc0efb987c4e41a8621d0da9456c454dd6a87aedd3665e3c"
+        "line": 164,
+        "sha256": "1951275843f9d1c5f92df407226e846f8db074c353d31bfbda1ffb2118d7d1c0"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -6372,7 +6372,7 @@
     {
       "id": "local-tools",
       "name": "Ferramentas locais",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "description": "Operações determinísticas autorizadas de engenharia e inspeção.",
       "status": "active",
       "enabled": true,
@@ -6616,9 +6616,23 @@
             "type": "object",
             "properties": {
               "path": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 1000
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  },
+                  {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 8,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1000
+                    }
+                  }
+                ]
               }
             },
             "required": [
@@ -6642,9 +6656,23 @@
             "type": "object",
             "properties": {
               "path": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 1000
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  },
+                  {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 8,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1000
+                    }
+                  }
+                ]
               }
             },
             "required": [
@@ -6695,8 +6723,8 @@
       "contributions": {},
       "source": {
         "path": "forge/app/apps/api/src/plugins/local-tools.plugin.ts",
-        "line": 5,
-        "sha256": "35029be210bac97ec99a6474cf473ec90c196a6343d86eb49e356e3d07b2fcca"
+        "line": 7,
+        "sha256": "272408dd8bbaa063fd8bdafdf7fd5553046a4bc172a993f6fb377a52978489b3"
       },
       "sourceKind": "static-declaration",
       "routePolicies": []
@@ -7700,8 +7728,8 @@
       },
       "source": {
         "path": "forge/app/apps/api/src/mail/mail.service.ts",
-        "line": 171,
-        "sha256": "95af15bbe9be020ccae0d8deebc5fda52caf9f246a898cc6b1d6b02e6bbae33f"
+        "line": 35,
+        "sha256": "1e74bd5dd0d9646e7251086cc50009ddddd0a74c2a722823ad600852959193ca"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -9633,9 +9661,9 @@
       "actions": [],
       "contributions": {},
       "source": {
-        "path": "forge/app/apps/api/src/plugins/webhooks.ts",
-        "line": 46,
-        "sha256": "23db8ebe0634f10e393c92ee282b29204ed0ddc1fcb40f94983ce618fc13b798"
+        "path": "forge/app/apps/api/src/plugins/webhooks.definition.ts",
+        "line": 3,
+        "sha256": "9ea7070235710c63d428b802598a78cea384d2282964d065b5cb76747417fba5"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -9974,9 +10002,9 @@
       "actions": [],
       "contributions": {},
       "source": {
-        "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
-        "line": 12,
-        "sha256": "1947a501ed5738b9135478ac87bf05c0aac4866a73d509e2d8e24e29738b7eed"
+        "path": "forge/app/apps/api/src/workspaces/workspace-branding.definition.ts",
+        "line": 3,
+        "sha256": "0c690c986ed416036f4234e013cf9081a967389ac86948530d5b1b6db0e28ea7"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -10183,9 +10211,9 @@
         ]
       },
       "source": {
-        "path": "forge/app/apps/api/src/workspaces/workspaces.plugin.ts",
-        "line": 6,
-        "sha256": "5ec5961b0fef7a212c84823eacded3f54a2d1877bf93a7d128b40bb6c07eab5d"
+        "path": "forge/app/apps/api/src/workspaces/workspaces.definition.ts",
+        "line": 3,
+        "sha256": "349d9f07c0967f1c3e569f1a522a82916b38ec585064987e6984b6db904ab659"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -10386,7 +10414,7 @@
         "ai",
         "software-development"
       ],
-      "statement": "O planejamento versionado do orçamento admite estimativa de entrada, reserva de saída e limites de entrada, saída, total e tentativas; os limites acumulados são associados à revisão e ao histórico medido. A etapa capturada seleciona limites locais de entrada, saída e total, subordinados ao limite global. As tentativas e a política acumulada continuam vinculadas à revisão.",
+      "statement": "O planejamento versionado do orçamento admite estimativa de entrada, reserva de saída e limites de entrada, saída, total e tentativas; os limites acumulados são associados à revisão e ao histórico medido. A etapa capturada seleciona limites locais de entrada, saída e total, subordinados ao limite global. Tentativas e orçamento acumulado vinculam revisão e projeto.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/token-budget.ts",
@@ -10413,9 +10441,9 @@
       "statement": "A instalação é limitada a código declarado e permitido pela composição do host; instala a cadeia de dependências, preserva ativação/configuração e impede remover a última visualização ativa. Uma confirmação incerta é observada no banco sem nova mutação.",
       "sources": [
         {
-          "path": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
-          "line": 130,
-          "sha256": "2bb370382263e99de3f77d23f0089a750eab205e92516548f063139006146da4",
+          "path": "packages/orbit-core/src/infrastructure/plugin-lifecycle-store.ts",
+          "line": 30,
+          "sha256": "6cb32bdb66f67cd0e034d3a9d60420e524e5176a622043a40fef61c74857fb64",
           "status": "current"
         },
         {
@@ -10468,14 +10496,14 @@
         },
         {
           "path": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
-          "line": 73,
-          "sha256": "b3364834dcd71f919b59320787a7f37ae96e4bb6b946563330672dc4ce35a450",
+          "line": 75,
+          "sha256": "f586e2d80839f5c611704286b5bba7ae6a69b6ce296de40e7cd3640323737594",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
-          "line": 92,
-          "sha256": "b3364834dcd71f919b59320787a7f37ae96e4bb6b946563330672dc4ce35a450",
+          "line": 94,
+          "sha256": "f586e2d80839f5c611704286b5bba7ae6a69b6ce296de40e7cd3640323737594",
           "status": "current"
         },
         {
@@ -10495,21 +10523,21 @@
       "statement": "Forge agrega recibos de conexões persistidos com filtros autorizados e medições ausentes. Fontes assinadas fornecem metadados; conexões desconhecidas ou duplicadas são rejeitadas e corpos de execução não cruzam a fronteira de observabilidade. Recursos atuais das APIs são globais; o painel calcula CPU entre amostras contínuas e taxas médias por conexão. A CLI mede CPU própria em estado, impacto, conhecimento e validação, separada da API e de subprocessos Linux. O OAM soma CPU e I/O local conhecidos e conserva o maior pico RSS do processo. Na indexação OKE soma hashes recalculados e reaproveitados; o percentual usa recibos com ambos os contadores. A duração e o estado recebido, recusado ou indisponível da leitura assinada são observados separadamente das métricas. Validação CLI executada com ator autorizado publica totais de verificações planejadas, executadas, aprovadas, falhas, reaproveitadas e impedidas, além do resultado e duração da tentativa, sem conteúdo de comandos ou testes. O registro de plugins mede invocações, conclusão, falhas, bloqueios e cancelamentos sem dados da ação, com correlação ao Card quando disponível.",
       "sources": [
         {
-          "path": "packages/orbit-observability/src/contract.ts",
-          "line": 444,
-          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5",
+          "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+          "line": 317,
+          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
           "status": "current"
         },
         {
           "path": "forge/app/apps/api/src/architecture-observability.ts",
           "line": 185,
-          "sha256": "73aecb33a2ca6c579a5d9db3c69328cdddf85c49383d90cd117f1878f094c213",
+          "sha256": "bccaa55df73277a1bcc57875452c013d1582d86f16a21fa56cc6e423beec672c",
           "status": "current"
         },
         {
           "path": "tools/orbit/architecture-observation.mjs",
           "line": 97,
-          "sha256": "cf43725d1d016893e2535100c1cca0591308b634b55545b5233120bf53af3549",
+          "sha256": "3b6573556a29dde09d6fb2acf97aa6254241bcb087a60cbe5f51d0edf73cf768",
           "status": "current"
         }
       ],
@@ -10530,21 +10558,21 @@
           "status": "current"
         },
         {
-          "path": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
-          "line": 116,
-          "sha256": "6f34285a7db94b860da2e87ec4eac6cdc7789c92db06b69c1960d492dc0e7a9d",
+          "path": "packages/orbit-core/src/application/knowledge-vector-ranking.ts",
+          "line": 44,
+          "sha256": "516140b054bbc6fdb72bdd0609b5d3917ef0b19b31b7001b3cdd55fac5e5166a",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 259,
-          "sha256": "3e50d956c6fafa2412bb0f4c4cf6bb5ddd8f3992abc02fa7891e637a9f8ffd01",
+          "line": 258,
+          "sha256": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-bridge.ts",
-          "line": 70,
-          "sha256": "b266e1f0b140d6712f453a47eff87e015682aae34b77b22ab14aaff0982a35e8",
+          "line": 71,
+          "sha256": "a9b7cf594e5740fc6abd1a98d9983876a8fbee079ff3df1b5210d1bfb19796b1",
           "status": "current"
         },
         {
@@ -10554,15 +10582,15 @@
           "status": "current"
         },
         {
-          "path": "packages/orbit-observability/src/contract.ts",
-          "line": 431,
-          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5",
+          "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+          "line": 304,
+          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
-          "line": 53,
-          "sha256": "e14c27c099329d58846e8d26ee981dd999e82a5016cbab5dc0a2b9986f082cf5",
+          "line": 55,
+          "sha256": "b0cbdef61c60cf1f47ad408343eb37be134632cf4b8c4586267cbcdc41e0b7be",
           "status": "current"
         }
       ],
@@ -10574,19 +10602,18 @@
         "ai",
         "cards"
       ],
-      "statement": "O histórico de conhecimento técnico exige referência autorizada e revisão ou digest exato. A API do Card admite recuperar a versão capturada por execução do próprio ator, incluindo Cards arquivados, com associação ao projeto e revisão. O Bridge exige concessão histórica capturada, reautorização e limites de resposta. As declarações revisadas mantêm proveniência e validade atual não reavaliada; a recuperação vigente conserva seus próprios critérios.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 229,
-          "sha256": "3e50d956c6fafa2412bb0f4c4cf6bb5ddd8f3992abc02fa7891e637a9f8ffd01",
+          "line": 228,
+          "sha256": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 172,
-          "sha256": "eda93f476fea4bf8bec98c6378d6bf4f76667a2f7ed5196fce1bbb12f11af703",
-          "status": "current"
+          "line": 171,
+          "sha256": "668cace80bb6dacf6c3265499ea8c856047cc57c70286fd635e0cf455b6f11f5",
+          "status": "changed"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.controller.ts",
@@ -10601,7 +10628,7 @@
           "status": "current"
         }
       ],
-      "status": "current"
+      "status": "stale"
     },
     {
       "id": "resolucao-agente-conhecimento-revisado",
@@ -10619,14 +10646,14 @@
         },
         {
           "path": "packages/orbit-core/src/execution/agent-resolution.ts",
-          "line": 98,
-          "sha256": "ac9925ce549b5443fac02da882fcb0711c19f570c4055233ff6c1654de9a3dfb",
+          "line": 97,
+          "sha256": "d6853a84c91b6d8b478a0ecbab435855c295470c2b104a3440f17ab14f2ea703",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 94,
-          "sha256": "3e50d956c6fafa2412bb0f4c4cf6bb5ddd8f3992abc02fa7891e637a9f8ffd01",
+          "line": 93,
+          "sha256": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b",
           "status": "current"
         },
         {
@@ -10654,8 +10681,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 217,
-          "sha256": "3e50d956c6fafa2412bb0f4c4cf6bb5ddd8f3992abc02fa7891e637a9f8ffd01",
+          "line": 216,
+          "sha256": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b",
           "status": "current"
         },
         {
@@ -10701,19 +10728,18 @@
         "ai",
         "software-development"
       ],
-      "statement": "A recuperação de engenharia usa política explícita do projeto, diagnóstico tipado, limites de tentativas e um run filho idempotente. O agente principal da versão é preservado; o orquestrador pode autorizar especialista ou escalonar modelo por insuficiência comprovada. Efeitos de checkout não verificados, divergências e ações externas encaminham intervenção. A observabilidade correlaciona tentativa e decisão sem corpo do diagnóstico.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/execution-recovery.ts",
           "line": 59,
-          "sha256": "763606fba78f74ac69969cb47d8f7f371f50591443662b4d555bd918cb81cf49",
+          "sha256": "72118ed6e6b9c7290851002606acdcb8ade81410ec0de80255405a132e0ac0c9",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 889,
-          "sha256": "eda93f476fea4bf8bec98c6378d6bf4f76667a2f7ed5196fce1bbb12f11af703",
-          "status": "current"
+          "line": 888,
+          "sha256": "668cace80bb6dacf6c3265499ea8c856047cc57c70286fd635e0cf455b6f11f5",
+          "status": "changed"
         },
         {
           "path": "packages/orbit-core/src/execution/execution-decision.ts",
@@ -10722,13 +10748,13 @@
           "status": "current"
         },
         {
-          "path": "packages/orbit-observability/src/contract.ts",
-          "line": 179,
-          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5",
+          "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+          "line": 100,
+          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
           "status": "current"
         }
       ],
-      "status": "current"
+      "status": "stale"
     },
     {
       "id": "catalogo-agentes-desenvolvimento",
@@ -10736,46 +10762,45 @@
         "ai",
         "software-development"
       ],
-      "statement": "O catálogo de agentes de desenvolvimento usa documentos estáticos autorizados, com identidade, responsabilidade, competências, capacidades e critérios de validação. As ações apresentadas combinam o executor registrado, a ação declarada e as permissões do ator, projeto e agente. A seleção de execução continua sujeita às políticas existentes. Configurar o perfil não concede novas ferramentas ou permissões. As referências categorizadas do projeto são selecionadas pelo contexto autorizado com versões e proveniência, sem concatenar todo o catálogo. As ações Codex de análise/revisão omitem skills gerais que exigem permissões ausentes, mantendo a exigência de skills expressamente selecionadas.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
-          "line": 162,
-          "sha256": "e14c27c099329d58846e8d26ee981dd999e82a5016cbab5dc0a2b9986f082cf5",
+          "line": 164,
+          "sha256": "b0cbdef61c60cf1f47ad408343eb37be134632cf4b8c4586267cbcdc41e0b7be",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 140,
-          "sha256": "eda93f476fea4bf8bec98c6378d6bf4f76667a2f7ed5196fce1bbb12f11af703",
-          "status": "current"
+          "line": 139,
+          "sha256": "668cace80bb6dacf6c3265499ea8c856047cc57c70286fd635e0cf455b6f11f5",
+          "status": "changed"
         },
         {
           "path": "packages/orbit-core/src/execution/agent-resolution.ts",
-          "line": 61,
-          "sha256": "ac9925ce549b5443fac02da882fcb0711c19f570c4055233ff6c1654de9a3dfb",
+          "line": 60,
+          "sha256": "d6853a84c91b6d8b478a0ecbab435855c295470c2b104a3440f17ab14f2ea703",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
-          "line": 35,
-          "sha256": "e14c27c099329d58846e8d26ee981dd999e82a5016cbab5dc0a2b9986f082cf5",
+          "line": 37,
+          "sha256": "b0cbdef61c60cf1f47ad408343eb37be134632cf4b8c4586267cbcdc41e0b7be",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 148,
-          "sha256": "3e50d956c6fafa2412bb0f4c4cf6bb5ddd8f3992abc02fa7891e637a9f8ffd01",
+          "line": 147,
+          "sha256": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
           "line": 39,
-          "sha256": "10eaea1d91aca899147ce1a617bcdae6c2336c2d5415c1f5f53655280c0ed171",
+          "sha256": "fd276321bc59c600b46634202b87dc532bef8a3eafd5d5e96d499d9f2383d8d7",
           "status": "current"
         }
       ],
-      "status": "current"
+      "status": "stale"
     },
     {
       "id": "ferramentas-locais-deterministicas",
@@ -10783,42 +10808,41 @@
         "local-tools",
         "filesystem"
       ],
-      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação, templates e revisão do conhecimento. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas, cópias equivalentes e fontes desatualizadas do OKE, com hashes e resultados limitados. O OAM agrega bytes efetivamente lidos por inspeção de arquivo e contagens de fontes analisadas ou reaproveitadas em inventários de dependências e planos de revisão OKE, somente a partir de recibos válidos do escopo filtrado. O PSR registra o ciclo de vida de plugins com contadores de elegibilidade, instalação e alinhamento dos ambientes, apresentados no OAM federado. Comandos Git e CLI registram CPU, pico RSS e operações de I/O por recibo quando há medição Linux; o OAM totaliza CPU e conserva o maior pico. O planejamento de validação retorna contagens de provas e fila semântica deduplicada e limitada; as interpretações fora do domínio comprovado requerem revisão. A validação nativa Forge conserva contadores completos no recibo do Card mesmo em falha, com correlação no OAM. Recibos antigos incompletos ficam sem classificação.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
-          "line": 5,
-          "sha256": "35029be210bac97ec99a6474cf473ec90c196a6343d86eb49e356e3d07b2fcca",
+          "line": 7,
+          "sha256": "272408dd8bbaa063fd8bdafdf7fd5553046a4bc172a993f6fb377a52978489b3",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
-          "line": 20,
-          "sha256": "58c35b625c39c89dd2bc159b0437a1de0288dc2524b2277cef04149095aafae6",
+          "line": 25,
+          "sha256": "1e9ae69592b548ea895688b7b473175ec7dad8077c5dcbf52f727c21068a62bc",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
-          "line": 126,
-          "sha256": "b47117b2de5759938309fbbd8d8955d73e5fcfc275134a211d697636f8d4d603",
+          "line": 188,
+          "sha256": "3ddd9057c73a7234b020abb8a3d52da3b718f2db4e14e98351f4577b79f30b97",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 1047,
-          "sha256": "eda93f476fea4bf8bec98c6378d6bf4f76667a2f7ed5196fce1bbb12f11af703",
-          "status": "current"
+          "line": 1046,
+          "sha256": "668cace80bb6dacf6c3265499ea8c856047cc57c70286fd635e0cf455b6f11f5",
+          "status": "changed"
         },
         {
           "path": "forge/app/apps/api/src/architecture-operations.ts",
-          "line": 184,
-          "sha256": "80e6d678b2c71265a65a79170095f59ec02ef7da3e380de182c295a3754d9aa4",
+          "line": 212,
+          "sha256": "33c0c7df83e493fecbaf977148a6af800334462eb496c7a902242b9fb91e2515",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/process-resource-contract.ts",
           "line": 5,
-          "sha256": "af420a9fa15e7651e05c3067fd024296ec0e59bf99ace95a31efe851cc5898f1",
+          "sha256": "d3f5c3e26324fe335ed38124fdd8abbfb910df72c70721923cce44fff73ebe42",
           "status": "current"
         },
         {
@@ -10828,7 +10852,7 @@
           "status": "current"
         }
       ],
-      "status": "current"
+      "status": "stale"
     },
     {
       "id": "memoria-operacional-versionada",
@@ -10846,7 +10870,7 @@
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
           "line": 120,
-          "sha256": "10eaea1d91aca899147ce1a617bcdae6c2336c2d5415c1f5f53655280c0ed171",
+          "sha256": "fd276321bc59c600b46634202b87dc532bef8a3eafd5d5e96d499d9f2383d8d7",
           "status": "current"
         }
       ],
@@ -10907,12 +10931,12 @@
       "pluginIds": [
         "ai"
       ],
-      "statement": "A assistência de texto e documental admite política de orçamento por etapa, registra estimativa textual e reserva de saída, bloqueia o despacho quando a estimativa excede o limite e preserva uso parcial ou ausente. Os recibos de atividade são agregados pelo OAM sem expor o conteúdo protegido.",
+      "statement": "Assistência textual e documental admite orçamento por etapa. Registra estimativa textual e reserva de saída, bloqueia envios acima do limite e preserva uso parcial ou ausente. O OAM agrega recibos sem conteúdo protegido.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
-          "line": 172,
-          "sha256": "c89270e71b47a7d11ae6c9a6eaa690fa97ff3fea90b01e0ffb52a30a86ace9ba",
+          "line": 193,
+          "sha256": "24dc145e9141255f9090ba1dc415b63b4b257ee7807136fa4f387748316357a9",
           "status": "current"
         },
         {
@@ -10928,9 +10952,9 @@
           "status": "current"
         },
         {
-          "path": "packages/orbit-observability/src/contract.ts",
-          "line": 89,
-          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5",
+          "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+          "line": 9,
+          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
           "status": "current"
         }
       ],
@@ -10942,36 +10966,36 @@
         "ai",
         "codex-ide"
       ],
-      "statement": "Planejamento interativo Forge estima contexto visível e admite turnos por orçamento de etapa, saldo acumulado e tentativas, gravando recibo antes do envio. Histórico por ator, projeto e thread exclui recusas pré-despacho. Consumo cumulativo do App Server exige baseline por turno; legado sem recibo permanece desconhecido no OAM. Excesso em turno ativo solicita interrupção única, registrando o retorno RPC. Recusa ou medição após fechamento impede comprovar a interrupção.",
+      "statement": "Planejamento interativo Forge estima contexto visível e admite turnos por orçamento de etapa, saldo acumulado e tentativas, gravando recibo antes do envio. Histórico por ator, projeto e thread exclui recusas pré-despacho. Consumo cumulativo exige baseline e confirmação do turno; legado sem recibo fica desconhecido. Excesso em turno ativo solicita interrupção única, registrando o retorno RPC. A confirmação RPC não comprova corte de consumo.",
       "sources": [
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
           "line": 55,
-          "sha256": "4ab82c2a114186daf1353a60e64fc9f0adc2f63665a660e518aef41a1d05d0f5",
+          "sha256": "080ffcb15e06ded2970bdf34ec0d8ddc2ff5802b0bba06b7f0fa0d37ff1a7927",
           "status": "current"
         },
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
-          "line": 531,
-          "sha256": "01e2211e65a8e5f5cb0c18c662d180011240cd84c6a366ce2579b50a355d5ec1",
+          "line": 548,
+          "sha256": "3d640b58f0e13f1bf80626aa9738070565015ea0e9a8793274b68373d45c7f78",
           "status": "current"
         },
         {
-          "path": "packages/orbit-observability/src/contract.ts",
-          "line": 87,
-          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5",
+          "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+          "line": 7,
+          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
           "status": "current"
         },
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
           "line": 30,
-          "sha256": "4ab82c2a114186daf1353a60e64fc9f0adc2f63665a660e518aef41a1d05d0f5",
+          "sha256": "080ffcb15e06ded2970bdf34ec0d8ddc2ff5802b0bba06b7f0fa0d37ff1a7927",
           "status": "current"
         },
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
-          "line": 183,
-          "sha256": "01e2211e65a8e5f5cb0c18c662d180011240cd84c6a366ce2579b50a355d5ec1",
+          "line": 204,
+          "sha256": "3d640b58f0e13f1bf80626aa9738070565015ea0e9a8793274b68373d45c7f78",
           "status": "current"
         },
         {
@@ -10983,7 +11007,7 @@
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
           "line": 101,
-          "sha256": "4ab82c2a114186daf1353a60e64fc9f0adc2f63665a660e518aef41a1d05d0f5",
+          "sha256": "080ffcb15e06ded2970bdf34ec0d8ddc2ff5802b0bba06b7f0fa0d37ff1a7927",
           "status": "current"
         }
       ],
@@ -10995,7 +11019,6 @@
         "software-development",
         "cards"
       ],
-      "statement": "O PCE compara a seleção de conhecimento da execução com o registro vigente e com a revisão técnica previamente conciliada. Se afirmações ordenadas, autoridade, categoria e referências de fonte e contexto tiverem exatamente o mesmo hash na cadeia histórica verificada, mudanças de recibo não criam revisão do Card. A equivalência de afirmações normativas controladas preserva a revisão quando a categoria, autoridade, ordem e referências de evidência são idênticas. Conflitos de modalidade sobre a mesma ação são apresentados com índices e hashes. O modelo local pode sugerir relações entre afirmações não resolvidas quando há autorização de IA, mantendo a decisão de revisão independente da similaridade. Alterações comprovadas de conteúdo ou referências continuam exigindo revisão autorizada da faceta de Desenvolvimento. Fontes indisponíveis bloqueiam a conciliação.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/knowledge-consistency.ts",
@@ -11006,14 +11029,14 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-record-host.ts",
           "line": 119,
-          "sha256": "c134da95854aa77e592d8a0cca6df83bcb5cf9b39334cbb446fd30cf3d71d6a7",
+          "sha256": "71968923fb46478aa2f277c74ad03bef8cc28e175f36b5e772725e4e670cc1df",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 211,
-          "sha256": "eda93f476fea4bf8bec98c6378d6bf4f76667a2f7ed5196fce1bbb12f11af703",
-          "status": "current"
+          "line": 210,
+          "sha256": "668cace80bb6dacf6c3265499ea8c856047cc57c70286fd635e0cf455b6f11f5",
+          "status": "changed"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-semantics.ts",
@@ -11024,7 +11047,7 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-semantic-advisory.ts",
           "line": 12,
-          "sha256": "89f2a0cb67bbddc824f5d6c6f589c6e563f080440e95ac56a496e71f7fd750fa",
+          "sha256": "201013f3d50fb83c87ec82e3215484fc6620d6d81b716a05ecdfcfd8971f5860",
           "status": "current"
         },
         {
@@ -11040,7 +11063,7 @@
           "status": "current"
         }
       ],
-      "status": "current"
+      "status": "stale"
     },
     {
       "id": "compactacao-contexto-autorizada",
@@ -11048,7 +11071,7 @@
         "ai",
         "software-development"
       ],
-      "statement": "O compilador conserva o material obrigatório e as seleções já entregues. O compactor preenche apenas a capacidade restante com parágrafos documentais opcionais, usando busca lexical antes de ranking semântico autorizado. A compactação reutiliza trechos literais com posições e hashes, conserva o recibo de seleção e reaplica a captura sem consulta externa adicional. O OAM registra métodos, tentativas e volumes estimados em bytes UTF-8, com escopo de Card e execução.",
+      "statement": "O compilador mantém material obrigatório e seleções entregues. O compactor usa o saldo para parágrafos documentais opcionais, com busca lexical antes do ranking semântico autorizado. Reutiliza texto literal, posições, hashes e recibo de seleção. Reaplica a captura sem nova consulta externa. O OAM registra métodos, tentativas e estimativas em bytes UTF-8 por Card e execução.",
       "sources": [
         {
           "path": "packages/orbit-core/src/application/context-compactor.ts",
@@ -11065,13 +11088,13 @@
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
           "line": 126,
-          "sha256": "10eaea1d91aca899147ce1a617bcdae6c2336c2d5415c1f5f53655280c0ed171",
+          "sha256": "fd276321bc59c600b46634202b87dc532bef8a3eafd5d5e96d499d9f2383d8d7",
           "status": "current"
         },
         {
-          "path": "packages/orbit-observability/src/contract.ts",
-          "line": 618,
-          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5",
+          "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+          "line": 441,
+          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
           "status": "current"
         }
       ],
@@ -11086,38 +11109,38 @@
       "sources": [
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 28,
-          "sha256": "99aba6633e93dd8659c80b0241958da32b60f2a57578fdfc6b5a3448c60ca89a",
+          "line": 33,
+          "sha256": "efbc2e8b63ee262f603ed197d33abd01d73ed098850e7efdea9e4f0d287fd771",
           "status": "current"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 74,
-          "sha256": "99aba6633e93dd8659c80b0241958da32b60f2a57578fdfc6b5a3448c60ca89a",
+          "line": 79,
+          "sha256": "efbc2e8b63ee262f603ed197d33abd01d73ed098850e7efdea9e4f0d287fd771",
           "status": "current"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
-          "line": 80,
-          "sha256": "b304fa68b421ef0fabd0277ae5e3653833c6537bbad5f5fd571d7e65e47b8b56",
+          "line": 77,
+          "sha256": "cbf7b250edad82e0cf42b3a7a6c31ed9fb08118cbb8cc48d5ff7e80f304b0125",
           "status": "current"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-run-repository.ts",
-          "line": 110,
-          "sha256": "07f9269720d09889b8814d5ffe176658e01e8ceb8d74380119def1f0410de0da",
+          "line": 101,
+          "sha256": "c3a176509590b6d89afea3554b14dd9ed5894467d1912f17531d42072d14c674",
           "status": "current"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
-          "line": 196,
-          "sha256": "f7d386101c0a60523626744f56fd3dd2da6e3e97e20d43e969d8469bf0439a95",
+          "line": 190,
+          "sha256": "e24a19eac519824a88c5952f5e19e7aba08ae0fe84de860ecc90f21978add463",
           "status": "current"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 17,
-          "sha256": "99aba6633e93dd8659c80b0241958da32b60f2a57578fdfc6b5a3448c60ca89a",
+          "line": 20,
+          "sha256": "efbc2e8b63ee262f603ed197d33abd01d73ed098850e7efdea9e4f0d287fd771",
           "status": "current"
         }
       ],
@@ -11153,6 +11176,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "d91ccf6e4ecf38a6bd241596213eb9e4a43a64f8e038ca826e30c1270b19378b",
-  "capturedAt": "2026-12-20T07:19:46.997Z"
+  "fingerprint": "cec9ff6ca44c9b6840ab0da8ef300d60cac921249ebc5d9fdc7f91bfb3e372e8",
+  "capturedAt": "2026-12-21T10:31:29.000Z"
 }

@@ -1,6 +1,6 @@
 {
   "name": "@orbit/prompts-source",
-  "version": "1.0.50",
+  "version": "1.0.55",
   "private": true,
   "description": "Session, history, deterministic tool selection and provider adapter contracts for Orbit prompts.",
   "files": [
@@ -161,6 +161,14 @@
         ]
       },
       {
+        "source": "src/card-prompt-budget.ts",
+        "target": "apps/api/src/plugins/prompts/card-prompt-budget.ts",
+        "runtimes": [
+          "dev",
+          "rumo"
+        ]
+      },
+      {
         "source": "sql/migrations/323_prompt_turn_usage.sql",
         "target": "apps/api/sql/migrations/323_prompt_turn_usage.sql",
         "runtimes": [
@@ -208,6 +216,82 @@
       {
         "source": "src/card-prompt-run-repository.ts",
         "target": "apps/api/src/plugins/prompts/card-prompt-run-repository.ts"
+      },
+      {
+        "source": "src/card-prompt-run-port.ts",
+        "target": "apps/api/src/plugins/prompts/card-prompt-run-port.ts"
+      },
+      {
+        "source": "src/adapters/whatsapp.ts",
+        "target": "apps/api/src/adapters/whatsapp.ts",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/api/whatsapp.controller.ts",
+        "target": "apps/api/src/api/whatsapp.controller.ts",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/application/whatsapp.spec.ts",
+        "target": "apps/api/src/application/whatsapp.spec.ts",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/application/whatsapp.ts",
+        "target": "apps/api/src/application/whatsapp.ts",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/domain/whatsapp.ts",
+        "target": "apps/api/src/domain/whatsapp.ts",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/infrastructure/whatsapp.ts",
+        "target": "apps/api/src/infrastructure/whatsapp.ts",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts",
+        "target": "apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/ports/whatsapp.ts",
+        "target": "apps/api/src/ports/whatsapp.ts",
+        "runtimes": [
+          "dev",
+          "prod",
+          "rumo"
+        ]
       }
     ]
   }

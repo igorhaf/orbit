@@ -1,6 +1,6 @@
 # Catálogo funcional · rumo
 
-Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.241. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.304. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/rumo/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -117,7 +117,7 @@ Capacidades Consultar etiquetas de cartões (labels.read) [boards.read]; Gerenci
 ## meta-whatsapp-assistant · WhatsApp · Assistente do Rumo
 
 Versão 1.0.0 · active. Conversa assistiva e ações organizacionais do Rumo por WhatsApp Cloud API.
-Dependências ai.  Fonte products/rumo/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts:23.
+Dependências ai.  Fonte products/rumo/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts:6.
 Capacidades Assistência do Rumo por WhatsApp (whatsapp.assistance) [ai.write, boards.write].
 Interfaces declaradas WhatsApp · Assistente do Rumo /plugins?configure=meta-whatsapp-assistant.
 Rotas de propriedade declarada observadas 8; exemplos GET /plugins/meta-whatsapp-assistant/configuration; GET /plugins/meta-whatsapp-assistant/options; GET /public/integrations/meta/whatsapp/webhook; HEAD /plugins/meta-whatsapp-assistant/configuration. As decisões detalhadas pertencem ao inventário de rota.
@@ -291,13 +291,13 @@ Registro workflows/followup. followup (Pedido de complemento): estado inicial op
 ## workspace-branding · Identidade visual de workspace
 
 Versão 1.0.0 · active. Descrição não declarada.
-Dependências nenhuma declarada.  Fonte products/rumo/app/apps/api/src/workspaces/workspace-branding.ts:12.
+Dependências nenhuma declarada.  Fonte products/rumo/app/apps/api/src/workspaces/workspace-branding.definition.ts:3.
 Rotas de propriedade declarada observadas 2; exemplos GET /public/workspace-branding/host; HEAD /public/workspace-branding/host. As decisões detalhadas pertencem ao inventário de rota.
 
 ## workspaces · Grupos
 
 Versão 1.0.0 · active. Grupos organizam quadros e membros com permissões do RBAC central.
-Dependências nenhuma declarada.  Fonte products/rumo/app/apps/api/src/workspaces/workspaces.plugin.ts:6.
+Dependências nenhuma declarada.  Fonte products/rumo/app/apps/api/src/workspaces/workspaces.definition.ts:3.
 Capacidades Visualizar grupos (workspaces.read) [workspaces.read]; Criar grupos (workspaces.write) [workspaces.write]; Administrar compartilhamento (workspaces.manage) [workspaces.manage].
 Interfaces declaradas Grupos /workspaces; Configurar grupos /workspaces.
 Rotas de propriedade declarada observadas 21; exemplos DELETE /workspaces/:id/members/:user; DELETE /workspaces/:id/resources/:type/:resource; GET /workspaces; GET /workspaces/:id. As decisões detalhadas pertencem ao inventário de rota.
@@ -316,7 +316,7 @@ A configuração financeira pertence ao proprietário e guarda credenciais cifra
 
 ### olx-sessao-e-notificacao
 
-A sessão OLX é persistida cifrada por proprietário, com intervalo configurável de verificação. O probe utiliza contexto HTTP sem executar scripts, classifica respostas desconhecidas como unknown e notifica quando a sessão passa a expirada. Fontes products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts:45; products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts:60; products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts:65.
+A sessão OLX é persistida cifrada por proprietário, com intervalo configurável de verificação. O probe utiliza contexto HTTP sem executar scripts, classifica respostas desconhecidas como unknown e notifica quando a sessão passa a expirada. A captura e a verificação registram estados operacionais distintos, sem medir os corpos de autenticação. Fontes products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts:52; products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts:62; products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts:68; packages/orbit-observability/src/integration-observation-collector.ts:21; products/rumo/app/apps/api/src/plugins/rumo-olx/browser-resource-observation.ts:19.
 
 ### olx-operacoes-idempotentes
 
@@ -332,15 +332,15 @@ As conversas nutricionais e financeiras usam envelopes protegidos por campo. A s
 
 ### revisao-editorial-descobertas
 
-A promoção de uma descoberta de execução exige política editorial vigente, avaliação de fonte compatível, aprovação por ator distinto do proponente e publicação explícita. A autorização usa a sessão autenticada e permissões editoriais específicas, com vínculo de quadro e projeto ao Grupo quando compartilhados. O OKE revalida a publicação e suas fontes antes de utilizar seu conteúdo; retiradas e versões anteriores permanecem em histórico autorizado. Fontes packages/orbit-core/src/execution/discovery-review-access-host.ts:46; packages/orbit-core/src/execution/discovery-review-access-host.ts:61; packages/orbit-core/src/execution/discovery-review-runtime.ts:73; packages/orbit-core/src/execution/discovery-review-runtime.ts:92; packages/orbit-core/src/execution/discovery-review-repository.ts:88.
+A promoção de uma descoberta de execução exige política editorial vigente, avaliação de fonte compatível, aprovação por ator distinto do proponente e publicação explícita. A autorização usa a sessão autenticada e permissões editoriais específicas, com vínculo de quadro e projeto ao Grupo quando compartilhados. O OKE revalida a publicação e suas fontes antes de utilizar seu conteúdo; retiradas e versões anteriores permanecem em histórico autorizado. Fontes packages/orbit-core/src/execution/discovery-review-access-host.ts:46; packages/orbit-core/src/execution/discovery-review-access-host.ts:61; packages/orbit-core/src/execution/discovery-review-runtime.ts:75; packages/orbit-core/src/execution/discovery-review-runtime.ts:94; packages/orbit-core/src/execution/discovery-review-repository.ts:88.
 
 ### embeddings-locais-assistivos
 
-O provedor semântico configurado como local aceita apenas endpoint loopback autenticado, usa modelo e dimensão fixados, aplica limiares de confiança e mantém o cache de vetores segregado por Grupo, plugin e coleção. A seleção semântica de agentes exige margem de confiança. Fontes packages/orbit-core/src/domain/embedding-models.ts:8; packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts:116; packages/orbit-core/src/plugins/ai/agent-suggestion.ts:30.
+O provedor semântico configurado como local aceita apenas endpoint loopback autenticado, usa modelo e dimensão fixados, aplica limiares de confiança e mantém o cache de vetores segregado por Grupo, plugin e coleção. A seleção semântica de agentes exige margem de confiança. Fontes packages/orbit-core/src/domain/embedding-models.ts:8; packages/orbit-core/src/application/knowledge-vector-ranking.ts:44; packages/orbit-core/src/plugins/ai/agent-suggestion.ts:30.
 
 ### grafo-funcional-revisado
 
-O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada. Quando o corpus autorizado excede o limite de trechos, a seleção determinística preserva uma representação por fonte e prioriza termos relevantes antes do BM25. O limite de bytes e documentos continua obrigatório. Fontes packages/orbit-core/src/execution/knowledge-record-contract.js:101; packages/orbit-core/src/execution/knowledge-host.ts:217; packages/orbit-core/src/application/knowledge-retrieval.ts:94.
+O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada. Quando o corpus autorizado excede o limite de trechos, a seleção determinística preserva uma representação por fonte e prioriza termos relevantes antes do BM25. O limite de bytes e documentos continua obrigatório. Fontes packages/orbit-core/src/execution/knowledge-record-contract.js:101; packages/orbit-core/src/execution/knowledge-host.ts:216; packages/orbit-core/src/application/knowledge-retrieval.ts:94.
 
 ### monitoramento-agregados-ia
 
@@ -352,15 +352,15 @@ O pacote opcional Cards executa a edição genérica, posicionamento de espelhos
 
 ### orcamento-assistencia-textual
 
-A assistência de texto e documental admite política de orçamento por etapa, registra estimativa textual e reserva de saída, bloqueia o despacho quando a estimativa excede o limite e preserva uso parcial ou ausente. Os recibos de atividade são agregados pelo OAM sem expor o conteúdo protegido. Fontes packages/orbit-core/src/plugins/ai/codex-provider.ts:172; packages/orbit-core/src/plugins/ai/activity-repository.ts:4; packages/orbit-core/sql/migrations/327_ai_activity_budget_receipt.sql:1; packages/orbit-observability/src/contract.ts:89.
+A assistência de texto e documental admite política de orçamento por etapa, registra estimativa textual e reserva de saída, bloqueia o despacho quando a estimativa excede o limite e preserva uso parcial ou ausente. Os recibos de atividade são agregados pelo OAM sem expor o conteúdo protegido. Fontes packages/orbit-core/src/plugins/ai/codex-provider.ts:193; packages/orbit-core/src/plugins/ai/activity-repository.ts:4; packages/orbit-core/sql/migrations/327_ai_activity_budget_receipt.sql:1; packages/orbit-observability/src/infrastructure/observability-queries.ts:9.
 
 ### contexto-documental-olx
 
-Os rascunhos e diagnósticos documentais do OLX selecionam regras assistivas pertinentes da versão revisada do contrato e registram a origem e o conteúdo entregue por hash. A mudança do contrato restabelece automaticamente a política integral. As demais rotas preservam o contrato completo. Fontes packages/orbit-core/src/orbit-architecture-prompt.ts:87; packages/orbit-core/src/plugins/ai/codex-provider.ts:173; products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts:19.
+Os rascunhos e diagnósticos documentais do OLX selecionam regras assistivas pertinentes da versão revisada do contrato e registram a origem e o conteúdo entregue por hash. A mudança do contrato restabelece automaticamente a política integral. As demais rotas preservam o contrato completo. Fontes packages/orbit-core/src/orbit-architecture-prompt.ts:87; packages/orbit-core/src/plugins/ai/codex-provider.ts:179; products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts:19.
 
 ### ciclo-transacional-de-prompts
 
-A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução. A chave de comentário é reservada e o replay idempotente só devolve a execução ao mesmo autor, tanto na consulta preliminar quanto sob lock transacional. O coordenador delega comandos de persistência e bloqueio do cartão ao repositório, mantendo a transação de publicação de comentário e conclusão sob a mesma propriedade do worker. Fontes packages/orbit-prompts/src/card-prompt-store.ts:28; packages/orbit-prompts/src/card-prompt-store.ts:74; packages/orbit-prompts/src/card-prompt-execution.ts:80; packages/orbit-prompts/src/card-prompt-run-repository.ts:110; packages/orbit-prompts/src/card-prompt-store.ts:17.
+A admissão de uma execução de prompt é transacional por Card e revisão, com chave idempotente e checagens da política do host. Perguntas conservam o mesmo run e são respondidas pelo autor. O plugin compartilha fila, coordenação física, cancelamento, revalidação contextual, streaming e finalização; cada host mantém autorização e composição próprias. Gravações parciais são agrupadas e restringidas ao worker vigente e estado em execução. A chave de comentário é reservada e o replay idempotente só devolve a execução ao mesmo autor, tanto na consulta preliminar quanto sob lock transacional. O coordenador delega comandos de persistência e bloqueio do cartão ao repositório, mantendo a transação de publicação de comentário e conclusão sob a mesma propriedade do worker. Fontes packages/orbit-prompts/src/card-prompt-store.ts:33; packages/orbit-prompts/src/card-prompt-store.ts:79; packages/orbit-prompts/src/card-prompt-execution.ts:77; packages/orbit-prompts/src/card-prompt-run-repository.ts:101; packages/orbit-prompts/src/card-prompt-store.ts:20.
 
 ### trello-escopo-e-criacao-incerta
 

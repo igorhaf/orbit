@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T11:08:50.448264+00:00",
+  "implementationEvidence": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_VECTOR_LABEL_LAYERS_EVIDENCE.json",
+  "ownership": {
+    "reviewed": 46,
+    "pending": []
+  },
+  "coreGate": {
+    "status": "passed",
+    "commands": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-architecture-cycles",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "testsPassed": 604,
+    "testsSkipped": 4,
+    "telemetry": {
+      "status": "recorded",
+      "eventId": "63353c5f-3b82-411e-a702-59307de11a26",
+      "observation": {
+        "schemaVersion": 1,
+        "eventId": "63353c5f-3b82-411e-a702-59307de11a26",
+        "durationMs": 86554,
+        "component": "validation",
+        "phase": "core_validation_observed",
+        "status": "recorded",
+        "runtimeId": null,
+        "referenceHash": "5a937756f8614a41a6746a93b4eda0a0e56217f3a702fafdb0433c6b6892f9ac",
+        "counters": {
+          "validationChecksPlanned": 7,
+          "validationChecksExecuted": 7,
+          "validationChecksPassed": 7,
+          "validationChecksFailed": 0,
+          "validationChecksCached": 0,
+          "validationChecksBlocked": 0,
+          "validationApprovals": 1,
+          "validationFailures": 0,
+          "validationImpediments": 0,
+          "cliCpuUserMicros": 2821132,
+          "cliCpuSystemMicros": 340189,
+          "cliFilesystemInputs": 0,
+          "cliFilesystemOutputs": 8,
+          "cliPeakRssKiB": 345588
+        }
+      }
+    }
+  },
+  "signedOam": {
+    "ok": true,
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "verifiedAt": "2026-12-20T11:07:13.463Z"
+  },
+  "desiredState": {
+    "spec": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V66.json",
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "discrepancies": [],
+    "promotionReady": false,
+    "psrStatus": "WARN"
+  },
+  "functionalCatalogs": [
+    {
+      "runtime": "dev",
+      "fingerprint": "e40e897a5d07372e7d1d6aa6d4444a5d84ac9973e9d6ef8a8a0461afd0a2d7bc",
+      "capturedAt": "2026-12-20T11:04:59.607Z",
+      "plugins": 63,
+      "reviewedRules": 24,
+      "staleRules": 0,
+      "chunks": 198,
+      "overviewBytes": 59960,
+      "sourceHashesVerified": 155
+    },
+    {
+      "runtime": "prod",
+      "fingerprint": "0fe35e461c93e9616b5654494e93c25829c1c9c3eece870da7ab1ec5fb5f7fca",
+      "capturedAt": "2026-12-20T11:04:59.730Z",
+      "plugins": 36,
+      "reviewedRules": 23,
+      "staleRules": 0,
+      "chunks": 142,
+      "overviewBytes": 43638,
+      "sourceHashesVerified": 128
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "fingerprint": "4681184170ee8f82a56572417a61f30e63b61d35ad1d7e474d27c95e6bdb4c77",
+      "capturedAt": "2026-12-20T11:04:59.809Z",
+      "plugins": 31,
+      "reviewedRules": 8,
+      "staleRules": 0,
+      "chunks": 119,
+      "overviewBytes": 36905,
+      "sourceHashesVerified": 50
+    },
+    {
+      "runtime": "rumo",
+      "fingerprint": "eadf5da0bf7fcee7d22c2c3b7338079e00d15690b95245f72313577e6a6fc27e",
+      "capturedAt": "2026-12-20T11:05:00.322Z",
+      "plugins": 37,
+      "reviewedRules": 15,
+      "staleRules": 0,
+      "chunks": 128,
+      "overviewBytes": 33645,
+      "sourceHashesVerified": 85
+    }
+  ],
+  "architectureProjectionSha256": "61fbb1a49b5b41cc4f3248603121a11148ae1b385eb99e8365f820e42ac57154",
+  "architectureInventory": {
+    "nodes": 4888,
+    "edges": 13190,
+    "previousGroups": 69,
+    "previousSites": 216,
+    "groups": 65,
+    "sites": 198,
+    "cycleGate": "passed",
+    "boundaryGate": "passed",
+    "importGate": "passed",
+    "unresolvedLocalImports": 0
+  },
+  "runtimeHealth": {
+    "status": "aligned",
+    "scope": [
+      "dev",
+      "prod",
+      "gastro-oceanica",
+      "rumo"
+    ],
+    "authority": "local-http-authenticated-catalog-lifecycle-read-only-db"
+  },
+  "planningMap": {
+    "status": "aligned",
+    "authority": "local-database-and-explicit-config",
+    "activeProjects": 1,
+    "activeChanges": 0,
+    "staleEntries": 0,
+    "blocked": 0
+  },
+  "compiledRuntimes": {
+    "dev": {
+      "available": true,
+      "sha256": {
+        "application/plugin-lifecycle.js": "da2d43bd41e508c4c2bd9bf3a2d6851d616f288ad7cf4b896604ce0b0785f5eb",
+        "application/knowledge-vector-ranking.js": "a9266db1ec527416af99f88386f0b8e61a0c593370caa6db9eb1d2cf90679550",
+        "application/labels.js": "e8894fba5f7a0d28765ab642a2dba99c16e07e0c23b81c9556f94d08f4dd44f1",
+        "application/plugin-settings.js": "aca3d0b60d508647d7e8a4c308bf80f2834e3a703c5f106a172c8c705ec22360",
+        "application/editorial-plugin-setting.js": "24ea3c8dd7c5a63abed801a178ab2fabb84fdf6ba1ddc9e6bc164d9a993ee7b1"
+      }
+    },
+    "prod": {
+      "available": true,
+      "sha256": {
+        "application/plugin-lifecycle.js": "da2d43bd41e508c4c2bd9bf3a2d6851d616f288ad7cf4b896604ce0b0785f5eb",
+        "application/knowledge-vector-ranking.js": "a9266db1ec527416af99f88386f0b8e61a0c593370caa6db9eb1d2cf90679550",
+        "application/labels.js": "e8894fba5f7a0d28765ab642a2dba99c16e07e0c23b81c9556f94d08f4dd44f1",
+        "plugins/workspace-reconciliation-labels.js": "8f750a9af0d35ac211660b4678a9a42937492db3c6e91edc68516bcf18a82fd3"
+      }
+    },
+    "rumo": {
+      "available": true,
+      "sha256": {
+        "application/plugin-lifecycle.js": "da2d43bd41e508c4c2bd9bf3a2d6851d616f288ad7cf4b896604ce0b0785f5eb",
+        "application/knowledge-vector-ranking.js": "a9266db1ec527416af99f88386f0b8e61a0c593370caa6db9eb1d2cf90679550",
+        "application/labels.js": "e8894fba5f7a0d28765ab642a2dba99c16e07e0c23b81c9556f94d08f4dd44f1",
+        "application/plugin-settings.js": "aca3d0b60d508647d7e8a4c308bf80f2834e3a703c5f106a172c8c705ec22360",
+        "application/editorial-plugin-setting.js": "24ea3c8dd7c5a63abed801a178ab2fabb84fdf6ba1ddc9e6bc164d9a993ee7b1"
+      }
+    },
+    "gastro-oceanica": {
+      "available": true,
+      "sha256": {
+        "application/plugin-lifecycle.js": "da2d43bd41e508c4c2bd9bf3a2d6851d616f288ad7cf4b896604ce0b0785f5eb",
+        "application/knowledge-vector-ranking.js": "a9266db1ec527416af99f88386f0b8e61a0c593370caa6db9eb1d2cf90679550",
+        "application/labels.js": "e8894fba5f7a0d28765ab642a2dba99c16e07e0c23b81c9556f94d08f4dd44f1",
+        "application/plugin-settings.js": "aca3d0b60d508647d7e8a4c308bf80f2834e3a703c5f106a172c8c705ec22360",
+        "application/editorial-plugin-setting.js": "24ea3c8dd7c5a63abed801a178ab2fabb84fdf6ba1ddc9e6bc164d9a993ee7b1"
+      }
+    }
+  },
+  "gastroMigration": {
+    "database": "orbit_gastro_oceanica",
+    "migration": "326_embedding_model_identity.sql",
+    "checksumVerified": true,
+    "validatedConstraints": 3,
+    "pendingBefore": [
+      "326_embedding_model_identity.sql"
+    ],
+    "existingRows": 0,
+    "existingRowsPreserved": true,
+    "embeddingsEnabled": false,
+    "configurationChanged": false
+  },
+  "focused": {
+    "pass": 45,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "limitations": [
+    "Aprovado o candidato local, promoção integral pendente; a árvore de trabalho conserva alterações preexistentes.",
+    "Gastro conserva a IA desativada. Cutover de configuração editorial participant restrito pela fronteira preexistente PostgreSQL 16.",
+    "Persistem 65 grupos de responsabilidades e demais lacunas do Goal."
+  ]
+}

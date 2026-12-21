@@ -4,6 +4,7 @@ import {agentResolutionPolicy} from './agent-resolution-policy';
 import {resolveExecutionAgent,type AgentHistory,type AgentSemanticSuggester} from './agent-resolution';
 import {emptyConfig,type DocumentResource} from './types';
 import type {Project} from './project-registry';
+import {redactContext} from './security';
 
 const board='00000000-0000-4000-8000-000000000001';
 const projectId='00000000-0000-4000-8000-000000000002';
@@ -17,7 +18,7 @@ function fixture(policy:Record<string,unknown>={},configOverrides={},history:Age
   let previousCalls=0,semanticCalls=0;const loaded:string[]=[];
   const project:Project={id:projectId,name:'Example',root:'/tmp/example',resourcesRoot:'/tmp/example',warnings:[],config:{default_executor:'codex',agents:documents.map(item=>item.id),agent_resolution:policy},resources:documents.map(({id,name,kind})=>({id,name,kind}))};
   const config={...emptyConfig(),enabled:true,project_id:projectId,executor:'codex',action:'implement-feature',permissions:['filesystem.write'],...configOverrides};
-  const input={project,config,boardId:board,title:'Implementar API',description:'Revisar acesso',cardRevision:3,pinned,previous:async()=>{previousCalls++;return history},document:async(id:string)=>{loaded.push(id);const document=documents.find(candidate=>candidate.id===id);if(!document)throw new Error('missing');return document;},semantic:semantic?{suggest:async(...args:Parameters<AgentSemanticSuggester['suggest']>)=>{semanticCalls++;return semantic.suggest(...args)}}:undefined};
+  const input={project,config,boardId:board,title:'Implementar API',description:'Revisar acesso',cardRevision:3,pinned,redactText:redactContext,previous:async()=>{previousCalls++;return history},document:async(id:string)=>{loaded.push(id);const document=documents.find(candidate=>candidate.id===id);if(!document)throw new Error('missing');return document;},semantic:semantic?{suggest:async(...args:Parameters<AgentSemanticSuggester['suggest']>)=>{semanticCalls++;return semantic.suggest(...args)}}:undefined};
   return {input,calls:()=>({previousCalls,semanticCalls,loaded})};
 }
 

@@ -82,12 +82,17 @@ test('permite ferramentas estruturadas remotas de leitura e rejeita execução d
   assert.deepEqual(validateWorkspaceRunInput(coverage),coverage);
   const review=snapshot({...input,integrations:[{plugin:'local-tools',action:'knowledge-review-plan',config:{runtime:'all',limit:8}}]});
   assert.deepEqual(validateWorkspaceRunInput(review),review);
+  const validation=snapshot({...input,integrations:[{plugin:'local-tools',action:'validation-plan',config:{path:['src/old.ts','src/new.ts']}}]});
+  assert.deepEqual(validateWorkspaceRunInput(validation),validation);
   for(const overrides of [
     {integrations:[{plugin:'local-tools',action:'template-plan',config:{kind:'plugin',id:'modeled-task',model:'../model.json'}}]},
     {integrations:[{plugin:'local-tools',action:'template-plan',config:{kind:'product',id:'modeled-task',model:'model.json'}}]},
     {permissions:['filesystem.read']},
     {permissions:['filesystem.read','process.execute','filesystem.write']},
     {integrations:[{plugin:'local-tools',action:'validation-run',config:{path:'README.md'}}]},
+    {integrations:[{plugin:'local-tools',action:'validation-plan',config:{path:['src/old.ts','../outside.ts']}}]},
+    {integrations:[{plugin:'local-tools',action:'validation-plan',config:{path:['src/old.ts,other.ts']}}]},
+    {integrations:[{plugin:'local-tools',action:'validation-plan',config:{path:Array.from({length:9},(_,i)=>`src/${i}.ts`)}}]},
     {integrations:[{plugin:'local-tools',action:'git-status',config:{args:['--help']}}]},
     {integrations:[{plugin:'local-tools',action:'coverage-plan',config:{matrix:'../a',classification:'b'}}]},
     {integrations:[{plugin:'local-tools',action:'coverage-plan',config:{matrix:'matrix.json',classification:'strategy.json',scope:'unknown'}}]},

@@ -63,3 +63,53 @@ test('text ports retain the provider context and isolate document processing fro
   assert.equal(await documents.completeUntrustedText('draft','model','low',activity,images,'product-document'),'draft');
   assert.deepEqual(calls,[['draft','model','low',activity,images,'product-document']]);
 });
+
+test('host observer is visible to the AI module and distinguishes local and OpenAI embedding transports',async t=>{
+ const {Global,Module}=await import('@nestjs/common');
+ const {NestFactory}=await import('@nestjs/core');
+ const {OrbitEmbeddingsService,localEmbeddingModel,defaultEmbeddingModel}=await import('./embeddings');
+ const {INTEGRATION_OBSERVER}=await import('../integration-observation');
+ const observations:import('../integration-observation').IntegrationObservation[]=[];
+ class FixtureHost {}
+ Global()(FixtureHost);
+ Module({imports:[AiPluginModule],providers:[{provide:INTEGRATION_OBSERVER,useValue:(event:import('../integration-observation').IntegrationObservation)=>observations.push(event)}],exports:[INTEGRATION_OBSERVER]})(FixtureHost);
+ const keys=['ORBIT_AI_EMBEDDINGS_ENABLED','ORBIT_EMBEDDINGS_PROVIDER','ORBIT_LOCAL_EMBEDDINGS_ORIGIN','ORBIT_LOCAL_EMBEDDINGS_TOKEN','ORBIT_OPENAI_EMBEDDINGS_API_KEY'] as const;
+ const previous=Object.fromEntries(keys.map(key=>[key,process.env[key]]));
+ t.after(()=>{for(const key of keys){if(previous[key]===undefined)delete process.env[key];else process.env[key]=previous[key];}});
+ process.env.ORBIT_AI_EMBEDDINGS_ENABLED='true';process.env.ORBIT_EMBEDDINGS_PROVIDER='local';process.env.ORBIT_LOCAL_EMBEDDINGS_ORIGIN='http://127.0.0.1:12345';process.env.ORBIT_LOCAL_EMBEDDINGS_TOKEN='synthetic-local-token-32-characters';process.env.ORBIT_OPENAI_EMBEDDINGS_API_KEY='synthetic-openai-token';
+ const fetch=t.mock.method(globalThis,'fetch',async(_url:unknown,init:RequestInit)=>{
+   const body=JSON.parse(String(init.body));const model=body.model===localEmbeddingModel.id?localEmbeddingModel:defaultEmbeddingModel;
+   return Response.json({data:body.input.map((_text:string,index:number)=>({index,embedding:Array(model.dimensions).fill(1)}))});
+ });
+ const app=await NestFactory.createApplicationContext(FixtureHost,{logger:false,abortOnError:false});
+ try{
+   const embeddings=app.get(OrbitEmbeddingsService);
+   const local=await embeddings.embed(['private fixture'],'query');assert.equal(local[0].length,localEmbeddingModel.dimensions);
+   process.env.ORBIT_EMBEDDINGS_PROVIDER='openai';const remote=await embeddings.embed(['private fixture']);assert.equal(remote[0].length,defaultEmbeddingModel.dimensions);
+   assert.equal(fetch.mock.callCount(),2);
+   assert.deepEqual(observations.map(o=>[o.component,o.statusCode,o.failed]),[['embedding_local',200,false],['embedding_openai',200,false]]);
+   assert(observations.every(o=>Number(o.requestBytes)>0&&Number(o.responseBytes)>0));
+   assert.doesNotMatch(JSON.stringify(observations),/private fixture|synthetic-local-token|synthetic-openai-token|127\.0\.0\.1/);
+ }finally{await app.close();}
+});
+
+test('card assistance records every checklist suggestion in one history transaction and retains only novel items',async()=>{
+ const {AiCardAssistanceUseCases}=await import('../../application/ai-card-assistance');
+ const history=[{text:'Revisar documentação inicial'}],batches:string[][]=[];
+ const items=['Revisar documentação inicial','Publicar relatório final','Publicar relatório final','Atualizar cadastro financeiro'];
+ let transactions=0;
+ const store={isVaultCard:async()=>false,card:async()=>({title:'Fixture',description:''}),comments:async()=>[],withChecklistHistory:async(operationCard:string,operation:(tx:{known:()=>Promise<{text:string}[]>;append:(entries:{text:string;normalized:string}[])=>Promise<void>})=>Promise<unknown>)=>{
+   assert.equal(operationCard,'card');transactions++;
+   return operation({known:async()=>history,append:async entries=>{batches.push(entries.map(entry=>entry.text));for(const entry of entries)history.push({text:entry.text});}});
+ }};
+ const host={cardBoard:async()=> 'board',record:async()=>{},settingsForCard:async()=>({model:'fixture',effort:'high'}),skillInstructionsForCard:async()=>'',contextPrompt:async()=>''};
+ let output=JSON.stringify(items);
+ const assistance=new AiCardAssistanceUseCases(store as never,host as never,{complete:async()=>output},message=>{throw Error(message);});
+ assert.deepEqual((await assistance.aiCard('card','user',{action:'checklist'})).items,['Publicar relatório final','Atualizar cadastro financeiro']);
+ assert.deepEqual(batches,[items]);
+ assert.deepEqual((await assistance.aiCard('card','user',{action:'checklist'})).items,[]);
+ assert.deepEqual(batches,[items,items]);
+ output='[]';assert.deepEqual((await assistance.aiCard('card','user',{action:'checklist'})).items,[]);
+ output=JSON.stringify(items);assert.deepEqual((await assistance.aiCard('card','user',{action:'action_items'})).items,items);
+ assert.equal(transactions,2);
+});

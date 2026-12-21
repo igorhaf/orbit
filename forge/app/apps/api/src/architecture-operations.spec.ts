@@ -43,6 +43,34 @@ test('DA structural phase validates bounded counts while preserving previous rec
  const semantic={...behavioral,phase:'semantic_impact_analyzed',counters:{...behavioral.counters,semanticResolvedSymbols:1,semanticEquivalentSymbols:0,semanticChangedSymbols:1,semanticReviewRequired:1,semanticGuardProofs:1,semanticPartitionCases:8,semanticEvaluatedCases:8,semanticReviewGroups:1,semanticAvoidedReviews:0,structuralPairsParsed:2,structuralPairsReused:0}};
  assert.deepEqual(validateArchitectureObservation(semantic),semantic);
  for(const changes of [{semanticReviewRequired:2},{semanticEquivalentSymbols:1},{semanticAvoidedReviews:1},{semanticEvaluatedCases:9},{structuralPairsReused:1}])assert.throws(()=>validateArchitectureObservation({...semantic,counters:{...semantic.counters,...changes}}));
+ const relocation={...semantic,counters:{...semantic.counters,semanticResolvedSymbols:0,semanticChangedSymbols:0,semanticReviewRequired:2,semanticAvoidedReviews:1,semanticRelocationGroups:1,semanticRelocationReviewSites:2}};
+ assert.deepEqual(validateArchitectureObservation(relocation),relocation);
+ for(const changes of [{semanticRelocationGroups:2},{semanticRelocationReviewSites:1},{semanticRelocationReviewSites:3},{semanticRelocationGroups:null},{semanticRelocationGroups:0}])
+  assert.throws(()=>validateArchitectureObservation({...relocation,counters:{...relocation.counters,...changes}}));
+ const {semanticRelocationReviewSites:sites,...incomplete}=relocation.counters;
+ assert.equal(sites,2);
+ assert.throws(()=>validateArchitectureObservation({...relocation,counters:incomplete}));
+ assert.throws(()=>validateArchitectureObservation({...behavioral,counters:{...behavioral.counters,semanticRelocationGroups:1,semanticRelocationReviewSites:2}}));
+ const detailed={...relocation,counters:{...relocation.counters,semanticReviewRequired:3,semanticReviewGroups:2,semanticSignatureOnlyReviews:1,semanticSignatureReviews:2,semanticScopedBodyProofs:1,semanticExactMemberRelocations:0,semanticNamedBodyRelocations:0,semanticMemberBodyRelocations:1,semanticBindingCandidatesObserved:1}};
+ assert.deepEqual(validateArchitectureObservation(detailed),detailed);
+ for(const changes of [{semanticSignatureOnlyReviews:0},{semanticSignatureReviews:1},{semanticScopedBodyProofs:2},{semanticNamedBodyRelocations:1},{semanticBindingCandidatesObserved:2}])
+  assert.throws(()=>validateArchitectureObservation({...detailed,counters:{...detailed.counters,...changes}}));
+ const targets={...detailed,counters:{...detailed.counters,semanticModuleAliases:3,semanticModuleSites:6,semanticModuleResolvedSites:4,semanticModuleAmbiguousSites:1,semanticModuleUnavailableSites:1,semanticModuleLimitedSites:0,semanticModuleDirectExportSites:3,semanticModuleUnconfirmedExportSites:1,semanticModuleIdenticalAliases:1,semanticModuleChangedAliases:1,semanticModuleMixedAliases:0,semanticModuleUnresolvedAliases:1,semanticModuleSameSpecifierChangedAliases:1,semanticModulePhysicalTargetsRead:4,semanticModuleUniqueTargetContents:2,semanticModuleReusedTargetContents:2}};
+ assert.deepEqual(validateArchitectureObservation(targets),targets);
+ const forwarded={...targets,counters:{...targets.counters,semanticModuleDirectExportSites:2,semanticModuleNamedReexportSites:1,
+   semanticModuleChangedOriginAliases:1,semanticModuleReexportCycleSites:1,semanticModuleReexportLimitedSites:0,
+   semanticModuleReexportTargetsRead:2,semanticModulePhysicalTargetsRead:6,semanticModuleUniqueTargetContents:4}};
+ assert.deepEqual(validateArchitectureObservation(forwarded),forwarded);
+ for(const changes of [{semanticModuleReexportCycleSites:2},{semanticModuleReexportLimitedSites:1},{semanticModuleReexportTargetsRead:6},{semanticModuleChangedOriginAliases:2},{semanticModuleNamedReexportSites:2}])
+  assert.throws(()=>validateArchitectureObservation({...forwarded,counters:{...forwarded.counters,...changes}}));
+ assert.throws(()=>validateArchitectureObservation({...targets,counters:{...targets.counters,semanticModuleReexportCycleSites:0}}));
+ for(const changes of [{semanticModuleSites:5},{semanticModuleDirectExportSites:4},{semanticModuleAliases:4},{semanticModuleSameSpecifierChangedAliases:2},{semanticModuleResolvedSites:1025},{semanticModuleReusedTargetContents:3}])
+  assert.throws(()=>validateArchitectureObservation({...targets,counters:{...targets.counters,...changes}}));
+ const {semanticModuleSites,...partialTargets}=targets.counters;assert.equal(semanticModuleSites,6);
+ assert.throws(()=>validateArchitectureObservation({...targets,counters:partialTargets}));
+ const {semanticBindingCandidatesObserved:binding,...partialDetails}=detailed.counters;
+ assert.equal(binding,1);
+ assert.throws(()=>validateArchitectureObservation({...detailed,counters:partialDetails}));
 });
 
 test('CLI CPU requires both bounded integer counters and preserves measured zero', () => {

@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T13:53:03.232829+00:00",
+  "implementationEvidence": "Data Doc/GOAL_001_ACCESS_ENGINE_LAYERS_EVIDENCE.json",
+  "ownership": {
+    "reviewed": 46,
+    "pending": []
+  },
+  "coreGate": {
+    "status": "passed",
+    "commands": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-architecture-cycles",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "telemetry": {
+      "status": "recorded",
+      "eventId": "3777ce40-e989-49cb-b4b3-f0646c8a63ee",
+      "observation": {
+        "schemaVersion": 1,
+        "eventId": "3777ce40-e989-49cb-b4b3-f0646c8a63ee",
+        "durationMs": 157326,
+        "component": "validation",
+        "phase": "core_validation_observed",
+        "status": "recorded",
+        "runtimeId": null,
+        "referenceHash": "5a937756f8614a41a6746a93b4eda0a0e56217f3a702fafdb0433c6b6892f9ac",
+        "counters": {
+          "validationChecksPlanned": 7,
+          "validationChecksExecuted": 7,
+          "validationChecksPassed": 7,
+          "validationChecksFailed": 0,
+          "validationChecksCached": 0,
+          "validationChecksBlocked": 0,
+          "validationApprovals": 1,
+          "validationFailures": 0,
+          "validationImpediments": 0,
+          "cliCpuUserMicros": 7039490,
+          "cliCpuSystemMicros": 458284,
+          "cliFilesystemInputs": 0,
+          "cliFilesystemOutputs": 8,
+          "cliPeakRssKiB": 231204
+        }
+      }
+    },
+    "testCounts": {
+      "passed": 611,
+      "failed": 0,
+      "skipped": 4
+    }
+  },
+  "runtimeRegressions": {
+    "gastro-oceanica": {
+      "typecheck": "passed",
+      "passed": 41,
+      "failed": 0,
+      "note": "Testes focais e typechecks realizados em 1.19.297, antes da remoção de um import de tipo inutilizado; gate final usa 1.19.298."
+    },
+    "rumo": {
+      "typecheck": "passed",
+      "passed": 42,
+      "failed": 0,
+      "note": "Testes focais e typechecks realizados em 1.19.297, antes da remoção de um import de tipo inutilizado; gate final usa 1.19.298."
+    },
+    "workspace": {
+      "typecheck": "passed",
+      "passed": 41,
+      "failed": 0,
+      "note": "Testes focais e typechecks realizados em 1.19.297, antes da remoção de um import de tipo inutilizado; gate final usa 1.19.298."
+    },
+    "forge": {
+      "typecheck": "passed",
+      "passed": 48,
+      "failed": 0,
+      "note": "Testes focais e typechecks realizados em 1.19.297, antes da remoção de um import de tipo inutilizado; gate final usa 1.19.298."
+    }
+  },
+  "editorialPostgresSuite": {
+    "passed": 58,
+    "failed": 0
+  },
+  "dsr": {
+    "spec": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V76.json",
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "discrepancies": []
+  },
+  "signedOam": {
+    "ok": true,
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "registryCoverage": {
+      "nodes": 148,
+      "nodesWithDeclaredEventBindings": 66,
+      "nodesWithObservedBoundEvents": 32,
+      "relations": 286,
+      "relationsWithInstrumentedReceipts": 9,
+      "relationsWithObservedReceipts": 7
+    }
+  },
+  "inventory": {
+    "nodes": 5399,
+    "sourceSites": 113,
+    "distinctSources": 48,
+    "cycles": 0,
+    "unresolvedLocalCount": 0,
+    "boundaryGate": "passed",
+    "sourceFingerprint": "aee2621d2a099e9f6387e7f99a45909687d0d4b656ae74774181c2444cf98463"
+  },
+  "projection": {
+    "nodes": 148,
+    "relations": 286,
+    "views": 25
+  },
+  "functionalCatalog": [
+    {
+      "runtime": "dev",
+      "observedAt": "2026-12-20T13:50:30.241Z",
+      "fingerprint": "aa81da0d29695b3dbc0d97c47007a30f111b2112b10ac5a13f12f9f3427bb40c",
+      "plugins": 63,
+      "active": 45,
+      "recordKinds": 18,
+      "actions": 73,
+      "reviewedRules": 24,
+      "staleRules": 0,
+      "overviewBytes": 59982,
+      "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "prod",
+      "observedAt": "2026-12-20T13:50:30.361Z",
+      "fingerprint": "115f7f07bdcf540da5c61321b41ba76b33ce28e000db0306383985805ed79e9c",
+      "plugins": 36,
+      "active": 36,
+      "recordKinds": 18,
+      "actions": 12,
+      "reviewedRules": 23,
+      "staleRules": 0,
+      "overviewBytes": 43681,
+      "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/prod/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "observedAt": "2026-12-20T13:50:30.473Z",
+      "fingerprint": "0cd8ce3abd3210fa6423307877206daacfee0c8d73e1af47fc99e9c4dfe8c587",
+      "plugins": 31,
+      "active": 31,
+      "recordKinds": 35,
+      "actions": 1,
+      "reviewedRules": 8,
+      "staleRules": 0,
+      "overviewBytes": 36919,
+      "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "rumo",
+      "observedAt": "2026-12-20T13:50:30.570Z",
+      "fingerprint": "75f6daef1d82773219996294b424e33d22c7b51fb8ae3c979e718c7a1b6d00f2",
+      "plugins": 37,
+      "active": 37,
+      "recordKinds": 18,
+      "actions": 2,
+      "reviewedRules": 15,
+      "staleRules": 0,
+      "overviewBytes": 33659,
+      "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/rumo/overview.md",
+      "reused": false
+    }
+  ],
+  "signedFunctionalContracts": {
+    "dev": {
+      "pluginContractsEqual": true,
+      "routeContractEqual": true,
+      "coreRoutesEqual": true,
+      "coreVersion": "1.19.298"
+    },
+    "rumo": {
+      "pluginContractsEqual": true,
+      "routeContractEqual": true,
+      "coreRoutesEqual": true,
+      "coreVersion": "1.19.298"
+    },
+    "prod": {
+      "pluginContractsEqual": true,
+      "routeContractEqual": true,
+      "coreRoutesEqual": true,
+      "coreVersion": "1.19.298"
+    },
+    "gastro-oceanica": {
+      "pluginContractsEqual": true,
+      "routeContractEqual": true,
+      "coreRoutesEqual": true,
+      "coreVersion": "1.19.298"
+    }
+  },
+  "limitations": [
+    "Primeiro gate encontrou verificador estático ainda apontando para a fachada anterior; segundo encontrou import de tipo inutilizado. Ambos corrigidos, inventário final atualizado e gate novamente executado.",
+    "Provas em PostgreSQL descartável. Autenticação externa e operações humanas permanecem pendentes.",
+    "Permanecem 48 grupos de responsabilidades e sete requisitos parciais."
+  ]
+}

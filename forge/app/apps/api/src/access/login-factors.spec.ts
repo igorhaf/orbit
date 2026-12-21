@@ -12,7 +12,7 @@ test("password authentication requests an MFA challenge before returning an acco
   const order: string[] = [];
   const result = await resolveLoginFactors("ada@example.test", null, null, async () => account(true), {
     async completeChallenge() { throw new Error("not expected"); },
-    async requestLogin(userId) { order.push(`challenge:${userId}`); return { challenge_id: "challenge", email_hint: "a•••@example.test" }; },
+    async requestLogin(userId, sessionVersion) { assert.equal(sessionVersion, account(true).session_version); order.push(`challenge:${userId}`); return { challenge_id: "challenge", email_hint: "a•••@example.test" }; },
   }, async () => { order.push("password-verified"); });
   assert.deepEqual(result, { kind: "challenge", email: account(true).email, challenge: { challenge_id: "challenge", email_hint: "a•••@example.test" } });
   assert.deepEqual(order, ["password-verified", `challenge:${account(true).id}`]);

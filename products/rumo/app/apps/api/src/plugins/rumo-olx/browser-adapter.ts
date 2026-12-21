@@ -1,3 +1,5 @@
+import {observeOlxBrowser} from './browser-resource-observation';
+import type {BrowserResourceObservation} from '../../domain/browser-resource-observation';
 import {Inject,Injectable,Optional} from '@nestjs/common';
 import {chromium,type Browser,type BrowserContext,type Locator,type Page} from 'playwright';
 import {Db} from '../../db';
@@ -32,15 +34,17 @@ export class RumoOlxBrowserAdapter implements OlxOperationAdapter {
   if(product.availability!=='available')return {state:'failed',errorCode:'PRODUCT_NOT_AVAILABLE'};
   if(!images.length||images.length>6||images.length!==input.listing.selected_image_ids.length||images.some(image=>image.data.length>5*1024*1024)||images.reduce((sum,image)=>sum+image.data.length,0)>30*1024*1024)return {state:'failed',errorCode:'LISTING_IMAGES_INVALID'};
   const finish=beginIntegrationObservation(this.observer,'olx_browser','BROWSER',null);
-  const result=await this.runBrowser(input,product,images);
-  finish(null,null,result.state!=='published',result.state);
+  let resources:BrowserResourceObservation|undefined;
+  const result=await this.runBrowser(input,product,images,this.observer?value=>{resources=value;}:undefined);
+  finish(null,null,result.state!=='published',result.state,undefined,resources);
   return result;
  }
- private async runBrowser(input:{operation:ClaimedOperation;listing:Listing;session:Record<string,unknown>},product:Product,images:StoredImage[]):Promise<Extract<AdapterResult,{state:'published'|'intervention'|'failed'|'inconclusive'}>>{
-  let browser:Browser|undefined;let context:BrowserContext|undefined;let submitted=false;
+ private async runBrowser(input:{operation:ClaimedOperation;listing:Listing;session:Record<string,unknown>},product:Product,images:StoredImage[],observeResources?:(value:BrowserResourceObservation)=>void):Promise<Extract<AdapterResult,{state:'published'|'intervention'|'failed'|'inconclusive'}>>{
+  let browser:Browser|undefined;let context:BrowserContext|undefined;let submitted=false;let resourceMonitor:ReturnType<typeof observeOlxBrowser>|undefined;
   try{
    browser=await chromium.launch({headless:false});
    context=await browser.newContext({storageState:{cookies:input.session.cookies as never,origins:input.session.origins as never}});
+   if(observeResources)try{resourceMonitor=observeOlxBrowser(browser,context)}catch{/* Optional telemetry must not affect publication. */}
    await context.route('**/*',async route=>{try{const url=new URL(route.request().url());if(url.protocol==='https:'&&allowedHost(url.hostname))await route.continue();else await route.abort('blockedbyclient')}catch{await route.abort('blockedbyclient')}});
    const page=await context.newPage();page.setDefaultTimeout(12_000);page.setDefaultNavigationTimeout(25_000);
    await page.goto('https://conta.olx.com.br/anuncios',{waitUntil:'domcontentloaded'});
@@ -88,7 +92,10 @@ export class RumoOlxBrowserAdapter implements OlxOperationAdapter {
    return {state:'inconclusive',errorCode:submitted?'SUBMIT_RESULT_UNCONFIRMED':'FORM_NOT_SUBMITTED'};
   }catch{
    return {state:submitted?'inconclusive':'intervention',errorCode:submitted?'SUBMIT_RESULT_UNCONFIRMED':'BROWSER_AUTOMATION_FAILED'};
-  }finally{await context?.close().catch(()=>undefined);await browser?.close().catch(()=>undefined)}
+  }finally{
+   if(resourceMonitor)try{observeResources?.(resourceMonitor.stop())}catch{/* Preserve the operation result. */}
+   await context?.close().catch(()=>undefined);await browser?.close().catch(()=>undefined)
+  }
  }
  private async syncPublicListing(listing:Listing):Promise<AdapterResult>{
   if(!listing.external_id||!listing.external_url)return {state:'failed',errorCode:'EXTERNAL_LISTING_REQUIRED'};

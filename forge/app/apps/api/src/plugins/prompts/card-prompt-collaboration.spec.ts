@@ -1,3 +1,4 @@
+import {redact} from '../../execution/security';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createContextManifest, hashContextText, hashContextValue } from '../../execution/context-manifest';
@@ -33,7 +34,7 @@ test('the reviewer receives a bounded, attributable context from the demand and 
   const identity = { queue: 'card_ai_runs' as const, runId: 'run', cardId: 'card', cardRevision: 1, projectId: project.id, workspaceId: null, actorId: 'actor', runtimeId: 'dev', executor: 'codex', executionType: 'prompt' };
   const manifest = createContextManifest({ identity, sources: [], configuration: {}, git: null, checkout: null, assemblyPolicy: 'test', material: { contextHash: hashContextText(''), promptHash: hashContextText('') } });
   const prepared = prepareRegisteredReview({ id: 'parent', queue: 'card_ai_runs', runId: 'run', turn: 0, parentId: null, manifest, createdAt: manifest.capturedAt }, selected,
-    { output: 'Primary response', fileChanges: [{ path: 'file.ts', kind: 'update', additions: 1, deletions: 0, diff: '+new code' }] }, { title: 'Demand', description: 'Acceptance criteria', instruction: 'Specific request', checklist: 'Check one' }, projects, project);
+    { output: 'Primary response', fileChanges: [{ path: 'file.ts', kind: 'update', additions: 1, deletions: 0, diff: '+new code' }] }, { title: 'Demand', description: 'Acceptance criteria', instruction: 'Specific request', checklist: 'Check one' }, projects, project,redact);
   assert.equal(prepared.compilation.status, 'ready');
   for (const text of ['Specific request', 'Acceptance criteria', 'Primary response', 'new code', 'Assess evidence']) assert.ok(prepared.compilation.text.includes(text), text);
   assert.equal(prepared.compilation.turn, 1);

@@ -237,3 +237,23 @@ test('execution revalidates indirect dependency changes even when the direct rev
   await service.verifyExecutionSnapshot(a, { schemaVersion: 1, revision: snapshot.revision,
     dependencyCount: snapshot.dependencyCount, contentHash: snapshot.contentHash });
 });
+
+test('duplicate UUIDs with different casing are rejected before database access', async () => {
+  const id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+  const service = new CardDependenciesService({} as never, {} as never, {} as never, {} as never);
+  await assert.rejects(service.replace(a, actor, { expectedCardRevision: 1, expectedDependencyRevision: 0,
+    dependencies: [id, id.toUpperCase()].map(cardId => ({ cardId, kind: 'mandatory' })) }), { status: 400 });
+});
+
+test('a replacement inserts all links in one statement and archives the identical payload', async () => {
+  const { PostgresLinkRepository } = await import('../../../forge/app/apps/api/src/plugins/infrastructure/card-links');
+  const calls: { sql: string; args: unknown[] }[] = [];
+  const tx = new PostgresLinkRepository({} as never).bind({
+    async query(sql: string, args: unknown[]) { calls.push({ sql, args }); },
+  } as never);
+  await tx.replace(a, actor, 1, 2, [b, c].map(dependsOnCardId => ({ cardId: a, dependsOnCardId, kind: 'mandatory', capturedRevision: 3 })));
+  const inserts = calls.filter(call => call.sql.startsWith('INSERT INTO card_dependencies('));
+  assert.equal(inserts.length, 1);
+  assert.deepEqual(JSON.parse(String(inserts[0].args[1])), [b,c].map(cardId => ({ cardId, kind: 'mandatory', capturedRevision: 3 })));
+  assert.equal(calls.find(call => call.sql.startsWith('INSERT INTO card_dependency_history'))?.args[3], inserts[0].args[1]);
+});

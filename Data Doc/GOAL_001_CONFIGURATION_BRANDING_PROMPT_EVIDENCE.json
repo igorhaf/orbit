@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T07:55:35.940810+00:00",
+  "git": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+  "versions": {
+    "core": "1.19.247",
+    "prompts": "1.0.51"
+  },
+  "reviewedExistingGroups": 4,
+  "reviewedNewPromptBudgetGroups": 1,
+  "reviewedSites": 20,
+  "remainingGroups": 83,
+  "remainingSites": 271,
+  "classifiedSources": 4288,
+  "totalSources": 4559,
+  "cycleGate": "passed",
+  "boundaryGate": "passed",
+  "previews": [
+    {
+      "status": "no_conflicts_observed",
+      "proposedSources": 3,
+      "proposedSites": 14,
+      "inferredForwarders": 0,
+      "physicalViolations": 0,
+      "violationGroups": 0,
+      "entries": [],
+      "truncated": false,
+      "authority": "hypothetical-role-preview"
+    },
+    {
+      "status": "no_conflicts_observed",
+      "proposedSources": 2,
+      "proposedSites": 6,
+      "inferredForwarders": 0,
+      "physicalViolations": 0,
+      "violationGroups": 0,
+      "entries": [],
+      "truncated": false,
+      "authority": "hypothetical-role-preview"
+    }
+  ],
+  "changes": [
+    "Regras de configuração de execução e rejeição de segredos passam ao domínio. A fachada traduz os erros de campo para o HTTP existente.",
+    "Identidade visual da instância passa a caso de uso e porta de persistência, com autorização ROOT, defaults por produto e SQL preservados.",
+    "Conversão determinística de horário da Alexa passa ao domínio, mantendo envelope e configuração do adaptador.",
+    "Planejamento de orçamento de prompts separado da leitura de histórico e persistência SQL, com a fachada pública compatível."
+  ],
+  "focusedTests": {
+    "passed": 63,
+    "failed": 0,
+    "skipped": 1,
+    "forgeTypeScript": "passed",
+    "rumoTypeScript": "passed",
+    "lint": "passed"
+  },
+  "ownershipReviews": [
+    {
+      "path": "apps/api/src/branding-defaults.spec.ts",
+      "priorRecordedAt": "2026-12-18T03:38:51.545322+00:00",
+      "previousCopies": [
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "985c6d0aa6eb7e9ff900a0056a14cd4a477fbfa251ad700d046b0f7f8dc8e0c6",
+          "role": "Expectativas de marca Gastro"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "e371310502a848fd101bc10ba30e2acac0be82770e6585b43b8f1072b30d501f",
+          "role": "Expectativas de marca Rumo"
+        }
+      ],
+      "copies": [
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "985c6d0aa6eb7e9ff900a0056a14cd4a477fbfa251ad700d046b0f7f8dc8e0c6",
+          "role": "Expectativas de marca Gastro"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "e371310502a848fd101bc10ba30e2acac0be82770e6585b43b8f1072b30d501f",
+          "role": "Expectativas de marca Rumo"
+        }
+      ],
+      "reason": "As cópias e fixtures permanecem idênticas. A forma da identidade foi movida ao domínio e reexportada pelo seed, preservando os respectivos defaults."
+    },
+    {
+      "path": "apps/api/src/branding-defaults.ts",
+      "priorRecordedAt": "2026-12-18T03:38:51.545322+00:00",
+      "previousCopies": [
+        {
+          "runtime": "dev",
+          "sha256": "e7aa2d04d731f61ba8331928b2718854add0a21c32607cfb7cc9bf593afb7d2f",
+          "role": "Identidade Forge"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "914f5e6bc470f03e97573fb3a38876da695b7f70e9d40aced19926d6dab3709e",
+          "role": "Identidade Gastro"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "3a08a7e79d1c7f43736db93ef96cc37953a9695624ce509ba9733674baf46df8",
+          "role": "Identidade Rumo"
+        }
+      ],
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "e7aa2d04d731f61ba8331928b2718854add0a21c32607cfb7cc9bf593afb7d2f",
+          "role": "Identidade Forge"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "914f5e6bc470f03e97573fb3a38876da695b7f70e9d40aced19926d6dab3709e",
+          "role": "Identidade Gastro"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "3a08a7e79d1c7f43736db93ef96cc37953a9695624ce509ba9733674baf46df8",
+          "role": "Identidade Rumo"
+        }
+      ],
+      "reason": "As três definições específicas de produto têm hashes idênticos aos anteriores. O controller usa um caso de uso com porta de persistência, e recebe os defaults originais."
+    },
+    {
+      "path": "apps/api/src/plugins/ai/prompt-sessions.ts",
+      "priorRecordedAt": "2026-12-20T07:06:09.196842+00:00",
+      "previousCopies": [
+        {
+          "runtime": "dev",
+          "sha256": "ca7758a8c79414304ff6d1a6587215c99c00a9a1faf523769ec84e7d852d7274",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "0bdd2f9cdd214dee368bbf5cb104c0c5cf7b0d9573d303bf414fe0f90cc0394d",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "dc4dd891d668d463aa41fd45378f5142c1ba6fe4e21bb17834824dd341e5cb4a",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "c2952c5018beaf61070407fa7300f5164f347996443be686b8d64f72adf2b947",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        }
+      ],
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "1d60a0587441ca2311a7b660399d6f94ce21c27a18adf2163b8e4209c98d7671",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "0bdd2f9cdd214dee368bbf5cb104c0c5cf7b0d9573d303bf414fe0f90cc0394d",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "dc4dd891d668d463aa41fd45378f5142c1ba6fe4e21bb17834824dd341e5cb4a",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "7c848d6124004bc9feac2526be6ce8115d7c99fa121cc50fc26e217534ebdeac",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        }
+      ],
+      "reason": "Somente as importações de Forge e Rumo foram alteradas: planejamento e validação ficam no domínio de orçamento; a consulta SQL e persistência de recibos ficam no store. Workspace e Gastro permanecem com as cópias anteriores e os papéis de coordenação/assistência."
+    },
+    {
+      "path": "apps/api/src/runtime-identity.ts",
+      "priorRecordedAt": "2026-12-18T03:38:51.545322+00:00",
+      "previousCopies": [
+        {
+          "runtime": "dev",
+          "sha256": "c19350fdd9f5e38d06af5c03132785f672f8af3221cef7e7f339740b0a739e92",
+          "role": "Bancada com campos de projeto e MFA histórico"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "056311ab38744dc734666c7888399d05496f9b0c8e83552d69a6a72a4151f1d4",
+          "role": "Produto clínico com grupos/unidades próprios"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "9c7bfba0ac7ce5de07822a962e9ad8cb40cb48eb7d550e311606553a0277d76d",
+          "role": "Workspace, vínculo obrigatório e limite de confirmação próprio"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "e5b6bada03c18701c7b7933ea222b7b793981abf51061ea0836149d8dd09b82d",
+          "role": "Produto organizacional sem vínculo administrativo de ambiente"
+        }
+      ],
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "c19350fdd9f5e38d06af5c03132785f672f8af3221cef7e7f339740b0a739e92",
+          "role": "Bancada com campos de projeto e MFA histórico"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "056311ab38744dc734666c7888399d05496f9b0c8e83552d69a6a72a4151f1d4",
+          "role": "Produto clínico com grupos/unidades próprios"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "9c7bfba0ac7ce5de07822a962e9ad8cb40cb48eb7d550e311606553a0277d76d",
+          "role": "Workspace, vínculo obrigatório e limite de confirmação próprio"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "e5b6bada03c18701c7b7933ea222b7b793981abf51061ea0836149d8dd09b82d",
+          "role": "Produto organizacional sem vínculo administrativo de ambiente"
+        }
+      ],
+      "reason": "Hashes idênticos. O adaptador de arquitetura apenas compartilha a tradução de erro de campos; identidade, rotas e regras de runtime permanecem."
+    },
+    {
+      "path": "apps/api/src/seed-host-policy.ts",
+      "priorRecordedAt": "2026-12-18T03:58:38.759519+00:00",
+      "previousCopies": [
+        {
+          "runtime": "dev",
+          "sha256": "9d2a86b35719eb68db30fa66a266d9cfd91071a7055cf7687252f396116a2985",
+          "role": "Marca histórica e grupo padrão"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "b8fa7e00d3d60cf1e1b6adbc0044d0e566cadd5640872a98c14398033d9c1b3f",
+          "role": "Marca Gastro e seleção de unidade Matriz"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "69a50913e047c90613ba74823e900ab79bd55a0e9fea5fd7310824434b2b3f3e",
+          "role": "Inbox administrativo vinculado"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "c2c26487a5637d4e189c4be526dec6bef27c63f737a7399f83174d6b0fc6cbe5",
+          "role": "Marca Rumo e grupo padrão"
+        }
+      ],
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "9d2a86b35719eb68db30fa66a266d9cfd91071a7055cf7687252f396116a2985",
+          "role": "Marca histórica e grupo padrão"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "b8fa7e00d3d60cf1e1b6adbc0044d0e566cadd5640872a98c14398033d9c1b3f",
+          "role": "Marca Gastro e seleção de unidade Matriz"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "69a50913e047c90613ba74823e900ab79bd55a0e9fea5fd7310824434b2b3f3e",
+          "role": "Inbox administrativo vinculado"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "c2c26487a5637d4e189c4be526dec6bef27c63f737a7399f83174d6b0fc6cbe5",
+          "role": "Marca Rumo e grupo padrão"
+        }
+      ],
+      "reason": "Hashes idênticos. O seed reexporta a forma da identidade do domínio; as regras e defaults locais continuam sob o host."
+    }
+  ],
+  "limitations": [
+    "A primeira execução focada usou /tmp e falhou por Git de fixture não verificável; a repetição sob /var/tmp e com importação correta do teste aprovou.",
+    "Ainda existem 83 grupos de responsabilidades mistas e requisitos parciais de observabilidade e fornecedores."
+  ]
+}

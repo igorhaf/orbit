@@ -74,7 +74,7 @@ test('layout fields are plugin owned, reject unknown fields and retain data when
  const registry=new PluginRegistry();registry.register({id:'notes',name:'Notes',version:'1.0.0',contributions:{cardLayouts:[defineCardLayout({id:'notes.card',name:'Notes',slots:[],fields:[{key:'requirements',label:'Requirements',type:'textarea',maxLength:20}]})]}});
  let selected:string[]=[];let data:Record<string,Record<string,string>>={};
  const db={one:async(sql:string)=>sql.includes('vault_items')?null:{plugin_ids:selected,data},query:async(sql:string,args:unknown[])=>{if(sql.startsWith('INSERT'))selected=args[1] as string[];if(sql.startsWith('UPDATE'))data={...data,[String(args[1])]:{...data[String(args[1])],...JSON.parse(String(args[2]))}};return []}};
- const layouts=new CardLayoutsService(db as never,{cardBoard:async()=> 'board'} as never,registry);
+ const layouts=new CardLayoutsService(db as never,{cardBoard:async()=> 'board',access:{boardPermission:async()=>true}} as never,registry);
  assert.deepEqual((await layouts.get('card','user')).selected,[]);
  await layouts.set('card','user',{plugins:['notes']});await layouts.fields('card','user','notes',{requirements:'Preserve layout'});
  await assert.rejects(()=>layouts.fields('card','user','notes',{invented:'x'}));await assert.rejects(()=>layouts.fields('card','user','notes',{requirements:'x'.repeat(21)}));
@@ -101,7 +101,7 @@ test('development classification labels context, denies execution and retains th
  const registry=new PluginRegistry('dev');registry.register(cardsPlugin);registry.register(aiPlugin);registry.register(softwareDevelopmentPlugin);
  let data={ 'software-development':{role:'context'} };
  const db={one:async(sql:string)=>sql.includes('vault_items')||sql.includes('SELECT 1 FROM card_ai_runs')?null:{card_type_id:'software-development',plugin_ids:['software-development','ai'],data},query:async(sql:string,args:unknown[])=>{if(sql.startsWith('UPDATE'))data={'software-development':{...data['software-development'],...JSON.parse(String(args[2]))}};return []}};
- const layouts=new CardLayoutsService(db as never,{cardBoard:async()=> 'board'} as never,registry);
+ const layouts=new CardLayoutsService(db as never,{cardBoard:async()=> 'board',access:{boardPermission:async()=>true}} as never,registry);
  const context=await layouts.get('card','user');assert.equal(context.badges[0].label,'Contexto');assert.equal(context.executionBlocked,true);assert.equal(context.slots.includes('ai.execution'),false);
  const child=layouts.childData(data);assert.equal(child['software-development'].role,'executable');assert.equal(data['software-development'].role,'context');
  await assert.rejects(()=>layouts.assertExecutionAllowed('card','user'),/Contexto/);
@@ -114,7 +114,7 @@ test('layout execution guard is independent of the legacy card type',async()=>{
  const registry=new PluginRegistry('dev');registry.register(aiPlugin);registry.register(softwareDevelopmentPlugin);
  for(const card_type_id of ['business-management','software-development',null,'unknown-type']){
   const db={one:async(sql:string)=>sql.includes('card_plugin_layouts')?{card_type_id}:null,query:async()=>[]};
-  const layouts=new CardLayoutsService(db as never,{cardBoard:async()=> 'board'} as never,registry);
+  const layouts=new CardLayoutsService(db as never,{cardBoard:async()=> 'board',access:{boardPermission:async()=>true}} as never,registry);
   await layouts.assertExecutionAllowed('card','user');
  }
 });
@@ -140,3 +140,27 @@ test('facet reads allow archived history while writes remain blocked for archive
   assert.equal(queries.length,1);
  }
 });
+
+test('layout writes require board write permission even before reading plugin data',async()=>{
+ for(const access of [undefined,{boardPermission:async()=>false}]){
+ const layouts=new CardLayoutsService({} as never,{cardBoard:async()=> 'board',access} as never,{} as never);
+ for(const write of [()=>layouts.set('card','user',{plugins:[]}),()=>layouts.fields('card','user','notes',{})]){
+ await assert.rejects(write,(error:unknown)=>error instanceof HttpException&&error.getStatus()===403);
+ }
+ }
+});
+test('batch decoration indexes layouts and impacts by card and snapshots the registry once',async()=>{
+ let calls=0;
+ const plugin={id:'notes',name:'Notes',version:'1',contributions:{cardTypes:[{id:'note',name:'Note'}]}};
+ const items=Array.from({length:100},(_,i)=>({id:String(i)}));
+ const db={query:async(sql:string)=>sql.includes('card_plugin_layouts')?[{card_id:'99',card_type_id:'note',plugin_ids:[],data:{}}]:[{card_id:'42',plugin_ids:[],impact_revision:7}]};
+ const layouts=new CardLayoutsService(db as never,{} as never,{list:()=>{calls++;return [plugin]}} as never);
+ const rows=await layouts.decorateCards(items) as unknown as {card_type_name:string|null;change_impact:{impact_revision:number}|null}[];
+ assert.equal(calls,1);
+ assert.equal(rows.length,100);
+ assert.equal(rows[99].card_type_name,'Note');
+ assert.equal(rows[42].card_type_name,null);
+ assert.equal(rows[42].change_impact?.impact_revision,7);
+ assert.equal(rows[99].change_impact,null);
+});
+

@@ -9,6 +9,7 @@ import {PluginRegistry} from '../../execution/registries';
 import {ProjectRegistry} from '../../execution/project-registry';
 import {prepareOrbitCodexHome} from '../../codex-home';
 import {CodexTransport,type RpcMessage} from './transport';
+import {mapForgePlanningProject} from './project-map';
 import {orbitArchitecturePrompt,orbitContextRuntime} from '../../orbit-architecture';
 import {redact} from '../../execution/security';
 import {CardExecutionService} from '../../execution/execution.service';
@@ -16,6 +17,7 @@ import {WorkspaceRunInput,validateWorkspaceRunInput} from '../../execution/works
 import {authorizeWorkspaceRun,resolveForgeRunActor} from '../../execution/forge-run-service-client';
 import {AI_UNTRUSTED_TEXT, type UntrustedTextAssistance} from '../ai-port';
 import {persistAiActivityEvent} from '../ai/activity-repository';
+import {createProviderProcessObserver} from '../../infrastructure/provider-process-observations';
 import {PlanningBudget,emptyPlanningTotal,interactivePlanningHistory,planningReference,storedPlanningTotal,type PlanningHistoryRow} from './planning-budget';
 import {validateFacetProposalContent} from '../card-facet-proposals';
 type Payload=Record<string,unknown>;
@@ -49,6 +51,7 @@ type Connection={
  planning:Map<string,PlanningActivity>;newThreads:Set<string>;
 };
 const sessionIdPattern=/^[a-zA-Z0-9_-]{1,200}$/;
+const isTerminalPlanningTurn=(status:unknown)=>status==='completed'||status==='failed'||status==='interrupted';
 function fail(message:string,status=400):never{throw new HttpException({message},status)}
 type ReconciliationCard={id:string;revision:number;metadata:{title:string;list:string;executionState:'executed'|'not_executed';archived:boolean};developmentSnapshot:{revision:number;content_hash:string;content:Record<string,unknown>}};
 const reconciliationRequired=(content:Record<string,unknown>)=>{
@@ -89,7 +92,7 @@ export class CodexIdeService implements OnModuleDestroy{
  private connections=new Map<string,Promise<Connection>>();
  private cleanup=setInterval(()=>{for(const [user,pending]of this.connections)void pending.then(c=>{if(!this.plugins.isEnabled('ai')||(Date.now()-c.touched>30*60_000&&!c.active.size)){c.rpc.close();this.connections.delete(user)}}).catch(()=>undefined)},5_000);
  constructor(@Inject(Db)private db:Db,@Inject(AccessService)private access:AccessService,@Inject(PluginRegistry)private plugins:PluginRegistry,@Inject(ProjectRegistry)private projects:ProjectRegistry,@Inject(CardExecutionService)private executions:CardExecutionService,@Inject(AI_UNTRUSTED_TEXT)private codex:UntrustedTextAssistance){this.cleanup.unref()}
- async onModuleDestroy(){clearInterval(this.cleanup);for(const pending of this.connections.values())try{(await pending).rpc.close()}catch{/* already closed */}}
+ async onModuleDestroy(){clearInterval(this.cleanup);for(const pending of this.connections.values())try{const c=await pending;c.rpc.close();await c.writes}catch{/* already closed */}}
  async sessions(user:string){const row=await this.db.one<{sessions:Record<string,Session>}>('SELECT preferences->\'forgePlanningSessions\' AS sessions FROM users WHERE id=$1',[user]);return Object.values(row?.sessions||{}).sort((a,b)=>b.createdAt.localeCompare(a.createdAt))}
  async owner(user:string,id:string){const session=(await this.sessions(user)).find(s=>s.id===id);if(!session)fail('Conversa não encontrada.',404);await this.projects.get(session!.projectId,user);return session!}
  private async save(user:string,session:Session){await this.db.query(`UPDATE users SET preferences=jsonb_set(COALESCE(preferences,'{}'::jsonb),'{forgePlanningSessions}',COALESCE(preferences->'forgePlanningSessions','{}'::jsonb)||$2::jsonb) WHERE id=$1`,[user,JSON.stringify({[session.id]:session})])}
@@ -104,11 +107,34 @@ export class CodexIdeService implements OnModuleDestroy{
    rpc:null as unknown as CodexTransport,sequence:0,loaded:new Set(),active:new Map(),starting:new Set(),
    touched:Date.now(),partials:new Map(),history:new Map(),home,writes:Promise.resolve(),planning:new Map(),newThreads:new Set(),
   };
-  c.rpc=new CodexTransport(home,event=>this.recordEvent(c,event));
+  c.rpc=new CodexTransport(home,event=>this.recordEvent(c,event),undefined,()=>this.closePlanningResources(c));
   try{await c.rpc.initialize();return c;}
   catch(error){c.rpc.close();throw error;}
  }
 
+ private finishPlanningResource(c:Connection,threadId:string,activity:PlanningActivity,confirmed:boolean,status:'completed'|'failed'|'interrupted'){
+  const measurement=c.rpc.endResourceWindow(threadId,confirmed);
+  if(!measurement)return;
+  const observe=createProviderProcessObserver(this.db);
+  c.writes=c.writes.then(()=>observe({id:activity.id,source:'interactive',runId:activity.id,actorId:activity.actorId,projectId:activity.projectId,status,...measurement})).then(()=>undefined).catch(()=>{console.warn('Interactive provider process observation unavailable.');});
+ }
+ private closePlanningResources(c:Connection){
+  for(const [threadId,activity] of c.planning){
+   this.finishPlanningResource(c,threadId,activity,false,'interrupted');
+   if(activity.budget.finish()){activity.providerSucceeded=false;void this.persistPlanning(c,activity).catch(()=>undefined);}
+  }
+  c.active.clear();c.partials.clear();
+ }
+
+ private planningObservation(c:Connection,threadId:string,turnId:string,planning:PlanningActivity,observation:ReturnType<PlanningBudget['observe']>){
+  if(observation==='interrupt'){
+   const settle=(outcome:'acknowledged'|'rejected')=>{
+    if(planning.budget.settleInterrupt(outcome))void this.persistPlanning(c,planning).catch(()=>undefined);
+   };
+   void c.rpc.call('turn/interrupt',{threadId,turnId}).then(()=>settle('acknowledged'),()=>settle('rejected'));
+  }
+  if(observation!=='ignored')void this.persistPlanning(c,planning).catch(()=>console.warn('Interactive planning budget receipt unavailable.'));
+ }
  private recordEvent(c:Connection,event:RpcMessage){
   if(event.id!==undefined){
    // Planning never grants an app-server request for approval or user input.
@@ -118,16 +144,9 @@ export class CodexIdeService implements OnModuleDestroy{
   const {threadId,turnId,item,turn,itemId,delta}=event.params||{};
   if(typeof threadId!=='string'||!sessionIdPattern.test(threadId)||!c.loaded.has(threadId))return;
   const planning=c.planning.get(threadId);
-  if(planning&&event.method==='thread/tokenUsage/updated'&&typeof turnId==='string'){
+  if(planning&&event.method==='thread/tokenUsage/updated'&&typeof turnId==='string'&&sessionIdPattern.test(turnId)){
    const total=(event.params?.tokenUsage as Payload|undefined)?.total;
-   const observation=planning.budget.observe(turnId,total);
-   if(observation==='interrupt'){
-    const settle=(outcome:'acknowledged'|'rejected')=>{
-     if(planning.budget.settleInterrupt(outcome))void this.persistPlanning(c,planning).catch(()=>undefined);
-    };
-    void c.rpc.call('turn/interrupt',{threadId,turnId}).then(()=>settle('acknowledged'),()=>settle('rejected'));
-   }
-   if(observation!=='ignored')this.persistPlanning(c,planning);
+   this.planningObservation(c,threadId,turnId,planning,planning.budget.observe(turnId,total));
   }
   let turns=c.history.get(threadId);
   if(!turns){turns=[];c.history.set(threadId,turns);}
@@ -139,13 +158,15 @@ export class CodexIdeService implements OnModuleDestroy{
   if((event.method==='turn/started'||event.method==='turn/completed')&&turn&&typeof turn==='object'){
    const detail=turn as HistoryTurn;
    if(typeof detail.id!=='string'||!sessionIdPattern.test(detail.id))return;
+   const previous=turns.find(entry=>entry.id===detail.id);
    if(event.method==='turn/started'){
-    c.active.set(threadId,detail.id);planning?.budget.bind(detail.id);
+    if(previous&&isTerminalPlanningTurn(previous.status))return;
+    c.active.set(threadId,detail.id);
+    if(planning?.budget.bind(detail.id))this.planningObservation(c,threadId,detail.id,planning,planning.budget.consumeEarlyTotals());
    }else {
     if(c.active.get(threadId)===detail.id){c.active.delete(threadId);c.partials.delete(threadId);}
-    if(planning?.budget.finish(detail.id)){planning.providerSucceeded=detail.status==='completed';this.persistPlanning(c,planning);}
+    if(planning?.budget.finish(detail.id)){planning.providerSucceeded=detail.status==='completed';this.finishPlanningResource(c,threadId,planning,true,detail.status==='completed'?'completed':detail.status==='interrupted'?'interrupted':'failed');this.persistPlanning(c,planning);}
    }
-   const previous=turns.find(entry=>entry.id===detail.id);
    if(previous)previous.status=detail.status;
    else turns.push({id:detail.id,status:detail.status,items:[]});
   }
@@ -496,11 +517,7 @@ CARTÕES: ${JSON.stringify(cards)}`;
   return fail('Operação inválida.');
  }
  private async mappedProject(projectId:string,actorId:string){
-  const uuid=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
-  const configured=process.env.ORBIT_FORGE_CODEX_PROJECT_MAP;if(!configured)fail('Mapeamento indisponível.',503);
-  let map:Record<string,unknown>;try{map=JSON.parse(configured)}catch{fail('Mapeamento inválido.',503)}
-  const target=map&&Object.hasOwn(map,projectId)?map[projectId]:undefined;
-  if(typeof target!=='string'||!uuid.test(target))fail('Projeto sem mapeamento.',403);
+  const target=mapForgePlanningProject(projectId);
   await this.projects.get(target,actorId);return target;
  }
  private async create(user:string,body:{projectId:string}){
@@ -544,16 +561,25 @@ CARTÕES: ${JSON.stringify(cards)}`;
    try{activity.budget.authorize(process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET,process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE);}catch(error){this.persistPlanning(c,activity);await c.writes;fail(error instanceof Error?error.message:'Orçamento de planejamento inválido.',409);}
    try{await this.persistPlanning(c,activity);}catch{fail('Não foi possível registrar o orçamento do planejamento.',503);}
    c.planning.set(id,activity);c.newThreads.delete(id);
+   c.rpc.beginResourceWindow(id);
    try{
     const started=await c.rpc.call<{turn:{id:string;status?:string}}>('turn/start',{
      threadId:id,input:[{type:'text',text:instruction,text_elements:[]}],cwd:project.root,approvalPolicy:'never',sandboxPolicy:{type:'readOnly',networkAccess:false},
     });
     if(typeof started?.turn?.id==='string'&&sessionIdPattern.test(started.turn.id)&&activity.budget.bind(started.turn.id)&&!activity.budget.finished){
-     if(started.turn.status&&['completed','failed','interrupted'].includes(started.turn.status)){
-      activity.budget.finish(started.turn.id);activity.providerSucceeded=started.turn.status==='completed';this.persistPlanning(c,activity);
-     }else c.active.set(id,started.turn.id);
+     const earlyTerminal=(c.history.get(id)||[]).find(turn=>turn.id===started.turn.id&&isTerminalPlanningTurn(turn.status));
+     const status=earlyTerminal?.status??started.turn.status;
+     if(isTerminalPlanningTurn(status)){
+      activity.budget.finish(started.turn.id);activity.providerSucceeded=status==='completed';
+      this.finishPlanningResource(c,id,activity,!earlyTerminal,status==='completed'?'completed':status==='interrupted'?'interrupted':'failed');
+      activity.budget.consumeEarlyTotals();
+      c.active.delete(id);c.partials.delete(id);this.persistPlanning(c,activity);
+     }else {
+      c.active.set(id,started.turn.id);
+      this.planningObservation(c,id,started.turn.id,activity,activity.budget.consumeEarlyTotals());
+     }
     }
-   }catch(error){activity.budget.finish();this.persistPlanning(c,activity);throw error;}
+   }catch(error){activity.budget.finish();this.finishPlanningResource(c,id,activity,false,'failed');this.persistPlanning(c,activity);throw error;}
   }finally{c.starting.delete(id);}
  }
  private async action(user:string,id:string,body:Payload){

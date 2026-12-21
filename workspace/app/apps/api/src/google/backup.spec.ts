@@ -68,9 +68,12 @@ test('Drive plugin streams archive and manifest back to local files',async()=>{
   const root=await mkdtemp(join(tmpdir(),'orbit-drive-download-')),path=join(root,'backup.enc'),previous=global.fetch;
   global.fetch=async(input)=>new Response(String(input).includes('/archive-id')?Buffer.from('encrypted-bytes'):Buffer.from('{"archive":"backup.enc"}'),{status:200});
   try{
-    const plugin=new GoogleDriveBackupPlugin({token:async()=> 'access-token'} as never);
+    const observations:import('../plugins/integration-observation').IntegrationObservation[]=[];
+    const plugin=new GoogleDriveBackupPlugin({token:async()=> 'access-token'} as never,event=>observations.push(event));
     await plugin.download('owner','connection',{archiveFileId:'archive-id',manifestFileId:'manifest-id',folderId:'folder'},path);
     assert.equal(await readFile(path,'utf8'),'encrypted-bytes');assert.equal(await readFile(`${path}.manifest.json`,'utf8'),'{"archive":"backup.enc"}');
+    assert.deepEqual(observations.map(o=>[o.component,o.statusCode,o.responseBytes,o.failed]),[['google_drive',200,15,false],['google_drive',200,24,false]]);
+    assert.doesNotMatch(JSON.stringify(observations),/access-token|archive-id|encrypted-bytes/);
   }finally{global.fetch=previous;await rm(root,{recursive:true,force:true})}
 });
 
@@ -204,4 +207,23 @@ test('failed cloud delivery keeps the local archive and retries the same copy sa
     if(old===undefined)delete process.env.ORBIT_BACKUP_DIR;else process.env.ORBIT_BACKUP_DIR=old;
     await rm(root,{recursive:true,force:true});
   }
+});
+
+ test('resumable chunk acknowledgment is observed without treating valid HTTP 308 as failure',async t=>{
+  const root=await mkdtemp(join(tmpdir(),'orbit-drive-receipt-'));
+  t.after(()=>rm(root,{recursive:true,force:true}));
+  const path=join(root,'private.enc'),content=Buffer.from('fixture-backup');await writeFile(path,content);
+  const checksum=createHash('md5').update(content).digest('hex');
+  const observations:import('../plugins/integration-observation').IntegrationObservation[]=[];
+  let attempt=0;
+  const mock=t.mock.method(globalThis,'fetch',async(_input:unknown,init:RequestInit)=>{
+    if(init.method==='POST')return new Response(null,{headers:{location:'https://www.googleapis.com/upload/session/fixture'}});
+    if(++attempt===1)return new Response(null,{status:308,headers:{range:'bytes=0-3'}});
+    return Response.json({id:'private-id',size:String(content.length),md5Checksum:checksum});
+  });
+  assert.equal(await uploadFile('synthetic-token','private-folder',path,'application/octet-stream',event=>observations.push(event)),'private-id');
+  assert.equal(mock.mock.callCount(),3);
+  assert.deepEqual(observations.map(o=>[o.method,o.statusCode,o.failed]),[['POST',200,false],['PUT',308,false],['PUT',200,false]]);
+  assert.deepEqual(observations.slice(1).map(o=>o.requestBytes),[content.length,content.length-4]);
+  assert.doesNotMatch(JSON.stringify(observations),/synthetic-token|private-folder|fixture-backup|private-id/);
 });

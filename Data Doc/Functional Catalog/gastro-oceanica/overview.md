@@ -1,6 +1,6 @@
 # Catálogo funcional · gastro-oceanica
 
-Identidade gastro-oceanica, contrato Core 1.0.1, fonte compartilhada 1.19.241. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade gastro-oceanica, contrato Core 1.0.1, fonte compartilhada 1.19.304. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/gastro-oceanica/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -278,13 +278,13 @@ Registro workflows/followup. followup (Pedido de complemento): estado inicial op
 ## workspace-branding · Identidade visual de workspace
 
 Versão 1.0.0 · active. Descrição não declarada.
-Dependências nenhuma declarada.  Fonte products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts:12.
+Dependências nenhuma declarada.  Fonte products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.definition.ts:3.
 Rotas de propriedade declarada observadas 2; exemplos GET /public/workspace-branding/host; HEAD /public/workspace-branding/host. As decisões detalhadas pertencem ao inventário de rota.
 
 ## workspaces · Grupos
 
 Versão 1.0.0 · active. Grupos organizam quadros e membros com permissões do RBAC central.
-Dependências nenhuma declarada.  Fonte products/gastro-oceanica/app/apps/api/src/workspaces/workspaces.plugin.ts:6.
+Dependências nenhuma declarada.  Fonte products/gastro-oceanica/app/apps/api/src/workspaces/workspaces.definition.ts:3.
 Capacidades Visualizar grupos (workspaces.read) [workspaces.read]; Criar grupos (workspaces.write) [workspaces.write]; Administrar compartilhamento (workspaces.manage) [workspaces.manage].
 Interfaces declaradas Grupos /workspaces; Configurar grupos /workspaces.
 Rotas de propriedade declarada observadas 21; exemplos DELETE /workspaces/:id/members/:user; DELETE /workspaces/:id/resources/:type/:resource; GET /workspaces; GET /workspaces/:id. As decisões detalhadas pertencem ao inventário de rota.
@@ -319,7 +319,7 @@ O relatório de consultas realizadas agrega estados completed; o relatório de a
 
 ### grafo-funcional-revisado
 
-O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada. Quando o corpus autorizado excede o limite de trechos, a seleção determinística preserva uma representação por fonte e prioriza termos relevantes antes do BM25. O limite de bytes e documentos continua obrigatório. Fontes packages/orbit-core/src/execution/knowledge-record-contract.js:101; packages/orbit-core/src/execution/knowledge-host.ts:217; packages/orbit-core/src/application/knowledge-retrieval.ts:94.
+O catálogo funcional revisado e vigente permite projetar entidades de plugins e regras, relações de dependência e autoridade e vínculos por fonte aprovada. A projeção valida hashes e escopo; entidades virtuais não concedem leitura da fonte e a recuperação contextual revalida a âncora autorizada. Quando o corpus autorizado excede o limite de trechos, a seleção determinística preserva uma representação por fonte e prioriza termos relevantes antes do BM25. O limite de bytes e documentos continua obrigatório. Fontes packages/orbit-core/src/execution/knowledge-record-contract.js:101; packages/orbit-core/src/execution/knowledge-host.ts:216; packages/orbit-core/src/application/knowledge-retrieval.ts:94.
 
 ### edicao-modular-cards
 

@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { BoardMembershipService } from './board-membership';
 
-function fixture(options: { migrated?: boolean; existing?: boolean; direct?: boolean; read?: boolean; closed?: boolean; protectedBoard?: boolean; inbox?: boolean; root?: boolean; owner?: boolean; actor?: string } = {}) {
+function fixture(options: { migrated?: boolean; existing?: boolean; direct?: boolean; read?: boolean; closed?: boolean; protectedBoard?: boolean; inbox?: boolean; root?: boolean; owner?: boolean; actor?: string; commitFailure?: boolean } = {}) {
   const state = { inserted: Boolean(options.direct), deleted: false, recorded: [] as string[], committed: false, rolledBack: false, connectCount: 0, sql: [] as string[] };
   const client = {
     async query(text: string) {
       state.sql.push(text);
       if (text === 'BEGIN') return { rows: [] };
-      if (text === 'COMMIT') { state.committed = true; return { rows: [] }; }
+      if (text === 'COMMIT') { if (options.commitFailure) throw new Error('commit failed'); state.committed = true; return { rows: [] }; }
       if (text === 'ROLLBACK') { state.rolledBack = true; state.inserted = false; return { rows: [] }; }
       if (text.includes('FROM boards b')) return { rows: options.closed || options.protectedBoard || options.inbox ? [{
         owner_id: options.owner ? 'target-user' : 'board-owner',
@@ -114,4 +114,12 @@ test('does not remove the owner, ROOT, current actor, or protected board members
     assert.equal(state.deleted, false);
     assert.equal(state.rolledBack, true);
   }
+});
+
+test('failed commit rolls back a new share and prevents the audit event', async () => {
+  const { service, state } = fixture({ migrated: true, commitFailure: true });
+  await assert.rejects(service.inviteExistingAccount('board', 'actor', 'target@example.test'), /commit failed/);
+  assert.equal(state.rolledBack, true);
+  assert.equal(state.inserted, false);
+  assert.deepEqual(state.recorded, []);
 });

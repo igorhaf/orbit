@@ -47,6 +47,21 @@ test('sampler suppresses duplicate writes before retention and stops cleanly',as
   assert.equal(queries.length,2);assert.match(queries[0],/ON CONFLICT\(instance_id,bucket\) DO NOTHING/);assert.match(queries[1],/runtime_resource_samples WHERE observed_at<now\(\)-interval '30 days'/);
   assert.match(queries[1],/context_retrieval_observations WHERE observed_at<now\(\)-interval '30 days'/);
   assert.match(queries[1],/plugin_operation_observations WHERE observed_at<now\(\)-interval '30 days'/);
+  assert.match(queries[1],/provider_process_observations WHERE observed_at<now\(\)-interval '30 days'/);
   assert.match(queries[1],/context_operation_observations WHERE observed_at<now\(\)-interval '30 days'/);
   await sampler.onModuleDestroy();await sampler.sample();assert.equal(queries.length,2);
+});
+
+test('telemetry contract keeps domain rules, SQL and process sampling on their original public exports',async()=>{
+  const api=await import('./product-observability-contract');
+  const domain=await import('./domain/observability');
+  const queries=await import('./infrastructure/observability-queries');
+  const processResources=await import('./infrastructure/process-resources');
+  assert.equal(api.captureRuntimeResources,processResources.captureRuntimeResources);
+  assert.equal(api.parseProductObservabilityRequest,domain.parseProductObservabilityRequest);
+  assert.equal(api.observabilityScopeSql,queries.observabilityScopeSql);
+  assert.equal('captureRuntimeResources' in domain,false);
+  assert.equal('observabilityScopeSql' in domain,false);
+  assert.equal(api.captureRuntimeResources({component:'da'}),null);
+  assert.equal(api.captureRuntimeResources({cardScope:[]}),null);
 });

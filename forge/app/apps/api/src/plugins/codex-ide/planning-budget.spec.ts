@@ -34,6 +34,21 @@ test('interactive budget preserves unknown baselines, invalid counter updates an
  const disconnected=new PlanningBudget('disconnected',200,emptyPlanningTotal);disconnected.authorize();disconnected.bind('turn');disconnected.observe('turn',total(5,0,2,0));disconnected.finish();assert.equal(disconnected.receipt().usage?.status,'partial');assert.equal(disconnected.receipt().usage?.completedTurns,0);assert.equal(disconnected.terminalTotal(),null);
 });
 
+
+test('early cumulative usage is attributed only to the confirmed turn and retains invalid history',()=>{
+ const budget=new PlanningBudget('thread',200,emptyPlanningTotal);budget.authorize('{"max_output":10}');
+ assert.equal(budget.observe('previous',total(1000,0,1000,0)),'ignored');
+ assert.equal(budget.observe('actual',total(20,2,6,1)),'ignored');
+ assert.equal(budget.observe('actual',total(24,3,14,2)),'ignored');
+ assert.equal(budget.receipt().usage?.observed,null);
+ assert.equal(budget.bind('actual'),true);assert.equal(budget.consumeEarlyTotals(),'interrupt');
+ assert.equal(budget.consumeEarlyTotals(),'ignored');budget.finish('actual');
+ assert.equal(budget.receipt().usage?.observed?.total,38);
+ const invalid=new PlanningBudget('thread',200,emptyPlanningTotal);invalid.authorize();
+ invalid.observe('actual',total(20,2,6,1));invalid.observe('actual',total(10,1,3,0));invalid.bind('actual');invalid.consumeEarlyTotals();invalid.finish('actual');
+ assert.equal(invalid.receipt().usage?.status,'partial');assert.equal(invalid.terminalTotal(),null);
+});
+
 test('interactive history counts unique admitted attempts and legacy turns without manufacturing measurements',()=>{
  const thread='thread',turn='recorded';
  const first=new PlanningBudget(thread,30,emptyPlanningTotal);first.authorize(undefined,'20');first.bind(turn);first.observe(turn,total(25,5,15,2));first.finish(turn);
@@ -55,6 +70,7 @@ test('interactive history counts unique admitted attempts and legacy turns witho
 test('Forge interactive gateway persists the budget receipt and performs a single interrupt when measured use exceeds the limit',async()=>{
  const directory=await mkdtemp(join(tmpdir(),'orbit-interactive-budget-'));const previous=process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET,previousReserve=process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE;
  const writes:unknown[][]=[],calls:string[]=[];
+ const resourceWrites:unknown[][]=[];
  let failWrite=false;
  const db={query:async(sql:string,params:unknown[])=>{
   if(sql.startsWith('SELECT')){
@@ -66,16 +82,20 @@ test('Forge interactive gateway persists the budget receipt and performs a singl
    });
   }
   if(failWrite)throw new Error('fixture database unavailable');
+  if(sql.startsWith('INSERT INTO provider_process_observations')){resourceWrites.push(params);return []}
   writes.push(params);return [];
  }};
  const service=new CodexIdeService(...([db,{},{isEnabled:()=>true},{get:async()=>({id:'project',root:directory})},{},{}] as unknown as ConstructorParameters<typeof CodexIdeService>));
  const internal=service as unknown as {owner:()=>Promise<unknown>;connection:()=>Promise<unknown>;load:()=>Promise<void>;turn:(user:string,id:string,text:string)=>Promise<void>;recordEvent:(c:unknown,event:unknown)=>void};
  const thread='fixture-thread',turn='fixture-turn';
- const c={rpc:{call:async(method:string)=>{calls.push(method);if(method==='turn/start'){
-   internal.recordEvent(c,{method:'turn/started',params:{threadId:thread,turn:{id:turn,status:'inProgress'}}});
+ let resourceWindow=false,terminalBeforeAck=false;
+ const resourceConfirmed:boolean[]=[];
+ const c={rpc:{beginResourceWindow:()=>{resourceWindow=true},endResourceWindow:(_thread:string,confirmed:boolean)=>{if(!resourceWindow)return undefined;resourceWindow=false;resourceConfirmed.push(confirmed);return {durationMs:30,resources:{source:'linux-process-interval',measurementStatus:'observed',userCpuMs:20,systemCpuMs:10,rssBoundaryMaxKiB:1000,readKiB:0,writeKiB:null}}},call:async(method:string)=>{calls.push(method);if(method==='turn/start'){
    internal.recordEvent(c,{method:'thread/tokenUsage/updated',params:{threadId:thread,turnId:turn,tokenUsage:{total:total(40,5,15,2)}}});
+   if(!terminalBeforeAck)internal.recordEvent(c,{method:'turn/started',params:{threadId:thread,turn:{id:turn,status:'inProgress'}}});
    internal.recordEvent(c,{method:'thread/tokenUsage/updated',params:{threadId:thread,turnId:turn,tokenUsage:{total:total(40,5,15,2)}}});
-   internal.recordEvent(c,{method:'turn/completed',params:{threadId:thread,turn:{id:turn,status:'interrupted'}}});
+   internal.recordEvent(c,{method:'turn/completed',params:{threadId:thread,turn:{id:turn,status:terminalBeforeAck?'completed':'interrupted'}}});
+   if(terminalBeforeAck)internal.recordEvent(c,{method:'turn/started',params:{threadId:thread,turn:{id:turn,status:'inProgress'}}});
    return {turn:{id:turn,status:'inProgress'}};}return {};},close:()=>{}},sequence:0,loaded:new Set([thread]),active:new Map(),starting:new Set(),touched:Date.now(),partials:new Map(),history:new Map(),home:directory,writes:Promise.resolve(),planning:new Map(),newThreads:new Set([thread])};
  internal.owner=async()=>({id:thread,projectId:'project'});internal.connection=async()=>c;internal.load=async()=>{};
  try{
@@ -87,10 +107,19 @@ test('Forge interactive gateway persists the budget receipt and performs a singl
   failWrite=false;
   await internal.turn('actor',thread,'Planeje a próxima etapa.');await new Promise(resolve=>setImmediate(resolve));await c.writes;
   assert.deepEqual(calls,['turn/start','turn/interrupt']);
+  assert.equal(resourceWrites.length,1);assert.equal(resourceWrites[0][0],writes.at(-1)?.[0]);assert.equal(resourceWrites[0][1],'interactive');assert.equal(resourceWrites[0][11],'interrupted');assert.equal(JSON.parse(String(resourceWrites[0][13])).userCpuMs,20);
   const records=writes.map(row=>JSON.parse(String(row[12])));assert.equal(records[0].state,'rejected_before_dispatch');assert.equal(records.at(-1).usage.budgetStatus,'exceeded');assert.equal(records.at(-1).interactive.budgetInterrupt,'acknowledged');
   assert.equal(records.at(-1).usage.observed.total,55);assert.equal(writes.at(-1)?.[6],'error');assert.equal(writes.at(-1)?.[7],null);
   process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET='{"max_attempts":1}';
   await assert.rejects(()=>internal.turn('actor',thread,'Planeje outra etapa.'),/tentativas/);
   assert.deepEqual(calls,['turn/start','turn/interrupt']);
+  terminalBeforeAck=true;calls.length=0;writes.length=0;resourceWrites.length=0;
+  c.history.clear();c.active.clear();c.planning.clear();c.newThreads.add(thread);
+  process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET='{"max_output":10}';
+  await internal.turn('actor',thread,'Planeje a próxima etapa.');await c.writes;
+  assert.deepEqual(calls,['turn/start']);assert.equal(c.active.has(thread),false);
+  const terminal=JSON.parse(String(writes.at(-1)?.[12]));
+  assert.equal(terminal.usage.status,'observed');assert.equal(terminal.usage.budgetStatus,'exceeded');assert.equal(terminal.interactive.budgetInterrupt,'after_finish');
+  assert.equal(resourceConfirmed.at(-1),false);
  }finally{await service.onModuleDestroy();if(previous===undefined)delete process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET;else process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET=previous;if(previousReserve===undefined)delete process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE;else process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE=previousReserve;await rm(directory,{recursive:true,force:true});}
 });

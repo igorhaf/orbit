@@ -1,14 +1,14 @@
 import {isValidationSummary,type ValidationSummary} from '../domain/validation-summary';
 import {createHash} from 'node:crypto';
 import {createReadStream,existsSync} from 'node:fs';
-import {realpath} from 'node:fs/promises';
+import {lstat,realpath} from 'node:fs/promises';
 import {dirname,relative,resolve} from 'node:path';
 import type {PluginExecutionContext,PluginOutput} from '../plugins/contract';
-import {isResponsibilityPreviewLayer,LocalToolExecutionError,type LocalToolResult} from './local-tool-contract';
+import {isResponsibilityPreviewLayer,isRemoteReadPath,isValidationPathSelection,LocalToolExecutionError,type LocalToolResult} from './local-tool-contract';
 import {assertIsolatedExecutionRoot,currentIsolatedExecution,isolatedProcessEnvironment} from './isolated-execution-policy';
 import type {ProcessResourceReceipt} from './process-resource-contract';
 import {runManagedProcess} from './managed-process';
-import {redact,redactContext,safePath} from './security';
+import {redact,redactContext,safePath,isReservedExecutionPath} from './security';
 import {assertLocalCodeExecutionAllowed} from './runtime-code-policy';
 import {orbitContextRuntime} from '../orbit-architecture';
 import {currentWorkspaceWriteLease} from './workspace-coordinator';
@@ -106,6 +106,29 @@ async function cliPath(input:PluginExecutionContext,path:unknown){
   const file=await projectFile(input,path,1_000_000);
   return relative(await realpath(input.projectRoot),file).replaceAll('\\','/');
 }
+/** A deleted source can still be analyzed against Git HEAD. Existing ancestors
+ * must be canonical and the path must pass the same reserved-resource policy. */
+async function cliValidationPath(input:PluginExecutionContext,path:unknown){
+  try{return await cliPath(input,path);}
+  catch(error){
+    if((error as NodeJS.ErrnoException).code!=='ENOENT'||!isRemoteReadPath(path)||isReservedExecutionPath(path))throw error;
+    const root=await realpath(input.projectRoot), target=resolve(root,path);
+    // A dangling symlink is an existing unsafe source, not a deleted file.
+    if(await lstat(target).then(()=>true,error=>{if(error.code!=='ENOENT')throw error;return false;}))throw error;
+    let ancestor=dirname(target);
+    while(ancestor!==root){
+      try{
+        if(await safePath(root,ancestor,'directory')!==ancestor)throw new Error('Caminho de validação não canônico.');
+        break;
+      }catch(error){
+        if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;
+        if(await lstat(ancestor).then(()=>true,error=>{if(error.code!=='ENOENT')throw error;return false;}))throw error;
+        ancestor=dirname(ancestor);
+      }
+    }
+    return relative(root,target).replaceAll('\\','/');
+  }
+}
 async function runOrbitCli(input:PluginExecutionContext,args:string[],onExit:ToolExitObserver,timeoutMs=30000,onValidation?:(summary:ValidationSummary)=>void){
   const {root,cli}=await orbitCliRoot(input);
   const result=await runManagedProcess(process.execPath,[cli,...args],{cwd:root,env:{...isolatedProcessEnvironment(),PATH:`${dirname(process.execPath)}:/usr/bin:/bin`},signal:input.signal,timeoutMs,maxOutputBytes:cliOutputLimit,measureResources:true});
@@ -165,14 +188,15 @@ export async function localKnowledgeReviewPlan(input:PluginExecutionContext|unde
 export async function localValidation(input:PluginExecutionContext|undefined,path:unknown,execute:boolean){
   const scope=authorizedToolContext(input,execute?['filesystem.read','filesystem.write','process.execute']:['filesystem.read','process.execute']);
   return observedTool(execute?'validation-run':'validation-plan',{path},async (onExit,onValidation)=>{
-    const file=await cliPath(scope,path);
-    if(file.includes(','))throw new Error('Caminho inválido para seleção de validação.');
+    if(Array.isArray(path)&&!isValidationPathSelection(path))throw new Error('Seleção de arquivos de validação inválida.');
+    const files=[...new Set(await Promise.all((Array.isArray(path)?path:[path]).map(item=>cliValidationPath(scope,item))))];
+    if(files.some(file=>file.includes(',')))throw new Error('Caminho inválido para seleção de validação.');
     if(execute&&!scope.writeScope?.length)throw new Error('Validação executável requer escopo de escrita autorizado.');
-    const result=await runOrbitCli(scope,['check','--files',file,...(execute?['--run']:[])],onExit,execute?300000:30000,execute?onValidation:undefined);
+    const result=await runOrbitCli(scope,['check','--files',files.join(','),...(execute?['--run']:[])],onExit,execute?300000:30000,execute?onValidation:undefined);
     const checks=sample(result.checks,50).map((check:Record<string,unknown>)=>({id:check.id,cwd:check.cwd,status:check.status,evidence:check.evidence,evidenceHash:check.evidenceHash,elapsedMs:check.elapsedMs}));
-    const review=result.semanticReview as {groups:number;reviewRequired:number;avoidedReviews:number;entries:unknown[];truncated:boolean}|null|undefined;
+    const review=result.semanticReview as {groups:number;reviewRequired:number;avoidedReviews:number;relocationGroups?:number;relocationReviewSites?:number;entries:unknown[];truncated:boolean}|null|undefined;
     const semantic=(result.structural as {semanticAnalysis?:unknown}|null|undefined)?.semanticAnalysis;
-    return {ok:result.ok,verificationStatus:result.verificationStatus,checks,checkCount:Array.isArray(result.checks)?result.checks.length:0,...(semantic?{semanticAnalysis:semantic}:{}),...(review?{semanticReview:{groups:review.groups,reviewRequired:review.reviewRequired,avoidedReviews:review.avoidedReviews,entries:sample(review.entries,8),truncated:review.truncated||review.entries.length>8}}:{})};
+    return {ok:result.ok,verificationStatus:result.verificationStatus,checks,checkCount:Array.isArray(result.checks)?result.checks.length:0,...(semantic?{semanticAnalysis:semantic}:{}),...(review?{semanticReview:{groups:review.groups,reviewRequired:review.reviewRequired,avoidedReviews:review.avoidedReviews,relocationGroups:review.relocationGroups??null,relocationReviewSites:review.relocationReviewSites??null,entries:sample(review.entries,8),truncated:review.truncated||review.entries.length>8}}:{})};
   });
 }
 export async function localTemplatePlan(input:PluginExecutionContext|undefined,kind:unknown,id:unknown,model?:unknown){

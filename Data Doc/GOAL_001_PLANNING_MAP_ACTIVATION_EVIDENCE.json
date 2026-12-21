@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-20T08:34:05.030575+00:00",
+  "baseline": "d2c63cd9",
+  "apply": {
+    "operation": "planning-map",
+    "written": true,
+    "ok": true,
+    "activeProjects": 1,
+    "changes": [
+      {
+        "kind": "remove-stale-inactive",
+        "sourceId": "0b3e99d9-2ec3-43e9-b16c-99ee5eca9bea",
+        "name": "ADOPE",
+        "oldTargetId": "0b3e99d9-2ec3-43e9-b16c-99ee5eca9bea"
+      },
+      {
+        "kind": "remove-stale-inactive",
+        "sourceId": "56258de8-bb43-4376-a753-1cd317ba6548",
+        "name": "Pindorama",
+        "oldTargetId": "56258de8-bb43-4376-a753-1cd317ba6548"
+      },
+      {
+        "kind": "remove-stale-inactive",
+        "sourceId": "6a513620-49e9-41a9-86d0-37800e817dbd",
+        "name": "Orbita Adope API · Forge",
+        "oldTargetId": "0cdc7fc4-73d2-4c56-b6d3-9437153d0925"
+      },
+      {
+        "kind": "remove-stale-inactive",
+        "sourceId": "77651047-0c09-4574-b054-26e8d3d83d00",
+        "name": "Orbit (histórico)",
+        "oldTargetId": "77651047-0c09-4574-b054-26e8d3d83d00"
+      },
+      {
+        "kind": "remove-stale-inactive",
+        "sourceId": "832c82ff-bdec-42b3-96fd-2c670e284344",
+        "name": "Orbita Safdoulas API · Forge",
+        "oldTargetId": "4bb4da7c-dbaf-4621-8b3f-789bff80075f"
+      },
+      {
+        "kind": "remove-stale-inactive",
+        "sourceId": "9d276292-7ed9-45e9-abb3-cfb209e9d69a",
+        "name": "Semente",
+        "oldTargetId": "9d276292-7ed9-45e9-abb3-cfb209e9d69a"
+      },
+      {
+        "kind": "create-and-link",
+        "sourceId": "f7814093-0c7f-4d0b-a613-be3c6b9b6d31",
+        "name": "Orbita Workspace API · Forge",
+        "path": "/home/meada/projetos/orbit/workspace/app/apps/api",
+        "internal": true,
+        "targetId": "7132d941-204b-4a4c-87f6-6492b6aaefa5"
+      }
+    ],
+    "blocked": [],
+    "kept": [
+      {
+        "sourceId": "12478955-67b6-4151-a110-528eb784ae72",
+        "targetId": "91405b86-6a6c-4f44-b320-c07f070ec3a7",
+        "active": false
+      },
+      {
+        "sourceId": "b7f09199-8f71-4735-b13c-a1fb6af8e074",
+        "targetId": "ecb730cb-d04a-4942-9654-d75b5d069e49",
+        "active": false
+      }
+    ],
+    "priorMapHash": "e49be3ff3a1dc69c3bdc98cb2f41e7946b83790e8cd5dee20546c7bf200588c2",
+    "sourceProjects": 10,
+    "targetProjects": 2,
+    "mapHash": "8e051bb130af0c40abb89d8277dd568ed175af87c713667fab36880ff61e4845",
+    "verification": {
+      "activeProjects": 1,
+      "kept": [
+        {
+          "sourceId": "12478955-67b6-4151-a110-528eb784ae72",
+          "targetId": "91405b86-6a6c-4f44-b320-c07f070ec3a7",
+          "active": false
+        },
+        {
+          "sourceId": "b7f09199-8f71-4735-b13c-a1fb6af8e074",
+          "targetId": "ecb730cb-d04a-4942-9654-d75b5d069e49",
+          "active": false
+        },
+        {
+          "sourceId": "f7814093-0c7f-4d0b-a613-be3c6b9b6d31",
+          "targetId": "7132d941-204b-4a4c-87f6-6492b6aaefa5",
+          "active": true
+        }
+      ],
+      "blocked": []
+    }
+  },
+  "idempotence": {
+    "operation": "planning-map",
+    "written": false,
+    "ok": true,
+    "activeProjects": 1,
+    "changes": [],
+    "blocked": [],
+    "kept": [
+      {
+        "sourceId": "12478955-67b6-4151-a110-528eb784ae72",
+        "targetId": "91405b86-6a6c-4f44-b320-c07f070ec3a7",
+        "active": false
+      },
+      {
+        "sourceId": "b7f09199-8f71-4735-b13c-a1fb6af8e074",
+        "targetId": "ecb730cb-d04a-4942-9654-d75b5d069e49",
+        "active": false
+      },
+      {
+        "sourceId": "f7814093-0c7f-4d0b-a613-be3c6b9b6d31",
+        "targetId": "7132d941-204b-4a4c-87f6-6492b6aaefa5",
+        "active": true
+      }
+    ],
+    "priorMapHash": "8e051bb130af0c40abb89d8277dd568ed175af87c713667fab36880ff61e4845",
+    "sourceProjects": 10,
+    "targetProjects": 3
+  },
+  "live": {
+    "schemaVersion": 1,
+    "source": "synthetic interactive planning through authenticated Workspace and Forge gateway",
+    "requestedAt": "2026-12-20T08:30:43.322Z",
+    "providerCalls": 1,
+    "availableEnvironments": [
+      {
+        "id": "orbit-dev",
+        "planningAvailable": false
+      },
+      {
+        "id": "core",
+        "planningAvailable": false
+      },
+      {
+        "id": "gastro-oceanica",
+        "planningAvailable": false
+      },
+      {
+        "id": "rumo",
+        "planningAvailable": false
+      },
+      {
+        "id": "orbit",
+        "planningAvailable": true
+      }
+    ],
+    "environmentId": "orbit",
+    "sessionId": "01a29293-1f90-72d1-bd15-7d76d1d4a0e2",
+    "terminalStatus": "completed",
+    "observations": [
+      {
+        "id": "9aa5ec39-1f01-4894-a927-f46fbf2a4911",
+        "source": "interactive",
+        "run_id": "9aa5ec39-1f01-4894-a927-f46fbf2a4911",
+        "status": "completed",
+        "duration_ms": 4336,
+        "resources": {
+          "source": "linux-process-interval",
+          "readKiB": 12,
+          "writeKiB": 5308,
+          "userCpuMs": 150,
+          "systemCpuMs": 50,
+          "measurementStatus": "observed",
+          "rssBoundaryMaxKiB": 201348
+        },
+        "provider_total_tokens": "28558",
+        "activity_status": "success"
+      }
+    ],
+    "status": "passed"
+  },
+  "signedOam": {
+    "status": "available",
+    "events": [
+      {
+        "id": "forge_provider_process:9aa5ec39-1f01-4894-a927-f46fbf2a4911",
+        "agent": null,
+        "model": null,
+        "phase": "interactive",
+        "effort": null,
+        "run_id": "9aa5ec39-1f01-4894-a927-f46fbf2a4911",
+        "status": "recorded",
+        "attempt": null,
+        "card_id": null,
+        "product": "forge",
+        "step_id": null,
+        "component": "provider_process",
+        "exit_code": null,
+        "project_id": "7132d941-204b-4a4c-87f6-6492b6aaefa5",
+        "duration_ms": 4336,
+        "observed_at": "2026-12-20T05:30:50.277282-03:00",
+        "card_revision": null
+      }
+    ]
+  },
+  "tests": {
+    "focusedCliAndForge": 22,
+    "finalCli": 30,
+    "failures": 0
+  },
+  "limitations": [
+    "Apenas um projeto de planejamento ativo e autorizado foi validado em operação real.",
+    "A associação não remove registros de projetos históricos.",
+    "A medição de tokens de um turno não prova economia causal."
+  ]
+}

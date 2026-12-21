@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "dev",
+  "key": "forge-codex-mcp-execution",
+  "revision": 53,
+  "previousDigest": "6ec43306ec1123c2b444eca7b0a9c5597c18806caeb1ce749fb2e63afd71f420",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-20T11:49:27.659Z",
+  "contentHash": "504565cd0eb4a7cf18304462c7229f3f641869ba3eb7307681b753a8f790e498",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g001-semantic-transport-dev-forge-codex-mcp-execution",
+    "mode": "implementation",
+    "reviewFingerprint": "fdb938c5332f3973a9dfd6fe7059669dd2e64cd889b1ff682c02a750a2ba4b87",
+    "reviewedAt": "2026-12-20T11:49:27.448Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "8581f669cdf47b40d115c47750ee8de42b6651a5e9e1d9f031e7dc041e5db58b",
+    "requirementsHash": "e5c39f84fa229ae72b3fda792e58d19b03fe7fa58d26e4c17073e10555c80565",
+    "acceptanceHash": "5b0a064ba7dfe1d5b427161b636a19f421b11a0b06ec39ebaa73596fcbd1ff7d",
+    "limitationsHash": "96889118d9c170e4dd6368e69cbb6c1075271b130229025b662e3a4510b0b5e7",
+    "checks": [
+      {
+        "id": "4ce390f0-7180-43b8-97d2-e2acad82cb53",
+        "evidenceHash": "78b929c929a234b9fe917a5e6b6bf75bca8beb200e0a1baffeb9469f016d750f",
+        "executedAt": "2026-12-20T11:49:27.422Z",
+        "sourceFingerprint": "8e2d1c2c2e71df325a402740d7fc19930caf5d0081529f858312d547d8138325",
+        "status": "passed"
+      }
+    ],
+    "commit": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
+      "hash": "59bfec837b5b04056f1c17aa0e991157db1256a1a4d71d438d396f5604bf57ee",
+      "previousHash": "59bfec837b5b04056f1c17aa0e991157db1256a1a4d71d438d396f5604bf57ee",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "forge/app/apps/api/.orbit/orbit.yaml",
+      "hash": "708b98e41baf57e3e86922db377726727d4293d879104da7584119b0907f82ba",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.spec.ts",
+      "hash": "55cad03a0e4a493462b071c91aeebadc9e24a8b2e2309b0c781005341b0e6504",
+      "previousHash": "a98d97dd479eae48901dc542506eaf4f81cda448eceda9386aa0c34860ccf109",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.ts",
+      "hash": "bccaa55df73277a1bcc57875452c013d1582d86f16a21fa56cc6e423beec672c",
+      "previousHash": "5d425458271e9e3efc5e879a9b5b13b404b78017a4f607354088f24b4647cbb8",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+      "hash": "3d640b58f0e13f1bf80626aa9738070565015ea0e9a8793274b68373d45c7f78",
+      "previousHash": "930a2b4b3a63bc21141ce9437a32367fd5d76ec7e088527da67a468fe482aa9b",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
+      "hash": "080ffcb15e06ded2970bdf34ec0d8ddc2ff5802b0bba06b7f0fa0d37ff1a7927",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/codex-ide/project-map.ts",
+      "hash": "c5da2ce098a471c6cb79920dd9455279c6ec9b33e9afee954b25c32e562941b9",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
+      "hash": "7a08b08422ad1d392059eacaf68f2f7be0da9dba0f8d6761fa512cf9accd2543",
+      "previousHash": "7b71dc879e6cf8a7e3b15c731a173531021ac55b80824940fb1c0d67b9be8c89",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/domain/validation-summary.ts",
+      "hash": "b45595a628dc54ffa528ff9ef3634407629ff70562db7feddfdcabd901111617",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/codex-executor.ts",
+      "hash": "68b36f8cbd831765be8ca6f753780c90458802f6427676a8e7dff56b276656a5",
+      "previousHash": "7594123eb4f9ee7230ee129ae8eaf060a4ffc721016408b54f69ae1cc3668785",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge-host.ts",
+      "hash": "b9168f803999e065099a998c5a0f46a3f6e654db7a7684790c2001d7aa89566e",
+      "previousHash": "f0816f7428efdb689f86790ee8856129009abf016c6cbdf5a02ef42fb3b5201f",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge-mcp-entry.ts",
+      "hash": "2d28778ee4505e10836e9964e6f4be7a7ac63263722b377925f502cad3b2db49",
+      "previousHash": "2d28778ee4505e10836e9964e6f4be7a7ac63263722b377925f502cad3b2db49",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge-mcp.ts",
+      "hash": "b8c8ed4b3c8129716395e56cc94ba50bc3ff1a0d04002156c8791b1d65de0405",
+      "previousHash": "b8c8ed4b3c8129716395e56cc94ba50bc3ff1a0d04002156c8791b1d65de0405",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge-peer.ts",
+      "hash": "39f99401ef8071ef395f0df9f47dd07c42daef46117f1e8a17fb72be03790c08",
+      "previousHash": "39f99401ef8071ef395f0df9f47dd07c42daef46117f1e8a17fb72be03790c08",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-delivery.ts",
+      "hash": "dedd24ad8a1fa3921ae3f0699744892700cd1ed52a527a5d6ec12d71090ee6aa",
+      "previousHash": "dedd24ad8a1fa3921ae3f0699744892700cd1ed52a527a5d6ec12d71090ee6aa",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "4bdeed4fca6b81b7fdb5b68b05b62856d2862f64791538c7ff02bf38a2b2057b",
+      "previousHash": "ce6f0f799a5f35e84a77e4a8e8ba4a667f6a6c02294e262d81a54e47fa0feb31",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/file-scope.ts",
+      "hash": "6a6d4fcf6a90dd7bf8abdde373e248a88a43e8a8fad060f34be2ae21ab3d3aa0",
+      "previousHash": "45e4863dccc70990c196ea47c33a64bc74a9a5dc10a2cf41d569efef10a4766d",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/forge-run-contract.ts",
+      "hash": "70225ebee26978d79fe90685311543d696677d3447bf36bd30f54f13b1045139",
+      "previousHash": "1e25d166e2b8051826e200cc9ec185891f33c2b7c931265ea4cc6a27d5adc85e",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/forge-run-service-client.ts",
+      "hash": "aa8e652e5909d70b9e25fb8bc3305f5bc36a68434cd2cbf826df6d08b223c4fc",
+      "previousHash": "648b96f37a84641b72a8c1f97babcad59cef6e9cb564123532543a2eb1688a7e",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/host-operations.ts",
+      "hash": "ca51c730123360272803800e222956089ed042084e7004a5f78a25c222b87ffb",
+      "previousHash": "14f80c91e93939ff5b63927dbf4fd50dd4014ef9b323fe7a5da9fe6d5a1662eb",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-observations.ts",
+      "hash": "f9e57dfc5a685eece6caaf947aed6249f63cf3c74c236f3517de0bdae17693be",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-semantics.ts",
+      "hash": "293fe75413a7a59fcaecc97c192d73d27d16981feaee9262b0b24eea023a410b",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "hash": "1e9ae69592b548ea895688b7b473175ec7dad8077c5dcbf52f727c21068a62bc",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/process-resource-contract.ts",
+      "hash": "d3f5c3e26324fe335ed38124fdd8abbfb910df72c70721923cce44fff73ebe42",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/runtime-resource-history.ts",
+      "hash": "7c84b79794e8fb9a51eefbc79407e43227bfa20a30f5db34c13bfb54425f1778",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_ACCESS_CONTEXT_BOUNDARIES_EVIDENCE.json",
+      "hash": "30b09194cb228b7e58cc85b05f4dd4080d2439a834160c58bddda2e86d13f88a"
+    },
+    {
+      "path": "Data Doc/GOAL_001_AGENT_CATALOG_CHECKPOINT.json",
+      "hash": "7f9b672fc3659319cc76927fac3284ac048822bd79c68e13330afd0eba5ed1f9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ARCHITECTURAL_BOUNDARY_EVIDENCE.json",
+      "hash": "62c7ff36b27ce5c66843eba530eeae7e8e9d046efd3356584823172412c67343"
+    },
+    {
+      "path": "Data Doc/GOAL_001_BROWSER_RESOURCE_OBSERVATIONS_ACTIVATION.json",
+      "hash": "b87ecc47988a867834ade04e7ed1f6b59d2f7c35fdbc13306e2d99642e237fb2"
+    },
+    {
+      "path": "Data Doc/GOAL_001_BUDGET_SCOPE_AND_ESCALATION_ACTIVATION.json",
+      "hash": "864cc823e336c28f4961a1f62ae9f53c00d666ca659d696927ded7bd5d054536"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CARD_VALIDATION_EVIDENCE.json",
+      "hash": "e3222337755c1be33e4f20b786fee33fb7d9bd058f3e30d76a83d6ae296437db"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CLI_CPU_EVIDENCE.json",
+      "hash": "df20607607a788e30e50630d5944376ed2e5c3ad5e8b69dc1ce4bb8e5ea4c0b5"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CLI_RESOURCES_EVIDENCE.json",
+      "hash": "c4f891d64e180a2c908cb7578910a9c1382139c9f6d9ea766e390fa424fda668"
+    },
+    {
+      "path": "Data Doc/GOAL_001_COMMAND_RESOURCE_EVIDENCE.json",
+      "hash": "660657c3d36be82e7d2a052654bd6097b210fa9ec7fd122c17898c2358373f89"
+    },
+    {
+      "path": "Data Doc/GOAL_001_COMPONENT_EVIDENCE.json",
+      "hash": "bf75ffd81afa2a77f83ff633cd794207b71c86370d9a9cfb4224cc3f1fd17b96"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONFIGURATION_BRANDING_PROMPT_ACTIVATION.json",
+      "hash": "75c81dcc282e77fe85c13defc4c4d35c51b1d694bda9a576fb4c319bfd710266"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json",
+      "hash": "ab30b9fd14de5c6a80ffd0c0cbe115c871e48ef92dc826fd221292876e4fa98c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_HOST_BOUNDARIES_EVIDENCE.json",
+      "hash": "7fc925789d4d62314dbff0109e96b83e5778f3910ea1e9aa62036f39451a3972"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_OPERATION_OBSERVATIONS_EVIDENCE.json",
+      "hash": "ca9cfaad8823de4409a9a12d2fb6a03d9be0c7fdcef02cb05522f5dd220dbc94"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
+      "hash": "06c0da4138da9292a3c68425429f693fe8160b8f1cdd09db6711e2bbc8bec53e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json",
+      "hash": "7d5acd7f67d7cb1c8363deb1f656790f92f2b27062a45c28ced694ce08c3ff8b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DIFF_RELOCATION_ACTIVATION.json",
+      "hash": "c68d36111fba67597d27f255c0778bb4299e428931aa5524c56cbdb57ebcddae"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DIFF_SIGNATURE_BINDING_ACTIVATION.json",
+      "hash": "a4419b79e3056a2dc4d5009a1ba724f6a96339991a57dc3da863f017ef31c20d"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EXECUTION_PORTS_RECONCILIATION_EVIDENCE.json",
+      "hash": "9caf1a76dc4b08d6efc5a7d50cdad511b9e07303a0b17d1574a19a9c7ce5a430"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EXECUTION_RESOURCE_SECURITY_ACTIVATION.json",
+      "hash": "9ba2670d2e25353e62222fcdd8762c0a751092c902bc383d628cf4ef142c513b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_HISTORICAL_MCP_REAL_COLLABORATION_EVIDENCE.json",
+      "hash": "30bcd2d4962b7cc065530373567b5b6aca7dd1f6dcb798bdcf976caa5cb976f2"
+    },
+    {
+      "path": "Data Doc/GOAL_001_HOST_AND_REVISION_BOUNDARIES_EVIDENCE.json",
+      "hash": "fe3a97c3ebe62a12142a9d89401cca14db0953e4b72fff6434745ddc79dd4bca"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INDEX_HASH_OAM_EVIDENCE.json",
+      "hash": "0d781c0bb5c10197b6aa2e21243b2bca48f78c5198eb401895733ae62ad24745"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json",
+      "hash": "925add671431bb264a38f1332e1acd12ffd66ed2e5cbccb8c27da0d1bc596bbd"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_TRANSPORT_OBSERVABILITY_EVIDENCE.json",
+      "hash": "03e191f5703f13b7a03e7cf800dd344001971984c86acf087193a5be930a7743"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json",
+      "hash": "328725daadc4e11c00a4a8d82c064e007e4a58eeb07e3ff1b60150597e7a7f75"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTERACTIVE_PROVIDER_RESOURCE_ACTIVATION.json",
+      "hash": "23ddd201cac1c6722bac8a61e1ff5b13da6fb387edddbf8016fe940b3b15639f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_KNOWLEDGE_ACCESS_ACTIVATION.json",
+      "hash": "41007ca677bbc2b8453d29a37917688d0ff7b7f337db5c4dd16fc5e6eecd5687"
+    },
+    {
+      "path": "Data Doc/GOAL_001_KNOWLEDGE_PORTS_EVIDENCE.json",
+      "hash": "ceca7a6cecb57774c94f132d8af137cefb8639bfe7ec52641170163ea6bbaead"
+    },
+    {
+      "path": "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json",
+      "hash": "0836caa114deee7212dbe34f0ac4c80232eafe74f41fd20ddc18f8ce89b5eba2"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+      "hash": "13a4438c99a13641e4361bfd847d9e2a4d4a4732f8cff7208964b83fc0a22797"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OAM_SOURCE_LATENCY_EVIDENCE.json",
+      "hash": "f13ac9c33c05dff79df1b37dc02513fa0da9c6c8af2a25681e4e26fe01e9040b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OLX_SESSION_OBSERVATIONS_ACTIVATION.json",
+      "hash": "276ee32b7fead18231725860e84d78b2c36d51c882bdd6aeed3bc4a6b2dede0c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCE_KNOWLEDGE_EQUIVALENCE_EVIDENCE.json",
+      "hash": "92cd2473b8755f1b83e52e42658b29bf57a845f2d3f4192e64ab3b05e9432c04"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+      "hash": "a65218f2f0271d605d2f64c953129429c7cd94ab4745d613fd5e5f93a57c67c3"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLANNING_MAP_ACTIVATION.json",
+      "hash": "6ba83b57d3caed13b6f80d63738c71dc6396837e741cfcd73e7d784e0a08663c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_OPERATIONS_ACTIVATION.json",
+      "hash": "616e0f357e62d18cbf49e8b603ceb415ca01a24df609dcab374f384f7f6fb88d"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROVIDER_PROCESS_RESOURCE_ACTIVATION.json",
+      "hash": "b95258a2e5aa8a9e60ddf27873629847e9ba4619d544b5a3a44fa596875d32ef"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    },
+    {
+      "path": "Data Doc/GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json",
+      "hash": "2bfb40ea57409e048dc52d889f6a39998debd8813494b34279ab9ec87d1c457a"
+    },
+    {
+      "path": "Data Doc/GOAL_001_REGISTRY_LAYER_RECONCILIATION_EVIDENCE.json",
+      "hash": "bdbccc8c2d795e4627d5a9df7eceafdd406409ec5729c0b27e263a97782133cb"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json",
+      "hash": "00bff67d4b4235e3826134089ee506d65fc401108dd482675b47c4040d197db5"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RETRIEVAL_RETENTION_EVIDENCE.json",
+      "hash": "f5dfbe44d4d6aae249e32de2be140248c2656ed617ac703c404129d76a5fcf9b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json",
+      "hash": "c048c447b06b2a70c397f3065ab6f55658893c1ca73a50fd4bb58ab1a2728395"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
+      "hash": "5f5869b1aee152f1b3a28ec0e2f43db081335dad74441e46c3950b7907534b9f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json",
+      "hash": "08887d861bbac041e4d4e46d0a12700f7b8d5f78306f15e0fdbc12b1b37c8225"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_GATEWAY_OBSERVATIONS_ACTIVATION.json",
+      "hash": "03bed89ec999af80d5fe69d456a0ed256fbaac62fe6d14b296ef1c3984ebaba6"
+    },
+    {
+      "path": "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json",
+      "hash": "55511a9874024d056c5b046edb1b9dadc2501b17ee6ae85016109463f7cc5120"
+    },
+    {
+      "path": "Data Doc/GOAL_001_TELEMETRY_THREAD_CPU_EVIDENCE.json",
+      "hash": "d8126eb18bc8963457924240bcdaaf99d9b424c0ef0fa1fc153d1ae566b7577f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_TOOL_RESOURCE_OBSERVATION_EVIDENCE.json",
+      "hash": "ac420930cd7775c9f0425399dcf1cff451ff4c370953664107b0d4a261d3611e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_VALIDATION_ENGINE_EVIDENCE.json",
+      "hash": "524379a680ae0c2118cfd4e9cb266c8a38f991088f20d462e0a3d84bd60c3713"
+    }
+  ],
+  "statements": [
+    "O Forge conserva a entrega de contexto versionado ao executor Codex, a validação de orçamento e o Bridge limitado ao manifesto e à autorização vigente. A fila usa validação independente e diagnóstico tipado, com recuperação progressiva opcional, limitada e vinculada à decisão anterior. A execução histórica com Codex real e a prova controlada de recuperação são evidências distintas; nenhuma nova operação de provedor externo é alegada. Serviço de execução consome verificações, isolamento, políticas do compilador e consultas de freshness do host, sem mudar as condições de autorização e execução. Portas para executar verificações, isolamento e políticas do compilador; o host liga a mesma implementação de execução. As referências foram reconciliadas com a telemetria de recursos de navegador isolado: contagens e volumes medidos de requisições, amostras de CPU local e maior RSS agregado amostrado, recebidos por campos aditivos no OAM. A prova Chromium e PostgreSQL foi isolada; a migração está presente nos quatro runtimes. Login manual, rede remota e recursos de inferência continuam fora da medição homologada.",
+    "A implementação de entrega preserva o envelope Codex e os exports compatíveis; o contrato do executor e o handle do Bridge foram deslocados para os tipos compartilhados. A evidência operacional MCP anterior conserva seu momento. As ferramentas locais Git/CLI vinculam medição de CPU, maior RSS e operações de I/O ao recibo do subprocesso concluído. O teste real Workspace → Forge confirmou duas medições e três ferramentas; MCP externo continua com validação própria. PostgreSQL e testes de recibos OAM validam tempo e estado de transporte sem detalhes privados. A execução comum trata a indisponibilidade histórica pelo mesmo tipo de erro da porta de leitura, preservando recuperação, autorização e estados. As referências alteradas foram reconciliadas com a política de proteção de recursos isolada em domínio, acesso a arquivos em infraestrutura e redação fornecida por portas de host. Os consumidores de aplicação e Prompts preservam os limites e as decisões existentes. A classificação do adaptador eliminou as 39 dependências inicialmente observadas nas fronteiras; a validação do §46 histórico permanece parcial.",
+    "A execução recebe a observação técnica, histórico do Bridge e gateways assinados por um contrato de composição fornecido pelo host. O adapter mantém os mecanismos existentes e o contexto técnico passou a ser observado por um componente próprio. Os recibos MCP anteriores conservam sua validade histórica. O recibo de recuperação contextual executa somente a inserção. O amostrador periódico mantém a limpeza de 30 dias em lotes de até 1.000 linhas. O ensaio isolado preservou os registros recentes e confirmou zero planos de exclusão na gravação de 100 recibos. Retenção de 30 dias das operações de plugins em lotes limitados, junto às demais medições. Forge normaliza a cobertura assinada anterior e agrega operações de plugin com correlação ao run e Card. Fixture PostgreSQL real comprova a gravação pelo registro e a correlação de operações nativas e remotas, incluindo falha, bloqueio e escopo.",
+    "Além do contrato anterior de leitura de arquivo, o Forge executa oito ações remotas locais com categorias fixas e permissões exatas. O run real de inspeção e dependências registrou recibos sem modelo; falha de inspeção apareceu no OAM. O Forge adicionou recibos opcionais de transporte HTTP dos conectores sem dependência do ciclo de execução Codex. Os gates Core e contratos do host passaram. O recibo lexical armazena CPU opcional de thread, sem alterar identidade de contexto nem proveniência. Forge valida e concatena o novo campo opcional federado, rejeitando chaves indevidas ou duplicadas. 23 testes OAM em PostgreSQL isolado passaram, incluindo CPU observada em fixtures e recibos legados. Histórico de tentativas técnicas agora vincula projeto autorizado e faceta, e escalonamento exige política vigente. Fixture PostgreSQL excluiu tentativa de outro projeto. Planejamento Forge registra o turno confirmado e recebe medições antecipadas sem reabrir turno terminal; interrupção reconhecida em excesso real.",
+    "A execução real de revisão do Card versão 2 concluiu no Forge pelo Luna, após limitar a recuperação e otimizar a verificação de escopo. O escopo de escrita da revisão é vazio e a evidência registrou zero arquivos alterados. O executor Codex gerenciado desativa multi_agent e multi_agent_v2 e usa sandbox somente leitura em ações sem escrita. O MCP externo histórico permanece pendente. A execução obtém filas, memória, leitura/validação de facetas e políticas por portas da composição. O evento de mudança de quadro usa a instância existente pelo novo token. Recuperação e despacho reais em PostgreSQL com executor controlado passaram. O contrato do host expõe filas, leitura operacional, validação de facetas e política; os adaptadores são compostos fora do serviço. A política pura de escopo é compartilhada com o contrato de despacho, mantendo a entrada histórica e a implementação de verificação física. A validação determinística do despacho passa ao contrato Forge. Os testes confirmam fingerprint, idempotência, sincronização e cancelamento.",
+    "O planejamento de cobertura recebe escopo principal ou subetapas, conserva a autorização de leitura e processo e retorna contagens separadas. O broker confirmou 67 requisitos principais e 104 subetapas. A captura de escopo divulga contagem e volume de arquivos resumidos por hash e conteúdo retido, além de duração, respeitando o orçamento de evidência. A fixture de 105 MiB manteve cinco bytes autorizados no resultado e detectou modificação fora da área permitida. Leitor da política de Bridge dos prompts preserva condições de ambiente; o adaptador recebe o contrato comum de abertura. A execução técnica passa a identidade de revisão, agente e projeto de origem para observação de processos, sem alterar autorização ou resultado. A retenção por 30 dias inclui observações do processo local do provedor em lotes limitados. A execução técnica registra o processo local observado e aguarda o recibo, conservando lease, cancelamento e validação de orçamento. Forge agrega três gerações de extensão assinada, declara ausência de novos componentes em fontes anteriores e conserva cobertura original. PostgreSQL isolado confirma atribuição Workspace remota, duplicatas idempotentes, CPU, máximo RSS, ausência explícita e filtro de Card.",
+    "O plano de orçamento captura a etapa utilizada pelas execuções técnicas, turnos de prompts e agentes operacionais. Limites específicos só restringem os limites globais, e o histórico acumulado e os recibos sem medição conservam sua autoridade. A prova focal verifica bloqueio, compatibilidade histórica e estágio do recibo. O teste real em PostgreSQL confirma a soma de CPU, a exclusão de recibos históricos sem medida e o tratamento de zero observado. OAM combina a projeção de recibos PCR, CE, CVM, PCE e catálogo de plugins e indica fontes antigas ou indisponíveis. Fixture PostgreSQL prova projeção dos cinco componentes, filtros e compatibilidade remota. Gateway Forge resolve o projeto mapeado e verifica autorização antes do despacho. O Forge validou e persistiu sete contadores adicionais de assinaturas, provas e relocações. O gateway histórico pode registrar a fase comportamental sem fabricar contagens semânticas. O OAM autenticado verificou a observação completa e a projeção Web oferece nomes específicos. Não houve nova inferência ou invocação MCP nesta revisão.",
+    "A consulta global de observabilidade coleta memória e CPU reais dos quatro processos Node de API; consultas filtradas omitem medidas globais. O Workspace calcula CPU média entre amostras contínuas e taxas médias por conexão, com ausência explícita de medidas. A prova autenticada confirma quatro fontes e sete relações com recibos. Os testes PostgreSQL cobrem totais e amostras conhecidas, incluindo recibos históricos e zero no contador de hashes recalculados. O serviço de execução usa a composição de host de Bridge, captura de descobertas, checkout e escopo sem importação física das implementações. Contrato público inclui portas de contexto e coordenação de workspace. Leitor da política de Bridge dos prompts preserva condições de ambiente; o adaptador recebe o contrato comum de abertura.",
+    "O planejador de revisão OKE agrupa fontes obsoletas por caminho e hashes esperados/observados, mantém versões de referência distintas e retorna apenas metadados. Na observação equivalem 45 referências a 11 revisões de fonte e 775.710 bytes de inventário a 18.145 bytes de plano integral. A ação foi executada por Card técnico sem modelo, com recibo OAM observado e configuração da fixture restaurada. O contrato remoto admite camada proposta apenas na operação de inventário, sob a mesma autorização de leitura e processo; outros formatos continuam rejeitados. ContextBuilder recebe CardContextReader do host e mantém autorização e material capturado. A composição inclui a porta CardContextReader, com SQL preservado na implementação existente. A revisão atualiza as referências de fonte para Core 1.19.275 e Observability 1.0.67 após ampliação da telemetria HTTP. As afirmações funcionais anteriores foram preservadas e o gate de compatibilidade foi aprovado.",
+    "O helper de filtro OAM mantém a assinatura anterior e a classificação das relações com apenas card_id e run_id; as fontes completas solicitam explicitamente os metadados assistivos. A regressão anterior 50430050454 em Forge-OAM foi corrigida e a reexecução PostgreSQL aprovou 18/18 testes OAM, incluindo orçamento interativo pendente sem falso bloqueio. A execução recebe KnowledgeRuntime da porta do host e passa o contrato ao construtor do contexto. A persistência de observações depende dos DTOs de porta, sem importar os provedores de recuperação. A composição de execução entrega o contrato KnowledgeRuntime. A forma de recursos distingue o recibo wait4 do intervalo Linux de um processo persistente e valida valores e estados explícitos. PostgreSQL isolado verifica deltas, RSS máximo de fronteira, ausências, segregação dos contadores de CLI e de turnos interativos.",
+    "O OAM real passou a expor sete contadores de leitura e reutilização dos recibos locais. Na janela de 720 horas houve 621 bytes lidos em três inspeções, 5.298 de 7.626 análises reaproveitadas e 622 de 1.009 observações reaproveitadas. A regressão PostgreSQL preservou escopo e desconhecidos, com quatro fontes disponíveis no OAM. O teste em PostgreSQL valida os totais de CPU e I/O, o maior RSS e a exclusão dos recibos históricos da contagem de amostras. O catálogo autorizado mede fontes visíveis e referências declaradas sem reler arquivos. A resolução utiliza a porta composta no host. Retenção de 30 dias inclui recibos de catálogo PCR e tentativas CE em lotes de até 1000. O host expõe ContextOperationObserver por contrato, separando persistência das regras de contexto. PostgreSQL real comprova sucesso e falha de catálogo/CE, exclusão por escopo e privacidade.",
+    "O PCE separa mudanças de recibo com material revisado idêntico de alterações efetivas de afirmações ou referências. O histórico íntegro fornece hashes exatos ligados aos digests da baseline e observação; duas revisões desnecessárias foram evitadas por host Forge e Workspace, com duas mudanças efetivas preservadas. Fontes indisponíveis continuam a bloquear a conciliação. A execução injeta a porta PLUGIN_REGISTRY; o host compõe ferramentas e executores. A compatibilidade e as verificações de autoridade permanecem nos adaptadores. Testes focados e Core aprovados. O contrato do host depende das interfaces de catálogo e executor em vez do registro concreto. O host do Bridge aceita a porta de consulta ao catálogo sem dependência concreta do Registry; a autorização e o transporte permanecem com os mesmos contratos.",
+    "O Context Compactor preserva material obrigatório e seleções já entregues, preenchendo a capacidade restante com recortes lexicais e ranqueamento semântico autorizado de trechos literais. A prova com modelo local real reduziu um bloco de 955 para 181 bytes estimados; a captura é reaplicada sem novas consultas ao provedor. A telemetria do manifesto persiste oito contadores de volume e método, com escopo filtrado. O requisito 21 foi validado e a cobertura principal avançou para 55/67. PostgreSQL isolado verifica a agregação real de aprovação e impedimento da validação. Validação de configuração entra pelo domínio agnóstico, traduzindo os erros de campos ao contrato HTTP existente e preservando autorização, persistência e estados. As referências foram reconciliadas com as observações de captura e verificação de sessão OLX, separadas das publicações. O navegador dedicado registra apenas contagens e amostras locais, com volumes de autenticação desconhecidos; o probe periódico registra estado valid/expired/unknown e metadados HTTP. A prova real de transporte foi local e a migração 339 está presente nos quatro runtimes.",
+    "O snapshot Forge disponibiliza histórico persistido global de RSS, CPU e I/O e a observação de cache do banco. As consultas filtradas por Card/run ou componente não recebem esses dados globais. Nenhuma alteração na execução ou no contrato MCP foi necessária. Forge acrescentou fontes de telemetria Google/Microsoft, Spider e perdas do coletor. O gate Codex do host passou. A descoberta MCP autorizada foi observada no supervisor histórico e os schemas foram capturados no payload local do provedor. O recibo de ferramenta local pode preservar um resumo numérico validado da tentativa de validação sem alterar o contrato de sucesso ou falha. Forge agrega recibos do Validation Engine correlacionados com Card, run e revisão. PostgreSQL 18 isolado comprovou execução real da ferramenta, recibos históricos, falhas e filtros.",
+    "A verificação PCE recebe prova normativa de registros imutáveis e sugestão local opcional por contrato de execução. A execução e as interfaces de contexto permanecem preservadas; Core e os testes de PCE passaram. A recuperação contextual dos hosts vincula a telemetria ao run quando conhecido e conserva Card, projeto e revisão antes da alocação. A identidade dos manifestos é a mesma. Os recibos de recuperação contextual registram trabalho lexical e vetorial, cache, latência, volume, seleção, requisições e modelo E5. A prova E5 local e PostgreSQL descartável confirmou dois hits de cache e redução de duas para uma requisição na repetição, com impressão digital idêntica. A validação remota aceita seleção limitada de até oito caminhos, mantendo sua natureza de leitura e rejeitando caminhos externos, listas inválidas e vírgulas. Fixture PostgreSQL isolada comprova a agregação de contadores de revisão e relocações, rejeitando contadores inconsistentes.",
+    "A revisão 52 (6ec43306ec1123c2b444eca7b0a9c5597c18806caeb1ce749fb2e63afd71f420) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "9ad2f7ff83b24b36789d9ee9441bd4dc65b8aebbfd84c43552c50f934260c561"
+}

@@ -1,0 +1,686 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "knowledge-reconciliation",
+  "revision": 82,
+  "previousDigest": "75f3b2c3552706a2bfef274726152cfc036234cd597c5155058d415add218928",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-20T11:21:18.109Z",
+  "contentHash": "c8fafd276907430e458d2c2073a6357b5b6f9415223070f00ffb537528fa0b7e",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g001-integration-provider-shared-knowledge-reconciliation",
+    "mode": "implementation",
+    "reviewFingerprint": "cc21037ad6033c32cbff6c3e270c3cd7d5e7cad96b569bfacea2dc49b46e1efb",
+    "reviewedAt": "2026-12-20T11:21:17.899Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "bcbed3d0209957ed23b29774d0d5d878dcabdd27d6cf563f2d33dbf7eebbd3cf",
+    "requirementsHash": "f3b05571f8f85e1a307e784fa189467f088ae54170379285cf2ab84b78fb44c9",
+    "acceptanceHash": "7bb77bf4396ae27ef6fd9b6cc848c3df064176043ed8233d52876be95342be9c",
+    "limitationsHash": "4cf39fea3da10462eceb2e0f55a4ca8a825f89ffcad8c9a5ade36dc1573595b6",
+    "checks": [
+      {
+        "id": "1e45f9c2-3c06-44da-bc19-5332a12d7c0b",
+        "evidenceHash": "36f59639228a6d33221f5576fb815d9014aefc577d025c283f675b557910a47c",
+        "executedAt": "2026-12-20T11:21:17.873Z",
+        "sourceFingerprint": "f7ac3fa6397f160f4ef45a0449d8f5b8ebc7926d85a326f0f06c7a60997f9272",
+        "status": "passed"
+      }
+    ],
+    "commit": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": ".orbit/orbit.yaml",
+      "hash": "c2c62c57fd68845b9124b8adea9d447fd1487d49d568ac76a9155d80284c5625",
+      "previousHash": "c86990dfc815740d9a1ea28c1d8b8f2a381dc211cee353936e0f75e2fd1e55fa",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "README.md",
+      "hash": "9140229529d1cc50509da206929809fad71c848e81849fb515129c5e91f3b039",
+      "previousHash": "9140229529d1cc50509da206929809fad71c848e81849fb515129c5e91f3b039",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "docs/README.md",
+      "hash": "c095dbbd67e8fd348348dedc2e973af50a5a41ee576ade7968f002e1345940ce",
+      "previousHash": "c095dbbd67e8fd348348dedc2e973af50a5a41ee576ade7968f002e1345940ce",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "docs/acceleration/knowledge.md",
+      "hash": "9d40e0921b311a0990f0a4f9702699211c6efb95ae4a369541803a508383494b",
+      "previousHash": "9d40e0921b311a0990f0a4f9702699211c6efb95ae4a369541803a508383494b",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "docs/project/overview.md",
+      "hash": "aba037c1fcd43ac189606ed238c61d25b9595f6fcac142102d748f3d626ebf99",
+      "previousHash": "aba037c1fcd43ac189606ed238c61d25b9595f6fcac142102d748f3d626ebf99",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-cards/src/cards-update.ts",
+      "hash": "690c7229f092103cc512db78002da65560c51915c892199de482a60957d50907",
+      "previousHash": "f2af7d54fe24b37e103feacee47b37bf4fe6824e01e30b495cc96f416c348c04",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/core-version.json",
+      "hash": "2b44c9f58519701d62fb59173f8ea2f2d40f46dad639aa94328b165322d84584",
+      "previousHash": "2b44c9f58519701d62fb59173f8ea2f2d40f46dad639aa94328b165322d84584",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/domain/identifiers.ts",
+      "hash": "f6145769fe2102d2ddacc8eb1095d34c2d0e44f4aef313b2d68a1654c46b0a17",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/agent-resolution-policy.ts",
+      "hash": "ac09a370173eb6a37df989769cbca436a4121a63a35dcd2a68bd9586a35ade7c",
+      "previousHash": "69f0a4686f527c80b72ecde6e55f67db7fe3c1098134b80be5b67b9e29d63513",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/agent-resolution.ts",
+      "hash": "d6853a84c91b6d8b478a0ecbab435855c295470c2b104a3440f17ab14f2ea703",
+      "previousHash": "2a320bbb011af909b9a6a8e96328495ef76b0d6c6e05d34943ea04a5f0736446",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/codex-context-bridge.ts",
+      "hash": "e955c8c6e04e90baaa3020d4eec9470f8b966bfcd941c040101ef66a621fbd42",
+      "previousHash": "9683f3a5439a061d885d6f50370dde5ab9ada8bd6a280ebb576227e130ec04ce",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/codex-executor.ts",
+      "hash": "68b36f8cbd831765be8ca6f753780c90458802f6427676a8e7dff56b276656a5",
+      "previousHash": "7594123eb4f9ee7230ee129ae8eaf060a4ffc721016408b54f69ae1cc3668785",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge-adapter.ts",
+      "hash": "f17029c5e20179b6ddd8fbf207793db6b203159845f3c60fdb289e2b02d4b184",
+      "previousHash": "f17029c5e20179b6ddd8fbf207793db6b203159845f3c60fdb289e2b02d4b184",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge-mcp.spec.ts",
+      "hash": "78fd6d63e395cbd324ce7d95c3ea6560c9a099199c6c3b67a1794e68d4d23791",
+      "previousHash": "78fd6d63e395cbd324ce7d95c3ea6560c9a099199c6c3b67a1794e68d4d23791",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge.ts",
+      "hash": "ce95ddca75ba55058deb1e438687540f0e09cae1f467fd9ffdd0f0d13cadecea",
+      "previousHash": "c19e1ad33ac0b1545436f935224af0d0876e7d94870d79546fb32d61628d348e",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-delivery.ts",
+      "hash": "dedd24ad8a1fa3921ae3f0699744892700cd1ed52a527a5d6ec12d71090ee6aa",
+      "previousHash": "dedd24ad8a1fa3921ae3f0699744892700cd1ed52a527a5d6ec12d71090ee6aa",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/discovery-review-store.ts",
+      "hash": "906d1600b4529354885322761a2b7437aa908aa7947fba0fb8281066304b64ed",
+      "previousHash": "906d1600b4529354885322761a2b7437aa908aa7947fba0fb8281066304b64ed",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution-decision.ts",
+      "hash": "57731b1eeb2655d4c97a64e5009e97ccf6ec44a08e54a2fa460fb32a77c78b49",
+      "previousHash": "e60eb8721e5f935e9767e76ecaa3746f0dd8ad19e8bfaba60a310c7524c8643d",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution-recovery.ts",
+      "hash": "72118ed6e6b9c7290851002606acdcb8ade81410ec0de80255405a132e0ac0c9",
+      "previousHash": "321de9786a72d794eb51edd624fdb08c40aec5a5220844d43d69cf77fb34b2a4",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.controller.ts",
+      "hash": "32f80d5a4ff9b32a2fa1f17547b4f4537c4b6c2ca46f2aaf77f260828e704dc6",
+      "previousHash": "32f80d5a4ff9b32a2fa1f17547b4f4537c4b6c2ca46f2aaf77f260828e704dc6",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.integration.spec.ts",
+      "hash": "9455b0479e965f590ae59daf3f9d9ad36a2518d0f952aca89c74addd869b1c53",
+      "previousHash": "71eff010b5e65d57c881cb5ac05bd426bde78f73d7db88db6631e317839b6cf3",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "4bdeed4fca6b81b7fdb5b68b05b62856d2862f64791538c7ff02bf38a2b2057b",
+      "previousHash": "ce6f0f799a5f35e84a77e4a8e8ba4a667f6a6c02294e262d81a54e47fa0feb31",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-bridge.ts",
+      "hash": "bc8cab22ec86097005de2040794c4a1f16fcab01679e1739ffd240c7699e9e55",
+      "previousHash": "b38c2d0711fdce90374fbc19416fde05f260586610bb3b45a0057aa334d7becb",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-graph.ts",
+      "hash": "737aa23b1c05b60d92942bee8ac6ca092af2f15911e64e13bfe35a0168d76c00",
+      "previousHash": "737aa23b1c05b60d92942bee8ac6ca092af2f15911e64e13bfe35a0168d76c00",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+      "hash": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b",
+      "previousHash": "4b47099404c264cdbd4394b764f447e05018854aea9107c3b75c4daa6a0ee4da",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-lexical.d.ts",
+      "hash": "ae5ba911e5e9ef5ce5b01da1e0bd5fa7a00365e28adb1ea6da9e77c1775040c5",
+      "previousHash": "ae5ba911e5e9ef5ce5b01da1e0bd5fa7a00365e28adb1ea6da9e77c1775040c5",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-lexical.js",
+      "hash": "37b74548b46bddbff95cf2ca4443cd2d7145bde32576dead20782ec8fbbd7eee",
+      "previousHash": "37b74548b46bddbff95cf2ca4443cd2d7145bde32576dead20782ec8fbbd7eee",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-record-contract.d.ts",
+      "hash": "a484b169c91c6b39a8e4f6e75f00cfcccc342db65046f9dc47c770afc82d7f35",
+      "previousHash": "a484b169c91c6b39a8e4f6e75f00cfcccc342db65046f9dc47c770afc82d7f35",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-record-contract.js",
+      "hash": "4ee457cde4dda637fd176eb749289cb859d503d59e4b09e84cdd2f8e611114a5",
+      "previousHash": "4ee457cde4dda637fd176eb749289cb859d503d59e4b09e84cdd2f8e611114a5",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-record-host.ts",
+      "hash": "71968923fb46478aa2f277c74ad03bef8cc28e175f36b5e772725e4e670cc1df",
+      "previousHash": "650d5b3d26bdac065753faa7383773a26bf000ae1d0a265e1882e90cf9528133",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-retrieval.ts",
+      "hash": "086af391e08e9c29a49d10233fb2a44a6b2e0324e8ec7c9642b8050fea75889d",
+      "previousHash": "e9f0540c6c07c71def787c6fb6b09d58ff48b35a2709f601b88b1c87862bf06c",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/model-router.ts",
+      "hash": "c7810b4ab649384fa075f48f82ae28b9b980a77a8417d9556480699c525311f9",
+      "previousHash": "aeb36ea2c02617346525159dbdc41e25416f1a798f0b92812e2f6600db5f6c7c",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/project-registry.ts",
+      "hash": "b0cbdef61c60cf1f47ad408343eb37be134632cf4b8c4586267cbcdc41e0b7be",
+      "previousHash": "a39140ccf0f77d1c4e1c6b8cbf77dd64191a49d33f72476bdba69cf67f05b7f8",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/token-budget.ts",
+      "hash": "cdf2a07a824cfd607e48bc05591406791a485b4e125f19e86e66f20e1f317e8d",
+      "previousHash": "6ef2b1881b7d7e6070df7de92a4c8c2d13b5beaafb826d776cc327c017c1b89c",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai-port.ts",
+      "hash": "1676d0fd4ca0cfee4297a34051756e1f8e51b0771c4340e691b579a38b864da8",
+      "previousHash": "366fc1c2a09680162fd917721e7c52cce3eae7bdfb4aed618915e473944af517",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+      "hash": "24dc145e9141255f9090ba1dc415b63b4b257ee7807136fa4f387748316357a9",
+      "previousHash": "ad2d7be990ef4c9368bce8bcf89f1f099658015e0f4ce28ec51db1f89ee897d9",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/contract.ts",
+      "hash": "58a764eec91f96d476501e805af69d4c11222cfdeaaba1b80ca68fcbbef5d5d6",
+      "previousHash": "fb88e43ff863f742ee38045690542aeafad475caf62f5db0bc3a55439bf6e4fa",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/ports/knowledge-record-access.ts",
+      "hash": "59c40650b438b8b87eace1c1a4765f068ce010c57517d588bacf7bc617275274",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "d86586785b57b39837f7ea6a8eef5bab22042c6d4603febd5aaa34fddb2acb7e",
+      "previousHash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/product-native-observability.ts",
+      "hash": "e547122189fc191582fd26bff9673230ca96fe005691cd3d99aca8048c70ab2b",
+      "previousHash": "696077f3854e6d908e28a3f841341aa55b0ab0b3d47da6e3750ce5c15ebf6852",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/sql/migrations/320_operational_agents.sql",
+      "hash": "d3bbe6740b3ee1dc79354755a6c170ad4a5e03e1848dd01bd66483d9732d8f56",
+      "previousHash": "d3bbe6740b3ee1dc79354755a6c170ad4a5e03e1848dd01bd66483d9732d8f56",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/sql/migrations/322_operational_agent_domain_events.sql",
+      "hash": "26d8bbd32ed670d186c946f201e47834c14de4cd6c2c2700b5cc3202a2a0c6e4",
+      "previousHash": "26d8bbd32ed670d186c946f201e47834c14de4cd6c2c2700b5cc3202a2a0c6e4",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/sql/migrations/323_prompt_turn_usage.sql",
+      "hash": "c8a5a8a03651fa37ead0470c2b32e2fbc121f7839f54eef4fedbe2fbf868b8ae",
+      "previousHash": "c8a5a8a03651fa37ead0470c2b32e2fbc121f7839f54eef4fedbe2fbf868b8ae",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/assistant-engine.ts",
+      "hash": "7198a36b7dd544b7ed9154666d1b7a8db9252ae90d866f14506fadb6c6b8c0b2",
+      "previousHash": "7198a36b7dd544b7ed9154666d1b7a8db9252ae90d866f14506fadb6c6b8c0b2",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+      "hash": "e24a19eac519824a88c5952f5e19e7aba08ae0fe84de860ecc90f21978add463",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-policy.ts",
+      "hash": "acc3d5f78f9c36fdd2b1bfa97e5cf0d6be07cb49a7995a7ba659ac8f8df9750e",
+      "previousHash": "12be36136ea72f7b1efc1b9add6e033cc38353b129540eabc5819154c41db48c",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/operational-agent-events.ts",
+      "hash": "0274e131aec0d104acab8c9f9d9e030db115d4b8f9f71a1797b14d84a3d2a485",
+      "previousHash": "0274e131aec0d104acab8c9f9d9e030db115d4b8f9f71a1797b14d84a3d2a485",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/operational-agent-host.ts",
+      "hash": "a98b3c2e87cfa28bc0121a2c8d9abe5b03f0b0fcc7f97ecd77a0d994373012fc",
+      "previousHash": "de8a03566e440810454043130a68a912e4183ba24257a4a087a21cca5a8ebb80",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/operational-agents.ts",
+      "hash": "a2f8070048a9bd5d2923f815b3f23aa2bff136bec342c15cc34b6848b123aafd",
+      "previousHash": "1bfe9bfe5a6481fe4f4c6c4333d6bfebdfbca9e53fea52963f50605d6ee356f5",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/prompts.plugin.ts",
+      "hash": "e3807546f2ad39d4418d8c75cf999fc26f7194df8f50fa0db74ecc6e6f8663f4",
+      "previousHash": "e3807546f2ad39d4418d8c75cf999fc26f7194df8f50fa0db74ecc6e6f8663f4",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-ui/src/components/operational-agent-configurator.tsx",
+      "hash": "16ecf98d62d25e1fb1642e4c56718107b2adf6b723a387fec26f9cc5c8d2b093",
+      "previousHash": "2dcc07f6824e76f9341fd2057b58b09d77823f4ac11172eac70f98f55c002edc",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-ui/src/components/operational-agent-manager.tsx",
+      "hash": "fced142632e356c0ce367e29452606b08981be464717a8427bd03b9f820dcdd8",
+      "previousHash": "6a8459ecdffef3713398abad7afe15380f7ef39c5ad8a56edb04508358e5215c",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/generate-diagrams.mjs",
+      "hash": "5f687267e3e2f663f75ac712e9ccc36da474ead674e321943c498b0e1038935b",
+      "previousHash": "cee8e8f44a163b0a24671555dc59827ee3a76c9c7b48a48f34b9e3f70e086bc4",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "hash": "1c9710d73be32bc9d5ece79f3fdfdc3e309524819e7d208a42f7d5e54689e4b2",
+      "previousHash": "c2e77e8f3b3eb54d35561c398ad2295a990fe502b411d5ed12c922dbe284d8a7",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/catalog.mjs",
+      "hash": "6ef9def1e136a4fd4b3dd8a84c3535d98e5af02ad4271681245269f05af4cbc5",
+      "previousHash": "9f3d4610638046714bf884b156fed719d43289a134adbfd76eaac6546e3704b5",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/cli.mjs",
+      "hash": "0d1efa8fb31f4d5856fc764f6c14a91c9d6688421133b901aab63753ea5fdc94",
+      "previousHash": "111e21e2d27a5eb053a6fbb1ed257700fc818d432bddb43fe60098cea0706687",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/consistency.mjs",
+      "hash": "6c30715af3341aae99e08ee7774ac439402cb16d36a4c508225a633bce20206d",
+      "previousHash": "6c30715af3341aae99e08ee7774ac439402cb16d36a4c508225a633bce20206d",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/desired-state.mjs",
+      "hash": "f515cec7045d3833fd5022ed39d41588060486431e28116f40e243bf20b50bee",
+      "previousHash": "c9429858c53ccca778cddf7f65be4222c956b5c7480cb320668e6d8eca780251",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/domain-model.mjs",
+      "hash": "1bbb0535776cb253cf4b673e338f370251b3998099da56f6b7c3e41b0e8f8fb0",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/dsr-dispatch.mjs",
+      "hash": "1e10c4c2d9d3fab37240fbb145df614d63e11ea742c5372fbd2eab01843b04b5",
+      "previousHash": "1e10c4c2d9d3fab37240fbb145df614d63e11ea742c5372fbd2eab01843b04b5",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/evals.mjs",
+      "hash": "003744053ea853d3fd3d58e5ff94e26319a6d24251e76f26660cd7ab7dd1a3b3",
+      "previousHash": "003744053ea853d3fd3d58e5ff94e26319a6d24251e76f26660cd7ab7dd1a3b3",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/evals.test.mjs",
+      "hash": "f7e03e10422062ad109781c6e23cbf125d195cab6a9f7a5adf74764ba77abd05",
+      "previousHash": "f7e03e10422062ad109781c6e23cbf125d195cab6a9f7a5adf74764ba77abd05",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/generate.mjs",
+      "hash": "270aaba24292a922c73b10f6d64e781f2ef52509325583d1803078e5d2549c18",
+      "previousHash": "abe6a1451ed3cabc49e1388b9a9c3d6e2ea56f6491c9820591253fd31dc43e45",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/integration-gate.mjs",
+      "hash": "fc523ba17542527a3f42bd5b3f7d698139adcdf05687f88dfa88dedc7b8b3c39",
+      "previousHash": "11101af0a8e5c405b7a0d25eba4249a4b1ce85d76ca3bc7798b43cc64140a04a",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/knowledge-bank.mjs",
+      "hash": "ee2e9a4033caa818b2562faab85abd7c88110338d6a8c84db640b457a878080b",
+      "previousHash": "3e2d908d5c09e3e5da0c3e4cf67be1ca0cce4a9cb405580defb6670d1fc6ce70",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/knowledge-impact.mjs",
+      "hash": "b36ab0d404498b5f7ecccd275f3fd0a8cf91173f0ec2acd8ee5ed9090dac0c49",
+      "previousHash": "36af8f48e2c8687b658dd8299c425ecfd112600448f99c2916c7376c0553245b",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/knowledge-reconciliation.mjs",
+      "hash": "ba6bf02d89fb7d8b8871212e60d41c77b6a85038ff1122f19ad4b1112d05c2d6",
+      "previousHash": "b001c55f5308dfc87b3442e9c0d811e67fd45860b3448a495c0148c2fbb426eb",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/knowledge.mjs",
+      "hash": "889989a2dc2a77e1d1b89818fc5a5a4b27967cb706d175665c607413b02f676d",
+      "previousHash": "81b7628d371ca85e52f925b1361cbe8fc3c5b6780b3df31b31674da445d168fa",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/plugin-state.mjs",
+      "hash": "34c02ff2b94cdb21e1f296a5b604d1a735dae4eabcb77563afe97a57f2decc69",
+      "previousHash": "26e1ec452c4667681adf1408dfa2368ff862fdbe7d66e77f0d419b45407a5eac",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/predicate-diff.mjs",
+      "hash": "aa62fcf07e353d821e110950a35eab706e5f056c10a83c935ef39b6a0356e383",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/preflight.mjs",
+      "hash": "b91258f9b2f473f188f771e734ca902dfb75d6f5de579407171aed2df6f19754",
+      "previousHash": "8b7ce74c326329f513c0920792d705f4873c7c6a6d725208612577648095218e",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/regression.mjs",
+      "hash": "4a2ec8e0c1e6fcbb334cb5737cbd2eb4686485b3bfe69880ea9d763ff97332af",
+      "previousHash": "4a2ec8e0c1e6fcbb334cb5737cbd2eb4686485b3bfe69880ea9d763ff97332af",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/verify.mjs",
+      "hash": "e04ec5e4c9c9668d6c77f58b9ceb4cd5664cf14cfb15d163239d899fa45a77f0",
+      "previousHash": "242479d4509ad3a6e5b5e68298ec8d78541be307dfb04225471878e17b76f4dc",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/workspace-config.mjs",
+      "hash": "a4679ca61ed6005e6009d70f2ed5882254096c02da37ea70cbaa177020046ed8",
+      "previousHash": "a4679ca61ed6005e6009d70f2ed5882254096c02da37ea70cbaa177020046ed8",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_PROVIDER_COVERAGE_ACTIVATION.json",
+      "hash": "9a30e534906802904e01aec1354e3e9aab6b73f2e8d4a6f894dd575516dc9889"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OAM_SOURCE_LATENCY_EVIDENCE.json",
+      "hash": "f13ac9c33c05dff79df1b37dc02513fa0da9c6c8af2a25681e4e26fe01e9040b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OLX_SESSION_OBSERVATIONS_ACTIVATION.json",
+      "hash": "276ee32b7fead18231725860e84d78b2c36d51c882bdd6aeed3bc4a6b2dede0c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json",
+      "hash": "d5f971288c7092dbe197e90e62976a7cb460d1cfc9c7f32cc4d7784bab41616e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_GATE_RECEIPT.json",
+      "hash": "168186aeb49e321f3b459c43dc9e6e6c84b0cb8c58bcd03dc17e1232d2f1f9ee"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCE_KNOWLEDGE_EQUIVALENCE_EVIDENCE.json",
+      "hash": "92cd2473b8755f1b83e52e42658b29bf57a845f2d3f4192e64ab3b05e9432c04"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+      "hash": "a65218f2f0271d605d2f64c953129429c7cd94ab4745d613fd5e5f93a57c67c3"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLANNING_MAP_ACTIVATION.json",
+      "hash": "6ba83b57d3caed13b6f80d63738c71dc6396837e741cfcd73e7d784e0a08663c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json",
+      "hash": "fad6045a364f82e97e6440ae30bfdb0a46f32b58966b2fac1ea7d0a39ee5ad93"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_OPERATIONS_ACTIVATION.json",
+      "hash": "616e0f357e62d18cbf49e8b603ceb415ca01a24df609dcab374f384f7f6fb88d"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json",
+      "hash": "1cc2bf8e4251c2ee3479809b20f0c08d960a47c6ab99c9b167ab42e59ce2f46e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_CARD_LAYER_ACTIVATION.json",
+      "hash": "6eb7b13df78fe7e733e481517e065db9604ab28be113fa05b6a1953a15306e89"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROVIDER_PROCESS_RESOURCE_ACTIVATION.json",
+      "hash": "b95258a2e5aa8a9e60ddf27873629847e9ba4619d544b5a3a44fa596875d32ef"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_FUNCTIONAL_KR_RECEIPT.json",
+      "hash": "e69480338941bd4944856db02c8ddbea7221e3e699d69251060892e39b54e518"
+    },
+    {
+      "path": "Data Doc/GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json",
+      "hash": "2bfb40ea57409e048dc52d889f6a39998debd8813494b34279ab9ec87d1c457a"
+    },
+    {
+      "path": "Data Doc/GOAL_001_REGISTRY_LAYER_RECONCILIATION_EVIDENCE.json",
+      "hash": "bdbccc8c2d795e4627d5a9df7eceafdd406409ec5729c0b27e263a97782133cb"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json",
+      "hash": "00bff67d4b4235e3826134089ee506d65fc401108dd482675b47c4040d197db5"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json",
+      "hash": "c048c447b06b2a70c397f3065ab6f55658893c1ca73a50fd4bb58ab1a2728395"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
+      "hash": "5f5869b1aee152f1b3a28ec0e2f43db081335dad74441e46c3950b7907534b9f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json",
+      "hash": "08887d861bbac041e4d4e46d0a12700f7b8d5f78306f15e0fdbc12b1b37c8225"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_DIFF_EVIDENCE.json",
+      "hash": "80905dc4c72ee90e21d0a5e584eb4dd6df379abfa445be144bc5a1367dcfa20b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json",
+      "hash": "55511a9874024d056c5b046edb1b9dadc2501b17ee6ae85016109463f7cc5120"
+    },
+    {
+      "path": "Data Doc/GOAL_001_TELEMETRY_THREAD_CPU_EVIDENCE.json",
+      "hash": "d8126eb18bc8963457924240bcdaaf99d9b424c0ef0fa1fc153d1ae566b7577f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json",
+      "hash": "5c1cb8930d83573eb41627c357ef8480b520f31d693a017cf61e5216d42d3640"
+    },
+    {
+      "path": "Data Doc/GOAL_001_VALIDATION_ENGINE_EVIDENCE.json",
+      "hash": "524379a680ae0c2118cfd4e9cb266c8a38f991088f20d462e0a3d84bd60c3713"
+    }
+  ],
+  "statements": [
+    "O OKE conserva registros versionados por escopo e revisão e revalida hash, fonte, autoridade e concessão antes de fornecer as declarações. As quatro fontes funcionais têm 46 regras revisadas e o Workspace está na revisão 16, com demais produtos na revisão 15. O Registry atual e a atualização do scaffold reutilizam as fontes versionadas e a revisão explícita; a regressão do fingerprint final é uma evidência separada. O planejamento interativo Forge passou a usar o TBM na etapa interactive-planning, validando a estimativa textual visível e registrando diferenças de totais cumulativos do protocolo App Server com referência de thread e turno. Ausência de baseline permanece desconhecida, e consumo excedido solicita uma interrupção única. O gateway foi testado com transporte simulado; a medição de uma conversa real continua pendente. O helper de filtro OAM mantém a assinatura anterior e a classificação das relações com apenas card_id e run_id; as fontes completas solicitam explicitamente os metadados assistivos. A regressão anterior 50430050454 em Forge-OAM foi corrigida e a reexecução PostgreSQL aprovou 18/18 testes OAM, incluindo orçamento interativo pendente sem falso bloqueio. Os dois carregamentos calculados do runtime-health usam declarações compartilhadas com o analisador, com cinco candidatos válidos e zero chamadas observadas sem candidato. São arestas conservadoras de configuração, sem afirmar execução eager. O impacto selecionou runtime-health.test.mjs. Agente, roteador e decisão importam identificadores da fonte pura; a regra de registro, seleção e roteamento mantém sua semântica. Projeto e backup consomem capacidades puras. Os catálogos mantêm referências de fonte revisadas. O PCE separa mudanças de recibo com material revisado idêntico de alterações efetivas de afirmações ou referências. O histórico íntegro fornece hashes exatos ligados aos digests da baseline e observação; duas revisões desnecessárias foram evitadas por host Forge e Workspace, com duas mudanças efetivas preservadas. Fontes indisponíveis continuam a bloquear a conciliação. O Context Compactor preserva material obrigatório e seleções já entregues, preenchendo a capacidade restante com recortes lexicais e ranqueamento semântico autorizado de trechos literais. A prova com modelo local real reduziu um bloco de 955 para 181 bytes estimados; a captura é reaplicada sem novas consultas ao provedor. A telemetria do manifesto persiste oito contadores de volume e método, com escopo filtrado. O requisito 21 foi validado e a cobertura principal avançou para 55/67.",
+    "A consulta do impacto de registros revisados foi extraída do orquestrador para um módulo somente leitura, com reexports compatíveis. O CLI de verificação usa funções comuns de observação e execução; os ciclos entre catalog, consistency, knowledge e verify foram eliminados. A referência declarada de package.json pode ler até 1 MB para omitir somente lista mecânica orbit.files. O hash integral continua exigido, inclusive mudanças de projeção não contidas no material compacto. O processo da CLI captura getrusage no início da operação e antes de publicar a observação. O pico vale desde o início do processo. A execução obtém filas, memória, leitura/validação de facetas e políticas por portas da composição. O evento de mudança de quadro usa a instância existente pelo novo token. Recuperação e despacho reais em PostgreSQL com executor controlado passaram. O Memory Engine aponta ao caso de uso canônico, e a projeção atual representa 25 fluxos. O snapshot de faceta de desenvolvimento é contrato de domínio, com os critérios e recibos preservados. A revisão atualiza as referências de fonte para Core 1.19.272 e Observability 1.0.63 após ampliação da telemetria HTTP. As afirmações funcionais anteriores foram preservadas e o gate de compatibilidade foi aprovado.",
+    "Na conferência de publicação, foram removidas exclusivamente linhas em branco finais do módulo de impacto. A identidade dos bytes restantes foi verificada e a auditoria confirmou zero ciclos estruturais. Os recibos de recuperação contextual registram trabalho lexical e vetorial, cache, latência, volume, seleção, requisições e modelo E5. A prova E5 local e PostgreSQL descartável confirmou dois hits de cache e redução de duas para uma requisição na repetição, com impressão digital idêntica. A telemetria tem retenção operacional de 30 dias isolada dos manifestos e dados de negócio; as regras de seleção e autorização histórica permanecem verificadas. O serviço de execução usa a composição de host de Bridge, captura de descobertas, checkout e escopo sem importação física das implementações. Protocolo, política e limites usam contrato público com os mesmos valores. A execução comum trata a indisponibilidade histórica pelo mesmo tipo de erro da porta de leitura, preservando recuperação, autorização e estados. O registro recebe a porta de leitura de conhecimento e usa o mesmo leitor para referências declaradas e revalidação. Recuperação corrente, histórica e grafo funcional usam o leitor fornecido pelo registro; a regressão verifica conteúdo injetado e recusa de alteração. O adaptador conserva validação de registros, histórico, grafo e revalidação, expondo a composição pelo contrato de leitura. Os recibos de orçamento e uso interativo pertencem à porta de IA; seus formatos permanecem compatíveis. Codex implementa e reexporta os tipos públicos de orçamento e uso interativo, com correção de importação residual. As fixtures compõem explicitamente o mesmo leitor de registros do host.",
+    "A fábrica de persistência editorial é fornecida pelo host, preservando as guardas transacionais e o erro público. A suíte em PostgreSQL descartável confirmou 58 provas; as fontes categorizadas do PCR conservam a proveniência das revisões. O DSR utiliza a intenção explícita de instalação, permite verificar estado local via --live-health e consome o veredito operacional do PSR sem substituir o registro estático. A especificação V22 observada retornou zero divergências. O ponto de entrada CLI inicia a leitura de CPU sob solicitação de observação de impacto, estado ou conhecimento. O cálculo evita atribuir o consumo do banco, APIs ou subprocessos. O catálogo autorizado mede fontes visíveis e referências declaradas sem reler arquivos. A resolução utiliza a porta composta no host. O contrato de OAM reconhece o Validation Engine, inclusive classificação determinística das observações CLI do Forge. Os comandos core verify, check e verify aceitam ator explícito para telemetria e medição de recursos do processo. As verificações selecionadas mantêm a reutilização de recibos íntegros e publicam resultado observado quando autorizado.",
+    "A ação local efficiency reaproveita o registro cumulativo e a unidade bytes. As revisões funcionais e arquiteturais preservam as fontes com hashes e a revisão histórica. A gramática normativa da comparação usa categoria, autoridade, ordem e referências idênticas. A versão atual permanece vinculada à evidência do manifesto. A sugestão local opcional lista relações entre afirmações não resolvidas, sem conferir autoridade de revisão. Catálogos e registro estrutural reconciliados com contratos ampliados. Evidências distinguem métricas de fixture e leituras reais vazias. Core 1.19.219 mantém o contrato anterior de assistência e adiciona o resultado opcional do pedido de interrupção ao recibo interativo. O estado registrado não substitui o evento terminal. PSR e DSR recebem observação conhecida de leitura por fonte com formato validado. O contrato reconhece as operações de plugins como componente próprio, preservando os componentes já versionados. O gate de fronteiras verifica imports locais que não resolvem nas projeções físicas. Prompts 1.0.54 recebe portas de execução do host e repositórios de execução/revisão; as transações e fencing preservam admissão, retomada, publicação e progresso agrupado. São comprovados seis cenários em PostgreSQL descartável com provedor sintético, incluindo revisão registrada sequencial e preservação da execução principal. O inventário arquitetural abrange 4693 nós e registra 74 grupos e 241 ocorrências de responsabilidades pendentes; seis grupos a menos que o checkpoint anterior. Importações locais, ciclos e fronteiras classificadas passaram no gate.",
+    "O modelo de domínio é versionado com hash, e a geração materializa contratos, fixtures e manifesto de fonte. A conciliação atual preserva o run de memória, o CI aprovado e a trilha de evolução. O cálculo de orçamento cumulativo aceita histórico explícito para planejamento interativo. O Core e a verificação de contratos compartilhados passaram. As referências de agentes e de catálogo foram revisadas e os hashes de fontes atualizados após a migração AST. A análise de encaminhadores puros exige destinos de responsabilidade uniforme. A execução recebe KnowledgeRuntime da porta do host e passa o contrato ao construtor do contexto. O transporte usa o tipo de resultado do módulo de aplicação. A busca dinâmica preserva o mesmo cache e o mesmo adaptador de observação e ranqueamento usados pela recuperação inicial. A preparação da recuperação recebe o motor, o ranqueador e a coleta de observações por contrato. A fachada de recuperação mantém a classe existente e fornece o motor lexical ao caso de uso. O registro arquitetural aponta para os casos de uso e projeta seus vínculos.",
+    "A conciliação de Cards Base foi registrada com contrato comum, hashes de projeção, testes dos quatro hosts e evidência de execução local do Rumo. Os adaptadores federados continuam expondo somente metadados de conhecimento revisado. A extensão independente de recursos e cache não grava ou transmite corpos de conhecimento, prompts nem credenciais. O catálogo funcional dos quatro runtimes foi atualizado com rotas Trello observadas e registro de dependência Cards. A resolução estática de reexportações detecta o registro pela fachada canônica. As revisões preservam a proveniência anterior. A execução injeta a porta PLUGIN_REGISTRY; o host compõe ferramentas e executores. A compatibilidade e as verificações de autoridade permanecem nos adaptadores. Testes focados e Core aprovados. O OAM classifica como determinísticas as observações de validação nativa e CLI com identidade própria. A CLI fornece os mesmos contadores a ferramentas internas e observações assinadas, mantendo cache e verificação. As referências alteradas foram reconciliadas com a política de proteção de recursos isolada em domínio, acesso a arquivos em infraestrutura e redação fornecida por portas de host. Os consumidores de aplicação e Prompts preservam os limites e as decisões existentes. A classificação do adaptador eliminou as 39 dependências inicialmente observadas nas fronteiras; a validação do §46 histórico permanece parcial.",
+    "DA e PCE reconhecem a proveniência declarada do modelo de domínio, propagam impacto para os artefatos gerados e consumidores estáticos e sinalizam hashes divergentes para análise. A fixture confirma seleção localizada, e a revisão semântica permanece explícita. Os documentos configurados para review-code são verificados por hashes durante captura e despacho; mudanças de cadastro impedem revisão. A recuperação do resultado conserva identidade e evidência da etapa. A colaboração recebe o executor e os tipos do contrato público de IA. Codex implementa as portas de IA e mantém aliases dos tipos públicos anteriores. A política de Prompts consulta o contrato de catálogo de modelos de Core. Agentes operacionais recebem UntrustedTextAssistance, com catálogo, disponibilidade e geração de texto. O controlador dos agentes injeta AI_UNTRUSTED_TEXT e preserva as verificações de autorização do host. Validação de configuração entra pelo domínio agnóstico, traduzindo os erros de campos ao contrato HTTP existente e preservando autorização, persistência e estados. A rejeição de segredos e normalização de listas são regras comuns, sem depender do registro de projetos. A interface antiga continua exportada. Consome o store comum para histórico de orçamento e registro de uso, preservando os recibos por turno. Fachada compatível das funções de planejamento agnóstico e persistência SQL; os consumidores normais usam diretamente os responsáveis.",
+    "O plano de orçamento captura a etapa utilizada pelas execuções técnicas, turnos de prompts e agentes operacionais. Limites específicos só restringem os limites globais, e o histórico acumulado e os recibos sem medição conservam sua autoridade. A prova focal verifica bloqueio, compatibilidade histórica e estágio do recibo. O inventário declara cópias de texto equivalentes no mesmo caminho por SHA-256 e exclui projeções já registradas. Doze fontes canônicas governam 33 alvos com bytes preservados; a redução de pontos de manutenção da amostra é 63,64%. O broker lê somente cópias no projeto autorizado e as restantes exigem revisão de propriedade. A extensão versionada de evidências integra os cinco componentes e mantém agregados legados; validação estrita de contadores e escopo. Inventário de ciclos pode produzir recibo PCE por ator autorizado. Fonte assinada de Rumo e Gastro fornece extensão versionada, limitada aos componentes aplicáveis. CLI documenta inventário com observação por ator autorizado. As referências foram reconciliadas com a telemetria de recursos de navegador isolado: contagens e volumes medidos de requisições, amostras de CPU local e maior RSS agregado amostrado, recebidos por campos aditivos no OAM. A prova Chromium e PostgreSQL foi isolada; a migração está presente nos quatro runtimes. Login manual, rede remota e recursos de inferência continuam fora da medição homologada.",
+    "O registro atualizado apresenta o DSR implementado, com prova de reconciliação V6 e replay em quatro ambientes observados, sem ações necessárias. O grafo publicado e servido pelo Workspace contém 125 componentes, 247 relações e 25 visões, com as evidências atuais de orçamento, conciliação e dependências. O PCE recebe o digest da análise com provas e fila de revisão; a ferramenta de validação expõe contagem completa e amostra limitada dos símbolos, preservando rastreabilidade. Efeitos complexos conservam estado de revisão. A CLI reutiliza trechos de fontes com hash atual conferido. A atualização parcial informa ao SQLite qual era a geração do índice anterior e preserva a reclassificação de escopo. A projeção reutiliza os hashes dos trechos do documento intacto quando a transação confirma a geração anterior do índice e o escopo. Em cinco pares de ensaios, foram recalculados 3 de 2.700 hashes e os inventários e as buscas permaneceram iguais. CLI expõe planning-map para auditoria e conciliação idempotente. DSR compara o requisito explícito de alinhamento e propõe inspeção em divergência. O caminho aprovado de configuração nativa é reutilizado na inspeção e publicação do mapa. PSR inspeciona o mapa explícito em leitura e diferencia divergência ativa, alias obsoleto e indisponibilidade.",
+    "A consulta global de observabilidade coleta memória e CPU reais dos quatro processos Node de API; consultas filtradas omitem medidas globais. O Workspace calcula CPU média entre amostras contínuas e taxas médias por conexão, com ausência explícita de medidas. A prova autenticada confirma quatro fontes e sete relações com recibos. O inventário identifica módulos exclusivamente de tipos e agrupa 1.495 ocorrências sem papel identificado em 453 grupos de responsabilidade por projeção verificada (69,7% menos locais de revisão). A ferramenta local retorna o grupo dentro do escopo autorizado; o papel das implementações mistas requer avaliação. Serviço de execução consome verificações, isolamento, políticas do compilador e consultas de freshness do host, sem mudar as condições de autorização e execução. Identidade declarativa do runtime e prompt arquitetural separados do adaptador HTTP, preservando o escopo e hashes de fonte. A política histórica usa parser de ambiente explícito e identidade própria do runtime; seleção e autorização preservadas. Falha de verificação usa o mesmo tipo compartilhado no domínio, sem dependência do runner. CoreCompatibility pertence ao contrato puro de domínio; o registro conserva o contrato e a leitura de versão do host.",
+    "O planejador de revisão OKE agrupa fontes obsoletas por caminho e hashes esperados/observados, mantém versões de referência distintas e retorna apenas metadados. Na observação equivalem 45 referências a 11 revisões de fonte e 775.710 bytes de inventário a 18.145 bytes de plano integral. A ação foi executada por Card técnico sem modelo, com recibo OAM observado e configuração da fixture restaurada. O registro estrutural inclui novas ligações de componentes e o catálogo funcional dos quatro runtimes está atualizado. A revisão do conhecimento conserva evidências de fixtures e a observação real de disponibilidade. OAM normaliza CPU síncrona lexical e JSON em microssegundos e usa resourceCounters aditivo no contrato federado; recibos legados retêm valores desconhecidos. Medição opcional delimita preparação lexical síncrona, antes de seleções autorizadas assíncronas; fingerprint preservado. A projeção assinada separa resourceCounters para preservar interoperabilidade com a versão anterior. Histórico de tentativas técnicas agora vincula projeto autorizado e faceta, e escalonamento exige política vigente. Fixture PostgreSQL excluiu tentativa de outro projeto. Evidência de capacidade anterior exige o mesmo hash da política atual; o catálogo real e o provedor real foram usados no segundo run após falha sintética controlada.",
+    "A análise de impacto e o inventário reutilizam a inspeção sintática de chamadas import e require calculadas e retornam localização e contagem. Os dois pontos fora de testes encontram-se em runtime-health. A seleção de testes continua sujeita a dependências indiretas e efeitos de execução. O CLI preserva os 23 comandos e 18 módulos, com carregadores preguiçosos de importações literais reconhecidas pelo analisador; 18 arestas foram acrescentadas e os gates de ciclos e fronteiras passaram. A indexação verifica o conteúdo e o escopo das fontes em cada execução. Quando a sequência de documentos permanece igual, preserva o índice JSON e reaproveita a projeção SQLite atual. A fixture preservou o resultado da consulta e reduziu a mediana de tempo em 23,27%. A verificação da projeção SQLite usa o mesmo carimbo de arquivo, a assinatura de escopo e os metadados de inventário. Projeções ausentes ou defasadas seguem a atualização transacional. A execução técnica passa a identidade de revisão, agente e projeto de origem para observação de processos, sem alterar autorização ou resultado. O OAM classifica processos do provedor como assistidos e valida contadores de CPU, I/O e máximo de RSS, mantendo medições ausentes explícitas. O revisor recebe a identidade autorizada do turno para correlação de processo local, preservando o manifesto e recibo de orçamento. A porta de execução de prompt admite contexto de observação opcional, com compatibilidade dos chamadores. O serviço Codex observa o processo CLI real, inclusive retries de sessão e assistência, sem guardar material de entrada ou saída na nova tabela. A medição de app-server persistente permanece pendente. A execução técnica registra o processo local observado e aguarda o recibo, conservando lease, cancelamento e validação de orçamento.",
+    "A assistência textual genérica usa o TBM por etapa assist-text e assist-untrusted-text, com estimativa textual, reserva e recibo de turnos completos/parciais. Políticas são configuráveis no ambiente e a ausência de consumo retorna desconhecido. A migração 327 preserva linhas antigas. Os turnos interativos do app-server ainda exigem conciliação. A agregação OAM de Forge, Workspace e Rumo integra recibos de assistência por janela e filtros. Cada fixture PostgreSQL observou três operações, uma medida, uma sem uso por bloqueio prévio e uma desconhecida bloqueada. As fontes operacionais ficaram disponíveis; Gastro não monta a assistência. ContextBuilder recebe CardContextReader do host e mantém autorização e material capturado. Preview avalia o mesmo inventário em lote, com propagação hipotética das reexportações; o gate real conserva o papel anterior. CLI aceita um plano de papéis ou uma camada proposta para um arquivo, em leitura somente. O OAM valida os contadores do app-server persistente e registra máximo das duas amostras de RSS distinto do pico de um processo concluído; janelas sobrepostas permanecem sem medição.",
+    "A assistência documental Rumo OLX recebe sete parágrafos pertinentes do contrato canônico revisado. O perfil explícito é aceito apenas no runtime Rumo e para texto documental sem ferramentas. Mudança de hash do contrato retorna automaticamente à política integral. A fixture entregou o mesmo pedido com 39.901 e 4.056 bytes, redução de 89,83%, sem medir tokens reais ou qualidade de modelo. O orçamento registra hashes e bytes da política entregue. O DA comprova decisões puras de switch literal e comparações com parâmetros finitos. A observação real dos cinco arquivos encaminhou nove símbolos à revisão. O diagnóstico MCP compartilhado registra eventos iniciais de forma limitada e redigida. A colaboração real mediu dois recibos cumulativos. A descoberta MCP autorizada foi observada no supervisor histórico e os schemas foram capturados no payload local do provedor. O diagnóstico de descoberta trata fragmentação de chunks e limita a exposição; a invocação real pelo modelo histórico permanece sem comprovação. As referências foram reconciliadas com as observações de captura e verificação de sessão OLX, separadas das publicações. O navegador dedicado registra apenas contagens e amostras locais, com volumes de autenticação desconhecidos; o probe periódico registra estado valid/expired/unknown e metadados HTTP. A prova real de transporte foi local e a migração 339 está presente nos quatro runtimes.",
+    "A revisão 81 (75f3b2c3552706a2bfef274726152cfc036234cd597c5155058d415add218928) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "62628c620128f9cf7ecfd32c87eb727cc00ee5a41818eba67cf218b216972593"
+}

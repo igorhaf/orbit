@@ -1,12 +1,12 @@
 import type {PluginRegistryPort} from '../ports/plugin-registry';
-import {PluginNotifications} from '../plugins/notifications';
+import type {PluginNotificationPublisher} from '../ports/notification-delivery';
 import {ExecutionInput,ExecutionResult,Executor} from './types';
 
 export class PluginActionExecutor implements Executor {
   readonly id='plugin';
   readonly name='Actions de plugins';
   readonly actions=[{id:'execute',name:'Executar actions configuradas',permissions:[]}];
-  constructor(private readonly plugins:PluginRegistryPort,private readonly notifications?:PluginNotifications){}
+  constructor(private readonly plugins:PluginRegistryPort,private readonly notifications?:PluginNotificationPublisher){}
   async execute(input:ExecutionInput):Promise<ExecutionResult>{
     if(!input.integrations?.length)throw new Error('Adicione ao menos uma action de plugin.');
     const outputs=[];

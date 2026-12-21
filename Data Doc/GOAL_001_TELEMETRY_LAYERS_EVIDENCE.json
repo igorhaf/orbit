@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "baseline": "d2c63cd9",
+  "version": "1.0.69",
+  "sources": {
+    "packages/orbit-observability/src/component-evidence.ts": "52bbac0d3271183d9962020873b78d84a4b762435dd6c6e362769c195635a805",
+    "packages/orbit-observability/src/contract.ts": "72aceaef6792dd363c11a3410948408113dce67f7e1c52315638509f401bb679",
+    "packages/orbit-observability/src/domain/component-evidence.ts": "33393f5c374133d942d364ae25b4640e8ab7d51cff37a8966abed9dc8de06376",
+    "packages/orbit-observability/src/domain/observability.ts": "20f147c8a1998652d89afa3df64d80a3ecd31e5f15d45eddf96b57d073f8715e",
+    "packages/orbit-observability/src/ports/observability.ts": "bee003dfc64d5082e39f388dd3feda6f208c2d11b2c17bc45c4f86059b36b803",
+    "packages/orbit-observability/src/infrastructure/process-resources.ts": "6133d76e7208f794dda02adb5527d917df55015b09463ed1c6efbf64ba4e64b8",
+    "packages/orbit-observability/src/infrastructure/observability-queries.ts": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d",
+    "packages/orbit-observability/src/runtime-resource-history.ts": "1d4a803ad328d194bec97a3161dc8e37c2650a505791d3b64d9b34ccc8a57a86",
+    "packages/orbit-observability/src/runtime-resource-history.spec.ts": "117082a57ad79990bb37c655113e34e02d247e73c7a8017ef36f40b82b28e274",
+    "packages/orbit-observability/src/integration-observation-collector.ts": "210077fb2a36232be3abb1e9665483e49a916c77bea21ad70f87b8536260d915",
+    "tools/orbit/dependency-cycles.mjs": "4e1a86bbfdef3f9d33299d65ec29f28c2b8f9177e8010f5a7c9891cc74813ff7",
+    "packages/orbit-core/src/trello-sync.ts": "c269f9938532dd972a19454fbbadf3686ed6c5e75b314a3b4d5f9aa99037bf3c",
+    "products/rumo/deploy/systemd/native-rumo-api.service": "063fd7adb36d33d780f3c334129232d1739d5b7467963c07cccaae5dacccacd4"
+  },
+  "replay": {
+    "contractExports": 47,
+    "componentExports": 7,
+    "sqlCases": 89,
+    "builders": 22,
+    "outputDigest": "f74bc5319fa2a0f7b61d8e49aaeb08026242cdb7bb77f8d8f892e242f5a137b7",
+    "baseline": [
+      [
+        "contract",
+        "8bd4806ec08e8a9ef75b175628927ce13281b1e00473d4e487d8b8139ad1109a"
+      ],
+      [
+        "component-evidence",
+        "704a6f61cd91046a0c80bade5a7f9d8e802a4e690ec4b8d08a4c3b5acf3f4beb"
+      ]
+    ]
+  },
+  "tests": {
+    "forge-final": {
+      "pass": 32,
+      "fail": 0,
+      "skipped": 15
+    },
+    "workspace-final": {
+      "pass": 17,
+      "fail": 0,
+      "skipped": 0
+    },
+    "rumo-final": {
+      "pass": 17,
+      "fail": 0,
+      "skipped": 0
+    },
+    "gastro-oceanica-final": {
+      "pass": 17,
+      "fail": 0,
+      "skipped": 0
+    },
+    "pg": {
+      "pass": 49,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "scope": [
+    "As regras de escopo e de normalização não importam Node nem SQL. Portas tipadas e fachadas públicas conservam os consumidores existentes. Consultas e leitura do processo isoladas em infraestrutura.",
+    "Replay contra as fontes locais 1.0.67 capturadas antes da alteração. Comparação byte a byte de 89 saídas de 22 geradores SQL e nomes de exports de execução.",
+    "Trello sync contém exclusivamente reexportações de definição, serviço e controlador.",
+    "A montagem intermediária 1.0.68 falhou com TS2552 e cinco falhas no Forge. A correção 1.0.69 importa componentEvidenceSchema explicitamente. Os 15 casos ignorados sem banco rodaram na suíte pg, com sobreposição entre suítes."
+  ],
+  "rumo": {
+    "memoryHighMiB": [
+      768,
+      1280
+    ],
+    "memoryMaxMiB": 1536,
+    "swapMaxMiB": 512,
+    "unit": "native-rumo-api.service",
+    "sameSupervisorPidAfterReload": true,
+    "diagnosis": "Compilador e API estavam bloqueados em mem_cgroup_handle_over_high. A mudança persistente ajusta o limite de contenção de desenvolvimento. Sem mudança no teto ou na swap."
+  }
+}

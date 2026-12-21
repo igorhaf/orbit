@@ -1,3 +1,5 @@
+import {CardPromptRunRepository} from './card-prompt-run-repository';
+import {redact} from '../../execution/security';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createCardPromptStream } from './card-prompt-execution';
@@ -10,7 +12,7 @@ query: async (sql: string, parameters: unknown[]) => {
       writes.push(parameters); return [];
     }  
 } as never;
-  const stream = createCardPromptStream(db, 'run', 'worker', event => events.push(event));
+  const stream = createCardPromptStream(new CardPromptRunRepository(db,'run','worker'),'run',event=>events.push(event),redact);
   for (let index = 0; index < 101; index++)stream.progress('x', true);
   stream.progress('updated', false, false, { fileChanges: [{ path: 'app.ts', kind: 'update' }] });
   assert.equal(events.length, 102);
@@ -25,13 +27,13 @@ test('events arriving during persistence coalesce into the next snapshot and pre
   let releaseFirst!: () => void;
   const blocked = new Promise<void>(resolve => { releaseFirst = resolve; });
   const writes: unknown[][] = [];
-  const stream = createCardPromptStream({    
+  const stream = createCardPromptStream(new CardPromptRunRepository({    
 query: async (_sql: string, parameters: unknown[]) => {
       writes.push(parameters);
       if (writes.length === 1) await blocked;
       return [];
     }  
-} as never, 'run', 'worker', () => undefined);
+} as never,'run','worker'),'run',()=>undefined,redact);
   stream.progress('first', true);
   await Promise.resolve();
   assert.equal(writes.length, 1);

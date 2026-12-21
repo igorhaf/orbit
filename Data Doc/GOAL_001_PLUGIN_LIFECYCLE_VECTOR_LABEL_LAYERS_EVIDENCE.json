@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T11:05:53.321316+00:00",
+  "baseline": {
+    "git": "d2c63cd9",
+    "core": "1.19.270",
+    "cards": "1.2.24",
+    "prompts": "1.0.54",
+    "observability": "1.0.62"
+  },
+  "sourceHashes": {
+    "packages/orbit-core/src/domain/knowledge-ranking.ts": "9c1ef4ce6f7c624bfefc279b097584037ca0b6b6360005f077dd3ee3280f9b1f",
+    "packages/orbit-core/src/ports/knowledge-vector-index.ts": "9ae85d8b401711a1a79674db043773996b2f634ddf565665fce187a5b0713a50",
+    "packages/orbit-core/src/infrastructure/knowledge-vector-index.ts": "479a3abbdde32be6b62d306f99a7bf04d87b203fd36c240fd27d2fe1068231e5",
+    "packages/orbit-core/src/application/knowledge-vector-ranking.ts": "516140b054bbc6fdb72bdd0609b5d3917ef0b19b31b7001b3cdd55fac5e5166a",
+    "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts": "60c920bef4fc1f80ee4812bd1f81e20588d9b51f73476b0caded29cb8dba0fc4",
+    "packages/orbit-core/src/execution/knowledge-semantic-advisory.ts": "201013f3d50fb83c87ec82e3215484fc6620d6d81b716a05ecdfcfd8971f5860",
+    "packages/orbit-core/src/domain/plugin-installation-policy.ts": "87f835de0e6fa704bdbcf5609e983c24aa8d105e25210ce9295d2807ba8a9261",
+    "packages/orbit-core/src/ports/plugin-lifecycle.ts": "1a0efe5af4a97e862d42ecfb6357ef71fe3e4064b5f635dfc6a4798560bada6f",
+    "packages/orbit-core/src/infrastructure/plugin-lifecycle-store.ts": "6cb32bdb66f67cd0e034d3a9d60420e524e5176a622043a40fef61c74857fb64",
+    "packages/orbit-core/src/application/plugin-lifecycle.ts": "1e5d3850d9ee613f0bb6f238248b918c29b499a89108ceb675c2b43c76e297ad",
+    "packages/orbit-core/src/plugins/plugin-lifecycle.ts": "145b36e0b5a16440f0e5609c92ea0301313feecf0e99dbb00aa3ce44db52b2cd",
+    "packages/orbit-core/src/ports/editorial-plugin-settings.ts": "dd8fa2bda93b1cc83eed45e3457348811d91e2b1db14758c3a9a6dd90135377f",
+    "packages/orbit-core/src/ports/editorial-authorization-generation.ts": "10a133f3d533479c94465b077031c92646ac1c68424705ac6ec955961fae0ae2",
+    "packages/orbit-core/src/application/editorial-plugin-setting.ts": "e2a8729eeefc661f3f5389475d224bbf9723ded1f879b102add073ea1be7203a",
+    "packages/orbit-core/src/application/plugin-settings.ts": "a5a4fa730fa0c348c334b6ca1152efc13f8900bf4a4dda42eecb25eb9b6ccceb",
+    "packages/orbit-core/src/plugins/plugin-settings.service.ts": "28178e0e55af47d3396d552db53e0f817fd6c32d0a0c590a516733e825d1806a",
+    "packages/orbit-core/src/plugins/plugin-settings.controller.ts": "ad835e6b5e80353d221b76953755a45095589a4f1b525581ffb32429d87785d5",
+    "packages/orbit-core/src/plugins/plugin-settings.ts": "8eba82c76ec3a69b4adb7a657e1928ca5596dfcfd21fb0d5efc8bbcba7ed1318",
+    "packages/orbit-core/src/execution/editorial-plugin-settings-orchestration.ts": "ccc85b586c9603ce06ea058380c02e118eb4fd0afa449296bcf3aa3338746849",
+    "packages/orbit-core/src/execution/editorial-plugin-settings-writer.ts": "a734a24eae9bd27eeb3202ccaba005e34857ec3d2fbb77f62c920b482b100e37",
+    "packages/orbit-core/src/execution/editorial-authorization-generation.ts": "5299740f4efd27af04c8d138aecc827f27dd5b92d7aba3213e10de25e3a0ad16",
+    "packages/orbit-core/src/execution/editorial-authorization-generation.postgres.spec.ts": "b1f129b8cdf28f9f57788e5354c64ec03fc92b0b8009651409b1fa4aa3a41d5f",
+    "packages/orbit-core/src/domain/label-policy.ts": "97cf41f50284027b72de4817386986e98d6e04bcd5f90401067022e51a33881c",
+    "packages/orbit-core/src/ports/labels.ts": "5d198193c7319378264e5d9eb5b9dbffd0959b067f7d81ade2f8851e491d2a0d",
+    "packages/orbit-core/src/application/labels.ts": "1a63efc186b5ea6d168e2f6f53594a9e79bb80fe93553f6ed0a2b5b2287734b8",
+    "packages/orbit-core/src/infrastructure/label-store.ts": "6a05df5da94fddfde581bd0809e4bfff304440052661267f79ce91f1771704d8",
+    "packages/orbit-cards/src/workspace-reconciliation-label-policy.ts": "362dcf69e61403e5078a1266d6a77b16f2572a25a81e874b39beb476284f304e",
+    "packages/orbit-cards/src/workspace-reconciliation-labels.ts": "f7f2fabf98c80dc81adea2c8b032aa987c5d8dc4f03b1900b7f13f39d39c12db",
+    "workspace/app/apps/api/src/main.ts": "bc9501442cdcc3c1f1e9169f64647a223b951d6fec476526b12fc19e3e97d2d5",
+    "packages/orbit-core/sql/migrations/326_embedding_model_identity.sql": "27ff86e209eac7185d64a58edf1df3977518bdfb1d118db42ca72d4c671caee7"
+  },
+  "architecture": {
+    "nodes": 4888,
+    "edges": 13190,
+    "previousGroups": 69,
+    "previousSites": 216,
+    "groups": 65,
+    "sites": 198,
+    "cycleGate": "passed",
+    "boundaryGate": "passed",
+    "importGate": "passed",
+    "unresolvedLocalImports": 0
+  },
+  "fixture": [
+    {
+      "runtime": "dev",
+      "status": "passed",
+      "database": "PostgreSQL 18 disposable real schema",
+      "lifecycle": "real-install-remove-reload-and-concurrent-board-guard",
+      "workspaceLabelSpecialization": false,
+      "exclusiveLabels": true,
+      "vectorIndex": {
+        "provider": "synthetic",
+        "calls": [
+          {
+            "role": "passage",
+            "count": 2
+          },
+          {
+            "role": "query",
+            "count": 1
+          },
+          {
+            "role": "query",
+            "count": 1
+          },
+          {
+            "role": "passage",
+            "count": 1
+          },
+          {
+            "role": "query",
+            "count": 1
+          },
+          {
+            "role": "query",
+            "count": 1
+          }
+        ],
+        "cacheHits": 2,
+        "cacheMisses": 0,
+        "scopeIsolation": true,
+        "prune": true,
+        "rawTextAbsent": true
+      }
+    },
+    {
+      "runtime": "prod",
+      "status": "passed",
+      "database": "PostgreSQL 18 disposable real schema",
+      "lifecycle": "real-install-remove-reload-and-concurrent-board-guard",
+      "workspaceLabelSpecialization": true,
+      "exclusiveLabels": true,
+      "vectorIndex": {
+        "provider": "synthetic",
+        "calls": [
+          {
+            "role": "passage",
+            "count": 2
+          },
+          {
+            "role": "query",
+            "count": 1
+          },
+          {
+            "role": "query",
+            "count": 1
+          },
+          {
+            "role": "passage",
+            "count": 1
+          },
+          {
+            "role": "query",
+            "count": 1
+          },
+          {
+            "role": "query",
+            "count": 1
+          }
+        ],
+        "cacheHits": 2,
+        "cacheMisses": 0,
+        "scopeIsolation": true,
+        "prune": true,
+        "rawTextAbsent": true
+      }
+    },
+    {
+      "runtime": "rumo",
+      "status": "passed",
+      "database": "PostgreSQL 18 disposable real schema",
+      "lifecycle": "real-install-remove-reload-and-concurrent-board-guard",
+      "workspaceLabelSpecialization": false,
+      "exclusiveLabels": true,
+      "vectorIndex": {
+        "provider": "synthetic",
+        "calls": [
+          {
+            "role": "passage",
+            "count": 2
+          },
+          {
+            "role": "query",
+            "count": 1
+          },
+          {
+            "role": "query",
+            "count": 1
+          },
+          {
+            "role": "passage",
+            "count": 1
+          },
+          {
+            "role": "query",
+            "count": 1
+          },
+          {
+            "role": "query",
+            "count": 1
+          }
+        ],
+        "cacheHits": 2,
+        "cacheMisses": 0,
+        "scopeIsolation": true,
+        "prune": true,
+        "rawTextAbsent": true
+      }
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "status": "passed",
+      "database": "PostgreSQL 18 disposable real schema",
+      "lifecycle": "real-install-remove-reload-and-concurrent-board-guard",
+      "workspaceLabelSpecialization": false,
+      "exclusiveLabels": true,
+      "vectorIndex": {
+        "provider": "synthetic",
+        "calls": [
+          {
+            "role": "passage",
+            "count": 2
+          },
+          {
+            "role": "query",
+            "count": 1
+          },
+          {
+            "role": "query",
+            "count": 1
+          },
+          {
+            "role": "passage",
+            "count": 1
+          },
+          {
+            "role": "query",
+            "count": 1
+          },
+          {
+            "role": "query",
+            "count": 1
+          }
+        ],
+        "cacheHits": 2,
+        "cacheMisses": 0,
+        "scopeIsolation": true,
+        "prune": true,
+        "rawTextAbsent": true
+      }
+    }
+  ],
+  "editorialPostgres": {
+    "pass": 43,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "participantUseCase": {
+    "status": "passed",
+    "provider": "synthetic editorial port, actual application and registry",
+    "scenarios": [
+      "initial observation",
+      "successful synchronized toggle",
+      "uncertain commit recovered without replay",
+      "participant installation blocked",
+      "idempotent shutdown"
+    ],
+    "observed": 1,
+    "reconcileCalls": 2,
+    "recoverCalls": 1,
+    "legacyCalls": 0,
+    "closed": 1
+  },
+  "focused": {
+    "pass": 45,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "calendarAndContract": {
+    "dev": {
+      "pass": 21,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "prod": {
+      "pass": 19,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "rumo": {
+      "pass": 21,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "gastro-oceanica": {
+      "pass": 19,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "typechecks": {
+    "dev": "passed",
+    "prod": "passed"
+  },
+  "lint": {
+    "dev": "passed after correcting an unused type import",
+    "prod": "passed"
+  },
+  "gastroMigration": {
+    "database": "orbit_gastro_oceanica",
+    "migration": "326_embedding_model_identity.sql",
+    "checksumVerified": true,
+    "validatedConstraints": 3,
+    "pendingBefore": [
+      "326_embedding_model_identity.sql"
+    ],
+    "existingRows": 0,
+    "existingRowsPreserved": true,
+    "embeddingsEnabled": false,
+    "configurationChanged": false
+  },
+  "decisions": [
+    "Estado de etiquetas Codex retirado do domínio comum e projetado apenas no Workspace, por meio de uma operação base de etiquetas exclusivas.",
+    "Catálogo de instalação e regras de quadro obrigatório foram separados do PostgreSQL e do adaptador HTTP. Configuração editorial mantém as garantias de geração, recuperação observacional após confirmação incerta, restrição de instalação e pool exclusivo.",
+    "O índice vetorial recebe portas de persistência e provedor, e regras puras de seleção, cache e similaridade. A migração 326 compartilhada agora alcança Gastro e mantém todos os dados e a política de IA atual.",
+    "O teste editorial usa ORBIT_TEST_PG_BINDIR, inicialização descartável --no-sync e limite de teste compatível com o host. O servidor do teste mantém sua configuração transacional."
+  ],
+  "limitations": [
+    "As tentativas iniciais do teste editorial falharam no initdb sincronizado e na configuração TSX de decorators. A repetição com binários PostgreSQL 18 e tsconfig Forge passou 43 testes, incluindo a autorização do host.",
+    "O fluxo de startup participant de configuração privada exige PostgreSQL 16 pela fronteira ACL preexistente. No host atual PostgreSQL 18, foi validada a coordenação de aplicação por porta sintética e as primitivas de geração/ACL reais; nenhum cutover foi habilitado.",
+    "A primeira prova Gastro revelou restrição de dimensões incompatível com o índice comum, corrigida pela projeção da migração 326. A prova descartável Gastro passou após a correção; no banco operacional não havia vetor anterior, três constraints validadas e IA permanecia desativada.",
+    "Core 1.19.268 e 1.19.269 foram checkpoints intermediários; 1.19.270 consolida a migração e a correção de lint. Não houve inferência externa paga."
+  ]
+}

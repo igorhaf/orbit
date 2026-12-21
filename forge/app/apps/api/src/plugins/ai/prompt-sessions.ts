@@ -1,3 +1,6 @@
+import {composeExecutionHostOperations} from '../../execution/host-adapters';
+import {EXECUTION_HOST_OPERATIONS,type ExecutionHostOperations} from '../../execution/host-operations';
+import {CardPromptRunRepository} from '../prompts/card-prompt-run-repository';
 import {observeContextResolution} from '../../infrastructure/context-operation-observations';
 import {knowledgeRuntime} from '../../execution/knowledge-runtime';
 import {CardPromptConfiguration,effectiveCardPromptSettings,requireCommentPromptSettings,promptProjectName,promptUuid} from '../prompts/card-prompt-configuration';
@@ -5,10 +8,10 @@ import {listPromptProjectDirectories,createPromptProjectDirectory,resolvePromptL
 import {cardPromptSources,compileCardPromptContext,sharedPromptCompilationMatches} from '../prompts/card-prompt-context';
 import {runCardPromptExecution} from '../prompts/card-prompt-execution';
 import {reviewCapturedPrompt,selectPromptCollaboration,type PromptCollaborationPlan} from '../prompts/card-prompt-collaboration';
-import {admitCardPrompt,cancelCardPrompt,pendingCardPromptAnswer,cardPromptRequestKey,replayCardPrompt,cardPromptImages,cardPromptHistory,cardPromptToolDiagnostics,waitingCardPromptAnswers,recoverStaleCardPrompts,staleCardPromptMessage} from '../prompts/card-prompt-store';
+import {createCardPromptReviewStore,admitCardPrompt,cancelCardPrompt,pendingCardPromptAnswer,cardPromptRequestKey,replayCardPrompt,cardPromptImages,cardPromptHistory,cardPromptToolDiagnostics,waitingCardPromptAnswers,recoverStaleCardPrompts,staleCardPromptMessage,cardPromptUsageTracking,promptBudgetHistorySql} from '../prompts/card-prompt-store';
 import {CardPromptQueue,type CommentReply} from '../prompts/card-prompt-queue';
 import {newOperationalMemorySelection,operationalMemorySelection,retrieveOperationalMemory} from '../../execution/operational-memory';
-import {cardPromptUsageTracking,planCardPrompt,promptBudgetHistorySql,validatePromptModelCatalog} from '../prompts/card-prompt-policy';
+import {planCardPrompt,validatePromptModelCatalog} from '../prompts/card-prompt-budget';
 import {revisionBudgetHistory,type PriorBudgetAttempt} from '../../execution/token-budget';
 import {cardImpactHostPolicy} from '../card-impact-host-policy';
 import {resolvePromptAgentSelection} from '../prompts/agent-selection';
@@ -38,7 +41,7 @@ import { orbitDevelopmentGuidance } from '../../execution/development-policy';
 import { assertOrbitFields, orbitArchitecture } from '../../orbit-architecture';
 import { questionGuidance } from '../../prompt-question';
 import {validateProjectChecks} from '../../execution/project-checks';
-import {redact} from '../../execution/security';
+import {redact,redactContext} from '../../execution/security';
 import { enforceCodexQuota } from '../../codex-limits';
 import { HttpException, Inject, Injectable, OnModuleDestroy, OnModuleInit, Optional } from '@nestjs/common';
 import { existsSync } from 'node:fs';
@@ -64,10 +67,12 @@ const errorMessage=(error:unknown)=>{
 
 @Injectable()
 export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
+  private readonly executionHost:ExecutionHostOperations;
   private readonly configuration:CardPromptConfiguration;
   private readonly commentQueue:CardPromptQueue;
   private readonly workerId=`${process.env.ORBIT_ENV||'main'}:${process.pid}:${randomUUID()}`;
-  constructor(@Inject(Db) private db:Db,@Inject(FeaturesService) private features:FeaturesService,@Inject(CodexAiService) private codex:CodexAiService,@Inject(OrbitEvents) private events:OrbitEvents,@Optional() @Inject(ProjectRegistry) private projectRegistry?:ProjectRegistry,@Optional() @Inject(CardLayoutsService) private layouts?:CardLayoutsService,@Optional() @Inject(PluginRegistry) private pluginRegistry?:PluginRegistry,@Optional() @Inject(AGENT_SEMANTIC_SUGGESTER) private semanticAgentSuggester?:AgentSemanticSuggester){
+  constructor(@Inject(Db) private db:Db,@Inject(FeaturesService) private features:FeaturesService,@Inject(CodexAiService) private codex:CodexAiService,@Inject(OrbitEvents) private events:OrbitEvents,@Optional() @Inject(ProjectRegistry) private projectRegistry?:ProjectRegistry,@Optional() @Inject(CardLayoutsService) private layouts?:CardLayoutsService,@Optional() @Inject(PluginRegistry) private pluginRegistry?:PluginRegistry,@Optional() @Inject(AGENT_SEMANTIC_SUGGESTER) private semanticAgentSuggester?:AgentSemanticSuggester,@Optional() @Inject(EXECUTION_HOST_OPERATIONS) executionHost?:ExecutionHostOperations){
+    this.executionHost=executionHost??composeExecutionHostOperations(this.db);
     this.configuration=new CardPromptConfiguration(this.db,fail);
     this.commentQueue=new CardPromptQueue(this.db,{
       available:()=>this.codex.isAvailable()&&(!this.pluginRegistry||this.pluginRegistry.isEnabled('prompts')),
@@ -269,10 +274,10 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
       if(permissions.some(permission=>!ceiling.includes(permission))||required.some(permission=>!permissions.includes(permission)))fail('O prompt técnico exige permissões autorizadas pelo projeto e pelo cartão.',403);
       return resolveExecutionAgent({
         project,config:{...emptyConfig(),project_id:project.id,executor:'codex',action,agent:agent??null,permissions},boardId:context.boardId,
-        title:activeCard.title,description:activeCard.description,cardRevision:activeCard.card_revision,pinned,
+        title:activeCard.title,description:activeCard.description,cardRevision:activeCard.card_revision,pinned,redactText:redactContext,
         previous:()=>this.db.one<AgentHistory>(principalAgentHistorySql('previous'),[cardId,project.id,activeCard.card_revision]),
         document:agentId=>this.projectRegistry!.document(project,'agents',agentId),semantic:this.pluginRegistry?.isEnabled('ai')?this.semanticAgentSuggester:undefined,
-        knowledge:selector=>reviewedAgentKnowledge({projects:this.projectRegistry!,project,user:userId,workspaceId:activeCard.workspace_id,permissions},selector),
+        knowledge:selector=>reviewedAgentKnowledge({redactText:redactContext,projects:this.projectRegistry!,project,user:userId,workspaceId:activeCard.workspace_id,permissions},selector),
       });
     };
     if(usePrincipal){
@@ -368,15 +373,15 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
         configured:configured??null,skillConfig:skillConfig??null,skills:skills??null,projectInternal:projectFlags.is_internal_orbit??false,
         linked,checklists,conversation,images,additional,previousQuestion:resume?.output??null,resuming:Boolean(resume),
         questionMode,model,effort,multipleAgents,projectChecks};
-      const sources=cardPromptSources(material,this.pluginRegistry,Boolean(compilerPolicy));
+      const sources=cardPromptSources(material,this.pluginRegistry,Boolean(compilerPolicy),{redact});
       const agentKnowledgeSources=(currentSources:ContextSource[])=>{
         const declared=stringList(selectedProject.config.permissions,'permissions');
         const permissions=configured?.permissions??(declared.length?declared:['filesystem.read','process.execute']);
-        return withAgentKnowledgeSource({projects:this.projectRegistry!,project:selectedProject,user:userId,workspaceId:activeCard.workspace_id,permissions},currentSources,principal?.knowledge);
+        return withAgentKnowledgeSource({redactText:redactContext,projects:this.projectRegistry!,project:selectedProject,user:userId,workspaceId:activeCard.workspace_id,permissions},currentSources,principal?.knowledge);
       };
       if(compilerPolicy){
-        const compiled=await compileCardPromptContext({material,sources,compilerPolicy,readCompilerPolicy:contextCompilerPolicyFromHost,readBridgePolicy:readPromptBridgePolicy,turn:compilationTurn,bridgePolicy,
-          retrieve:async()=>knowledgePolicy?prepareProjectKnowledge({knowledgeRuntime,projects:this.projectRegistry!,project:selectedProject,user:userId,scope:{...scope,runId:observationRunId??scope.runId},permissions:configured?.permissions??[],compilerPolicy,policy:knowledgePolicy,card:activeCard,db:this.db,semanticSelection}):null,
+        const compiled=await compileCardPromptContext({material,resourceSecurity:{redactContext},sources,compilerPolicy,readCompilerPolicy:contextCompilerPolicyFromHost,readBridgePolicy:readPromptBridgePolicy,turn:compilationTurn,bridgePolicy,
+          retrieve:async()=>knowledgePolicy?prepareProjectKnowledge({redactText:redactContext,knowledgeRuntime,projects:this.projectRegistry!,project:selectedProject,user:userId,scope:{...scope,runId:observationRunId??scope.runId},permissions:configured?.permissions??[],compilerPolicy,policy:knowledgePolicy,card:activeCard,db:this.db,semanticSelection}):null,
           memory:()=>retrieveOperationalMemory(this.db,scope,memorySelection),
           completeSources:agentKnowledgeSources});
         semanticSelection=compiled.semanticSelection;bridgePolicy=compiled.bridgePolicy;
@@ -424,7 +429,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     if(admission.kind==='replayed')return admission.run;
     const run={id:admission.id};
     void runCardPromptExecution({
-      host:{db:this.db,workerId:this.workerId,codex:this.codex,events:this.events,features:this.features,
+      host:{db:this.db,workerId:this.workerId,codex:this.codex,events:this.events,features:this.features,operations:this.executionHost,runs:new CardPromptRunRepository(this.db,run.id,this.workerId),
         projectRegistry:this.projectRegistry,pluginRegistry:this.pluginRegistry,readCard:()=>this.card(cardId,userId),
         queuePaused:()=>this.queuePaused(userId),quota:()=>this.quota(),localPath:value=>this.localPath(value),errorMessage,
         suggestImpact:impact=>this.layouts?.suggestAiImpact(cardId,userId,context.boardId,impact)??Promise.resolve(),},
@@ -434,7 +439,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
         preparePrompt:continued=>{continuing=continued;prompt=compilerPolicy?preparedContext!.prompt:redact(makePrompt());return prompt;},
         setPrompt:value=>{prompt=value;}},
       usageTracking:()=>cardPromptUsageTracking(this.db,contextRecord),
-      collaborate:catalog&&this.projectRegistry?stage=>reviewCapturedPrompt({...stage,db:this.db,repository:contextRepository,projects:this.projectRegistry!,
+      collaborate:catalog&&this.projectRegistry?stage=>reviewCapturedPrompt({...stage,store:createCardPromptReviewStore(this.db),operations:this.executionHost,repository:contextRepository,projects:this.projectRegistry!,
         card:{...card,instruction:additional,checklist:checklistPrompt},readCard:async()=> (await this.card(cardId,userId)).card,
         catalog,model:model as string,workerId:this.workerId,localPath,checkoutRequest,codex:this.codex}):undefined,
     }).catch(error=>console.error('Não foi possível finalizar a execução de prompt.',error));

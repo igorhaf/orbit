@@ -13,10 +13,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--fd-count', type=int, required=True)
     parser.add_argument('--parent', type=int, required=True)
+    parser.add_argument('--measurement-fd', type=int)
     parser.add_argument('command', nargs=argparse.REMAINDER)
     args = parser.parse_args()
     command = args.command[1:] if args.command[:1] == ['--'] else args.command
-    if not command or args.fd_count < 1 or args.parent < 1:
+    if not command or args.fd_count < 0 or (args.fd_count == 0 and args.measurement_fd is None) or args.parent < 1:
+        return 125
+    measurement_fd = args.measurement_fd
+    if measurement_fd is not None and measurement_fd != 3 + args.fd_count:
         return 125
     stopping = False
     uncertain = False
@@ -34,7 +38,7 @@ def main():
             return 125
         if os.getppid() != args.parent or os.environ.get('ORBIT_WORKSPACE_SUPERVISOR_PARENT_PID', str(args.parent)) != str(args.parent):
             return 125
-        for descriptor in range(3, 3 + args.fd_count):
+        for descriptor in range(3, 3 + args.fd_count + int(measurement_fd is not None)):
             os.fstat(descriptor)
             os.set_inheritable(descriptor, False)
     except (OSError, AttributeError):
@@ -49,6 +53,8 @@ def main():
     direct_status = None
     teardown_at = None
     empty_rounds = 0
+    user_cpu = system_cpu = 0.0
+    peak_rss = filesystem_inputs = filesystem_outputs = 0
 
     def descendants():
         pending = [os.getpid()]
@@ -90,9 +96,18 @@ def main():
         no_children = False
         try:
             while True:
-                pid, status = os.waitpid(-1, os.WNOHANG)
+                if measurement_fd is None:
+                    pid, status = os.waitpid(-1, os.WNOHANG)
+                else:
+                    pid, status, usage = os.wait4(-1, os.WNOHANG)
                 if pid == 0:
                     break
+                if measurement_fd is not None:
+                    user_cpu += usage.ru_utime
+                    system_cpu += usage.ru_stime
+                    peak_rss = max(peak_rss, usage.ru_maxrss)
+                    filesystem_inputs += usage.ru_inblock
+                    filesystem_outputs += usage.ru_oublock
                 if pid == child.pid:
                     direct_status = os.waitstatus_to_exitcode(status)
                     child.returncode = direct_status
@@ -131,6 +146,12 @@ def main():
         time.sleep(.02)
     if uncertain or stopping or direct_status is None or not 0 <= direct_status < 125:
         return 125
+    if measurement_fd is not None:
+        try:
+            receipt = f"{user_cpu:.2f} {system_cpu:.2f} {peak_rss} {filesystem_inputs} {filesystem_outputs}\n"
+            os.write(measurement_fd, receipt.encode("ascii"))
+        except OSError:
+            pass  # Missing measurement must preserve the process outcome.
     return direct_status
 
 

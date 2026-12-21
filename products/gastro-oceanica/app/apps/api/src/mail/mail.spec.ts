@@ -61,3 +61,48 @@ test("outbound mail monitoring stores only actor and outcome, never recipient or
   assert.equal(JSON.stringify(sent).includes("private@example.test"), false);
   assert.equal(JSON.stringify(sent).includes("Sensitive"), false);
 });
+
+test("Mail connection observes both providers without persisting addresses or message bodies", async t => {
+  const { MailConnectionClient } = await import("./connection-client");
+  const observations: import("../plugins/integration-observation").IntegrationObservation[] = [];
+  const db = { one: async () => ({ plugin_id: "outlook_mail", credentials_encrypted: "fixture" }) };
+  const vault = { open: () => ({ access_token: "fixture-token" }) };
+  const google = { token: async () => "fixture-token" };
+  const client = new MailConnectionClient(db as never, vault as never, google as never, item => observations.push(item));
+  const payload = '{"body":"mail fixture"}';
+  const responses = [Response.json({ valid: true }), new Response(null, { status: 204 }), new Response("error", { status: 401 })];
+  const fetch = t.mock.method(globalThis, "fetch", async () => responses.shift()!);
+  assert.deepEqual(await client.request("google", "owner", "connection", "https://fixture.invalid", { method: "POST", body: payload }), { valid: true });
+  assert.equal(await client.request("microsoft", "owner", "connection", "https://fixture.invalid"), undefined);
+  await assert.rejects(client.request("microsoft", "owner", "connection", "https://fixture.invalid"), /expirou/);
+  assert.equal(fetch.mock.callCount(), 3);
+  assert.deepEqual(observations.map(o => [o.component, o.statusCode, o.requestBytes, o.responseBytes, o.failed]), [
+    ["gmail", 200, Buffer.byteLength(payload), 14, false], ["outlook_mail", 204, 0, null, false], ["outlook_mail", 401, 0, null, true],
+  ]);
+  assert.doesNotMatch(JSON.stringify(observations), /fixture|valid|https/);
+});
+
+test('mail card conversion locks the owner and external identity before checking for an existing card', async () => {
+  const calls: string[] = [];
+  const client = {
+    async query(sql: string, args: unknown[]) {
+      calls.push(sql);
+      if (sql.includes('pg_advisory_xact_lock')) {
+        assert.deepEqual(JSON.parse(String(args[0])), ['mail-card', 'owner', 'gmail', connectionId, 'mail_thread', 'thread']);
+      }
+      return { rows: sql.startsWith('SELECT orbit_entity_id') ? [{ orbit_entity_id: 'card' }] : [] };
+    },
+    release() { calls.push('released'); },
+  };
+  const connectionId = '10000000-0000-4000-8000-000000000001';
+  const db = { one: async () => ({ board_id: 'board' }), pool: { connect: async () => client } };
+  const providers = new MailProviderRegistry();
+  providers.register(provider('gmail'));
+  const service = new MailService(db as never, { member: async () => undefined } as never, providers, {} as never);
+  const result = await service.createCard('owner', { providerId: 'gmail', connectionId, listId: connectionId, externalId: 'thread' });
+  assert.deepEqual(result, { cardId: 'card', created: false });
+  assert.equal(calls[0], 'BEGIN');
+  assert.match(calls[1], /pg_advisory_xact_lock/);
+  assert.match(calls[2], /^SELECT orbit_entity_id/);
+  assert.deepEqual(calls.slice(3), ['COMMIT', 'released']);
+});

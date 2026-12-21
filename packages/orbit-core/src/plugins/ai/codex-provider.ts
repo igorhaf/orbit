@@ -15,7 +15,8 @@ import { mkdtemp, readFile, realpath, rm, stat, writeFile } from 'node:fs/promis
 import {createInterface} from 'node:readline';
 import { tmpdir } from 'node:os';
 import { isAbsolute, join, relative, resolve as resolvePath, sep } from 'node:path';
-import {spawnWorkspaceProcess} from '../../execution/workspace-process';
+import {spawnProviderProcess} from '../../execution/provider-process';
+import type {ProviderProcessContext,ProviderProcessObserver} from '../../ports/provider-process-observation';
 import {currentWorkspaceWriteLease} from '../../execution/workspace-coordinator';
 import {runManagedProcess} from '../../execution/managed-process';
 import { prepareOrbitCodexHome } from '../../codex-home';
@@ -25,7 +26,7 @@ import { aiCodeAssistanceUnavailableMessage, assertAiTextAssistanceExecution, as
 import { captureFileScope } from '../../execution/file-scope';
 import {runProjectChecks} from '../../execution/project-checks';
 import {redact} from '../../execution/security';
-import {providerUsageCounts,planAssistanceTokenBudget,TokenBudgetTracker,validateTokenBudget,type ExecutionUsage} from '../../execution/token-budget';
+import {providerUsageCounts,planAssistanceTokenBudget,TokenBudgetTracker,validateTokenBudget} from '../../execution/token-budget';
 
 const MAX_OUTPUT = 20_000;
 const stripAnsi=(value:string)=>value.replace(new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`,'g'),'');
@@ -79,6 +80,8 @@ export const codexErrorMessage=(detail:string) => {
 @Injectable()
 export class CodexAiService implements TextAssistance, UntrustedTextAssistance, PromptExecutor {
   private available:()=>boolean=()=>true;
+  private processObserver?:ProviderProcessObserver;
+  setProcessObserver(observer:ProviderProcessObserver){this.processObserver=observer}
   private activitySink:((event:AiActivityEvent)=>Promise<void>|void)|undefined;
   private modelCatalogCache:{expiresAt:number;models:CodexModelOption[]}|null=null;
   private modelCatalogRequest:Promise<CodexModelOption[]>|null=null;
@@ -196,7 +199,7 @@ export class CodexAiService implements TextAssistance, UntrustedTextAssistance, 
       const progress:Progress|undefined=onDelta?(message,output)=>{if(output&&message)onDelta(message)}:undefined;
       const activeTracker=tracker;
       const observe=(event:unknown)=>{activeTracker.consume(event);return activeTracker.receipt().budgetStatus!=='exceeded';};
-      const result=await this.run(instruction,process.cwd(),model,effort,progress,undefined,undefined,undefined,'planning',images,undefined,instruction,untrusted,undefined,observe,undefined,architecturePolicy);
+      const result=await this.run(instruction,process.cwd(),model,effort,progress,undefined,undefined,undefined,'planning',images,undefined,instruction,untrusted,undefined,observe,undefined,architecturePolicy,{source:'assistance',runId:id,cardId:activity?.cardId,projectId:activity?.projectId,actorId:activity?.actorId});
       const usage=tracker.receipt();
       if(usage.budgetStatus==='exceeded'||usage.budgetStatus==='unverified')throw new HttpException('Orçamento de IA requer intervenção: '+usage.budgetStatus,409);
       const output=filterAiTextAssistanceOutput(orbitContextRuntime,typeof result==='string'?result:result.output);
@@ -204,7 +207,7 @@ export class CodexAiService implements TextAssistance, UntrustedTextAssistance, 
       await record('success',output);return output;
     }catch(error){if(tracker)budgetReceipt.state='finished';await record('error');throw error}
   }
-  async execute(instruction: string, projectPath: string, model: string, effort: string, progress?:Progress, sessionId?:string|null, onSessionId?:(id:string)=>Promise<void>|void, onHeartbeat?:()=>Promise<boolean|void>|boolean|void, executionMode:'planning'|'bypass'='bypass', images:CodexPromptImage[]=[], writeScope?:string[], projectChecks:string[][]=[], allowQuestions=false, multipleAgents=false, contextDelivery?:ContextDeliveryContract,contextBridge?:ContextBridgeExecutorHandle,usageTracking?:PromptUsageTracking,registeredReview=false): Promise<CodexExecution> {
+  async execute(instruction: string, projectPath: string, model: string, effort: string, progress?:Progress, sessionId?:string|null, onSessionId?:(id:string)=>Promise<void>|void, onHeartbeat?:()=>Promise<boolean|void>|boolean|void, executionMode:'planning'|'bypass'='bypass', images:CodexPromptImage[]=[], writeScope?:string[], projectChecks:string[][]=[], allowQuestions=false, multipleAgents=false, contextDelivery?:ContextDeliveryContract,contextBridge?:ContextBridgeExecutorHandle,usageTracking?:PromptUsageTracking,registeredReview=false,processContext?:ProviderProcessContext): Promise<CodexExecution> {
     assertAiTextAssistanceOnly(orbitContextRuntime,instruction);
     const codeDevelopmentAllowed=canUseAiCodeDevelopment(orbitContextRuntime);
     // Product APIs may retain legacy card settings, but assistive-only runtimes
@@ -232,7 +235,7 @@ export class CodexAiService implements TextAssistance, UntrustedTextAssistance, 
     try{
       const scoped=scopedPromptInstruction(instruction,effectiveWriteScope);
       if(plan&&Buffer.byteLength(scoped,'utf8')>plan.inputEstimate)throw new HttpException('O material do prompt excede a estimativa autorizada.',409);
-      const result=await this.run(scoped, projectPath, model, effort, guardedProgress, sessionId, onSessionId, onHeartbeat, effectiveExecutionMode, images, contextDelivery,instruction,registeredReview,undefined,observe,contextBridge);
+      const result=await this.run(scoped, projectPath, model, effort, guardedProgress, sessionId, onSessionId, onHeartbeat, effectiveExecutionMode, images, contextDelivery,instruction,registeredReview,undefined,observe,contextBridge,orbitArchitecturePrompt,processContext??{source:'prompt'});
       const usage=tracker?.receipt();
       if(usage?.budgetStatus==='exceeded'||usage?.budgetStatus==='unverified')throw new HttpException('Orçamento de IA requer intervenção: '+usage.budgetStatus,409);
       if(verify)await verify();
@@ -280,7 +283,7 @@ export class CodexAiService implements TextAssistance, UntrustedTextAssistance, 
     } catch { return null; }
     return null;
   }
-  private async run(instruction: string, workingDirectory: string, model?: string, effort?: string, progress?:Progress, sessionId?:string|null, onSessionId?:(id:string)=>Promise<void>|void, onHeartbeat?:()=>Promise<boolean|void>|boolean|void, executionMode:'planning'|'bypass'='bypass', images:CodexPromptImage[]=[],contextDelivery?:ContextDeliveryContract,compiledInstruction=instruction,disableExecutionTools=false,onUsage?:(usage:CodexProviderUsage)=>void,onBudgetEvent?:(event:unknown)=>boolean,contextBridge?:ContextBridgeExecutorHandle,architecturePolicy=orbitArchitecturePrompt): Promise<string|CodexExecution> {
+  private async run(instruction: string, workingDirectory: string, model?: string, effort?: string, progress?:Progress, sessionId?:string|null, onSessionId?:(id:string)=>Promise<void>|void, onHeartbeat?:()=>Promise<boolean|void>|boolean|void, executionMode:'planning'|'bypass'='bypass', images:CodexPromptImage[]=[],contextDelivery?:ContextDeliveryContract,compiledInstruction=instruction,disableExecutionTools=false,onUsage?:(usage:CodexProviderUsage)=>void,onBudgetEvent?:(event:unknown)=>boolean,contextBridge?:ContextBridgeExecutorHandle,architecturePolicy=orbitArchitecturePrompt,processContext:ProviderProcessContext={source:'assistance'}): Promise<string|CodexExecution> {
     if(!this.available())throw new HttpException('O plugin de IA está desativado.',409);
     await assertIsolatedExecutionRoot(workingDirectory);
     const codexHome = await this.codexHome();
@@ -296,6 +299,7 @@ export class CodexAiService implements TextAssistance, UntrustedTextAssistance, 
     const dispatchedActivities=new Map<string,{output:string;at:number}>();
     let sessionPersistence=Promise.resolve();
     let sessionPersistenceError:unknown;
+    let processCompletion=Promise.resolve();
 
     try {
       for(let index=0;index<images.length;index++){
@@ -319,12 +323,13 @@ export class CodexAiService implements TextAssistance, UntrustedTextAssistance, 
           : ['exec', ...agentOptions, ...executionPolicy, '--skip-git-repo-check', ...(model ? ['--model', model] : []), ...(effort ? ['-c', `model_reasoning_effort=${JSON.stringify(effort)}`] : []), '-C', workingDirectory];
         const bridgeEnv:NodeJS.ProcessEnv={CODEX_HOME:codexHome};
         if(mcp)for(const key of ['PATH','HOME','TMPDIR','LANG','LC_ALL'])if(process.env[key])bridgeEnv[key]=process.env[key];
-        const child = spawnWorkspaceProcess(executable, [
+        const measured = spawnProviderProcess(executable, [
           ...command,
           ...imageFiles.flatMap(image=>['--image',image]),
           ...((progress||onUsage||onBudgetEvent||mcp) ? ['--json'] : []),
           '--output-last-message', output, '-',
-        ], { env: currentIsolatedExecution()?isolatedProcessEnvironment(codexHome):mcp?bridgeEnv:{ ...process.env, CODEX_HOME: codexHome }, stdio: ['pipe', (progress||onUsage||onBudgetEvent||mcp)?'pipe':'ignore', 'pipe'], detached:process.platform!=='win32' });
+        ], { env: currentIsolatedExecution()?isolatedProcessEnvironment(codexHome):mcp?bridgeEnv:{ ...process.env, CODEX_HOME: codexHome }, stdio: ['pipe', (progress||onUsage||onBudgetEvent||mcp)?'pipe':'ignore', 'pipe'], detached:process.platform!=='win32' },{...processContext,model,effort},this.processObserver);
+        const {child}=measured;processCompletion=measured.completion;
         child.stdin?.on('error', () => { /* The Codex process may exit before consuming the prompt. */ });
         child.stdin?.end(envelope);
         let stderr = '';
@@ -435,7 +440,7 @@ export class CodexAiService implements TextAssistance, UntrustedTextAssistance, 
         });
       });
         await mcp?.assertDiscovered();
-      }finally{try{await mcp?.close()}finally{releaseExecution()}}
+      }finally{try{await mcp?.close()}finally{releaseExecution();await processCompletion}}
       await sessionPersistence;
       if(sessionPersistenceError)throw sessionPersistenceError;
       const text = (await readFile(output, 'utf8')).trim();
@@ -447,7 +452,7 @@ export class CodexAiService implements TextAssistance, UntrustedTextAssistance, 
       const detail = error instanceof Error ? error.message : '';
       if (sessionId && !onBudgetEvent && !contextBridge && /(?:no (?:saved )?(?:session|conversation|thread|rollout)|(?:session|conversation|thread|rollout).*(?:not found|does not exist|could not be found)|could not find (?:the )?(?:session|conversation|thread|rollout))/i.test(detail)) {
         progress?.('A sessão anterior não está disponível neste armazenamento; iniciando uma nova sessão.');
-        return await this.run(instruction, workingDirectory, model, effort, progress, null, onSessionId, onHeartbeat, executionMode, images, contextDelivery, compiledInstruction, disableExecutionTools, onUsage,undefined,undefined,architecturePolicy);
+        return await this.run(instruction, workingDirectory, model, effort, progress, null, onSessionId, onHeartbeat, executionMode, images, contextDelivery, compiledInstruction, disableExecutionTools, onUsage,undefined,undefined,architecturePolicy,processContext);
       }
       console.error('[CodexAi] Execução falhou.',redact(detail));
       await sessionPersistence;

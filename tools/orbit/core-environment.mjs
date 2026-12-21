@@ -127,7 +127,7 @@ export function buildCoreValidationPlan(root, config) {
   const forgeCommands = [
     command('forge-plugin-reconciliation', '.', ['scripts/verify-plugin-compatibility.mjs'], 'Compatibilidade, dependências, composição e projeções dos plugins Orbit.'),
     command('forge-canonical-projection', '.', ['tools/orbit/cli.mjs', 'shared', 'check'], 'Confirma as projeções canônicas nos runtimes de produto antes da segunda etapa.'),
-    command('forge-architecture-cycles', '.', ['tools/orbit/cli.mjs', 'catalog', '--dependencies', '--verify-cycles', '--verify-boundaries'], 'Rejeita ciclos nas fontes físicas e violações das fronteiras declaradas ou revisadas antes da aprovação Core.'),
+    command('forge-architecture-cycles', '.', ['tools/orbit/cli.mjs', 'catalog', '--dependencies', '--verify-cycles', '--verify-boundaries'], 'Rejeita ciclos, imports locais sem resolução nas projeções e violações das fronteiras declaradas ou revisadas antes da aprovação Core.'),
   ];
   const coreCommands = [
     command('core-host-registry-contract', integrationRuntime.app, ['--import', 'tsx', '--test', '../../tools/orbit/core-scaffold.test.mjs'], 'Verifica o manifesto e o registry do host de produto.'),

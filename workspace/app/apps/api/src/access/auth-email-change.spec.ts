@@ -30,7 +30,7 @@ test('requests re-authenticate, store only a token hash and send the confirmatio
   assert.equal(inserted.args?.[1], digest(sent));
   assert.notEqual(inserted.args?.[1], sent);
   assert.ok(statements.some(({ sql }) => sql === 'COMMIT'));
-  assert.ok(statements.some(({ sql }) => sql.includes("account.email_change.requested")));
+  assert.ok(statements.some(({ sql, args }) => sql.includes("INSERT INTO access_audit") && args?.[1] === "account.email_change.requested"));
 });
 
 test('rejected current password rolls back and never sends a link', async () => {

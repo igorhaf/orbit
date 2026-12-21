@@ -1,9 +1,11 @@
+import {redactContext} from '../adapters/execution-secret-redaction';
 import {assertContextManifestIntegrity,canonicalContextJson,hashContextText,type ContextJson,type ContextObject,type ContextSource,type StoredContextManifest} from './context-manifest';
 import {prepareKnowledgeCandidates,knowledgePolicyForManifest,searchAuthorizedHistoricalKnowledge} from './knowledge-host';
 import type {HistoricalKnowledgeRequest,HistoricalKnowledgeContextResult} from './knowledge-history-contract';
 import {knowledgeCandidateEvidence,knowledgeCorpusHash,type KnowledgeResult,type KnowledgeRetrievalPolicy} from '../application/knowledge-retrieval';
 import type {LexicalRetrievalObservation} from '../ports/knowledge-observation';
 import {knowledgeRuntime} from './knowledge-runtime';
+import type {KnowledgeRuntime} from '../ports/knowledge-runtime';
 import type {ProjectRegistry,Project} from './project-registry';
 import {localEmbeddingModel} from '../domain/embedding-models';
 import type {Db} from '../db';
@@ -13,7 +15,6 @@ export type KnowledgeBridgeCallback={candidates:ContextSource[];search:(query:st
 const sha=/^[0-9a-f]{64}$/;
 const object=(v:unknown):v is ContextObject=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const clone=<T>(v:T):T=>JSON.parse(canonicalContextJson(v));
-const retrieval=knowledgeRuntime.retrieval;
 
 /** 07A already captured identities, versions, body/source hashes and origin/scope
  * identity hashes for every candidate. Older or incomplete evidence stays closed. */
@@ -23,7 +24,7 @@ export function assertKnowledgeBridgeMetadata(metadata:ContextJson|undefined):as
  for(const row of metadata.considered){if(!object(row)||typeof row.id!=='string'||!row.id||ids.has(row.id)||typeof row.version!=='string'||!row.version||typeof row.authorizationPolicy!=='string'||!row.authorizationPolicy||typeof row.trust!=='string'||!['documental','observation','historical','hypothesis','result'].includes(row.trust)||!['contentHash','bodyHash','sourceIdentityHash'].every(key=>typeof row[key]==='string'&&sha.test(row[key] as string)))throw new Error('Identidade histórica de candidato lexical inválida.');ids.add(row.id)}
 }
 
-export async function createKnowledgeBridgeCallback(options:{record:StoredContextManifest;projects:ProjectRegistry;project:Project;permissions:string[];db?:Pick<Db,'query'>;authorize:(signal:AbortSignal)=>Promise<void>}):Promise<KnowledgeBridgeCallback>{
+export async function createKnowledgeBridgeCallback(options:{record:StoredContextManifest;projects:ProjectRegistry;project:Project;permissions:string[];db?:Pick<Db,'query'>;authorize:(signal:AbortSignal)=>Promise<void>},runtime:KnowledgeRuntime=knowledgeRuntime):Promise<KnowledgeBridgeCallback>{
  const {record,projects,project}=options,identity=clone(record.manifest.identity),captured=clone(record.manifest.configuration.knowledgeRetrieval),fingerprint=record.manifest.fingerprint;
  assertContextManifestIntegrity(record.manifest);assertKnowledgeBridgeMetadata(captured);
  const policy=knowledgePolicyForManifest(record.manifest);if(!policy)throw new Error('A recuperação lexical não foi capturada.');
@@ -38,7 +39,7 @@ export async function createKnowledgeBridgeCallback(options:{record:StoredContex
  const alive=(signal:AbortSignal)=>{if(signal.aborted)throw new Error('Consulta lexical revogada.');};
  const compatible=async(signal:AbortSignal)=>{
   alive(signal);await options.authorize(signal);alive(signal);currentPolicy();
-  const host={projects,project,user:identity.actorId,workspaceId:identity.workspaceId,permissions:options.permissions,signal,demand:{cardId:identity.cardId,cardRevision:identity.cardRevision!}};
+  const host={redactText:redactContext,projects,project,user:identity.actorId,workspaceId:identity.workspaceId,permissions:options.permissions,signal,demand:{cardId:identity.cardId,cardRevision:identity.cardRevision!}};
   const catalog=await prepareKnowledgeCandidates(host);alive(signal);
   const considered=catalog.candidates.map(knowledgeCandidateEvidence),corpusHash=knowledgeCorpusHash(scope,policy,considered,catalog.graph);
   if(catalog.catalogHash!==captured.catalogHash||catalog.policyHash!==captured.catalogPolicyHash||canonicalContextJson(considered)!==canonicalContextJson(captured.considered)||corpusHash!==captured.corpusHash||canonicalContextJson(catalog.graph??null)!==canonicalContextJson(captured.graph??null))throw new Error('O corpus lexical capturado mudou ou perdeu autorização.');
@@ -47,14 +48,14 @@ export async function createKnowledgeBridgeCallback(options:{record:StoredContex
  const initialController=new AbortController(),initial=await compatible(initialController.signal);
  return {candidates:initial.candidates.map(c=>clone(c.source)),...(history?{history:async(request:HistoricalKnowledgeRequest,signal:AbortSignal)=>{
   await compatible(signal);
-  const result=await searchAuthorizedHistoricalKnowledge({projects,project,user:identity.actorId,workspaceId:identity.workspaceId,permissions:options.permissions,signal,demand:{cardId:identity.cardId,cardRevision:identity.cardRevision!}},request,String(captured.catalogPolicyHash));
+  const result=await searchAuthorizedHistoricalKnowledge({redactText:redactContext,projects,project,user:identity.actorId,workspaceId:identity.workspaceId,permissions:options.permissions,signal,demand:{cardId:identity.cardId,cardRevision:identity.cardRevision!}},request,String(captured.catalogPolicyHash));
   await compatible(signal);await options.authorize(signal);alive(signal);return clone(result);
  }}:{}),async search(query,limit,signal){
   if(typeof query!=='string'||!query.trim()||Buffer.byteLength(query)>1024||!Number.isSafeInteger(limit)||limit<1||limit>3)throw new Error('Parâmetros de consulta lexical inválidos.');
   const catalog=await compatible(signal);
-  const semantic=semanticModel&&options.db&&options.permissions.includes('ai.read')&&catalog.semanticSourceIds?.length?{sourceIds:new Set(catalog.semanticSourceIds),ranker:knowledgeRuntime.semanticRanker(options.db,identity,signal,'dynamic')}:undefined;
+  const semantic=semanticModel&&options.db&&options.permissions.includes('ai.read')&&catalog.semanticSourceIds?.length?{sourceIds:new Set(catalog.semanticSourceIds),ranker:runtime.semanticRanker(options.db,identity,signal,'dynamic')}:undefined;
   let measurement:LexicalRetrievalObservation|undefined;
-  const result=await retrieval.retrieve({semantic,identity,checkout:{approvedRootHash:hashContextText(project.root)},query:{text:query,fields:['dynamic_query'],cardId:identity.cardId,cardRevision:identity.cardRevision},candidates:catalog.candidates,relations:catalog.graph?.edges,entities:catalog.graph?.nodes.filter((node):node is import('./knowledge-graph').KnowledgeGraphEntity=>!!node.anchorSourceId),policy:policy as KnowledgeRetrievalPolicy,signal,observe:value=>{measurement=value;},authorize:async candidate=>{
+  const result=await runtime.retrieval.retrieve({semantic,identity,checkout:{approvedRootHash:hashContextText(project.root)},query:{text:query,fields:['dynamic_query'],cardId:identity.cardId,cardRevision:identity.cardRevision},candidates:catalog.candidates,relations:catalog.graph?.edges,entities:catalog.graph?.nodes.filter((node):node is import('./knowledge-graph').KnowledgeGraphEntity=>!!node.anchorSourceId),policy:policy as KnowledgeRetrievalPolicy,signal,observe:value=>{measurement=value;},authorize:async candidate=>{
    alive(signal);await options.authorize(signal);alive(signal);
    // compatible() revalidates the full product capture at both boundaries.
    if(candidate.source.origin==='product_knowledge')return true;
@@ -68,7 +69,7 @@ export async function createKnowledgeBridgeCallback(options:{record:StoredContex
   // entire captured corpus, including candidates omitted by ranking.
   await compatible(signal);await options.authorize(signal);alive(signal);
   if(result.corpusHash!==captured.corpusHash)throw new Error('O corpus lexical divergiu durante a consulta.');
-  if(measurement)await knowledgeRuntime.recordObservation(options.db,identity,{component:'lexical',purpose:'dynamic',measurement});
+  if(measurement)await runtime.recordObservation(options.db,identity,{component:'lexical',purpose:'dynamic',measurement});
   // Keep the captured retrieval policy and result fingerprint intact. The broker
   // selects up to the requested presentation limit and accounts for omissions.
   return clone(result);

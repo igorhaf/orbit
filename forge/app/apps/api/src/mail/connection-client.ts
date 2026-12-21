@@ -1,4 +1,5 @@
-import { HttpException, Inject, Injectable } from "@nestjs/common";
+import { HttpException, Inject, Injectable, Optional } from "@nestjs/common";
+import { INTEGRATION_OBSERVER, IntegrationObserver, observedJsonRequest } from "../plugins/integration-observation";
 import { Db } from "../db";
 import { SecretVault } from "../secrets";
 import {GoogleCredentials,GOOGLE_MAIL_SCOPES} from '../google/credentials';
@@ -21,7 +22,7 @@ type Connection = {
 
 @Injectable()
 export class MailConnectionClient {
-  constructor(@Inject(Db) private db: Db, @Inject(SecretVault) private vault: SecretVault,@Inject(GoogleCredentials) private google:GoogleCredentials) {}
+  constructor(@Inject(Db) private db: Db, @Inject(SecretVault) private vault: SecretVault,@Inject(GoogleCredentials) private google:GoogleCredentials, @Optional() @Inject(INTEGRATION_OBSERVER) private observer?: IntegrationObserver) {}
 
   private async connection(ownerId: string, connectionId: string, providers: string[]) {
     const row = await this.db.one<Connection>(
@@ -62,7 +63,7 @@ export class MailConnectionClient {
     const clientSecret = process.env.MICROSOFT_CLIENT_SECRET;
     if (!clientId || !clientSecret) throw new HttpException("Microsoft OAuth não configurado.", 503);
     const tenant = typeof metadata.tenantId === "string" ? metadata.tenantId : "common";
-    const response = await fetch(`https://login.microsoftonline.com/${encodeURIComponent(tenant)}/oauth2/v2.0/token`, {
+    const body = await observedJsonRequest(this.observer, "outlook_mail", `https://login.microsoftonline.com/${encodeURIComponent(tenant)}/oauth2/v2.0/token`, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({
@@ -72,14 +73,16 @@ export class MailConnectionClient {
         grant_type: "refresh_token",
         scope: credentials.scope || "offline_access Mail.ReadWrite Mail.Send",
       }),
-    });
-    if (!response.ok) throw new HttpException("A conexão Microsoft expirou. Reconecte a conta.", 401);
-    const body = (await response.json()) as {
-      access_token: string;
-      refresh_token?: string;
-      expires_in: number;
-      scope?: string;
-    };
+    }, async (response, json) => {
+      if (!response.ok) throw new HttpException("A conexão Microsoft expirou. Reconecte a conta.", 401);
+      const body = (await json()) as {
+        access_token: string;
+        refresh_token?: string;
+        expires_in: number;
+        scope?: string;
+      };
+      return body;
+    }, { sensitive: true });
     return {
       ...credentials,
       access_token: body.access_token,
@@ -91,18 +94,19 @@ export class MailConnectionClient {
 
   async request<T>(family: "google" | "microsoft", ownerId: string, connectionId: string, url: string, init: RequestInit = {}) {
     const token = await this.token(ownerId, connectionId, family);
-    const response = await fetch(url, {
+    return observedJsonRequest(this.observer, family === "google" ? "gmail" : "outlook_mail", url, {
       ...init,
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", ...init.headers },
+    }, async (response, json) => {
+      if (!response.ok) {
+        if (response.status === 403)
+          throw new HttpException(`A conexão ${family === "google" ? "Google" : "Microsoft"} não possui a permissão de e-mail necessária. Reconecte-a.`, 403);
+        if (response.status === 401) throw new HttpException("A conexão expirou. Reconecte a conta.", 401);
+        if (response.status === 404) throw new HttpException("Mensagem não encontrada.", 404);
+        throw new HttpException("O provedor de e-mail não concluiu a operação.", 502);
+      }
+      if (response.status === 204) return undefined as T;
+      return (await json()) as T;
     });
-    if (!response.ok) {
-      if (response.status === 403)
-        throw new HttpException(`A conexão ${family === "google" ? "Google" : "Microsoft"} não possui a permissão de e-mail necessária. Reconecte-a.`, 403);
-      if (response.status === 401) throw new HttpException("A conexão expirou. Reconecte a conta.", 401);
-      if (response.status === 404) throw new HttpException("Mensagem não encontrada.", 404);
-      throw new HttpException("O provedor de e-mail não concluiu a operação.", 502);
-    }
-    if (response.status === 204) return undefined as T;
-    return (await response.json()) as T;
   }
 }

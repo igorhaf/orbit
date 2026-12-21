@@ -3,9 +3,17 @@ import { execFileSync } from 'node:child_process';
 import { lstatSync, readFileSync } from 'node:fs';
 import { safePath } from './shared.mjs';
 import { predicateProfile, comparePredicateProfiles } from './predicate-diff.mjs';
+import { observeModuleTargets } from './diff-module-targets.mjs';
 
 // Keep private ASTs out of the exported summaries and defer interpretation until a symbol changes.
 const predicateSources = new WeakMap();
+// Internal declaration fingerprints support matching without exposing source expressions.
+const relocationFingerprints = new WeakMap();
+const memberKinds = new Set(['MethodDeclaration','GetAccessor','SetAccessor']);
+const bodyRelocationKinds = new Set(['function',...memberKinds]);
+const relocatableKinds = new Set(['function','variable','InterfaceDeclaration','TypeAliasDeclaration','EnumDeclaration',...memberKinds]);
+const relocationBindings = new WeakMap();
+const bodyBearingDeclarations = new WeakSet();
 
 const hash = value => createHash('sha256').update(value).digest('hex');
 const code = /\.[cm]?[jt]sx?$/i;
@@ -79,6 +87,76 @@ function behaviorChanges(before,after){
   });
 }
 
+/** Resolve local import alias references without loading dependencies or executing
+ * project code. A matching alias is evidence about lexical binding only. */
+function moduleBindingInspector(ts,tree) {
+  let checker,aliases;
+  function initialize(){
+    const options={noResolve:true,noLib:true,allowJs:true,target:ts.ScriptTarget.Latest};
+    const host=ts.createCompilerHost(options);
+    // The already parsed module is the entire program. No dependency reads.
+    host.getSourceFile=name=>name===tree.fileName?tree:undefined;
+    host.fileExists=name=>name===tree.fileName;
+    host.readFile=name=>name===tree.fileName?tree.text:undefined;
+    const program=ts.createProgram([tree.fileName],options,host);
+    checker=program.getTypeChecker();aliases=new Map();
+    const register=(name,imported,module,typeOnly,namespace=false)=>{
+      const symbol=checker.getSymbolAtLocation(name);
+      if(symbol)aliases.set(symbol,{local:name.text,foreign:JSON.stringify([module,imported,Boolean(typeOnly)]),relative:module.startsWith('.'),module,imported,namespace:namespace&&!typeOnly});
+    };
+    for(const statement of tree.statements){
+      if(!ts.isImportDeclaration(statement)||!ts.isStringLiteralLike(statement.moduleSpecifier)||!statement.importClause)continue;
+      const {importClause:clause,moduleSpecifier:{text:module}}=statement;
+      if(clause.name)register(clause.name,'default',module,clause.isTypeOnly);
+      const named=clause.namedBindings;
+      if(named&&ts.isNamespaceImport(named))register(named.name,'*',module,clause.isTypeOnly,true);
+      if(named&&ts.isNamedImports(named))for(const element of named.elements)register(element.name,(element.propertyName??element.name).text,module,clause.isTypeOnly||element.isTypeOnly);
+    }
+  }
+  return nodes=>{
+    if(!checker)initialize();
+    const imports=new Map(),outside=new Set(); let receiver=false;
+    const belongs=declaration=>nodes.some(node=>declaration.getSourceFile()===tree&&declaration.pos>=node.pos&&declaration.end<=node.end);
+    const visit=node=>{
+      if(node.kind===ts.SyntaxKind.ThisKeyword||node.kind===ts.SyntaxKind.SuperKeyword)receiver=true;
+      if(ts.isIdentifier(node)){
+        const parent=node.parent;
+        const symbol=ts.isShorthandPropertyAssignment(parent)&&parent.name===node
+          ?checker.getShorthandAssignmentValueSymbol(parent):checker.getSymbolAtLocation(node);
+        const binding=aliases.get(symbol);
+        if(binding?.namespace){
+          // Keep one observation per alias. A dynamic access, escape or second
+          // distinct member invalidates the inference for this declaration only.
+          const member=ts.isPropertyAccessExpression(parent)&&parent.expression===node&&ts.isIdentifier(parent.name)
+            ?parent.name.text
+            :ts.isElementAccessExpression(parent)&&parent.expression===node&&ts.isStringLiteralLike(parent.argumentExpression)
+              ?parent.argumentExpression.text:'*';
+          const previous=imports.get(binding.local);
+          imports.set(binding.local,{...binding,imported:previous&&previous.imported!==member?'*':member});
+        }else if(binding)imports.set(binding.local,binding);
+        else if(symbol?.declarations?.some(declaration=>!belongs(declaration)))outside.add(symbol);
+      }
+      ts.forEachChild(node,visit);
+    };
+    for(const node of nodes)visit(node);
+    return {imports,outside:outside.size,receiver};
+  };
+}
+
+function bindingComparison(source,destination){
+  let before,after;
+  try{before=source?.();after=destination?.();}catch{return {observation:{status:'unavailable',reason:'lexical-analysis-unavailable'}};}
+  if(!before||!after)return {observation:{status:'unavailable',reason:'declaration-unavailable'}};
+  const names=new Set([...before.imports.keys(),...after.imports.keys()]);
+  let changed=0,relative=0;
+  for(const name of names){
+    const a=before.imports.get(name),b=after.imports.get(name);
+    if(a?.foreign!==b?.foreign)changed++;
+    if(a?.relative||b?.relative)relative++;
+  }
+  return {before,after,observation:{status:'lexical-import-observed',sourceImports:before.imports.size,destinationImports:after.imports.size,changedImportBindings:changed,relativeImportBindings:relative,sourceOutsideDeclarations:before.outside,destinationOutsideDeclarations:after.outside,receiverAccess:before.receiver||after.receiver}};
+}
+
 /** Summarize named declarations without emitting source text or literal values. */
 export function sourceSymbols(ts, path, text) {
   const tree = ts.createSourceFile(path,text,ts.ScriptTarget.Latest,true);
@@ -90,13 +168,14 @@ export function sourceSymbols(ts, path, text) {
   const exports = new Set(tree.statements.flatMap(node=>ts.isExportDeclaration(node)&&!node.moduleSpecifier&&node.exportClause&&ts.isNamedExports(node.exportClause)?node.exportClause.elements.map(item=>(item.propertyName||item.name).text):[]));
   const bindings = name => ts.isIdentifier(name)?[name.text]:name?.elements?name.elements.flatMap(element=>element.name?bindings(element.name):[]):[];
   const symbols = new Map();
+  const inspectBindings=moduleBindingInspector(ts,tree);
   const endpoints=new Set(['Get','Post','Put','Patch','Delete','Head','Options','All','Sse','SubscribeMessage','EventPattern','MessagePattern']);
   const decorators=node=>ts.canHaveDecorators(node)?(ts.getDecorators(node)||[]).map(item=>{const expression=ts.isCallExpression(item.expression)?item.expression.expression:item.expression;return ts.isIdentifier(expression)?expression.text:ts.isPropertyAccessExpression(expression)?expression.name.text:null;}):[];
   function add(name,kind,node,exported,signature,implementation,implicitContract=false,contractSurface=exported?'module-export':null,behaviorNode) {
     const key=`${kind}:${name}`;
-    const value=symbols.get(key)||{name,kind,exported:false,contractSurface:null,implicitContract:false,signatures:[],implementations:[],lines:[],endLines:[],predicateNodes:[],behavior:Object.fromEntries(behaviorCategories.map(category=>[category,[]]))};
+    const value=symbols.get(key)||{name,kind,exported:false,contractSurface:null,implicitContract:false,signatures:[],implementations:[],lines:[],endLines:[],predicateNodes:[],declarations:[],behavior:Object.fromEntries(behaviorCategories.map(category=>[category,[]]))};
     value.exported ||= exported;value.contractSurface ||= contractSurface;value.implicitContract ||= implicitContract;
-    value.signatures.push(signature);value.implementations.push(implementation);const observed=behaviorNodes(ts,behaviorNode,print);for(const category of behaviorCategories)value.behavior[category].push(...observed[category]);value.lines.push(tree.getLineAndCharacterOfPosition(node.getStart(tree)).line+1);value.endLines.push(tree.getLineAndCharacterOfPosition(node.getEnd()).line+1);
+    value.signatures.push(signature);value.implementations.push(implementation);value.declarations.push(node);const observed=behaviorNodes(ts,behaviorNode,print);for(const category of behaviorCategories)value.behavior[category].push(...observed[category]);value.lines.push(tree.getLineAndCharacterOfPosition(node.getStart(tree)).line+1);value.endLines.push(tree.getLineAndCharacterOfPosition(node.getEnd()).line+1);
     const candidate=ts.isVariableDeclaration(node)?node.initializer:node;
     if(candidate&&(ts.isFunctionDeclaration(candidate)||ts.isMethodDeclaration(candidate)||ts.isArrowFunction(candidate)||ts.isFunctionExpression(candidate))&&candidate.body)value.predicateNodes.push(candidate);
     symbols.set(key,value);
@@ -133,6 +212,10 @@ export function sourceSymbols(ts, path, text) {
   return new Map([...symbols].map(([key,value])=>{
     const summary={name:value.name,kind:value.kind,exported:value.exported,contractSurface:value.contractSurface,implicitContract:value.implicitContract,signature:hash(JSON.stringify(value.signatures)),implementation:hash(JSON.stringify(value.implementations)),lines:value.lines,endLines:value.endLines,behavior:Object.fromEntries(behaviorCategories.map(category=>[category,{count:value.behavior[category].length,hash:hash(JSON.stringify(value.behavior[category]))}]))};
     if(value.predicateNodes.length===1)predicateSources.set(summary,()=>predicateProfile(ts,value.predicateNodes[0],tree,print));
+    if(relocatableKinds.has(value.kind)){
+      relocationBindings.set(summary,()=>inspectBindings(value.declarations));
+      if(bodyRelocationKinds.has(value.kind)&&value.declarations.some(node=>node.body))bodyBearingDeclarations.add(summary);
+    }
     return [key,summary];
   }));
 }
@@ -146,9 +229,22 @@ function diffSymbols(before,after,budget) {
     const signatureChanged=!a||!b||a.signature!==b.signature||a.exported!==b.exported||a.contractSurface!==b.contractSurface;
     const implementationChanged=!a||!b||a.implementation!==b.implementation;
     const behavior=implementationChanged?behaviorChanges(a,b):[];
-    const semantic=implementationChanged?(a&&b?comparePredicateProfiles(predicateSources.get(a)?.(),predicateSources.get(b)?.(),budget):{status:'review_required',reason:'declaration-added-or-removed'}):undefined;
-    changes.push({name:symbol.name,kind:symbol.kind,change:!a?'added':!b?'removed':'modified',exported:Boolean(a?.exported||b?.exported),signatureChanged,implementationChanged,
-      contractSurface:b?.contractSurface??a?.contractSurface??null,contractChanged:Boolean(a?.contractSurface||b?.contractSurface)&&signatureChanged,contractRequiresReview:Boolean(a?.implicitContract||b?.implicitContract)&&implementationChanged,beforeLines:a?.lines??[],afterLines:b?.lines??[],beforeEndLines:a?.endLines??[],afterEndLines:b?.endLines??[],behavior,...(semantic?{semantic}:{}),behaviorStatus:implementationChanged?(behavior.length?'classified':'unclassified'):'unchanged'});
+    let semantic=implementationChanged?(a&&b?comparePredicateProfiles(predicateSources.get(a)?.(),predicateSources.get(b)?.(),budget):{status:'review_required',reason:'declaration-added-or-removed'}):undefined;
+    // A default, decorator, type or modifier change can alter a declaration even
+    // when its body is byte-identical. Keep that review independent of a bounded
+    // primitive return proof from the implementation.
+    if(signatureChanged&&a&&b&&(!semantic||semantic.status==='proved'))semantic={status:'review_required',reason:'declaration-signature-changed',...(semantic?{bodyProof:semantic}:{})};
+    const change={name:symbol.name,kind:symbol.kind,change:!a?'added':!b?'removed':'modified',exported:Boolean(a?.exported||b?.exported),signatureChanged,implementationChanged,
+      contractSurface:b?.contractSurface??a?.contractSurface??null,contractChanged:Boolean(a?.contractSurface||b?.contractSurface)&&signatureChanged,contractRequiresReview:Boolean(a?.implicitContract||b?.implicitContract)&&implementationChanged,beforeLines:a?.lines??[],afterLines:b?.lines??[],beforeEndLines:a?.endLines??[],afterEndLines:b?.endLines??[],behavior,...(semantic?{semantic}:{}),behaviorStatus:implementationChanged?(behavior.length?'classified':'unclassified'):'unchanged'};
+    if ((!a || !b) && relocatableKinds.has(symbol.kind) && !symbol.name.split('.').some(part=>part==='<computed>'||part==='default')) {
+      const member=memberKinds.has(symbol.kind),parts=symbol.name.split('.');
+      const hasBody=bodyBearingDeclarations.has(symbol);
+      relocationFingerprints.set(change,{exact:JSON.stringify([symbol.kind,symbol.name,symbol.signature,symbol.implementation,symbol.exported,symbol.contractSurface]),
+        body:hasBody?JSON.stringify([symbol.kind,symbol.name,symbol.implementation]):null,
+        receiver:hasBody&&member?JSON.stringify([symbol.kind,parts.slice(1).join('.'),symbol.implementation]):null,
+        signature:symbol.signature,exported:symbol.exported,contractSurface:symbol.contractSurface,bindings:relocationBindings.get(symbol)});
+    }
+    changes.push(change);
   }
   return changes;
 }
@@ -203,23 +299,81 @@ export function analyzeStructuralDiff(root, files, ts, reference='HEAD') {
   }
   rows.sort((a,b)=>a.path.localeCompare(b.path));const symbols=rows.flatMap(row=>row.symbols||[]);
   const summary={analyzedFiles:rows.filter(row=>row.status==='analyzed').length,unavailableFiles:rows.filter(row=>row.status==='unavailable').length,changedSymbols:symbols.length,contractChanges:symbols.filter(symbol=>symbol.contractChanged||symbol.contractRequiresReview).length,implementationChanges:symbols.filter(symbol=>symbol.implementationChanged).length,behavioralChanges:symbols.filter(symbol=>symbol.behaviorStatus==='classified').length,behaviorUnclassified:symbols.filter(symbol=>symbol.behaviorStatus==='unclassified').length,behaviorCategories:Object.fromEntries(behaviorCategories.map(category=>[category,symbols.filter(symbol=>symbol.behavior.some(change=>change.category===category)).length])),migrations:rows.filter(row=>row.kind==='migration'&&row.change&&row.change!=='unchanged').length};
-  const semantic=symbols.filter(symbol=>symbol.semantic).map(symbol=>symbol.semantic),proved=semantic.filter(item=>item.status==='proved'),guards=semantic.flatMap(item=>item.guards??[]);
-  const review=reviewPlan(rows);
-  summary.semanticAnalysis={proved:proved.length,equivalent:proved.filter(item=>item.effect==='equivalent').length,expanded:proved.filter(item=>item.effect==='expanded').length,narrowed:proved.filter(item=>item.effect==='narrowed').length,mixed:proved.filter(item=>item.effect==='mixed').length,outputChanged:proved.filter(item=>item.effect==='output_changed').length,reviewRequired:semantic.length-proved.length,guardProofs:guards.length,partitionCases:[...proved,...guards].reduce((sum,item)=>sum+item.cases,0),evaluatedCases:semanticCaseBudget-budget.remaining,reviewGroups:review.groups,avoidedReviews:review.avoidedReviews,parsedPairs:parsedPairs.size,reusedPairs};
-  return {schemaVersion:1,status:summary.unavailableFiles?'partial':'analyzed',base:commit,authority:'git-baseline-and-source-ast',files:rows,summary,semanticReview:review,limitations:['Primitive-domain proofs cover pure supported return expressions and independently identified guards; guard reachability and other function effects require review.','Partition counts are equivalence cells, not production traffic or estimates of impact frequency. Unavailable or unsupported implementations and non-code changes require domain-specific validation.','Contract and functional validation remain independent of a semantic proof.']};
+  const semantic=symbols.filter(symbol=>symbol.semantic).map(symbol=>symbol.semantic),proved=semantic.filter(item=>item.status==='proved'),guards=semantic.flatMap(item=>item.guards??[]),bodyProofs=semantic.flatMap(item=>item.bodyProof?[item.bodyProof]:[]);
+  const review=reviewPlan(rows,root,inventory,ts);
+  summary.semanticAnalysis={proved:proved.length,equivalent:proved.filter(item=>item.effect==='equivalent').length,expanded:proved.filter(item=>item.effect==='expanded').length,narrowed:proved.filter(item=>item.effect==='narrowed').length,mixed:proved.filter(item=>item.effect==='mixed').length,outputChanged:proved.filter(item=>item.effect==='output_changed').length,reviewRequired:semantic.length-proved.length,guardProofs:guards.length,scopedBodyProofs:bodyProofs.length,signatureOnlyReviews:symbols.filter(symbol=>symbol.signatureChanged&&!symbol.implementationChanged&&symbol.semantic?.status==='review_required').length,signatureReviewRequired:semantic.filter(item=>item.reason==='declaration-signature-changed').length,partitionCases:[...proved,...guards,...bodyProofs].reduce((sum,item)=>sum+item.cases,0),evaluatedCases:semanticCaseBudget-budget.remaining,reviewGroups:review.groups,avoidedReviews:review.avoidedReviews,relocationGroups:review.relocationGroups,relocationReviewSites:review.relocationReviewSites,relocationBasis:review.relocationBasis,bindingCandidatesObserved:review.bindingCandidatesObserved,moduleTargets:review.moduleTargets,parsedPairs:parsedPairs.size,reusedPairs};
+  return {schemaVersion:1,status:summary.unavailableFiles?'partial':'analyzed',base:commit,authority:'git-baseline-and-source-ast',files:rows,summary,semanticReview:review,limitations:['Primitive-domain proofs cover pure supported return expressions and independently identified guards; a changed declaration signature remains under review even when its return body is proved. Guard reachability and other function effects require review.','Partition counts are equivalence cells, not production traffic or estimates of impact frequency. Unavailable or unsupported implementations and non-code changes require domain-specific validation.','Relocation candidates correlate exact declarations or unique named bodies, including class members. Lexical import aliases are inspected in isolated syntax modules for up to 24 detailed candidates; bounded relative target files are compared across actual baseline and destination sites without executing imports. Named bindings through relative export lists, imported aliases and wildcard barrels share eight hops per site. Static namespace access to one member follows the same rules. Unresolved branches, conflicting origins, dynamic or mixed namespace uses remain unconfirmed. Direct export declarations and content identity do not prove runtime resolution, initialization, receivers, callers or contracts. Candidates never count as semantic proofs.','Contract and functional validation remain independent of a semantic proof.']};
 }
 
-/** Exact projected copies share one review entry. Every file and symbol remains in the full report. */
-function reviewPlan(rows){
+/** Exact projected copies share one review entry. Unambiguous matching declarations
+ * moved between observed modules share a review, with both endpoints retained. */
+function reviewPlan(rows,root,inventory,ts){
   const groups=new Map();let total=0;
   for(const row of rows)for(const symbol of row.symbols??[]){
     if(symbol.semantic?.status!=='review_required')continue;
     total++;
-    const key=JSON.stringify([row.path.match(/\.[^.]+$/)?.[0],row.baselineHash,row.currentHash,symbol.kind,symbol.name]);
+    const extension=row.path.match(/\.[^.]+$/)?.[0];
+    const key=JSON.stringify([extension,row.baselineHash,row.currentHash,symbol.kind,symbol.name]);
     const existing=groups.get(key);
-    if(existing){existing.paths.push(row.path);continue;}
-    groups.set(key,{paths:[row.path],symbol:symbol.name,kind:symbol.kind,reason:symbol.semantic.reason,behavior:symbol.behavior.map(change=>change.category),beforeLines:symbol.beforeLines,beforeEndLines:symbol.beforeEndLines,afterLines:symbol.afterLines,afterEndLines:symbol.afterEndLines,...(symbol.semantic.guards?{guardProofs:symbol.semantic.guards.length}:{})});
+    if(existing){existing.entry.paths.push(row.path);continue;}
+    const fingerprint=relocationFingerprints.get(symbol);
+    groups.set(key,{symbol,extension,fingerprint,
+      entry:{paths:[row.path],symbol:symbol.name,kind:symbol.kind,reason:symbol.semantic.reason,behavior:symbol.behavior.map(change=>change.category),beforeLines:symbol.beforeLines,beforeEndLines:symbol.beforeEndLines,afterLines:symbol.afterLines,afterEndLines:symbol.afterEndLines,...(symbol.semantic.guards?{guardProofs:symbol.semantic.guards.length}:{}),...(symbol.semantic.bodyProof?{bodyProof:symbol.semantic.bodyProof}:{})}});
   }
-  const entries=[...groups.values()].slice(0,24).map(entry=>({...entry,pathCount:entry.paths.length,paths:entry.paths.slice(0,5),beforeLines:entry.beforeLines.slice(0,5),beforeEndLines:entry.beforeEndLines.slice(0,5),afterLines:entry.afterLines.slice(0,5),afterEndLines:entry.afterEndLines.slice(0,5)}));
-  return {groups:groups.size,reviewRequired:total,avoidedReviews:total-groups.size,entries,truncated:groups.size>entries.length};
+  let relocationGroups=0,relocationReviewSites=0;
+  const relocationBasis={'exact-named-declaration':0,'exact-member-declaration':0,'identical-named-body':0,'identical-member-body':0};
+  const consumed=new Set();
+  // Strongest evidence first; never match an ambiguous bucket. Exact projected
+  // copies remain grouped before comparing source and destination declarations.
+  for(const [field,basis] of [['exact','exact-named-declaration'],['body','identical-named-body'],['receiver','identical-member-body']]){
+    const candidates=new Map();
+    for(const [key,group] of groups){
+      if(consumed.has(key)||!group.fingerprint?.[field])continue;
+      const matchKey=JSON.stringify([group.extension,group.fingerprint[field]]);
+      const sides=candidates.get(matchKey)??{removed:[],added:[]};
+      sides[group.symbol.change].push(key);candidates.set(matchKey,sides);
+    }
+    for(const {removed,added} of candidates.values()){
+      if(removed.length!==1||added.length!==1)continue;
+      const source=groups.get(removed[0]),destination=groups.get(added[0]);
+      const from=source.entry,to=destination.entry;
+      if(from.symbol===to.symbol&&from.paths.some(path=>to.paths.includes(path)))continue;
+      if(field==='receiver'&&from.symbol===to.symbol)continue;
+      const before=source.fingerprint,after=destination.fingerprint;
+      const id=hash(JSON.stringify([from.symbol,to.symbol,from.kind,from.paths,to.paths]));
+      const observedBasis=field==='exact'&&memberKinds.has(source.symbol.kind)?'exact-member-declaration':basis;
+      const relocation={id,basis:observedBasis,status:'candidate',requiresBindingReview:true,
+        signatureChanged:before.signature!==after.signature||before.exported!==after.exported||before.contractSurface!==after.contractSurface,
+        receiverChanged:field==='receiver',
+        source:{symbol:from.symbol,paths:from.paths,lines:from.beforeLines,endLines:from.beforeEndLines},
+        destination:{symbol:to.symbol,paths:to.paths,lines:to.afterLines,endLines:to.afterEndLines}};
+      source.symbol.relocation={id,role:'source'};
+      destination.symbol.relocation={id,role:'destination'};
+      source.entry={...from,paths:[...new Set([...from.paths,...to.paths])],reason:'relocation-context-review',behavior:[...new Set([...from.behavior,...to.behavior])],afterLines:to.afterLines,afterEndLines:to.afterEndLines,relocation};
+      source.bindingInspection=()=>bindingComparison(before.bindings,after.bindings);
+      groups.delete(added[0]);consumed.add(removed[0]);
+      relocationBasis[observedBasis]++;relocationGroups++;relocationReviewSites+=from.paths.length+to.paths.length;
+    }
+  }
+  const boundSide=side=>({...side,pathCount:side.paths.length,paths:side.paths.slice(0,5),lines:side.lines.slice(0,5),endLines:side.endLines.slice(0,5)});
+  const reviews=[...groups.values()];
+  // Sample the distinct review needs in rotation so a large relocation batch
+  // does not hide new signatures or unrelated behavioral changes.
+  const categories=[[],[],[],[]];
+  for(const group of reviews){
+    const {relocation,reason}=group.entry;
+    const index=relocation&&(relocation.receiverChanged||relocation.signatureChanged)?0:reason==='declaration-signature-changed'?1:relocation?2:3;
+    categories[index].push(group);
+  }
+  const ordered=[];
+  for(let index=0;ordered.length<24&&categories.some(rows=>index<rows.length);index++)for(const rows of categories)if(index<rows.length&&ordered.length<24)ordered.push(rows[index]);
+  // Only the bounded detailed entries are sent to the reviewer. Inspect lexical
+  // bindings on demand for those entries (at most 48 modules, with AST reuse).
+  const details=ordered.slice(0,24).map(group=>({...group,bindings:group.entry.relocation?group.bindingInspection():null}));
+  const targetGroups=details.filter(group=>group.entry.relocation&&group.bindings?.before).map(group=>({bindings:group.bindings,sourcePaths:group.entry.relocation.source.paths,destinationPaths:group.entry.relocation.destination.paths}));
+  const {observations:targetObservations,analysis:targetAnalysis}=observeModuleTargets(root,inventory,entries=>readBlobs(root,entries),ts,targetGroups);
+  let targetIndex=0;
+  const entries=details.map(({entry,bindings})=>({...entry,pathCount:entry.paths.length,paths:entry.paths.slice(0,5),beforeLines:entry.beforeLines.slice(0,5),beforeEndLines:entry.beforeEndLines.slice(0,5),afterLines:entry.afterLines.slice(0,5),afterEndLines:entry.afterEndLines.slice(0,5),...(entry.relocation?{relocation:{...entry.relocation,bindingObservation:bindings.observation,...(bindings.before?{targetObservation:targetObservations[targetIndex++]}:{}),source:boundSide(entry.relocation.source),destination:boundSide(entry.relocation.destination)}}:{})}));
+  const moduleTargets=Object.fromEntries(['relativeAliases','sourceSites','destinationSites','resolvedSites','ambiguousSites','unavailableSites','limitedSites','namedReexportSites','reexportCycleSites','reexportLimitedSites','changedOriginAliases','directExportSites','unconfirmedExportSites','identicalContentAliases','changedContentAliases','mixedContentAliases','unresolvedAliases','sameSpecifierChangedContentAliases'].map(name=>[name,targetObservations.reduce((sum,item)=>sum+item[name],0)]));
+  return {groups:groups.size,reviewRequired:total,avoidedReviews:total-groups.size,relocationGroups,relocationReviewSites,relocationBasis,bindingCandidatesObserved:entries.filter(entry=>entry.relocation?.bindingObservation.status==='lexical-import-observed').length,moduleTargets:{...moduleTargets,...targetAnalysis},entries,truncated:groups.size>entries.length};
 }

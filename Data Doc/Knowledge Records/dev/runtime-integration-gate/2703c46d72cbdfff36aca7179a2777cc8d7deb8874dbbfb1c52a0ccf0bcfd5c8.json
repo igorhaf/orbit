@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "dev",
+  "key": "runtime-integration-gate",
+  "revision": 27,
+  "previousDigest": "284340426aeadb2cd71c3ecaa6ab1d838f37ffd1bd83363fd2132662014851b9",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-20T11:49:30.837Z",
+  "contentHash": "d9ac6231f6b2a79d668cd3e77c63803e4b1ae8fc76a3af33f06375cbc1c4f4f8",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g001-semantic-transport-dev-runtime-integration-gate",
+    "mode": "implementation",
+    "reviewFingerprint": "d6752d146f8bf0eb36dad84e03877ad41593bb26ee6e4a3e421af123e251b268",
+    "reviewedAt": "2026-12-20T11:49:30.671Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "8581f669cdf47b40d115c47750ee8de42b6651a5e9e1d9f031e7dc041e5db58b",
+    "requirementsHash": "8d77e0d9d43e8f1ba6b7220f4c0b7d7faafd72f4a5c3b444cf69997876682720",
+    "acceptanceHash": "5b0a064ba7dfe1d5b427161b636a19f421b11a0b06ec39ebaa73596fcbd1ff7d",
+    "limitationsHash": "96889118d9c170e4dd6368e69cbb6c1075271b130229025b662e3a4510b0b5e7",
+    "checks": [
+      {
+        "id": "1208783c-0adb-43e1-8888-3035ef7c46dc",
+        "evidenceHash": "1101cb067bdeba96f4321c963ec2308cd269bd5c400c0ccb2b99d991238647d6",
+        "executedAt": "2026-12-20T11:49:30.662Z",
+        "sourceFingerprint": "bf28be8953cfa3661acd0e6b933c2b4e63c2343907de9dedfd0f4f5775c0c7b7",
+        "status": "passed"
+      }
+    ],
+    "commit": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.ts",
+      "hash": "bccaa55df73277a1bcc57875452c013d1582d86f16a21fa56cc6e423beec672c",
+      "previousHash": "5d425458271e9e3efc5e879a9b5b13b404b78017a4f607354088f24b4647cbb8",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/git/integration-gate.ts",
+      "hash": "1c60307e758d2543873fd26c4f55ea5772bd593f78e867353c3aaa9cd0b58231",
+      "previousHash": "1c60307e758d2543873fd26c4f55ea5772bd593f78e867353c3aaa9cd0b58231",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "8bd4806ec08e8a9ef75b175628927ce13281b1e00473d4e487d8b8139ad1109a",
+      "previousHash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/runtime-resource-history.ts",
+      "hash": "7c84b79794e8fb9a51eefbc79407e43227bfa20a30f5db34c13bfb54425f1778",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/integration-gate.mjs",
+      "hash": "fc523ba17542527a3f42bd5b3f7d698139adcdf05687f88dfa88dedc7b8b3c39",
+      "previousHash": "11101af0a8e5c405b7a0d25eba4249a4b1ce85d76ca3bc7798b43cc64140a04a",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/regression.mjs",
+      "hash": "4a2ec8e0c1e6fcbb334cb5737cbd2eb4686485b3bfe69880ea9d763ff97332af",
+      "previousHash": "4a2ec8e0c1e6fcbb334cb5737cbd2eb4686485b3bfe69880ea9d763ff97332af",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_ADDITIONAL_PROVIDER_OBSERVATIONS_ACTIVATION.json",
+      "hash": "07631ac197b733fdcf6e9c6814140b6b792f318161dcd21d7873ec7ab745e513"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json",
+      "hash": "0705d6881459ff24010f8ffcb1188feef2e1a34ebb83fc928069d40cf3627c53"
+    },
+    {
+      "path": "Data Doc/GOAL_001_BROWSER_RESOURCE_OBSERVATIONS_ACTIVATION.json",
+      "hash": "b87ecc47988a867834ade04e7ed1f6b59d2f7c35fdbc13306e2d99642e237fb2"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CARD_VALIDATION_EVIDENCE.json",
+      "hash": "e3222337755c1be33e4f20b786fee33fb7d9bd058f3e30d76a83d6ae296437db"
+    },
+    {
+      "path": "Data Doc/GOAL_001_COMPONENT_EVIDENCE.json",
+      "hash": "bf75ffd81afa2a77f83ff633cd794207b71c86370d9a9cfb4224cc3f1fd17b96"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json",
+      "hash": "ab30b9fd14de5c6a80ffd0c0cbe115c871e48ef92dc826fd221292876e4fa98c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_OPERATION_OBSERVATIONS_EVIDENCE.json",
+      "hash": "ca9cfaad8823de4409a9a12d2fb6a03d9be0c7fdcef02cb05522f5dd220dbc94"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
+      "hash": "06c0da4138da9292a3c68425429f693fe8160b8f1cdd09db6711e2bbc8bec53e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json",
+      "hash": "925add671431bb264a38f1332e1acd12ffd66ed2e5cbccb8c27da0d1bc596bbd"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_PROVIDER_COVERAGE_ACTIVATION.json",
+      "hash": "9a30e534906802904e01aec1354e3e9aab6b73f2e8d4a6f894dd575516dc9889"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_TRANSPORT_OBSERVABILITY_EVIDENCE.json",
+      "hash": "03e191f5703f13b7a03e7cf800dd344001971984c86acf087193a5be930a7743"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json",
+      "hash": "328725daadc4e11c00a4a8d82c064e007e4a58eeb07e3ff1b60150597e7a7f75"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTERACTIVE_PROVIDER_RESOURCE_ACTIVATION.json",
+      "hash": "23ddd201cac1c6722bac8a61e1ff5b13da6fb387edddbf8016fe940b3b15639f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+      "hash": "13a4438c99a13641e4361bfd847d9e2a4d4a4732f8cff7208964b83fc0a22797"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OLX_SESSION_OBSERVATIONS_ACTIVATION.json",
+      "hash": "276ee32b7fead18231725860e84d78b2c36d51c882bdd6aeed3bc4a6b2dede0c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json",
+      "hash": "fad6045a364f82e97e6440ae30bfdb0a46f32b58966b2fac1ea7d0a39ee5ad93"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_OPERATIONS_ACTIVATION.json",
+      "hash": "616e0f357e62d18cbf49e8b603ceb415ca01a24df609dcab374f384f7f6fb88d"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROVIDER_PROCESS_RESOURCE_ACTIVATION.json",
+      "hash": "b95258a2e5aa8a9e60ddf27873629847e9ba4619d544b5a3a44fa596875d32ef"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    },
+    {
+      "path": "Data Doc/GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json",
+      "hash": "2bfb40ea57409e048dc52d889f6a39998debd8813494b34279ab9ec87d1c457a"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json",
+      "hash": "00bff67d4b4235e3826134089ee506d65fc401108dd482675b47c4040d197db5"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json",
+      "hash": "57ceb717cf4af6cfc13e785cc73a9af00d1431b980bce01c88818ca02da0dde9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json",
+      "hash": "c048c447b06b2a70c397f3065ab6f55658893c1ca73a50fd4bb58ab1a2728395"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
+      "hash": "5f5869b1aee152f1b3a28ec0e2f43db081335dad74441e46c3950b7907534b9f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_GATEWAY_OBSERVATIONS_ACTIVATION.json",
+      "hash": "03bed89ec999af80d5fe69d456a0ed256fbaac62fe6d14b296ef1c3984ebaba6"
+    },
+    {
+      "path": "Data Doc/GOAL_001_TELEMETRY_THREAD_CPU_EVIDENCE.json",
+      "hash": "d8126eb18bc8963457924240bcdaaf99d9b424c0ef0fa1fc153d1ae566b7577f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_VALIDATION_ENGINE_EVIDENCE.json",
+      "hash": "524379a680ae0c2118cfd4e9cb266c8a38f991088f20d462e0a3d84bd60c3713"
+    }
+  ],
+  "statements": [
+    "ManagedGitIntegration e o CLI Integration Gate verificam o índice preparado, política e evidência de integração, com recibos de decisão associados ao candidato e identificação Git. A observabilidade projeta metadados de aprovação e bloqueio. As provas de promoção anteriormente registradas não equivalem a nova publicação ou aprovação do candidato atual.",
+    "A segunda execução do CI aprovou 38/39 etapas, com falhas tooling identificadas. A composição das fixtures, dependência SQL, caminho de exemplo e scaffold foram conciliados e o plano Core passou. A próxima execução do CI ainda é necessária. As referências foram reconciliadas com as observações de captura e verificação de sessão OLX, separadas das publicações. O navegador dedicado registra apenas contagens e amostras locais, com volumes de autenticação desconhecidos; o probe periódico registra estado valid/expired/unknown e metadados HTTP. A prova real de transporte foi local e a migração 339 está presente nos quatro runtimes.",
+    "O CI remoto 50413065819 do commit ba8d63a passou as 39 etapas; o recibo e os SHA-256 dos artefatos 17278627173 e 17278743165 foram conferidos. A nova revisão posterior tem validação focal, sem alegar aprovação CI antes de executá-la. As referências foram reconciliadas com a telemetria de recursos de navegador isolado: contagens e volumes medidos de requisições, amostras de CPU local e maior RSS agregado amostrado, recebidos por campos aditivos no OAM. A prova Chromium e PostgreSQL foi isolada; a migração está presente nos quatro runtimes. Login manual, rede remota e recursos de inferência continuam fora da medição homologada.",
+    "A consulta global de observabilidade coleta memória e CPU reais dos quatro processos Node de API; consultas filtradas omitem medidas globais. O Workspace calcula CPU média entre amostras contínuas e taxas médias por conexão, com ausência explícita de medidas. A prova autenticada confirma quatro fontes e sete relações com recibos.",
+    "A agregação OAM de Forge, Workspace e Rumo integra recibos de assistência por janela e filtros. Cada fixture PostgreSQL observou três operações, uma medida, uma sem uso por bloqueio prévio e uma desconhecida bloqueada. As fontes operacionais ficaram disponíveis; Gastro não monta a assistência. Core 1.19.182 e observabilidade 1.0.33 reconciliados nos quatro produtos; persistência de assistência e migração 327 apenas nos três hosts com IA. O ledger confirmou a migração aditiva.",
+    "O helper de filtro OAM mantém a assinatura anterior e a classificação das relações com apenas card_id e run_id; as fontes completas solicitam explicitamente os metadados assistivos. A regressão anterior 50430050454 em Forge-OAM foi corrigida e a reexecução PostgreSQL aprovou 18/18 testes OAM, incluindo orçamento interativo pendente sem falso bloqueio.",
+    "O Context Compactor preserva material obrigatório e seleções já entregues, preenchendo a capacidade restante com recortes lexicais e ranqueamento semântico autorizado de trechos literais. A prova com modelo local real reduziu um bloco de 955 para 181 bytes estimados; a captura é reaplicada sem novas consultas ao provedor. A telemetria do manifesto persiste oito contadores de volume e método, com escopo filtrado. O requisito 21 foi validado e a cobertura principal avançou para 55/67.",
+    "A fonte de telemetria passou a fornecer histórico global de recursos em tabela exclusiva, preservando os recibos de Integration Gate. O teste OAM com o esquema completo confirmou as 24 condições. O contrato reconhece as operações de plugins como componente próprio, preservando os componentes já versionados. Retenção de 30 dias das operações de plugins em lotes limitados, junto às demais medições. Forge normaliza a cobertura assinada anterior e agrega operações de plugin com correlação ao run e Card.",
+    "A atualização Core 1.19.197 e Observability 1.0.40 sincronizou os quatro runtimes. A migração 329 e os gates locais passaram; 46 diferenças de propriedade revisadas, zero pendências e zero discrepâncias no DSR V21. Os diagramas servidos correspondem à projeção, com aprovação de 574 testes unitários do Core.",
+    "A inspeção de promoção agora exige coerência dos catálogos visível e do ciclo de vida, além dos critérios de evidência existentes. O DSR V22 observou zero divergências no estado local. Nenhuma promoção foi realizada. O OAM valida os contadores do app-server persistente e registra máximo das duas amostras de RSS distinto do pico de um processo concluído; janelas sobrepostas permanecem sem medição.",
+    "O DSR V23 retorna zero discrepâncias com quatro runtimes alinhados e quatro fontes disponíveis; promoção continua dependente de gate próprio. O contrato de OAM reconhece o Validation Engine, inclusive classificação determinística das observações CLI do Forge. A revisão atualiza as referências de fonte para Core 1.19.275 e Observability 1.0.67 após ampliação da telemetria HTTP. As afirmações funcionais anteriores foram preservadas e o gate de compatibilidade foi aprovado.",
+    "O contrato OAM inclui três componentes de transporte determinístico. A política Gate e o escopo Card permanecem preservados, com testes de classificação e exclusão de eventos globais. O OAM classifica como determinísticas as observações de validação nativa e CLI com identidade própria. Forge agrega recibos do Validation Engine correlacionados com Card, run e revisão.",
+    "Os novos filtros assinados preservam a autorização e excluem recibos globais das consultas de escopo Card. Retenção de 30 dias inclui recibos de catálogo PCR e tentativas CE em lotes de até 1000. O OAM classifica processos do provedor como assistidos e valida contadores de CPU, I/O e máximo de RSS, mantendo medições ausentes explícitas. A retenção por 30 dias inclui observações do processo local do provedor em lotes limitados. Forge agrega três gerações de extensão assinada, declara ausência de novos componentes em fontes anteriores e conserva cobertura original.",
+    "OAM normaliza CPU síncrona lexical e JSON em microssegundos e usa resourceCounters aditivo no contrato federado; recibos legados retêm valores desconhecidos. Forge valida e concatena o novo campo opcional federado, rejeitando chaves indevidas ou duplicadas. A revisão atualiza as referências de fonte para Core 1.19.274 e Observability 1.0.65 após ampliação da telemetria HTTP. As afirmações funcionais anteriores foram preservadas e o gate de compatibilidade foi aprovado.",
+    "A extensão versionada de evidências integra os cinco componentes e mantém agregados legados; validação estrita de contadores e escopo. OAM combina a projeção de recibos PCR, CE, CVM, PCE e catálogo de plugins e indica fontes antigas ou indisponíveis. A revisão atualiza as referências de fonte para Core 1.19.272 e Observability 1.0.63 após ampliação da telemetria HTTP. As afirmações funcionais anteriores foram preservadas e o gate de compatibilidade foi aprovado.",
+    "A revisão 26 (284340426aeadb2cd71c3ecaa6ab1d838f37ffd1bd83363fd2132662014851b9) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "2703c46d72cbdfff36aca7179a2777cc8d7deb8874dbbfb1c52a0ccf0bcfd5c8"
+}

@@ -1,0 +1,859 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T09:04:23.388443+00:00",
+  "implementationEvidence": "Data Doc/GOAL_001_DIFF_RELOCATION_EVIDENCE.json",
+  "ownership": {
+    "reviewed": 46,
+    "pending": []
+  },
+  "coreGate": {
+    "status": "passed",
+    "commands": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-architecture-cycles",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "tests": {
+      "pass": 604,
+      "fail": 0,
+      "skipped": 4
+    },
+    "telemetry": {
+      "status": "recorded",
+      "eventId": "9ee401a0-3283-484f-9444-215de6e93a9a",
+      "observation": {
+        "schemaVersion": 1,
+        "eventId": "9ee401a0-3283-484f-9444-215de6e93a9a",
+        "durationMs": 133127,
+        "component": "validation",
+        "phase": "core_validation_observed",
+        "status": "recorded",
+        "runtimeId": null,
+        "referenceHash": "5a937756f8614a41a6746a93b4eda0a0e56217f3a702fafdb0433c6b6892f9ac",
+        "counters": {
+          "validationChecksPlanned": 7,
+          "validationChecksExecuted": 7,
+          "validationChecksPassed": 7,
+          "validationChecksFailed": 0,
+          "validationChecksCached": 0,
+          "validationChecksBlocked": 0,
+          "validationApprovals": 1,
+          "validationFailures": 0,
+          "validationImpediments": 0,
+          "cliCpuUserMicros": 4804271,
+          "cliCpuSystemMicros": 616296,
+          "cliFilesystemInputs": 0,
+          "cliFilesystemOutputs": 8,
+          "cliPeakRssKiB": 341268
+        }
+      }
+    }
+  },
+  "signedOam": {
+    "ok": true,
+    "operation": "observability-verify",
+    "verifiedAt": "2026-12-20T09:02:47.566Z",
+    "hours": 720,
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "sourceReadObservations": {
+      "forge": {
+        "elapsedMs": 249,
+        "status": "received"
+      },
+      "workspace": {
+        "elapsedMs": 4761,
+        "status": "received"
+      },
+      "rumo": {
+        "elapsedMs": 120,
+        "status": "received"
+      },
+      "gastro-oceanica": {
+        "elapsedMs": 75,
+        "status": "received"
+      }
+    },
+    "sampleEvents": 100,
+    "sampleLimit": 100,
+    "metricBuckets": 109,
+    "metricEvents": 3366,
+    "connectionSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "instrumentedConnections": 9,
+    "observedConnections": 7,
+    "connectionBuckets": 21,
+    "connectionCoverage": [
+      "ce>cc",
+      "cc>manifest",
+      "cc>orchestrator",
+      "orchestrator>codex",
+      "manifest>bridge",
+      "bridge>mcp",
+      "lexical>ce",
+      "graph>ce",
+      "hybrid>cc"
+    ],
+    "connections": [
+      {
+        "product": "forge",
+        "edge": "cc>manifest",
+        "operations": 4,
+        "knownBytes": 0,
+        "bytes": null,
+        "knownItems": 4,
+        "items": 4
+      },
+      {
+        "product": "forge",
+        "edge": "ce>cc",
+        "operations": 4,
+        "knownBytes": 4,
+        "bytes": 278618,
+        "knownItems": 4,
+        "items": 34
+      },
+      {
+        "product": "forge",
+        "edge": "graph>ce",
+        "operations": 4,
+        "knownBytes": 4,
+        "bytes": 26226,
+        "knownItems": 4,
+        "items": 24
+      },
+      {
+        "product": "workspace",
+        "edge": "bridge>mcp",
+        "operations": 2,
+        "knownBytes": 2,
+        "bytes": 3606,
+        "knownItems": 2,
+        "items": 2
+      },
+      {
+        "product": "workspace",
+        "edge": "cc>manifest",
+        "operations": 20,
+        "knownBytes": 0,
+        "bytes": null,
+        "knownItems": 20,
+        "items": 20
+      },
+      {
+        "product": "workspace",
+        "edge": "cc>orchestrator",
+        "operations": 3,
+        "knownBytes": 3,
+        "bytes": 178004,
+        "knownItems": 3,
+        "items": 3
+      },
+      {
+        "product": "workspace",
+        "edge": "ce>cc",
+        "operations": 20,
+        "knownBytes": 20,
+        "bytes": 1008092,
+        "knownItems": 20,
+        "items": 182
+      },
+      {
+        "product": "workspace",
+        "edge": "manifest>bridge",
+        "operations": 3,
+        "knownBytes": 0,
+        "bytes": null,
+        "knownItems": 3,
+        "items": 3
+      },
+      {
+        "product": "workspace",
+        "edge": "orchestrator>codex",
+        "operations": 3,
+        "knownBytes": 3,
+        "bytes": 179093,
+        "knownItems": 3,
+        "items": 3
+      },
+      {
+        "product": "workspace",
+        "edge": "graph>ce",
+        "operations": 14,
+        "knownBytes": 14,
+        "bytes": 95594,
+        "knownItems": 14,
+        "items": 84
+      }
+    ],
+    "componentObservations": [
+      {
+        "product": "workspace",
+        "component": "da",
+        "buckets": 2,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "independent_validation",
+        "buckets": 3,
+        "events": 7,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "orchestrator",
+        "buckets": 9,
+        "events": 221,
+        "failures": 8,
+        "knownDurations": 19,
+        "averageDurationMs": 11032
+      },
+      {
+        "product": "workspace",
+        "component": "tools",
+        "buckets": 4,
+        "events": 24,
+        "failures": 1,
+        "knownDurations": 17,
+        "averageDurationMs": 1415
+      },
+      {
+        "product": "forge",
+        "component": "da",
+        "buckets": 3,
+        "events": 14,
+        "failures": 0,
+        "knownDurations": 14,
+        "averageDurationMs": 4814
+      },
+      {
+        "product": "forge",
+        "component": "dsr",
+        "buckets": 1,
+        "events": 5,
+        "failures": 0,
+        "knownDurations": 5,
+        "averageDurationMs": 7697
+      },
+      {
+        "product": "forge",
+        "component": "gate",
+        "buckets": 1,
+        "events": 1,
+        "failures": 1,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "kr",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 2,
+        "averageDurationMs": 132
+      },
+      {
+        "product": "forge",
+        "component": "oke",
+        "buckets": 2,
+        "events": 46,
+        "failures": 0,
+        "knownDurations": 46,
+        "averageDurationMs": 5427
+      },
+      {
+        "product": "forge",
+        "component": "psr",
+        "buckets": 3,
+        "events": 10,
+        "failures": 0,
+        "knownDurations": 10,
+        "averageDurationMs": 8274
+      },
+      {
+        "product": "forge",
+        "component": "arp",
+        "buckets": 1,
+        "events": 4,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "budget",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "card_dependencies",
+        "buckets": 1,
+        "events": 4,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "compactor",
+        "buckets": 1,
+        "events": 4,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "context-compiler",
+        "buckets": 1,
+        "events": 4,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "graph",
+        "buckets": 1,
+        "events": 4,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "lexical",
+        "buckets": 1,
+        "events": 26,
+        "failures": 0,
+        "knownDurations": 22,
+        "averageDurationMs": 29
+      },
+      {
+        "product": "forge",
+        "component": "orchestrator",
+        "buckets": 1,
+        "events": 43,
+        "failures": 1,
+        "knownDurations": 4,
+        "averageDurationMs": 11698
+      },
+      {
+        "product": "forge",
+        "component": "tools",
+        "buckets": 1,
+        "events": 4,
+        "failures": 1,
+        "knownDurations": 4,
+        "averageDurationMs": 1691
+      },
+      {
+        "product": "forge",
+        "component": "validation",
+        "buckets": 1,
+        "events": 17,
+        "failures": 3,
+        "knownDurations": 17,
+        "averageDurationMs": 79081
+      },
+      {
+        "product": "forge",
+        "component": "cvm",
+        "buckets": 2,
+        "events": 7,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "pce",
+        "buckets": 3,
+        "events": 15,
+        "failures": 0,
+        "knownDurations": 15,
+        "averageDurationMs": 4769
+      },
+      {
+        "product": "forge",
+        "component": "plugin_architecture",
+        "buckets": 3,
+        "events": 8,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "forge",
+        "component": "ce",
+        "buckets": 1,
+        "events": 33,
+        "failures": 0,
+        "knownDurations": 22,
+        "averageDurationMs": 1036
+      },
+      {
+        "product": "forge",
+        "component": "pcr",
+        "buckets": 1,
+        "events": 7,
+        "failures": 0,
+        "knownDurations": 3,
+        "averageDurationMs": 2
+      },
+      {
+        "product": "forge",
+        "component": "plugin_operations",
+        "buckets": 1,
+        "events": 2,
+        "failures": 1,
+        "knownDurations": 2,
+        "averageDurationMs": 4
+      },
+      {
+        "product": "forge",
+        "component": "provider_process",
+        "buckets": 1,
+        "events": 2,
+        "failures": 0,
+        "knownDurations": 2,
+        "averageDurationMs": 8362
+      },
+      {
+        "product": "workspace",
+        "component": "plugin_operations",
+        "buckets": 1,
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 1,
+        "averageDurationMs": 2
+      },
+      {
+        "product": "workspace",
+        "component": "cvm",
+        "buckets": 11,
+        "events": 1972,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "ce",
+        "buckets": 7,
+        "events": 361,
+        "failures": 0,
+        "knownDurations": 13,
+        "averageDurationMs": 1688
+      },
+      {
+        "product": "workspace",
+        "component": "pcr",
+        "buckets": 7,
+        "events": 347,
+        "failures": 0,
+        "knownDurations": 2,
+        "averageDurationMs": 2
+      },
+      {
+        "product": "workspace",
+        "component": "card_dependencies",
+        "buckets": 4,
+        "events": 21,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "compactor",
+        "buckets": 4,
+        "events": 20,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "context-bridge",
+        "buckets": 2,
+        "events": 16,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "context-compiler",
+        "buckets": 4,
+        "events": 23,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "knowledge_record_host",
+        "buckets": 2,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "lexical",
+        "buckets": 4,
+        "events": 39,
+        "failures": 0,
+        "knownDurations": 19,
+        "averageDurationMs": 193
+      },
+      {
+        "product": "workspace",
+        "component": "arp",
+        "buckets": 3,
+        "events": 15,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "budget",
+        "buckets": 1,
+        "events": 5,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "graph",
+        "buckets": 3,
+        "events": 14,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "memory",
+        "buckets": 1,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "recovery",
+        "buckets": 1,
+        "events": 2,
+        "failures": 2,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "workspace",
+        "component": "router",
+        "buckets": 1,
+        "events": 3,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "rumo",
+        "component": "cvm",
+        "buckets": 1,
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      },
+      {
+        "product": "gastro-oceanica",
+        "component": "cvm",
+        "buckets": 1,
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 0,
+        "averageDurationMs": null
+      }
+    ],
+    "resourceObservations": [
+      {
+        "product": "forge",
+        "historyStatus": "available",
+        "samples": 377,
+        "knownIoIntervals": 317,
+        "readBytes": 195936256,
+        "writeBytes": 16240640,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      },
+      {
+        "product": "workspace",
+        "historyStatus": "available",
+        "samples": 367,
+        "knownIoIntervals": 310,
+        "readBytes": 175497216,
+        "writeBytes": 1085440,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      },
+      {
+        "product": "rumo",
+        "historyStatus": "available",
+        "samples": 374,
+        "knownIoIntervals": 310,
+        "readBytes": 513884160,
+        "writeBytes": 753664,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      },
+      {
+        "product": "gastro-oceanica",
+        "historyStatus": "available",
+        "samples": 376,
+        "knownIoIntervals": 310,
+        "readBytes": 70094848,
+        "writeBytes": 753664,
+        "databaseCacheAvailable": true,
+        "processIoAvailable": true
+      }
+    ],
+    "resourceHistoryComplete": true,
+    "countsAre": "events-in-window-not-unique-operations",
+    "registryCoverage": {
+      "nodes": 131,
+      "nodesWithDeclaredEventBindings": 48,
+      "nodesWithObservedBoundEvents": 31,
+      "relations": 268,
+      "relationsWithInstrumentedReceipts": 9,
+      "relationsWithObservedReceipts": 7
+    }
+  },
+  "desiredState": {
+    "schemaVersion": 1,
+    "operation": "desired-state-reconciliation",
+    "readOnly": true,
+    "written": false,
+    "authority": "approved",
+    "desiredSource": "GOAL 001 V59: análise de relocações, ferramenta local e integridade de imports",
+    "psrGit": {
+      "head": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+      "branch": "main",
+      "workingTreeChangeCount": 490
+    },
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "independentDesiredState": true,
+    "psrStatus": "WARN",
+    "liveState": "OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+    "promotionReady": false,
+    "runtimeHealth": {
+      "status": "aligned",
+      "scope": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ],
+      "authority": "local-http-authenticated-catalog-lifecycle-read-only-db"
+    },
+    "planningMap": {
+      "status": "aligned",
+      "authority": "local-database-and-explicit-config",
+      "activeProjects": 1,
+      "activeChanges": 0,
+      "staleEntries": 0,
+      "blocked": 0
+    },
+    "observabilityEvidence": {
+      "status": "available",
+      "observedAt": "2026-12-20T09:02:36.513Z",
+      "hours": 24,
+      "sources": [
+        {
+          "runtime": "dev",
+          "source": "forge",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-20T09:02:36.513Z",
+          "sourceRead": {
+            "elapsedMs": 166,
+            "status": "received"
+          }
+        },
+        {
+          "runtime": "prod",
+          "source": "workspaceNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-20T09:02:36.513Z",
+          "sourceRead": {
+            "elapsedMs": 146,
+            "status": "received"
+          }
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "source": "gastroNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-20T09:02:36.513Z",
+          "sourceRead": {
+            "elapsedMs": 54,
+            "status": "received"
+          }
+        },
+        {
+          "runtime": "rumo",
+          "source": "rumoNative",
+          "status": "available",
+          "metricStatus": "available",
+          "observedAt": "2026-12-20T09:02:36.513Z",
+          "sourceRead": {
+            "elapsedMs": 111,
+            "status": "received"
+          }
+        }
+      ]
+    },
+    "discrepancies": [],
+    "actions": [],
+    "actionOrder": [],
+    "actionGraphStatus": "ACYCLIC",
+    "limitations": [
+      "live-state-not-fully-verified",
+      "catalog-excludes-hidden-plugins",
+      "automatic-actions-require-a-verified-write-plan",
+      "other-actions-require-independent-review"
+    ]
+  },
+  "functionalCatalogs": [
+    {
+      "runtime": "dev",
+      "observedAt": "2026-12-20T09:03:07.308Z",
+      "fingerprint": "914484fe93d23a4ce29170f75921d1a9d4b713fa612f33fd5f9cc0b2dacac780",
+      "plugins": 63,
+      "active": 45,
+      "recordKinds": 18,
+      "actions": 73,
+      "reviewedRules": 24,
+      "staleRules": 0,
+      "overviewBytes": 59954,
+      "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "prod",
+      "observedAt": "2026-12-20T09:03:07.366Z",
+      "fingerprint": "81d44a9abb7d615017e9909f8b66cf6e12cbb5f2dffe6a20271017acecf3d5af",
+      "plugins": 36,
+      "active": 36,
+      "recordKinds": 18,
+      "actions": 12,
+      "reviewedRules": 23,
+      "staleRules": 0,
+      "overviewBytes": 43605,
+      "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/prod/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "observedAt": "2026-12-20T09:03:07.422Z",
+      "fingerprint": "d2f367d0244205b06c0827893c968c5a20b5006478c3f4b0be8503cdb6462e33",
+      "plugins": 31,
+      "active": 31,
+      "recordKinds": 35,
+      "actions": 1,
+      "reviewedRules": 8,
+      "staleRules": 0,
+      "overviewBytes": 36905,
+      "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+      "reused": true
+    },
+    {
+      "runtime": "rumo",
+      "observedAt": "2026-12-20T09:03:07.478Z",
+      "fingerprint": "310189e12b82e9251bead51fb21a80c9b795e8ab23dd452a77709e5cd09e8623",
+      "plugins": 37,
+      "active": 37,
+      "recordKinds": 18,
+      "actions": 2,
+      "reviewedRules": 15,
+      "staleRules": 0,
+      "overviewBytes": 33373,
+      "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/rumo/overview.md",
+      "reused": true
+    }
+  ],
+  "architectureProjectionSha256": "56e4cba66f26863853b31da975fa3b69cbf2598e71e53600a87e0a7c6916a5fb",
+  "limitations": [
+    "81 grupos de responsabilidades mistas restantes. Relocações ainda necessitam de revisão de vínculos e contratos."
+  ]
+}

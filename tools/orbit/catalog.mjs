@@ -1101,8 +1101,12 @@ export function dependencyInventory(root,config,{runtime,path,details=false,proj
   if(cycles||architecture||verifyCycles||verifyBoundaries){
     result.cycleAudit=auditDependencyCycles(root,parser(root),nodes,edges,canonical);
     if(verifyCycles)result.cycleGate=result.cycleAudit.sourceGraph.cycles===0?'passed':'failed';
-    if(verifyBoundaries)result.boundaryGate=result.cycleAudit.layerViolations.length===0?'passed':'failed';
-    if(verifyCycles||verifyBoundaries)result.ok=result.cycleGate!=='failed'&&result.boundaryGate!=='failed';
+    if(verifyBoundaries){
+      result.boundaryGate=result.cycleAudit.layerViolations.length===0?'passed':'failed';
+      result.importGate=unresolvedAfterProjection.length===0?'passed':'failed';
+      if(unresolvedAfterProjection.length)result.unresolvedImportSample=unresolvedAfterProjection.slice(0,20);
+    }
+    if(verifyCycles||verifyBoundaries)result.ok=result.cycleGate!=='failed'&&result.boundaryGate!=='failed'&&result.importGate!=='failed';
   }
   if(details)return {...result,nodeInventory:[...nodes.values()],edgeInventory:edges,unresolvedLocal:unresolvedAfterProjection};
   return result;

@@ -472,13 +472,22 @@ try {
     const contract = readFileSync(resolve(api, 'contract.ts'), 'utf8');
     if (projected !== canonical) errors.push(`${environment}: projeção do contrato de notificações diverge do Core`);
     if (!contract.includes('import("./notification-contract").PluginNotificationInput')) errors.push(`${environment}: contrato de plugins não usa o payload comum de notificações`);
-    if (!plugin.includes('PluginNotificationInput as OrbitPluginNotificationInput')) errors.push(`${environment}: implementação local não referencia o payload comum de notificações`);
     if (environment === 'suinda') {
-      if (!/PluginNotificationInput\s*=\s*OrbitPluginNotificationInput\s*&\s*\{[^}]*dueAt\?: string \| null;[^}]*workspaceId\?: string \| null;/.test(plugin)) {
+      if (!plugin.includes('PluginNotificationInput as OrbitPluginNotificationInput') ||
+          !/PluginNotificationInput\s*=\s*OrbitPluginNotificationInput\s*&\s*\{[^}]*dueAt\?: string \| null;[^}]*workspaceId\?: string \| null;/.test(plugin)) {
         errors.push('suinda: extensão local de workspace/prazo não está explícita');
       }
-    } else if (!/export type PluginNotificationInput\s*=\s*OrbitPluginNotificationInput\s*;/.test(plugin)) {
-      errors.push(`${environment}: payload local não preserva exatamente o contrato comum`);
+    } else {
+      const useCases = readFileSync(resolve(api, '../application/notification-delivery.ts'), 'utf8');
+      const ports = readFileSync(resolve(api, '../ports/notification-delivery.ts'), 'utf8');
+      if (!/export type \{\s*PluginNotificationInput\s*\} from ['"]\.\/notification-contract['"];/.test(plugin)) {
+        errors.push(`${environment}: payload local não preserva exatamente o contrato comum`);
+      }
+      if (!/import \{\s*publishPluginNotification,\s*type PluginNotificationInput\s*\} from ['"]\.\.\/plugins\/notification-contract['"];/.test(useCases) ||
+          !useCases.includes('publishPluginNotification(pluginId,userId,input,this.publicationStore)') ||
+          !/import type \{\s*PluginNotificationInput,\s*PluginNotificationPublication\s*\} from ['"]\.\.\/plugins\/notification-contract['"];/.test(ports)) {
+        errors.push(`${environment}: caso de uso e porta não preservam o publicador e payload comuns de notificações`);
+      }
     }
   }
 } catch (error) {
@@ -494,14 +503,20 @@ for (const environment of environments) {
     ['execution/registries.ts', /assertCoreCompatibility\s*,[\s\S]*super\(runtimeId,\s*registryHost\(observeOperation\)\)/],
     ['application/plugin-registry.ts', /this\.host\.assertCoreCompatibility\(plugin\)/],
     ['execution/execution.service.ts', /@Inject\(PLUGIN_REGISTRY\)/],
+    ['execution/execution.service.ts', /@Inject\(EXECUTION_FEATURES\)/],
+    ['main.ts', /provide:\s*EXECUTION_FEATURES,\s*useExisting:\s*FeaturesService/],
     ['main.ts', /provide:\s*PLUGIN_REGISTRY,\s*useExisting:\s*PluginRegistry/],
     ['access/access.ts', /export \* from ['"]\.\/access-engine['"]/],
-    ['access/access-engine.ts', /registerRecordPermissionProvider\(/],
-    ['access/access-engine.ts', /authorizeRecord\(/],
-    ['access/access-engine.ts', /withProfileSimulationPluginExamples\(/],
-    ['access/access-engine.ts', /simulatedDemoContext\(/],
-    ['access/access-engine.ts', /(?:async )?(?:simulationContext|profileSimulationContext)\((?:actor|user):string\)/],
-    ['access/access-engine.ts', /demo_context/],
+    ['access/access-engine.ts', /export \* from ['"]\.\.\/adapters\/access-engine['"]/],
+    ['access/access-engine.ts', /export \{AccessGuard\} from ['"]\.\.\/api\/access\.guard['"]/],
+    ['adapters/access-engine.ts', /class AccessService extends AccessAuthority/],
+    ['api/access.guard.ts', /new AccessAdmission\(/],
+    ['application/access-engine.ts', /registerRecordPermissionProvider\(/],
+    ['application/access-engine.ts', /authorizeRecord\(/],
+    ['adapters/access-engine.ts', /withProfileSimulationPluginExamples\(/],
+    ['adapters/access-engine.ts', /simulatedDemoContext\(/],
+    ['application/access-engine.ts', /(?:async )?(?:simulationContext|profileSimulationContext)\((?:actor|user):string\)/],
+    ['application/access-engine.ts', /demo_context/],
   ];
   for (const [relativePath, pattern] of checks) {
     try {
@@ -553,7 +568,7 @@ for (const environment of environments) {
   } catch {
     errors.push(`${environment}: cliente ou header ausente para simulação ROOT`);
   }
-  for (const relativePath of ['apps/api/src/env-settings.ts', '.env.example']) {
+  for (const relativePath of ['apps/api/src/domain/environment-settings.ts', '.env.example']) {
     const path = resolve(app, relativePath);
     try {
       const contents = readFileSync(path, 'utf8');
@@ -623,6 +638,13 @@ for (const environment of environments) {
   }
   for (const relativePath of [
     'apps/api/src/workspaces/workspace-branding.ts',
+    'apps/api/src/workspaces/workspace-branding.controller.ts',
+    'apps/api/src/workspaces/workspace-branding.definition.ts',
+    'apps/api/src/adapters/workspace-branding.ts',
+    'apps/api/src/application/workspace-branding.ts',
+    'apps/api/src/domain/workspace-branding.ts',
+    'apps/api/src/infrastructure/workspace-branding-store.ts',
+    'apps/api/src/ports/workspace-branding.ts',
     'apps/web/plugins/workspaces/WorkspaceBrandingSettings.tsx',
     'apps/web/components/modal.tsx',
   ]) {

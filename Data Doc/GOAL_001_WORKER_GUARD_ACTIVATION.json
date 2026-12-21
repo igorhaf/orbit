@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T15:32:11.370788+00:00",
+  "implementationEvidence": "Data Doc/GOAL_001_FEATURE_SERVICE_LAYERS_EVIDENCE.json",
+  "ownership": {
+    "reviewed": 46,
+    "pending": []
+  },
+  "coreGate": {
+    "status": "passed",
+    "commands": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-architecture-cycles",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "telemetry": {
+      "status": "recorded",
+      "eventId": "4dc744f0-2537-4ee4-8484-cc8de5ce2287",
+      "observation": {
+        "schemaVersion": 1,
+        "eventId": "4dc744f0-2537-4ee4-8484-cc8de5ce2287",
+        "durationMs": 90256,
+        "component": "validation",
+        "phase": "core_validation_observed",
+        "status": "recorded",
+        "runtimeId": null,
+        "referenceHash": "5a937756f8614a41a6746a93b4eda0a0e56217f3a702fafdb0433c6b6892f9ac",
+        "counters": {
+          "validationChecksPlanned": 7,
+          "validationChecksExecuted": 7,
+          "validationChecksPassed": 7,
+          "validationChecksFailed": 0,
+          "validationChecksCached": 0,
+          "validationChecksBlocked": 0,
+          "validationApprovals": 1,
+          "validationFailures": 0,
+          "validationImpediments": 0,
+          "cliCpuUserMicros": 2223527,
+          "cliCpuSystemMicros": 270522,
+          "cliFilesystemInputs": 0,
+          "cliFilesystemOutputs": 8,
+          "cliPeakRssKiB": 344276
+        }
+      }
+    },
+    "testCounts": {
+      "passed": 611,
+      "failed": 0,
+      "skipped": 4
+    }
+  },
+  "supplementaryTests": {
+    "passed": 4,
+    "failed": 0,
+    "source": "packages/orbit-core/src/execution/execution.controller.spec.ts",
+    "initialFailure": "O teste criava o worker via protótipo sem hostOperations. Corrigido com composeExecutionHostOperations e banco sentinela. Sem mudança da política em produção.",
+    "cases": [
+      "cancelamento e conclusão concorrentes preservam autoridade e estados terminais no PostgreSQL",
+      "code execution HTTP routes reject product runtimes before actor or service access",
+      "worker rejects local code execution outside Forge before accessing dependencies",
+      "product runtimes reject code execution before card, configuration or executor access"
+    ],
+    "environment": "PostgreSQL isolado no Forge para concorrência e Rumo para as três recusas."
+  },
+  "dsr": {
+    "spec": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V78.json",
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "discrepancies": []
+  },
+  "signedOam": {
+    "ok": true,
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "registryCoverage": {
+      "nodes": 148,
+      "nodesWithDeclaredEventBindings": 66,
+      "nodesWithObservedBoundEvents": 32,
+      "relations": 286,
+      "relationsWithInstrumentedReceipts": 9,
+      "relationsWithObservedReceipts": 7
+    }
+  },
+  "inventory": {
+    "nodes": 5429,
+    "sourceSites": 108,
+    "distinctSources": 47,
+    "cycles": 0,
+    "unresolvedLocalCount": 0,
+    "boundaryGate": "passed",
+    "sourceFingerprint": "faa91f11e4c649e1513858de4fc12ad6ec8c793d573a70bde15d5cadc2a87033"
+  },
+  "projection": {
+    "nodes": 148,
+    "relations": 286,
+    "views": 25
+  },
+  "functionalCatalog": [
+    {
+      "runtime": "dev",
+      "observedAt": "2026-12-20T15:31:41.662Z",
+      "fingerprint": "e62a7308f1e182451f7ee46f0e15039dbd61fe0c707bba952dc4ecf33ee3f3bd",
+      "plugins": 63,
+      "active": 45,
+      "recordKinds": 18,
+      "actions": 73,
+      "reviewedRules": 24,
+      "staleRules": 0,
+      "overviewBytes": 59982,
+      "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+      "reused": true
+    },
+    {
+      "runtime": "prod",
+      "observedAt": "2026-12-20T15:31:42.172Z",
+      "fingerprint": "5f370aa82156c18187c593ed3e11fd4c6967f95dd6edbbabdc9d90c2050c9d2e",
+      "plugins": 36,
+      "active": 36,
+      "recordKinds": 18,
+      "actions": 12,
+      "reviewedRules": 23,
+      "staleRules": 0,
+      "overviewBytes": 43681,
+      "catalogPath": "Data Doc/Functional Catalog/prod/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/prod/overview.md",
+      "reused": false
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "observedAt": "2026-12-20T15:31:43.079Z",
+      "fingerprint": "c36bed14a0cd5af10711e12021ad8ded20e485d7e03647d0386c331517aba228",
+      "plugins": 31,
+      "active": 31,
+      "recordKinds": 35,
+      "actions": 1,
+      "reviewedRules": 8,
+      "staleRules": 0,
+      "overviewBytes": 36919,
+      "catalogPath": "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
+      "reused": true
+    },
+    {
+      "runtime": "rumo",
+      "observedAt": "2026-12-20T15:31:43.847Z",
+      "fingerprint": "e5b0531fdac5b1e0223ebea7f7d36b6ce5c4caee7336856e7f76cbeb00b14b92",
+      "plugins": 37,
+      "active": 37,
+      "recordKinds": 18,
+      "actions": 2,
+      "reviewedRules": 15,
+      "staleRules": 0,
+      "overviewBytes": 33659,
+      "catalogPath": "Data Doc/Functional Catalog/rumo/catalog.json",
+      "overviewPath": "Data Doc/Functional Catalog/rumo/overview.md",
+      "reused": true
+    }
+  ],
+  "signedFunctionalContracts": {
+    "dev": {
+      "pluginContractsEqual": true,
+      "routeContractEqual": true,
+      "coreRoutesEqual": true,
+      "coreVersion": "1.19.301"
+    },
+    "rumo": {
+      "pluginContractsEqual": true,
+      "routeContractEqual": true,
+      "coreRoutesEqual": true,
+      "coreVersion": "1.19.301"
+    },
+    "prod": {
+      "pluginContractsEqual": true,
+      "routeContractEqual": true,
+      "coreRoutesEqual": true,
+      "coreVersion": "1.19.301"
+    },
+    "gastro-oceanica": {
+      "pluginContractsEqual": true,
+      "routeContractEqual": true,
+      "coreRoutesEqual": true,
+      "coreVersion": "1.19.301"
+    }
+  },
+  "limitations": [
+    "A validação focal dos serviços comuns consta do recibo 1.19.300. Em 1.19.301 apenas a montagem do teste do worker mudou no código compartilhado.",
+    "Provas em PostgreSQL descartável. Autenticação externa e operações humanas permanecem pendentes.",
+    "Permanecem 47 grupos de responsabilidades e sete requisitos parciais."
+  ],
+  "monitoring": {
+    "final": {
+      "forge": {
+        "elapsedMs": 204,
+        "status": "received"
+      },
+      "workspace": {
+        "elapsedMs": 3133,
+        "status": "received"
+      },
+      "rumo": {
+        "elapsedMs": 909,
+        "status": "received"
+      },
+      "gastro-oceanica": {
+        "elapsedMs": 4492,
+        "status": "received"
+      }
+    },
+    "earlierRumo": [
+      {
+        "elapsedMs": 5002,
+        "status": "unavailable"
+      },
+      {
+        "elapsedMs": 5001,
+        "status": "unavailable"
+      }
+    ],
+    "resourceHistoryComplete": true
+  },
+  "diff": {
+    "evidence": "Data Doc/GOAL_001_DIFF_NAMED_REEXPORT_EVIDENCE.json",
+    "actual": {
+      "paths": [
+        "packages/orbit-core/src/features.ts",
+        "packages/orbit-core/src/application/features.ts",
+        "packages/orbit-core/src/adapters/features.ts",
+        "packages/orbit-core/src/api/features.controller.ts",
+        "packages/orbit-core/src/infrastructure/features-store.ts",
+        "packages/orbit-core/src/ports/features.ts",
+        "packages/orbit-core/src/domain/features-policy.ts"
+      ],
+      "status": "analyzed",
+      "baseline": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+      "analysis": {
+        "proved": 0,
+        "equivalent": 0,
+        "expanded": 0,
+        "narrowed": 0,
+        "mixed": 0,
+        "outputChanged": 0,
+        "reviewRequired": 247,
+        "guardProofs": 0,
+        "scopedBodyProofs": 0,
+        "signatureOnlyReviews": 0,
+        "signatureReviewRequired": 0,
+        "partitionCases": 0,
+        "evaluatedCases": 0,
+        "reviewGroups": 202,
+        "avoidedReviews": 45,
+        "relocationGroups": 45,
+        "relocationReviewSites": 90,
+        "relocationBasis": {
+          "exact-named-declaration": 1,
+          "exact-member-declaration": 38,
+          "identical-named-body": 0,
+          "identical-member-body": 6
+        },
+        "bindingCandidatesObserved": 15,
+        "moduleTargets": {
+          "relativeAliases": 2,
+          "sourceSites": 1,
+          "destinationSites": 2,
+          "resolvedSites": 1,
+          "ambiguousSites": 0,
+          "unavailableSites": 2,
+          "limitedSites": 0,
+          "namedReexportSites": 0,
+          "reexportCycleSites": 0,
+          "reexportLimitedSites": 0,
+          "changedOriginAliases": 0,
+          "directExportSites": 1,
+          "unconfirmedExportSites": 0,
+          "identicalContentAliases": 0,
+          "changedContentAliases": 0,
+          "mixedContentAliases": 0,
+          "unresolvedAliases": 2,
+          "sameSpecifierChangedContentAliases": 0,
+          "physicalTargetsRead": 1,
+          "uniqueTargetContents": 1,
+          "reusedTargetContents": 0
+        },
+        "parsedPairs": 7,
+        "reusedPairs": 0
+      }
+    },
+    "testsPassed": 15,
+    "consumerTestsPassed": 18
+  }
+}

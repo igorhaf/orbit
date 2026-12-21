@@ -1,3 +1,4 @@
+import * as resourceSecurity from './security';
 import {knowledgeRecordAccess} from './knowledge-record-host';
 import {Body,Controller,Get,HttpException,Inject,Injectable,Param,Post,Req} from '@nestjs/common';
 import {AccessService,type AccessRequest} from '../access/access-engine';
@@ -36,7 +37,7 @@ export class DiscoveryReviewRuntime {
  private readonly evidenceProjects:ProjectRegistry;
  constructor(@Inject(Db) private readonly db:Db,@Inject(AccessService) private readonly access:AccessService){
   // File/document evidence must be independent of contributed knowledge, avoiding a recursive provider.
-  this.evidenceProjects=new ProjectRegistry(db,undefined,knowledgeRecordAccess);
+  this.evidenceProjects=new ProjectRegistry(db,undefined,knowledgeRecordAccess,resourceSecurity);
  }
  identity(req:AccessRequest):EditorialAuthenticatedIdentity{
   if(!req.orbitActor||!req.orbitUser||!Number.isSafeInteger(req.orbitSessionVersion))throw new DiscoveryReviewApplicationError('review_unauthenticated',401);

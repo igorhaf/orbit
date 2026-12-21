@@ -109,8 +109,8 @@ test('plugin lifecycle resolves even when persistence is unavailable',async()=>{
 test('stored token uses SecretVault and is never returned by configuration, save or status',async()=>{
  const {SecretVault:Vault}=await import('../secrets');const previous=process.env.ORBIT_SECRET_KEY;process.env.ORBIT_SECRET_KEY='unit-test-key-only';
  let row:{id:string;owner_id:string;credentials_encrypted:string;metadata:unknown}|null=null;
- const client=Object.assign(new EventEmitter(),{query:async()=>({rows:[{locked:true}]}),release:()=>{}});
- const db={pool:{connect:async()=>client},one:async(sql:string,params:unknown[])=>{if(sql.startsWith('SELECT enabled'))return null;if(sql.startsWith('SELECT id'))return row;if(sql.startsWith('INSERT')){row={id:'connection',owner_id:String(params[0]),credentials_encrypted:String(params[2]),metadata:JSON.parse(String(params[3]))};return row;}throw new Error('Unexpected query');}};
+ const client=Object.assign(new EventEmitter(),{query:async(sql:string,params:unknown[])=>{if(sql.startsWith('INSERT')){row={id:'connection',owner_id:String(params[0]),credentials_encrypted:String(params[2]),metadata:JSON.parse(String(params[3]))};return {rows:[row]};}return {rows:[{locked:true}]};},release:()=>{}});
+ const db={pool:{connect:async()=>client},one:async(sql:string)=>{if(sql.startsWith('SELECT enabled'))return null;if(sql.startsWith('SELECT id'))return row;throw new Error('Unexpected query');}};
  const vault=new Vault();const plugin=new CloudflareTunnelPlugin(db as unknown as Db,vault,'dev');
  try{
  const saved=await plugin.save('owner',{configuration:config(),token:secret});const stored=row as {credentials_encrypted:string}|null;assert.ok(stored);assert.ok(!stored.credentials_encrypted.includes(secret));assert.deepEqual(vault.open(stored.credentials_encrypted),{token:secret});
@@ -159,3 +159,29 @@ test('tunnel identity and hostname are saved as reference without accepting URLs
 
 test('Cloudflare Tunnel runtime policy keeps host integration out of Workspace and non-host products',()=>{assert.equal(canRunCloudflareTunnel('dev'),true);assert.equal(canRunCloudflareTunnel('prod'),false);assert.equal(canRunCloudflareTunnel('rumo',true),true);assert.equal(canRunCloudflareTunnel('rumo',false),false);assert.equal(canRunCloudflareTunnel('gastro-oceanica',true),false);assert.equal(canRunCloudflareTunnel('unknown',true),false)});
 test('Cloudflare Tunnel does not initialize polling or read configuration in Workspace',async()=>{let queries=0;const plugin=new CloudflareTunnelPlugin({one:async()=>{queries++;throw new Error('should not read database')}} as unknown as Db,{} as SecretVault,'prod');await plugin.onModuleInit();assert.equal(queries,0);await assert.rejects(plugin.status('root'),/não está disponível neste ambiente/);assert.equal(queries,0);await plugin.onModuleDestroy()});
+
+test('cloudflared readiness probes report true HTTP state without retaining port or process identity',async t=>{
+ const observations:import('../plugins/integration-observation').IntegrationObservation[]=[];
+ const adapter=new CloudflaredAdapter(undefined,event=>observations.push(event));
+ const expected:ProcessIdentity={pid:123,executable:'/bin/cloudflared',startTicks:'12345',marker:'00000000-0000-4000-8000-000000000000',metricsPort:12345,startedAt:new Date().toISOString()};
+ const replies=[new Response(null,{status:200}),new Response(null,{status:503}),new Response(null,{status:204})];
+ const fetch=t.mock.method(globalThis,'fetch',async()=>replies.shift()!);
+ assert.equal(await adapter.ready(expected),true);assert.equal(await adapter.ready(expected),false);assert.equal(await adapter.ready(expected),false);
+ assert.equal(fetch.mock.callCount(),3);
+ assert.deepEqual(observations.map(o=>[o.component,o.statusCode,o.failed]),[['cloudflare_ready',200,false],['cloudflare_ready',503,true],['cloudflare_ready',204,true]]);
+ assert.doesNotMatch(JSON.stringify(observations),/127\.0\.0\.1|\/bin\/cloudflared/);
+});
+
+test('a lost tunnel lease destroys its session and refuses subsequent identity and configuration writes',async()=>{
+ const {PostgresTunnelStorage}=await import('../infrastructure/cloudflare-tunnel-store');
+ const mutations:string[]=[],releases:unknown[]=[];let lost=0;
+ const client=Object.assign(new EventEmitter(),{query:async(sql:string)=>{if(sql.includes('pg_try_advisory_lock'))return {rows:[{locked:true}]};mutations.push(sql);return {rows:[{id:'fixture'}]};},release:(destroy?:boolean)=>releases.push(destroy)});
+ const storage=new PostgresTunnelStorage({pool:{connect:async()=>client}} as unknown as Db);
+ const lease=await storage.acquire(()=>{lost++});assert.ok(lease?.active);
+ assert.equal(await lease.persistIdentity('fixture',null),true);
+ client.emit('error',new Error('fixture connection lost'));
+ assert.equal(lease.active,false);assert.equal(lost,1);assert.deepEqual(releases,[true]);
+ await assert.rejects(()=>lease.persistIdentity('fixture',null),/Lock do plugin perdido/);
+ await assert.rejects(()=>lease.save('fixture','sealed',config()),/Lock do plugin perdido/);
+ await lease.release();assert.equal(mutations.length,1);assert.deepEqual(releases,[true]);
+});

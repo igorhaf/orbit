@@ -1,0 +1,590 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "dev",
+  "key": "prompt-engine-reconciliation",
+  "revision": 67,
+  "previousDigest": "4c4d5c9d016cd77d7b202641d843c210c14fe45418322c4b0273d91a91163988",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-20T12:11:50.548Z",
+  "contentHash": "356c1b374df210b241df792e34b1e91655725df17549e01c0fa052ac25418fb5",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g001-layer-batch-dev-prompt-engine-reconciliation",
+    "mode": "implementation",
+    "reviewFingerprint": "3063c11acf8f9d89011728e2b1d300bb503ff44c67cf60377f79a74c55594acd",
+    "reviewedAt": "2026-12-20T12:11:50.223Z",
+    "reviewerHash": "f6708c449ab373e6932406165c836ca0448bc5cdccbb9b8eaf867d4dda5c0290",
+    "reviewNoteHash": "2f9288e83c72f2e0a0bafceb8be3a5ac63f8c9d6794ed15da0009d866cd18de6",
+    "requirementsHash": "77d3724abea504b2ae9c963b13864fb1705e7ee3414cd7b2547bba5b6e1b59c2",
+    "acceptanceHash": "d7c8b8eb6d210d7479b3b78fdcee135021ea2de13255cc2df4759a1676cdd1e7",
+    "limitationsHash": "fab52fa51dbef58b29846b568ab1f1bbfd799359048419bbf553857ddbd7ab3b",
+    "checks": [
+      {
+        "id": "96d51245-d036-4543-ac85-5d446df3d534",
+        "evidenceHash": "7a749df2edf60a61e25836fc1486086862251a0ae14027c7a9bf3d1913078806",
+        "executedAt": "2026-12-20T12:11:50.195Z",
+        "sourceFingerprint": "c8f68bdf6c99db47944313def9cbb4e2cb31a32b3334c8c52209ed3b651d38cd",
+        "status": "passed"
+      }
+    ],
+    "commit": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "forge/app/apps/api/src/main.ts",
+      "hash": "174afce20921bfa82fc0803b0737c4110f9a3745ffd587e8c2f3c8d7b6188546",
+      "previousHash": "09bb5ca5c2305a7895fc605ad9432665ff758f624d3e0e7ae959c9d5a6100389",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+      "hash": "b8ff8aa011cfa58684122e0bc49523ccd2dcb2b7d31a1234c5246f13cabe84d5",
+      "previousHash": "cea6a254cd7f39ce77e3c02f0ba4b07ab38e363160ddfded5e5a53e69808ae94",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+      "hash": "3d640b58f0e13f1bf80626aa9738070565015ea0e9a8793274b68373d45c7f78",
+      "previousHash": "930a2b4b3a63bc21141ce9437a32367fd5d76ec7e088527da67a468fe482aa9b",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
+      "hash": "080ffcb15e06ded2970bdf34ec0d8ddc2ff5802b0bba06b7f0fa0d37ff1a7927",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/codex-ide/project-map.ts",
+      "hash": "c5da2ce098a471c6cb79920dd9455279c6ec9b33e9afee954b25c32e562941b9",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
+      "hash": "7a08b08422ad1d392059eacaf68f2f7be0da9dba0f8d6761fa512cf9accd2543",
+      "previousHash": "7b71dc879e6cf8a7e3b15c731a173531021ac55b80824940fb1c0d67b9be8c89",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-cards/src/card-type-policy.ts",
+      "hash": "49332f79fe7406bf57c5373d891932b170da35aea72c9565aa96f6da8c22406d",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-cards/src/card-types-host.ts",
+      "hash": "67085d7177b24c2e87eb4f7c3cab2f9c0df482cdcbc7efce15627f2e4e2a2072",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-cards/src/card-types.controller.ts",
+      "hash": "54ae3e255cedd5ac40b6394e25f06797805d6b707f6680f5535adbdcf1418a2e",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-cards/src/cards-update.ts",
+      "hash": "690c7229f092103cc512db78002da65560c51915c892199de482a60957d50907",
+      "previousHash": "f2af7d54fe24b37e103feacee47b37bf4fe6824e01e30b495cc96f416c348c04",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/domain/identifiers.ts",
+      "hash": "f6145769fe2102d2ddacc8eb1095d34c2d0e44f4aef313b2d68a1654c46b0a17",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/agent-resolution-policy.ts",
+      "hash": "ac09a370173eb6a37df989769cbca436a4121a63a35dcd2a68bd9586a35ade7c",
+      "previousHash": "69f0a4686f527c80b72ecde6e55f67db7fe3c1098134b80be5b67b9e29d63513",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/agent-resolution.ts",
+      "hash": "d6853a84c91b6d8b478a0ecbab435855c295470c2b104a3440f17ab14f2ea703",
+      "previousHash": "2a320bbb011af909b9a6a8e96328495ef76b0d6c6e05d34943ea04a5f0736446",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/codex-context-bridge.ts",
+      "hash": "e955c8c6e04e90baaa3020d4eec9470f8b966bfcd941c040101ef66a621fbd42",
+      "previousHash": "9683f3a5439a061d885d6f50370dde5ab9ada8bd6a280ebb576227e130ec04ce",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/codex-executor.ts",
+      "hash": "68b36f8cbd831765be8ca6f753780c90458802f6427676a8e7dff56b276656a5",
+      "previousHash": "7594123eb4f9ee7230ee129ae8eaf060a4ffc721016408b54f69ae1cc3668785",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge-adapter.ts",
+      "hash": "f17029c5e20179b6ddd8fbf207793db6b203159845f3c60fdb289e2b02d4b184",
+      "previousHash": "f17029c5e20179b6ddd8fbf207793db6b203159845f3c60fdb289e2b02d4b184",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge-mcp.spec.ts",
+      "hash": "78fd6d63e395cbd324ce7d95c3ea6560c9a099199c6c3b67a1794e68d4d23791",
+      "previousHash": "78fd6d63e395cbd324ce7d95c3ea6560c9a099199c6c3b67a1794e68d4d23791",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-builder.ts",
+      "hash": "fd276321bc59c600b46634202b87dc532bef8a3eafd5d5e96d499d9f2383d8d7",
+      "previousHash": "5decca90fc5444e2457ee048f71eac4d00d013de3a0660b92bba279e2a2eaf77",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-delivery.ts",
+      "hash": "dedd24ad8a1fa3921ae3f0699744892700cd1ed52a527a5d6ec12d71090ee6aa",
+      "previousHash": "dedd24ad8a1fa3921ae3f0699744892700cd1ed52a527a5d6ec12d71090ee6aa",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-technical-state.ts",
+      "hash": "ea472761e301b78317ec5ab01035dd6a4a88a457769567b6a575a3e42f1bb68f",
+      "previousHash": "ea472761e301b78317ec5ab01035dd6a4a88a457769567b6a575a3e42f1bb68f",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "a2fe2315ba1350fcf731b02231b1b32ab44989511d445c4f41abda4952fb1138",
+      "previousHash": "ce6f0f799a5f35e84a77e4a8e8ba4a667f6a6c02294e262d81a54e47fa0feb31",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "hash": "1e9ae69592b548ea895688b7b473175ec7dad8077c5dcbf52f727c21068a62bc",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/project-registry.ts",
+      "hash": "b0cbdef61c60cf1f47ad408343eb37be134632cf4b8c4586267cbcdc41e0b7be",
+      "previousHash": "a39140ccf0f77d1c4e1c6b8cbf77dd64191a49d33f72476bdba69cf67f05b7f8",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/provider-process.ts",
+      "hash": "7af2d481bf1384b842c2bb4b260c4d70925ef2fcf4e90e7635034fbff676780d",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/token-budget.ts",
+      "hash": "cdf2a07a824cfd607e48bc05591406791a485b4e125f19e86e66f20e1f317e8d",
+      "previousHash": "6ef2b1881b7d7e6070df7de92a4c8c2d13b5beaafb826d776cc327c017c1b89c",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai-port.ts",
+      "hash": "1676d0fd4ca0cfee4297a34051756e1f8e51b0771c4340e691b579a38b864da8",
+      "previousHash": "366fc1c2a09680162fd917721e7c52cce3eae7bdfb4aed618915e473944af517",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+      "hash": "24dc145e9141255f9090ba1dc415b63b4b257ee7807136fa4f387748316357a9",
+      "previousHash": "ad2d7be990ef4c9368bce8bcf89f1f099658015e0f4ce28ec51db1f89ee897d9",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+      "hash": "3322321572a2075f63493b89fc69c596b0c9042935616245495e958bc654f3ad",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/ports/provider-process-observation.ts",
+      "hash": "e3a6ecec6c604f8b5d34ce362c6beba328cfd247a78f079d6daacd1f96070ed4",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/sql/migrations/336_provider_process_observations.sql",
+      "hash": "360b53cbba9fd32159054c08f38bee37b37576369270683bc02575cf849a6028",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "8bd4806ec08e8a9ef75b175628927ce13281b1e00473d4e487d8b8139ad1109a",
+      "previousHash": "3d4a3238db58f5489fb40a174fd5de658930b2007649d1a3c07fbe54b3066616",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/sql/migrations/323_prompt_turn_usage.sql",
+      "hash": "c8a5a8a03651fa37ead0470c2b32e2fbc121f7839f54eef4fedbe2fbf868b8ae",
+      "previousHash": "c8a5a8a03651fa37ead0470c2b32e2fbc121f7839f54eef4fedbe2fbf868b8ae",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-budget.ts",
+      "hash": "b03134b8efcd7339efbdf38109a533bfda9f9aa7547dbe4840f64f4f7ac0f504",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+      "hash": "e24a19eac519824a88c5952f5e19e7aba08ae0fe84de860ecc90f21978add463",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "hash": "3a5d4af636cb9621da780fcd8701130dea70faf94a8a75b65bc2df0ce037ba21",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
+      "hash": "cbf7b250edad82e0cf42b3a7a6c31ed9fb08118cbb8cc48d5ff7e80f304b0125",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-policy.ts",
+      "hash": "acc3d5f78f9c36fdd2b1bfa97e5cf0d6be07cb49a7995a7ba659ac8f8df9750e",
+      "previousHash": "12be36136ea72f7b1efc1b9add6e033cc38353b129540eabc5819154c41db48c",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-queue.ts",
+      "hash": "ce32dfba121cfe16d3f5e0c784dff3022072660b12a74fa0c018e731bb1de393",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-run-port.ts",
+      "hash": "cbc8e7c178240b5386a3ccf4b6dde82bf54a2c13e82562ef6f990e92101fd701",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-run-repository.ts",
+      "hash": "c3a176509590b6d89afea3554b14dd9ed5894467d1912f17531d42072d14c674",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-store.ts",
+      "hash": "efbc2e8b63ee262f603ed197d33abd01d73ed098850e7efdea9e4f0d287fd771",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/prompts.plugin.ts",
+      "hash": "e3807546f2ad39d4418d8c75cf999fc26f7194df8f50fa0db74ecc6e6f8663f4",
+      "previousHash": "e3807546f2ad39d4418d8c75cf999fc26f7194df8f50fa0db74ecc6e6f8663f4",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_BROWSER_RESOURCE_OBSERVATIONS_ACTIVATION.json",
+      "hash": "b87ecc47988a867834ade04e7ed1f6b59d2f7c35fdbc13306e2d99642e237fb2"
+    },
+    {
+      "path": "Data Doc/GOAL_001_BUDGET_SCOPE_AND_ESCALATION_ACTIVATION.json",
+      "hash": "864cc823e336c28f4961a1f62ae9f53c00d666ca659d696927ded7bd5d054536"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CARDS_MODULAR_EVIDENCE.json",
+      "hash": "3ee8105e600371528e272425a6f84ae081c2dcb5f7f8ce900cce4c76f26e1836"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CARD_VALIDATION_EVIDENCE.json",
+      "hash": "e3222337755c1be33e4f20b786fee33fb7d9bd058f3e30d76a83d6ae296437db"
+    },
+    {
+      "path": "Data Doc/GOAL_001_COMMAND_RESOURCE_EVIDENCE.json",
+      "hash": "660657c3d36be82e7d2a052654bd6097b210fa9ec7fd122c17898c2358373f89"
+    },
+    {
+      "path": "Data Doc/GOAL_001_COMPONENT_EVIDENCE.json",
+      "hash": "bf75ffd81afa2a77f83ff633cd794207b71c86370d9a9cfb4224cc3f1fd17b96"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONFIGURATION_BRANDING_PROMPT_ACTIVATION.json",
+      "hash": "75c81dcc282e77fe85c13defc4c4d35c51b1d694bda9a576fb4c319bfd710266"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json",
+      "hash": "ab30b9fd14de5c6a80ffd0c0cbe115c871e48ef92dc826fd221292876e4fa98c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_HOST_BOUNDARIES_EVIDENCE.json",
+      "hash": "7fc925789d4d62314dbff0109e96b83e5778f3910ea1e9aa62036f39451a3972"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_OPERATION_OBSERVATIONS_EVIDENCE.json",
+      "hash": "ca9cfaad8823de4409a9a12d2fb6a03d9be0c7fdcef02cb05522f5dd220dbc94"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
+      "hash": "06c0da4138da9292a3c68425429f693fe8160b8f1cdd09db6711e2bbc8bec53e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json",
+      "hash": "7d5acd7f67d7cb1c8363deb1f656790f92f2b27062a45c28ced694ce08c3ff8b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DIFF_RELOCATION_ACTIVATION.json",
+      "hash": "c68d36111fba67597d27f255c0778bb4299e428931aa5524c56cbdb57ebcddae"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DOCUMENT_POLICY_COMPACTION_EVIDENCE.json",
+      "hash": "c2cb689b19b7a88f55897d3ac2a4ec56b8f0c8e551e733806d09ff350bbada19"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json",
+      "hash": "bf762861a68636c981e1f50936edb4ef9b02fed61840639837b037661e90c811"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EXECUTION_PORTS_RECONCILIATION_EVIDENCE.json",
+      "hash": "9caf1a76dc4b08d6efc5a7d50cdad511b9e07303a0b17d1574a19a9c7ce5a430"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EXECUTION_RESOURCE_SECURITY_ACTIVATION.json",
+      "hash": "9ba2670d2e25353e62222fcdd8762c0a751092c902bc383d628cf4ef142c513b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EXTERNAL_INTEGRATION_NOTIFICATION_LAYERS_ACTIVATION.json",
+      "hash": "c0499844482579ec335501ba16e3a01f67c16f5fbf266a7ec72ee7aee99305d4"
+    },
+    {
+      "path": "Data Doc/GOAL_001_HISTORICAL_MCP_REAL_COLLABORATION_EVIDENCE.json",
+      "hash": "30bcd2d4962b7cc065530373567b5b6aca7dd1f6dcb798bdcf976caa5cb976f2"
+    },
+    {
+      "path": "Data Doc/GOAL_001_HOST_AND_REVISION_BOUNDARIES_EVIDENCE.json",
+      "hash": "fe3a97c3ebe62a12142a9d89401cca14db0953e4b72fff6434745ddc79dd4bca"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json",
+      "hash": "925add671431bb264a38f1332e1acd12ffd66ed2e5cbccb8c27da0d1bc596bbd"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_LOSS_JOURNAL_EVIDENCE.json",
+      "hash": "41413278e6221d2c472156b0ad2872a9e3810af7f166293eda43f9079933132f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_PROVIDER_COVERAGE_ACTIVATION.json",
+      "hash": "9a30e534906802904e01aec1354e3e9aab6b73f2e8d4a6f894dd575516dc9889"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_TRANSPORT_OBSERVABILITY_EVIDENCE.json",
+      "hash": "03e191f5703f13b7a03e7cf800dd344001971984c86acf087193a5be930a7743"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTERACTIVE_CUMULATIVE_BUDGET_EVIDENCE.json",
+      "hash": "722aa0e45ebb6d3e9b768475c613a0bf769a6fc3f2dcf8aea3212d27b2fe0585"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json",
+      "hash": "328725daadc4e11c00a4a8d82c064e007e4a58eeb07e3ff1b60150597e7a7f75"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTERACTIVE_PROVIDER_RESOURCE_ACTIVATION.json",
+      "hash": "23ddd201cac1c6722bac8a61e1ff5b13da6fb387edddbf8016fe940b3b15639f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTERACTIVE_REAL_PROVIDER_EVIDENCE.json",
+      "hash": "98e403467cf4a2145cd2c94154b4482c0e80952678066f303cf5cd0acdad6b6d"
+    },
+    {
+      "path": "Data Doc/GOAL_001_KNOWLEDGE_ACCESS_ACTIVATION.json",
+      "hash": "41007ca677bbc2b8453d29a37917688d0ff7b7f337db5c4dd16fc5e6eecd5687"
+    },
+    {
+      "path": "Data Doc/GOAL_001_KNOWLEDGE_PORTS_EVIDENCE.json",
+      "hash": "ceca7a6cecb57774c94f132d8af137cefb8639bfe7ec52641170163ea6bbaead"
+    },
+    {
+      "path": "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json",
+      "hash": "0836caa114deee7212dbe34f0ac4c80232eafe74f41fd20ddc18f8ce89b5eba2"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+      "hash": "13a4438c99a13641e4361bfd847d9e2a4d4a4732f8cff7208964b83fc0a22797"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OAM_SOURCE_LATENCY_EVIDENCE.json",
+      "hash": "f13ac9c33c05dff79df1b37dc02513fa0da9c6c8af2a25681e4e26fe01e9040b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OLX_SESSION_OBSERVATIONS_ACTIVATION.json",
+      "hash": "276ee32b7fead18231725860e84d78b2c36d51c882bdd6aeed3bc4a6b2dede0c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCE_KNOWLEDGE_EQUIVALENCE_EVIDENCE.json",
+      "hash": "92cd2473b8755f1b83e52e42658b29bf57a845f2d3f4192e64ab3b05e9432c04"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+      "hash": "a65218f2f0271d605d2f64c953129429c7cd94ab4745d613fd5e5f93a57c67c3"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLANNING_MAP_ACTIVATION.json",
+      "hash": "6ba83b57d3caed13b6f80d63738c71dc6396837e741cfcd73e7d784e0a08663c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_OPERATIONS_ACTIVATION.json",
+      "hash": "616e0f357e62d18cbf49e8b603ceb415ca01a24df609dcab374f384f7f6fb88d"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json",
+      "hash": "1cc2bf8e4251c2ee3479809b20f0c08d960a47c6ab99c9b167ab42e59ce2f46e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_CARD_LAYER_ACTIVATION.json",
+      "hash": "6eb7b13df78fe7e733e481517e065db9604ab28be113fa05b6a1953a15306e89"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json",
+      "hash": "eebd532a08983dd91e4b25900e47e43ef7de5afd1d382b9c4f61812f03cce239"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json",
+      "hash": "9842237d5b7e246cf9d3826467264e54e32048cc5f16acbbe5e683521714e68b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_ENGINE_EXECUTION_EVIDENCE.json",
+      "hash": "cb57421c0615204810722a7f837cd7f6638e0ed63555ddb2ff60fc0ff185ae48"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_QUEUE_EVIDENCE.json",
+      "hash": "50ee6c4ab57092a8d2297c9b0b293ac82f5701e9e7e5b06b22fa74300b52bdba"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_RUN_STORAGE_EVIDENCE.json",
+      "hash": "77148a6497183de680bc2cb384780b3e3e360a017281ad709f9c1f751a08d3e1"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROVIDER_PROCESS_RESOURCE_ACTIVATION.json",
+      "hash": "b95258a2e5aa8a9e60ddf27873629847e9ba4619d544b5a3a44fa596875d32ef"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    },
+    {
+      "path": "Data Doc/GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json",
+      "hash": "2bfb40ea57409e048dc52d889f6a39998debd8813494b34279ab9ec87d1c457a"
+    },
+    {
+      "path": "Data Doc/GOAL_001_REGISTRY_LAYER_RECONCILIATION_EVIDENCE.json",
+      "hash": "bdbccc8c2d795e4627d5a9df7eceafdd406409ec5729c0b27e263a97782133cb"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json",
+      "hash": "00bff67d4b4235e3826134089ee506d65fc401108dd482675b47c4040d197db5"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json",
+      "hash": "c048c447b06b2a70c397f3065ab6f55658893c1ca73a50fd4bb58ab1a2728395"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
+      "hash": "5f5869b1aee152f1b3a28ec0e2f43db081335dad74441e46c3950b7907534b9f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json",
+      "hash": "08887d861bbac041e4d4e46d0a12700f7b8d5f78306f15e0fdbc12b1b37c8225"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_GATEWAY_OBSERVATIONS_ACTIVATION.json",
+      "hash": "03bed89ec999af80d5fe69d456a0ed256fbaac62fe6d14b296ef1c3984ebaba6"
+    },
+    {
+      "path": "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json",
+      "hash": "55511a9874024d056c5b046edb1b9dadc2501b17ee6ae85016109463f7cc5120"
+    },
+    {
+      "path": "Data Doc/GOAL_001_TELEMETRY_THREAD_CPU_EVIDENCE.json",
+      "hash": "d8126eb18bc8963457924240bcdaaf99d9b424c0ef0fa1fc153d1ae566b7577f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_VALIDATION_ENGINE_EVIDENCE.json",
+      "hash": "524379a680ae0c2118cfd4e9cb266c8a38f991088f20d462e0a3d84bd60c3713"
+    }
+  ],
+  "statements": [
+    "Prompt Engine e execução técnica usam a resolução de agentes e contexto revisado. A política de recuperação, orçamento, modelo, agente e versão requer autorização efetiva e evidência capturada. O fluxo histórico conserva a identidade da revisão e a concessão explícita do Bridge. Os resultados históricos das duas filas e as provas controladas de recuperação permanecem rastreáveis. O PCE separa mudanças de recibo com material revisado idêntico de alterações efetivas de afirmações ou referências. O histórico íntegro fornece hashes exatos ligados aos digests da baseline e observação; duas revisões desnecessárias foram evitadas por host Forge e Workspace, com duas mudanças efetivas preservadas. Fontes indisponíveis continuam a bloquear a conciliação. O Context Compactor preserva material obrigatório e seleções já entregues, preenchendo a capacidade restante com recortes lexicais e ranqueamento semântico autorizado de trechos literais. A prova com modelo local real reduziu um bloco de 955 para 181 bytes estimados; a captura é reaplicada sem novas consultas ao provedor. A telemetria do manifesto persiste oito contadores de volume e método, com escopo filtrado. O requisito 21 foi validado e a cobertura principal avançou para 55/67.",
+    "Os tipos de resolução e o contrato de catálogo de modelos foram desacoplados da implementação do provedor. A seleção, o orçamento e a compatibilidade dos contratos anteriores permanecem nos fluxos de Prompt e de execução. A recuperação contextual dos hosts vincula a telemetria ao run quando conhecido e conserva Card, projeto e revisão antes da alocação. A identidade dos manifestos é a mesma. Os recibos de recuperação contextual registram trabalho lexical e vetorial, cache, latência, volume, seleção, requisições e modelo E5. A prova E5 local e PostgreSQL descartável confirmou dois hits de cache e redução de duas para uma requisição na repetição, com impressão digital idêntica. Forge mede a leitura local e as chamadas assinadas às fontes por duração e estado de transporte; resultados preservam a validação de conteúdo nas fontes. Validação de configuração entra pelo domínio agnóstico, traduzindo os erros de campos ao contrato HTTP existente e preservando autorização, persistência e estados. A rejeição de segredos e normalização de listas são regras comuns, sem depender do registro de projetos. A interface antiga continua exportada. Consome o store comum para histórico de orçamento e registro de uso, preservando os recibos por turno. O store concentra consulta de histórico e registro de recibo idempotente, reutilizando o plano capturado. Fachada compatível das funções de planejamento agnóstico e persistência SQL; os consumidores normais usam diretamente os responsáveis. Os hosts Forge e Rumo usam diretamente o domínio de planejamento e o store de histórico de orçamento, mantendo o fluxo de cada runtime.",
+    "Os wrappers de prompt dos produtos consomem o observador técnico Git compartilhado e as referências declaradas do PCR são recuperadas sob as mesmas permissões e política de compilação. Nenhuma nova chamada de modelo externo foi inferida. A recuperação de referências de pacote declaradas compacta a lista de projeções, mantendo versão, metadados e hash integral. A configuração do Card volta a ser admitida quando o manifesto canônico supera 64 KB; a leitura explícita comum mantém o limite. O host injeta o diário de perdas por runtime e destino de banco, preservando o contrato do coletor. O contrato remoto admite camada proposta apenas na operação de inventário, sob a mesma autorização de leitura e processo; outros formatos continuam rejeitados. ContextBuilder recebe CardContextReader do host e mantém autorização e material capturado. Leitura, seleção explicitamente configurada e revalidação da versão usam a porta do host; renderização permanece idêntica. Formatação de referências migrou para o caso de uso compartilhado, preservando seleção e dados. A revisão atualiza as referências de fonte para Core 1.19.274 e Observability 1.0.65 após ampliação da telemetria HTTP. As afirmações funcionais anteriores foram preservadas e o gate de compatibilidade foi aprovado.",
+    "A execução de plugins recebe o novo executor local determinístico e o contrato de falhas estruturadas. O Prompt Engine conserva o próprio fluxo e a política de IA; este checkpoint é da fila de execução por plugins. O planejamento interativo valida histórico de tentativas admitidas por ator, projeto e thread, com persistência anterior ao envio ao App Server. Recusas pré-despacho não entram no acumulado. A reserva pode ser reduzida ao saldo. A colaboração recebe o executor e os tipos do contrato público de IA. Codex implementa as portas de IA e mantém aliases dos tipos públicos anteriores. Prompts depende de PromptExecutor e DTOs de Core. A preparação e a persistência permanecem sob a responsabilidade do host. A política de Prompts consulta o contrato de catálogo de modelos de Core. A execução comum trata a indisponibilidade histórica pelo mesmo tipo de erro da porta de leitura, preservando recuperação, autorização e estados. O registro recebe a porta de leitura de conhecimento e usa o mesmo leitor para referências declaradas e revalidação. Os recibos de orçamento e uso interativo pertencem à porta de IA; seus formatos permanecem compatíveis. Codex implementa e reexporta os tipos públicos de orçamento e uso interativo, com correção de importação residual. A raiz de composição Forge injeta a porta de leitura de registros preservando suas responsabilidades. O orçamento interativo importa tipos públicos da porta de IA, preservando as regras de acumulação e interrupção.",
+    "As ações Codex de leitura omitem skills gerais incompatíveis, preservando skills obrigatórias e permissões. A correção foi exercitada pela fila de execução genérica; o Prompt Engine mantém seu próprio fluxo. O host compõe um provedor semântico local por contrato opcional, separado da execução de prompts. A autorização de AI e projeto condiciona a sugestão; nenhuma chamada paga foi realizada nas provas. A composição Forge distribui o observador opcional de integrações. O fluxo de execução de Prompts foi preservado. A execução injeta a porta PLUGIN_REGISTRY; o host compõe ferramentas e executores. A compatibilidade e as verificações de autoridade permanecem nos adaptadores. Testes focados e Core aprovados. A montagem de contexto usa PluginCatalogPort, preservando a recuperação de manifesto e dependências. O host vincula a porta PLUGIN_REGISTRY ao mesmo provedor registrado de PluginRegistry. O OAM valida os contadores do app-server persistente e registra máximo das duas amostras de RSS distinto do pico de um processo concluído; janelas sobrepostas permanecem sem medição. O contrato inclui a origem interativa, preservando as origens técnica, de prompt e assistência. A revisão atualiza as referências para Core 1.19.279 após separar integrações externas, webhooks e notificações. Os contratos funcionais anteriores foram preservados; gate, DSR e saúde dos quatro runtimes aprovados.",
+    "A edição de Cards agora delega ao pacote compartilhado. O hook de autorun segue disponível somente no runtime Workspace e respeita a opção de enfileiramento. A fila durável de comentários do plugin Prompts reúne os disparos concorrentes por cartão, libera o lock após persistir o run e recupera estados pela chave reservada. Os quatro casos unitários, a prova PostgreSQL e os testes de workers confirmam o recorte. Outros wrappers e MCP histórico externo permanecem pendentes. O coordenador delega persistência, propriedade do worker e bloqueio FIFO ao repositório. A publicação de comentários mantém a transação e o rollback comprovados no PostgreSQL. O serviço de execução usa a composição de host de Bridge, captura de descobertas, checkout e escopo sem importação física das implementações. Leitor de política de Bridge fornecido pelo host, com a mesma revalidação de política capturada. Quatro hosts conectam o leitor da política do Bridge ao compilador comum. As referências alteradas foram reconciliadas com a política de proteção de recursos isolada em domínio, acesso a arquivos em infraestrutura e redação fornecida por portas de host. Os consumidores de aplicação e Prompts preservam os limites e as decisões existentes. A classificação do adaptador eliminou as 39 dependências inicialmente observadas nas fronteiras; a validação do §46 histórico permanece parcial.",
+    "O planejamento de cobertura recebe escopo principal ou subetapas, conserva a autorização de leitura e processo e retorna contagens separadas. O broker confirmou 67 requisitos principais e 104 subetapas. O host Forge compõe o coletor de recursos independente com o banco do próprio runtime. A manutenção da fila e os contratos de prompt preservam o comportamento. A observabilidade distingue métricas globais e de execução. A raiz Forge liga BACKUP_CONNECTIONS à instância já registrada de GoogleCredentials. A revisão do diff verificou que a composição de Prompts foi preservada. OAM normaliza CPU síncrona lexical e JSON em microssegundos e usa resourceCounters aditivo no contrato federado; recibos legados retêm valores desconhecidos. O contrato de OAM reconhece o Validation Engine, inclusive classificação determinística das observações CLI do Forge. Filtro do Validation Engine consulta apenas o Forge, onde os recibos da CLI são persistidos. A validação remota aceita seleção limitada de até oito caminhos, mantendo sua natureza de leitura e rejeitando caminhos externos, listas inválidas e vírgulas. A revisão atualiza as referências de fonte para Core 1.19.275 e Observability 1.0.67 após ampliação da telemetria HTTP. As afirmações funcionais anteriores foram preservadas e o gate de compatibilidade foi aprovado.",
+    "O plano de orçamento captura a etapa utilizada pelas execuções técnicas, turnos de prompts e agentes operacionais. Limites específicos só restringem os limites globais, e o histórico acumulado e os recibos sem medição conservam sua autoridade. A prova focal verifica bloqueio, compatibilidade histórica e estágio do recibo. Prompts 1.0.37 centraliza as fontes, blocos, compilação, validação de retomada e admissão idempotente. Houve 12 provas de equivalência, 133 testes focais e uma execução histórica com CLI sintética, transporte MCP autenticado e recibos reais no PostgreSQL descartável e OAM. Homologação externa continua pendente. A extensão versionada de evidências integra os cinco componentes e mantém agregados legados; validação estrita de contadores e escopo. O contrato reconhece as operações de plugins como componente próprio, preservando os componentes já versionados. As raízes de composição injetam o observador no registro e conservam os serviços específicos do produto. As referências foram reconciliadas com a telemetria de recursos de navegador isolado: contagens e volumes medidos de requisições, amostras de CPU local e maior RSS agregado amostrado, recebidos por campos aditivos no OAM. A prova Chromium e PostgreSQL foi isolada; a migração está presente nos quatro runtimes. Login manual, rede remota e recursos de inferência continuam fora da medição homologada.",
+    "A consulta global de observabilidade coleta memória e CPU reais dos quatro processos Node de API; consultas filtradas omitem medidas globais. O Workspace calcula CPU média entre amostras contínuas e taxas médias por conexão, com ausência explícita de medidas. A prova autenticada confirma quatro fontes e sete relações com recibos. A composição do Forge passou a registrar o controller e serviço Trello de Core. A fixture isolada de Prompts foi corrigida para manter o autor enviado ao INSERT, com teste focal aprovado. O diagnóstico MCP compartilhado registra eventos iniciais de forma limitada e redigida. A colaboração real mediu dois recibos cumulativos. A descoberta MCP autorizada foi observada no supervisor histórico e os schemas foram capturados no payload local do provedor. O diagnóstico de descoberta trata fragmentação de chunks e limita a exposição; a invocação real pelo modelo histórico permanece sem comprovação. Gateway Forge resolve o projeto mapeado e verifica autorização antes do despacho. Prompts 1.0.54 recebe portas de execução do host e repositórios de execução/revisão; as transações e fencing preservam admissão, retomada, publicação e progresso agrupado. São comprovados seis cenários em PostgreSQL descartável com provedor sintético, incluindo revisão registrada sequencial e preservação da execução principal. Cards 1.2.23 separa política agnóstica, adaptador e controlador. Testes nos quatro runtimes confirmam regras de configuração, autorização e extensão Workspace.",
+    "O planejador de revisão OKE agrupa fontes obsoletas por caminho e hashes esperados/observados, mantém versões de referência distintas e retorna apenas metadados. Na observação equivalem 45 referências a 11 revisões de fonte e 775.710 bytes de inventário a 18.145 bytes de plano integral. A ação foi executada por Card técnico sem modelo, com recibo OAM observado e configuração da fixture restaurada. A raiz de composição Forge registra o coletor opcional de integrações com injeção do observador. O contrato de Prompts conserva a composição e a admissão compartilhadas. A execução obtém filas, memória, leitura/validação de facetas e políticas por portas da composição. O evento de mudança de quadro usa a instância existente pelo novo token. Recuperação e despacho reais em PostgreSQL com executor controlado passaram. O contexto de prompts usa o tipo da porta de memória, preservando o retorno e a composição específica dos hosts. A recuperação operacional é um leitor injetado, mantendo limites, escopo, contexto e compação; os testes atuais verificaram autorização e revogação. O token de eventos de execução é ligado à mesma instância OrbitEvents nas quatro composições; compatibilidade e execução real isolada aprovadas.",
+    "A assistência textual genérica usa o TBM por etapa assist-text e assist-untrusted-text, com estimativa textual, reserva e recibo de turnos completos/parciais. Políticas são configuráveis no ambiente e a ausência de consumo retorna desconhecido. A migração 327 preserva linhas antigas. Os turnos interativos do app-server ainda exigem conciliação. A agregação OAM de Forge, Workspace e Rumo integra recibos de assistência por janela e filtros. Cada fixture PostgreSQL observou três operações, uma medida, uma sem uso por bloqueio prévio e uma desconhecida bloqueada. As fontes operacionais ficaram disponíveis; Gastro não monta a assistência. O catálogo autorizado mede fontes visíveis e referências declaradas sem reler arquivos. A resolução utiliza a porta composta no host. ContextBuilder usa a porta composta de observação para medir duração e falhas antes da formação do manifesto, preservando material. Coleta de contexto dos prompts mede tentativas e falhas em Forge, Workspace e Rumo, sem mudar configuração contextual ou resultado. A revisão atualiza as referências de fonte para Core 1.19.272 e Observability 1.0.63 após ampliação da telemetria HTTP. As afirmações funcionais anteriores foram preservadas e o gate de compatibilidade foi aprovado.",
+    "A assistência documental Rumo OLX recebe sete parágrafos pertinentes do contrato canônico revisado. O perfil explícito é aceito apenas no runtime Rumo e para texto documental sem ferramentas. Mudança de hash do contrato retorna automaticamente à política integral. A fixture entregou o mesmo pedido com 39.901 e 4.056 bytes, redução de 89,83%, sem medir tokens reais ou qualidade de modelo. O orçamento registra hashes e bytes da política entregue. A execução recebe KnowledgeRuntime da porta do host e passa o contrato ao construtor do contexto. O Prompt Engine usa as funções de compilação de conhecimento diretamente da aplicação. O construtor recebe o adaptador de conhecimento pela porta e fornece o motor lexical ao caso de uso de compactação. A fachada de Prompts fornece a composição de conhecimento ao preparar o contexto. A política específica do host permanece ativa. A execução técnica passa a identidade de revisão, agente e projeto de origem para observação de processos, sem alterar autorização ou resultado. O OAM classifica processos do provedor como assistidos e valida contadores de CPU, I/O e máximo de RSS, mantendo medições ausentes explícitas. O revisor recebe a identidade autorizada do turno para correlação de processo local, preservando o manifesto e recibo de orçamento. A porta de execução de prompt admite contexto de observação opcional, com compatibilidade dos chamadores. O serviço Codex observa o processo CLI real, inclusive retries de sessão e assistência, sem guardar material de entrada ou saída na nova tabela. A medição de app-server persistente permanece pendente. O fluxo histórico transmite identidade de run, Card, revisão e turno sem alterar contrato de sessão. A execução técnica registra o processo local observado e aguarda o recibo, conservando lease, cancelamento e validação de orçamento. Os hosts compõem o observador de processo no serviço de IA local; Gastro mantém sua desativação de IA.",
+    "O planejamento interativo Forge passou a usar o TBM na etapa interactive-planning, validando a estimativa textual visível e registrando diferenças de totais cumulativos do protocolo App Server com referência de thread e turno. Ausência de baseline permanece desconhecida, e consumo excedido solicita uma interrupção única. O gateway foi testado com transporte simulado; a medição de uma conversa real continua pendente. Prompts 1.0.40 reúne configuração transacional, diretórios, identidade, histórico, diagnósticos e fila nos quatro hosts. Os testes locais preservaram replay por autor e concorrência de patches. Serviço de execução consome verificações, isolamento, políticas do compilador e consultas de freshness do host, sem mudar as condições de autorização e execução. Identidade declarativa do runtime e prompt arquitetural separados do adaptador HTTP, preservando o escopo e hashes de fonte. Recebe leitor de política atual do host e revalida antes de recuperar; material, critérios e resultados preservados nas fixtures. Usa leitor de política de compilação composto no host, material e consulta de cartões pelas portas existentes. Expressão SQL de freshness passa à infraestrutura, preservando a consulta e os parâmetros das sessões. Hosts de prompt fornecem o leitor de política de compilação já utilizado, preservando a validação de continuidade.",
+    "Agente, roteador e decisão importam identificadores da fonte pura; a regra de registro, seleção e roteamento mantém sua semântica. Projeto e backup consomem capacidades puras. Os catálogos mantêm referências de fonte revisadas. O plugin Prompts 1.0.30 centraliza admissão, coordenação física, revalidação do contexto, streaming, finalização, cancelamento e resposta de prompts, compartilhados pelas quatro fachadas. A prova com PostgreSQL descartável confirmou admissão única, duas etapas da mesma sessão e manifestos, cancelamento anterior ao provedor e proteção de worker. As autorizações, seleção e configurações específicas continuam nos hosts, e Workspace preserva a execução remota. Colaboração linear registrada e homologação MCP externo ainda parciais. O recibo de ferramenta local pode preservar um resumo numérico validado da tentativa de validação sem alterar o contrato de sucesso ou falha. O OAM classifica como determinísticas as observações de validação nativa e CLI com identidade própria. As referências foram reconciliadas com as observações de captura e verificação de sessão OLX, separadas das publicações. O navegador dedicado registra apenas contagens e amostras locais, com volumes de autenticação desconhecidos; o probe periódico registra estado valid/expired/unknown e metadados HTTP. A prova real de transporte foi local e a migração 339 está presente nos quatro runtimes.",
+    "A emissão do recibo de planejamento passou a selecionar explicitamente os cinco campos públicos da política de assistência, preservando o payload e excluindo o texto. O lint Forge API foi reaprovado e o teste de planejamento passou. A fachada Forge captura autorização do revisor cadastrado e fornece a porta opcional de colaboração sequencial ao executor compartilhado. PostgreSQL descartável comprova cinco cenários, com manifesto e recibo próprios para a revisão bem-sucedida. Core 1.19.219 mantém o contrato anterior de assistência e adiciona o resultado opcional do pedido de interrupção ao recibo interativo. O estado registrado não substitui o evento terminal. O orçamento interativo registra solicitação, aceite, recusa e consumo após fechamento. Em ensaio real anterior à mudança, o provedor recusou a interrupção perto do encerramento e o próximo turno foi recusado pelo limite de tentativas; a máquina de estados foi validada por testes locais. Histórico de tentativas técnicas agora vincula projeto autorizado e faceta, e escalonamento exige política vigente. Fixture PostgreSQL excluiu tentativa de outro projeto. Planejamento Forge registra o turno confirmado e recebe medições antecipadas sem reabrir turno terminal; interrupção reconhecida em excesso real. Totais antecipados são limitados e atribuídos somente ao turno confirmado; incerteza permanece explícita.",
+    "A revisão 66 (4c4d5c9d016cd77d7b202641d843c210c14fe45418322c4b0273d91a91163988) preserva as afirmações e evidências anteriores com suas condições e limitações. Os resultados históricos não constituem nova homologação operacional."
+  ],
+  "digest": "2272d4c0e24fa4a0e2dcb699572fe781c82494218257a8672c07fa78e9ffbb3c"
+}

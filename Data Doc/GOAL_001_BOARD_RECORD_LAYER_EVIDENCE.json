@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T08:44:41.749601+00:00",
+  "baseline": "d2c63cd9",
+  "coreSourceVersion": "1.19.253",
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/domain/board-sharing.ts",
+      "sha256": "460c63fa6daba1ec9cfdb4ac80599a0a8acdce765ce33fec59e6a5e31044a767"
+    },
+    {
+      "path": "packages/orbit-core/src/ports/board-membership.ts",
+      "sha256": "a9763eedbef158f8e7205a3a580e504108d1b80f8b4edc8c5246bfce7d1ae333"
+    },
+    {
+      "path": "packages/orbit-core/src/application/board-membership.ts",
+      "sha256": "2a9a0840735b56281bd0fbe0a2c610e63f9a33baea5ae3d942235a5146900d20"
+    },
+    {
+      "path": "packages/orbit-core/src/infrastructure/board-membership-store.ts",
+      "sha256": "43d455db2cc8247ce5773e18ba781a314df716418749d9e4444b2a108240292a"
+    },
+    {
+      "path": "packages/orbit-core/src/boards/board-membership.ts",
+      "sha256": "1cc5f16563584b88cd13064445e9e156c74f3a7e479b0d34ddd7cfa203b61fa1"
+    },
+    {
+      "path": "packages/orbit-core/src/boards/board-membership.spec.ts",
+      "sha256": "d792f7000b21793f1ba016011fe488481aca3833ca397f84a278a5d8ac1a30f5"
+    },
+    {
+      "path": "packages/orbit-core/src/domain/record-rules.ts",
+      "sha256": "e649bdbe3a95c4455b4fc768d6e734bbe1cf64d5f0c866c659326d8419765d26"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/records/rules.ts",
+      "sha256": "5e3c59e97284ef00e72b3d3c9dfcf3d14ef14a6319915fa1c8793934ca199234"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/records/rules.spec.ts",
+      "sha256": "e825a648a7768580fcba154a87c93e0f4bdee85a7ca91d359461b652ef777999"
+    },
+    {
+      "path": "tools/orbit/dependency-cycles.mjs",
+      "sha256": "8dd45416823c075899564f65a2ab69c65afaf522e7cd2c982aec2bee7c9c32ea"
+    },
+    {
+      "path": "tools/orbit/architecture/component-metadata.mjs",
+      "sha256": "6d3b22d9b0f94879919da915439182574decc72a2942036bc63ff78c4bdf8131"
+    }
+  ],
+  "architecture": {
+    "beforeUnclassifiedGroups": 83,
+    "afterUnclassifiedGroups": 81,
+    "beforeUnclassifiedSites": 271,
+    "afterUnclassifiedSites": 261,
+    "cycleGate": "passed",
+    "boundaryGate": "passed",
+    "layerViolations": []
+  },
+  "focused": {
+    "passed": 39,
+    "failed": 0,
+    "skipped": 0,
+    "lint": "passed",
+    "typescript": "passed in final Gastro API projection"
+  },
+  "isolatedPostgresql": {
+    "majorVersion": 18,
+    "boardMembership": {
+      "status": "passed",
+      "source": "postgresql-18-disposable",
+      "checks": [
+        "migration-view",
+        "direct-invite",
+        "idempotent-repeat",
+        "isolated-group-membership",
+        "direct-removal",
+        "audit-after-commit",
+        "inherited-access-preserved"
+      ]
+    },
+    "recordsIntegration": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "cleanup": "isolated instance stopped and removed"
+  },
+  "compatibility": [
+    "Existing BoardMembershipService constructor and host contracts preserved. Transactions lock the same board and direct shares, rollback on failed authorization or commit; audit after commit.",
+    "Records domain preserves title, relation, payload, policy-definition, deadline and workflow behavior; adapter preserves HTTP exception codes and form schema validation.",
+    "No migrations added and no operational records modified."
+  ],
+  "limitations": [
+    "Records still has distributed plugin-specific definition rules; mixed service composition and remaining 81 groups require further review.",
+    "No causal token or time savings are inferred from count of architecture source sites."
+  ],
+  "validationCorrections": [
+    "O build da revisão 1.19.252 encontrou tipagem incompleta em fixture preexistente de Records ao projetar seu teste. A fixture foi completada com os campos obrigatórios do contrato; a revisão 1.19.253 inclui a correção."
+  ],
+  "diffAnalyzer": {
+    "base": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+    "files": 7,
+    "impactedFiles": 115,
+    "projectedFiles": 68,
+    "summary": {
+      "analyzedFiles": 7,
+      "unavailableFiles": 0,
+      "changedSymbols": 84,
+      "contractChanges": 56,
+      "implementationChanges": 82,
+      "behavioralChanges": 47,
+      "behaviorUnclassified": 35,
+      "behaviorCategories": {
+        "conditions": 32,
+        "returns": 34,
+        "errors": 9,
+        "calls": 46,
+        "assignments": 36,
+        "asyncControl": 12
+      },
+      "migrations": 0,
+      "semanticAnalysis": {
+        "proved": 0,
+        "equivalent": 0,
+        "expanded": 0,
+        "narrowed": 0,
+        "mixed": 0,
+        "outputChanged": 0,
+        "reviewRequired": 82,
+        "guardProofs": 0,
+        "partitionCases": 0,
+        "evaluatedCases": 0,
+        "reviewGroups": 82,
+        "avoidedReviews": 0,
+        "parsedPairs": 7,
+        "reusedPairs": 0
+      }
+    },
+    "testSelectionCounts": {
+      "unit": 32,
+      "integration": 6,
+      "browser": 0,
+      "tooling": 0
+    },
+    "requiresMilestone": true,
+    "limitations": "O diff estrutural identifica as relocações como remoções e adições de símbolos; equivalência semântica não foi provada pelo DA. Testes e verificação de contratos constituem evidência separada."
+  }
+}

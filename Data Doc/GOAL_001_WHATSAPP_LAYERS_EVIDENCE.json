@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T10:22:18.130304+00:00",
+  "git": "main d2c63cd9 dirty",
+  "previousSource": "f99c382c4a4910ce7621b1507206c026761b4689834275fa551ae31ddc820e93",
+  "sources": {
+    "packages/orbit-prompts/src/api/whatsapp.controller.ts": "10a99afbbf77f45838a5f34ed7b0a4487bcb4464e17e3bcd5e6214c1d5c49e83",
+    "packages/orbit-prompts/src/adapters/whatsapp.ts": "9e69cab1986eefa75aef9f8f47623e3e9fcc5e5622220644a2cc0b39923f0966",
+    "packages/orbit-prompts/src/application/whatsapp.spec.ts": "f5ed16d69477e9c2e226206bd22924196e9a43ab7079df88ca630791e2ea1561",
+    "packages/orbit-prompts/src/application/whatsapp.ts": "7e893cb6abc748d9416e00c76bce8ab086afd8518c9679a0ef7253c7701613dc",
+    "packages/orbit-prompts/src/infrastructure/whatsapp.ts": "cf8e7716595382be350ff34ca867d0079c4e1dd099e04c707bd653b79da13f5d",
+    "packages/orbit-prompts/src/ports/whatsapp.ts": "4e8ecdff4688c584b1df1f61262aa9c87e1924aa7a303a02b4cb29e26e226a97",
+    "packages/orbit-prompts/src/domain/whatsapp.ts": "62c9162ff2e061616cc19ef920d5ebb264dbb2b52146367cc1fab06211dd9a98",
+    "packages/orbit-prompts/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts": "ec91ec5dcb283c3814d6d63cc1b754cf835112226ef36f73fada579d26f8128a"
+  },
+  "package": "@orbit/prompts-source 1.0.55",
+  "runtimes": [
+    "dev",
+    "prod",
+    "rumo"
+  ],
+  "testsPerRuntime": 5,
+  "isolatedPostgres": {
+    "passed": true,
+    "configurationWinners": 1,
+    "duplicateDeliveries": 8,
+    "conversationRows": 1,
+    "claims": 1,
+    "workers": 4,
+    "rollback": true,
+    "reminderBatches": [
+      10,
+      0,
+      10,
+      3
+    ],
+    "uniqueReminders": 23,
+    "failedAfterRecovery": 22
+  },
+  "method": "Esquema de tabelas da migração 223 em PostgreSQL descartável com quatro tabelas de referência mínimas. Repositório compilado com tsconfig do Forge. Concorrência entre dois responsáveis, oito webhooks duplicados no repositório, rejeição por CHECK do histórico, quatro consumidores e 23 lembretes. A recuperação de falhas preservou o único envio marcado como concluído.",
+  "operations": "Reserva de um lote de dez lembretes no cliente PostgreSQL. Antes BEGIN + SELECT + dez UPDATE + COMMIT. Agora um comando com CTE e SKIP LOCKED. Contagem estrutural, sem latência inferida.",
+  "limitations": "Sem chamada externa, sem dados reais, sem teste de credenciais. O plugin não foi habilitado. O recorte não testa entrega fim a fim."
+}

@@ -1,0 +1,134 @@
+{
+  "mapEntries": 9,
+  "orphanedSourceMapEntries": 0,
+  "sourceProjects": 10,
+  "targetProjects": 2,
+  "report": [
+    {
+      "name": "Pindorama",
+      "path": "/home/meada/projetos/pindorama",
+      "exists": true,
+      "rootOwner": true,
+      "environments": [],
+      "explicitMapping": true,
+      "mappedExists": false,
+      "mappedRootOwner": null,
+      "exactPath": false,
+      "exactCandidates": 0
+    },
+    {
+      "name": "Semente",
+      "path": "/home/meada/projetos/semente",
+      "exists": true,
+      "rootOwner": true,
+      "environments": [],
+      "explicitMapping": true,
+      "mappedExists": false,
+      "mappedRootOwner": null,
+      "exactPath": false,
+      "exactCandidates": 0
+    },
+    {
+      "name": "ADOPE",
+      "path": "/home/meada/projetos/adope",
+      "exists": false,
+      "rootOwner": true,
+      "environments": [],
+      "explicitMapping": true,
+      "mappedExists": false,
+      "mappedRootOwner": null,
+      "exactPath": false,
+      "exactCandidates": 0
+    },
+    {
+      "name": "SafDoulas",
+      "path": "/home/meada/projetos/orbit/safdoulas-v2/app",
+      "exists": false,
+      "rootOwner": true,
+      "environments": [],
+      "explicitMapping": false,
+      "mappedExists": false,
+      "mappedRootOwner": null,
+      "exactPath": false,
+      "exactCandidates": 0
+    },
+    {
+      "name": "Orbit (histórico)",
+      "path": "/home/meada/projetos/orbit/prod/app",
+      "exists": false,
+      "rootOwner": true,
+      "environments": [],
+      "explicitMapping": true,
+      "mappedExists": false,
+      "mappedRootOwner": null,
+      "exactPath": false,
+      "exactCandidates": 0
+    },
+    {
+      "name": "Orbita Safdoulas API · Forge",
+      "path": "/home/meada/projetos/orbit/safdoulas/app/apps/api",
+      "exists": false,
+      "rootOwner": true,
+      "environments": [],
+      "explicitMapping": true,
+      "mappedExists": false,
+      "mappedRootOwner": null,
+      "exactPath": false,
+      "exactCandidates": 0
+    },
+    {
+      "name": "Orbita Adope API · Forge",
+      "path": "/home/meada/projetos/orbit/products/adope/app/apps/api",
+      "exists": false,
+      "rootOwner": true,
+      "environments": [],
+      "explicitMapping": true,
+      "mappedExists": false,
+      "mappedRootOwner": null,
+      "exactPath": false,
+      "exactCandidates": 0
+    },
+    {
+      "name": "Orbita Workspace API · Forge",
+      "path": "/home/meada/projetos/orbit/workspace/app/apps/api",
+      "exists": true,
+      "rootOwner": true,
+      "environments": [
+        "orbit"
+      ],
+      "explicitMapping": true,
+      "mappedExists": false,
+      "mappedRootOwner": null,
+      "exactPath": false,
+      "exactCandidates": 0
+    },
+    {
+      "name": "Orbita Forge API · alvo de execução",
+      "path": "/home/meada/projetos/orbit/forge/app/apps/api",
+      "exists": true,
+      "rootOwner": true,
+      "environments": [],
+      "explicitMapping": true,
+      "mappedExists": true,
+      "mappedRootOwner": true,
+      "exactPath": true,
+      "exactCandidates": 1
+    },
+    {
+      "name": "Orbita Monorepo · Workspace",
+      "path": "/home/meada/projetos/orbit",
+      "exists": true,
+      "rootOwner": true,
+      "environments": [],
+      "explicitMapping": true,
+      "mappedExists": true,
+      "mappedRootOwner": true,
+      "exactPath": true,
+      "exactCandidates": 1
+    }
+  ],
+  "capturedAt": "2026-12-20T08:25:19.276493+00:00",
+  "authority": "Read-only inspection of Workspace/Forge AI project registries and explicit Forge mapping, without changing records.",
+  "activeBoardMappingMissing": 1,
+  "remaining": "Reconcile the active board mapping with a Forge project for the exact authorized path, review inactive historical entries and revalidate planning through the authenticated gateway."
+}

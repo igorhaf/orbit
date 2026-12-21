@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-20T10:04:08.183545+00:00",
+  "baseline": {
+    "branch": "main",
+    "head": "d2c63cd9",
+    "core": "1.19.266",
+    "observability": "1.0.62",
+    "workingTree": "preexisting local changes preserved"
+  },
+  "fixture": {
+    "postgresVersion": "18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)",
+    "isolated": true,
+    "localChromium": true,
+    "localHttpChecks": true,
+    "externalRequests": false,
+    "syntheticCaptureOutcome": true,
+    "measurement": {
+      "browserRequestsStarted": 2,
+      "browserRequestsFinished": 2,
+      "browserRequestsFailed": 0,
+      "browserRequestsSized": 0,
+      "browserRequestBodyBytes": null,
+      "browserResponseBodyBytes": null,
+      "browserCpuSamples": 3,
+      "browserObservedCpuMicros": 240000,
+      "browserRssSamples": 3,
+      "browserSampledPeakRssKiB": 356832
+    },
+    "checkStates": [
+      "expired",
+      "unknown"
+    ],
+    "checkBodySizesWithheld": true,
+    "legacyRowPreserved": true,
+    "invalidRejected": 3,
+    "wireCompatibility": true
+  },
+  "operationalMigrations": [
+    {
+      "app": "forge",
+      "database": "orbit_native_dev",
+      "migration": true,
+      "validatedConstraints": 3,
+      "before": 0,
+      "after": 0,
+      "existingRowsPreserved": true
+    },
+    {
+      "app": "workspace",
+      "database": "orbit_native_prod",
+      "migration": true,
+      "validatedConstraints": 3,
+      "before": 0,
+      "after": 0,
+      "existingRowsPreserved": true
+    },
+    {
+      "app": "products/rumo",
+      "database": "orbit_rumo",
+      "migration": true,
+      "validatedConstraints": 3,
+      "before": 0,
+      "after": 0,
+      "existingRowsPreserved": true
+    },
+    {
+      "app": "products/gastro-oceanica",
+      "database": "orbit_gastro_oceanica",
+      "migration": true,
+      "validatedConstraints": 3,
+      "before": 0,
+      "after": 0,
+      "existingRowsPreserved": true
+    }
+  ],
+  "liveSessionInventory": {
+    "sessions": 0,
+    "configured": 0,
+    "due": 0,
+    "observationEvents": 0
+  },
+  "focusedTests": {
+    "rumoPassed": 14,
+    "forgePassed": 25,
+    "forgeSkipped": 15,
+    "webPassed": 10,
+    "failed": 0,
+    "note": "Focused Forge DB tests were skipped; the isolated PostgreSQL and genuine local Chromium and HTTP fixture verified the migration and aggregate SQL."
+  },
+  "sourceHashes": [
+    {
+      "path": "packages/orbit-core/src/plugins/integration-observation.ts",
+      "sha256": "dd5d5ca665234a857ccd978f6740b4b708ab5c05876e655ed0a1529d9215c0e6"
+    },
+    {
+      "path": "packages/orbit-observability/src/browser-resource-meter.ts",
+      "sha256": "2e0a3db67b03d7d866678d5d8bf2a8f28a1d2b54a4778e705a9e6a7b2994714c"
+    },
+    {
+      "path": "packages/orbit-observability/src/integration-observation-collector.ts",
+      "sha256": "8b15fd53ef152dfc334c3e22f88b20138ab88ecbaad345f0a571bfbdf1b133c1"
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "sha256": "93efd57c0f56269497065a718f4cdb1f7c1f508897d2ac302530b389f195437e"
+    },
+    {
+      "path": "packages/orbit-observability/sql/migrations/339_olx_session_observations.sql",
+      "sha256": "33b991e580fabc90dc0483f533afd7b1e77f907a50d274032bbdf5ffb31d4c8c"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-resource-observation.ts",
+      "sha256": "3e3dd8735aaab5fa5bfe0bebed047b48daed50ceb0067392340087a6041a49f7"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts",
+      "sha256": "e192f790d38cf3cc644bfa71acfcf05a3b4b6308aac5a60535538785ac8b4412"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.spec.ts",
+      "sha256": "491cb7afec4966d4ef95ba5480f1c1e4d019f82da089fa644d60b91ffb278370"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.spec.ts",
+      "sha256": "e01976f1de8b7a941826ea88d28eba91dab0960bc3c37e7f33d2094cff8357d8"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
+      "sha256": "5dee6522cc9156ee98b4e81b26e9909d275f8f1e4818bdbb027e1ffbc0fa3f7f"
+    }
+  ],
+  "limitations": [
+    "Actual OLX user authentication and CAPTCHA require manual intervention; no external login or provider request was made for validation.",
+    "Session capture status represents encrypted state persistence, not proof of validity; periodic validity uses distinct recorded outcomes.",
+    "Authentication request/response body sizes and payloads are never read by the meter. Transport check sizes and credentials are withheld.",
+    "CPU and RSS are sampled local-process metadata only; remote resources and actual GPU usage remain unavailable."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "core": "1.19.300",
+  "baseline": "d2c63cd9",
+  "sources": {
+    "packages/orbit-core/src/application/features.ts": "52379d1a939e866c0ea78c5d5e592e4993d4e864826b9510e96182496f7fa4ac",
+    "packages/orbit-core/src/domain/features-policy.ts": "0528bbee8e0ba4e132d0be03eebfc33e8038ce294a27bf1701632cef8a011186",
+    "packages/orbit-core/src/ports/features.ts": "1fbe44b31fa29f34e486d00ad5b54aa992aee0a557d8f5377445ab9b385b054a",
+    "packages/orbit-core/src/adapters/features.ts": "c764b4fe1be54c2d2e72665bf1ab2654ce23c3992ecc94c8f6ad314d744cdf35",
+    "packages/orbit-core/src/infrastructure/features-store.ts": "32ba4ad644aa0bb094bb83a9d27c6ecaad8202b8b83aec00000216c02cff83c6",
+    "packages/orbit-core/src/api/features.controller.ts": "50ab1c82739c1e84d9aa000f480a2fb68afa5f9b8e6a26acbea71d13257d5e8d",
+    "packages/orbit-core/src/features.ts": "22457d64f34f66547420dcc537ec7c7ef7252b09f309982c8c24be3ce4aa9847",
+    "packages/orbit-core/src/execution/execution.service.ts": "668cace80bb6dacf6c3265499ea8c856047cc57c70286fd635e0cf455b6f11f5",
+    "forge/app/apps/api/src/main.ts": "fe76904406e799f8df2d781fe56c5fd95c49ac998d33b88202df167c82c90da9",
+    "workspace/app/apps/api/src/main.ts": "e69046d887038dbb930935d7a93b122d62ae2c83644f542874aa9db40c9c0ec0",
+    "products/rumo/app/apps/api/src/main.ts": "cf5cb33ee12164ac04ee42e79196bd88995663314c8eb7a9f47d2c7787bff463",
+    "products/gastro-oceanica/app/apps/api/src/main.ts": "e375d2735d97fec35d061f8b4900b91758f09b1fc3a98233cb717037223b3e15",
+    "scripts/verify-plugin-compatibility.mjs": "27e17945800ad1e0dd684b7efcd6c6b0cf7e49e70f07fb794687149123b6b978",
+    "tools/orbit/dependency-cycles.mjs": "d2c59ab4f7a108326aeced749d0fc04ca110bd773be832ec8cc102d13e6477c9"
+  },
+  "decisions": [
+    "Fachada pública preservada. Controlador HTTP, aplicação, política, portas, adaptador e persistência separados. Execução usa ExecutionFeaturePort com useExisting nos quatro hosts.",
+    "Inbox e favoritos em lote sob bloqueio. Consultas de observadores consolidadas."
+  ],
+  "postgres": {
+    "database": "isolated socket-only PostgreSQL",
+    "baselineGitReplay": true,
+    "favoriteUpdatesBefore": 4,
+    "favoriteUpdatesAfter": 1,
+    "inboxStatementsBefore": 16,
+    "inboxStatementsAfter": 4,
+    "watchStatusReadsBefore": 4,
+    "watchStatusReadsAfter": 1,
+    "watchRecipientsReadsBefore": 3,
+    "watchRecipientsReadsAfter": 1,
+    "positionsEquivalent": true,
+    "inboxAssignmentsEquivalent": true,
+    "inboxConcurrentIdempotent": true,
+    "watchStatusEquivalent": true,
+    "watchRecipientsDeduplicated": true,
+    "concurrentToggleSerialized": true,
+    "invalidFavoritesAtomic": true
+  },
+  "limitations": [
+    "Os aliases legados de e-mail e menções permanecem no adaptador por compatibilidade. Sem envio externo.",
+    "Contagem de instruções da amostra, sem inferir tokens ou duração."
+  ]
+}

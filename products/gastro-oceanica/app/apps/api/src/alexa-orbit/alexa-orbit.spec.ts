@@ -88,3 +88,15 @@ test('configuration ownership is enforced in the upsert when two accounts race t
  await assert.rejects(service.save(owner,emptyConfiguration),/Configuração de outro usuário/);
  assert.ok(statements.some(sql=>sql.includes('WHERE alexa_orbit_configuration.owner_id=excluded.owner_id RETURNING owner_id')));
 });
+
+ test('certificate fetch emits bounded receipt only after authentic Alexa URL checks',async t=>{
+  const observations:import('../plugins/integration-observation').IntegrationObservation[]=[];
+  const security=new AlexaSecurity(event=>observations.push(event));
+  const raw=Buffer.from(JSON.stringify(envelope('AddTaskIntent')));
+  const fetch=t.mock.method(globalThis,'fetch',async()=>new Response(null,{status:503}));
+  await assert.rejects(security.verify(raw,{'signature-256':'fixture',signaturecertchainurl:'https://evil.test/cert'},config),/inválida/);
+  await assert.rejects(security.verify(raw,{'signature-256':'fixture',signaturecertchainurl:'https://s3.amazonaws.com/echo.api/fixture'},config),/inválida/);
+  assert.equal(fetch.mock.callCount(),1);
+  assert.deepEqual(observations.map(o=>[o.component,o.statusCode,o.failed]),[['alexa_certificate',503,true]]);
+  assert.doesNotMatch(JSON.stringify(observations),/fixture|s3.amazonaws/);
+});

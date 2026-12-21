@@ -44,8 +44,8 @@ test('DA emits the behavioral phase with bounded category counts when structural
 
 
 test('DA semantic observation counts exact proof coverage and unique evaluations without review contents',()=>{
- const result=impactObservation({files:['a.ts','b.ts'],impactedFiles:['a.ts','b.ts'],runtimes:[],checks:[],unknownFiles:[],conservative:false,projectedFiles:[],testSelection:{unit:[],integration:[],browser:[],tooling:[]},structural:{status:'analyzed',summary:{changedSymbols:4,contractChanges:0,implementationChanges:4,unavailableFiles:0,migrations:0,behavioralChanges:4,behaviorUnclassified:0,behaviorCategories:{conditions:4,returns:2,errors:0,calls:2,assignments:0,asyncControl:0},semanticAnalysis:{proved:2,equivalent:0,expanded:2,narrowed:0,mixed:0,outputChanged:0,reviewRequired:2,guardProofs:0,partitionCases:8,evaluatedCases:4,reviewGroups:1,avoidedReviews:1,parsedPairs:1,reusedPairs:1}},semanticReview:{entries:[{symbol:'privateFixtureSymbol'}]}}});
- assert.equal(result.phase,'semantic_impact_analyzed');assert.equal(result.counters.semanticResolvedSymbols,2);assert.equal(result.counters.semanticEvaluatedCases,4);assert.equal(result.counters.semanticAvoidedReviews,1);assert.doesNotMatch(JSON.stringify(result),/privateFixtureSymbol/);
+ const result=impactObservation({files:['a.ts','b.ts'],impactedFiles:['a.ts','b.ts'],runtimes:[],checks:[],unknownFiles:[],conservative:false,projectedFiles:[],testSelection:{unit:[],integration:[],browser:[],tooling:[]},structural:{status:'analyzed',summary:{changedSymbols:4,contractChanges:0,implementationChanges:4,unavailableFiles:0,migrations:0,behavioralChanges:4,behaviorUnclassified:0,behaviorCategories:{conditions:4,returns:2,errors:0,calls:2,assignments:0,asyncControl:0},semanticAnalysis:{proved:2,equivalent:0,expanded:2,narrowed:0,mixed:0,outputChanged:0,reviewRequired:2,guardProofs:0,partitionCases:8,evaluatedCases:4,reviewGroups:1,avoidedReviews:1,relocationGroups:1,relocationReviewSites:2,parsedPairs:1,reusedPairs:1}},semanticReview:{entries:[{symbol:'privateFixtureSymbol'}]}}});
+ assert.equal(result.phase,'semantic_impact_analyzed');assert.equal(result.counters.semanticResolvedSymbols,2);assert.equal(result.counters.semanticEvaluatedCases,4);assert.equal(result.counters.semanticAvoidedReviews,1);assert.deepEqual(result.relocationCounters,{semanticRelocationGroups:1,semanticRelocationReviewSites:2});assert.doesNotMatch(JSON.stringify(result),/privateFixtureSymbol/);
 });
 
 test('CLI CPU is read before sending, and older Forge versions keep the original counters', async () => {
@@ -150,3 +150,45 @@ test('OKE reports only complete hash measurements and preserves CLI resources on
    assert.throws(()=>validationActorArguments(['verify','--actor-email']));
    assert.throws(()=>validationActorArguments(['verify','--actor-bootstrap','--actor-bootstrap']));
  });
+
+test('older Forge can retain PCE and base DA metrics when it rejects new relocation counts',async()=>{
+  const calls=[];
+  const data={...impactObservation({files:['old.ts','new.ts'],impactedFiles:[],runtimes:[],checks:[],unknownFiles:[]}),
+    relocationCounters:{semanticRelocationGroups:1,semanticRelocationReviewSites:2},projectionCounters:{pceDependencyEdges:2,pceKnowledgeConflicts:0}};
+  const receipt=await observeArchitecture({root:'/fixture',config:{runtimes:[{id:'prod'}]}},data,{actorEmail:'fixture@example.invalid'},1,{
+    readEnvironment:()=>({ORBIT_FORGE_CODEX_ORIGIN:'http://127.0.0.1:3200',ORBIT_FORGE_CODEX_SECRET:'f'.repeat(32),ORBIT_FORGE_CODEX_LOOPBACK_HTTP:'1'}),
+    request:async request=>{
+      const event=(await request.json()).observation;calls.push(event);
+      return calls.length===1?new Response(null,{status:400}):Response.json({status:'recorded',eventId:event.eventId});
+    },
+  });
+  assert.equal(calls.length,2);
+  assert.equal(calls[1].eventId,calls[0].eventId);
+  assert.deepEqual(calls[1].counters,{...data.counters,...data.projectionCounters});
+  assert.deepEqual(receipt.unpersistedRelocationCounters,data.relocationCounters);
+  assert.equal(receipt.status,'recorded');
+});
+
+
+test('signature-only review counts preserve accurate behavioral telemetry on a historical Forge',async()=>{
+  const result=impactObservation({files:['feature.ts'],impactedFiles:[],runtimes:[],checks:[],unknownFiles:[],projectedFiles:[],testSelection:{unit:[],integration:[],browser:[],tooling:[]},structural:{status:'analyzed',summary:{changedSymbols:2,contractChanges:1,implementationChanges:1,unavailableFiles:0,migrations:0,behavioralChanges:1,behaviorUnclassified:0,behaviorCategories:{conditions:0,returns:1,errors:0,calls:0,assignments:0,asyncControl:0},semanticAnalysis:{proved:1,equivalent:1,reviewRequired:1,guardProofs:0,partitionCases:2,evaluatedCases:2,reviewGroups:1,avoidedReviews:0,relocationGroups:0,relocationReviewSites:0,relocationBasis:{'exact-named-declaration':0,'exact-member-declaration':0,'identical-named-body':0,'identical-member-body':0},bindingCandidatesObserved:0,signatureOnlyReviews:1,signatureReviewRequired:1,scopedBodyProofs:0,parsedPairs:1,reusedPairs:0}}}});
+  assert.equal(result.semanticDetailCounters.semanticSignatureOnlyReviews,1);
+  const calls=[];
+  const receipt=await observeArchitecture({root:'/fixture',config:{runtimes:[{id:'prod'}]}},result,{actorEmail:'fixture@example.invalid'},1,{
+    readEnvironment:()=>({ORBIT_FORGE_CODEX_ORIGIN:'http://127.0.0.1:3200',ORBIT_FORGE_CODEX_SECRET:'f'.repeat(32),ORBIT_FORGE_CODEX_LOOPBACK_HTTP:'1'}),
+    request:async request=>{const event=(await request.json()).observation;calls.push(event);return calls.length===1?new Response(null,{status:400}):Response.json({status:'recorded',eventId:event.eventId});},
+  });
+  assert.equal(calls.length,2);assert.equal(calls[0].phase,'semantic_impact_analyzed');assert.equal(calls[1].phase,'behavioral_impact_analyzed');
+  assert.equal(calls[1].counters.changedSymbols,2);assert.equal(calls[1].counters.implementationChanges,1);assert.equal(calls[1].counters.semanticReviewRequired,undefined);
+  assert.equal(receipt.unpersistedSemanticCounters.semanticReviewRequired,1);assert.equal(receipt.unpersistedSemanticDetailCounters.semanticSignatureOnlyReviews,1);
+  const moduleTargetCounters={semanticModuleAliases:1,semanticModuleSites:2,semanticModuleResolvedSites:2,semanticModuleAmbiguousSites:0,semanticModuleUnavailableSites:0,semanticModuleLimitedSites:0,semanticModuleDirectExportSites:2,semanticModuleUnconfirmedExportSites:0,semanticModuleIdenticalAliases:0,semanticModuleChangedAliases:1,semanticModuleMixedAliases:0,semanticModuleUnresolvedAliases:0,semanticModuleSameSpecifierChangedAliases:1,semanticModulePhysicalTargetsRead:2,semanticModuleUniqueTargetContents:2,semanticModuleReusedTargetContents:0};
+  const targetCalls=[];
+  const targetReceipt=await observeArchitecture({root:'/fixture',config:{runtimes:[{id:'prod'}]}},{...result,moduleTargetCounters},{actorEmail:'fixture@example.invalid'},1,{
+    readEnvironment:()=>({ORBIT_FORGE_CODEX_ORIGIN:'http://127.0.0.1:3200',ORBIT_FORGE_CODEX_SECRET:'f'.repeat(32),ORBIT_FORGE_CODEX_LOOPBACK_HTTP:'1'}),
+    request:async request=>{const event=(await request.json()).observation;targetCalls.push(event);return targetCalls.length===1?new Response(null,{status:400}):Response.json({status:'recorded',eventId:event.eventId});},
+  });
+  assert.equal(targetCalls.length,2);assert.equal(targetCalls[0].counters.semanticModuleSameSpecifierChangedAliases,1);
+  assert.equal(targetCalls[1].phase,'semantic_impact_analyzed');assert.equal(targetCalls[1].counters.semanticModuleSameSpecifierChangedAliases,undefined);
+  assert.deepEqual(targetReceipt.unpersistedModuleTargetCounters,moduleTargetCounters);
+
+});

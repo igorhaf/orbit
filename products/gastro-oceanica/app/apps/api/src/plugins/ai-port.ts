@@ -2,6 +2,7 @@ import type {ModelCatalog, ModelCatalogOption} from '../execution/model-router';
 import type {ContextBridgeExecutorHandle} from '../execution/types';
 import type {ContextDeliveryContract} from '../execution/context-delivery';
 import type {ExecutionUsage, TokenBudgetPlan, UsageCounts} from '../execution/token-budget';
+import type {ProviderProcessContext} from '../ports/provider-process-observation';
 import type {AssistancePolicyScope,assistanceArchitecturePolicy} from '../orbit-architecture-prompt';
 
 export type {ModelCatalogOption};
@@ -51,6 +52,6 @@ export interface PromptExecutor {
     executionMode?: 'planning' | 'bypass', images?: PromptImage[], writeScope?: string[],
     projectChecks?: string[][], allowQuestions?: boolean, multipleAgents?: boolean,
     contextDelivery?: ContextDeliveryContract, contextBridge?: ContextBridgeExecutorHandle,
-    usageTracking?: PromptUsageTracking, registeredReview?: boolean,
+    usageTracking?: PromptUsageTracking, registeredReview?: boolean, processContext?:ProviderProcessContext,
   ): Promise<PromptExecution>;
 }

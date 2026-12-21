@@ -1,19 +1,13 @@
 import {hasBoardViewAfterChange,REQUIRED_BOARD_VIEW_PLUGIN_IDS} from '../plugins/board-views/required-views';
 import {
- EditorialAuthorizationGenerationError,
  type EditorialAuthorizationGenerationRef,
  type EditorialAuthorizationGenerationRepository,
 } from './editorial-authorization-generation';
 
-const requiredViews:readonly string[]=REQUIRED_BOARD_VIEW_PLUGIN_IDS;
+import {RequiredBoardViewError} from '../ports/editorial-plugin-settings';
+export {RequiredBoardViewError} from '../ports/editorial-plugin-settings';
 
-export class RequiredBoardViewError extends EditorialAuthorizationGenerationError{
- readonly reason='required_board_view';
- constructor(){
-  super('editorial_generation_operation_failed');
-  this.name='RequiredBoardViewError';
- }
-}
+const requiredViews:readonly string[]=REQUIRED_BOARD_VIEW_PLUGIN_IDS;
 
 /** Experimental server writer. The caller owns installed-plugin and product-profile checks.
  * Order: generation row, required board view advisory lock if applicable, plugin settings DML.

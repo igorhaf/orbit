@@ -1,3 +1,4 @@
+import type {ExecutionResourceSecurity} from '../ports/execution-resource-security';
 import type {ExecutionWorkspaceHost} from '../ports/workspace-write-lease';
 import type {ExecutionContextHost} from '../ports/execution-context-host';
 import type {ContextOperationObserver} from '../ports/context-operation-observer';
@@ -13,17 +14,19 @@ import type {ContextObject} from './context-manifest';
 import type {ContextDeliveryDescriptor} from './context-delivery';
 import type {StoredBridgeAuditEvent} from './context-bridge-contract';
 import type {ExecutorRegistryPort,PluginRegistryPort} from '../ports/plugin-registry';
-import type {PluginNotifications} from '../plugins/notifications';
+import type {PluginNotificationPublisher} from '../ports/notification-delivery';
 
 export const BOARD_CHANGE_PUBLISHER=Symbol.for('orbit.board-change-publisher');
 export interface BoardChangePublisher {boardChanged(boardId:string,source:string):void;}
 export const EXECUTION_HOST_OPERATIONS=Symbol.for('orbit.execution-host-operations');
 export const EXECUTOR_COMPOSITION=Symbol('ORBIT_EXECUTOR_COMPOSITION');
-export type ExecutorComposition=(plugins:PluginRegistryPort,notifications:PluginNotifications)=>ExecutorRegistryPort;
+export type ExecutorComposition=(plugins:PluginRegistryPort,notifications:PluginNotificationPublisher)=>ExecutorRegistryPort;
 export type TechnicalCheckoutReference={baseCommit:string;reference:string;branch:string|null;sourceIdentity:{dev:number;ino:number}};
 export type TechnicalContextState={git:ContextObject|null;checkout:ContextObject};
 export interface ExecutionHostOperations {
   composeExecutors:ExecutorComposition;
+  notificationPublisher:PluginNotificationPublisher;
+  resourceSecurity:ExecutionResourceSecurity;
   currentCompilerPolicy():ContextCompilerPolicy|null;
   compilerPolicyForManifest(manifest:ContextManifest|null):ContextCompilerPolicy|null;
   runProjectChecks(root:string,checks:string[][],timeout?:number,signal?:AbortSignal):Promise<void>;

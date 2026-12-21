@@ -1,7 +1,7 @@
 import type {RecoveryDiagnostic} from './types';
 import {hashContextValue, type ContextManifest} from './context-manifest';
 import {ProjectCheckFailure} from '../domain/project-check-policy';
-import {identifier,isId} from './security';
+import {identifier,isId} from '../domain/identifiers';
 import type {ExecutionConfig} from './types';
 import type {ExecutionUsage} from './token-budget';
 

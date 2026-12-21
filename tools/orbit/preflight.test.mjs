@@ -153,6 +153,9 @@ test('local runtime evidence discharges only the observed static placeholder', (
   assert.equal(observed.promotionReady,false);assert.deepEqual(observed.runtimes[0].findings,[]);
   assert.ok(observed.limitations.includes('provider-health-not-verified'));
   assert.equal(withOperationalVerdict({...state,runtimeHealth:{status:'divergent'}}).status,'BLOCK');
+  assert.equal(withOperationalVerdict({...state,planningMap:{status:'divergent',activeChanges:1}}).status,'BLOCK');
+  assert.equal(withOperationalVerdict({...state,planningMap:{status:'unavailable'}}).status,'NOT_VERIFIED');
+  assert.equal(withOperationalVerdict({...state,planningMap:{status:'aligned'}}).status,'WARN');
   assert.equal(withOperationalVerdict({...state,observabilityProbe:{ok:false}}).status,'NOT_VERIFIED');
   assert.equal(withOperationalVerdict({...state,runtimes:[{id:'dev',findings:[...state.runtimes[0].findings,{status:'NOT_VERIFIED',code:'unresolved-contract-fields'}]}]}).status,'NOT_VERIFIED');
 });

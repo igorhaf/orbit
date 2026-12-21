@@ -116,6 +116,26 @@ test('delivery runs full Git → deploy → test → approval → promotion flow
     assert.equal((await db.one<{count:string}>('SELECT count(*) FROM delivery_audit WHERE run_id=$1 AND event=\'deployment.started\'',[gated.id]))!.count,'0');
     assert.equal(await git(paths.development,'log','-1','--format=%H'),revisionBeforeGate);
     await db.query('DELETE FROM delivery_steps WHERE pipeline_id=$1',[supplemental]);
+    // The persisted plan owns both execution and approval rules. A concurrent
+    // preflight edit must reject creation; a later edit cannot alter a run.
+    await db.query('DELETE FROM delivery_steps WHERE pipeline_id=$1',[supplemental]);
+    const approvalSnapshot=await addStep('approval.wait',{message:'Snapshot gate',allowedUserIds:[owner]},0);
+    const commandSnapshot=await addStep('command.execute',{command:'echo snapshot-original',executor:'local',workingDirectory:root},1);
+    const {PostgresDeliveryRunStore}=await import('../infrastructure/delivery-run-store');
+    const store=new PostgresDeliveryRunStore(db),expectedPipeline=await management.pipeline(supplemental,owner),expectedSteps=await store.steps(supplemental);
+    await db.query("UPDATE delivery_steps SET config=jsonb_set(config,'{command}',to_jsonb('echo changed during preflight'::text)) WHERE id=$1",[commandSnapshot!.id]);
+    const priorCount=(await db.one<{count:string}>('SELECT count(*) FROM delivery_runs WHERE pipeline_id=$1',[supplemental]))!.count;
+    await assert.rejects(()=>store.create({pipeline:expectedPipeline,userId:owner,cardId:null,mode:'normal',options:{},reason:null,context:{values:{},steps:{}},steps:expectedSteps,bypassedSteps:[]}),/steps da pipeline mudaram/);
+    assert.equal((await db.one<{count:string}>('SELECT count(*) FROM delivery_runs WHERE pipeline_id=$1',[supplemental]))!.count,priorCount);
+    await db.query("UPDATE delivery_steps SET config=jsonb_set(config,'{command}',to_jsonb('echo snapshot-original'::text)) WHERE id=$1",[commandSnapshot!.id]);
+    const versioned=await runner.start(owner,supplemental,{mode:'normal'});await wait(versioned.id,'waiting_approval');
+    await assert.rejects(()=>management.replaceSteps(owner,supplemental,[]),/Não edite pipeline com execução ativa/);
+    await db.query("UPDATE delivery_steps SET config=jsonb_set(config,'{command}',to_jsonb('touch snapshot-edited'::text)) WHERE id=$1",[commandSnapshot!.id]);
+    await db.query("UPDATE delivery_steps SET config=jsonb_set(config,'{allowedUserIds}',$2::jsonb) WHERE id=$1",[approvalSnapshot!.id,JSON.stringify([stranger])]);
+    await runner.decision(owner,versioned.id,true,'Original authorization');await wait(versioned.id,'success');
+    assert.match((await db.one<{stdout:string}>('SELECT stdout FROM delivery_step_runs WHERE run_id=$1 AND step_id=$2',[versioned.id,commandSnapshot!.id]))!.stdout,/snapshot-original/);
+    await assert.rejects(()=>readFile(join(root,'snapshot-edited')),/ENOENT/);
+    await db.query('DELETE FROM delivery_steps WHERE pipeline_id=$1',[supplemental]);
     const oldVaultKey=process.env.ORBIT_SECRET_KEY,oldFixture=process.env.ORBIT_DELIVERY_TEST_SECRET;
     try{
       process.env.ORBIT_SECRET_KEY=oldVaultKey||'integration-only-vault-key';process.env.ORBIT_DELIVERY_TEST_SECRET='delivery-redaction-fixture-74f0c3';

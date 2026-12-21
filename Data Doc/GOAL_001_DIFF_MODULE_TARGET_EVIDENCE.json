@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T12:32:44.112293+00:00",
+  "baseline": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+  "coreSourceVersion": "1.19.282",
+  "localToolsVersion": "1.1.3",
+  "sourceHashes": {
+    "tools/orbit/diff-module-targets.mjs": "e8283798d8ea52c3d5a7b6485b07f0a1dc7d4bd141699731d8388b18b3c95585",
+    "tools/orbit/diff-analysis.mjs": "61ba01ed2976afc5cc36c707fac407981355072b98f61cd787f3ded706735d4a",
+    "tools/orbit/diff-analysis.test.mjs": "7cf36d210cbfc5e3c15ccc31d42213e0c5cfeb44f0ea6c59b0f01132aa162fa5",
+    "tools/orbit/architecture-observation.mjs": "09dbd8ccd6b6de91c3a3c080bbeb59fd290b5c8134c7a7ab863754a54149df7a",
+    "tools/orbit/architecture-observation.test.mjs": "e477f3d6fe2676939e3922496aca0ac564ea9cb37da72315f70fae2f07994a48",
+    "forge/app/apps/api/src/architecture-operations.ts": "5b07414d34f6e7c92e9f1b52c315d467f47d25733ef6631df9c0b94027748ac1",
+    "forge/app/apps/api/src/architecture-operations.spec.ts": "60a63cddd58187116ca9f3433e39403b227b38f58ce4485804f78e8bca9cafc9",
+    "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts": "5b086d266655f78dc063af59025d7afed380826ab9f92f58ef6c3b8289841e17",
+    "packages/orbit-core/src/execution/local-tool-executor.ts": "3ddd9057c73a7234b020abb8a3d52da3b718f2db4e14e98351f4577b79f30b97"
+  },
+  "scope": [
+    "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+    "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+    "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+    "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+    "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+    "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+    "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+    "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+  ],
+  "actualDiff": {
+    "status": "analyzed",
+    "summary": {
+      "analyzedFiles": 8,
+      "unavailableFiles": 0,
+      "changedSymbols": 132,
+      "contractChanges": 96,
+      "implementationChanges": 132,
+      "behavioralChanges": 72,
+      "behaviorUnclassified": 60,
+      "behaviorCategories": {
+        "conditions": 48,
+        "returns": 72,
+        "errors": 20,
+        "calls": 68,
+        "assignments": 36,
+        "asyncControl": 16
+      },
+      "migrations": 0,
+      "semanticAnalysis": {
+        "proved": 0,
+        "equivalent": 0,
+        "expanded": 0,
+        "narrowed": 0,
+        "mixed": 0,
+        "outputChanged": 0,
+        "reviewRequired": 132,
+        "guardProofs": 0,
+        "scopedBodyProofs": 0,
+        "signatureOnlyReviews": 0,
+        "signatureReviewRequired": 0,
+        "partitionCases": 0,
+        "evaluatedCases": 0,
+        "reviewGroups": 29,
+        "avoidedReviews": 103,
+        "relocationGroups": 4,
+        "relocationReviewSites": 32,
+        "relocationBasis": {
+          "exact-named-declaration": 0,
+          "exact-member-declaration": 4,
+          "identical-named-body": 0,
+          "identical-member-body": 0
+        },
+        "bindingCandidatesObserved": 4,
+        "moduleTargets": {
+          "relativeAliases": 4,
+          "sourceSites": 12,
+          "destinationSites": 16,
+          "resolvedSites": 28,
+          "ambiguousSites": 0,
+          "unavailableSites": 0,
+          "limitedSites": 0,
+          "directExportSites": 4,
+          "unconfirmedExportSites": 24,
+          "identicalContentAliases": 0,
+          "changedContentAliases": 0,
+          "mixedContentAliases": 3,
+          "unresolvedAliases": 1,
+          "sameSpecifierChangedContentAliases": 0,
+          "physicalTargetsRead": 12,
+          "uniqueTargetContents": 3,
+          "reusedTargetContents": 9
+        },
+        "parsedPairs": 2,
+        "reusedPairs": 6
+      }
+    },
+    "moduleTargets": {
+      "relativeAliases": 4,
+      "sourceSites": 12,
+      "destinationSites": 16,
+      "resolvedSites": 28,
+      "ambiguousSites": 0,
+      "unavailableSites": 0,
+      "limitedSites": 0,
+      "directExportSites": 4,
+      "unconfirmedExportSites": 24,
+      "identicalContentAliases": 0,
+      "changedContentAliases": 0,
+      "mixedContentAliases": 3,
+      "unresolvedAliases": 1,
+      "sameSpecifierChangedContentAliases": 0,
+      "physicalTargetsRead": 12,
+      "uniqueTargetContents": 3,
+      "reusedTargetContents": 9
+    },
+    "review": {
+      "groups": 29,
+      "reviewRequired": 132,
+      "avoidedReviews": 103,
+      "relocationGroups": 4,
+      "relocationReviewSites": 32,
+      "relocationBasis": {
+        "exact-named-declaration": 0,
+        "exact-member-declaration": 4,
+        "identical-named-body": 0,
+        "identical-member-body": 0
+      },
+      "bindingCandidatesObserved": 4,
+      "moduleTargets": {
+        "relativeAliases": 4,
+        "sourceSites": 12,
+        "destinationSites": 16,
+        "resolvedSites": 28,
+        "ambiguousSites": 0,
+        "unavailableSites": 0,
+        "limitedSites": 0,
+        "directExportSites": 4,
+        "unconfirmedExportSites": 24,
+        "identicalContentAliases": 0,
+        "changedContentAliases": 0,
+        "mixedContentAliases": 3,
+        "unresolvedAliases": 1,
+        "sameSpecifierChangedContentAliases": 0,
+        "physicalTargetsRead": 12,
+        "uniqueTargetContents": 3,
+        "reusedTargetContents": 9
+      },
+      "truncated": true
+    }
+  },
+  "exploratoryWiderScope": {
+    "files": 111,
+    "summary": {
+      "analyzedFiles": 111,
+      "unavailableFiles": 0,
+      "changedSymbols": 871,
+      "contractChanges": 588,
+      "implementationChanges": 847,
+      "behavioralChanges": 554,
+      "behaviorUnclassified": 293,
+      "behaviorCategories": {
+        "conditions": 290,
+        "returns": 436,
+        "errors": 129,
+        "calls": 515,
+        "assignments": 326,
+        "asyncControl": 189
+      },
+      "migrations": 0,
+      "semanticAnalysis": {
+        "proved": 0,
+        "equivalent": 0,
+        "expanded": 0,
+        "narrowed": 0,
+        "mixed": 0,
+        "outputChanged": 0,
+        "reviewRequired": 871,
+        "guardProofs": 0,
+        "scopedBodyProofs": 0,
+        "signatureOnlyReviews": 24,
+        "signatureReviewRequired": 24,
+        "partitionCases": 0,
+        "evaluatedCases": 0,
+        "reviewGroups": 780,
+        "avoidedReviews": 91,
+        "relocationGroups": 91,
+        "relocationReviewSites": 182,
+        "relocationBasis": {
+          "exact-named-declaration": 55,
+          "exact-member-declaration": 34,
+          "identical-named-body": 1,
+          "identical-member-body": 1
+        },
+        "bindingCandidatesObserved": 9,
+        "moduleTargets": {
+          "relativeAliases": 3,
+          "sourceSites": 1,
+          "destinationSites": 2,
+          "resolvedSites": 3,
+          "ambiguousSites": 0,
+          "unavailableSites": 0,
+          "limitedSites": 0,
+          "directExportSites": 3,
+          "unconfirmedExportSites": 0,
+          "identicalContentAliases": 0,
+          "changedContentAliases": 0,
+          "mixedContentAliases": 0,
+          "unresolvedAliases": 3,
+          "sameSpecifierChangedContentAliases": 0
+        },
+        "parsedPairs": 111,
+        "reusedPairs": 0
+      }
+    },
+    "note": "Análise anterior ao contador adicional de reutilização; não constitui recibo da versão final."
+  },
+  "liveObservation": {
+    "status": "recorded",
+    "eventId": "ccf2b6cc-ce3f-4a0c-89a6-fe9a5956f872",
+    "observation": {
+      "schemaVersion": 1,
+      "eventId": "ccf2b6cc-ce3f-4a0c-89a6-fe9a5956f872",
+      "durationMs": 3416,
+      "component": "da",
+      "phase": "semantic_impact_analyzed",
+      "status": "recorded",
+      "runtimeId": null,
+      "referenceHash": "249af1f24ad9136e29bfe63a998937b369888cf0892ae633fc04c86d9f05e90b",
+      "counters": {
+        "changedFiles": 8,
+        "impactedFiles": 16,
+        "affectedRuntimes": 4,
+        "affectedPluginReferences": 0,
+        "recommendedChecks": 9,
+        "unknownFiles": 0,
+        "changedSymbols": 132,
+        "contractChanges": 96,
+        "implementationChanges": 132,
+        "structuralUnavailable": 0,
+        "changedMigrations": 0,
+        "projectedFiles": 0,
+        "unitTests": 4,
+        "integrationTests": 0,
+        "browserTests": 0,
+        "toolingTests": 0,
+        "classifiedBehaviorChanges": 72,
+        "unclassifiedBehaviorChanges": 60,
+        "conditionChanges": 48,
+        "returnChanges": 72,
+        "errorHandlingChanges": 20,
+        "callChanges": 68,
+        "assignmentChanges": 36,
+        "asyncControlChanges": 16,
+        "semanticResolvedSymbols": 0,
+        "semanticEquivalentSymbols": 0,
+        "semanticChangedSymbols": 0,
+        "semanticReviewRequired": 132,
+        "semanticGuardProofs": 0,
+        "semanticPartitionCases": 0,
+        "semanticEvaluatedCases": 0,
+        "semanticReviewGroups": 29,
+        "semanticAvoidedReviews": 103,
+        "structuralPairsParsed": 2,
+        "structuralPairsReused": 6,
+        "cliCpuUserMicros": 4579678,
+        "cliCpuSystemMicros": 381223,
+        "cliFilesystemInputs": 0,
+        "cliFilesystemOutputs": 184,
+        "cliPeakRssKiB": 326436,
+        "pceDependencyEdges": 8,
+        "pceKnowledgeConflicts": 1,
+        "semanticRelocationGroups": 4,
+        "semanticRelocationReviewSites": 32,
+        "semanticSignatureOnlyReviews": 0,
+        "semanticSignatureReviews": 0,
+        "semanticScopedBodyProofs": 0,
+        "semanticExactMemberRelocations": 4,
+        "semanticNamedBodyRelocations": 0,
+        "semanticMemberBodyRelocations": 0,
+        "semanticBindingCandidatesObserved": 4,
+        "semanticModuleAliases": 4,
+        "semanticModuleSites": 28,
+        "semanticModuleResolvedSites": 28,
+        "semanticModuleAmbiguousSites": 0,
+        "semanticModuleUnavailableSites": 0,
+        "semanticModuleLimitedSites": 0,
+        "semanticModuleDirectExportSites": 4,
+        "semanticModuleUnconfirmedExportSites": 24,
+        "semanticModuleIdenticalAliases": 0,
+        "semanticModuleChangedAliases": 0,
+        "semanticModuleMixedAliases": 3,
+        "semanticModuleUnresolvedAliases": 1,
+        "semanticModuleSameSpecifierChangedAliases": 0,
+        "semanticModulePhysicalTargetsRead": 12,
+        "semanticModuleUniqueTargetContents": 3,
+        "semanticModuleReusedTargetContents": 9
+      }
+    }
+  },
+  "signedOam": {
+    "status": "available",
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "eventId": "forge_architecture:ccf2b6cc-ce3f-4a0c-89a6-fe9a5956f872",
+    "operationCounters": {
+      "semanticModuleSites": {
+        "sum": 56,
+        "known": 3,
+        "latest": 28,
+        "latestAt": "2026-12-20T09:31:38.41815-03:00"
+      },
+      "semanticModuleAliases": {
+        "sum": 8,
+        "known": 3,
+        "latest": 4,
+        "latestAt": "2026-12-20T09:31:38.41815-03:00"
+      },
+      "semanticModuleLimitedSites": {
+        "sum": 0,
+        "known": 3,
+        "latest": 0,
+        "latestAt": "2026-12-20T09:31:38.41815-03:00"
+      },
+      "semanticModuleMixedAliases": {
+        "sum": 6,
+        "known": 3,
+        "latest": 3,
+        "latestAt": "2026-12-20T09:31:38.41815-03:00"
+      },
+      "semanticModuleResolvedSites": {
+        "sum": 56,
+        "known": 3,
+        "latest": 28,
+        "latestAt": "2026-12-20T09:31:38.41815-03:00"
+      },
+      "semanticModuleAmbiguousSites": {
+        "sum": 0,
+        "known": 3,
+        "latest": 0,
+        "latestAt": "2026-12-20T09:31:38.41815-03:00"
+      },
+      "semanticModuleChangedAliases": {
+        "sum": 0,
+        "known": 3,
+        "latest": 0,
+        "latestAt": "2026-12-20T09:31:38.41815-03:00"
+      },
+      "semanticModuleIdenticalAliases": {
+        "sum": 0,
+        "known": 3,
+        "latest": 0,
+        "latestAt": "2026-12-20T09:31:38.41815-03:00"
+      },
+      "semanticModuleUnavailableSites": {
+        "sum": 0,
+        "known": 3,
+        "latest": 0,
+        "latestAt": "2026-12-20T09:31:38.41815-03:00"
+      },
+      "semanticModuleDirectExportSites": {
+        "sum": 8,
+        "known": 3,
+        "latest": 4,
+        "latestAt": "2026-12-20T09:31:38.41815-03:00"
+      },
+      "semanticModuleUnresolvedAliases": {
+        "sum": 2,
+        "known": 3,
+        "latest": 1,
+        "latestAt": "2026-12-20T09:31:38.41815-03:00"
+      },
+      "semanticModulePhysicalTargetsRead": {
+        "sum": 12,
+        "known": 1,
+        "latest": 12,
+        "latestAt": "2026-12-20T09:31:38.41815-03:00"
+      },
+      "semanticModuleReusedTargetContents": {
+        "sum": 9,
+        "known": 1,
+        "latest": 9,
+        "latestAt": "2026-12-20T09:31:38.41815-03:00"
+      },
+      "semanticModuleUniqueTargetContents": {
+        "sum": 3,
+        "known": 1,
+        "latest": 3,
+        "latestAt": "2026-12-20T09:31:38.41815-03:00"
+      },
+      "semanticModuleUnconfirmedExportSites": {
+        "sum": 48,
+        "known": 3,
+        "latest": 24,
+        "latestAt": "2026-12-20T09:31:38.41815-03:00"
+      },
+      "semanticModuleSameSpecifierChangedAliases": {
+        "sum": 0,
+        "known": 3,
+        "latest": 0,
+        "latestAt": "2026-12-20T09:31:38.41815-03:00"
+      }
+    }
+  },
+  "internalTool": {
+    "status": "passed",
+    "version": "1.1.3",
+    "resultBytes": 12873,
+    "verificationStatus": "planned",
+    "semanticAnalysis": {
+      "proved": 0,
+      "equivalent": 0,
+      "expanded": 0,
+      "narrowed": 0,
+      "mixed": 0,
+      "outputChanged": 0,
+      "reviewRequired": 132,
+      "guardProofs": 0,
+      "scopedBodyProofs": 0,
+      "signatureOnlyReviews": 0,
+      "signatureReviewRequired": 0,
+      "partitionCases": 0,
+      "evaluatedCases": 0,
+      "reviewGroups": 29,
+      "avoidedReviews": 103,
+      "relocationGroups": 4,
+      "relocationReviewSites": 32,
+      "relocationBasis": {
+        "exact-named-declaration": 0,
+        "exact-member-declaration": 4,
+        "identical-named-body": 0,
+        "identical-member-body": 0
+      },
+      "bindingCandidatesObserved": 4,
+      "moduleTargets": {
+        "relativeAliases": 4,
+        "sourceSites": 12,
+        "destinationSites": 16,
+        "resolvedSites": 28,
+        "ambiguousSites": 0,
+        "unavailableSites": 0,
+        "limitedSites": 0,
+        "directExportSites": 4,
+        "unconfirmedExportSites": 24,
+        "identicalContentAliases": 0,
+        "changedContentAliases": 0,
+        "mixedContentAliases": 3,
+        "unresolvedAliases": 1,
+        "sameSpecifierChangedContentAliases": 0,
+        "physicalTargetsRead": 12,
+        "uniqueTargetContents": 3,
+        "reusedTargetContents": 9
+      },
+      "parsedPairs": 2,
+      "reusedPairs": 6
+    },
+    "semanticReview": {
+      "groups": 29,
+      "reviewRequired": 132,
+      "avoidedReviews": 103,
+      "relocationGroups": 4,
+      "relocationReviewSites": 32,
+      "truncated": true
+    }
+  },
+  "tests": {
+    "tooling": {
+      "pass": 28,
+      "fail": 0,
+      "skipped": 0
+    },
+    "forge": {
+      "pass": 23,
+      "fail": 0,
+      "skipped": 15
+    },
+    "web": {
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0
+    },
+    "forgeTypecheck": "passed",
+    "forgeLint": "passed",
+    "webTypecheck": "passed"
+  },
+  "limitations": [
+    "Os imports relativos são resolvidos somente no conjunto conservador de arquivos TS/JS diretos e candidatos index. Destinos ambíguos, ausentes, fora de limite ou sem exportação direta são mantidos em revisão; reexports e namespaces não são inferidos. Sem execução de código, resolução completa de TS/Node, análise de inicialização ou prova de equivalência de comportamento.",
+    "Quatro aliases no conjunto real; três com conteúdo heterogêneo entre as projeções e um com contraparte sem vínculo relativo. Nenhum foi promovido a prova semântica. A redução de 12 análises físicas potenciais para três conteúdos distintos é uma medição de operações de análise, não de tokens.",
+    "Uma fixture específica comprova a alteração de conteúdo com especificador idêntico, divergências entre projeções, ausência e múltiplos candidatos. A leitura real do grupo de identidade visual mede heterogeneidade, sem extrapolar a causa nem equivalência da interface.",
+    "A primeira tentativa de emissão durante recarga devolveu gateway 503 após tentativa de compatibilidade; o recibo final foi confirmado no OAM. O typecheck inicial detectou três contadores possivelmente nulos; o contrato foi ajustado e revalidado."
+  ]
+}

@@ -1,3 +1,5 @@
+import {knowledgeRuntime} from './knowledge-runtime';
+import type {KnowledgeRuntime} from '../ports/knowledge-runtime';
 import type {ContextBridgeHostPolicy,PromptBridgePolicyReader,OpenContextBridgeInput,CurrentContextCard as CurrentCard} from '../ports/execution-context-host';
 export type {ContextBridgeHostPolicy,OpenContextBridgeInput} from '../ports/execution-context-host';
 import type {ContextBridgeExecutorHandle} from './context-bridge';
@@ -113,7 +115,7 @@ async function localGitSeal(root:string,git:ContextObject|null):Promise<string>{
 }
 
 /** Host-only authorization/observation. The adapter receives only a bound exchange closure. */
-export async function openContextBridge(input:OpenContextBridgeInput){
+export async function openContextBridge(input:OpenContextBridgeInput,runtime:KnowledgeRuntime=knowledgeRuntime){
   const {db,projects,plugins,record,project}=input,lease=input.remote??input.lease,manifest=record.manifest,identity=manifest.identity;
   const policy=contextBridgePolicyForManifest(manifest);
   if(!policy)throw new Error('Bridge não foi capturado para esta execução.');
@@ -225,7 +227,7 @@ export async function openContextBridge(input:OpenContextBridgeInput){
   await bounded(authorize(signal));if(signal.aborted)throw new Error('Bridge cancelado antes de ativar.');
   if(policy.knowledge||manifest.sources.some(source=>source.version?.startsWith('sha256:')))await bounded(repository.assertKnowledgeSchema());
   const vectorStore:Pick<Db,'query'>={query:async<T extends import('pg').QueryResultRow>(sql:string,params:unknown[]=[])=>contextQueryRows(await db.query(sql,params)) as T[]};
-  const knowledge=policy.knowledge?await bounded(createKnowledgeBridgeCallback({record,projects,project:selectedProject(),permissions:[...knowledgePermissions],db:vectorStore,authorize})):undefined;
+  const knowledge=policy.knowledge?await bounded(createKnowledgeBridgeCallback({record,projects,project:selectedProject(),permissions:[...knowledgePermissions],db:vectorStore,authorize},runtime)):undefined;
   const audit=(event:ContextBridgeAuditEvent):Promise<void>=>bounded(repository.append({bridgeId:bridge.binding.bridgeId,manifestId:record.id,queue:record.queue,runId:record.runId,turn:record.turn,runtimeId:identity.runtimeId,projectId:identity.projectId,workspaceId:identity.workspaceId,cardId:identity.cardId,cardRevision:identity.cardRevision,actorId:identity.actorId,ownerId:lease.owner,contextFingerprint:manifest.fingerprint},event)).then(()=>undefined);
   const bridge:ContextBridge=new ContextBridge({record,ownerId:lease.owner,limits:policy.limits,signal,authorize,observe,read,
     readableSourceIds:manifest.sources.filter(source=>(source.origin==='project_file'&&source.type!=='configuration'||source.origin==='project_document'&&['agents','skills','rules','knowledge'].includes(source.type)||source.origin==='card'||source.origin==='linked_card'||source.origin==='product_knowledge')&&source.availability==='available'&&source.provenance?.selectionOnly!==true).map(source=>source.id),

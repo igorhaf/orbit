@@ -1,6 +1,7 @@
 import {createHash,createHmac,randomUUID} from 'node:crypto';
 import {HttpException} from '@nestjs/common';
 import type {Db} from '../db';
+import {observedJsonRequest,type IntegrationObserver} from '../plugins/integration-observation';
 import {isId} from './security';
 import {validateContextDeliveryDescriptor,type ContextDeliveryDescriptor} from './context-delivery';
 import {validateProjectChecks} from './project-checks';
@@ -12,34 +13,40 @@ function serviceRequest(origin:string,path:string,audience:string,secret:string,
   if(url.username||url.password||url.pathname!=='/'||url.search||url.hash||(url.protocol!=='https:'&&!(allowLoopback&&loopback)))throw new Error('Origem de serviço inválida.');
   if(secret.length<32)throw new Error('Chave do gateway indisponível.');
   const target=new URL(path,url),method='POST',body=JSON.stringify(payload);
-  if(Buffer.byteLength(body,'utf8')>1024*1024)throw new Error('Solicitação excede o limite do gateway.');
+  const bodyBytes=Buffer.byteLength(body,'utf8');
+  if(bodyBytes>1024*1024)throw new Error('Solicitação excede o limite do gateway.');
   const expires=String(Date.now()+30_000),nonce=randomUUID(),requestId=randomUUID(),digest=createHash('sha256').update(body).digest('hex');
   const signature=createHmac('sha256',secret).update(['orbit-service-v1',method,target.pathname,audience,expires,nonce,requestId,digest].join('\n')).digest('hex');
-  return new Request(target,{method,body,redirect:'error',signal:AbortSignal.timeout(timeoutMs),headers:{
+  const request=new Request(target,{method,body,redirect:'error',signal:AbortSignal.timeout(timeoutMs),headers:{
     'content-type':'application/json','x-orbit-audience':audience,'x-orbit-expires':expires,
     'x-orbit-nonce':nonce,'x-orbit-request-id':requestId,'x-orbit-signature':signature,
   }});
+  return {request,bodyBytes};
 }
-async function send(origin:string,path:string,audience:string,payload:Record<string,unknown>,timeoutMs:number){
+async function send(origin:string,path:string,audience:string,payload:Record<string,unknown>,timeoutMs:number,observer?:IntegrationObserver){
   const secret=process.env.ORBIT_FORGE_CODEX_SECRET||'';
   const allowLoopback=process.env.ORBIT_ENV==='development'&&process.env.ORBIT_WORKSPACE_CODEX_LOOPBACK_HTTP==='1';
-  let response:Response;try{response=await fetch(serviceRequest(origin,path,audience,secret,payload,allowLoopback,timeoutMs))}catch{throw new HttpException('Gateway privado entre Workspace e Forge indisponível.',503)}
-  if(!response.ok){await response.body?.cancel().catch(()=>undefined);if([400,401,403,404,409,429].includes(response.status))throw new HttpException('O serviço remoto recusou a operação.',response.status);throw new HttpException('Gateway privado entre Workspace e Forge indisponível.',503)}
-  try{return await response.json() as Record<string,unknown>}catch{throw new HttpException('Resposta inválida do gateway privado.',503)}
+  try{
+    const {request,bodyBytes}=serviceRequest(origin,path,audience,secret,payload,allowLoopback,timeoutMs);
+    return await observedJsonRequest(observer,'workspace_gateway',request,{},async(response,json)=>{
+      if(!response.ok){await response.body?.cancel().catch(()=>undefined);if([400,401,403,404,409,429].includes(response.status))throw new HttpException('O serviço remoto recusou a operação.',response.status);throw new HttpException('Gateway privado entre Workspace e Forge indisponível.',503)}
+      try{return await json() as Record<string,unknown>}catch{throw new HttpException('Resposta inválida do gateway privado.',503)}
+    },{requestBodyBytes:bodyBytes});
+  }catch(error){if(error instanceof HttpException)throw error;throw new HttpException('Gateway privado entre Workspace e Forge indisponível.',503)}
 }
 
-export function callForgeRunGateway(payload:Record<string,unknown>){
+export function callForgeRunGateway(payload:Record<string,unknown>,observer?:IntegrationObserver){
   const allowLoopback=process.env.ORBIT_ENV==='development'&&process.env.ORBIT_FORGE_CODEX_LOOPBACK_HTTP==='1';
   const secret=process.env.ORBIT_FORGE_CODEX_SECRET||'';
-  let request:Request;try{request=serviceRequest(process.env.ORBIT_FORGE_CODEX_ORIGIN||'',forgePath,'orbit-forge-codex',secret,payload,allowLoopback,35_000)}catch{throw new HttpException('Gateway Codex do Forge indisponível.',503)}
-  return fetch(request).then(async response=>{
+  let signed:ReturnType<typeof serviceRequest>;try{signed=serviceRequest(process.env.ORBIT_FORGE_CODEX_ORIGIN||'',forgePath,'orbit-forge-codex',secret,payload,allowLoopback,35_000)}catch{throw new HttpException('Gateway Codex do Forge indisponível.',503)}
+  return observedJsonRequest(observer,'forge_gateway',signed.request,{},async(response,json)=>{
     if(!response.ok){await response.body?.cancel().catch(()=>undefined);if([400,403,404,409,429].includes(response.status))throw new HttpException('O Forge recusou a operação solicitada.',response.status);throw new HttpException('O gateway Codex do Forge está indisponível.',503)}
-    try{return await response.json()}catch{throw new HttpException('Resposta inválida do gateway Codex do Forge.',503)}
-  }).catch(error=>{if(error instanceof HttpException)throw error;throw new HttpException('O gateway Codex do Forge está indisponível.',503)});
+    try{return await json() as Record<string,unknown>}catch{throw new HttpException('Resposta inválida do gateway Codex do Forge.',503)}
+  },{requestBodyBytes:signed.bodyBytes}).catch(error=>{if(error instanceof HttpException)throw error;throw new HttpException('O gateway Codex do Forge está indisponível.',503)});
 }
 
-export async function authorizeWorkspaceRun(payload:Record<string,unknown>):Promise<{authorized:boolean;dispatchDigest:string;actorEmail?:string;contextDelivery?:ContextDeliveryDescriptor;projectChecks?:string[][]}>{
-  const result=await send(process.env.ORBIT_WORKSPACE_CODEX_ORIGIN||'',workspacePath,'orbit-workspace-forge-run',payload,8_000);
+export async function authorizeWorkspaceRun(payload:Record<string,unknown>,observer?:IntegrationObserver):Promise<{authorized:boolean;dispatchDigest:string;actorEmail?:string;contextDelivery?:ContextDeliveryDescriptor;projectChecks?:string[][]}>{
+  const result=await send(process.env.ORBIT_WORKSPACE_CODEX_ORIGIN||'',workspacePath,'orbit-workspace-forge-run',payload,8_000,observer);
   if(result.authorized!==true||result.dispatchDigest!==payload.dispatchDigest)throw new Error('A autorização remota não corresponde à execução.');
   if(result.actorEmail!==undefined&&(typeof result.actorEmail!=='string'||!validActorEmail(result.actorEmail)))throw new Error('Identidade verificada inválida.');
   const contextDelivery=validateContextDeliveryDescriptor(result.contextDelivery);
@@ -66,14 +73,14 @@ export async function resolveForgeRunActor(db:Db,sourceActorId:unknown,email:unk
 }
 
 /** Generic signed read/write request to the Workspace-side Forge gateway. */
-export function callWorkspaceGateway(payload:Record<string,unknown>,timeoutMs=8_000):Promise<Record<string,unknown>>{
-  return send(process.env.ORBIT_WORKSPACE_CODEX_ORIGIN||'',workspacePath,'orbit-workspace-forge-run',payload,timeoutMs);
+export function callWorkspaceGateway(payload:Record<string,unknown>,timeoutMs=8_000,observer?:IntegrationObserver):Promise<Record<string,unknown>>{
+  return send(process.env.ORBIT_WORKSPACE_CODEX_ORIGIN||'',workspacePath,'orbit-workspace-forge-run',payload,timeoutMs,observer);
 }
 
 /** Signed transport for optional product gateways; the caller owns the operation and permissions. */
 export async function callSignedService(origin:string,path:string,audience:string,secret:string,payload:Record<string,unknown>,timeoutMs=8_000):Promise<Record<string,unknown>>{
   const allowLoopback=process.env.ORBIT_ENV==='development'&&process.env.ORBIT_OBSERVABILITY_LOOPBACK_HTTP==='1';
-  let response:Response;try{response=await fetch(serviceRequest(origin,path,audience,secret,payload,allowLoopback,timeoutMs))}catch{throw new HttpException('Serviço privado indisponível.',503)}
+  let response:Response;try{response=await fetch(serviceRequest(origin,path,audience,secret,payload,allowLoopback,timeoutMs).request)}catch{throw new HttpException('Serviço privado indisponível.',503)}
   if(!response.ok){await response.body?.cancel().catch(()=>undefined);if([400,401,403,404,409,429].includes(response.status))throw new HttpException('O serviço privado recusou a operação.',response.status);throw new HttpException('Serviço privado indisponível.',503)}
   try{return await response.json() as Record<string,unknown>}catch{throw new HttpException('Resposta inválida do serviço privado.',503)}
 }

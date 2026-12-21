@@ -1,11 +1,5 @@
-export type InstanceBranding = {
-  app_name: string;
-  icon_kind: 'orbit' | 'tree_of_life' | 'custom';
-  custom_icon_data: string | null;
-  login_tagline: string;
-  login_description: string;
-  login_benefits: string[];
-};
+import type {InstanceBranding} from './domain/instance-branding';
+export type {InstanceBranding} from './domain/instance-branding';
 
 export function resolveInstanceBrandingSeed(env: NodeJS.ProcessEnv, defaults: InstanceBranding): InstanceBranding {
   const appName = (env.ORBIT_APP_NAME || defaults.app_name).trim().slice(0, 80) || defaults.app_name;

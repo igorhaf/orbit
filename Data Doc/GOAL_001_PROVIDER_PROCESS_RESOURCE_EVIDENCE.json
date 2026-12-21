@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T08:08:44.659547+00:00",
+  "git": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+  "versions": {
+    "core": "1.19.248",
+    "prompts": "1.0.52",
+    "observability": "1.0.58"
+  },
+  "changes": [
+    "Supervisor Linux usa wait4 opcional, transmite contadores concluídos por descritor privado e conserva a autorização e limpeza de descendentes.",
+    "Observador registra um evento por processo CLI real, incluindo falha ou interrupção, com escopo de Card, revisão, run, agente, modelo e turno quando disponíveis.",
+    "Migração, retenção de 30 dias, agregação e filtros OAM, CPU e I/O locais, máximo de RSS, ausência explícita de medição."
+  ],
+  "migration": [
+    {
+      "phase": "preflight",
+      "distinctDatabases": 4
+    },
+    {
+      "runtime": "dev",
+      "target": "a6b1c00c3e3aa4a82e550b5923a1de74314ed2f963f6f81ac64ea260fa0e0ff5",
+      "status": "applied",
+      "migration": "336_provider_process_observations.sql",
+      "checksum": "360b53cbba9fd32159054c08f38bee37b37576369270683bc02575cf849a6028",
+      "newTable": true,
+      "existingRowsUnmodified": true,
+      "indexes": 4
+    },
+    {
+      "runtime": "prod",
+      "target": "8575689acac819df0eeb119c41f6996934f5e0966c4595a8952066b012a4cc3b",
+      "status": "applied",
+      "migration": "336_provider_process_observations.sql",
+      "checksum": "360b53cbba9fd32159054c08f38bee37b37576369270683bc02575cf849a6028",
+      "newTable": true,
+      "existingRowsUnmodified": true,
+      "indexes": 4
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "target": "fa002651cd44f9238606ff4730a74e1e4870c99c1f79000dacf9b54a4316012a",
+      "status": "applied",
+      "migration": "336_provider_process_observations.sql",
+      "checksum": "360b53cbba9fd32159054c08f38bee37b37576369270683bc02575cf849a6028",
+      "newTable": true,
+      "existingRowsUnmodified": true,
+      "indexes": 4
+    },
+    {
+      "runtime": "rumo",
+      "target": "a54d3112a94168fe43ae8c16041575e04c466aec0180bdedf132f0820a9b3c67",
+      "status": "applied",
+      "migration": "336_provider_process_observations.sql",
+      "checksum": "360b53cbba9fd32159054c08f38bee37b37576369270683bc02575cf849a6028",
+      "newTable": true,
+      "existingRowsUnmodified": true,
+      "indexes": 4
+    }
+  ],
+  "liveAssistance": {
+    "schemaVersion": 1,
+    "source": "synthetic email summary through authenticated Forge API",
+    "requestedAt": "2026-12-20T08:07:23.924Z",
+    "providerCalls": 1,
+    "model": "gpt-6-luna",
+    "effort": "high",
+    "httpStatus": 201,
+    "responseFields": [
+      "due_date",
+      "items",
+      "summary",
+      "title"
+    ],
+    "observations": [
+      {
+        "id": "71bc69ba-a948-4b45-846a-b6b037c2e2d2",
+        "source": "assistance",
+        "run_id": "538087f0-56fa-44da-8c05-fd908ddafff9",
+        "status": "completed",
+        "duration_ms": 12388,
+        "resources": {
+          "source": "linux-command-rusage",
+          "userCpuMs": 720,
+          "peakRssKiB": 218952,
+          "systemCpuMs": 590,
+          "filesystemInputs": 286696,
+          "filesystemOutputs": 30816
+        },
+        "model": "gpt-6-luna",
+        "effort": "high",
+        "provider_input_tokens": "29122",
+        "provider_output_tokens": "272",
+        "provider_total_tokens": "29394"
+      }
+    ],
+    "status": "passed"
+  },
+  "signedOamProcess": {
+    "status": "available",
+    "observedAt": "2026-12-20T08:07:57.069Z",
+    "events": [
+      {
+        "id": "forge_provider_process:71bc69ba-a948-4b45-846a-b6b037c2e2d2",
+        "agent": null,
+        "model": "gpt-6-luna",
+        "phase": "assistance",
+        "effort": "high",
+        "run_id": "538087f0-56fa-44da-8c05-fd908ddafff9",
+        "status": "recorded",
+        "attempt": null,
+        "card_id": null,
+        "product": "forge",
+        "step_id": null,
+        "component": "provider_process",
+        "exit_code": null,
+        "project_id": null,
+        "duration_ms": 12388,
+        "observed_at": "2026-12-20T05:07:37.003335-03:00",
+        "card_revision": null
+      }
+    ],
+    "metrics": [
+      {
+        "bucket": "2026-12-20T05:00:00-03:00",
+        "events": 1,
+        "product": "forge",
+        "failures": 0,
+        "component": "provider_process",
+        "knownDurations": 1,
+        "averageDurationMs": 12388,
+        "operationCounters": {
+          "providerProcesses": {
+            "sum": 1,
+            "known": 1,
+            "latest": 1,
+            "latestAt": "2026-12-20T05:07:37.003335-03:00"
+          },
+          "providerProcessCpuUserMs": {
+            "sum": 720,
+            "known": 1,
+            "latest": 720,
+            "latestAt": "2026-12-20T05:07:37.003335-03:00"
+          },
+          "providerProcessPeakRssKiB": {
+            "max": 218952,
+            "sum": 218952,
+            "known": 1,
+            "latest": 218952,
+            "latestAt": "2026-12-20T05:07:37.003335-03:00"
+          },
+          "providerProcessCpuSystemMs": {
+            "sum": 590,
+            "known": 1,
+            "latest": 590,
+            "latestAt": "2026-12-20T05:07:37.003335-03:00"
+          },
+          "providerProcessResourcesKnown": {
+            "sum": 1,
+            "known": 1,
+            "latest": 1,
+            "latestAt": "2026-12-20T05:07:37.003335-03:00"
+          },
+          "providerProcessFilesystemInputs": {
+            "sum": 286696,
+            "known": 1,
+            "latest": 286696,
+            "latestAt": "2026-12-20T05:07:37.003335-03:00"
+          },
+          "providerProcessFilesystemOutputs": {
+            "sum": 30816,
+            "known": 1,
+            "latest": 30816,
+            "latestAt": "2026-12-20T05:07:37.003335-03:00"
+          }
+        }
+      }
+    ]
+  },
+  "focusedTests": {
+    "passed": 27,
+    "skipped": 2,
+    "failed": 0,
+    "postgresIsolatedPassed": 27,
+    "forgeTypeScript": "passed",
+    "rumoTypeScript": "passed",
+    "workspaceWebTypeScript": "passed",
+    "lint": "passed"
+  },
+  "ownershipReviews": [
+    {
+      "path": "apps/api/src/architecture-observability.ts",
+      "priorRecordedAt": "2026-12-20T07:17:58.185721+00:00",
+      "previousCopies": [
+        {
+          "runtime": "dev",
+          "role": "Agregador Forge",
+          "sha256": "73aecb33a2ca6c579a5d9db3c69328cdddf85c49383d90cd117f1878f094c213"
+        },
+        {
+          "runtime": "prod",
+          "role": "Gateway Workspace autenticado",
+          "sha256": "272073537407246f37e3ea248057fbf01f94e3978e6eddf145f111e256f405c4"
+        }
+      ],
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Agregador Forge",
+          "sha256": "b3622b42781cd93c52ae7476f7170e1e0897678452dea288423d41e6eb13a7cc"
+        },
+        {
+          "runtime": "prod",
+          "role": "Gateway Workspace autenticado",
+          "sha256": "272073537407246f37e3ea248057fbf01f94e3978e6eddf145f111e256f405c4"
+        }
+      ],
+      "reason": "Forge permanece agregador das fontes assinadas. A extensão aceita as três gerações de cobertura e preserva a indicação explícita de disponibilidade. Workspace mantém o gateway e sua autorização."
+    },
+    {
+      "path": "apps/api/src/calendar/calendar.spec.ts",
+      "priorRecordedAt": "2026-12-20T07:37:34.358219+00:00",
+      "previousCopies": [
+        {
+          "runtime": "dev",
+          "role": "Teste com Trello",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        },
+        {
+          "runtime": "prod",
+          "role": "Contrato sem Trello",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Contrato sem Trello",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Teste com Trello",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        }
+      ],
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Teste com Trello",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        },
+        {
+          "runtime": "prod",
+          "role": "Contrato sem Trello",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Contrato sem Trello",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Teste com Trello",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        }
+      ],
+      "reason": "Cópias permanecem idênticas. A evidência mudou pela composição independente da observação de processo e pela extensão de telemetria, sem alteração de contratos de calendário."
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "priorRecordedAt": "2026-12-20T07:37:34.358219+00:00",
+      "previousCopies": [
+        {
+          "runtime": "dev",
+          "role": "Composição e coleta Forge",
+          "sha256": "fccc870a74a7e511d4de4d3df304d9699a326245749dcc078bc52358f8f74ef4"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Política clínica e unidades",
+          "sha256": "bbab72bb96b6f3c1e1344a1bbf6b1b46a2773f3d65e960994f344d07093f6a14"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação Workspace e configuração local",
+          "sha256": "0d6e58fbe0456639f94d3e711ba1d28e069e61b875811b24b13ae5f2e1584d04"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Organização e integrações",
+          "sha256": "0d474f0fe1d544903a59de48cc30ce063cdb7d7918a143d75d0d1611645f3f3a"
+        }
+      ],
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Composição e coleta Forge",
+          "sha256": "fc52eb7b28a11ab81cc46e6c212fd51d1959cf399f5551ce2c1c8848f123d777"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Política clínica e unidades",
+          "sha256": "d620d8d88a333af23fae957097eebf07cc6ec2eea5a9f469744d4139a1466ae8"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação Workspace e configuração local",
+          "sha256": "0cd2636e2d70d3abde46cd7669e776929647fb283bdf36e027e1373478450176"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Organização e integrações",
+          "sha256": "885a8e3bf03e28f451c543d6ae21009dbec9967d96ce8cb1ae8c9e6927b8de3b"
+        }
+      ],
+      "reason": "As quatro composições instalam exclusivamente o observador de recursos do provedor no serviço Codex local. Os papéis e restrições de cada host permanecem; Gastro continua com IA desativada."
+    },
+    {
+      "path": "apps/api/src/plugins/contract.spec.ts",
+      "priorRecordedAt": "2026-12-20T07:37:34.358219+00:00",
+      "previousCopies": [
+        {
+          "runtime": "dev",
+          "role": "Teste com Trello",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        },
+        {
+          "runtime": "prod",
+          "role": "Contrato sem Trello",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Contrato sem Trello",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Teste com Trello",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        }
+      ],
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Teste com Trello",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        },
+        {
+          "runtime": "prod",
+          "role": "Contrato sem Trello",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Contrato sem Trello",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Teste com Trello",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        }
+      ],
+      "reason": "Cópias idênticas. A instrumentação acrescentada aos hosts e à extensão OAM não modifica os conectores ou os contratos específicos."
+    },
+    {
+      "path": "apps/api/src/prompt-question.spec.ts",
+      "priorRecordedAt": "2026-12-20T07:37:34.358219+00:00",
+      "previousCopies": [
+        {
+          "runtime": "dev",
+          "sha256": "422782f0527e1bfbd8665ecdf9cb83e6fa7e04b4599478b70410fffbd745c052",
+          "role": "Ciclo local de execução técnica"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "7cf36325dacc1a49210e8ea679f07af86cf7ca25707c89174579058a7c67423e",
+          "role": "Ciclo local de assistência"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "fcc531642d24ed24f91789a2f9477d533ddee29e6987c7abccb755026cf9cd56",
+          "role": "Coordenação e autorização remota"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "7cf36325dacc1a49210e8ea679f07af86cf7ca25707c89174579058a7c67423e",
+          "role": "Ciclo local de assistência"
+        }
+      ],
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "422782f0527e1bfbd8665ecdf9cb83e6fa7e04b4599478b70410fffbd745c052",
+          "role": "Ciclo local de execução técnica"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "7cf36325dacc1a49210e8ea679f07af86cf7ca25707c89174579058a7c67423e",
+          "role": "Ciclo local de assistência"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "fcc531642d24ed24f91789a2f9477d533ddee29e6987c7abccb755026cf9cd56",
+          "role": "Coordenação e autorização remota"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "7cf36325dacc1a49210e8ea679f07af86cf7ca25707c89174579058a7c67423e",
+          "role": "Ciclo local de assistência"
+        }
+      ],
+      "reason": "Cópias idênticas. O contrato de executor e o fluxo compartilhado passam a receber identidade operacional de processo sem alterar política, perguntas, retomada ou persistência do resultado."
+    }
+  ],
+  "inventory": {
+    "cycleGate": "passed",
+    "boundaryGate": "passed",
+    "unclassifiedGroups": 83
+  },
+  "limitations": [
+    "Recursos pertencem ao processo local do provedor e filhos coletados, não ao hardware remoto de inferência, GPU ou I/O de rede.",
+    "Interrupção sem recibo completo permanece desconhecida. App-server interativo persistente ainda requer medição de ciclo de vida e atribuição por turno.",
+    "A chamada real de assistência usou a configuração existente Luna High e não permite estimar economia de tokens.",
+    "Persistem medições de navegador e operações assíncronas e retenção de outras fontes."
+  ]
+}

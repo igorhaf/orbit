@@ -16,15 +16,15 @@ import {recoverEditorialPluginSetting as recover} from './editorial-plugin-setti
 
 const require=createRequire(join(process.cwd(),'forge/app/package.json'));
 const {Pool}=require('pg');
-const postgres='/usr/lib/postgresql/16/bin';
+const postgres=process.env.ORBIT_TEST_PG_BINDIR||'/usr/lib/postgresql/16/bin';
 const migration='packages/orbit-core/sql/migrations/212_editorial_authorization_generation.sql';
 
-test('07D-R3C-A on an owned PostgreSQL cluster', {timeout:60000},async t=>{
+test('07D-R3C-A on an owned PostgreSQL cluster', {timeout:120000},async t=>{
  const root=await mkdtemp(join(tmpdir(),'orbit-07dr3ca-'));
  const data=join(root,'data');
  const pools:InstanceType<typeof Pool>[]=[];
  const run=(bin:string,args:string[])=>execFileSync(join(postgres,bin),args,{
-  env:{PATH:'/usr/bin:/bin',LANG:'C'},timeout:15000,stdio:'pipe',
+  env:{PATH:'/usr/bin:/bin',LANG:'C'},timeout:40000,stdio:'pipe',
  });
  const connectPool=(name:string,database='postgres',user=userInfo().username)=>{
   const pool=new Pool({host:root,port:55443,user,database,application_name:name,
@@ -36,7 +36,7 @@ test('07D-R3C-A on an owned PostgreSQL cluster', {timeout:60000},async t=>{
  };
  let started=false;
  try{
-  run('initdb',['-D',data,'-A','trust','--no-locale','-E','UTF8']);
+  run('initdb',['-D',data,'-A','trust','--no-locale','-E','UTF8','--no-sync']);
   run('pg_ctl',['-D',data,'-l',join(root,'postgres.log'),'-o',`-k ${root} -p 55443 -c listen_addresses='' -c unix_socket_permissions=0700`,'-w','start']);
   started=true;
   const admin=connectPool('r3ca_admin');

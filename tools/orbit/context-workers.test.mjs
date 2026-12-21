@@ -27,6 +27,7 @@ const {CardExecutionService}=require(join(api,'execution/execution.service.ts'))
 const {composeExecutionHostOperations}=require(join(api,'execution/host-adapters.ts'));
 const {ProjectRegistry}=require(join(api,'execution/project-registry.ts'));
 const {knowledgeRecordAccess}=require(join(api,'execution/knowledge-record-host.ts'));
+const resourceSecurity=require(join(api,'execution/security.ts'));
 const {PluginRegistry}=require(join(api,'execution/registries.ts'));
 const {emptyConfig}=require(join(api,'execution/types.ts'));
 const {createContextManifest,hashContextText,hashContextValue}=require(join(api,'execution/context-manifest.ts'));
@@ -146,7 +147,7 @@ test(`actual context-aware queues preserve manifests, reject drift and keep comp
  const db={query,one:async(sql,p)=>clone((await query(sql,p))[0]??null),pool:{connect:async()=>Object.assign(new EventEmitter(),{query:async(sql,p)=>{const rows=await query(sql,p);return {rows,rowCount:rows.length}},release(){}})}};
  const features={cardBoard:async(_id,user)=>{if(user!==userId)throw new Error('Membership denied');return 'board'},notify:async()=>{},record:async()=>{}};
  const bus={boardChanged(){},commentChanged(){},promptProgress(_b,_c,event){events.push(event)}};
- const projects=new ProjectRegistry(db,undefined,knowledgeRecordAccess),knowledgeReadRoots=[],documentRead=projects.document.bind(projects);projects.document=async(project,...args)=>{if(dynamicKnowledge&&args[0]==='knowledge')knowledgeReadRoots.push(project.root);return documentRead(project,...args)};const plugins=new PluginRegistry();plugins.register({id:'ai',name:'Fixture AI contract',version:'1.0.0',actions:[],capabilities:[]});plugins.register({id:'prompts',name:'Fixture Prompts contract',version:'1.0.0',actions:[],capabilities:[]});
+ const projects=new ProjectRegistry(db,undefined,knowledgeRecordAccess,resourceSecurity),knowledgeReadRoots=[],documentRead=projects.document.bind(projects);projects.document=async(project,...args)=>{if(dynamicKnowledge&&args[0]==='knowledge')knowledgeReadRoots.push(project.root);return documentRead(project,...args)};const plugins=new PluginRegistry();plugins.register({id:'ai',name:'Fixture AI contract',version:'1.0.0',actions:[],capabilities:[]});plugins.register({id:'prompts',name:'Fixture Prompts contract',version:'1.0.0',actions:[],capabilities:[]});
  const selectionRead=projects.revalidateSelection.bind(projects);projects.revalidateSelection=async(project,user,sources,...args)=>{if(journalEnabled&&sources.some(source=>source.id==='document:skills/selected'))journalReadRoots.push(project.root);return selectionRead(project,user,sources,...args)};
  const generic=new CardExecutionService(db,features,projects,bus,plugins,composeExecutionHostOperations(db));
  const enqueueGeneric=(cardId,userId,body={})=>generic.enqueue(cardId,userId,{expected_development_facet_revision:1,...body});

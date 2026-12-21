@@ -21,3 +21,23 @@ test("GitHub webhook validates SHA-256 signatures and deduplicates deliveries", 
   try { assert.deepEqual(await github.webhook(raw,signature,"delivery","ping",{action:"opened"}),{ok:true}); await assert.rejects(()=>github.webhook(raw,"sha256=bad","delivery-2","ping",{}),/Assinatura/); assert.ok(queries.some(sql=>sql.includes("github_webhook_deliveries"))); }
   finally { if(previous===undefined)delete process.env.GITHUB_WEBHOOK_SECRET;else process.env.GITHUB_WEBHOOK_SECRET=previous; }
 });
+
+test("GitHub client records actual text and JSON responses, errors and empty bodies", async t => {
+  const { GitHubClient } = await import("./github.client");
+  const observations: import("../plugins/integration-observation").IntegrationObservation[] = [];
+  const db = { one: async () => ({ metadata: {}, credentials_encrypted: "fixture" }) };
+  const vault = { open: () => ({ access_token: "synthetic-token" }) };
+  const client = new GitHubClient(db as never, vault as never, item => observations.push(item));
+  const responses = [new Response("diff Á"), Response.json({ ok: true }), new Response(null, { status: 204 }), new Response("private", { status: 403 })];
+  const fetch = t.mock.method(globalThis, "fetch", async () => responses.shift()!);
+  assert.equal(await client.request("owner", "connection", "/diff"), "diff Á");
+  assert.deepEqual(await client.request("owner", "connection", "/repo"), { ok: true });
+  assert.equal(await client.request("owner", "connection", "/repo", { method: "DELETE" }), undefined);
+  await assert.rejects(client.request("owner", "connection", "/repo"), /permissão/);
+  assert.equal(fetch.mock.callCount(), 4);
+  assert.deepEqual(observations.map(o => [o.component, o.statusCode, o.responseBytes, o.failed]), [
+    ["github", 200, Buffer.byteLength("diff Á"), false], ["github", 200, 11, false],
+    ["github", 204, null, false], ["github", 403, null, true],
+  ]);
+  assert.doesNotMatch(JSON.stringify(observations), /synthetic-token|private|\/repo|diff Á/);
+});

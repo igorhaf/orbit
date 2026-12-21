@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T07:37:34.358219+00:00",
+  "git": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+  "core": "1.19.244",
+  "reviewedRoles": 14,
+  "reviewedSites": 29,
+  "remainingGroups": 87,
+  "remainingSites": 288,
+  "cycleGate": "passed",
+  "boundaryGate": "passed",
+  "forbiddenPhysicalImportsRemoved": 21,
+  "checkedSources": [
+    "packages/orbit-core/src/ports/knowledge-record-access.ts",
+    "packages/orbit-core/src/ports/editorial-authorization-generation.ts",
+    "packages/orbit-core/src/plugins/ai-port.ts",
+    "products/rumo/app/apps/api/src/domain/nutrition-calculations.ts"
+  ],
+  "roleProposals": "Data Doc/GOAL_001_KNOWLEDGE_ACCESS_ROLE_PROPOSALS.json",
+  "ownershipReviews": [
+    {
+      "path": "apps/api/src/calendar/calendar.spec.ts",
+      "priorRecordedAt": "2026-12-20T07:17:58.185721+00:00",
+      "previousCopies": [
+        {
+          "runtime": "dev",
+          "role": "Teste com Trello",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        },
+        {
+          "runtime": "prod",
+          "role": "Contrato sem Trello",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Contrato sem Trello",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Teste com Trello",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        }
+      ],
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Teste com Trello",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        },
+        {
+          "runtime": "prod",
+          "role": "Contrato sem Trello",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Contrato sem Trello",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Teste com Trello",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        }
+      ],
+      "reason": "Hashes das quatro cópias idênticos à revisão anterior; a evidência atualizada corresponde à injeção da porta de leitura nos hosts, preservando calendário e Trello."
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "priorRecordedAt": "2026-12-20T07:17:58.185721+00:00",
+      "previousCopies": [
+        {
+          "runtime": "dev",
+          "role": "Composição e coleta Forge",
+          "sha256": "0416e02e639ac2e8a0e436d35a4b3eb2372b8ff032851d2c082709853528d412"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Política clínica e unidades",
+          "sha256": "da3ba2640d14dbe9659f8e61f7379f92afee1c9c96fef9bed66273e9a2d9c63a"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação Workspace e configuração local",
+          "sha256": "da5a6656f9a7fc388c98ad0ce8a5425b4ed0acf7a4998c2b937f8b08ee9bef04"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Organização e integrações",
+          "sha256": "3b427beb962cd5dfc9b8cc27906ac0e275a903071ef2c8e5fabf3ff46de28c84"
+        }
+      ],
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Composição e coleta Forge",
+          "sha256": "fccc870a74a7e511d4de4d3df304d9699a326245749dcc078bc52358f8f74ef4"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Política clínica e unidades",
+          "sha256": "bbab72bb96b6f3c1e1344a1bbf6b1b46a2773f3d65e960994f344d07093f6a14"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação Workspace e configuração local",
+          "sha256": "0d6e58fbe0456639f94d3e711ba1d28e069e61b875811b24b13ae5f2e1584d04"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Organização e integrações",
+          "sha256": "0d474f0fe1d544903a59de48cc30ce063cdb7d7918a143d75d0d1611645f3f3a"
+        }
+      ],
+      "reason": "As quatro composições preservam seus papéis específicos e passam a injetar explicitamente a porta de leitura dos registros de conhecimento; a observação de plugins permanece registrada."
+    },
+    {
+      "path": "apps/api/src/plugins/contract.spec.ts",
+      "priorRecordedAt": "2026-12-20T07:17:58.185721+00:00",
+      "previousCopies": [
+        {
+          "runtime": "dev",
+          "role": "Teste com Trello",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        },
+        {
+          "runtime": "prod",
+          "role": "Contrato sem Trello",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Contrato sem Trello",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Teste com Trello",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        }
+      ],
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Teste com Trello",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        },
+        {
+          "runtime": "prod",
+          "role": "Contrato sem Trello",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Contrato sem Trello",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Teste com Trello",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        }
+      ],
+      "reason": "Hashes das quatro cópias idênticos à revisão anterior; a nova dependência explícita do ProjectRegistry preserva a composição de conectores e contratos Trello."
+    },
+    {
+      "path": "apps/api/src/prompt-question.spec.ts",
+      "priorRecordedAt": "2026-12-20T01:19:16.849250Z",
+      "previousCopies": [
+        {
+          "runtime": "dev",
+          "sha256": "422782f0527e1bfbd8665ecdf9cb83e6fa7e04b4599478b70410fffbd745c052",
+          "role": "Ciclo local de execução técnica"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "7cf36325dacc1a49210e8ea679f07af86cf7ca25707c89174579058a7c67423e",
+          "role": "Ciclo local de assistência"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "fcc531642d24ed24f91789a2f9477d533ddee29e6987c7abccb755026cf9cd56",
+          "role": "Coordenação e autorização remota"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "7cf36325dacc1a49210e8ea679f07af86cf7ca25707c89174579058a7c67423e",
+          "role": "Ciclo local de assistência"
+        }
+      ],
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "422782f0527e1bfbd8665ecdf9cb83e6fa7e04b4599478b70410fffbd745c052",
+          "role": "Ciclo local de execução técnica"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "7cf36325dacc1a49210e8ea679f07af86cf7ca25707c89174579058a7c67423e",
+          "role": "Ciclo local de assistência"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "fcc531642d24ed24f91789a2f9477d533ddee29e6987c7abccb755026cf9cd56",
+          "role": "Coordenação e autorização remota"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "7cf36325dacc1a49210e8ea679f07af86cf7ca25707c89174579058a7c67423e",
+          "role": "Ciclo local de assistência"
+        }
+      ],
+      "reason": "Hashes das quatro cópias idênticos à revisão anterior. A porta de IA declara os tipos de recibo e uso anteriormente definidos no adaptador Codex; políticas de assistência e despacho remoto preservadas."
+    }
+  ],
+  "focusedTests": {
+    "passed": 62,
+    "failed": 0,
+    "rumoNutritionPassed": 4,
+    "toolTestsPassed": 15
+  },
+  "limitations": [
+    "Revisão dos grupos restantes e validação operacional integral desta versão ainda em andamento."
+  ]
+}

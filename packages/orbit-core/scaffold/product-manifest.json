@@ -23,13 +23,13 @@
     "web/tsconfig.json": "84012265f711da93b0cd6a866029f42f27358eb31f5a32a2d88334585ea2bd01"
   },
   "source": "@orbit/core-source",
-  "coreVersion": "1.19.244",
+  "coreVersion": "1.19.304",
   "uiVersion": "1.5.1",
   "sourceFiles": {
     "src/access/privileges.ts": "8d5a46b6c7edb88664526bc66cf374710296a0ffd3f35f1fb1630a4845ebb064",
     "src/access/profile-simulation-core.ts": "15d63709ad4150ef3b9f9517822fb42e4e13e7f34dbe4aec79ae5fa232452820",
     "src/plugins/contract.ts": "58a764eec91f96d476501e805af69d4c11222cfdeaaba1b80ca68fcbbef5d5d6",
-    "src/execution/types.ts": "f80197e870db5f67f3a830b47fe8d2411b70def0103fdd330603c26a248bb38f",
+    "src/execution/types.ts": "20d042f690bc6740e8d32aa5f54144d9c6f220086101004b32476e1dc42a10e5",
     "src/access/environment-inventory-auth.ts": "634ca1d4ade2e833c1e50f0bf8b20ff18ee8485be0e5060456802b0c08dd01dc"
   }
 }

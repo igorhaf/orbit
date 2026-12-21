@@ -1,21 +1,10 @@
 import type {ContextQueryResult,ContextQueryResultClient} from './context-manifest';
 
-import type {EditorialAuthorizationGeneration,EditorialAuthorizationGenerationRef} from '../ports/editorial-authorization-generation';
-export type {EditorialAuthorizationGeneration,EditorialAuthorizationGenerationRef} from '../ports/editorial-authorization-generation';
+import {EditorialAuthorizationGenerationError,type EditorialGenerationErrorCode as ErrorCode,type EditorialAuthorizationGeneration,type EditorialAuthorizationGenerationRef} from '../ports/editorial-authorization-generation';
+export {EditorialAuthorizationGenerationError,type EditorialAuthorizationGeneration,type EditorialAuthorizationGenerationRef} from '../ports/editorial-authorization-generation';
 
 type Connection=ContextQueryResultClient & {release:(discard?:boolean)=>void};
 type Pool={connect:()=>Promise<Connection>};
-type ErrorCode='editorial_generation_expected_invalid'|'editorial_generation_unavailable'|
- 'editorial_generation_domain_mismatch'|'editorial_generation_conflict'|'editorial_generation_operation_failed'|
- 'editorial_generation_commit_uncertain';
-
-export class EditorialAuthorizationGenerationError extends Error{
- rollbackConfirmed=false;
- constructor(readonly code:ErrorCode){
-  super(code);
-  this.name='EditorialAuthorizationGenerationError';
- }
-}
 
 const fail=(code:ErrorCode):never=>{throw new EditorialAuthorizationGenerationError(code)};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;

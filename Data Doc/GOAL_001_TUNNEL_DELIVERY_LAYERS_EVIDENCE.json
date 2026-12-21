@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T13:03:38.410904+00:00",
+  "baseline": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+  "status": "validated-isolated-postgres-local-git-and-signed-functional-contracts",
+  "versions": {
+    "core": "1.19.288",
+    "observability": "1.0.67"
+  },
+  "changes": [
+    "Cloudflare Tunnel possui portas para processo, configuração, credenciais e lease, aplicação de reconciliação, repositório PostgreSQL e adaptadores HTTP/processo. A configuração cifrada e a identidade passam a ser gravadas pela sessão detentora do advisory lock. A perda da sessão exclui o lease e impede escrita por proprietário antigo; tratamento de encerramento do processo permanece no manager. A disponibilidade por runtime e as rotas públicas permanecem equivalentes.",
+    "Delivery possui portas de aplicação/execução e persistência, regras de entrada e dependência, coordenação dos steps, repositório e composição do host. A criação bloqueia a linha de pipeline e revalida a versão das etapas após preflight; snapshots de steps são inseridos em lote. A execução e decisão de aprovação consomem os snapshots, com validação para evitar fazer avançar uma execução com referência física ausente. Mudanças de estado e auditoria relevantes são persistidas atomicamente. O redator reutiliza os valores de credenciais no escopo de um resultado de step, sem armazenar segredo ou manter cache entre resultados."
+  ],
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/cloudflare-tunnel/cloudflare-tunnel.plugin.ts",
+      "sha256": "2164d09e56f8b894e6d274fb90991d559994ea372cc23ef5e8e755b7107b29d9"
+    },
+    {
+      "path": "packages/orbit-core/src/cloudflare-tunnel/cloudflare-tunnel.controller.ts",
+      "sha256": "3cd418e4a26babe783bd7bfdf0ef6860c5797b4e2657d71e13eca80162764483"
+    },
+    {
+      "path": "packages/orbit-core/src/cloudflare-tunnel/cloudflare-tunnel.definition.ts",
+      "sha256": "7f4a4b2a3b8926b4d6ac44213e49c663136f8eae9bcba31823cd1ecaa0d96249"
+    },
+    {
+      "path": "packages/orbit-core/src/cloudflare-tunnel/cloudflare-tunnel.spec.ts",
+      "sha256": "17f4131ebe113e49de32200d803a8d237d97ea3e455b93e0dbf271ad32624569"
+    },
+    {
+      "path": "packages/orbit-core/src/ports/cloudflare-tunnel.ts",
+      "sha256": "2eb4794d89fb38326e4347d1ab9fd3238fdbac4d9e0ffa459e72e9a24462580f"
+    },
+    {
+      "path": "packages/orbit-core/src/domain/cloudflare-tunnel.ts",
+      "sha256": "dcdf885948de922e819015fc23b27dfb68ea9786b00a5c4715e67387ec2dd8fe"
+    },
+    {
+      "path": "packages/orbit-core/src/application/cloudflare-tunnel.ts",
+      "sha256": "cb2ffe07ddd283ee52bb675785ca0f4d64723537810ccb305c35fb53a83d1746"
+    },
+    {
+      "path": "packages/orbit-core/src/infrastructure/cloudflare-tunnel-store.ts",
+      "sha256": "08ed25626f60954d6ae8056b3b3ab2e7fd0f370db1798b39ddb9b6e13dca7114"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/cloudflare-tunnel.ts",
+      "sha256": "4261a265a37873ef15109ab75f4580b88c267e62b0d0e379d41b675c45f58ef5"
+    },
+    {
+      "path": "packages/orbit-core/src/delivery/runner.ts",
+      "sha256": "8d77a9b91c96d50e9ee4ff8de0d977e606b84ee28969e981785d1bdf45e482d4"
+    },
+    {
+      "path": "packages/orbit-core/src/delivery/management.ts",
+      "sha256": "7808a3315266239b136613315e74b5db04587468e8db90ff7fa5f8a94baf787a"
+    },
+    {
+      "path": "packages/orbit-core/src/delivery/executors.ts",
+      "sha256": "eb391726e39c28e94f8472d8cc45cc50d1e5f27ccd675c75f13195f3fccdb28d"
+    },
+    {
+      "path": "packages/orbit-core/src/delivery/delivery.integration.spec.ts",
+      "sha256": "2568e268cdcf1bfa3616ea979935f73df220feec52054aeafc909a0476c61d1d"
+    },
+    {
+      "path": "packages/orbit-core/src/ports/delivery-run.ts",
+      "sha256": "3c28ba821a011a758fc137fbaea6adef79f122a2a9243e37c48027c781985569"
+    },
+    {
+      "path": "packages/orbit-core/src/domain/delivery-input.ts",
+      "sha256": "df14715a7911b69ec48f614b486e4fc15d680258f3e4b358579550dc34cc4cb2"
+    },
+    {
+      "path": "packages/orbit-core/src/domain/delivery-run-policy.ts",
+      "sha256": "2da4656d1eec118413aa23757f2e2db32ec16cf14752017bee256ead13d20462"
+    },
+    {
+      "path": "packages/orbit-core/src/application/delivery-run.ts",
+      "sha256": "90be3389267d43f5af55acace650b7e5a298938dd5069cc298ba280c5420e623"
+    },
+    {
+      "path": "packages/orbit-core/src/infrastructure/delivery-run-store.ts",
+      "sha256": "25cb6276bf98ca54d2f5aca61b0844d8bbb08d11ab4d5953e02afd07ca15d70c"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/delivery-run.ts",
+      "sha256": "1681bd308e1e4111ee309751cbe69e7364190f17bdd18d9583dfc01954e07897"
+    },
+    {
+      "path": "tools/orbit/dependency-cycles.mjs",
+      "sha256": "6b67582e38115119d3537fa1b20d6e1f9158edad920b40e3e6841075d35a0c71"
+    },
+    {
+      "path": "tools/orbit/architecture/component-metadata.mjs",
+      "sha256": "76dc340194b73e6551ec7ab9c79364523be2752c6fe826c2aa012fd627eb9b40"
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "sha256": "74c94809e7216448726025a4ba157f92b3beec9349808e028fc1ba897d6f357e"
+    },
+    {
+      "path": "orbit.workspace.json",
+      "sha256": "3e5a8dc565c9c173a726ebf46f287360dea87733e4c058f791c6b63f8b711c8c"
+    },
+    {
+      "path": "packages/orbit-core/package.json",
+      "sha256": "1abc6b020bdbdd6f3e14198fd90e3fb8daa5007f1992e84eaeb1a9f899b80318"
+    }
+  ],
+  "validation": {
+    "focusedTests": {
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0
+    },
+    "isolatedPostgresLocalGitIntegration": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "typecheckForge": "passed",
+    "compatibility": "passed",
+    "isolatedPostgresFixture": {
+      "database": "isolated socket-only fixture",
+      "exclusiveLease": true,
+      "backendTerminated": true,
+      "oldLeaseCannotWrite": true,
+      "newIdentityPreserved": true,
+      "baselineGitReplay": true,
+      "priorStepInsertStatements": 20,
+      "batchedStepInsertStatements": 1,
+      "preservedSnapshots": 20,
+      "redactionCredentialQueriesBefore": 3,
+      "redactionCredentialQueriesAfter": 1,
+      "redactedOutputEquivalent": true,
+      "noExternalOperations": true
+    },
+    "signedFunctionalContracts": {
+      "dev": {
+        "pluginContractsEqual": true,
+        "routeContractEqual": true,
+        "coreRoutesEqual": true,
+        "coreVersion": "1.19.288"
+      },
+      "prod": {
+        "pluginContractsEqual": true,
+        "routeContractEqual": true,
+        "coreRoutesEqual": true,
+        "coreVersion": "1.19.288"
+      },
+      "rumo": {
+        "pluginContractsEqual": true,
+        "routeContractEqual": true,
+        "coreRoutesEqual": true,
+        "coreVersion": "1.19.288"
+      },
+      "gastro-oceanica": {
+        "pluginContractsEqual": true,
+        "routeContractEqual": true,
+        "coreRoutesEqual": true,
+        "coreVersion": "1.19.288"
+      }
+    },
+    "inventory": {
+      "nodes": 5229,
+      "sourceSites": 148,
+      "distinctSources": 55,
+      "cycles": 0,
+      "unresolvedLocalCount": 0,
+      "boundaryGate": "passed"
+    },
+    "recoveries": [
+      "A primeira execução da integração Delivery com o novo teste de snapshot após a fixture de credencial restaurava a chave sintética cedo demais. O cenário de snapshots foi executado antes de criar a credencial e toda a integração passou no banco descartável."
+    ]
+  },
+  "limitations": [
+    "Cloudflared foi exercitado por adaptador de processo sintético em testes e por lease real em PostgreSQL descartável; não houve abertura de tunnel externo.",
+    "Delivery executou Git, deploy, testes, aprovação, promoção, bypass e regressões em repositórios e processos locais descartáveis. As configurações e credenciais externas referenciadas pelas etapas mantêm sua resolução atual; o snapshot garante o conteúdo das etapas e da aprovação, não a imutabilidade dos serviços externos.",
+    "Replay Git da criação do run com 20 etapas demonstrou 20 INSERTs anteriores para um INSERT em lote atual, com 20 snapshots equivalentes. O redator testado em três textos reduziu três consultas de credenciais para uma, preservando a saída redigida. São medidas de operações, não de tokens ou tempo total."
+  ]
+}

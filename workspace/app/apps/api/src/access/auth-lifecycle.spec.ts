@@ -7,6 +7,16 @@ import type { Db } from '../db';
 
 const sha = (value:string) => createHash('sha256').update(value).digest('hex');
 
+function recoveryPool(record: (sql:string,args?:unknown[])=>void, email='known@example.test') {
+  return {async connect(){return {
+    async query(sql:string,args?:unknown[]){
+      record(sql,args);
+      return {rows:sql.includes('FROM users WHERE id=')?[{id:'user-1',email,disabled:false,is_root:false,email_verified:true}]:[]};
+    },
+    release(){},
+  }}};
+}
+
 test('recovery is non-enumerable and requests for unknown users do not send mail',async()=>{
   const queried:string[]=[];let sends=0;
   const db={async one(sql:string){queried.push(sql);return null},async query(sql:string){queried.push(sql);return []}} as unknown as Db;
@@ -20,7 +30,7 @@ test('recovery is non-enumerable and requests for unknown users do not send mail
 
 test('recovery provider failure is indistinguishable, consumes the token and logs no address or token',async()=>{
   const statements:Array<{sql:string;args:unknown[]|undefined}>=[];let requests=0;
-  const db={async one(sql:string){if(sql.includes('FROM users'))return {id:'user-1',email:'known@example.test',disabled:false,is_root:false};return null},async query(sql:string,args?:unknown[]){statements.push({sql,args});if(sql.includes('account_auth_limits'))return [{requests:++requests}];return []}} as unknown as Db;
+  const db={async one(sql:string){if(sql.includes('FROM users'))return {id:'user-1',email:'known@example.test',disabled:false,is_root:false};return null},async query(sql:string,args?:unknown[]){statements.push({sql,args});if(sql.includes('account_auth_limits'))return [{requests:++requests}];return []},pool:recoveryPool((sql,args)=>statements.push({sql,args}))} as unknown as Db;
   const mailer:AuthMailer={async send(){throw new Error('provider secret detail')}};
   const auth=new AuthLifecycle(db,mailer,{} as never);
   const oldWarn=console.warn;const logs:unknown[]=[];console.warn=(...args:unknown[])=>logs.push(args);
@@ -35,7 +45,7 @@ test('recovery provider failure is indistinguishable, consumes the token and log
 
 test('public recovery returns the same response for unknown and SMTP-failing known accounts',async()=>{
   const make=(known:boolean)=>{
-    const db={async one(sql:string){return sql.includes('FROM users')&&known?{id:'user-1',email:'known@example.test',disabled:false,is_root:false}:null},async query(sql:string){return sql.includes('account_auth_limits')?[{requests:1}]:[]}} as unknown as Db;
+    const db={async one(sql:string){return sql.includes('FROM users')&&known?{id:'user-1',email:'known@example.test',disabled:false,is_root:false}:null},async query(sql:string){return sql.includes('account_auth_limits')?[{requests:1}]:[]},pool:recoveryPool(()=>{})} as unknown as Db;
     return new AuthLifecycle(db,{async send(){throw new Error('smtp')}} as AuthMailer,{} as never);
   };
   assert.deepEqual(await make(false).requestRecovery('missing@example.test'),await make(true).requestRecovery('known@example.test'));
@@ -126,4 +136,16 @@ test('invitation refuses the protected ROOT account without opening a transactio
   const auth=new AuthLifecycle(db,{async send(){}} as AuthMailer,access as never);
   await assert.rejects(()=>auth.invite('admin',{name:'Root',email:'root@example.test'}),/ROOT/);
   assert.equal(connected,false);
+});
+
+
+test('recovery does not issue a token when the account email changes before the row lock',async()=>{
+  const statements:string[]=[];let sent=false;
+  const db={async one(){return {id:'user-1',email:'known@example.test',disabled:false,is_root:false,email_verified:true}},
+    async query(){return [{requests:1}]},
+    pool:recoveryPool(sql=>statements.push(sql),'changed@example.test')} as unknown as Db;
+  const auth=new AuthLifecycle(db,{async send(){sent=true}},{} as never);
+  assert.deepEqual(await auth.requestRecovery('known@example.test'),{ok:true});
+  assert.equal(sent,false);
+  assert.equal(statements.some(sql=>sql.includes('INSERT INTO account_auth_tokens')),false);
 });

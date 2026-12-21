@@ -34,3 +34,20 @@ test('GitLab and Bamboo report failures and provider logs',async()=>{
     assert.equal(bamboo.status,'failed');assert.match(bamboo.logs,/Remote pull failed/);
   }finally{globalThis.fetch=originalFetch}
 });
+
+ test('pipeline receipt identifies each CI provider without storing credentials or logs',async t=>{
+  const observations:import('../plugins/integration-observation').IntegrationObservation[]=[];
+  const observe=(event:import('../plugins/integration-observation').IntegrationObservation)=>observations.push(event);
+  const responses=[Response.json({workflow_run_id:42}),Response.json({id:9}),Response.json({buildResultKey:'private-result'}),new Response('private trace',{status:403})];
+  const fetch=t.mock.method(globalThis,'fetch',async()=>responses.shift()!);
+  const github={provider:'github_actions' as const,base_url:'https://fixture.invalid',external_project:'owner/repo',pipeline_ref:'deploy.yml'};
+  const gitlab={...github,provider:'gitlab_ci' as const};
+  const bamboo={...github,provider:'bamboo' as const};
+  await dispatchPipeline(github,'main','synthetic-token',undefined,observe);
+  await dispatchPipeline(gitlab,'main','synthetic-token',undefined,observe);
+  await dispatchPipeline(bamboo,'main','synthetic-token',undefined,observe);
+  await assert.rejects(pollPipeline(github,'42','main','synthetic-token',observe),/HTTP 403/);
+  assert.equal(fetch.mock.callCount(),4);
+  assert.deepEqual(observations.map(o=>[o.component,o.statusCode,o.failed]),[['github_actions',200,false],['gitlab_ci',200,false],['bamboo',200,false],['github_actions',403,true]]);
+  assert.doesNotMatch(JSON.stringify(observations),/synthetic-token|private trace|private-result|fixture.invalid/);
+});

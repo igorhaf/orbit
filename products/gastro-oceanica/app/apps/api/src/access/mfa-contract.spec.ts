@@ -46,3 +46,12 @@ test("MFA issuance removes challenge data older than the shared 30-day retention
   assert.equal(statements.includes("COMMIT"), true);
   assert.equal(sent(), 1);
 });
+
+test("MFA issuance rejects a previously authenticated session version after account changes", async () => {
+  const { service, statements, sent } = fixture(0);
+  await assert.rejects(() => service.requestLogin("00000000-0000-4000-8000-000000000001", 1),
+    (error: unknown) => error instanceof HttpException && error.getStatus() === 401);
+  assert.equal(statements.some(sql => sql.includes("INSERT INTO auth_mfa_challenges")), false);
+  assert.ok(statements.includes("ROLLBACK"));
+  assert.equal(sent(), 0);
+});

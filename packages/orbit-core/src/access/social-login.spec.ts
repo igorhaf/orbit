@@ -95,13 +95,6 @@ function fixtureDb(options: { flow?: { nonce: string; code_verifier: string }; a
   const client = {
     async query(sql: string, values: unknown[] = []) {
       clientQueries.push({ sql, values });
-      if (sql.includes("SELECT nonce,code_verifier FROM auth_social_states")) {
-        return { rows: consumed || !options.flow ? [] : [options.flow], rowCount: consumed || !options.flow ? 0 : 1 };
-      }
-      if (sql.includes("UPDATE auth_social_states SET consumed_at")) {
-        consumed = true;
-        return { rows: [], rowCount: 1 };
-      }
       if (sql.includes("FROM auth_social_identities")) return { rows: [], rowCount: 0 };
       if (sql.includes("FROM users WHERE lower(email)")) return { rows: [account], rowCount: 1 };
       return { rows: [], rowCount: 0 };
@@ -111,6 +104,11 @@ function fixtureDb(options: { flow?: { nonce: string; code_verifier: string }; a
   const db = {
     async query(sql: string, values: unknown[] = []) {
       dbQueries.push({ sql, values });
+      if(sql.includes("UPDATE auth_social_states SET consumed_at")){
+        if(consumed||!options.flow)return [];
+        consumed=true;
+        return [options.flow];
+      }
       return [];
     },
     pool: { async connect() { return client; } },
@@ -242,4 +240,31 @@ test("OIDC callback rejects malformed code/state and a provider that refuses tok
   await assert.rejects(() => service.finish("example", "short", "bad"), /resposta de login social inválida/i);
   await assert.rejects(() => service.finish("example", state, "synthetic-code-123"), /provedor recusou a autenticação/i);
   assert.equal(provider.requests.some((request) => request.url === metadata.jwks_uri), false);
+}));
+
+
+test("OIDC concurrent starts share discovery and create separate flows",async()=>configuredEnv(async()=>{
+  const fixture=fixtureDb(),provider=fixtureFetch("unused");
+  const service=new SocialLoginService(fixture.db,provider.fetcher);
+  const [first,second]=await Promise.all([service.start("example"),service.start("example")]);
+  assert.notEqual(new URL(first.url).searchParams.get("state"),new URL(second.url).searchParams.get("state"));
+  assert.equal(provider.requests.filter(request=>request.url.endsWith("/.well-known/openid-configuration")).length,1);
+  assert.equal(fixture.dbQueries.filter(query=>query.sql.includes("INSERT INTO auth_social_states")).length,2);
+}));
+
+test("OIDC simultaneous callbacks redeem one flow and exchange one code",async()=>configuredEnv(async()=>{
+  const fixture=fixtureDb({flow:{nonce,code_verifier:verifier}}),provider=fixtureFetch(signedIdToken());
+  const service=new SocialLoginService(fixture.db,provider.fetcher);
+  const results=await Promise.allSettled([service.finish("example",state,"synthetic-code-123"),service.finish("example",state,"synthetic-code-123")]);
+  assert.equal(results.filter(result=>result.status==="fulfilled").length,1);
+  assert.equal(provider.requests.filter(request=>request.url===metadata.token_endpoint).length,1);
+  assert.equal(provider.requests.find(request=>request.url===metadata.token_endpoint)?.init?.redirect,"error");
+  const redeem=fixture.dbQueries.find(query=>query.sql.includes("UPDATE auth_social_states SET consumed_at"));
+  assert.match(redeem?.sql||"",/consumed_at IS NULL.*RETURNING nonce,code_verifier/s);
+}));
+
+test("OIDC malformed discovery never creates a state",async()=>configuredEnv(async()=>{
+  const fixture=fixtureDb(),provider=fixtureFetch("unused",{discovery:{...metadata,token_endpoint:"not-a-url"}});
+  await assert.rejects(()=>new SocialLoginService(fixture.db,provider.fetcher).start("example"),/endpoints inseguros/i);
+  assert.equal(fixture.dbQueries.length,0);
 }));

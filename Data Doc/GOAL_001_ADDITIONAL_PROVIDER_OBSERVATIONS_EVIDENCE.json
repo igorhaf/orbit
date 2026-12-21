@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T11:30:31.126462+00:00",
+  "baseline": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+  "status": "validated-focused-fixtures-and-operational-migrations",
+  "versions": {
+    "core": "1.19.274",
+    "observability": "1.0.65"
+  },
+  "components": [
+    "google_drive",
+    "github_actions",
+    "gitlab_ci",
+    "bamboo",
+    "alexa_certificate",
+    "meta_whatsapp",
+    "usda_fooddata"
+  ],
+  "changes": [
+    "Google Drive: metadata, upload resumível e download em streaming através de recibos do contrato HTTP. HTTP 308 confirmado é aceito, e bytes de download são medidos pelo arquivo escrito após pipeline concluído, sem ler o backup uma segunda vez.",
+    "A restrição HTTP acomoda corpos de até 999999999999 bytes. Recebimento incompleto e volumes sem medição permanecem desconhecidos.",
+    "CI: despacho, consulta e traces dos provedores GitHub Actions, GitLab CI e Bamboo identificados separadamente; não há cópia de logs na telemetria.",
+    "Alexa: o transporte de certificados é observado apenas após validação de URL. WhatsApp omite volumes e CPU; USDA registra o transporte somente se a busca local não atende."
+  ],
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/plugins/integration-observation.ts",
+      "sha256": "0dc74ca7e102b21ce586287bd07d4877a8705328509e79a82a9fc6cdb4616b87"
+    },
+    {
+      "path": "packages/orbit-core/src/google-drive-backup.ts",
+      "sha256": "f445dd846ece1be3313e748abab425474c50cc3fa0bd6f23f16569c45b0eaa62"
+    },
+    {
+      "path": "packages/orbit-core/src/google/drive-backup.plugin.ts",
+      "sha256": "1951275843f9d1c5f92df407226e846f8db074c353d31bfbda1ffb2118d7d1c0"
+    },
+    {
+      "path": "packages/orbit-core/src/google/backup.spec.ts",
+      "sha256": "7d35b336fa3ef2cf4b231e070b71848f86e0995bc93c79207132f496c40edfca"
+    },
+    {
+      "path": "packages/orbit-core/src/git/pipeline.ts",
+      "sha256": "7cfc53d15f7d8438a95a9af4c4e8e039e8aa287903b4654c7ccc12816b57d85b"
+    },
+    {
+      "path": "packages/orbit-core/src/git/git.plugin.ts",
+      "sha256": "27f566b13ad6b653dacfb46e9da7a94318a294b8a0960f29cd2ba4313be996b7"
+    },
+    {
+      "path": "packages/orbit-core/src/git/pipeline.spec.ts",
+      "sha256": "1308eb9fd13eb00a1b34072e854ccfd249a10aad384d08edf67d8642747cfaa3"
+    },
+    {
+      "path": "packages/orbit-core/src/alexa-orbit/security.ts",
+      "sha256": "2c07c014d20fc76bb03e1f2eeb4b318c3a66fa34c2f9af4c59579fe5c2165525"
+    },
+    {
+      "path": "packages/orbit-core/src/alexa-orbit/alexa-orbit.spec.ts",
+      "sha256": "1bb5b9cbc140d03bd5d5a172c18b4e07f19b1527d8d7cb87e15e798553357f00"
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "sha256": "0b11aa6a3720b7d494c90e977e2ae8bee1a6b824cb71da8706c49764063a347f"
+    },
+    {
+      "path": "packages/orbit-observability/src/integration-observation-collector.ts",
+      "sha256": "e65337ee7681e65bbae08cb0d1c3541188757af626dd78b15e618ec2dd74773a"
+    },
+    {
+      "path": "packages/orbit-observability/src/integration-observation-collector.spec.ts",
+      "sha256": "8fb55ac6eca59dcefb0489939fb06906f9a01706c5a3352ff1dc047ea2985185"
+    },
+    {
+      "path": "packages/orbit-observability/sql/migrations/341_additional_provider_observations.sql",
+      "sha256": "4d237a8208ad508db60a64f7129295701e18a8ad91f7fb653789409f4d2397df"
+    },
+    {
+      "path": "forge/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts",
+      "sha256": "f99c382c4a4910ce7621b1507206c026761b4689834275fa551ae31ddc820e93"
+    },
+    {
+      "path": "workspace/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts",
+      "sha256": "f99c382c4a4910ce7621b1507206c026761b4689834275fa551ae31ddc820e93"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts",
+      "sha256": "f99c382c4a4910ce7621b1507206c026761b4689834275fa551ae31ddc820e93"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts",
+      "sha256": "4be0393948213af93b78306b8ef82bce8bb4dc2aa81fddec299a3e044baa396c"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-nutrition.spec.ts",
+      "sha256": "cad45dda774ea26300811906ab39b92c150d4eb56c1735fb8728ab1b22f3e87f"
+    },
+    {
+      "path": "tools/orbit/architecture/registry.mjs",
+      "sha256": "2691ca8c22c3fb48e95b69704d69488641b3ad6386c6d8fb4f26314aa5c9e7b1"
+    }
+  ],
+  "validation": {
+    "focusedForge": {
+      "passed": 49,
+      "failed": 0,
+      "skipped": 0
+    },
+    "focusedRumo": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    "whatsappRemindersFixtures": [
+      {
+        "runtime": "forge",
+        "attempts": 2,
+        "successful": 1,
+        "failed": 1,
+        "sensitiveMeasurementsWithheld": true,
+        "reminderStatesPreserved": true
+      },
+      {
+        "runtime": "workspace",
+        "attempts": 2,
+        "successful": 1,
+        "failed": 1,
+        "sensitiveMeasurementsWithheld": true,
+        "reminderStatesPreserved": true
+      },
+      {
+        "runtime": "products/rumo",
+        "attempts": 2,
+        "successful": 1,
+        "failed": 1,
+        "sensitiveMeasurementsWithheld": true,
+        "reminderStatesPreserved": true
+      }
+    ],
+    "postgresFixture": {
+      "database": "isolated socket-only fixture",
+      "rows": [
+        {
+          "component": "alexa_certificate",
+          "attempts": 2,
+          "known_request": 1,
+          "known_response": 1,
+          "known_cpu": 1
+        },
+        {
+          "component": "bamboo",
+          "attempts": 2,
+          "known_request": 1,
+          "known_response": 1,
+          "known_cpu": 1
+        },
+        {
+          "component": "github_actions",
+          "attempts": 2,
+          "known_request": 1,
+          "known_response": 1,
+          "known_cpu": 1
+        },
+        {
+          "component": "gitlab_ci",
+          "attempts": 2,
+          "known_request": 1,
+          "known_response": 1,
+          "known_cpu": 1
+        },
+        {
+          "component": "google_drive",
+          "attempts": 3,
+          "known_request": 2,
+          "known_response": 2,
+          "known_cpu": 1
+        },
+        {
+          "component": "meta_whatsapp",
+          "attempts": 2,
+          "known_request": 1,
+          "known_response": 1,
+          "known_cpu": 1
+        },
+        {
+          "component": "usda_fooddata",
+          "attempts": 2,
+          "known_request": 1,
+          "known_response": 1,
+          "known_cpu": 1
+        }
+      ],
+      "metricComponents": [
+        "alexa_certificate",
+        "bamboo",
+        "github_actions",
+        "gitlab_ci",
+        "google_drive",
+        "meta_whatsapp",
+        "usda_fooddata"
+      ],
+      "largeStreamCounterVerified": true,
+      "knownAndUnknownRetained": true,
+      "normalized": true
+    },
+    "operationalMigrations": [
+      {
+        "bodyByteBoundsVerified": true,
+        "database": "orbit_native_dev",
+        "migration": "341_additional_provider_observations.sql",
+        "checksum": "4d237a8208ad508db60a64f7129295701e18a8ad91f7fb653789409f4d2397df",
+        "validatedConstraint": true,
+        "pendingBefore": [
+          "341_additional_provider_observations.sql"
+        ],
+        "existingRows": 0,
+        "existingRowsPreserved": true
+      },
+      {
+        "bodyByteBoundsVerified": true,
+        "database": "orbit_native_prod",
+        "migration": "341_additional_provider_observations.sql",
+        "checksum": "4d237a8208ad508db60a64f7129295701e18a8ad91f7fb653789409f4d2397df",
+        "validatedConstraint": true,
+        "pendingBefore": [
+          "341_additional_provider_observations.sql"
+        ],
+        "existingRows": 0,
+        "existingRowsPreserved": true
+      },
+      {
+        "bodyByteBoundsVerified": true,
+        "database": "orbit_rumo",
+        "migration": "341_additional_provider_observations.sql",
+        "checksum": "4d237a8208ad508db60a64f7129295701e18a8ad91f7fb653789409f4d2397df",
+        "validatedConstraint": true,
+        "pendingBefore": [
+          "341_additional_provider_observations.sql"
+        ],
+        "existingRows": 0,
+        "existingRowsPreserved": true
+      },
+      {
+        "bodyByteBoundsVerified": true,
+        "database": "orbit_gastro_oceanica",
+        "migration": "341_additional_provider_observations.sql",
+        "checksum": "4d237a8208ad508db60a64f7129295701e18a8ad91f7fb653789409f4d2397df",
+        "validatedConstraint": true,
+        "pendingBefore": [
+          "341_additional_provider_observations.sql"
+        ],
+        "existingRows": 0,
+        "existingRowsPreserved": true
+      }
+    ]
+  },
+  "limitations": [
+    "Nenhum serviço externo foi chamado. Provas sintéticas exercitaram as rotas de código de integração e o worker WhatsApp em três hosts, além de PostgreSQL isolado.",
+    "Os recibos HTTP não incluem conteúdo, URL, credencial, identidade, cabeçalhos ou bytes TLS. O contador de 4 GB foi validado como medida de streaming injetada, sem alocar arquivo de 4 GB.",
+    "O transporte de outros fornecedores, operações assíncronas mais amplas, recursos remotos e consumo de tokens permanecem com limitações."
+  ]
+}

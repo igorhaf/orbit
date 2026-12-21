@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "baseline": "d2c63cd9",
+  "version": "1.2.25",
+  "sources": {
+    "packages/orbit-cards/src/adapters/card-links.ts": "a946f9cfd1c8880cf6a0218dc5c6fca2f702dac6c4433dca1e82dd938fda9291",
+    "packages/orbit-cards/src/api/card-links.controller.ts": "e895f96d4711a45fd7412325065422a9a9128b91a39c3884b8cff68c8c4973c2",
+    "packages/orbit-cards/src/application/card-links.ts": "c788c16543d87f01654f27b9367f383a16409b1d970c89c7e069c42863310717",
+    "packages/orbit-cards/src/domain/card-links.ts": "8593c3b4b1fbf7f19d219abf9062ab2a86b90921b85a6c9829ebc2f6205e93e9",
+    "packages/orbit-cards/src/infrastructure/card-links.ts": "dddcffa24c9ee06b0b7a35eed2bc332e965f1debd59b227f191ef5a7d57036ff",
+    "packages/orbit-cards/src/ports/card-links.ts": "34e978b97c57efa378451887b4e7977dd0b6da18ca5804bbcfb4c586ed409ce3",
+    "packages/orbit-cards/src/cards-dependencies.ts": "2c9886e331ae6654c51094bfbd3bdda9c8d0f433b70cce9409d9789828184e8e",
+    "packages/orbit-cards/src/cards-succession.ts": "a279d4085dec222e61940126bf41f84f9459fc8728c833132e050d9e9cae3ba8",
+    "packages/orbit-cards/src/cards-dependencies.spec.ts": "141740a46907e8ebfd9d289b6d0f7bcf5316a87c617d0fcbc435c1c2b30458e0",
+    "packages/orbit-cards/src/cards-succession.spec.ts": "726318a0f0e01e3d0fc1d63761c52913e699a8cfc843bfc3930f7342b82d73d8"
+  },
+  "isolatedPostgres": {
+    "writes": 1,
+    "links": 4,
+    "reads": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2
+    ],
+    "events": 5,
+    "cycleRows": 2,
+    "existingSuccessions": 4
+  },
+  "checks": [
+    "24 testes do grafo, dependências e sucessão",
+    "1 teste integrado de conhecimento em PostgreSQL",
+    "Fixture adicional em banco temporário com migrações reais, captura, histórico, idempotência, rejeição de ciclo e conflito."
+  ],
+  "baselineWork": {
+    "linkInsertStatements": 4,
+    "successionRowsLoadedForCycle": 4,
+    "basis": "Laço de inserção e consulta sem filtro no código anterior, com os mesmos quatro vínculos e quatro sucessões."
+  },
+  "limitations": [
+    "A análise de impacto global ainda consulta o grafo inteiro. As contagens representam a fixture, sem extrapolação de latência ou tokens."
+  ]
+}

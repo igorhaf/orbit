@@ -1,7 +1,6 @@
 import {hashContextValue} from './context-manifest';
 import {agentResolutionPolicy,type AgentResolutionRule,type AgentKnowledgeSelector,type AgentResolutionAttempt,type AgentKnowledgeEvidence,type AgentResolutionReceipt} from './agent-resolution-policy';
 import {identifier} from '../domain/identifiers';
-import {redactContext} from './security';
 import type {DocumentResource,ExecutionConfig} from './types';
 import type {Project} from './project-registry';
 
@@ -40,7 +39,7 @@ function matches(rule:AgentResolutionRule,executor:string,action:string|null,gra
 export async function resolveExecutionAgent(input:{
   project:Project;config:ExecutionConfig;boardId:string;title:string;description:string;cardRevision:number;
   pinned:AgentHistory|null;previous:()=>Promise<AgentHistory|null>;
-  document:(id:string)=>Promise<DocumentResource>;semantic?:AgentSemanticSuggester;
+  document:(id:string)=>Promise<DocumentResource>;redactText:(value:string)=>string;semantic?:AgentSemanticSuggester;
   knowledge?:(selector:AgentKnowledgeSelector)=>Promise<AgentKnowledgeEvidence|null>;
 }):Promise<AgentResolutionReceipt>{
   const {project,config}=input;
@@ -112,11 +111,11 @@ export async function resolveExecutionAgent(input:{
       const eligible:SemanticAgentCandidate[]=[];
       for(const id of ordered.slice(0,30)){
         const agent=await validate(id);
-        if(agent)eligible.push({id,text:redactContext([agent.name,agent.metadata.description,agent.metadata.action,agent.body.slice(0,1000)].filter(value=>typeof value==='string').join('\n')).slice(0,2000)});
+        if(agent)eligible.push({id,text:input.redactText([agent.name,agent.metadata.description,agent.metadata.action,agent.body.slice(0,1000)].filter(value=>typeof value==='string').join('\n')).slice(0,2000)});
       }
       if(!eligible.length){attempts.push({strategy,outcome:'no_match'});continue;}
       let suggestion:SemanticAgentSuggestion|null;
-      try{suggestion=await input.semantic.suggest(redactContext(`${input.title}\n${input.description}`).slice(0,4000),eligible);}catch{attempts.push({strategy,outcome:'unavailable'});continue;}
+      try{suggestion=await input.semantic.suggest(input.redactText(`${input.title}\n${input.description}`).slice(0,4000),eligible);}catch{attempts.push({strategy,outcome:'unavailable'});continue;}
       if(suggestion&&eligible.some(item=>item.id===suggestion!.id)&&Number.isFinite(suggestion.score)&&suggestion.score>=-1&&suggestion.score<=1&&Number.isFinite(suggestion.margin)&&suggestion.margin>=0&&suggestion.margin<=2){
         const agent=await validate(suggestion.id);
         if(agent){attempts.push({strategy,outcome:'selected'});return selected(strategy,'semantic_candidate',agent,undefined,suggestion);}

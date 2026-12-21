@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "gastro-oceanica",
   "directory": "Data Doc/Functional Catalog/gastro-oceanica",
-  "sourceCommit": "461cd550a68b60ecebe69b5a5e9b757bea2d3b63",
-  "coreSourceVersion": "1.19.241",
+  "sourceCommit": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+  "coreSourceVersion": "1.19.304",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -6863,9 +6863,9 @@
       "actions": [],
       "contributions": {},
       "source": {
-        "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
-        "line": 12,
-        "sha256": "1947a501ed5738b9135478ac87bf05c0aac4866a73d509e2d8e24e29738b7eed"
+        "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.definition.ts",
+        "line": 3,
+        "sha256": "0c690c986ed416036f4234e013cf9081a967389ac86948530d5b1b6db0e28ea7"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -6963,9 +6963,9 @@
         ]
       },
       "source": {
-        "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspaces.plugin.ts",
-        "line": 6,
-        "sha256": "5ec5961b0fef7a212c84823eacded3f54a2d1877bf93a7d128b40bb6c07eab5d"
+        "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspaces.definition.ts",
+        "line": 3,
+        "sha256": "349d9f07c0967f1c3e569f1a522a82916b38ec585064987e6984b6db904ab659"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -7281,8 +7281,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 217,
-          "sha256": "3e50d956c6fafa2412bb0f4c4cf6bb5ddd8f3992abc02fa7891e637a9f8ffd01",
+          "line": 216,
+          "sha256": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b",
           "status": "current"
         },
         {
@@ -7317,6 +7317,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "b5205cb4e09863b22370d22d293b4737505b4498013cacef3be187c5d79f2453",
-  "capturedAt": "2026-12-20T07:19:47.192Z"
+  "fingerprint": "7e000583cea1598c5eb7edd23cef00d0e5bc16e791a96bfa3d8a9ce77299446c",
+  "capturedAt": "2026-12-21T10:31:30.068Z"
 }

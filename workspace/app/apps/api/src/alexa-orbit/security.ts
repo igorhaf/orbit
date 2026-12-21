@@ -1,4 +1,5 @@
-import {HttpException,Injectable,Logger} from '@nestjs/common';
+import {HttpException,Inject,Injectable,Logger,Optional} from '@nestjs/common';
+import {INTEGRATION_OBSERVER,observedJsonRequest,type IntegrationObserver} from '../plugins/integration-observation';
 import {IncomingHttpHeaders} from 'node:http';
 import {X509Certificate,createHash,verify as verifySignature,type KeyObject} from 'node:crypto';
 import {execFile} from 'node:child_process';
@@ -36,13 +37,17 @@ export function verifyIdentity(envelope:Envelope,config:Configuration){
 }
 @Injectable()
 export class AlexaSecurity{
+ constructor(@Optional() @Inject(INTEGRATION_OBSERVER) private observer?:IntegrationObserver){}
  private logger=new Logger('AlexaOrbitSecurity');
  private certificates=new Map<string,{certificate:X509Certificate;expiresAt:number}>();private trusted=new Map<string,number>();
  private async certificate(url:string){
   const cached=this.certificates.get(url);if(cached&&cached.expiresAt>Date.now())return cached.certificate;
-  const response=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(4000)});if(!response.ok)throw new Error('Certificado indisponível.');
-  const contentLength=Number(response.headers.get('content-length')||0);if(contentLength>100000)throw new Error('Certificado inválido.');
-  const pem=await response.text();if(pem.length>100000)throw new Error('Certificado inválido.');
+  const pem=await observedJsonRequest(this.observer,'alexa_certificate',url,{redirect:'error',signal:AbortSignal.timeout(4000)},async(response,_json,text)=>{
+    if(!response.ok)throw new Error('Certificado indisponível.');
+    const contentLength=Number(response.headers.get('content-length')||0);if(contentLength>100000)throw new Error('Certificado inválido.');
+    const pem=await text();if(pem.length>100000)throw new Error('Certificado inválido.');
+    return pem;
+  });
   const leaf=pem.match(/-----BEGIN CERTIFICATE-----[\s\S]+?-----END CERTIFICATE-----/)?.[0];if(!leaf)throw new Error('Certificado inválido.');
   const certificate=new X509Certificate(leaf),digest=createHash('sha256').update(pem).digest('hex');
   if((this.trusted.get(digest)||0)<Date.now()){await verifyNativeChain(pem);this.trusted.set(digest,Math.min(Date.now()+3600000,Date.parse(certificate.validTo)))}

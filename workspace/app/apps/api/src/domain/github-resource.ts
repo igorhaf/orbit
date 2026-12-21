@@ -1,0 +1,5 @@
+export type Repository = { id: number; full_name: string; name: string; owner: { login: string }; default_branch: string; html_url: string; private: boolean; permissions?: Record<string, boolean> };
+export type Issue = { id: number; number: number; title: string; body?: string | null; state: string; html_url: string; updated_at: string; labels?: unknown[]; assignees?: unknown[]; pull_request?: unknown };
+export type PullRequest = Issue & { head?: { ref: string }; base?: { ref: string }; merged?: boolean; draft?: boolean; mergeable?: boolean | null; requested_reviewers?: unknown[] };
+
+export function normalizeGitHubResource(resourceType: "issue" | "pull_request", repository: string, item: Issue | PullRequest) { const pull = item as PullRequest; return { resourceType, externalId: `${repository}#${item.number}`, externalParentId: repository, url: item.html_url, etag: item.updated_at, metadata: { repository, number: item.number, title: item.title, state: item.state, merged: pull.merged || false, draft: pull.draft || false, reviewState: pull.requested_reviewers?.length ? "review_requested" : "none" } }; }

@@ -14,12 +14,12 @@
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts",
           "line": 55,
-          "sha256": "f83f45381fad3016660df6b27f0d007e687bcab8d652161579d824a8d04b5637"
+          "sha256": "4be0393948213af93b78306b8ef82bce8bb4dc2aa81fddec299a3e044baa396c"
         },
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts",
           "line": 99,
-          "sha256": "f83f45381fad3016660df6b27f0d007e687bcab8d652161579d824a8d04b5637"
+          "sha256": "4be0393948213af93b78306b8ef82bce8bb4dc2aa81fddec299a3e044baa396c"
         }
       ]
     },
@@ -54,22 +54,32 @@
         "rumo-olx",
         "external-project-spider"
       ],
-      "statement": "A sessão OLX é persistida cifrada por proprietário, com intervalo configurável de verificação. O probe utiliza contexto HTTP sem executar scripts, classifica respostas desconhecidas como unknown e notifica quando a sessão passa a expirada.",
+      "statement": "A sessão OLX é persistida cifrada por proprietário, com intervalo configurável de verificação. O probe utiliza contexto HTTP sem executar scripts, classifica respostas desconhecidas como unknown e notifica quando a sessão passa a expirada. A captura e a verificação registram estados operacionais distintos, sem medir os corpos de autenticação.",
       "sources": [
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts",
-          "line": 45,
-          "sha256": "845331d90379d9323fe63bcb25b9beb9c9830872e1b71fa192e0886c3055f89f"
+          "line": 52,
+          "sha256": "e192f790d38cf3cc644bfa71acfcf05a3b4b6308aac5a60535538785ac8b4412"
         },
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts",
-          "line": 60,
-          "sha256": "845331d90379d9323fe63bcb25b9beb9c9830872e1b71fa192e0886c3055f89f"
+          "line": 62,
+          "sha256": "e192f790d38cf3cc644bfa71acfcf05a3b4b6308aac5a60535538785ac8b4412"
         },
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts",
-          "line": 65,
-          "sha256": "845331d90379d9323fe63bcb25b9beb9c9830872e1b71fa192e0886c3055f89f"
+          "line": 68,
+          "sha256": "e192f790d38cf3cc644bfa71acfcf05a3b4b6308aac5a60535538785ac8b4412"
+        },
+        {
+          "path": "packages/orbit-observability/src/integration-observation-collector.ts",
+          "line": 21,
+          "sha256": "210077fb2a36232be3abb1e9665483e49a916c77bea21ad70f87b8536260d915"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-resource-observation.ts",
+          "line": 19,
+          "sha256": "3e3dd8735aaab5fa5bfe0bebed047b48daed50ceb0067392340087a6041a49f7"
         }
       ]
     },
@@ -160,13 +170,13 @@
         },
         {
           "path": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
-          "line": 73,
-          "sha256": "b3364834dcd71f919b59320787a7f37ae96e4bb6b946563330672dc4ce35a450"
+          "line": 75,
+          "sha256": "f586e2d80839f5c611704286b5bba7ae6a69b6ce296de40e7cd3640323737594"
         },
         {
           "path": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
-          "line": 92,
-          "sha256": "b3364834dcd71f919b59320787a7f37ae96e4bb6b946563330672dc4ce35a450"
+          "line": 94,
+          "sha256": "f586e2d80839f5c611704286b5bba7ae6a69b6ce296de40e7cd3640323737594"
         },
         {
           "path": "packages/orbit-core/src/execution/discovery-review-repository.ts",
@@ -188,9 +198,9 @@
           "sha256": "44af25479c3a2f88a732cfdf53175c8999228edcae6e87d5767f4c4c99b95ac3"
         },
         {
-          "path": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
-          "line": 116,
-          "sha256": "6f34285a7db94b860da2e87ec4eac6cdc7789c92db06b69c1960d492dc0e7a9d"
+          "path": "packages/orbit-core/src/application/knowledge-vector-ranking.ts",
+          "line": 44,
+          "sha256": "516140b054bbc6fdb72bdd0609b5d3917ef0b19b31b7001b3cdd55fac5e5166a"
         },
         {
           "path": "packages/orbit-core/src/plugins/ai/agent-suggestion.ts",
@@ -214,8 +224,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 217,
-          "sha256": "3e50d956c6fafa2412bb0f4c4cf6bb5ddd8f3992abc02fa7891e637a9f8ffd01"
+          "line": 216,
+          "sha256": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b"
         },
         {
           "path": "packages/orbit-core/src/application/knowledge-retrieval.ts",
@@ -276,8 +286,8 @@
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
-          "line": 172,
-          "sha256": "c89270e71b47a7d11ae6c9a6eaa690fa97ff3fea90b01e0ffb52a30a86ace9ba"
+          "line": 193,
+          "sha256": "24dc145e9141255f9090ba1dc415b63b4b257ee7807136fa4f387748316357a9"
         },
         {
           "path": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
@@ -290,9 +300,9 @@
           "sha256": "6ad0e5f285f777582b96ff4ddb2b4786a6571fecb4ae2707db1f8743a5177b8f"
         },
         {
-          "path": "packages/orbit-observability/src/contract.ts",
-          "line": 89,
-          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5"
+          "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+          "line": 9,
+          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d"
         }
       ]
     },
@@ -311,8 +321,8 @@
         },
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
-          "line": 173,
-          "sha256": "c89270e71b47a7d11ae6c9a6eaa690fa97ff3fea90b01e0ffb52a30a86ace9ba"
+          "line": 179,
+          "sha256": "24dc145e9141255f9090ba1dc415b63b4b257ee7807136fa4f387748316357a9"
         },
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts",
@@ -330,28 +340,28 @@
       "sources": [
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 28,
-          "sha256": "99aba6633e93dd8659c80b0241958da32b60f2a57578fdfc6b5a3448c60ca89a"
+          "line": 33,
+          "sha256": "efbc2e8b63ee262f603ed197d33abd01d73ed098850e7efdea9e4f0d287fd771"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 74,
-          "sha256": "99aba6633e93dd8659c80b0241958da32b60f2a57578fdfc6b5a3448c60ca89a"
+          "line": 79,
+          "sha256": "efbc2e8b63ee262f603ed197d33abd01d73ed098850e7efdea9e4f0d287fd771"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
-          "line": 80,
-          "sha256": "b304fa68b421ef0fabd0277ae5e3653833c6537bbad5f5fd571d7e65e47b8b56"
+          "line": 77,
+          "sha256": "cbf7b250edad82e0cf42b3a7a6c31ed9fb08118cbb8cc48d5ff7e80f304b0125"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-run-repository.ts",
-          "line": 110,
-          "sha256": "07f9269720d09889b8814d5ffe176658e01e8ceb8d74380119def1f0410de0da"
+          "line": 101,
+          "sha256": "c3a176509590b6d89afea3554b14dd9ed5894467d1912f17531d42072d14c674"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 17,
-          "sha256": "99aba6633e93dd8659c80b0241958da32b60f2a57578fdfc6b5a3448c60ca89a"
+          "line": 20,
+          "sha256": "efbc2e8b63ee262f603ed197d33abd01d73ed098850e7efdea9e4f0d287fd771"
         }
       ]
     },

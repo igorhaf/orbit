@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-12-20T07:21:46.469Z",
+  "capturedAt": "2026-12-20T08:09:22.546Z",
   "windowHours": 720,
-  "source": "Data Doc/GOAL_001_PLUGIN_OPERATIONS_ACTIVATION.json#signedOam",
+  "source": "Data Doc/GOAL_001_PROVIDER_PROCESS_RESOURCE_ACTIVATION.json#signedOam",
   "summary": {
     "nodes": 131,
-    "nodesWithDeclaredEventBindings": 47,
-    "nodesWithObservedBoundEvents": 29,
+    "nodesWithDeclaredEventBindings": 48,
+    "nodesWithObservedBoundEvents": 31,
     "relations": 268,
     "relationsWithInstrumentedReceipts": 9,
     "relationsWithObservedReceipts": 7
@@ -96,10 +96,10 @@
           "product": "forge",
           "component": "validation",
           "buckets": 1,
-          "events": 7,
-          "failures": 0,
-          "knownDurations": 7,
-          "averageDurationMs": 61378
+          "events": 12,
+          "failures": 2,
+          "knownDurations": 12,
+          "averageDurationMs": 73392
         }
       ],
       "reason": null,
@@ -998,6 +998,15 @@
       ],
       "observations": [
         {
+          "product": "forge",
+          "component": "budget",
+          "buckets": 1,
+          "events": 1,
+          "failures": 0,
+          "knownDurations": 0,
+          "averageDurationMs": null
+        },
+        {
           "product": "workspace",
           "component": "budget",
           "buckets": 1,
@@ -1046,7 +1055,9 @@
       "responsibility": "Reduzir contexto preservando regras obrigatórias.",
       "source": "packages/orbit-core/src/application/context-compactor.ts",
       "implementationStatus": "implemented",
-      "sourceFamilies": []
+      "sourceFamilies": [
+        "compactor"
+      ]
     },
     {
       "id": "orchestrator",
@@ -1086,17 +1097,29 @@
     {
       "id": "prompt_engine",
       "label": "Prompt Engine",
-      "state": "declared-no-observations",
+      "state": "receipts-observed",
       "bindings": [
-        "prompt_engine"
+        "prompt_engine",
+        "provider_process"
       ],
-      "observations": [],
-      "reason": "Nenhum recibo na janela observada.",
+      "observations": [
+        {
+          "product": "forge",
+          "component": "provider_process",
+          "buckets": 1,
+          "events": 1,
+          "failures": 0,
+          "knownDurations": 1,
+          "averageDurationMs": 12388
+        }
+      ],
+      "reason": "A observação do processo é compartilhada com o adaptador Codex; a chamada real desta entrega foi de assistência textual.",
       "responsibility": "Gerenciar prompts e sessões com políticas do produto.",
       "source": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
       "implementationStatus": "partial",
       "sourceFamilies": [
-        "prompt_engine"
+        "prompt_engine",
+        "provider_process"
       ]
     },
     {
@@ -1117,6 +1140,15 @@
           "failures": 8,
           "knownDurations": 19,
           "averageDurationMs": 11032
+        },
+        {
+          "product": "forge",
+          "component": "budget",
+          "buckets": 1,
+          "events": 1,
+          "failures": 0,
+          "knownDurations": 0,
+          "averageDurationMs": null
         },
         {
           "product": "forge",
@@ -1175,14 +1207,28 @@
     {
       "id": "codex",
       "label": "Codex Bridge",
-      "state": "not-directly-mapped",
-      "bindings": [],
-      "observations": [],
-      "reason": "Sem evento específico diretamente vinculado.",
+      "state": "receipts-observed",
+      "bindings": [
+        "provider_process"
+      ],
+      "observations": [
+        {
+          "product": "forge",
+          "component": "provider_process",
+          "buckets": 1,
+          "events": 1,
+          "failures": 0,
+          "knownDurations": 1,
+          "averageDurationMs": 12388
+        }
+      ],
+      "reason": null,
       "responsibility": "Comunicar execução entre Forge e ambiente Codex.",
       "source": "forge/app/apps/api/src/plugins/codex-ide",
       "implementationStatus": "implemented",
-      "sourceFamilies": []
+      "sourceFamilies": [
+        "provider_process"
+      ]
     },
     {
       "id": "tools",
@@ -1431,7 +1477,9 @@
       "responsibility": "Persistir lotes de observações e contabilizar perdas do coletor.",
       "source": "packages/orbit-observability/src/integration-observation-collector.ts",
       "implementationStatus": "implemented",
-      "sourceFamilies": []
+      "sourceFamilies": [
+        "integration_collector"
+      ]
     },
     {
       "id": "google_calendar",
@@ -1445,7 +1493,9 @@
       "responsibility": "Operar agendas Google por conexão autorizada.",
       "source": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
       "implementationStatus": "implemented",
-      "sourceFamilies": []
+      "sourceFamilies": [
+        "google_calendar"
+      ]
     },
     {
       "id": "google_authorization",
@@ -1459,7 +1509,9 @@
       "responsibility": "Gerenciar consentimento e renovação Google.",
       "source": "packages/orbit-core/src/google/credentials.ts",
       "implementationStatus": "implemented",
-      "sourceFamilies": []
+      "sourceFamilies": [
+        "google_authorization"
+      ]
     },
     {
       "id": "microsoft_graph",
@@ -1473,7 +1525,9 @@
       "responsibility": "Operar os serviços Microsoft Graph pelos escopos concedidos.",
       "source": "packages/orbit-core/src/calendar/microsoft-graph.ts",
       "implementationStatus": "implemented",
-      "sourceFamilies": []
+      "sourceFamilies": [
+        "microsoft_graph"
+      ]
     },
     {
       "id": "workspace_remote_runs",
@@ -1583,7 +1637,9 @@
       "responsibility": "Sincronizar cartões comuns com Trello por conexão autorizada, com controle de criação inconclusiva.",
       "source": "packages/orbit-core/src/plugins/trello",
       "implementationStatus": "implemented",
-      "sourceFamilies": []
+      "sourceFamilies": [
+        "trello"
+      ]
     },
     {
       "id": "olx",
@@ -1990,7 +2046,9 @@
       "responsibility": "Acessar projetos externos pelos contratos de integração.",
       "source": "forge/app/apps/api/src/plugins/external-project-spider",
       "implementationStatus": "partial",
-      "sourceFamilies": []
+      "sourceFamilies": [
+        "spider"
+      ]
     },
     {
       "id": "rumo_calendar",
@@ -2092,7 +2150,9 @@
       "responsibility": "Consultar dados financeiros via Pluggy com autorização.",
       "source": "products/rumo/app/apps/api/src/plugins/pluggy-client.ts",
       "implementationStatus": "partial",
-      "sourceFamilies": []
+      "sourceFamilies": [
+        "rumo_finance"
+      ]
     },
     {
       "id": "olx_controller",
@@ -2138,23 +2198,33 @@
         "olx_browser"
       ],
       "observations": [],
-      "reason": "Nenhum recibo na janela observada.",
+      "reason": "Nenhum recibo operacional na janela original. Medição comprovada separadamente em Chromium local, PostgreSQL descartável e normalização federada.",
       "responsibility": "Operar navegação OLX pelo adaptador de navegador.",
       "source": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts",
       "implementationStatus": "partial",
-      "sourceFamilies": []
+      "sourceFamilies": [
+        "olx_browser"
+      ],
+      "resourceEvidence": "Data Doc/GOAL_001_BROWSER_RESOURCE_OBSERVATIONS_EVIDENCE.json"
     },
     {
       "id": "olx_session",
       "label": "Sessão cifrada",
-      "state": "not-directly-mapped",
-      "bindings": [],
+      "state": "declared-no-observations",
+      "bindings": [
+        "olx_session",
+        "olx_session_check"
+      ],
       "observations": [],
-      "reason": "Sem evento específico diretamente vinculado.",
+      "reason": "Nova instrumentação ativada. O banco Rumo não possui sessão configurada na leitura operacional; prova complementar em Chromium e PostgreSQL isolados.",
       "responsibility": "Gerenciar estado de sessão cifrado.",
       "source": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts",
       "implementationStatus": "partial",
-      "sourceFamilies": []
+      "sourceFamilies": [
+        "olx_session",
+        "olx_session_check"
+      ],
+      "resourceEvidence": "Data Doc/GOAL_001_OLX_SESSION_OBSERVATIONS_EVIDENCE.json"
     },
     {
       "id": "olx_https",
@@ -2168,7 +2238,9 @@
       "responsibility": "Realizar solicitações HTTPS permitidas do Spider.",
       "source": "forge/app/apps/api/src/plugins/external-project-spider/secure-web-request.ts",
       "implementationStatus": "partial",
-      "sourceFamilies": []
+      "sourceFamilies": [
+        "olx_https"
+      ]
     },
     {
       "id": "olx_snapshot",
@@ -2230,7 +2302,9 @@
       "responsibility": "Encapsular chamadas à API oficial quando disponível.",
       "source": "products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts",
       "implementationStatus": "partial",
-      "sourceFamilies": []
+      "sourceFamilies": [
+        "olx_official"
+      ]
     }
   ],
   "relations": [
@@ -3606,7 +3680,7 @@
       "id": "hybrid>cc",
       "state": "declared-no-observations",
       "measurement": "Trechos selecionados e bytes renderizados da recuperação semântica híbrida quando o contexto compilado está pronto.",
-      "reason": "Sem recibo observado nesta janela.",
+      "reason": "Nenhum recibo de passagem na janela observada.",
       "observations": []
     },
     {
@@ -3763,7 +3837,7 @@
       "id": "lexical>ce",
       "state": "declared-no-observations",
       "measurement": "Trechos selecionados e bytes renderizados do material quando todas as decisões do compilador correspondem.",
-      "reason": "Sem recibo observado nesta janela.",
+      "reason": "Nenhum recibo de passagem na janela observada.",
       "observations": []
     },
     {
@@ -4533,6 +4607,43 @@
       "availableMetrics": "Tentativas, invocações, conclusões, falhas, bloqueios, cancelamentos, duração e identidade correlacionável.",
       "persistence": "Porta opcional do registro de plugins nos quatro hosts, com metadados numéricos e identificadores registrados. Operações Workspace remotas são correlacionadas no Forge.",
       "retention": "30 dias, remoção em lotes limitados."
+    },
+    "provider_process": {
+      "tables": [
+        "provider_process_observations"
+      ],
+      "notes": "Recursos do processo CLI local do provedor coletados por wait4, correlação por identidade autorizada, métricas de CPU/I/O e máximo de RSS. Sem atribuição de uso de hardware remoto."
+    },
+    "olx_browser": {
+      "tables": [
+        "integration_transport_observations"
+      ],
+      "availableMetrics": "Operações confirmadas, falhas, intervenção, duração, requisições iniciadas/concluídas/falhas e com tamanho conhecido, volumes de corpos medidos, CPU de processos Chromium observada, número de amostras e maior RSS agregado amostrado.",
+      "persistence": "Recibo agregado por operação; coletor limitado e assíncrono. Apenas números e estado, sem conteúdo, destino, cabeçalhos, credenciais ou PID.",
+      "retention": "30 dias pelo coletor de integração; coluna ausente em recibos históricos é desconhecida.",
+      "scope": "Publicação/edição no navegador dedicado Rumo; global por produto, sem atribuição a Card/run.",
+      "limitations": "Amostras CDP e RSS não representam pico real ou total completo de CPU; volumes medidos podem ser parciais. Janela de login manual e verificações de sessão não instrumentadas neste lote.",
+      "evidence": "Data Doc/GOAL_001_BROWSER_RESOURCE_OBSERVATIONS_EVIDENCE.json"
+    },
+    "olx_session": {
+      "tables": [
+        "integration_transport_observations"
+      ],
+      "availableMetrics": "Capturas de estado cifrado, encerramentos e falhas de navegador; contagens de requisições, CPU Chromium observada e RSS agregado amostrado.",
+      "persistence": "Recibo de sessão isolada sem URL, cabeçalho, proprietário, tokens ou volume dos corpos de autenticação.",
+      "retention": "30 dias; coluna ausente significa medição desconhecida.",
+      "evidence": "Data Doc/GOAL_001_OLX_SESSION_OBSERVATIONS_EVIDENCE.json",
+      "scope": "Janela manual de autenticação encerrada, capturada ou falha; produto Rumo."
+    },
+    "olx_session_check": {
+      "tables": [
+        "integration_transport_observations"
+      ],
+      "availableMetrics": "Tentativas HTTP e duração, classes HTTP; estado valid, expired ou unknown observado.",
+      "persistence": "Recibo sensível sem volume de corpo e sem conteúdo de autenticação.",
+      "retention": "30 dias.",
+      "evidence": "Data Doc/GOAL_001_OLX_SESSION_OBSERVATIONS_EVIDENCE.json",
+      "scope": "Verificação periódica do estado armazenado; metadados por produto, não por proprietário."
     }
   },
   "phaseSample": [],
@@ -4627,12 +4738,7 @@
       }
     ]
   },
-  "latestResourceCheckpoint": {
-    "evidence": "Data Doc/GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json",
-    "observedProducts": 4,
-    "scope": "global",
-    "sourceFamilies": 29
-  },
+  "latestResourceCheckpoint": "Data Doc/GOAL_001_PROVIDER_PROCESS_RESOURCE_EVIDENCE.json",
   "latestBehaviorCheckpoint": {
     "evidence": "Data Doc/GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json",
     "eventId": "e347d294-686c-4583-be7b-54635438c3ae",
@@ -4756,26 +4862,62 @@
       },
       "phaseSample": [],
       "phaseSampleScope": "A CLI de verificação atual fornece agregados por componente; amostra de fases anterior preservada em historicalWindows."
+    },
+    {
+      "capturedAt": "2026-12-20T07:21:46.469Z",
+      "source": "Data Doc/GOAL_001_PLUGIN_OPERATIONS_ACTIVATION.json#signedOam",
+      "windowHours": 720,
+      "summary": {
+        "nodes": 131,
+        "nodesWithDeclaredEventBindings": 47,
+        "nodesWithObservedBoundEvents": 29,
+        "relations": 268,
+        "relationsWithInstrumentedReceipts": 9,
+        "relationsWithObservedReceipts": 7
+      },
+      "phaseSample": [],
+      "phaseSampleScope": "A CLI de verificação atual fornece agregados por componente; amostra de fases anterior preservada em historicalWindows."
     }
   ],
   "retiredNodesFromPreviousWindow": [],
   "latestSourceReadObservations": {
     "forge": {
-      "elapsedMs": 160,
+      "elapsedMs": 221,
       "status": "received"
     },
     "workspace": {
-      "elapsedMs": 276,
+      "elapsedMs": 1287,
       "status": "received"
     },
     "rumo": {
-      "elapsedMs": 67,
+      "elapsedMs": 89,
       "status": "received"
     },
     "gastro-oceanica": {
-      "elapsedMs": 55,
+      "elapsedMs": 75,
       "status": "received"
     }
   },
-  "latestComponentCheckpoint": "Data Doc/GOAL_001_PLUGIN_OPERATIONS_ACTIVATION.json"
+  "latestComponentCheckpoint": "Data Doc/GOAL_001_PROVIDER_PROCESS_RESOURCE_ACTIVATION.json",
+  "latestBrowserResourceCheckpoint": {
+    "evidence": "Data Doc/GOAL_001_BROWSER_RESOURCE_OBSERVATIONS_EVIDENCE.json",
+    "validation": "Chromium local real; PostgreSQL isolado; projeção de contrato e normalização OAM; migração operacional verificada nos quatro runtimes.",
+    "observationalScope": "Fixture local sintética sem acesso à OLX; sem inserir operação sintética no banco de negócio.",
+    "activation": "Data Doc/GOAL_001_BROWSER_RESOURCE_OBSERVATIONS_ACTIVATION.json",
+    "liveObserved": false,
+    "liveSourceAvailable": true,
+    "liveWindowHours": 720,
+    "localFixtureObserved": true
+  },
+  "latestSessionResourceCheckpoint": {
+    "evidence": "Data Doc/GOAL_001_OLX_SESSION_OBSERVATIONS_EVIDENCE.json",
+    "validation": "Fixture local Chromium e transporte HTTP, PostgreSQL 18.7, testes de serviço e normalização OAM; migração aplicada aos quatro bancos.",
+    "observationalScope": "Sem autenticação OLX real ou operação sintética no banco de negócio.",
+    "liveConfiguredSessions": 0,
+    "liveEvents": 0,
+    "activation": "Data Doc/GOAL_001_OLX_SESSION_OBSERVATIONS_ACTIVATION.json",
+    "liveSourceAvailable": true,
+    "liveWindowHours": 720,
+    "localFixtureObserved": true
+  }
 }

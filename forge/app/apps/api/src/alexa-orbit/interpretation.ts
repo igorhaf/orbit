@@ -1,4 +1,4 @@
-import {appointmentInstant} from './model';
+import {appointmentInstant} from '../domain/appointment-instant';
 export type ConversationTurn={role:'user'|'assistant';text:string;receivedAt:string};
 export type VoiceInput={utterance:string;receivedAt:string;history?:ConversationTurn[]};
 export type Interpretation=({kind:'task';title:string}|{kind:'purchase';title:string}|{kind:'appointment';title:string;date:string;time:string}|{kind:'clarify';question:string}|{kind:'reply';text:string})&{summary?:string};

@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.244",
+  "version": "1.19.304",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -36,7 +36,8 @@
         "runtimes": [
           "dev",
           "prod",
-          "rumo"
+          "rumo",
+          "gastro-oceanica"
         ]
       },
       {
@@ -539,6 +540,38 @@
         "target": "apps/api/src/execution/config.ts"
       },
       {
+        "source": "src/domain/execution-input-validation.ts",
+        "target": "apps/api/src/domain/execution-input-validation.ts"
+      },
+      {
+        "source": "src/domain/execution-configuration.ts",
+        "target": "apps/api/src/domain/execution-configuration.ts"
+      },
+      {
+        "source": "src/domain/appointment-instant.ts",
+        "target": "apps/api/src/domain/appointment-instant.ts"
+      },
+      {
+        "source": "src/domain/instance-branding.ts",
+        "target": "apps/api/src/domain/instance-branding.ts"
+      },
+      {
+        "source": "src/ports/instance-branding.ts",
+        "target": "apps/api/src/ports/instance-branding.ts"
+      },
+      {
+        "source": "src/application/instance-branding.ts",
+        "target": "apps/api/src/application/instance-branding.ts"
+      },
+      {
+        "source": "src/application/instance-branding.spec.ts",
+        "target": "apps/api/src/application/instance-branding.spec.ts"
+      },
+      {
+        "source": "src/infrastructure/instance-branding-store.ts",
+        "target": "apps/api/src/infrastructure/instance-branding-store.ts"
+      },
+      {
         "source": "src/execution/context-bridge-adapter.spec.ts",
         "target": "apps/api/src/execution/context-bridge-adapter.spec.ts"
       },
@@ -936,12 +969,7 @@
       },
       {
         "source": "src/ports/editorial-authorization-generation.ts",
-        "target": "apps/api/src/ports/editorial-authorization-generation.ts",
-        "runtimes": [
-          "dev",
-          "rumo",
-          "gastro-oceanica"
-        ]
+        "target": "apps/api/src/ports/editorial-authorization-generation.ts"
       },
       {
         "source": "src/execution/editorial-plugin-settings-orchestration.ts",
@@ -1325,12 +1353,7 @@
       },
       {
         "source": "src/plugins/card-layouts.ts",
-        "target": "apps/api/src/plugins/card-layouts.ts",
-        "runtimes": [
-          "dev",
-          "gastro-oceanica",
-          "rumo"
-        ]
+        "target": "apps/api/src/plugins/card-layouts.ts"
       },
       {
         "source": "src/plugins/cms.plugin.ts",
@@ -2117,6 +2140,10 @@
         "target": "apps/api/src/plugins/integration-observation.ts"
       },
       {
+        "source": "src/domain/browser-resource-observation.ts",
+        "target": "apps/api/src/domain/browser-resource-observation.ts"
+      },
+      {
         "source": "src/application/knowledge-retrieval.ts",
         "target": "apps/api/src/application/knowledge-retrieval.ts"
       },
@@ -2159,6 +2186,752 @@
       {
         "source": "src/ports/execution-context-host.ts",
         "target": "apps/api/src/ports/execution-context-host.ts"
+      },
+      {
+        "source": "src/execution/provider-process.ts",
+        "target": "apps/api/src/execution/provider-process.ts"
+      },
+      {
+        "source": "src/ports/provider-process-observation.ts",
+        "target": "apps/api/src/ports/provider-process-observation.ts"
+      },
+      {
+        "source": "src/infrastructure/provider-process-observations.ts",
+        "target": "apps/api/src/infrastructure/provider-process-observations.ts"
+      },
+      {
+        "source": "src/infrastructure/interactive-process-resources.ts",
+        "target": "apps/api/src/infrastructure/interactive-process-resources.ts"
+      },
+      {
+        "source": "src/infrastructure/interactive-process-resources.spec.ts",
+        "target": "apps/api/src/infrastructure/interactive-process-resources.spec.ts"
+      },
+      {
+        "source": "src/domain/board-sharing.ts",
+        "target": "apps/api/src/domain/board-sharing.ts"
+      },
+      {
+        "source": "src/ports/board-membership.ts",
+        "target": "apps/api/src/ports/board-membership.ts"
+      },
+      {
+        "source": "src/infrastructure/board-membership-store.ts",
+        "target": "apps/api/src/infrastructure/board-membership-store.ts"
+      },
+      {
+        "source": "src/application/board-membership.ts",
+        "target": "apps/api/src/application/board-membership.ts"
+      },
+      {
+        "source": "src/domain/record-rules.ts",
+        "target": "apps/api/src/domain/record-rules.ts"
+      },
+      {
+        "source": "src/domain/execution-resource-policy.ts",
+        "target": "apps/api/src/domain/execution-resource-policy.ts"
+      },
+      {
+        "source": "src/infrastructure/execution-resource-files.ts",
+        "target": "apps/api/src/infrastructure/execution-resource-files.ts"
+      },
+      {
+        "source": "src/adapters/execution-secret-redaction.ts",
+        "target": "apps/api/src/adapters/execution-secret-redaction.ts"
+      },
+      {
+        "source": "src/ports/execution-resource-security.ts",
+        "target": "apps/api/src/ports/execution-resource-security.ts"
+      },
+      {
+        "source": "src/application/tool-diagnostics.ts",
+        "target": "apps/api/src/application/tool-diagnostics.ts"
+      },
+      {
+        "source": "src/plugins/records/rules.spec.ts",
+        "target": "apps/api/src/plugins/records/rules.spec.ts"
+      },
+      {
+        "source": "src/ports/queue-management.ts",
+        "target": "apps/api/src/ports/queue-management.ts"
+      },
+      {
+        "source": "src/domain/queue-settings.ts",
+        "target": "apps/api/src/domain/queue-settings.ts"
+      },
+      {
+        "source": "src/application/queue-management.ts",
+        "target": "apps/api/src/application/queue-management.ts"
+      },
+      {
+        "source": "src/infrastructure/queue-store.ts",
+        "target": "apps/api/src/infrastructure/queue-store.ts"
+      },
+      {
+        "source": "src/domain/board-view-policy.ts",
+        "target": "apps/api/src/domain/board-view-policy.ts"
+      },
+      {
+        "source": "src/ports/board-views.ts",
+        "target": "apps/api/src/ports/board-views.ts"
+      },
+      {
+        "source": "src/infrastructure/board-view-store.ts",
+        "target": "apps/api/src/infrastructure/board-view-store.ts"
+      },
+      {
+        "source": "src/application/board-views.ts",
+        "target": "apps/api/src/application/board-views.ts"
+      },
+      {
+        "source": "src/plugins/board-views/board-views.service.ts",
+        "target": "apps/api/src/plugins/board-views/board-views.service.ts"
+      },
+      {
+        "source": "src/plugins/board-views/board-views.controller.ts",
+        "target": "apps/api/src/plugins/board-views/board-views.controller.ts"
+      },
+      {
+        "source": "src/domain/vault-credential-policy.ts",
+        "target": "apps/api/src/domain/vault-credential-policy.ts"
+      },
+      {
+        "source": "src/ports/vault-items.ts",
+        "target": "apps/api/src/ports/vault-items.ts"
+      },
+      {
+        "source": "src/application/vault-items.ts",
+        "target": "apps/api/src/application/vault-items.ts"
+      },
+      {
+        "source": "src/infrastructure/vault-item-store.ts",
+        "target": "apps/api/src/infrastructure/vault-item-store.ts"
+      },
+      {
+        "source": "src/domain/label-policy.ts",
+        "target": "apps/api/src/domain/label-policy.ts"
+      },
+      {
+        "source": "src/ports/labels.ts",
+        "target": "apps/api/src/ports/labels.ts"
+      },
+      {
+        "source": "src/infrastructure/label-store.ts",
+        "target": "apps/api/src/infrastructure/label-store.ts"
+      },
+      {
+        "source": "src/application/labels.ts",
+        "target": "apps/api/src/application/labels.ts"
+      },
+      {
+        "source": "src/plugins/labels/labels.service.ts",
+        "target": "apps/api/src/plugins/labels/labels.service.ts"
+      },
+      {
+        "source": "src/plugins/labels/labels.controller.ts",
+        "target": "apps/api/src/plugins/labels/labels.controller.ts"
+      },
+      {
+        "source": "src/domain/access-administration-policy.ts",
+        "target": "apps/api/src/domain/access-administration-policy.ts"
+      },
+      {
+        "source": "src/ports/access-administration.ts",
+        "target": "apps/api/src/ports/access-administration.ts"
+      },
+      {
+        "source": "src/application/access-administration.ts",
+        "target": "apps/api/src/application/access-administration.ts"
+      },
+      {
+        "source": "src/infrastructure/access-administration-store.ts",
+        "target": "apps/api/src/infrastructure/access-administration-store.ts"
+      },
+      {
+        "source": "src/access/management.service.ts",
+        "target": "apps/api/src/access/management.service.ts"
+      },
+      {
+        "source": "src/access/management.controller.ts",
+        "target": "apps/api/src/access/management.controller.ts"
+      },
+      {
+        "source": "src/domain/knowledge-ranking.ts",
+        "target": "apps/api/src/domain/knowledge-ranking.ts"
+      },
+      {
+        "source": "src/ports/knowledge-vector-index.ts",
+        "target": "apps/api/src/ports/knowledge-vector-index.ts"
+      },
+      {
+        "source": "src/infrastructure/knowledge-vector-index.ts",
+        "target": "apps/api/src/infrastructure/knowledge-vector-index.ts"
+      },
+      {
+        "source": "src/application/knowledge-vector-ranking.ts",
+        "target": "apps/api/src/application/knowledge-vector-ranking.ts"
+      },
+      {
+        "source": "src/domain/plugin-installation-policy.ts",
+        "target": "apps/api/src/domain/plugin-installation-policy.ts"
+      },
+      {
+        "source": "src/ports/plugin-lifecycle.ts",
+        "target": "apps/api/src/ports/plugin-lifecycle.ts"
+      },
+      {
+        "source": "src/infrastructure/plugin-lifecycle-store.ts",
+        "target": "apps/api/src/infrastructure/plugin-lifecycle-store.ts"
+      },
+      {
+        "source": "src/application/plugin-lifecycle.ts",
+        "target": "apps/api/src/application/plugin-lifecycle.ts"
+      },
+      {
+        "source": "src/ports/editorial-plugin-settings.ts",
+        "target": "apps/api/src/ports/editorial-plugin-settings.ts",
+        "runtimes": [
+          "dev",
+          "rumo",
+          "gastro-oceanica"
+        ]
+      },
+      {
+        "source": "src/application/editorial-plugin-setting.ts",
+        "target": "apps/api/src/application/editorial-plugin-setting.ts",
+        "runtimes": [
+          "dev",
+          "rumo",
+          "gastro-oceanica"
+        ]
+      },
+      {
+        "source": "src/application/plugin-settings.ts",
+        "target": "apps/api/src/application/plugin-settings.ts",
+        "runtimes": [
+          "dev",
+          "rumo",
+          "gastro-oceanica"
+        ]
+      },
+      {
+        "source": "src/plugins/plugin-settings.service.ts",
+        "target": "apps/api/src/plugins/plugin-settings.service.ts",
+        "runtimes": [
+          "dev",
+          "rumo",
+          "gastro-oceanica"
+        ]
+      },
+      {
+        "source": "src/plugins/plugin-settings.controller.ts",
+        "target": "apps/api/src/plugins/plugin-settings.controller.ts",
+        "runtimes": [
+          "dev",
+          "rumo",
+          "gastro-oceanica"
+        ]
+      },
+      {
+        "source": "src/ports/external-integration.ts",
+        "target": "apps/api/src/ports/external-integration.ts"
+      },
+      {
+        "source": "src/infrastructure/external-integration-store.ts",
+        "target": "apps/api/src/infrastructure/external-integration-store.ts"
+      },
+      {
+        "source": "src/application/external-integration-authorization.ts",
+        "target": "apps/api/src/application/external-integration-authorization.ts"
+      },
+      {
+        "source": "src/domain/external-integration-input.ts",
+        "target": "apps/api/src/domain/external-integration-input.ts"
+      },
+      {
+        "source": "src/adapters/external-integration-http.ts",
+        "target": "apps/api/src/adapters/external-integration-http.ts"
+      },
+      {
+        "source": "src/adapters/dropbox-plugin.ts",
+        "target": "apps/api/src/adapters/dropbox-plugin.ts"
+      },
+      {
+        "source": "src/adapters/github-plugin.ts",
+        "target": "apps/api/src/adapters/github-plugin.ts"
+      },
+      {
+        "source": "src/application/dropbox-integration.ts",
+        "target": "apps/api/src/application/dropbox-integration.ts"
+      },
+      {
+        "source": "src/application/github-integration.ts",
+        "target": "apps/api/src/application/github-integration.ts"
+      },
+      {
+        "source": "src/domain/github-resource.ts",
+        "target": "apps/api/src/domain/github-resource.ts"
+      },
+      {
+        "source": "src/dropbox/dropbox.definition.ts",
+        "target": "apps/api/src/dropbox/dropbox.definition.ts"
+      },
+      {
+        "source": "src/github/github.definition.ts",
+        "target": "apps/api/src/github/github.definition.ts"
+      },
+      {
+        "source": "src/dropbox/dropbox.controller.ts",
+        "target": "apps/api/src/dropbox/dropbox.controller.ts"
+      },
+      {
+        "source": "src/github/github.controller.ts",
+        "target": "apps/api/src/github/github.controller.ts"
+      },
+      {
+        "source": "src/domain/webhook-delivery.ts",
+        "target": "apps/api/src/domain/webhook-delivery.ts"
+      },
+      {
+        "source": "src/plugins/webhooks.definition.ts",
+        "target": "apps/api/src/plugins/webhooks.definition.ts"
+      },
+      {
+        "source": "src/adapters/webhook-https.ts",
+        "target": "apps/api/src/adapters/webhook-https.ts"
+      },
+      {
+        "source": "src/adapters/webhook-crypto.ts",
+        "target": "apps/api/src/adapters/webhook-crypto.ts"
+      },
+      {
+        "source": "src/plugins/webhooks.controller.ts",
+        "target": "apps/api/src/plugins/webhooks.controller.ts"
+      },
+      {
+        "source": "src/ports/webhook-delivery.ts",
+        "target": "apps/api/src/ports/webhook-delivery.ts"
+      },
+      {
+        "source": "src/infrastructure/webhook-store.ts",
+        "target": "apps/api/src/infrastructure/webhook-store.ts"
+      },
+      {
+        "source": "src/application/webhook-delivery.ts",
+        "target": "apps/api/src/application/webhook-delivery.ts"
+      },
+      {
+        "source": "src/adapters/webhook-service.ts",
+        "target": "apps/api/src/adapters/webhook-service.ts"
+      },
+      {
+        "source": "src/ports/notification-delivery.ts",
+        "target": "apps/api/src/ports/notification-delivery.ts"
+      },
+      {
+        "source": "src/domain/notification-delivery.ts",
+        "target": "apps/api/src/domain/notification-delivery.ts"
+      },
+      {
+        "source": "src/infrastructure/notification-delivery-store.ts",
+        "target": "apps/api/src/infrastructure/notification-delivery-store.ts"
+      },
+      {
+        "source": "src/application/notification-delivery.ts",
+        "target": "apps/api/src/application/notification-delivery.ts"
+      },
+      {
+        "source": "src/adapters/plugin-notifications.ts",
+        "target": "apps/api/src/adapters/plugin-notifications.ts"
+      },
+      {
+        "source": "src/ports/environment-settings.ts",
+        "target": "apps/api/src/ports/environment-settings.ts"
+      },
+      {
+        "source": "src/domain/environment-settings.ts",
+        "target": "apps/api/src/domain/environment-settings.ts"
+      },
+      {
+        "source": "src/application/environment-settings.ts",
+        "target": "apps/api/src/application/environment-settings.ts"
+      },
+      {
+        "source": "src/infrastructure/environment-settings-store.ts",
+        "target": "apps/api/src/infrastructure/environment-settings-store.ts"
+      },
+      {
+        "source": "src/adapters/environment-settings.ts",
+        "target": "apps/api/src/adapters/environment-settings.ts"
+      },
+      {
+        "source": "src/ports/workspace-branding.ts",
+        "target": "apps/api/src/ports/workspace-branding.ts"
+      },
+      {
+        "source": "src/domain/workspace-branding.ts",
+        "target": "apps/api/src/domain/workspace-branding.ts"
+      },
+      {
+        "source": "src/application/workspace-branding.ts",
+        "target": "apps/api/src/application/workspace-branding.ts"
+      },
+      {
+        "source": "src/infrastructure/workspace-branding-store.ts",
+        "target": "apps/api/src/infrastructure/workspace-branding-store.ts"
+      },
+      {
+        "source": "src/adapters/workspace-branding.ts",
+        "target": "apps/api/src/adapters/workspace-branding.ts"
+      },
+      {
+        "source": "src/workspaces/workspace-branding.controller.ts",
+        "target": "apps/api/src/workspaces/workspace-branding.controller.ts"
+      },
+      {
+        "source": "src/workspaces/workspace-branding.definition.ts",
+        "target": "apps/api/src/workspaces/workspace-branding.definition.ts"
+      },
+      {
+        "source": "src/ports/workspace-groups.ts",
+        "target": "apps/api/src/ports/workspace-groups.ts"
+      },
+      {
+        "source": "src/domain/workspace-groups.ts",
+        "target": "apps/api/src/domain/workspace-groups.ts"
+      },
+      {
+        "source": "src/application/workspace-groups.ts",
+        "target": "apps/api/src/application/workspace-groups.ts"
+      },
+      {
+        "source": "src/infrastructure/workspace-group-store.ts",
+        "target": "apps/api/src/infrastructure/workspace-group-store.ts"
+      },
+      {
+        "source": "src/adapters/workspace-groups.ts",
+        "target": "apps/api/src/adapters/workspace-groups.ts"
+      },
+      {
+        "source": "src/workspaces/workspaces.definition.ts",
+        "target": "apps/api/src/workspaces/workspaces.definition.ts"
+      },
+      {
+        "source": "src/workspaces/workspaces.controller.ts",
+        "target": "apps/api/src/workspaces/workspaces.controller.ts"
+      },
+      {
+        "source": "src/ports/ai-card-assistance.ts",
+        "target": "apps/api/src/ports/ai-card-assistance.ts"
+      },
+      {
+        "source": "src/domain/ai-card-assistance.ts",
+        "target": "apps/api/src/domain/ai-card-assistance.ts"
+      },
+      {
+        "source": "src/application/ai-card-assistance.ts",
+        "target": "apps/api/src/application/ai-card-assistance.ts"
+      },
+      {
+        "source": "src/infrastructure/ai-card-assistance-store.ts",
+        "target": "apps/api/src/infrastructure/ai-card-assistance-store.ts"
+      },
+      {
+        "source": "src/adapters/ai-card-assistance.ts",
+        "target": "apps/api/src/adapters/ai-card-assistance.ts"
+      },
+      {
+        "source": "src/ports/cloudflare-tunnel.ts",
+        "target": "apps/api/src/ports/cloudflare-tunnel.ts"
+      },
+      {
+        "source": "src/domain/cloudflare-tunnel.ts",
+        "target": "apps/api/src/domain/cloudflare-tunnel.ts"
+      },
+      {
+        "source": "src/application/cloudflare-tunnel.ts",
+        "target": "apps/api/src/application/cloudflare-tunnel.ts"
+      },
+      {
+        "source": "src/infrastructure/cloudflare-tunnel-store.ts",
+        "target": "apps/api/src/infrastructure/cloudflare-tunnel-store.ts"
+      },
+      {
+        "source": "src/adapters/cloudflare-tunnel.ts",
+        "target": "apps/api/src/adapters/cloudflare-tunnel.ts"
+      },
+      {
+        "source": "src/cloudflare-tunnel/cloudflare-tunnel.controller.ts",
+        "target": "apps/api/src/cloudflare-tunnel/cloudflare-tunnel.controller.ts"
+      },
+      {
+        "source": "src/cloudflare-tunnel/cloudflare-tunnel.definition.ts",
+        "target": "apps/api/src/cloudflare-tunnel/cloudflare-tunnel.definition.ts"
+      },
+      {
+        "source": "src/ports/delivery-run.ts",
+        "target": "apps/api/src/ports/delivery-run.ts"
+      },
+      {
+        "source": "src/domain/delivery-input.ts",
+        "target": "apps/api/src/domain/delivery-input.ts"
+      },
+      {
+        "source": "src/domain/delivery-run-policy.ts",
+        "target": "apps/api/src/domain/delivery-run-policy.ts"
+      },
+      {
+        "source": "src/application/delivery-run.ts",
+        "target": "apps/api/src/application/delivery-run.ts"
+      },
+      {
+        "source": "src/infrastructure/delivery-run-store.ts",
+        "target": "apps/api/src/infrastructure/delivery-run-store.ts"
+      },
+      {
+        "source": "src/adapters/delivery-run.ts",
+        "target": "apps/api/src/adapters/delivery-run.ts"
+      },
+      {
+        "source": "src/ports/account-auth.ts",
+        "target": "apps/api/src/ports/account-auth.ts"
+      },
+      {
+        "source": "src/domain/account-auth.ts",
+        "target": "apps/api/src/domain/account-auth.ts"
+      },
+      {
+        "source": "src/infrastructure/account-auth-store.ts",
+        "target": "apps/api/src/infrastructure/account-auth-store.ts"
+      },
+      {
+        "source": "src/application/account-email-change.ts",
+        "target": "apps/api/src/application/account-email-change.ts"
+      },
+      {
+        "source": "src/application/account-auth-lifecycle.ts",
+        "target": "apps/api/src/application/account-auth-lifecycle.ts"
+      },
+      {
+        "source": "src/adapters/account-auth.ts",
+        "target": "apps/api/src/adapters/account-auth.ts"
+      },
+      {
+        "source": "src/adapters/smtp-auth-mailer.ts",
+        "target": "apps/api/src/adapters/smtp-auth-mailer.ts"
+      },
+      {
+        "source": "src/ports/mfa.ts",
+        "target": "apps/api/src/ports/mfa.ts"
+      },
+      {
+        "source": "src/domain/mfa.ts",
+        "target": "apps/api/src/domain/mfa.ts"
+      },
+      {
+        "source": "src/infrastructure/mfa-store.ts",
+        "target": "apps/api/src/infrastructure/mfa-store.ts"
+      },
+      {
+        "source": "src/application/mfa.ts",
+        "target": "apps/api/src/application/mfa.ts"
+      },
+      {
+        "source": "src/adapters/mfa.ts",
+        "target": "apps/api/src/adapters/mfa.ts"
+      },
+      {
+        "source": "src/ports/social-login.ts",
+        "target": "apps/api/src/ports/social-login.ts"
+      },
+      {
+        "source": "src/domain/social-login.ts",
+        "target": "apps/api/src/domain/social-login.ts"
+      },
+      {
+        "source": "src/application/social-login.ts",
+        "target": "apps/api/src/application/social-login.ts"
+      },
+      {
+        "source": "src/infrastructure/social-login-store.ts",
+        "target": "apps/api/src/infrastructure/social-login-store.ts"
+      },
+      {
+        "source": "src/adapters/social-login.ts",
+        "target": "apps/api/src/adapters/social-login.ts"
+      },
+      {
+        "source": "src/adapters/social-provider-registry.ts",
+        "target": "apps/api/src/adapters/social-provider-registry.ts"
+      },
+      {
+        "source": "src/adapters/oidc-social-gateway.ts",
+        "target": "apps/api/src/adapters/oidc-social-gateway.ts"
+      },
+      {
+        "source": "src/ports/card-extensions.ts",
+        "target": "apps/api/src/ports/card-extensions.ts"
+      },
+      {
+        "source": "src/domain/card-extensions.ts",
+        "target": "apps/api/src/domain/card-extensions.ts"
+      },
+      {
+        "source": "src/application/card-extensions.ts",
+        "target": "apps/api/src/application/card-extensions.ts"
+      },
+      {
+        "source": "src/infrastructure/card-extensions-store.ts",
+        "target": "apps/api/src/infrastructure/card-extensions-store.ts"
+      },
+      {
+        "source": "src/adapters/card-extensions.ts",
+        "target": "apps/api/src/adapters/card-extensions.ts"
+      },
+      {
+        "source": "src/api/card-extensions.controller.ts",
+        "target": "apps/api/src/api/card-extensions.controller.ts"
+      },
+      {
+        "source": "src/ports/access-engine.ts",
+        "target": "apps/api/src/ports/access-engine.ts"
+      },
+      {
+        "source": "src/domain/access-route-policy.ts",
+        "target": "apps/api/src/domain/access-route-policy.ts"
+      },
+      {
+        "source": "src/domain/access-engine-policy.ts",
+        "target": "apps/api/src/domain/access-engine-policy.ts"
+      },
+      {
+        "source": "src/application/access-engine.ts",
+        "target": "apps/api/src/application/access-engine.ts"
+      },
+      {
+        "source": "src/application/access-admission.ts",
+        "target": "apps/api/src/application/access-admission.ts"
+      },
+      {
+        "source": "src/infrastructure/access-engine-store.ts",
+        "target": "apps/api/src/infrastructure/access-engine-store.ts"
+      },
+      {
+        "source": "src/infrastructure/access-resource-store.ts",
+        "target": "apps/api/src/infrastructure/access-resource-store.ts"
+      },
+      {
+        "source": "src/adapters/access-engine.ts",
+        "target": "apps/api/src/adapters/access-engine.ts"
+      },
+      {
+        "source": "src/api/access.guard.ts",
+        "target": "apps/api/src/api/access.guard.ts"
+      },
+      {
+        "source": "src/ports/features.ts",
+        "target": "apps/api/src/ports/features.ts"
+      },
+      {
+        "source": "src/domain/features-policy.ts",
+        "target": "apps/api/src/domain/features-policy.ts"
+      },
+      {
+        "source": "src/application/features.ts",
+        "target": "apps/api/src/application/features.ts"
+      },
+      {
+        "source": "src/infrastructure/features-store.ts",
+        "target": "apps/api/src/infrastructure/features-store.ts"
+      },
+      {
+        "source": "src/adapters/features.ts",
+        "target": "apps/api/src/adapters/features.ts"
+      },
+      {
+        "source": "src/api/features.controller.ts",
+        "target": "apps/api/src/api/features.controller.ts"
+      },
+      {
+        "source": "src/adapters/cms.ts",
+        "target": "apps/api/src/adapters/cms.ts"
+      },
+      {
+        "source": "src/adapters/mail.ts",
+        "target": "apps/api/src/adapters/mail.ts"
+      },
+      {
+        "source": "src/api/cms.controller.ts",
+        "target": "apps/api/src/api/cms.controller.ts"
+      },
+      {
+        "source": "src/api/mail.controller.ts",
+        "target": "apps/api/src/api/mail.controller.ts"
+      },
+      {
+        "source": "src/application/cms.spec.ts",
+        "target": "apps/api/src/application/cms.spec.ts"
+      },
+      {
+        "source": "src/application/cms.ts",
+        "target": "apps/api/src/application/cms.ts"
+      },
+      {
+        "source": "src/application/mail.ts",
+        "target": "apps/api/src/application/mail.ts"
+      },
+      {
+        "source": "src/domain/cms.ts",
+        "target": "apps/api/src/domain/cms.ts"
+      },
+      {
+        "source": "src/domain/mail.ts",
+        "target": "apps/api/src/domain/mail.ts"
+      },
+      {
+        "source": "src/infrastructure/cms.ts",
+        "target": "apps/api/src/infrastructure/cms.ts"
+      },
+      {
+        "source": "src/infrastructure/mail.ts",
+        "target": "apps/api/src/infrastructure/mail.ts"
+      },
+      {
+        "source": "src/ports/cms.ts",
+        "target": "apps/api/src/ports/cms.ts"
+      },
+      {
+        "source": "src/ports/mail.ts",
+        "target": "apps/api/src/ports/mail.ts"
+      },
+      {
+        "source": "src/adapters/card-layouts.ts",
+        "target": "apps/api/src/adapters/card-layouts.ts",
+        "runtimes": [
+          "dev",
+          "gastro-oceanica",
+          "rumo"
+        ]
+      },
+      {
+        "source": "src/api/card-layouts.controller.ts",
+        "target": "apps/api/src/api/card-layouts.controller.ts"
+      },
+      {
+        "source": "src/application/card-layouts.ts",
+        "target": "apps/api/src/application/card-layouts.ts"
+      },
+      {
+        "source": "src/domain/card-layouts.ts",
+        "target": "apps/api/src/domain/card-layouts.ts"
+      },
+      {
+        "source": "src/infrastructure/card-layouts.ts",
+        "target": "apps/api/src/infrastructure/card-layouts.ts"
+      },
+      {
+        "source": "src/ports/card-layouts.ts",
+        "target": "apps/api/src/ports/card-layouts.ts"
       }
     ]
   }

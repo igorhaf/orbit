@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "reviewPlan": {
+    "current": 18,
+    "stale": 11,
+    "sourceReferences": 19,
+    "uniqueReviewGroups": 12,
+    "avoidedRepeatedSourceReviews": 7,
+    "unavailableGroups": 0
+  },
+  "technicalPlan": {
+    "current": 22,
+    "stale": 7,
+    "sourceReferences": 10,
+    "uniqueReviewGroups": 3,
+    "avoidedRepeatedSourceReviews": 7,
+    "unavailableGroups": 0
+  },
+  "status": "reconciled",
+  "technical": [
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 92,
+      "digest": "e9e06caf191670874ec42e7f14e79bddba72e22d3a18188fc316212c317ab6a3",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/e9e06caf191670874ec42e7f14e79bddba72e22d3a18188fc316212c317ab6a3.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 109,
+      "digest": "ea0843066f7c8910f5126f8274e63f8da7eceb9711a41c020f043f0dd1310ff9",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/ea0843066f7c8910f5126f8274e63f8da7eceb9711a41c020f043f0dd1310ff9.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-coverage-planning",
+      "revision": 65,
+      "digest": "7e587c20685a73cb7e2789e7030654fc3dc471622df0149fc9eb53f50670085f",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/7e587c20685a73cb7e2789e7030654fc3dc471622df0149fc9eb53f50670085f.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 116,
+      "digest": "8972ae06ece797d831c24ae5c9aed2f376f8c957931a6051869924ae27cdb862",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/8972ae06ece797d831c24ae5c9aed2f376f8c957931a6051869924ae27cdb862.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/scaffold-inventory",
+      "revision": 83,
+      "digest": "de532804b8df631ba958c5d6c075d7502a0fa5e064a1db65c8dd58ea6fe9f43b",
+      "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/de532804b8df631ba958c5d6c075d7502a0fa5e064a1db65c8dd58ea6fe9f43b.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+      "revision": 95,
+      "digest": "4facff77be17ca7ce8080a7c0a4faa5a8cb51c89cc3179559129ff73de6b1aaa",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/4facff77be17ca7ce8080a7c0a4faa5a8cb51c89cc3179559129ff73de6b1aaa.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/structural-diff",
+      "revision": 69,
+      "digest": "c064755e555dc42f746a47632fe6eb127f2216b837b5a6c5db0a4f62481169cb",
+      "path": "Data Doc/Knowledge Records/shared/structural-diff/c064755e555dc42f746a47632fe6eb127f2216b837b5a6c5db0a4f62481169cb.json",
+      "status": "reviewed"
+    }
+  ],
+  "functional": [
+    {
+      "runtime": "dev",
+      "path": "Data Doc/Knowledge Records/dev/functional-catalog/fd1411b6012ea6597c7e7eaa6ff4887c7952e14831ae63a8829b50e68dc1509a.json",
+      "revision": 106,
+      "digest": "fd1411b6012ea6597c7e7eaa6ff4887c7952e14831ae63a8829b50e68dc1509a",
+      "sources": 99,
+      "context": 1
+    },
+    {
+      "runtime": "prod",
+      "path": "Data Doc/Knowledge Records/prod/functional-catalog/517c9a75ff6b19f14c2286885bad6eecd6b713b91e62273cc4d6cab810fb3992.json",
+      "revision": 111,
+      "digest": "517c9a75ff6b19f14c2286885bad6eecd6b713b91e62273cc4d6cab810fb3992",
+      "sources": 85,
+      "context": 5
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/6d474b5c77b5c2266b3e06fdaa38dda5499004a2ea01c12ad5e45421f0899360.json",
+      "revision": 103,
+      "digest": "6d474b5c77b5c2266b3e06fdaa38dda5499004a2ea01c12ad5e45421f0899360",
+      "sources": 26,
+      "context": 5
+    },
+    {
+      "runtime": "rumo",
+      "path": "Data Doc/Knowledge Records/rumo/functional-catalog/6e59b53ceb9d90ad64d6ec8d56cd00d34fe738cebda1641f4da8f04fbc5c2a34.json",
+      "revision": 104,
+      "digest": "6e59b53ceb9d90ad64d6ec8d56cd00d34fe738cebda1641f4da8f04fbc5c2a34",
+      "sources": 56,
+      "context": 5
+    }
+  ],
+  "finalPlan": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  }
+}

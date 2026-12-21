@@ -14,9 +14,7 @@ function runtimeIdentity(expected, value) {
 }
 
 
-export function runtimeEnvironment(root, runtime) {
-  const appPackage = safePath(root, `${runtime.app}/package.json`);
-  const dotenv = createRequire(appPackage)('dotenv');
+export function runtimeEnvironmentPath(root, runtime) {
   const productRoot = safePath(root, dirname(runtime.app));
   const apiDir = safePath(root, `${runtime.app}/apps/api`);
   const apiEnv = resolve(apiDir, '.env');
@@ -25,8 +23,13 @@ export function runtimeEnvironment(root, runtime) {
   const insideProduct = realEnv.startsWith(`${productRoot}${sep}`);
   const insideConfig = realEnv.startsWith(`${configRoot}${sep}`);
   if (!insideProduct && !insideConfig) throw new Error('database-env-outside-approved-roots');
-  const envPath = insideProduct ? safePath(root, relative(root, realEnv)) : realEnv;
-  return dotenv.parse(readFileSync(envPath));
+  return insideProduct ? safePath(root, relative(root, realEnv)) : realEnv;
+}
+
+export function runtimeEnvironment(root, runtime) {
+  const appPackage = safePath(root, `${runtime.app}/package.json`);
+  const dotenv = createRequire(appPackage)('dotenv');
+  return dotenv.parse(readFileSync(runtimeEnvironmentPath(root,runtime)));
 }
 
 /** Database overrides are persisted configuration, not the effective in-memory registry. */

@@ -192,16 +192,25 @@ const uiRoles={
 };
 for(const [role,paths] of Object.entries(uiRoles))for(const path of paths)reviewedRoles.set('packages/orbit-ui/src/'+path,role);
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-identity.ts','domain');
+reviewedRoles.set('packages/orbit-prompts/src/api/whatsapp.controller.ts','api');
+reviewedRoles.set('packages/orbit-prompts/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts','adapters');
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-queue.ts','application');
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-configuration.ts','infrastructure');
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-store.ts','infrastructure');
+reviewedRoles.set('packages/orbit-prompts/src/card-prompt-policy.ts','adapters');
+reviewedRoles.set('packages/orbit-prompts/src/card-prompt-budget.ts','domain');
 reviewedRoles.set('packages/orbit-prompts/src/prompt-project-directories.ts','adapters');
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-context.ts','application');
 reviewedRoles.set('packages/orbit-observability/src/runtime-resource-history.ts','infrastructure');
 reviewedRoles.set('packages/orbit-observability/src/component-evidence.ts','infrastructure');
+// Public barrels bridge multiple layers and contain no implementation.
+reviewedRoles.set('packages/orbit-observability/src/contract.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/trello-sync.ts','adapters');
 reviewedRoles.set('packages/orbit-core/src/plugins/trello/trello-client.ts','adapters');
 reviewedRoles.set('packages/orbit-core/src/plugins/integration-observation.ts','adapters');
 reviewedRoles.set('packages/orbit-observability/src/integration-observation-collector.ts','infrastructure');
+reviewedRoles.set('packages/orbit-observability/src/browser-resource-meter.ts','application');
+reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-olx/browser-resource-observation.ts','adapters');
 reviewedRoles.set('packages/orbit-observability/src/integration-loss-journal.ts','infrastructure');
 reviewedRoles.set('packages/orbit-core/src/plugins/trello/trello.plugin.ts','declarations');
 reviewedRoles.set('packages/orbit-core/src/plugins/ai/ai.plugin.ts','adapters');
@@ -297,13 +306,53 @@ for(const path of [
   'packages/orbit-cards/src/workspace-cards.plugin.ts',
   'packages/orbit-prompts/src/prompts.plugin.ts',
 ])reviewedRoles.set(path,'declarations');
+reviewedRoles.set('packages/orbit-core/src/boards/board-membership.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/api/access.guard.ts','api');
+reviewedRoles.set('packages/orbit-core/src/plugins/records/rules.ts','adapters');
 reviewedRoles.set('packages/orbit-core/src/execution/knowledge-observations.ts','infrastructure');
 reviewedRoles.set('packages/orbit-core/src/execution/knowledge-runtime.ts','adapters');
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-run-repository.ts','infrastructure');
+reviewedRoles.set('packages/orbit-prompts/src/card-prompt-run-port.ts','ports');
+reviewedRoles.set('packages/orbit-prompts/src/card-prompt-execution.ts','application');
+reviewedRoles.set('packages/orbit-prompts/src/card-prompt-collaboration.ts','application');
+reviewedRoles.set('packages/orbit-cards/src/card-type-policy.ts','domain');
+reviewedRoles.set('packages/orbit-cards/src/card-types-host.ts','adapters');
+reviewedRoles.set('packages/orbit-cards/src/card-types.controller.ts','api');
+reviewedRoles.set('packages/orbit-cards/src/api/card-links.controller.ts','api');
+reviewedRoles.set('packages/orbit-cards/src/cards-dependencies.ts','adapters');
+reviewedRoles.set('packages/orbit-cards/src/cards-succession.ts','adapters');
+// Plugin contributions and registration remain at the compatibility entry points.
+reviewedRoles.set('packages/orbit-core/src/plugins/cms.plugin.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/plugins/card-layouts.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/mail/mail.service.ts','adapters');
+reviewedRoles.set('packages/orbit-cards/src/card-types-base.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/plugins/ai/queue-management.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/plugins/board-views/board-views.service.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/plugins/board-views/board-views.controller.ts','api');
+reviewedRoles.set('packages/orbit-core/src/plugins/board-views/board-views.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/plugins/vault/vault.service.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/plugins/labels/labels.service.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/plugins/labels/labels.controller.ts','api');
+reviewedRoles.set('packages/orbit-core/src/plugins/labels/labels.manager.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/access/management.service.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/access/management.controller.ts','api');
+reviewedRoles.set('packages/orbit-core/src/access/management.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/plugins/plugin-lifecycle.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/plugins/plugin-settings.ts','adapters');
+// Compatibility barrels contain only reexports; declarations bind application use cases.
+for(const path of ['dropbox/dropbox.plugin.ts','github/github.plugin.ts','plugins/webhooks.ts','plugins/notifications.ts','workspaces/workspace-branding.ts','workspaces/workspaces.plugin.ts','plugins/ai/card-service.ts','cloudflare-tunnel/cloudflare-tunnel.plugin.ts','delivery/runner.ts','access/auth-lifecycle.ts','access/auth-email-change.ts','access/mfa.ts','access/social-login.ts','prompt-sessions.ts','card-extensions.ts','access/access-engine.ts','features.ts'])reviewedRoles.set(`packages/orbit-core/src/${path}`,'adapters');
+for(const path of ['dropbox/dropbox.definition.ts','github/github.definition.ts','plugins/webhooks.definition.ts','workspaces/workspace-branding.definition.ts','workspaces/workspaces.definition.ts','cloudflare-tunnel/cloudflare-tunnel.definition.ts'])reviewedRoles.set(`packages/orbit-core/src/${path}`,'declarations');
+reviewedRoles.set('packages/orbit-core/src/plugins/plugin-settings.service.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/plugins/plugin-settings.controller.ts','api');
+reviewedRoles.set('packages/orbit-core/src/execution/editorial-plugin-settings-orchestration.ts','adapters');
+reviewedRoles.set('packages/orbit-cards/src/workspace-reconciliation-label-policy.ts','domain');
+reviewedRoles.set('packages/orbit-cards/src/workspace-reconciliation-labels.ts','adapters');
 // Responsibilities reviewed from the source declarations, imports and implementation.
 for(const path of [
   "forge/app/apps/api/src/plugins/codex-ide/forge-gateway.ts",
   "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
+  "forge/app/apps/api/src/plugins/codex-ide/project-map.ts",
   "forge/app/apps/api/src/plugins/external-project-spider/operations-auth.ts",
   "forge/app/apps/api/src/product-observability-client.ts",
   "packages/orbit-core/src/alexa-orbit/alexa-orbit.plugin.ts",
@@ -532,8 +581,14 @@ reviewedRoles.set('products/gastro-oceanica/app/apps/api/src/gastro-clinic-calen
 reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-operational-events.ts','adapters');
 reviewedRoles.set('packages/orbit-core/src/execution/context-bridge-host.ts','adapters');
 reviewedRoles.set('packages/orbit-core/src/execution/knowledge-record-host.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/execution/config.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/execution/security.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/execution/provider-process.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/branding.ts','api');
+reviewedRoles.set('packages/orbit-core/src/env-settings.ts','api');
+reviewedRoles.set('packages/orbit-core/src/alexa-orbit/model.ts','adapters');
 reviewedRoles.set('packages/orbit-core/src/alexa-orbit/interpretation.ts','adapters');
-reviewedRoles.set('packages/orbit-core/src/tool-diagnostics.ts','application');
+reviewedRoles.set('packages/orbit-core/src/tool-diagnostics.ts','adapters');
 reviewedRoles.set('workspace/app/apps/api/src/plugins/environment-management/runtime/model.ts','infrastructure');
 reviewedRoles.set('forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts','domain');
 reviewedRoles.set('workspace/app/apps/api/src/architecture-run-owner.ts','adapters');

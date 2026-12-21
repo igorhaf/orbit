@@ -1,0 +1,712 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T08:58:44.741134+00:00",
+  "coreSourceVersion": "1.19.255",
+  "localToolsVersion": "1.1.3",
+  "baseline": "d2c63cd9",
+  "sources": [
+    {
+      "path": "tools/orbit/diff-analysis.mjs",
+      "sha256": "0db54e6db371e6c14f91b1798803cd2b912cd4566b6d16adc5565a5855a1cc9f"
+    },
+    {
+      "path": "tools/orbit/diff-analysis.test.mjs",
+      "sha256": "b7a45bc8db29c7654ffcc39fa0db87e3b58b0b56c9460ffeea718e08628b9af3"
+    },
+    {
+      "path": "tools/orbit/architecture-observation.mjs",
+      "sha256": "b2ec9bb5356f96aa00fc7c62adf5b989d635d84e409c8adee7419c8cff7dac6b"
+    },
+    {
+      "path": "tools/orbit/architecture-observation.test.mjs",
+      "sha256": "8a374a82c13a9e88e8680f4cba088379b51f95666b698b8cd4d27907d20d665a"
+    },
+    {
+      "path": "tools/orbit/architecture/component-metadata.mjs",
+      "sha256": "c2cb5baf3288a3700b2a288fa50959750a720b3c31b0ce07bbfc1df4798f7774"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-operations.ts",
+      "sha256": "5bf20c2c01e0140cb74c019efc4a66000680ec9822b4b5db523bbcb9899774ac"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-operations.spec.ts",
+      "sha256": "5d1d7e3dfabcfc77f61ffd7e0a7ac9af3b4ad475924b103e346f33c560cf6c75"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.spec.ts",
+      "sha256": "c5bbb20816983b410b08933b0570b88a5e86204bfb694ac2de05c5d01f78a6e7"
+    },
+    {
+      "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
+      "sha256": "36deaa53ed726b5e0af1f4b78c9591220ecc76b0c672afe6ea3ab81020849938"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "sha256": "1e9ae69592b548ea895688b7b473175ec7dad8077c5dcbf52f727c21068a62bc"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
+      "sha256": "3ddd9057c73a7234b020abb8a3d52da3b718f2db4e14e98351f4577b79f30b97"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/security.ts",
+      "sha256": "b1a49c608b64db716a35240744e3bcfa9fb8e810a8d346f2963a0776be02d301"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
+      "sha256": "272408dd8bbaa063fd8bdafdf7fd5553046a4bc172a993f6fb377a52978489b3"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/workspace-run-repository.spec.ts",
+      "sha256": "fd9d0d96d501d299e30bd95a93ad94d1d680c6e5ce175e8fd892ba0dfaa51e78"
+    },
+    {
+      "path": "tools/orbit/catalog.mjs",
+      "sha256": "6ef9def1e136a4fd4b3dd8a84c3535d98e5af02ad4271681245269f05af4cbc5"
+    },
+    {
+      "path": "tools/orbit/catalog.test.mjs",
+      "sha256": "01184e6d51efd71d85929ba87257602e19ff8fdb16fa9a51b11f8a26d6b1f7ce"
+    },
+    {
+      "path": "tools/orbit/core-environment.mjs",
+      "sha256": "005fda3ef080af2e81f9fd5e6d4eeb12859a1627933320b2dff4eb86c7d66856"
+    },
+    {
+      "path": "packages/orbit-core/src/ports/editorial-authorization-generation.ts",
+      "sha256": "eef75b98c14283e03450756f085e6fb0232e1b7840a179bee946e16541978a09"
+    },
+    {
+      "path": "orbit.workspace.json",
+      "sha256": "e828c036cc2b3fa24dc2ec18f9eba7f885b1cc2008e5ecaa534d634946287486"
+    },
+    {
+      "path": "packages/orbit-core/package.json",
+      "sha256": "ea24b1a9a69f6bf248e047f5c6766af78c3e589b68f1df710c70c7e93db90d82"
+    }
+  ],
+  "comparison": {
+    "scope": [
+      "packages/orbit-core/src/application/board-membership.ts",
+      "packages/orbit-core/src/boards/board-membership.ts",
+      "packages/orbit-core/src/domain/board-sharing.ts",
+      "packages/orbit-core/src/domain/record-rules.ts",
+      "packages/orbit-core/src/infrastructure/board-membership-store.ts",
+      "packages/orbit-core/src/plugins/records/rules.ts",
+      "packages/orbit-core/src/ports/board-membership.ts"
+    ],
+    "priorReviewGroups": 82,
+    "currentReviewGroups": 70,
+    "relocationGroups": 12,
+    "relocationReviewSites": 24,
+    "reviewRequired": 82,
+    "proved": 0,
+    "reviewReductionPercent": 14.63,
+    "basis": "observed same seven changed sources relative to same Git baseline; count of review groups, not measured token savings"
+  },
+  "liveObservation": {
+    "status": "recorded",
+    "eventId": "899b6972-f64a-4ec9-9de1-a69eb5b00404",
+    "observation": {
+      "schemaVersion": 1,
+      "eventId": "899b6972-f64a-4ec9-9de1-a69eb5b00404",
+      "durationMs": 2910,
+      "component": "da",
+      "phase": "semantic_impact_analyzed",
+      "status": "recorded",
+      "runtimeId": null,
+      "referenceHash": "5ec27afb3b0231ccc853e9381b59c544c190d6bab4b296f2734753cec19a2945",
+      "counters": {
+        "changedFiles": 7,
+        "impactedFiles": 115,
+        "affectedRuntimes": 4,
+        "affectedPluginReferences": 11,
+        "recommendedChecks": 9,
+        "unknownFiles": 0,
+        "changedSymbols": 84,
+        "contractChanges": 56,
+        "implementationChanges": 82,
+        "structuralUnavailable": 0,
+        "changedMigrations": 0,
+        "projectedFiles": 68,
+        "unitTests": 32,
+        "integrationTests": 6,
+        "browserTests": 0,
+        "toolingTests": 0,
+        "classifiedBehaviorChanges": 47,
+        "unclassifiedBehaviorChanges": 35,
+        "conditionChanges": 32,
+        "returnChanges": 34,
+        "errorHandlingChanges": 9,
+        "callChanges": 46,
+        "assignmentChanges": 36,
+        "asyncControlChanges": 12,
+        "semanticResolvedSymbols": 0,
+        "semanticEquivalentSymbols": 0,
+        "semanticChangedSymbols": 0,
+        "semanticReviewRequired": 82,
+        "semanticGuardProofs": 0,
+        "semanticPartitionCases": 0,
+        "semanticEvaluatedCases": 0,
+        "semanticReviewGroups": 70,
+        "semanticAvoidedReviews": 12,
+        "structuralPairsParsed": 7,
+        "structuralPairsReused": 0,
+        "cliCpuUserMicros": 4050847,
+        "cliCpuSystemMicros": 319247,
+        "cliFilesystemInputs": 0,
+        "cliFilesystemOutputs": 184,
+        "cliPeakRssKiB": 324060,
+        "pceDependencyEdges": 108,
+        "pceKnowledgeConflicts": 3,
+        "semanticRelocationGroups": 12,
+        "semanticRelocationReviewSites": 24
+      }
+    }
+  },
+  "signedOam": {
+    "status": "available",
+    "event": {
+      "id": "forge_architecture:899b6972-f64a-4ec9-9de1-a69eb5b00404",
+      "agent": null,
+      "model": null,
+      "phase": "semantic_impact_analyzed",
+      "effort": null,
+      "run_id": null,
+      "status": "recorded",
+      "attempt": null,
+      "card_id": null,
+      "product": "forge",
+      "step_id": null,
+      "component": "da",
+      "exit_code": null,
+      "project_id": null,
+      "duration_ms": 2910,
+      "observed_at": "2026-12-20T05:54:03.802618-03:00",
+      "card_revision": null
+    },
+    "metrics": [
+      {
+        "semanticRelocationGroups": {
+          "sum": 12,
+          "known": 1,
+          "latest": 12,
+          "latestAt": "2026-12-20T05:54:03.802618-03:00"
+        },
+        "semanticRelocationReviewSites": {
+          "sum": 24,
+          "known": 1,
+          "latest": 24,
+          "latestAt": "2026-12-20T05:54:03.802618-03:00"
+        }
+      }
+    ]
+  },
+  "localTool": {
+    "status": "passed",
+    "toolVersion": "1.1.3",
+    "resultBytes": 7132,
+    "durationMs": 9307,
+    "semanticAnalysis": {
+      "proved": 0,
+      "equivalent": 0,
+      "expanded": 0,
+      "narrowed": 0,
+      "mixed": 0,
+      "outputChanged": 0,
+      "reviewRequired": 82,
+      "guardProofs": 0,
+      "partitionCases": 0,
+      "evaluatedCases": 0,
+      "reviewGroups": 70,
+      "avoidedReviews": 12,
+      "relocationGroups": 12,
+      "relocationReviewSites": 24,
+      "parsedPairs": 7,
+      "reusedPairs": 0
+    },
+    "semanticReview": {
+      "groups": 70,
+      "reviewRequired": 82,
+      "avoidedReviews": 12,
+      "relocationGroups": 12,
+      "relocationReviewSites": 24,
+      "entries": [
+        {
+          "paths": [
+            "packages/orbit-core/src/boards/board-membership.ts",
+            "packages/orbit-core/src/infrastructure/board-membership-store.ts"
+          ],
+          "symbol": "BoardMembershipDatabase",
+          "kind": "TypeAliasDeclaration",
+          "reason": "relocation-context-review",
+          "behavior": [],
+          "beforeLines": [
+            8
+          ],
+          "beforeEndLines": [
+            8
+          ],
+          "afterLines": [
+            8
+          ],
+          "afterEndLines": [
+            8
+          ],
+          "relocation": {
+            "id": "8f2c087e86d95a68999b3a9c46cd0169a2a1af481ccb068876bf56632dc3aa3f",
+            "basis": "exact-named-declaration",
+            "status": "candidate",
+            "requiresBindingReview": true,
+            "source": {
+              "paths": [
+                "packages/orbit-core/src/boards/board-membership.ts"
+              ],
+              "lines": [
+                8
+              ],
+              "endLines": [
+                8
+              ],
+              "pathCount": 1
+            },
+            "destination": {
+              "paths": [
+                "packages/orbit-core/src/infrastructure/board-membership-store.ts"
+              ],
+              "lines": [
+                8
+              ],
+              "endLines": [
+                8
+              ],
+              "pathCount": 1
+            }
+          },
+          "pathCount": 2
+        },
+        {
+          "paths": [
+            "packages/orbit-core/src/boards/board-membership.ts",
+            "packages/orbit-core/src/ports/board-membership.ts"
+          ],
+          "symbol": "BoardMembershipRemovalResult",
+          "kind": "TypeAliasDeclaration",
+          "reason": "relocation-context-review",
+          "behavior": [],
+          "beforeLines": [
+            14
+          ],
+          "beforeEndLines": [
+            16
+          ],
+          "afterLines": [
+            7
+          ],
+          "afterEndLines": [
+            9
+          ],
+          "relocation": {
+            "id": "1c7582453b0c24f94fdb5c4761c7e0e2d21d5dc47a95fb95249911c2dbd4c183",
+            "basis": "exact-named-declaration",
+            "status": "candidate",
+            "requiresBindingReview": true,
+            "source": {
+              "paths": [
+                "packages/orbit-core/src/boards/board-membership.ts"
+              ],
+              "lines": [
+                14
+              ],
+              "endLines": [
+                16
+              ],
+              "pathCount": 1
+            },
+            "destination": {
+              "paths": [
+                "packages/orbit-core/src/ports/board-membership.ts"
+              ],
+              "lines": [
+                7
+              ],
+              "endLines": [
+                9
+              ],
+              "pathCount": 1
+            }
+          },
+          "pathCount": 2
+        },
+        {
+          "paths": [
+            "packages/orbit-core/src/boards/board-membership.ts",
+            "packages/orbit-core/src/infrastructure/board-membership-store.ts"
+          ],
+          "symbol": "Row",
+          "kind": "TypeAliasDeclaration",
+          "reason": "relocation-context-review",
+          "behavior": [],
+          "beforeLines": [
+            1
+          ],
+          "beforeEndLines": [
+            1
+          ],
+          "afterLines": [
+            3
+          ],
+          "afterEndLines": [
+            3
+          ],
+          "relocation": {
+            "id": "75c8c0cd2047d8125a92ff63f60629c35a5645cb2edd27e0e9e782efe19b86e7",
+            "basis": "exact-named-declaration",
+            "status": "candidate",
+            "requiresBindingReview": true,
+            "source": {
+              "paths": [
+                "packages/orbit-core/src/boards/board-membership.ts"
+              ],
+              "lines": [
+                1
+              ],
+              "endLines": [
+                1
+              ],
+              "pathCount": 1
+            },
+            "destination": {
+              "paths": [
+                "packages/orbit-core/src/infrastructure/board-membership-store.ts"
+              ],
+              "lines": [
+                3
+              ],
+              "endLines": [
+                3
+              ],
+              "pathCount": 1
+            }
+          },
+          "pathCount": 2
+        },
+        {
+          "paths": [
+            "packages/orbit-core/src/plugins/records/rules.ts",
+            "packages/orbit-core/src/domain/record-rules.ts"
+          ],
+          "symbol": "Payload",
+          "kind": "TypeAliasDeclaration",
+          "reason": "relocation-context-review",
+          "behavior": [],
+          "beforeLines": [
+            5
+          ],
+          "beforeEndLines": [
+            5
+          ],
+          "afterLines": [
+            3
+          ],
+          "afterEndLines": [
+            3
+          ],
+          "relocation": {
+            "id": "c7089c263c763be69bc7f6f3cf2ff51401e92445632dd5d71bde4795eb443c90",
+            "basis": "exact-named-declaration",
+            "status": "candidate",
+            "requiresBindingReview": true,
+            "source": {
+              "paths": [
+                "packages/orbit-core/src/plugins/records/rules.ts"
+              ],
+              "lines": [
+                5
+              ],
+              "endLines": [
+                5
+              ],
+              "pathCount": 1
+            },
+            "destination": {
+              "paths": [
+                "packages/orbit-core/src/domain/record-rules.ts"
+              ],
+              "lines": [
+                3
+              ],
+              "endLines": [
+                3
+              ],
+              "pathCount": 1
+            }
+          },
+          "pathCount": 2
+        },
+        {
+          "paths": [
+            "packages/orbit-core/src/plugins/records/rules.ts",
+            "packages/orbit-core/src/domain/record-rules.ts"
+          ],
+          "symbol": "assertPayloadFieldsImmutable",
+          "kind": "function",
+          "reason": "relocation-context-review",
+          "behavior": [
+            "conditions",
+            "returns",
+            "calls",
+            "assignments"
+          ],
+          "beforeLines": [
+            29
+          ],
+          "beforeEndLines": [
+            39
+          ],
+          "afterLines": [
+            31
+          ],
+          "afterEndLines": [
+            41
+          ],
+          "relocation": {
+            "id": "a0f4e1580fc525498e85374822a778fddad762cba239ffbb0543611c5b2c4706",
+            "basis": "exact-named-declaration",
+            "status": "candidate",
+            "requiresBindingReview": true,
+            "source": {
+              "paths": [
+                "packages/orbit-core/src/plugins/records/rules.ts"
+              ],
+              "lines": [
+                29
+              ],
+              "endLines": [
+                39
+              ],
+              "pathCount": 1
+            },
+            "destination": {
+              "paths": [
+                "packages/orbit-core/src/domain/record-rules.ts"
+              ],
+              "lines": [
+                31
+              ],
+              "endLines": [
+                41
+              ],
+              "pathCount": 1
+            }
+          },
+          "pathCount": 2
+        },
+        {
+          "paths": [
+            "packages/orbit-core/src/plugins/records/rules.ts",
+            "packages/orbit-core/src/domain/record-rules.ts"
+          ],
+          "symbol": "assertRelatedRecordAllowed",
+          "kind": "function",
+          "reason": "relocation-context-review",
+          "behavior": [
+            "conditions",
+            "returns",
+            "calls",
+            "assignments"
+          ],
+          "beforeLines": [
+            24
+          ],
+          "beforeEndLines": [
+            28
+          ],
+          "afterLines": [
+            26
+          ],
+          "afterEndLines": [
+            30
+          ],
+          "relocation": {
+            "id": "c8b6fccaf16bb1c246e66902b4e9d18f34a96887cc20438712bc498eda20488f",
+            "basis": "exact-named-declaration",
+            "status": "candidate",
+            "requiresBindingReview": true,
+            "source": {
+              "paths": [
+                "packages/orbit-core/src/plugins/records/rules.ts"
+              ],
+              "lines": [
+                24
+              ],
+              "endLines": [
+                28
+              ],
+              "pathCount": 1
+            },
+            "destination": {
+              "paths": [
+                "packages/orbit-core/src/domain/record-rules.ts"
+              ],
+              "lines": [
+                26
+              ],
+              "endLines": [
+                30
+              ],
+              "pathCount": 1
+            }
+          },
+          "pathCount": 2
+        },
+        {
+          "paths": [
+            "packages/orbit-core/src/plugins/records/rules.ts",
+            "packages/orbit-core/src/domain/record-rules.ts"
+          ],
+          "symbol": "assertSemanticValidation",
+          "kind": "function",
+          "reason": "relocation-context-review",
+          "behavior": [
+            "conditions",
+            "returns",
+            "calls",
+            "assignments"
+          ],
+          "beforeLines": [
+            19
+          ],
+          "beforeEndLines": [
+            23
+          ],
+          "afterLines": [
+            21
+          ],
+          "afterEndLines": [
+            25
+          ],
+          "relocation": {
+            "id": "497ac74501135994540c39abff0476351c89d05722d3d2026f742b57edcd86a3",
+            "basis": "exact-named-declaration",
+            "status": "candidate",
+            "requiresBindingReview": true,
+            "source": {
+              "paths": [
+                "packages/orbit-core/src/plugins/records/rules.ts"
+              ],
+              "lines": [
+                19
+              ],
+              "endLines": [
+                23
+              ],
+              "pathCount": 1
+            },
+            "destination": {
+              "paths": [
+                "packages/orbit-core/src/domain/record-rules.ts"
+              ],
+              "lines": [
+                21
+              ],
+              "endLines": [
+                25
+              ],
+              "pathCount": 1
+            }
+          },
+          "pathCount": 2
+        },
+        {
+          "paths": [
+            "packages/orbit-core/src/plugins/records/rules.ts",
+            "packages/orbit-core/src/domain/record-rules.ts"
+          ],
+          "symbol": "deadlineDueAt",
+          "kind": "function",
+          "reason": "relocation-context-review",
+          "behavior": [
+            "conditions",
+            "returns",
+            "calls"
+          ],
+          "beforeLines": [
+            165
+          ],
+          "beforeEndLines": [
+            174
+          ],
+          "afterLines": [
+            132
+          ],
+          "afterEndLines": [
+            141
+          ],
+          "relocation": {
+            "id": "8cceedc34b84e8b23d15ccc00761a5a50e73965b505c82e8da48690b120344cf",
+            "basis": "exact-named-declaration",
+            "status": "candidate",
+            "requiresBindingReview": true,
+            "source": {
+              "paths": [
+                "packages/orbit-core/src/plugins/records/rules.ts"
+              ],
+              "lines": [
+                165
+              ],
+              "endLines": [
+                174
+              ],
+              "pathCount": 1
+            },
+            "destination": {
+              "paths": [
+                "packages/orbit-core/src/domain/record-rules.ts"
+              ],
+              "lines": [
+                132
+              ],
+              "endLines": [
+                141
+              ],
+              "pathCount": 1
+            }
+          },
+          "pathCount": 2
+        }
+      ],
+      "truncated": true
+    },
+    "verificationStatus": "planned",
+    "validatedVersion": "1.19.254"
+  },
+  "tests": {
+    "tooling": 23,
+    "runtime": 24,
+    "runtimeSkipped": 1,
+    "isolatedPostgresql": 27,
+    "failed": 0,
+    "importGateTooling": 28,
+    "workspaceWeb": 10
+  },
+  "limitations": [
+    "Relocation candidates require an exact same named declaration and unambiguous source/destination pairs among changed code. Changes of binding, side effects, imports, initialization and callers still require review.",
+    "Class/member relocation and changed signatures remain outside matching.",
+    "Internal validation accepts a bounded list of eight paths while preserving existing single-path support, authorization, receipt limits and read-only remote dispatch.",
+    "No causal token savings are inferred."
+  ],
+  "projectionRecovery": {
+    "symptom": "Workspace API native watch continued its previous process after TypeScript TS2307: missing ../ports/editorial-authorization-generation. Functional catalog live version mismatch exposed the issue.",
+    "cause": "Port excluded from prod mapping even though a shared consumer is projected to prod.",
+    "correction": "Projection now includes prod, Core 1.19.255. Dependency gate rejects unresolved local imports including runtime projections.",
+    "beforeUnresolved": 1,
+    "afterUnresolved": 0,
+    "gate": "passed",
+    "source": "workspace/app/apps/api/src/ports/editorial-authorization-generation.ts",
+    "nativeReload": "Workspace API reloaded by native supervisor; live catalog local-tools 1.1.3 observed.",
+    "workspaceTypecheck": "passed",
+    "rumoTypecheck": "passed"
+  }
+}

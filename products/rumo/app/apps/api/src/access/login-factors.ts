@@ -1,10 +1,10 @@
 import { HttpException } from "@nestjs/common";
 import type { LoginAccount } from "./login-attempts";
 
-type LoginIdentity = Pick<LoginAccount, "id" | "email" | "mfa_enabled">;
+type LoginIdentity = Pick<LoginAccount, "id" | "email" | "mfa_enabled" | "session_version">;
 type MfaLogin<Account extends LoginIdentity> = {
   completeChallenge(challengeId: unknown, code: unknown, purpose: "login"): Promise<Account | null>;
-  requestLogin(userId: string): Promise<{ challenge_id: string; email_hint: string }>;
+  requestLogin(userId: string, expectedSessionVersion: number): Promise<{ challenge_id: string; email_hint: string }>;
 };
 
 export type LoginResolution<Account extends LoginIdentity> =
@@ -32,6 +32,6 @@ export async function resolveLoginFactors<PasswordAccount extends LoginIdentity,
   // of clearing after password verification and before sending the challenge.
   await onAuthenticationSuccess?.(account);
   if (account.mfa_enabled && !challenge)
-    return { kind: "challenge", email: account.email, challenge: await mfa.requestLogin(account.id) };
+    return { kind: "challenge", email: account.email, challenge: await mfa.requestLogin(account.id,account.session_version) };
   return { kind: "account", account };
 }

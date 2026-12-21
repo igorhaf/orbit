@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "baseline": "d2c63cd9",
+  "sources": {
+    "tools/orbit/diff-analysis.mjs": "bd9ea0be76d0c2e6021f099b0a8d5677a11cd6f0aa69c09d0795a625eeb3bbed",
+    "tools/orbit/diff-module-targets.mjs": "5c1665572f850f0c56c0d3c5640535f04013807698d914a992a1797dfbac551c",
+    "tools/orbit/diff-analysis.test.mjs": "15ae30da83ccaaa623b2b166f1c79d2a429bed06a9d101d5b9d6566923943677",
+    "tools/orbit/architecture-observation.mjs": "3b6573556a29dde09d6fb2acf97aa6254241bcb087a60cbe5f51d0edf73cf768",
+    "forge/app/apps/api/src/architecture-operations.ts": "33c0c7df83e493fecbaf977148a6af800334462eb496c7a902242b9fb91e2515",
+    "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts": "644a7d8139481867b58f11e890d7ec3b2dd136e34816256625c141ae0818cdeb"
+  },
+  "command": "node --test tools/orbit/diff-analysis.test.mjs",
+  "passed": 15,
+  "failed": 0,
+  "fixture": "Git temporário. Duas fachadas idênticas, uma função de origem alterada através de alias e export default, um ciclo, uma referência a diretório sensível e uma cadeia profunda.",
+  "expectedAndObserved": {
+    "identicalContentAliases": 4,
+    "changedOriginAliases": 1,
+    "namedReexportSites": 2,
+    "reexportCycleSites": 2,
+    "reexportLimitedSites": 2,
+    "unconfirmedExportSites": 6,
+    "proved": 0
+  },
+  "scope": "Comparação do conteúdo dos módulos de origem e dos nomes declarados. Leitura Git em lote por profundidade, reúso de blobs por ID e de análises por extensão e hash. Até oito saltos, 256 alvos, 8 MB e 1024 consultas, compartilhados pelos dois lados.",
+  "limitations": "Sem execução de módulos, resolução de pacotes ou prova de equivalência de comportamento. Namespaces, reexportações genéricas e caminhos inseguros ficam sem confirmação.",
+  "oamCounters": [
+    "semanticModuleNamedReexportSites",
+    "semanticModuleReexportCycleSites",
+    "semanticModuleReexportLimitedSites",
+    "semanticModuleChangedOriginAliases",
+    "semanticModuleReexportTargetsRead"
+  ]
+}

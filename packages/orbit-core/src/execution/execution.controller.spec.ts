@@ -4,6 +4,7 @@ import { ForbiddenException } from '@nestjs/common';
 import { orbitContextRuntime } from '../orbit-architecture';
 import { CardExecutionController } from './execution.controller';
 import { CardExecutionService } from './execution.service';
+import { composeExecutionHostOperations } from './host-adapters';
 import { canExecuteCodeLocally, canUseAiCodeDevelopment } from './runtime-code-policy';
 
 test('code execution HTTP routes reject product runtimes before actor or service access', t => {
@@ -40,6 +41,8 @@ test('worker rejects local code execution outside Forge before accessing depende
   skip: canExecuteCodeLocally(orbitContextRuntime),
 }, async () => {
   const worker = Object.create(CardExecutionService.prototype) as CardExecutionService;
+  const database = new Proxy({}, { get: () => assert.fail('Worker accessed the database before rejecting local execution') });
+  Object.assign(worker, { hostOperations: composeExecutionHostOperations(database as never) });
   for (const dependency of ['controllers', 'db', 'runs', 'layouts', 'executors']) {
     Object.defineProperty(worker, dependency, {
       get: () => assert.fail(`Worker accessed ${dependency} before rejecting local execution`),

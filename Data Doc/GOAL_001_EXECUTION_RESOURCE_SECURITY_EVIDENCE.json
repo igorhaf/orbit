@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-20T09:35:47.303118+00:00",
+  "baseline": {
+    "branch": "main",
+    "head": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+    "workingTree": "preexisting local changes preserved",
+    "core": "1.19.264",
+    "prompts": "1.0.53"
+  },
+  "scope": "§4, §46 — security resource policy, filesystem adapter, redaction host, application ports and prompt compiler",
+  "initialRolePreview": {
+    "violations": 39,
+    "groups": [
+      "agent-resolution",
+      "context-builder",
+      "execution-recovery",
+      "execution.service",
+      "knowledge-host",
+      "project-registry",
+      "tool-diagnostics",
+      "card-prompt-context"
+    ],
+    "basis": "after classifying the compatibility facade as adapters, before dependency inversion"
+  },
+  "finalArchitecture": {
+    "remainingGroups": 80,
+    "remainingPhysicalSources": 256,
+    "classified": 4396,
+    "nodes": 4652,
+    "cycleGate": "passed",
+    "boundaryGate": "passed",
+    "importGate": "passed",
+    "violations": 0,
+    "unresolvedLocal": 0
+  },
+  "tests": {
+    "focused": {
+      "total": 110,
+      "passed": 109,
+      "failed": 0,
+      "skipped": 1,
+      "runtime": "Forge",
+      "tmpdir": "/var/tmp"
+    },
+    "forgeTypecheck": "passed",
+    "earlierFixtureFailure": "/tmp contains an unrelated .git marker. Bridge intentionally refused unverified ancestry. Corrected by using /var/tmp. The transient cycle from importing the aggregate host contract in ProjectRegistry was eliminated by the standalone security port and composition token."
+  },
+  "sourceHashes": [
+    {
+      "path": "packages/orbit-core/src/domain/execution-resource-policy.ts",
+      "sha256": "f35b12f4717e263ae698fd003511faa23c169112c880593fc2e1af67ce132391"
+    },
+    {
+      "path": "packages/orbit-core/src/infrastructure/execution-resource-files.ts",
+      "sha256": "71dad10d1bc55870787b0fec13eb0ef1ee5c914fa82b7d10390272a2ced355b6"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/execution-secret-redaction.ts",
+      "sha256": "53160ea7fd7a48e271b1b44cf3df6e60cb953e236ba76c2c0ecfc81b4c649aa0"
+    },
+    {
+      "path": "packages/orbit-core/src/ports/execution-resource-security.ts",
+      "sha256": "d5ccdfca85fd1c2a762cbecf3eb1828bc6eeb27b803170acf44b4fbaeb3d701b"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/security.ts",
+      "sha256": "27a4c2f51cb342c45746492d9211d55ccddadc90dc154fad2c92a59b2a587039"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/host-operations.ts",
+      "sha256": "ca51c730123360272803800e222956089ed042084e7004a5f78a25c222b87ffb"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/host-adapters.ts",
+      "sha256": "ff319a28fdc36b589f1ba162bf27d84a8df440d2d014b9d2048b2c24b11dae42"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/agent-resolution.ts",
+      "sha256": "d6853a84c91b6d8b478a0ecbab435855c295470c2b104a3440f17ab14f2ea703"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-builder.ts",
+      "sha256": "fd276321bc59c600b46634202b87dc532bef8a3eafd5d5e96d499d9f2383d8d7"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "sha256": "4bdeed4fca6b81b7fdb5b68b05b62856d2862f64791538c7ff02bf38a2b2057b"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/project-registry.ts",
+      "sha256": "b0cbdef61c60cf1f47ad408343eb37be134632cf4b8c4586267cbcdc41e0b7be"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+      "sha256": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b"
+    },
+    {
+      "path": "packages/orbit-core/src/application/tool-diagnostics.ts",
+      "sha256": "44b80088957554ea68544960fe5fac7df441f42d680956fdc0069ace6e60847f"
+    },
+    {
+      "path": "packages/orbit-core/src/tool-diagnostics.ts",
+      "sha256": "c1e5e30652702d1579e44ea00d77c886d3e7dc46ac09d9001bb344a15413383b"
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-context.ts",
+      "sha256": "3a5d4af636cb9621da780fcd8701130dea70faf94a8a75b65bc2df0ce037ba21"
+    }
+  ],
+  "limitations": [
+    "Historical real MCP tool invocation remains pending.",
+    "The remaining 80 source groups require independent architectural analysis.",
+    "No alteration to existing resource-path and secret-redaction policy semantics."
+  ]
+}

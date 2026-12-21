@@ -1,5 +1,5 @@
 import {OrbitEmbeddingsService,ORBIT_LOCAL_EMBEDDING_MODEL,localEmbeddingModel} from '../plugins/ai/embeddings';
-import {cosineSimilarity} from '../plugins/ai/knowledge-retrieval';
+import {cosineSimilarity} from '../domain/knowledge-ranking';
 import {hashContextValue,type ContextManifestIdentity} from './context-manifest';
 import {redactContext} from './security';
 import type {KnowledgeSemanticCandidates} from './knowledge-semantics';

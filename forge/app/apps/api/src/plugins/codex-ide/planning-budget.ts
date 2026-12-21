@@ -57,6 +57,8 @@ export class PlanningBudget {
   readonly inputEstimate:number;
   private plan:TokenBudgetPlan|null=null;
   private latest:InteractiveThreadUsage|null=null;
+  private earlyTotals=new Map<string,{latest:InteractiveThreadUsage|null;uncertain:boolean}>();
+  private earlyOverflow=false;
   private uncertain=false;
   private state:AssistanceBudgetReceipt['state']='rejected_before_dispatch';
   private turnId:string|null=null;
@@ -83,8 +85,36 @@ export class PlanningBudget {
   }
 
   observe(turnId:string,raw:unknown):'ignored'|'observed'|'interrupt'{
-    if(this.turnId!==turnId||this.state==='rejected_before_dispatch')return 'ignored';
+    if(this.state==='rejected_before_dispatch')return 'ignored';
     const next=planningProviderTotal(raw);
+    if(!this.turnId&&this.state==='planned'){
+      // Notifications can precede the turn/start acknowledgement. Retain only
+      // bounded numeric totals until the provider confirms the actual turn ID.
+      if(!/^[a-zA-Z0-9_-]{1,200}$/.test(turnId))return 'ignored';
+      if(!this.earlyTotals.has(turnId)&&this.earlyTotals.size>=4){this.earlyOverflow=true;return 'ignored';}
+      const pending=this.earlyTotals.get(turnId)??{latest:null,uncertain:false};
+      if(!next||(pending.latest&&!subtract(next,pending.latest))||(this.baseline&&!subtract(next,this.baseline)))pending.uncertain=true;
+      else pending.latest=next;
+      this.earlyTotals.set(turnId,pending);
+      return 'ignored';
+    }
+    if(this.turnId!==turnId)return 'ignored';
+    return this.applyTotal(next);
+  }
+
+  consumeEarlyTotals():'ignored'|'observed'|'interrupt'{
+    if(!this.turnId)return 'ignored';
+    const pending=this.earlyTotals.get(this.turnId);
+    this.earlyTotals.clear();
+    const uncertain=this.earlyOverflow||Boolean(pending?.uncertain);
+    this.earlyOverflow=false;
+    const newlyUncertain=uncertain&&!this.uncertain;
+    this.uncertain ||= uncertain;
+    const result=pending?.latest?this.applyTotal(pending.latest):'ignored';
+    return result==='ignored'&&newlyUncertain?'observed':result;
+  }
+
+  private applyTotal(next:InteractiveThreadUsage|null):'ignored'|'observed'|'interrupt'{
     if(!next||(this.latest&&!subtract(next,this.latest))||(this.baseline&&!subtract(next,this.baseline))){
       if(this.uncertain)return 'ignored';
       this.uncertain=true;return 'observed';

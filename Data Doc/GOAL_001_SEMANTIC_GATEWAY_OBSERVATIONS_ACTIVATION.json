@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T11:49:26.344488+00:00",
+  "implementationEvidence": "Data Doc/GOAL_001_SEMANTIC_GATEWAY_OBSERVATIONS_EVIDENCE.json",
+  "ownership": {
+    "reviewed": 46,
+    "pending": []
+  },
+  "coreGate": {
+    "status": "passed",
+    "commands": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-architecture-cycles",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "telemetry": {
+      "status": "recorded",
+      "eventId": "620a8558-53df-4977-9c16-837f78a50372",
+      "observation": {
+        "schemaVersion": 1,
+        "eventId": "620a8558-53df-4977-9c16-837f78a50372",
+        "durationMs": 86566,
+        "component": "validation",
+        "phase": "core_validation_observed",
+        "status": "recorded",
+        "runtimeId": null,
+        "referenceHash": "5a937756f8614a41a6746a93b4eda0a0e56217f3a702fafdb0433c6b6892f9ac",
+        "counters": {
+          "validationChecksPlanned": 7,
+          "validationChecksExecuted": 7,
+          "validationChecksPassed": 7,
+          "validationChecksFailed": 0,
+          "validationChecksCached": 0,
+          "validationChecksBlocked": 0,
+          "validationApprovals": 1,
+          "validationFailures": 0,
+          "validationImpediments": 0,
+          "cliCpuUserMicros": 2455145,
+          "cliCpuSystemMicros": 281195,
+          "cliFilesystemInputs": 0,
+          "cliFilesystemOutputs": 8,
+          "cliPeakRssKiB": 337840
+        }
+      }
+    },
+    "testCounts": {
+      "passed": 604,
+      "failed": 0,
+      "skipped": 4
+    },
+    "firstGate": "Core passou antes da correção da federação; reexecutado após ampliar a política de componentes."
+  },
+  "dsr": {
+    "spec": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V69.json",
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "discrepancies": []
+  },
+  "signedOam": {
+    "ok": true,
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "registryCoverage": {
+      "nodes": 148,
+      "nodesWithDeclaredEventBindings": 66,
+      "nodesWithObservedBoundEvents": 32,
+      "relations": 286,
+      "relationsWithInstrumentedReceipts": 9,
+      "relationsWithObservedReceipts": 7
+    },
+    "realLocalEmbeddingObservations": [
+      {
+        "product": "forge",
+        "component": "embedding_local",
+        "buckets": 1,
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 1,
+        "averageDurationMs": 6632
+      },
+      {
+        "product": "workspace",
+        "component": "embedding_local",
+        "buckets": 1,
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 1,
+        "averageDurationMs": 406
+      },
+      {
+        "product": "rumo",
+        "component": "embedding_local",
+        "buckets": 1,
+        "events": 1,
+        "failures": 0,
+        "knownDurations": 1,
+        "averageDurationMs": 148
+      }
+    ],
+    "diagnosticReceiptVerified": true
+  },
+  "inventory": {
+    "nodes": 4903,
+    "sourceSites": 198,
+    "distinctSources": 65,
+    "cycles": 0,
+    "unresolvedLocalCount": 0,
+    "boundaryGate": "passed"
+  },
+  "projection": {
+    "nodes": 148,
+    "relations": 286,
+    "views": 25
+  },
+  "functionalCatalog": [
+    {
+      "runtime": "dev",
+      "staleRules": 0,
+      "overviewBytes": 59960
+    },
+    {
+      "runtime": "prod",
+      "staleRules": 0,
+      "overviewBytes": 43638
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "staleRules": 0,
+      "overviewBytes": 36905
+    },
+    {
+      "runtime": "rumo",
+      "staleRules": 0,
+      "overviewBytes": 33645
+    }
+  ],
+  "limitations": [
+    "As consultas reais ao provedor local foram diagnósticas e usaram texto sintético; a IA Gastro permaneceu desabilitada.",
+    "Os cenários de OpenAI, Cloudflared e gateways assinados adicionais foram comprovados em fixtures. OAM não estima tokens nem recursos remotos.",
+    "Sem inferência externa paga; permanecem requisitos parciais do Goal."
+  ]
+}

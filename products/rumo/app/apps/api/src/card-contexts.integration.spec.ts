@@ -41,6 +41,14 @@ test('checklist conversion links live context and manual references remain scope
     assert.equal(converted.title,'Implement task');
     assert.equal(converted.description,converted.title);
     assert.equal(await db.one('SELECT id FROM checklist_items WHERE id=$1',[item.id]),null);
+    const appended=await Promise.all([service.addItems(group.id,user,{text:'First\nSecond'}),service.addItems(group.id,user,{text:'Third\nFourth'})]);
+    assert.equal(appended.flat().length,4);
+    const items=await db.query<{id:string;position:number}>('SELECT id,position FROM checklist_items WHERE checklist_id=$1 ORDER BY position',[group.id]);
+    assert.deepEqual(items.map(row=>row.position),[0,1,2,3]);
+    await service.updateItem(items[0].id,user,{position:3});
+    assert.equal((await db.one('SELECT position FROM checklist_items WHERE id=$1',[items[0].id]))!.position,3);
+    await Promise.all([service.updateItem(items[0].id,user,{text:'Edited'}),service.updateItem(items[0].id,user,{completed:true})]);
+    assert.deepEqual(await db.one('SELECT text,completed FROM checklist_items WHERE id=$1',[items[0].id]),{text:'Edited',completed:true});
     assert.deepEqual((await service.contexts(converted.id,user)).selected,[]);
     assert.deepEqual(new Set((await service.contexts(converted.id,user)).inherited.map(row=>row.id)),new Set([parent,reference]));
     assert.equal((await db.one('SELECT parent_card_id FROM structured_view_parents WHERE card_id=$1',[converted.id]))!.parent_card_id,parent);

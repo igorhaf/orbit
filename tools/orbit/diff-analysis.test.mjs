@@ -161,3 +161,282 @@ test('switch dispatch and finite comparisons preserve exact boundaries and absta
   assert.equal(result.semanticReview.groups, 5);
   assert.doesNotMatch(JSON.stringify(result), /private-a|private-b/);
 });
+
+test('unchanged declarations relocated between modules share a review without approving bindings or contracts',t=>{
+  const root=mkdtempSync(resolve(tmpdir(),'orbit-relocation-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});
+  const write=(path,body)=>{const file=resolve(root,path);mkdirSync(dirname(file),{recursive:true});writeFileSync(file,body);};
+  const moved="export function calculate(x:number):number { return lookup(x,'private-binding-fixture'); }";
+  for(const prefix of ['canonical','projection'])write(`${prefix}/old.ts`, `import {lookup} from './old-binding';\n${moved}\nexport function retained(){return false;}`);
+  git('init','--quiet');git('add','.');git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','baseline');
+  for(const prefix of ['canonical','projection']){
+    write(`${prefix}/old.ts`, "export {calculate} from './new';\nexport function retained(){return false;}");
+    write(`${prefix}/new.ts`, `import {lookup} from './new-binding';\n${moved}`);
+  }
+  const result=analyzeStructuralDiff(root,['canonical/old.ts','projection/old.ts','canonical/new.ts','projection/new.ts'],ts);
+  const relocation=result.semanticReview.entries.find(entry=>entry.relocation);
+  assert.equal(result.summary.semanticAnalysis.relocationGroups,1);
+  assert.equal(result.summary.semanticAnalysis.relocationReviewSites,4);
+  assert.equal(relocation.reason,'relocation-context-review');
+  assert.equal(relocation.relocation.requiresBindingReview,true);
+  assert.deepEqual(relocation.relocation.bindingObservation,{status:'lexical-import-observed',sourceImports:1,destinationImports:1,changedImportBindings:1,relativeImportBindings:1,sourceOutsideDeclarations:0,destinationOutsideDeclarations:0,receiverAccess:false});
+  assert.equal(relocation.relocation.source.pathCount,2);
+  assert.equal(relocation.relocation.destination.pathCount,2);
+  assert.deepEqual(relocation.relocation.source.paths,['canonical/old.ts','projection/old.ts']);
+  assert.deepEqual(relocation.relocation.destination.paths,['canonical/new.ts','projection/new.ts']);
+  const changed=result.files.flatMap(row=>row.symbols.filter(symbol=>symbol.name==='calculate'));
+  assert.equal(changed.length,4);
+  assert.ok(changed.every(symbol=>symbol.semantic.status==='review_required'&&symbol.contractChanged&&symbol.relocation.id===relocation.relocation.id));
+  assert.equal(result.summary.semanticAnalysis.proved,0);
+  assert.equal(result.summary.semanticAnalysis.reviewRequired,result.semanticReview.groups+result.semanticReview.avoidedReviews);
+  assert.doesNotMatch(JSON.stringify(result),/private-binding-fixture|old-binding|new-binding/);
+});
+
+test('relocation matching abstains on ambiguous destinations and correlates changed signatures and class members',t=>{
+  const root=mkdtempSync(resolve(tmpdir(),'orbit-relocation-ambiguity-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});
+  const write=(path,body)=>writeFileSync(resolve(root,path),body);
+  const ambiguous='export function ambiguous(x:number){return x+1;}';
+  write('old.ts',`${ambiguous}\nfunction changed(x:number){return x+2;}\nexport class Service{run(){return 1;}}`);
+  git('init','--quiet');git('add','.');git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','baseline');
+  write('old.ts','export const untouched=true;');
+  write('new-a.ts',`${ambiguous}\nexport function changed(x:number){return x+2;}\nexport class Service{run(){return 1;}}`);
+  write('new-b.ts',`${ambiguous}\nexport const different=true;`);
+  const result=analyzeStructuralDiff(root,['old.ts','new-a.ts','new-b.ts'],ts);
+  assert.equal(result.semanticReview.relocationGroups,2);
+  const candidates=result.semanticReview.entries.filter(entry=>entry.relocation).map(entry=>entry.relocation);
+  assert.ok(candidates.some(item=>item.source.symbol==='changed'&&item.basis==='identical-named-body'&&item.signatureChanged));
+  assert.ok(candidates.some(item=>item.source.symbol==='Service.run'&&item.basis==='exact-member-declaration'&&!item.signatureChanged));
+  assert.ok(result.files.flatMap(row=>row.symbols).filter(symbol=>symbol.name==='ambiguous').every(symbol=>!symbol.relocation));
+  assert.equal(result.summary.semanticAnalysis.proved,0);
+});
+
+
+test('member transfer records receiver changes, lexical import bindings and shadowing without leaking module names',t=>{
+  const root=mkdtempSync(resolve(tmpdir(),'orbit-member-relocation-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});
+  const write=(path,body)=>writeFileSync(resolve(root,path),body);
+  write('old.ts',`import { read as lookup, unused as shadow } from './private-before';
+const limit=2;
+export class Old { run(shadow:number){return lookup(shadow)+this.value+limit;} }`);
+  git('init','--quiet');git('add','.');git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','baseline');
+  write('old.ts','export const retained=true;');
+  write('new.ts',`import { read as lookup, unused as shadow } from './private-after';
+const limit=2;
+export class Next { run(shadow:number):number{return lookup(shadow)+this.value+limit;} }`);
+  const result=analyzeStructuralDiff(root,['old.ts','new.ts'],ts);
+  const move=result.semanticReview.entries.find(entry=>entry.relocation?.source.symbol==='Old.run').relocation;
+  assert.equal(move.destination.symbol,'Next.run');assert.equal(move.receiverChanged,true);assert.equal(move.signatureChanged,true);assert.equal(move.basis,'identical-member-body');
+  assert.equal(move.bindingObservation.sourceImports,1);assert.equal(move.bindingObservation.destinationImports,1);assert.equal(move.bindingObservation.changedImportBindings,1);assert.equal(move.bindingObservation.receiverAccess,true);
+  assert.equal(move.bindingObservation.sourceOutsideDeclarations,1);assert.equal(move.bindingObservation.destinationOutsideDeclarations,1);
+  assert.doesNotMatch(JSON.stringify(result),/private-before|private-after/);
+});
+
+
+test('signature-only changes enter semantic review and a body proof cannot approve a changed contract',t=>{
+  const root=mkdtempSync(resolve(tmpdir(),'orbit-signature-relocation-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});
+  const path=resolve(root,'feature.ts');
+  writeFileSync(path,`export function defaults(x:number=1){return x;}
+export function contract(x:boolean):boolean {if(x)return true;return false;}
+export interface API { status: string; }`);
+  git('init','--quiet');git('add','.');git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','baseline');
+  writeFileSync(path,`export function defaults(x:number=2){return x;}
+export function contract(x:boolean): boolean | null {return x;}
+export interface API { status: string | null; }`);
+  const result=analyzeStructuralDiff(root,['feature.ts'],ts);
+  const find=name=>result.files[0].symbols.find(symbol=>symbol.name===name);
+  assert.equal(find('defaults').implementationChanged,false);assert.equal(find('defaults').semantic.reason,'declaration-signature-changed');
+  assert.equal(find('API').semantic.reason,'declaration-signature-changed');
+  assert.equal(find('contract').semantic.status,'review_required');assert.equal(find('contract').semantic.bodyProof.effect,'equivalent');
+  assert.equal(result.summary.semanticAnalysis.proved,0);assert.equal(result.semanticReview.groups,3);
+});
+
+test('relocation target evidence compares both snapshots at every projected site without source disclosure',t=>{
+  const root=mkdtempSync(resolve(tmpdir(),'orbit-target-binding-'));t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});
+  const write=(path,body)=>{const target=resolve(root,path);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,body);};
+  const moved=`import {read as lookup} from './fixture.service';
+import {same} from './stable.js';
+import {merge} from './divergence';
+import {missing} from './unresolved';
+export function calculate(x:number){return lookup(x)+same(x)+merge(x)+missing(x);}`;
+  for(const site of ['canonical','projection']){
+    write(`${site}/old/feature.ts`,moved);
+    write(`${site}/old/fixture.service.ts`,'export const read=(x:number)=>x+1; // private-before');
+    write(`${site}/old/stable.ts`,'export const same=(x:number)=>x;');
+    write(`${site}/old/divergence.ts`,'export const merge=(x:number)=>x;');
+  }
+  git('init','--quiet');git('add','.');git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','baseline');
+  const files=[];
+  for(const site of ['canonical','projection']){
+    write(`${site}/old/feature.ts`,"export {calculate} from '../new/feature';");
+    write(`${site}/new/feature.ts`,moved);
+    write(`${site}/new/fixture.service.ts`,'export const read=(x:number)=>x+2; // private-after');
+    write(`${site}/new/stable.ts`,'export const same=(x:number)=>x;');
+    write(`${site}/new/divergence.ts`,site==='canonical'?'export const merge=(x:number)=>x;':'export const merge=(x:number)=>x+3;');
+    write(`${site}/new/unresolved.ts`,'export {missing} from "./not-loaded";');
+    files.push(`${site}/old/feature.ts`,`${site}/new/feature.ts`);
+  }
+  const result=analyzeStructuralDiff(root,files,ts);
+  const move=result.semanticReview.entries.find(entry=>entry.relocation?.source.symbol==='calculate').relocation;
+  assert.equal(move.bindingObservation.changedImportBindings,0);
+  assert.deepEqual(move.targetObservation,{status:'bounded-relative-source-observation',relativeAliases:4,sourceSites:8,destinationSites:8,resolvedSites:14,ambiguousSites:0,unavailableSites:2,limitedSites:0,namedReexportSites:0,reexportCycleSites:0,reexportLimitedSites:0,changedOriginAliases:0,directExportSites:12,unconfirmedExportSites:2,identicalContentAliases:1,changedContentAliases:1,mixedContentAliases:1,unresolvedAliases:1,sameSpecifierChangedContentAliases:1});
+  assert.equal(result.summary.semanticAnalysis.moduleTargets.sameSpecifierChangedContentAliases,1);
+  assert.equal(result.summary.semanticAnalysis.moduleTargets.physicalTargetsRead,14);
+  assert.equal(result.summary.semanticAnalysis.moduleTargets.uniqueTargetContents,6);
+  assert.equal(result.summary.semanticAnalysis.moduleTargets.reusedTargetContents,8);
+  assert.equal(result.summary.semanticAnalysis.proved,0);
+  assert.doesNotMatch(JSON.stringify(result),/private-before|private-after|fixture\.service|not-loaded|unresolved\.ts/);
+});
+
+test('relative target evidence isolates ambiguous paths from static namespace access',t=>{
+  const root=mkdtempSync(resolve(tmpdir(),'orbit-target-ambiguous-'));t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});
+  const write=(path,body)=>{const target=resolve(root,path);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,body);};
+  const moved=`import * as ns from './valid';import {f} from './ambiguous';export function calculate(){return ns.n+f();}`;
+  write('old/feature.ts',moved);write('old/valid.ts','export const n=1;');write('old/ambiguous.ts','export function f(){return 1;}');
+  git('init','--quiet');git('add','.');git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','baseline');
+  write('old/feature.ts','export {calculate} from "../new/feature";');write('new/feature.ts',moved);write('new/valid.ts','export const n=1;');write('new/ambiguous.ts','export function f(){return 1;}');write('new/ambiguous/index.ts','export function f(){return 2;}');
+  const result=analyzeStructuralDiff(root,['old/feature.ts','new/feature.ts'],ts);
+  const target=result.semanticReview.entries.find(entry=>entry.relocation?.source.symbol==='calculate').relocation.targetObservation;
+  assert.equal(target.ambiguousSites,1);assert.equal(target.resolvedSites,3);assert.equal(target.unconfirmedExportSites,0);assert.equal(target.directExportSites,3);
+  assert.equal(target.identicalContentAliases,1);assert.equal(target.unresolvedAliases,1);assert.equal(result.summary.semanticAnalysis.proved,0);
+});
+
+test('named reexports reveal changed origins behind identical facades and stop at unsafe or cyclic paths',t=>{
+  const root=mkdtempSync(resolve(tmpdir(),'orbit-forward-'));t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});
+  const write=(path,body)=>{const target=resolve(root,path);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,body);};
+  const moved=`import {read,cycle,privateValue,deep} from './facade';
+export function calculate(){return read()+cycle()+privateValue()+deep();}`;
+  function side(dir,value){
+    write(dir+'/feature.ts',moved);
+    write(dir+'/facade.ts',`export {lookup as read} from './branch';
+export {cycle} from './loop';
+export {privateValue} from '../secrets/hidden';
+export {deep} from './level0';`);
+    write(dir+'/branch.ts',"export {default as lookup} from './origin.js';");
+    write(dir+'/origin.ts',`export default function lookup(){return ${value};} // hidden-implementation`);
+    write(dir+'/loop.ts',"export {cycle} from './facade';");
+    for(let i=0;i<9;i++)write(dir+'/level'+i+'.ts',`export {deep} from './level${i+1}';`);
+  }
+  write('secrets/hidden.ts','export function privateValue(){return 42;}');
+  side('old',1);
+  git('init','--quiet');git('add','.');git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','baseline');
+  write('old/feature.ts','export {calculate} from "../new/feature";');side('new',2);
+  const result=analyzeStructuralDiff(root,['old/feature.ts','new/feature.ts'],ts);
+  const observed=result.summary.semanticAnalysis.moduleTargets;
+  assert.equal(observed.identicalContentAliases,4);
+  assert.equal(observed.changedOriginAliases,1);
+  assert.equal(observed.namedReexportSites,2);
+  assert.equal(observed.reexportCycleSites,2);
+  assert.equal(observed.reexportLimitedSites,2);
+  assert.equal(observed.unconfirmedExportSites,6);
+  assert.equal(result.summary.semanticAnalysis.proved,0);
+  assert.doesNotMatch(JSON.stringify(result),/hidden-implementation|secrets\/hidden|origin\.js/);
+});
+
+function relocatedBarrel(t,imports,files,expression='read()'){
+  const root=mkdtempSync(resolve(tmpdir(),'orbit-barrel-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});
+  const write=(path,body)=>{const target=resolve(root,path);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,body);};
+  const feature=`import ${imports} from './facade'; export function calculate(){return ${expression};}`;
+  function side(dir,value){
+    write(dir+'/feature.ts',feature);
+    for(const [path,text] of Object.entries(files))write(dir+'/'+path+'.ts',text.replaceAll('VALUE',String(value)));
+  }
+  side('old',1);
+  git('init','--quiet');git('add','.');git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','baseline');
+  write('old/feature.ts','export {calculate} from "../new/feature";');side('new',2);
+  const result=analyzeStructuralDiff(root,['old/feature.ts','new/feature.ts'],ts);
+  assert.equal(result.summary.semanticAnalysis.proved,0);
+  assert.doesNotMatch(JSON.stringify(result),/hidden-origin|hidden-sibling/);
+  return result;
+}
+
+test('wildcards follow a diamond to a single imported default and preserve the observation contract',async t=>{
+  const structural=relocatedBarrel(t,'{read}',{
+    facade:"export * from './left';export * from './right';export * from './hidden-sibling';",
+    left:"export * from './middle';",right:"export {read} from './middle';",
+    middle:"export {local as read};import local from './hidden-origin.js';",
+    'hidden-origin':'export default function compute(){return VALUE;}',
+    'hidden-sibling':'export const other=0;',
+  });
+  const target=structural.summary.semanticAnalysis.moduleTargets;
+  assert.equal(target.identicalContentAliases,1);
+  assert.equal(target.changedOriginAliases,1);
+  assert.equal(target.namedReexportSites,2);
+  assert.equal(target.reexportTargetsRead,10);
+  assert.equal(target.reusedTargetContents,5);
+  const {impactObservation}=await import('./architecture-observation.mjs');
+  const event=impactObservation({structural,files:['old/feature.ts','new/feature.ts'],impactedFiles:[],checks:[],runtimes:[],
+    unknownFiles:[],projectedFiles:[],testSelection:{unit:[],integration:[],browser:[],tooling:[]}});
+  assert.equal(event.moduleTargetCounters.semanticModuleChangedOriginAliases,1);
+  assert.equal(event.moduleTargetCounters.semanticModuleReexportTargetsRead,10);
+  assert.doesNotMatch(JSON.stringify(event),/hidden-origin|hidden-sibling|feature\.ts/);
+});
+
+test('an explicit renamed import wins over conflicting wildcard providers',t=>{
+  const target=relocatedBarrel(t,'{read}',{
+    facade:"export * from './absent';import {lookup as local} from './hidden-origin'; export {local as read};",
+    'hidden-origin':'export const lookup=()=>VALUE;',
+  }).summary.semanticAnalysis.moduleTargets;
+  assert.equal(target.changedOriginAliases,1);
+  assert.equal(target.reexportTargetsRead,2);
+});
+
+for(const [reason,branch,extra,expected] of [
+  ['distinct bindings with identical bytes',"export * from './other';",{other:'export const read=()=>VALUE;'}],
+  ['unavailable sibling',"export * from './absent';",{}],
+  ['external sibling',"export * from 'external';",{}],
+  ['cyclic sibling',"export * from './cycle';",{cycle:"export * from './facade';"},'reexportCycleSites'],
+  ['unresolved named branch',"export * from './middle';",{middle:"export {read} from './alias';",alias:"export * from './empty';",empty:'export const other=0;'}],
+  ['missing local declaration',"export {missing as read};",{}],
+  ['namespace shadow',"export * as read from './other';",{}],
+  ['type-only shadow',"export type {read} from './types';",{}],
+  ['excessive fanout',Array.from({length:8},(_,i)=>`export * from './other${i}';`).join(''),{},'reexportLimitedSites'],
+]){
+  test('wildcard origin remains unconfirmed for '+reason,t=>{
+    const target=relocatedBarrel(t,'{read}',{facade:"export * from './hidden-origin';"+branch,
+      'hidden-origin':'export const read=()=>VALUE;',...extra}).summary.semanticAnalysis.moduleTargets;
+    assert.equal(target.unconfirmedExportSites,2);
+    assert.equal(target.changedOriginAliases,0);
+    if(expected)assert.equal(target[expected],2);
+    if(expected==='reexportLimitedSites')assert.equal(target.reexportTargetsRead,0);
+  });
+}
+
+test('a wildcard never reexports default',t=>{
+  const target=relocatedBarrel(t,'read',{facade:"export * from './hidden-origin';",
+    'hidden-origin':'export default function read(){return VALUE;}'}).summary.semanticAnalysis.moduleTargets;
+  assert.equal(target.unconfirmedExportSites,2);
+  assert.equal(target.reexportTargetsRead,0);
+});
+
+for(const [expression,confirmed] of [
+  ['ns.read()',true],
+  ['ns?.read() + ns["read"]()',true],
+  ['ns.read() + ((ns)=>ns.other())(local)',true],
+  ['ns[key]()',false],
+  ['ns.read() + ns.other()',false],
+  ['ns.read() + consume({ns})',false],
+  ['consume(ns) + ns.read()',false],
+  ['ns.read() + ns[key]() + ns.read()',false],
+]){
+  test('namespace observation respects lexical scope and escapes in '+expression,t=>{
+    const target=relocatedBarrel(t,'* as ns',{
+      facade:"export * from './hidden-origin';",
+      'hidden-origin':'export const read=()=>VALUE;',
+    },expression).summary.semanticAnalysis.moduleTargets;
+    assert.equal(target.relativeAliases,1);
+    assert.equal(target.changedOriginAliases,confirmed?1:0);
+    assert.equal(target.unconfirmedExportSites,confirmed?0:2);
+    assert.equal(target.reexportTargetsRead,confirmed?2:0);
+  });
+}

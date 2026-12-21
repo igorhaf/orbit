@@ -17,7 +17,8 @@ Environment=NODE_OPTIONS=--max-old-space-size=1024
 ExecStart=/home/meada/.nvm/versions/node/v24.20.0/bin/node /home/meada/projetos/orbit/products/rumo/app/apps/api/dev-watch.mjs
 Restart=on-failure
 RestartSec=5
-MemoryHigh=768M
+# Shared by the API, supervisor and TypeScript compiler during a rebuild.
+MemoryHigh=1280M
 MemoryMax=1536M
 MemorySwapMax=512M
 TasksMax=128

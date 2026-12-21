@@ -1,3 +1,5 @@
+import {EXECUTION_RESOURCE_SECURITY} from './ports/execution-resource-security';
+import * as executionResourceSecurity from './execution/security';
 import {KNOWLEDGE_RECORD_ACCESS} from './ports/knowledge-record-access';
 import {knowledgeRecordAccess} from './execution/knowledge-record-host';
 import {createPluginOperationObserver} from './infrastructure/plugin-operation-observations';
@@ -68,6 +70,7 @@ import {WorkspaceBrandingService,WorkspaceBrandingController,PublicWorkspaceBran
 import {AiPluginModule} from './plugins/ai/ai.plugin';
 import {CARD_IMPACT_POLICY} from './plugins/card-impact-policy';
 import {cardImpactHostPolicy} from './plugins/card-impact-host-policy';
+import {CARD_EXECUTION_GUARD} from './ports/card-layouts';
 import {CardLayoutsService,CardLayoutsController} from './plugins/card-layouts';
 import {CardDependenciesService,CardDependenciesController} from './plugins/cards-dependencies';
 import {CardSuccessionService,CardSuccessionController} from './plugins/cards-succession';
@@ -77,7 +80,7 @@ import {CardTypesService,CardTypesController} from './plugins/card-types';
 import 'reflect-metadata';
 import { enforceCodexQuota } from './codex-limits';
 import 'dotenv/config';
-import { Module, Injectable, Controller, Get, Post, Patch, Delete, Body, Param, Query, Req, Res, HttpException, Inject, Optional } from '@nestjs/common';
+import { Global, Module, Injectable, Controller, Get, Post, Patch, Delete, Body, Param, Query, Req, Res, HttpException, Inject, Optional } from '@nestjs/common';
 import {AlexaOrbitService,ORBIT_VOICE_OPERATIONS} from './alexa-orbit/alexa-orbit.service';
 import {AlexaSecurity} from './alexa-orbit/security';
 import {alexaOrbitBodyParser} from './alexa-orbit/body-parser';
@@ -103,6 +106,7 @@ import {DATABASE_PORT} from './database-port';
 import {BOARD_CHANGE_PUBLISHER,EXECUTION_HOST_OPERATIONS} from './execution/host-operations';
 import {PLUGIN_REGISTRY} from './ports/plugin-registry';
 import {composeExecutionHostOperations} from './execution/host-adapters';
+import {createProviderProcessObserver} from './infrastructure/provider-process-observations';
 import {BACKUP_ARCHIVES} from './backup-archives';
 import {localBackupArchives} from './backup-archive-adapter';
 
@@ -114,6 +118,7 @@ import { ProjectRegistry } from './execution/project-registry';
 import { CardExecutionService, EXECUTION_SNAPSHOT_CONTRIBUTORS } from './execution/execution.service';
 import { CardExecutionController } from './execution/execution.controller';
 import { FeaturesController, FeaturesService, SINGLE_EMAIL } from './features';
+import {EXECUTION_FEATURES} from './ports/features';
 import { cardKindFromTitle, descriptionAfterTitleEdit, dueDateFromTitle, recurrenceOptions, reminderOptions } from './card-rules';
 import { CardExtensionsController, CardExtensionsService } from './card-extensions';
 import { CodexAiService } from './codex-ai';
@@ -125,6 +130,7 @@ import { PluginRegistry, resolveHostPluginRoute } from './execution/registries';
 import { notebooksPlugin } from './plugins/notebooks';
 import { annotationsPlugin } from './plugins/annotations/definition';
 import { PluginNotifications } from './plugins/notifications';
+import {PLUGIN_NOTIFICATION_PUBLISHER} from './ports/notification-delivery';
 import { WebhooksController, WebhooksService, webhooksPlugin } from './plugins/webhooks';
 import { CalendarController, CalendarService } from './calendar/calendar.service';
 import { CalendarSourceRegistry } from './calendar/source-registry';
@@ -232,7 +238,7 @@ class Service {
     if(resolution.kind==='challenge')return {mfa_required:true,...resolution.challenge,email:resolution.email};
     return this.issueSession(resolution.account,userAgent);
   }
-  async socialSession(row:LoginAccount,userAgent?:string){if(row.mfa_enabled)return {mfa_required:true,...await this.mfa.requestLogin(row.id),email:row.email};return this.issueSession(row,userAgent)}
+  async socialSession(row:LoginAccount,userAgent?:string){if(row.mfa_enabled)return {mfa_required:true,...await this.mfa.requestLogin(row.id,row.session_version),email:row.email};return this.issueSession(row,userAgent)}
   private async issueSession(row:LoginAccount,userAgent?:string){await recordSuccessfulLogin(this.db,row.id,userAgent);return {user:{id:row.id,name:row.name,email:row.email,avatar_url:row.avatar_url,preferences:row.preferences,is_root:row.is_root},token:jwt.sign({sub:row.id,email:row.email,version:row.session_version},process.env.JWT_SECRET!,{expiresIn:'14d'})}}
   accountMfaStatus(userId:string){return this.mfa.status(userId)}
   requestMfaChange(userId:string,body:Payload){return this.mfa.requestChange(userId,body)}
@@ -1016,7 +1022,8 @@ class ApiController {
   @Delete('checklist/:id') deleteChecklist(@Req() req: Request,@Param('id') id: string) { return this.service.deleteChecklist(id,this.service.user(req)); }
 }
 
-@Module({ imports:[AiPluginModule], providers: [{provide:'ORBIT_RUNTIME_ID',useValue:orbitContextRuntime},RecordCardsService,ExtensionRecords,DocumentScanner,GastroClinicSchedulingService,GastroClinicSidebarService,GastroInventoryService,GastroFinanceService,GastroReportsService,MonitoringService,{provide:RuntimeResourceSampler,useFactory:(db:Db)=>new RuntimeResourceSampler(db),inject:[Db]},{provide:IntegrationObservationCollector,useFactory:(db:Db)=>new IntegrationObservationCollector(db,integrationLossJournal(orbitContextRuntime)),inject:[Db]},{provide:INTEGRATION_OBSERVER,useFactory:(collector:IntegrationObservationCollector)=>collector.record,inject:[IntegrationObservationCollector]},QueueManagement,...aiCardProviders,LabelsManagerService,CardLayoutsService,{provide:CARD_IMPACT_POLICY,useValue:cardImpactHostPolicy},CardDependenciesService,CardSuccessionService,{provide:EXECUTION_SNAPSHOT_CONTRIBUTORS,useFactory:(cards:CardDependenciesService)=>[cards.executionSnapshotContributor()],inject:[CardDependenciesService]},CardTypesService,BoardViewsService,AccessManagement,AccessService,AccessGuard,AuthLifecycle,MfaService,SocialLoginService,{provide:'AUTH_MAILER',useClass:SmtpAuthMailer},RequestRateLimiter,WorkspacesService,GastroUnitsService,WorkspaceBrandingService,AlexaOrbitService,AlexaSecurity,{provide:ORBIT_VOICE_OPERATIONS,useFactory:(service:Service)=>({createCard:(list:string,owner:string,title:string)=>service.createCard(list,owner,{title}),scheduleCard:(card:string,owner:string,schedule:unknown)=>service.updateCard(card,owner,{schedule})}),inject:[Service]},CloudflareTunnelPlugin, Db, {provide:DATABASE_PORT,useExisting:Db}, {provide:EXECUTION_HOST_OPERATIONS,useFactory:composeExecutionHostOperations,inject:[Db]}, {provide:BOARD_CHANGE_PUBLISHER,useExisting:OrbitEvents}, {provide:BACKUP_ARCHIVES,useValue:localBackupArchives}, {provide:BACKUP_CONNECTIONS,useExisting:GoogleCredentials}, FeaturesService, Service, CardExtensionsService, OrbitEvents, PromptSessionsService, {provide:KNOWLEDGE_RECORD_ACCESS,useValue:knowledgeRecordAccess},ProjectRegistry, SecretVault, GoogleCredentials,GoogleDriveBackupPlugin,BackupService,PluginNotifications, WebhooksService, OrbitCardCalendarSource, GastroClinicCalendarSource, GoogleCalendarPlugin, CalendarService, MailConnectionClient, GmailProvider, OutlookMailProvider, MailService, GitHubClient, GitHubPlugin, GitPlugin, DropboxClient, DropboxPlugin, MicrosoftGraphClient, MicrosoftGraphSubscriptionManager, OutlookCalendarPlugin, MicrosoftTeamsPlugin,{provide:PlannerPlugin,useFactory:(db:Db,features:FeaturesService,projects:ProjectRegistry)=>new PlannerPlugin(db,features,undefined,projects),inject:[Db,FeaturesService,ProjectRegistry]},LocalCommandExecutor,SshCommandExecutor,DeliveryCredentialService,DeliveryGitService,DeliveryHandlers,DeliveryManagement,DeliveryRunner,
+@Global()
+@Module({ exports:[INTEGRATION_OBSERVER], imports:[AiPluginModule], providers: [{provide:'ORBIT_RUNTIME_ID',useValue:orbitContextRuntime},RecordCardsService,ExtensionRecords,DocumentScanner,GastroClinicSchedulingService,GastroClinicSidebarService,GastroInventoryService,GastroFinanceService,GastroReportsService,MonitoringService,{provide:RuntimeResourceSampler,useFactory:(db:Db)=>new RuntimeResourceSampler(db),inject:[Db]},{provide:IntegrationObservationCollector,useFactory:(db:Db)=>new IntegrationObservationCollector(db,integrationLossJournal(orbitContextRuntime)),inject:[Db]},{provide:INTEGRATION_OBSERVER,useFactory:(collector:IntegrationObservationCollector)=>collector.record,inject:[IntegrationObservationCollector]},QueueManagement,...aiCardProviders,LabelsManagerService,CardLayoutsService,{provide:CARD_EXECUTION_GUARD,useExisting:CardLayoutsService},{provide:CARD_IMPACT_POLICY,useValue:cardImpactHostPolicy},CardDependenciesService,CardSuccessionService,{provide:EXECUTION_SNAPSHOT_CONTRIBUTORS,useFactory:(cards:CardDependenciesService)=>[cards.executionSnapshotContributor()],inject:[CardDependenciesService]},CardTypesService,BoardViewsService,AccessManagement,AccessService,AccessGuard,AuthLifecycle,MfaService,SocialLoginService,{provide:'AUTH_MAILER',useClass:SmtpAuthMailer},RequestRateLimiter,WorkspacesService,GastroUnitsService,WorkspaceBrandingService,AlexaOrbitService,AlexaSecurity,{provide:ORBIT_VOICE_OPERATIONS,useFactory:(service:Service)=>({createCard:(list:string,owner:string,title:string)=>service.createCard(list,owner,{title}),scheduleCard:(card:string,owner:string,schedule:unknown)=>service.updateCard(card,owner,{schedule})}),inject:[Service]},CloudflareTunnelPlugin, Db, {provide:DATABASE_PORT,useExisting:Db}, {provide:EXECUTION_HOST_OPERATIONS,useFactory:composeExecutionHostOperations,inject:[Db,INTEGRATION_OBSERVER]}, {provide:BOARD_CHANGE_PUBLISHER,useExisting:OrbitEvents}, {provide:EXECUTION_FEATURES,useExisting:FeaturesService}, {provide:BACKUP_ARCHIVES,useValue:localBackupArchives}, {provide:BACKUP_CONNECTIONS,useExisting:GoogleCredentials}, FeaturesService, Service, CardExtensionsService, OrbitEvents, PromptSessionsService, {provide:KNOWLEDGE_RECORD_ACCESS,useValue:knowledgeRecordAccess},{provide:EXECUTION_RESOURCE_SECURITY,useValue:executionResourceSecurity},ProjectRegistry, SecretVault, GoogleCredentials,GoogleDriveBackupPlugin,BackupService,PluginNotifications,{provide:PLUGIN_NOTIFICATION_PUBLISHER,useExisting:PluginNotifications}, WebhooksService, OrbitCardCalendarSource, GastroClinicCalendarSource, GoogleCalendarPlugin, CalendarService, MailConnectionClient, GmailProvider, OutlookMailProvider, MailService, GitHubClient, GitHubPlugin, GitPlugin, DropboxClient, DropboxPlugin, MicrosoftGraphClient, MicrosoftGraphSubscriptionManager, OutlookCalendarPlugin, MicrosoftTeamsPlugin,{provide:PlannerPlugin,useFactory:(db:Db,features:FeaturesService,projects:ProjectRegistry)=>new PlannerPlugin(db,features,undefined,projects),inject:[Db,FeaturesService,ProjectRegistry]},LocalCommandExecutor,SshCommandExecutor,DeliveryCredentialService,DeliveryGitService,DeliveryHandlers,DeliveryManagement,DeliveryRunner,
   {provide:BackupDestinationRegistry,useFactory:(drive:GoogleDriveBackupPlugin)=>{const registry=new BackupDestinationRegistry();registry.register(drive);return registry},inject:[GoogleDriveBackupPlugin]},
   {provide:CommandExecutorRegistry,useFactory:(local:LocalCommandExecutor,ssh:SshCommandExecutor)=>{const registry=new CommandExecutorRegistry();registry.register(local);registry.register(ssh);return registry},inject:[LocalCommandExecutor,SshCommandExecutor]},
   {provide:DeploymentStrategyRegistry,useFactory:()=>new DeploymentStrategyRegistry()},
@@ -1075,6 +1082,7 @@ async function bootstrap() {
   app.use(json({limit:'16mb'}));
   app.use(app.get(MonitoringService).requestMiddleware);
   const plugins=app.get(PluginRegistry);
+  app.get(CodexAiService).setProcessObserver(createProviderProcessObserver(app.get(Db)));
   app.get(CodexAiService).setAvailability(()=>false);
   app.get(AccessService).registerPlugins(plugins.installationCandidates());
   app.get(AccessService).bindPlugins(plugins.installationCandidates(),pluginId=>plugins.isEnabled(pluginId));

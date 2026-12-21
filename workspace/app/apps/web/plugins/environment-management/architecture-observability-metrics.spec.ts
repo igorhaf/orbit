@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {architectureOperationWindow,budgetWindow,indexHashReuse,componentSample,componentWindow,reconciliationWindow} from './architecture-observability-metrics';
+import {architectureCounterLabels,architectureOperationWindow,budgetWindow,indexHashReuse,componentSample,componentWindow,reconciliationWindow} from './architecture-observability-metrics';
 
 test('component metrics count only observed events and known nonnegative durations', () => {
   const result = componentSample([
@@ -104,4 +104,8 @@ test('OKE hash reuse weights each chunk and excludes receipts without measuremen
  assert.deepEqual(indexHashReuse(group.values),{percent:75,observations:2});
  assert.equal(indexHashReuse({chunks:{sum:1000,known:1}}),null);
  assert.equal(indexHashReuse({hashedIndexChunks:{sum:0,known:1},reusedIndexChunkHashes:{sum:0,known:1}}),null);
+});
+
+test('observabilidade identifica as métricas de reexportação do Diff Analyzer',()=>{
+  for(const key of ['semanticModuleNamedReexportSites', 'semanticModuleReexportCycleSites', 'semanticModuleReexportLimitedSites', 'semanticModuleChangedOriginAliases', 'semanticModuleReexportTargetsRead'])assert.ok(architectureCounterLabels[key]?.length);
 });

@@ -1,3 +1,4 @@
+import * as resourceSecurity from './security';
 import {knowledgeRecordAccess} from './knowledge-record-host';
 import {createContextOperationObserver} from '../infrastructure/context-operation-observations';
 import {contextCompilerPolicyFromHost} from './context-compiler-host';
@@ -26,11 +27,11 @@ async function fixture(){
   await writeFile(join(root,'.orbit/skills/unrelated.md'),'Unrelated content');
   await writeFile(join(root,'reference.txt'),'Reference content');
   const db={one:async(sql:string)=>sql.includes('ai_projects')?{id:'project',name:'Project',local_path:root}:null,query:async()=>[]} as unknown as Db;
-  const registry=new ProjectRegistry(db,undefined,knowledgeRecordAccess);
+  const registry=new ProjectRegistry(db,undefined,knowledgeRecordAccess,resourceSecurity);
   const project=await registry.get('project','actor');
   const config={...emptyConfig(),permissions:['filesystem.read'],context:{files:['reference.txt'],include_agents_md:true}};
   const card={id:'card',title:'Task',description:'Description',card_revision:1,workspace_id:'workspace'};
-  return {root,db,registry,project,config,card,builder:new ContextBuilder(db,registry,knowledgeRuntime,createOperationalMemoryReader(db),createCardContextReader(db),contextCompilerPolicyFromHost,createContextOperationObserver(db)),cleanup:()=>rm(root,{recursive:true,force:true})};
+  return {root,db,registry,project,config,card,builder:new ContextBuilder(db,registry,knowledgeRuntime,createOperationalMemoryReader(db),createCardContextReader(db),contextCompilerPolicyFromHost,createContextOperationObserver(db),resourceSecurity),cleanup:()=>rm(root,{recursive:true,force:true})};
 }
 
 test('compiled builder preserves mandatory material beyond legacy redaction limits and blocks insufficient budget',async()=>{
@@ -223,7 +224,7 @@ test('related card revisions are captured and concurrent revision changes fail c
     const related={id:'related',title:'Related',description:'Shared reference',url_token:'selection',workspace_id:'workspace',card_revision:4};
     let current={...related};
     const db={query:async()=>[{...related}],one:async()=>({...current})} as unknown as Db;
-    const builder=new ContextBuilder(db,f.registry,knowledgeRuntime,createOperationalMemoryReader(db),createCardContextReader(db),contextCompilerPolicyFromHost,createContextOperationObserver(db));
+    const builder=new ContextBuilder(db,f.registry,knowledgeRuntime,createOperationalMemoryReader(db),createCardContextReader(db),contextCompilerPolicyFromHost,createContextOperationObserver(db),resourceSecurity);
     const first=await builder.build(f.project,f.config,f.card,'actor');
     assert.equal(first.sources.find(source=>source.id==='card:related')?.version,'4');
     current={...related,card_revision:5};
@@ -235,7 +236,7 @@ test('related card revisions are captured and concurrent revision changes fail c
 test('selected related cards cannot cross the authorized workspace',async()=>{
   const f=await fixture();try{
     const db={query:async()=>[{id:'related',title:'Private',description:'Private reference',url_token:'selection',workspace_id:'another-workspace',card_revision:1}]} as unknown as Db;
-    await assert.rejects(()=>new ContextBuilder(db,f.registry,knowledgeRuntime,createOperationalMemoryReader(db),createCardContextReader(db),contextCompilerPolicyFromHost,createContextOperationObserver(db)).build(f.project,f.config,f.card,'actor'),/fora do workspace autorizado/);
+    await assert.rejects(()=>new ContextBuilder(db,f.registry,knowledgeRuntime,createOperationalMemoryReader(db),createCardContextReader(db),contextCompilerPolicyFromHost,createContextOperationObserver(db),resourceSecurity).build(f.project,f.config,f.card,'actor'),/fora do workspace autorizado/);
   }finally{await f.cleanup()}
 });
 

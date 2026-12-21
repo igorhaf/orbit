@@ -44,7 +44,7 @@
         "ai",
         "software-development"
       ],
-      "statement": "O planejamento versionado do orçamento admite estimativa de entrada, reserva de saída e limites de entrada, saída, total e tentativas; os limites acumulados são associados à revisão e ao histórico medido. A etapa capturada seleciona limites locais de entrada, saída e total, subordinados ao limite global. As tentativas e a política acumulada continuam vinculadas à revisão.",
+      "statement": "O planejamento versionado do orçamento admite estimativa de entrada, reserva de saída e limites de entrada, saída, total e tentativas; os limites acumulados são associados à revisão e ao histórico medido. A etapa capturada seleciona limites locais de entrada, saída e total, subordinados ao limite global. Tentativas e orçamento acumulado vinculam revisão e projeto.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/token-budget.ts",
@@ -68,9 +68,9 @@
       "statement": "A instalação é limitada a código declarado e permitido pela composição do host; instala a cadeia de dependências, preserva ativação/configuração e impede remover a última visualização ativa. Uma confirmação incerta é observada no banco sem nova mutação.",
       "sources": [
         {
-          "path": "packages/orbit-core/src/plugins/plugin-lifecycle.ts",
-          "line": 130,
-          "sha256": "2bb370382263e99de3f77d23f0089a750eab205e92516548f063139006146da4"
+          "path": "packages/orbit-core/src/infrastructure/plugin-lifecycle-store.ts",
+          "line": 30,
+          "sha256": "6cb32bdb66f67cd0e034d3a9d60420e524e5176a622043a40fef61c74857fb64"
         },
         {
           "path": "packages/orbit-core/src/execution/registries.ts",
@@ -116,13 +116,13 @@
         },
         {
           "path": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
-          "line": 73,
-          "sha256": "b3364834dcd71f919b59320787a7f37ae96e4bb6b946563330672dc4ce35a450"
+          "line": 75,
+          "sha256": "f586e2d80839f5c611704286b5bba7ae6a69b6ce296de40e7cd3640323737594"
         },
         {
           "path": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
-          "line": 92,
-          "sha256": "b3364834dcd71f919b59320787a7f37ae96e4bb6b946563330672dc4ce35a450"
+          "line": 94,
+          "sha256": "f586e2d80839f5c611704286b5bba7ae6a69b6ce296de40e7cd3640323737594"
         },
         {
           "path": "packages/orbit-core/src/execution/discovery-review-repository.ts",
@@ -139,19 +139,19 @@
       "statement": "Forge agrega recibos de conexões persistidos com filtros autorizados e medições ausentes. Fontes assinadas fornecem metadados; conexões desconhecidas ou duplicadas são rejeitadas e corpos de execução não cruzam a fronteira de observabilidade. Recursos atuais das APIs são globais; o painel calcula CPU entre amostras contínuas e taxas médias por conexão. A CLI mede CPU própria em estado, impacto, conhecimento e validação, separada da API e de subprocessos Linux. O OAM soma CPU e I/O local conhecidos e conserva o maior pico RSS do processo. Na indexação OKE soma hashes recalculados e reaproveitados; o percentual usa recibos com ambos os contadores. A duração e o estado recebido, recusado ou indisponível da leitura assinada são observados separadamente das métricas. Validação CLI executada com ator autorizado publica totais de verificações planejadas, executadas, aprovadas, falhas, reaproveitadas e impedidas, além do resultado e duração da tentativa, sem conteúdo de comandos ou testes. O registro de plugins mede invocações, conclusão, falhas, bloqueios e cancelamentos sem dados da ação, com correlação ao Card quando disponível.",
       "sources": [
         {
-          "path": "packages/orbit-observability/src/contract.ts",
-          "line": 444,
-          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5"
+          "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+          "line": 317,
+          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d"
         },
         {
           "path": "forge/app/apps/api/src/architecture-observability.ts",
           "line": 185,
-          "sha256": "73aecb33a2ca6c579a5d9db3c69328cdddf85c49383d90cd117f1878f094c213"
+          "sha256": "bccaa55df73277a1bcc57875452c013d1582d86f16a21fa56cc6e423beec672c"
         },
         {
           "path": "tools/orbit/architecture-observation.mjs",
           "line": 97,
-          "sha256": "cf43725d1d016893e2535100c1cca0591308b634b55545b5233120bf53af3549"
+          "sha256": "3b6573556a29dde09d6fb2acf97aa6254241bcb087a60cbe5f51d0edf73cf768"
         }
       ]
     },
@@ -169,19 +169,19 @@
           "sha256": "44af25479c3a2f88a732cfdf53175c8999228edcae6e87d5767f4c4c99b95ac3"
         },
         {
-          "path": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
-          "line": 116,
-          "sha256": "6f34285a7db94b860da2e87ec4eac6cdc7789c92db06b69c1960d492dc0e7a9d"
+          "path": "packages/orbit-core/src/application/knowledge-vector-ranking.ts",
+          "line": 44,
+          "sha256": "516140b054bbc6fdb72bdd0609b5d3917ef0b19b31b7001b3cdd55fac5e5166a"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 259,
-          "sha256": "3e50d956c6fafa2412bb0f4c4cf6bb5ddd8f3992abc02fa7891e637a9f8ffd01"
+          "line": 258,
+          "sha256": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-bridge.ts",
-          "line": 70,
-          "sha256": "b266e1f0b140d6712f453a47eff87e015682aae34b77b22ab14aaff0982a35e8"
+          "line": 71,
+          "sha256": "a9b7cf594e5740fc6abd1a98d9983876a8fbee079ff3df1b5210d1bfb19796b1"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-observations.ts",
@@ -189,14 +189,14 @@
           "sha256": "f9e57dfc5a685eece6caaf947aed6249f63cf3c74c236f3517de0bdae17693be"
         },
         {
-          "path": "packages/orbit-observability/src/contract.ts",
-          "line": 431,
-          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5"
+          "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+          "line": 304,
+          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d"
         },
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
-          "line": 53,
-          "sha256": "e14c27c099329d58846e8d26ee981dd999e82a5016cbab5dc0a2b9986f082cf5"
+          "line": 55,
+          "sha256": "b0cbdef61c60cf1f47ad408343eb37be134632cf4b8c4586267cbcdc41e0b7be"
         }
       ]
     },
@@ -210,13 +210,13 @@
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 229,
-          "sha256": "3e50d956c6fafa2412bb0f4c4cf6bb5ddd8f3992abc02fa7891e637a9f8ffd01"
+          "line": 228,
+          "sha256": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 172,
-          "sha256": "eda93f476fea4bf8bec98c6378d6bf4f76667a2f7ed5196fce1bbb12f11af703"
+          "line": 171,
+          "sha256": "668cace80bb6dacf6c3265499ea8c856047cc57c70286fd635e0cf455b6f11f5"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.controller.ts",
@@ -245,13 +245,13 @@
         },
         {
           "path": "packages/orbit-core/src/execution/agent-resolution.ts",
-          "line": 98,
-          "sha256": "ac9925ce549b5443fac02da882fcb0711c19f570c4055233ff6c1654de9a3dfb"
+          "line": 97,
+          "sha256": "d6853a84c91b6d8b478a0ecbab435855c295470c2b104a3440f17ab14f2ea703"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 94,
-          "sha256": "3e50d956c6fafa2412bb0f4c4cf6bb5ddd8f3992abc02fa7891e637a9f8ffd01"
+          "line": 93,
+          "sha256": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b"
         },
         {
           "path": "packages/orbit-core/src/execution/execution-decision.ts",
@@ -275,8 +275,8 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 217,
-          "sha256": "3e50d956c6fafa2412bb0f4c4cf6bb5ddd8f3992abc02fa7891e637a9f8ffd01"
+          "line": 216,
+          "sha256": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b"
         },
         {
           "path": "packages/orbit-core/src/application/knowledge-retrieval.ts",
@@ -315,17 +315,17 @@
         "ai",
         "software-development"
       ],
-      "statement": "A recuperação de engenharia usa política explícita do projeto, diagnóstico tipado, limites de tentativas e um run filho idempotente. O agente principal da versão é preservado; o orquestrador pode autorizar especialista ou escalonar modelo por insuficiência comprovada. Efeitos de checkout não verificados, divergências e ações externas encaminham intervenção. A observabilidade correlaciona tentativa e decisão sem corpo do diagnóstico.",
+      "statement": "A recuperação exige política explícita do projeto, diagnóstico tipado, tentativas limitadas e execução filha idempotente. Mantém o agente principal da versão. O orquestrador pode autorizar especialista ou escalonar modelo por insuficiência comprovada conforme a política. Checkout incerto, divergência ou ação externa exigem intervenção. O OAM vincula tentativa e decisão sem revelar o diagnóstico.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/execution-recovery.ts",
           "line": 59,
-          "sha256": "763606fba78f74ac69969cb47d8f7f371f50591443662b4d555bd918cb81cf49"
+          "sha256": "72118ed6e6b9c7290851002606acdcb8ade81410ec0de80255405a132e0ac0c9"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 889,
-          "sha256": "eda93f476fea4bf8bec98c6378d6bf4f76667a2f7ed5196fce1bbb12f11af703"
+          "line": 888,
+          "sha256": "668cace80bb6dacf6c3265499ea8c856047cc57c70286fd635e0cf455b6f11f5"
         },
         {
           "path": "packages/orbit-core/src/execution/execution-decision.ts",
@@ -333,9 +333,9 @@
           "sha256": "57731b1eeb2655d4c97a64e5009e97ccf6ec44a08e54a2fa460fb32a77c78b49"
         },
         {
-          "path": "packages/orbit-observability/src/contract.ts",
-          "line": 179,
-          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5"
+          "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+          "line": 100,
+          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d"
         }
       ]
     },
@@ -349,33 +349,33 @@
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
-          "line": 162,
-          "sha256": "e14c27c099329d58846e8d26ee981dd999e82a5016cbab5dc0a2b9986f082cf5"
+          "line": 164,
+          "sha256": "b0cbdef61c60cf1f47ad408343eb37be134632cf4b8c4586267cbcdc41e0b7be"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 140,
-          "sha256": "eda93f476fea4bf8bec98c6378d6bf4f76667a2f7ed5196fce1bbb12f11af703"
+          "line": 139,
+          "sha256": "668cace80bb6dacf6c3265499ea8c856047cc57c70286fd635e0cf455b6f11f5"
         },
         {
           "path": "packages/orbit-core/src/execution/agent-resolution.ts",
-          "line": 61,
-          "sha256": "ac9925ce549b5443fac02da882fcb0711c19f570c4055233ff6c1654de9a3dfb"
+          "line": 60,
+          "sha256": "d6853a84c91b6d8b478a0ecbab435855c295470c2b104a3440f17ab14f2ea703"
         },
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
-          "line": 35,
-          "sha256": "e14c27c099329d58846e8d26ee981dd999e82a5016cbab5dc0a2b9986f082cf5"
+          "line": 37,
+          "sha256": "b0cbdef61c60cf1f47ad408343eb37be134632cf4b8c4586267cbcdc41e0b7be"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-          "line": 148,
-          "sha256": "3e50d956c6fafa2412bb0f4c4cf6bb5ddd8f3992abc02fa7891e637a9f8ffd01"
+          "line": 147,
+          "sha256": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b"
         },
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
           "line": 39,
-          "sha256": "10eaea1d91aca899147ce1a617bcdae6c2336c2d5415c1f5f53655280c0ed171"
+          "sha256": "fd276321bc59c600b46634202b87dc532bef8a3eafd5d5e96d499d9f2383d8d7"
         }
       ]
     },
@@ -385,37 +385,37 @@
         "local-tools",
         "filesystem"
       ],
-      "statement": "O executor local oferece inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura, comparação de eficiência, planejamento de validação, templates e revisão do conhecimento. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas, cópias equivalentes e fontes desatualizadas do OKE, com hashes e resultados limitados. O OAM agrega bytes efetivamente lidos por inspeção de arquivo e contagens de fontes analisadas ou reaproveitadas em inventários de dependências e planos de revisão OKE, somente a partir de recibos válidos do escopo filtrado. O PSR registra o ciclo de vida de plugins com contadores de elegibilidade, instalação e alinhamento dos ambientes, apresentados no OAM federado. Comandos Git e CLI registram CPU, pico RSS e operações de I/O por recibo quando há medição Linux; o OAM totaliza CPU e conserva o maior pico. O planejamento de validação retorna contagens de provas e fila semântica deduplicada e limitada; as interpretações fora do domínio comprovado requerem revisão. A validação nativa Forge conserva contadores completos no recibo do Card mesmo em falha, com correlação no OAM. Recibos antigos incompletos ficam sem classificação.",
+      "statement": "Executor local: inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura e validação, comparação de eficiência, templates e revisão do conhecimento. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas, cópias equivalentes e fontes desatualizadas do OKE, com hashes e resultados limitados. O OAM agrega bytes efetivamente lidos por inspeção de arquivo e contagens de fontes analisadas ou reaproveitadas em inventários de dependências e planos de revisão OKE, somente a partir de recibos válidos do escopo filtrado. O PSR registra o ciclo de vida de plugins com contadores de elegibilidade, instalação e alinhamento dos ambientes, apresentados no OAM federado. Comandos Git e CLI registram CPU, pico RSS e operações de I/O por recibo quando há medição Linux; o OAM totaliza CPU e conserva o maior pico. Validação (até oito caminhos) retorna provas, fila limitada, relocações, assinaturas e destinos relativos por hash; vínculos, contratos e efeitos pendentes exigem revisão. A validação nativa Forge conserva contadores completos no recibo do Card mesmo em falha, com correlação no OAM. Recibos antigos incompletos ficam sem classificação.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
-          "line": 5,
-          "sha256": "35029be210bac97ec99a6474cf473ec90c196a6343d86eb49e356e3d07b2fcca"
+          "line": 7,
+          "sha256": "272408dd8bbaa063fd8bdafdf7fd5553046a4bc172a993f6fb377a52978489b3"
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
-          "line": 20,
-          "sha256": "58c35b625c39c89dd2bc159b0437a1de0288dc2524b2277cef04149095aafae6"
+          "line": 25,
+          "sha256": "1e9ae69592b548ea895688b7b473175ec7dad8077c5dcbf52f727c21068a62bc"
         },
         {
           "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
-          "line": 126,
-          "sha256": "b47117b2de5759938309fbbd8d8955d73e5fcfc275134a211d697636f8d4d603"
+          "line": 188,
+          "sha256": "3ddd9057c73a7234b020abb8a3d52da3b718f2db4e14e98351f4577b79f30b97"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 1047,
-          "sha256": "eda93f476fea4bf8bec98c6378d6bf4f76667a2f7ed5196fce1bbb12f11af703"
+          "line": 1046,
+          "sha256": "668cace80bb6dacf6c3265499ea8c856047cc57c70286fd635e0cf455b6f11f5"
         },
         {
           "path": "forge/app/apps/api/src/architecture-operations.ts",
-          "line": 184,
-          "sha256": "80e6d678b2c71265a65a79170095f59ec02ef7da3e380de182c295a3754d9aa4"
+          "line": 212,
+          "sha256": "33c0c7df83e493fecbaf977148a6af800334462eb496c7a902242b9fb91e2515"
         },
         {
           "path": "packages/orbit-core/src/execution/process-resource-contract.ts",
           "line": 5,
-          "sha256": "af420a9fa15e7651e05c3067fd024296ec0e59bf99ace95a31efe851cc5898f1"
+          "sha256": "d3f5c3e26324fe335ed38124fdd8abbfb910df72c70721923cce44fff73ebe42"
         },
         {
           "path": "tools/orbit/predicate-diff.mjs",
@@ -439,7 +439,7 @@
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
           "line": 120,
-          "sha256": "10eaea1d91aca899147ce1a617bcdae6c2336c2d5415c1f5f53655280c0ed171"
+          "sha256": "fd276321bc59c600b46634202b87dc532bef8a3eafd5d5e96d499d9f2383d8d7"
         }
       ]
     },
@@ -491,12 +491,12 @@
       "pluginIds": [
         "ai"
       ],
-      "statement": "A assistência de texto e documental admite política de orçamento por etapa, registra estimativa textual e reserva de saída, bloqueia o despacho quando a estimativa excede o limite e preserva uso parcial ou ausente. Os recibos de atividade são agregados pelo OAM sem expor o conteúdo protegido.",
+      "statement": "Assistência textual e documental admite orçamento por etapa. Registra estimativa textual e reserva de saída, bloqueia envios acima do limite e preserva uso parcial ou ausente. O OAM agrega recibos sem conteúdo protegido.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
-          "line": 172,
-          "sha256": "c89270e71b47a7d11ae6c9a6eaa690fa97ff3fea90b01e0ffb52a30a86ace9ba"
+          "line": 193,
+          "sha256": "24dc145e9141255f9090ba1dc415b63b4b257ee7807136fa4f387748316357a9"
         },
         {
           "path": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
@@ -509,9 +509,9 @@
           "sha256": "6ad0e5f285f777582b96ff4ddb2b4786a6571fecb4ae2707db1f8743a5177b8f"
         },
         {
-          "path": "packages/orbit-observability/src/contract.ts",
-          "line": 89,
-          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5"
+          "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+          "line": 9,
+          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d"
         }
       ]
     },
@@ -521,32 +521,32 @@
         "ai",
         "codex-ide"
       ],
-      "statement": "Planejamento interativo Forge estima contexto visível e admite turnos por orçamento de etapa, saldo acumulado e tentativas, gravando recibo antes do envio. Histórico por ator, projeto e thread exclui recusas pré-despacho. Consumo cumulativo do App Server exige baseline por turno; legado sem recibo permanece desconhecido no OAM. Excesso em turno ativo solicita interrupção única, registrando o retorno RPC. Recusa ou medição após fechamento impede comprovar a interrupção.",
+      "statement": "Planejamento interativo Forge estima contexto visível e admite turnos por orçamento de etapa, saldo acumulado e tentativas, gravando recibo antes do envio. Histórico por ator, projeto e thread exclui recusas pré-despacho. Consumo cumulativo exige baseline e confirmação do turno; legado sem recibo fica desconhecido. Excesso em turno ativo solicita interrupção única, registrando o retorno RPC. A confirmação RPC não comprova corte de consumo.",
       "sources": [
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
           "line": 55,
-          "sha256": "4ab82c2a114186daf1353a60e64fc9f0adc2f63665a660e518aef41a1d05d0f5"
+          "sha256": "080ffcb15e06ded2970bdf34ec0d8ddc2ff5802b0bba06b7f0fa0d37ff1a7927"
         },
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
-          "line": 531,
-          "sha256": "01e2211e65a8e5f5cb0c18c662d180011240cd84c6a366ce2579b50a355d5ec1"
+          "line": 548,
+          "sha256": "3d640b58f0e13f1bf80626aa9738070565015ea0e9a8793274b68373d45c7f78"
         },
         {
-          "path": "packages/orbit-observability/src/contract.ts",
-          "line": 87,
-          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5"
+          "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+          "line": 7,
+          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d"
         },
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
           "line": 30,
-          "sha256": "4ab82c2a114186daf1353a60e64fc9f0adc2f63665a660e518aef41a1d05d0f5"
+          "sha256": "080ffcb15e06ded2970bdf34ec0d8ddc2ff5802b0bba06b7f0fa0d37ff1a7927"
         },
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
-          "line": 183,
-          "sha256": "01e2211e65a8e5f5cb0c18c662d180011240cd84c6a366ce2579b50a355d5ec1"
+          "line": 204,
+          "sha256": "3d640b58f0e13f1bf80626aa9738070565015ea0e9a8793274b68373d45c7f78"
         },
         {
           "path": "packages/orbit-core/src/execution/token-budget.ts",
@@ -556,7 +556,7 @@
         {
           "path": "forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts",
           "line": 101,
-          "sha256": "4ab82c2a114186daf1353a60e64fc9f0adc2f63665a660e518aef41a1d05d0f5"
+          "sha256": "080ffcb15e06ded2970bdf34ec0d8ddc2ff5802b0bba06b7f0fa0d37ff1a7927"
         }
       ]
     },
@@ -576,12 +576,12 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-record-host.ts",
           "line": 119,
-          "sha256": "c134da95854aa77e592d8a0cca6df83bcb5cf9b39334cbb446fd30cf3d71d6a7"
+          "sha256": "71968923fb46478aa2f277c74ad03bef8cc28e175f36b5e772725e4e670cc1df"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 211,
-          "sha256": "eda93f476fea4bf8bec98c6378d6bf4f76667a2f7ed5196fce1bbb12f11af703"
+          "line": 210,
+          "sha256": "668cace80bb6dacf6c3265499ea8c856047cc57c70286fd635e0cf455b6f11f5"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-semantics.ts",
@@ -591,7 +591,7 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-semantic-advisory.ts",
           "line": 12,
-          "sha256": "89f2a0cb67bbddc824f5d6c6f589c6e563f080440e95ac56a496e71f7fd750fa"
+          "sha256": "201013f3d50fb83c87ec82e3215484fc6620d6d81b716a05ecdfcfd8971f5860"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-consistency.ts",
@@ -611,7 +611,7 @@
         "ai",
         "software-development"
       ],
-      "statement": "O compilador conserva o material obrigatório e as seleções já entregues. O compactor preenche apenas a capacidade restante com parágrafos documentais opcionais, usando busca lexical antes de ranking semântico autorizado. A compactação reutiliza trechos literais com posições e hashes, conserva o recibo de seleção e reaplica a captura sem consulta externa adicional. O OAM registra métodos, tentativas e volumes estimados em bytes UTF-8, com escopo de Card e execução.",
+      "statement": "O compilador mantém material obrigatório e seleções entregues. O compactor usa o saldo para parágrafos documentais opcionais, com busca lexical antes do ranking semântico autorizado. Reutiliza texto literal, posições, hashes e recibo de seleção. Reaplica a captura sem nova consulta externa. O OAM registra métodos, tentativas e estimativas em bytes UTF-8 por Card e execução.",
       "sources": [
         {
           "path": "packages/orbit-core/src/application/context-compactor.ts",
@@ -626,12 +626,12 @@
         {
           "path": "packages/orbit-core/src/execution/context-builder.ts",
           "line": 126,
-          "sha256": "10eaea1d91aca899147ce1a617bcdae6c2336c2d5415c1f5f53655280c0ed171"
+          "sha256": "fd276321bc59c600b46634202b87dc532bef8a3eafd5d5e96d499d9f2383d8d7"
         },
         {
-          "path": "packages/orbit-observability/src/contract.ts",
-          "line": 618,
-          "sha256": "50c5a75eaba53c71fee2e5093ff4576ec33470c38a907fbee18b9eea93c4c0f5"
+          "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+          "line": 441,
+          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d"
         }
       ]
     },
@@ -644,33 +644,33 @@
       "sources": [
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 28,
-          "sha256": "99aba6633e93dd8659c80b0241958da32b60f2a57578fdfc6b5a3448c60ca89a"
+          "line": 33,
+          "sha256": "efbc2e8b63ee262f603ed197d33abd01d73ed098850e7efdea9e4f0d287fd771"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 74,
-          "sha256": "99aba6633e93dd8659c80b0241958da32b60f2a57578fdfc6b5a3448c60ca89a"
+          "line": 79,
+          "sha256": "efbc2e8b63ee262f603ed197d33abd01d73ed098850e7efdea9e4f0d287fd771"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
-          "line": 80,
-          "sha256": "b304fa68b421ef0fabd0277ae5e3653833c6537bbad5f5fd571d7e65e47b8b56"
+          "line": 77,
+          "sha256": "cbf7b250edad82e0cf42b3a7a6c31ed9fb08118cbb8cc48d5ff7e80f304b0125"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-run-repository.ts",
-          "line": 110,
-          "sha256": "07f9269720d09889b8814d5ffe176658e01e8ceb8d74380119def1f0410de0da"
+          "line": 101,
+          "sha256": "c3a176509590b6d89afea3554b14dd9ed5894467d1912f17531d42072d14c674"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
-          "line": 196,
-          "sha256": "f7d386101c0a60523626744f56fd3dd2da6e3e97e20d43e969d8469bf0439a95"
+          "line": 190,
+          "sha256": "e24a19eac519824a88c5952f5e19e7aba08ae0fe84de860ecc90f21978add463"
         },
         {
           "path": "packages/orbit-prompts/src/card-prompt-store.ts",
-          "line": 17,
-          "sha256": "99aba6633e93dd8659c80b0241958da32b60f2a57578fdfc6b5a3448c60ca89a"
+          "line": 20,
+          "sha256": "efbc2e8b63ee262f603ed197d33abd01d73ed098850e7efdea9e4f0d287fd771"
         }
       ]
     },

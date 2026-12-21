@@ -1,3 +1,4 @@
+import * as resourceSecurity from './security';
 import {knowledgeRuntime} from './knowledge-runtime';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -28,8 +29,8 @@ async function fixture(config=configured,provider?:ProjectKnowledgeProvider,reco
  await writeFile(join(root,'docs/reference.md'),'# Referência\n\nCalendário das turmas e encontros.');
  await writeFile(join(root,'docs/search.md'),'# Agenda\n\nCalendário institucional. api_key=fixturesecret');
  const state={authorized:true};const db={one:async(_sql:string,p:string[])=>state.authorized&&p[1]==='actor'?{id:'project',name:'Fixture',local_path:root}:null} as unknown as Db;
- const projects=new ProjectRegistry(db,provider,records),project=await projects.get('project','actor');
- const options={projects,project,user:'actor',workspaceId:'workspace',permissions:['filesystem.read']};
+ const projects=new ProjectRegistry(db,provider,records,resourceSecurity),project=await projects.get('project','actor');
+ const options={redactText:resourceSecurity.redactContext,projects,project,user:'actor',workspaceId:'workspace',permissions:['filesystem.read']};
  const identity={runtimeId:projects.contextSource(project,'actor',{workspaceId:'workspace'},{id:'unused',type:'test',origin:'test',resourceId:'unused',version:'1',contentHash:hashContextText('x'),availability:'available',required:false,selectionReason:'fixture',dependencies:[],trust:'documental'}).scope.runtimeId,projectId:'project',workspaceId:'workspace',actorId:'actor',queue:'card_runs' as const,runId:'run',cardId:'card',cardRevision:1,executor:'fixture',executionType:'card_execution'};
  return {root,state,projects,project,options,identity,cleanup:()=>rm(root,{recursive:true,force:true})};
 }

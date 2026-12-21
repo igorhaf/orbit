@@ -1,0 +1,5 @@
+{
+  "packages/orbit-core/src/execution/config.ts": "adapters",
+  "packages/orbit-core/src/branding.ts": "api",
+  "packages/orbit-core/src/alexa-orbit/model.ts": "adapters"
+}

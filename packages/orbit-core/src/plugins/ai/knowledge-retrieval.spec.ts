@@ -185,3 +185,29 @@ test("invalid scopes are rejected and disabled embeddings make no provider or da
   assert.equal(provider.batches.length, 0);
   assert.equal(db.calls.length, 0);
 });
+
+test('host semantic runtime measures actual embedding requests and does not repeat cached passage requests',async t=>{
+ const {createKnowledgeRuntime}=await import('../../execution/knowledge-runtime');
+ const {OrbitEmbeddingsService}=await import('./embeddings');
+ const observations:import('../integration-observation').IntegrationObservation[]=[];
+ const db=new MockEmbeddingDb();const originalQuery=db.query.bind(db);
+ db.query=async<T>(sql:string,params:unknown[]=[])=>{if(sql.includes('INSERT INTO context_retrieval_observations')){db.calls.push({sql,params});return [] as T[];}return originalQuery<T>(sql,params);};
+ const keys=['ORBIT_AI_EMBEDDINGS_ENABLED','ORBIT_EMBEDDINGS_PROVIDER','ORBIT_OPENAI_EMBEDDINGS_API_KEY'] as const;const previous=Object.fromEntries(keys.map(key=>[key,process.env[key]]));
+ t.after(()=>{for(const key of keys){if(previous[key]===undefined)delete process.env[key];else process.env[key]=previous[key];}});
+ process.env.ORBIT_AI_EMBEDDINGS_ENABLED='true';process.env.ORBIT_EMBEDDINGS_PROVIDER='openai';process.env.ORBIT_OPENAI_EMBEDDINGS_API_KEY='synthetic-token';
+ const fetch=t.mock.method(globalThis,'fetch',async(_url:unknown,init:RequestInit)=>{
+  const body=JSON.parse(String(init.body));return Response.json({data:body.input.map((_text:string,index:number)=>({index,embedding:Array(ORBIT_EMBEDDING_DIMENSIONS).fill(1)}))});
+ });
+ const runtime=createKnowledgeRuntime(new OrbitEmbeddingsService(item=>observations.push(item)));
+ const scope={runtimeId:'dev',projectId:'project',workspaceId:scopeA.workspaceId,actorId:'actor',queue:'card_runs' as const,runId:'pending',cardId:'card',cardRevision:1,executor:'fixture',executionType:'fixture'};
+ const first=runtime.semanticRanker(db as never,scope),second=runtime.semanticRanker(db as never,scope,undefined,'dynamic');
+ const candidates=[{id:'a',text:'private passage'}];
+ assert.equal((await first.rank('question',candidates))?.[0]?.id,'a');
+ assert.equal((await second.rank('question',candidates))?.[0]?.id,'a');
+ assert.equal(fetch.mock.callCount(),3);
+ assert.equal(observations.length,3);
+ assert(observations.every(o=>o.component==='embedding_openai'&&!o.failed));
+ const receipts=db.calls.filter(call=>call.sql.includes('INSERT INTO context_retrieval_observations')).map(call=>JSON.parse(String(call.params[11])));
+ assert.deepEqual(receipts.map(r=>[r.embeddingRequests,r.embeddingCacheHits,r.embeddingCacheMisses]),[[2,0,1],[1,1,0]]);
+ assert.doesNotMatch(JSON.stringify(observations),/private passage|synthetic-token/);
+});

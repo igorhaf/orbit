@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T10:13:25.279100+00:00",
+  "git": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+  "dirty": true,
+  "cli": "0.175.0",
+  "core": "1.19.302",
+  "sources": {
+    "packages/orbit-prompts/src/session-lifecycle.ts": "a6b457ebeb8d0ad23d08c5f7bd409c13df5c5dba2ce4ef1c0a6830c3a3828ef1",
+    "packages/orbit-prompts/src/card-prompt-execution.ts": "cbf7b250edad82e0cf42b3a7a6c31ed9fb08118cbb8cc48d5ff7e80f304b0125",
+    "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts": "b8ff8aa011cfa58684122e0bc49523ccd2dcb2b7d31a1234c5246f13cabe84d5"
+  },
+  "setup": "Forge histórico, lease compartilhado, Git descartável e PostgreSQL 18 isolado. Dados sintéticos. Pré-teste sem despacho corrigido no registro de segurança de recursos.",
+  "local": "Provedor simulado, sem contabilizar tokens. Chamada dirigida por functions.exec e descoberta em ALL_TOOLS confirmadas pela CLI.",
+  "localPassed": true,
+  "externalDirect": {
+    "status": "FAIL",
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "providerCalls": 1,
+    "compiledPromptSha256": "f2ed2fe05bacdefb906aabb34a3dcae6666c110fd820540e46bd4df6dfd694a0",
+    "compiledPromptBytes": 44213,
+    "runStatus": "success",
+    "bridge": "stdio_peer_bound",
+    "events": [
+      {
+        "phase": "bridge_created",
+        "capability": null,
+        "status": "active",
+        "returned_bytes": 0,
+        "charged_bytes": 0,
+        "reason": null
+      },
+      {
+        "phase": "closed",
+        "capability": null,
+        "status": "closed",
+        "returned_bytes": 0,
+        "charged_bytes": 0,
+        "reason": "run_finished"
+      }
+    ],
+    "outputMatchedBridge": false,
+    "oam": {
+      "status": "available",
+      "events": [
+        {
+          "phase": "closed",
+          "status": "closed",
+          "component": "context-bridge"
+        },
+        {
+          "phase": "bridge_created",
+          "status": "active",
+          "component": "context-bridge"
+        }
+      ]
+    },
+    "checkoutPreserved": true,
+    "idempotencyVerified": true,
+    "cleanup": true,
+    "tokens": {
+      "input": 44289,
+      "total": 44399,
+      "output": 110,
+      "cachedInput": 22085
+    }
+  },
+  "externalNested": {
+    "status": "PASS",
+    "model": "gpt-6-luna",
+    "effort": "low",
+    "providerCalls": 1,
+    "compiledPromptSha256": "413ec026c0a6eaa4d9f327e3bddffa3d18878be144a5255c8d6744cc64a5738e",
+    "compiledPromptBytes": 44475,
+    "runStatus": "success",
+    "bridge": "stdio_peer_bound",
+    "events": [
+      {
+        "phase": "bridge_created",
+        "capability": null,
+        "status": "active",
+        "returned_bytes": 0,
+        "charged_bytes": 0,
+        "reason": null
+      },
+      {
+        "phase": "request_received",
+        "capability": "context.describe",
+        "status": "received",
+        "returned_bytes": 0,
+        "charged_bytes": 0,
+        "reason": null
+      },
+      {
+        "phase": "authorized",
+        "capability": "context.describe",
+        "status": "authorized",
+        "returned_bytes": 0,
+        "charged_bytes": 0,
+        "reason": null
+      },
+      {
+        "phase": "response_prepared",
+        "capability": "context.describe",
+        "status": "ok",
+        "returned_bytes": 1383,
+        "charged_bytes": 1639,
+        "reason": null
+      },
+      {
+        "phase": "delivery_unverified",
+        "capability": "context.describe",
+        "status": "unverified",
+        "returned_bytes": 0,
+        "charged_bytes": 0,
+        "reason": "model_delivery_not_observed"
+      },
+      {
+        "phase": "response_emitted",
+        "capability": "context.describe",
+        "status": "ok",
+        "returned_bytes": 1383,
+        "charged_bytes": 1639,
+        "reason": null
+      },
+      {
+        "phase": "closed",
+        "capability": null,
+        "status": "closed",
+        "returned_bytes": 0,
+        "charged_bytes": 0,
+        "reason": "run_finished"
+      }
+    ],
+    "outputMatchedBridge": true,
+    "oam": {
+      "status": "available",
+      "events": [
+        {
+          "phase": "closed",
+          "status": "closed",
+          "component": "context-bridge"
+        },
+        {
+          "phase": "response_emitted",
+          "status": "ok",
+          "component": "context-bridge"
+        },
+        {
+          "phase": "delivery_unverified",
+          "status": "unverified",
+          "component": "context-bridge"
+        },
+        {
+          "phase": "response_prepared",
+          "status": "ok",
+          "component": "context-bridge"
+        },
+        {
+          "phase": "authorized",
+          "status": "authorized",
+          "component": "context-bridge"
+        },
+        {
+          "phase": "request_received",
+          "status": "received",
+          "component": "context-bridge"
+        },
+        {
+          "phase": "bridge_created",
+          "status": "active",
+          "component": "context-bridge"
+        }
+      ]
+    },
+    "checkoutPreserved": true,
+    "idempotencyVerified": true,
+    "cleanup": true,
+    "tokens": {
+      "input": 40908,
+      "total": 41020,
+      "output": 112,
+      "cachedInput": 28563
+    }
+  },
+  "method": "Luna Low com code_mode e code_mode_host na prova, shell e web desativados. Instrução explícita para localizar orbit_context_describe no namespace do bridge via functions.exec. UUID ausente do prompt, comparado à resposta final. Sol direto só descobriu o catálogo.",
+  "limits": "Não comprova seleção espontânea, outros modelos ou worker isolado. Configuração exclusiva da prova. Rumo sem execução técnica. Cache não mede economia causal."
+}

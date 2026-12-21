@@ -1,0 +1,4 @@
+{
+  "packages/orbit-prompts/src/card-prompt-policy.ts": "adapters",
+  "packages/orbit-prompts/src/card-prompt-budget.ts": "domain"
+}

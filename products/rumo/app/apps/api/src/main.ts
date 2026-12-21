@@ -1,3 +1,5 @@
+import {EXECUTION_RESOURCE_SECURITY} from './ports/execution-resource-security';
+import * as executionResourceSecurity from './execution/security';
 import {KNOWLEDGE_RECORD_ACCESS} from './ports/knowledge-record-access';
 import {knowledgeRecordAccess} from './execution/knowledge-record-host';
 import {createPluginOperationObserver} from './infrastructure/plugin-operation-observations';
@@ -59,6 +61,7 @@ import {WorkspaceBrandingService,WorkspaceBrandingController,PublicWorkspaceBran
 import {AiPluginModule,aiPluginDefinition} from './plugins/ai/ai.plugin';
 import {CARD_IMPACT_POLICY} from './plugins/card-impact-policy';
 import {cardImpactHostPolicy} from './plugins/card-impact-host-policy';
+import {CARD_EXECUTION_GUARD} from './ports/card-layouts';
 import {CardLayoutsService,CardLayoutsController} from './plugins/card-layouts';
 import {CardDependenciesService,CardDependenciesController} from './plugins/cards-dependencies';
 import {CardSuccessionService,CardSuccessionController} from './plugins/cards-succession';
@@ -68,7 +71,7 @@ import {CardTypesService,CardTypesController} from './plugins/card-types';
 import 'reflect-metadata';
 import { enforceCodexQuota } from './codex-limits';
 import 'dotenv/config';
-import { Module, Injectable, Controller, Get, Post, Patch, Delete, Body, Param, Query, Req, Res, HttpException, Inject, Optional } from '@nestjs/common';
+import { Global, Module, Injectable, Controller, Get, Post, Patch, Delete, Body, Param, Query, Req, Res, HttpException, Inject, Optional } from '@nestjs/common';
 import {AlexaOrbitService,ORBIT_VOICE_OPERATIONS} from './alexa-orbit/alexa-orbit.service';
 import {MetaWhatsAppAssistantService,MetaWhatsAppAssistantController,metaWhatsAppAssistantPlugin,META_WHATSAPP_OPERATIONS} from './plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin';
 import {AlexaSecurity} from './alexa-orbit/security';
@@ -95,6 +98,7 @@ import {DATABASE_PORT} from './database-port';
 import {BOARD_CHANGE_PUBLISHER,EXECUTION_HOST_OPERATIONS} from './execution/host-operations';
 import {PLUGIN_REGISTRY} from './ports/plugin-registry';
 import {composeExecutionHostOperations} from './execution/host-adapters';
+import {createProviderProcessObserver} from './infrastructure/provider-process-observations';
 import {BACKUP_ARCHIVES} from './backup-archives';
 import {localBackupArchives} from './backup-archive-adapter';
 
@@ -106,9 +110,11 @@ import { ProjectRegistry, PROJECT_KNOWLEDGE_PROVIDER } from './execution/project
 import { CardExecutionService, EXECUTION_SNAPSHOT_CONTRIBUTORS } from './execution/execution.service';
 import {KNOWLEDGE_SEMANTIC_ADVISER} from './execution/knowledge-semantic-port';
 import {localKnowledgeAdvisory} from './execution/knowledge-semantic-advisory';
+import {OrbitEmbeddingsService} from './plugins/ai/embeddings';
 import { CardExecutionController } from './execution/execution.controller';
 import { DiscoveryReviewController, DiscoveryReviewRuntime } from './execution/discovery-review-runtime';
 import { FeaturesController, FeaturesService, SINGLE_EMAIL } from './features';
+import {EXECUTION_FEATURES} from './ports/features';
 import { cardKindFromTitle, descriptionAfterTitleEdit, dueDateFromTitle, recurrenceOptions, reminderOptions } from './card-rules';
 import { CardExtensionsController, CardExtensionsService } from './card-extensions';
 import { CodexAiService } from './codex-ai';
@@ -148,6 +154,7 @@ import { notebooksPlugin } from './plugins/notebooks';
 import {settingsPlugin} from './plugins/settings';
 import {rumoSettingsPlugin} from './plugins/rumo-settings';
 import { PluginNotifications } from './plugins/notifications';
+import {PLUGIN_NOTIFICATION_PUBLISHER} from './ports/notification-delivery';
 import { WebhooksController, WebhooksService, webhooksPlugin } from './plugins/webhooks';
 import { CalendarController, CalendarService } from './calendar/calendar.service';
 import { CalendarSourceRegistry } from './calendar/source-registry';
@@ -254,7 +261,7 @@ class Service {
     if(resolution.kind==='challenge')return {mfa_required:true,...resolution.challenge,email:resolution.email};
     return this.issueSession(resolution.account,userAgent);
   }
-  async socialSession(row:LoginAccount,userAgent?:string){if(row.mfa_enabled)return {mfa_required:true,...await this.mfa.requestLogin(row.id),email:row.email};return this.issueSession(row,userAgent)}
+  async socialSession(row:LoginAccount,userAgent?:string){if(row.mfa_enabled)return {mfa_required:true,...await this.mfa.requestLogin(row.id,row.session_version),email:row.email};return this.issueSession(row,userAgent)}
   private async issueSession(row:LoginAccount,userAgent?:string){await recordSuccessfulLogin(this.db,row.id,userAgent);return {user:{id:row.id,name:row.name,email:row.email,avatar_url:row.avatar_url,preferences:row.preferences,is_root:row.is_root},token:jwt.sign({sub:row.id,email:row.email,version:row.session_version},process.env.JWT_SECRET!,{expiresIn:'14d'})}}
   accountMfaStatus(userId:string){return this.mfa.status(userId)}
   requestMfaChange(userId:string,body:Payload){return this.mfa.requestChange(userId,body)}
@@ -1047,7 +1054,8 @@ class ApiController {
   @Delete('checklist/:id') deleteChecklist(@Req() req: Request,@Param('id') id: string) { return this.service.deleteChecklist(id,this.service.user(req)); }
 }
 
-@Module({ imports:[AiPluginModule], providers: [{provide:'ORBIT_RUNTIME_ID',useValue:orbitContextRuntime},OperationalAgentService,OperationalAgentEvents,RumoOperationalEvents,RumoAssistantService,RumoNutritionService,RumoFinanceService,RumoOlxChatService,RumoOlxOperationLedger,RumoOlxBrowserSession,RumoOlxAiAssistance,RumoOlxService,RumoOlxBrowserAdapter,RumoOlxWorker,RumoOlxApiConnection,RumoMarketplaceCardsService,{provide:CARDS_HOST_ADAPTER,useFactory:createRumoCardsHostAdapter,inject:[Db,FeaturesService,OrbitEvents]},RumoTaskCardsService,RumoTaskReminderScheduler,{provide:OlxClient,useFactory:(collector:IntegrationObservationCollector)=>new OlxClient(undefined,collector.record),inject:[IntegrationObservationCollector]},{provide:OLX_OPERATION_ADAPTER,useExisting:RumoOlxBrowserAdapter},VaultService,RecordCardsService,ExtensionRecords,DocumentScanner,MonitoringService,{provide:RuntimeResourceSampler,useFactory:(db:Db)=>new RuntimeResourceSampler(db),inject:[Db]},{provide:IntegrationObservationCollector,useFactory:(db:Db)=>new IntegrationObservationCollector(db,integrationLossJournal(orbitContextRuntime)),inject:[Db]},{provide:INTEGRATION_OBSERVER,useFactory:(collector:IntegrationObservationCollector)=>collector.record,inject:[IntegrationObservationCollector]},QueueManagement,OrbitKnowledgeRetentionService,...aiCardProviders,LabelsManagerService,CardLayoutsService,{provide:CARD_IMPACT_POLICY,useValue:cardImpactHostPolicy},CardDependenciesService,CardSuccessionService,{provide:EXECUTION_SNAPSHOT_CONTRIBUTORS,useFactory:(cards:CardDependenciesService)=>[cards.executionSnapshotContributor()],inject:[CardDependenciesService]},CardTypesService,BoardViewsService,AccessManagement,AccessService,AccessGuard,AuthLifecycle,MfaService,SocialLoginService,{provide:'AUTH_MAILER',useClass:SmtpAuthMailer},RequestRateLimiter,WorkspacesService,WorkspaceBrandingService,AlexaOrbitService,MetaWhatsAppAssistantService,AlexaSecurity,{provide:META_WHATSAPP_OPERATIONS,useFactory:(service:Service)=>({createCard:(list:string,owner:string,title:string)=>service.createCard(list,owner,{title}),updateCard:(card:string,owner:string,patch:Record<string,unknown>)=>service.updateCard(card,owner,patch)}),inject:[Service]},{provide:ORBIT_VOICE_OPERATIONS,useFactory:(service:Service)=>({createCard:(list:string,owner:string,title:string)=>service.createCard(list,owner,{title}),scheduleCard:(card:string,owner:string,schedule:unknown)=>service.updateCard(card,owner,{schedule})}),inject:[Service]},CloudflareTunnelPlugin, Db, {provide:DATABASE_PORT,useExisting:Db}, {provide:EXECUTION_HOST_OPERATIONS,useFactory:composeExecutionHostOperations,inject:[Db]}, {provide:BOARD_CHANGE_PUBLISHER,useExisting:OrbitEvents}, {provide:BACKUP_ARCHIVES,useValue:localBackupArchives}, {provide:BACKUP_CONNECTIONS,useExisting:GoogleCredentials}, FeaturesService, Service, CardExtensionsService, OrbitEvents, TrelloSyncService, PromptSessionsService, {provide:KNOWLEDGE_RECORD_ACCESS,useValue:knowledgeRecordAccess},ProjectRegistry,DiscoveryReviewRuntime,{provide:PROJECT_KNOWLEDGE_PROVIDER,useFactory:(review:DiscoveryReviewRuntime)=>review.knowledgeProvider(),inject:[DiscoveryReviewRuntime]}, SecretVault, GoogleCredentials,GoogleDriveBackupPlugin,BackupService,PluginNotifications, WebhooksService, OrbitCardCalendarSource, GoogleCalendarPlugin, CalendarService, MailConnectionClient, GmailProvider, OutlookMailProvider, MailService, GitHubClient, GitHubPlugin, GitPlugin, DropboxClient, DropboxPlugin, MicrosoftGraphClient, MicrosoftGraphSubscriptionManager, OutlookCalendarPlugin, MicrosoftTeamsPlugin, PlannerPlugin,LocalCommandExecutor,SshCommandExecutor,DeliveryCredentialService,DeliveryGitService,DeliveryHandlers,DeliveryManagement,DeliveryRunner,
+@Global()
+@Module({ exports:[INTEGRATION_OBSERVER], imports:[AiPluginModule], providers: [{provide:'ORBIT_RUNTIME_ID',useValue:orbitContextRuntime},OperationalAgentService,OperationalAgentEvents,RumoOperationalEvents,RumoAssistantService,RumoNutritionService,RumoFinanceService,RumoOlxChatService,RumoOlxOperationLedger,RumoOlxBrowserSession,RumoOlxAiAssistance,RumoOlxService,RumoOlxBrowserAdapter,RumoOlxWorker,RumoOlxApiConnection,RumoMarketplaceCardsService,{provide:CARDS_HOST_ADAPTER,useFactory:createRumoCardsHostAdapter,inject:[Db,FeaturesService,OrbitEvents]},RumoTaskCardsService,RumoTaskReminderScheduler,{provide:OlxClient,useFactory:(collector:IntegrationObservationCollector)=>new OlxClient(undefined,collector.record),inject:[IntegrationObservationCollector]},{provide:OLX_OPERATION_ADAPTER,useExisting:RumoOlxBrowserAdapter},VaultService,RecordCardsService,ExtensionRecords,DocumentScanner,MonitoringService,{provide:RuntimeResourceSampler,useFactory:(db:Db)=>new RuntimeResourceSampler(db),inject:[Db]},{provide:IntegrationObservationCollector,useFactory:(db:Db)=>new IntegrationObservationCollector(db,integrationLossJournal(orbitContextRuntime)),inject:[Db]},{provide:INTEGRATION_OBSERVER,useFactory:(collector:IntegrationObservationCollector)=>collector.record,inject:[IntegrationObservationCollector]},QueueManagement,OrbitKnowledgeRetentionService,...aiCardProviders,LabelsManagerService,CardLayoutsService,{provide:CARD_EXECUTION_GUARD,useExisting:CardLayoutsService},{provide:CARD_IMPACT_POLICY,useValue:cardImpactHostPolicy},CardDependenciesService,CardSuccessionService,{provide:EXECUTION_SNAPSHOT_CONTRIBUTORS,useFactory:(cards:CardDependenciesService)=>[cards.executionSnapshotContributor()],inject:[CardDependenciesService]},CardTypesService,BoardViewsService,AccessManagement,AccessService,AccessGuard,AuthLifecycle,MfaService,SocialLoginService,{provide:'AUTH_MAILER',useClass:SmtpAuthMailer},RequestRateLimiter,WorkspacesService,WorkspaceBrandingService,AlexaOrbitService,MetaWhatsAppAssistantService,AlexaSecurity,{provide:META_WHATSAPP_OPERATIONS,useFactory:(service:Service)=>({createCard:(list:string,owner:string,title:string)=>service.createCard(list,owner,{title}),updateCard:(card:string,owner:string,patch:Record<string,unknown>)=>service.updateCard(card,owner,patch)}),inject:[Service]},{provide:ORBIT_VOICE_OPERATIONS,useFactory:(service:Service)=>({createCard:(list:string,owner:string,title:string)=>service.createCard(list,owner,{title}),scheduleCard:(card:string,owner:string,schedule:unknown)=>service.updateCard(card,owner,{schedule})}),inject:[Service]},CloudflareTunnelPlugin, Db, {provide:DATABASE_PORT,useExisting:Db}, {provide:EXECUTION_HOST_OPERATIONS,useFactory:composeExecutionHostOperations,inject:[Db,INTEGRATION_OBSERVER]}, {provide:BOARD_CHANGE_PUBLISHER,useExisting:OrbitEvents}, {provide:EXECUTION_FEATURES,useExisting:FeaturesService}, {provide:BACKUP_ARCHIVES,useValue:localBackupArchives}, {provide:BACKUP_CONNECTIONS,useExisting:GoogleCredentials}, FeaturesService, Service, CardExtensionsService, OrbitEvents, TrelloSyncService, PromptSessionsService, {provide:KNOWLEDGE_RECORD_ACCESS,useValue:knowledgeRecordAccess},{provide:EXECUTION_RESOURCE_SECURITY,useValue:executionResourceSecurity},ProjectRegistry,DiscoveryReviewRuntime,{provide:PROJECT_KNOWLEDGE_PROVIDER,useFactory:(review:DiscoveryReviewRuntime)=>review.knowledgeProvider(),inject:[DiscoveryReviewRuntime]}, SecretVault, GoogleCredentials,GoogleDriveBackupPlugin,BackupService,PluginNotifications,{provide:PLUGIN_NOTIFICATION_PUBLISHER,useExisting:PluginNotifications}, WebhooksService, OrbitCardCalendarSource, GoogleCalendarPlugin, CalendarService, MailConnectionClient, GmailProvider, OutlookMailProvider, MailService, GitHubClient, GitHubPlugin, GitPlugin, DropboxClient, DropboxPlugin, MicrosoftGraphClient, MicrosoftGraphSubscriptionManager, OutlookCalendarPlugin, MicrosoftTeamsPlugin, PlannerPlugin,LocalCommandExecutor,SshCommandExecutor,DeliveryCredentialService,DeliveryGitService,DeliveryHandlers,DeliveryManagement,DeliveryRunner,
   {provide:BackupDestinationRegistry,useFactory:(drive:GoogleDriveBackupPlugin)=>{const registry=new BackupDestinationRegistry();registry.register(drive);return registry},inject:[GoogleDriveBackupPlugin]},
   {provide:CommandExecutorRegistry,useFactory:(local:LocalCommandExecutor,ssh:SshCommandExecutor)=>{const registry=new CommandExecutorRegistry();registry.register(local);registry.register(ssh);return registry},inject:[LocalCommandExecutor,SshCommandExecutor]},
   {provide:DeploymentStrategyRegistry,useFactory:()=>new DeploymentStrategyRegistry()},
@@ -1060,7 +1068,7 @@ class ApiController {
   {provide:PluginSettingsService,useFactory:(db:Db,registry:PluginRegistry,events:OrbitEvents)=>
     composePluginSettingsHost(db,registry,new Map([['alexa-orbit',true],['meta-whatsapp-assistant',true],['cloudflare-tunnel',false]]),
       id=>events.pluginsChanged(id),process.env),inject:[Db,PluginRegistry,OrbitEvents]},
-  {provide:KNOWLEDGE_SEMANTIC_ADVISER,useValue:localKnowledgeAdvisory},CardExecutionService], controllers: [RoutePolicyAuditController,RumoAssistantController,RumoNutritionController,RumoFinanceController,RumoOlxController,RumoOlxWebhookController,RumoMarketplaceCardsController,RumoMarketplaceCardController,RumoTaskCardsController,LabelsManagerController,VaultController,RecordCardsController,ExtensionRecordsController,WebhooksController,AuditHistoryController,MonitoringController,BrandingController,CardLayoutsController,CardDependenciesController,CardSuccessionController,CardTypesController,BoardViewsController,AccessManagementController,AccessController,WorkspacesController,WorkspaceBrandingController,PublicWorkspaceBrandingController,AlexaOrbitController,MetaWhatsAppAssistantController,CloudflareTunnelController, ApiController, PluginSettingsController, EnvironmentSettingsController, FeaturesController, CardExtensionsController, CardExecutionController,DiscoveryReviewController, CalendarController, GoogleCalendarController,GoogleDriveBackupController,GitController,DeliveryController, OutlookCalendarController, MailController, GitHubController, DropboxController, PlannerController, TrelloController] })
+  {provide:KNOWLEDGE_SEMANTIC_ADVISER,useFactory:(embeddings:OrbitEmbeddingsService)=>(scope:Parameters<typeof localKnowledgeAdvisory>[0],candidates:Parameters<typeof localKnowledgeAdvisory>[1])=>localKnowledgeAdvisory(scope,candidates,embeddings),inject:[OrbitEmbeddingsService]},CardExecutionService], controllers: [RoutePolicyAuditController,RumoAssistantController,RumoNutritionController,RumoFinanceController,RumoOlxController,RumoOlxWebhookController,RumoMarketplaceCardsController,RumoMarketplaceCardController,RumoTaskCardsController,LabelsManagerController,VaultController,RecordCardsController,ExtensionRecordsController,WebhooksController,AuditHistoryController,MonitoringController,BrandingController,CardLayoutsController,CardDependenciesController,CardSuccessionController,CardTypesController,BoardViewsController,AccessManagementController,AccessController,WorkspacesController,WorkspaceBrandingController,PublicWorkspaceBrandingController,AlexaOrbitController,MetaWhatsAppAssistantController,CloudflareTunnelController, ApiController, PluginSettingsController, EnvironmentSettingsController, FeaturesController, CardExtensionsController, CardExecutionController,DiscoveryReviewController, CalendarController, GoogleCalendarController,GoogleDriveBackupController,GitController,DeliveryController, OutlookCalendarController, MailController, GitHubController, DropboxController, PlannerController, TrelloController] })
 class AppModule {}
 
 async function bootstrap() {
@@ -1107,6 +1115,7 @@ async function bootstrap() {
   app.use(json({limit:'16mb'}));
   app.use(app.get(MonitoringService).requestMiddleware);
   const plugins=app.get(PluginRegistry);
+  app.get(CodexAiService).setProcessObserver(createProviderProcessObserver(app.get(Db)));
   app.get(CodexAiService).setAvailability(()=>plugins.isEnabled('ai'));
   app.get(AccessService).registerPlugins(plugins.installationCandidates());
   app.get(AccessService).bindPlugins(plugins.installationCandidates(),pluginId=>plugins.isEnabled(pluginId));

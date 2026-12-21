@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T10:51:42.955521+00:00",
+  "technical": [
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 73,
+      "digest": "bbe5ddff2f89cf87497830dc36acaf10040ce65d042a33d8a3f2dd21cf958d49",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/bbe5ddff2f89cf87497830dc36acaf10040ce65d042a33d8a3f2dd21cf958d49.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 91,
+      "digest": "14ebad8a6e4262cd3c2580c7715f4edce2c8a129cba78f8d3588a44fbe8b79eb",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/14ebad8a6e4262cd3c2580c7715f4edce2c8a129cba78f8d3588a44fbe8b79eb.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-coverage-planning",
+      "revision": 53,
+      "digest": "3370ebf33839c91151f8fe077ecb901db24848e40a19e842849f83af29c842d7",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/3370ebf33839c91151f8fe077ecb901db24848e40a19e842849f83af29c842d7.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 95,
+      "digest": "c095a77f8918c53bf6579fd88a7483c6ff12dbd1909ca88fdd6f8681fc657348",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/c095a77f8918c53bf6579fd88a7483c6ff12dbd1909ca88fdd6f8681fc657348.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/plugin-lifecycle-discovery",
+      "revision": 34,
+      "digest": "09d1d8a78e297ac86fbcdf9d0a894b5e738ef68e948f6389fec7eb9fb490b924",
+      "path": "Data Doc/Knowledge Records/shared/plugin-lifecycle-discovery/09d1d8a78e297ac86fbcdf9d0a894b5e738ef68e948f6389fec7eb9fb490b924.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/scaffold-inventory",
+      "revision": 69,
+      "digest": "bd6f393b7e87ba1216c5fcef46b3187f6d6de10ad7bd86add1f6cf9addc3ae8f",
+      "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/bd6f393b7e87ba1216c5fcef46b3187f6d6de10ad7bd86add1f6cf9addc3ae8f.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+      "revision": 77,
+      "digest": "fa2f27d8618a733fd7dea11638039992bd6f0c1db7db72fb7d8aa9fdfec8753c",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/fa2f27d8618a733fd7dea11638039992bd6f0c1db7db72fb7d8aa9fdfec8753c.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/structural-diff",
+      "revision": 53,
+      "digest": "5b95baf622afe2cffc8eed74e0952a7ed8143ddf1e1df474237442dccb349adf",
+      "path": "Data Doc/Knowledge Records/shared/structural-diff/5b95baf622afe2cffc8eed74e0952a7ed8143ddf1e1df474237442dccb349adf.json",
+      "status": "reviewed"
+    }
+  ],
+  "functional": [
+    {
+      "runtime": "dev",
+      "path": "Data Doc/Knowledge Records/dev/functional-catalog/1f8d21471d2f0ac00b6306314b1a020e786c16651c38d37f758f5ae3cac9bc95.json",
+      "revision": 87,
+      "digest": "1f8d21471d2f0ac00b6306314b1a020e786c16651c38d37f758f5ae3cac9bc95",
+      "sources": 99,
+      "context": 1
+    },
+    {
+      "runtime": "prod",
+      "path": "Data Doc/Knowledge Records/prod/functional-catalog/81766e4ddb6d954ad4bc5ce848bf8d359c15377c6430faa2c803c65538a8b8b1.json",
+      "revision": 90,
+      "digest": "81766e4ddb6d954ad4bc5ce848bf8d359c15377c6430faa2c803c65538a8b8b1",
+      "sources": 83,
+      "context": 5
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/4c92f18d7f7c6d89d980f69709c2291ce874940ba80a8467c340828d3d6e9240.json",
+      "revision": 86,
+      "digest": "4c92f18d7f7c6d89d980f69709c2291ce874940ba80a8467c340828d3d6e9240",
+      "sources": 26,
+      "context": 5
+    },
+    {
+      "runtime": "rumo",
+      "path": "Data Doc/Knowledge Records/rumo/functional-catalog/1dcd8abeee61926fa84c689f78a2c516a835f95065d0bc910b5f2e795889e417.json",
+      "revision": 87,
+      "digest": "1dcd8abeee61926fa84c689f78a2c516a835f95065d0bc910b5f2e795889e417",
+      "sources": 56,
+      "context": 5
+    }
+  ],
+  "reviewPlan": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  }
+}

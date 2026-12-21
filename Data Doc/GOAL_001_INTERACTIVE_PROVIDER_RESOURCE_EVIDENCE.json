@@ -1,0 +1,616 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T08:22:30.009569+00:00",
+  "git": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+  "versions": {
+    "core": "1.19.250",
+    "prompts": "1.0.52",
+    "observability": "1.0.60"
+  },
+  "changes": [
+    "Amostras do PID do app-server nas fronteiras de um turno; CPU direta e RSS de fronteira, contadores de I/O do processo.",
+    "Janelas com outro turno ou RPC concorrente são marcadas como sobrepostas, sem atribuição de consumo. Perda de conexão ou identidade de PID invalida a medição.",
+    "Recibos no mesmo registro operacional com idempotência pelo ID da atividade, retenção e agregação existentes."
+  ],
+  "migration": [
+    {
+      "phase": "preflight",
+      "distinctDatabases": 4
+    },
+    {
+      "runtime": "dev",
+      "target": "a6b1c00c3e3aa4a82e550b5923a1de74314ed2f963f6f81ac64ea260fa0e0ff5",
+      "status": "applied",
+      "migration": "337_interactive_provider_resources.sql",
+      "checksum": "13816ffe30e24ec052bef256070e231913109fa0aad7148a8bda18392ee9647b",
+      "existingRowsUnmodified": true,
+      "indexes": 4,
+      "constraintUpdated": true
+    },
+    {
+      "runtime": "prod",
+      "target": "8575689acac819df0eeb119c41f6996934f5e0966c4595a8952066b012a4cc3b",
+      "status": "applied",
+      "migration": "337_interactive_provider_resources.sql",
+      "checksum": "13816ffe30e24ec052bef256070e231913109fa0aad7148a8bda18392ee9647b",
+      "existingRowsUnmodified": true,
+      "indexes": 4,
+      "constraintUpdated": true
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "target": "fa002651cd44f9238606ff4730a74e1e4870c99c1f79000dacf9b54a4316012a",
+      "status": "applied",
+      "migration": "337_interactive_provider_resources.sql",
+      "checksum": "13816ffe30e24ec052bef256070e231913109fa0aad7148a8bda18392ee9647b",
+      "existingRowsUnmodified": true,
+      "indexes": 4,
+      "constraintUpdated": true
+    },
+    {
+      "runtime": "rumo",
+      "target": "a54d3112a94168fe43ae8c16041575e04c466aec0180bdedf132f0820a9b3c67",
+      "status": "applied",
+      "migration": "337_interactive_provider_resources.sql",
+      "checksum": "13816ffe30e24ec052bef256070e231913109fa0aad7148a8bda18392ee9647b",
+      "existingRowsUnmodified": true,
+      "indexes": 4,
+      "constraintUpdated": true
+    }
+  ],
+  "focusedTests": {
+    "passed": 14,
+    "failed": 0,
+    "postgresIsolatedPassed": 27,
+    "forgeTypeScript": "passed",
+    "workspaceWebTypeScript": "passed",
+    "lint": "passed"
+  },
+  "providerProof": {
+    "schemaVersion": 1,
+    "status": "PASS",
+    "provenance": "real Codex App Server via Forge interactive controller",
+    "fixture": "synthetic-only, isolated PostgreSQL cluster and temporary read-only Git checkout, private auth link, no MCP",
+    "runs": [
+      {
+        "label": "within",
+        "limit": 1024,
+        "elapsedMs": 5486,
+        "db": {
+          "status": "success",
+          "input": "21704",
+          "output": "26",
+          "total": "21730",
+          "receipt": {
+            "stage": "interactive-planning",
+            "state": "finished",
+            "usage": {
+              "plan": {
+                "stage": "interactive-planning",
+                "limits": {
+                  "input": null,
+                  "total": null,
+                  "output": 1024,
+                  "attempts": null
+                },
+                "revision": {
+                  "attempts": 0,
+                  "maxActual": null,
+                  "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                  "maxEstimated": null,
+                  "priorObserved": null,
+                  "priorEstimated": null,
+                  "plannedAttempts": 0,
+                  "measuredAttempts": 0
+                },
+                "inputEstimate": 40231,
+                "outputReserve": 512,
+                "schemaVersion": 1
+              },
+              "unit": "provider_tokens",
+              "status": "observed",
+              "observed": {
+                "input": 21704,
+                "total": 21730,
+                "output": 26,
+                "cachedInput": 6912
+              },
+              "budgetStatus": "within_limit",
+              "measuredTurns": 1,
+              "schemaVersion": 1,
+              "completedTurns": 1,
+              "revisionObserved": {
+                "known": {
+                  "input": 21704,
+                  "total": 21730,
+                  "output": 26,
+                  "cachedInput": 6912
+                },
+                "status": "observed",
+                "attempts": 1,
+                "measuredAttempts": 1
+              }
+            },
+            "policy": {
+              "kind": "full",
+              "fullBytes": 40073,
+              "sourceSha256": "88d650f4ab774ef95563a0316169ea3561ad456f0e802c9260cb237a2c14ef30",
+              "deliveredBytes": 40073,
+              "deliveredSha256": "88d650f4ab774ef95563a0316169ea3561ad456f0e802c9260cb237a2c14ef30"
+            },
+            "estimator": "utf8-visible-planning-context/1",
+            "imageBytes": 0,
+            "interactive": {
+              "providerTotal": {
+                "input": 21704,
+                "total": 21730,
+                "output": 26,
+                "cachedInput": 6912,
+                "cacheWriteInput": 0,
+                "reasoningOutput": 0
+              },
+              "turnReference": "ba837d5a1cc60d78ba28be160f8ef3b4373dea56e3da7bf5fb53495369eb9b92",
+              "budgetInterrupt": "not_requested",
+              "threadReference": "b9ac5c99dc36fef10d801203a1be8e9538f08a32b69335fd6a719adae84a860d",
+              "observedCacheWriteInput": 0,
+              "observedReasoningOutput": 0
+            },
+            "inputEstimate": 40231,
+            "outputReserve": 512,
+            "schemaVersion": 1
+          },
+          "content_omitted": true
+        },
+        "trace": [
+          {
+            "method": "turn/start",
+            "result": "acknowledged",
+            "elapsedMs": 10
+          },
+          {
+            "method": "turn/started",
+            "status": "inProgress",
+            "elapsedMs": 116
+          },
+          {
+            "method": "thread/tokenUsage/updated",
+            "elapsedMs": 5047
+          },
+          {
+            "method": "turn/completed",
+            "status": "completed",
+            "elapsedMs": 5053
+          }
+        ]
+      }
+    ],
+    "cleanup": true,
+    "defaultModel": "gpt-6.3-astra",
+    "interactiveResources": [
+      {
+        "id": "afb0e359-1ca1-4cd6-af50-68a606dc6b2d",
+        "source": "interactive",
+        "run_id": "afb0e359-1ca1-4cd6-af50-68a606dc6b2d",
+        "status": "completed",
+        "duration_ms": 5044,
+        "resources": {
+          "source": "linux-process-interval",
+          "readKiB": 1484,
+          "writeKiB": 5056,
+          "userCpuMs": 150,
+          "systemCpuMs": 40,
+          "measurementStatus": "observed",
+          "rssBoundaryMaxKiB": 193696
+        }
+      }
+    ],
+    "oam": {
+      "events": [
+        {
+          "id": "forge_provider_process:afb0e359-1ca1-4cd6-af50-68a606dc6b2d",
+          "agent": null,
+          "model": null,
+          "phase": "interactive",
+          "effort": null,
+          "run_id": "afb0e359-1ca1-4cd6-af50-68a606dc6b2d",
+          "status": "recorded",
+          "attempt": null,
+          "card_id": null,
+          "product": "forge",
+          "step_id": null,
+          "component": "provider_process",
+          "exit_code": null,
+          "project_id": "6140146d-2093-42b7-bd72-463f69751ca4",
+          "duration_ms": 5044,
+          "observed_at": "2026-12-20T05:21:42.031055-03:00",
+          "card_revision": null
+        }
+      ],
+      "metrics": [
+        {
+          "bucket": "2026-12-20T05:00:00-03:00",
+          "events": 1,
+          "product": "forge",
+          "failures": 0,
+          "component": "provider_process",
+          "knownDurations": 1,
+          "averageDurationMs": 5044,
+          "operationCounters": {
+            "providerInteractiveTurns": {
+              "sum": 1,
+              "known": 1,
+              "latest": 1,
+              "latestAt": "2026-12-20T05:21:42.031055-03:00"
+            },
+            "providerInteractiveReadKiB": {
+              "sum": 1484,
+              "known": 1,
+              "latest": 1484,
+              "latestAt": "2026-12-20T05:21:42.031055-03:00"
+            },
+            "providerInteractiveOverlaps": {
+              "sum": 0,
+              "known": 1,
+              "latest": 0,
+              "latestAt": "2026-12-20T05:21:42.031055-03:00"
+            },
+            "providerInteractiveWriteKiB": {
+              "sum": 5056,
+              "known": 1,
+              "latest": 5056,
+              "latestAt": "2026-12-20T05:21:42.031055-03:00"
+            },
+            "providerInteractiveCpuUserMs": {
+              "sum": 150,
+              "known": 1,
+              "latest": 150,
+              "latestAt": "2026-12-20T05:21:42.031055-03:00"
+            },
+            "providerInteractiveCpuSystemMs": {
+              "sum": 40,
+              "known": 1,
+              "latest": 40,
+              "latestAt": "2026-12-20T05:21:42.031055-03:00"
+            },
+            "providerInteractiveInterrupted": {
+              "sum": 0,
+              "known": 1,
+              "latest": 0,
+              "latestAt": "2026-12-20T05:21:42.031055-03:00"
+            },
+            "providerInteractiveUnavailable": {
+              "sum": 0,
+              "known": 1,
+              "latest": 0,
+              "latestAt": "2026-12-20T05:21:42.031055-03:00"
+            },
+            "providerInteractiveResourcesKnown": {
+              "sum": 1,
+              "known": 1,
+              "latest": 1,
+              "latestAt": "2026-12-20T05:21:42.031055-03:00"
+            },
+            "providerInteractiveRssBoundaryMaxKiB": {
+              "max": 193696,
+              "sum": 193696,
+              "known": 1,
+              "latest": 193696,
+              "latestAt": "2026-12-20T05:21:42.031055-03:00"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "workspaceLiveAttempt": {
+    "schemaVersion": 1,
+    "source": "synthetic interactive planning through authenticated Workspace and Forge gateway",
+    "requestedAt": "2026-12-20T08:19:14.842Z",
+    "providerCalls": 0,
+    "availableEnvironments": [
+      {
+        "id": "orbit-dev",
+        "planningAvailable": false
+      },
+      {
+        "id": "core",
+        "planningAvailable": false
+      },
+      {
+        "id": "gastro-oceanica",
+        "planningAvailable": false
+      },
+      {
+        "id": "rumo",
+        "planningAvailable": false
+      },
+      {
+        "id": "orbit",
+        "planningAvailable": true
+      }
+    ],
+    "environmentId": "orbit",
+    "status": "partial",
+    "reason": "POST /codex-ide/sessions HTTP 503"
+  },
+  "workspaceMappingFinding": {
+    "source": "authenticated Workspace catalog and read-only DB inspection",
+    "environmentId": "orbit",
+    "workspaceProjectPath": "/home/meada/projetos/orbit/workspace/app/apps/api",
+    "explicitMapEntryPresent": true,
+    "mappedForgeProjectExists": false,
+    "exactRootOwnedPathCandidates": 0,
+    "providerCalls": 0,
+    "remaining": "Reconciliar o mapeamento operacional autorizado, com projeto Forge correspondente e revisão das demais entradas obsoletas."
+  },
+  "ownershipReviews": [
+    {
+      "path": "apps/api/src/architecture-observability.ts",
+      "priorRecordedAt": "2026-12-20T08:08:44.659547+00:00",
+      "previousCopies": [
+        {
+          "runtime": "dev",
+          "role": "Agregador Forge",
+          "sha256": "b3622b42781cd93c52ae7476f7170e1e0897678452dea288423d41e6eb13a7cc"
+        },
+        {
+          "runtime": "prod",
+          "role": "Gateway Workspace autenticado",
+          "sha256": "272073537407246f37e3ea248057fbf01f94e3978e6eddf145f111e256f405c4"
+        }
+      ],
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Agregador Forge",
+          "sha256": "b3622b42781cd93c52ae7476f7170e1e0897678452dea288423d41e6eb13a7cc"
+        },
+        {
+          "runtime": "prod",
+          "role": "Gateway Workspace autenticado",
+          "sha256": "272073537407246f37e3ea248057fbf01f94e3978e6eddf145f111e256f405c4"
+        }
+      ],
+      "reason": "Cópias idênticas. Forge conserva agregação e normalização das fontes, e Workspace mantém o gateway; a extensão acrescenta os contadores de intervalo interativo."
+    },
+    {
+      "path": "apps/api/src/calendar/calendar.spec.ts",
+      "priorRecordedAt": "2026-12-20T08:08:44.659547+00:00",
+      "previousCopies": [
+        {
+          "runtime": "dev",
+          "role": "Teste com Trello",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        },
+        {
+          "runtime": "prod",
+          "role": "Contrato sem Trello",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Contrato sem Trello",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Teste com Trello",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        }
+      ],
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Teste com Trello",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        },
+        {
+          "runtime": "prod",
+          "role": "Contrato sem Trello",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Contrato sem Trello",
+          "sha256": "8a12ac78b80a3dfaa5c61969683254c1e38bae6e4462fbb4b4fb4f2855a9a7cd"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Teste com Trello",
+          "sha256": "d353fd5799ab55673f6a460eb77cbb5af0a21b41cb5c2c2c089f852ddc5caf81"
+        }
+      ],
+      "reason": "As quatro cópias são idênticas. A extensão de métricas do provedor não altera calendário ou conectores."
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "priorRecordedAt": "2026-12-20T08:08:44.659547+00:00",
+      "previousCopies": [
+        {
+          "runtime": "dev",
+          "role": "Composição e coleta Forge",
+          "sha256": "fc52eb7b28a11ab81cc46e6c212fd51d1959cf399f5551ce2c1c8848f123d777"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Política clínica e unidades",
+          "sha256": "d620d8d88a333af23fae957097eebf07cc6ec2eea5a9f469744d4139a1466ae8"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação Workspace e configuração local",
+          "sha256": "0cd2636e2d70d3abde46cd7669e776929647fb283bdf36e027e1373478450176"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Organização e integrações",
+          "sha256": "885a8e3bf03e28f451c543d6ae21009dbec9967d96ce8cb1ae8c9e6927b8de3b"
+        }
+      ],
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Composição e coleta Forge",
+          "sha256": "fc52eb7b28a11ab81cc46e6c212fd51d1959cf399f5551ce2c1c8848f123d777"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Política clínica e unidades",
+          "sha256": "d620d8d88a333af23fae957097eebf07cc6ec2eea5a9f469744d4139a1466ae8"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação Workspace e configuração local",
+          "sha256": "0cd2636e2d70d3abde46cd7669e776929647fb283bdf36e027e1373478450176"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Organização e integrações",
+          "sha256": "885a8e3bf03e28f451c543d6ae21009dbec9967d96ce8cb1ae8c9e6927b8de3b"
+        }
+      ],
+      "reason": "As quatro composições são idênticas à revisão anterior. O contrato de observação do provedor foi estendido com intervalo do app-server sem alterar os papéis de host."
+    },
+    {
+      "path": "apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+      "priorRecordedAt": "2026-12-20T07:06:09.196842+00:00",
+      "previousCopies": [
+        {
+          "runtime": "dev",
+          "role": "Execução física e integração de engenharia",
+          "sha256": "01e2211e65a8e5f5cb0c18c662d180011240cd84c6a366ce2579b50a355d5ec1"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação, facetas e gateway",
+          "sha256": "74638c2486de1d4efb40af43dfb90a3d53aae47964c79f6c69177dc46f6c25ef"
+        }
+      ],
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Execução física e integração de engenharia",
+          "sha256": "3937681f5ca2995155b9b791a0538de1efb80723bccc7b7654059d1090809462"
+        },
+        {
+          "runtime": "prod",
+          "role": "Coordenação, facetas e gateway",
+          "sha256": "74638c2486de1d4efb40af43dfb90a3d53aae47964c79f6c69177dc46f6c25ef"
+        }
+      ],
+      "reason": "Forge registra a janela de processo por turno, marca sobreposição e finaliza recursos quando recebe evento terminal ou quando a conexão se encerra. Workspace conserva coordenação remota e autorização."
+    },
+    {
+      "path": "apps/api/src/plugins/codex-ide/transport.ts",
+      "priorRecordedAt": "2026-12-19T06:53:38.736744+00:00",
+      "previousCopies": [
+        {
+          "runtime": "dev",
+          "sha256": "5a43b0aaf8e8f4afb93bd6f733ad1c53db8c1a70460c55c79ed654effa81886b",
+          "role": "Transporte local Codex app-server"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "ffb0b20458828a0a81cb5e900324670fb620e453cfe38d07b358e3125f2deb2b",
+          "role": "Cliente privado do Forge"
+        }
+      ],
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "7a08b08422ad1d392059eacaf68f2f7be0da9dba0f8d6761fa512cf9accd2543",
+          "role": "Transporte local Codex app-server"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "ffb0b20458828a0a81cb5e900324670fb620e453cfe38d07b358e3125f2deb2b",
+          "role": "Cliente privado do Forge"
+        }
+      ],
+      "reason": "Forge mede o PID do app-server nas fronteiras do turno e invalida janelas sobrepostas a outras chamadas RPC. Workspace conserva o transporte remoto próprio."
+    },
+    {
+      "path": "apps/api/src/plugins/contract.spec.ts",
+      "priorRecordedAt": "2026-12-20T08:08:44.659547+00:00",
+      "previousCopies": [
+        {
+          "runtime": "dev",
+          "role": "Teste com Trello",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        },
+        {
+          "runtime": "prod",
+          "role": "Contrato sem Trello",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Contrato sem Trello",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Teste com Trello",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        }
+      ],
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Teste com Trello",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        },
+        {
+          "runtime": "prod",
+          "role": "Contrato sem Trello",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "role": "Contrato sem Trello",
+          "sha256": "0877d6d49eca493c398a3e6abf1127e8c5a843732d5687fb627ea0ea8ddd5221"
+        },
+        {
+          "runtime": "rumo",
+          "role": "Teste com Trello",
+          "sha256": "98c7ed1c5c7e07b07261f0c7e49dbf267d9a6083f1ef2ed3c2cab1304787d8dc"
+        }
+      ],
+      "reason": "Cópias idênticas. Os contadores de processo interativo não alteram os contratos de conectores."
+    },
+    {
+      "path": "apps/web/plugins/codex-ide/ActivityFeed.tsx",
+      "priorRecordedAt": "2026-12-20T07:06:09.196842+00:00",
+      "previousCopies": [
+        {
+          "runtime": "dev",
+          "role": "Monitor de execução física",
+          "sha256": "4834ebf87f3c3d9cb3d91912708338eed090a8c20b73d4d0fc7cd2a729ae17d2"
+        },
+        {
+          "runtime": "prod",
+          "role": "Monitor de coordenação",
+          "sha256": "7970300506ed47bec63678841210497c03d68edca6b37a687b139d8218ecaebb"
+        }
+      ],
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Monitor de execução física",
+          "sha256": "4834ebf87f3c3d9cb3d91912708338eed090a8c20b73d4d0fc7cd2a729ae17d2"
+        },
+        {
+          "runtime": "prod",
+          "role": "Monitor de coordenação",
+          "sha256": "7970300506ed47bec63678841210497c03d68edca6b37a687b139d8218ecaebb"
+        }
+      ],
+      "reason": "Cópias idênticas. A coleta de recursos fica fora das atividades de negócio; o feed mantém o contrato e a apresentação do produto."
+    }
+  ],
+  "limitations": [
+    "RSS é o máximo das duas amostras, não pico contínuo. CPU mede somente o PID local, I/O segue os contadores do kernel e pode incluir filhos já contabilizados. Atividade de fundo não vinculada a uma chamada RPC não é individualmente atribuível.",
+    "A janela sobreposta é explicitamente desconhecida; não se divide o consumo entre turnos.",
+    "A chamada real foi efetuada pelo controlador e transporte Forge em PostgreSQL e checkout sintéticos isolados. A rota Workspace operacional falhou antes do despacho por mapeamento desatualizado."
+  ]
+}

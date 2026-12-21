@@ -86,3 +86,9 @@ test('invalid successor payload fails before opening a database transaction', as
     (error: unknown) => error instanceof HttpException && error.getStatus() === 400);
   assert.equal(connected, false);
 });
+
+test('a case variation of the predecessor cannot be its own successor', async () => {
+  const id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+  const service = new CardSuccessionService({} as never, {} as never, {} as never, {} as never);
+  await assert.rejects(service.link(id.toUpperCase(), actor, { ...input, successorCardId: id }), { status: 400 });
+});

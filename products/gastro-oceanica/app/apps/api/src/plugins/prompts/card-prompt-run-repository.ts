@@ -1,18 +1,5 @@
 import type { DatabasePort } from '../../database-port';
-import type { PromptCommitMetadata } from '../../prompt-result';
-import type { PromptActivity, PromptFileChange } from '../ai-port';
-
-type Artifacts = { fileChanges: PromptFileChange[]; activities: PromptActivity[] };
-type CompletedPrompt = Artifacts & {
-  output: string;
-  summary: string | null;
-  sessionId: string | null;
-  commit: PromptCommitMetadata;
-};
-
-type CardLock =
-  | { status: 'retry' | 'inactive' }
-  | { status: 'acquired'; release(): Promise<void> };
+import type {CardPromptRunStore,CardPromptLock,CompletedPrompt,PromptArtifacts,CardPromptReply} from './card-prompt-run-port';
 
 /** Streaming snapshots use the same worker fence as terminal writes. */
 export async function persistCardPromptProgress(
@@ -23,7 +10,7 @@ export async function persistCardPromptProgress(
     WHERE id=$1 AND worker_id=$2 AND status='running'`, [runId, workerId, output, files, activities]);
 }
 
-export class CardPromptRunRepository {
+export class CardPromptRunRepository implements CardPromptRunStore {
   constructor(private readonly db: DatabasePort, private readonly runId: string, private readonly workerId: string) {}
 
   async status() {
@@ -51,7 +38,7 @@ export class CardPromptRunRepository {
     return (await this.db.query("UPDATE card_ai_runs SET heartbeat_at=now() WHERE id=$1 AND worker_id=$2 AND status='running' RETURNING id", [this.runId, this.workerId])).length > 0;
   }
 
-  async tryCardLock(cardId: string, onLost: () => void): Promise<CardLock> {
+  async tryCardLock(cardId: string, onLost: () => void): Promise<CardPromptLock> {
     const name = `orbit-ai-card:${cardId}`;
     const client = await this.db.pool.connect();
     client.on('error', onLost);
@@ -103,11 +90,15 @@ export class CardPromptRunRepository {
     await this.db.query("UPDATE card_ai_runs SET codex_session_id=$2 WHERE id=$1 AND worker_id=$3 AND status='running'", [this.runId, sessionId, this.workerId]);
   }
 
-  async waitForAnswer(question: string, sessionId: string | null, artifacts: Artifacts) {
+  async persistProgress(output:string|null,files:string|null,activities:string|null){
+    await persistCardPromptProgress(this.db,this.runId,this.workerId,output,files,activities);
+  }
+
+  async waitForAnswer(question: string, sessionId: string | null, artifacts: PromptArtifacts) {
     return Boolean(await this.db.one("UPDATE card_ai_runs SET status='waiting_answer',output=$2,summary=NULL,codex_session_id=$3,file_changes=$4,activities=$5 WHERE id=$1 AND worker_id=$6 AND status='running' RETURNING id", [this.runId, question, sessionId, JSON.stringify(artifacts.fileChanges), JSON.stringify(artifacts.activities), this.workerId]));
   }
 
-  async complete(result: CompletedPrompt, reply?: { cardId: string; userId: string; authorLabel: string; commentId: string; body: string }) {
+  async complete(result: CompletedPrompt, reply?: CardPromptReply) {
     const sql = "UPDATE card_ai_runs SET status=$2,output=$3,summary=$4,file_changes=$5,activities=$6,error=$7,codex_session_id=$8,suggested_commit_type=$9,suggested_commit_name=$10,suggested_commit_summary=$11,finished_at=now() WHERE id=$1 AND worker_id=$12 AND status='running' RETURNING id";
     const params = [this.runId, 'success', result.output, result.summary, JSON.stringify(result.fileChanges), JSON.stringify(result.activities), null, result.sessionId, result.commit.type, result.commit.name, result.commit.summary, this.workerId];
     if (!reply) {

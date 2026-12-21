@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "status": "FAIL",
+  "fixture": "synthetic-only; isolated PostgreSQL 18, disposable Git checkout, authenticated real Codex CLI with fixture-only shell/code-mode/web disabled, historical shared lease and bound read-only MCP",
+  "cleanup": true,
+  "providerCalls": 1,
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "runReference": "c38fb362129864f088d8fcc7e371d7321f03069db2c044117834e087f120833d",
+  "expectedBridgeHash": "00c48e4fedef7d514ad8a8c21fab918bc068d3cb220163eccb0b851fdf562c72",
+  "compiledPromptSha256": "e3e13eb8e5aa8f3912f390209b107b1966ac1af5e4e93c56bffbc6404b29429e",
+  "compiledPromptBytes": 44324,
+  "diagnostics": [
+    "Context Bridge: catálogo MCP autorizado e consultado."
+  ],
+  "runStatus": "success",
+  "error": null,
+  "bridge": "stdio_peer_bound",
+  "usage": {
+    "plan": {
+      "stage": "prompt",
+      "limits": {
+        "input": 120000,
+        "total": 122048,
+        "output": 2048,
+        "attempts": null
+      },
+      "revision": {
+        "attempts": 0,
+        "maxActual": 150000,
+        "historyHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "maxEstimated": null,
+        "priorObserved": null,
+        "priorEstimated": null,
+        "plannedAttempts": 0,
+        "measuredAttempts": 0
+      },
+      "inputEstimate": 55348,
+      "outputReserve": 2048,
+      "schemaVersion": 1
+    },
+    "unit": "provider_tokens",
+    "status": "observed",
+    "observed": {
+      "input": 61468,
+      "total": 61605,
+      "output": 137,
+      "cachedInput": 40907
+    },
+    "budgetStatus": "within_limit",
+    "measuredTurns": 1,
+    "schemaVersion": 1,
+    "completedTurns": 1,
+    "revisionObserved": {
+      "known": {
+        "input": 61468,
+        "total": 61605,
+        "output": 137,
+        "cachedInput": 40907
+      },
+      "status": "observed",
+      "attempts": 1,
+      "measuredAttempts": 1
+    }
+  },
+  "events": [
+    {
+      "phase": "bridge_created",
+      "capability": null,
+      "status": "active",
+      "returned_bytes": 0,
+      "charged_bytes": 0,
+      "reason": null
+    },
+    {
+      "phase": "closed",
+      "capability": null,
+      "status": "closed",
+      "returned_bytes": 0,
+      "charged_bytes": 0,
+      "reason": "run_finished"
+    }
+  ],
+  "outputUnavailable": true,
+  "outputMatchedBridge": false,
+  "oam": {
+    "status": "available",
+    "events": [
+      {
+        "phase": "closed",
+        "status": "closed",
+        "component": "context-bridge"
+      },
+      {
+        "phase": "bridge_created",
+        "status": "active",
+        "component": "context-bridge"
+      }
+    ]
+  },
+  "checkoutPreserved": true,
+  "idempotencyVerified": true,
+  "failure": {
+    "name": "AssertionError",
+    "message": "The expression evaluated to a falsy value:\n\n  assert.ok(result.events.some(e=>e.phase==='response_emitted'&&e.capability==='context.describe'&&e.status==='ok'))\n"
+  },
+  "baseline": {
+    "branch": "main",
+    "head": "d2c63cd9",
+    "core": "1.19.256",
+    "prompts": "1.0.52",
+    "codexCli": "0.175.0",
+    "workingTree": "alterações locais preexistentes; execução a partir do build Forge compilado"
+  },
+  "preliminaryFixtureFailure": "A tentativa a partir das fontes TypeScript terminou antes do despacho ao provedor porque o bootstrap exige o entrypoint MCP compilado em JavaScript. A repetição usou o build Forge existente; nenhuma inferência foi realizada na primeira tentativa.",
+  "assessment": "Descoberta real autenticada confirmada; nenhuma consulta context.describe emitida e resposta indicou indisponibilidade. Execução do Prompt Engine concluída, mas critério específico de consulta MCP histórica não satisfeito. Não repetir a mesma configuração sem nova evidência de compatibilidade."
+}

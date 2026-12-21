@@ -11,6 +11,10 @@ const daCounters=['changedFiles','impactedFiles','affectedRuntimes','affectedPlu
 const structuralCounters=['changedSymbols','contractChanges','implementationChanges','structuralUnavailable','changedMigrations','projectedFiles','unitTests','integrationTests','browserTests','toolingTests'] as const;
 const behaviorCounters=['classifiedBehaviorChanges','unclassifiedBehaviorChanges','conditionChanges','returnChanges','errorHandlingChanges','callChanges','assignmentChanges','asyncControlChanges'] as const;
 const semanticCounters=['semanticResolvedSymbols','semanticEquivalentSymbols','semanticChangedSymbols','semanticReviewRequired','semanticGuardProofs','semanticPartitionCases','semanticEvaluatedCases','semanticReviewGroups','semanticAvoidedReviews','structuralPairsParsed','structuralPairsReused'] as const;
+const relocationCounters=['semanticRelocationGroups','semanticRelocationReviewSites'] as const;
+const semanticDetailCounters=['semanticSignatureOnlyReviews','semanticSignatureReviews','semanticScopedBodyProofs','semanticExactMemberRelocations','semanticNamedBodyRelocations','semanticMemberBodyRelocations','semanticBindingCandidatesObserved'] as const;
+const reexportCounters=['semanticModuleNamedReexportSites', 'semanticModuleReexportCycleSites', 'semanticModuleReexportLimitedSites', 'semanticModuleChangedOriginAliases', 'semanticModuleReexportTargetsRead'] as const;
+const moduleTargetCounters=['semanticModuleAliases','semanticModuleSites','semanticModuleResolvedSites','semanticModuleAmbiguousSites','semanticModuleUnavailableSites','semanticModuleLimitedSites','semanticModuleDirectExportSites','semanticModuleUnconfirmedExportSites','semanticModuleIdenticalAliases','semanticModuleChangedAliases','semanticModuleMixedAliases','semanticModuleUnresolvedAliases','semanticModuleSameSpecifierChangedAliases','semanticModulePhysicalTargetsRead','semanticModuleUniqueTargetContents','semanticModuleReusedTargetContents'] as const;
 const pceImpactCounters=['pceDependencyEdges','pceKnowledgeConflicts'] as const;
 const pluginInventoryCounters=['pluginAvailableCapabilities','pluginDependencyReferences','pluginBlocked','pluginVersionDivergences'] as const;
 const validationCounters=validationCounterNames;
@@ -44,11 +48,18 @@ export function validateArchitectureObservation(value:unknown):ArchitectureObser
   const hasCliRss=Object.hasOwn(counters,cliRssCounter);
   const hasIndexHashes=indexHashCounters.some(name=>Object.hasOwn(counters,name));
   const hasPceImpact=value.component==='da'&&pceImpactCounters.some(name=>Object.hasOwn(counters,name));
+  const hasRelocations=relocationCounters.some(name=>Object.hasOwn(counters,name));
+  const hasSemanticDetails=semanticDetailCounters.some(name=>Object.hasOwn(counters,name));
+  const hasReexports=reexportCounters.some(name=>Object.hasOwn(counters,name));
+  const hasModuleTargets=moduleTargetCounters.some(name=>Object.hasOwn(counters,name));
   const hasPluginInventory=pluginInventoryCounters.some(name=>Object.hasOwn(counters,name));
+  if(hasRelocations&&(value.component!=='da'||value.phase!=='semantic_impact_analyzed'))throw new HttpException('Contadores de relocações fora da fase de análise.',400);
+  if(hasSemanticDetails&&(!hasRelocations||value.component!=='da'||value.phase!=='semantic_impact_analyzed'))throw new HttpException('Detalhes semânticos fora da fase de análise.',400);
+  if((hasModuleTargets&&!hasSemanticDetails)||(hasReexports&&!hasModuleTargets))throw new HttpException('Resultados de vínculos fora da fase de análise.',400);
   if(hasPluginInventory&&value.component!=='psr')throw new HttpException('Contadores fora do componente de origem.',400);
   const measured=[
     ...(hasCliCpu?cliCpuCounters:[]),...(hasCliIo?cliIoCounters:[]),...(hasCliRss?[cliRssCounter]:[]),
-    ...(hasIndexHashes?indexHashCounters:[]),
+    ...(hasIndexHashes?indexHashCounters:[]),...(hasRelocations?relocationCounters:[]),...(hasSemanticDetails?semanticDetailCounters:[]),...(hasModuleTargets?moduleTargetCounters:[]),...(hasReexports?reexportCounters:[]),
   ];
   const expected=names?[...names,...measured,...(hasPceImpact?pceImpactCounters:[]),...(hasPluginInventory?pluginInventoryCounters:[])]:undefined;
   if(!expected||Object.keys(counters).length!==expected.length||
@@ -74,11 +85,40 @@ export function validateArchitectureObservation(value:unknown):ArchitectureObser
   if(['behavioral_impact_analyzed','semantic_impact_analyzed'].includes(value.phase)&&(!within('classifiedBehaviorChanges','implementationChanges')||!within('unclassifiedBehaviorChanges','implementationChanges')||behaviorCounters.slice(2).some(name=>!within(name,'classifiedBehaviorChanges'))||c.implementationChanges===null||c.classifiedBehaviorChanges===null||c.unclassifiedBehaviorChanges===null||c.classifiedBehaviorChanges+c.unclassifiedBehaviorChanges!==c.implementationChanges))throw new HttpException('Contadores comportamentais inconsistentes.',400);
   if(value.phase==='semantic_impact_analyzed'){
     if(semanticCounters.some(name=>c[name]===null)||c.implementationChanges===null||c.changedFiles===null||
-      c.semanticResolvedSymbols!+c.semanticReviewRequired! !== c.implementationChanges||
+      c.semanticResolvedSymbols!+c.semanticReviewRequired! !== c.implementationChanges+(hasSemanticDetails?c.semanticSignatureOnlyReviews!:0)||
       c.semanticEquivalentSymbols!+c.semanticChangedSymbols! !== c.semanticResolvedSymbols||
       c.semanticReviewGroups!+c.semanticAvoidedReviews! !== c.semanticReviewRequired||
       !within('semanticEvaluatedCases','semanticPartitionCases')||c.structuralPairsParsed!+c.structuralPairsReused!>c.changedFiles)
       throw new HttpException('Contadores semânticos inconsistentes.',400);
+  }
+  if(hasRelocations){
+    const groups=c.semanticRelocationGroups!,sites=c.semanticRelocationReviewSites!;
+    if(groups>c.semanticReviewGroups!||sites>c.semanticReviewRequired!||sites<2*groups||
+      sites-groups>c.semanticAvoidedReviews!||(groups===0&&sites!==0))
+      throw new HttpException('Contadores de relocações inconsistentes.',400);
+  }
+  if(hasSemanticDetails){
+    const signatureOnly=c.semanticSignatureOnlyReviews!,signatures=c.semanticSignatureReviews!,bodyProofs=c.semanticScopedBodyProofs!;
+    if(signatureOnly>signatures||signatures>c.semanticReviewRequired!||signatureOnly+bodyProofs>signatures||
+      c.changedSymbols===null||c.implementationChanges!+signatureOnly>c.changedSymbols||
+      c.semanticExactMemberRelocations!+c.semanticNamedBodyRelocations!+c.semanticMemberBodyRelocations!>c.semanticRelocationGroups!||
+      c.semanticBindingCandidatesObserved!>Math.min(24,c.semanticRelocationGroups!))
+      throw new HttpException('Detalhes semânticos inconsistentes.',400);
+  }
+  if(hasModuleTargets){
+    const aliases=c.semanticModuleAliases!,sites=c.semanticModuleSites!,resolved=c.semanticModuleResolvedSites!;
+    const forwarded=c.semanticModuleNamedReexportSites??0,extraReads=c.semanticModuleReexportTargetsRead??0;
+    if(aliases===0&&sites!==0||sites<aliases||resolved>1024||
+      resolved+c.semanticModuleAmbiguousSites!+c.semanticModuleUnavailableSites!+c.semanticModuleLimitedSites! !==sites||
+      (c.semanticModuleReexportCycleSites??0)+(c.semanticModuleReexportLimitedSites??0)>c.semanticModuleUnconfirmedExportSites!||
+      (c.semanticModuleChangedOriginAliases??0)>Math.min(forwarded,aliases-c.semanticModuleUnresolvedAliases!)||
+      extraReads>Math.min(8*(forwarded+c.semanticModuleUnconfirmedExportSites!),c.semanticModulePhysicalTargetsRead!-(resolved?1:0))||
+      c.semanticModuleDirectExportSites!+forwarded+c.semanticModuleUnconfirmedExportSites! !==resolved||
+      c.semanticModuleIdenticalAliases!+c.semanticModuleChangedAliases!+c.semanticModuleMixedAliases!+c.semanticModuleUnresolvedAliases! !==aliases||
+      c.semanticModuleSameSpecifierChangedAliases!>c.semanticModuleChangedAliases!||
+      c.semanticModulePhysicalTargetsRead!>Math.min(256,resolved+extraReads)||c.semanticModuleUniqueTargetContents!+c.semanticModuleReusedTargetContents! !==c.semanticModulePhysicalTargetsRead||
+      aliases>0&&c.semanticBindingCandidatesObserved===0)
+      throw new HttpException('Contadores de vínculos de módulos inconsistentes.',400);
   }
   if (value.phase === 'runtime_lifecycle_observed') {
     const compared = c.alignedPluginLifecycles === null || c.divergentPluginLifecycles === null ? null : c.alignedPluginLifecycles + c.divergentPluginLifecycles;
@@ -137,10 +177,20 @@ const toolMeasurement=(path:string)=>`CASE WHEN jsonb_typeof(o.item #> '{value,d
 const fileBytes=toolMeasurement('bytes');
 const toolFiles=toolMeasurement('scan,files'),toolParsed=toolMeasurement('scan,parsed'),toolReused=toolMeasurement('scan,reused');
 const sourceChecks=toolMeasurement('observations,sourceChecks'),uniqueSources=toolMeasurement('observations,uniqueSourceObservations'),reusedSources=toolMeasurement('observations,reusedSourceObservations');
+const reviewRequired=toolMeasurement('semanticReview,reviewRequired'),reviewGroups=toolMeasurement('semanticReview,groups'),avoidedReviews=toolMeasurement('semanticReview,avoidedReviews');
+const relocatedGroups=toolMeasurement('semanticReview,relocationGroups'),relocatedSites=toolMeasurement('semanticReview,relocationReviewSites');
+const toolReviewCounters=`CASE WHEN ${reviewRequired}=${reviewGroups}+${avoidedReviews} THEN
+  jsonb_build_object('toolSemanticReviewRequired',${reviewRequired},'toolSemanticReviewGroups',${reviewGroups},'toolSemanticAvoidedReviews',${avoidedReviews}) ||
+  CASE WHEN ${relocatedGroups}<=${reviewGroups} AND ${relocatedSites}<=${reviewRequired} AND ${relocatedSites}>=2*${relocatedGroups}
+    AND ${relocatedSites}-${relocatedGroups}<=${avoidedReviews} AND (${relocatedGroups}>0 OR ${relocatedSites}=0)
+    THEN jsonb_build_object('toolRelocationGroups',${relocatedGroups},'toolRelocationReviewSites',${relocatedSites}) ELSE '{}'::jsonb END
+  ELSE '{}'::jsonb END`;
 const toolMeasurementCounters=`CASE WHEN o.item #>> '{value,status}'='completed' THEN CASE o.item #>> '{value,tool}'
   WHEN 'inspect-file' THEN jsonb_build_object('toolFileBytesRead',CASE WHEN ${fileBytes}<=10000000 THEN ${fileBytes} END)
   WHEN 'dependency-inventory' THEN CASE WHEN ${toolFiles}=${toolParsed}+${toolReused} THEN jsonb_build_object('toolSourceFiles',${toolFiles},'toolSourcesParsed',${toolParsed},'toolSourcesReused',${toolReused}) ELSE '{}'::jsonb END
   WHEN 'knowledge-review-plan' THEN CASE WHEN ${sourceChecks}=${uniqueSources}+${reusedSources} THEN jsonb_build_object('toolKnowledgeSourceChecks',${sourceChecks},'toolKnowledgeUniqueSources',${uniqueSources},'toolKnowledgeReusedSources',${reusedSources}) ELSE '{}'::jsonb END
+  WHEN 'validation-plan' THEN ${toolReviewCounters}
+  WHEN 'validation-run' THEN ${toolReviewCounters}
   ELSE '{}'::jsonb END ELSE '{}'::jsonb END`;
 const resourceFieldNames={userCpuMs:'toolCpuUserMs',systemCpuMs:'toolCpuSystemMs',peakRssKiB:'toolPeakRssKiB',filesystemInputs:'toolFilesystemInputs',filesystemOutputs:'toolFilesystemOutputs'};
 const resourceField=(field:string)=>`CASE WHEN jsonb_typeof(o.item #> '{value,resources,${field}}')='number' AND o.item #>> '{value,resources,${field}}' ~ '^[0-9]{1,10}$' THEN CASE WHEN (o.item #>> '{value,resources,${field}}')::numeric<=1000000000 THEN (o.item #>> '{value,resources,${field}}')::bigint END END`;
@@ -179,7 +229,7 @@ const validationEvidence=`CASE WHEN o.item #>> '{value,tool}'='validation-run' T
     'validationChecksPassed',legacy.passed,'validationChecksFailed',0,'validationChecksCached',legacy.cached,'validationChecksBlocked',0,
     'validationApprovals',(legacy.total>0)::int,'validationFailures',0,'validationImpediments',(legacy.total=0)::int,'validationUnknownAttempts',0)
   ELSE jsonb_build_object('validationUnknownAttempts',1) END ELSE '{}'::jsonb END`;
-const toolMeasurementNames=['toolFileBytesRead','toolSourceFiles','toolSourcesParsed','toolSourcesReused','toolKnowledgeSourceChecks','toolKnowledgeUniqueSources','toolKnowledgeReusedSources',...Object.values(resourceFieldNames)];
+const toolMeasurementNames=['toolFileBytesRead','toolSourceFiles','toolSourcesParsed','toolSourcesReused','toolKnowledgeSourceChecks','toolKnowledgeUniqueSources','toolKnowledgeReusedSources','toolSemanticReviewRequired','toolSemanticReviewGroups','toolSemanticAvoidedReviews','toolRelocationGroups','toolRelocationReviewSites',...Object.values(resourceFieldNames)];
 /** Derive bounded tool telemetry from persisted outputs, without exposing result bodies. */
 export const localToolReceiptsCte=`local_tool_receipts AS MATERIALIZED (
   SELECT (r.product||'_local_tool:'||r.run_id||':'||o.ordinality)::text AS id,r.product,r.run_id,r.card_id,r.project_id,r.card_revision,r.agent,r.finished_at,
@@ -205,7 +255,7 @@ export const localValidationEventsSql=`SELECT id||':validation','validation',CAS
   FROM local_tool_receipts WHERE tool='validation-run'`;
 const scopeCounters={durationMs:'scopeResultDurationMs',hashedFiles:'scopeResultHashedFiles',hashedBytes:'scopeResultHashedBytes',retainedFiles:'scopeResultRetainedFiles',retainedBytes:'scopeResultRetainedBytes'};
 const scopeCounterSql=Object.entries(scopeCounters).map(([key,name])=>`'${name}',r.output #> '{fileScopeEvidence,measurements,result,${key}}'`).join(',');
-const counterNames=[...new Set(Object.values(contracts).flatMap(phases=>Object.values(phases).flat())),...indexHashCounters,...cliCpuCounters,...cliIoCounters,cliRssCounter,'filesObserved','completeCaptures','truncatedCaptures','toolsExecuted','toolInputBytes','toolResultBytes','toolFailures','validationUnknownAttempts',...toolMeasurementNames,...Object.values(scopeCounters)];
+const counterNames=[...new Set(Object.values(contracts).flatMap(phases=>Object.values(phases).flat())),...indexHashCounters,...relocationCounters,...semanticDetailCounters,...moduleTargetCounters,...reexportCounters,...cliCpuCounters,...cliIoCounters,cliRssCounter,'filesObserved','completeCaptures','truncatedCaptures','toolsExecuted','toolInputBytes','toolResultBytes','toolFailures','validationUnknownAttempts',...toolMeasurementNames,...Object.values(scopeCounters)];
 const counterSqlNames=counterNames.map(name=>`'${name}'`).join(',');
 const peakSqlNames=peakCounters.map(name=>`'${name}'`).join(',');
 export type OperationCounters=Record<string,{sum:number|null;known:number;max?:number|null;latest:number|null;latestAt:string}>;

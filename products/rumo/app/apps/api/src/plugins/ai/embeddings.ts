@@ -1,5 +1,6 @@
-import { Injectable } from "@nestjs/common";
+import { Inject, Injectable, Optional } from "@nestjs/common";
 
+import { INTEGRATION_OBSERVER, observedJsonRequest, type IntegrationObserver } from "../integration-observation";
 import { defaultEmbeddingModel, localEmbeddingModel, type EmbeddingModel, type EmbeddingRole } from '../../domain/embedding-models';
 
 export * from '../../domain/embedding-models';
@@ -15,6 +16,7 @@ function localEndpoint(){
 
 @Injectable()
 export class OrbitEmbeddingsService {
+  constructor(@Optional() @Inject(INTEGRATION_OBSERVER) private readonly observer?: IntegrationObserver) {}
   get descriptor():EmbeddingModel{return process.env.ORBIT_EMBEDDINGS_PROVIDER==='local'?localEmbeddingModel:defaultEmbeddingModel;}
   isAvailable() {
     if(process.env.ORBIT_AI_EMBEDDINGS_ENABLED?.trim().toLowerCase()!=="true")return false;
@@ -31,25 +33,26 @@ export class OrbitEmbeddingsService {
     if(inputRoles.length!==inputs.length||inputRoles.some(role=>role!=='query'&&role!=='passage'))throw new Error('Invalid embedding roles.');
     const model=this.descriptor,local=model.id===localEmbeddingModel.id?localEndpoint():null;
     if(model.id===localEmbeddingModel.id&&!local)throw new Error('Local embedding endpoint is unavailable.');
-    const response = await fetch(local?.url??"https://api.openai.com/v1/embeddings", {
+    return observedJsonRequest(this.observer,local?"embedding_local":"embedding_openai",local?.url??"https://api.openai.com/v1/embeddings", {
       method: "POST",redirect:"error",
       headers: { authorization: `Bearer ${local?.token??process.env.ORBIT_OPENAI_EMBEDDINGS_API_KEY!.trim()}`, "content-type": "application/json" },
       body: JSON.stringify({ model:model.id, input: inputs, encoding_format: "float",...(local?{roles:inputRoles}:{}) }),
       signal: signal?AbortSignal.any([signal,AbortSignal.timeout(30_000)]):AbortSignal.timeout(30_000),
+    },async(response,json)=>{
+      if (!response.ok) throw new Error(`Embedding provider returned HTTP ${response.status}.`);
+      const payload = await json() as { data?: Array<{ index?: number; embedding?: unknown }> };
+      if (!Array.isArray(payload.data) || payload.data.length !== inputs.length) throw new Error("Embedding response shape is invalid.");
+      const ordered: number[][] = Array(inputs.length).fill(undefined);
+      for (const item of payload.data) {
+        const index=Number(item.index);
+        if (!Number.isInteger(item.index) || index < 0 || index >= inputs.length || ordered[index]!==undefined
+          || !Array.isArray(item.embedding) || item.embedding.length !== model.dimensions
+          || item.embedding.some((value) => typeof value !== "number" || !Number.isFinite(value)))
+          throw new Error("Embedding response contains an invalid vector.");
+        ordered[index] = item.embedding as number[];
+      }
+      if (ordered.some((item) => !item)) throw new Error("Embedding response omitted a vector.");
+      return ordered;
     });
-    if (!response.ok) throw new Error(`Embedding provider returned HTTP ${response.status}.`);
-    const payload = await response.json() as { data?: Array<{ index?: number; embedding?: unknown }> };
-    if (!Array.isArray(payload.data) || payload.data.length !== inputs.length) throw new Error("Embedding response shape is invalid.");
-    const ordered: number[][] = Array(inputs.length).fill(undefined);
-    for (const item of payload.data) {
-      const index=Number(item.index);
-      if (!Number.isInteger(item.index) || index < 0 || index >= inputs.length || ordered[index]!==undefined
-        || !Array.isArray(item.embedding) || item.embedding.length !== model.dimensions
-        || item.embedding.some((value) => typeof value !== "number" || !Number.isFinite(value)))
-        throw new Error("Embedding response contains an invalid vector.");
-      ordered[index] = item.embedding as number[];
-    }
-    if (ordered.some((item) => !item)) throw new Error("Embedding response omitted a vector.");
-    return ordered;
   }
 }

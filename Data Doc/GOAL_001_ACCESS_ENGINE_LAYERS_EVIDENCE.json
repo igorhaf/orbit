@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-20T13:46:18.422749+00:00",
+  "baseline": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+  "status": "validated-local-postgres-and-editorial-regressions",
+  "versions": {
+    "core": "1.19.298",
+    "observability": "1.0.67"
+  },
+  "changes": [
+    "Motor de autorização e guard HTTP separam registro e política pura de rotas, regras de identificação e permissões, casos de uso de acesso/admissão, portas, persistência PostgreSQL e composição NestJS. Segredos JWT, bcrypt, contexto assíncrono de simulação e políticas de cada host são fornecidos pelo adaptador. As fachadas e seus aliases de rota continuam disponíveis.",
+    "Reutilização da conta verificada dentro de uma decisão de permissão; preservados grants exatos, exceções, desabilitação e precedência. Simulação não consulta privilégios de escopo reais. A autorização editorial lê as mesmas concessões pelo cliente transacional explícito, sem presumir bypass ROOT.",
+    "Inserção em lote de perfis globais e escopados, bloqueio e revalidação da conta protegida na transação. Concessões, invalidação de sessões e auditoria administrativa são persistidas juntos; as notificações de revogação seguem após commit."
+  ],
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/ports/access-engine.ts",
+      "sha256": "1157ce1516772001b82e97a21569a656e725b3b5d1a8dfd5eac7d2291c9b3d20"
+    },
+    {
+      "path": "packages/orbit-core/src/application/access-engine.ts",
+      "sha256": "f00020c7f947fb42a785db9b4757663a5088fc5df9a759515a5209d6e0621007"
+    },
+    {
+      "path": "packages/orbit-core/src/application/access-admission.ts",
+      "sha256": "387011839df9ba990a137452e3e65d428e4fec2a23e2f458ffce0326a8b86f08"
+    },
+    {
+      "path": "packages/orbit-core/src/domain/access-route-policy.ts",
+      "sha256": "d0fcba93821e40afd209b1b01fbb0270a5bb7ebe9e8235b81ceaf666cafd1559"
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/access-engine.ts",
+      "sha256": "d9bd497ccab5cc823fc182285a0793c59ccee443591b4b79a625061917d3ffd8"
+    },
+    {
+      "path": "packages/orbit-core/src/api/access.guard.ts",
+      "sha256": "856ea0731bc473b3819cad16bd9731aece6012b82637badbb47aa75558165e03"
+    },
+    {
+      "path": "packages/orbit-core/src/domain/access-engine-policy.ts",
+      "sha256": "95d8f55d3768e78a0b5b2d8fc7ce6555e614531e709ecb862ed5f71d1eeffeb2"
+    },
+    {
+      "path": "packages/orbit-core/src/infrastructure/access-engine-store.ts",
+      "sha256": "525ec64be7be22e4cb7a825afc68ff0ff222c5a7f648fbf73000081fc25dbe8c"
+    },
+    {
+      "path": "packages/orbit-core/src/infrastructure/access-resource-store.ts",
+      "sha256": "f1b00bc2390c801423b7872f6d018fa3a120389de4c86c0a4004f36deb57b8a3"
+    },
+    {
+      "path": "packages/orbit-core/src/access/access-engine.ts",
+      "sha256": "3d60ccf730a01cae9e735ca435266645ff5bbbe365e6b98f08fb07b37dfda461"
+    },
+    {
+      "path": "packages/orbit-core/src/access/access-contract.spec.ts",
+      "sha256": "697a9a8a6e43580c8136a1c73e62d6cf085b3ee86faf4d493d9a125b844c2d70"
+    },
+    {
+      "path": "packages/orbit-core/src/access/route-policy-audit.spec.ts",
+      "sha256": "433daf14d0d202fc1309f9cebe179e11c275760097df67ba3cd3728e6bc9eb61"
+    },
+    {
+      "path": "packages/orbit-core/src/access/access-engine.spec.ts",
+      "sha256": "43ea2c910fbe362c103c9e558b54084a9860a4de8e00467b1c9a1ffad719be26"
+    },
+    {
+      "path": "packages/orbit-core/src/execution/discovery-review-repository.spec.ts",
+      "sha256": "37dd32f76601e59adbd4fa1048e89da386804455f827ff0604e8ca6b5989d8ff"
+    },
+    {
+      "path": "tools/orbit/dependency-cycles.mjs",
+      "sha256": "4d609d1181861bbaaceec61cfa02e24b04eecb6809e1870a000dfa79529173a2"
+    },
+    {
+      "path": "scripts/verify-plugin-compatibility.mjs",
+      "sha256": "8f2e58cd11d9aa13d068c34f53b886b75926e9cebbc5691fddca3b6815817b48"
+    }
+  ],
+  "validation": {
+    "isolatedPostgres": {
+      "database": "isolated socket-only PostgreSQL",
+      "baselineGitReplay": true,
+      "createGlobalGrantInsertsBefore": 6,
+      "createGlobalGrantInsertsAfter": 1,
+      "grantAuthorizationReadsBefore": 6,
+      "grantAuthorizationReadsAfter": 5,
+      "scopedGrantInsertsBefore": 6,
+      "scopedGrantInsertsAfter": 1,
+      "globalAndScopedGrantsEquivalent": true,
+      "editorialExplicitPermissionsEquivalent": true,
+      "explicitDenialPrecedence": true,
+      "auditFailureRollsBackUserUpdate": true,
+      "auditFailureRollsBackScopeAssignment": true,
+      "auditFailureRollsBackRoleUpdate": true,
+      "revokeOnlyAfterCommit": true,
+      "rootProtected": true,
+      "permissionRevocationObserved": true
+    },
+    "editorialPostgresSuite": {
+      "passed": 58,
+      "failed": 0,
+      "note": "Executada explicitamente com tsconfig da API Forge, banco descartável nativo."
+    },
+    "focusedForge": {
+      "passed": 109,
+      "failed": 0,
+      "note": "Executado em 1.19.295 antes dos ajustes tipados do adaptador e preservação de ordem de validação."
+    },
+    "inventory": {
+      "nodes": 5399,
+      "sourceSites": 113,
+      "distinctSources": 48,
+      "boundaryGate": "passed",
+      "importGate": "passed",
+      "cycles": 0,
+      "sourceFingerprint": "aee2621d2a099e9f6387e7f99a45909687d0d4b656ae74774181c2444cf98463"
+    },
+    "compatibilityVerifier": {
+      "initial": "failed: static rules still read the previous mixed access-engine.ts",
+      "recovery": "Rebound checks to actual application, adapter and API guard, retaining checks for compatibility functions and legacy reexports. Standalone verifier passed."
+    },
+    "lintRecovery": {
+      "initial": "Unused type import in application/access-engine.ts",
+      "recovery": "Removed unused AccessRole type import, regenerated shared projections.",
+      "focusedResult": "passed, zero warnings"
+    }
+  },
+  "limitations": [
+    "PostgreSQL descartável, sem alteração de dados operacionais. Não executada autenticação de fornecedor externo ou inspeção visual. Gate e catálogos assinados serão registrados na ativação."
+  ]
+}

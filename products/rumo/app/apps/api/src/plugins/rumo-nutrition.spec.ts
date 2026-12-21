@@ -61,13 +61,16 @@ test("food composition uses configured USDA data and deterministically scales re
     return new Response(JSON.stringify({ foods: [{ fdcId: 1, description: "Beef steak", dataType: "Foundation", foodNutrients: [{ nutrientName: "Energy", value: 150, unitName: "KCAL" }, { nutrientName: "Protein", value: 20, unitName: "G" }] }] }), { status: 200, headers: { "Content-Type": "application/json" } });
   }) as typeof fetch;
   try {
-    const service = new RumoNutritionService({} as never, {} as never, {} as never);
+    const observations:import("./integration-observation").IntegrationObservation[]=[];
+    const service = new RumoNutritionService({} as never, {} as never, {} as never,event=>observations.push(event));
     const result = await service.lookupFood("Se eu comer agora 200 gramas de fruta nuvilo roxa?") as { available: boolean; results: Array<{ requested_quantity_g: number; nutrients_for_requested_quantity: Record<string, { value: number }> }> };
     assert.equal(result.available, true);
     assert.match(requestedUrl, /api_key=test-only-key/);
     assert.equal(result.results[0].requested_quantity_g, 200);
     assert.equal(result.results[0].nutrients_for_requested_quantity.energyKcal.value, 300);
     assert.equal(result.results[0].nutrients_for_requested_quantity.proteinG.value, 40);
+    assert.deepEqual(observations.map(o=>[o.component,o.statusCode,o.requestBytes,o.failed]),[["usda_fooddata",200,0,false]]);
+    assert.doesNotMatch(JSON.stringify(observations),/test-only-key|nuvilo|Beef steak/);
   } finally {
     globalThis.fetch = priorFetch;
     if (priorKey === undefined) delete process.env.USDA_FDC_API_KEY; else process.env.USDA_FDC_API_KEY = priorKey;
