@@ -3833,6 +3833,24 @@
           "result": "25 passed; 0 failed",
           "receiptLimits": "context.describe emitido; uma entrega não verificada; nenhuma resposta knowledge.search observada."
         }
+      },
+      {
+        "goal": "P02",
+        "status": "PARCIAL",
+        "evidence": [
+          "Data Doc/GOAL_003_MODULAR_V4/P02_RELATORIO.md"
+        ],
+        "remaining": "Conciliação KR/DSR e validação Forge → Core; causa histórica indeterminada."
+      },
+      {
+        "goal": "P04",
+        "status": "VALIDADO",
+        "scope": "R06-R07 em fixtures locais; resolução de módulos e limites",
+        "evidence": [
+          "Data Doc/GOAL_003_MODULAR_V4/P04_EVIDENCE.json",
+          "Data Doc/GOAL_003_MODULAR_V4/P04_RELATORIO.md"
+        ],
+        "remaining": "Catálogo funcional prod stale também por P02; validação comportamental e integração global continuam em etapas próprias."
       }
     ]
   }

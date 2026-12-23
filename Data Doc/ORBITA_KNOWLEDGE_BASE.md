@@ -2426,3 +2426,13 @@ A preparação de candidatos e a resolução de agente informam a revisão confe
 ## GOAL 003 V4 · P01 — Atualidade de shared/integrated-run-result (2026-12-23)
 
 A revisão OKE 37 foi preservada e encadeada pela CLI KR oficial em nova revisão 38 (`bc1772aa0fbdca4662c162ca68b1ce4cf7d627cd93a359e740824da2e17241af`). As 20 fontes anteriores inalteradas foram reutilizadas por hash; `tools/orbit/architecture/integrated-evidence.mjs` e `.test.mjs`, acrescentados depois da revisão histórica, passaram pela suíte focal (25/25). O recibo `GOAL_001_ASSISTED_REVIEW_EVIDENCE.json` foi mantido como contexto: confirma emissão de `context.describe`, uma entrega não verificada e nenhuma resposta observada de `knowledge.search`; não sustenta consumo dessa ferramenta. O plano pós-reconciliação reporta 28 registros atuais, um stale no grupo não relacionado `shared/knowledge-reconciliation` (README) e zero indisponíveis. Esse outro grupo não foi aprovado nem alterado por P01.
+
+
+## 2026-12-23 — P02 consulta lexical MCP (parcial)
+
+O adaptador anuncia o limite em bytes UTF-8 e distingue erros de consulta vazia, excesso de bytes e limite inválido sem registrar a consulta. Core 1.19.318, 33 testes focais e shared check passaram. A causa histórica é indeterminada. Pendentes conciliação KR/DSR e gates Forge → Core; ver `Data Doc/GOAL_003_MODULAR_V4/P02_RELATORIO.md`.
+
+
+### 2026-12-23 — P04 resolução de módulos no Diff Analyzer
+
+TypeScript resolve aliases e exports próprios com leitura restrita por snapshot. 66 testes focais aprovados, três registros KR compartilhados conciliados. Configuração herdada, alvos externos e casos ambíguos exigem revisão. Catálogo funcional prod depende da conciliação P02; ver GOAL_003_MODULAR_V4/P04_RELATORIO.md e P04_EVIDENCE.json.

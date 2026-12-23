@@ -526,3 +526,53 @@ test('initialization and module bindings retain review for identical bodies and 
  assert.equal(row('class').symbols.find(s=>s.kind==='Constructor').behavior[0].category,'assignments');
  assert.doesNotMatch(JSON.stringify(result),/old-private|new-private|secret-module|newValue/);
 });
+
+test('configured aliases and package self exports match TypeScript without loading modules', t => {
+  const root=mkdtempSync(resolve(tmpdir(),'orbit-configured-target-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});
+  const write=(path,body)=>{const target=resolve(root,path);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,body);};
+  const compilerOptions={module:'NodeNext',moduleResolution:'NodeNext',baseUrl:'.',paths:{'@fixture/*':['./lib/*']}};
+  write('tsconfig.json',JSON.stringify({compilerOptions}));
+  write('package.json',JSON.stringify({name:'fixture-package',type:'module',exports:{'./value':'./lib/value.mjs'}}));
+  write('lib/value.mts','throw new Error("must not execute"); export const read=()=>1;');
+  const body="import {read as a} from '@fixture/value.mjs'; import {read as b} from 'fixture-package/value'; export function calc(){return a()+b();}";
+  write('old/feature.mts',body);
+  git('init','--quiet');git('add','.');git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','baseline');
+  write('old/feature.mts',"export {calc} from '../new/feature.mjs';");
+  write('new/feature.mts',body);
+  const result=analyzeStructuralDiff(root,['old/feature.mts','new/feature.mts'],ts);
+  const target=result.semanticReview.entries.find(e=>e.relocation?.source.symbol==='calc').relocation.targetObservation;
+  const options=ts.convertCompilerOptionsFromJson(compilerOptions,root).options;
+  for(const module of ['@fixture/value.mjs','fixture-package/value']){
+    const resolved=ts.resolveModuleName(module,resolve(root,'new/feature.mts'),options,ts.sys,undefined,undefined,ts.ModuleKind.ESNext).resolvedModule;
+    assert.equal(resolved?.resolvedFileName,resolve(root,'lib/value.mts'));
+  }
+  assert.equal(target.resolvedSites,4);
+  assert.equal(target.compilerSites.length,4);
+  assert.ok(target.compilerSites.every(site=>site.status==='resolved'&&site.provenance.method==='typescript-resolution'));
+  assert.equal(result.summary.semanticAnalysis.proved,0);
+});
+
+test('configured resolution refuses external alias paths and unsupported config inheritance', t => {
+  const root=mkdtempSync(resolve(tmpdir(),'orbit-target-config-boundary-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});
+  const write=(path,body)=>{const target=resolve(root,path);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,body);};
+  write('tsconfig.json',JSON.stringify({compilerOptions:{module:'NodeNext',moduleResolution:'NodeNext',baseUrl:'.',paths:{'@escape':['../outside.ts'],'@private':['./secrets/value.ts']}}}));
+  write('secrets/value.ts','export const read=()=>123; // protected-marker');
+  const body="import {read as a} from '@escape'; import {read as b} from '@private'; export function calc(){return a()+b();}";
+  write('old/feature.ts',body);
+  git('init','--quiet');git('add','.');git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','baseline');
+  write('old/feature.ts',"export {calc} from '../new/feature';");
+  write('new/feature.ts',body);
+  write('tsconfig.json',JSON.stringify({extends:'../outside.json',compilerOptions:{}}));
+  const result=analyzeStructuralDiff(root,['old/feature.ts','new/feature.ts'],ts);
+  const target=result.semanticReview.entries.find(e=>e.relocation?.source.symbol==='calc').relocation.targetObservation;
+  assert.equal(target.resolvedSites,0);
+  assert.equal(target.unavailableSites,4);
+  assert.ok(target.compilerSites.filter(site=>site.side==='source').every(site=>site.reason==='compiler-target-unavailable'));
+  assert.ok(target.compilerSites.filter(site=>site.side==='destination').every(site=>site.reason==='compiler-config-review-required'));
+  assert.doesNotMatch(JSON.stringify(result),/protected-marker|outside\.ts|secrets\/value/);
+  assert.equal(result.summary.semanticAnalysis.proved,0);
+});

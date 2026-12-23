@@ -4,8 +4,8 @@
   "packages": [
     {
       "id": "@orbit/core-source",
-      "version": "1.19.317",
-      "integrity": "8bb0e2cb5477458f01a287bf8012ce31835b7a8571d5642bbec68ede2bab6c72",
+      "version": "1.19.318",
+      "integrity": "1a8d81e8d38d1023e5f890b96be4688b8af9abee736fabcbeae6236b4bb3ff0b",
       "files": {
         "apps/api/dev-watch-core.mjs": "a008ece5c68b377c3beac5f044a2141d9d558f088725e24df1ec56f2638529e1",
         "apps/api/sql/migrations/318_private_service_nonces.sql": "99e6d7c29c919b12a6bcee85bfec36dda5592ae2b9c3c3e555150758496fc167",
@@ -140,11 +140,11 @@
         "apps/api/src/execution/context-bridge-adapter.ts": "f17029c5e20179b6ddd8fbf207793db6b203159845f3c60fdb289e2b02d4b184",
         "apps/api/src/execution/context-bridge-host.spec.ts": "cb58651e580c812663c55429dac92037aec86d97dc47b9170364ebc4cbe5cad6",
         "apps/api/src/execution/context-bridge-host.ts": "b9168f803999e065099a998c5a0f46a3f6e654db7a7684790c2001d7aa89566e",
-        "apps/api/src/execution/context-bridge-knowledge.spec.ts": "e67100d71bf584675f571100c6999f36e6a623e63519457fe5befc21bc567654",
+        "apps/api/src/execution/context-bridge-knowledge.spec.ts": "1c0646d3397167d86284d5656c695ef058b053da76a97ad9336347c5f115bb36",
         "apps/api/src/execution/context-bridge-mcp-entry.spec.ts": "2f30ce7417c34d8ad48aacd46f9488a4c6050d67529761855fce504c3ff845f9",
         "apps/api/src/execution/context-bridge-mcp-entry.ts": "2d28778ee4505e10836e9964e6f4be7a7ac63263722b377925f502cad3b2db49",
         "apps/api/src/execution/context-bridge-mcp.spec.ts": "78fd6d63e395cbd324ce7d95c3ea6560c9a099199c6c3b67a1794e68d4d23791",
-        "apps/api/src/execution/context-bridge-mcp.ts": "b8c8ed4b3c8129716395e56cc94ba50bc3ff1a0d04002156c8791b1d65de0405",
+        "apps/api/src/execution/context-bridge-mcp.ts": "f90bc15c0621cb1aa9e853499309445a23b3fcf3c2f2c69b9afb73728f7fe937",
         "apps/api/src/execution/context-bridge-peer.py": "f8775e0f95f387a9408acdfc2e530e59b11e70771428443c537d35315972d96a",
         "apps/api/src/execution/context-bridge-peer.spec.ts": "bc4e62f55b7c132dd19dd8e6124c5f3340f0b48ca8d17073a5842e3cf901cf71",
         "apps/api/src/execution/context-bridge-peer.ts": "39f99401ef8071ef395f0df9f47dd07c42daef46117f1e8a17fb72be03790c08",

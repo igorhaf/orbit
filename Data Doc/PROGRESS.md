@@ -2510,3 +2510,13 @@ Validado o pacote V4 local: 115 arquivos íntegros, 52 etapas e 111 critérios. 
 ## 2026-12-23 — GOAL 003 Modular V4 · P01
 
 O plano OKE inicial encontrou três fontes obsoletas em dois grupos: dois arquivos de `shared/integrated-run-result` e um README em `shared/knowledge-reconciliation`. P01 tratou somente o primeiro grupo; após a conciliação, 28 registros ficaram atuais, um permanece obsoleto (README) e zero grupos estão indisponíveis. Preservada a revisão KR 37 e criada a revisão 38, digest `bc1772aa0fbdca4662c162ca68b1ce4cf7d627cd93a359e740824da2e17241af`, com os 16 enunciados anteriores e hashes atuais de 22 fontes. O teste `node --test tools/orbit/architecture/integrated-evidence.test.mjs` passou 25/25. O recibo assistido continua limitado: houve emissão de `context.describe`, uma entrega não verificada e nenhuma resposta de `knowledge.search`. Relatório/checkpoint P01 em `GOAL_003_MODULAR_V4/`; sem alteração de comportamento de produto.
+
+
+## 2026-12-23 — P02 consulta lexical MCP (parcial)
+
+O adaptador anuncia o limite em bytes UTF-8 e distingue erros de consulta vazia, excesso de bytes e limite inválido sem registrar a consulta. Core 1.19.318, 33 testes focais e shared check passaram. A causa histórica é indeterminada. Pendentes conciliação KR/DSR e gates Forge → Core; ver `Data Doc/GOAL_003_MODULAR_V4/P02_RELATORIO.md`.
+
+
+### 2026-12-23 — P04 resolução de módulos no Diff Analyzer
+
+TypeScript resolve aliases e exports próprios com leitura restrita por snapshot. 66 testes focais aprovados, três registros KR compartilhados conciliados. Configuração herdada, alvos externos e casos ambíguos exigem revisão. Catálogo funcional prod depende da conciliação P02; ver GOAL_003_MODULAR_V4/P04_RELATORIO.md e P04_EVIDENCE.json.

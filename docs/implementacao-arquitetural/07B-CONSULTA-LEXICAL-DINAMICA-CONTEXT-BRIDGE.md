@@ -551,3 +551,8 @@ Erros críticos de corpus/auth/audit/timeout revogam; schema/limites são recusa
 | MCP/Codex nativo | BLOCKED conforme06C, guard preservado. |
 
 Não avançar automaticamente para07C.
+
+
+## 2026-12-23 — P02 consulta lexical MCP (parcial)
+
+O adaptador anuncia o limite em bytes UTF-8 e distingue erros de consulta vazia, excesso de bytes e limite inválido sem registrar a consulta. Core 1.19.318, 33 testes focais e shared check passaram. A causa histórica é indeterminada. Pendentes conciliação KR/DSR e gates Forge → Core; ver `Data Doc/GOAL_003_MODULAR_V4/P02_RELATORIO.md`.

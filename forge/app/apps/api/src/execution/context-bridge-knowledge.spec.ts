@@ -43,3 +43,14 @@ test('D20 invalid MCP capability initialization fails closed, legacy retains fiv
 test('D23 deterministic retrieval requires no AI provider; enabled evidence requires a callback',async()=>{const f=await fixture();assert.throws(()=>new ContextBridge({...f.options,knowledge:undefined}),/knowledge_unavailable/);await f.bridge.close()});
 
 test('dynamic query schema rejects empty/oversized values and candidate version mismatch',async()=>{for(const query of ['', ' ', 'x'.repeat(1025)]){const f=await fixture();await assert.rejects(f.query(query),/invalid_request/);assert.equal(f.state.calls,0)}const f=await fixture();const candidates=JSON.parse(JSON.stringify(f.options.knowledge!.candidates));candidates[0].version='changed';assert.throws(()=>new ContextBridge({...f.options,knowledge:{...f.options.knowledge!,candidates}}),/unverifiable/);await f.bridge.close()});
+
+test('MCP search explains byte and limit failures without exposing queries',async()=>{
+ const calls:unknown[]=[];const adapter=new ContextBridgeMcpAdapter({capabilities:['knowledge.search'],knowledge:{schemaVersion:1,maxQueryBytes:4,maxResults:2},query:async r=>{calls.push(r);return {status:'ok',capability:'knowledge.search'}},close(){}});
+ const rpc=(id:number,method:string,params?:unknown)=>({jsonrpc:'2.0',id,method,params});
+ await adapter.handleJsonRpc(rpc(1,'initialize',{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'fixture',version:'1'}}));await adapter.handleJsonRpc({jsonrpc:'2.0',method:'notifications/initialized'});
+ const catalog=await adapter.handleJsonRpc(rpc(2,'tools/list'));const tool=(object(catalog!.result).tools as Array<Record<string,unknown>>).find(t=>t.name==='orbit_knowledge_search')!;const schema=object(tool.inputSchema);const props=object(schema.properties);assert.match(String(object(props.query).description),/4 UTF-8 bytes/);assert.equal(object(props.limit).maximum,2);
+ const invoke=(query:unknown,limit?:unknown)=>adapter.handleJsonRpc(rpc(3,'tools/call',{name:'orbit_knowledge_search',arguments:{query,...(limit===undefined?{}:{limit})}}));
+ for(const query of ['éé','abcd'])assert.equal((await invoke(query))!.error,undefined);
+ for(const [query,limit,reason] of [[' ','','non-blank'],['ééé',undefined,'byte limit'],['ok',0,'result limit'],['ok',3,'result limit'],['ok',1.5,'result limit']] as const){const result=await invoke(query,limit);assert.match(String(result!.error?.message),new RegExp(reason));assert.ok(!JSON.stringify(result).includes('ééé'));}
+ assert.equal(calls.length,2);await adapter.close();
+});

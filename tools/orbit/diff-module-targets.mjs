@@ -3,8 +3,8 @@ import { lstatSync, readFileSync } from 'node:fs';
 import { posix } from 'node:path';
 import { safePath } from './shared.mjs';
 
-// Scope deliberately limited to relative source files. No execution,
-// package resolution, symlink traversal, compiler configuration or network I/O.
+// Source resolution is bounded to workspace snapshots. Compiler resolution uses
+// a restricted virtual filesystem, without loading or executing imported modules.
 const extensions=['.ts','.tsx','.mts','.cts','.js','.jsx','.mjs','.cjs'];
 const sensitive=/(?:^|\/)(?:\.git|node_modules|\.next[^/]*|dist|data|backups?|sessions?|\.env(?:\.[^/]*)?|\.orbit\/(?:local|cache|sessions)|credentials?|secrets?)(?:\/|$)/i;
 const localModule=/^\.{1,2}\/[\p{L}\p{N}_./@-]+$/u;
@@ -133,15 +133,112 @@ function exportIndex(ts,path,bytes){
   return {names,forwards,stars};
 }
 
+/** Build one bounded filesystem view per snapshot. Absolute virtual paths never
+ * become operating-system paths, and package metadata is the only JSON read. */
+function compilerResolver(root,inventory,readBaseline,ts,side){
+  const prefix='/orbit-snapshot/';
+  const directories=new Set(['']);
+  if(side==='source')for(const path of inventory.keys()){
+    let directory=posix.dirname(path);
+    while(directory!=='.'&&!directories.has(directory)){
+      directories.add(directory);directory=posix.dirname(directory);
+    }
+  }
+  const cache=new Map(),configs=new Map();
+  let reads=0,bytes=0,probes=0,exhausted=false;
+  function relative(path){
+    if(path===prefix.slice(0,-1))return '';
+    if(!path.startsWith(prefix)||path.includes('\\')||path.split('/').includes('..'))return null;
+    const name=path.slice(prefix.length);
+    return sensitive.test(name)||/\.(?:pem|key|p12|pfx|enc)$/i.test(name)?null:name;
+  }
+  function stat(path){
+    const name=relative(path);
+    if(name===null)return null;
+    if(++probes>20000){exhausted=true;return null;}
+    if(side==='source'){
+      const entry=inventory.get(name);
+      if(entry)return entry.type==='blob'&&/^100[67][0-7]{2}$/.test(entry.mode)?{file:true,size:entry.size,entry}:null;
+      return directories.has(name)?{directory:true}:null;
+    }
+    if(name==='')return {directory:true};
+    try{
+      const absolute=safePath(root,name),info=lstatSync(absolute);
+      return {file:info.isFile(),directory:info.isDirectory(),size:info.size,absolute};
+    }catch{return null;}
+  }
+  function readFile(path){
+    if(cache.has(path))return cache.get(path);
+    const name=relative(path);
+    if(name===null||!/(?:^|\/)(?:package|tsconfig(?:[._-][\w.-]+)?)\.json$/.test(name))return undefined;
+    const info=stat(path);
+    if(!info?.file||!Number.isSafeInteger(info.size))return undefined;
+    if(info.size>128000||reads>=256||bytes+info.size>2000000){exhausted=true;return undefined;}
+    reads++;bytes+=info.size;
+    try{
+      const content=info.entry?readBaseline([info.entry]).get(info.entry.id):readFileSync(info.absolute);
+      if(content?.length!==info.size)return undefined;
+      const text=content.toString('utf8');cache.set(path,text);return text;
+    }catch{return undefined;}
+  }
+  const host={fileExists:path=>Boolean(stat(path)?.file),directoryExists:path=>Boolean(stat(path)?.directory),
+    readFile,readDirectory:()=>[],getCurrentDirectory:()=>prefix,useCaseSensitiveFileNames:true,
+    realpath:path=>path};
+  function nearest(importer,name){
+    let dir=posix.dirname(importer);
+    for(let depth=0;depth<32;depth++){
+      const path=prefix+posix.join(dir,name);
+      if(host.fileExists(path))return path;
+      if(dir==='.')break;
+      dir=posix.dirname(dir);
+    }
+  }
+  return (importer,module)=>{
+    if(posix.isAbsolute(module)||module.includes('\\')||(!module.startsWith('.')&&module.split('/').includes('..')))return {reason:'unsafe-module-specifier'};
+    const config=nearest(importer,'tsconfig.json');
+    if(!config)return {reason:'compiler-config-unavailable'};
+    let options=configs.get(config);
+    if(!options){
+      const input=ts.readConfigFile(config,readFile);
+      if(input.error||input.config.extends||input.config.references)return {reason:'compiler-config-review-required'};
+      const parsed=ts.convertCompilerOptionsFromJson(input.config.compilerOptions??{},posix.dirname(config));
+      if(parsed.errors.length)return {reason:'compiler-config-invalid'};
+      options=parsed.options;configs.set(config,options);
+    }
+    // NodeNext/Node16 distinguish the import and require conditions. For the
+    // static import declarations observed here use the file's implied format.
+    let mode;
+    if(options.moduleResolution===ts.ModuleResolutionKind.NodeNext||options.moduleResolution===ts.ModuleResolutionKind.Node16||options.module===ts.ModuleKind.NodeNext||options.module===ts.ModuleKind.Node16){
+      if(/\.[mc]ts$|\.[mc]js$/.test(importer))mode=/\.m[jt]s$/.test(importer)?ts.ModuleKind.ESNext:ts.ModuleKind.CommonJS;
+      else{
+        const manifest=nearest(importer,'package.json');
+        try{mode=manifest&&JSON.parse(readFile(manifest)).type==='module'?ts.ModuleKind.ESNext:ts.ModuleKind.CommonJS;}
+        catch{return {reason:'package-metadata-review-required'};}
+      }
+    }
+    try{
+      const result=ts.resolveModuleName(module,prefix+importer,options,host,undefined,undefined,mode).resolvedModule;
+      if(exhausted)return {reason:'compiler-resolution-budget-exceeded'};
+      const path=result&&relative(result.resolvedFileName);
+      if(!path||!extensions.includes(posix.extname(path))||/\.d\.[cm]?ts$/.test(path))return {reason:'compiler-target-unavailable'};
+      return {path,provenance:{method:'typescript-resolution',configHash:digest(readFile(config)),targetPathHash:digest(path)}};
+    }catch{return {reason:'compiler-resolution-review-required'};}
+  };
+}
+
 /** Resolve only bounded candidates from both snapshots and compare each group's
  * actual source sites. A match is source evidence, never a behavior or runtime
  * import-resolution proof; dynamic or escaped namespaces remain unconfirmed. */
 export function observeModuleTargets(root,inventory,readBaseline,ts,groups){
   const targets=new Map(),resolutions=new Map(),requests=[];let targetBytes=0,claims=0;
+  const compiler={source:compilerResolver(root,inventory,readBaseline,ts,'source'),destination:compilerResolver(root,inventory,readBaseline,ts,'destination')};
   function locate(side,importer,module){
     const key=JSON.stringify([side,importer,module]);
     if(resolutions.has(key))return resolutions.get(key);
-    const candidates=candidatePaths(importer,module),found=[];let unsafe=false;
+    const relative=localModule.test(module);
+    const resolution=compiler[side](importer,module);
+    const compiled=relative&&resolution.reason==='compiler-config-unavailable'?null:resolution;
+    const candidates=relative?candidatePaths(importer,module):compiled?.path?[compiled.path]:[],found=[];let unsafe=false;
     for(const path of candidates){
       if(sensitive.test(path)){unsafe=true;continue;}
       if(side==='source'){
@@ -151,6 +248,7 @@ export function observeModuleTargets(root,inventory,readBaseline,ts,groups){
         catch(error){if(error.code!=='ENOENT'&&error.code!=='ENOTDIR')unsafe=true;}
       }
     }
+    if(compiled&&relative&&found.length===1&&compiled.path!==found[0].path)unsafe=true;
     let result={status:unsafe?'unavailable':found.length>1?'ambiguous':'unavailable'};
     if(!unsafe&&found.length===1){
       const target=found[0],id=JSON.stringify([side,target.path]);
@@ -158,6 +256,7 @@ export function observeModuleTargets(root,inventory,readBaseline,ts,groups){
       else if(targets.size>=maxTargets||target.size>maxTargetFile||targetBytes+target.size>maxTargetBytes)result={status:'limited'};
       else{targetBytes+=target.size;targets.set(id,target);result={status:'selected',target};}
     }
+    if(compiled)result={...result,reason:compiled.reason??(result.target?undefined:result.status==='ambiguous'?'multiple-source-candidates':'compiler-target-review-required'),provenance:compiled.provenance};
     resolutions.set(key,result);return result;
   }
   for(const group of groups){
@@ -166,10 +265,10 @@ export function observeModuleTargets(root,inventory,readBaseline,ts,groups){
     const {before,after}=group.bindings;
     for(const name of new Set([...before.imports.keys(),...after.imports.keys()])){
       const a=before.imports.get(name),b=after.imports.get(name);
-      if(!(a?.relative||b?.relative))continue;
-      const alias={sameSpecifier:a?.foreign===b?.foreign,source:[],destination:[]};aliases.push(alias);
+      if(!(a?.module||b?.module))continue;
+      const alias={relative:Boolean(a?.relative||b?.relative),sameSpecifier:a?.foreign===b?.foreign,source:[],destination:[]};aliases.push(alias);
       for(const [side,binding,paths] of [['source',a,group.sourcePaths],['destination',b,group.destinationPaths]]){
-        if(!binding?.relative)continue;
+        if(!binding?.module)continue;
         const members=binding.members?.size>1?[...binding.members].sort():[binding.imported];
         for(const importer of paths){
           const result=claims++<maxClaims?locate(side,importer,binding.module):{status:'limited'};
@@ -265,8 +364,12 @@ export function observeModuleTargets(root,inventory,readBaseline,ts,groups){
     frontier=next;
   }
   const observations=requests.map(aliases=>{
-    const result={status:'bounded-relative-source-observation',relativeAliases:aliases.length,sourceSites:0,destinationSites:0,resolvedSites:0,ambiguousSites:0,unavailableSites:0,limitedSites:0,namedReexportSites:0,reexportCycleSites:0,reexportLimitedSites:0,changedOriginAliases:0,directExportSites:0,unconfirmedExportSites:0,identicalContentAliases:0,changedContentAliases:0,mixedContentAliases:0,unresolvedAliases:0,sameSpecifierChangedContentAliases:0};
+    const result={status:'bounded-relative-source-observation',relativeAliases:aliases.filter(alias=>alias.relative).length,sourceSites:0,destinationSites:0,resolvedSites:0,ambiguousSites:0,unavailableSites:0,limitedSites:0,namedReexportSites:0,reexportCycleSites:0,reexportLimitedSites:0,changedOriginAliases:0,directExportSites:0,unconfirmedExportSites:0,identicalContentAliases:0,changedContentAliases:0,mixedContentAliases:0,unresolvedAliases:0,sameSpecifierChangedContentAliases:0};
+    const compilerSites=[];
     for(const alias of aliases){
+      for(const side of ['source','destination'])for(const site of alias[side]){
+        if(site.provenance||site.reason)compilerSites.push({side,status:site.target?.contentHash?'resolved':site.status,reason:site.reason??null,provenance:site.provenance??null,contentHash:site.target?.contentHash??null});
+      }
       result.sourceSites+=alias.source.length;result.destinationSites+=alias.destination.length;
       const origins={source:new Set(),destination:new Set()};
       let forwarded=false,allOrigins=true;
@@ -303,6 +406,7 @@ export function observeModuleTargets(root,inventory,readBaseline,ts,groups){
       else if([...hashes.source][0]===[...hashes.destination][0])result.identicalContentAliases++;
       else{result.changedContentAliases++;if(alias.sameSpecifier)result.sameSpecifierChangedContentAliases++;}
     }
+    if(compilerSites.length)result.compilerSites=compilerSites;
     return result;
   });
   return {observations,analysis:{physicalTargetsRead,reexportTargetsRead:physicalTargetsRead-initialReads,uniqueTargetContents:analyzed.size,reusedTargetContents:physicalTargetsRead-analyzed.size}};

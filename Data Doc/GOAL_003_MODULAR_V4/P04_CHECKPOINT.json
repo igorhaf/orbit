@@ -1,0 +1,87 @@
+{
+  "goal": "P04",
+  "status": "validado",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "Medium",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "2c6db50838587294af158bf881a192cf423eefdf",
+      "environment": "main local, P02 parcial existente"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_MODULAR_V4/P04_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_MODULAR_V4/P04_EVIDENCE.json",
+    "Data Doc/Knowledge Records/shared/architecture-operations/998aea3fc001f67bc99d001bb13d7f0df94d110c1ad15350034d9039ae2dca69.json",
+    "Data Doc/Knowledge Records/shared/deterministic-efficiency/dc8e1b6f94c28bc45380271092ed99fd3b8d54096d8356933d891e4ecb5f0388.json",
+    "Data Doc/Knowledge Records/shared/structural-diff/3749e485c4d6a6b542da06d088891a9d6a164e35e9cade8add3acf0a47ff2517.json"
+  ],
+  "tests": [
+    {
+      "id": "R06",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "66 testes aprovados; comparação com resolução TypeScript em fixture aliases e exports próprios."
+    },
+    {
+      "id": "R07",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Ambiguidades, escape, fonte sensível e configuração herdada permanecem em revisão; nenhuma execução de módulos."
+    }
+  ],
+  "files": [
+    "tools/orbit/diff-module-targets.mjs",
+    "tools/orbit/diff-analysis.mjs",
+    "tools/orbit/diff-analysis.test.mjs",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P04_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P04_RELATORIO.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P04_CHECKPOINT.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P04_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_MODULAR_V4/DESPACHO_ATUAL.json",
+    "Data Doc/Knowledge Records/shared/architecture-operations/998aea3fc001f67bc99d001bb13d7f0df94d110c1ad15350034d9039ae2dca69.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P04_architecture-operations_DELIVERY.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P04_architecture-operations_CHECK_EVIDENCE.json",
+    "Data Doc/Knowledge Records/shared/deterministic-efficiency/dc8e1b6f94c28bc45380271092ed99fd3b8d54096d8356933d891e4ecb5f0388.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P04_deterministic-efficiency_DELIVERY.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P04_deterministic-efficiency_CHECK_EVIDENCE.json",
+    "Data Doc/Knowledge Records/shared/structural-diff/3749e485c4d6a6b542da06d088891a9d6a164e35e9cade8add3acf0a47ff2517.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P04_structural-diff_DELIVERY.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P04_structural-diff_CHECK_EVIDENCE.json"
+  ],
+  "blockers": [],
+  "next": "P05",
+  "revision": "2026-12-23-v4",
+  "contract_sha256": "439853c9d1092a607e41dcb277a870fd87089cc8a73cfb8eee5ab94a82b0e44a",
+  "input_fingerprint": "f5ed34461b3f9dde28fb837170b794c9905d3c580693b7d3e6f1a34c695e338d",
+  "verification": [
+    {
+      "title": "Resolução TypeScript e limites de leitura",
+      "mode": "cli",
+      "location": "raiz do monorepo",
+      "preconditions": [
+        "Node.js e TypeScript locais instalados."
+      ],
+      "steps": [
+        "Executar node --test tools/orbit/diff-analysis.test.mjs.",
+        "Conferir os dois testes configured aliases e configured resolution refuses.",
+        "Consultar node tools/orbit/cli.mjs knowledge review-plan --all --limit 100."
+      ],
+      "expected": "66 pass, 0 fail; alvo TypeScript observado; casos inseguros em revisão; três registros KR compartilhados atuais.",
+      "observed": "66 pass, 0 fail; três registros atualizados, 21 atuais,8 stale e 0 indisponíveis; catálogo prod e P02 permanecem pendentes.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P04_EVIDENCE.json",
+      "criteria": [
+        "R06",
+        "R07"
+      ]
+    }
+  ]
+}

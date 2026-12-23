@@ -88120,3 +88120,8 @@ As 30 falhas iniciais de contexto nos produtos levaram à separação de testes 
 ## 2026-12-22 — Goal 001 · Seleção de registros no contexto
 
 A preparação falhou em um dos 23 testes antes da correção e passou nos 23 após o ajuste. Contagens finais por ambiente e no Core constam na validação vinculada. Ver [análise](GOAL_001_RECORD_SELECTION_EVIDENCE.json), [validação](GOAL_001_RECORD_SELECTION_ACTIVATION.json) e [conciliação](GOAL_001_RECORD_SELECTION_KR_RECEIPT.json).
+
+
+### 2026-12-23 — P04 resolução de módulos no Diff Analyzer
+
+TypeScript resolve aliases e exports próprios com leitura restrita por snapshot. 66 testes focais aprovados, três registros KR compartilhados conciliados. Configuração herdada, alvos externos e casos ambíguos exigem revisão. Catálogo funcional prod depende da conciliação P02; ver GOAL_003_MODULAR_V4/P04_RELATORIO.md e P04_EVIDENCE.json.
