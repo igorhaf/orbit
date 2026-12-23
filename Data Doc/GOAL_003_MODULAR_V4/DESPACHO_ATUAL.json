@@ -1,19 +1,19 @@
 {
   "revision": "2026-12-23-v4",
   "status": "aguardando_autorizacao",
-  "goal": "P06",
-  "title": "Revisar os grupos de identidade visual",
-  "file": "goals/GOAL_001_P06_retomada.md",
-  "model": "GPT-6.1 Terra",
-  "model_id": "gpt-6.1-terra",
+  "goal": "P13",
+  "title": "Verificar o transporte de migração de credenciais",
+  "file": "goals/GOAL_001_P13_retomada.md",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "d517b18e7c8e5d4691eb77e651376a3d375e9a5287c9139aeb4b874082de67cb",
+  "contract_sha256": "0f777b356a353335898a148efc192361135608bf68a867cba3e2b94c5c3aa051",
   "manifest_sha256": "c5a72599382b01904a3ff370444965a83810418146574285bfda246412ce54a1",
-  "checkpoint_set_sha256": "1a2f1b7bf6165109b8d0364ad86d96164d85f97180b3274d25a22dfbd649bb61",
+  "checkpoint_set_sha256": "dca0ea2cde8248135ca3008da02ae002d4484b1baa7d7b3bbceb10004870b7aa",
   "checkpoint_before": null,
-  "completed_goal": "P05",
+  "completed_goal": "P12",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
-  "ticket": "8b4896db47f776dff74d2167dbe00eb79919876c755ddaf885f3b0538a69d662"
+  "ticket": "b74993daaa4cbb25df4396cbb7b93bfa8599e88a6ad9e47d982af76a946750a0"
 }

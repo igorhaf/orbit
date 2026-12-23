@@ -1,0 +1,55 @@
+{
+  "goal": "P12",
+  "capturedAt": "2026-12-23T21:23:02.315Z",
+  "baseline": {
+    "branch": "main",
+    "head": "087d90686ce1ba859c0bfa350c5ee1b990e87cee",
+    "workingTreeChangeCountAtHealthRead": 90
+  },
+  "oam": {
+    "command": "node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 24",
+    "proofType": "authorized authenticated read-only operational query",
+    "status": "available",
+    "windowHours": 24,
+    "sources": {
+      "forge": {"status": "available", "readMs": 1678},
+      "workspaceNative": {"status": "available", "readMs": 767},
+      "rumoNative": {"status": "available", "readMs": 591},
+      "gastroNative": {"status": "available", "readMs": 504}
+    },
+    "instrumentedConnections": 9,
+    "observedConnections": 0,
+    "componentObservations": 0,
+    "metricEvents": 0,
+    "interpretation": "As fontes de consulta responderam; a janela não contém amostras de componentes ou conexões. Isso não comprova disponibilidade nem indisponibilidade de gateways ou Cloudflared."
+  },
+  "localHealth": {
+    "command": "node tools/orbit/cli.mjs preflight --state --live-health",
+    "proofType": "authenticated local read-only health preflight",
+    "result": "BLOCK",
+    "runtimeHealth": "divergent",
+    "runtimeScope": ["dev", "prod", "gastro-oceanica", "rumo"],
+    "apiChecks": "HTTP 200 for four APIs; observed durations 12, 10, 10, and 9 ms",
+    "webChecks": "four local web UI checks timed out after 4 s and were unavailable",
+    "cloudflaredProcess": "not observed by read-only process lookup",
+    "interpretation": "Health preflight is not a gateway/Cloudflared component probe; no live tunnel was started and no endpoint or DNS was changed."
+  },
+  "focusedFixtures": {
+    "command": "cd forge/app && TSX_TSCONFIG_PATH=apps/api/tsconfig.json node --import tsx --test --test-concurrency=1 apps/api/src/cloudflare-tunnel/cloudflare-tunnel.spec.ts apps/api/src/execution/execution.integration.spec.ts",
+    "proofType": "local deterministic fixtures; no external provider",
+    "result": {"passed": 24, "failed": 1, "skipped": 4, "durationMs": 65137},
+    "failure": "The PostgreSQL integration case failed at connection setup: SCRAM client password must be a string. This is an environment/configuration blocker, not a passing operational check.",
+    "cloudflaredFixtureCoverage": "Cloudflared adapter and process-manager behavior is exercised by synthetic fixtures; it is not evidence of a running tunnel."
+  },
+  "historicalEvidence": {
+    "path": "Data Doc/GOAL_001_SEMANTIC_GATEWAY_OBSERVATIONS_EVIDENCE.json",
+    "capturedAt": "2026-12-20",
+    "status": "historical fixture and source evidence only; source versions differ from current P08 projections",
+    "limitation": "Not reused as current operational health evidence."
+  },
+  "restrictionsObserved": [
+    "No service restart or process launch",
+    "No tunnel opening, DNS mutation, or endpoint publication",
+    "No secrets or raw health receipts copied into this evidence"
+  ]
+}

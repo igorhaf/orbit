@@ -13,6 +13,6 @@ export class PostgresWebhookStore implements WebhookStore {
   async update(subscription:string,workspace:string,endpoint:string,events:string[],active:unknown){await this.db.query('UPDATE webhook_subscriptions SET endpoint=$3,event_types=$4,active=COALESCE($5,active) WHERE id=$1 AND workspace_id=$2',[subscription,workspace,endpoint,events,active]);}
   async remove(subscription:string,workspace:string){await this.db.query('DELETE FROM webhook_subscriptions WHERE id=$1 AND workspace_id=$2',[subscription,workspace]);}
   claim(){return this.db.query<WebhookDelivery>(CLAIM_WEBHOOK_DELIVERIES_SQL);}
-  async delivered(id:string){await this.db.query("UPDATE webhook_deliveries SET status='delivered',last_error=NULL,updated_at=now() WHERE id=$1",[id]);}
-  async failed(id:string,status:'dead_letter'|'pending',delay:number,code:string){await this.db.query("UPDATE webhook_deliveries SET status=$2,available_at=now()+($3::int*interval '1 second'),last_error=$4,updated_at=now() WHERE id=$1",[id,status,delay,code]);}
+  async delivered(id:string,attempt:number){await this.db.query("UPDATE webhook_deliveries SET status='delivered',last_error=NULL,updated_at=now() WHERE id=$1 AND status='sending' AND attempt_count=$2",[id,attempt]);}
+  async failed(id:string,attempt:number,status:'dead_letter'|'pending',delay:number,code:string){await this.db.query("UPDATE webhook_deliveries SET status=$3,available_at=now()+($4::int*interval '1 second'),last_error=$5,updated_at=now() WHERE id=$1 AND status='sending' AND attempt_count=$2",[id,attempt,status,delay,code]);}
 }

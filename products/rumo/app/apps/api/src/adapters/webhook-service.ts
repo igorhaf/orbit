@@ -25,7 +25,7 @@ export class WebhooksService extends WebhookUseCases implements OnModuleInit,OnM
         }
       },audit:async(user,action,subscription,workspace)=>{await access.audit(user,action,subscription,{type:'workspace',id:workspace});},
       id,text,reject:(message,status)=>{throw new HttpException(message,status);},validateTarget:validatePublicHttpsTarget,
-      createSecret:createWebhookSecret,send:(endpoint,payload,ciphertext,attempt)=>deliverSignedWebhook(endpoint,payload,ciphertext,attempt,observer),
+      createSecret:createWebhookSecret,send:(endpoint,payload,ciphertext,attempt,deliveryId)=>deliverSignedWebhook(endpoint,payload,ciphertext,attempt,observer,deliveryId),
       errorCode:error=>error instanceof Error&&/^HTTP_[0-9]+$/.test(error.message)?error.message:error instanceof HttpException||error instanceof UnsafeHttpsTargetError?'UNSAFE_DESTINATION':error instanceof Error&&error.message==='TIMEOUT'?'TIMEOUT':'DELIVERY_ERROR',
     });
   }

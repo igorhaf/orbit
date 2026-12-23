@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "goal": "P08",
+  "capturedAt": "2026-12-23T21:03:17.942186+00:00",
+  "baseline": "087d90686ce1ba859c0bfa350c5ee1b990e87cee",
+  "branch": "main",
+  "model": {
+    "id": "gpt-6.2-sol",
+    "effort": "Medium",
+    "speed": "Standard",
+    "confirmation": "operador"
+  },
+  "historicalEvidence": {
+    "Data Doc/GOAL_001_TELEMETRY_THREAD_CPU_EVIDENCE.json": {
+      "sha256": "d8126eb18bc8963457924240bcdaaf99d9b424c0ef0fa1fc153d1ae566b7577f",
+      "sourceMatchesAtHead": {
+        "packages/orbit-core/src/adapters/thread-cpu-meter.ts": true,
+        "packages/orbit-core/src/ports/synchronous-cpu-meter.ts": true,
+        "packages/orbit-core/src/application/knowledge-retrieval.ts": true,
+        "packages/orbit-core/src/execution/knowledge-observations.ts": true,
+        "packages/orbit-core/src/plugins/integration-observation.ts": false,
+        "packages/orbit-observability/src/integration-observation-collector.ts": false,
+        "packages/orbit-observability/src/contract.ts": false,
+        "packages/orbit-observability/sql/migrations/333_integration_decode_cpu.sql": true,
+        "forge/app/apps/api/src/architecture-observability.spec.ts": false,
+        "forge/app/apps/api/src/architecture-observability.ts": false,
+        "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts": false,
+        "workspace/app/apps/web/public/architecture-registry.json": false
+      }
+    },
+    "Data Doc/GOAL_001_RUN_CORRELATION_EVIDENCE.json": {
+      "sha256": "6ea322a33e86c1e0a234ac0a365d550bc5d3fa4282b0e2dc281f56b1719d53ed",
+      "scope": "histórico; não usado como prova de concorrência atual"
+    }
+  },
+  "sourceHashes": {
+    ".orbit/validations/core-latest.json": "ba417defea68b50c97e5693a511c69e19076b124091279f03155df30b93e48b7",
+    "forge/app/apps/api/sql/migrations/343_webhook_operation_correlation.sql": "397032e6ab32589d3e6921178cd9caf06f4479042513cc2f27573bf83e5a5bc7",
+    "forge/app/apps/api/src/adapters/webhook-crypto.ts": "6fe2d3166eb4d1aa066b0d934a39a9291305f2ff3d2586311c15a8e84cd9bf50",
+    "forge/app/apps/api/src/adapters/webhook-https.ts": "aa9dd0fe56cc115dd6661847438deabf8fa087f5b696add348c6f8c68a1d3a5b",
+    "forge/app/apps/api/src/adapters/webhook-service.ts": "16886f2f8599babde76d34aa22b6bae963d5db8ef631fc17cbeba2afd7367117",
+    "forge/app/apps/api/src/application/webhook-delivery.ts": "7f2a342890030b45f02251a8ae6b48a60b014a371e83869e087d21519f57f115",
+    "forge/app/apps/api/src/infrastructure/webhook-store.ts": "5d0e215857879ddf1b55c8ff395c817fab5531116bf074a6bfb4972d776a7f20",
+    "forge/app/apps/api/src/integration-observation-collector.spec.ts": "cf5807443ca0891ac9970a65f2ac24623058d5463ac9ed60ffdb5bc6247ff878",
+    "forge/app/apps/api/src/integration-observation-collector.ts": "976e9c788bf8dbbd73ae4115f4a1309a663915644bead838238c5ca00d2783ae",
+    "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts": "1ab70b04557345697c7fc6053c4f0facb92d061ec9006eae1556e24215495329",
+    "forge/app/apps/api/src/plugins/codex-ide/codex-transport.spec.ts": "0e1e8bccc1654a9425f976b5e53f0bbdfbcc043b255ac7f1922a66536736c7a9",
+    "forge/app/apps/api/src/plugins/codex-ide/planning-budget.spec.ts": "e1d9564961a9538f574071517e64686a6b29dc408b4c728ea0ed93461a9230f2",
+    "forge/app/apps/api/src/plugins/codex-ide/transport.ts": "1dae473e25468cfccfd1664f4b9de86742ab3e1bcc1beb1de9d60159a064bb28",
+    "forge/app/apps/api/src/plugins/integration-observation.ts": "648e0f8fcee45c458576776abc98d005a8d3889aeadd9182f78df66bb6060407",
+    "forge/app/apps/api/src/plugins/webhook-delivery-claim.spec.ts": "bb1371840c59a8c7c032a46516bb11526e38b810828b6883161cff67ebdfff26",
+    "forge/app/apps/api/src/plugins/webhooks.spec.ts": "aab294f9eabb9de387f2b02db4b4e636ef89dc6095cddc5169ce1af6df0b2016",
+    "forge/app/apps/api/src/ports/webhook-delivery.ts": "55a1cd3f2864a69b067590352fdc895e4d240b42bbbc084bb4bd9ce2979c755e",
+    "forge/app/orbit.shared-lock.json": "779005f457f361c23174918a5607a177cb170fc6af9f03f83d088eec3540a9f4",
+    "orbit.workspace.json": "ff6a7fba0ae194bdec1c6849e30c2ac264458d1e0afcee64273ca7d8ee4e001c",
+    "packages/orbit-core/package.json": "6e1a6436afa1cd25f3ef64cd430d7790eaf8b0aa8f773f7e4f27c20fa4e49f51",
+    "packages/orbit-core/scaffold/product-manifest.json": "2a5dce4a334232637b804de6429b4d44084e5ef08e7f89bcca0b032ff06f924e",
+    "packages/orbit-core/src/adapters/webhook-crypto.ts": "6fe2d3166eb4d1aa066b0d934a39a9291305f2ff3d2586311c15a8e84cd9bf50",
+    "packages/orbit-core/src/adapters/webhook-https.ts": "aa9dd0fe56cc115dd6661847438deabf8fa087f5b696add348c6f8c68a1d3a5b",
+    "packages/orbit-core/src/adapters/webhook-service.ts": "16886f2f8599babde76d34aa22b6bae963d5db8ef631fc17cbeba2afd7367117",
+    "packages/orbit-core/src/application/webhook-delivery.ts": "7f2a342890030b45f02251a8ae6b48a60b014a371e83869e087d21519f57f115",
+    "packages/orbit-core/src/infrastructure/webhook-store.ts": "5d0e215857879ddf1b55c8ff395c817fab5531116bf074a6bfb4972d776a7f20",
+    "packages/orbit-core/src/plugins/integration-observation.ts": "648e0f8fcee45c458576776abc98d005a8d3889aeadd9182f78df66bb6060407",
+    "packages/orbit-core/src/plugins/webhook-delivery-claim.spec.ts": "bb1371840c59a8c7c032a46516bb11526e38b810828b6883161cff67ebdfff26",
+    "packages/orbit-core/src/ports/webhook-delivery.ts": "55a1cd3f2864a69b067590352fdc895e4d240b42bbbc084bb4bd9ce2979c755e",
+    "packages/orbit-observability/package.json": "5fa6f4169a8039d6f39fe85c289a3c7beda8be9799fd9a672c006d5558a07969",
+    "packages/orbit-observability/sql/migrations/343_webhook_operation_correlation.sql": "397032e6ab32589d3e6921178cd9caf06f4479042513cc2f27573bf83e5a5bc7",
+    "packages/orbit-observability/src/integration-observation-collector.spec.ts": "cf5807443ca0891ac9970a65f2ac24623058d5463ac9ed60ffdb5bc6247ff878",
+    "packages/orbit-observability/src/integration-observation-collector.ts": "976e9c788bf8dbbd73ae4115f4a1309a663915644bead838238c5ca00d2783ae",
+    "products/gastro-oceanica/app/apps/api/sql/migrations/343_webhook_operation_correlation.sql": "397032e6ab32589d3e6921178cd9caf06f4479042513cc2f27573bf83e5a5bc7",
+    "products/gastro-oceanica/app/apps/api/src/adapters/webhook-crypto.ts": "6fe2d3166eb4d1aa066b0d934a39a9291305f2ff3d2586311c15a8e84cd9bf50",
+    "products/gastro-oceanica/app/apps/api/src/adapters/webhook-https.ts": "aa9dd0fe56cc115dd6661847438deabf8fa087f5b696add348c6f8c68a1d3a5b",
+    "products/gastro-oceanica/app/apps/api/src/adapters/webhook-service.ts": "16886f2f8599babde76d34aa22b6bae963d5db8ef631fc17cbeba2afd7367117",
+    "products/gastro-oceanica/app/apps/api/src/application/webhook-delivery.ts": "7f2a342890030b45f02251a8ae6b48a60b014a371e83869e087d21519f57f115",
+    "products/gastro-oceanica/app/apps/api/src/infrastructure/webhook-store.ts": "5d0e215857879ddf1b55c8ff395c817fab5531116bf074a6bfb4972d776a7f20",
+    "products/gastro-oceanica/app/apps/api/src/integration-observation-collector.spec.ts": "cf5807443ca0891ac9970a65f2ac24623058d5463ac9ed60ffdb5bc6247ff878",
+    "products/gastro-oceanica/app/apps/api/src/integration-observation-collector.ts": "976e9c788bf8dbbd73ae4115f4a1309a663915644bead838238c5ca00d2783ae",
+    "products/gastro-oceanica/app/apps/api/src/plugins/integration-observation.ts": "648e0f8fcee45c458576776abc98d005a8d3889aeadd9182f78df66bb6060407",
+    "products/gastro-oceanica/app/apps/api/src/plugins/webhook-delivery-claim.spec.ts": "bb1371840c59a8c7c032a46516bb11526e38b810828b6883161cff67ebdfff26",
+    "products/gastro-oceanica/app/apps/api/src/plugins/webhooks.spec.ts": "aab294f9eabb9de387f2b02db4b4e636ef89dc6095cddc5169ce1af6df0b2016",
+    "products/gastro-oceanica/app/apps/api/src/ports/webhook-delivery.ts": "55a1cd3f2864a69b067590352fdc895e4d240b42bbbc084bb4bd9ce2979c755e",
+    "products/gastro-oceanica/app/orbit.shared-lock.json": "26bb99c8d2010cd89306bc3e68dac209e037c8f4180a3c920380f7ea5d60d69e",
+    "products/rumo/app/apps/api/sql/migrations/343_webhook_operation_correlation.sql": "397032e6ab32589d3e6921178cd9caf06f4479042513cc2f27573bf83e5a5bc7",
+    "products/rumo/app/apps/api/src/adapters/webhook-crypto.ts": "6fe2d3166eb4d1aa066b0d934a39a9291305f2ff3d2586311c15a8e84cd9bf50",
+    "products/rumo/app/apps/api/src/adapters/webhook-https.ts": "aa9dd0fe56cc115dd6661847438deabf8fa087f5b696add348c6f8c68a1d3a5b",
+    "products/rumo/app/apps/api/src/adapters/webhook-service.ts": "16886f2f8599babde76d34aa22b6bae963d5db8ef631fc17cbeba2afd7367117",
+    "products/rumo/app/apps/api/src/application/webhook-delivery.ts": "7f2a342890030b45f02251a8ae6b48a60b014a371e83869e087d21519f57f115",
+    "products/rumo/app/apps/api/src/infrastructure/webhook-store.ts": "5d0e215857879ddf1b55c8ff395c817fab5531116bf074a6bfb4972d776a7f20",
+    "products/rumo/app/apps/api/src/integration-observation-collector.spec.ts": "cf5807443ca0891ac9970a65f2ac24623058d5463ac9ed60ffdb5bc6247ff878",
+    "products/rumo/app/apps/api/src/integration-observation-collector.ts": "976e9c788bf8dbbd73ae4115f4a1309a663915644bead838238c5ca00d2783ae",
+    "products/rumo/app/apps/api/src/plugins/integration-observation.ts": "648e0f8fcee45c458576776abc98d005a8d3889aeadd9182f78df66bb6060407",
+    "products/rumo/app/apps/api/src/plugins/webhook-delivery-claim.spec.ts": "bb1371840c59a8c7c032a46516bb11526e38b810828b6883161cff67ebdfff26",
+    "products/rumo/app/apps/api/src/plugins/webhooks.spec.ts": "aab294f9eabb9de387f2b02db4b4e636ef89dc6095cddc5169ce1af6df0b2016",
+    "products/rumo/app/apps/api/src/ports/webhook-delivery.ts": "55a1cd3f2864a69b067590352fdc895e4d240b42bbbc084bb4bd9ce2979c755e",
+    "products/rumo/app/orbit.shared-lock.json": "ac42fefc6a515c51d52508178a6280fb32d833db55805766d843b7d069a387ec",
+    "tools/orbit/webhook-correlation.postgres.test.mjs": "75b6a8887229be8462069bb140112670e2152666f73bcd2a4457529ada1541a1",
+    "workspace/app/apps/api/sql/migrations/343_webhook_operation_correlation.sql": "397032e6ab32589d3e6921178cd9caf06f4479042513cc2f27573bf83e5a5bc7",
+    "workspace/app/apps/api/src/adapters/webhook-crypto.ts": "6fe2d3166eb4d1aa066b0d934a39a9291305f2ff3d2586311c15a8e84cd9bf50",
+    "workspace/app/apps/api/src/adapters/webhook-https.ts": "aa9dd0fe56cc115dd6661847438deabf8fa087f5b696add348c6f8c68a1d3a5b",
+    "workspace/app/apps/api/src/adapters/webhook-service.ts": "16886f2f8599babde76d34aa22b6bae963d5db8ef631fc17cbeba2afd7367117",
+    "workspace/app/apps/api/src/application/webhook-delivery.ts": "7f2a342890030b45f02251a8ae6b48a60b014a371e83869e087d21519f57f115",
+    "workspace/app/apps/api/src/infrastructure/webhook-store.ts": "5d0e215857879ddf1b55c8ff395c817fab5531116bf074a6bfb4972d776a7f20",
+    "workspace/app/apps/api/src/integration-observation-collector.spec.ts": "cf5807443ca0891ac9970a65f2ac24623058d5463ac9ed60ffdb5bc6247ff878",
+    "workspace/app/apps/api/src/integration-observation-collector.ts": "976e9c788bf8dbbd73ae4115f4a1309a663915644bead838238c5ca00d2783ae",
+    "workspace/app/apps/api/src/plugins/integration-observation.ts": "648e0f8fcee45c458576776abc98d005a8d3889aeadd9182f78df66bb6060407",
+    "workspace/app/apps/api/src/plugins/webhook-delivery-claim.spec.ts": "bb1371840c59a8c7c032a46516bb11526e38b810828b6883161cff67ebdfff26",
+    "workspace/app/apps/api/src/ports/webhook-delivery.ts": "55a1cd3f2864a69b067590352fdc895e4d240b42bbbc084bb4bd9ce2979c755e",
+    "workspace/app/orbit.shared-lock.json": "ba33115a6fa5511a60d70b2c6b60f3cbe8960422a3d866c99940acd73cf07f0b"
+  },
+  "tests": {
+    "gate": {
+      "command": "node tools/orbit/cli.mjs core verify --run",
+      "receipt": {
+        "format": 1,
+        "status": "passed",
+        "timestamp": "2026-12-23T21:00:53.038Z",
+        "fingerprint": "153f0a558a2176ee39b3ed6cbb7c4e1d04ad0266c8a109fa46c7a290ef91b863",
+        "versions": {
+          "core": "1.19.319",
+          "ui": "1.5.1",
+          "coreApi": {
+            "version": "1.0.1",
+            "pluginApiVersion": 1,
+            "releaseFormat": 1
+          }
+        },
+        "commitBase": "087d90686ce1ba859c0bfa350c5ee1b990e87cee"
+      },
+      "commandsPassed": 7,
+      "corePassed": 607,
+      "coreSkipped": 4,
+      "coreFailed": 0,
+      "scaffoldPassed": 9
+    },
+    "focused": {
+      "firstRun": {
+        "command": "cd forge/app && TSX_TSCONFIG_PATH=apps/api/tsconfig.json node --import tsx --test --test-concurrency=1 apps/api/src/plugins/webhook-delivery-claim.spec.ts apps/api/src/plugins/webhooks.spec.ts apps/api/src/integration-observation-collector.spec.ts apps/api/src/infrastructure/interactive-process-resources.spec.ts apps/api/src/plugins/codex-ide/{codex-transport,forge-gateway,planning-budget}.spec.ts apps/api/dev-watch.spec.ts",
+        "passed": 50,
+        "failed": 1,
+        "failure": "fixture de snapshot anterior à porta RecordTransaction; corrigida"
+      },
+      "rerunAffected": {
+        "command": "cd forge/app && TSX_TSCONFIG_PATH=apps/api/tsconfig.json node --import tsx --test --test-concurrency=1 apps/api/src/plugins/webhooks.spec.ts",
+        "passed": 8,
+        "failed": 0
+      }
+    },
+    "postgres": {
+      "command": "node --test tools/orbit/webhook-correlation.postgres.test.mjs",
+      "passed": 1,
+      "failed": 0,
+      "scope": "PostgreSQL real isolado; claim/reclaim, stale callback, duplicação, migração aditiva"
+    },
+    "aggregate": {
+      "command": "cd forge/app && TSX_TSCONFIG_PATH=apps/api/tsconfig.json node --import tsx --test --test-name-pattern 'runtime resource samples are bounded' apps/api/src/architecture-observability.spec.ts",
+      "passed": 1,
+      "failed": 0
+    },
+    "typecheck": {
+      "forge/app": "passed",
+      "workspace/app": "passed",
+      "products/rumo/app": "passed",
+      "products/gastro-oceanica/app": "build passed via gate"
+    },
+    "compatibility": {
+      "command": "node scripts/verify-plugin-compatibility.mjs",
+      "status": "passed",
+      "runtimes": 4
+    },
+    "shared": {
+      "command": "node tools/orbit/cli.mjs shared check",
+      "status": "passed",
+      "runtimes": 4
+    },
+    "logs": {
+      "pg": {
+        "sha256": "08c2c10f53ed81703b8a6810f5694a95110720c96554a003ffc48d138a928c23",
+        "summary": [
+          "# tests 1",
+          "# pass 1",
+          "# fail 0",
+          "# skipped 0",
+          "# duration_ms 6924.238133"
+        ]
+      },
+      "tests-final": {
+        "sha256": "08673f3c6873dd360973e2e496e15abc852c8192efd1cec3762f6dbe277ae5db",
+        "summary": [
+          "# tests 51",
+          "# pass 50",
+          "# fail 1",
+          "# skipped 0",
+          "# duration_ms 12913.804815"
+        ]
+      },
+      "webhooks-test": {
+        "sha256": "6af59e2c3d93a7dc47821e669e089da9681744465b7f544d13b1c0069d7bebed",
+        "summary": [
+          "# tests 8",
+          "# pass 8",
+          "# fail 0",
+          "# skipped 0",
+          "# duration_ms 888.16752"
+        ]
+      },
+      "aggregate": {
+        "sha256": "d93e6f4815028dee4ab0d3bbf88d11988d8aabf57240a7123746ef0dd99fc8dd",
+        "summary": [
+          "# tests 1",
+          "# pass 1",
+          "# fail 0",
+          "# skipped 0",
+          "# duration_ms 833.223008"
+        ]
+      },
+      "core-gate": {
+        "sha256": "00cafd76403259b7beee0582b63011d84c5a3478d22bc2efdd482ce788483d44",
+        "summary": [
+          "# tests 9",
+          "# pass 9",
+          "# fail 0",
+          "# skipped 0",
+          "# duration_ms 4752.948235",
+          "# tests 611",
+          "# pass 607",
+          "# fail 0",
+          "# skipped 4",
+          "# duration_ms 82030.698204"
+        ]
+      }
+    }
+  },
+  "reconciliation": {
+    "release": [
+      {
+        "id": "@orbit/core-source",
+        "previous": "1.19.318",
+        "next": "1.19.319",
+        "increment": "patch",
+        "automatic": true
+      },
+      {
+        "id": "@orbit/observability-source",
+        "previous": "1.0.70",
+        "next": "1.0.71",
+        "increment": "patch",
+        "automatic": true
+      }
+    ],
+    "krReviewPlan": {
+      "current": 14,
+      "stale": 15,
+      "sourceReferences": 32,
+      "uniqueReviewGroups": 10,
+      "avoidedRepeatedSourceReviews": 22,
+      "unavailableGroups": 0
+    },
+    "krAffectedRecords": [
+      "dev/forge-codex-mcp-execution",
+      "dev/functional-catalog",
+      "dev/prompt-engine-reconciliation",
+      "prod/budget-window-observability",
+      "prod/functional-catalog",
+      "rumo/functional-catalog",
+      "shared/architecture-operations",
+      "shared/architecture-registry-and-scaffold",
+      "shared/context-governance",
+      "shared/deterministic-efficiency",
+      "shared/integrated-execution-read",
+      "shared/knowledge-reconciliation",
+      "shared/operational-memory",
+      "shared/scaffold-inventory",
+      "shared/semantic-retrieval-and-dsr-telemetry"
+    ],
+    "dsrV98": {
+      "state": "DIVERGENT",
+      "discrepancies": [
+        {
+          "id": "D0001",
+          "kind": "planning-project-map",
+          "runtime": null,
+          "subject": "workspace-forge",
+          "expected": "aligned",
+          "actual": "not-inspected",
+          "evidence": "PSR.planningMap",
+          "disposition": "inspect"
+        },
+        {
+          "id": "D0002",
+          "kind": "shared-package-version",
+          "runtime": null,
+          "subject": "@orbit/core-source",
+          "expected": "1.19.317",
+          "actual": "1.19.319",
+          "evidence": "PSR.declaredSharedPackages",
+          "disposition": "review"
+        },
+        {
+          "id": "D0003",
+          "kind": "shared-package-version",
+          "runtime": null,
+          "subject": "@orbit/observability-source",
+          "expected": "1.0.70",
+          "actual": "1.0.71",
+          "evidence": "PSR.declaredSharedPackages",
+          "disposition": "review"
+        },
+        {
+          "id": "D0004",
+          "kind": "telemetry-not-observed",
+          "runtime": "dev",
+          "subject": "sourceAvailable",
+          "expected": "available",
+          "actual": "not-inspected",
+          "evidence": "PSR.runtimes.dev.observed.telemetry.status",
+          "disposition": "inspect"
+        },
+        {
+          "id": "D0005",
+          "kind": "telemetry-not-observed",
+          "runtime": "dev",
+          "subject": "metricsAvailable",
+          "expected": "available",
+          "actual": "not-inspected",
+          "evidence": "PSR.runtimes.dev.observed.telemetry.metricStatus",
+          "disposition": "inspect"
+        },
+        {
+          "id": "D0006",
+          "kind": "telemetry-not-observed",
+          "runtime": "prod",
+          "subject": "sourceAvailable",
+          "expected": "available",
+          "actual": "not-inspected",
+          "evidence": "PSR.runtimes.prod.observed.telemetry.status",
+          "disposition": "inspect"
+        },
+        {
+          "id": "D0007",
+          "kind": "telemetry-not-observed",
+          "runtime": "prod",
+          "subject": "metricsAvailable",
+          "expected": "available",
+          "actual": "not-inspected",
+          "evidence": "PSR.runtimes.prod.observed.telemetry.metricStatus",
+          "disposition": "inspect"
+        },
+        {
+          "id": "D0008",
+          "kind": "telemetry-not-observed",
+          "runtime": "rumo",
+          "subject": "sourceAvailable",
+          "expected": "available",
+          "actual": "not-inspected",
+          "evidence": "PSR.runtimes.rumo.observed.telemetry.status",
+          "disposition": "inspect"
+        },
+        {
+          "id": "D0009",
+          "kind": "telemetry-not-observed",
+          "runtime": "rumo",
+          "subject": "metricsAvailable",
+          "expected": "available",
+          "actual": "not-inspected",
+          "evidence": "PSR.runtimes.rumo.observed.telemetry.metricStatus",
+          "disposition": "inspect"
+        },
+        {
+          "id": "D0010",
+          "kind": "telemetry-not-observed",
+          "runtime": "gastro-oceanica",
+          "subject": "sourceAvailable",
+          "expected": "available",
+          "actual": "not-inspected",
+          "evidence": "PSR.runtimes.gastro-oceanica.observed.telemetry.status",
+          "disposition": "inspect"
+        },
+        {
+          "id": "D0011",
+          "kind": "telemetry-not-observed",
+          "runtime": "gastro-oceanica",
+          "subject": "metricsAvailable",
+          "expected": "available",
+          "actual": "not-inspected",
+          "evidence": "PSR.runtimes.gastro-oceanica.observed.telemetry.metricStatus",
+          "disposition": "inspect"
+        }
+      ]
+    },
+    "dsrProposal": {
+      "state": "DIVERGENT",
+      "discrepancies": [
+        {
+          "id": "D0001",
+          "kind": "planning-project-map",
+          "runtime": null,
+          "subject": "workspace-forge",
+          "expected": "aligned",
+          "actual": "not-inspected",
+          "evidence": "PSR.planningMap",
+          "disposition": "inspect"
+        },
+        {
+          "id": "D0002",
+          "kind": "telemetry-not-observed",
+          "runtime": "dev",
+          "subject": "sourceAvailable",
+          "expected": "available",
+          "actual": "not-inspected",
+          "evidence": "PSR.runtimes.dev.observed.telemetry.status",
+          "disposition": "inspect"
+        },
+        {
+          "id": "D0003",
+          "kind": "telemetry-not-observed",
+          "runtime": "dev",
+          "subject": "metricsAvailable",
+          "expected": "available",
+          "actual": "not-inspected",
+          "evidence": "PSR.runtimes.dev.observed.telemetry.metricStatus",
+          "disposition": "inspect"
+        },
+        {
+          "id": "D0004",
+          "kind": "telemetry-not-observed",
+          "runtime": "prod",
+          "subject": "sourceAvailable",
+          "expected": "available",
+          "actual": "not-inspected",
+          "evidence": "PSR.runtimes.prod.observed.telemetry.status",
+          "disposition": "inspect"
+        },
+        {
+          "id": "D0005",
+          "kind": "telemetry-not-observed",
+          "runtime": "prod",
+          "subject": "metricsAvailable",
+          "expected": "available",
+          "actual": "not-inspected",
+          "evidence": "PSR.runtimes.prod.observed.telemetry.metricStatus",
+          "disposition": "inspect"
+        },
+        {
+          "id": "D0006",
+          "kind": "telemetry-not-observed",
+          "runtime": "rumo",
+          "subject": "sourceAvailable",
+          "expected": "available",
+          "actual": "not-inspected",
+          "evidence": "PSR.runtimes.rumo.observed.telemetry.status",
+          "disposition": "inspect"
+        },
+        {
+          "id": "D0007",
+          "kind": "telemetry-not-observed",
+          "runtime": "rumo",
+          "subject": "metricsAvailable",
+          "expected": "available",
+          "actual": "not-inspected",
+          "evidence": "PSR.runtimes.rumo.observed.telemetry.metricStatus",
+          "disposition": "inspect"
+        },
+        {
+          "id": "D0008",
+          "kind": "telemetry-not-observed",
+          "runtime": "gastro-oceanica",
+          "subject": "sourceAvailable",
+          "expected": "available",
+          "actual": "not-inspected",
+          "evidence": "PSR.runtimes.gastro-oceanica.observed.telemetry.status",
+          "disposition": "inspect"
+        },
+        {
+          "id": "D0009",
+          "kind": "telemetry-not-observed",
+          "runtime": "gastro-oceanica",
+          "subject": "metricsAvailable",
+          "expected": "available",
+          "actual": "not-inspected",
+          "evidence": "PSR.runtimes.gastro-oceanica.observed.telemetry.metricStatus",
+          "disposition": "inspect"
+        }
+      ],
+      "promotionReady": false
+    }
+  },
+  "criteria": {
+    "R12": "partial: webhook delivery/attempt and interactive turn proven in fixtures; gateway operation/run correlation and OAM linkage still absent",
+    "R13": "pass in local fixtures: process-level sample vs unavailable scoped sample and overlap excludes individual CPU/RSS; duplicate webhook pair persisted once"
+  },
+  "limits": [
+    "No real database migration, no provider call, no visual inspection; no proof of operational runtime activation.",
+    "Remaining run correlation in transport events: see packages/orbit-observability/src/infrastructure/observability-queries.ts integrationTransportEventsSql (run_id null).",
+    "KR and DSR pending broad current review; P02 remains partial."
+  ]
+}

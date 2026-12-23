@@ -1,0 +1,49 @@
+{
+  "command": [
+    "python3",
+    "-c",
+    "import json,hashlib,pathlib; e=json.load(open(\"Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json\")); assert all(hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()==h for p,h in e[\"sourceHashes\"].items()); assert json.load(open(\".orbit/validations/core-latest.json\"))==e[\"tests\"][\"gate\"][\"receipt\"]; print(\"72 hashes, recibo Core e evidências locais revalidados\")"
+  ],
+  "startedAt": "2026-12-23T21:03:47.599Z",
+  "finishedAt": "2026-12-23T21:03:47.635Z",
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "output": "72 hashes, recibo Core e evidências locais revalidados\n",
+  "sourcesAtStart": {
+    "mode": "explicit-scopes",
+    "scopes": [
+      "packages/orbit-core/src/application/webhook-delivery.ts",
+      "packages/orbit-core/src/infrastructure/webhook-store.ts",
+      "packages/orbit-core/src/ports/webhook-delivery.ts",
+      "packages/orbit-core/src/plugins/integration-observation.ts",
+      "packages/orbit-core/src/adapters/webhook-https.ts",
+      "packages/orbit-observability/src/integration-observation-collector.ts",
+      "packages/orbit-observability/sql/migrations/343_webhook_operation_correlation.sql",
+      "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
+      "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+      "tools/orbit/webhook-correlation.postgres.test.mjs",
+      "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json"
+    ],
+    "fingerprint": "700826a3f812d55236b9f585b2519c79a5c64ada4004c6f403eb07993d6daed8",
+    "fileCount": 11
+  },
+  "sourcesAtEnd": {
+    "mode": "explicit-scopes",
+    "scopes": [
+      "packages/orbit-core/src/application/webhook-delivery.ts",
+      "packages/orbit-core/src/infrastructure/webhook-store.ts",
+      "packages/orbit-core/src/ports/webhook-delivery.ts",
+      "packages/orbit-core/src/plugins/integration-observation.ts",
+      "packages/orbit-core/src/adapters/webhook-https.ts",
+      "packages/orbit-observability/src/integration-observation-collector.ts",
+      "packages/orbit-observability/sql/migrations/343_webhook_operation_correlation.sql",
+      "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
+      "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+      "tools/orbit/webhook-correlation.postgres.test.mjs",
+      "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json"
+    ],
+    "fingerprint": "700826a3f812d55236b9f585b2519c79a5c64ada4004c6f403eb07993d6daed8",
+    "fileCount": 11
+  }
+}

@@ -1,0 +1,7 @@
+# P06 — Grupos de identidade visual
+
+Estado parcial. O recibo GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json registra 29 grupos e quatro candidatos no recorte de oito arquivos de identidade visual. A lista histórica foi truncada e o recibo não contém hashes do snapshot de destino. GOAL_001_DIFF_RELOCATION_EVIDENCE.json registra outro recorte, com 70 grupos e 12 candidatos. Por isso não é possível vincular com segurança as identidades históricas dos 29 grupos às atuais apenas pela contagem.
+
+A análise atual usa baseline d2c63cd9 e HEAD 087d9068, com os oito arquivos byte a byte iguais aos de ded17d51. Uma cópia temporária do analisador P05 ampliou somente o limite de detalhes de 24 para 100. A análise retornou 29 grupos e quatro candidatos, todos enumerados em P06_RECONSTRUCAO.json com símbolos, caminhos observados, efeitos, contratos observados e decisão de revisão necessária. A análise é atual, não prova de que cada grupo corresponde à lista histórica. Os testes históricos constam como agregados e não foram atribuídos indevidamente a símbolos individuais.
+
+Para concluir R10, recuperar o snapshot de destino e a lista completa/recibo original identificado por hash, comparar cada grupo e revisar os vínculos e contratos, com teste aplicável a cada decisão. Sem esses insumos, permanece parcial. P07 depende de P06; trabalhos independentes podem continuar conforme despacho. Nenhuma interface foi alterada ou inspecionada visualmente.

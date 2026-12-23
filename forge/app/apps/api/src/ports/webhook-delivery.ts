@@ -10,8 +10,8 @@ export interface WebhookStore {
   update(subscription:string,workspace:string,endpoint:string,events:string[],active:unknown):Promise<void>;
   remove(subscription:string,workspace:string):Promise<void>;
   claim():Promise<WebhookDelivery[]>;
-  delivered(id:string):Promise<void>;
-  failed(id:string,status:'dead_letter'|'pending',delay:number,code:string):Promise<void>;
+  delivered(id:string,attempt:number):Promise<void>;
+  failed(id:string,attempt:number,status:'dead_letter'|'pending',delay:number,code:string):Promise<void>;
 }
 export interface WebhookHost {
   enabled():boolean;
@@ -23,6 +23,6 @@ export interface WebhookHost {
   reject(message:string,status:number):never;
   validateTarget(endpoint:string):Promise<unknown>;
   createSecret():{secret:string;ciphertext:string};
-  send(endpoint:string,payload:string,ciphertext:string,attempt:number):Promise<void>;
+  send(endpoint:string,payload:string,ciphertext:string,attempt:number,deliveryId:string):Promise<void>;
   errorCode(error:unknown):string;
 }

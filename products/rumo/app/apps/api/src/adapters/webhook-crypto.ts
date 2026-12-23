@@ -22,7 +22,7 @@ export function createWebhookSecret(){
   const secret=randomBytes(32).toString('base64url');key();
   return {secret,ciphertext:encrypt(secret)};
 }
-export async function deliverSignedWebhook(endpoint:string,payload:string,ciphertext:string,attempt:number,observer?:IntegrationObserver){
+export async function deliverSignedWebhook(endpoint:string,payload:string,ciphertext:string,attempt:number,observer?:IntegrationObserver,deliveryId?:string){
   const signature=createHmac('sha256',decrypt(ciphertext)).update(payload).digest('hex');
-  return postSecureHttpsJson(endpoint,payload,{"x-orbit-signature-256":`sha256=${signature}`},observer,attempt);
+  return postSecureHttpsJson(endpoint,payload,{"x-orbit-signature-256":`sha256=${signature}`},observer,attempt,deliveryId);
 }

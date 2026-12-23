@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { HttpException } from "@nestjs/common";
 import { PluginRegistry } from "../execution/registries";
 import { ExtensionRecords, type ExtensionRecord } from "./records/records.service";
+import { PostgresRecordTransaction } from "../infrastructure/record-store";
 import { buildWebhookEnvelope, CLAIM_WEBHOOK_DELIVERIES_SQL, enqueueWebhookEvent, unsafeWebhookAddress, validatePublicHttpsTarget, webhookEventOptions, WebhooksService, webhooksPlugin } from "./webhooks";
 
 test("plugin webhooks expõe eventos genéricos e eventos de domínio declarados", () => {
@@ -79,10 +80,10 @@ test("snapshot enfileira eventos genéricos e declarados na mesma transação", 
     onSnapshot: (record, previousState) => record.state === "published" && previousState !== "published" ? ["records.item.published"] : [],
   } });
   const calls: string[] = [];
-  const client = { async query(sql: string) { calls.push(sql); return { rows: [{ id: "event-1" }] }; } };
+  const client = new PostgresRecordTransaction({ async query(sql: string) { calls.push(sql); return { rows: sql.includes("SELECT state FROM extension_record_versions") ? [{ state: "draft" }] : [{ id: "event-1" }] }; } } as never);
   const service = new ExtensionRecords({} as never, {} as never, registry, {} as never);
   const record = { id: "item-1", workspace_id: "workspace-1", plugin_id: "records", kind: "item", title: "Private title", state: "published", revision: 2, payload: { email: "private@example.com" }, created_by: "user-1", updated_by: "user-1" } satisfies ExtensionRecord;
-  await (service as unknown as { snapshot: (client: unknown, record: ExtensionRecord, user: string, reason: string, previousState?: string) => Promise<ExtensionRecord> }).snapshot(client, record, "user-1", "Published", "draft");
+  await (service as unknown as { snapshot: (client: unknown, record: ExtensionRecord, user: string, reason: string) => Promise<ExtensionRecord> }).snapshot(client, record, "user-1", "Published");
   assert.equal(calls.filter((sql) => sql.includes("INSERT INTO webhook_events")).length, 2);
   assert.equal(calls.filter((sql) => sql.includes("INSERT INTO webhook_deliveries")).length, 2);
   assert.equal(calls.some((sql) => sql.includes("Private title") || sql.includes("private@example.com")), false);

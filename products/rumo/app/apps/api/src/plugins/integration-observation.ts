@@ -12,6 +12,7 @@ export type SessionCheckResult='valid'|'expired'|'unknown';
 export type IntegrationOperationResult=BrowserOperationResult|BrowserSessionResult|SessionCheckResult;
 export type IntegrationObservation={
   id:string; component:string; method:IntegrationMethod; attempt:number;
+  operationId?:string;
   observedAt:string; durationMs:number; statusCode:number|null;
   requestBytes:number|null; responseBytes:number|null; failed:boolean;
   operationResult?:IntegrationOperationResult;
@@ -24,7 +25,7 @@ export type IntegrationObserver=(observation:IntegrationObservation)=>void;
  * and query strings. Unknown or intentionally withheld measurements remain null. */
 export function beginIntegrationObservation(
   observer:IntegrationObserver|undefined,component:string,method:IntegrationMethod,
-  requestBytes:number|null,attempt=1,
+  requestBytes:number|null,attempt=1,operationId?:string,
 ): (statusCode:number|null,responseBytes:number|null,failed:boolean,operationResult?:IntegrationOperationResult,responseDecodeCpuMicros?:number|null,browserResources?:BrowserResourceObservation)=>void {
   if(!observer)return ()=>{};
   const id=randomUUID(),started=performance.now();
@@ -33,7 +34,7 @@ export function beginIntegrationObservation(
     if(finished)return;
     finished=true;
     try{
-      observer({id,component,method,attempt,observedAt:new Date().toISOString(),
+      observer({id,component,method,attempt,...(operationId?{operationId}:{}),observedAt:new Date().toISOString(),
         durationMs:Math.round(performance.now()-started),statusCode,requestBytes,responseBytes,failed,...(operationResult?{operationResult}:{}),...(responseDecodeCpuMicros!==undefined?{responseDecodeCpuMicros}:{}),...(browserResources?{browserResources}:{})});
     }catch{/* Monitoring failure must not change the integration outcome. */}
   };

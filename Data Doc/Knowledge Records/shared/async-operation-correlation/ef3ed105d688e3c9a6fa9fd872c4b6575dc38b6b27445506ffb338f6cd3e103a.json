@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "async-operation-correlation",
+  "revision": 1,
+  "previousDigest": null,
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-23T21:04:03.526Z",
+  "contentHash": "7cf7749f1cd446722293f72370fd054c4999ec09f8779dc103bb4a73added7d2",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g003-v4-p08-async-operation-correlation",
+    "mode": "implementation",
+    "reviewFingerprint": "7e15b5df279f226545e73e375df175dd551ebdcde368f23b6426172739b74e68",
+    "reviewedAt": "2026-12-23T21:03:48.407Z",
+    "reviewerHash": "3bd33bf8c66f261ac2f1425cc1e1b8e67888e32a09fa5ca32172bc0a825ad409",
+    "reviewNoteHash": "326a2446d75fd7f36d2e3413334ac9e96cba11851ebce8ee6d110433a0431f66",
+    "requirementsHash": "fed09c8fe4804a6213cf398b321337807bb084fdab2aaf1fdf3893c7ecb8a6a0",
+    "acceptanceHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "limitationsHash": "cda385433d176e52aae2190ce6815cd3c03f956863a59a8302c414a229287beb",
+    "checks": [
+      {
+        "id": "de91c12f-25ec-4f5f-9635-7dbe1dd285fc",
+        "evidenceHash": "331bb98f3a326fe70c66b57a4a71f9662dc65d9bb2a77f628bc95cfe40d7e0db",
+        "executedAt": "2026-12-23T21:03:47.635Z",
+        "sourceFingerprint": "700826a3f812d55236b9f585b2519c79a5c64ada4004c6f403eb07993d6daed8",
+        "status": "passed"
+      }
+    ],
+    "commit": "087d90686ce1ba859c0bfa350c5ee1b990e87cee",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json",
+      "hash": "a3e56318f71cd34c480504ea7a3a4d992678f9a96e594da1268cfefe58bc5925",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/webhook-https.ts",
+      "hash": "aa9dd0fe56cc115dd6661847438deabf8fa087f5b696add348c6f8c68a1d3a5b",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/application/webhook-delivery.ts",
+      "hash": "7f2a342890030b45f02251a8ae6b48a60b014a371e83869e087d21519f57f115",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/infrastructure/webhook-store.ts",
+      "hash": "5d0e215857879ddf1b55c8ff395c817fab5531116bf074a6bfb4972d776a7f20",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/integration-observation.ts",
+      "hash": "648e0f8fcee45c458576776abc98d005a8d3889aeadd9182f78df66bb6060407",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/ports/webhook-delivery.ts",
+      "hash": "55a1cd3f2864a69b067590352fdc895e4d240b42bbbc084bb4bd9ce2979c755e",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/sql/migrations/343_webhook_operation_correlation.sql",
+      "hash": "397032e6ab32589d3e6921178cd9caf06f4479042513cc2f27573bf83e5a5bc7",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/integration-observation-collector.ts",
+      "hash": "976e9c788bf8dbbd73ae4115f4a1309a663915644bead838238c5ca00d2783ae",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/webhook-correlation.postgres.test.mjs",
+      "hash": "75b6a8887229be8462069bb140112670e2152666f73bcd2a4457529ada1541a1",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    }
+  ],
+  "context": [],
+  "statements": [
+    "P08: callback de webhook exige a tentativa vigente e recibo correlacionado é deduplicado no PostgreSQL isolado; confirmação de turno inválida encerra a conexão do painel Forge e timeout de RPC invalida recursos individuais."
+  ],
+  "digest": "ef3ed105d688e3c9a6fa9fd872c4b6575dc38b6b27445506ffb338f6cd3e103a"
+}

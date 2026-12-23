@@ -45,11 +45,11 @@ export class WebhookUseCases {
     try{
       for(const item of await this.store.claim()){
         try{
-          await this.host.send(item.endpoint,JSON.stringify(buildWebhookEnvelope(item)),item.secret_ciphertext,item.attempt_count);
-          await this.store.delivered(item.id);
+          await this.host.send(item.endpoint,JSON.stringify(buildWebhookEnvelope(item)),item.secret_ciphertext,item.attempt_count,item.id);
+          await this.store.delivered(item.id,item.attempt_count);
         }catch(error){
           const code=this.host.errorCode(error),policy=webhookFailurePolicy(code,item.attempt_count);
-          await this.store.failed(item.id,policy.status,policy.delay,code);
+          await this.store.failed(item.id,item.attempt_count,policy.status,policy.delay,code);
         }
       }
     }finally{this.running=false;}

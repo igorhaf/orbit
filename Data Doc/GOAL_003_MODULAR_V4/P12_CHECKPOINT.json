@@ -1,0 +1,104 @@
+{
+  "goal": "P12",
+  "status": "parcial",
+  "model": "GPT-6 Luna",
+  "model_id": "gpt-6-luna",
+  "effort": "High",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "087d90686ce1ba859c0bfa350c5ee1b990e87cee",
+      "environment": "main local; pre-existing P02/P06/P08 and other working-tree changes preserved"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_MODULAR_V4/P12_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_MODULAR_V4/P12_EVIDENCE.json",
+    "Data Doc/GOAL_001_SEMANTIC_GATEWAY_OBSERVATIONS_EVIDENCE.json"
+  ],
+  "tests": [
+    {
+      "id": "R18",
+      "status": "blocked",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P12_EVIDENCE.json",
+      "reason": "OAM sources available but component observations are absent; no current gateway/Cloudflared state can be claimed. Local integration fixture also fails at PostgreSQL connection setup because its password is not a string."
+    },
+    {
+      "id": "R18-cloudflared-fixtures",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P12_EVIDENCE.json",
+      "reason": "Cloudflared adapter/process-manager behavior was covered by deterministic synthetic fixtures; this does not establish operational tunnel health."
+    }
+  ],
+  "files": [
+    "Data Doc/GOAL_003_MODULAR_V4/P12_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P12_RELATORIO.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P12_CHECKPOINT.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P12_COMO_TESTAR.md",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "GOAL_003_PRINCIPAL.md"
+  ],
+  "blockers": [
+    {
+      "cause": "The authenticated OAM query returns zero component observations and zero observed connections for the 24-hour interval; local preflight is not a probe of these components. The focused PostgreSQL integration fixture cannot connect because the configured password value is missing or non-string.",
+      "scope": "R18 gateway and Cloudflared operational correlation; PostgreSQL-backed focused integration case",
+      "resume_condition": "When an authorized, current, read-only OAM sample for forge_gateway/workspace_gateway/cloudflare_ready is available with source and status/latency/failure fields, and the isolated test PostgreSQL setup supplies a textual password, rerun only the OAM query and focused fixture command. Do not start a tunnel or mutate DNS.",
+      "kind": "local",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P12_EVIDENCE.json"
+    }
+  ],
+  "next": "P13",
+  "revision": "2026-12-23-v4",
+  "contract_sha256": "ca18b7870ddcd123c5b2459181f66e66234337614e9bde770bc39883b2ab6954",
+  "input_fingerprint": "6d3d7b5fd93f5f323a3d1817789c57ad2532f68bac9fddd8f777fcd3073a8c6a",
+  "verification": [
+    {
+      "title": "Consultar OAM operacional sem efeitos externos",
+      "mode": "cli",
+      "location": "raiz do monorepo; node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 24",
+      "preconditions": [
+        "Acesso local autorizado ao OAM e bootstrap do ator disponível.",
+        "Consulta limitada a dados de observabilidade; não iniciar processos ou alterar configuração externa."
+      ],
+      "steps": [
+        "Executar `node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 24`.",
+        "Conferir status e latência das quatro fontes, número de conexões instrumentadas/observadas e amostras por componente.",
+        "Tratar zero amostras como ausência de observação, sem inferir saúde ou indisponibilidade."
+      ],
+      "expected": "Fontes, amostras e status/latência/falhas de gateways e Cloudflared correlacionados com origem; lacunas identificadas explicitamente.",
+      "observed": "Consulta disponível; quatro fontes responderam (1678/767/591/504 ms), nove relações instrumentadas, zero conexões e zero observações de componente. Estado operacional dos gateways e Cloudflared não comprovado.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P12_EVIDENCE.json",
+      "criteria": [
+        "R18"
+      ]
+    },
+    {
+      "title": "Rodar fixtures focais existentes",
+      "mode": "fixture",
+      "location": "forge/app; cloudflare-tunnel.spec.ts e execution.integration.spec.ts",
+      "preconditions": [
+        "Dependências locais Forge instaladas.",
+        "Fixture PostgreSQL isolada com configuração válida; nenhum banco de produto ou serviço real deve ser alterado."
+      ],
+      "steps": [
+        "Executar `cd forge/app && TSX_TSCONFIG_PATH=apps/api/tsconfig.json node --import tsx --test --test-concurrency=1 apps/api/src/cloudflare-tunnel/cloudflare-tunnel.spec.ts apps/api/src/execution/execution.integration.spec.ts`.",
+        "Separar fixtures sintéticas de Cloudflared de qualquer evidência de saúde operacional.",
+        "Se falhar na conexão PostgreSQL, corrigir apenas o setup isolado e repetir esta suíte focal."
+      ],
+      "expected": "Fixtures determinísticas aprovadas; caso PostgreSQL conectado ao cluster temporário e encerrado sem afetar bancos de produto.",
+      "observed": "24 aprovados, 4 ignorados, 1 falha de conexão SCRAM porque a senha do cliente não era string; duração 65137 ms.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P12_EVIDENCE.json",
+      "criteria": [
+        "R18"
+      ]
+    }
+  ]
+}

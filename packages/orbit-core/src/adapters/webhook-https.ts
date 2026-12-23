@@ -8,10 +8,10 @@ export async function validatePublicHttpsTarget(raw: string) {
   try { return await resolvePublicHttpsTarget(raw); }
   catch { throw new HttpException("O destino deve ser HTTPS público na porta padrão.", 400); }
 }
-export async function postSecureHttpsJson(endpoint: string, body: string, headers: Record<string, string> = {}, observer?: IntegrationObserver, attempt = 1) {
+export async function postSecureHttpsJson(endpoint: string, body: string, headers: Record<string, string> = {}, observer?: IntegrationObserver, attempt = 1, deliveryId?:string) {
   const target=await validatePublicHttpsTarget(endpoint),agent=pinnedHttpsAgent(target);
   const bodyBytes=Buffer.byteLength(body);
-  const finish=beginIntegrationObservation(observer,"webhooks","POST",bodyBytes,attempt);
+  const finish=beginIntegrationObservation(observer,"webhooks","POST",bodyBytes,attempt,deliveryId);
   let statusCode:number|null=null,responseBytes:number|null=null,failed=true;
   try {
     await new Promise<void>((resolve,reject)=>{

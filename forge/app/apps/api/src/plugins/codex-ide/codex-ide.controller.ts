@@ -561,12 +561,14 @@ CARTÕES: ${JSON.stringify(cards)}`;
    try{activity.budget.authorize(process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET,process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE);}catch(error){this.persistPlanning(c,activity);await c.writes;fail(error instanceof Error?error.message:'Orçamento de planejamento inválido.',409);}
    try{await this.persistPlanning(c,activity);}catch{fail('Não foi possível registrar o orçamento do planejamento.',503);}
    c.planning.set(id,activity);c.newThreads.delete(id);
+   const priorTurns=new Set(history.map(turn=>turn.id));
    c.rpc.beginResourceWindow(id);
    try{
     const started=await c.rpc.call<{turn:{id:string;status?:string}}>('turn/start',{
      threadId:id,input:[{type:'text',text:instruction,text_elements:[]}],cwd:project.root,approvalPolicy:'never',sandboxPolicy:{type:'readOnly',networkAccess:false},
     });
-    if(typeof started?.turn?.id==='string'&&sessionIdPattern.test(started.turn.id)&&activity.budget.bind(started.turn.id)&&!activity.budget.finished){
+    if(typeof started?.turn?.id!=='string'||!sessionIdPattern.test(started.turn.id)||priorTurns.has(started.turn.id)||!activity.budget.bind(started.turn.id))throw new Error('Confirmação de turno Codex inválida.');
+    if(!activity.budget.finished){
      const earlyTerminal=(c.history.get(id)||[]).find(turn=>turn.id===started.turn.id&&isTerminalPlanningTurn(turn.status));
      const status=earlyTerminal?.status??started.turn.status;
      if(isTerminalPlanningTurn(status)){
@@ -579,7 +581,16 @@ CARTÕES: ${JSON.stringify(cards)}`;
       this.planningObservation(c,id,started.turn.id,activity,activity.budget.consumeEarlyTotals());
      }
     }
-   }catch(error){activity.budget.finish();this.finishPlanningResource(c,id,activity,false,'failed');this.persistPlanning(c,activity);throw error;}
+   }catch(error){
+    if(activity.budget.finish()){
+     this.finishPlanningResource(c,id,activity,false,'failed');
+     this.persistPlanning(c,activity);
+    }
+    // The provider may have admitted the turn despite losing its acknowledgement.
+    // Close this connection so a later turn cannot inherit its callbacks or CPU.
+    c.rpc.close();
+    throw error;
+   }
   }finally{c.starting.delete(id);}
  }
  private async action(user:string,id:string,body:Payload){

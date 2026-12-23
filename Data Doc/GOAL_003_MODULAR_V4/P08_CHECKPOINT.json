@@ -1,0 +1,229 @@
+{
+  "goal": "P08",
+  "status": "parcial",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "Medium",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "087d90686ce1ba859c0bfa350c5ee1b990e87cee",
+      "environment": "main local, P02/P06 parciais preservados; fixtures isoladas"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_MODULAR_V4/P08_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json",
+    "Data Doc/GOAL_001_TELEMETRY_THREAD_CPU_EVIDENCE.json",
+    "Data Doc/GOAL_001_RUN_CORRELATION_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P08_DSR_PROPOSTA.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P08_KR_RECEIPT.json",
+    "Data Doc/Knowledge Records/shared/async-operation-correlation/ef3ed105d688e3c9a6fa9fd872c4b6575dc38b6b27445506ffb338f6cd3e103a.json",
+    ".orbit/validations/core-latest.json"
+  ],
+  "tests": [
+    {
+      "id": "R12",
+      "status": "blocked",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json",
+      "reason": "Claim/reclaim, callback tardio e correlação webhook comprovados; falta vínculo operação/run nos transportes restantes e projeção compatível no OAM. Ativação real da migração requer autorização."
+    },
+    {
+      "id": "R13",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json",
+      "reason": "Janelas sobrepostas e timeout indisponibilizam atribuição individual, contador de processo fica agregado, recibo webhook duplicado não aumenta contagem."
+    }
+  ],
+  "files": [
+    ".orbit/validations/core-latest.json",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/GOAL_003_MODULAR_V4/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P08_CHECKPOINT.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P08_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P08_DSR_PROPOSTA.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P08_KR_CHECK_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P08_KR_DELIVERY.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P08_KR_RECEIPT.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P08_RELATORIO.md",
+    "Data Doc/Knowledge Records/shared/async-operation-correlation/ef3ed105d688e3c9a6fa9fd872c4b6575dc38b6b27445506ffb338f6cd3e103a.json",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "Data Doc/PROGRESS.md",
+    "forge/app/apps/api/sql/migrations/343_webhook_operation_correlation.sql",
+    "forge/app/apps/api/src/adapters/webhook-crypto.ts",
+    "forge/app/apps/api/src/adapters/webhook-https.ts",
+    "forge/app/apps/api/src/adapters/webhook-service.ts",
+    "forge/app/apps/api/src/application/webhook-delivery.ts",
+    "forge/app/apps/api/src/infrastructure/webhook-store.ts",
+    "forge/app/apps/api/src/integration-observation-collector.spec.ts",
+    "forge/app/apps/api/src/integration-observation-collector.ts",
+    "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+    "forge/app/apps/api/src/plugins/codex-ide/codex-transport.spec.ts",
+    "forge/app/apps/api/src/plugins/codex-ide/planning-budget.spec.ts",
+    "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
+    "forge/app/apps/api/src/plugins/integration-observation.ts",
+    "forge/app/apps/api/src/plugins/webhook-delivery-claim.spec.ts",
+    "forge/app/apps/api/src/plugins/webhooks.spec.ts",
+    "forge/app/apps/api/src/ports/webhook-delivery.ts",
+    "forge/app/orbit.shared-lock.json",
+    "orbit.workspace.json",
+    "packages/orbit-core/package.json",
+    "packages/orbit-core/scaffold/product-manifest.json",
+    "packages/orbit-core/src/adapters/webhook-crypto.ts",
+    "packages/orbit-core/src/adapters/webhook-https.ts",
+    "packages/orbit-core/src/adapters/webhook-service.ts",
+    "packages/orbit-core/src/application/webhook-delivery.ts",
+    "packages/orbit-core/src/infrastructure/webhook-store.ts",
+    "packages/orbit-core/src/plugins/integration-observation.ts",
+    "packages/orbit-core/src/plugins/webhook-delivery-claim.spec.ts",
+    "packages/orbit-core/src/ports/webhook-delivery.ts",
+    "packages/orbit-observability/package.json",
+    "packages/orbit-observability/sql/migrations/343_webhook_operation_correlation.sql",
+    "packages/orbit-observability/src/integration-observation-collector.spec.ts",
+    "packages/orbit-observability/src/integration-observation-collector.ts",
+    "products/gastro-oceanica/app/apps/api/sql/migrations/343_webhook_operation_correlation.sql",
+    "products/gastro-oceanica/app/apps/api/src/adapters/webhook-crypto.ts",
+    "products/gastro-oceanica/app/apps/api/src/adapters/webhook-https.ts",
+    "products/gastro-oceanica/app/apps/api/src/adapters/webhook-service.ts",
+    "products/gastro-oceanica/app/apps/api/src/application/webhook-delivery.ts",
+    "products/gastro-oceanica/app/apps/api/src/infrastructure/webhook-store.ts",
+    "products/gastro-oceanica/app/apps/api/src/integration-observation-collector.spec.ts",
+    "products/gastro-oceanica/app/apps/api/src/integration-observation-collector.ts",
+    "products/gastro-oceanica/app/apps/api/src/plugins/integration-observation.ts",
+    "products/gastro-oceanica/app/apps/api/src/plugins/webhook-delivery-claim.spec.ts",
+    "products/gastro-oceanica/app/apps/api/src/plugins/webhooks.spec.ts",
+    "products/gastro-oceanica/app/apps/api/src/ports/webhook-delivery.ts",
+    "products/gastro-oceanica/app/orbit.shared-lock.json",
+    "products/rumo/app/apps/api/sql/migrations/343_webhook_operation_correlation.sql",
+    "products/rumo/app/apps/api/src/adapters/webhook-crypto.ts",
+    "products/rumo/app/apps/api/src/adapters/webhook-https.ts",
+    "products/rumo/app/apps/api/src/adapters/webhook-service.ts",
+    "products/rumo/app/apps/api/src/application/webhook-delivery.ts",
+    "products/rumo/app/apps/api/src/infrastructure/webhook-store.ts",
+    "products/rumo/app/apps/api/src/integration-observation-collector.spec.ts",
+    "products/rumo/app/apps/api/src/integration-observation-collector.ts",
+    "products/rumo/app/apps/api/src/plugins/integration-observation.ts",
+    "products/rumo/app/apps/api/src/plugins/webhook-delivery-claim.spec.ts",
+    "products/rumo/app/apps/api/src/plugins/webhooks.spec.ts",
+    "products/rumo/app/apps/api/src/ports/webhook-delivery.ts",
+    "products/rumo/app/orbit.shared-lock.json",
+    "tools/orbit/webhook-correlation.postgres.test.mjs",
+    "workspace/app/apps/api/sql/migrations/343_webhook_operation_correlation.sql",
+    "workspace/app/apps/api/src/adapters/webhook-crypto.ts",
+    "workspace/app/apps/api/src/adapters/webhook-https.ts",
+    "workspace/app/apps/api/src/adapters/webhook-service.ts",
+    "workspace/app/apps/api/src/application/webhook-delivery.ts",
+    "workspace/app/apps/api/src/infrastructure/webhook-store.ts",
+    "workspace/app/apps/api/src/integration-observation-collector.spec.ts",
+    "workspace/app/apps/api/src/integration-observation-collector.ts",
+    "workspace/app/apps/api/src/plugins/integration-observation.ts",
+    "workspace/app/apps/api/src/plugins/webhook-delivery-claim.spec.ts",
+    "workspace/app/apps/api/src/ports/webhook-delivery.ts",
+    "workspace/app/orbit.shared-lock.json"
+  ],
+  "blockers": [
+    {
+      "cause": "Transportes de gateway/integrações restantes não vinculam explicitamente identidade local/remota de run; SQL de eventos preserva run_id nulo.",
+      "scope": "R12; P09, G21 e G29 dependem de P08.",
+      "resume_condition": "Completar vínculo a partir da autoridade da execução e do claim, validar callbacks/cancelamentos e deduplicação em fixture multi-run, integrar a consulta OAM. Revalidar migração nos runtimes autorizados e registros KR/DSR afetados.",
+      "kind": "local",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json"
+    }
+  ],
+  "next": "P09",
+  "revision": "2026-12-23-v4",
+  "contract_sha256": "7554b90bc03084ef014cdd987bf46f6321b6e62342d29de381efe486844bcd0f",
+  "input_fingerprint": "2f857aaeba7fc0396bb95c5aaa38f08949a89eda77d28e2b24fe1d260e69940b",
+  "verification": [
+    {
+      "title": "Claim, reassunção e callback fora de ordem",
+      "mode": "cli",
+      "location": "raiz do monorepo; tools/orbit/webhook-correlation.postgres.test.mjs",
+      "preconditions": [
+        "Node, dependências Forge, PostgreSQL nativo local (pg_config ou ORBIT_TEST_PG16_BIN).",
+        "Fixture inicia cluster próprio em socket privado, nenhuma variável DATABASE_URL de produto."
+      ],
+      "steps": [
+        "Executar node --test tools/orbit/webhook-correlation.postgres.test.mjs.",
+        "Conferir tentativa 1 recuperada pela tentativa 2 e estado delivered preservado após callback tardio.",
+        "Conferir dois recibos correlacionados e uma linha legada; operação atual e tentativa distinta."
+      ],
+      "expected": "1 teste aprovado, callbacks antigos não modificam estado, par operação/tentativa não duplica.",
+      "observed": "1 aprovado, zero falhas, 3 linhas (1 legada e 2 tentativas).",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json",
+      "criteria": [
+        "R12",
+        "R13"
+      ]
+    },
+    {
+      "title": "Turnos concorrentes, erro de confirmação e métricas compartilhadas",
+      "mode": "cli",
+      "location": "forge/app; testes de transporte, planejamento e tracker",
+      "preconditions": [
+        "Dependências locais Forge e Node 22.",
+        "RPC e processos sintéticos; sem provedor real."
+      ],
+      "steps": [
+        "Executar cd forge/app && TSX_TSCONFIG_PATH=apps/api/tsconfig.json node --import tsx --test --test-concurrency=1 apps/api/src/plugins/codex-ide/{codex-transport,planning-budget}.spec.ts apps/api/src/infrastructure/interactive-process-resources.spec.ts.",
+        "Conferir cenário timed-out RPC e confirmação inválida no teste de planejamento; confirmar recibo único e recursos de janelas sobrepostas desconhecidos.",
+        "Executar TSX_TSCONFIG_PATH=apps/api/tsconfig.json node --import tsx --test --test-name-pattern \"runtime resource samples are bounded\" apps/api/src/architecture-observability.spec.ts."
+      ],
+      "expected": "Timeout e cancelamento não atribuem CPU/RSS individual; amostras globais não aparecem nos filtros individuais.",
+      "observed": "Cenários passaram nas suítes focais; teste específico de agregação 1/1, zero falhas.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json",
+      "criteria": [
+        "R12",
+        "R13"
+      ]
+    },
+    {
+      "title": "Limite de correlação nos demais transportes",
+      "mode": "document",
+      "location": "packages/orbit-observability/src/infrastructure/observability-queries.ts, função integrationTransportEventsSql",
+      "preconditions": [
+        "Fonte corrente e P08_EVIDENCE.json."
+      ],
+      "steps": [
+        "Localizar SELECT de recibos de integração.",
+        "Conferir campos card_id/run_id/project_id nulos no SELECT de transporte.",
+        "Conferir a proposta DSR e o estado não inspecionado da telemetria dos ambientes."
+      ],
+      "expected": "Vínculos de execução autorizados propagados aos transportes que pertencem a uma execução.",
+      "observed": "Vínculo de webhook local via operation_id e turno Forge preservado; demais transportes ainda sem vínculo run e ativação operacional ausente.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P08_RELATORIO.md",
+      "criteria": [
+        "R12"
+      ]
+    },
+    {
+      "title": "Projeções e gate integrado",
+      "mode": "cli",
+      "location": "raiz do monorepo",
+      "preconditions": [
+        "Dependências dos quatro runtimes locais."
+      ],
+      "steps": [
+        "Executar node tools/orbit/cli.mjs shared check.",
+        "Consultar .orbit/validations/core-latest.json; para revalidar alterações futuras executar node tools/orbit/cli.mjs core verify --run.",
+        "Conferir P08_KR_RECEIPT.json e P08_DSR_PROPOSTA.json; DSR é proposta, não promoção."
+      ],
+      "expected": "Projeções íntegras e gate Forge seguido do Core aprovado.",
+      "observed": "Shared check e compatibilidade passaram nos quatro; sete comandos do gate aprovados, 607 testes Core passaram, 4 ignorados, 9 scaffold passaram.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json",
+      "criteria": [
+        "R12",
+        "R13"
+      ]
+    }
+  ]
+}

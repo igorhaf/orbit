@@ -88,15 +88,16 @@ test('Forge interactive gateway persists the budget receipt and performs a singl
  const service=new CodexIdeService(...([db,{},{isEnabled:()=>true},{get:async()=>({id:'project',root:directory})},{},{}] as unknown as ConstructorParameters<typeof CodexIdeService>));
  const internal=service as unknown as {owner:()=>Promise<unknown>;connection:()=>Promise<unknown>;load:()=>Promise<void>;turn:(user:string,id:string,text:string)=>Promise<void>;recordEvent:(c:unknown,event:unknown)=>void};
  const thread='fixture-thread',turn='fixture-turn';
- let resourceWindow=false,terminalBeforeAck=false;
+ let resourceWindow=false,terminalBeforeAck=false,malformedAck=false,closed=0;
  const resourceConfirmed:boolean[]=[];
  const c={rpc:{beginResourceWindow:()=>{resourceWindow=true},endResourceWindow:(_thread:string,confirmed:boolean)=>{if(!resourceWindow)return undefined;resourceWindow=false;resourceConfirmed.push(confirmed);return {durationMs:30,resources:{source:'linux-process-interval',measurementStatus:'observed',userCpuMs:20,systemCpuMs:10,rssBoundaryMaxKiB:1000,readKiB:0,writeKiB:null}}},call:async(method:string)=>{calls.push(method);if(method==='turn/start'){
+   if(malformedAck)return {};
    internal.recordEvent(c,{method:'thread/tokenUsage/updated',params:{threadId:thread,turnId:turn,tokenUsage:{total:total(40,5,15,2)}}});
    if(!terminalBeforeAck)internal.recordEvent(c,{method:'turn/started',params:{threadId:thread,turn:{id:turn,status:'inProgress'}}});
    internal.recordEvent(c,{method:'thread/tokenUsage/updated',params:{threadId:thread,turnId:turn,tokenUsage:{total:total(40,5,15,2)}}});
    internal.recordEvent(c,{method:'turn/completed',params:{threadId:thread,turn:{id:turn,status:terminalBeforeAck?'completed':'interrupted'}}});
    if(terminalBeforeAck)internal.recordEvent(c,{method:'turn/started',params:{threadId:thread,turn:{id:turn,status:'inProgress'}}});
-   return {turn:{id:turn,status:'inProgress'}};}return {};},close:()=>{}},sequence:0,loaded:new Set([thread]),active:new Map(),starting:new Set(),touched:Date.now(),partials:new Map(),history:new Map(),home:directory,writes:Promise.resolve(),planning:new Map(),newThreads:new Set([thread])};
+   return {turn:{id:turn,status:'inProgress'}};}return {};},close:()=>{closed++;}},sequence:0,loaded:new Set([thread]),active:new Map(),starting:new Set(),touched:Date.now(),partials:new Map(),history:new Map(),home:directory,writes:Promise.resolve(),planning:new Map(),newThreads:new Set([thread])};
  internal.owner=async()=>({id:thread,projectId:'project'});internal.connection=async()=>c;internal.load=async()=>{};
  try{
   delete process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE;process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET='{"max_input":1}';
@@ -121,5 +122,13 @@ test('Forge interactive gateway persists the budget receipt and performs a singl
   const terminal=JSON.parse(String(writes.at(-1)?.[12]));
   assert.equal(terminal.usage.status,'observed');assert.equal(terminal.usage.budgetStatus,'exceeded');assert.equal(terminal.interactive.budgetInterrupt,'after_finish');
   assert.equal(resourceConfirmed.at(-1),false);
+  malformedAck=true;terminalBeforeAck=false;calls.length=0;writes.length=0;resourceWrites.length=0;
+  c.history.clear();c.active.clear();c.planning.clear();c.newThreads.add(thread);
+  await assert.rejects(()=>internal.turn('actor',thread,'Planeje outra etapa.'),/Confirmação de turno Codex inválida/);
+  await c.writes;
+  assert.equal(closed,1);assert.equal(resourceWindow,false);assert.equal(resourceConfirmed.at(-1),false);
+  assert.equal(resourceWrites.length,1);assert.equal(resourceWrites[0][11],'failed');
+  assert.equal(resourceWrites[0][0],writes.at(-1)?.[0]);assert.equal(writes.at(-1)?.[6],'error');
+  assert.equal(JSON.parse(String(writes.at(-1)?.[12])).state,'finished');
  }finally{await service.onModuleDestroy();if(previous===undefined)delete process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET;else process.env.ORBIT_AI_ASSISTANCE_TOKEN_BUDGET=previous;if(previousReserve===undefined)delete process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE;else process.env.ORBIT_AI_ASSISTANCE_OUTPUT_RESERVE=previousReserve;await rm(directory,{recursive:true,force:true});}
 });

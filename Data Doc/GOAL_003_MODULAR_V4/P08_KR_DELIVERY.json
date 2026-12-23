@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "milestone": "g003-v4-p08-async-operation-correlation",
+  "runtime": "shared",
+  "mode": "implementation",
+  "createdAt": "2026-12-23T21:03:43.801Z",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Evidência local do vínculo de tentativa webhook e encerramento de RPC sem atribuição individual falsa.",
+      "status": "evidenced",
+      "evidence": [
+        {
+          "path": "packages/orbit-core/src/application/webhook-delivery.ts",
+          "hash": "7f2a342890030b45f02251a8ae6b48a60b014a371e83869e087d21519f57f115",
+          "note": "Fonte ou recibo local revisado no escopo parcial P08.",
+          "recordedAt": "2026-12-23T21:03:43.955Z"
+        },
+        {
+          "path": "packages/orbit-core/src/infrastructure/webhook-store.ts",
+          "hash": "5d0e215857879ddf1b55c8ff395c817fab5531116bf074a6bfb4972d776a7f20",
+          "note": "Fonte ou recibo local revisado no escopo parcial P08.",
+          "recordedAt": "2026-12-23T21:03:44.110Z"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/webhook-delivery.ts",
+          "hash": "55a1cd3f2864a69b067590352fdc895e4d240b42bbbc084bb4bd9ce2979c755e",
+          "note": "Fonte ou recibo local revisado no escopo parcial P08.",
+          "recordedAt": "2026-12-23T21:03:44.276Z"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/integration-observation.ts",
+          "hash": "648e0f8fcee45c458576776abc98d005a8d3889aeadd9182f78df66bb6060407",
+          "note": "Fonte ou recibo local revisado no escopo parcial P08.",
+          "recordedAt": "2026-12-23T21:03:44.438Z"
+        },
+        {
+          "path": "packages/orbit-core/src/adapters/webhook-https.ts",
+          "hash": "aa9dd0fe56cc115dd6661847438deabf8fa087f5b696add348c6f8c68a1d3a5b",
+          "note": "Fonte ou recibo local revisado no escopo parcial P08.",
+          "recordedAt": "2026-12-23T21:03:44.602Z"
+        },
+        {
+          "path": "packages/orbit-observability/src/integration-observation-collector.ts",
+          "hash": "976e9c788bf8dbbd73ae4115f4a1309a663915644bead838238c5ca00d2783ae",
+          "note": "Fonte ou recibo local revisado no escopo parcial P08.",
+          "recordedAt": "2026-12-23T21:03:44.772Z"
+        },
+        {
+          "path": "packages/orbit-observability/sql/migrations/343_webhook_operation_correlation.sql",
+          "hash": "397032e6ab32589d3e6921178cd9caf06f4479042513cc2f27573bf83e5a5bc7",
+          "note": "Fonte ou recibo local revisado no escopo parcial P08.",
+          "recordedAt": "2026-12-23T21:03:44.954Z"
+        },
+        {
+          "path": "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
+          "hash": "1dae473e25468cfccfd1664f4b9de86742ab3e1bcc1beb1de9d60159a064bb28",
+          "note": "Fonte ou recibo local revisado no escopo parcial P08.",
+          "recordedAt": "2026-12-23T21:03:45.858Z"
+        },
+        {
+          "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "hash": "1ab70b04557345697c7fc6053c4f0facb92d061ec9006eae1556e24215495329",
+          "note": "Fonte ou recibo local revisado no escopo parcial P08.",
+          "recordedAt": "2026-12-23T21:03:47.098Z"
+        },
+        {
+          "path": "tools/orbit/webhook-correlation.postgres.test.mjs",
+          "hash": "75b6a8887229be8462069bb140112670e2152666f73bcd2a4457529ada1541a1",
+          "note": "Fonte ou recibo local revisado no escopo parcial P08.",
+          "recordedAt": "2026-12-23T21:03:47.261Z"
+        },
+        {
+          "path": "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json",
+          "hash": "a3e56318f71cd34c480504ea7a3a4d992678f9a96e594da1268cfefe58bc5925",
+          "note": "Fonte ou recibo local revisado no escopo parcial P08.",
+          "recordedAt": "2026-12-23T21:03:47.431Z"
+        }
+      ]
+    }
+  ],
+  "acceptance": [],
+  "changes": [
+    "P08: callback de webhook exige a tentativa vigente e recibo correlacionado é deduplicado no PostgreSQL isolado; confirmação de turno inválida encerra a conexão do painel Forge e timeout de RPC invalida recursos individuais."
+  ],
+  "limitations": [
+    "Registro limitado a fixtures locais e hashes atuais; transporte de gateways/OAM e ativação operacional permanecem pendentes; P08 parcial."
+  ],
+  "checks": [
+    {
+      "id": "de91c12f-25ec-4f5f-9635-7dbe1dd285fc",
+      "name": "revalidar-hashes-e-recibo-gate-P08",
+      "command": [
+        "python3",
+        "-c",
+        "import json,hashlib,pathlib; e=json.load(open(\"Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json\")); assert all(hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()==h for p,h in e[\"sourceHashes\"].items()); assert json.load(open(\".orbit/validations/core-latest.json\"))==e[\"tests\"][\"gate\"][\"receipt\"]; print(\"72 hashes, recibo Core e evidências locais revalidados\")"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-23T21:03:47.599Z",
+      "finishedAt": "2026-12-23T21:03:47.635Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "status": "passed",
+      "sourcesAtStart": {
+        "mode": "explicit-scopes",
+        "scopes": [
+          "packages/orbit-core/src/application/webhook-delivery.ts",
+          "packages/orbit-core/src/infrastructure/webhook-store.ts",
+          "packages/orbit-core/src/ports/webhook-delivery.ts",
+          "packages/orbit-core/src/plugins/integration-observation.ts",
+          "packages/orbit-core/src/adapters/webhook-https.ts",
+          "packages/orbit-observability/src/integration-observation-collector.ts",
+          "packages/orbit-observability/sql/migrations/343_webhook_operation_correlation.sql",
+          "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
+          "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "tools/orbit/webhook-correlation.postgres.test.mjs",
+          "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json"
+        ],
+        "fingerprint": "700826a3f812d55236b9f585b2519c79a5c64ada4004c6f403eb07993d6daed8",
+        "fileCount": 11
+      },
+      "sourcesAtEnd": {
+        "mode": "explicit-scopes",
+        "scopes": [
+          "packages/orbit-core/src/application/webhook-delivery.ts",
+          "packages/orbit-core/src/infrastructure/webhook-store.ts",
+          "packages/orbit-core/src/ports/webhook-delivery.ts",
+          "packages/orbit-core/src/plugins/integration-observation.ts",
+          "packages/orbit-core/src/adapters/webhook-https.ts",
+          "packages/orbit-observability/src/integration-observation-collector.ts",
+          "packages/orbit-observability/sql/migrations/343_webhook_operation_correlation.sql",
+          "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
+          "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "tools/orbit/webhook-correlation.postgres.test.mjs",
+          "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json"
+        ],
+        "fingerprint": "700826a3f812d55236b9f585b2519c79a5c64ada4004c6f403eb07993d6daed8",
+        "fileCount": 11
+      },
+      "evidence": ".orbit/local/deliveries/evidence/g003-v4-p08-async-operation-correlation-de91c12f-25ec-4f5f-9635-7dbe1dd285fc.json",
+      "evidenceHash": "331bb98f3a326fe70c66b57a4a71f9662dc65d9bb2a77f628bc95cfe40d7e0db"
+    }
+  ],
+  "review": "approved",
+  "functionalReview": {
+    "reviewer": "Codex P08",
+    "note": "Revisão restrita à correção e às provas locais descritas em P08, sem homologação de toda a telemetria.",
+    "reviewedAt": "2026-12-23T21:03:48.407Z",
+    "fingerprint": "7e15b5df279f226545e73e375df175dd551ebdcde368f23b6426172739b74e68"
+  }
+}

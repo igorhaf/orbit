@@ -1,0 +1,3524 @@
+{
+  "goal": "P06",
+  "capturedAt": "2026-12-23T19:54:52.438940+00:00",
+  "historic": {
+    "reference": "Data Doc/GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json",
+    "baseline": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+    "groups": 29,
+    "candidates": 4,
+    "details": "truncated",
+    "destinationHashes": "not recorded",
+    "analyzerHashes": {
+      "tools/orbit/diff-module-targets.mjs": "e8283798d8ea52c3d5a7b6485b07f0a1dc7d4bd141699731d8388b18b3c95585",
+      "tools/orbit/diff-analysis.mjs": "61ba01ed2976afc5cc36c707fac407981355072b98f61cd787f3ded706735d4a",
+      "tools/orbit/diff-analysis.test.mjs": "7cf36d210cbfc5e3c15ccc31d42213e0c5cfeb44f0ea6c59b0f01132aa162fa5",
+      "tools/orbit/architecture-observation.mjs": "09dbd8ccd6b6de91c3a3c080bbeb59fd290b5c8134c7a7ab863754a54149df7a",
+      "tools/orbit/architecture-observation.test.mjs": "e477f3d6fe2676939e3922496aca0ac564ea9cb37da72315f70fae2f07994a48",
+      "forge/app/apps/api/src/architecture-operations.ts": "5b07414d34f6e7c92e9f1b52c315d467f47d25733ef6631df9c0b94027748ac1",
+      "forge/app/apps/api/src/architecture-operations.spec.ts": "60a63cddd58187116ca9f3433e39403b227b38f58ce4485804f78e8bca9cafc9",
+      "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts": "5b086d266655f78dc063af59025d7afed380826ab9f92f58ef6c3b8289841e17",
+      "packages/orbit-core/src/execution/local-tool-executor.ts": "3ddd9057c73a7234b020abb8a3d52da3b718f2db4e14e98351f4577b79f30b97"
+    }
+  },
+  "currentReconstruction": {
+    "baseline": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
+    "head": "087d90686ce1ba859c0bfa350c5ee1b990e87cee",
+    "destinationHashes": {
+      "forge/app/apps/api/src/workspaces/workspace-branding.ts": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98",
+      "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d",
+      "workspace/app/apps/api/src/workspaces/workspace-branding.ts": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98",
+      "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d",
+      "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98",
+      "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d",
+      "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98",
+      "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d"
+    },
+    "comparisonCommit": "ded17d517cd657ca6363ebf0a7b045757d89a8fc",
+    "comparison": "all eight scoped files byte-identical to ded17d51",
+    "analyzer": "current P05; temporary copy expands detail limit from 24 to 100",
+    "analyzerSha256": "d41882a59108460b050efaa35f99e605625190943c43806003e6fdf464ba83f0",
+    "groups": [
+      {
+        "id": 1,
+        "symbol": "PublicWorkspaceBrandingController.current",
+        "kind": "MethodDeclaration",
+        "reason": "relocation-context-review",
+        "source": {
+          "symbol": "PublicWorkspaceBrandingController.current",
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            155
+          ],
+          "endLines": [
+            158
+          ],
+          "pathCount": 4
+        },
+        "destination": {
+          "symbol": "PublicWorkspaceBrandingController.current",
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+          ],
+          "lines": [
+            18
+          ],
+          "endLines": [
+            21
+          ],
+          "pathCount": 4
+        },
+        "impact": [
+          "conditions",
+          "returns",
+          "calls",
+          "initializers",
+          "receiverAccess"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": {
+          "id": "13bd3774eb0c0a342f81935425071f1fb890e55cbd4706a54fa0a6091c6cea7b",
+          "basis": "exact-member-declaration",
+          "status": "candidate",
+          "requiresBindingReview": true,
+          "signatureChanged": false,
+          "receiverChanged": false,
+          "source": {
+            "symbol": "PublicWorkspaceBrandingController.current",
+            "paths": [
+              "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+              "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+              "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+              "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+            ],
+            "lines": [
+              155
+            ],
+            "endLines": [
+              158
+            ],
+            "pathCount": 4
+          },
+          "destination": {
+            "symbol": "PublicWorkspaceBrandingController.current",
+            "paths": [
+              "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+              "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+              "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+              "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+            ],
+            "lines": [
+              18
+            ],
+            "endLines": [
+              21
+            ],
+            "pathCount": 4
+          },
+          "bindingObservation": {
+            "status": "lexical-import-observed",
+            "sourceImports": 3,
+            "destinationImports": 3,
+            "changedImportBindings": 0,
+            "relativeImportBindings": 0,
+            "sourceOutsideDeclarations": 2,
+            "destinationOutsideDeclarations": 1,
+            "receiverAccess": true
+          },
+          "targetObservation": {
+            "status": "bounded-relative-source-observation",
+            "relativeAliases": 0,
+            "sourceSites": 12,
+            "destinationSites": 12,
+            "resolvedSites": 0,
+            "ambiguousSites": 0,
+            "unavailableSites": 24,
+            "limitedSites": 0,
+            "namedReexportSites": 0,
+            "reexportCycleSites": 0,
+            "reexportLimitedSites": 0,
+            "changedOriginAliases": 0,
+            "directExportSites": 0,
+            "unconfirmedExportSites": 0,
+            "identicalContentAliases": 0,
+            "changedContentAliases": 0,
+            "mixedContentAliases": 0,
+            "unresolvedAliases": 3,
+            "sameSpecifierChangedContentAliases": 0,
+            "compilerSites": [
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": 2,
+        "symbol": "PublicWorkspaceBrandingController.constructor",
+        "kind": "Constructor",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": []
+        },
+        "destination": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+          ],
+          "lines": [
+            17
+          ]
+        },
+        "impact": [
+          "assignments"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 3,
+        "symbol": "WorkspaceBrandingController.read",
+        "kind": "MethodDeclaration",
+        "reason": "relocation-context-review",
+        "source": {
+          "symbol": "WorkspaceBrandingController.read",
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            147
+          ],
+          "endLines": [
+            147
+          ],
+          "pathCount": 4
+        },
+        "destination": {
+          "symbol": "WorkspaceBrandingController.read",
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+          ],
+          "lines": [
+            10
+          ],
+          "endLines": [
+            10
+          ],
+          "pathCount": 4
+        },
+        "impact": [
+          "returns",
+          "calls",
+          "initializers",
+          "receiverAccess"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": {
+          "id": "58287ba3d4b7fd7634c281b13db28e8daaa8b5b0f36f80321e129470e04c132c",
+          "basis": "exact-member-declaration",
+          "status": "candidate",
+          "requiresBindingReview": true,
+          "signatureChanged": false,
+          "receiverChanged": false,
+          "source": {
+            "symbol": "WorkspaceBrandingController.read",
+            "paths": [
+              "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+              "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+              "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+              "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+            ],
+            "lines": [
+              147
+            ],
+            "endLines": [
+              147
+            ],
+            "pathCount": 4
+          },
+          "destination": {
+            "symbol": "WorkspaceBrandingController.read",
+            "paths": [
+              "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+              "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+              "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+              "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+            ],
+            "lines": [
+              10
+            ],
+            "endLines": [
+              10
+            ],
+            "pathCount": 4
+          },
+          "bindingObservation": {
+            "status": "lexical-import-observed",
+            "sourceImports": 4,
+            "destinationImports": 4,
+            "changedImportBindings": 1,
+            "relativeImportBindings": 1,
+            "sourceOutsideDeclarations": 2,
+            "destinationOutsideDeclarations": 1,
+            "receiverAccess": true
+          },
+          "targetObservation": {
+            "status": "bounded-relative-source-observation",
+            "relativeAliases": 1,
+            "sourceSites": 16,
+            "destinationSites": 16,
+            "resolvedSites": 8,
+            "ambiguousSites": 0,
+            "unavailableSites": 24,
+            "limitedSites": 0,
+            "namedReexportSites": 0,
+            "reexportCycleSites": 0,
+            "reexportLimitedSites": 0,
+            "changedOriginAliases": 0,
+            "directExportSites": 0,
+            "unconfirmedExportSites": 8,
+            "identicalContentAliases": 0,
+            "changedContentAliases": 0,
+            "mixedContentAliases": 1,
+            "unresolvedAliases": 3,
+            "sameSpecifierChangedContentAliases": 0,
+            "compilerSites": [
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "f01640872690c2e77d8bd7b2ea63ae803a937ddf819682d2a542bfac76e9f8c2",
+                  "targetPathHash": "13937ce49c631717ab209f16794918c9d59a97b057f4b447d84a52883d5d8433"
+                },
+                "contentHash": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca"
+              },
+              {
+                "side": "source",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "f01640872690c2e77d8bd7b2ea63ae803a937ddf819682d2a542bfac76e9f8c2",
+                  "targetPathHash": "8db15a7b36dfe663100d184167fb08ad268b2d8f74243a87216601e7362c56c3"
+                },
+                "contentHash": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca"
+              },
+              {
+                "side": "source",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "a0cc0dadbd15e62a083f2b2a3e99474a5f435124f299c364634dca7a2325e98b",
+                  "targetPathHash": "13ed92b64147189e0ab9799ee12404842a6cc509221e6af86cd917be1428b90a"
+                },
+                "contentHash": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca"
+              },
+              {
+                "side": "source",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "f01640872690c2e77d8bd7b2ea63ae803a937ddf819682d2a542bfac76e9f8c2",
+                  "targetPathHash": "4c6320cddb15d773fc717afc9672d2cf0f281fa07b5ece6127be078a2514b6be"
+                },
+                "contentHash": "07ad5921168df6d18481b2f3f3aedaaf3a079cee383219ce305ed61f5f388dff"
+              },
+              {
+                "side": "destination",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "f01640872690c2e77d8bd7b2ea63ae803a937ddf819682d2a542bfac76e9f8c2",
+                  "targetPathHash": "13937ce49c631717ab209f16794918c9d59a97b057f4b447d84a52883d5d8433"
+                },
+                "contentHash": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca"
+              },
+              {
+                "side": "destination",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "f01640872690c2e77d8bd7b2ea63ae803a937ddf819682d2a542bfac76e9f8c2",
+                  "targetPathHash": "8db15a7b36dfe663100d184167fb08ad268b2d8f74243a87216601e7362c56c3"
+                },
+                "contentHash": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca"
+              },
+              {
+                "side": "destination",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "a0cc0dadbd15e62a083f2b2a3e99474a5f435124f299c364634dca7a2325e98b",
+                  "targetPathHash": "13ed92b64147189e0ab9799ee12404842a6cc509221e6af86cd917be1428b90a"
+                },
+                "contentHash": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca"
+              },
+              {
+                "side": "destination",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "f01640872690c2e77d8bd7b2ea63ae803a937ddf819682d2a542bfac76e9f8c2",
+                  "targetPathHash": "4c6320cddb15d773fc717afc9672d2cf0f281fa07b5ece6127be078a2514b6be"
+                },
+                "contentHash": "07ad5921168df6d18481b2f3f3aedaaf3a079cee383219ce305ed61f5f388dff"
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": 4,
+        "symbol": "WorkspaceBrandingController.constructor",
+        "kind": "Constructor",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": []
+        },
+        "destination": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+          ],
+          "lines": [
+            9
+          ]
+        },
+        "impact": [
+          "assignments"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 5,
+        "symbol": "WorkspaceBrandingController.update",
+        "kind": "MethodDeclaration",
+        "reason": "relocation-context-review",
+        "source": {
+          "symbol": "WorkspaceBrandingController.update",
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            148
+          ],
+          "endLines": [
+            148
+          ],
+          "pathCount": 4
+        },
+        "destination": {
+          "symbol": "WorkspaceBrandingController.update",
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+          ],
+          "lines": [
+            11
+          ],
+          "endLines": [
+            11
+          ],
+          "pathCount": 4
+        },
+        "impact": [
+          "returns",
+          "calls",
+          "initializers",
+          "receiverAccess"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": {
+          "id": "3a08137d0c548a9ed7cd0ed8a847f48cbc689d11d003cdec3accb052fdb49e9d",
+          "basis": "exact-member-declaration",
+          "status": "candidate",
+          "requiresBindingReview": true,
+          "signatureChanged": false,
+          "receiverChanged": false,
+          "source": {
+            "symbol": "WorkspaceBrandingController.update",
+            "paths": [
+              "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+              "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+              "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+              "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+            ],
+            "lines": [
+              148
+            ],
+            "endLines": [
+              148
+            ],
+            "pathCount": 4
+          },
+          "destination": {
+            "symbol": "WorkspaceBrandingController.update",
+            "paths": [
+              "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+              "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+              "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+              "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+            ],
+            "lines": [
+              11
+            ],
+            "endLines": [
+              11
+            ],
+            "pathCount": 4
+          },
+          "bindingObservation": {
+            "status": "lexical-import-observed",
+            "sourceImports": 5,
+            "destinationImports": 6,
+            "changedImportBindings": 2,
+            "relativeImportBindings": 2,
+            "sourceOutsideDeclarations": 3,
+            "destinationOutsideDeclarations": 1,
+            "receiverAccess": true
+          },
+          "targetObservation": {
+            "status": "bounded-relative-source-observation",
+            "relativeAliases": 2,
+            "sourceSites": 20,
+            "destinationSites": 24,
+            "resolvedSites": 12,
+            "ambiguousSites": 0,
+            "unavailableSites": 32,
+            "limitedSites": 0,
+            "namedReexportSites": 0,
+            "reexportCycleSites": 0,
+            "reexportLimitedSites": 0,
+            "changedOriginAliases": 0,
+            "directExportSites": 0,
+            "unconfirmedExportSites": 12,
+            "identicalContentAliases": 0,
+            "changedContentAliases": 0,
+            "mixedContentAliases": 1,
+            "unresolvedAliases": 5,
+            "sameSpecifierChangedContentAliases": 0,
+            "compilerSites": [
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "f01640872690c2e77d8bd7b2ea63ae803a937ddf819682d2a542bfac76e9f8c2",
+                  "targetPathHash": "13937ce49c631717ab209f16794918c9d59a97b057f4b447d84a52883d5d8433"
+                },
+                "contentHash": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca"
+              },
+              {
+                "side": "source",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "f01640872690c2e77d8bd7b2ea63ae803a937ddf819682d2a542bfac76e9f8c2",
+                  "targetPathHash": "8db15a7b36dfe663100d184167fb08ad268b2d8f74243a87216601e7362c56c3"
+                },
+                "contentHash": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca"
+              },
+              {
+                "side": "source",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "a0cc0dadbd15e62a083f2b2a3e99474a5f435124f299c364634dca7a2325e98b",
+                  "targetPathHash": "13ed92b64147189e0ab9799ee12404842a6cc509221e6af86cd917be1428b90a"
+                },
+                "contentHash": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca"
+              },
+              {
+                "side": "source",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "f01640872690c2e77d8bd7b2ea63ae803a937ddf819682d2a542bfac76e9f8c2",
+                  "targetPathHash": "4c6320cddb15d773fc717afc9672d2cf0f281fa07b5ece6127be078a2514b6be"
+                },
+                "contentHash": "07ad5921168df6d18481b2f3f3aedaaf3a079cee383219ce305ed61f5f388dff"
+              },
+              {
+                "side": "destination",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "f01640872690c2e77d8bd7b2ea63ae803a937ddf819682d2a542bfac76e9f8c2",
+                  "targetPathHash": "13937ce49c631717ab209f16794918c9d59a97b057f4b447d84a52883d5d8433"
+                },
+                "contentHash": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca"
+              },
+              {
+                "side": "destination",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "f01640872690c2e77d8bd7b2ea63ae803a937ddf819682d2a542bfac76e9f8c2",
+                  "targetPathHash": "8db15a7b36dfe663100d184167fb08ad268b2d8f74243a87216601e7362c56c3"
+                },
+                "contentHash": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca"
+              },
+              {
+                "side": "destination",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "a0cc0dadbd15e62a083f2b2a3e99474a5f435124f299c364634dca7a2325e98b",
+                  "targetPathHash": "13ed92b64147189e0ab9799ee12404842a6cc509221e6af86cd917be1428b90a"
+                },
+                "contentHash": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca"
+              },
+              {
+                "side": "destination",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "f01640872690c2e77d8bd7b2ea63ae803a937ddf819682d2a542bfac76e9f8c2",
+                  "targetPathHash": "4c6320cddb15d773fc717afc9672d2cf0f281fa07b5ece6127be078a2514b6be"
+                },
+                "contentHash": "07ad5921168df6d18481b2f3f3aedaaf3a079cee383219ce305ed61f5f388dff"
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "f01640872690c2e77d8bd7b2ea63ae803a937ddf819682d2a542bfac76e9f8c2",
+                  "targetPathHash": "68e783275416824c7a70ce930e12a9ac659834c2de4ea9be4cc192ffee28a07f"
+                },
+                "contentHash": "0b85b3c9f5f3eaa08d34d4059bdb61b51ddf88d19ef24621bec8efc16751a638"
+              },
+              {
+                "side": "destination",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "f01640872690c2e77d8bd7b2ea63ae803a937ddf819682d2a542bfac76e9f8c2",
+                  "targetPathHash": "ae014a707cacc493d040618863dd60706aa3109cca4eb97951bf939aa925e24b"
+                },
+                "contentHash": "0b85b3c9f5f3eaa08d34d4059bdb61b51ddf88d19ef24621bec8efc16751a638"
+              },
+              {
+                "side": "destination",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "a0cc0dadbd15e62a083f2b2a3e99474a5f435124f299c364634dca7a2325e98b",
+                  "targetPathHash": "49178c8bb4168bcab013af5ae38bb90525fcd8b6d6e34b0b22127430c09746da"
+                },
+                "contentHash": "0b85b3c9f5f3eaa08d34d4059bdb61b51ddf88d19ef24621bec8efc16751a638"
+              },
+              {
+                "side": "destination",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "f01640872690c2e77d8bd7b2ea63ae803a937ddf819682d2a542bfac76e9f8c2",
+                  "targetPathHash": "e49479895f06c51cb8fbd1ff665983b612d76dfca73df0a72f6debfc8dc30451"
+                },
+                "contentHash": "0b85b3c9f5f3eaa08d34d4059bdb61b51ddf88d19ef24621bec8efc16751a638"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": 6,
+        "symbol": "PublicWorkspaceBrandingController",
+        "kind": "class",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": []
+        },
+        "destination": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+          ],
+          "lines": [
+            15
+          ]
+        },
+        "impact": [
+          "calls",
+          "initializers"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 7,
+        "symbol": "WorkspaceBrandingController.verify",
+        "kind": "MethodDeclaration",
+        "reason": "relocation-context-review",
+        "source": {
+          "symbol": "WorkspaceBrandingController.verify",
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            149
+          ],
+          "endLines": [
+            149
+          ],
+          "pathCount": 4
+        },
+        "destination": {
+          "symbol": "WorkspaceBrandingController.verify",
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+          ],
+          "lines": [
+            12
+          ],
+          "endLines": [
+            12
+          ],
+          "pathCount": 4
+        },
+        "impact": [
+          "returns",
+          "calls",
+          "initializers",
+          "receiverAccess"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": {
+          "id": "9b62defbf3b6ee648665f3e89930f8ed7ad0bb0dda76a8a05e0d28524f11b08b",
+          "basis": "exact-member-declaration",
+          "status": "candidate",
+          "requiresBindingReview": true,
+          "signatureChanged": false,
+          "receiverChanged": false,
+          "source": {
+            "symbol": "WorkspaceBrandingController.verify",
+            "paths": [
+              "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+              "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+              "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+              "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+            ],
+            "lines": [
+              149
+            ],
+            "endLines": [
+              149
+            ],
+            "pathCount": 4
+          },
+          "destination": {
+            "symbol": "WorkspaceBrandingController.verify",
+            "paths": [
+              "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+              "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+              "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+              "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+            ],
+            "lines": [
+              12
+            ],
+            "endLines": [
+              12
+            ],
+            "pathCount": 4
+          },
+          "bindingObservation": {
+            "status": "lexical-import-observed",
+            "sourceImports": 4,
+            "destinationImports": 4,
+            "changedImportBindings": 1,
+            "relativeImportBindings": 1,
+            "sourceOutsideDeclarations": 2,
+            "destinationOutsideDeclarations": 1,
+            "receiverAccess": true
+          },
+          "targetObservation": {
+            "status": "bounded-relative-source-observation",
+            "relativeAliases": 1,
+            "sourceSites": 16,
+            "destinationSites": 16,
+            "resolvedSites": 8,
+            "ambiguousSites": 0,
+            "unavailableSites": 24,
+            "limitedSites": 0,
+            "namedReexportSites": 0,
+            "reexportCycleSites": 0,
+            "reexportLimitedSites": 0,
+            "changedOriginAliases": 0,
+            "directExportSites": 0,
+            "unconfirmedExportSites": 8,
+            "identicalContentAliases": 0,
+            "changedContentAliases": 0,
+            "mixedContentAliases": 1,
+            "unresolvedAliases": 3,
+            "sameSpecifierChangedContentAliases": 0,
+            "compilerSites": [
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "f01640872690c2e77d8bd7b2ea63ae803a937ddf819682d2a542bfac76e9f8c2",
+                  "targetPathHash": "13937ce49c631717ab209f16794918c9d59a97b057f4b447d84a52883d5d8433"
+                },
+                "contentHash": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca"
+              },
+              {
+                "side": "source",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "f01640872690c2e77d8bd7b2ea63ae803a937ddf819682d2a542bfac76e9f8c2",
+                  "targetPathHash": "8db15a7b36dfe663100d184167fb08ad268b2d8f74243a87216601e7362c56c3"
+                },
+                "contentHash": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca"
+              },
+              {
+                "side": "source",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "a0cc0dadbd15e62a083f2b2a3e99474a5f435124f299c364634dca7a2325e98b",
+                  "targetPathHash": "13ed92b64147189e0ab9799ee12404842a6cc509221e6af86cd917be1428b90a"
+                },
+                "contentHash": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca"
+              },
+              {
+                "side": "source",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "f01640872690c2e77d8bd7b2ea63ae803a937ddf819682d2a542bfac76e9f8c2",
+                  "targetPathHash": "4c6320cddb15d773fc717afc9672d2cf0f281fa07b5ece6127be078a2514b6be"
+                },
+                "contentHash": "07ad5921168df6d18481b2f3f3aedaaf3a079cee383219ce305ed61f5f388dff"
+              },
+              {
+                "side": "destination",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "f01640872690c2e77d8bd7b2ea63ae803a937ddf819682d2a542bfac76e9f8c2",
+                  "targetPathHash": "13937ce49c631717ab209f16794918c9d59a97b057f4b447d84a52883d5d8433"
+                },
+                "contentHash": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca"
+              },
+              {
+                "side": "destination",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "f01640872690c2e77d8bd7b2ea63ae803a937ddf819682d2a542bfac76e9f8c2",
+                  "targetPathHash": "8db15a7b36dfe663100d184167fb08ad268b2d8f74243a87216601e7362c56c3"
+                },
+                "contentHash": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca"
+              },
+              {
+                "side": "destination",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "a0cc0dadbd15e62a083f2b2a3e99474a5f435124f299c364634dca7a2325e98b",
+                  "targetPathHash": "13ed92b64147189e0ab9799ee12404842a6cc509221e6af86cd917be1428b90a"
+                },
+                "contentHash": "170146f7f6ef429940209ae71d836c12049668b4c8d55a1ae64f99d90729f3ca"
+              },
+              {
+                "side": "destination",
+                "status": "resolved",
+                "reason": null,
+                "provenance": {
+                  "method": "typescript-resolution",
+                  "configHash": "f01640872690c2e77d8bd7b2ea63ae803a937ddf819682d2a542bfac76e9f8c2",
+                  "targetPathHash": "4c6320cddb15d773fc717afc9672d2cf0f281fa07b5ece6127be078a2514b6be"
+                },
+                "contentHash": "07ad5921168df6d18481b2f3f3aedaaf3a079cee383219ce305ed61f5f388dff"
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "source",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              },
+              {
+                "side": "destination",
+                "status": "unavailable",
+                "reason": "compiler-target-unavailable",
+                "provenance": null,
+                "contentHash": null
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": 8,
+        "symbol": "WorkspaceBrandingController",
+        "kind": "class",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": []
+        },
+        "destination": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+          ],
+          "lines": [
+            7
+          ]
+        },
+        "impact": [
+          "calls",
+          "initializers"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 9,
+        "symbol": "module.imports",
+        "kind": "module",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": []
+        },
+        "destination": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+          ],
+          "lines": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "impact": [
+          "moduleBindings"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 10,
+        "symbol": "PublicWorkspaceBrandingController.constructor",
+        "kind": "Constructor",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            154
+          ]
+        },
+        "destination": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+          ],
+          "lines": []
+        },
+        "impact": [
+          "assignments"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 11,
+        "symbol": "WorkspaceBrandingController.constructor",
+        "kind": "Constructor",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            146
+          ]
+        },
+        "destination": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+          ],
+          "lines": []
+        },
+        "impact": [
+          "assignments"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 12,
+        "symbol": "WorkspaceBrandingService.constructor",
+        "kind": "Constructor",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            64
+          ]
+        },
+        "destination": {
+          "paths": [],
+          "lines": []
+        },
+        "impact": [
+          "assignments"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 13,
+        "symbol": "WorkspaceBrandingService.adminView",
+        "kind": "MethodDeclaration",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            72
+          ]
+        },
+        "destination": {
+          "paths": [],
+          "lines": []
+        },
+        "impact": [
+          "conditions",
+          "returns",
+          "calls",
+          "receiverAccess"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 14,
+        "symbol": "WorkspaceBrandingService.publicForHost",
+        "kind": "MethodDeclaration",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            132
+          ]
+        },
+        "destination": {
+          "paths": [],
+          "lines": []
+        },
+        "impact": [
+          "conditions",
+          "returns",
+          "calls",
+          "assignments",
+          "asyncControl",
+          "dynamicAccess",
+          "receiverAccess"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 15,
+        "symbol": "WorkspaceBrandingService.read",
+        "kind": "MethodDeclaration",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            66
+          ]
+        },
+        "destination": {
+          "paths": [],
+          "lines": []
+        },
+        "impact": [
+          "conditions",
+          "returns",
+          "calls",
+          "assignments",
+          "asyncControl",
+          "receiverAccess"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 16,
+        "symbol": "WorkspaceBrandingService.update",
+        "kind": "MethodDeclaration",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            79
+          ]
+        },
+        "destination": {
+          "paths": [],
+          "lines": []
+        },
+        "impact": [
+          "conditions",
+          "returns",
+          "errors",
+          "calls",
+          "assignments",
+          "asyncControl",
+          "dynamicAccess",
+          "receiverAccess"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 17,
+        "symbol": "WorkspaceBrandingService.verify",
+        "kind": "MethodDeclaration",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            112
+          ]
+        },
+        "destination": {
+          "paths": [],
+          "lines": []
+        },
+        "impact": [
+          "conditions",
+          "returns",
+          "errors",
+          "calls",
+          "assignments",
+          "asyncControl",
+          "initializers",
+          "dynamicAccess",
+          "receiverAccess"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 18,
+        "symbol": "BrandingInput",
+        "kind": "TypeAliasDeclaration",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            23
+          ]
+        },
+        "destination": {
+          "paths": [],
+          "lines": []
+        },
+        "impact": [],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 19,
+        "symbol": "BrandingRow",
+        "kind": "TypeAliasDeclaration",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            18
+          ]
+        },
+        "destination": {
+          "paths": [],
+          "lines": []
+        },
+        "impact": [],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 20,
+        "symbol": "PublicWorkspaceBrandingController",
+        "kind": "class",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            152
+          ]
+        },
+        "destination": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+          ],
+          "lines": []
+        },
+        "impact": [
+          "calls",
+          "initializers"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 21,
+        "symbol": "WorkspaceBrandingController",
+        "kind": "class",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            144
+          ]
+        },
+        "destination": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+          ],
+          "lines": []
+        },
+        "impact": [
+          "calls",
+          "initializers"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "framework-endpoint",
+            "changed": true,
+            "review": true
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 22,
+        "symbol": "WorkspaceBrandingService",
+        "kind": "class",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            62
+          ]
+        },
+        "destination": {
+          "paths": [],
+          "lines": []
+        },
+        "impact": [
+          "calls",
+          "initializers"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 23,
+        "symbol": "color",
+        "kind": "function",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            31
+          ]
+        },
+        "destination": {
+          "paths": [],
+          "lines": []
+        },
+        "impact": [
+          "conditions",
+          "returns",
+          "errors",
+          "calls",
+          "assignments",
+          "dynamicAccess",
+          "receiverAccess"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 24,
+        "symbol": "hostname",
+        "kind": "function",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            40
+          ]
+        },
+        "destination": {
+          "paths": [],
+          "lines": []
+        },
+        "impact": [
+          "conditions",
+          "returns",
+          "errors",
+          "calls",
+          "assignments",
+          "receiverAccess"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 25,
+        "symbol": "relativeLuminance",
+        "kind": "function",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            25
+          ]
+        },
+        "destination": {
+          "paths": [],
+          "lines": []
+        },
+        "impact": [
+          "conditions",
+          "returns",
+          "calls",
+          "assignments",
+          "dynamicAccess",
+          "receiverAccess"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 26,
+        "symbol": "safeLogo",
+        "kind": "function",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            50
+          ]
+        },
+        "destination": {
+          "paths": [],
+          "lines": []
+        },
+        "impact": [
+          "conditions",
+          "returns",
+          "errors",
+          "calls",
+          "assignments",
+          "receiverAccess"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 27,
+        "symbol": "module.exports",
+        "kind": "module",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [],
+          "lines": []
+        },
+        "destination": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            1,
+            2,
+            3
+          ]
+        },
+        "impact": [
+          "moduleBindings"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 28,
+        "symbol": "module.imports",
+        "kind": "module",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "destination": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+          ],
+          "lines": []
+        },
+        "impact": [
+          "moduleBindings"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": null,
+            "changed": false,
+            "review": false
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      },
+      {
+        "id": 29,
+        "symbol": "workspaceBrandingPlugin",
+        "kind": "variable",
+        "reason": "declaration-added-or-removed",
+        "source": {
+          "paths": [
+            "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+          ],
+          "lines": [
+            12
+          ]
+        },
+        "destination": {
+          "paths": [],
+          "lines": []
+        },
+        "impact": [
+          "conditions",
+          "returns",
+          "assignments"
+        ],
+        "contracts": [
+          {
+            "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          },
+          {
+            "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+            "surface": "module-export",
+            "changed": true,
+            "review": true
+          }
+        ],
+        "tests": {
+          "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+          "current": "não executado para este grupo"
+        },
+        "decision": "revisão necessária; sem equivalência aprovada",
+        "relocation": null
+      }
+    ],
+    "groupCount": 29,
+    "candidateCount": 4,
+    "qualification": "Current reconstruction, not proof of exact historic group identities. Group decisions are review-required."
+  }
+}

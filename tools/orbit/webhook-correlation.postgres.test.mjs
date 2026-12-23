@@ -1,0 +1,71 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {createRequire} from 'node:module';
+import {randomUUID,randomInt} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {mkdtempSync,mkdirSync,readFileSync,realpathSync,rmSync,readdirSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {tmpdir} from 'node:os';
+import {fileURLToPath} from 'node:url';
+
+const root=fileURLToPath(new URL('../..',import.meta.url));
+const app=resolve(root,'forge/app'),req=createRequire(join(app,'package.json'));
+process.env.TSX_TSCONFIG_PATH=join(app,'apps/api/tsconfig.json');
+req('tsx/cjs/api').register();
+const {Pool}=req('pg');
+const {PostgresWebhookStore}=req(join(app,'apps/api/src/infrastructure/webhook-store.ts'));
+const {IntegrationObservationCollector}=req(join(app,'apps/api/src/integration-observation-collector.ts'));
+const {beginIntegrationObservation}=req(join(app,'apps/api/src/plugins/integration-observation.ts'));
+
+test('isolated PostgreSQL correlates webhook claims and rejects stale callbacks and duplicate receipts', {timeout:60000}, async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'orbit-webhook-correlation-'));
+  const data=join(dir,'db'),socket=join(dir,'socket'),port=randomInt(20000,60000);
+  mkdirSync(socket);
+  const bin=process.env.ORBIT_TEST_PG16_BIN||execFileSync('pg_config',['--bindir'],{encoding:'utf8'}).trim();
+  const pg=(name,args)=>execFileSync(join(bin,name),args,{cwd:dir,env:{PATH:'/usr/bin:/bin',HOME:dir,LC_ALL:'C',TZ:'UTC'},encoding:'utf8',timeout:30000,stdio:'pipe'});
+  let pool,started=false;
+  try{
+    pg('initdb',['-D',data,'-U','fixture','-A','trust','--encoding=UTF8','--locale=C','--no-instructions','--no-sync']);
+    pg('pg_ctl',['-D',data,'-l',join(dir,'server.log'),'-w','-t','20','-o',`-k ${socket} -p ${port} -c listen_addresses='' -c unix_socket_permissions=0700 -c fsync=off`,'start']);
+    started=true;
+    pool=new Pool({host:socket,port,user:'fixture',database:'postgres',max:2,connectionTimeoutMillis:3000});
+    const db={query:async(sql,args=[])=> (await pool.query(sql,args)).rows,one:async(sql,args=[])=> (await pool.query(sql,args)).rows[0]??null};
+    const server=await db.one("SELECT current_setting('data_directory') AS dir,inet_server_addr() AS inet");
+    assert.equal(realpathSync(server.dir),realpathSync(data));assert.equal(server.inet,null);
+    await db.query('CREATE TABLE workspaces(id uuid PRIMARY KEY); CREATE TABLE users(id uuid PRIMARY KEY)');
+    for(const migration of ['146_orbit_webhooks.sql','147_plugin_webhook_events.sql','214_webhook_event_version.sql'])await db.query(readFileSync(join(app,'apps/api/sql/migrations',migration),'utf8'));
+    const dirSql=join(root,'packages/orbit-observability/sql/migrations');
+    const transportMigrations=readdirSync(dirSql).filter(name=>/^(331|332|333|338|339|340|341|342)_/.test(name)).sort();
+    for(const migration of transportMigrations)await db.query(readFileSync(join(dirSql,migration),'utf8'));
+    const legacy=randomUUID();
+    await db.query("INSERT INTO integration_transport_observations(id,component,method,attempt,observed_at,duration_ms,failed) VALUES($1,'webhooks','POST',1,now(),1,false)",[legacy]);
+    await db.query(readFileSync(join(dirSql,'343_webhook_operation_correlation.sql'),'utf8'));
+    assert.equal((await db.one('SELECT operation_id FROM integration_transport_observations WHERE id=$1',[legacy])).operation_id,null);
+    const workspace=randomUUID(),sub=randomUUID(),event=randomUUID(),delivery=randomUUID();
+    await db.query('INSERT INTO workspaces VALUES($1)',[workspace]);
+    await db.query("INSERT INTO webhook_subscriptions(id,workspace_id,endpoint,event_types,secret_ciphertext) VALUES($1,$2,'https://fixture.invalid',ARRAY['record.created'],'synthetic')",[sub,workspace]);
+    await db.query("INSERT INTO webhook_events(id,workspace_id,record_id,plugin_id,kind,state,revision,event_type) VALUES($1,$2,$3,'fixture','item','ready',1,'record.created')",[event,workspace,randomUUID()]);
+    await db.query('INSERT INTO webhook_deliveries(id,subscription_id,event_id) VALUES($1,$2,$3)',[delivery,sub,event]);
+    const store=new PostgresWebhookStore(db),collector=new IntegrationObservationCollector(db);
+    const [first]=await store.claim();assert.equal(first.id,delivery);assert.equal(first.attempt_count,1);
+    const finishFirst=beginIntegrationObservation(collector.record,'webhooks','POST',2,first.attempt_count,first.id);
+    await db.query("UPDATE webhook_deliveries SET updated_at=now()-interval '2 minutes' WHERE id=$1",[delivery]);
+    const [second]=await store.claim();assert.equal(second.id,delivery);assert.equal(second.attempt_count,2);
+    const finishSecond=beginIntegrationObservation(collector.record,'webhooks','POST',2,second.attempt_count,second.id);
+    await store.delivered(first.id,first.attempt_count);
+    assert.equal((await db.one('SELECT status FROM webhook_deliveries WHERE id=$1',[delivery])).status,'sending');
+    finishSecond(202,0,false);await store.delivered(second.id,second.attempt_count);
+    finishFirst(null,null,true);await store.failed(first.id,first.attempt_count,'pending',15,'TIMEOUT');
+    assert.equal((await db.one('SELECT status FROM webhook_deliveries WHERE id=$1',[delivery])).status,'delivered');
+    beginIntegrationObservation(collector.record,'webhooks','POST',2,second.attempt_count,second.id)(202,0,false);
+    await collector.flush();
+    const rows=await db.query('SELECT attempt,failed FROM integration_transport_observations WHERE operation_id=$1 ORDER BY attempt',[delivery]);
+    assert.deepEqual(rows,[{attempt:1,failed:true},{attempt:2,failed:false}]);
+    assert.equal((await db.one('SELECT count(*)::int AS count FROM integration_transport_observations')).count,3);
+    await collector.onModuleDestroy();
+  }finally{
+    await pool?.end();
+    if(started)pg('pg_ctl',['-D',data,'-m','fast','-w','stop']);
+    rmSync(dir,{recursive:true,force:true});
+  }
+});

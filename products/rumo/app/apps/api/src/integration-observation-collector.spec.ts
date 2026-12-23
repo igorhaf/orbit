@@ -298,3 +298,23 @@ test('retention never replays an expired backlog beyond the prune limit or betwe
     await rm(directory,{recursive:true,force:true});
   }
 });
+
+test('webhook delivery correlation survives buffering and preserves transport receipts before migration',async()=>{
+  const operationId=randomUUID(),queries:string[]=[],payloads:IntegrationObservation[][]=[];
+  const collector=new IntegrationObservationCollector({query:async(sql:string,args?:unknown[])=>{
+    if(sql.startsWith('INSERT INTO integration_transport_observations')){
+      queries.push(sql);payloads.push(JSON.parse(String(args?.[0])));
+      if(sql.includes('attempt,operation_id,'))throw Object.assign(new Error('column operation_id does not exist'),{code:'42703'});
+    }
+    return [];
+  }});
+  const first=beginIntegrationObservation(collector.record,'webhooks','POST',2,1,operationId);
+  const second=beginIntegrationObservation(collector.record,'webhooks','POST',2,2,operationId);
+  second(202,0,false);first(null,null,true);first(202,0,false);
+  beginIntegrationObservation(collector.record,'trello','GET',0,1,operationId)(200,0,false);
+  await collector.flush();
+  assert.equal(queries.length,2);assert.ok(queries[0].includes('attempt,operation_id,'));assert.ok(!queries[1].includes('attempt,operation_id,'));
+  assert.deepEqual(payloads[0],payloads[1]);assert.deepEqual(payloads[1].map(event=>[event.operationId,event.attempt,event.failed]),[[operationId,2,false],[operationId,1,true]]);
+  assert.equal(collector.stats().dropped,1);
+  await collector.onModuleDestroy();
+});

@@ -3861,6 +3861,37 @@
           "Data Doc/GOAL_003_MODULAR_V4/P05_RELATORIO.md"
         ],
         "remaining": "Catálogos dev/prod stale também por P02; revisão de integração global em etapas próprias."
+      },
+      {
+        "goal": "P06",
+        "status": "PARCIAL",
+        "evidence": [
+          "Data Doc/GOAL_003_MODULAR_V4/P06_RECONSTRUCAO.json",
+          "Data Doc/GOAL_003_MODULAR_V4/P06_RELATORIO.md"
+        ],
+        "remaining": "Recuperar snapshot de destino e lista histórica completa; provar correspondência e revisar cada grupo."
+      },
+      {
+        "goal": "P08",
+        "status": "PARCIAL",
+        "scope": "R12: callback webhook condicionado à tentativa e UUID registrado em PostgreSQL isolado; Forge encerra confirmações de turno ambíguas. R13: janelas sobrepostas/desconhecidas e recursos agregados comprovados em fixtures.",
+        "evidence": [
+          "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json",
+          "Data Doc/GOAL_003_MODULAR_V4/P08_RELATORIO.md"
+        ],
+        "remaining": "Propagação autorizada de run/operação nos transportes restantes e contrato OAM; migração real somente após autorização, revisão KR/DSR e propriedade dos hosts."
+      },
+      {
+        "revision": "2026-12-23-v4",
+        "updatedAt": "2026-12-23T21:23:02Z",
+        "goal": "P12",
+        "status": "PARCIAL",
+        "scope": "R18; consulta OAM read-only de gateways/Cloudflared e fixtures locais, sem efeitos externos.",
+        "evidence": [
+          "Data Doc/GOAL_003_MODULAR_V4/P12_EVIDENCE.json",
+          "Data Doc/GOAL_003_MODULAR_V4/P12_RELATORIO.md"
+        ],
+        "remaining": "OAM não tem amostras de componente/conexão na janela; fixture PostgreSQL falha na conexão SCRAM porque a senha não é string. Repetir com observação operacional autorizada e setup isolado válido."
       }
     ]
   }

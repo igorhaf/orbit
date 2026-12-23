@@ -2441,3 +2441,18 @@ TypeScript resolve aliases e exports próprios com leitura restrita por snapshot
 ### 2026-12-23 — P05 efeitos e contratos (DA)
 
 Ordem de inicialização entre declarações, acessos dinâmicos, efeitos de receptor e limites de namespaces observados com revisão explícita. Fixtures controladas demonstraram a mudança de comportamento, incluindo inicializadores de módulo/classe e receptores. 85 testes passaram e o validador local do Forge aceitou os contadores de aliases, efeitos de assinatura e ciclo+limite. Quatro registros KR compartilhados conciliados. Catálogos funcionais dev/prod aguardam P02; o requisito global 32 continua com as etapas seguintes. Ver GOAL_003_MODULAR_V4/P05_RELATORIO.md e P05_EVIDENCE.json.
+
+
+### 2026-12-23 — P06 identidade visual parcial
+
+O recorte atual contra d2c63cd9 produziu 29 grupos e quatro candidatos, detalhados em GOAL_003_MODULAR_V4/P06_RECONSTRUCAO.json. O recibo histórico tem detalhes truncados e não registra os hashes do destino, impossibilitando provar a correspondência individual. P06 requer recuperação do snapshot/recibo completo e revisão por grupo.
+
+
+### 2026-12-23 — P08 correlação assíncrona parcial
+
+Callbacks de webhooks passam a exigir a tentativa vigente e recibos guardam UUID da entrega com deduplicação pelo par operação/tentativa em PostgreSQL isolado. Forge encerra confirmação de turno inválida e invalida atribuição individual de CPU/RSS quando RPC perde confirmação. Core 1.19.319 e Observability 1.0.71 projetados. A migração 343 não foi aplicada aos bancos operacionais. R12 permanece parcial pelos vínculos de execução/transportes restantes e contrato OAM; R13 demonstrado nos cenários locais. Ver GOAL_003_MODULAR_V4/P08_RELATORIO.md, P08_EVIDENCE.json e P08_DSR_PROPOSTA.json.
+
+
+### 2026-12-23 — P12 observabilidade de gateways parcial
+
+Consulta OAM autorizada de 24 horas confirmou quatro fontes disponíveis, mas zero amostras de componente e zero conexões; ausência de observação não é saúde. O preflight local não substitui probe de gateway/túnel. Fixtures de Cloudflared são sintéticas; uma integração PostgreSQL falhou por senha cliente não textual. Sem túneis, publicação ou mudanças DNS. Retomar com amostras OAM atuais autorizadas e configuração de senha válida para PostgreSQL isolado. Evidências: `GOAL_003_MODULAR_V4/P12_EVIDENCE.json`.

@@ -1,6 +1,6 @@
 {
   "name": "@orbit/observability-source",
-  "version": "1.0.70",
+  "version": "1.0.71",
   "private": true,
   "description": "Optional read-only product telemetry adapters for the Forge OAM.",
   "files": [
@@ -127,6 +127,10 @@
       {
         "source": "sql/migrations/342_semantic_gateway_observations.sql",
         "target": "apps/api/sql/migrations/342_semantic_gateway_observations.sql"
+      },
+      {
+        "source": "sql/migrations/343_webhook_operation_correlation.sql",
+        "target": "apps/api/sql/migrations/343_webhook_operation_correlation.sql"
       },
       {
         "source": "src/browser-resource-meter.ts",
