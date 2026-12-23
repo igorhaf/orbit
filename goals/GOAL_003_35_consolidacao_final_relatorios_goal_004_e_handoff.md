@@ -14,11 +14,11 @@ Confirmar seleção do modelo/esforço efetivos antes de editar; se divergentes,
 Consolidar ledger e evidências, executar checks finais determinísticos após eventuais correções do G34, compor os dois relatórios oficiais e documentação afetada sem repetir logs. Fechar estados honestos, sem promoção real compulsória. Consolidar também as evidências N01–N22, Goal → branch → release, biblioteca/admin, conciliação por engenharia reversa e Forge/Core.
 
 ### Skills locais
-- .agents/skills/orbita-evidence/SKILL.md
-- .agents/skills/orbita-docs/SKILL.md
+- skills/orbita-evidence/SKILL.md
+- skills/orbita-docs/SKILL.md
 
-## Ajuste V3 e reuso da retomada
-Reconciliar GOAL 002 (relatório de consolidação GOAL 001) sem substituir histórico; GOAL 004 desta entrega tem escopo V3 e deve usar nome não colidente com GOAL 004 anterior de Cards. Gerar relatório mesmo se parcial; somente declarar conclusão se P01–P16, G01–G34 e critérios de cobertura aplicáveis estiverem validados e atuais.
+## Ajuste V4 e reuso da retomada
+Reconciliar GOAL 002 (relatório de consolidação GOAL 001) sem substituir histórico; GOAL 004 desta entrega tem escopo V4 e deve usar nome não colidente com GOAL 004 anterior de Cards. Gerar relatório mesmo se parcial; somente declarar conclusão se P01–P16, G01–G34 e critérios de cobertura aplicáveis estiverem validados e atuais.
 
 ## Implementação e requisitos
 ## 33. Documentação obrigatória e retorno do GOAL 004
@@ -29,7 +29,7 @@ Produzir dois artefatos Markdown complementares:
 
 ### 33.1. Relatório técnico integral
 
-Arquivo: Data Doc/GOAL_004_V3_RELATORIO_TECNICO.md
+Arquivo: Data Doc/GOAL_004_V4_RELATORIO_TECNICO.md
 
 Conteúdo suficiente para manutenção e reprodução:
 1. Baseline inicial e final por repositório/componente/ambiente, branches, commit, tag/release, worktrees e estado local.
@@ -50,7 +50,7 @@ Gerar um registro estruturado de requisitos e evidências (JSON no diretório ca
 
 ### 33.2. Relatório executivo de sincronização para ChatGPT
 
-Arquivo: Data Doc/GOAL_004_V3_RESUMO_EXECUTIVO.md
+Arquivo: Data Doc/GOAL_004_V4_RESUMO_EXECUTIVO.md
 
 Este será o arquivo preferencial para compartilhar no ChatGPT. Deve ser autocontido, compacto mas detalhado o suficiente para decidir as próximas ações, idealmente entre 1.500 e 2.500 palavras e sem catálogos de símbolos/logs. Incluir obrigatoriamente:
 - baseline e estado final real;
@@ -80,7 +80,7 @@ Não despejar o relatório técnico no chat. Não utilizar tokens de saída para
 O Goal estará efetivamente concluído quando as responsabilidades aplicáveis estiverem implementadas, interligadas e verificadas, as funcionalidades anteriores preservadas, os ambientes candidatos isolados utilizáveis, os fluxos determinísticos disponíveis, as telas refletindo dados reais, a matriz de aceite registrada e a documentação sincronizada. Conexões externas e promoções que dependam de autorização ou credenciais ausentes devem permanecer explicitamente bloqueadas, com preparação validada e passos restantes verificáveis, não como falsas conclusões.
 Fechar somente após validação dos requisitos aplicáveis e documentação consolidada. A execução única foi substituída por programa modular; não mascarar bloqueios.
 
-## Como testar (obrigatório antes de retornar ao Principal)
+## Como testar (obrigatório antes de encerrar a etapa)
 Preparar ambiente/worktree DEV isolado e dados autorizados. Identificar os comandos de teste **reais** do repo (package scripts, Makefile, CLI, CI etc.); não inventar comandos nem fingir execução. Inspecionar status Git e baseline antes/depois. Rodar os testes afetados, positivos/negativos e integração pertinente; registrar comandos, saídas resumidas, links de evidência e estado real. Se integração depende de Goal posterior, provar contrato/fixture agora e registrar responsável específico, sem declarar validação operacional. Interromper em falha relevante; preservar trabalhos locais.
 
 | ID | Cenário | Resultado esperado |
@@ -98,13 +98,19 @@ Fornecer no relatório caminho/menu/rota ou comando real, pré-condições, aç�
 Ver a matriz; registrar cada ID listado no manifesto, sem repetir evidência atual. Se dependência bloqueada, relatório parcial com critério e causa.
 
 ## Entrega e checkpoint
-Atualizar documentação anterior e complementar em Data Doc/, sem perda de histórico; registrar alteração, decisões, regras de negócio, impactos, testes, resultados, pendências/limitações e referências Git. Salvar Data Doc/GOAL_003_MODULAR_V3/G35_RELATORIO.md e G35_CHECKPOINT.json na mesma pasta, com schema do roadmap; informar arquivos criados/alterados. Registrar branch filha/candidato quando houver mudança e autorização (antes de existir GRG/release, apenas candidato local; não inventar release). Não promover PROD sem aprovação. Testar comportamento e preservar continuidade das entregas. Se já implementado e validado, registrar reuso comprovável em vez de refazer.
+Atualizar documentação anterior e complementar em Data Doc/, sem perda de histórico; registrar alteração, decisões, regras de negócio, impactos, testes, resultados, pendências/limitações e referências Git. Salvar Data Doc/GOAL_003_MODULAR_V4/G35_RELATORIO.md e G35_CHECKPOINT.json na mesma pasta, com schema do roadmap; informar arquivos criados/alterados. Registrar branch filha/candidato quando houver mudança e autorização (antes de existir GRG/release, apenas candidato local; não inventar release). Não promover PROD sem aprovação. Testar comportamento e preservar continuidade das entregas. Se já implementado e validado, registrar reuso comprovável em vez de refazer.
 
 
-## PARADA OBRIGATÓRIA — retorno ao Principal
+## Checkpoint e verificação pelo operador (obrigatórios)
 
-**PARAR. Não iniciar outro Goal.**
-Retomar `GOAL_003_PRINCIPAL.md` em **GPT-6 Luna / High / Standard**, com checkpoint e relatório.
-Próxima etapa de prioridade nominal: nenhuma; revisar o encerramento. O Principal calcula a próxima elegível considerando dependências e bloqueios; não despachar automaticamente. Se erro, manter o mesmo ID, registrar o bloqueio e solicitar aprovação antes do escalonamento.
+Além das provas executadas, preencher `verification` no checkpoint conforme `roadmap/checkpoint.schema.json`: para cada comportamento alterado indicar **modo**, título, URL/rota/menu ou comando real, pré-condições, passos numerados reproduzíveis, resultado esperado, resultado observado (ou não executado), estado e referência de evidência, com vínculo aos critérios. Incluir instruções de teste manual/visual quando a interface existir e for autorizada; se não existir, indicar como checar por CLI/API e limitação. Na retomada P não inspecionar UI manualmente nem produzir efeitos reais; oferecer checagem read-only/funcional autorizada, fixture ou indicação de bloqueio. Não inventar rota, comando, PASS ou tela. Atualizar Data Doc/ e checkpoint antes de gerar o handoff. Para cada cenário, possibilitar ao operador checar com segurança o resultado em DEV ou por leitura de evidências. 
 
-**Modelo: GPT-6 Luna | Esforço: High | Standard.**
+## PARADA OBRIGATÓRIA — despacho direto e retomada
+
+Após salvar relatório e checkpoint V4, executar, no pacote:
+```bash
+python3 scripts/dispatch.py finish --checkpoints "<REPO>/Data Doc/GOAL_003_MODULAR_V4" --goal G35
+```
+O script valida o checkpoint declarado, gera `G35_COMO_TESTAR.md` e `DESPACHO_ATUAL.json` com próximo Goal **realmente elegível**, ID/versão exata do modelo, esforço, velocidade e arquivo. A prioridade nominal prevista é nenhum, não autorização. Mostrar o resultado e o link/caminho do roteiro, com pelo menos a checagem principal (ação, resultado esperado, resultado observado). Se houver bloqueio/erro, não mascará-lo. **PARAR** e pedir ao operador seleção da configuração indicada e retomada ("continuar"/despausar). Não iniciar outra etapa. Não exigir uma troca intermediária para Luna; o próximo modelo continuará o Principal somente para ler despacho e validar a autorização. Se o cliente não expuser modelo efetivo, retomada é atestado manual do operador, não detecção automática. Se houver divergência, não executar.
+ 
+**Modelo desta etapa: GPT-6 Luna | Esforço: High | Standard.**

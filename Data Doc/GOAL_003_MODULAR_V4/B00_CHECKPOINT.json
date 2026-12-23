@@ -1,0 +1,132 @@
+{
+  "goal": "B00",
+  "status": "validado",
+  "model": "GPT-6 Luna",
+  "effort": "High",
+  "baseline": [
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "24b08076219908f3bdfa3a705bb838aa6cc5b319",
+      "environment": "main local; working tree com 88 caminhos previamente modificados; sem checkout/reset",
+      "tag": null
+    }
+  ],
+  "report": "Data Doc/GOAL_003_MODULAR_V4/B00_RELATORIO.md",
+  "evidence": [
+    "bootstrap check: 115 arquivos íntegros, incluindo skills visíveis",
+    "roadmap validate: 52 etapas e 111 critérios",
+    "test_roadmap: 11 testes aprovados, incluindo término do status com dependências de revisão compartilhadas",
+    "test_dispatch: 9 testes aprovados; fixture restaura somente ausente e preserva divergente",
+    "dispatch B00 autorizado com ticket 4c0e56c4240193d77dc0ff5e8046021430aad2e7aac1072bb52c07ebf1a8a74f"
+  ],
+  "tests": [
+    {
+      "id": "B01",
+      "status": "pass",
+      "evidence": "python3 scripts/bootstrap.py check: exit 0, 115 arquivos íntegros; scripts/test_dispatch.py cobre restore temporário e preservação de divergência",
+      "type": "fixture"
+    },
+    {
+      "id": "B02",
+      "status": "pass",
+      "evidence": "python3 scripts/roadmap.py validate: exit 0; python3 scripts/test_roadmap.py: 11 testes OK, incluindo test_status_terminates_with_shared_review_dependencies",
+      "type": "fixture"
+    },
+    {
+      "id": "B03",
+      "status": "pass",
+      "evidence": "python3 scripts/test_dispatch.py: 9 testes OK; despacho B00 real autorizado com ticket registrado",
+      "type": "fixture"
+    }
+  ],
+  "files": [
+    "Data Doc/GOAL_003_MODULAR_V4/B00_RELATORIO.md",
+    "Data Doc/GOAL_003_MODULAR_V4/B00_CHECKPOINT.json",
+    "Data Doc/GOAL_003_MODULAR_V4/B00_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_MODULAR_V4/DESPACHO_ATUAL.json",
+    "Data Doc/PROGRESS.md",
+    "scripts/roadmap.py",
+    "scripts/test_roadmap.py",
+    "roadmap/PACKAGE_FILES.json"
+  ],
+  "blockers": [],
+  "branch_release": null,
+  "usage": {
+    "type": "unavailable",
+    "source": "Cliente não forneceu contagens de tokens ou créditos observados; nenhum custo foi inferido."
+  },
+  "next": "P01",
+  "revision": "2026-12-23-v4",
+  "contract_sha256": "476d05d04445a9a7bc5217433c905b0247e2db8ff48d9f02dcd9e292582471b6",
+  "input_fingerprint": "beb9deb4d23ccf7b49017ee078c2578e2eedbb8f2ea5da676157eac283310bba",
+  "reused_from": [],
+  "verification": [
+    {
+      "title": "Integridade do pacote e skills visíveis",
+      "mode": "cli",
+      "location": "raiz V4: scripts/bootstrap.py",
+      "preconditions": [
+        "Executar na raiz onde roadmap/PACKAGE_FILES.json identifica o pacote V4.",
+        "Python 3 disponível; nenhuma instalação de skill necessária."
+      ],
+      "steps": [
+        "Rodar python3 scripts/bootstrap.py check.",
+        "Conferir exit 0 e a contagem de 115 arquivos íntegros, incluindo skills visíveis.",
+        "Em fixture isolada, rodar python3 scripts/test_dispatch.py para conferir restauração apenas de arquivo ausente e preservação do divergente."
+      ],
+      "expected": "Pacote sem ausências/divergências; fixture de restauração não sobrescreve arquivo divergente.",
+      "observed": "Bootstrap exit 0 com 115 arquivos íntegros; a suíte dispatch concluiu 9 testes OK e exibiu restauração/preservação no fixture temporário.",
+      "status": "pass",
+      "evidence": "Saída observada nesta execução; scripts/test_dispatch.py, teste test_restore_only_missing.",
+      "criteria": [
+        "B01"
+      ]
+    },
+    {
+      "title": "Estrutura e testes determinísticos offline",
+      "mode": "cli",
+      "location": "raiz V4: scripts/roadmap.py e suítes scripts/test_roadmap.py / scripts/test_dispatch.py",
+      "preconditions": [
+        "Python 3 disponível.",
+        "Working tree e banco do produto não são usados pelas fixtures de teste."
+      ],
+      "steps": [
+        "Rodar python3 scripts/roadmap.py validate.",
+        "Rodar python3 scripts/test_roadmap.py.",
+        "Rodar python3 scripts/test_dispatch.py.",
+        "Conferir os códigos de saída e as contagens de testes."
+      ],
+      "expected": "Validação estrutural exit 0 com 52 etapas/111 critérios; 11 testes de roadmap e 9 de dispatch aprovados.",
+      "observed": "Todos os comandos saíram com código 0; validação reportou 52/111, roadmap 11 testes OK e dispatch 9 testes OK. A fixture nova reproduziu status completo em ~0,03 s.",
+      "status": "pass",
+      "evidence": "Saídas locais observadas; teste de status em scripts/test_roadmap.py; testes são fixtures determinísticas, não validação do produto.",
+      "criteria": [
+        "B02",
+        "B03"
+      ]
+    },
+    {
+      "title": "Preservação de histórico e checkpoint V4",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_MODULAR_V4/ e Data Doc/PROGRESS.md",
+      "preconditions": [
+        "Manter os arquivos preexistentes e as alterações locais do working tree.",
+        "Não copiar checkpoints de versão anterior como status V4."
+      ],
+      "steps": [
+        "Conferir B00_RELATORIO.md, B00_CHECKPOINT.json e este roteiro.",
+        "Conferir que Data Doc/PROGRESS.md recebeu somente uma entrada aditiva.",
+        "Executar dispatch.py finish apenas depois de gravar este checkpoint."
+      ],
+      "expected": "Registro B00 completo; históricos anteriores preservados e finish calcula próximo despacho sem executar P01.",
+      "observed": "Nenhum diretório de checkpoints V1–V3 foi encontrado em Data Doc/; não houve cópia de estado. Checkpoint e relatório B00 atualizados após a correção. Finish validou B00 e gerou despacho/roteiro P01, sem executar P01.",
+      "status": "pass",
+      "evidence": "Busca local por diretórios V1/V2/V3; checkpoint e relatório B00; saída de dispatch.py finish.",
+      "criteria": [
+        "B03"
+      ]
+    }
+  ],
+  "model_id": "gpt-6-luna",
+  "speed": "Standard"
+}

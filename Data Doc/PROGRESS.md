@@ -2501,3 +2501,12 @@ A gravação da configuração de revisão retornava HTTP 400. Após o ajuste no
 ## 2026-12-22 — Goal 001 · Seleção de registros no contexto
 
 O cartão de revisão de código passou a incluir o plugin de IA depois do HTTP 409. O HTTP 400 seguinte foi reproduzido na preparação de candidatos. A correção no Core foi projetada em quatro ambientes. Ver [análise](GOAL_001_RECORD_SELECTION_EVIDENCE.json), [validação](GOAL_001_RECORD_SELECTION_ACTIVATION.json) e [conciliação](GOAL_001_RECORD_SELECTION_KR_RECEIPT.json).
+
+## 2026-12-23 — GOAL 003 Modular V4 · B00 preparação
+
+Validado o pacote V4 local: 115 arquivos íntegros, 52 etapas e 111 critérios. As suítes determinísticas de roadmap (11 testes) e dispatch (9 testes) passaram. A travessia de dependências no status foi corrigida para terminar sobre caminhos compartilhados, com fixture de regressão e hashes reconciliados no índice do pacote. Nenhum diretório de checkpoints V1–V3 foi localizado em `Data Doc/`; nenhum status histórico foi copiado. O checkpoint e o roteiro B00 estão em `GOAL_003_MODULAR_V4/`. Isso valida a estrutura/orquestração, não o produto. Próxima prioridade após `dispatch.py finish`: P01, sob retomada explícita e configuração do despacho.
+
+
+## 2026-12-23 — GOAL 003 Modular V4 · P01
+
+O plano OKE inicial encontrou três fontes obsoletas em dois grupos: dois arquivos de `shared/integrated-run-result` e um README em `shared/knowledge-reconciliation`. P01 tratou somente o primeiro grupo; após a conciliação, 28 registros ficaram atuais, um permanece obsoleto (README) e zero grupos estão indisponíveis. Preservada a revisão KR 37 e criada a revisão 38, digest `bc1772aa0fbdca4662c162ca68b1ce4cf7d627cd93a359e740824da2e17241af`, com os 16 enunciados anteriores e hashes atuais de 22 fontes. O teste `node --test tools/orbit/architecture/integrated-evidence.test.mjs` passou 25/25. O recibo assistido continua limitado: houve emissão de `context.describe`, uma entrega não verificada e nenhuma resposta de `knowledge.search`. Relatório/checkpoint P01 em `GOAL_003_MODULAR_V4/`; sem alteração de comportamento de produto.

@@ -1,6 +1,6 @@
 {
-  "program": "GOAL 003 — execução modular V3",
-  "revision": "2026-12-23",
+  "program": "GOAL 003 — execução modular V4",
+  "revision": "2026-12-23-v4",
   "source_sha256": "45fc33b5b52b9dbe64694b40fb40239d90f6aef66ff11798c07ee98948122dd2",
   "source": "Texto colado(1).txt",
   "principal": {
@@ -12,12 +12,56 @@
   },
   "goals": [
     {
+      "id": "B00",
+      "title": "Preparar, reparar e validar o pacote completo e a continuidade",
+      "family": "Luna",
+      "effort": "High",
+      "profile": "agents/automacao.md",
+      "dependencies": [],
+      "review_dependencies": [],
+      "requirements": [
+        "V4:bootstrap"
+      ],
+      "tests": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "rationale": "Verificação de arquivos, SHA, schema, fixtures e fluxo são tarefas determinísticas locais.",
+      "fallback": "GPT-6.2 Sol / Medium",
+      "source_key": "B00",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_B00_preparacao_e_validacao_do_pacote.md",
+      "reference_credits": 0.625,
+      "skills": [
+        "skills/orbita-baseline/SKILL.md",
+        "skills/orbita-orchestrator/SKILL.md",
+        "skills/orbita-evidence/SKILL.md"
+      ],
+      "track": "preparacao",
+      "handoff": "direct_verified_manual_resume",
+      "next": "P01",
+      "next_target": {
+        "id": "P01",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard",
+        "file": "goals/GOAL_001_P01_retomada.md"
+      },
+      "stop": true
+    },
+    {
       "id": "P01",
       "title": "Conciliar o registro pendente",
       "family": "Luna",
       "effort": "High",
       "profile": "agents/automacao.md",
-      "dependencies": [],
+      "dependencies": [
+        "B00"
+      ],
       "review_dependencies": [],
       "requirements": [
         "GOAL001:P01"
@@ -35,27 +79,23 @@
       "file": "goals/GOAL_001_P01_retomada.md",
       "reference_credits": 0.625,
       "skills": [
-        ".agents/skills/orbita-retomada/SKILL.md",
-        ".agents/skills/orbita-baseline/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md",
-        ".agents/skills/orbita-docs/SKILL.md"
+        "skills/orbita-retomada/SKILL.md",
+        "skills/orbita-baseline/SKILL.md",
+        "skills/orbita-evidence/SKILL.md",
+        "skills/orbita-docs/SKILL.md"
       ],
       "track": "retomada",
       "next": "P02",
       "next_target": {
         "id": "P02",
         "model": "GPT-6.1 Terra",
+        "model_id": "gpt-6.1-terra",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_001_P02_retomada.md"
       },
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      }
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "id": "P02",
@@ -83,28 +123,24 @@
       "file": "goals/GOAL_001_P02_retomada.md",
       "reference_credits": 5.625,
       "skills": [
-        ".agents/skills/orbita-retomada/SKILL.md",
-        ".agents/skills/orbita-context/SKILL.md",
-        ".agents/skills/orbita-contracts/SKILL.md",
-        ".agents/skills/orbita-security/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md"
+        "skills/orbita-retomada/SKILL.md",
+        "skills/orbita-context/SKILL.md",
+        "skills/orbita-contracts/SKILL.md",
+        "skills/orbita-security/SKILL.md",
+        "skills/orbita-evidence/SKILL.md"
       ],
       "track": "retomada",
       "next": "P03",
       "next_target": {
         "id": "P03",
         "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_001_P03_retomada.md"
       },
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      }
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "id": "P03",
@@ -131,28 +167,24 @@
       "file": "goals/GOAL_001_P03_retomada.md",
       "reference_credits": 0.625,
       "skills": [
-        ".agents/skills/orbita-retomada/SKILL.md",
-        ".agents/skills/orbita-context/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md",
-        ".agents/skills/orbita-observability/SKILL.md",
-        ".agents/skills/orbita-security/SKILL.md"
+        "skills/orbita-retomada/SKILL.md",
+        "skills/orbita-context/SKILL.md",
+        "skills/orbita-evidence/SKILL.md",
+        "skills/orbita-observability/SKILL.md",
+        "skills/orbita-security/SKILL.md"
       ],
       "track": "retomada",
       "next": "P04",
       "next_target": {
         "id": "P04",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "Medium",
+        "speed": "Standard",
         "file": "goals/GOAL_001_P04_retomada.md"
       },
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      }
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "id": "P04",
@@ -180,27 +212,23 @@
       "file": "goals/GOAL_001_P04_retomada.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-retomada/SKILL.md",
-        ".agents/skills/orbita-contracts/SKILL.md",
-        ".agents/skills/orbita-reverse-engineering/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md"
+        "skills/orbita-retomada/SKILL.md",
+        "skills/orbita-contracts/SKILL.md",
+        "skills/orbita-reverse-engineering/SKILL.md",
+        "skills/orbita-evidence/SKILL.md"
       ],
       "track": "retomada",
       "next": "P05",
       "next_target": {
         "id": "P05",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_001_P05_retomada.md"
       },
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      }
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "id": "P05",
@@ -228,27 +256,23 @@
       "file": "goals/GOAL_001_P05_retomada.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-retomada/SKILL.md",
-        ".agents/skills/orbita-contracts/SKILL.md",
-        ".agents/skills/orbita-reverse-engineering/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md"
+        "skills/orbita-retomada/SKILL.md",
+        "skills/orbita-contracts/SKILL.md",
+        "skills/orbita-reverse-engineering/SKILL.md",
+        "skills/orbita-evidence/SKILL.md"
       ],
       "track": "retomada",
       "next": "P06",
       "next_target": {
         "id": "P06",
         "model": "GPT-6.1 Terra",
+        "model_id": "gpt-6.1-terra",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_001_P06_retomada.md"
       },
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      }
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "id": "P06",
@@ -275,27 +299,23 @@
       "file": "goals/GOAL_001_P06_retomada.md",
       "reference_credits": 5.625,
       "skills": [
-        ".agents/skills/orbita-retomada/SKILL.md",
-        ".agents/skills/orbita-reverse-engineering/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md",
-        ".agents/skills/orbita-docs/SKILL.md"
+        "skills/orbita-retomada/SKILL.md",
+        "skills/orbita-reverse-engineering/SKILL.md",
+        "skills/orbita-evidence/SKILL.md",
+        "skills/orbita-docs/SKILL.md"
       ],
       "track": "retomada",
       "next": "P07",
       "next_target": {
         "id": "P07",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_001_P07_retomada.md"
       },
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      }
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "id": "P07",
@@ -322,28 +342,24 @@
       "file": "goals/GOAL_001_P07_retomada.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-retomada/SKILL.md",
-        ".agents/skills/orbita-contracts/SKILL.md",
-        ".agents/skills/orbita-git-release/SKILL.md",
-        ".agents/skills/orbita-forge-boundary/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md"
+        "skills/orbita-retomada/SKILL.md",
+        "skills/orbita-contracts/SKILL.md",
+        "skills/orbita-git-release/SKILL.md",
+        "skills/orbita-forge-boundary/SKILL.md",
+        "skills/orbita-evidence/SKILL.md"
       ],
       "track": "retomada",
       "next": "P08",
       "next_target": {
         "id": "P08",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "Medium",
+        "speed": "Standard",
         "file": "goals/GOAL_001_P08_retomada.md"
       },
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      }
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "id": "P08",
@@ -371,27 +387,23 @@
       "file": "goals/GOAL_001_P08_retomada.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-retomada/SKILL.md",
-        ".agents/skills/orbita-observability/SKILL.md",
-        ".agents/skills/orbita-contracts/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md"
+        "skills/orbita-retomada/SKILL.md",
+        "skills/orbita-observability/SKILL.md",
+        "skills/orbita-contracts/SKILL.md",
+        "skills/orbita-evidence/SKILL.md"
       ],
       "track": "retomada",
       "next": "P09",
       "next_target": {
         "id": "P09",
         "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_001_P09_retomada.md"
       },
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      }
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "id": "P09",
@@ -418,26 +430,22 @@
       "file": "goals/GOAL_001_P09_retomada.md",
       "reference_credits": 0.625,
       "skills": [
-        ".agents/skills/orbita-retomada/SKILL.md",
-        ".agents/skills/orbita-observability/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md"
+        "skills/orbita-retomada/SKILL.md",
+        "skills/orbita-observability/SKILL.md",
+        "skills/orbita-evidence/SKILL.md"
       ],
       "track": "retomada",
       "next": "P10",
       "next_target": {
         "id": "P10",
         "model": "GPT-6.1 Terra",
+        "model_id": "gpt-6.1-terra",
         "effort": "Medium",
+        "speed": "Standard",
         "file": "goals/GOAL_001_P10_retomada.md"
       },
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      }
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "id": "P10",
@@ -465,27 +473,23 @@
       "file": "goals/GOAL_001_P10_retomada.md",
       "reference_credits": 5.625,
       "skills": [
-        ".agents/skills/orbita-retomada/SKILL.md",
-        ".agents/skills/orbita-observability/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md",
-        ".agents/skills/orbita-security/SKILL.md"
+        "skills/orbita-retomada/SKILL.md",
+        "skills/orbita-observability/SKILL.md",
+        "skills/orbita-evidence/SKILL.md",
+        "skills/orbita-security/SKILL.md"
       ],
       "track": "retomada",
       "next": "P11",
       "next_target": {
         "id": "P11",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "Medium",
+        "speed": "Standard",
         "file": "goals/GOAL_001_P11_retomada.md"
       },
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      }
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "id": "P11",
@@ -512,27 +516,23 @@
       "file": "goals/GOAL_001_P11_retomada.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-retomada/SKILL.md",
-        ".agents/skills/orbita-observability/SKILL.md",
-        ".agents/skills/orbita-security/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md"
+        "skills/orbita-retomada/SKILL.md",
+        "skills/orbita-observability/SKILL.md",
+        "skills/orbita-security/SKILL.md",
+        "skills/orbita-evidence/SKILL.md"
       ],
       "track": "retomada",
       "next": "P12",
       "next_target": {
         "id": "P12",
         "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_001_P12_retomada.md"
       },
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      }
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "id": "P12",
@@ -559,27 +559,23 @@
       "file": "goals/GOAL_001_P12_retomada.md",
       "reference_credits": 0.625,
       "skills": [
-        ".agents/skills/orbita-retomada/SKILL.md",
-        ".agents/skills/orbita-observability/SKILL.md",
-        ".agents/skills/orbita-security/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md"
+        "skills/orbita-retomada/SKILL.md",
+        "skills/orbita-observability/SKILL.md",
+        "skills/orbita-security/SKILL.md",
+        "skills/orbita-evidence/SKILL.md"
       ],
       "track": "retomada",
       "next": "P13",
       "next_target": {
         "id": "P13",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_001_P13_retomada.md"
       },
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      }
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "id": "P13",
@@ -606,28 +602,24 @@
       "file": "goals/GOAL_001_P13_retomada.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-retomada/SKILL.md",
-        ".agents/skills/orbita-security/SKILL.md",
-        ".agents/skills/orbita-contracts/SKILL.md",
-        ".agents/skills/orbita-observability/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md"
+        "skills/orbita-retomada/SKILL.md",
+        "skills/orbita-security/SKILL.md",
+        "skills/orbita-contracts/SKILL.md",
+        "skills/orbita-observability/SKILL.md",
+        "skills/orbita-evidence/SKILL.md"
       ],
       "track": "retomada",
       "next": "P14",
       "next_target": {
         "id": "P14",
         "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_001_P14_retomada.md"
       },
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      }
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "id": "P14",
@@ -654,27 +646,23 @@
       "file": "goals/GOAL_001_P14_retomada.md",
       "reference_credits": 0.625,
       "skills": [
-        ".agents/skills/orbita-retomada/SKILL.md",
-        ".agents/skills/orbita-observability/SKILL.md",
-        ".agents/skills/orbita-security/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md"
+        "skills/orbita-retomada/SKILL.md",
+        "skills/orbita-observability/SKILL.md",
+        "skills/orbita-security/SKILL.md",
+        "skills/orbita-evidence/SKILL.md"
       ],
       "track": "retomada",
       "next": "P15",
       "next_target": {
         "id": "P15",
         "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_001_P15_retomada.md"
       },
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      }
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "id": "P15",
@@ -715,28 +703,24 @@
       "file": "goals/GOAL_001_P15_retomada.md",
       "reference_credits": 0.625,
       "skills": [
-        ".agents/skills/orbita-retomada/SKILL.md",
-        ".agents/skills/orbita-baseline/SKILL.md",
-        ".agents/skills/orbita-observability/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md",
-        ".agents/skills/orbita-docs/SKILL.md"
+        "skills/orbita-retomada/SKILL.md",
+        "skills/orbita-baseline/SKILL.md",
+        "skills/orbita-observability/SKILL.md",
+        "skills/orbita-evidence/SKILL.md",
+        "skills/orbita-docs/SKILL.md"
       ],
       "track": "retomada",
       "next": "P16",
       "next_target": {
         "id": "P16",
         "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_001_P16_retomada.md"
       },
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      }
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "id": "P16",
@@ -764,26 +748,22 @@
       "file": "goals/GOAL_001_P16_retomada.md",
       "reference_credits": 0.625,
       "skills": [
-        ".agents/skills/orbita-retomada/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md",
-        ".agents/skills/orbita-docs/SKILL.md"
+        "skills/orbita-retomada/SKILL.md",
+        "skills/orbita-evidence/SKILL.md",
+        "skills/orbita-docs/SKILL.md"
       ],
       "track": "retomada",
       "next": "G01",
       "next_target": {
         "id": "G01",
         "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_003_01_baseline_inventario_e_ferramentas_de_checkpoint.md"
       },
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      }
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "Baseline, inventário e ferramentas de checkpoint",
@@ -810,28 +790,24 @@
       "file": "goals/GOAL_003_01_baseline_inventario_e_ferramentas_de_checkpoint.md",
       "reference_credits": 0.625,
       "skills": [
-        ".agents/skills/orbita-baseline/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md"
+        "skills/orbita-baseline/SKILL.md",
+        "skills/orbita-evidence/SKILL.md"
       ],
       "next": "G02",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G02",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "Medium",
+        "speed": "Standard",
         "file": "goals/GOAL_003_02_topologia_dev_homolog_prod_e_repositorios.md"
       },
       "track": "evolucao",
       "review_dependencies": [
         "P16"
-      ]
+      ],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "Topologia DEV/HOMOLOG/PROD e repositórios",
@@ -858,26 +834,22 @@
       "file": "goals/GOAL_003_02_topologia_dev_homolog_prod_e_repositorios.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-git-release/SKILL.md",
-        ".agents/skills/orbita-baseline/SKILL.md"
+        "skills/orbita-git-release/SKILL.md",
+        "skills/orbita-baseline/SKILL.md"
       ],
       "next": "G03",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G03",
         "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_003_03_engenharia_reversa_deterministica_de_todos_os_ambientes.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "Engenharia reversa determinística de todos os ambientes",
@@ -906,26 +878,22 @@
       "file": "goals/GOAL_003_03_engenharia_reversa_deterministica_de_todos_os_ambientes.md",
       "reference_credits": 0.625,
       "skills": [
-        ".agents/skills/orbita-baseline/SKILL.md",
-        ".agents/skills/orbita-reverse-engineering/SKILL.md"
+        "skills/orbita-baseline/SKILL.md",
+        "skills/orbita-reverse-engineering/SKILL.md"
       ],
       "next": "G04",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G04",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "Medium",
+        "speed": "Standard",
         "file": "goals/GOAL_003_04_identidade_global_e_numeracao_dos_cards.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "Identidade global e numeração dos Cards",
@@ -953,25 +921,21 @@
       "file": "goals/GOAL_003_04_identidade_global_e_numeracao_dos_cards.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-contracts/SKILL.md"
+        "skills/orbita-contracts/SKILL.md"
       ],
       "next": "G05",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G05",
         "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_003_05_gvm_commits_tags_versoes_e_manifests_git.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "GVM: commits, tags, versões e manifests Git",
@@ -998,25 +962,21 @@
       "file": "goals/GOAL_003_05_gvm_commits_tags_versoes_e_manifests_git.md",
       "reference_credits": 0.625,
       "skills": [
-        ".agents/skills/orbita-git-release/SKILL.md"
+        "skills/orbita-git-release/SKILL.md"
       ],
       "next": "G06",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G06",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "Medium",
+        "speed": "Standard",
         "file": "goals/GOAL_003_06_contratos_compartilhados_conciliacao_e_seguranca_base.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "Contratos compartilhados, conciliação e segurança base",
@@ -1046,27 +1006,23 @@
       "file": "goals/GOAL_003_06_contratos_compartilhados_conciliacao_e_seguranca_base.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-contracts/SKILL.md",
-        ".agents/skills/orbita-forge-boundary/SKILL.md",
-        ".agents/skills/orbita-security/SKILL.md"
+        "skills/orbita-contracts/SKILL.md",
+        "skills/orbita-forge-boundary/SKILL.md",
+        "skills/orbita-security/SKILL.md"
       ],
       "next": "G07",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G07",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "Medium",
+        "speed": "Standard",
         "file": "goals/GOAL_003_07_forge_core_contratos_de_extensao_e_gate_de_valor.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "Forge/Core: contratos de extensão e gate de valor",
@@ -1095,26 +1051,22 @@
       "file": "goals/GOAL_003_07_forge_core_contratos_de_extensao_e_gate_de_valor.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-forge-boundary/SKILL.md",
-        ".agents/skills/orbita-contracts/SKILL.md"
+        "skills/orbita-forge-boundary/SKILL.md",
+        "skills/orbita-contracts/SKILL.md"
       ],
       "next": "G08",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G08",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_003_08_refatoracao_incremental_do_forge_e_isolamento_de_extensoes.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "Refatoração incremental do Forge e isolamento de extensões",
@@ -1144,27 +1096,23 @@
       "file": "goals/GOAL_003_08_refatoracao_incremental_do_forge_e_isolamento_de_extensoes.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-forge-boundary/SKILL.md",
-        ".agents/skills/orbita-contracts/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md"
+        "skills/orbita-forge-boundary/SKILL.md",
+        "skills/orbita-contracts/SKILL.md",
+        "skills/orbita-evidence/SKILL.md"
       ],
       "next": "G09",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G09",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_003_09_ucs_schemas_outbox_e_consistencia_entre_fontes.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "UCS, schemas, outbox e consistência entre fontes",
@@ -1196,26 +1144,22 @@
       "file": "goals/GOAL_003_09_ucs_schemas_outbox_e_consistencia_entre_fontes.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-contracts/SKILL.md",
-        ".agents/skills/orbita-context/SKILL.md"
+        "skills/orbita-contracts/SKILL.md",
+        "skills/orbita-context/SKILL.md"
       ],
       "next": "G10",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G10",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_003_10_baseline_see_e_autoevolucao_isolada.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "Baseline, SEE e autoevolução isolada",
@@ -1248,26 +1192,22 @@
       "file": "goals/GOAL_003_10_baseline_see_e_autoevolucao_isolada.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-git-release/SKILL.md",
-        ".agents/skills/orbita-baseline/SKILL.md"
+        "skills/orbita-git-release/SKILL.md",
+        "skills/orbita-baseline/SKILL.md"
       ],
       "next": "G11",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G11",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_003_11_control_supervisor_e_bios_visual_independente.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "CONTROL supervisor e BIOS visual independente",
@@ -1297,26 +1237,22 @@
       "file": "goals/GOAL_003_11_control_supervisor_e_bios_visual_independente.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-git-release/SKILL.md",
-        ".agents/skills/orbita-security/SKILL.md"
+        "skills/orbita-git-release/SKILL.md",
+        "skills/orbita-security/SKILL.md"
       ],
       "next": "G12",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G12",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_003_12_grg_promocao_global_deterministica_e_incremental.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "GRG: promoção global determinística e incremental",
@@ -1358,27 +1294,23 @@
       "file": "goals/GOAL_003_12_grg_promocao_global_deterministica_e_incremental.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-git-release/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md",
-        ".agents/skills/orbita-forge-boundary/SKILL.md"
+        "skills/orbita-git-release/SKILL.md",
+        "skills/orbita-evidence/SKILL.md",
+        "skills/orbita-forge-boundary/SKILL.md"
       ],
       "next": "G13",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G13",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "Medium",
+        "speed": "Standard",
         "file": "goals/GOAL_003_13_cards_json_evr_e_artefatos_por_execucao.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "Cards JSON, EVR e artefatos por execução",
@@ -1407,26 +1339,22 @@
       "file": "goals/GOAL_003_13_cards_json_evr_e_artefatos_por_execucao.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-context/SKILL.md",
-        ".agents/skills/orbita-contracts/SKILL.md"
+        "skills/orbita-context/SKILL.md",
+        "skills/orbita-contracts/SKILL.md"
       ],
       "next": "G14",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G14",
         "model": "GPT-6.1 Terra",
+        "model_id": "gpt-6.1-terra",
         "effort": "Medium",
+        "speed": "Standard",
         "file": "goals/GOAL_003_14_comparador_de_json_em_arvore_e_historico_visual.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "Comparador de JSON em árvore e histórico visual",
@@ -1452,26 +1380,22 @@
       "file": "goals/GOAL_003_14_comparador_de_json_em_arvore_e_historico_visual.md",
       "reference_credits": 5.625,
       "skills": [
-        ".agents/skills/orbita-ux/SKILL.md",
-        ".agents/skills/orbita-context/SKILL.md"
+        "skills/orbita-ux/SKILL.md",
+        "skills/orbita-context/SKILL.md"
       ],
       "next": "G15",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G15",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "Medium",
+        "speed": "Standard",
         "file": "goals/GOAL_003_15_contexto_opcional_hce_e_ciclo_de_autoridade_do_conhecimento.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "Contexto opcional, HCE e ciclo de autoridade do conhecimento",
@@ -1505,26 +1429,22 @@
       "file": "goals/GOAL_003_15_contexto_opcional_hce_e_ciclo_de_autoridade_do_conhecimento.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-context/SKILL.md",
-        ".agents/skills/orbita-reverse-engineering/SKILL.md"
+        "skills/orbita-context/SKILL.md",
+        "skills/orbita-reverse-engineering/SKILL.md"
       ],
       "next": "G16",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G16",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "Medium",
+        "speed": "Standard",
         "file": "goals/GOAL_003_16_esm_handoff_e_conclusao_baseada_em_evidencias.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "ESM, handoff e conclusão baseada em evidências",
@@ -1556,26 +1476,22 @@
       "file": "goals/GOAL_003_16_esm_handoff_e_conclusao_baseada_em_evidencias.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-contracts/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md"
+        "skills/orbita-contracts/SKILL.md",
+        "skills/orbita-evidence/SKILL.md"
       ],
       "next": "G17",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G17",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "Medium",
+        "speed": "Standard",
         "file": "goals/GOAL_003_17_agentes_instancias_memoria_e_arp.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "Agentes, instâncias, memória e ARP",
@@ -1604,26 +1520,22 @@
       "file": "goals/GOAL_003_17_agentes_instancias_memoria_e_arp.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-agents/SKILL.md",
-        ".agents/skills/orbita-context/SKILL.md"
+        "skills/orbita-agents/SKILL.md",
+        "skills/orbita-context/SKILL.md"
       ],
       "next": "G18",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G18",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_003_18_acm_conectores_codex_claude_e_pdp.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "ACM, conectores Codex/Claude e PDP",
@@ -1652,26 +1564,22 @@
       "file": "goals/GOAL_003_18_acm_conectores_codex_claude_e_pdp.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-routing/SKILL.md",
-        ".agents/skills/orbita-security/SKILL.md"
+        "skills/orbita-routing/SKILL.md",
+        "skills/orbita-security/SKILL.md"
       ],
       "next": "G19",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G19",
         "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_003_19_dmr_catalogo_precos_e_descoberta_de_modelos.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "DMR: catálogo, preços e descoberta de modelos",
@@ -1698,26 +1606,22 @@
       "file": "goals/GOAL_003_19_dmr_catalogo_precos_e_descoberta_de_modelos.md",
       "reference_credits": 0.625,
       "skills": [
-        ".agents/skills/orbita-routing/SKILL.md",
-        ".agents/skills/orbita-baseline/SKILL.md"
+        "skills/orbita-routing/SKILL.md",
+        "skills/orbita-baseline/SKILL.md"
       ],
       "next": "G20",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G20",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_003_20_mpr_ape_tbm_e_roteamento_multifornecedor.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "MPR, APE, TBM e roteamento multifornecedor",
@@ -1750,26 +1654,22 @@
       "file": "goals/GOAL_003_20_mpr_ape_tbm_e_roteamento_multifornecedor.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-routing/SKILL.md",
-        ".agents/skills/orbita-security/SKILL.md"
+        "skills/orbita-routing/SKILL.md",
+        "skills/orbita-security/SKILL.md"
       ],
       "next": "G21",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G21",
         "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_003_21_epr_dados_de_desempenho_e_atribuicao_de_custo.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "EPR: dados de desempenho e atribuição de custo",
@@ -1799,26 +1699,22 @@
       "file": "goals/GOAL_003_21_epr_dados_de_desempenho_e_atribuicao_de_custo.md",
       "reference_credits": 0.625,
       "skills": [
-        ".agents/skills/orbita-routing/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md"
+        "skills/orbita-routing/SKILL.md",
+        "skills/orbita-evidence/SKILL.md"
       ],
       "next": "G22",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G22",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "Medium",
+        "speed": "Standard",
         "file": "goals/GOAL_003_22_ocl_e_interface_de_ia_adaptativa.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "OCL e interface de IA adaptativa",
@@ -1846,26 +1742,22 @@
       "file": "goals/GOAL_003_22_ocl_e_interface_de_ia_adaptativa.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-routing/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md"
+        "skills/orbita-routing/SKILL.md",
+        "skills/orbita-evidence/SKILL.md"
       ],
       "next": "G23",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G23",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "Medium",
+        "speed": "Standard",
         "file": "goals/GOAL_003_23_oke_e_kr_conhecimento_vivo_e_versionado.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "OKE e KR: conhecimento vivo e versionado",
@@ -1897,26 +1789,22 @@
       "file": "goals/GOAL_003_23_oke_e_kr_conhecimento_vivo_e_versionado.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-context/SKILL.md",
-        ".agents/skills/orbita-reverse-engineering/SKILL.md"
+        "skills/orbita-context/SKILL.md",
+        "skills/orbita-reverse-engineering/SKILL.md"
       ],
       "next": "G24",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G24",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_003_24_jornada_de_feature_multiplos_cards_em_um_goal_contextualizado.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "Jornada de feature: múltiplos Cards em um Goal contextualizado",
@@ -1953,26 +1841,22 @@
       "file": "goals/GOAL_003_24_jornada_de_feature_multiplos_cards_em_um_goal_contextualizado.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-feature-journey/SKILL.md",
-        ".agents/skills/orbita-context/SKILL.md"
+        "skills/orbita-feature-journey/SKILL.md",
+        "skills/orbita-context/SKILL.md"
       ],
       "next": "G25",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G25",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_003_25_feature_goal_branch_filha_release_rastreavel.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "Feature Goal → branch filha → release rastreável",
@@ -2006,26 +1890,22 @@
       "file": "goals/GOAL_003_25_feature_goal_branch_filha_release_rastreavel.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-feature-journey/SKILL.md",
-        ".agents/skills/orbita-git-release/SKILL.md"
+        "skills/orbita-feature-journey/SKILL.md",
+        "skills/orbita-git-release/SKILL.md"
       ],
       "next": "G26",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G26",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "Medium",
+        "speed": "Standard",
         "file": "goals/GOAL_003_26_biblioteca_e_administracao_de_agentes_de_desenvolvimento.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "Biblioteca e administração de agentes de desenvolvimento",
@@ -2058,26 +1938,22 @@
       "file": "goals/GOAL_003_26_biblioteca_e_administracao_de_agentes_de_desenvolvimento.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-agents/SKILL.md",
-        ".agents/skills/orbita-ux/SKILL.md"
+        "skills/orbita-agents/SKILL.md",
+        "skills/orbita-ux/SKILL.md"
       ],
       "next": "G27",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G27",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "Medium",
+        "speed": "Standard",
         "file": "goals/GOAL_003_27_opa_e_architecture_registry_atlas_dinamico.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "OPA e Architecture Registry: atlas dinâmico",
@@ -2109,26 +1985,22 @@
       "file": "goals/GOAL_003_27_opa_e_architecture_registry_atlas_dinamico.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-observability/SKILL.md",
-        ".agents/skills/orbita-context/SKILL.md"
+        "skills/orbita-observability/SKILL.md",
+        "skills/orbita-context/SKILL.md"
       ],
       "next": "G28",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G28",
         "model": "GPT-6.1 Terra",
+        "model_id": "gpt-6.1-terra",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_003_28_okp_portal_de_conhecimento_e_documentacao_viva.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "OKP: portal de conhecimento e documentação viva",
@@ -2155,26 +2027,22 @@
       "file": "goals/GOAL_003_28_okp_portal_de_conhecimento_e_documentacao_viva.md",
       "reference_credits": 5.625,
       "skills": [
-        ".agents/skills/orbita-ux/SKILL.md",
-        ".agents/skills/orbita-context/SKILL.md"
+        "skills/orbita-ux/SKILL.md",
+        "skills/orbita-context/SKILL.md"
       ],
       "next": "G29",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G29",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "Medium",
+        "speed": "Standard",
         "file": "goals/GOAL_003_29_oam_telemetria_console_grg_e_diagramas.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "OAM: telemetria, console, GRG e diagramas",
@@ -2214,22 +2082,17 @@
       "file": "goals/GOAL_003_29_oam_telemetria_console_grg_e_diagramas.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-observability/SKILL.md",
-        ".agents/skills/orbita-evidence/SKILL.md"
+        "skills/orbita-observability/SKILL.md",
+        "skills/orbita-evidence/SKILL.md"
       ],
       "next": "G30",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G30",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "Medium",
+        "speed": "Standard",
         "file": "goals/GOAL_003_30_wcx_card_canonico_auditoria_de_campos_e_perspectivas.md"
       },
       "track": "evolucao",
@@ -2240,7 +2103,8 @@
         "P12",
         "P13",
         "P14"
-      ]
+      ],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "WCX: Card canônico, auditoria de campos e perspectivas",
@@ -2277,26 +2141,22 @@
       "file": "goals/GOAL_003_30_wcx_card_canonico_auditoria_de_campos_e_perspectivas.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-ux/SKILL.md",
-        ".agents/skills/orbita-feature-journey/SKILL.md"
+        "skills/orbita-ux/SKILL.md",
+        "skills/orbita-feature-journey/SKILL.md"
       ],
       "next": "G31",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G31",
         "model": "GPT-6.1 Terra",
+        "model_id": "gpt-6.1-terra",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_003_31_wcx_redesign_de_thumbnails_kanban_detalhe_e_acessibilidade.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "WCX: redesign de thumbnails, Kanban, detalhe e acessibilidade",
@@ -2331,26 +2191,22 @@
       "file": "goals/GOAL_003_31_wcx_redesign_de_thumbnails_kanban_detalhe_e_acessibilidade.md",
       "reference_credits": 5.625,
       "skills": [
-        ".agents/skills/orbita-ux/SKILL.md",
-        ".agents/skills/orbita-agents/SKILL.md"
+        "skills/orbita-ux/SKILL.md",
+        "skills/orbita-agents/SKILL.md"
       ],
       "next": "G32",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G32",
         "model": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol",
         "effort": "Medium",
+        "speed": "Standard",
         "file": "goals/GOAL_003_32_wcx_baa_tsa_qaa_e_autoria_assistida.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "WCX: BAA, TSA, QAA e autoria assistida",
@@ -2391,27 +2247,23 @@
       "file": "goals/GOAL_003_32_wcx_baa_tsa_qaa_e_autoria_assistida.md",
       "reference_credits": 11.25,
       "skills": [
-        ".agents/skills/orbita-agents/SKILL.md",
-        ".agents/skills/orbita-ux/SKILL.md",
-        ".agents/skills/orbita-context/SKILL.md"
+        "skills/orbita-agents/SKILL.md",
+        "skills/orbita-ux/SKILL.md",
+        "skills/orbita-context/SKILL.md"
       ],
       "next": "G33",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G33",
         "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_003_33_regressao_integrada_automacoes_e_evidencias_finais.md"
       },
       "track": "evolucao",
-      "review_dependencies": []
+      "review_dependencies": [],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "Regressão integrada, automações e evidências finais",
@@ -2530,7 +2382,10 @@
         "R21",
         "R22",
         "R23",
-        "R24"
+        "R24",
+        "B01",
+        "B02",
+        "B03"
       ],
       "rationale": "Executar matriz/CI e condensar resultados por script é trabalho repetível; Luna High, não revisão semântica extensa.",
       "fallback": "GPT-6.2 Sol / Medium",
@@ -2542,27 +2397,23 @@
       "file": "goals/GOAL_003_33_regressao_integrada_automacoes_e_evidencias_finais.md",
       "reference_credits": 0.625,
       "skills": [
-        ".agents/skills/orbita-evidence/SKILL.md",
-        ".agents/skills/orbita-feature-journey/SKILL.md",
-        ".agents/skills/orbita-git-release/SKILL.md"
+        "skills/orbita-evidence/SKILL.md",
+        "skills/orbita-feature-journey/SKILL.md",
+        "skills/orbita-git-release/SKILL.md"
       ],
       "next": "G34",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G34",
         "model": "GPT-6.3 Astra",
+        "model_id": "gpt-6.3-astra",
         "effort": "Medium",
+        "speed": "Standard",
         "file": "goals/GOAL_003_34_astra_revisao_transversal_critica_e_correcao_de_lacunas.md"
       },
       "track": "evolucao",
       "review_dependencies": [
+        "B00",
         "P01",
         "P02",
         "P03",
@@ -2611,7 +2462,8 @@
         "G30",
         "G31",
         "G32"
-      ]
+      ],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "Astra: revisão transversal crítica e correção de lacunas",
@@ -2662,29 +2514,25 @@
       "file": "goals/GOAL_003_34_astra_revisao_transversal_critica_e_correcao_de_lacunas.md",
       "reference_credits": 45.0,
       "skills": [
-        ".agents/skills/orbita-evidence/SKILL.md",
-        ".agents/skills/orbita-forge-boundary/SKILL.md",
-        ".agents/skills/orbita-security/SKILL.md"
+        "skills/orbita-evidence/SKILL.md",
+        "skills/orbita-forge-boundary/SKILL.md",
+        "skills/orbita-security/SKILL.md"
       ],
       "next": "G35",
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": {
         "id": "G35",
         "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
         "effort": "High",
+        "speed": "Standard",
         "file": "goals/GOAL_003_35_consolidacao_final_relatorios_goal_004_e_handoff.md"
       },
       "track": "evolucao",
       "review_dependencies": [
         "G33"
-      ]
+      ],
+      "handoff": "direct_verified_manual_resume"
     },
     {
       "title": "Consolidação final, relatórios GOAL 004 e handoff",
@@ -2714,26 +2562,20 @@
       "file": "goals/GOAL_003_35_consolidacao_final_relatorios_goal_004_e_handoff.md",
       "reference_credits": 0.625,
       "skills": [
-        ".agents/skills/orbita-evidence/SKILL.md",
-        ".agents/skills/orbita-docs/SKILL.md"
+        "skills/orbita-evidence/SKILL.md",
+        "skills/orbita-docs/SKILL.md"
       ],
       "next": null,
       "stop": true,
-      "return_to": {
-        "file": "GOAL_003_PRINCIPAL.md",
-        "model": "GPT-6 Luna",
-        "model_id": "gpt-6-luna",
-        "effort": "High",
-        "speed": "Standard"
-      },
       "next_target": null,
       "track": "evolucao",
       "review_dependencies": [
         "G34"
-      ]
+      ],
+      "handoff": "direct_verified_manual_resume"
     }
   ],
-  "test_count": 108,
+  "test_count": 111,
   "reference_mix": {
     "uncached": 100000,
     "cached": 500000,
@@ -2782,11 +2624,12 @@
     }
   ],
   "policy": {
-    "priority": "P01–P16, G01–G35; dependências e bloqueios determinam elegibilidade",
-    "checkpoint_path": "Data Doc/GOAL_003_MODULAR_V3",
+    "priority": "B00, P01–P16, G01–G35; dependências dirigem elegibilidade",
+    "checkpoint_path": "Data Doc/GOAL_003_MODULAR_V4",
     "no_automatic_model_switch": true,
     "status_is_not_evidence": true,
-    "publication": "no external effects in P; explicit approval for G",
-    "source_coverage": "62/67 reported, not independently verified"
+    "publication": "no external effects in B/P; explicit approval for G",
+    "source_coverage": "62/67 reported, not independently verified",
+    "handoff": "direct manual pause/resume; no obligatory Luna roundtrip"
   }
 }

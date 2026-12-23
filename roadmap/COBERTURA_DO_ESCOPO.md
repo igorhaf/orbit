@@ -72,3 +72,6 @@ Fonte: `referencias/GOAL_001_PROMPTS_RETOMADA_FONTE.md`, SHA256 64b5ad8fae669471
 | P14 | Verificar Rumo e OLX | R20 | G29/G33 |
 | P15 | Revalidar arquitetura e produtos | R21, R22 | G27/G29/G33 |
 | P16 | Consolidar e decidir o encerramento | R23, R24 | G01/G33/G35 |
+
+## V4 — correção do pacote e continuidade
+B00 precede P01, valida arquivos/skills visíveis, schemas, manifesto, scripts e fluxo de pausa. B01–B03 adicionais. Todos os P/G da V3 preservam IDs, critérios, escopo, dependências e fonte; somente ajustes de handoff e checkpoint/como testar. P01 depende B00. G33 revalida B01–B03. A verificação do operador é obrigatória em todos.

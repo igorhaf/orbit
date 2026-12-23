@@ -1,4 +1,4 @@
-# Matriz de aceite — 108 critérios
+# Matriz de aceite — 111 critérios
 
 T01–T38 originais; T39–T48 GRG/incremental; U01–U14 WCX (complemento anterior); N01–N22 notas V2; R01–R24 retomada do GOAL 001 (anexo 23/12). Cada critério tem dono de implementação; o Goal de regressão comprova todos no estado integrado. Fixture, simulação, análise estática e validação real são tipos distintos.
 
@@ -117,3 +117,11 @@ T01–T38 originais; T39–T48 GRG/incremental; U01–U14 WCX (complemento anter
 | R22 | Revalidar 22 passos integrados e cobertura GOAL 001 §§1,32,42,52 | Evidências da mesma execução, ramo determinístico e assistido separados; regressões/lacunas explícitas. | P15, G33, G34 |
 | R23 | Consolidar matriz e diffs das evidências GOAL 001 §§53–57 | Docs, Git, roteiro de homologação e critérios de §56 rastreados, sem perda de histórico. | P16, G33, G35 |
 | R24 | Decidir encerramento com síntese de até 15 linhas | GOAL 001 encerra só por prova aplicável; pendências mantêm parcial com IDs e condição de retomada. | P16, G33, G35 |
+
+## Preparação do pacote V4
+
+| ID | Cenário | Resultado esperado | Goals responsáveis |
+|---|---|---|---|
+| B01 | Integridade, ausência e restauração de arquivo do pacote | Skills visíveis; recuperar somente faltantes de ZIP; divergências preservadas | B00, G33 |
+| B02 | Validar manifesto, contratos e suites offline | 52 etapas, 111 critérios, testes aprovados; sem confundir com validação do produto | B00, G33 |
+| B03 | Pausar, retomar, bloquear modelo/ticket divergente e gerar roteiro | Próxima etapa calculada, confirmação manual e passos concretos; sem execução automática | B00, G33 |

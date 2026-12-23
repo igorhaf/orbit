@@ -1,0 +1,111 @@
+{
+  "goal": "P01",
+  "status": "validado",
+  "model": "GPT-6 Luna",
+  "model_id": "gpt-6-luna",
+  "effort": "High",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "24b08076219908f3bdfa3a705bb838aa6cc5b319",
+      "environment": "main local; alterações preexistentes preservadas; sem checkout/reset",
+      "tag": null
+    }
+  ],
+  "report": "Data Doc/GOAL_003_MODULAR_V4/P01_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_001_ASSISTED_REVIEW_EVIDENCE.json — contexto histórico e limitações assistidas",
+    "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json — baseline all-explicit válida, 5036 fontes current",
+    "Data Doc/Knowledge Records/shared/integrated-run-result/26854c1781a71b4cbc4c2d8ac7f60e3dec3923b17572e03fec0fca54fc5e93f3.json — revisão anterior 37 preservada",
+    "Data Doc/Knowledge Records/shared/integrated-run-result/bc1772aa0fbdca4662c162ca68b1ce4cf7d627cd93a359e740824da2e17241af.json — revisão atual 38",
+    "Data Doc/GOAL_003_MODULAR_V4/P01_KR_DELIVERY.json e P01_KR_CHECK_EVIDENCE.json — entrega KR focal e teste verificado",
+    "node --test tools/orbit/architecture/integrated-evidence.test.mjs — 25 pass, 0 fail"
+  ],
+  "tests": [
+    {
+      "id": "R01",
+      "status": "pass",
+      "type": "real",
+      "evidence": "knowledge review-plan pós-reconciliação: 28 current, 1 stale (README/shared/knowledge-reconciliation), 0 unavailable; integrado-run-result removido dos grupos stale. Registro 38 tem 22 fontes, com hashes observados atuais para integrated-evidence.mjs e .test.mjs."
+    },
+    {
+      "id": "R02",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "node --test tools/orbit/architecture/integrated-evidence.test.mjs: 25 testes aprovados, 0 falhas; delivery report focal completed/verification passed; CLI KR persistiu revisão 38."
+    }
+  ],
+  "files": [
+    "GOAL_003_PRINCIPAL.md",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P01_RELATORIO.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P01_CHECKPOINT.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P01_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P01_KR_DELIVERY.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P01_KR_CHECK_EVIDENCE.json",
+    "Data Doc/Knowledge Records/shared/integrated-run-result/bc1772aa0fbdca4662c162ca68b1ce4cf7d627cd93a359e740824da2e17241af.json",
+    "roadmap/PACKAGE_FILES.json"
+  ],
+  "blockers": [],
+  "branch_release": null,
+  "usage": {
+    "type": "unavailable",
+    "source": "Cliente não forneceu contagens observadas de tokens/créditos; nenhum custo foi inferido."
+  },
+  "next": "P02",
+  "revision": "2026-12-23-v4",
+  "contract_sha256": "1de0b804f36b7bb6189c678db4f991a16e98799e94ad05e26d1d8a10e54d8546",
+  "input_fingerprint": "0673b84d34a46caa5bcc5898dd92626d525fdc666875f8b44091fe00b141a5ae",
+  "reused_from": [
+    "Data Doc/Knowledge Records/shared/integrated-run-result/26854c1781a71b4cbc4c2d8ac7f60e3dec3923b17572e03fec0fca54fc5e93f3.json (revision 37; 20 unchanged source hashes reused)"
+  ],
+  "verification": [
+    {
+      "title": "Estado OKE do registro conciliado",
+      "mode": "cli",
+      "location": "raiz do repositório; tools/orbit/cli.mjs knowledge review-plan e knowledge records",
+      "preconditions": [
+        "Node.js disponível e baseline local em /home/meada/projetos/orbit.",
+        "A consulta é local/read-only; não aciona serviços externos."
+      ],
+      "steps": [
+        "Rodar node tools/orbit/cli.mjs knowledge review-plan --all --limit 100.",
+        "Conferir que shared/integrated-run-result não aparece nos groups stale e que os contadores current/stale/unavailable são separados.",
+        "Consultar knowledge records --runtime shared e selecionar a revisão 38 de integrated-run-result.",
+        "Comparar hashes observados de integrated-evidence.mjs e integrated-evidence.test.mjs com as fontes atuais."
+      ],
+      "expected": "Revisão 38 aponta para fontes atuais; grupo stale não relacionado permanece explicitamente identificado; nenhuma fonte indisponível é tratada como atual.",
+      "observed": "28 registros atuais, 1 stale em README/shared/knowledge-reconciliation, 0 indisponíveis. Revisão 38 encadeia a 37; ambos os arquivos integrados têm status current e hashes iguais.",
+      "status": "pass",
+      "evidence": "Saída pós-reconciliação do review-plan e knowledge records; revisão KR 38 no Data Doc.",
+      "criteria": [
+        "R01"
+      ]
+    },
+    {
+      "title": "Teste determinístico integrado e entrega KR",
+      "mode": "cli",
+      "location": "raiz do repositório: tools/orbit/architecture/integrated-evidence.test.mjs",
+      "preconditions": [
+        "Node.js disponível.",
+        "Arquivos locais de evidência usados pelo teste estão presentes; nenhuma sessão ou serviço externo é iniciado."
+      ],
+      "steps": [
+        "Rodar node --test tools/orbit/architecture/integrated-evidence.test.mjs.",
+        "Conferir 25 testes aprovados e 0 falhas.",
+        "Rodar node tools/orbit/cli.mjs delivery report --milestone g003-v4-p01-integrated-run-result-refresh e conferir completed/verification passed.",
+        "Conferir que o registro KR 38 foi gravado com previousDigest da revisão 37."
+      ],
+      "expected": "Validações determinísticas passam e a revisão KR focal permanece vinculada a um manifesto revisado e às fontes atuais.",
+      "observed": "25/25 testes aprovados; entrega focal completed/verification passed; reconciliação gravou revisão 38, mantendo as 16 afirmações históricas.",
+      "status": "pass",
+      "evidence": "P01_KR_CHECK_EVIDENCE.json, P01_KR_DELIVERY.json e arquivo da revisão KR 38.",
+      "criteria": [
+        "R02"
+      ]
+    }
+  ]
+}

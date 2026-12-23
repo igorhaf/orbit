@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "integrated-run-result",
+  "revision": 38,
+  "previousDigest": "26854c1781a71b4cbc4c2d8ac7f60e3dec3923b17572e03fec0fca54fc5e93f3",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-23T18:03:29.901Z",
+  "contentHash": "db090c53f0ffd1d2daa4217d040513911b630c8d463728693354586263a34eab",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g003-v4-p01-integrated-run-result-refresh",
+    "mode": "implementation",
+    "reviewFingerprint": "082b6fd66c71a05c95374c28d50e59aa4f996f950c76fdd06a1d716ab3e14c97",
+    "reviewedAt": "2026-12-23T18:03:19.261Z",
+    "reviewerHash": "3785c0c91c4e84e23f36290523c9b6789fa8f015441dce73cfabd1f3c636149e",
+    "reviewNoteHash": "96efdb5a71beebc7ee6ab4ef7d5233a4fb0259b0164748a87b4ede93807f8d0c",
+    "requirementsHash": "759d11600160c9b354fadcbb49c91b12325f0e30ed3cbf906a42d8141661c563",
+    "acceptanceHash": "0b2c2870afcbc2eff96b046a0c95ec6c2fc0c94463d77f68f3c3d54d617b60a8",
+    "limitationsHash": "2d0ef5517a139daa18128802d9208d94a200b45450f5cade4ac59a7e168d082f",
+    "checks": [
+      {
+        "id": "d021b3e1-2c87-47d8-b591-7916836874d4",
+        "evidenceHash": "4c1724f28d9e00b0dd2cb609a71aa46c3b80bfca1cebb18c69ffb4de696619e0",
+        "executedAt": "2026-12-23T18:01:04.833Z",
+        "sourceFingerprint": "09f81ae455e4f84452cfa46bc96be8e26a135d9aeceea4f6c4c14c9ac3019be4",
+        "status": "passed"
+      }
+    ],
+    "commit": "24b08076219908f3bdfa3a705bb838aa6cc5b319",
+    "dirtySources": false
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-cards/src/adapters/card-links.ts",
+      "hash": "a946f9cfd1c8880cf6a0218dc5c6fca2f702dac6c4433dca1e82dd938fda9291",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-cards/src/api/card-links.controller.ts",
+      "hash": "e895f96d4711a45fd7412325065422a9a9128b91a39c3884b8cff68c8c4973c2",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-cards/src/application/card-links.ts",
+      "hash": "c788c16543d87f01654f27b9367f383a16409b1d970c89c7e069c42863310717",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-cards/src/cards-dependencies.ts",
+      "hash": "2c9886e331ae6654c51094bfbd3bdda9c8d0f433b70cce9409d9789828184e8e",
+      "previousHash": "6028d21893a5ffda2e14841e6e1641feb89f2e1d13373d39cb9fba294f5d4b3b",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-cards/src/domain/card-links.ts",
+      "hash": "8593c3b4b1fbf7f19d219abf9062ab2a86b90921b85a6c9829ebc2f6205e93e9",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-cards/src/infrastructure/card-links.ts",
+      "hash": "dddcffa24c9ee06b0b7a35eed2bc332e965f1debd59b227f191ef5a7d57036ff",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-cards/src/ports/card-links.ts",
+      "hash": "34e978b97c57efa378451887b4e7977dd0b6da18ca5804bbcfb4c586ed409ce3",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/application/card-layouts.ts",
+      "hash": "6749592abb68dc2444d81c7abe14c09f590c3255d3025f7447fcb2d4915044cb",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+      "previousHash": "ce6f0f799a5f35e84a77e4a8e8ba4a667f6a6c02294e262d81a54e47fa0feb31",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/file-scope.ts",
+      "hash": "6a6d4fcf6a90dd7bf8abdde373e248a88a43e8a8fad060f34be2ae21ab3d3aa0",
+      "previousHash": "45e4863dccc70990c196ea47c33a64bc74a9a5dc10a2cf41d569efef10a4766d",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "hash": "1e9ae69592b548ea895688b7b473175ec7dad8077c5dcbf52f727c21068a62bc",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/model-router.ts",
+      "hash": "c7810b4ab649384fa075f48f82ae28b9b980a77a8417d9556480699c525311f9",
+      "previousHash": "aeb36ea2c02617346525159dbdc41e25416f1a798f0b92812e2f6600db5f6c7c",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/provider-process.ts",
+      "hash": "7af2d481bf1384b842c2bb4b260c4d70925ef2fcf4e90e7635034fbff676780d",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/infrastructure/interactive-process-resources.ts",
+      "hash": "d867e555f64e30cf139876f6e634650d9f9000008a528533b70ef984d6594ee8",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/ports/card-layouts.ts",
+      "hash": "a23da8f6f4f6bc966eaec8c6da28c895e3dbc0d32ded4a60373975dedf5be41f",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/ports/provider-process-observation.ts",
+      "hash": "e3a6ecec6c604f8b5d34ce362c6beba328cfd247a78f079d6daacd1f96070ed4",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/sql/migrations/336_provider_process_observations.sql",
+      "hash": "360b53cbba9fd32159054c08f38bee37b37576369270683bc02575cf849a6028",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/sql/migrations/337_interactive_provider_resources.sql",
+      "hash": "13816ffe30e24ec052bef256070e231913109fa0aad7148a8bda18392ee9647b",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-budget.ts",
+      "hash": "b03134b8efcd7339efbdf38109a533bfda9f9aa7547dbe4840f64f4f7ac0f504",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture-run.mjs",
+      "hash": "104bb5f709c434eb030ace02f645b2137fb1f6177db68da26155457b5c5c91fe",
+      "previousHash": "9d57f8ccdf3abf25ec2e7e243f260a05f0fccb6612dfe39b8faaf5929936dfa5",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/integrated-evidence.mjs",
+      "hash": "e682c3537776b86ace27fcca9a36feefe96d4e6ca16585d54361ede65c64bea9",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/integrated-evidence.test.mjs",
+      "hash": "0705bcaa57c20cdf0e2bbd730afd76ab2b139131c562772949ed57be72fb6f96",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_ASSISTED_REVIEW_EVIDENCE.json",
+      "hash": "60b933cd2e8c0c0208e42bdfb115ea43c0e3321fe4cfe7029b86476c7dbc3f41"
+    }
+  ],
+  "statements": [
+    "O resultado histórico do run integrado Workspace → Forge comprova leitura determinística, autorização e vínculo de dependências, revisão e manifesto; o recibo preserva tempos e identidade da observação. O contrato atual conserva esse caminho e acrescenta recuperação para engenharia assistida sob política explícita. O run histórico não é uma nova execução. A revisão atualiza as referências para Core 1.19.279 após separar integrações externas, webhooks e notificações. Os contratos funcionais anteriores foram preservados; gate, DSR e saúde dos quatro runtimes aprovados.",
+    "O serviço passou a receber catálogo de modelos e composição de executores por portas, mantendo a composição compatível como padrão. Os resultados de runs anteriores preservam a evidência por digest. O serviço de execução usa a composição de host de Bridge, captura de descobertas, checkout e escopo sem importação física das implementações. Histórico de tentativas técnicas agora vincula projeto autorizado e faceta, e escalonamento exige política vigente. Fixture PostgreSQL excluiu tentativa de outro projeto.",
+    "A execução utiliza o contrato de operações de host e o catálogo de referências do PCR sem alterar a semântica do resultado ou da autorização. Os resultados anteriores continuam vinculados aos seus manifests. O recibo de ferramenta local pode preservar um resumo numérico validado da tentativa de validação sem alterar o contrato de sucesso ou falha. As referências alteradas foram reconciliadas com a política de proteção de recursos isolada em domínio, acesso a arquivos em infraestrutura e redação fornecida por portas de host. Os consumidores de aplicação e Prompts preservam os limites e as decisões existentes. A classificação do adaptador eliminou as 39 dependências inicialmente observadas nas fronteiras; a validação do §46 histórico permanece parcial.",
+    "O novo Card de validação produziu recibos remotos de sucesso e falha, sem mudar o run integrado anterior. O OAM correlacionou os resultados ao run e ao Card. A execução obtém filas, memória, leitura/validação de facetas e políticas por portas da composição. O evento de mudança de quadro usa a instância existente pelo novo token. Recuperação e despacho reais em PostgreSQL com executor controlado passaram. A política pura de escopo é compartilhada com o contrato de despacho, mantendo a entrada histórica e a implementação de verificação física.",
+    "A revisão posterior utilizou cinco referências de runs terminais da revisão 1 e concluiu após verificação de escopo vazio. O run anterior permanece histórico. O contrato remoto admite camada proposta apenas na operação de inventário, sob a mesma autorização de leitura e processo; outros formatos continuam rejeitados. ContextBuilder recebe CardContextReader do host e mantém autorização e material capturado. O verificador integrado do Goal 001 cruza o manifesto, o histórico KR e os eventos do Workspace com o vínculo determinístico. A opção --live-bindings consulta o Forge para os dois vínculos históricos. A execução Codex possui outro identificador e não comprova por si só toda a trajetória assistida.",
+    "O planejamento de cobertura recebe escopo principal ou subetapas, conserva a autorização de leitura e processo e retorna contagens separadas. O broker confirmou 67 requisitos principais e 104 subetapas. A captura de escopo divulga contagem e volume de arquivos resumidos por hash e conteúdo retido, além de duração, respeitando o orçamento de evidência. A fixture de 105 MiB manteve cinco bytes autorizados no resultado e detectou modificação fora da área permitida.",
+    "O plano de orçamento captura a etapa utilizada pelas execuções técnicas, turnos de prompts e agentes operacionais. Limites específicos só restringem os limites globais, e o histórico acumulado e os recibos sem medição conservam sua autoridade. A prova focal verifica bloqueio, compatibilidade histórica e estágio do recibo. O contrato inclui a origem interativa, preservando as origens técnica, de prompt e assistência.",
+    "O planejador de revisão OKE agrupa fontes obsoletas por caminho e hashes esperados/observados, mantém versões de referência distintas e retorna apenas metadados. Na observação equivalem 45 referências a 11 revisões de fonte e 775.710 bytes de inventário a 18.145 bytes de plano integral. A ação foi executada por Card técnico sem modelo, com recibo OAM observado e configuração da fixture restaurada. Core 1.19.304 separa layouts de cartões em quatro ambientes. O serviço de execução recebe a porta CardExecutionGuard. Na comparação pareada de 100 cartões por ambiente, 900 consultas ao registro passaram a quatro, preservando os resultados.",
+    "O PCE separa mudanças de recibo com material revisado idêntico de alterações efetivas de afirmações ou referências. O histórico íntegro fornece hashes exatos ligados aos digests da baseline e observação; duas revisões desnecessárias foram evitadas por host Forge e Workspace, com duas mudanças efetivas preservadas. Fontes indisponíveis continuam a bloquear a conciliação. Cards 1.2.25 separa dependências e sucessões por camada. A fixture PostgreSQL gravou quatro vínculos em uma instrução e leu duas das quatro sucessões para validar o ciclo. O inventário identifica 43 grupos restantes.",
+    "O Context Compactor preserva material obrigatório e seleções já entregues, preenchendo a capacidade restante com recortes lexicais e ranqueamento semântico autorizado de trechos literais. A prova com modelo local real reduziu um bloco de 955 para 181 bytes estimados; a captura é reaplicada sem novas consultas ao provedor. A telemetria do manifesto persiste oito contadores de volume e método, com escopo filtrado. O requisito 21 foi validado e a cobertura principal avançou para 55/67.",
+    "A evidência de consistência precede uma revisão técnica autorizada e mantém a revisão base do Card, a Gestão e o resultado da execução anterior. A persistência da prova semântica foi validada no serviço real do fixture. A execução comum trata a indisponibilidade histórica pelo mesmo tipo de erro da porta de leitura, preservando recuperação, autorização e estados. A revisão atualiza as referências para Core 1.19.300 após separar os serviços comuns. Os contratos funcionais anteriores foram preservados; gate, DSR e saúde dos quatro runtimes aprovados.",
+    "Os recibos de recuperação contextual registram trabalho lexical e vetorial, cache, latência, volume, seleção, requisições e modelo E5. A prova E5 local e PostgreSQL descartável confirmou dois hits de cache e redução de duas para uma requisição na repetição, com impressão digital idêntica. A telemetria tem retenção operacional de 30 dias isolada dos manifestos e dados de negócio; as regras de seleção e autorização histórica permanecem verificadas.",
+    "O texto consultivo retorna após o resultado principal; o resultado estruturado do principal mantém autoridade, com evidência e orçamento independentes da revisão. Serviço de execução consome verificações, isolamento, políticas do compilador e consultas de freshness do host, sem mudar as condições de autorização e execução. A validação remota aceita seleção limitada de até oito caminhos, mantendo sua natureza de leitura e rejeitando caminhos externos, listas inválidas e vírgulas.",
+    "O resultado de ferramenta determinística preserva recibos opcionalmente medidos, sem alterar sua verificação de conteúdo. O Card de validação real confirmou a leitura pelo OAM. O catálogo autorizado mede fontes visíveis e referências declaradas sem reler arquivos. A resolução utiliza a porta composta no host. A execução técnica passa a identidade de revisão, agente e projeto de origem para observação de processos, sem alterar autorização ou resultado.",
+    "A execução recebe KnowledgeRuntime da porta do host e passa o contrato ao construtor do contexto. A execução injeta a porta PLUGIN_REGISTRY; o host compõe ferramentas e executores. A compatibilidade e as verificações de autoridade permanecem nos adaptadores. Testes focados e Core aprovados. Validação de configuração entra pelo domínio agnóstico, traduzindo os erros de campos ao contrato HTTP existente e preservando autorização, persistência e estados.",
+    "A revisão 36 (f482339f16037e85315fd1c0bad0c20f81199c63b1906d842971fbf88cd275a5) preserva as evidências históricas. CLI e Forge validam os pares de executor e ação do contrato de despacho. O modo assistido consulta apenas recibos correspondentes no Workspace. Das três execuções Codex concluídas, uma teve duas respostas MCP autorizadas e outra registrou o modelo e o orçamento. Não há prova integrada de ambas no mesmo run. P01 confirmou os hashes atuais de integrated-evidence.mjs e seu teste (25/25 casos), preservando o limite do recibo assistido: context.describe foi emitido, uma entrega permanece não verificada e não há resposta observada de knowledge.search."
+  ],
+  "digest": "bc1772aa0fbdca4662c162ca68b1ce4cf7d627cd93a359e740824da2e17241af"
+}

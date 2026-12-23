@@ -17,10 +17,10 @@ Luna paga 0,10× Sol em entrada cacheada, e 0,05× em entrada não cacheada/saí
 
 ## Balanceamento por etapa
 
-O catálogo oficial [2,3,4] favorece Luna para tarefas delimitadas, Terra para raciocínio visual e correções focadas, Sol para engenharia cotidiana e Astra para investigação transversal complexa. Não é benchmark do Órbita. O Principal usa Luna High e somente consulta/checkpoint; não executa o trabalho dos micro-Goals. Escolha individual por responsabilidade, risco e verificação:
+O catálogo oficial [2,3,4] favorece Luna para tarefas delimitadas, Terra para raciocínio visual e correções focadas, Sol para engenharia cotidiana e Astra para investigação transversal complexa. Não é benchmark do Órbita. O Principal inicia em Luna High; cada retomada usa diretamente o modelo da etapa, sem retorno obrigatório ao Luna. Escolha individual por responsabilidade, risco e verificação:
 
 - Astra Medium: 1 etapas — G34.
-- Luna High: 14 etapas — P01, P03, P09, P12, P14, P15, P16, G01, G03, G05, G19, G21, G33, G35.
+- Luna High: 15 etapas — B00, P01, P03, P09, P12, P14, P15, P16, G01, G03, G05, G19, G21, G33, G35.
 - Sol High: 12 etapas — P05, P07, P13, G08, G09, G10, G11, G12, G18, G20, G24, G25.
 - Sol Medium: 18 etapas — P04, P08, P11, G02, G04, G06, G07, G13, G15, G16, G17, G22, G23, G26, G27, G29, G30, G32.
 - Terra High: 4 etapas — P02, P06, G28, G31.
@@ -43,7 +43,7 @@ Unidade hipotética e homogênea para comparar os Goals: 100.000 tokens de entra
 | Sol | 11,25 | 100% |
 | Astra | 45 | 400% |
 
-Se as 51 etapas consumissem exatamente uma unidade hipotética cada, o plano misto usaria 425.000 créditos contra 573.750 com todas em Sol (diferença de 25.93%). Não é previsão de consumo real; as etapas podem ser reutilizadas ou consumir volumes diferentes.
+Se as 52 etapas tivessem a mesma unidade hipotética de tokens, plano misto 425.625 créditos contra 585.000 com todas em Sol. Não é previsão da cota nem de volume real.
 
 Use scripts/roadmap.py cost para substituir a hipótese pela contagem de tokens observada. Registre em checkpoints o modelo/esforço efetivo, créditos/quota apenas se conhecidos, tipo de medição e fonte; não atribuir custo zero a dados ausentes. Ajustar próximas paradas somente com evidência e aprovação do operador.
 
@@ -65,3 +65,5 @@ As fontes são para orientar o operador e a verificação do DMR. Não repetir p
 
 ## V3 (23/12/2026)
 Tarifas mantidas da pesquisa de 21/12, não recotadas nesta revisão. P01–P16 têm configuração própria por risco; reutilização comprovada pode encerrar sem implementação repetida. Não extrapolar 62/67 para custo ou esforço restante. Conferir disponibilidade e tarifas atuais no cliente antes de execução/cobrança.
+
+V4: referências de 21/12/2026 preservadas; não são preços recotados. B00 Luna High. Retomada direta reduz trocas e contexto; não estimar economia real sem medição.

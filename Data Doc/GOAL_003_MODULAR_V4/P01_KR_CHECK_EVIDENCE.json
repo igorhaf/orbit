@@ -1,0 +1,73 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "tools/orbit/architecture/integrated-evidence.test.mjs"
+  ],
+  "startedAt": "2026-12-23T18:01:04.475Z",
+  "finishedAt": "2026-12-23T18:01:04.833Z",
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "output": "TAP version 13\n# Subtest: historical run links survive reordering without mixing the Codex run\nok 1 - historical run links survive reordering without mixing the Codex run\n  ---\n  duration_ms: 5.87339\n  type: 'test'\n  ...\n# Subtest: a duplicate link cannot satisfy another requested event\nok 2 - a duplicate link cannot satisfy another requested event\n  ---\n  duration_ms: 0.602814\n  type: 'test'\n  ...\n# Subtest: rejects mismatched evidence / revision\nok 3 - rejects mismatched evidence / revision\n  ---\n  duration_ms: 0.802958\n  type: 'test'\n  ...\n# Subtest: rejects mismatched evidence / fingerprint\nok 4 - rejects mismatched evidence / fingerprint\n  ---\n  duration_ms: 0.81111\n  type: 'test'\n  ...\n# Subtest: rejects mismatched evidence / validation\nok 5 - rejects mismatched evidence / validation\n  ---\n  duration_ms: 1.244803\n  type: 'test'\n  ...\n# Subtest: rejects mismatched evidence / relation\nok 6 - rejects mismatched evidence / relation\n  ---\n  duration_ms: 1.098883\n  type: 'test'\n  ...\n# Subtest: rejects mismatched evidence / replay\nok 7 - rejects mismatched evidence / replay\n  ---\n  duration_ms: 0.849174\n  type: 'test'\n  ...\n# Subtest: rejects mismatched evidence / clock\nok 8 - rejects mismatched evidence / clock\n  ---\n  duration_ms: 0.940461\n  type: 'test'\n  ...\n# Subtest: rejects mismatched evidence / knowledge\nok 9 - rejects mismatched evidence / knowledge\n  ---\n  duration_ms: 1.161701\n  type: 'test'\n  ...\n# Subtest: rejects mismatched evidence / query\nok 10 - rejects mismatched evidence / query\n  ---\n  duration_ms: 1.212505\n  type: 'test'\n  ...\n# Subtest: rejects mismatched evidence / substitution\nok 11 - rejects mismatched evidence / substitution\n  ---\n  duration_ms: 0.987922\n  type: 'test'\n  ...\n# Subtest: rejects mismatched evidence / timeline\nok 12 - rejects mismatched evidence / timeline\n  ---\n  duration_ms: 0.795393\n  type: 'test'\n  ...\n# Subtest: rejects mismatched evidence / tool\nok 13 - rejects mismatched evidence / tool\n  ---\n  duration_ms: 0.730482\n  type: 'test'\n  ...\n# Subtest: rejects mismatched evidence / workspace\nok 14 - rejects mismatched evidence / workspace\n  ---\n  duration_ms: 0.68772\n  type: 'test'\n  ...\n# Subtest: rejects mismatched evidence / dispatch\nok 15 - rejects mismatched evidence / dispatch\n  ---\n  duration_ms: 0.765763\n  type: 'test'\n  ...\n# Subtest: rejects mismatched evidence / manifest\nok 16 - rejects mismatched evidence / manifest\n  ---\n  duration_ms: 1.010088\n  type: 'test'\n  ...\n# Subtest: rejects mismatched evidence / transport\nok 17 - rejects mismatched evidence / transport\n  ---\n  duration_ms: 1.565968\n  type: 'test'\n  ...\n# Subtest: Forge bindings keep analysis and review distinct from plugin execution\nok 18 - Forge bindings keep analysis and review distinct from plugin execution\n  ---\n  duration_ms: 0.416359\n  type: 'test'\n  ...\n# Subtest: rejects inconsistent review evidence for run\nok 19 - rejects inconsistent review evidence for run\n  ---\n  duration_ms: 0.791239\n  type: 'test'\n  ...\n# Subtest: rejects inconsistent review evidence for budget\nok 20 - rejects inconsistent review evidence for budget\n  ---\n  duration_ms: 0.771633\n  type: 'test'\n  ...\n# Subtest: rejects inconsistent review evidence for routing\nok 21 - rejects inconsistent review evidence for routing\n  ---\n  duration_ms: 0.809452\n  type: 'test'\n  ...\n# Subtest: rejects inconsistent review evidence for authorization\nok 22 - rejects inconsistent review evidence for authorization\n  ---\n  duration_ms: 0.733862\n  type: 'test'\n  ...\n# Subtest: rejects inconsistent review evidence for delivery\nok 23 - rejects inconsistent review evidence for delivery\n  ---\n  duration_ms: 0.739615\n  type: 'test'\n  ...\n# Subtest: rejects inconsistent review evidence for scope\nok 24 - rejects inconsistent review evidence for scope\n  ---\n  duration_ms: 0.727018\n  type: 'test'\n  ...\n# Subtest: rejects inconsistent review evidence for usage\nok 25 - rejects inconsistent review evidence for usage\n  ---\n  duration_ms: 0.726529\n  type: 'test'\n  ...\n1..25\n# tests 25\n# suites 0\n# pass 25\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 240.140993\n",
+  "sourcesAtStart": {
+    "mode": "explicit-scopes",
+    "scopes": [
+      "packages/orbit-cards/src/adapters/card-links.ts",
+      "packages/orbit-cards/src/api/card-links.controller.ts",
+      "packages/orbit-cards/src/application/card-links.ts",
+      "packages/orbit-cards/src/cards-dependencies.ts",
+      "packages/orbit-cards/src/domain/card-links.ts",
+      "packages/orbit-cards/src/infrastructure/card-links.ts",
+      "packages/orbit-cards/src/ports/card-links.ts",
+      "packages/orbit-core/src/application/card-layouts.ts",
+      "packages/orbit-core/src/execution/execution.service.ts",
+      "packages/orbit-core/src/execution/file-scope.ts",
+      "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "packages/orbit-core/src/execution/model-router.ts",
+      "packages/orbit-core/src/execution/provider-process.ts",
+      "packages/orbit-core/src/infrastructure/interactive-process-resources.ts",
+      "packages/orbit-core/src/ports/card-layouts.ts",
+      "packages/orbit-core/src/ports/provider-process-observation.ts",
+      "packages/orbit-observability/sql/migrations/336_provider_process_observations.sql",
+      "packages/orbit-observability/sql/migrations/337_interactive_provider_resources.sql",
+      "packages/orbit-prompts/src/card-prompt-budget.ts",
+      "tools/orbit/architecture-run.mjs",
+      "tools/orbit/architecture/integrated-evidence.mjs",
+      "tools/orbit/architecture/integrated-evidence.test.mjs",
+      "Data Doc/GOAL_001_ASSISTED_REVIEW_EVIDENCE.json"
+    ],
+    "fingerprint": "09f81ae455e4f84452cfa46bc96be8e26a135d9aeceea4f6c4c14c9ac3019be4",
+    "fileCount": 23
+  },
+  "sourcesAtEnd": {
+    "mode": "explicit-scopes",
+    "scopes": [
+      "packages/orbit-cards/src/adapters/card-links.ts",
+      "packages/orbit-cards/src/api/card-links.controller.ts",
+      "packages/orbit-cards/src/application/card-links.ts",
+      "packages/orbit-cards/src/cards-dependencies.ts",
+      "packages/orbit-cards/src/domain/card-links.ts",
+      "packages/orbit-cards/src/infrastructure/card-links.ts",
+      "packages/orbit-cards/src/ports/card-links.ts",
+      "packages/orbit-core/src/application/card-layouts.ts",
+      "packages/orbit-core/src/execution/execution.service.ts",
+      "packages/orbit-core/src/execution/file-scope.ts",
+      "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "packages/orbit-core/src/execution/model-router.ts",
+      "packages/orbit-core/src/execution/provider-process.ts",
+      "packages/orbit-core/src/infrastructure/interactive-process-resources.ts",
+      "packages/orbit-core/src/ports/card-layouts.ts",
+      "packages/orbit-core/src/ports/provider-process-observation.ts",
+      "packages/orbit-observability/sql/migrations/336_provider_process_observations.sql",
+      "packages/orbit-observability/sql/migrations/337_interactive_provider_resources.sql",
+      "packages/orbit-prompts/src/card-prompt-budget.ts",
+      "tools/orbit/architecture-run.mjs",
+      "tools/orbit/architecture/integrated-evidence.mjs",
+      "tools/orbit/architecture/integrated-evidence.test.mjs",
+      "Data Doc/GOAL_001_ASSISTED_REVIEW_EVIDENCE.json"
+    ],
+    "fingerprint": "09f81ae455e4f84452cfa46bc96be8e26a135d9aeceea4f6c4c14c9ac3019be4",
+    "fileCount": 23
+  }
+}

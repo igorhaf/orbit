@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Checkpoint GOAL 003 V3",
+  "title": "Checkpoint GOAL 003 V4",
   "type": "object",
   "required": [
     "goal",
@@ -14,15 +14,17 @@
     "files",
     "blockers",
     "next",
-    "return_to",
     "revision",
     "contract_sha256",
-    "input_fingerprint"
+    "input_fingerprint",
+    "verification",
+    "model_id",
+    "speed"
   ],
   "properties": {
     "goal": {
       "type": "string",
-      "pattern": "^(P(0[1-9]|1[0-6])|G(0[1-9]|[12][0-9]|3[0-5]))$"
+      "pattern": "^(B00|P(0[1-9]|1[0-6])|G(0[1-9]|[12][0-9]|3[0-5]))$"
     },
     "status": {
       "enum": [
@@ -177,25 +179,6 @@
         "null"
       ]
     },
-    "return_to": {
-      "type": "object",
-      "required": [
-        "file",
-        "model",
-        "effort"
-      ],
-      "properties": {
-        "file": {
-          "const": "GOAL_003_PRINCIPAL.md"
-        },
-        "model": {
-          "const": "GPT-6 Luna"
-        },
-        "effort": {
-          "const": "High"
-        }
-      }
-    },
     "branch_release": {
       "type": [
         "object",
@@ -251,7 +234,7 @@
       "type": "string"
     },
     "revision": {
-      "const": "2026-12-23"
+      "const": "2026-12-23-v4"
     },
     "contract_sha256": {
       "type": "string",
@@ -266,6 +249,97 @@
       "items": {
         "type": "string"
       }
+    },
+    "verification": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "mode",
+          "location",
+          "preconditions",
+          "steps",
+          "expected",
+          "observed",
+          "status",
+          "evidence",
+          "criteria"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mode": {
+            "enum": [
+              "cli",
+              "api",
+              "ui",
+              "document",
+              "fixture"
+            ]
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1
+          },
+          "preconditions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "expected": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observed": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "blocked",
+              "not_run"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "criteria": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "model_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "speed": {
+      "const": "Standard"
     }
   }
 }

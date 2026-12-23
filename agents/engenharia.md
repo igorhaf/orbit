@@ -9,4 +9,4 @@ Implementar contratos e features delimitadas, reutilizar padrões e regressões 
 - Preferir ferramentas locais e escalar somente o problema irredutível. Parar na fronteira; não executar o Goal seguinte.
 
 
-Retornar ao Goal Principal em GPT-6 Luna High / Standard após checkpoint. Perfil de execução não substitui o Goal ativo.
+Executar finish do dispatch.py após checkpoint e PARAR para o próximo modelo indicado; sem retorno obrigatório a Luna. Perfil de execução não substitui o Goal ativo.

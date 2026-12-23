@@ -1,18 +1,12 @@
-# Decisão V3 — mudar a ordem, não recomeçar a arquitetura
+# V4 — correções primeiro; retomada direta e checagem obrigatória
 
-## Base documentada
-O arquivo recebido em 23/12/2026 reporta 62/67 seções validadas na matriz de 22/12, cinco pendentes (§§1,32,42,56,57) e 22 passos com evidência determinística, assistido parcial. Não é prova independente de código nem medida de esforço. O estado real prevalece. As cinco seções são do GOAL 001, não as seções de mesma numeração do GOAL 003. O caminho anterior era /home/meada/projetos/orbit, main/ded17d51, com alterações locais; não fazer checkout/reset para voltar a ele.
+Base GOAL 001 documentada em 22/12: 62/67 seções, cinco pendências (§§1,32,42,56,57), 22 etapas determinísticas reportadas, assistido parcial. Confirmar HEAD real, não forçar main/ded17d51. 
+- B00 repara e confirma a integridade do pacote, skills visíveis, manifesto, schemas e roteamento. Se não aprovado, P01 não é elegível.
+- P01–P16: escopo original da retomada preservado. P15/P16 podem consolidar parcial. Regras mais restritivas em P: sem push, ação externa com efeito, inspeção visual manual ou segredos. 
+- G01–G35: escopo V2/V3 e todos os IDs preservados; dependências fortes específicas P07→G12, P02→G15/G23, P08→G21/G29. Conciliação global determinística e incremental; desenvolvimento de features independentes continua. Os oito diagramas originais e 22 passos são fontes de reuso.
+- P16 mantém relatório GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md; G35 usa GOAL_004_V4_RELATORIO_TECNICO.md e GOAL_004_V4_RESUMO_EXECUTIVO.md, sem sobrescrever relatórios anteriores.
 
-## Estratégia
-- Trilha P01–P16: incorporar os 16 prompts do usuário sem trocar seu escopo (fonte literal em referencias/). Recuperar apenas lacunas. P01 primeiro; P15/P16 revisam resultados e blocos impedidos.
-- Trilha G01–G35: preserva IDs, requisitos, contratos, critérios e objetivos da V2. Reforços nos pontos de consumo de KR/MCP, impacto, telemetria e diagramas; incluir 24 critérios R na matriz e regressão. Os oito diagramas GOAL 001 são mapeados aos diagramas evoluídos, não duplicados.
-- Dependência forte só avança com validação. Dependência de revisão aceita parcial/bloqueado documentado e descendente impedido; não equivale a autorização de promoção, conclusão ou alteração insegura. Se P03/P12/P14 sem autorização real, preservar bloqueio e fazer somente aquilo autorizado. P15/P16 não forçam encerramento. P07 bloqueia G12, P02 bloqueia G15/G23, P08 bloqueia G21/G29. A revisão do GOAL 001 não paralisa funcionalidades independentes.
-- Não inspeção visual manual em P; os Goals de UI G14/G28/G29/G31/G32 continuam com testes operacionais/visuais em DEV, conforme permitido.
-- P16 consolida relatório GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md; G35 escreve novos GOAL_004_V3_RELATORIO_TECNICO.md e GOAL_004_V3_RESUMO_EXECUTIVO.md (não sobrescrever GOAL_004_REPORT.md existente). Se parcial, handoff é relatório de pendências, não encerramento.
-
-## Migração V2 → V3
-1. Não excluir V2, seus checkpoints, commits, receipts ou trabalhos não commitados. Mapeamento 1:1 Gxx → Gxx. Pxx é novo na orquestração (retomada já conhecida pelo GOAL 001). 
-2. Para cada tarefa já executada, comparar critérios, baseline atual, mudanças em inputs e consumidores, configuração, autorização, prova e revisão. Preferir matriz/catálogo/KR e hashes locais. Se tudo permanece aplicável, registrar reutilizado_validado com referência à prova anterior e hash do contrato V3; não executar implementação nem reprocessar relatórios extensos. Se parte mudou, reexecutar só testes afetados. Guardar fingerprint de inputs versionados e ref do checkpoint anterior em reused_from.
-3. Nenhum checkpoint copiado automaticamente. Usar diretório Data Doc/GOAL_003_MODULAR_V3, com revision 2026-12-23, SHA256 real do arquivo Goal indicado pelo script show/next, input_fingerprint e lista de testes/evidências. Campo next é prioridade nominal, não despacho.
-4. Quando entrada/contrato afetado tornar resultado obsoleto, arquivar checkpoint anterior e atualizar ledger; não apagar provas. Retomar ID por --retry. Revalidar somente dependentes impactados, com prova de não impacto para os demais. Script só ajuda com estrutura e dependências; não analisa repositório nem certifica provas.
-5. Não é necessário enviar todos os logs ao ChatGPT: compartilhar relatório e arquivos de Data Doc/ atualizados por etapa, distinguindo planejado, implementado, validado e bloqueado.
+## Migrar de V3
+Não excluir pacote/checkpoints/evidências V1–V3. P/G IDs são 1:1; B00 é novo. Não transportar status ou hash antigo como V4 válido. Confirmar prova anterior por baseline, input, escopo, contrato e autorização; se atual, registrar reutilizado_validado com reused_from e referências de teste; caso contrário executar delta. Novo checkpoint V4 com revision 2026-12-23-v4, hash do arquivo V4, input_fingerprint, modelo/model_id/esforço/velocidade e verification. Conservar histórico. 
+V3 exigia voltar a Luna High entre etapas; V4 inicializa Luna High, depois cada modelo atua diretamente no Goal autorizado. O despacho persistente é a fonte de continuidade, não memória da sessão. Aguardar operador escolher modelo/versão/esforço e despausar/continuar. Sem promessa de detecção automática. Se metadados disponíveis, verificar; caso contrário a confirmação do operador é atestado manual. 
+Não copie V4 sobre V3 ou sobre código: use diretório separado ou nova extração. Skills passam de .agents/skills/ para skills/ (visível) e não precisam instalação. Preserve customizações do AGENTS.md; o arquivo atualizado no ZIP mantém as regras originais. B00 valida/prepara, não executa produto.

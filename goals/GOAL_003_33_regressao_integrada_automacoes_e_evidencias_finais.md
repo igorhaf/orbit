@@ -3,7 +3,7 @@
 **Modelo de execução: GPT-6 Luna (gpt-6-luna) | Esforço: High | Standard.**  
 **Justificativa:** Executar matriz/CI e condensar resultados por script é trabalho repetível; Luna High, não revisão semântica extensa.  
 **Dependências fortes:** nenhuma.  
-**Dependências de revisão:** P01, P02, P03, P04, P05, P06, P07, P08, P09, P10, P11, P12, P13, P14, P15, P16, G01, G02, G03, G04, G05, G06, G07, G08, G09, G10, G11, G12, G13, G14, G15, G16, G17, G18, G19, G20, G21, G22, G23, G24, G25, G26, G27, G28, G29, G30, G31, G32.
+**Dependências de revisão:** B00, P01, P02, P03, P04, P05, P06, P07, P08, P09, P10, P11, P12, P13, P14, P15, P16, G01, G02, G03, G04, G05, G06, G07, G08, G09, G10, G11, G12, G13, G14, G15, G16, G17, G18, G19, G20, G21, G22, G23, G24, G25, G26, G27, G28, G29, G30, G31, G32.
 **Perfil ativo:** agents/automacao.md — instruções do executor, sem spawn.  
 **Escalonamento somente com bloqueio comprovado:** GPT-6.2 Sol / Medium. Salvar checkpoint, parar e pedir aprovação; ao retomar, permanecer neste mesmo Goal.  
 **Referência econômica:** 0,625 créditos por unidade hipotética do roadmap, não projeção real.
@@ -14,12 +14,12 @@ Confirmar seleção do modelo/esforço efetivos antes de editar; se divergentes,
 Rodar e registrar a matriz integral T01–T48, U01–U14 e N01–N22 com scripts locais; validar fluxos de feature journey, release, biblioteca de agentes, Forge enxuto e ambientes. Reusar resultados válidos e repetir os afetados; corrigir só falhas mecânicas locais; entregar resumo de riscos referenciado para a revisão Astra.
 
 ### Skills locais
-- .agents/skills/orbita-evidence/SKILL.md
-- .agents/skills/orbita-feature-journey/SKILL.md
-- .agents/skills/orbita-git-release/SKILL.md
+- skills/orbita-evidence/SKILL.md
+- skills/orbita-feature-journey/SKILL.md
+- skills/orbita-git-release/SKILL.md
 
-## Ajuste V3 e reuso da retomada
-Revalidar R01–R24 além dos T/U/N no estado atual; reusar prova por revisão e entrada/contrato válidos, reexecutar apenas recorte afetado. Ramo assistido parcial e bloqueios externos continuam explícitos. Executar checks integrados de P15 se delta exigir; não misturar runs. Pode relatar parcial com blockers por critério; nunca marcar validado quando falhar.
+## Ajuste V4 e reuso da retomada
+Revalidar B01–B03 e R01–R24 além dos T/U/N no estado atual; reusar prova por revisão e entrada/contrato válidos, reexecutar apenas recorte afetado. Ramo assistido parcial e bloqueios externos continuam explícitos. Executar checks integrados de P15 se delta exigir; não misturar runs. Pode relatar parcial com blockers por critério; nunca marcar validado quando falhar.
 
 ## Implementação e requisitos
 ## 32. Fechamento do ciclo — invariantes arquiteturais
@@ -56,10 +56,10 @@ A arquitetura de destino não é um conjunto de siglas. Para concluir, provar as
 
 A saída de cada responsabilidade deve alimentar a entrada contratual da próxima quando aplicável. Eliminar lacunas de identidade, autoridade, proveniência, versionamento, validação, autorização e tratamento de falhas. As responsabilidades auxiliares e conceitos acima podem ser agrupados em módulos existentes; não criar serviços independentes para cada nome.
 
-## Como testar (obrigatório antes de retornar ao Principal)
+## Como testar (obrigatório antes de encerrar a etapa)
 Preparar ambiente/worktree DEV isolado e dados autorizados. Identificar os comandos de teste **reais** do repo (package scripts, Makefile, CLI, CI etc.); não inventar comandos nem fingir execução. Inspecionar status Git e baseline antes/depois. Rodar os testes afetados, positivos/negativos e integração pertinente; registrar comandos, saídas resumidas, links de evidência e estado real. Se integração depende de Goal posterior, provar contrato/fixture agora e registrar responsável específico, sem declarar validação operacional. Interromper em falha relevante; preservar trabalhos locais.
 
-Executar/registrar os 108 critérios de roadmap/MATRIZ_ACEITE.md (T01–T48, U01–U14, N01–N22, R01–R24); não copiar a matriz para o prompt.
+Executar/registrar os 111 critérios de roadmap/MATRIZ_ACEITE.md (T01–T48, U01–U14, N01–N22, R01–R24, B01–B03); não copiar a matriz para o prompt.
 
 **Roteiro visual/operacional:** Executar fluxo completo Card(s) → Goal contextualizado → branch → execução → validação/GRG → release candidata → OKE/OPA/OAM → próxima baseline; demonstrar biblioteca/tag/auto seleção, designer, UI WCX e validação Forge; registrar evidência visual real.
 
@@ -69,13 +69,19 @@ Fornecer no relatório caminho/menu/rota ou comando real, pré-condições, aç�
 Ver a matriz; registrar cada ID listado no manifesto, sem repetir evidência atual. Se dependência bloqueada, relatório parcial com critério e causa.
 
 ## Entrega e checkpoint
-Atualizar documentação anterior e complementar em Data Doc/, sem perda de histórico; registrar alteração, decisões, regras de negócio, impactos, testes, resultados, pendências/limitações e referências Git. Salvar Data Doc/GOAL_003_MODULAR_V3/G33_RELATORIO.md e G33_CHECKPOINT.json na mesma pasta, com schema do roadmap; informar arquivos criados/alterados. Registrar branch filha/candidato quando houver mudança e autorização (antes de existir GRG/release, apenas candidato local; não inventar release). Não promover PROD sem aprovação. Testar comportamento e preservar continuidade das entregas. Se já implementado e validado, registrar reuso comprovável em vez de refazer.
+Atualizar documentação anterior e complementar em Data Doc/, sem perda de histórico; registrar alteração, decisões, regras de negócio, impactos, testes, resultados, pendências/limitações e referências Git. Salvar Data Doc/GOAL_003_MODULAR_V4/G33_RELATORIO.md e G33_CHECKPOINT.json na mesma pasta, com schema do roadmap; informar arquivos criados/alterados. Registrar branch filha/candidato quando houver mudança e autorização (antes de existir GRG/release, apenas candidato local; não inventar release). Não promover PROD sem aprovação. Testar comportamento e preservar continuidade das entregas. Se já implementado e validado, registrar reuso comprovável em vez de refazer.
 
 
-## PARADA OBRIGATÓRIA — retorno ao Principal
+## Checkpoint e verificação pelo operador (obrigatórios)
 
-**PARAR. Não iniciar outro Goal.**
-Retomar `GOAL_003_PRINCIPAL.md` em **GPT-6 Luna / High / Standard**, com checkpoint e relatório.
-Próxima etapa de prioridade nominal: **G34 — GPT-6.3 Astra / Medium / Standard**; arquivo `goals/GOAL_003_34_astra_revisao_transversal_critica_e_correcao_de_lacunas.md`. O Principal calcula a próxima elegível considerando dependências e bloqueios; não despachar automaticamente. Se erro, manter o mesmo ID, registrar o bloqueio e solicitar aprovação antes do escalonamento.
+Além das provas executadas, preencher `verification` no checkpoint conforme `roadmap/checkpoint.schema.json`: para cada comportamento alterado indicar **modo**, título, URL/rota/menu ou comando real, pré-condições, passos numerados reproduzíveis, resultado esperado, resultado observado (ou não executado), estado e referência de evidência, com vínculo aos critérios. Incluir instruções de teste manual/visual quando a interface existir e for autorizada; se não existir, indicar como checar por CLI/API e limitação. Na retomada P não inspecionar UI manualmente nem produzir efeitos reais; oferecer checagem read-only/funcional autorizada, fixture ou indicação de bloqueio. Não inventar rota, comando, PASS ou tela. Atualizar Data Doc/ e checkpoint antes de gerar o handoff. Para cada cenário, possibilitar ao operador checar com segurança o resultado em DEV ou por leitura de evidências. 
 
-**Modelo: GPT-6 Luna | Esforço: High | Standard.**
+## PARADA OBRIGATÓRIA — despacho direto e retomada
+
+Após salvar relatório e checkpoint V4, executar, no pacote:
+```bash
+python3 scripts/dispatch.py finish --checkpoints "<REPO>/Data Doc/GOAL_003_MODULAR_V4" --goal G33
+```
+O script valida o checkpoint declarado, gera `G33_COMO_TESTAR.md` e `DESPACHO_ATUAL.json` com próximo Goal **realmente elegível**, ID/versão exata do modelo, esforço, velocidade e arquivo. A prioridade nominal prevista é G34 — GPT-6.3 Astra (gpt-6.3-astra) / Medium / Standard, não autorização. Mostrar o resultado e o link/caminho do roteiro, com pelo menos a checagem principal (ação, resultado esperado, resultado observado). Se houver bloqueio/erro, não mascará-lo. **PARAR** e pedir ao operador seleção da configuração indicada e retomada ("continuar"/despausar). Não iniciar outra etapa. Não exigir uma troca intermediária para Luna; o próximo modelo continuará o Principal somente para ler despacho e validar a autorização. Se o cliente não expuser modelo efetivo, retomada é atestado manual do operador, não detecção automática. Se houver divergência, não executar.
+ 
+**Modelo desta etapa: GPT-6 Luna | Esforço: High | Standard.**

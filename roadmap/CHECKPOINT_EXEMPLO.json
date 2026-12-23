@@ -1,10 +1,10 @@
 {
-  "goal": "P01",
+  "goal": "B00",
   "status": "nao_iniciado",
   "model": null,
   "effort": null,
   "baseline": [],
-  "report": "Data Doc/GOAL_003_MODULAR_V3/P01_RELATORIO.md",
+  "report": "Data Doc/GOAL_003_MODULAR_V4/B00_RELATORIO.md",
   "evidence": [],
   "tests": [],
   "files": [],
@@ -14,13 +14,30 @@
     "type": "unavailable",
     "source": "Exemplo não executado"
   },
-  "next": "P02",
-  "return_to": {
-    "file": "GOAL_003_PRINCIPAL.md",
-    "model": "GPT-6 Luna",
-    "effort": "High"
-  },
-  "revision": "2026-12-23",
-  "contract_sha256": "f0d85857e12f9ab088f59351864c3631d35b9384e9fd3cf1969ce5f9419e8031",
-  "input_fingerprint": "EXEMPLO NÃO EXECUTADO: substituir por hash dos inputs relevantes"
+  "next": "P01",
+  "revision": "2026-12-23-v4",
+  "contract_sha256": "476d05d04445a9a7bc5217433c905b0247e2db8ff48d9f02dcd9e292582471b6",
+  "input_fingerprint": "EXEMPLO NÃO EXECUTADO: substituir por hash dos inputs relevantes",
+  "verification": [
+    {
+      "title": "Exemplo de checagem não executada",
+      "mode": "cli",
+      "location": "raiz do pacote",
+      "preconditions": [
+        "Python 3"
+      ],
+      "steps": [
+        "python3 scripts/roadmap.py validate"
+      ],
+      "expected": "52 etapas e 111 critérios; saída zero",
+      "observed": "EXEMPLO NÃO EXECUTADO",
+      "status": "not_run",
+      "evidence": "substituir por referência ao resultado",
+      "criteria": [
+        "B02"
+      ]
+    }
+  ],
+  "model_id": null,
+  "speed": "Standard"
 }

@@ -11,7 +11,7 @@ IDS = set(G)
 def digest(g): return hashlib.sha256((ROOT/g['file']).read_bytes()).hexdigest()
 def validation():
     errors=[]; seen=set(); order=list(G); testset=set()
-    expected=[f'P{i:02}' for i in range(1,17)]+[f'G{i:02}' for i in range(1,36)]
+    expected=['B00']+[f'P{i:02}' for i in range(1,17)]+[f'G{i:02}' for i in range(1,36)]
     if order!=expected or len(M['goals'])!=len(order): errors.append('IDs/ordem inválidos')
     for i,(gid,g) in enumerate(G.items()):
         if not set(g['dependencies']+g['review_dependencies'])<=seen: errors.append(f'Dependência não anterior: {gid}')
@@ -19,23 +19,23 @@ def validation():
             if not (ROOT/path).is_file(): errors.append(f'Arquivo ausente: {path}')
         n=order[i+1] if i+1<len(order) else None
         if g['next']!=n or g['stop'] is not True: errors.append(f'Parada inválida: {gid}')
-        if g['next_target']!=({k:G[n][k] for k in ('id','model','effort','file')} if n else None): errors.append(f'Alvo nominal inválido {gid}')
-        if g['return_to']!=M['principal']: errors.append(f'Retorno inválido {gid}')
+        if g['next_target']!=({k:G[n][k] for k in ('id','model','model_id','effort','speed','file')} if n else None): errors.append(f'Alvo nominal inválido {gid}')
+        if g.get('handoff')!='direct_verified_manual_resume': errors.append(f'Handoff inválido {gid}')
         if g['model']!=M['rates'][g['family']]['model'] or g['model_id']!=M['rates'][g['family']]['cli']: errors.append(f'Modelo inválido {gid}')
         if len(g['tests'])!=len(set(g['tests'])): errors.append(f'Critérios duplicados {gid}')
         seen.add(gid); testset.update(g['tests'])
-    expected_tests={f'T{i:02}' for i in range(1,49)}|{f'U{i:02}' for i in range(1,15)}|{f'N{i:02}' for i in range(1,23)}|{f'R{i:02}' for i in range(1,25)}
+    expected_tests={f'B{i:02}' for i in range(1,4)}|{f'T{i:02}' for i in range(1,49)}|{f'U{i:02}' for i in range(1,15)}|{f'N{i:02}' for i in range(1,23)}|{f'R{i:02}' for i in range(1,25)}
     matrix=(ROOT/'roadmap/MATRIZ_ACEITE.md').read_text(encoding='utf-8')
-    rows=re.findall(r'^\| ([TUNR]\d\d) \|',matrix,re.M)
+    rows=re.findall(r'^\| ([BTUNR]\d\d) \|',matrix,re.M)
     if testset!=expected_tests or set(rows)!=expected_tests or len(rows)!=len(expected_tests) or M['test_count']!=len(expected_tests): errors.append('Matriz/cobertura inválida')
     if errors: print('\n'.join(errors),file=sys.stderr);return 1
     print(f'OK: {len(G)} etapas, {len(testset)} critérios, dependências acíclicas, skills, perfis e paradas. Não valida o produto.');return 0
 def describe(g):
-    print(f"PARADA: {g['id']} — {g['title']}\nModelo: {g['model']} | Esforço: {g['effort']} | Standard\nArquivo: {g['file']}\nPerfil: {g['profile']}\nSHA256 do contrato: {digest(g)}\nEscalonamento sob aprovação: {g['fallback']}")
+    print(f"PARADA: {g['id']} — {g['title']}\nModelo: {g['model']} ({g['model_id']}) | Esforço: {g['effort']} | Standard\nArquivo: {g['file']}\nPerfil: {g['profile']}\nSHA256 do contrato: {digest(g)}\nEscalonamento sob aprovação: {g['fallback']}")
     print("Dependências fortes: "+(", ".join(g['dependencies']) or "nenhuma"))
     print("Dependências de revisão: "+(", ".join(g['review_dependencies']) or "nenhuma"))
     print("Skills: "+", ".join(g["skills"]))
-    print("Após execução: retornar ao GOAL_003_PRINCIPAL.md em GPT-6 Luna / High / Standard. PARAR.")
+    print("Após execução: dispatch.py finish gera roteiro e próximo modelo; PARAR para retomada direta.")
 def load(path):
     states={}; errors=[]
     for gid,g in G.items():
@@ -43,15 +43,27 @@ def load(path):
         if not p.exists(): states[gid]='nao_iniciado';continue
         try:
             c=json.loads(p.read_text(encoding='utf-8'))
-            required={'goal','status','model','effort','baseline','report','evidence','tests','files','blockers','next','return_to','revision','contract_sha256','input_fingerprint'}
+            required={'goal','status','model','effort','baseline','report','evidence','tests','files','blockers','next','revision','contract_sha256','input_fingerprint','verification','model_id','speed'}
             if not isinstance(c,dict) or not required<=set(c) or c['goal']!=gid or c['next']!=g['next'] or c['revision']!=M['revision'] or c['contract_sha256']!=digest(g):
-                raise ValueError('identidade/versão/contrato incompatível; revalidar, não copiar checkpoint V2')
-            if not isinstance(c['return_to'],dict) or any(c['return_to'].get(k)!=M['principal'][k] for k in ('file','model','effort')): raise ValueError('retorno incoerente')
+                raise ValueError('identidade/versão/contrato incompatível; revalidar, não copiar checkpoint V1/V2/V3')
             st=c['status']
             if st not in REVIEWED|{'nao_iniciado'}: raise ValueError('status desconhecido')
             if st=='nao_iniciado': states[gid]=st;continue
             if not all(isinstance(c[k],list) for k in ('baseline','evidence','tests','files','blockers')) or not c['baseline'] or not c['evidence'] or not c['report'] or not c['input_fingerprint']: raise ValueError('referências insuficientes')
-            if (c['model'],c['effort'])!=(g['model'],g['effort']) and (c.get('escalation_approved') is not True or not c.get('escalation_reason')): raise ValueError('modelo divergente sem escalonamento aprovado')
+            if (c['model'],c['model_id'],c['effort'],c['speed'])!=(g['model'],g['model_id'],g['effort'],g['speed']) and (c.get('escalation_approved') is not True or not c.get('escalation_reason')): raise ValueError('modelo divergente sem escalonamento aprovado')
+            if c['speed']!=g['speed']: raise ValueError('velocidade divergente')
+            checks=c['verification']
+            if not isinstance(checks,list) or not checks: raise ValueError('roteiro de checagem obrigatório')
+            covered=set()
+            for v in checks:
+                if not isinstance(v,dict) or not all(isinstance(v.get(k),str) and v[k].strip() for k in ('title','location','expected','observed','evidence')): raise ValueError('roteiro sem localização ou resultados')
+                if v.get('mode') not in {'cli','api','ui','document','fixture'} or v.get('status') not in {'pass','fail','blocked','not_run'}: raise ValueError('modo/status de roteiro inválido')
+                if gid.startswith('P') and v['mode']=='ui': raise ValueError('inspeção visual manual proibida na trilha P')
+                for k in ('preconditions','steps','criteria'):
+                    if not isinstance(v.get(k),list) or not v[k] or not all(isinstance(i,str) and i.strip() for i in v[k]): raise ValueError(f'roteiro sem {k}')
+                if not set(v['criteria'])<=set(g['tests']): raise ValueError('critério de roteiro desconhecido')
+                covered.update(v['criteria'])
+            if not set(g['tests'])<=covered: raise ValueError('roteiro de checagem não cobre todos os critérios')
             checked={t.get('id'):t for t in c['tests'] if isinstance(t,dict)}
             if not set(g['tests'])<=set(checked) or len(checked)!=len(c['tests']): raise ValueError('critérios ausentes/duplicados')
             for x in g['tests']:
@@ -60,7 +72,7 @@ def load(path):
                 if ts=='not_applicable' and not t.get('reason'): raise ValueError(f'{x}: ausência de justificativa de aplicabilidade')
                 if ts=='deferred_to_owner':
                     owner=t.get('owner')
-                    if gid.startswith('P') or gid in {'G33','G34','G35'} or owner not in G or list(G).index(owner)<=list(G).index(gid) or x not in G[owner]['tests']: raise ValueError(f'{x}: adiamento inválido')
+                    if gid=='B00' or gid.startswith('P') or gid in {'G33','G34','G35'} or owner not in G or list(G).index(owner)<=list(G).index(gid) or x not in G[owner]['tests']: raise ValueError(f'{x}: adiamento inválido')
                 if st in GOOD and ts in {'fail','blocked'}: raise ValueError(f'{x}: teste não validado')
                 if st in GOOD and x=='R05' and (ts!='pass' or t.get('type')!='real'): raise ValueError('R05 exige prova assistida aplicável, não simples ausência de acesso')
             if st in GOOD and c['blockers']: raise ValueError('contradição: validado com bloqueios')
@@ -71,17 +83,25 @@ def load(path):
             errors.append(f'{gid}: {e}');states[gid]='inconsistente'
     return states,errors
 def blocked_ancestor(gid,states):
-    if states[gid] in {'parcial','bloqueado'}: return True
-    if states[gid] in GOOD: return False
-    return any(blocked_ancestor(d,states) for d in G[gid]['dependencies']+G[gid]['review_dependencies'])
+    pending=[gid]; seen=set()
+    while pending:
+        current=pending.pop()
+        if current in seen: continue
+        seen.add(current)
+        if states[current] in {'parcial','bloqueado'}: return True
+        if states[current] not in GOOD:
+            pending.extend(G[current]['dependencies']+G[current]['review_dependencies'])
+    return False
 def review_ready(gid,states):
     return states[gid] in REVIEWED or (states[gid]=='nao_iniciado' and blocked_ancestor(gid,states))
 def ready(g,states):
+    if g['id']!='B00' and states['B00'] not in GOOD: return False
     return all(states[d] in GOOD for d in g['dependencies']) and all(review_ready(d,states) for d in g['review_dependencies'])
 def contradictions(states):
     result=[]
     for gid,g in G.items():
         if states[gid] in GOOD:
+            if gid!='B00' and states['B00'] not in GOOD: result.append(f'{gid}: B00 não validado')
             if any(states[d] not in GOOD for d in g['dependencies']): result.append(f'{gid}: dependência forte não validada; rever checkpoint')
             if gid in {'P15','P16','G33','G34','G35'} and any(states[d] not in GOOD for d in g['review_dependencies']): result.append(f'{gid}: conclusão indevida com revisão parcial')
     if states['G35'] in GOOD and any(states[x] not in GOOD for x in G if x!='G35'): result.append('G35: programa incompleto')

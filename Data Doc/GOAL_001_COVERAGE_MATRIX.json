@@ -3806,5 +3806,34 @@
       ],
       "remaining": null
     }
-  ]
+  ],
+  "modularV4Retomadas": {
+    "description": "Registro aditivo de retomadas V4; não altera os status históricos de requirements nem integratedFlow.",
+    "entries": [
+      {
+        "revision": "2026-12-23-v4",
+        "updatedAt": "2026-12-23T18:02:00Z",
+        "goal": "P01",
+        "status": "VALIDADO",
+        "scope": "Reconciliado únicamente shared/integrated-run-result; estados de cobertura de producto preservados.",
+        "record": {
+          "path": "Data Doc/Knowledge Records/shared/integrated-run-result/bc1772aa0fbdca4662c162ca68b1ce4cf7d627cd93a359e740824da2e17241af.json",
+          "revision": 38,
+          "digest": "bc1772aa0fbdca4662c162ca68b1ce4cf7d627cd93a359e740824da2e17241af",
+          "previousDigest": "26854c1781a71b4cbc4c2d8ac7f60e3dec3923b17572e03fec0fca54fc5e93f3"
+        },
+        "verification": {
+          "recordSources": 22,
+          "unchangedSourcesReused": 20,
+          "newlyReviewedSources": [
+            "tools/orbit/architecture/integrated-evidence.mjs",
+            "tools/orbit/architecture/integrated-evidence.test.mjs"
+          ],
+          "test": "node --test tools/orbit/architecture/integrated-evidence.test.mjs",
+          "result": "25 passed; 0 failed",
+          "receiptLimits": "context.describe emitido; uma entrega não verificada; nenhuma resposta knowledge.search observada."
+        }
+      }
+    ]
+  }
 }

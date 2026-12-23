@@ -2421,3 +2421,8 @@ Em packages/orbit-core/src/execution/knowledge-record-host.ts, 45 das 151 revis�
 ## 2026-12-22 — Goal 001 · Seleção de registros no contexto
 
 A preparação de candidatos e a resolução de agente informam a revisão conferida ao ProjectRegistry. A leitura ampliada exige caminho compatível e hash bruto coincidente. Na revalidação, a revisão precisa seguir vigente. A seleção explícita de arquivo continua limitada a 64.000 bytes. Ver [análise](GOAL_001_RECORD_SELECTION_EVIDENCE.json), [validação](GOAL_001_RECORD_SELECTION_ACTIVATION.json) e [conciliação](GOAL_001_RECORD_SELECTION_KR_RECEIPT.json).
+
+
+## GOAL 003 V4 · P01 — Atualidade de shared/integrated-run-result (2026-12-23)
+
+A revisão OKE 37 foi preservada e encadeada pela CLI KR oficial em nova revisão 38 (`bc1772aa0fbdca4662c162ca68b1ce4cf7d627cd93a359e740824da2e17241af`). As 20 fontes anteriores inalteradas foram reutilizadas por hash; `tools/orbit/architecture/integrated-evidence.mjs` e `.test.mjs`, acrescentados depois da revisão histórica, passaram pela suíte focal (25/25). O recibo `GOAL_001_ASSISTED_REVIEW_EVIDENCE.json` foi mantido como contexto: confirma emissão de `context.describe`, uma entrega não verificada e nenhuma resposta observada de `knowledge.search`; não sustenta consumo dessa ferramenta. O plano pós-reconciliação reporta 28 registros atuais, um stale no grupo não relacionado `shared/knowledge-reconciliation` (README) e zero indisponíveis. Esse outro grupo não foi aprovado nem alterado por P01.

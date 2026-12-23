@@ -1,0 +1,19 @@
+{
+  "revision": "2026-12-23-v4",
+  "status": "aguardando_autorizacao",
+  "goal": "P02",
+  "title": "Diagnosticar a consulta lexical MCP",
+  "file": "goals/GOAL_001_P02_retomada.md",
+  "model": "GPT-6.1 Terra",
+  "model_id": "gpt-6.1-terra",
+  "effort": "High",
+  "speed": "Standard",
+  "contract_sha256": "4047cb0e486996160f10e5a8a0e664f0572a3bbd30bea94831455f5d54f98a8b",
+  "manifest_sha256": "c5a72599382b01904a3ff370444965a83810418146574285bfda246412ce54a1",
+  "checkpoint_set_sha256": "f91e2c1d0a963cd45c19522d12699eb5558e783cb716abc2cc623cd8098069fe",
+  "checkpoint_before": null,
+  "completed_goal": "P01",
+  "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
+  "escalated": false,
+  "ticket": "8d6781b63e80be5e840edc2c1e274a907bd68460bc30a4b97fae8f1109621a75"
+}
