@@ -53,8 +53,10 @@ export function assertKnowledgeRecordReference(reference: string, runtime: strin
   recordIdentity(reference, runtime);
 }
 
+// Only digest-named history entries use the structured record limit.
+const recordByteLimit=1_000_000;
 async function physicalPath(root: string, path: string, kind: 'file' | 'directory') {
-  const target = await safePath(root, path, kind);
+  const target = await safePath(root, path, kind, recordByteLimit);
   if (target !== resolve(await realpath(root), path)) throw new Error('Registro de conhecimento ou referência por link simbólico.');
   return target;
 }
@@ -99,9 +101,9 @@ async function readVerifiedHistory(root:string,reference:string,runtime:string):
   for(const name of entries.sort()){
     const path=`${directory}/${name}`,file=await physicalPath(root,path,'file');
     const info=await stat(file);
-    if(info.size>1_000_000||bytes+info.size>16_000_000)throw new Error('Histórico de conhecimento excede o limite de leitura.');
+    if(info.size>recordByteLimit||bytes+info.size>16_000_000)throw new Error('Histórico de conhecimento excede o limite de leitura.');
     const raw=await readFile(file,'utf8'),rawBytes=Buffer.byteLength(raw);bytes+=rawBytes;
-    if(rawBytes>1_000_000||bytes>16_000_000)throw new Error('Histórico de conhecimento excede o limite de leitura.');
+    if(rawBytes>recordByteLimit||bytes>16_000_000)throw new Error('Histórico de conhecimento excede o limite de leitura.');
     history.push({path,raw,record:verifyKnowledgeRecord(JSON.parse(raw),scope,key,name.slice(0,-5))});
   }
   history.sort((a,b)=>a.record.revision-b.record.revision);

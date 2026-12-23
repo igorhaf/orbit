@@ -257,3 +257,44 @@ test('authentication receipts keep body sizes unknown and separate session captu
   assert.equal(batches[0].responseDecodeCpuMicros,null);
   assert.equal(collector.stats().dropped,0);
 });
+
+test('retention never replays an expired backlog beyond the prune limit or between sweeps',async()=>{
+  const {mkdtemp,rm}=await import('node:fs/promises');
+  const {tmpdir}=await import('node:os');
+  const {join}=await import('node:path');
+  const {DatabaseSync}=await import('node:sqlite');
+  const {IntegrationLossJournal}=await import('./integration-loss-journal');
+  const directory=await mkdtemp(join(tmpdir(),'orbit-retention-'));
+  const path=join(directory,'losses.sqlite');
+  const journal=new IntegrationLossJournal(path);
+  const received:string[]=[];
+  const collector=new IntegrationObservationCollector({query:async(sql:string,params?:unknown[])=>{
+    if(sql.startsWith('INSERT INTO integration_observation_losses')){
+      for(const report of JSON.parse(String(params?.[0])))received.push(report.id);
+    }
+    return [];
+  }},journal);
+  try{
+    const recent={id:randomUUID(),observedAt:new Date().toISOString(),overload:1,invalid:0,shutdown:0,unconfirmed:0};
+    journal.append(recent);
+    const seed=new DatabaseSync(path);
+    try{
+      seed.exec(`WITH RECURSIVE batch(n) AS (VALUES(1) UNION ALL SELECT n+1 FROM batch WHERE n<10001)
+        INSERT INTO losses SELECT printf('00000000-0000-4000-8000-%012d',n),'2000-01-01T00:00:00.000Z',1,0,0,0 FROM batch`);
+    }finally{seed.close();}
+    await collector.flush();
+    assert.deepEqual(received,[recent.id]);
+    assert.equal(journal.pending(2).length,1);
+    collector.record({} as IntegrationObservation);
+    await collector.flush();
+    assert.equal(received.length,2);
+    assert.notEqual(received[1],journal.pending(1)[0].id);
+    journal.prune('2000-01-01T00:00:00.000Z');
+    assert.equal(journal.pending(1).length,1);
+    journal.prune('2000-01-01T00:00:00.001Z');
+    assert.equal(journal.pending(1).length,0);
+  }finally{
+    await collector.onModuleDestroy();
+    await rm(directory,{recursive:true,force:true});
+  }
+});

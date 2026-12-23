@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "technicalPlan": {
+    "current": 23,
+    "stale": 6,
+    "sourceReferences": 7,
+    "uniqueReviewGroups": 2,
+    "avoidedRepeatedSourceReviews": 5,
+    "unavailableGroups": 0
+  },
+  "status": "reconciled",
+  "functional": [
+    {
+      "runtime": "dev",
+      "path": "Data Doc/Knowledge Records/dev/functional-catalog/5493e87b189b46dbdd655e36082892959d8514e16d39ddf88775c9764b10ae7a.json",
+      "revision": 117,
+      "digest": "5493e87b189b46dbdd655e36082892959d8514e16d39ddf88775c9764b10ae7a",
+      "sources": 99,
+      "context": 1
+    },
+    {
+      "runtime": "prod",
+      "path": "Data Doc/Knowledge Records/prod/functional-catalog/336c2a40787711a26b1ddb5588469647a5ef312a939d199de6789dcdff049155.json",
+      "revision": 122,
+      "digest": "336c2a40787711a26b1ddb5588469647a5ef312a939d199de6789dcdff049155",
+      "sources": 85,
+      "context": 5
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/0b0ea736b8b60ac529a5fa0fbaf47a29795aeef80bcc09f72855f9d3dffe6a4a.json",
+      "revision": 114,
+      "digest": "0b0ea736b8b60ac529a5fa0fbaf47a29795aeef80bcc09f72855f9d3dffe6a4a",
+      "sources": 35,
+      "context": 5
+    },
+    {
+      "runtime": "rumo",
+      "path": "Data Doc/Knowledge Records/rumo/functional-catalog/6fa6799ef46f791702b78c40cd55a615b3af0f9b512c6180f064dce19d431b6c.json",
+      "revision": 115,
+      "digest": "6fa6799ef46f791702b78c40cd55a615b3af0f9b512c6180f064dce19d431b6c",
+      "sources": 58,
+      "context": 5
+    }
+  ],
+  "technical": [
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 114,
+      "digest": "8b705fb365d9975602d243a8aea00e6077c0301af18856f5553d50ef87619050",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/8b705fb365d9975602d243a8aea00e6077c0301af18856f5553d50ef87619050.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 123,
+      "digest": "29c7d0c592d79a0863bbde13ff830c6789772322a18149d66da5ec1ba466c7bb",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/29c7d0c592d79a0863bbde13ff830c6789772322a18149d66da5ec1ba466c7bb.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-coverage-planning",
+      "revision": 83,
+      "digest": "1ac01e648dc862338d360188bc503e55e5c15c7988378dfb45d76f793fa2d5da",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/1ac01e648dc862338d360188bc503e55e5c15c7988378dfb45d76f793fa2d5da.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 140,
+      "digest": "a0aa787fdc16863fce44d84b7bdb9e5b4ec50f802f8fc2f7b1fa2ea247a0833c",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/a0aa787fdc16863fce44d84b7bdb9e5b4ec50f802f8fc2f7b1fa2ea247a0833c.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+      "revision": 108,
+      "digest": "f09b974036db6612beabc59deab51eabae5d9c650a4b60d4f23f951251cb9dbe",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/f09b974036db6612beabc59deab51eabae5d9c650a4b60d4f23f951251cb9dbe.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/structural-diff",
+      "revision": 91,
+      "digest": "98a23f17b9dae4cf515a3867bd81ba08a7f473cde71dea84d33b76cc656700bc",
+      "path": "Data Doc/Knowledge Records/shared/structural-diff/98a23f17b9dae4cf515a3867bd81ba08a7f473cde71dea84d33b76cc656700bc.json",
+      "status": "reviewed"
+    }
+  ],
+  "finalPlan": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  }
+}

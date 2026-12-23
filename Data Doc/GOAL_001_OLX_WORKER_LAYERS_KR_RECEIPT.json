@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "technicalPlan": {
+    "current": 25,
+    "stale": 4,
+    "sourceReferences": 5,
+    "uniqueReviewGroups": 2,
+    "avoidedRepeatedSourceReviews": 3,
+    "unavailableGroups": 0
+  },
+  "functional": [
+    {
+      "runtime": "rumo",
+      "path": "Data Doc/Knowledge Records/rumo/functional-catalog/90ba478094ce47acff8f70c08052ab5d56065c8bf9d57c0deecf8a54467f6a84.json",
+      "revision": 108,
+      "digest": "90ba478094ce47acff8f70c08052ab5d56065c8bf9d57c0deecf8a54467f6a84",
+      "sources": 56,
+      "context": 5
+    }
+  ],
+  "technical": [
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 97,
+      "digest": "56954afebc6e5627cccf6c1d23f8c2c610a58589f6256aabf7258ffcbc70baec",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/56954afebc6e5627cccf6c1d23f8c2c610a58589f6256aabf7258ffcbc70baec.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-coverage-planning",
+      "revision": 69,
+      "digest": "bd9932ebbd664f94001f2192f42fc11da52beda1db135a97e79ba23e8817d315",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/bd9932ebbd664f94001f2192f42fc11da52beda1db135a97e79ba23e8817d315.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 121,
+      "digest": "4abbf78c71fbd2b5533151038397fecaf982a669cc21792870d74b851968c93d",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/4abbf78c71fbd2b5533151038397fecaf982a669cc21792870d74b851968c93d.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/structural-diff",
+      "revision": 74,
+      "digest": "99a0e28d06e9d4d95197fb47c2aafa878da13bb935b4937c2c587e2da2e492dc",
+      "path": "Data Doc/Knowledge Records/shared/structural-diff/99a0e28d06e9d4d95197fb47c2aafa878da13bb935b4937c2c587e2da2e492dc.json",
+      "status": "reviewed"
+    }
+  ],
+  "finalPlan": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  },
+  "status": "reconciled"
+}

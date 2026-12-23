@@ -1,104 +1,17 @@
-import {HttpException,Inject,Injectable} from '@nestjs/common';
-import {Db} from '../../db';
-import {decodeDocument} from '../records/documents';
-import type {PromptImage} from '../ai-port';
+import { HttpException, Inject, Injectable } from '@nestjs/common';
+import { Db } from '../../db';
+import { decodeDocument } from '../records/documents';
+import { catalogRules } from '../../domain/rumo-olx-catalog';
+import { OlxCatalog } from '../../application/rumo-olx-catalog';
+import { PostgresOlxCatalog } from '../../infrastructure/rumo-olx-catalog';
+const fail = (message: string, code = 400): never => {
+  throw new HttpException({ message }, code);
+};
 
-type Payload=Record<string,unknown>;
-const productKeys=['name','product_type','category','brand','model','condition','characteristics','notes','postal_code','original_price_cents','asking_price_cents','availability'] as const;
-const listingKeys=['product_id','title','description','price_cents','external_category','external_attributes','selected_image_ids'] as const;
-const isUuid=(v:unknown):v is string=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
-const hasControl=(value:string)=>Array.from(value).some(character=>{const code=character.codePointAt(0)||0;return code<32||code===127});
-const fail=(message:string,code=400):never=>{throw new HttpException({message},code)};
-function obj(input:unknown,keys:readonly string[]):Payload{
- if(!input||typeof input!=='object'||Array.isArray(input))return fail('Dados inválidos.');
- const body=input as Payload;if(Object.keys(body).some(k=>!keys.includes(k)))return fail('Campo não permitido.');return body;
-}
-function text(body:Payload,key:string,limit:number,required=false){
- if(!(key in body))return;
- const v=body[key];if(v===null&&!required)return;
- if(typeof v!=='string'||v.length>limit||(required&&!v.trim()))fail(`Campo ${key} inválido.`);
- body[key]=(v as string).trim();
-}
-function money(body:Payload,key:string){if(key in body&&body[key]!==null&&(!Number.isSafeInteger(body[key])||(body[key] as number)<0||(body[key] as number)>2147483647))fail(`Campo ${key} inválido.`)}
-export function validateProduct(input:unknown,create:boolean):Payload{
- const b={...obj(input,productKeys)};if(create&&typeof b.name!=='string')fail('Informe o nome do produto.');
- for(const [key,max] of [['name',160],['product_type',120],['category',120],['brand',120],['model',120],['condition',120],['characteristics',10000],['notes',10000],['postal_code',8]] as const)text(b,key,max,key==='name');if(typeof b.postal_code==='string'&&!/^\d{8}$/.test(b.postal_code))fail('Informe o CEP com 8 dígitos.');
- money(b,'asking_price_cents');money(b,'original_price_cents');if('availability'in b&&!['available','reserved','sold','unavailable'].includes(String(b.availability)))fail('Disponibilidade inválida.');
- if(!Object.keys(b).length)fail('Nenhuma alteração informada.');return b;
-}
-export function validateListing(input:unknown,create:boolean):Payload{
- const b={...obj(input,listingKeys)};if((create||'product_id'in b)&&!isUuid(b.product_id))fail('Produto inválido.');
- if(b.title===null||b.description===null)fail('Título e descrição devem ser textos.');text(b,'title',90);text(b,'description',6000);text(b,'external_category',120);money(b,'price_cents');if('external_attributes'in b){if(!b.external_attributes||typeof b.external_attributes!=='object'||Array.isArray(b.external_attributes)||Object.keys(b.external_attributes).length>100||JSON.stringify(b.external_attributes).length>20000||Object.entries(b.external_attributes as Record<string,unknown>).some(([key,value])=>!key.trim()||key.length>120||hasControl(key)||typeof value!=='string'&&typeof value!=='number'&&typeof value!=='boolean'||typeof value==='string'&&value.length>2000||typeof value==='number'&&!Number.isFinite(value)))fail('Atributos externos inválidos.');b.external_attributes=JSON.stringify(b.external_attributes)}
- if('selected_image_ids'in b){if(!Array.isArray(b.selected_image_ids)||b.selected_image_ids.length>6||b.selected_image_ids.some(id=>!isUuid(id))||new Set(b.selected_image_ids).size!==b.selected_image_ids.length)fail('Selecione no máximo 6 imagens para este anúncio OLX.')}
- if(!Object.keys(b).length)fail('Nenhuma alteração informada.');return b;
-}
-const uuid=(v:string)=>{if(!isUuid(v))fail('Identificador inválido.');return v};
+export const { validateProduct, validateListing } = catalogRules(fail);
 @Injectable()
-export class RumoOlxService{
- constructor(@Inject(Db) private readonly db:Db){}
- products(owner:string){return this.db.query('SELECT id,name,product_type,category,brand,model,condition,characteristics,notes,postal_code,original_price_cents,asking_price_cents,availability,created_at,updated_at FROM rumo_sale_products WHERE owner_id=$1 ORDER BY updated_at DESC LIMIT 500',[owner])}
- listings(owner:string){return this.db.query('SELECT id,product_id,platform,title,description,price_cents,external_category,external_attributes,selected_image_ids,local_state,external_state,external_id,external_url,external_snapshot,sync_state,last_sync,created_at,updated_at FROM rumo_sale_listings WHERE owner_id=$1 ORDER BY updated_at DESC LIMIT 500',[owner])}
- async hasExternalListing(owner:string,id:string){return Boolean(await this.db.one('SELECT id FROM rumo_sale_listings WHERE owner_id=$1 AND id=$2 AND external_id IS NOT NULL AND external_url IS NOT NULL',[owner,uuid(id)]))}
- async linkExistingListing(owner:string,id:string,input:unknown){
-  const listingId=uuid(id),body=obj(input,['external_url']);if(typeof body.external_url!=='string'||body.external_url.length>2048)fail('URL OLX inválida.',400);
-  const externalUrl=body.external_url as string;let url:URL;try{url=new URL(externalUrl)}catch{return fail('URL OLX inválida.',400)}const externalId=url.pathname.match(/\/(?:vi\/)?(\d{4,32})(?:\.htm|\/|$)/)?.[1];if(url.protocol!=='https:'||!(url.hostname==='olx.com.br'||url.hostname.endsWith('.olx.com.br'))||url.username||url.password||!externalId)fail('Informe a URL pública de um anúncio OLX.',400);url.search='';url.hash='';
-  const row=await this.db.one('UPDATE rumo_sale_listings l SET external_id=$3,external_url=$4,external_state=\'pending_verification\',external_snapshot=NULL,sync_state=\'unknown\',updated_at=now() WHERE l.owner_id=$1 AND l.id=$2 AND l.platform=\'olx\' AND l.external_id IS NULL AND NOT EXISTS(SELECT 1 FROM rumo_sale_listings d WHERE d.owner_id=l.owner_id AND d.platform=\'olx\' AND d.external_id=$3 AND d.id<>l.id) AND NOT EXISTS(SELECT 1 FROM rumo_sale_operations o WHERE o.owner_id=l.owner_id AND o.listing_id=l.id AND o.state IN (\'queued\',\'running\',\'awaiting_confirmation\',\'intervention\',\'inconclusive\')) RETURNING id,product_id,platform,title,description,price_cents,external_category,external_attributes,selected_image_ids,local_state,external_state,external_id,external_url,external_snapshot,sync_state,created_at,updated_at',[owner,listingId,externalId,url.toString()]);return row||fail('Rascunho não encontrado, URL já vinculada ou operação ativa.',409);
- }
- async syncSettings(owner:string){const row=await this.db.one<{sync_interval_minutes:number}>('SELECT sync_interval_minutes FROM rumo_olx_settings WHERE owner_id=$1',[owner]);return {sync_interval_minutes:row?.sync_interval_minutes||0}}
- async updateSyncSettings(owner:string,input:unknown){if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(key=>key!=='sync_interval_minutes'))fail('Configuração inválida.',400);const value=(input as Record<string,unknown>).sync_interval_minutes;if(!Number.isInteger(value)||Number(value)!==0&&(Number(value)<15||Number(value)>10080))fail('Use 0 para desativar ou um intervalo entre 15 e 10080 minutos.',400);const row=await this.db.one('INSERT INTO rumo_olx_settings(owner_id,sync_interval_minutes) VALUES($1,$2) ON CONFLICT(owner_id) DO UPDATE SET sync_interval_minutes=$2,updated_at=now() RETURNING sync_interval_minutes',[owner,value]);return row}
- async productAiImages(owner:string,id:string):Promise<PromptImage[]>{
-  const images=await this.db.query<{file_name:string;mime_type:string;data:Buffer}>('SELECT file_name,mime_type,data FROM rumo_sale_images WHERE owner_id=$1 AND product_id=$2 AND mime_type IN (\'image/jpeg\',\'image/png\',\'image/webp\') ORDER BY created_at,id LIMIT 3',[owner,uuid(id)]);
-  let total=0;const result:PromptImage[]=[];for(const image of images){if(image.data.length>2*1024*1024||total+image.data.length>6*1024*1024)continue;total+=image.data.length;result.push({name:image.file_name,mimeType:image.mime_type,data:image.data})}return result;
- }
- async productAiFacts(owner:string,id:string){const product=await this.db.one('SELECT name,product_type,category,brand,model,condition,characteristics,notes,asking_price_cents FROM rumo_sale_products WHERE owner_id=$1 AND id=$2',[owner,uuid(id)]);return product||fail('Produto não encontrado.',404)}
- async priceObservations(owner:string,id:string){
-  const productId=uuid(id);if(!await this.db.one('SELECT id FROM rumo_sale_products WHERE owner_id=$1 AND id=$2',[owner,productId]))fail('Produto não encontrado.',404);
-  const rows=await this.db.query('SELECT id,external_listing_id,source_url,title,price_cents,item_condition,region,observed_at FROM rumo_sale_price_observations WHERE owner_id=$1 AND product_id=$2 ORDER BY observed_at DESC LIMIT 100',[owner,productId]);
-  const summary=await this.db.query<{region:string|null;count:string;minimum:number|null;median:number|null;maximum:number|null;oldest:string|null}>('SELECT o.region,count(*)::text count,min(o.price_cents)::int minimum,percentile_cont(0.5) WITHIN GROUP(ORDER BY o.price_cents)::int median,max(o.price_cents)::int maximum,min(o.observed_at)::text oldest FROM rumo_sale_price_observations o JOIN rumo_sale_products p ON p.id=o.product_id AND p.owner_id=o.owner_id WHERE o.owner_id=$1 AND o.product_id=$2 AND o.observed_at>=now()-interval \'90 days\' AND (p.condition IS NULL OR o.item_condition IS NULL OR lower(p.condition)=lower(o.item_condition)) AND NOT EXISTS(SELECT 1 FROM rumo_sale_listings l WHERE l.owner_id=o.owner_id AND l.external_id=o.external_listing_id) GROUP BY o.region ORDER BY o.region NULLS LAST',[owner,productId]);
-  return {observations:rows,summary:{regions:summary.map(row=>({region:row.region,count:Number(row.count),minimum:row.minimum??null,median:row.median??null,maximum:row.maximum??null,oldest:row.oldest??null})),window_days:90,price_kind:'asking_price'}};
- }
- async addPriceObservation(owner:string,id:string,input:unknown){
-  const productId=uuid(id);const b=obj(input,['source_url','title','price_cents','item_condition','region','observed_at']);
-  if(typeof b.source_url!=='string'||b.source_url.length>2048||typeof b.title!=='string'||!b.title.trim()||b.title.length>300||!Number.isSafeInteger(b.price_cents)||Number(b.price_cents)<=0||Number(b.price_cents)>2147483647)fail('Referência de preço inválida.',400);
-  const sourceUrl=b.source_url as string,title=b.title as string,priceCents=Number(b.price_cents);let source:URL;try{source=new URL(sourceUrl)}catch{return fail('URL de referência inválida.',400)}const externalId=source.pathname.match(/\/(?:vi\/)?(\d{1,32})(?:\.htm|\/|$)/)?.[1];if(source.protocol!=='https:'||!(source.hostname==='olx.com.br'||source.hostname.endsWith('.olx.com.br'))||source.username||source.password||!externalId)fail('Informe uma URL pública válida de anúncio OLX.',400);source.search='';source.hash='';
-  for(const key of ['item_condition','region'] as const)text(b,key,120);if(b.observed_at!==undefined&&(typeof b.observed_at!=='string'||!Number.isFinite(Date.parse(b.observed_at))))fail('Data da observação inválida.',400);
-  const row=await this.db.one('INSERT INTO rumo_sale_price_observations(owner_id,product_id,external_listing_id,source_url,title,price_cents,item_condition,region,observed_at) SELECT $1,p.id,$3,$4,$5,$6,$7,$8,COALESCE($9::timestamptz,now()) FROM rumo_sale_products p WHERE p.id=$2 AND p.owner_id=$1 ON CONFLICT(owner_id,product_id,source_url) DO NOTHING RETURNING id,external_listing_id,source_url,title,price_cents,item_condition,region,observed_at',[owner,productId,externalId,source.toString(),title.trim(),priceCents,b.item_condition??null,b.region??null,b.observed_at??null]);if(!row)fail('Produto inexistente ou referência já cadastrada.',409);return row;
- }
- async deletePriceObservation(owner:string,observationId:string){const row=await this.db.one('DELETE FROM rumo_sale_price_observations WHERE owner_id=$1 AND id=$2 RETURNING id',[owner,uuid(observationId)]);return row||fail('Referência de preço não encontrada.',404)}
- async overview(owner:string){
-  const r=await this.db.one<{products:string;drafts:string;published:string;sold:string;conversations:string;unread:string;operations_pending:string;operations_failed:string;last_sync:string|null}>(`SELECT
-   (SELECT count(*) FROM rumo_sale_products WHERE owner_id=$1) products,
-   (SELECT count(*) FROM rumo_sale_listings WHERE owner_id=$1 AND local_state IN ('draft','incomplete')) drafts,
-   (SELECT count(*) FROM rumo_sale_listings WHERE owner_id=$1 AND external_state='published') published,
-   (SELECT count(*) FROM rumo_sale_products WHERE owner_id=$1 AND availability='sold') sold,
-   (SELECT count(*) FROM rumo_olx_conversations WHERE owner_id=$1) conversations,
-   (SELECT count(*) FROM rumo_olx_messages m JOIN rumo_olx_conversations c ON c.id=m.conversation_id AND c.owner_id=m.owner_id WHERE m.owner_id=$1 AND m.direction='incoming' AND (c.last_read_at IS NULL OR m.created_at>c.last_read_at)) unread,
-   (SELECT count(*) FROM rumo_sale_operations WHERE owner_id=$1 AND state IN ('queued','running','awaiting_confirmation')) operations_pending,
-   (SELECT count(*) FROM rumo_sale_operations WHERE owner_id=$1 AND state IN ('intervention','failed','inconclusive')) operations_failed,
-   (SELECT max(last_sync) FROM rumo_sale_listings WHERE owner_id=$1) last_sync`,[owner]);
-  return {products:Number(r?.products||0),drafts:Number(r?.drafts||0),published:Number(r?.published||0),pending:Number(r?.operations_pending||0),sold:Number(r?.sold||0),conversations:Number(r?.conversations||0),unread:Number(r?.unread||0),operations_pending:Number(r?.operations_pending||0),operations_failed:Number(r?.operations_failed||0),last_sync:r?.last_sync||null};
- }
- async productImages(owner:string,productId:string){
-  uuid(productId);if(!await this.db.one('SELECT id FROM rumo_sale_products WHERE id=$1 AND owner_id=$2',[productId,owner]))return fail('Produto não encontrado.',404);
-  return this.db.query('SELECT id,file_name,mime_type,size_bytes,created_at FROM rumo_sale_images WHERE owner_id=$1 AND product_id=$2 ORDER BY created_at,id',[owner,productId]);
- }
- async image(owner:string,id:string){
-  const row=await this.db.one<{id:string;file_name:string;mime_type:string;data:Buffer}>('SELECT id,file_name,mime_type,data FROM rumo_sale_images WHERE owner_id=$1 AND id=$2',[owner,uuid(id)]);
-  if(!row)return fail('Imagem não encontrada.',404);return {id:row.id,name:row.file_name,mime_type:row.mime_type,base64:row.data.toString('base64')};
- }
- async addProductImage(owner:string,productId:string,input:unknown){
-  uuid(productId);const b=obj(input,['name','mime_type','base64']);const file=decodeDocument(b.base64,b.mime_type,b.name,['image/jpeg','image/png','image/webp']);
-  const client=await this.db.pool.connect();
-  try{await client.query('BEGIN');const product=await client.query('SELECT id FROM rumo_sale_products WHERE id=$1 AND owner_id=$2 FOR UPDATE',[productId,owner]);if(!product.rowCount)fail('Produto não encontrado.',404);
-   const count=await client.query<{count:string}>('SELECT count(*)::text count FROM rumo_sale_images WHERE owner_id=$1 AND product_id=$2',[owner,productId]);if(Number(count.rows[0].count)>=20)fail('O produto aceita até 20 imagens.',409);
-   const result=await client.query('INSERT INTO rumo_sale_images(owner_id,product_id,file_name,mime_type,size_bytes,data,sha256) VALUES($1,$2,$3,$4,$5,$6,$7) ON CONFLICT(product_id,sha256) DO NOTHING RETURNING id,file_name,mime_type,size_bytes,created_at',[owner,productId,file.file_name,file.mime_type,file.size_bytes,file.data,file.sha256]);
-   if(!result.rowCount)fail('Esta imagem já foi adicionada.',409);await client.query('COMMIT');return result.rows[0];
-  }catch(error){await client.query('ROLLBACK');throw error}finally{client.release()}
- }
- async deleteImage(owner:string,id:string){const row=await this.db.one(`DELETE FROM rumo_sale_images i WHERE i.owner_id=$1 AND i.id=$2 AND NOT EXISTS(SELECT 1 FROM rumo_sale_listings l JOIN rumo_sale_operations o ON o.listing_id=l.id WHERE l.owner_id=$1 AND l.product_id=i.product_id AND i.id=ANY(l.selected_image_ids) AND o.state IN ('queued','running','awaiting_confirmation','intervention','inconclusive')) RETURNING i.id`,[owner,uuid(id)]);if(!row)return fail('Imagem não encontrada ou bloqueada por operação ativa.',409);return {ok:true}}
- async createProduct(owner:string,input:unknown){const b=validateProduct(input,true);const fields=Object.keys(b);return this.db.one(`INSERT INTO rumo_sale_products(owner_id,${fields.join(',')}) VALUES ($1,${fields.map((_,i)=>'$'+(i+2)).join(',')}) RETURNING id,name,product_type,category,brand,model,condition,characteristics,notes,postal_code,original_price_cents,asking_price_cents,availability,created_at,updated_at`,[owner,...fields.map(k=>b[k])])}
- async updateProduct(owner:string,id:string,input:unknown){const b=validateProduct(input,false);const fields=Object.keys(b);const row=await this.db.one(`UPDATE rumo_sale_products SET ${fields.map((k,i)=>`${k}=$${i+3}`).join(',')},updated_at=now() WHERE owner_id=$1 AND id=$2 AND NOT EXISTS(SELECT 1 FROM rumo_sale_listings l JOIN rumo_sale_operations o ON o.listing_id=l.id WHERE l.owner_id=$1 AND l.product_id=$2 AND o.state IN ('queued','running','awaiting_confirmation','intervention','inconclusive')) RETURNING id,name,product_type,category,brand,model,condition,characteristics,notes,postal_code,original_price_cents,asking_price_cents,availability,created_at,updated_at`,[owner,uuid(id),...fields.map(k=>b[k])]);return row||fail('Produto não encontrado ou bloqueado por operação ativa.',409)}
- async createListing(owner:string,input:unknown){const b=validateListing(input,true);const fields=Object.keys(b);const row=await this.db.one(`INSERT INTO rumo_sale_listings(owner_id,${fields.join(',')}) SELECT $1,${fields.map((_,i)=>'$'+(i+2)).join(',')} WHERE EXISTS(SELECT 1 FROM rumo_sale_products WHERE id=$${fields.indexOf('product_id')+2} AND owner_id=$1) RETURNING id,product_id,platform,title,description,price_cents,external_category,external_attributes,selected_image_ids,local_state,external_state,external_id,external_url,last_sync,created_at,updated_at`,[owner,...fields.map(k=>b[k])]);return row||fail('Produto não encontrado.',404)}
- async updateListing(owner:string,id:string,input:unknown){const b=validateListing(input,false);const fields=Object.keys(b);const row=await this.db.one(`UPDATE rumo_sale_listings SET ${fields.map((k,i)=>`${k}=$${i+3}`).join(',')},updated_at=now() WHERE owner_id=$1 AND id=$2 AND NOT EXISTS(SELECT 1 FROM rumo_sale_operations o WHERE o.owner_id=$1 AND o.listing_id=$2 AND o.state IN ('queued','running','awaiting_confirmation','intervention','inconclusive')) ${'product_id'in b?`AND EXISTS(SELECT 1 FROM rumo_sale_products WHERE id=$${fields.indexOf('product_id')+3} AND owner_id=$1)`:''} RETURNING id,product_id,platform,title,description,price_cents,external_category,external_attributes,selected_image_ids,local_state,external_state,external_id,external_url,last_sync,created_at,updated_at`,[owner,uuid(id),...fields.map(k=>b[k])]);return row||fail('Anúncio não encontrado ou bloqueado por operação ativa.',409)}
- async publicationReadiness(owner:string,id:string){const row=await this.db.one<{id:string;title:string;description:string;price_cents:number|null;external_category:string|null;selected_image_ids:string[];availability:string;image_count:number;image_bytes:number;image_max_bytes:number}>('SELECT l.id,l.title,l.description,l.price_cents,l.external_category,l.selected_image_ids,p.availability,(SELECT count(*)::int FROM rumo_sale_images i WHERE i.owner_id=l.owner_id AND i.product_id=l.product_id AND i.id=ANY(l.selected_image_ids)) image_count,(SELECT COALESCE(sum(i.size_bytes),0)::int FROM rumo_sale_images i WHERE i.owner_id=l.owner_id AND i.product_id=l.product_id AND i.id=ANY(l.selected_image_ids)) image_bytes,(SELECT COALESCE(max(i.size_bytes),0)::int FROM rumo_sale_images i WHERE i.owner_id=l.owner_id AND i.product_id=l.product_id AND i.id=ANY(l.selected_image_ids)) image_max_bytes FROM rumo_sale_listings l JOIN rumo_sale_products p ON p.id=l.product_id AND p.owner_id=l.owner_id WHERE l.owner_id=$1 AND l.id=$2',[owner,uuid(id)]);if(!row)return fail('Anúncio não encontrado.',404);const missing:string[]=[];if(!row.title.trim())missing.push('título');if(!row.description.trim())missing.push('descrição');if(!row.price_cents||row.price_cents<=0)missing.push('preço positivo');if(!row.external_category?.trim())missing.push('categoria OLX');if(!row.selected_image_ids?.length||row.image_count!==row.selected_image_ids.length)missing.push('ao menos uma imagem do produto selecionada');if(row.selected_image_ids?.length>6)missing.push('no máximo 6 imagens para esta categoria');if(row.image_max_bytes>5*1024*1024||row.image_bytes>30*1024*1024)missing.push('imagens com até 5 MB cada (limite total de 30 MB)');if(row.availability!=='available')missing.push('produto disponível');return {ready:missing.length===0,missing}}
+export class RumoOlxService extends OlxCatalog {
+  constructor(@Inject(Db) db: Db) {
+    super(new PostgresOlxCatalog(db, fail), decodeDocument, fail);
+  }
 }

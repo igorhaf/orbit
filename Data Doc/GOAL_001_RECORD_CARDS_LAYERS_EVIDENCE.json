@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T15:34:07.304609+00:00",
+  "baseline": "main ded17d51 + alterações locais",
+  "core": "1.19.311",
+  "sources": {
+    "packages/orbit-core/src/plugins/contract.ts": "1d43807c42942b99e72bad5253805da8655b87b0818236406f4989639573db6d",
+    "packages/orbit-core/src/adapters/record-cards.ts": "47232a7c3b1804e0e05cc329019f0e5a69cc5f383f8884b99a6aced49c2b73a3",
+    "packages/orbit-core/src/infrastructure/record-cards.ts": "41f5bedbf06ba5e2c35ced7d6cc2af55090bae97e2b05c27e4b2f346709d17e3",
+    "packages/orbit-core/src/ports/record-cards.ts": "aaae3122c5521482378718dfb2770ff4b54ff3c8a3ebdefb3f84e83877cf2b19",
+    "packages/orbit-core/src/domain/record-cards.ts": "f30da2adda1f9c9abe1298cca500b4887ef43768dfeb119400f3e374dce29ed6",
+    "packages/orbit-core/src/application/record-cards.ts": "e0eb4c00ed36fbfc63759c03a4712fe054bf9a925db8a4439410c98679906c44",
+    "packages/orbit-core/src/plugins/records/records.service.ts": "360253302b6f19a77b92938c66dc66f84c7df6813be36943d4d8738acd345d6c",
+    "packages/orbit-core/src/plugins/record-cards/record-cards.integration.spec.ts": "25c76aa9944f13438d78de16c50f4f0af39f932787a303925d8350d99f530b71",
+    "packages/orbit-core/src/plugins/record-cards/record-cards.spec.ts": "99a6a7f9254d60c17107a2d64b8632d00b72f61a9f6910a66a5220302c332a98",
+    "packages/orbit-core/src/plugins/record-cards/record-cards.plugin.ts": "da7c3400c7b5675c9c7fca42bcd6f02f0e3f52e4d4d5836466b53ac5143b725b",
+    "packages/orbit-core/package.json": "4a0ae72d917dac1130ed0542e7171f9aadc755d229de9c0fb2fa15ea86ffdd58",
+    "packages/orbit-core/scaffold/product-manifest.json": "083ce162bd8540a852a54b47630ad96e078505c5091d55b889d5364f2f8a3977",
+    "tools/orbit/dependency-cycles.mjs": "cfca3512be86297fc9f31c63f5e2b07159272bf12c1f52cf3caa67c461d8da20",
+    "products/gastro-oceanica/app/apps/api/src/gastro-sidebar-boundaries.spec.ts": "7eb8f7314912d5bc7870699a108807fec2144961f6ddc5f69d3f7802adaeb8e3",
+    "products/gastro-oceanica/app/apps/api/src/ports/gastro-sidebar.ts": "dc651dadf1076b130e1c7d51fb2cc1b18e7765e50e66f36491b3fc91c289e97e",
+    "products/gastro-oceanica/app/apps/api/src/plugins/gastro-clinic-sidebar.ts": "609ca5de98bcb755e144dd81774b4674c08c28aa8aae19c5a110976eb5b90e3f",
+    "products/gastro-oceanica/app/apps/api/src/application/gastro-sidebar.ts": "a5fe2b77afcbfb3ce4aa8c231ec6eb6c82a36c918ab460413e7f26552d4fadf8",
+    "products/gastro-oceanica/app/apps/api/src/domain/gastro-sidebar.ts": "ba97e77c3f990da9ad3b71569aad1ff4b6ff6abc52d3309e36134b6090236f75",
+    "products/gastro-oceanica/app/apps/api/sql/migrations/312_record_board_phase_same_board.sql": "25ce81c7b61e87894a9bf3de1badd0c46154928a6044b5e17eda130e402e5fa3",
+    "products/gastro-oceanica/app/apps/api/src/gastro-clinic-sidebar.spec.ts": "d47543fe1f0cc9c708b9cde7d6b35ff6515bbef42d93cd07ae00725f252ee31d"
+  },
+  "tests": {
+    "forge": {
+      "pass": 48,
+      "fail": 0,
+      "skipped": 0
+    },
+    "workspace": {
+      "pass": 48,
+      "fail": 0,
+      "skipped": 0
+    },
+    "rumo": {
+      "pass": 48,
+      "fail": 0,
+      "skipped": 0
+    },
+    "gastro-oceanica": {
+      "pass": 49,
+      "fail": 0,
+      "skipped": 0
+    },
+    "gastro-sidebar": {
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "validation": [
+    "Barra lateral Gastro com quatro testes anteriores e três novos em gastro-sidebar-boundaries.spec.ts. Conferidos virada do ano em Recife, ator sem unidades e registros de unidade divergente.",
+    "TypeScript e ESLint da cópia temporária passaram antes da projeção. O manifesto do scaffold bloqueou a primeira verificação por hash de contrato desatualizado. O hash foi atualizado após conferir a versão anterior. O Workspace recusou o projeto de teste sem quadro inicial. A preparação passou a usar createBoardFixture com projeto e quadro na mesma transação. A versão 1.19.311 incorpora esta correção e as negativas adicionais de checklist e de fase de outro quadro.",
+    "PostgreSQL temporário via socket privado. Em cada API executar tsx --test --test-concurrency=1 src/plugins/{record-cards,records}/*.spec.ts com DATABASE_URL e ORBIT_TEST_DB_ADMIN_URL de teste.",
+    "O teste de integração induz uma falha na segunda fase e verifica a contagem de quadros. Simula revisão divergente, abre duas vezes em paralelo, confere o projeto nos hosts com a coluna, nega escrita, repete o modelo concorrentemente e recusa outro modelo para a mesma chave. Induz falha no checklist e verifica a reversão. A tentativa inicial de alterar a fase no Gastro falhou pela FK da migração 312. A suíte final exige SQLSTATE 23503 e a restrição específica quando instalada. Nos demais esquemas exige recusa do serviço de abertura e de modelo. Confere três itens ordenados com repetição, total de cartões, calendário, notificação e suspensão."
+  ],
+  "deterministic": [
+    "Uma instrução INSERT com unnest e ordinality para os três itens do modelo, antes três instruções. Comparação estrutural, sem estimar tokens.",
+    "A leitura passa pela autorização, auditoria e projeção de campos do registro. Evita carregar o histórico de até cem versões e os vínculos para cada cartão. As referências de título continuam exigindo leitura da versão autorizada.",
+    "Consulta dos cartões autorizados em lote com verificação de registro, quadro e lista. Contagens e notificações agrupadas. O limite de 500 vínculos candidatos permanece."
+  ],
+  "limits": [
+    "O teste de concorrência simula a identidade e as permissões do registro. A suíte de registros valida permissões em separado. Não houve teste visual, escrita em dados de clientes nem medição de latência em produção.",
+    "Não repara dados históricos. O serviço geral de registros permanece em revisão."
+  ]
+}

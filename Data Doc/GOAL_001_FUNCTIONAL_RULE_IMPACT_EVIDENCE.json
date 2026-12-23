@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T11:14:03.969363+00:00",
+  "baseline": "ded17d51",
+  "sources": {
+    "tools/orbit/catalog.mjs": "8604846d8eab706355badb30fdb4e53e87929b21a94476212fd603cf577dc299",
+    "tools/orbit/functional-catalog.mjs": "5199a4db639b3e0eb8c25a8473bea1ea338dfb2d14796e264ddad5fa1a5692da",
+    "tools/orbit/functional-catalog.test.mjs": "38135237fa4d864edbf309cf972961d682cab7a98c292c667d164e3792444e68"
+  },
+  "catalog": {
+    "operation": "functional-catalog-verification",
+    "readOnly": true,
+    "ok": true,
+    "observations": [
+      {
+        "runtime": "dev",
+        "fingerprint": "e995ee89e71722026fc22efc95d6e1c0556423dd74a4971e004f56d6c2543896",
+        "capturedAt": "2026-12-21T11:10:39.168Z",
+        "plugins": 63,
+        "ruleEvidenceChanged": false,
+        "reviewedRules": 24,
+        "staleRules": 0,
+        "chunks": 198,
+        "overviewBytes": 59920,
+        "sourceHashesVerified": 155
+      },
+      {
+        "runtime": "prod",
+        "fingerprint": "fc1e9806910122ebfd5dd4b834de0b14ff8cdd0ae7935ff71b6d1e2d363faf3d",
+        "capturedAt": "2026-12-21T11:10:40.157Z",
+        "plugins": 36,
+        "ruleEvidenceChanged": false,
+        "reviewedRules": 23,
+        "staleRules": 0,
+        "chunks": 142,
+        "overviewBytes": 43886,
+        "sourceHashesVerified": 130
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "fingerprint": "7e000583cea1598c5eb7edd23cef00d0e5bc16e791a96bfa3d8a9ce77299446c",
+        "capturedAt": "2026-12-21T10:31:30.068Z",
+        "plugins": 31,
+        "ruleEvidenceChanged": false,
+        "reviewedRules": 8,
+        "staleRules": 0,
+        "chunks": 119,
+        "overviewBytes": 36919,
+        "sourceHashesVerified": 50
+      },
+      {
+        "runtime": "rumo",
+        "fingerprint": "fc32e16c5d2e66d202e398302f4816167de609b1ebf31b82f04d6451f72c061b",
+        "capturedAt": "2026-12-21T11:05:02.303Z",
+        "plugins": 37,
+        "ruleEvidenceChanged": false,
+        "reviewedRules": 15,
+        "staleRules": 0,
+        "chunks": 128,
+        "overviewBytes": 33685,
+        "sourceHashesVerified": 85
+      }
+    ],
+    "reviewGroups": [],
+    "sourceEvidence": {
+      "references": 420,
+      "uniqueReads": 190
+    }
+  },
+  "impact": {
+    "status": "observed",
+    "authority": "declared-rule-references",
+    "matchedRules": 13,
+    "references": 15,
+    "uniqueSources": 4,
+    "missing": [],
+    "unavailable": [],
+    "groups": [
+      {
+        "path": "packages/orbit-core/src/execution/execution.service.ts",
+        "impact": "direct",
+        "rules": [
+          {
+            "runtime": "dev",
+            "id": "historico-conhecimento-versionado"
+          },
+          {
+            "runtime": "dev",
+            "id": "recuperacao-progressiva-controlada"
+          },
+          {
+            "runtime": "dev",
+            "id": "catalogo-agentes-desenvolvimento"
+          },
+          {
+            "runtime": "dev",
+            "id": "ferramentas-locais-deterministicas"
+          },
+          {
+            "runtime": "dev",
+            "id": "consistencia-conhecimento-revisao-tecnica"
+          },
+          {
+            "runtime": "prod",
+            "id": "historico-conhecimento-versionado"
+          },
+          {
+            "runtime": "prod",
+            "id": "recuperacao-progressiva-controlada"
+          },
+          {
+            "runtime": "prod",
+            "id": "catalogo-agentes-desenvolvimento"
+          },
+          {
+            "runtime": "prod",
+            "id": "ferramentas-locais-deterministicas"
+          },
+          {
+            "runtime": "prod",
+            "id": "consistencia-conhecimento-revisao-tecnica"
+          }
+        ]
+      },
+      {
+        "path": "packages/orbit-core/src/execution/execution.controller.ts",
+        "impact": "dependency",
+        "rules": [
+          {
+            "runtime": "dev",
+            "id": "historico-conhecimento-versionado"
+          },
+          {
+            "runtime": "prod",
+            "id": "historico-conhecimento-versionado"
+          }
+        ]
+      },
+      {
+        "path": "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+        "impact": "dependency",
+        "rules": [
+          {
+            "runtime": "dev",
+            "id": "orcamento-planejamento-interativo"
+          }
+        ]
+      },
+      {
+        "path": "workspace/app/apps/api/src/main.ts",
+        "impact": "direct",
+        "rules": [
+          {
+            "runtime": "prod",
+            "id": "quadros-vinculados"
+          },
+          {
+            "runtime": "prod",
+            "id": "ultimo-quadro-do-projeto"
+          }
+        ]
+      }
+    ]
+  },
+  "files": [
+    "packages/orbit-core/src/execution/execution.service.ts",
+    "workspace/app/apps/api/src/main.ts"
+  ],
+  "telemetryEvent": "d69552e5-d60f-4045-b942-87db9da449b8",
+  "method": "Conferência independente por interseção dos caminhos do impact com as fontes dos quatro catálogos anteriores. Uma referência por produto, regra e caminho, ignorando linhas repetidas. A verificação de integridade das fontes é separada da seleção de impacto.",
+  "limits": "Agrupamento mede pontos de leitura para revisão. A validação de cada regra continua necessária. Sem projeção de tempo ou tokens.",
+  "isolatedRegression": {
+    "before": {
+      "references": 420,
+      "uniqueReads": 190
+    },
+    "after": {
+      "operation": "functional-catalog-verification",
+      "readOnly": true,
+      "ok": false,
+      "observations": [
+        {
+          "runtime": "dev",
+          "fingerprint": "e995ee89e71722026fc22efc95d6e1c0556423dd74a4971e004f56d6c2543896",
+          "capturedAt": "2026-12-21T11:10:39.168Z",
+          "plugins": 63,
+          "ruleEvidenceChanged": true,
+          "reviewedRules": 24,
+          "staleRules": 5,
+          "chunks": 198,
+          "overviewBytes": 59920,
+          "sourceHashesVerified": 150
+        },
+        {
+          "runtime": "prod",
+          "fingerprint": "fc1e9806910122ebfd5dd4b834de0b14ff8cdd0ae7935ff71b6d1e2d363faf3d",
+          "capturedAt": "2026-12-21T11:10:40.157Z",
+          "plugins": 36,
+          "ruleEvidenceChanged": true,
+          "reviewedRules": 23,
+          "staleRules": 7,
+          "chunks": 142,
+          "overviewBytes": 43886,
+          "sourceHashesVerified": 121
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "fingerprint": "7e000583cea1598c5eb7edd23cef00d0e5bc16e791a96bfa3d8a9ce77299446c",
+          "capturedAt": "2026-12-21T10:31:30.068Z",
+          "plugins": 31,
+          "ruleEvidenceChanged": false,
+          "reviewedRules": 8,
+          "staleRules": 0,
+          "chunks": 119,
+          "overviewBytes": 36919,
+          "sourceHashesVerified": 50
+        },
+        {
+          "runtime": "rumo",
+          "fingerprint": "fc32e16c5d2e66d202e398302f4816167de609b1ebf31b82f04d6451f72c061b",
+          "capturedAt": "2026-12-21T11:05:02.303Z",
+          "plugins": 37,
+          "ruleEvidenceChanged": false,
+          "reviewedRules": 15,
+          "staleRules": 0,
+          "chunks": 128,
+          "overviewBytes": 33685,
+          "sourceHashesVerified": 85
+        }
+      ],
+      "reviewGroups": [
+        {
+          "path": "packages/orbit-core/src/execution/execution.service.ts",
+          "rules": [
+            {
+              "runtime": "dev",
+              "id": "historico-conhecimento-versionado",
+              "status": "changed"
+            },
+            {
+              "runtime": "dev",
+              "id": "recuperacao-progressiva-controlada",
+              "status": "changed"
+            },
+            {
+              "runtime": "dev",
+              "id": "catalogo-agentes-desenvolvimento",
+              "status": "changed"
+            },
+            {
+              "runtime": "dev",
+              "id": "ferramentas-locais-deterministicas",
+              "status": "changed"
+            },
+            {
+              "runtime": "dev",
+              "id": "consistencia-conhecimento-revisao-tecnica",
+              "status": "changed"
+            },
+            {
+              "runtime": "prod",
+              "id": "historico-conhecimento-versionado",
+              "status": "changed"
+            },
+            {
+              "runtime": "prod",
+              "id": "recuperacao-progressiva-controlada",
+              "status": "changed"
+            },
+            {
+              "runtime": "prod",
+              "id": "catalogo-agentes-desenvolvimento",
+              "status": "changed"
+            },
+            {
+              "runtime": "prod",
+              "id": "ferramentas-locais-deterministicas",
+              "status": "changed"
+            },
+            {
+              "runtime": "prod",
+              "id": "consistencia-conhecimento-revisao-tecnica",
+              "status": "changed"
+            }
+          ]
+        },
+        {
+          "path": "workspace/app/apps/api/src/main.ts",
+          "rules": [
+            {
+              "runtime": "prod",
+              "id": "quadros-vinculados",
+              "status": "changed"
+            },
+            {
+              "runtime": "prod",
+              "id": "ultimo-quadro-do-projeto",
+              "status": "changed"
+            }
+          ]
+        }
+      ],
+      "sourceEvidence": {
+        "references": 420,
+        "uniqueReads": 190
+      }
+    }
+  },
+  "isolatedMethod": "Cópia temporária das fontes citadas pelos quatro catálogos e das matrizes de rotas. Após verificação inicial, um comentário foi acrescentado às cópias de execution.service.ts e main.ts do Workspace. A verificação recusou 12 regras, agrupadas em duas fontes. Arquivos reais preservados."
+}

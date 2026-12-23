@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T15:51:23.499273+00:00",
+  "baseline": "main ded17d51 + alterações locais",
+  "core": "1.19.311",
+  "memory": {
+    "prior": {
+      "MainPID": 2121983,
+      "MemoryCurrent": 883826688,
+      "MemoryHigh": 805306368,
+      "MemoryMax": 1610612736,
+      "MemorySwapMax": 536870912,
+      "low": 0,
+      "high": 214286,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 232
+    },
+    "after": {
+      "MainPID": 2121983,
+      "MemoryCurrent": 177315840,
+      "MemoryHigh": 1342177280,
+      "MemoryMax": 1610612736,
+      "MemorySwapMax": 536870912,
+      "low": 0,
+      "high": 214321,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0,
+      "sock_throttled": 232
+    },
+    "healthHTTP": 200,
+    "durationSeconds": 0.010961,
+    "scope": "Unidade de usuário native-gastro-oceanica-api.service. A captura assinada do catálogo excedeu o tempo duas vezes. API e compilador estavam em espera mem_cgroup_handle_over_high. Drop-in 50-orbit-build-memory.conf na configuração do usuário e em deploy/systemd. Recarga do gerenciador com supervisor preservado. A primeira consulta durante a troca automática do processo filho ainda não encontrou a porta. Amostra posterior com servidor disponível. O limite de pressão não é reserva de memória.",
+    "postgresForge": {
+      "prior": {
+        "MainPID": 1910,
+        "MemoryCurrent": 565407744,
+        "MemoryHigh": 536870912,
+        "MemoryMax": 1073741824,
+        "MemorySwapMax": 536870912,
+        "low": 0,
+        "high": 201629,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 226
+      },
+      "after": {
+        "MainPID": 1910,
+        "MemoryCurrent": 419233792,
+        "MemoryHigh": 805306368,
+        "MemoryMax": 1073741824,
+        "MemorySwapMax": 536870912,
+        "low": 0,
+        "high": 202601,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0,
+        "sock_throttled": 240
+      },
+      "pressureBefore": "some avg10=87.52 avg60=58.43 avg300=19.65 total=98052779\nfull avg10=87.10 avg60=58.23 avg300=19.57 total=97660450\n",
+      "pressureAfter": "some avg10=3.81 avg60=34.85 avg300=17.77 total=98395590\nfull avg10=3.80 avg60=34.73 avg300=17.70 total=98000006\n",
+      "priorOam": {
+        "forge": "available",
+        "workspaceNative": "unavailable",
+        "rumoNative": "unavailable",
+        "gastroNative": "available"
+      },
+      "scope": "PostgreSQL local do Forge. A consulta de 720 horas aguardou processos do banco em mem_cgroup_handle_over_high e retornou cobertura parcial. Drop-in 50-orbit-observability-memory.conf no gerenciador de usuário e em forge/deploy/systemd. Nova coleta assinada disponível na ativação. A primeira sondagem web do Workspace excedeu quatro segundos. A repetição passou."
+    }
+  },
+  "sources": {
+    "products/gastro-oceanica/app/apps/api/src/gastro-finance-deletion.spec.ts": "bbd236dc65aab004c5857228b4e677d90c6bfcddfad50e0eda9ae23102e9bbb1",
+    "products/gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts": "a95296d9349ddf7fb3a75949d6dc93e1365a5e1a0f2ddd15e40da56b3707011b",
+    "products/gastro-oceanica/app/apps/api/src/clinic-schedule-boundaries.spec.ts": "0335867d71ccdb91c3f577fc58d9fff4afc3c63326897356df9afb6eed7f0a1f",
+    "products/gastro-oceanica/app/apps/api/src/gastro-clinic-scheduling.ts": "7fa8665433db68fa11f102199a7c298695e71bb4b9cbc2b7100106789ada9cd0",
+    "products/gastro-oceanica/app/apps/api/src/ports/clinic-units.ts": "f0bfb634d9a2f21349eff887ca291625c7999b44b173c7daa6d0ec5e0ddda0b9",
+    "products/gastro-oceanica/app/apps/api/src/ports/clinic-schedule.ts": "d07f482fe6aae67fd9463538eff59def4475238536a1588f6a489c0913df5b78",
+    "products/gastro-oceanica/app/apps/api/src/infrastructure/clinic-units.ts": "f9ce39bf3e586dd6010564d415513738ff1f855bcc67f4f4b50b1c26cf70bdc7",
+    "products/gastro-oceanica/app/apps/api/src/infrastructure/clinic-schedule.ts": "36a3ef82b0040c5fae046a93aa71678f683e34a62150e8be78b586e734f7212b",
+    "products/gastro-oceanica/app/apps/api/src/domain/clinic-units.ts": "adceaaf2985ca1dc76a502f5458c55838c275b5c4d83c8a10817ce2ef2fe8d91",
+    "products/gastro-oceanica/app/apps/api/src/domain/clinic-schedule.ts": "c1ad43fff63c3688c99028340c07d380f521a3422edcd18dc624271ac7305601",
+    "products/gastro-oceanica/app/apps/api/src/application/clinic-schedule.ts": "20230bea1492c3834a964895fb1a1800eee5a2f5e49d4076d30cca18e2c781e9",
+    "products/gastro-oceanica/app/apps/api/src/application/clinic-units.ts": "4fd9ef5bac2bfdffd1c815d8977147f6b77988d9c0faf3598eb73f72c4ad6a31",
+    "products/gastro-oceanica/app/apps/api/src/plugins/gastro-units/units.integration.spec.ts": "10656a3c2dbea2302bac92406cd8e6ca24f59de0616e1b3a46688431cf75f6cf",
+    "products/gastro-oceanica/app/apps/api/src/plugins/gastro-units/units-api.ts": "92239ded17cc3e951afdbb55b1e2ca9b40147067318df88d50e8c95f8e8db3ae",
+    "tools/orbit/dependency-cycles.mjs": "6cf37b94b3699b1720a86e605c7141ced69a617416b927f73ecb54c129735f11",
+    "tools/orbit/architecture/component-metadata.mjs": "0ee63b8619225a4254554e9b1b5d166ff832da7529ae2beb6824ff85419992f4",
+    "Data Doc/Functional Catalog/gastro-oceanica/rules.json": "0b65fe7b551c3ba6411fde71dba64c98c2c6de8e9de5822b72c6ab7504f603f8",
+    "products/gastro-oceanica/deploy/systemd/native-gastro-oceanica-api.service.d/50-orbit-build-memory.conf": "3f37982933e8fc4a56beb6d6360a8cbe48941d45d8b4cea2bd94b765c42f9cb2",
+    "forge/deploy/systemd/orbit-dev-postgres.service.d/50-orbit-observability-memory.conf": "1d8ddc647d9e670b44c4dfa65960c7cde512f451cb649dba2fe675f71b06eae9"
+  },
+  "prior": {
+    "gastro-finance.plugin.ts": "14e7c5f9f3d02c4428ac895d53889560546f5c03852c30b77ab8367a26fc97b3",
+    "units-api.ts": "d2b4eca3f1ae6a5241c9f26513fe6680dcfd192dfb756ac7e765d87f6978aebf",
+    "gastro-clinic-scheduling.ts": "c483317e14f4e0df5c4f46de3271585507897324716ad72e3bfad7b676f3f945"
+  },
+  "tests": {
+    "gastro-oceanica": {
+      "pass": 81,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "validation": [
+    "Cópia temporária com TypeScript e ESLint. Execução no produto com PostgreSQL 18 isolado, ORBIT_TEST_PG_BINDIR, DATABASE_URL e ORBIT_TEST_DB_ADMIN_URL apontados aos recursos de teste.",
+    "tsx --test --test-concurrency=1 src/gastro*.spec.ts src/clinic-schedule-boundaries.spec.ts src/plugins/gastro-units/*.spec.ts",
+    "A consulta anterior de membros reproduziu SQLSTATE 42883 (text = uuid). A nova compara o escopo com a representação textual do UUID. O teste confirma o retorno de dois papéis distintos e o rollback ao falhar a reposição de papéis.",
+    "A suíte ampliada encontrou 77 aprovações e uma falha antes do ajuste financeiro. O banco recusou a exclusão de categoria com lançamento. O serviço reconhece 23001 e 23503 ao excluir conta ou categoria e devolve 409. Erros não relacionados são propagados.",
+    "A suíte valida isolamento por unidade, transferência da matriz sem dados vinculados, rejeição de troca com vínculos, horários com bloqueio e consulta sobrepostos, duração e estado inválido."
+  ],
+  "deterministic": {
+    "observation": {
+      "cases": 192,
+      "seed": 327,
+      "zones": [
+        "America/New_York",
+        "America/Recife",
+        "UTC",
+        "Asia/Kathmandu"
+      ],
+      "times": [
+        "2026-03-08T06:00:20Z",
+        "2026-11-01T05:00:30Z",
+        "2026-12-21T11:00:35Z",
+        "2026-12-31T21:00:00Z"
+      ],
+      "intervals": 5000,
+      "before": {
+        "result": null,
+        "formatted": 44611
+      },
+      "now": {
+        "result": null,
+        "formatted": 0
+      }
+    },
+    "method": "Contagem de chamadas formatToParts em horizonte ocupado por 5 mil intervalos de nove minutos em ordem inversa. A comparação usa a versão anterior em previous-schedule.js e a nova em domain/clinic-schedule.js. Os demais cenários usam dias habilitados, quatro fusos, quatro instantes e doze combinações de duração e bloqueios. Teste local sem reserva.",
+    "reproduction": [
+      "const assert=require('node:assert/strict')",
+      "const old=require('./dist/previous-schedule.js').nextFreeSlot",
+      "const current=require('./dist/domain/clinic-schedule.js').nextFreeSlot",
+      "const times=['2026-03-08T06:00:20Z','2026-11-01T05:00:30Z','2026-12-21T11:00:35Z','2026-12-31T21:00:00Z']",
+      "const zones=['America/New_York','America/Recife','UTC','Asia/Kathmandu']",
+      "let seed=327,cases=0",
+      "function random(max){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%max}",
+      "const daily={service_days:['monday','tuesday','wednesday','thursday','friday','saturday','sunday'],start_service:'00:00',end_service:'23:59',time_zone:'UTC'}",
+      "for(const time_zone of zones)for(const start of times)for(let i=0;i<12;i++){",
+      " const after=new Date(start),duration=1+random(119)",
+      " const schedule={...daily,time_zone,...(i%2?{has_lunch:true,lunch_start:'11:20',lunch_end:'13:30'}:{}),...(i%3?{}:{start_service:'08:00',end_service:'17:30'})}",
+      " const busy=Object.freeze(Array.from({length:random(100)},()=>{const start=+after+random(60000000)-1500000;return Object.freeze({start,end:start+random(5000000)+1})}))",
+      " const args=[schedule,duration,busy,after,2]",
+      " assert.deepEqual(current(...args),old(...args));cases++",
+      "}",
+      "const minute=60000,after=new Date(times[3]),busy=Array.from({length:5000},(_,i)=>({start:+after+9*i*minute,end:+after+9*(i+1)*minute})).reverse()",
+      "function compare(fn){",
+      " let formatted=0",
+      " const original=Intl.DateTimeFormat.prototype.formatToParts",
+      " Intl.DateTimeFormat.prototype.formatToParts=function(...args){formatted++;return original.apply(this,args)}",
+      " try{const result=fn(daily,30,busy,after);return {result,formatted}}finally{Intl.DateTimeFormat.prototype.formatToParts=original}",
+      "}",
+      "const before=compare(old),now=compare(current)",
+      "assert.deepEqual(before.result,now.result)",
+      "console.log(JSON.stringify({cases,seed:327,zones,times,intervals:busy.length,before,now}))"
+    ],
+    "other": [
+      "Inserção única de papéis com unnest. A substituição da matriz verifica vínculos com uma consulta EXISTS composta após descobrir tabelas no esquema ativo."
+    ]
+  },
+  "limits": [
+    "Os testes de permissão simulam a autoridade de acesso da unidade. Os casos de agenda não demonstram equivalência universal. Sem escrita em dados operacionais, inspeção visual ou medição de tokens. A separação completa do financeiro permanece pendente."
+  ]
+}

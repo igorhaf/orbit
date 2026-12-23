@@ -1,0 +1,555 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T14:02:32.279610+00:00",
+  "baseline": "main ded17d51 com alterações locais anteriores",
+  "previousSources": {
+    "tools/orbit/diff-analysis.mjs": "94485d2490fd16dc8f798e0ce6e557c077fa1fa11fb6c66533e0b6faf487cc10",
+    "tools/orbit/diff-module-targets.mjs": "2346bacd2f34765582d4abc49f327282e6f050e5302514cc5a7afdf50e9ccc3e",
+    "tools/orbit/diff-analysis.test.mjs": "18518be8509f87dbeea2ef792515f43da901ec2ec8bd16f501633a9194edb756"
+  },
+  "sources": {
+    "tools/orbit/diff-analysis.mjs": "94485d2490fd16dc8f798e0ce6e557c077fa1fa11fb6c66533e0b6faf487cc10",
+    "tools/orbit/diff-module-targets.mjs": "e99a5baefeb30f88dd659ec47a9563137f2e734725136677efba1821349e1a69",
+    "tools/orbit/diff-analysis.test.mjs": "5ddd15bdae06b4b8a48ef4884acc412e4110f03743ac4bba7157061be43b7a18",
+    "tools/orbit/architecture-observation.test.mjs": "e477f3d6fe2676939e3922496aca0ac564ea9cb37da72315f70fae2f07994a48"
+  },
+  "tests": {
+    "selection": {
+      "pass": 113,
+      "fail": 0,
+      "skipped": 0
+    },
+    "test": {
+      "pass": 77,
+      "fail": 0,
+      "skipped": 0
+    },
+    "compare": {
+      "pass": 20,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "method": "20 pares de repositórios temporários com mudança na origem. Mesmos arquivos analisados antes e depois. A suíte inicial falhou em 14 dos primeiros 16 exemplos. Os 20 exemplos finais já integram os 77 testes de análise e observabilidade. selection cobre os outros dez arquivos escolhidos por impact.",
+  "totals": {
+    "directExportSites": [
+      40,
+      4
+    ],
+    "unconfirmedExportSites": [
+      0,
+      24
+    ],
+    "changedOriginAliases": [
+      0,
+      6
+    ],
+    "physicalTargetsRead": [
+      40,
+      60
+    ],
+    "reexportTargetsRead": [
+      0,
+      20
+    ]
+  },
+  "comparison": [
+    {
+      "label": "named alias",
+      "sites": [
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "directExportSites": 0,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 1,
+          "physicalTargetsRead": 4,
+          "reexportTargetsRead": 2
+        }
+      ]
+    },
+    {
+      "label": "hoisted default",
+      "sites": [
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "directExportSites": 0,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 1,
+          "physicalTargetsRead": 4,
+          "reexportTargetsRead": 2
+        }
+      ]
+    },
+    {
+      "label": "namespace dot",
+      "sites": [
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "directExportSites": 0,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 1,
+          "physicalTargetsRead": 4,
+          "reexportTargetsRead": 2
+        }
+      ]
+    },
+    {
+      "label": "namespace literal",
+      "sites": [
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "directExportSites": 0,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 1,
+          "physicalTargetsRead": 4,
+          "reexportTargetsRead": 2
+        }
+      ]
+    },
+    {
+      "label": "wrapped alias",
+      "sites": [
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "directExportSites": 0,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 1,
+          "physicalTargetsRead": 4,
+          "reexportTargetsRead": 2
+        }
+      ]
+    },
+    {
+      "label": "ambient shadow",
+      "sites": [
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "directExportSites": 0,
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 4,
+          "reexportTargetsRead": 2
+        }
+      ]
+    },
+    {
+      "label": "overload",
+      "sites": [
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "directExportSites": 0,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 1,
+          "physicalTargetsRead": 4,
+          "reexportTargetsRead": 2
+        }
+      ]
+    },
+    {
+      "label": "duplicate namespace",
+      "sites": [
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "directExportSites": 0,
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        }
+      ]
+    },
+    {
+      "label": "unbound",
+      "sites": [
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "directExportSites": 0,
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        }
+      ]
+    },
+    {
+      "label": "type import",
+      "sites": [
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "directExportSites": 0,
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        }
+      ]
+    },
+    {
+      "label": "type origin",
+      "sites": [
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "directExportSites": 0,
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 4,
+          "reexportTargetsRead": 2
+        }
+      ]
+    },
+    {
+      "label": "ambient origin",
+      "sites": [
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "directExportSites": 0,
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 4,
+          "reexportTargetsRead": 2
+        }
+      ]
+    },
+    {
+      "label": "default interface",
+      "sites": [
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "directExportSites": 0,
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        }
+      ]
+    },
+    {
+      "label": "colliding default",
+      "sites": [
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "directExportSites": 0,
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        }
+      ]
+    },
+    {
+      "label": "duplicate binding",
+      "sites": [
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "directExportSites": 0,
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        }
+      ]
+    },
+    {
+      "label": "escaped namespace",
+      "sites": [
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "directExportSites": 0,
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        }
+      ]
+    },
+    {
+      "label": "dynamic namespace",
+      "sites": [
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "directExportSites": 0,
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        }
+      ]
+    },
+    {
+      "label": "cycle",
+      "sites": [
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "directExportSites": 0,
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 4,
+          "reexportTargetsRead": 2
+        }
+      ]
+    },
+    {
+      "label": "local value",
+      "sites": [
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        }
+      ]
+    },
+    {
+      "label": "expression",
+      "sites": [
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "directExportSites": 2,
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        }
+      ]
+    }
+  ],
+  "impact": {
+    "files": [
+      "tools/orbit/diff-analysis.test.mjs",
+      "tools/orbit/diff-module-targets.mjs"
+    ],
+    "summary": {
+      "analyzedFiles": 2,
+      "unavailableFiles": 0,
+      "changedSymbols": 4,
+      "contractChanges": 2,
+      "implementationChanges": 4,
+      "behavioralChanges": 4,
+      "behaviorUnclassified": 0,
+      "behaviorCategories": {
+        "conditions": 3,
+        "returns": 2,
+        "errors": 0,
+        "calls": 3,
+        "assignments": 4,
+        "asyncControl": 0
+      },
+      "migrations": 0,
+      "semanticAnalysis": {
+        "proved": 0,
+        "equivalent": 0,
+        "expanded": 0,
+        "narrowed": 0,
+        "mixed": 0,
+        "outputChanged": 0,
+        "reviewRequired": 4,
+        "guardProofs": 0,
+        "scopedBodyProofs": 0,
+        "signatureOnlyReviews": 0,
+        "signatureReviewRequired": 0,
+        "partitionCases": 0,
+        "evaluatedCases": 0,
+        "reviewGroups": 4,
+        "avoidedReviews": 0,
+        "relocationGroups": 0,
+        "relocationReviewSites": 0,
+        "relocationBasis": {
+          "exact-named-declaration": 0,
+          "exact-member-declaration": 0,
+          "identical-named-body": 0,
+          "identical-member-body": 0
+        },
+        "bindingCandidatesObserved": 0,
+        "moduleTargets": {
+          "relativeAliases": 0,
+          "sourceSites": 0,
+          "destinationSites": 0,
+          "resolvedSites": 0,
+          "ambiguousSites": 0,
+          "unavailableSites": 0,
+          "limitedSites": 0,
+          "namedReexportSites": 0,
+          "reexportCycleSites": 0,
+          "reexportLimitedSites": 0,
+          "changedOriginAliases": 0,
+          "directExportSites": 0,
+          "unconfirmedExportSites": 0,
+          "identicalContentAliases": 0,
+          "changedContentAliases": 0,
+          "mixedContentAliases": 0,
+          "unresolvedAliases": 0,
+          "sameSpecifierChangedContentAliases": 0,
+          "physicalTargetsRead": 0,
+          "reexportTargetsRead": 0,
+          "uniqueTargetContents": 0,
+          "reusedTargetContents": 0
+        },
+        "parsedPairs": 2,
+        "reusedPairs": 0
+      }
+    },
+    "eventId": "dd0d4bc1-a149-49b6-9707-0b5f30e9448d",
+    "rules": {
+      "status": "observed",
+      "authority": "declared-rule-references",
+      "matchedRules": 1,
+      "references": 1,
+      "uniqueSources": 1,
+      "missing": [],
+      "unavailable": [],
+      "groups": [
+        {
+          "path": "tools/orbit/diff-module-targets.mjs",
+          "impact": "direct",
+          "rules": [
+            {
+              "runtime": "prod",
+              "id": "ferramentas-locais-deterministicas"
+            }
+          ]
+        }
+      ]
+    },
+    "selection": {
+      "tooling": [
+        "tools/orbit/catalog.test.mjs",
+        "tools/orbit/core-environment.test.mjs",
+        "tools/orbit/desired-state.test.mjs",
+        "tools/orbit/diff-analysis.test.mjs",
+        "tools/orbit/generate.test.mjs",
+        "tools/orbit/integration-gate.test.mjs",
+        "tools/orbit/knowledge.test.mjs",
+        "tools/orbit/plan.test.mjs",
+        "tools/orbit/preflight.test.mjs",
+        "tools/orbit/reconcile.test.mjs",
+        "tools/orbit/verify.test.mjs"
+      ],
+      "unit": [],
+      "integration": [],
+      "browser": []
+    }
+  },
+  "limits": "A expressão default lê um valor no momento da inicialização. O vínculo estático não comprova equivalência comportamental. Falta resolução completa de módulos e efeitos em execução. Aumento de leituras sem estimativa de tokens."
+}

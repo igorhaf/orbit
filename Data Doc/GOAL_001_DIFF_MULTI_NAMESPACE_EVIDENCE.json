@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T11:08:58.509926+00:00",
+  "sources": {
+    "tools/orbit/diff-analysis.mjs": "94485d2490fd16dc8f798e0ce6e557c077fa1fa11fb6c66533e0b6faf487cc10",
+    "tools/orbit/diff-module-targets.mjs": "2346bacd2f34765582d4abc49f327282e6f050e5302514cc5a7afdf50e9ccc3e",
+    "tools/orbit/diff-analysis.test.mjs": "18518be8509f87dbeea2ef792515f43da901ec2ec8bd16f501633a9194edb756"
+  },
+  "baseline": "ded17d51",
+  "baselineHashes": {
+    "tools/orbit/diff-analysis.mjs": "2ebdbf25d61b514be43d6920db9ab23673be891dbab7c3a5c69cda681f4440b9",
+    "tools/orbit/diff-module-targets.mjs": "25dd41f60af5c6156f66158cde692b434df0d3482c82bb2d4e8864de6236762b",
+    "tools/orbit/diff-analysis.test.mjs": "448f17bd3fc48373e73d7ade5418c2eaf11fb235f6002feac2368e69045a78f7"
+  },
+  "observations": [
+    {
+      "label": "shared origin",
+      "sites": [
+        {
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 1,
+          "physicalTargetsRead": 4,
+          "reexportTargetsRead": 2
+        }
+      ]
+    },
+    {
+      "label": "direct and forwarded",
+      "sites": [
+        {
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 1,
+          "physicalTargetsRead": 4,
+          "reexportTargetsRead": 2
+        }
+      ]
+    },
+    {
+      "label": "different origins",
+      "sites": [
+        {
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "unconfirmedExportSites": 0,
+          "changedOriginAliases": 1,
+          "physicalTargetsRead": 6,
+          "reexportTargetsRead": 4
+        }
+      ]
+    },
+    {
+      "label": "ambiguous sibling",
+      "sites": [
+        {
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 6,
+          "reexportTargetsRead": 4
+        }
+      ]
+    },
+    {
+      "label": "late escape",
+      "sites": [
+        {
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        }
+      ]
+    },
+    {
+      "label": "late dynamic",
+      "sites": [
+        {
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        }
+      ]
+    },
+    {
+      "label": "shared hop limit",
+      "sites": [
+        {
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 6,
+          "reexportTargetsRead": 4
+        }
+      ]
+    },
+    {
+      "label": "member overflow",
+      "sites": [
+        {
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        },
+        {
+          "unconfirmedExportSites": 2,
+          "changedOriginAliases": 0,
+          "physicalTargetsRead": 2,
+          "reexportTargetsRead": 0
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "unconfirmedExportSites": [
+      16,
+      10
+    ],
+    "changedOriginAliases": [
+      0,
+      3
+    ],
+    "physicalTargetsRead": [
+      16,
+      32
+    ],
+    "reexportTargetsRead": [
+      0,
+      16
+    ]
+  },
+  "method": "Oito cenários multi-member namespace de diff-analysis.test.mjs, cada um com um arquivo movido entre dois diretórios em Git temporário. Comparação do commit publicado e da versão local nos mesmos pares. Os números de leitura contam alvos físicos do analisador, sem medir cache de disco. Não houve inferência de equivalência ou medição de tokens."
+}

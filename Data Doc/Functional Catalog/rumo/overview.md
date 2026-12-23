@@ -1,6 +1,6 @@
 # Catálogo funcional · rumo
 
-Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.304. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade rumo, contrato Core 1.0.1, fonte compartilhada 1.19.317. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/rumo/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -169,7 +169,7 @@ Capacidades Consultar sessões de prompts (read) [plugin.prompts.read]; Enviar p
 ## record-cards · Cartões de registros
 
 Versão 1.0.0 · active. Comentários, anexos, checklist e datas nativos para registros de plugins, com acesso validado no registro original.
-Dependências versioned-records, cards.  Fonte products/rumo/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts:10.
+Dependências versioned-records, cards.  Fonte products/rumo/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts:6.
 Capacidades Consultar cartões de registros (read) [plugin.record-cards.read]; Colaborar nos cartões de registros (write) [plugin.record-cards.write].
 Rotas de propriedade declarada observadas 8; exemplos GET /record-cards/:plugin/records/:id; GET /record-cards/boards/:board; GET /record-cards/mine; HEAD /record-cards/:plugin/records/:id. As decisões detalhadas pertencem ao inventário de rota.
 
@@ -195,7 +195,7 @@ Rotas de propriedade declarada observadas 14; exemplos GET /assistant/agents; GE
 ## rumo-finance · Inteligência financeira
 
 Versão 1.0.0 · active. Integração pessoal consultiva Pluggy, painel financeiro e contexto individual de finanças.
-Dependências rumo-assistant, prompts, ai.  Fonte products/rumo/app/apps/api/src/plugins/rumo-finance.ts:386.
+Dependências rumo-assistant, prompts, ai.  Fonte products/rumo/app/apps/api/src/plugins/rumo-finance.ts:132.
 Capacidades Consultar dados financeiros próprios (read) [plugin.rumo-finance.read]; Gerenciar dados e planejamento financeiros próprios (write) [plugin.rumo-finance.write].
 Interfaces declaradas Finanças /finance.
 Rotas de propriedade declarada observadas 20; exemplos GET /finance/dashboard; GET /finance/events; GET /finance/knowledge; GET /finance/settings. As decisões detalhadas pertencem ao inventário de rota.
@@ -308,11 +308,11 @@ As regras abaixo são incluídas quando os hashes de suas fontes permanecem vige
 
 ### consentimento-nutricao
 
-A consulta nutricional sem consentimento ativo devolve coleções vazias. Escritas verificam autorização e consentimento do proprietário. Concessão e revogação de consentimento mantêm política versionada e auditoria. Fontes products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts:55; products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts:99.
+A consulta nutricional sem consentimento ativo devolve coleções vazias. Escritas verificam autorização e consentimento do proprietário. Concessão e revogação de consentimento mantêm política versionada e auditoria. Fontes products/rumo/app/apps/api/src/application/rumo-nutrition.ts:28; products/rumo/app/apps/api/src/infrastructure/rumo-nutrition.ts:202.
 
 ### financas-consultivas
 
-A configuração financeira pertence ao proprietário e guarda credenciais cifradas. A classificação de transação é vinculada ao proprietário e identificador de item e transação. O agente financeiro é consultivo e recebe resultados autorizados das ferramentas. Fontes products/rumo/app/apps/api/src/plugins/rumo-finance.ts:49; products/rumo/app/apps/api/src/plugins/rumo-finance.ts:274; products/rumo/app/apps/api/src/plugins/rumo-assistant.ts:195.
+A configuração financeira pertence ao proprietário e guarda credenciais cifradas. A classificação de transação é vinculada ao proprietário e identificador de item e transação. O agente financeiro é consultivo e recebe resultados autorizados das ferramentas. Fontes products/rumo/app/apps/api/src/infrastructure/rumo-finance.ts:98; products/rumo/app/apps/api/src/infrastructure/rumo-finance.ts:323; products/rumo/app/apps/api/src/domain/rumo-assistant.ts:43.
 
 ### olx-sessao-e-notificacao
 
@@ -320,15 +320,15 @@ A sessão OLX é persistida cifrada por proprietário, com intervalo configuráv
 
 ### olx-operacoes-idempotentes
 
-A fila de operações OLX exige confirmação explícita e identidade do proprietário; a chave request_id recupera a mesma operação e impede reaproveitamento para outro anúncio ou tipo. O anúncio deve pertencer ao proprietário. Fontes products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts:22; products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts:24.
+A fila de operações OLX exige confirmação explícita e identidade do proprietário; a chave request_id recupera a mesma operação e impede reaproveitamento para outro anúncio ou tipo. O anúncio deve pertencer ao proprietário. Fontes products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts:21; products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts:23.
 
 ### mercado-e-comparaveis
 
-O serviço organiza produtos e anúncios por proprietário e disponibiliza observações de preço com agregados regionais, incluindo mínimo, mediana e máximo. A prontidão de publicação é uma operação específica do anúncio. Fontes products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.service.ts:54; products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.service.ts:103.
+O serviço organiza produtos e anúncios por proprietário e disponibiliza observações de preço com agregados regionais, incluindo mínimo, mediana e máximo. A prontidão de publicação é uma operação específica do anúncio. Fontes products/rumo/app/apps/api/src/application/rumo-olx-catalog.ts:81; products/rumo/app/apps/api/src/infrastructure/rumo-olx-catalog.ts:75; products/rumo/app/apps/api/src/infrastructure/rumo-olx-catalog.ts:190; products/rumo/app/apps/api/src/domain/rumo-olx-catalog.ts:142.
 
 ### assistente-contexto-protegido
 
-As conversas nutricionais e financeiras usam envelopes protegidos por campo. A sessão do assistente e o acesso ao agente especializado são autorizados antes de disponibilizar as ferramentas apropriadas. Fontes products/rumo/app/apps/api/src/plugins/rumo-assistant.ts:42; products/rumo/app/apps/api/src/plugins/rumo-assistant.ts:44; products/rumo/app/apps/api/src/plugins/rumo-assistant.ts:146.
+As conversas nutricionais e financeiras usam envelopes protegidos por campo. A sessão do assistente e o acesso ao agente especializado são autorizados antes de disponibilizar as ferramentas apropriadas. Fontes products/rumo/app/apps/api/src/infrastructure/rumo-assistant.ts:12; products/rumo/app/apps/api/src/infrastructure/rumo-assistant.ts:28; products/rumo/app/apps/api/src/application/rumo-assistant.ts:106.
 
 ### revisao-editorial-descobertas
 
@@ -356,7 +356,7 @@ A assistência de texto e documental admite política de orçamento por etapa, r
 
 ### contexto-documental-olx
 
-Os rascunhos e diagnósticos documentais do OLX selecionam regras assistivas pertinentes da versão revisada do contrato e registram a origem e o conteúdo entregue por hash. A mudança do contrato restabelece automaticamente a política integral. As demais rotas preservam o contrato completo. Fontes packages/orbit-core/src/orbit-architecture-prompt.ts:87; packages/orbit-core/src/plugins/ai/codex-provider.ts:179; products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts:19.
+Os rascunhos e diagnósticos documentais do OLX selecionam regras assistivas pertinentes da versão revisada do contrato e registram a origem e o conteúdo entregue por hash. A mudança do contrato restabelece automaticamente a política integral. As demais rotas preservam o contrato completo. Fontes packages/orbit-core/src/orbit-architecture-prompt.ts:88; packages/orbit-core/src/plugins/ai/codex-provider.ts:179; products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts:19.
 
 ### ciclo-transacional-de-prompts
 

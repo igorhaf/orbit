@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T17:38:01.909646+00:00",
+  "implementationEvidence": "Data Doc/GOAL_001_RECORD_STORE_EVIDENCE.json",
+  "ownership": {
+    "reviewed": 46,
+    "pending": []
+  },
+  "coreGate": {
+    "status": "passed",
+    "commands": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-architecture-cycles",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "telemetry": {
+      "status": "recorded",
+      "eventId": "1e5dffed-54ab-43e9-be80-5b712baf7b67",
+      "observation": {
+        "schemaVersion": 1,
+        "eventId": "1e5dffed-54ab-43e9-be80-5b712baf7b67",
+        "durationMs": 142734,
+        "component": "validation",
+        "phase": "core_validation_observed",
+        "status": "recorded",
+        "runtimeId": null,
+        "referenceHash": "5a937756f8614a41a6746a93b4eda0a0e56217f3a702fafdb0433c6b6892f9ac",
+        "counters": {
+          "validationChecksPlanned": 7,
+          "validationChecksExecuted": 7,
+          "validationChecksPassed": 7,
+          "validationChecksFailed": 0,
+          "validationChecksCached": 0,
+          "validationChecksBlocked": 0,
+          "validationApprovals": 1,
+          "validationFailures": 0,
+          "validationImpediments": 0,
+          "cliCpuUserMicros": 4257994,
+          "cliCpuSystemMicros": 555554,
+          "cliFilesystemInputs": 0,
+          "cliFilesystemOutputs": 16,
+          "cliPeakRssKiB": 341504
+        }
+      }
+    },
+    "testCounts": {
+      "passed": 614,
+      "failed": 0,
+      "skipped": 4
+    }
+  },
+  "dsr": {
+    "spec": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V94.json",
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "discrepancies": []
+  },
+  "signedOam": {
+    "ok": true,
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "sourceReadObservations": {
+      "forge": {
+        "elapsedMs": 1323,
+        "status": "received"
+      },
+      "workspace": {
+        "elapsedMs": 1198,
+        "status": "received"
+      },
+      "rumo": {
+        "elapsedMs": 68,
+        "status": "received"
+      },
+      "gastro-oceanica": {
+        "elapsedMs": 53,
+        "status": "received"
+      }
+    },
+    "registryCoverage": {
+      "nodes": 148,
+      "nodesWithDeclaredEventBindings": 66,
+      "nodesWithObservedBoundEvents": 32,
+      "relations": 286,
+      "relationsWithInstrumentedReceipts": 9,
+      "relationsWithObservedReceipts": 7
+    },
+    "resourceHistoryComplete": true
+  },
+  "inventory": {
+    "nodes": 5939,
+    "responsibilityReview": {
+      "inferredForwarders": 13,
+      "sourceSites": 0,
+      "distinctSources": 0,
+      "unobservedNodes": 0,
+      "avoidedDuplicateReviews": 0,
+      "basis": "unclassified source nodes; identical declared projections grouped for one responsibility review"
+    },
+    "sourceFingerprint": "22fc6db41d0cc887258504de1898b4cb105444a281cf36165cf8b05a91f6613e",
+    "boundaryGate": "passed",
+    "unresolvedLocalCount": 0
+  },
+  "projection": {
+    "nodes": 148,
+    "relations": 286,
+    "views": 25
+  },
+  "functionalCatalog": [
+    {
+      "runtime": "dev",
+      "fingerprint": "4f50469b19328f85056316c2af3ed9508e9722634cdf27be481bb58b93f47d2c",
+      "capturedAt": "2026-12-21T17:36:37.726Z",
+      "plugins": 63,
+      "ruleEvidenceChanged": false,
+      "reviewedRules": 24,
+      "staleRules": 0,
+      "chunks": 198,
+      "overviewBytes": 59917,
+      "sourceHashesVerified": 155
+    },
+    {
+      "runtime": "prod",
+      "fingerprint": "741a6aa063155a3281f24ae840e0b623a8b8c5e9b4b137c8f4311791978c6500",
+      "capturedAt": "2026-12-21T17:36:37.828Z",
+      "plugins": 36,
+      "ruleEvidenceChanged": false,
+      "reviewedRules": 23,
+      "staleRules": 0,
+      "chunks": 142,
+      "overviewBytes": 43886,
+      "sourceHashesVerified": 130
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "fingerprint": "2b6b6e76a98a363945c92c952988c704480cd0fabcb17c712ef6c2e01be3d76f",
+      "capturedAt": "2026-12-21T17:36:37.912Z",
+      "plugins": 31,
+      "ruleEvidenceChanged": false,
+      "reviewedRules": 8,
+      "staleRules": 0,
+      "chunks": 119,
+      "overviewBytes": 37770,
+      "sourceHashesVerified": 61
+    },
+    {
+      "runtime": "rumo",
+      "fingerprint": "23c27d3f85f14397543d96d30e7e9d8bf9c2687acd7b7bbf2f0b7febb457a371",
+      "capturedAt": "2026-12-21T17:36:37.996Z",
+      "plugins": 37,
+      "ruleEvidenceChanged": false,
+      "reviewedRules": 15,
+      "staleRules": 0,
+      "chunks": 128,
+      "overviewBytes": 33852,
+      "sourceHashesVerified": 87
+    }
+  ],
+  "changedCatalogKeys": {
+    "dev": [
+      "coreSourceVersion",
+      "fingerprint",
+      "capturedAt"
+    ],
+    "rumo": [
+      "coreSourceVersion",
+      "fingerprint",
+      "capturedAt"
+    ],
+    "prod": [
+      "coreSourceVersion",
+      "fingerprint",
+      "capturedAt"
+    ],
+    "gastro-oceanica": [
+      "coreSourceVersion",
+      "fingerprint",
+      "capturedAt"
+    ]
+  },
+  "limitations": [
+    "Validação local sem homologação externa."
+  ],
+  "focusedTests": {
+    "forge": {
+      "pass": 45,
+      "fail": 0,
+      "skipped": 0
+    },
+    "workspace": {
+      "pass": 45,
+      "fail": 0,
+      "skipped": 0
+    },
+    "products/rumo": {
+      "pass": 45,
+      "fail": 0,
+      "skipped": 0
+    },
+    "products/gastro-oceanica": {
+      "pass": 46,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "supplementaryTests": {
+    "passed": 4,
+    "failed": 0,
+    "cases": [
+      "code execution HTTP routes reject product runtimes before actor or service access",
+      "worker rejects local code execution outside Forge before accessing dependencies",
+      "product runtimes reject code execution before card, configuration or executor access",
+      "cancelamento e conclusão concorrentes preservam autoridade e estados terminais no PostgreSQL"
+    ]
+  }
+}

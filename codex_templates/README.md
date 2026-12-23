@@ -1,0 +1,3 @@
+# Modelos nativos opcionais de agentes Codex
+
+Os arquivos .codex/agents/*.toml são templates de papéis nativos, não precisam ser instalados para o fluxo manual. Não fixam modelo/esforço: o Goal e o operador controlam a configuração. Se o usuário realmente quiser subagentes nativos, revisar compatibilidade e mesclar seletivamente no repositório alvo sem sobrescrever configurações. A execução padrão do pacote NÃO usa spawn nem multiplica inferência. Os papéis MD em agents/ são suficientes; os agentes funcionais do produto (BAA/TSA/QAA/DSA) devem ser implementados/registrados no próprio Órbita, não instalados como subagentes Codex por engano.

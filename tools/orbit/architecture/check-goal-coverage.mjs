@@ -3,6 +3,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
+import {readIntegratedEvidence,verifyIntegratedEvidence,verifyLiveBindings} from './integrated-evidence.mjs';
 const root=fileURLToPath(new URL('../../../',import.meta.url));
 const matrix=JSON.parse(readFileSync(resolve(root,'Data Doc/GOAL_001_COVERAGE_MATRIX.json'),'utf8'));
 const registry=JSON.parse(readFileSync(resolve(root,matrix.registry.source),'utf8'));
@@ -26,7 +27,10 @@ for(const row of subRequirements){if(seen.has(row.id))throw new Error(`Sub-requi
 for(const [section,count] of [[5,8],[15,11],[16,7],[39,7],[44,4],[45,17],[50,18],[51,18],[54,14]])for(let item=1;item<=count;item++)if(!seen.has(`${section}.${item}`))throw new Error(`Sub-requisito ausente: ${section}.${item}`);
 if(matrix.registry.nodeCount!==registry.nodes.length||matrix.registry.relationCount!==registry.relations.length||matrix.registry.viewCount!==registry.views.length)throw new Error('A referência ao Architecture Registry está desatualizada.');
 const counts=rows=>Object.fromEntries([...statuses].map(status=>[status,rows.filter(row=>row.status===status).length]));
-const summary={schemaVersion:1,coverageMatrixValid:true,sections:matrix.requirements.length,sectionStatus:counts(matrix.requirements),subRequirements:subRequirements.length,subRequirementStatus:counts(subRequirements),integratedSteps:integrated.length,integratedStatus:counts(integrated),singleEndToEndProven:matrix.integratedFlow.singleEndToEndProven,goalComplete:[...matrix.requirements,...subRequirements].every(r=>r.status==='VALIDADO'||r.status==='NÃO APLICÁVEL')&&integrated.every(r=>r.status==='VALIDADO'||r.status==='NÃO APLICÁVEL')&&matrix.integratedFlow.singleEndToEndProven};
+const data=readIntegratedEvidence(root,matrix.integratedFlow);
+const proof=verifyIntegratedEvidence(matrix.integratedFlow,data);
+if(process.argv.includes('--live-bindings'))proof.liveBindingsVerified=await verifyLiveBindings(root,data);
+const summary={schemaVersion:1,proof,coverageMatrixValid:true,sections:matrix.requirements.length,sectionStatus:counts(matrix.requirements),subRequirements:subRequirements.length,subRequirementStatus:counts(subRequirements),integratedSteps:integrated.length,integratedStatus:counts(integrated),singleEndToEndProven:matrix.integratedFlow.singleEndToEndProven,goalComplete:[...matrix.requirements,...subRequirements].every(r=>r.status==='VALIDADO'||r.status==='NÃO APLICÁVEL')&&integrated.every(r=>r.status==='VALIDADO'||r.status==='NÃO APLICÁVEL')&&matrix.integratedFlow.singleEndToEndProven};
 if(process.argv.includes('--markdown')){
  const escape=value=>String(value||'').replaceAll('|','\\|').replaceAll('\n',' ');
  const table=rows=>rows.map(row=>`| ${row.id||row.step} | ${escape(row.title)} | ${row.status} | ${escape(row.scope)} | ${escape(row.remaining||'—')} |`).join('\n');

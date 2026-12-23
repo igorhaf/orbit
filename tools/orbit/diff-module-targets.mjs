@@ -8,6 +8,7 @@ import { safePath } from './shared.mjs';
 const extensions=['.ts','.tsx','.mts','.cts','.js','.jsx','.mjs','.cjs'];
 const sensitive=/(?:^|\/)(?:\.git|node_modules|\.next[^/]*|dist|data|backups?|sessions?|\.env(?:\.[^/]*)?|\.orbit\/(?:local|cache|sessions)|credentials?|secrets?)(?:\/|$)/i;
 const localModule=/^\.{1,2}\/[\p{L}\p{N}_./@-]+$/u;
+export const maxNamespaceMembers=8;
 const maxTargets=256,maxTargetBytes=8_000_000,maxTargetFile=2_000_000,maxClaims=1024;
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 
@@ -27,7 +28,10 @@ function exportIndex(ts,path,bytes){
   const tree=ts.createSourceFile(path,bytes.toString('utf8'),ts.ScriptTarget.Latest,true);
   if(tree.parseDiagnostics.length)return null;
   const names=new Set(), forwards=new Map(), stars=new Set(), imports=new Map();
-  const locals=new Set();
+  const locals=new Set(), values=new Set(), namespaces=new Map();
+  const runtimeDeclaration=node=>!ts.isInterfaceDeclaration(node)&&!ts.isTypeAliasDeclaration(node)
+    &&!ts.isImportEqualsDeclaration(node)&&!node.modifiers?.some(m=>m.kind===ts.SyntaxKind.DeclareKeyword)
+    &&(!ts.isFunctionDeclaration(node)||Boolean(node.body));
   function addBinding(node,output){
     if(ts.isIdentifier(node))output.add(node.text);
     else if(ts.isObjectBindingPattern(node)||ts.isArrayBindingPattern(node)){
@@ -35,19 +39,58 @@ function exportIndex(ts,path,bytes){
     }
   }
   // Import bindings are hoisted. Index them before resolving local export lists.
-  const unique=(map,key,value)=>map.set(key,map.has(key)?null:value);
+  const unique=(map,key,value)=>{
+    if(map===imports&&map.has(key))namespaces.delete(key);
+    map.set(key,map.has(key)?null:value);
+  };
   for(const node of tree.statements){
     if(ts.isVariableStatement(node)){
-      for(const declaration of node.declarationList.declarations)addBinding(declaration.name,locals);
-    }else if(node.name&&ts.isIdentifier(node.name)&&!ts.isImportEqualsDeclaration(node))locals.add(node.name.text);
+      for(const declaration of node.declarationList.declarations){
+        addBinding(declaration.name,locals);
+        if(runtimeDeclaration(node))addBinding(declaration.name,values);
+      }
+    }else if(node.name&&ts.isIdentifier(node.name)&&!ts.isImportEqualsDeclaration(node)){
+      locals.add(node.name.text);
+      if(runtimeDeclaration(node))values.add(node.name.text);
+    }
     if(!ts.isImportDeclaration(node)||!node.importClause||!ts.isStringLiteral(node.moduleSpecifier))continue;
     const clause=node.importClause,module=node.moduleSpecifier.text,bindings=clause.namedBindings;
     if(clause.name)unique(imports,clause.name.text,clause.isTypeOnly?null:{module,imported:'default'});
-    if(bindings&&ts.isNamespaceImport(bindings))unique(imports,bindings.name.text,null);
+    if(bindings&&ts.isNamespaceImport(bindings)){
+      const name=bindings.name.text;
+      if(!imports.has(name)&&!clause.isTypeOnly)namespaces.set(name,module);
+      unique(imports,name,null);
+    }
     if(bindings&&ts.isNamedImports(bindings))for(const item of bindings.elements){
       unique(imports,item.name.text,clause.isTypeOnly||item.isTypeOnly?null:{module,imported:(item.propertyName??item.name).text});
     }
   }
+  const direct=name=>{
+    if(names.has(name))forwards.set(name,null);
+    names.add(name);
+  };
+  function localExport(name,local){
+    if(imports.has(local))unique(forwards,name,locals.has(local)?null:imports.get(local));
+    else if(values.has(local))direct(name);
+    else unique(forwards,name,null);
+  }
+  // A default expression snapshots a value. Follow its static source for review
+  // without claiming live binding equivalence or evaluating the initializer.
+  function defaultValue(expression){
+    let value=ts.skipParentheses(expression);
+    while(ts.isAsExpression(value)||ts.isTypeAssertionExpression(value)||ts.isNonNullExpression(value)||ts.isSatisfiesExpression(value)){
+      value=ts.skipParentheses(value.expression);
+    }
+    if(ts.isIdentifier(value))return localExport('default',value.text);
+    if(ts.isPropertyAccessExpression(value)||ts.isElementAccessExpression(value)){
+      const base=ts.skipParentheses(value.expression);
+      const module=ts.isIdentifier(base)&&!locals.has(base.text)&&namespaces.get(base.text);
+      const member=ts.isPropertyAccessExpression(value)?value.name:value.argumentExpression;
+      const imported=ts.isPropertyAccessExpression(value)||ts.isStringLiteralLike(member)?member.text:null;
+      unique(forwards,'default',module&&imported?{module,imported}:null);
+    }else direct('default');
+  }
+  const signatures=new Set();
   for(const node of tree.statements){
     if(ts.isExportDeclaration(node)){
       const module=node.moduleSpecifier;
@@ -59,26 +102,40 @@ function exportIndex(ts,path,bytes){
           const name=element.name.text, imported=(element.propertyName??element.name).text;
           if(node.isTypeOnly||element.isTypeOnly)unique(forwards,name,null);
           else if(module)unique(forwards,name,{module:module.text,imported});
-          else if(imports.has(imported))unique(forwards,name,locals.has(imported)?null:imports.get(imported));
-          else if(locals.has(imported))names.add(name);
-          else unique(forwards,name,null);
+          else localExport(name,imported);
         }
       }else unique(forwards,node.exportClause.name.text,null);
       continue;
     }
-    if(ts.isExportAssignment(node)&&!node.isExportEquals){names.add('default');continue;}
+    if(ts.isExportAssignment(node)&&!node.isExportEquals){defaultValue(node.expression);continue;}
     if(!node.modifiers?.some(item=>item.kind===ts.SyntaxKind.ExportKeyword))continue;
-    if(node.modifiers.some(item=>item.kind===ts.SyntaxKind.DefaultKeyword)){names.add('default');continue;}
+    const isDefault=node.modifiers.some(item=>item.kind===ts.SyntaxKind.DefaultKeyword);
+    if(!runtimeDeclaration(node)){
+      // Overload signatures are followed by the implementation, if any.
+      if(ts.isFunctionDeclaration(node)){
+        if(isDefault||node.name)signatures.add(isDefault?'default':node.name.text);
+      }else{
+        if(isDefault)unique(forwards,'default',null);
+        else if(ts.isVariableStatement(node)){
+          const ambient=new Set();
+          for(const declaration of node.declarationList.declarations)addBinding(declaration.name,ambient);
+          for(const name of ambient)unique(forwards,name,null);
+        }else if(node.name)unique(forwards,node.name.text,null);
+      }
+      continue;
+    }
+    if(isDefault){direct('default');continue;}
     if(ts.isVariableStatement(node))for(const declaration of node.declarationList.declarations)addBinding(declaration.name,names);
     else if(node.name&&ts.isIdentifier(node.name))names.add(node.name.text);
   }
+  for(const name of signatures)if(!names.has(name))unique(forwards,name,null);
   for(const name of forwards.keys())if(names.delete(name))forwards.set(name,null);
   return {names,forwards,stars};
 }
 
 /** Resolve only bounded candidates from both snapshots and compare each group's
  * actual source sites. A match is source evidence, never a behavior or runtime
- * import-resolution proof; namespace bindings remain unconfirmed. */
+ * import-resolution proof; dynamic or escaped namespaces remain unconfirmed. */
 export function observeModuleTargets(root,inventory,readBaseline,ts,groups){
   const targets=new Map(),resolutions=new Map(),requests=[];let targetBytes=0,claims=0;
   function locate(side,importer,module){
@@ -113,9 +170,10 @@ export function observeModuleTargets(root,inventory,readBaseline,ts,groups){
       const alias={sameSpecifier:a?.foreign===b?.foreign,source:[],destination:[]};aliases.push(alias);
       for(const [side,binding,paths] of [['source',a,group.sourcePaths],['destination',b,group.destinationPaths]]){
         if(!binding?.relative)continue;
+        const members=binding.members?.size>1?[...binding.members].sort():[binding.imported];
         for(const importer of paths){
           const result=claims++<maxClaims?locate(side,importer,binding.module):{status:'limited'};
-          alias[side].push({...result,imported:binding.imported});
+          alias[side].push({...result,members});
         }
       }
     }
@@ -146,10 +204,18 @@ export function observeModuleTargets(root,inventory,readBaseline,ts,groups){
   const loaded=new Set(targets.values());
   for(const aliases of requests)for(const alias of aliases)for(const side of ['source','destination']){
     for(const site of alias[side]){
-      if(!site.target||site.imported==='*'||site.target.exports?.names.has(site.imported))continue;
-      site.visits=0;
-      site.pending=new Set();
-      frontier.push({site,side,target:site.target,name:site.imported,ancestors:new Set(),required:[]});
+      if(!site.target)continue;
+      // A physical alias counts once. Member paths share the site's hop budget
+      // but never share cycle detection, wildcard obligations or origin identity.
+      const budget={visits:0};
+      site.paths=site.members.map(imported=>{
+        const branch={imported,budget};
+        if(imported!=='*'&&!site.target.exports?.names.has(imported)){
+          branch.pending=new Set();
+          frontier.push({site:branch,side,target:site.target,name:imported,ancestors:new Set(),required:[]});
+        }
+        return branch;
+      });
     }
   }
   // Bound the total number of hops per site, including sibling branches.
@@ -176,10 +242,10 @@ export function observeModuleTargets(root,inventory,readBaseline,ts,groups){
       const modules=explicit?[forward.module]:index.stars;
       const count=explicit?1:index.stars.size;
       site.chain=true;
-      if(count>8-site.visits||claims+count>maxClaims){site.chainLimited=true;site.invalid=true;continue;}
+      if(count>8-site.budget.visits||claims+count>maxClaims){site.chainLimited=true;site.invalid=true;continue;}
       const path=new Set(ancestors).add(key);
       for(const module of modules){
-        site.visits++;claims++;
+        site.budget.visits++;claims++;
         const result=locate(side,target.path,module);
         if(!result.target){
           site.invalid=true;
@@ -208,15 +274,25 @@ export function observeModuleTargets(root,inventory,readBaseline,ts,groups){
       for(const side of ['source','destination'])for(const site of alias[side]){
         if(site.target?.contentHash){
           result.resolvedSites++;hashes[side].add(site.target.contentHash);
-          if(site.invalid||site.pending?.size)site.origin=undefined;
-          const direct=site.target.exports?.names.has(site.imported);
+          const bindings=[];
+          let direct=true;
+          for(const branch of site.paths){
+            const {imported}=branch;
+            if(imported!=='*'&&site.target.exports?.names.has(imported)){
+              bindings.push([imported,JSON.stringify([site.target.contentHash,imported])]);
+            }else{
+              direct=false;
+              if(!branch.invalid&&!branch.pending?.size&&branch.origin)bindings.push([imported,branch.origin]);
+            }
+          }
           if(direct)result.directExportSites++;
-          else if(site.origin)result.namedReexportSites++;
+          else if(bindings.length===site.paths.length)result.namedReexportSites++;
           else result.unconfirmedExportSites++;
-          if(site.chain)forwarded=true;
-          if(site.cycle)result.reexportCycleSites++;
-          if(site.chainLimited)result.reexportLimitedSites++;
-          if(direct||site.origin)origins[side].add(site.origin??JSON.stringify([site.target.contentHash,site.imported]));
+          if(site.paths.some(branch=>branch.chain))forwarded=true;
+          if(site.paths.some(branch=>branch.cycle))result.reexportCycleSites++;
+          if(site.paths.some(branch=>branch.chainLimited))result.reexportLimitedSites++;
+          // Retain ordinary named-import comparisons across renamed facades.
+          if(bindings.length===site.paths.length)origins[side].add(bindings.length===1?bindings[0][1]:JSON.stringify(bindings));
           else allOrigins=false;
         }else{complete=false;if(site.status==='limited')result.limitedSites++;else if(site.status==='ambiguous')result.ambiguousSites++;else result.unavailableSites++;}
       }

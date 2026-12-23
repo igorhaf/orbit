@@ -53,9 +53,9 @@ export class IntegrationLossJournal {
       VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING`).run(report.id,report.observedAt,report.overload,report.invalid,report.shutdown,report.unconfirmed);
   }
 
-  pending(limit: number): IntegrationLossReport[] {
+  pending(limit: number, since = ''): IntegrationLossReport[] {
     return this.database().prepare(`SELECT id,observed_at AS observedAt,overload,invalid,shutdown,unconfirmed
-      FROM losses ORDER BY observed_at,id LIMIT ?`).all(limit) as IntegrationLossReport[];
+      FROM losses WHERE observed_at>=? ORDER BY observed_at,id LIMIT ?`).all(since,limit) as IntegrationLossReport[];
   }
 
   acknowledge(ids: string[]): void {

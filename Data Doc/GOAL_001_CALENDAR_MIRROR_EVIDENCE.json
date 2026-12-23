@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T15:04:03.557085+00:00",
+  "baseline": "main ded17d51 e alterações locais",
+  "core": "1.19.308",
+  "sources": {
+    "packages/orbit-core/src/adapters/outlook-calendar.ts": "348ccc335a7c29ce53a5998f9c4dd8f76ef19c04fa6ca55e9b4bdf2050a6b84d",
+    "packages/orbit-core/src/adapters/google-calendar.ts": "1b51917a3c60fb95ab41111f1346fb6bfec97c51c506fc707fe98197713d7205",
+    "packages/orbit-core/src/calendar/calendar.integration.spec.ts": "8f0e4b486c73fd2799081fc6250f300b02ee27d9fff7837b66b640c6ca5deeee",
+    "packages/orbit-core/src/calendar/microsoft-calendar.spec.ts": "a544524cb19ef0055ab64b4091d0ddc443f911a760ee073e1c0589e131d8e57d",
+    "packages/orbit-core/src/calendar/outlook-calendar.plugin.ts": "bebf644d9583f9a4460a912a025ddcd2625acd0cee6034c910ff59deac706e60",
+    "packages/orbit-core/src/calendar/google-calendar.plugin.ts": "5d672c92edc15b4da58a4ecc3a0abbeb6c83458b1a6fcba727e8067c03ad630e",
+    "packages/orbit-core/src/infrastructure/calendar-provider.ts": "cc5717abe46b9bb01b044a06bf77354fbce1c3e720642e04887bb65c0c449162",
+    "packages/orbit-core/src/infrastructure/calendar-mirror.ts": "acddb1f68c3b4d82d0bf0d04a9e9ecc14d0cd77e1cb19d7812971a793d625ec5",
+    "packages/orbit-core/src/ports/calendar-provider.ts": "306f5f1041b2cfbca657c67ac094c4ac3c65ff544cec6f18d122517955a40387",
+    "packages/orbit-core/src/ports/calendar-mirror.ts": "3296ba47806c5fa730aa2c3984ef6122ce172f9052b525b337b312ca55b78d70",
+    "packages/orbit-core/src/domain/calendar-mirror.ts": "ec75e4b7c2b5e0e015f4fb246231e4ce1c674a657f08a649985eb371784c20f2",
+    "packages/orbit-core/src/application/calendar-mirror.ts": "64de10bfeaef51a30747636284c6c41a791b42ec396b046b17c87e90fa5218e4",
+    "packages/orbit-core/package.json": "df67642636164d30e342105e71194cb3bbdcaaf55c12929b21d97a2972ad920c",
+    "packages/orbit-core/scaffold/product-manifest.json": "02f97413359126aaf23d93920d15773cb8ead6e42adc09200da303bb66a60b2c",
+    "tools/orbit/dependency-cycles.mjs": "9f3b2a72f359d23fc1e383e880ed5d7e575895f152ddf02dcb66dba541a4da7a"
+  },
+  "beforeHashes": {
+    "microsoft-calendar.spec.ts": "f38ec846c42d774c59a7dfa05923d4358f4fff3dc0665b3fedea0f453ffe807d",
+    "calendar.integration.spec.ts": "c08e8c625dff6ecebfe86f4a6d2e70dd4934cd35a98098e81bba3fe9f8f16afe",
+    "outlook-calendar.plugin.ts": "cfd9d445ea0f10b7de4a5134166cd249124b1756ee7ad696bff4b035a800b0a2",
+    "google-calendar.plugin.ts": "5bbc7a993facaad0268440ea631457ec0d05f107c1d5139a162d1520f791ecda"
+  },
+  "tests": {
+    "forge": {
+      "pass": 20,
+      "fail": 0,
+      "skipped": 0
+    },
+    "workspace": {
+      "pass": 19,
+      "fail": 0,
+      "skipped": 0
+    },
+    "rumo": {
+      "pass": 20,
+      "fail": 0,
+      "skipped": 0
+    },
+    "gastro-oceanica": {
+      "pass": 19,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "validation": [
+    "TypeScript, ESLint sem avisos e comparação por reflexão Nest entre fontes anteriores e compiladas. Mesmas exportações, seis rotas por controller com mesmos verbos, caminhos e parâmetros.",
+    "calendar.integration.spec.ts, calendar.spec.ts, microsoft-calendar.spec.ts em cada host, PostgreSQL isolado. O teste da integração Trello pertence apenas às suítes Forge e Rumo.",
+    "Duas ocorrências e uma reentrega simultâneas por fonte, quatro fontes, duas contas Google e uma Microsoft. Conferidos os vínculos, mapeamento, cancelamento, modos série e ocorrência, bloqueio de proprietário ou conexão incorretos, filtro por provedor, rollback de falha induzida após criação do cartão e nova tentativa."
+  ],
+  "replay": {
+    "method": "Na mesma fixture descartável, substituição dos imports dos provedores por módulos anteriores transpilados e atuais. Envio sequencial de a e b por fonte com série common. Contagem SQL por provedor de eventos, eventos com cartão, cartões distintos e pares com id idêntico em calendar_items e external_resources.",
+    "before": [
+      {
+        "provider_id": "google_calendar",
+        "events": 6,
+        "linked": 1,
+        "cards": 1,
+        "paired": 1
+      },
+      {
+        "provider_id": "outlook_calendar",
+        "events": 2,
+        "linked": 1,
+        "cards": 1,
+        "paired": 1
+      }
+    ],
+    "after": [
+      {
+        "provider_id": "google_calendar",
+        "events": 6,
+        "linked": 6,
+        "cards": 3,
+        "paired": 6
+      },
+      {
+        "provider_id": "outlook_calendar",
+        "events": 2,
+        "linked": 2,
+        "cards": 1,
+        "paired": 2
+      }
+    ]
+  },
+  "limitations": [
+    "Sem autenticação ou chamadas reais Google ou Microsoft. Sem inspeção visual. Sem migração retroativa de eventos antigos.",
+    "A chave de external_resources não contém a fonte. Uma nova associação do mesmo identificador externo em outra agenda da mesma conexão falha explicitamente e desfaz a transação.",
+    "A transação cobre a projeção local. Não desfaz requisições externas já concluídas."
+  ]
+}

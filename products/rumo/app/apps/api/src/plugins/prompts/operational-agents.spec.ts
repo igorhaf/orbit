@@ -40,3 +40,39 @@ test('operational budget gates the actual envelope, counts prior calls and measu
   assert.equal(operationalBudgetPlan(selected,selected,'next',[{id:'previous',plan:estimated.plan,observed:{input:10,output:3,cachedInput:2,total:13},complete:true}]).status,'blocked');
   assert.throws(()=>validateOperationalAgent(agent('first',{triggers:['operation'],eventTypes:['rumo.task.completed']})),/evento/);
 });
+
+import {OperationalAgentUseCases} from '../../application/operational-agents';
+import type {AgentStore,AgentHost} from '../../ports/operational-agents';
+
+for (const loss of ['start','budget','finishStep','none']) {
+  test('operational step ownership and concurrent budget claims — '+loss, async()=>{
+    let budgets=0,dispatches=0,completed=0,failed=0;
+    const store:Partial<AgentStore>={
+      lookup:async()=>null,create:async()=>true,
+      start:async()=>loss!=='start',
+      budget:async()=>{budgets++;return loss!=='budget'},
+      finishStep:async()=>loss!=='finishStep',
+      finish:async()=>{completed++;return true},
+      fail:async()=>{failed++}
+    };
+    const host:AgentHost={invalid(message){throw new Error(message)},seal:()=> 'protected',open(){throw new Error('unexpected replay')}};
+    const service=new OperationalAgentUseCases(store as AgentStore,host);
+    const run=service.execute({
+      ownerId:'owner',namespace:'fixture',key:'first',trigger:'submission',requestKey:'key',question:'test',agents:[agent('first')],
+      selectModel:()=>({model:'fixture',effort:'low'}),authorize:async()=>{},authorizeReplay:async()=>{},
+      async invoke(_agent,_model,_previous,_index,_run,grant){
+        const [first,second]=await Promise.allSettled([grant('test'),grant('test')]);
+        assert.equal(second.status,'rejected');
+        if(first.status==='rejected')throw first.reason;
+        dispatches++;
+        return {output:'ok',tools:[],usage:{status:'observed',input:4,output:1,cachedInput:0}};
+      }
+    });
+    if(loss==='none')assert.equal((await run).budget?.providerCalls,1);
+    else await assert.rejects(run,/continuidade/);
+    assert.equal(budgets,loss==='start'?0:1);
+    assert.equal(dispatches,loss==='none'||loss==='finishStep'?1:0);
+    assert.equal(completed,loss==='none'?1:0);
+    assert.equal(failed,loss==='none'?0:1);
+  });
+}

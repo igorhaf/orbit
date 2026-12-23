@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "baseline": "main ded17d51 + alterações locais, Core 1.19.311",
+  "capturedAt": "2026-12-21T16:48:50.806202+00:00",
+  "sources": {
+    "products/rumo/app/apps/api/src/domain/rumo-finance.ts": "dcd4a20c0d1d8bd38b4570381c4f03b86aae78652a69ddc61b42a8cd7cc73b0b",
+    "products/rumo/app/apps/api/src/ports/rumo-finance.ts": "e6037de8d245a9f0a0eb4ce9f8eec1b7c1cbd59e0674b58cb4e4524649f74731",
+    "products/rumo/app/apps/api/src/application/rumo-finance.ts": "322ca3cd3128364617933bfcd6cce8734527fc058a911234e9a8be29fae6dfd6",
+    "products/rumo/app/apps/api/src/infrastructure/rumo-finance.ts": "e02e00ee6f0d4ea8c3d7c35d52c3efc027a4e42700c54d3ff0aa3044a617f24f",
+    "products/rumo/app/apps/api/src/plugins/rumo-finance-storage.spec.ts": "0a2993232330c15bf3fac215320fa2c9b9f01c4383146b67735c56cd152e44bf",
+    "products/rumo/app/apps/api/src/plugins/rumo-finance.ts": "ca3d70422ecc38cf274fe2094cad34898086d7aa04c12565bf06b0d5e1654b5b",
+    "tools/orbit/architecture/registry.mjs": "87961fd9ce846bd2df27e77851f2c2766ad10dc3aae4d0ac4af5dd5f8df19dee",
+    "products/rumo/app/apps/api/src/infrastructure/rumo-nutrition.ts": "8d52d6a5186e44f9a869c024ab046bd61c4cc264d89f724f6730fc681c1338e6"
+  },
+  "benchmark": {
+    "results": [
+      {
+        "scenario": "mixed",
+        "size": 214,
+        "records": 1500,
+        "runs": 5,
+        "baselineMedianCpuMs": 213.019,
+        "indexedMedianCpuMs": 5.002,
+        "sameResults": true
+      },
+      {
+        "scenario": "repeated",
+        "size": 1500,
+        "records": 1500,
+        "runs": 5,
+        "baselineMedianCpuMs": 335.464,
+        "indexedMedianCpuMs": 3.258,
+        "sameResults": true
+      }
+    ],
+    "method": "CPU do processo Node via process.cpuUsage. Uma execução de aquecimento e cinco pares por cenário. Comparação profunda dos conjuntos. Somente conciliação local, sem transporte ou inferência.",
+    "reproduceWithTsx": "import {matchedTransfers} from './products/rumo/app/apps/api/src/domain/rumo-finance'\nimport assert from 'node:assert/strict'\nfunction baseline(transactions:any[]){\n    const matchedTransferKeys=new Set<string>();\n    for(let i=0;i<transactions.length;i++) for(let j=i+1;j<transactions.length;j++) { const a=transactions[i],b=transactions[j];const transferMarked=/\\b(pix|ted|doc|transfer|transferencia|transf)\\b/i.test(`${a.description} ${b.description}`);if(transferMarked&&a.accountId!==b.accountId&&a.itemId===b.itemId&&a.currency===b.currency&&BigInt(a.amountMinor)===-BigInt(b.amountMinor)&&Math.abs(Date.parse(a.date)-Date.parse(b.date))<=86400000){matchedTransferKeys.add(`${a.itemId}:${a.id}`);matchedTransferKeys.add(`${b.itemId}:${b.id}`);} }\nreturn matchedTransferKeys\n}\nlet seed=1984\nconst next=(n:number)=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)}\nconst results=[]\nfor(const scenario of ['mixed','repeated']){\n const tx=Array.from({length:1500},(_,i)=>({id:String(i),itemId:scenario==='mixed'?String(next(4)):'A',accountId:String(next(8)),currency:next(2)?'BRL':'USD',amountMinor:String(scenario==='mixed'?next(101)-50:next(2)?100:-100),description:next(3)?'example':'Pix',date:new Date(1760000000000+next(30)*43200000).toISOString()}))\n const measure=(fn:typeof baseline)=>{const start=process.cpuUsage();const outcome=fn(tx);const cpu=process.cpuUsage(start);return {outcome,ms:(cpu.user+cpu.system)/1000}}\n const before=[],after=[]\n let size=0\n for(let n=0;n<6;n++){\n const a=measure(baseline),b=measure(matchedTransfers)\n assert.deepEqual(a.outcome,b.outcome);size=a.outcome.size\n if(n){before.push(a.ms);after.push(b.ms)}\n }\n const median=(arr:number[])=>arr.sort((a,b)=>a-b)[2]\n results.push({scenario,size,records:tx.length,runs:before.length,baselineMedianCpuMs:median(before),indexedMedianCpuMs:median(after),sameResults:true})\n}\nconsole.log(JSON.stringify(results))\n"
+  },
+  "previousServiceHash": "57f0e5e7ccaf91d595744370ce7a712328cc3e790eb87fc8c3b717571e5692fe",
+  "tests": {
+    "Finanças, Pluggy simulado e assistente": {
+      "pass": 48,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "commands": [
+    "tsc -p . e ESLint --max-warnings 0 em cópia isolada da API",
+    "../../node_modules/.bin/tsx --test --test-concurrency=1 src/plugins/rumo-assistant*.spec.ts src/plugins/rumo-finance*.spec.ts src/plugins/finance-engine.spec.ts src/plugins/pluggy-*.spec.ts src/plugins/prompts/assistant-engine.spec.ts"
+  ],
+  "checks": [
+    "Migrações 262 a 264 em schema descartável com dois proprietários. Concessões concorrentes, eventos assinados e duplicados, isolamento de categorias, revisões, exclusão sintética e contexto.",
+    "Comparação determinística de 600 transações com a regra par a par."
+  ],
+  "limitations": [
+    "Sem operação bancária, inspeção visual ou recuperação de categorias legadas. Sem medição de consumo de tokens."
+  ]
+}

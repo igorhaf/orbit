@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "technicalPlan": {
+    "current": 22,
+    "stale": 7,
+    "sourceReferences": 15,
+    "uniqueReviewGroups": 4,
+    "avoidedRepeatedSourceReviews": 11,
+    "unavailableGroups": 0
+  },
+  "status": "reconciled",
+  "functional": [
+    {
+      "reference": "prod/budget-window-observability",
+      "runtime": "prod",
+      "revision": 52,
+      "digest": "16c883132cce60649bc4a8ed3337fecd55031e47fee04f41d996fae85637226c",
+      "path": "Data Doc/Knowledge Records/prod/budget-window-observability/16c883132cce60649bc4a8ed3337fecd55031e47fee04f41d996fae85637226c.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "rumo/functional-catalog",
+      "runtime": "rumo",
+      "revision": 122,
+      "digest": "48d344be710e6e87090e887ddb08234cf0bb5981982f5b3313bbbfe8bd1f1fd0",
+      "path": "Data Doc/Knowledge Records/rumo/functional-catalog/48d344be710e6e87090e887ddb08234cf0bb5981982f5b3313bbbfe8bd1f1fd0.json",
+      "status": "reviewed"
+    }
+  ],
+  "technical": [
+    {
+      "reference": "shared/architecture-operations",
+      "runtime": "shared",
+      "revision": 124,
+      "digest": "5f8e4aca184284dc9d3e81e07e9d2e56372c3bceb8df65d5e50e495a97e640c4",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/5f8e4aca184284dc9d3e81e07e9d2e56372c3bceb8df65d5e50e495a97e640c4.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-registry-and-scaffold",
+      "runtime": "shared",
+      "revision": 132,
+      "digest": "51ee93fef4415d47bc683b6d29ba74d1755058051f2bfea955e1fd9db9f716ed",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/51ee93fef4415d47bc683b6d29ba74d1755058051f2bfea955e1fd9db9f716ed.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "runtime": "shared",
+      "revision": 150,
+      "digest": "660ed262e010237ecde5e448bbe26fda98a87741b5239ff94b1b26f28e8890f5",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/660ed262e010237ecde5e448bbe26fda98a87741b5239ff94b1b26f28e8890f5.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/operational-memory",
+      "runtime": "shared",
+      "revision": 58,
+      "digest": "9b3794c62d9771ec41782c895585739f22e395ba0b387d1d00df3b6488b71c6c",
+      "path": "Data Doc/Knowledge Records/shared/operational-memory/9b3794c62d9771ec41782c895585739f22e395ba0b387d1d00df3b6488b71c6c.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+      "runtime": "shared",
+      "revision": 117,
+      "digest": "8ca4725d334d0a63dcce06cf86827bbc8a627b64c4ca83b009690a6610530e56",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/8ca4725d334d0a63dcce06cf86827bbc8a627b64c4ca83b009690a6610530e56.json",
+      "status": "reviewed"
+    }
+  ],
+  "finalPlan": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  }
+}

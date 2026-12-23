@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "baseline": "main ded17d51 + alterações locais, Core 1.19.317",
+  "capturedAt": "2026-12-22T13:26:15.653795+00:00",
+  "sources": {
+    "packages/orbit-core/src/execution/knowledge-host.ts": "4a97f57bdf935d69c746384f9aa4a37024a52161675f93d01c96526dd9434412",
+    "packages/orbit-core/src/execution/knowledge-host.spec.ts": "e61d89b18e53fb7cc118173fb44aff103cf645e0815099c48dce4bdfdb97d9dc",
+    "packages/orbit-core/src/execution/project-registry.ts": "6cade992d47529df423e8eafe9d8506031d4f90694b01cc8e0e0f14821237dbf"
+  },
+  "tests": {
+    "forge": {
+      "pass": 91,
+      "fail": 0,
+      "skipped": 2
+    },
+    "workspace": {
+      "pass": 77,
+      "fail": 0,
+      "skipped": 4
+    },
+    "rumo": {
+      "pass": 72,
+      "fail": 0,
+      "skipped": 9
+    },
+    "gastro-oceanica": {
+      "pass": 72,
+      "fail": 0,
+      "skipped": 9
+    }
+  },
+  "commands": [
+    "tsx --test --test-concurrency=1 src/execution/{context-bridge-host,context-registry,execution,knowledge-bridge,knowledge-host,execution.integration}.spec.ts por API com PostgreSQL temporário",
+    "node tools/orbit/cli.mjs catalog --functional --verify",
+    "node tools/orbit/cli.mjs shared check"
+  ],
+  "regression": "O cartão com IA recebeu HTTP 400 ao entrar na fila. O teste de preparo reproduziu a releitura da revisão validada como documento comum em ProjectRegistry.fileSource. A correção vincula caminho e hash bruto na seleção e exige a revisão vigente na revalidação.",
+  "limits": {
+    "recordBytes": 1000000,
+    "historyBytes": 16000000,
+    "historyFiles": 4096,
+    "ordinaryBytes": 64000
+  },
+  "changedCatalogKeys": {
+    "dev": [
+      "coreSourceVersion",
+      "rules",
+      "fingerprint",
+      "capturedAt"
+    ],
+    "rumo": [
+      "coreSourceVersion",
+      "rules",
+      "fingerprint",
+      "capturedAt"
+    ],
+    "prod": [
+      "coreSourceVersion",
+      "rules",
+      "fingerprint",
+      "capturedAt"
+    ],
+    "gastro-oceanica": [
+      "coreSourceVersion",
+      "rules",
+      "fingerprint",
+      "capturedAt"
+    ]
+  },
+  "impact": {
+    "summary": {
+      "analyzedFiles": 3,
+      "unavailableFiles": 0,
+      "changedSymbols": 5,
+      "contractChanges": 1,
+      "implementationChanges": 5,
+      "behavioralChanges": 5,
+      "behaviorUnclassified": 0,
+      "behaviorCategories": {
+        "conditions": 3,
+        "returns": 1,
+        "errors": 1,
+        "calls": 5,
+        "assignments": 5,
+        "asyncControl": 5,
+        "initializers": 0,
+        "moduleBindings": 0
+      },
+      "migrations": 0,
+      "semanticAnalysis": {
+        "proved": 0,
+        "equivalent": 0,
+        "expanded": 0,
+        "narrowed": 0,
+        "mixed": 0,
+        "outputChanged": 0,
+        "reviewRequired": 5,
+        "guardProofs": 0,
+        "scopedBodyProofs": 0,
+        "signatureOnlyReviews": 0,
+        "signatureReviewRequired": 0,
+        "partitionCases": 0,
+        "evaluatedCases": 0,
+        "reviewGroups": 5,
+        "avoidedReviews": 0,
+        "relocationGroups": 0,
+        "relocationReviewSites": 0,
+        "relocationBasis": {
+          "exact-named-declaration": 0,
+          "exact-member-declaration": 0,
+          "identical-named-body": 0,
+          "identical-member-body": 0
+        },
+        "bindingCandidatesObserved": 0,
+        "moduleTargets": {
+          "relativeAliases": 0,
+          "sourceSites": 0,
+          "destinationSites": 0,
+          "resolvedSites": 0,
+          "ambiguousSites": 0,
+          "unavailableSites": 0,
+          "limitedSites": 0,
+          "namedReexportSites": 0,
+          "reexportCycleSites": 0,
+          "reexportLimitedSites": 0,
+          "changedOriginAliases": 0,
+          "directExportSites": 0,
+          "unconfirmedExportSites": 0,
+          "identicalContentAliases": 0,
+          "changedContentAliases": 0,
+          "mixedContentAliases": 0,
+          "unresolvedAliases": 0,
+          "sameSpecifierChangedContentAliases": 0,
+          "physicalTargetsRead": 0,
+          "reexportTargetsRead": 0,
+          "uniqueTargetContents": 0,
+          "reusedTargetContents": 0
+        },
+        "parsedPairs": 3,
+        "reusedPairs": 0
+      }
+    },
+    "selection": {
+      "unit": [
+        "forge/app/apps/api/dev-watch.spec.ts",
+        "forge/app/apps/api/src/access/access-contract.spec.ts",
+        "forge/app/apps/api/src/access/access.spec.ts",
+        "forge/app/apps/api/src/alexa-orbit/alexa-orbit.spec.ts",
+        "forge/app/apps/api/src/execution/agent-resolution.spec.ts",
+        "forge/app/apps/api/src/execution/context-bridge-host.spec.ts",
+        "forge/app/apps/api/src/execution/context-registry.spec.ts",
+        "forge/app/apps/api/src/execution/execution.controller.spec.ts",
+        "forge/app/apps/api/src/execution/execution.spec.ts",
+        "forge/app/apps/api/src/execution/knowledge-bridge.spec.ts",
+        "forge/app/apps/api/src/execution/knowledge-host.spec.ts",
+        "forge/app/apps/api/src/pending-fixes.spec.ts",
+        "forge/app/apps/api/src/plugins/adope-events/adope-layers.spec.ts",
+        "forge/app/apps/api/src/plugins/ai/agent-suggestion.spec.ts",
+        "forge/app/apps/api/src/plugins/ai/ai.plugin.spec.ts",
+        "forge/app/apps/api/src/plugins/ai/codex-provider.policy.spec.ts",
+        "forge/app/apps/api/src/plugins/card-layouts.spec.ts",
+        "forge/app/apps/api/src/plugins/codex-ide/forge-gateway.spec.ts",
+        "forge/app/apps/api/src/plugins/codex-ide/planning-budget.spec.ts",
+        "forge/app/apps/api/src/plugins/external-project-spider/spider.spec.ts",
+        "forge/app/apps/api/src/plugins/prompts/card-prompt-collaboration.spec.ts",
+        "forge/app/apps/api/src/plugins/prompts/card-prompt-context.spec.ts",
+        "forge/app/apps/api/src/plugins/prompts/card-prompt-execution.spec.ts",
+        "forge/app/apps/api/src/prompt-question.spec.ts",
+        "workspace/app/apps/api/src/access/access-contract.spec.ts",
+        "workspace/app/apps/api/src/access/access.spec.ts",
+        "workspace/app/apps/api/src/alexa-orbit/alexa-orbit.spec.ts",
+        "workspace/app/apps/api/src/execution/agent-resolution.spec.ts",
+        "workspace/app/apps/api/src/execution/context-bridge-host.spec.ts",
+        "workspace/app/apps/api/src/execution/context-registry.spec.ts",
+        "workspace/app/apps/api/src/execution/execution.controller.spec.ts",
+        "workspace/app/apps/api/src/execution/execution.spec.ts",
+        "workspace/app/apps/api/src/execution/knowledge-bridge.spec.ts",
+        "workspace/app/apps/api/src/execution/knowledge-host.spec.ts",
+        "workspace/app/apps/api/src/pending-fixes.spec.ts",
+        "workspace/app/apps/api/src/plugins/ai/agent-suggestion.spec.ts",
+        "workspace/app/apps/api/src/plugins/ai/ai.plugin.spec.ts",
+        "workspace/app/apps/api/src/plugins/ai/codex-provider.policy.spec.ts",
+        "workspace/app/apps/api/src/plugins/card-layouts.spec.ts",
+        "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.sessions.spec.ts",
+        "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.spec.ts",
+        "workspace/app/apps/api/src/plugins/prompts/assistant-engine.spec.ts",
+        "workspace/app/apps/api/src/plugins/prompts/card-prompt-context.spec.ts",
+        "workspace/app/apps/api/src/plugins/prompts/card-prompt-execution.spec.ts",
+        "workspace/app/apps/api/src/prompt-question.spec.ts",
+        "workspace/app/apps/api/src/workspace-project-creation.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/access/access-contract.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/access/access.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/alexa-orbit/alexa-orbit.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/agent-resolution.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/context-bridge-host.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/context-registry.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/execution.controller.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/execution.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/knowledge-bridge.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/gastro-ai-policy.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/pending-fixes.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/plugins/ai/agent-suggestion.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/plugins/ai/ai.plugin.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/plugins/ai/codex-provider.policy.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/plugins/card-layouts.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-context.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/plugins/prompts/card-prompt-execution.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/prompt-question.spec.ts",
+        "products/rumo/app/apps/api/src/access/access-contract.spec.ts",
+        "products/rumo/app/apps/api/src/access/access.spec.ts",
+        "products/rumo/app/apps/api/src/alexa-orbit/alexa-orbit.spec.ts",
+        "products/rumo/app/apps/api/src/execution/agent-resolution.spec.ts",
+        "products/rumo/app/apps/api/src/execution/context-bridge-host.spec.ts",
+        "products/rumo/app/apps/api/src/execution/context-registry.spec.ts",
+        "products/rumo/app/apps/api/src/execution/execution.controller.spec.ts",
+        "products/rumo/app/apps/api/src/execution/execution.spec.ts",
+        "products/rumo/app/apps/api/src/execution/knowledge-bridge.spec.ts",
+        "products/rumo/app/apps/api/src/execution/knowledge-host.spec.ts",
+        "products/rumo/app/apps/api/src/pending-fixes.spec.ts",
+        "products/rumo/app/apps/api/src/plugins/ai/agent-suggestion.spec.ts",
+        "products/rumo/app/apps/api/src/plugins/ai/ai.plugin.spec.ts",
+        "products/rumo/app/apps/api/src/plugins/ai/codex-provider.policy.spec.ts",
+        "products/rumo/app/apps/api/src/plugins/card-layouts.spec.ts",
+        "products/rumo/app/apps/api/src/plugins/prompts/assistant-engine.spec.ts",
+        "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-context.spec.ts",
+        "products/rumo/app/apps/api/src/plugins/prompts/card-prompt-execution.spec.ts",
+        "products/rumo/app/apps/api/src/plugins/rumo-assistant-access.spec.ts",
+        "products/rumo/app/apps/api/src/plugins/rumo-assistant-stream.spec.ts",
+        "products/rumo/app/apps/api/src/plugins/rumo-assistant-tools.spec.ts",
+        "products/rumo/app/apps/api/src/plugins/rumo-assistant.spec.ts",
+        "products/rumo/app/apps/api/src/plugins/rumo-finance.spec.ts",
+        "products/rumo/app/apps/api/src/plugins/rumo-nutrition.spec.ts",
+        "products/rumo/app/apps/api/src/prompt-question.spec.ts"
+      ],
+      "integration": [
+        "forge/app/apps/api/src/execution/execution.integration.spec.ts",
+        "forge/app/apps/api/src/infrastructure/prompt-session.integration.spec.ts",
+        "forge/app/apps/api/src/planner/planner.integration.spec.ts",
+        "workspace/app/apps/api/src/execution/execution.integration.spec.ts",
+        "workspace/app/apps/api/src/infrastructure/prompt-session.integration.spec.ts",
+        "workspace/app/apps/api/src/planner/planner.integration.spec.ts",
+        "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.integration.spec.ts",
+        "workspace/app/apps/api/src/plugins/codex-ide/codex-ide.reconciliation.integration.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/execution.integration.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/infrastructure/prompt-session.integration.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/planner/planner.integration.spec.ts",
+        "products/rumo/app/apps/api/src/execution/execution.integration.spec.ts",
+        "products/rumo/app/apps/api/src/infrastructure/prompt-session.integration.spec.ts",
+        "products/rumo/app/apps/api/src/planner/planner.integration.spec.ts"
+      ],
+      "browser": [],
+      "tooling": []
+    },
+    "telemetry": "recorded"
+  },
+  "retries": [
+    "Uma falha em 23 testes antes da alteração, nenhuma após a alteração."
+  ],
+  "limitations": [
+    "Os testes de integração usam bancos temporários. Os testes exclusivos de execução local, de coordenação ou de restrição de produto são omitidos onde o papel não se aplica."
+  ]
+}

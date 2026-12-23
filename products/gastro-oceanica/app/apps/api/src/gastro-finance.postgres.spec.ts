@@ -64,9 +64,9 @@ test('Gastro finance enforces idempotency, serial settlement, transfers, reversa
     plugins.register({ id: 'versioned-records', name: 'Registros versionados', version: '1.0.0' });
     plugins.register({ id: 'gastro-clinic', name: 'Gestão clínica', version: '1.0.0', dependencies: ['versioned-records', 'workspaces'] });
     plugins.register(gastroFinancePlugin);
-    const permissionCalls: string[] = [];
+    const permissionCalls: string[] = [], auditCalls: string[] = [];
     const db = { pool, one: async (sql: string, params: unknown[] = []) => (await pool!.query(sql, params)).rows[0] ?? null, query: async (sql: string, params: unknown[] = []) => (await pool!.query(sql, params)).rows };
-    const access = { require: async (_user: string, permission: string) => { permissionCalls.push(permission); }, audit: async () => undefined };
+    const access = { require: async (_user: string, permission: string) => { permissionCalls.push(permission); }, audit: async (_user: string, action: string) => { auditCalls.push(action); } };
     const finance = new GastroFinanceService(db as never, access as never, plugins);
 
     const operationKey = randomUUID();
@@ -162,18 +162,24 @@ test('Gastro finance enforces idempotency, serial settlement, transfers, reversa
     await assert.rejects(() => finance.deleteBankAccount(workspace, actor, bankAccount.id), /lançamentos ou transferências/i);
     const transferKey = randomUUID();
     const transferInput = { source_account_id: bankAccount.id, destination_account_id: destinationAccount.id, amount_minor: 1250, transfer_date: '2026-11-21', note: 'Ajuste administrativo sintético', operation_key: transferKey };
-    const transfer = await finance.createAccountTransfer(workspace, actor, transferInput);
+    const concurrent = await Promise.all([finance.createAccountTransfer(workspace, actor, transferInput), finance.createAccountTransfer(workspace, actor, transferInput)]);
+    const transfer = concurrent.find(item => !item.replayed)!;
+    assert.deepEqual(concurrent.find(item => item.replayed)?.transfer, transfer.transfer);
+    assert.equal(auditCalls.filter(action => action === 'gastro_finance.account_transfer.created').length, 1);
+    assert.ok(!Object.hasOwn(transfer.transfer, 'request_hash'));
     assert.equal(transfer.replayed, false);
     assert.equal(transfer.transfer.source_account_label, 'Caixinha sintética · Não é Conta Corrente (Ex: Caixinha)');
     assert.equal(transfer.transfer.destination_account_label, 'Reserva sintética · Outro Banco');
     assert.equal(transfer.transfer.amount_minor, '1250');
     assert.equal((await finance.createAccountTransfer(workspace, actor, transferInput)).replayed, true);
-    assert.equal((await finance.accountTransfers(workspace, actor)).length, 1);
+    assert.deepEqual(await finance.accountTransfers(workspace, actor), [transfer.transfer]);
     await finance.updateBankAccount(workspace, actor, bankAccount.id, { account_name: 'Caixinha renomeada', bank_name: 'Não é Conta Corrente (Ex: Caixinha)', opening_balance_minor: 0, opening_balance_date: null });
     assert.equal((await finance.accountTransfers(workspace, actor))[0]?.source_account_label, 'Caixinha sintética · Não é Conta Corrente (Ex: Caixinha)');
     assert.equal((await finance.entries(workspace, actor)).find(entry => entry.id === linkedEntry.id)?.bank_account_label, linkedEntry.bank_account_label);
     assert.equal((await finance.bankAccounts(workspace, actor)).find(account => account.id === destinationAccount.id)?.opening_balance_minor, '0');
     assert.equal((await finance.accountTransfers(otherWorkspace, actor)).length, 0);
+    assert.deepEqual((await finance.createAccountTransfer(workspace, actor, transferInput)).transfer, transfer.transfer);
+    assert.equal(auditCalls.filter(action => action === 'gastro_finance.account_transfer.created').length, 1);
     await assert.rejects(() => finance.createAccountTransfer(workspace, actor, { ...transferInput, amount_minor: 1300 }), /chave de operação/i);
     await assert.rejects(() => finance.createAccountTransfer(workspace, actor, { ...transferInput, operation_key: randomUUID(), destination_account_id: bankAccount.id }), /contas.*diferentes/i);
     await assert.rejects(() => finance.createAccountTransfer(workspace, actor, { ...transferInput, operation_key: randomUUID(), destination_account_id: foreignAccount.id }), /não foram encontradas/i);

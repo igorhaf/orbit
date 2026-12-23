@@ -192,11 +192,15 @@ const uiRoles={
 };
 for(const [role,paths] of Object.entries(uiRoles))for(const path of paths)reviewedRoles.set('packages/orbit-ui/src/'+path,role);
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-identity.ts','domain');
+reviewedRoles.set('packages/orbit-prompts/src/operational-agents.ts','adapters');
 reviewedRoles.set('packages/orbit-prompts/src/api/whatsapp.controller.ts','api');
 reviewedRoles.set('packages/orbit-prompts/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts','adapters');
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-queue.ts','application');
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-configuration.ts','infrastructure');
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-store.ts','infrastructure');
+// Runtime adapters retain the host-specific policies for collaboration, remote execution and budgets.
+for (const host of ['forge','workspace','products/rumo','products/gastro-oceanica'])
+  reviewedRoles.set(host+'/app/apps/api/src/plugins/ai/prompt-sessions.ts','adapters');
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-policy.ts','adapters');
 reviewedRoles.set('packages/orbit-prompts/src/card-prompt-budget.ts','domain');
 reviewedRoles.set('packages/orbit-prompts/src/prompt-project-directories.ts','adapters');
@@ -211,6 +215,7 @@ reviewedRoles.set('packages/orbit-core/src/plugins/integration-observation.ts','
 reviewedRoles.set('packages/orbit-observability/src/integration-observation-collector.ts','infrastructure');
 reviewedRoles.set('packages/orbit-observability/src/browser-resource-meter.ts','application');
 reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-olx/browser-resource-observation.ts','adapters');
+reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-olx/worker.ts','adapters');
 reviewedRoles.set('packages/orbit-observability/src/integration-loss-journal.ts','infrastructure');
 reviewedRoles.set('packages/orbit-core/src/plugins/trello/trello.plugin.ts','declarations');
 reviewedRoles.set('packages/orbit-core/src/plugins/ai/ai.plugin.ts','adapters');
@@ -578,6 +583,13 @@ reviewedRoles.set('forge/app/apps/api/src/architecture-operations.ts','adapters'
 reviewedRoles.set('forge/app/apps/api/src/dsr-observability.ts','adapters');
 reviewedRoles.set('forge/app/apps/api/src/architecture-run-link.ts','adapters');
 reviewedRoles.set('products/gastro-oceanica/app/apps/api/src/gastro-clinic-calendar.ts','adapters');
+reviewedRoles.set('products/gastro-oceanica/app/apps/api/src/plugins/gastro-clinic-sidebar.ts','api');
+reviewedRoles.set('products/gastro-oceanica/app/apps/api/src/gastro-clinic.plugin.ts','api');
+reviewedRoles.set('products/gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts','api');
+reviewedRoles.set('products/gastro-oceanica/app/apps/api/src/gastro-reports.plugin.ts','api');
+reviewedRoles.set('products/gastro-oceanica/app/apps/api/src/gastro-inventory.plugin.ts','api');
+reviewedRoles.set('products/gastro-oceanica/app/apps/api/src/gastro-clinic-scheduling.ts','api');
+reviewedRoles.set('products/gastro-oceanica/app/apps/api/src/plugins/gastro-units/units-api.ts','api');
 reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-operational-events.ts','adapters');
 reviewedRoles.set('packages/orbit-core/src/execution/context-bridge-host.ts','adapters');
 reviewedRoles.set('packages/orbit-core/src/execution/knowledge-record-host.ts','adapters');
@@ -599,6 +611,7 @@ reviewedRoles.set('workspace/app/apps/api/src/plugins/environment-management/run
 reviewedRoles.set('workspace/app/apps/api/src/plugins/environment-management/runtime/release-operations.ts','adapters');
 reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-task-reminders.ts','infrastructure');
 reviewedRoles.set('workspace/app/apps/api/src/plugins/environment-management/runtime/rag-monitoring.ts','infrastructure');
+reviewedRoles.set('workspace/app/apps/api/src/plugins/environment-management/environment-management.ts','adapters');
 reviewedRoles.set('packages/orbit-core/src/execution/editorial-plugin-settings-recovery.ts','application');
 reviewedRoles.set('packages/orbit-core/src/execution/discovery-journal-host.ts','adapters');
 reviewedRoles.set('packages/orbit-core/src/execution/discovery-review-runtime.ts','adapters');
@@ -608,6 +621,30 @@ reviewedRoles.set('packages/orbit-core/src/execution/file-scope.ts','infrastruct
 reviewedRoles.set('packages/orbit-core/src/execution/discovery-journal.ts','adapters');
 reviewedRoles.set('packages/orbit-core/src/execution/discovery-editorial-authority.ts','infrastructure');
 reviewedRoles.set('packages/orbit-core/src/monitoring.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/plugins/records/records.service.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/git/git.plugin.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/alexa-orbit/alexa-orbit.service.ts','adapters');
+reviewedRoles.set('packages/orbit-core/src/plugins/record-cards/record-cards.plugin.ts','api');
+reviewedRoles.set('packages/orbit-core/src/calendar/google-calendar.plugin.ts','api');
+reviewedRoles.set('packages/orbit-core/src/calendar/outlook-calendar.plugin.ts','api');
+reviewedRoles.set('packages/orbit-core/src/calendar/calendar.service.ts','api');
+reviewedRoles.set('packages/orbit-core/src/planner/planner.plugin.ts','adapters');
+// Forge HTTP composition and the iClinic plugin descriptor. Rules and stores live in dedicated layers.
+reviewedRoles.set('forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts','api');
+reviewedRoles.set('forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts','api');
+reviewedRoles.set('forge/app/apps/api/src/plugins/cms/adope-site.plugin.ts','api');
+reviewedRoles.set('forge/app/apps/api/src/plugins/crm/crm.plugin.ts','api');
+reviewedRoles.set('forge/app/apps/api/src/plugins/external-project-spider/saas/iclinic.ts','declarations');
+reviewedRoles.set('forge/app/apps/api/src/plugins/external-project-spider/spider.service.ts','adapters');
+reviewedRoles.set('workspace/app/apps/api/src/plugins/card-types.ts','api');
+reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-task-cards.ts','api');
+// Rumo Marketplace HTTP composition and OLX chat adapter. Rules and stores live in dedicated layers.
+reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-marketplace-cards.ts','api');
+reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-olx/chat-service.ts','adapters');
+reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-finance.ts','api');
+reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts','api');
+reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-assistant.ts','api');
+reviewedRoles.set('products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.service.ts','adapters');
 export function responsibilityLayer(path){
   const reviewed=reviewedRoles.get(path);
   if(reviewed)return {layer:reviewed,authority:'reviewed-source-role'};

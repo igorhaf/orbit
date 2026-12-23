@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T13:47:05.102873+00:00",
+  "baseline": "ded17d51",
+  "sources": {
+    "workspace/app/apps/api/src/api/environment-management.controller.ts": "261547386cfba933e4aa06d4d2d56e9410cecf199035f62bea0881367cd93118",
+    "workspace/app/apps/api/src/adapters/environment-operations.ts": "d2c9e2e0c3f45c985f303c89961bcf781d82d8e48a351a6b648228de1e06979e",
+    "workspace/app/apps/api/src/infrastructure/compatibility-report.ts": "4b302cf6dfd247320e8bda43b9706528b04ba1b2d674eb471deacec2e90f951c",
+    "workspace/app/apps/api/src/application/environment-operations.ts": "e18c4aacf01f2ade279ce927b2cf741878b04bccaa89f0195ede4979658ce049",
+    "workspace/app/apps/api/src/domain/environment-operations.ts": "d9b9d0656e87dfef14bff106daf211755afc5a5fe3b2b9141c6e6fc4c98d88d2",
+    "workspace/app/apps/api/src/ports/environment-operations.ts": "f32713605e3c24ac12bb002bb9eda6207ae0fe415e229eb93eda687ea0920b65",
+    "workspace/app/apps/api/src/plugins/environment-management/environment-operations.spec.ts": "b0be998f681bb808b5c7d2a57afb151c58b22c38a2b6d1b75f6871c1ae8dd4fa",
+    "workspace/app/apps/api/src/plugins/environment-management/environment-management.ts": "50f079c55e9457f412705154c298f6546a7e24c8ab82fac5224802098bbb2bee",
+    "tools/orbit/architecture/component-metadata.mjs": "e8670cfb6a18bfc0c63dcc6749e5140a24b330220bcda7fc73a9d5674d547f25",
+    "tools/orbit/dependency-cycles.mjs": "0068de75cc9d46ee8ee049baa268d1ba0f61a933e2a5ff3453223b4d254f816d"
+  },
+  "previousSource": "601e6ae20c12e66b835fda0c3d89e2776d030f55c5e729122e487f83f87853b0",
+  "tests": {
+    "test": {
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0
+    },
+    "obs": {
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    "ownership": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "contract": {
+    "exports": [
+      "CoreCompatibilityReport",
+      "EnvironmentManagementController",
+      "EnvironmentOperations",
+      "SpiderOperationsProxyController"
+    ],
+    "routes": {
+      "environment-management": [
+        {
+          "handler": "list",
+          "method": 0,
+          "path": "/",
+          "params": {
+            "0:0": {
+              "index": 0,
+              "pipes": []
+            }
+          }
+        },
+        {
+          "handler": "overview",
+          "method": 0,
+          "path": "overview",
+          "params": {
+            "0:0": {
+              "index": 0,
+              "pipes": []
+            }
+          }
+        },
+        {
+          "handler": "rag",
+          "method": 0,
+          "path": "rag",
+          "params": {
+            "0:0": {
+              "index": 0,
+              "pipes": []
+            }
+          }
+        },
+        {
+          "handler": "aiMetrics",
+          "method": 0,
+          "path": "ai-metrics",
+          "params": {
+            "4:1": {
+              "index": 1,
+              "data": "days",
+              "pipes": []
+            },
+            "0:0": {
+              "index": 0,
+              "pipes": []
+            }
+          }
+        },
+        {
+          "handler": "runtime",
+          "method": 0,
+          "path": "runtime",
+          "params": {
+            "0:0": {
+              "index": 0,
+              "pipes": []
+            }
+          }
+        },
+        {
+          "handler": "createEnvironment",
+          "method": 1,
+          "path": "provision/environments",
+          "params": {
+            "3:1": {
+              "index": 1,
+              "pipes": []
+            },
+            "0:0": {
+              "index": 0,
+              "pipes": []
+            }
+          }
+        },
+        {
+          "handler": "provisionWorkspaces",
+          "method": 0,
+          "path": "provision/workspaces",
+          "params": {
+            "0:0": {
+              "index": 0,
+              "pipes": []
+            }
+          }
+        },
+        {
+          "handler": "provisionOptions",
+          "method": 0,
+          "path": "provision/options",
+          "params": {
+            "0:0": {
+              "index": 0,
+              "pipes": []
+            }
+          }
+        },
+        {
+          "handler": "createWorkspaceProject",
+          "method": 1,
+          "path": "provision/workspace-project",
+          "params": {
+            "3:1": {
+              "index": 1,
+              "pipes": []
+            },
+            "0:0": {
+              "index": 0,
+              "pipes": []
+            }
+          }
+        },
+        {
+          "handler": "plan",
+          "method": 1,
+          "path": "plans",
+          "params": {
+            "3:1": {
+              "index": 1,
+              "pipes": []
+            },
+            "0:0": {
+              "index": 0,
+              "pipes": []
+            }
+          }
+        },
+        {
+          "handler": "start",
+          "method": 1,
+          "path": "jobs",
+          "params": {
+            "3:1": {
+              "index": 1,
+              "pipes": []
+            },
+            "0:0": {
+              "index": 0,
+              "pipes": []
+            }
+          }
+        },
+        {
+          "handler": "log",
+          "method": 0,
+          "path": "jobs/:id/log",
+          "params": {
+            "5:1": {
+              "index": 1,
+              "data": "id",
+              "pipes": []
+            },
+            "0:0": {
+              "index": 0,
+              "pipes": []
+            }
+          }
+        },
+        {
+          "handler": "job",
+          "method": 0,
+          "path": "jobs/:id",
+          "params": {
+            "5:1": {
+              "index": 1,
+              "data": "id",
+              "pipes": []
+            },
+            "0:0": {
+              "index": 0,
+              "pipes": []
+            }
+          }
+        },
+        {
+          "handler": "action",
+          "method": 1,
+          "path": "applications/:id/actions",
+          "params": {
+            "3:2": {
+              "index": 2,
+              "pipes": []
+            },
+            "5:1": {
+              "index": 1,
+              "data": "id",
+              "pipes": []
+            },
+            "0:0": {
+              "index": 0,
+              "pipes": []
+            }
+          }
+        }
+      ],
+      "spider-operations": [
+        {
+          "handler": "overview",
+          "method": 0,
+          "path": "/",
+          "params": {
+            "0:0": {
+              "index": 0,
+              "pipes": []
+            }
+          }
+        },
+        {
+          "handler": "logs",
+          "method": 0,
+          "path": "jobs/:id/logs",
+          "params": {
+            "4:2": {
+              "index": 2,
+              "data": "after",
+              "pipes": []
+            },
+            "5:1": {
+              "index": 1,
+              "data": "id",
+              "pipes": []
+            },
+            "0:0": {
+              "index": 0,
+              "pipes": []
+            }
+          }
+        },
+        {
+          "handler": "demands",
+          "method": 0,
+          "path": "jobs/:id/demands",
+          "params": {
+            "5:1": {
+              "index": 1,
+              "data": "id",
+              "pipes": []
+            },
+            "0:0": {
+              "index": 0,
+              "pipes": []
+            }
+          }
+        },
+        {
+          "handler": "approve",
+          "method": 1,
+          "path": "jobs/:id/demands/:demandId/approve",
+          "params": {
+            "3:3": {
+              "index": 3,
+              "pipes": []
+            },
+            "5:2": {
+              "index": 2,
+              "data": "demandId",
+              "pipes": []
+            },
+            "5:1": {
+              "index": 1,
+              "data": "id",
+              "pipes": []
+            },
+            "0:0": {
+              "index": 0,
+              "pipes": []
+            }
+          }
+        },
+        {
+          "handler": "action",
+          "method": 1,
+          "path": "jobs/:id/actions",
+          "params": {
+            "3:2": {
+              "index": 2,
+              "pipes": []
+            },
+            "5:1": {
+              "index": 1,
+              "data": "id",
+              "pipes": []
+            },
+            "0:0": {
+              "index": 0,
+              "pipes": []
+            }
+          }
+        }
+      ]
+    }
+  },
+  "method": "Compilação com tsconfig da API do Workspace em cópia temporária. Comparação das exportações e metadados Nest anteriores e atuais, incluindo os parâmetros das 19 rotas. Testes de gestão, compatibilidade e operações no Workspace, observação da arquitetura e inventário. Dezesseis gravações concorrentes em pasta descartável e uma falha de serialização.",
+  "limits": "Sem iniciar, reiniciar ou publicar ambientes. Serviços de operação simulados nos novos testes. Metadados de rotas não comprovam acesso externo."
+}

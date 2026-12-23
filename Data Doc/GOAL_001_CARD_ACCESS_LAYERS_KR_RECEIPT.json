@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "technicalPlan": {
+    "current": 24,
+    "stale": 5,
+    "sourceReferences": 5,
+    "uniqueReviewGroups": 2,
+    "avoidedRepeatedSourceReviews": 3,
+    "unavailableGroups": 0
+  },
+  "status": "reconciled",
+  "technical": [
+    {
+      "reference": "rumo/operational-agents",
+      "revision": 8,
+      "digest": "8f6c1d5e853334e0a1936cbf5893e599a963dfb224208673792450f1d478a5f0",
+      "path": "Data Doc/Knowledge Records/rumo/operational-agents/8f6c1d5e853334e0a1936cbf5893e599a963dfb224208673792450f1d478a5f0.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 103,
+      "digest": "25363a7b5cc51d3fcbfafb31c808041ffc2b56e8e2b7b5f9684cfb3066122db1",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/25363a7b5cc51d3fcbfafb31c808041ffc2b56e8e2b7b5f9684cfb3066122db1.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-coverage-planning",
+      "revision": 73,
+      "digest": "2d8879e38d376ae984685f56b51c134724154feb48c647f00c27d48a0e344592",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/2d8879e38d376ae984685f56b51c134724154feb48c647f00c27d48a0e344592.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 128,
+      "digest": "ca51c524eca3e4b2de2e635133edfe9409a5c7e9e0793065b6a8e99b9c8b9438",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/ca51c524eca3e4b2de2e635133edfe9409a5c7e9e0793065b6a8e99b9c8b9438.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/structural-diff",
+      "revision": 81,
+      "digest": "76de2cd058f3b831f2953bad5b38db3985f4979016daf9bf7d2f09e828a62617",
+      "path": "Data Doc/Knowledge Records/shared/structural-diff/76de2cd058f3b831f2953bad5b38db3985f4979016daf9bf7d2f09e828a62617.json",
+      "status": "reviewed"
+    }
+  ],
+  "finalPlan": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  }
+}

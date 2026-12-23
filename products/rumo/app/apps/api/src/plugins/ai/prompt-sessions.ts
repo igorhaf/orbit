@@ -1,3 +1,7 @@
+import {PromptSessionRepository} from '../../infrastructure/prompt-session';
+import {preparePromptSession,submitSavedComment} from '../../application/prompt-session';
+import {duplicateCommentMessage,type CardContext as SessionCard,type CommentSettings} from '../../domain/prompt-session';
+import * as sessionMaterial from '../../infrastructure/prompt-session-material';
 import {composeExecutionHostOperations} from '../../execution/host-adapters';
 import {EXECUTION_HOST_OPERATIONS,type ExecutionHostOperations} from '../../execution/host-operations';
 import {CardPromptRunRepository} from '../prompts/card-prompt-run-repository';
@@ -7,15 +11,14 @@ import {CardPromptConfiguration,effectiveCardPromptSettings,requireCommentPrompt
 import {listPromptProjectDirectories,createPromptProjectDirectory,resolvePromptLocalPath} from '../prompts/prompt-project-directories';
 import {cardPromptSources,compileCardPromptContext,sharedPromptCompilationMatches} from '../prompts/card-prompt-context';
 import {runCardPromptExecution} from '../prompts/card-prompt-execution';
-import {admitCardPrompt,cancelCardPrompt,pendingCardPromptAnswer,cardPromptRequestKey,replayCardPrompt,cardPromptImages,cardPromptHistory,cardPromptToolDiagnostics,waitingCardPromptAnswers,recoverStaleCardPrompts,staleCardPromptMessage,cardPromptUsageTracking,promptBudgetHistorySql} from '../prompts/card-prompt-store';
+import {admitCardPrompt,cancelCardPrompt,pendingCardPromptAnswer,cardPromptRequestKey,replayCardPrompt,cardPromptImages,cardPromptHistory,cardPromptToolDiagnostics,waitingCardPromptAnswers,recoverStaleCardPrompts,staleCardPromptMessage,cardPromptUsageTracking} from '../prompts/card-prompt-store';
 import {CardPromptQueue,type CommentReply} from '../prompts/card-prompt-queue';
 import {newOperationalMemorySelection,operationalMemorySelection,retrieveOperationalMemory} from '../../execution/operational-memory';
 import {planCardPrompt,validatePromptModelCatalog} from '../prompts/card-prompt-budget';
-import {revisionBudgetHistory,type PriorBudgetAttempt} from '../../execution/token-budget';
+import {revisionBudgetHistory} from '../../execution/token-budget';
 import type {ModelRoutingReceipt} from '../../execution/model-router';
 import type {Project} from '../../execution/project-registry';
-import {resolvePromptAgentSelection} from '../prompts/agent-selection';
-import {cardChecklistPrompt,cardConversationPrompt,cardExecutionGuidance,cardImagesPrompt,cardSummaryInstruction,cardDelegationGuidance,buildCardPrompt,type PromptChecklistRow,type PromptConversationRow} from '../prompts/card-prompt-material';
+import {cardChecklistPrompt,cardConversationPrompt,cardExecutionGuidance,cardImagesPrompt,cardSummaryInstruction,cardDelegationGuidance,buildCardPrompt} from '../prompts/card-prompt-material';
 import {discoveryConfiguration} from '../../execution/discovery-journal';
 import {knowledgePolicyFromHost,knowledgePolicyForManifest,prepareProjectKnowledge,semanticSelectionForManifest} from '../../execution/knowledge-host';
 import {type KnowledgeRetrievalPolicy} from '../../execution/knowledge-retrieval';
@@ -52,8 +55,7 @@ import { ProjectRegistry } from '../../execution/project-registry';
 
 type Payload = Record<string, unknown>;
 type Effort = 'low'|'medium'|'high'|'xhigh';
-type CardContext = { workspace_id?:string; card_revision:number; id:string; title:string; description:string; ai_project_id:string|null; ai_model:string|null; ai_effort:Effort|null; ai_execution_mode:'planning'|'bypass'|'question'; ai_default_project_id:string|null; ai_default_model:string|null; ai_default_effort:Effort|null; project_ai_default_model:string|null; project_ai_default_effort:Effort|null; user_ai_default_model:string|null; user_ai_default_effort:Effort|null };
-type CommentSettings = {projectId:string;model:string;effort:Effort};
+type CardContext=SessionCard;
 const fail=(message:string,status=400):never=>{throw new HttpException({message},status)};
 const errorMessage=(error:unknown)=>{
   if(error instanceof HttpException){const response=error.getResponse();if(typeof response==='string')return response;if(response&&typeof response==='object'&&'message'in response)return String((response as {message:unknown}).message);}
@@ -62,11 +64,13 @@ const errorMessage=(error:unknown)=>{
 
 @Injectable()
 export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
+  private readonly sessions:PromptSessionRepository;
   private readonly executionHost:ExecutionHostOperations;
   private readonly configuration:CardPromptConfiguration;
   private readonly commentQueue:CardPromptQueue;
   private readonly workerId=`${process.env.ORBIT_ENV||'main'}:${process.pid}:${randomUUID()}`;
   constructor(@Inject(Db) private db:Db,@Inject(FeaturesService) private features:FeaturesService,@Inject(CodexAiService) private codex:CodexAiService,@Inject(OrbitEvents) private events:OrbitEvents,@Optional() @Inject(ProjectRegistry) private projectRegistry?:ProjectRegistry,@Optional() @Inject(CardLayoutsService) private layouts?:CardLayoutsService,@Optional() @Inject(PluginRegistry) private pluginRegistry?:PluginRegistry,@Optional() @Inject(EXECUTION_HOST_OPERATIONS) executionHost?:ExecutionHostOperations){
+    this.sessions=new PromptSessionRepository(this.db);
     this.executionHost=executionHost??composeExecutionHostOperations(this.db);
     this.configuration=new CardPromptConfiguration(this.db,fail);
     this.commentQueue=new CardPromptQueue(this.db,{
@@ -84,7 +88,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
   async onModuleDestroy(){
     await this.commentQueue.stop();
     if(!this.codex.isAvailable())return;
-    await this.db.query("UPDATE card_ai_runs SET status='error',error='A execução foi interrompida porque o servidor foi reiniciado.',finished_at=now() WHERE worker_id=$1 AND status IN ('queued','running')",[this.workerId]).catch(()=>undefined);
+    await this.sessions.interrupt(this.workerId).catch(()=>undefined);
   }
   private async recoverStaleRuns(){
     for(const run of await recoverStaleCardPrompts(this.db)){
@@ -127,13 +131,13 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
   }
   private async card(cardId:string,userId:string):Promise<{boardId:string;card:CardContext}>{
     const boardId=await this.features.cardBoard(cardId,userId);
-    const card=await this.db.one<CardContext>('SELECT c.id,b.workspace_id,c.card_revision,c.title,c.description,c.ai_project_id,c.ai_model,c.ai_effort,c.ai_execution_mode,b.ai_default_project_id,b.ai_default_model,b.ai_default_effort,p.ai_default_model AS project_ai_default_model,p.ai_default_effort AS project_ai_default_effort,u.ai_default_model AS user_ai_default_model,u.ai_default_effort AS user_ai_default_effort FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id JOIN users u ON u.id=$2 LEFT JOIN ai_projects p ON p.id=COALESCE(c.ai_project_id,b.ai_default_project_id) WHERE c.id=$1',[cardId,userId]);
+    const card=await this.sessions.card(cardId,userId);
     if(!card)fail('Cartão não encontrado.',404);return {boardId,card:card as CardContext};
   }
   async settingsForCard(cardId:string,userId:string){return effectiveCardPromptSettings((await this.card(cardId,userId)).card);}
   async skillInstructions(projectId:string,userId:string,cardId?:string){
     if(!this.projectRegistry||!projectId)return '';
-    const configured=cardId?await this.db.one<{skills:string[];agent:string|null}>('SELECT skills,agent FROM card_execution_configs WHERE card_id=$1',[cardId]):null;
+    const configured=cardId?await this.sessions.skills(cardId):null;
     const resolved=await this.projectRegistry.skillPrompt(projectId,userId,Array.isArray(configured?.skills)?configured.skills:[],configured?.agent);
     return resolved.text?`\n\nINSTRUÇÕES DE SKILLS DO PROJETO (aplique as instruções pertinentes a esta solicitação):\n${resolved.text}`:'';
   }
@@ -146,21 +150,10 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
   }
   async enqueueComment(commentId:string,cardId:string,userId:string,settings:CommentSettings,client?:PoolClient){
     await this.layouts?.assertExecutionAllowed(cardId,userId);
-    const sql='INSERT INTO card_ai_comment_jobs(comment_id,card_id,user_id,project_id,model,effort) VALUES($1,$2,$3,$4,$5,$6)';
-    if(client)await client.query(sql,[commentId,cardId,userId,settings.projectId,settings.model,settings.effort]);
-    else await this.db.query(sql,[commentId,cardId,userId,settings.projectId,settings.model,settings.effort]);
+    if(!await this.sessions.enqueue(commentId,cardId,userId,settings,client))fail(duplicateCommentMessage,409);
   }
   async executeSavedComment(commentId:string,userId:string){
-    const comment=await this.db.one<{card_id:string;author_id:string;author_label:string|null;job_status:string|null}>(`SELECT c.card_id,c.author_id,c.author_label,j.status AS job_status
-      FROM comments c LEFT JOIN card_ai_comment_jobs j ON j.comment_id=c.id WHERE c.id=$1`,[commentId]);
-    if(!comment){fail('Comentário não encontrado.',404);return {queued:false};}
-    if(comment.author_id!==userId)fail('Você só pode executar seus comentários.',403);
-    if(comment.author_label)fail('Comentários do GPT não podem ser executados.',409);
-    if(comment.job_status)fail('Este comentário já foi executado ou está na fila.',409);
-    const settings=await this.commentSettings(comment.card_id,userId);
-    await this.enqueueComment(commentId,comment.card_id,userId,settings);
-    await this.startCommentQueue(comment.card_id,userId);
-    return {queued:true};
+    return submitSavedComment(this.sessions,commentId,userId,this,fail);
   }
   async startCommentQueue(cardId:string,userId:string){
     const {boardId}=await this.card(cardId,userId);
@@ -200,18 +193,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     if(previous)return previous;
     if(!this.codex.isAvailable())fail('O plugin de IA está desativado.',409);
     await this.layouts?.assertExecutionAllowed(cardId,userId);
-    const selection=resolvePromptAgentSelection([
-      {source:'resume',model:resume?.model,effort:resume?.effort,projectId:resume?.project_id},
-      {source:'comment',model:commentReply?.model,effort:commentReply?.effort,projectId:commentReply?.project_id},
-      {source:'card',model:card.ai_model,effort:card.ai_effort,projectId:card.ai_project_id},
-      {source:'card_default',model:card.ai_default_model,effort:card.ai_default_effort,projectId:card.ai_default_project_id},
-      {source:'project_default',model:card.project_ai_default_model,effort:card.project_ai_default_effort},
-      {source:'user_default',model:card.user_ai_default_model,effort:card.user_ai_default_effort},
-    ]);
-    const model=selection.model;const effort=selection.effort;const projectId=selection.projectId;
-    if(!model)fail('Escolha um modelo no cartão, quadro, projeto ou configuração global.',409);if(!effort)fail('Escolha um esforço no cartão, quadro, projeto ou configuração global.',409);if(!projectId)fail('Selecione um projeto no cartão ou configure o padrão do quadro.',409);
-    const project=await this.db.one<{id:string;name:string;local_path:string;is_internal_orbit:boolean}>('SELECT id,name,local_path,is_internal_orbit FROM ai_projects WHERE id=$1 AND owner_id=$2',[projectId,userId]);
-    if(!project)fail('Projeto não encontrado.',404);const currentProject=project as {id:string;name:string;local_path:string;is_internal_orbit:boolean};
+    const {model,effort,projectId,currentProject}=await preparePromptSession(this.sessions,userId,card,resume,commentReply,fail);
     const localPath=await this.localPath(currentProject.local_path);
     if(body.workspace_mode!==undefined&&body.workspace_mode!=='isolated')fail('Modo de workspace inválido.');
     const traceEnabled=this.traceContextAvailable();
@@ -236,42 +218,34 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
     const instructionLimit=commentReply?5000:4000;
     const additional=body.instruction===undefined?'':typeof body.instruction==='string'&&body.instruction.trim().length<=instructionLimit?body.instruction.trim():fail('A instrução adicional é inválida.');
     const technicalBefore=traceEnabled?await contextTechnicalState(localPath,checkoutRequest):null;
-    const checklistRows=await this.db.query<{checklist_title:string;item_text:string|null;completed:boolean|null}>(
-      `SELECT cl.title AS checklist_title,ci.text AS item_text,ci.completed
-       FROM checklists cl LEFT JOIN checklist_items ci ON ci.checklist_id=cl.id
-       WHERE cl.card_id=$1 ORDER BY cl.position,cl.id,ci.position,ci.id`,[cardId]);
+    const checklistRows=await sessionMaterial.checklists(this.db,cardId);
     const checklistPrompt=cardChecklistPrompt(checklistRows);
-    const conversationRows=commentReply?await this.db.query<{author_name:string;body:string}>(
-      `SELECT COALESCE(c.author_label,u.name) AS author_name,c.body
-       FROM comments c JOIN users u ON u.id=c.author_id
-       WHERE c.card_id=$1 ORDER BY c.created_at ASC,c.id ASC`,[cardId]):[];
+    const conversationRows=commentReply?await sessionMaterial.conversation(this.db,cardId):[];
     const conversationPrompt=cardConversationPrompt(conversationRows,Boolean(commentReply));
     const initialCommentIsAlreadyInHistory=commentReply&&conversationRows.some(row=>row.body===additional);
     let continuing=Boolean(resume?.codex_session_id);
     const executionGuidance=cardExecutionGuidance;
     const selectedLinkedCards=await linkedCardContexts(this.db,cardId,userId);
     const contextsPrompt=cardContextsPrompt(selectedLinkedCards);
-    const selectedSkillConfig=traceEnabled?await this.db.one<{skills:string[];agent:string|null}>('SELECT skills,agent FROM card_execution_configs WHERE card_id=$1',[cardId]):null;
+    const snapshot=traceEnabled?await sessionMaterial.configuration(this.db,cardId):null;
+    const selectedSkillConfig=snapshot?.skillConfig??null;
     const previousRoute=contextRecord?.manifest.configuration.modelRouting as unknown as ModelRoutingReceipt|undefined;
     const useRouter=traceEnabled&&(!resume||Boolean(previousRoute));
     const action='analyze';
     const previousBudget=contextRecord?.manifest.configuration.tokenBudget;
     const useBudget=useRouter&&(!resume||Boolean(previousBudget));
-    const budgetArgs=[cardId,card.card_revision,currentProject.id];
-    const previousAttempts=useBudget?await this.db.query<PriorBudgetAttempt>(promptBudgetHistorySql,budgetArgs):[];
+    const budgetArgs:[string,number,string]=[cardId,card.card_revision,currentProject.id];
+    const previousAttempts=useBudget?await this.sessions.budget(budgetArgs):[];
     const catalog=useRouter?await this.codex.models():null;
     if(catalog){try{validatePromptModelCatalog(model,effort,catalog)}catch(error){fail(errorMessage(error),409);}}
     const selectedSkills=traceEnabled?await this.projectRegistry!.skillPrompt(projectId as string,userId,selectedSkillConfig?.skills??[],selectedSkillConfig?.agent,{workspaceId:card.workspace_id}):null;
     const skillsPrompt=selectedSkills?(selectedSkills.text?`\n\nINSTRUÇÕES DE SKILLS DO PROJETO (aplique as instruções pertinentes a esta solicitação):\n${selectedSkills.text}`:''):await this.skillInstructions(projectId as string,userId,cardId);
-    const configuredScope=await this.db.one<{context:{write_scope?:string[]};permissions:string[]}>('SELECT context,permissions FROM card_execution_configs WHERE card_id=$1',[cardId]);
+    const configuredScope=snapshot?snapshot.configured:await sessionMaterial.scope(this.db,cardId);
     const writeScope=configuredScope?.context.write_scope;
     let projectChecks:string[][]=[];if(this.projectRegistry){const registered=await this.projectRegistry.get(projectId as string,userId);if(registered.config.require_write_scope===true&&writeScope===undefined)fail('Este projeto exige um escopo de arquivos configurado para cada demanda.',409);projectChecks=validateProjectChecks(registered.config.post_execution_checks);if(projectChecks.length&&!configuredScope?.permissions.includes('process.execute'))fail('As verificações obrigatórias do projeto exigem permissão para executar processos.',409);}
     const promptImages=await this.descriptionImages(cardId);
     if(commentReply){
-      const commentImages=await this.db.query<{name:string;mime_type:string;data:Buffer}>(
-        "SELECT name,mime_type,data FROM comment_attachments WHERE comment_id=$1 AND kind='file' AND mime_type IN ('image/png','image/jpeg','image/webp','image/gif','image/avif') AND data IS NOT NULL ORDER BY created_at,id LIMIT 10",
-        [commentReply.comment_id]);
-      promptImages.push(...commentImages.map(row=>({name:row.name,mimeType:row.mime_type,data:row.data})));
+      promptImages.push(...await sessionMaterial.images(this.db,commentReply.comment_id));
     }
     const imagePrompt=cardImagesPrompt(promptImages.length);
     const summaryLineLimit=card.ai_execution_mode==='planning'?null:10;
@@ -304,19 +278,18 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
       const registered=await this.projectRegistry.get(currentProject.id,userId);
       if(registered.root!==localPath)throw new Error('A raiz autorizada do projeto mudou durante a preparação ou espera.');
       const selectedProject=approvedRoot?{...registered,authorizationRoot:registered.root,root:approvedRoot,resourcesRoot:resolve(approvedRoot,relativeContextPath(registered.root,registered.resourcesRoot))}:registered;
-      const projectFlags=captured?currentProject:await this.db.one<{is_internal_orbit:boolean}>('SELECT is_internal_orbit FROM ai_projects WHERE id=$1 AND owner_id=$2',[currentProject.id,userId]);
+      const projectFlags=captured?currentProject:await this.sessions.flags(currentProject.id,userId);
       if(!projectFlags)throw new Error('A classificação do projeto não pôde ser reautorizada.');
       const observedDevelopmentGuidance=captured?developmentGuidance:orbitDevelopmentGuidance(Boolean(projectFlags.is_internal_orbit||existsSync(resolve(selectedProject.root,'orbit.workspace.json'))||existsSync(resolve(selectedProject.root,'orbit.shared-lock.json'))),multipleAgents);
       const scope=identityFor('pending');
       const activeCard=captured?card:(await this.card(cardId,userId)).card;
-      const skillConfig=captured?selectedSkillConfig:await this.db.one<{skills:string[];agent:string|null}>('SELECT skills,agent FROM card_execution_configs WHERE card_id=$1',[cardId]);
+      const {skillConfig,configured}=captured?{skillConfig:selectedSkillConfig,configured:configuredScope}:await sessionMaterial.configuration(this.db,cardId);
       const skills=captured?selectedSkills:await this.projectRegistry.skillPrompt(currentProject.id,userId,skillConfig?.skills??[],skillConfig?.agent,{workspaceId:card.workspace_id},selectedProject);
-      const checklists=captured?checklistRows:await this.db.query<PromptChecklistRow>(`SELECT cl.title AS checklist_title,ci.text AS item_text,ci.completed FROM checklists cl LEFT JOIN checklist_items ci ON ci.checklist_id=cl.id WHERE cl.card_id=$1 ORDER BY cl.position,cl.id,ci.position,ci.id`,[cardId]);
+      const checklists=captured?checklistRows:await sessionMaterial.checklists(this.db,cardId);
       const linked=captured?selectedLinkedCards:await linkedCardContexts(this.db,cardId,userId);
-      const configured=captured?configuredScope:await this.db.one<{context:{write_scope?:string[]};permissions:string[]}>('SELECT context,permissions FROM card_execution_configs WHERE card_id=$1',[cardId]);
-      const conversation=captured?conversationRows:commentReply?await this.db.query<PromptConversationRow>(`SELECT COALESCE(c.author_label,u.name) AS author_name,c.body FROM comments c JOIN users u ON u.id=c.author_id WHERE c.card_id=$1 ORDER BY c.created_at ASC,c.id ASC`,[cardId]):[];
+      const conversation=captured?conversationRows:commentReply?await sessionMaterial.conversation(this.db,cardId):[];
       const images=captured?promptImages:await this.descriptionImages(cardId);
-      if(!captured&&commentReply){const extra=await this.db.query<{name:string;mime_type:string;data:Buffer}>("SELECT name,mime_type,data FROM comment_attachments WHERE comment_id=$1 AND kind='file' AND mime_type IN ('image/png','image/jpeg','image/webp','image/gif','image/avif') AND data IS NOT NULL ORDER BY created_at,id LIMIT 10",[commentReply.comment_id]);images.push(...extra.map(row=>({name:row.name,mimeType:row.mime_type,data:row.data})));}
+      if(!captured&&commentReply)images.push(...await sessionMaterial.images(this.db,commentReply.comment_id));
       const material={scope,card:activeCard,workspaceId:card.workspace_id??null,architecture:orbitArchitecturePrompt,
         guidance:{executionGuidance,delegationGuidance,summaryInstruction,developmentGuidance:observedDevelopmentGuidance},
         configured:configured??null,skillConfig:skillConfig??null,skills:skills??null,projectInternal:projectFlags.is_internal_orbit??false,
@@ -361,7 +334,7 @@ export class PromptSessionsService implements OnModuleInit,OnModuleDestroy {
       model:model as string,effort:effort as string,prompt,source:commentReply?'comment':'description',multipleAgents,
       checkoutRequest,requestKey:typeof requestKey==='string'?requestKey:undefined,resume,reject:fail,
       validate:async client=>{
-        if(useBudget&&revisionBudgetHistory((await client.query<PriorBudgetAttempt>(promptBudgetHistorySql,budgetArgs)).rows).historyHash!==revisionBudgetHistory(previousAttempts).historyHash)fail('O histórico de orçamento mudou durante a preparação.',409);
+        if(useBudget&&revisionBudgetHistory(await this.sessions.budget(budgetArgs,client)).historyHash!==revisionBudgetHistory(previousAttempts).historyHash)fail('O histórico de orçamento mudou durante a preparação.',409);
       },
       capture:traceEnabled&&preparedContext?async(client,runId)=>{
         const manifest=manifestForExecution(identityFor(runId),preparedContext!,technicalBefore!);

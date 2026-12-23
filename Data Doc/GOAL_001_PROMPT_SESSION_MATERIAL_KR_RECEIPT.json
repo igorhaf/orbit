@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "technicalPlan": {
+    "current": 26,
+    "stale": 3,
+    "sourceReferences": 3,
+    "uniqueReviewGroups": 3,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  },
+  "status": "reconciled",
+  "technical": [
+    {
+      "reference": "dev/prompt-engine-reconciliation",
+      "revision": 72,
+      "digest": "98ee57b8f375dc229f7a0def03e7ee158e9f45119f1a0504091014e7b6a50731",
+      "path": "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/98ee57b8f375dc229f7a0def03e7ee158e9f45119f1a0504091014e7b6a50731.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "prod/workspace-engineering-console",
+      "revision": 59,
+      "digest": "89b84b473df8c0f4855a31ea1343acb538b384b53ee5535d281e51f0179b1b17",
+      "path": "Data Doc/Knowledge Records/prod/workspace-engineering-console/89b84b473df8c0f4855a31ea1343acb538b384b53ee5535d281e51f0179b1b17.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "rumo/card-prompt-policy",
+      "revision": 49,
+      "digest": "964f977ea59c8b3a1358c1f5035d1490acfdca2aa9870577961ca14264fdac5a",
+      "path": "Data Doc/Knowledge Records/rumo/card-prompt-policy/964f977ea59c8b3a1358c1f5035d1490acfdca2aa9870577961ca14264fdac5a.json",
+      "status": "reviewed"
+    }
+  ],
+  "finalPlan": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  }
+}

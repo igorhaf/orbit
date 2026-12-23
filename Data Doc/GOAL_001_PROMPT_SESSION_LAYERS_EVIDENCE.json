@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T15:15:34.088996+00:00",
+  "baseline": "main ded17d51 e alterações locais",
+  "prompts": "1.0.59",
+  "previousHosts": {
+    "forge": "25702bcfc7c93300c7cb81aa344528088158efecdc275cd9b2ccf1447c825daa",
+    "workspace": "bf9804fff872d0309f45ee3966f0e3e6e17e346d218c264a00fac12cb673a838",
+    "rumo": "02d6f9e86facbc754506a0b76f068fa5250ed3b29add3d78f974f76a7157b270",
+    "gastro-oceanica": "34b672b8970946ccab198dad61a3ea46bed36565bae0011d995a8cc8073508fe"
+  },
+  "sources": {
+    "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts": "c26bf8f4e731fb78170ff65f5702c16429dd8011a8ec592b90b7db0ec32c8e71",
+    "forge/app/apps/api/src/infrastructure/forge-prompt-autorun.ts": "68418ac209c8fdc6f6a6cb27e2a9f467c3fca970bef95e0dced22aafde117448",
+    "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts": "8fbf31aeb14a2d675db9244cf8eeb8ea0e4ce0c0c1d6a20baea05f1d9cff7cf7",
+    "workspace/app/apps/api/src/infrastructure/workspace-prompt-autorun.ts": "43dbcac200e53bfaa695e7274b265a27a12c0b7562f6bfb4e9a17a75436efc3f",
+    "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts": "e03a61fe0b36ae05ece3d711093a5daf5db5fa09c531e6266821f387e024c884",
+    "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts": "0066e515f2b686c4fc59d4864e71956354f8a3ba95d0e317da7d5960b3b71b55",
+    "packages/orbit-prompts/src/application/prompt-session.spec.ts": "0bfec07f65552e34dd34cef446c575f27a2a3f82a638b624756599526f57dd86",
+    "packages/orbit-prompts/src/application/prompt-session.ts": "b9f78e7b60659cef1b66ec49deb9c584ba7d5c39a2c4176a40ad1dd94f8afe72",
+    "packages/orbit-prompts/src/domain/prompt-session.ts": "6f0f6aff6525050eaef46775f183157c87bd4d1b94649e0de83121b730f5a200",
+    "packages/orbit-prompts/src/infrastructure/prompt-session.integration.spec.ts": "ab79e424dca2690db9335dcc9fb2dab6a8fbff301c79b221a75efbfc52a7e7fc",
+    "packages/orbit-prompts/src/infrastructure/prompt-session.ts": "00f7e2028c2c7d52e942a0176036f7091c736df5cc17009de0e1a4567c5a390c",
+    "packages/orbit-prompts/src/ports/prompt-session.ts": "951dc4ad59c1e570f4635fbea92ba59b8ea22125e0c844cd6ad37a97d1a07539",
+    "packages/orbit-prompts/package.json": "fc57e8268c6b948556be05e3ca6454df97907b84cda11b3893c4fdf4aef1894b",
+    "tools/orbit/dependency-cycles.mjs": "db1546c01a98c87fb286e255dd532fa47f15b84d81f2bf991a72b8f6acf91e15"
+  },
+  "contracts": [
+    {
+      "host": "forge",
+      "publicMethodsIncludingConstructor": 29,
+      "hostSqlCallsBefore": 17,
+      "hostSqlCallsAfter": 0
+    },
+    {
+      "host": "workspace",
+      "publicMethodsIncludingConstructor": 29,
+      "hostSqlCallsBefore": 10,
+      "hostSqlCallsAfter": 0
+    },
+    {
+      "host": "rumo",
+      "publicMethodsIncludingConstructor": 28,
+      "hostSqlCallsBefore": 10,
+      "hostSqlCallsAfter": 0
+    },
+    {
+      "host": "gastro-oceanica",
+      "publicMethodsIncludingConstructor": 28,
+      "hostSqlCallsBefore": 8,
+      "hostSqlCallsAfter": 0
+    }
+  ],
+  "tests": {
+    "forge": {
+      "pass": 43,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "workspace": {
+      "pass": 37,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "rumo": {
+      "pass": 41,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "gastro-oceanica": {
+      "pass": 40,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    }
+  },
+  "workers": {
+    "pass": 14,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "replay": [
+    {
+      "version": "previous",
+      "started": 1,
+      "accepted": 1,
+      "conflicts": 0,
+      "uniqueViolations": 11
+    },
+    {
+      "version": "prompt-sessions",
+      "started": 1,
+      "accepted": 1,
+      "conflicts": 11,
+      "uniqueViolations": 0
+    }
+  ],
+  "validation": [
+    "TypeScript e lint no Forge, Workspace e Rumo. Build e lint do Gastro pelo gate Core. AST dos quatro hosts para nomes, parâmetros e retornos explicitamente anotados. As chamadas diretas db.one, db.query e client.query migraram para repositórios. A contagem não é uma medição de consumo.",
+    "Suítes prompt-question, agent-selection, card-prompt-*, prompt-session-material, preparação de sessão e concorrência em PostgreSQL descartável. Os testes de filas context-workers, isolated-workers e workspace-workers usam provedor simulado.",
+    "Repetição no Forge com doze chamadas de executeSavedComment sincronizadas após a leitura inicial, configurações e sinalização da fila simuladas, gravação em PostgreSQL. O teste permanente verifica ainda rollback pelo cliente e rejeição de autor, cartão ou rótulo incompatível."
+  ],
+  "limitations": [
+    "Sem uso de provedor de IA real ou inspeção visual. A colisão controlada de reserva resulta em conflito e não dispara a fila novamente.",
+    "Duas falhas e uma espera interrompida em /tmp por referência Git inválida. Reexecução com TMPDIR=/var/tmp aprovada em 16 testes, sem alteração do diretório Git externo."
+  ],
+  "initialWorkspaceProbe": {
+    "status": "degraded",
+    "api": {
+      "status": "available",
+      "httpStatus": 200,
+      "durationMs": 1521,
+      "observedAt": "2026-12-21T15:14:33.141Z"
+    },
+    "web": {
+      "status": "unavailable",
+      "observedAt": "2026-12-21T15:14:33.141Z",
+      "durationMs": 4002
+    }
+  },
+  "repeatedWorkspaceProbe": {
+    "status": "available",
+    "api": {
+      "status": "available",
+      "httpStatus": 200,
+      "durationMs": 1120,
+      "observedAt": "2026-12-21T15:15:08.583Z"
+    },
+    "web": {
+      "status": "available",
+      "httpStatus": 200,
+      "durationMs": 258,
+      "observedAt": "2026-12-21T15:15:08.583Z"
+    }
+  }
+}

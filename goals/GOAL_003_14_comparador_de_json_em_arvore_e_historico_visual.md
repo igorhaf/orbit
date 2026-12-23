@@ -1,0 +1,57 @@
+# GOAL 003.14 — [Execução] Comparador de JSON em árvore e histórico visual
+
+**Modelo de execução: GPT-6.1 Terra (gpt-6.1-terra) | Esforço: Medium | Standard.**  
+**Justificativa:** Terra é direcionado a raciocínio visual e correções focadas; o algoritmo de diff deve ser local e determinístico.  
+**Dependências fortes:** G13.  
+**Dependências de revisão:** nenhuma.
+**Perfil ativo:** agents/visual.md — instruções do executor, sem spawn.  
+**Escalonamento somente com bloqueio comprovado:** GPT-6.2 Sol / Medium. Salvar checkpoint, parar e pedir aprovação; ao retomar, permanecer neste mesmo Goal.  
+**Referência econômica:** 5,625 créditos por unidade hipotética do roadmap, não projeção real.
+
+## Entrada e objetivo
+Confirmar seleção do modelo/esforço efetivos antes de editar; se divergentes, PARAR e solicitar GPT-6.1 Terra / Medium. Ler AGENTS.md do pacote e somente perfil e skills pertinentes. Validar checkpoint/dependências e baseline com os mecanismos existentes. Não executar outro Goal.
+
+Construir/refinar comparação sincronizada lado a lado, alterações e ancestrais, listas e filtro; usar algoritmo determinístico e UI existentes. Testar em navegador; não redesenhar outras telas.
+
+### Skills locais
+- .agents/skills/orbita-ux/SKILL.md
+- .agents/skills/orbita-context/SKILL.md
+
+## Implementação e requisitos
+## 10. Visualizador comparativo de JSONs — Orbit UI
+
+Entregar um componente de Orbit UI reutilizável para comparar qualquer JSON contextual/versionado autorizado (Cards, agentes, manifest, configuração, conhecimento, catálogo). Reutilizar diff engine existente, ampliar deterministicamente se necessário.
+
+No Workspace, mostrar versões lado a lado, com número do Card, versões, datas, commits/tags e repositório; selecionar quaisquer duas versões ou exibir diff da execução.
+
+Requisitos:
+- Árvore hierárquica expandível/recolhível; realce no campo alterado e nos ancestrais mesmo recolhidos, com quantidade/tipo de alterações.
+- Árvores alinhadas e sincronizadas na expansão, recolhimento, rolagem e navegação por diferenças; indicar adicionado, removido, modificado, movido/reordenado, tipo alterado e inalterado, com texto/ícone além da cor.
+- Modo JSON bruto lado a lado; modo somente diferenças; diff textual para descrição/instrução/prompt longo; pesquisa, caminho/JSON Pointer e anterior/próxima alteração.
+- Comparar objetos independentemente da ordem de chaves; arrays com IDs estáveis devem ser comparados por identidade, não apenas índice. Definir políticas de arrays sem ID, ordem semanticamente importante, null versus campo ausente, números/tipos e grandes documentos. Não esconder diferença real por normalização.
+- Dados longos: colapsar, paginar/virtualizar ou carregar sob demanda; exibir contexto suficiente. Filtrar/redigir conteúdo conforme autorização antes de entregar ao navegador; não expor segredos invisíveis em HTML/JSON do cliente.
+- Conectar CVM, Cards JSON, DA, HCE, PCE e Workspace. Não chamar IA para calcular diferenças estruturais. Interpretação semântica é opcional e explicitamente acionada.
+- Testar inclusão, remoção, modificação, reordenação, objetos aninhados, tipos, sincronismo e acesso negado.
+
+## Como testar (obrigatório antes de retornar ao Principal)
+Preparar ambiente/worktree DEV isolado e dados autorizados. Identificar os comandos de teste **reais** do repo (package scripts, Makefile, CLI, CI etc.); não inventar comandos nem fingir execução. Inspecionar status Git e baseline antes/depois. Rodar os testes afetados, positivos/negativos e integração pertinente; registrar comandos, saídas resumidas, links de evidência e estado real. Se integração depende de Goal posterior, provar contrato/fixture agora e registrar responsável específico, sem declarar validação operacional. Interromper em falha relevante; preservar trabalhos locais.
+
+| ID | Cenário | Resultado esperado |
+|---|---|---|
+| T14 | Comparar dois JSONs com adição, remoção, alteração, lista/reordenação e subárvore recolhida | Diff lado a lado em árvore, marcação correta de ancestrais e caminhos, raw JSON opcional, filtros e sincronização |
+
+**Roteiro visual/operacional:** Comparar versões com adição, remoção, lista e subárvore fechada; conferir responsividade e contraste.
+
+Fornecer no relatório caminho/menu/rota ou comando real, pré-condições, ação, resultado observado e evidência. Se a tela ainda não existir nesta etapa, demonstrar comportamento por CLI/API/teste e vincular ao Goal de UI responsável. Não aceitar mock estático como validação de feature.
+
+## Entrega e checkpoint
+Atualizar documentação anterior e complementar em Data Doc/, sem perda de histórico; registrar alteração, decisões, regras de negócio, impactos, testes, resultados, pendências/limitações e referências Git. Salvar Data Doc/GOAL_003_MODULAR_V3/G14_RELATORIO.md e G14_CHECKPOINT.json na mesma pasta, com schema do roadmap; informar arquivos criados/alterados. Registrar branch filha/candidato quando houver mudança e autorização (antes de existir GRG/release, apenas candidato local; não inventar release). Não promover PROD sem aprovação. Testar comportamento e preservar continuidade das entregas. Se já implementado e validado, registrar reuso comprovável em vez de refazer.
+
+
+## PARADA OBRIGATÓRIA — retorno ao Principal
+
+**PARAR. Não iniciar outro Goal.**
+Retomar `GOAL_003_PRINCIPAL.md` em **GPT-6 Luna / High / Standard**, com checkpoint e relatório.
+Próxima etapa de prioridade nominal: **G15 — GPT-6.2 Sol / Medium / Standard**; arquivo `goals/GOAL_003_15_contexto_opcional_hce_e_ciclo_de_autoridade_do_conhecimento.md`. O Principal calcula a próxima elegível considerando dependências e bloqueios; não despachar automaticamente. Se erro, manter o mesmo ID, registrar o bloqueio e solicitar aprovação antes do escalonamento.
+
+**Modelo: GPT-6.1 Terra | Esforço: Medium | Standard.**

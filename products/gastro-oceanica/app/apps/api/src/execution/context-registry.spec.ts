@@ -19,10 +19,17 @@ import {emptyConfig} from './types';
 import {hashContextValue} from './context-manifest';
 import {defaultContextCompilerPolicy} from './context-compiler';
 
+import {orbitContextRuntime} from '../orbit-architecture';
+import {canUseAiCodeDevelopment} from '../domain/runtime-capabilities';
+
+const development=canUseAiCodeDevelopment(orbitContextRuntime);
+const fixtureConfig=(development?'skills: [selected]\n':'')+'permissions: [filesystem.read]\n';
+const skillDenial=development?/filesystem.write/:/não encontrado/;
+
 async function fixture(){
   const root=await mkdtemp(join(tmpdir(),'orbit-context-registry-'));
   await mkdir(join(root,'.orbit/skills'),{recursive:true});
-  await writeFile(join(root,'.orbit/orbit.yaml'),'skills: [selected]\npermissions: [filesystem.read]\n');
+  await writeFile(join(root,'.orbit/orbit.yaml'),fixtureConfig);
   await writeFile(join(root,'.orbit/skills/selected.md'),'---\nid: selected\n---\nUse selected content');
   await writeFile(join(root,'.orbit/skills/unrelated.md'),'Unrelated content');
   await writeFile(join(root,'reference.txt'),'Reference content');
@@ -49,7 +56,7 @@ test('compiled builder preserves mandatory material beyond legacy redaction limi
 test('registry identifies only incorporated resources and explicit optional omissions',async()=>{
   const f=await fixture();try{
     const built=await f.builder.build(f.project,f.config,f.card,'actor');
-    assert.ok(built.sources.some(source=>source.id==='document:skills/selected'));
+    assert.equal(built.sources.some(source=>source.id==='document:skills/selected'),development);
     assert.ok(!built.sources.some(source=>source.id.includes('unrelated')));
     assert.deepEqual(built.sources.filter(source=>source.type==='instructions').map(source=>[source.logicalPath,source.availability,source.required]),[['.orbit/AGENTS.md','missing',false],['AGENTS.md','missing',false]]);
     const missing=built.sources.filter(source=>source.availability==='missing');
@@ -71,6 +78,12 @@ test('project catalog observes each document once, retains versions and filters 
     const original=f.registry.document.bind(f.registry);
     f.registry.document=async(project,kind,id)=>{reads.push(`${kind}/${id}`);return original(project,kind,id)};
     const project=await f.registry.get('project','actor');
+    if(!development){
+      assert.deepEqual(reads,[]);
+      assert.deepEqual(project.resources,[]);
+      assert.deepEqual(f.registry.contextCatalog(project,'actor',['filesystem.read'],{workspaceId:'workspace'}).resources,[]);
+      return;
+    }
     assert.equal(reads.length,7);
     assert.equal(new Set(reads).size,7);
     const catalog=f.registry.contextCatalog(project,'actor',['filesystem.read'],{workspaceId:'workspace'});
@@ -84,6 +97,12 @@ test('project catalog observes each document once, retains versions and filters 
     assert.match(developer.reference.version,/^sha256:[a-f0-9]{64}$/);
     assert.doesNotMatch(JSON.stringify(catalog),/PRIVATE RULE BODY|Agent body|Guide body/);
     assert.equal(f.registry.contextCatalog(project,'actor',['filesystem.read'],{workspaceId:'workspace'}).catalogHash,catalog.catalogHash);
+    if(!development){
+      assert.deepEqual(reads,[]);
+      assert.deepEqual(project.resources,[]);
+      assert.deepEqual(f.registry.contextCatalog(project,'actor',['filesystem.read'],{workspaceId:'workspace'}).resources,[]);
+      return;
+    }
     assert.equal(reads.length,7);
     assert.throws(()=>f.registry.contextCatalog(project,'another-actor',['filesystem.read']),/escopo/);
     assert.equal(f.registry.contextCatalog(project,'actor',[]).resources.length,0);
@@ -134,7 +153,7 @@ test('explicit rule and knowledge selections enforce their declared permissions'
       await writeFile(join(f.root,'.orbit',kind,'restricted.md'),'---\npermissions: [filesystem.write]\n---\nRestricted content');
     }
     const project=await f.registry.get('project','actor');
-    for(const kind of ['rules','knowledge'])await assert.rejects(()=>f.builder.build(project,{...f.config,context:{...f.config.context,[kind]:['restricted']}},f.card,'actor'),/exige filesystem.write/);
+    for(const kind of ['rules','knowledge'])await assert.rejects(()=>f.builder.build(project,{...f.config,context:{...f.config.context,[kind]:['restricted']}},f.card,'actor'),development?/exige filesystem.write/:/não encontrado/);
   }finally{await f.cleanup()}
 });
 
@@ -143,7 +162,7 @@ test('changes to unselected documents do not change selected source semantics',a
     const first=await f.builder.build(f.project,f.config,f.card,'actor');
     await writeFile(join(f.root,'.orbit/skills/unrelated.md'),'---\nid: malformed\nskills: [unclosed\n---\nChanged unrelated content');
     const reloaded=await f.registry.get('project','actor');
-    assert.ok(reloaded.warnings.length>0);
+    assert.equal(reloaded.warnings.length>0,development);
     const second=await f.builder.build(reloaded,f.config,f.card,'actor');
     const semantic=(value:typeof first)=>value.sources.map(source=>Object.fromEntries(Object.entries(source).filter(([key])=>key!=='observedAt')));
     assert.equal(hashContextValue(semantic(first)),hashContextValue(semantic(second)));
@@ -193,6 +212,11 @@ test('skill prompt provenance follows the actual selected bodies and selection a
     await mkdir(join(f.root,'.orbit/agents'));
     await writeFile(join(f.root,'.orbit/agents/developer.md'),'---\nskills: [selected]\n---\nAgent body is not in skill prompt');
     const project=await f.registry.get('project','actor');
+    if(!development){
+      assert.equal(project.resources.length,0);
+      await assert.rejects(f.registry.skillPrompt('project','actor',['selected'],'developer',{workspaceId:'workspace'},project),/não encontrado/);
+      return;
+    }
     const built=await f.registry.skillPrompt('project','actor',[],'developer',{workspaceId:'workspace'},project);
     assert.match(built.text,/Use selected content/);assert.doesNotMatch(built.text,/Agent body/);
     assert.ok(built.sources.some(source=>source.id==='document:agents/developer'&&source.provenance?.selectionOnly===true));
@@ -207,12 +231,12 @@ test('approved checkout reads its own files and binds authorization to the origi
   const f=await fixture();const checkout=await mkdtemp(join(tmpdir(),'orbit-context-approved-'));
   try{
     await mkdir(join(checkout,'.orbit/skills'),{recursive:true});
-    await writeFile(join(checkout,'.orbit/orbit.yaml'),'skills: [selected]\npermissions: [filesystem.read]\n');
+    await writeFile(join(checkout,'.orbit/orbit.yaml'),fixtureConfig);
     await writeFile(join(checkout,'.orbit/skills/selected.md'),'---\nid: selected\n---\nCheckout selected content');
     await writeFile(join(checkout,'reference.txt'),'Checkout reference');
     const project={...f.project,root:checkout,resourcesRoot:join(checkout,'.orbit'),authorizationRoot:f.root};
     const built=await f.builder.build(project,f.config,f.card,'actor');
-    assert.match(built.prompt,/Checkout reference/);assert.match(built.prompt,/Checkout selected content/);
+    assert.match(built.prompt,/Checkout reference/);assert.equal(built.prompt.includes('Checkout selected content'),development);
     const file=built.sources.find(source=>source.id==='file:reference.txt')!;
     assert.equal((await f.registry.revalidateSelection(project,'actor',[file],{workspaceId:'workspace'}))[0].contentHash,file.contentHash);
     await assert.rejects(()=>f.registry.revalidateSelection({...project,authorizationRoot:undefined},'actor',[file],{workspaceId:'workspace'}),/sem acesso/);
@@ -250,8 +274,8 @@ test('plugin determinístico preserva permissões de leitura sem herdar skills d
     const context=await f.builder.build(f.project,config,f.card,'actor');
     assert.equal(context.executor,'plugin');
     assert.ok(!context.resources.some(source=>source.kind==='skill'));
-    await assert.rejects(f.builder.build(f.project,{...config,skills:['selected']},f.card,'actor'),/filesystem.write/);
-    await assert.rejects(f.builder.build(f.project,{...config,executor:'codex'},f.card,'actor'),/filesystem.write/);
+    await assert.rejects(f.builder.build(f.project,{...config,skills:['selected']},f.card,'actor'),skillDenial);
+    await assert.rejects(f.builder.build(f.project,{...config,executor:'codex',...(!development?{skills:['selected']}:{})},f.card,'actor'),skillDenial);
   }finally{await f.cleanup()}
 });
 
@@ -262,9 +286,9 @@ test('análise de leitura omite skills gerais sem permissão e mantém obrigató
     const config={...f.config,executor:'codex',action:'review-code',skills:[]};
     const context=await f.builder.build(f.project,config,f.card,'actor');
     assert.deepEqual(context.skills,[]);
-    assert.deepEqual(context.configuration.omittedDefaultSkills,[{id:'selected',missingPermissions:['filesystem.write']}]);
+    assert.deepEqual(context.configuration.omittedDefaultSkills,development?[{id:'selected',missingPermissions:['filesystem.write']}]:undefined);
     assert.ok(!context.sources.some(source=>source.id==='document:skills/selected'));
-    await assert.rejects(f.builder.build(f.project,{...config,skills:['selected']},f.card,'actor'),/filesystem.write/);
-    await assert.rejects(f.builder.build({...f.project,config:{...f.project.config,execution:{skills:['selected']}}},config,f.card,'actor'),/filesystem.write/);
+    await assert.rejects(f.builder.build(f.project,{...config,skills:['selected']},f.card,'actor'),skillDenial);
+    await assert.rejects(f.builder.build({...f.project,config:{...f.project.config,execution:{skills:['selected']}}},config,f.card,'actor'),skillDenial);
   }finally{await f.cleanup()}
 });

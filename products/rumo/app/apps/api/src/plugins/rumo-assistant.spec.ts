@@ -64,6 +64,7 @@ test("general assistant turn discovers an authorized read tool, enforces Luna Lo
     one:async<T>(sql:string,args:unknown[]=[])=>{
       dbCalls.push({sql,args});
       if(sql.includes("INSERT INTO prompt_conversations"))return{id:conversationId} as T;
+      if(sql.includes("UPDATE prompt_messages SET status"))return {id:args[0]} as T;
       if(sql.includes("INSERT INTO prompt_messages"))return{id:messageWrites++===0?"user-message":"assistant-message",created_at:new Date("2026-12-17T12:00:00Z")} as T;
       if(sql.includes("ai_activity_events"))return{provider_input_tokens:12,provider_output_tokens:5} as T;
       if(sql.includes("FROM prompt_conversations"))return{id:conversationId,agent_id:"general",title:"Conversa",created_at:new Date(),updated_at:new Date()} as T;

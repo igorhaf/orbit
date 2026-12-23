@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "baseline": "main ded17d51 + alterações locais, Core 1.19.314 e Observabilidade 1.0.70",
+  "capturedAt": "2026-12-21T17:57:40.895831+00:00",
+  "sources": {
+    "forge/app/apps/api/src/architecture-run-link.ts": "c56e01819f42076f58d40b351d95e4f353722405c191a445910381c9fc741463",
+    "forge/app/apps/api/src/architecture-run-link.spec.ts": "190ac91fa99e0530b9b17c4f0627918c4c5f3bc7f2460fdc071e51873865af4c",
+    "tools/orbit/architecture-run.mjs": "104bb5f709c434eb030ace02f645b2137fb1f6177db68da26155457b5c5c91fe",
+    "tools/orbit/cli.mjs": "c3230031a01c6673dec1c2f6bce0fa3fc896455a97715a6b3cf7af31341facd0",
+    "tools/orbit/architecture/integrated-evidence.test.mjs": "57fb1a54862d122c93370cf51c15963b6e57efbf30a7e7718789db7b08a2fa2c"
+  },
+  "tests": {
+    "forge": {
+      "pass": 32,
+      "fail": 0,
+      "skipped": 1
+    },
+    "workspace": {
+      "pass": 18,
+      "fail": 0,
+      "skipped": 3
+    },
+    "agg3": {
+      "pass": 43,
+      "fail": 0,
+      "skipped": 0
+    },
+    "tool": {
+      "pass": 68,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "command": "node tools/orbit/cli.mjs architecture-run inspect --run-id <uuid> --actor-bootstrap --assisted",
+  "regression": "Antes da conciliação o gateway devolvia HTTP 409 para review-code concluído. Forge e CLI passam a aceitar analyze, review-code e implement-feature para Codex e apenas execute para plugin, conforme forge-run-contract.ts.",
+  "scope": "Todas as execuções Codex remetidas pelo Workspace registradas no Forge na captura. Consulta local em transação de leitura após o gateway autenticar o ator e conferir recibos nos dois ambientes.",
+  "liveBindings": {
+    "deterministicRunId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+    "linkedEvents": 7,
+    "workspaceEvents": 24,
+    "assistedRunId": "5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+    "assistedStatus": "PARCIAL",
+    "liveBindingsVerified": true
+  },
+  "audit": {
+    "total": 5,
+    "failedRejected": 2,
+    "deterministicRejected": true,
+    "mutationsRejected": 27,
+    "crossRunRejected": 12,
+    "reports": [
+      {
+        "runId": "581ff38b-8e56-43f8-9c7f-57a7fcdba9ec",
+        "action": "implement-feature",
+        "cardRevision": 1,
+        "developmentFacetRevision": 1,
+        "assisted": {
+          "agentRecorded": false,
+          "modelReceiptMatched": false,
+          "escalationRecorded": false,
+          "budgetRecorded": false,
+          "mcpConfigured": true,
+          "authorizedResponses": 0,
+          "unverifiedDeliveries": 0
+        }
+      },
+      {
+        "runId": "5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+        "action": "implement-feature",
+        "cardRevision": 1,
+        "developmentFacetRevision": 1,
+        "assisted": {
+          "agentRecorded": false,
+          "modelReceiptMatched": false,
+          "escalationRecorded": false,
+          "budgetRecorded": false,
+          "mcpConfigured": true,
+          "authorizedResponses": 2,
+          "unverifiedDeliveries": 2
+        }
+      },
+      {
+        "runId": "4ad185e4-5506-49f4-b9d0-979ce667eb76",
+        "action": "review-code",
+        "cardRevision": 2,
+        "developmentFacetRevision": 3,
+        "assisted": {
+          "agentRecorded": true,
+          "modelReceiptMatched": true,
+          "escalationRecorded": false,
+          "budgetRecorded": true,
+          "mcpConfigured": true,
+          "authorizedResponses": 0,
+          "unverifiedDeliveries": 0
+        }
+      }
+    ]
+  },
+  "negativeChecks": "Para cada sucesso, isoladamente substituídos os nove argumentos SQL de identificação e em seguida trocado o ID pelo de cada outra execução. Nenhuma consulta retornou linhas. Duas falhas rejeitadas pelo gateway e um plugin recusado pelo modo assistido.",
+  "impact": {
+    "summary": {
+      "analyzedFiles": 3,
+      "unavailableFiles": 0,
+      "changedSymbols": 8,
+      "contractChanges": 4,
+      "implementationChanges": 8,
+      "behavioralChanges": 8,
+      "behaviorUnclassified": 0,
+      "behaviorCategories": {
+        "conditions": 6,
+        "returns": 3,
+        "errors": 4,
+        "calls": 7,
+        "assignments": 3,
+        "asyncControl": 2,
+        "initializers": 0,
+        "moduleBindings": 1
+      },
+      "migrations": 0,
+      "semanticAnalysis": {
+        "proved": 0,
+        "equivalent": 0,
+        "expanded": 0,
+        "narrowed": 0,
+        "mixed": 0,
+        "outputChanged": 0,
+        "reviewRequired": 8,
+        "guardProofs": 0,
+        "scopedBodyProofs": 0,
+        "signatureOnlyReviews": 0,
+        "signatureReviewRequired": 0,
+        "partitionCases": 0,
+        "evaluatedCases": 0,
+        "reviewGroups": 8,
+        "avoidedReviews": 0,
+        "relocationGroups": 0,
+        "relocationReviewSites": 0,
+        "relocationBasis": {
+          "exact-named-declaration": 0,
+          "exact-member-declaration": 0,
+          "identical-named-body": 0,
+          "identical-member-body": 0
+        },
+        "bindingCandidatesObserved": 0,
+        "moduleTargets": {
+          "relativeAliases": 0,
+          "sourceSites": 0,
+          "destinationSites": 0,
+          "resolvedSites": 0,
+          "ambiguousSites": 0,
+          "unavailableSites": 0,
+          "limitedSites": 0,
+          "namedReexportSites": 0,
+          "reexportCycleSites": 0,
+          "reexportLimitedSites": 0,
+          "changedOriginAliases": 0,
+          "directExportSites": 0,
+          "unconfirmedExportSites": 0,
+          "identicalContentAliases": 0,
+          "changedContentAliases": 0,
+          "mixedContentAliases": 0,
+          "unresolvedAliases": 0,
+          "sameSpecifierChangedContentAliases": 0,
+          "physicalTargetsRead": 0,
+          "reexportTargetsRead": 0,
+          "uniqueTargetContents": 0,
+          "reusedTargetContents": 0
+        },
+        "parsedPairs": 3,
+        "reusedPairs": 0
+      }
+    },
+    "selection": {
+      "unit": [
+        "forge/app/apps/api/src/architecture-observability.spec.ts",
+        "forge/app/apps/api/src/architecture-operations.spec.ts",
+        "forge/app/apps/api/src/architecture-run-link.spec.ts",
+        "forge/app/apps/api/src/dsr-observability.spec.ts"
+      ],
+      "integration": [],
+      "browser": [],
+      "tooling": [
+        "tools/orbit/architecture-observation.test.mjs",
+        "tools/orbit/architecture/integrated-evidence.test.mjs",
+        "tools/orbit/architecture/runtime-ownership.test.mjs",
+        "tools/orbit/card-revision-ui.test.mjs",
+        "tools/orbit/card-revisions.postgres.test.mjs",
+        "tools/orbit/card-version-enqueue.test.mjs",
+        "tools/orbit/catalog.test.mjs",
+        "tools/orbit/context-bridge-adapter.test.mjs",
+        "tools/orbit/context-bridge-mcp-supervised.test.mjs",
+        "tools/orbit/context-bridge-mcp.test.mjs",
+        "tools/orbit/context-bridge-provider.test.mjs",
+        "tools/orbit/context-bridge-workers.test.mjs",
+        "tools/orbit/context-bridge.postgres.test.mjs",
+        "tools/orbit/context-compiler-provider.test.mjs",
+        "tools/orbit/context-compiler-workers.test.mjs",
+        "tools/orbit/context-manifests.postgres.test.mjs",
+        "tools/orbit/context-workers.test.mjs",
+        "tools/orbit/core-environment.test.mjs",
+        "tools/orbit/core-scaffold.test.mjs",
+        "tools/orbit/demand-knowledge.postgres.test.mjs",
+        "tools/orbit/desired-state.test.mjs",
+        "tools/orbit/diff-analysis.test.mjs",
+        "tools/orbit/discovery-editorial-access.test.mjs",
+        "tools/orbit/discovery-journal-workers.test.mjs",
+        "tools/orbit/discovery-journal.postgres.test.mjs",
+        "tools/orbit/discovery-review-authority.postgres.test.mjs",
+        "tools/orbit/dsr-dispatch.test.mjs",
+        "tools/orbit/dsr-telemetry.test.mjs",
+        "tools/orbit/evals.test.mjs",
+        "tools/orbit/functional-catalog.test.mjs",
+        "tools/orbit/generate.test.mjs",
+        "tools/orbit/integration-gate.test.mjs",
+        "tools/orbit/isolated-checkout.test.mjs",
+        "tools/orbit/isolated-provider.test.mjs",
+        "tools/orbit/isolated-workers.test.mjs",
+        "tools/orbit/knowledge-bridge-workers.test.mjs",
+        "tools/orbit/knowledge-lexical.test.mjs",
+        "tools/orbit/knowledge-retrieval-workers.test.mjs",
+        "tools/orbit/knowledge.test.mjs",
+        "tools/orbit/local-embeddings.postgres.test.mjs",
+        "tools/orbit/observability.test.mjs",
+        "tools/orbit/plan.test.mjs",
+        "tools/orbit/planning-map.test.mjs",
+        "tools/orbit/plugin-state.test.mjs",
+        "tools/orbit/preflight.test.mjs",
+        "tools/orbit/reconcile.test.mjs",
+        "tools/orbit/registry-foundation.test.mjs",
+        "tools/orbit/regression.test.mjs",
+        "tools/orbit/run-native.test.mjs",
+        "tools/orbit/runtime-example-config.test.mjs",
+        "tools/orbit/runtime-health.test.mjs",
+        "tools/orbit/shared.test.mjs",
+        "tools/orbit/verify.test.mjs",
+        "tools/orbit/workspace-coordinator.postgres.test.mjs",
+        "tools/orbit/workspace-workers.test.mjs"
+      ]
+    },
+    "telemetry": "recorded"
+  },
+  "commands": [
+    "tsx --test src/execution/{execution.integration,model-router,context-bridge-host}.spec.ts em Forge e Workspace com PostgreSQL temporário",
+    "tsx --test src/{architecture-observability,architecture-operations,architecture-run-link,dsr-observability}.spec.ts em Forge com esquema isolado",
+    "node --test --test-concurrency=2 tools/orbit/{architecture-observation,architecture/integrated-evidence,architecture/runtime-ownership,knowledge,observability,dsr-telemetry,plugin-state}.test.mjs",
+    "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings"
+  ],
+  "limitations": [
+    "Quatro casos exclusivos de um ambiente foram omitidos no outro. O escalonamento exercitado pelo teste usa executor sintético. Nenhum escalonamento operacional observado nas três execuções bem-sucedidas.",
+    "Testes focados cobrem as quatro suítes da API selecionadas e sete de ferramentas. A lista transitiva de ferramentas não foi executada integralmente.",
+    "Configuração MCP não garante uso. Emissão autorizada não comprova consumo pelo modelo. A existência de política de orçamento não comprova limite finito ou faturamento. A consulta não autoriza integração ou promoção."
+  ]
+}

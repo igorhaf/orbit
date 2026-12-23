@@ -1,7 +1,7 @@
 import {HttpException} from '@nestjs/common';
 import {observedJsonRequest,type IntegrationObserver} from '../plugins/integration-observation';
-export type Provider='github_actions'|'gitlab_ci'|'bamboo';
-export type PipelineTarget={provider:Provider;base_url:string;external_project:string;pipeline_ref:string};
+import type { PipelineTarget } from '../ports/git-store';
+export type { PipelineTarget, Provider } from '../ports/git-store';
 export type PipelineResult={externalId:string|null;status:'queued'|'running'|'success'|'failed';logs:string};
 const safeSegment=(value:string)=>encodeURIComponent(value);
 export function pipelineBase(input:unknown){

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "technicalPlan": {
+    "current": 24,
+    "stale": 5,
+    "sourceReferences": 6,
+    "uniqueReviewGroups": 3,
+    "avoidedRepeatedSourceReviews": 3,
+    "unavailableGroups": 0
+  },
+  "status": "reconciled",
+  "functional": [],
+  "technical": [
+    {
+      "reference": "shared/architecture-operations",
+      "runtime": "shared",
+      "revision": 125,
+      "digest": "c31556ba32237932d4446d8d6df8f3c3680e87679897ab2b44e735a531d8b018",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/c31556ba32237932d4446d8d6df8f3c3680e87679897ab2b44e735a531d8b018.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-coverage-planning",
+      "runtime": "shared",
+      "revision": 92,
+      "digest": "be662408522294f95034701feb257eb6feda6e604f62d002fb0945845414d942",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/be662408522294f95034701feb257eb6feda6e604f62d002fb0945845414d942.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "runtime": "shared",
+      "revision": 151,
+      "digest": "2dd539d0fa216df67a55e45f910c04f0530d36e711ad4d8e89198c90889d5052",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/2dd539d0fa216df67a55e45f910c04f0530d36e711ad4d8e89198c90889d5052.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/integrated-run-result",
+      "runtime": "shared",
+      "revision": 37,
+      "digest": "26854c1781a71b4cbc4c2d8ac7f60e3dec3923b17572e03fec0fca54fc5e93f3",
+      "path": "Data Doc/Knowledge Records/shared/integrated-run-result/26854c1781a71b4cbc4c2d8ac7f60e3dec3923b17572e03fec0fca54fc5e93f3.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/knowledge-reconciliation",
+      "runtime": "shared",
+      "revision": 95,
+      "digest": "b6ad6c14565116c97d6e4b2a6d2fdd7448f7617ae88cd87ab84d0ba10edd833b",
+      "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/b6ad6c14565116c97d6e4b2a6d2fdd7448f7617ae88cd87ab84d0ba10edd833b.json",
+      "status": "reviewed"
+    }
+  ],
+  "finalPlan": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "technicalPlan": {
+    "current": 25,
+    "stale": 4,
+    "sourceReferences": 4,
+    "uniqueReviewGroups": 1,
+    "avoidedRepeatedSourceReviews": 3,
+    "unavailableGroups": 0
+  },
+  "status": "reconciled",
+  "technical": [
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 104,
+      "digest": "31019034e58bf236f910e8e508245b895b0cb3b44489584c1fc1a240d919c308",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/31019034e58bf236f910e8e508245b895b0cb3b44489584c1fc1a240d919c308.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-coverage-planning",
+      "revision": 74,
+      "digest": "2ce10140b10cfe35b0f6c3fc9266827bfd3f9ba04440bba608992e04ebaa80ea",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/2ce10140b10cfe35b0f6c3fc9266827bfd3f9ba04440bba608992e04ebaa80ea.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 130,
+      "digest": "23488b1d00826f82974e13c42fb72acf38dc8979a408f50faf4f3f016a9b76fc",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/23488b1d00826f82974e13c42fb72acf38dc8979a408f50faf4f3f016a9b76fc.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/structural-diff",
+      "revision": 82,
+      "digest": "fb67865cdcf81d5d7e97581b4b512d12fa8f4b933d32ec8bfb5e8a7e99c1fc91",
+      "path": "Data Doc/Knowledge Records/shared/structural-diff/fb67865cdcf81d5d7e97581b4b512d12fa8f4b933d32ec8bfb5e8a7e99c1fc91.json",
+      "status": "reviewed"
+    }
+  ],
+  "finalPlan": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T14:10:11.165499+00:00",
+  "baseline": "main ded17d51 com alterações locais",
+  "sources": {
+    "forge/app/apps/api/src/adapters/adope.ts": "e6fcb2b82309e0f4897a488450526323b7716d31b43913c26dd3a91a80d93ec3",
+    "forge/app/apps/api/src/application/adope-home.ts": "4a8a13f1cef83197610ddecc5bc7b5c12ad0571caadebd7032f9cf5c14c4454c",
+    "forge/app/apps/api/src/application/adope.ts": "276698ac13c7d7c619a72ea41eaf827e2bf277f2d12788d1839b9cba190292f2",
+    "forge/app/apps/api/src/domain/adope-home.ts": "e94c20b6a270c0a9ef3498f94f48fc511561f3e7b161de2484501d1b7e268bb0",
+    "forge/app/apps/api/src/domain/adope.ts": "e8e32e44c01da4fe1b75eeb1eb4ae76a42b05ffc72e45c961298ce1d15311571",
+    "forge/app/apps/api/src/domain/iclinic-demand.ts": "cb8f6bab47beba8b917b62f0873d2787238c73a8572aac1923db7feceb1a1f62",
+    "forge/app/apps/api/src/infrastructure/adope-home.ts": "1ce8d8fef5ddfd9e908a063a6b2cee2b7559c4ea3d5e824dad7b26a1672602f8",
+    "forge/app/apps/api/src/infrastructure/adope.ts": "a5cd2eaa4db46aa51f6711dde0cbe48914e2cfd4cccc7f55636f4631c38d21bf",
+    "forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts": "a51bb6eaaaf5d3ec824163848e282142bd878ca8d56d0010001e9ad005603c7a",
+    "forge/app/apps/api/src/plugins/adope-events/adope-layers.spec.ts": "8c61e8cf118bc2a3b7994d810118ac95eb7a2b29db004873779270e9ad180221",
+    "forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts": "5478cb09d9ff46fd27316b464f13c26cefeb5a059e90835c5561b09aa67cba52",
+    "forge/app/apps/api/src/plugins/cms/adope-site.plugin.ts": "88ab86075667c835c889b0614a635fd56f543b5831343e36a78414fa46b74d6b",
+    "forge/app/apps/api/src/plugins/crm/crm.plugin.ts": "1ed29ad0233da525a5c93a2a7ade3b5b424dd025a4f7c5498af0dcd8a6fd5f17",
+    "forge/app/apps/api/src/plugins/external-project-spider/saas/iclinic.ts": "4572f2ae7365626cb543fb214765e02f06e9a46dce3d0dbef3b7583c30b714ec",
+    "forge/app/apps/api/src/ports/adope-home.ts": "ab27f40019f46766a9c1c4c1a659e1edf5c24e24a7cd6b89b9e606da3f775dcb",
+    "forge/app/apps/api/src/ports/adope.ts": "1dd3882dce2a27e776940418091cc29268fab00676cbc83ad2f14cd02948a84b",
+    "tools/orbit/dependency-cycles.mjs": "f28ea8065a674a270a0f341b717534cf239b234c44ce32eeb82c86dea78033e8"
+  },
+  "previous": {
+    "forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts": "91177189f8ce45130877f58725b974b8f143f9c3a4dcbd91577c58b455d43474",
+    "forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts": "45940410a96fc8efb8020ba187c73402480b5e3f6b0599a6df6923a0e8c06990",
+    "forge/app/apps/api/src/plugins/cms/adope-site.plugin.ts": "beb2567cacf60890424f2c7bd09cf1f4f7b0e2f2b2f87241732023d2d839c14b",
+    "forge/app/apps/api/src/plugins/crm/crm.plugin.ts": "5311599745b17fcf6ed8e43d4bafb553b29fe60411fe2d1d88f5040b66e72b74",
+    "forge/app/apps/api/src/plugins/external-project-spider/saas/iclinic.ts": "50df4d8858facb13b9847e7a750ed1cfd298262fb3eb4b858e4ef511598b865f"
+  },
+  "tests": {
+    "tests": {
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0
+    },
+    "inventory": {
+      "passed": 46,
+      "failed": 0,
+      "skipped": 0
+    },
+    "isolatedPostgres": {
+      "scheduledPublication": true,
+      "crmReviewed": true,
+      "eventsLifecycle": true,
+      "concurrentEdits": 2,
+      "saved": 1,
+      "conflicts": 1,
+      "history": 1,
+      "revision": 5
+    }
+  },
+  "contracts": [
+    {
+      "area": "cms/adope-home.plugin",
+      "count": 4,
+      "reads": [
+        5,
+        1
+      ]
+    },
+    {
+      "area": "cms/adope-site.plugin",
+      "count": 4
+    },
+    {
+      "area": "crm/crm.plugin",
+      "count": 3
+    },
+    {
+      "area": "adope-events/adope-events.plugin",
+      "count": 5
+    },
+    {
+      "area": "external-project-spider/saas/iclinic",
+      "count": 0
+    }
+  ],
+  "priorGroups": 32,
+  "remainingGroups": 27,
+  "method": "Comparação em cópia temporária de exportações e dados serializáveis dos plugins, métodos, caminhos e argumentos Nest. TypeScript da API Forge e lint dos arquivos alterados em cópia idêntica. Suítes dos plugins Adope e Spider, inventário, catálogo funcional e observabilidade. PostgreSQL descartável com esquema reduzido, duas edições da mesma revisão, ciclo de eventos, contato e publicação agendada. Contagem de consultas de mídia no mesmo cenário simulado de cinco referências iguais antes e depois.",
+  "limitations": "A primeira base de teste omitiu updated_at. A coluna foi incluída somente na base descartável. A primeira consulta ao gateway ficou indisponível durante a atualização e passou na repetição. O teste de mídia não mede consumo de tokens. Não houve inspeção visual ou mudança de regras clínicas."
+}

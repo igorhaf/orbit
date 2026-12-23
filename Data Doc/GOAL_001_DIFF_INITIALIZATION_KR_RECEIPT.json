@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "technicalPlan": {
+    "current": 26,
+    "stale": 3,
+    "sourceReferences": 3,
+    "uniqueReviewGroups": 1,
+    "avoidedRepeatedSourceReviews": 2,
+    "unavailableGroups": 0
+  },
+  "status": "reconciled",
+  "functional": [],
+  "technical": [
+    {
+      "reference": "shared/architecture-operations",
+      "runtime": "shared",
+      "revision": 123,
+      "digest": "9247becac5d60ab7f6abb967c3b19464235685222614dc3942812ff0818bb783",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/9247becac5d60ab7f6abb967c3b19464235685222614dc3942812ff0818bb783.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "runtime": "shared",
+      "revision": 149,
+      "digest": "5d152dd937b2f2906464db982fce5092313954f6eae5b1032b7bb864ee13fd38",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/5d152dd937b2f2906464db982fce5092313954f6eae5b1032b7bb864ee13fd38.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/structural-diff",
+      "runtime": "shared",
+      "revision": 100,
+      "digest": "5b5b6fc2d30b1c9f80cf56b12074fbe09f7aa14bbae49758afa535f4f7dcbd25",
+      "path": "Data Doc/Knowledge Records/shared/structural-diff/5b5b6fc2d30b1c9f80cf56b12074fbe09f7aa14bbae49758afa535f4f7dcbd25.json",
+      "status": "reviewed"
+    }
+  ],
+  "finalPlan": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  }
+}

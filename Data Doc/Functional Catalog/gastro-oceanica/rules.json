@@ -12,14 +12,19 @@
       "statement": "A administração de unidades exige ROOT. O contexto de unidade para usuário comum exige a associação de proprietário ou membro; a ausência de acesso resulta em rejeição.",
       "sources": [
         {
-          "path": "products/gastro-oceanica/app/apps/api/src/plugins/gastro-units/units-api.ts",
-          "line": 224,
-          "sha256": "d2b4eca3f1ae6a5241c9f26513fe6680dcfd192dfb756ac7e765d87f6978aebf"
+          "path": "products/gastro-oceanica/app/apps/api/src/application/clinic-units.ts",
+          "line": 138,
+          "sha256": "4fd9ef5bac2bfdffd1c815d8977147f6b77988d9c0faf3598eb73f72c4ad6a31"
         },
         {
-          "path": "products/gastro-oceanica/app/apps/api/src/plugins/gastro-units/units-api.ts",
-          "line": 218,
-          "sha256": "d2b4eca3f1ae6a5241c9f26513fe6680dcfd192dfb756ac7e765d87f6978aebf"
+          "path": "products/gastro-oceanica/app/apps/api/src/application/clinic-units.ts",
+          "line": 131,
+          "sha256": "4fd9ef5bac2bfdffd1c815d8977147f6b77988d9c0faf3598eb73f72c4ad6a31"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/infrastructure/clinic-units.ts",
+          "line": 153,
+          "sha256": "f9ce39bf3e586dd6010564d415513738ff1f855bcc67f4f4b50b1c26cf70bdc7"
         }
       ]
     },
@@ -32,14 +37,29 @@
       "statement": "A sugestão de agenda verifica serviço ativo do mesmo Grupo, determina a duração pela disponibilidade profissional ou pelo serviço e recusa dados de intervalos inválidos; considera consultas ocupadas e bloqueios ativos durante a janela de busca de 31 dias.",
       "sources": [
         {
-          "path": "products/gastro-oceanica/app/apps/api/src/gastro-clinic-scheduling.ts",
-          "line": 111,
-          "sha256": "c483317e14f4e0df5c4f46de3271585507897324716ad72e3bfad7b676f3f945"
+          "path": "products/gastro-oceanica/app/apps/api/src/application/clinic-schedule.ts",
+          "line": 25,
+          "sha256": "20230bea1492c3834a964895fb1a1800eee5a2f5e49d4076d30cca18e2c781e9"
         },
         {
-          "path": "products/gastro-oceanica/app/apps/api/src/gastro-clinic-scheduling.ts",
-          "line": 130,
-          "sha256": "c483317e14f4e0df5c4f46de3271585507897324716ad72e3bfad7b676f3f945"
+          "path": "products/gastro-oceanica/app/apps/api/src/application/clinic-schedule.ts",
+          "line": 40,
+          "sha256": "20230bea1492c3834a964895fb1a1800eee5a2f5e49d4076d30cca18e2c781e9"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/infrastructure/clinic-schedule.ts",
+          "line": 39,
+          "sha256": "36a3ef82b0040c5fae046a93aa71678f683e34a62150e8be78b586e734f7212b"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/infrastructure/clinic-schedule.ts",
+          "line": 54,
+          "sha256": "36a3ef82b0040c5fae046a93aa71678f683e34a62150e8be78b586e734f7212b"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/domain/clinic-schedule.ts",
+          "line": 82,
+          "sha256": "c1ad43fff63c3688c99028340c07d380f521a3422edcd18dc624271ac7305601"
         }
       ]
     },
@@ -52,13 +72,23 @@
       "sources": [
         {
           "path": "products/gastro-oceanica/app/apps/api/src/gastro-clinic.plugin.ts",
-          "line": 358,
-          "sha256": "a48220c2c05ee1338b7ab24821a6aeeba04b6ecd8969656f85d97995a78d1c63"
+          "line": 39,
+          "sha256": "d880ea777245486459b9ee3ecc9444994b8e096f7ffa5bec80977cac9bd7008e"
         },
         {
           "path": "products/gastro-oceanica/app/apps/api/src/gastro-clinic.plugin.ts",
-          "line": 720,
-          "sha256": "a48220c2c05ee1338b7ab24821a6aeeba04b6ecd8969656f85d97995a78d1c63"
+          "line": 370,
+          "sha256": "d880ea777245486459b9ee3ecc9444994b8e096f7ffa5bec80977cac9bd7008e"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/gastro-clinic.ts",
+          "line": 391,
+          "sha256": "d37b4f8da657c84f840f47f0a49d7493d068900645d5530adcf50025ff87bfd5"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/domain/gastro-clinic.ts",
+          "line": 259,
+          "sha256": "9270ece21af6c9b6416af7c94b21dde2d387d18a7a8ad0d3ac30f15d05b4a992"
         }
       ]
     },
@@ -70,19 +100,29 @@
       "statement": "Movimentos de estoque exigem quantidade inteira positiva e bloqueiam transacionalmente o produto. A saída não pode exceder o saldo do produto nem o saldo do lote selecionado. O arquivamento do produto exige saldo zero.",
       "sources": [
         {
-          "path": "products/gastro-oceanica/app/apps/api/src/gastro-inventory.plugin.ts",
-          "line": 182,
-          "sha256": "c01c74928e3ce1e73dacda8114fc3c3e0d177b685a14d6ba3f949fb1d3e3fe6e"
+          "path": "products/gastro-oceanica/app/apps/api/src/domain/gastro-inventory.ts",
+          "line": 62,
+          "sha256": "d3dc90fd56c3f2018bde3988198a038944221b0313a7fb1b712184e47b44241a"
         },
         {
-          "path": "products/gastro-oceanica/app/apps/api/src/gastro-inventory.plugin.ts",
-          "line": 218,
-          "sha256": "c01c74928e3ce1e73dacda8114fc3c3e0d177b685a14d6ba3f949fb1d3e3fe6e"
+          "path": "products/gastro-oceanica/app/apps/api/src/domain/gastro-inventory.ts",
+          "line": 86,
+          "sha256": "d3dc90fd56c3f2018bde3988198a038944221b0313a7fb1b712184e47b44241a"
         },
         {
-          "path": "products/gastro-oceanica/app/apps/api/src/gastro-inventory.plugin.ts",
-          "line": 148,
-          "sha256": "c01c74928e3ce1e73dacda8114fc3c3e0d177b685a14d6ba3f949fb1d3e3fe6e"
+          "path": "products/gastro-oceanica/app/apps/api/src/application/gastro-inventory.ts",
+          "line": 127,
+          "sha256": "f1e7caef5b904301d4453c279b4173b7389609f8925f00ee1c377afe75784a8e"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/gastro-inventory.ts",
+          "line": 84,
+          "sha256": "f1e7caef5b904301d4453c279b4173b7389609f8925f00ee1c377afe75784a8e"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/infrastructure/gastro-inventory.ts",
+          "line": 97,
+          "sha256": "bdab690d3d2482fa565dfa83fcce86059017250e9641297555e60e94dc958c69"
         }
       ]
     },
@@ -95,13 +135,23 @@
       "sources": [
         {
           "path": "products/gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts",
-          "line": 516,
-          "sha256": "14e7c5f9f3d02c4428ac895d53889560546f5c03852c30b77ab8367a26fc97b3"
+          "line": 48,
+          "sha256": "aa9886ede106f6a94e1bc5158b1022745e1ae0e5ab1307b5e8612b0c091b3182"
         },
         {
-          "path": "products/gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts",
-          "line": 73,
-          "sha256": "14e7c5f9f3d02c4428ac895d53889560546f5c03852c30b77ab8367a26fc97b3"
+          "path": "products/gastro-oceanica/app/apps/api/src/infrastructure/gastro-finance.ts",
+          "line": 429,
+          "sha256": "8af94ca88010e31f22208759dc641662d977443b4432e5242bededba3a26eb28"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/domain/gastro-finance.ts",
+          "line": 345,
+          "sha256": "5d980104207b51d8ef51f9d88cc16531586fc95c8b34353a2a802f84a3fd6489"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/infrastructure/gastro-finance.ts",
+          "line": 456,
+          "sha256": "8af94ca88010e31f22208759dc641662d977443b4432e5242bededba3a26eb28"
         }
       ]
     },
@@ -113,19 +163,24 @@
       "statement": "O relatório de consultas realizadas agrega estados completed; o relatório de ausências utiliza no_show e agrupamento por paciente. As consultas de relatório trabalham com Grupo não arquivado e intervalo validado.",
       "sources": [
         {
-          "path": "products/gastro-oceanica/app/apps/api/src/gastro-reports.plugin.ts",
-          "line": 100,
-          "sha256": "f55421664ceead14ada58e8558ca0bf09c2bd9a8f7bea67b09dd23914a431e2f"
+          "path": "products/gastro-oceanica/app/apps/api/src/application/gastro-reports.ts",
+          "line": 37,
+          "sha256": "932811806546d6cf0f4aba24fde131ec8acf7e6fb94810d798c1ed3002ceba72"
         },
         {
-          "path": "products/gastro-oceanica/app/apps/api/src/gastro-reports.plugin.ts",
-          "line": 104,
-          "sha256": "f55421664ceead14ada58e8558ca0bf09c2bd9a8f7bea67b09dd23914a431e2f"
+          "path": "products/gastro-oceanica/app/apps/api/src/application/gastro-reports.ts",
+          "line": 51,
+          "sha256": "932811806546d6cf0f4aba24fde131ec8acf7e6fb94810d798c1ed3002ceba72"
         },
         {
-          "path": "products/gastro-oceanica/app/apps/api/src/gastro-reports.plugin.ts",
-          "line": 394,
-          "sha256": "f55421664ceead14ada58e8558ca0bf09c2bd9a8f7bea67b09dd23914a431e2f"
+          "path": "products/gastro-oceanica/app/apps/api/src/infrastructure/gastro-reports.ts",
+          "line": 6,
+          "sha256": "39173103e4a108ab50b06ca5bc23860d833c30e91c9f8acc2c0bed873e83173c"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/domain/gastro-reports.ts",
+          "line": 55,
+          "sha256": "0b4a0dfb90e6f44793b5ba451be2b138f2b641f2662330dca6994de8dab22595"
         }
       ]
     },
@@ -144,7 +199,7 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 216,
-          "sha256": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b"
+          "sha256": "4a97f57bdf935d69c746384f9aa4a37024a52161675f93d01c96526dd9434412"
         },
         {
           "path": "packages/orbit-core/src/application/knowledge-retrieval.ts",

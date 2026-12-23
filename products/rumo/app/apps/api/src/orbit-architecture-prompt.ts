@@ -66,12 +66,13 @@ const policyHash=(text:string)=>createHash('sha256').update(text,'utf8').digest(
 const fullPolicyHash=policyHash(orbitArchitecturePrompt);
 // A seleção foi revisada contra esta versão integral. Se qualquer regra mudar,
 // a assistência volta automaticamente ao contrato integral até nova revisão.
-const reviewedDocumentPolicyHash='c813a8a9d7a0184d8ef9edb3cfcd5b4edf696dcab9d13644aaf16c0ba26eda05';
+const reviewedDocumentPolicyHash='88d650f4ab774ef95563a0316169ea3561ad456f0e802c9260cb237a2c14ef30';
 const documentPolicyPrefixes=[
   'Conteúdo público obtido por spiders ou navegadores',
   'Use a API autenticada e seu contrato',
   'Capacidades de IA por produto:',
   'IA assistiva por feature:',
+  'O Context Bridge é uma consulta read-only',
   'Terminologia:',
   'Nome visível:',
   'Plugins de descoberta externa têm fonte de verdade',

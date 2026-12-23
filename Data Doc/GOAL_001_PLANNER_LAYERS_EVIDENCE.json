@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T11:21:02.163586+00:00",
+  "baseline": "ded17d51",
+  "version": "1.19.305",
+  "sources": {
+    "packages/orbit-core/src/planner/planner.integration.spec.ts": "18597cfd230260294eadbdbb25d483917dd1565efc5f64541dc7d3aa993b37ac",
+    "packages/orbit-core/src/planner/planner.spec.ts": "ca5a73c611654bc5ae85427e7587c9ac1b995e971f08c2f138d9e9b33348d908",
+    "packages/orbit-core/src/planner/planner.plugin.ts": "5530155c47d981fb5156ab12288e106fe67e01fc960e5785ac1c7e9b46eb0550",
+    "packages/orbit-core/src/api/planner.controller.ts": "42820d2a263e293644cdf6fdf748cd64dcf6206326582e9235b7a9d85eeca0ab",
+    "packages/orbit-core/src/adapters/planner.ts": "fd02c308fbc679affdab2401141b5d245d389f98125c66958f82c24bdd14d00d",
+    "packages/orbit-core/src/application/planner.ts": "76cfaf2c59fc9c9c4dcadb4cad9b08fe857ddf31766c9abebaeae945cc071c7c",
+    "packages/orbit-core/src/infrastructure/planner.ts": "5a42f12b143f2bb4948d3e5e9cbba6b7d286b9975148aaea3e0c96b8b9471b36",
+    "packages/orbit-core/src/domain/planner.ts": "65bc4801660b07fa964f9b2dc6128fbfe94214c55c438d496e877e161907ad78",
+    "packages/orbit-core/src/ports/planner.ts": "3956b28efa0a1268145b9a8d90b8b9bb5581a445b1f09bf46714cdc7e196fc7d"
+  },
+  "previousPlanner": "33f78dea46eb6750daf8bd204238d7550728d4034015244bc30875b4fe4354e4",
+  "tests": {
+    "forge": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "workspace": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rumo": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "gastro-oceanica": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "selection": {
+    "before": {
+      "count": 21,
+      "users": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "after": {
+      "count": 1,
+      "users": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  "method": "PostgreSQL descartável. Cada ambiente executou quatro testes de domínio e aplicação e um teste com esquema e migrações. Comparação separada das implementações antes e depois em tabelas mínimas com 20 usuários proativos, uma regra repetida, dois usuários sem elegibilidade, dez sugestões diárias atuais, uma antiga e uma sugestão de outro modo. aiSchedule substituído por coletor de IDs. Contagem limitada à seleção.",
+  "limits": "A seleção reflete um único instante. Não oferece exclusão mútua entre processos concorrentes. Sem chamadas externas, medição de tokens ou inspeção visual."
+}

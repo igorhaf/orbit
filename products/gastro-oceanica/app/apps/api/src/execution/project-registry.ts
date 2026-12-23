@@ -193,15 +193,18 @@ export class ProjectRegistry {
     const logicalPath=relative(project.root,join(project.resourcesRoot,document.kind,resource?.file||document.id+(document.kind==='plugins'?'.yaml':'.md'))).replaceAll('\\','/');
     return this.contextSource(project,user,scope,{id:`document:${document.kind}/${document.id}`,type:document.kind,origin:'project_document',logicalPath,resourceId:`${document.kind}/${document.id}`,version:null,contentHash:hashContextText(this.resourceSecurity.redact(document.body)),availability:'available',required:true,selectionReason,dependencies:[],trust:'documental',provenance:{rawHash:document.hash}});
   }
-  async fileSource(project:Project,path:string,user:string,scope:ContextSelectionScope={},options:{required?:boolean;selectionReason?:string;type?:string}={}):Promise<{source:ContextSource;text:string|null}>{
+  async fileSource(project:Project,path:string,user:string,scope:ContextSelectionScope={},options:{required?:boolean;selectionReason?:string;type?:string;reviewedRecord?:{path:string;rawHash:string}}={}):Promise<{source:ContextSource;text:string|null}>{
     const logicalPath=relative(project.root,resolve(project.root,path));
     if(logicalPath==='..'||logicalPath.startsWith('..'+sep)||isAbsolute(logicalPath))throw new Error('Caminho de contexto fora do projeto.');
     path=logicalPath.replaceAll('\\','/');
     let text:string|null=null,rawHash:string|null=null,compacted=false;
+    const reviewed=options.type==='knowledge_record'?options.reviewedRecord:undefined;
+    if(reviewed&&(reviewed.path!==path||!/^[a-f0-9]{64}$/.test(reviewed.rawHash)))throw new Error('Referência de registro inválida.');
     const packageReference=options.type==='reference'&&options.selectionReason==='knowledge_retrieval_candidate'&&declaredPackageReference(project,path,this.knowledgeRecords);
     try{
-      const raw=await this.knowledgeRecords.readScopedKnowledgeResource(project.root,path,orbitContextRuntime,packageReference?1_000_000:64_000);
+      const raw=await this.knowledgeRecords.readScopedKnowledgeResource(project.root,path,orbitContextRuntime,(packageReference||reviewed)?1_000_000:64_000);
       rawHash=hashContextText(raw);
+      if(reviewed&&rawHash!==reviewed.rawHash)throw new Error('O registro de conhecimento mudou durante a leitura.');
       if(packageReference){const material=packageMetadataMaterial(raw);text=material.text;compacted=material.compacted;}
       else text=raw;
     }catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error}
@@ -270,7 +273,7 @@ export class ProjectRegistry {
         if(source.type==='knowledge_record'||source.type==='functional_catalog')await this.knowledgeRecords.assertCurrentKnowledgeRecordSource(project.root,source);
         const packageReference=source.provenance?.materialPolicy===packageMetadataPolicy;
         if(packageReference&&(source.origin!=='project_file'||source.type!=='reference'||!declaredPackageReference(project,source.logicalPath,this.knowledgeRecords)))throw new Error('Referência de metadados do pacote não está autorizada.');
-        const raw=await this.knowledgeRecords.readScopedKnowledgeResource(project.root,source.logicalPath,orbitContextRuntime,packageReference?1_000_000:64_000);
+        const raw=await this.knowledgeRecords.readScopedKnowledgeResource(project.root,source.logicalPath,orbitContextRuntime,(packageReference||source.type==='knowledge_record')?1_000_000:64_000);
         const body=packageReference?packageMetadataMaterial(raw).text:source.origin==='project_document'?(/\.ya?ml$/.test(source.logicalPath)?'':parseMarkdown(raw).body):raw;
         observed.push({...source,contentHash:source.id==='project:configuration'?hashContextValue(parseYaml(raw)):source.provenance?.selectionOnly?hashContextValue({skills:stringList(parseMarkdown(raw).metadata.skills,'skills')}):hashContextText(this.resourceSecurity.redact(body)),availability:'available',provenance:{...source.provenance,rawHash:hashContextText(raw)},observedAt:new Date().toISOString()});
       }catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;observed.push({...source,availability:'missing',contentHash:null,provenance:{...source.provenance,rawHash:null},observedAt:new Date().toISOString()})}

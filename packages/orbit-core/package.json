@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.304",
+  "version": "1.19.317",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -2932,6 +2932,154 @@
       {
         "source": "src/ports/card-layouts.ts",
         "target": "apps/api/src/ports/card-layouts.ts"
+      },
+      {
+        "source": "src/adapters/planner.ts",
+        "target": "apps/api/src/adapters/planner.ts"
+      },
+      {
+        "source": "src/api/planner.controller.ts",
+        "target": "apps/api/src/api/planner.controller.ts"
+      },
+      {
+        "source": "src/application/planner.ts",
+        "target": "apps/api/src/application/planner.ts"
+      },
+      {
+        "source": "src/domain/planner.ts",
+        "target": "apps/api/src/domain/planner.ts"
+      },
+      {
+        "source": "src/infrastructure/planner.ts",
+        "target": "apps/api/src/infrastructure/planner.ts"
+      },
+      {
+        "source": "src/planner/planner.spec.ts",
+        "target": "apps/api/src/planner/planner.spec.ts"
+      },
+      {
+        "source": "src/ports/planner.ts",
+        "target": "apps/api/src/ports/planner.ts"
+      },
+      {
+        "source": "src/application/calendar.ts",
+        "target": "apps/api/src/application/calendar.ts"
+      },
+      {
+        "source": "src/domain/calendar.ts",
+        "target": "apps/api/src/domain/calendar.ts"
+      },
+      {
+        "source": "src/infrastructure/calendar.ts",
+        "target": "apps/api/src/infrastructure/calendar.ts"
+      },
+      {
+        "source": "src/ports/calendar.ts",
+        "target": "apps/api/src/ports/calendar.ts"
+      },
+      {
+        "source": "src/adapters/google-calendar.ts",
+        "target": "apps/api/src/adapters/google-calendar.ts"
+      },
+      {
+        "source": "src/adapters/outlook-calendar.ts",
+        "target": "apps/api/src/adapters/outlook-calendar.ts"
+      },
+      {
+        "source": "src/application/calendar-mirror.ts",
+        "target": "apps/api/src/application/calendar-mirror.ts"
+      },
+      {
+        "source": "src/domain/calendar-mirror.ts",
+        "target": "apps/api/src/domain/calendar-mirror.ts"
+      },
+      {
+        "source": "src/infrastructure/calendar-mirror.ts",
+        "target": "apps/api/src/infrastructure/calendar-mirror.ts"
+      },
+      {
+        "source": "src/infrastructure/calendar-provider.ts",
+        "target": "apps/api/src/infrastructure/calendar-provider.ts"
+      },
+      {
+        "source": "src/ports/calendar-mirror.ts",
+        "target": "apps/api/src/ports/calendar-mirror.ts"
+      },
+      {
+        "source": "src/ports/calendar-provider.ts",
+        "target": "apps/api/src/ports/calendar-provider.ts"
+      },
+      {
+        "source": "src/adapters/record-cards.ts",
+        "target": "apps/api/src/adapters/record-cards.ts"
+      },
+      {
+        "source": "src/application/record-cards.ts",
+        "target": "apps/api/src/application/record-cards.ts"
+      },
+      {
+        "source": "src/domain/record-cards.ts",
+        "target": "apps/api/src/domain/record-cards.ts"
+      },
+      {
+        "source": "src/infrastructure/record-cards.ts",
+        "target": "apps/api/src/infrastructure/record-cards.ts"
+      },
+      {
+        "source": "src/plugins/record-cards/record-cards.integration.spec.ts",
+        "target": "apps/api/src/plugins/record-cards/record-cards.integration.spec.ts"
+      },
+      {
+        "source": "src/ports/record-cards.ts",
+        "target": "apps/api/src/ports/record-cards.ts"
+      },
+      {
+        "source": "src/alexa-orbit/voice-request.spec.ts",
+        "target": "apps/api/src/alexa-orbit/voice-request.spec.ts"
+      },
+      {
+        "source": "src/application/voice-request.ts",
+        "target": "apps/api/src/application/voice-request.ts"
+      },
+      {
+        "source": "src/infrastructure/voice-store.ts",
+        "target": "apps/api/src/infrastructure/voice-store.ts"
+      },
+      {
+        "source": "src/ports/voice-store.ts",
+        "target": "apps/api/src/ports/voice-store.ts"
+      },
+      {
+        "source": "src/application/git-project.ts",
+        "target": "apps/api/src/application/git-project.ts"
+      },
+      {
+        "source": "src/infrastructure/git-store.ts",
+        "target": "apps/api/src/infrastructure/git-store.ts"
+      },
+      {
+        "source": "src/ports/git-store.ts",
+        "target": "apps/api/src/ports/git-store.ts"
+      },
+      {
+        "source": "src/application/record-operation.ts",
+        "target": "apps/api/src/application/record-operation.ts"
+      },
+      {
+        "source": "src/domain/record-search.ts",
+        "target": "apps/api/src/domain/record-search.ts"
+      },
+      {
+        "source": "src/infrastructure/record-store.ts",
+        "target": "apps/api/src/infrastructure/record-store.ts"
+      },
+      {
+        "source": "src/plugins/records/record-operation.spec.ts",
+        "target": "apps/api/src/plugins/records/record-operation.spec.ts"
+      },
+      {
+        "source": "src/ports/record-store.ts",
+        "target": "apps/api/src/ports/record-store.ts"
       }
     ]
   }

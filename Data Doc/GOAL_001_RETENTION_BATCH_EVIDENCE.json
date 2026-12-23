@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T17:43:17.738060+00:00",
+  "baseline": "main ded17d51 + alterações locais, Core 1.19.314",
+  "tests": {
+    "forge": {
+      "pass": 17,
+      "fail": 0,
+      "skipped": 0
+    },
+    "workspace": {
+      "pass": 17,
+      "fail": 0,
+      "skipped": 0
+    },
+    "rumo": {
+      "pass": 17,
+      "fail": 0,
+      "skipped": 0
+    },
+    "gastro-oceanica": {
+      "pass": 17,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "command": "tsx --test --test-concurrency=1 src/{integration-observation-collector,runtime-resource-history}.spec.ts",
+  "postgres": {
+    "runtime-resource-history": {
+      "sources": [
+        "forge/app/apps/api/src/runtime-resource-history.ts",
+        "workspace/app/apps/api/src/runtime-resource-history.ts",
+        "products/rumo/app/apps/api/src/runtime-resource-history.ts",
+        "products/gastro-oceanica/app/apps/api/src/runtime-resource-history.ts"
+      ],
+      "sha256": "1d4a803ad328d194bec97a3161dc8e37c2650a505791d3b64d9b34ccc8a57a86",
+      "tables": [
+        "context_retrieval_observations",
+        "context_operation_observations",
+        "plugin_operation_observations",
+        "provider_process_observations",
+        "runtime_resource_samples"
+      ],
+      "limit": 1000
+    },
+    "integration-observation-collector": {
+      "sources": [
+        "forge/app/apps/api/src/integration-observation-collector.ts",
+        "workspace/app/apps/api/src/integration-observation-collector.ts",
+        "products/rumo/app/apps/api/src/integration-observation-collector.ts",
+        "products/gastro-oceanica/app/apps/api/src/integration-observation-collector.ts"
+      ],
+      "sha256": "210077fb2a36232be3abb1e9665483e49a916c77bea21ad70f87b8536260d915",
+      "tables": [
+        "integration_observation_losses",
+        "integration_transport_observations"
+      ],
+      "limit": 10000
+    }
+  },
+  "method": "PostgreSQL isolado, socket privado, transação com now() fixo e rollback. Em cada tabela temporária, limite do lote mais uma linha com 31 dias, uma linha com 30 dias e uma atual. Executadas as consultas WITH expired AS dos dois arquivos sem alteração. Após a primeira execução restaram três linhas, após a segunda duas. Ambos os identificadores do limite e do instante atual foram preservados nas 14 verificações.",
+  "limitations": [
+    "Esquema mínimo, sem concorrência. Não mede agendamento, atrasos ou processamento em produção.",
+    "O diário SQLite tem poda em integration-loss-journal.ts e corte de 30 dias em integration-observation-collector.ts. A consulta PostgreSQL não valida esse outro mecanismo. A janela do painel não autoriza remover registros de domínio ou auditoria."
+  ]
+}

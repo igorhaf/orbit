@@ -82,7 +82,7 @@ async function agentKnowledgeRecord(options:KnowledgeHostOptions,reference:strin
  const current=await projects.knowledgeRecords.readCurrentKnowledgeRecord(project.root,reference,orbitContextRuntime);
  if(!current)return null;
  const evidence:AgentKnowledgeEvidence={reference,revision:current.record.revision,digest:current.record.digest,recordHash:current.rawHash,catalogPolicyHash:hashContextValue(configured)};
- const selected=await projects.fileSource(project,current.path,user,scope,{required:true,type:'knowledge_record',selectionReason:'agent_resolution:reviewed_knowledge'});
+ const selected=await projects.fileSource(project,current.path,user,scope,{required:true,type:'knowledge_record',reviewedRecord:current,selectionReason:'agent_resolution:reviewed_knowledge'});
  if(selected.source.provenance?.rawHash!==current.rawHash)throw new Error('O conhecimento da regra de agente mudou durante a seleção.');
  const source:ContextSource={...selected.source,version:'sha256:'+current.rawHash,provenance:{...selected.source.provenance,knowledgeRecordReference:reference,knowledgeRecordDigest:current.record.digest,knowledgeRecordRevision:current.record.revision,knowledgeRecordAuthority:current.record.authority}};
  const observed=await projects.revalidateSelection(project,user,[source],scope);
@@ -160,7 +160,7 @@ export async function prepareKnowledgeCandidates(options:KnowledgeHostOptions):P
   active(signal);
   if(!current){unavailableReviewedRecords.push(reference);continue;}
   if(current.comparison)revisionComparisons.push(current.comparison);
-  const selected=await projects.fileSource(project,current.path,user,scope,{required:false,type:'knowledge_record',selectionReason:'knowledge_retrieval_candidate'});
+  const selected=await projects.fileSource(project,current.path,user,scope,{required:false,type:'knowledge_record',reviewedRecord:current,selectionReason:'knowledge_retrieval_candidate'});
   if(selected.source.provenance?.rawHash!==current.rawHash)throw new Error('O registro de conhecimento mudou durante a preparação.');
   if(current.semanticCandidates&&options.comparisonAdvisory){revisionAdvisories.push(await options.comparisonAdvisory(current.semanticCandidates));active(signal);}
   const source={...selected.source,version:'sha256:'+current.rawHash,provenance:{...selected.source.provenance,

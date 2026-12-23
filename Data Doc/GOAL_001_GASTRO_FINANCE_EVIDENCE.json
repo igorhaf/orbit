@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "baseline": "main ded17d51 + alterações locais, Core 1.19.311",
+  "capturedAt": "2026-12-21T16:55:53.709624+00:00",
+  "sources": {
+    "products/gastro-oceanica/app/apps/api/src/gastro-finance.postgres.spec.ts": "6e317029b883a6e876f69bf510ae4f6140578534e32528b159c29c7a26efc7bb",
+    "products/gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts": "aa9886ede106f6a94e1bc5158b1022745e1ae0e5ab1307b5e8612b0c091b3182",
+    "products/gastro-oceanica/app/apps/api/src/domain/gastro-finance.ts": "5d980104207b51d8ef51f9d88cc16531586fc95c8b34353a2a802f84a3fd6489",
+    "products/gastro-oceanica/app/apps/api/src/ports/gastro-finance.ts": "f57ca648e34c6ddae052c76001483ac16d41cc7751703545a91f851678f50cf3",
+    "products/gastro-oceanica/app/apps/api/src/application/gastro-finance.ts": "482ac37000a6d169d261eba88a592acd5b8326e94d336335d13bf8c460621620",
+    "products/gastro-oceanica/app/apps/api/src/infrastructure/gastro-finance.ts": "8af94ca88010e31f22208759dc641662d977443b4432e5242bededba3a26eb28"
+  },
+  "previousServiceHash": "a95296d9349ddf7fb3a75949d6dc93e1365a5e1a0f2ddd15e40da56b3707011b",
+  "tests": {
+    "API Gastro, agenda, financeiro, relatórios e unidades": {
+      "pass": 83,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "commands": [
+    "tsc -p . e ESLint --max-warnings 0 em cópia isolada da API",
+    "../../node_modules/.bin/tsx --test --test-concurrency=1 src/gastro*.spec.ts src/clinic-schedule-boundaries.spec.ts src/plugins/gastro-units/*.spec.ts"
+  ],
+  "checks": [
+    "5 testes financeiros aprovados antes da extração",
+    "Transferências concorrentes com mesma chave produzem uma transferência e uma auditoria. Repetição após renomear preserva nomes.",
+    "Contagem em db.one e client.query, incluindo transação, em PostgreSQL descartável com dois pedidos sequenciais idênticos. Criação de 8 para 7 comandos e repetição de 6 para 5."
+  ],
+  "limitations": [
+    "A contagem de comandos não mede latência ou tokens. Sem dados reais ou inspeção visual."
+  ]
+}

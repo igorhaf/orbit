@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "technicalPlan": {
+    "current": 23,
+    "stale": 6,
+    "sourceReferences": 6,
+    "uniqueReviewGroups": 2,
+    "avoidedRepeatedSourceReviews": 4,
+    "unavailableGroups": 0
+  },
+  "technical": [
+    {
+      "reference": "rumo/operational-agents",
+      "revision": 7,
+      "digest": "bd727ea73cce46971f1439b2f31851413dfd606bfbc5fc86bdfa049727697fc5",
+      "path": "Data Doc/Knowledge Records/rumo/operational-agents/bd727ea73cce46971f1439b2f31851413dfd606bfbc5fc86bdfa049727697fc5.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 96,
+      "digest": "5deb7cf818219aa5cdd83cec00f2dd8ba8b25ee227effb25e7a51b1e37f51ee4",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/5deb7cf818219aa5cdd83cec00f2dd8ba8b25ee227effb25e7a51b1e37f51ee4.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-coverage-planning",
+      "revision": 68,
+      "digest": "a78da882e137e603170c21f8f772206f2b63a0ff282f3ff36ded961dc8cf63fb",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/a78da882e137e603170c21f8f772206f2b63a0ff282f3ff36ded961dc8cf63fb.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 120,
+      "digest": "4ba3712be58169c54a3b4e1033e31ae24d64ca97a9ceedd8ea11fdd66537efe2",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/4ba3712be58169c54a3b4e1033e31ae24d64ca97a9ceedd8ea11fdd66537efe2.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/knowledge-reconciliation",
+      "revision": 90,
+      "digest": "b7be371e923443f0bb021203a655bb63deae31dcfbbf359e32c6282dca636eec",
+      "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/b7be371e923443f0bb021203a655bb63deae31dcfbbf359e32c6282dca636eec.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/structural-diff",
+      "revision": 73,
+      "digest": "9da689c246b09bd1e16680c4630c50439f1ca0c2765f76d59928a4f6b5e0ffbe",
+      "path": "Data Doc/Knowledge Records/shared/structural-diff/9da689c246b09bd1e16680c4630c50439f1ca0c2765f76d59928a4f6b5e0ffbe.json",
+      "status": "reviewed"
+    }
+  ],
+  "finalPlan": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  },
+  "status": "reconciled"
+}

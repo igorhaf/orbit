@@ -99,7 +99,7 @@ test("marketplace state transitions write a local history event without changing
  const {service,calls}=fixture();await service.link(card,"owner-1",listing);
  await service.transition(card,"owner-1","draft","publication_pending");
  const history=calls.find(call=>call.sql.includes("INSERT INTO rumo_marketplace_card_history"));
- assert.ok(history);assert.deepEqual(history.args,[card,"owner-1","draft","publication_pending"]);
+ assert.ok(history);assert.deepEqual(history.args,[card,"owner-1","draft","publication_pending",listing]);
  assert.match(history.sql,/WITH changed AS/);assert.match(history.sql,/marketplace_state=\$4/);
 });
 

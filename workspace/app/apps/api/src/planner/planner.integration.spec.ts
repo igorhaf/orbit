@@ -6,6 +6,7 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Pool } from "pg";
+import { PostgresPlannerStore } from "../infrastructure/planner";
 import { Db } from "../db";
 import { FeaturesService } from "../features";
 import { CodexAiService } from "../codex-ai";
@@ -61,6 +62,17 @@ test("Planner plugin owns focus blocks, preserves legacy blocks and isolates boa
     const action = registry.getAction("planner","list_blocks");
     const actionOutput = await action.execute?.({}, {userId:user});
     assert.equal(actionOutput?.type,"planner");
+    const store = new PostgresPlannerStore(db);
+    await planner.createRule(user,{body:'first',proactive:true});
+    await planner.createRule(user,{body:'second',proactive:true});
+    await planner.createRule(outsider,{body:'manual',proactive:false});
+    assert.deepEqual(await store.dailyUsers(),[{user_id:user}]);
+    await db.query(`INSERT INTO planner_suggestions(user_id,card_id,starts_at,ends_at,source,created_at)
+      VALUES($1,$2,now(),now()+interval '1 hour','daily_schedule',now()-interval '2 days'),
+            ($1,$2,now(),now()+interval '1 hour','smart_schedule',now())`,[user,card]);
+    assert.deepEqual(await store.dailyUsers(),[{user_id:user}]);
+    await db.query("UPDATE planner_suggestions SET created_at=now() WHERE user_id=$1 AND source='daily_schedule'",[user]);
+    assert.deepEqual(await store.dailyUsers(),[]);
     await planner.unlinkFocus(user,old,card);
     assert.equal((await db.one<{count:number}>("SELECT count(*)::int AS count FROM focus_event_cards WHERE event_id=$1",[old]))?.count,0);
     await planner.linkFocus(user,old,card);

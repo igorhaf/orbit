@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "technicalPlan": {
+    "current": 27,
+    "stale": 2,
+    "sourceReferences": 2,
+    "uniqueReviewGroups": 2,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  },
+  "status": "reconciled",
+  "technical": [
+    {
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 115,
+      "digest": "d5644328f80249921bd3dbc8fe1ffa43f99d9750089235b9bd81cd3ce2fac752",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/d5644328f80249921bd3dbc8fe1ffa43f99d9750089235b9bd81cd3ce2fac752.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/integrated-run-result",
+      "revision": 36,
+      "digest": "f482339f16037e85315fd1c0bad0c20f81199c63b1906d842971fbf88cd275a5",
+      "path": "Data Doc/Knowledge Records/shared/integrated-run-result/f482339f16037e85315fd1c0bad0c20f81199c63b1906d842971fbf88cd275a5.json",
+      "status": "reviewed"
+    }
+  ],
+  "finalPlan": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  }
+}

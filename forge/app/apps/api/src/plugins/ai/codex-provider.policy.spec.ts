@@ -196,9 +196,8 @@ test('assistance applies stage budgets before dispatch and records cumulative ob
 
 test('document assistance selects only reviewed policy for the explicit Rumo scope',()=>{
   const selected=assistanceArchitecturePolicy('rumo',true,'product-document');
-  if(selected.sourceSha256!=='c813a8a9d7a0184d8ef9edb3cfcd5b4edf696dcab9d13644aaf16c0ba26eda05'){
-    assert.equal(selected.kind,'full');assert.equal(selected.text,orbitArchitecturePrompt);return;
-  }
+  assert.equal(selected.sourceSha256,'88d650f4ab774ef95563a0316169ea3561ad456f0e802c9260cb237a2c14ef30','Review the product policy when the canonical contract changes.');
+  assert.match(selected.text,/Preserve MCP vazio no modo isolado, em produtos assistivos/);
   assert.equal(selected.kind,'product-document');
   assert.ok(selected.deliveredBytes<selected.fullBytes);
   for(const prefix of ['Conteúdo público obtido','Use a API autenticada','Capacidades de IA por produto:','IA assistiva por feature:','Terminologia:','Nome visível:','Plugins de descoberta externa']){
@@ -212,7 +211,6 @@ test('document assistance selects only reviewed policy for the explicit Rumo sco
 
 test('document policy bytes match the envelope delivered to the simulated provider',async t=>{
   if(String(orbitContextRuntime)!=='rumo')return t.skip('The explicit reduced document policy is only active in Rumo.');
-  if(assistanceArchitecturePolicy('rumo',true,'product-document').sourceSha256!=='c813a8a9d7a0184d8ef9edb3cfcd5b4edf696dcab9d13644aaf16c0ba26eda05')return t.skip('The changed canonical policy is delivered in full until the document scope is reviewed.');
   const directory=await mkdtemp(join(process.cwd(),'.codex-document-policy-'));
   const executable=join(directory,'codex'),previous=process.env.CODEX_BIN;
   try{

@@ -17,7 +17,7 @@ export async function resolveArchitectureRunBinding(db:Pick<Db,'one'>,actorId:st
     (input->>'developmentFacetRevision')::int AS facet_revision,input->>'action' AS action,COALESCE(input->>'executor','codex') AS executor,created_at,finished_at,output
     FROM workspace_codex_runs WHERE source_run_id=$1 AND actor_id=$2 AND status='success' AND finished_at IS NOT NULL`,[runId,actorId]);
   if(!row)throw new HttpException('Execução concluída indisponível para este ator.',404);
-  if(![row.source_run_id,row.source_card_id,row.source_project_id,row.context_manifest_id].every(isUuid)||!Number.isSafeInteger(row.card_revision)||row.card_revision<1||!Number.isSafeInteger(row.facet_revision)||row.facet_revision<1||![row.context_manifest_hash,row.dispatch_digest].every(item=>sha.test(item))||!['codex','plugin'].includes(row.executor)||!['implement-feature','execute'].includes(row.action))throw new HttpException('Recibo de execução incompleto.',409);
+  if(![row.source_run_id,row.source_card_id,row.source_project_id,row.context_manifest_id].every(isUuid)||!Number.isSafeInteger(row.card_revision)||row.card_revision<1||!Number.isSafeInteger(row.facet_revision)||row.facet_revision<1||![row.context_manifest_hash,row.dispatch_digest].every(item=>sha.test(item))||!(row.executor==='plugin'?row.action==='execute':row.executor==='codex'&&['implement-feature','analyze','review-code'].includes(row.action)))throw new HttpException('Recibo de execução incompleto.',409);
   const output=verifiedRunOutput(row.output) as Record<string,unknown>|null;
   if(!output||typeof output!=='object'||Array.isArray(output))throw new HttpException('Resultado da execução indisponível.',409);
   const evidence=output.fileScopeEvidence as Record<string,unknown>|undefined;

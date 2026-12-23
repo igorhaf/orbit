@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "measurements": [
+    {
+      "id": "context-17",
+      "unit": "tokens",
+      "basis": "observed-count",
+      "scope": "Soma de 17 pares locais de contexto, o200k_base",
+      "evidence": [
+        "Data Doc/GOAL_001_PROJECT_TOKEN_EVIDENCE.json"
+      ],
+      "before": 122051,
+      "after": 16806
+    }
+  ],
+  "tokenScenarios": [
+    {
+      "id": "project-30-extra-0",
+      "scope": "Parcela hipotética de 30% do total original com 0% de consumo adicional sobre o total original",
+      "shares": [
+        {
+          "measurement": "context-17",
+          "percent": 30
+        }
+      ],
+      "overheadPercent": 0
+    },
+    {
+      "id": "project-40-extra-0",
+      "scope": "Parcela hipotética de 40% do total original com 0% de consumo adicional sobre o total original",
+      "shares": [
+        {
+          "measurement": "context-17",
+          "percent": 40
+        }
+      ],
+      "overheadPercent": 0
+    },
+    {
+      "id": "project-50-extra-0",
+      "scope": "Parcela hipotética de 50% do total original com 0% de consumo adicional sobre o total original",
+      "shares": [
+        {
+          "measurement": "context-17",
+          "percent": 50
+        }
+      ],
+      "overheadPercent": 0
+    },
+    {
+      "id": "project-40-extra-5",
+      "scope": "Parcela hipotética de 40% do total original com 5% de consumo adicional sobre o total original",
+      "shares": [
+        {
+          "measurement": "context-17",
+          "percent": 40
+        }
+      ],
+      "overheadPercent": 5
+    }
+  ]
+}

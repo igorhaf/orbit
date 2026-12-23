@@ -808,6 +808,8 @@ export async function execute(command, args, context) {
     const actor=observationActor({'actor-bootstrap':args.includes('--actor-bootstrap')?true:undefined,'actor-email':option(args,'--actor-email')});
     const started=Date.now(),result=analyzeImpact(context.root,context.config,changedFiles(context.root,args),{reference:option(args,'--base')||'HEAD'});
     const {observeKnowledgeImpact}=await import('./knowledge-impact.mjs');
+    const {functionalRuleImpact}=await import('./functional-catalog.mjs');
+    result.functionalRuleImpact=functionalRuleImpact(context,result);
     const knowledgeImpact=await observeKnowledgeImpact(context,result);
     return actor?{...result,knowledgeImpact,telemetry:await observeArchitecture(context,impactObservation({...result,knowledgeImpact}),actor,Date.now()-started)}:{...result,knowledgeImpact};
   }

@@ -159,10 +159,12 @@ export class IntegrationObservationCollector {
   private async persistLossReport(prune:boolean){
     this.sealLosses();
     this.checkpointLosses();
+    // The bounded sweep may leave expired rows. Never replay them between sweeps.
+    const cutoff=new Date(Date.now()-30*24*60*60*1000).toISOString();
     if(this.journal&&(this.journalPending||prune)){
       try{
-        if(prune)this.journal.prune(new Date(Date.now()-30*24*60*60*1000).toISOString());
-        const reports=this.journal.pending(batchSize);
+        if(prune)this.journal.prune(cutoff);
+        const reports=this.journal.pending(batchSize,cutoff);
         if(reports.length){
           await this.db.query(`INSERT INTO integration_observation_losses(id,observed_at,overload_count,invalid_count,shutdown_count,unconfirmed_count)
             SELECT id,"observedAt",overload,invalid,shutdown,unconfirmed
@@ -170,13 +172,14 @@ export class IntegrationObservationCollector {
             ON CONFLICT(id) DO NOTHING`,[JSON.stringify(reports)]);
           this.journal.acknowledge(reports.map(report=>report.id));
         }
-        this.journalPending=reports.length>0&&this.journal.pending(1).length>0;
+        this.journalPending=reports.length>0&&this.journal.pending(1,cutoff).length>0;
       }catch{this.journalPending=true;}
     }
     // If the local journal cannot accept a report, retain its identity in memory.
     // PostgreSQL confirmation is still sufficient to release it.
     const report=this.unconfirmedReport;
     if(!report)return;
+    if(report.observedAt<cutoff){this.unconfirmedReport=undefined;return;}
     try{
       await this.db.query(`INSERT INTO integration_observation_losses(id,observed_at,overload_count,invalid_count,shutdown_count,unconfirmed_count)
         VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT(id) DO NOTHING`,

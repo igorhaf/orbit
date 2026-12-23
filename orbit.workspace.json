@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.304",
+      "version": "1.19.317",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -2985,6 +2985,154 @@
         {
           "source": "src/ports/card-layouts.ts",
           "target": "apps/api/src/ports/card-layouts.ts"
+        },
+        {
+          "source": "src/adapters/planner.ts",
+          "target": "apps/api/src/adapters/planner.ts"
+        },
+        {
+          "source": "src/api/planner.controller.ts",
+          "target": "apps/api/src/api/planner.controller.ts"
+        },
+        {
+          "source": "src/application/planner.ts",
+          "target": "apps/api/src/application/planner.ts"
+        },
+        {
+          "source": "src/domain/planner.ts",
+          "target": "apps/api/src/domain/planner.ts"
+        },
+        {
+          "source": "src/infrastructure/planner.ts",
+          "target": "apps/api/src/infrastructure/planner.ts"
+        },
+        {
+          "source": "src/planner/planner.spec.ts",
+          "target": "apps/api/src/planner/planner.spec.ts"
+        },
+        {
+          "source": "src/ports/planner.ts",
+          "target": "apps/api/src/ports/planner.ts"
+        },
+        {
+          "source": "src/application/calendar.ts",
+          "target": "apps/api/src/application/calendar.ts"
+        },
+        {
+          "source": "src/domain/calendar.ts",
+          "target": "apps/api/src/domain/calendar.ts"
+        },
+        {
+          "source": "src/infrastructure/calendar.ts",
+          "target": "apps/api/src/infrastructure/calendar.ts"
+        },
+        {
+          "source": "src/ports/calendar.ts",
+          "target": "apps/api/src/ports/calendar.ts"
+        },
+        {
+          "source": "src/adapters/google-calendar.ts",
+          "target": "apps/api/src/adapters/google-calendar.ts"
+        },
+        {
+          "source": "src/adapters/outlook-calendar.ts",
+          "target": "apps/api/src/adapters/outlook-calendar.ts"
+        },
+        {
+          "source": "src/application/calendar-mirror.ts",
+          "target": "apps/api/src/application/calendar-mirror.ts"
+        },
+        {
+          "source": "src/domain/calendar-mirror.ts",
+          "target": "apps/api/src/domain/calendar-mirror.ts"
+        },
+        {
+          "source": "src/infrastructure/calendar-mirror.ts",
+          "target": "apps/api/src/infrastructure/calendar-mirror.ts"
+        },
+        {
+          "source": "src/infrastructure/calendar-provider.ts",
+          "target": "apps/api/src/infrastructure/calendar-provider.ts"
+        },
+        {
+          "source": "src/ports/calendar-mirror.ts",
+          "target": "apps/api/src/ports/calendar-mirror.ts"
+        },
+        {
+          "source": "src/ports/calendar-provider.ts",
+          "target": "apps/api/src/ports/calendar-provider.ts"
+        },
+        {
+          "source": "src/adapters/record-cards.ts",
+          "target": "apps/api/src/adapters/record-cards.ts"
+        },
+        {
+          "source": "src/application/record-cards.ts",
+          "target": "apps/api/src/application/record-cards.ts"
+        },
+        {
+          "source": "src/domain/record-cards.ts",
+          "target": "apps/api/src/domain/record-cards.ts"
+        },
+        {
+          "source": "src/infrastructure/record-cards.ts",
+          "target": "apps/api/src/infrastructure/record-cards.ts"
+        },
+        {
+          "source": "src/plugins/record-cards/record-cards.integration.spec.ts",
+          "target": "apps/api/src/plugins/record-cards/record-cards.integration.spec.ts"
+        },
+        {
+          "source": "src/ports/record-cards.ts",
+          "target": "apps/api/src/ports/record-cards.ts"
+        },
+        {
+          "source": "src/alexa-orbit/voice-request.spec.ts",
+          "target": "apps/api/src/alexa-orbit/voice-request.spec.ts"
+        },
+        {
+          "source": "src/application/voice-request.ts",
+          "target": "apps/api/src/application/voice-request.ts"
+        },
+        {
+          "source": "src/infrastructure/voice-store.ts",
+          "target": "apps/api/src/infrastructure/voice-store.ts"
+        },
+        {
+          "source": "src/ports/voice-store.ts",
+          "target": "apps/api/src/ports/voice-store.ts"
+        },
+        {
+          "source": "src/application/git-project.ts",
+          "target": "apps/api/src/application/git-project.ts"
+        },
+        {
+          "source": "src/infrastructure/git-store.ts",
+          "target": "apps/api/src/infrastructure/git-store.ts"
+        },
+        {
+          "source": "src/ports/git-store.ts",
+          "target": "apps/api/src/ports/git-store.ts"
+        },
+        {
+          "source": "src/application/record-operation.ts",
+          "target": "apps/api/src/application/record-operation.ts"
+        },
+        {
+          "source": "src/domain/record-search.ts",
+          "target": "apps/api/src/domain/record-search.ts"
+        },
+        {
+          "source": "src/infrastructure/record-store.ts",
+          "target": "apps/api/src/infrastructure/record-store.ts"
+        },
+        {
+          "source": "src/plugins/records/record-operation.spec.ts",
+          "target": "apps/api/src/plugins/records/record-operation.spec.ts"
+        },
+        {
+          "source": "src/ports/record-store.ts",
+          "target": "apps/api/src/ports/record-store.ts"
         }
       ]
     },
@@ -3898,7 +4046,7 @@
     {
       "id": "@orbit/observability-source",
       "path": "packages/orbit-observability",
-      "version": "1.0.69",
+      "version": "1.0.70",
       "files": [
         {
           "source": "src/contract.ts",
@@ -4047,7 +4195,7 @@
     {
       "id": "@orbit/prompts-source",
       "path": "packages/orbit-prompts",
-      "version": "1.0.55",
+      "version": "1.0.59",
       "files": [
         {
           "source": "src/prompts.plugin.ts",
@@ -4331,6 +4479,54 @@
             "prod",
             "rumo"
           ]
+        },
+        {
+          "source": "src/application/operational-agents.ts",
+          "target": "apps/api/src/application/operational-agents.ts"
+        },
+        {
+          "source": "src/domain/operational-agents.ts",
+          "target": "apps/api/src/domain/operational-agents.ts"
+        },
+        {
+          "source": "src/infrastructure/operational-agents.ts",
+          "target": "apps/api/src/infrastructure/operational-agents.ts"
+        },
+        {
+          "source": "src/ports/operational-agents.ts",
+          "target": "apps/api/src/ports/operational-agents.ts"
+        },
+        {
+          "source": "src/infrastructure/prompt-session-material.spec.ts",
+          "target": "apps/api/src/infrastructure/prompt-session-material.spec.ts"
+        },
+        {
+          "source": "src/infrastructure/prompt-session-material.ts",
+          "target": "apps/api/src/infrastructure/prompt-session-material.ts"
+        },
+        {
+          "source": "src/application/prompt-session.spec.ts",
+          "target": "apps/api/src/application/prompt-session.spec.ts"
+        },
+        {
+          "source": "src/application/prompt-session.ts",
+          "target": "apps/api/src/application/prompt-session.ts"
+        },
+        {
+          "source": "src/domain/prompt-session.ts",
+          "target": "apps/api/src/domain/prompt-session.ts"
+        },
+        {
+          "source": "src/infrastructure/prompt-session.integration.spec.ts",
+          "target": "apps/api/src/infrastructure/prompt-session.integration.spec.ts"
+        },
+        {
+          "source": "src/infrastructure/prompt-session.ts",
+          "target": "apps/api/src/infrastructure/prompt-session.ts"
+        },
+        {
+          "source": "src/ports/prompt-session.ts",
+          "target": "apps/api/src/ports/prompt-session.ts"
         }
       ]
     }
@@ -16423,6 +16619,308 @@
         {
           "path": "workspace/app/apps/api/src/adapters/card-layouts.ts",
           "sha256": "e19732f6f1c45414e8862dd438aa2e57e28b676bcfdf7dcca1d7f94926528566"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/ai/prompt-sessions.ts",
+      "reason": "As quatro fachadas usam a infraestrutura comum para obter a configuração em uma leitura por captura rastreada, listas, histórico e imagens. Forge mantém execução física, Workspace coordena execução remota e Rumo e Gastro preservam políticas próprias de assistência e acesso.",
+      "recordedAt": "2026-12-21T13:56:01.022222+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "25702bcfc7c93300c7cb81aa344528088158efecdc275cd9b2ccf1447c825daa",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "bf9804fff872d0309f45ee3966f0e3e6e17e346d218c264a00fac12cb673a838",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "34b672b8970946ccab198dad61a3ea46bed36565bae0011d995a8cc8073508fe",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "02d6f9e86facbc754506a0b76f068fa5250ed3b29add3d78f974f76a7157b270",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "25702bcfc7c93300c7cb81aa344528088158efecdc275cd9b2ccf1447c825daa"
+        },
+        {
+          "path": "packages/orbit-prompts/src/infrastructure/prompt-session-material.spec.ts",
+          "sha256": "2ee1753d83dbd2c303b3586748baf0b77f30c7ee324da14df99b4e207b70f675"
+        },
+        {
+          "path": "packages/orbit-prompts/src/infrastructure/prompt-session-material.ts",
+          "sha256": "b4e69bc0839e90e58fe474deffbc76529bf7a711aa194d48e256f2e07535b524"
+        },
+        {
+          "path": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "bf9804fff872d0309f45ee3966f0e3e6e17e346d218c264a00fac12cb673a838"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "02d6f9e86facbc754506a0b76f068fa5250ed3b29add3d78f974f76a7157b270"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "34b672b8970946ccab198dad61a3ea46bed36565bae0011d995a8cc8073508fe"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/card-types.ts",
+      "reason": "Workspace mantém a extensão administrativa de tipos com prévia, auditoria no Forge e decisão manual. Regras, portas, aplicação e transações ficam separadas da composição Nest. Os demais ambientes continuam expondo a base compartilhada.",
+      "recordedAt": "2026-12-21T14:15:48.344889+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "d9eca9cec107a6e9f51d3ef9a5454b34dfaff16271cbf895bb29f468ae20839f",
+          "role": "Reexportação da base"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "d9eca9cec107a6e9f51d3ef9a5454b34dfaff16271cbf895bb29f468ae20839f",
+          "role": "Reexportação da base"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "b1579d010fd373c5763f948dc97f65974a42a17d0531342b7310e8ba5d7787c7",
+          "role": "Subclasse administrativa de reconciliação"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "d9eca9cec107a6e9f51d3ef9a5454b34dfaff16271cbf895bb29f468ae20839f",
+          "role": "Reexportação da base"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "workspace/app/apps/api/src/plugins/migration-scope.spec.ts",
+          "sha256": "80419983b9d0cb919534f03f9e28a37533eab96b163231aa8baeaa3eec1f9070"
+        },
+        {
+          "path": "workspace/app/apps/api/src/plugins/card-types.ts",
+          "sha256": "b1579d010fd373c5763f948dc97f65974a42a17d0531342b7310e8ba5d7787c7"
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/card-migration.ts",
+          "sha256": "957b5d194e61a4bdcbb5e0f87823dd17841ba1c2c4c1c83f786a97849e4ca47a"
+        },
+        {
+          "path": "workspace/app/apps/api/src/infrastructure/card-migration.ts",
+          "sha256": "e9118a10a956a0e4e681b407033bd939fe867b9977ef63fa5d485745aaec237c"
+        },
+        {
+          "path": "workspace/app/apps/api/src/ports/card-migration.ts",
+          "sha256": "a7ec40121563eda2cfd2ac61b572caf93358fbe84d8d939404b139baf6cbda65"
+        },
+        {
+          "path": "workspace/app/apps/api/src/domain/card-migration.ts",
+          "sha256": "434efb6112cd6eaeb0f7314e33c7cc91cf3676cfc5ba7037e4731b31a45a62ca"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/plugins/ai/prompt-sessions.ts",
+      "reason": "O plugin Prompts compartilha validação de comentários, preparação de sessão e acesso ao banco. Forge preserva resolução do agente e validação colaborativa, Workspace delega a execução e controla arquivamento e autorun, Rumo usa orçamento local e Gastro conserva sua política de assistência.",
+      "recordedAt": "2026-12-21T15:11:24.178642+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "sha256": "c26bf8f4e731fb78170ff65f5702c16429dd8011a8ec592b90b7db0ec32c8e71",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        },
+        {
+          "runtime": "prod",
+          "sha256": "8fbf31aeb14a2d675db9244cf8eeb8ea0e4ce0c0c1d6a20baea05f1d9cff7cf7",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        },
+        {
+          "runtime": "gastro-oceanica",
+          "sha256": "e03a61fe0b36ae05ece3d711093a5daf5db5fa09c531e6266821f387e024c884",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        },
+        {
+          "runtime": "rumo",
+          "sha256": "0066e515f2b686c4fc59d4864e71956354f8a3ba95d0e317da7d5960b3b71b55",
+          "role": "Fachada Prompt Engine com política, disponibilidade e composição de execução específicas do host"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "c26bf8f4e731fb78170ff65f5702c16429dd8011a8ec592b90b7db0ec32c8e71"
+        },
+        {
+          "path": "forge/app/apps/api/src/infrastructure/forge-prompt-autorun.ts",
+          "sha256": "68418ac209c8fdc6f6a6cb27e2a9f467c3fca970bef95e0dced22aafde117448"
+        },
+        {
+          "path": "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "8fbf31aeb14a2d675db9244cf8eeb8ea0e4ce0c0c1d6a20baea05f1d9cff7cf7"
+        },
+        {
+          "path": "workspace/app/apps/api/src/infrastructure/workspace-prompt-autorun.ts",
+          "sha256": "43dbcac200e53bfaa695e7274b265a27a12c0b7562f6bfb4e9a17a75436efc3f"
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "e03a61fe0b36ae05ece3d711093a5daf5db5fa09c531e6266821f387e024c884"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts",
+          "sha256": "0066e515f2b686c4fc59d4864e71956354f8a3ba95d0e317da7d5960b3b71b55"
+        },
+        {
+          "path": "packages/orbit-prompts/src/application/prompt-session.spec.ts",
+          "sha256": "0bfec07f65552e34dd34cef446c575f27a2a3f82a638b624756599526f57dd86"
+        },
+        {
+          "path": "packages/orbit-prompts/src/application/prompt-session.ts",
+          "sha256": "b9f78e7b60659cef1b66ec49deb9c584ba7d5c39a2c4176a40ad1dd94f8afe72"
+        },
+        {
+          "path": "packages/orbit-prompts/src/domain/prompt-session.ts",
+          "sha256": "6f0f6aff6525050eaef46775f183157c87bd4d1b94649e0de83121b730f5a200"
+        },
+        {
+          "path": "packages/orbit-prompts/src/infrastructure/prompt-session.integration.spec.ts",
+          "sha256": "ab79e424dca2690db9335dcc9fb2dab6a8fbff301c79b221a75efbfc52a7e7fc"
+        },
+        {
+          "path": "packages/orbit-prompts/src/infrastructure/prompt-session.ts",
+          "sha256": "00f7e2028c2c7d52e942a0176036f7091c736df5cc17009de0e1a4567c5a390c"
+        },
+        {
+          "path": "packages/orbit-prompts/src/ports/prompt-session.ts",
+          "sha256": "951dc4ad59c1e570f4635fbea92ba59b8ea22125e0c844cd6ad37a97d1a07539"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/architecture-observability.ts",
+      "reason": "Forge agrega os eventos. Workspace consulta o Forge por gateway autenticado. Os dois adaptadores mantêm os hashes revisados. Em Observabilidade 1.0.70, o coletor usa o prazo de retenção ao ler o diário SQLite, sem mudar a estrutura dos eventos nem a autorização.",
+      "recordedAt": "2026-12-21T17:48:02.208556+00:00",
+      "copies": [
+        {
+          "runtime": "dev",
+          "role": "Agregador Forge",
+          "sha256": "bccaa55df73277a1bcc57875452c013d1582d86f16a21fa56cc6e423beec672c"
+        },
+        {
+          "runtime": "prod",
+          "role": "Gateway Workspace autenticado",
+          "sha256": "272073537407246f37e3ea248057fbf01f94e3978e6eddf145f111e256f405c4"
+        }
+      ],
+      "evidence": [
+        {
+          "path": "Data Doc/GOAL_001_INTERACTIVE_PROVIDER_RESOURCE_EVIDENCE.json",
+          "sha256": "19f81318b664d2b5e3078a70dc1c19fc4d72bc6d6643ee98e3a32c82591873d9"
+        },
+        {
+          "path": "Data Doc/GOAL_001_PROVIDER_PROCESS_RESOURCE_EVIDENCE.json",
+          "sha256": "5711af68f07e7bf5c4df7ad38756bd48c6aebe7372a0e57d627eba991896a762"
+        },
+        {
+          "path": "Data Doc/GOAL_001_PLUGIN_OPERATIONS_OWNERSHIP.json",
+          "sha256": "95ec42cd5ee8782d186f3fb7ad238e0814b25c2eb27c852eb5bede288e37dc71"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/plugin-registry.ts",
+          "sha256": "665721f56878a1e550ec4e54a7f3618d0cc96d30f676baaeaaab4190f399b80b"
+        },
+        {
+          "path": "packages/orbit-core/src/infrastructure/plugin-operation-observations.ts",
+          "sha256": "5a5a4d5e08c50fe098164218f7f68fc721b88eed0d01baed770f3ecf3cbb9a29"
+        },
+        {
+          "path": "packages/orbit-observability/src/component-evidence.ts",
+          "sha256": "52bbac0d3271183d9962020873b78d84a4b762435dd6c6e362769c195635a805"
+        },
+        {
+          "path": "Data Doc/GOAL_001_PLUGIN_OPERATIONS_EVIDENCE.json",
+          "sha256": "dceaaa7a9d52ffcb198bf3056a550660c43cb53e0302c88be386d469b98501d7"
+        },
+        {
+          "path": "forge/app/apps/api/src/architecture-observability.ts",
+          "sha256": "bccaa55df73277a1bcc57875452c013d1582d86f16a21fa56cc6e423beec672c"
+        },
+        {
+          "path": "workspace/app/apps/api/src/architecture-observability.ts",
+          "sha256": "272073537407246f37e3ea248057fbf01f94e3978e6eddf145f111e256f405c4"
+        },
+        {
+          "path": "Data Doc/GOAL_001_BROWSER_RESOURCE_OBSERVATIONS_EVIDENCE.json",
+          "sha256": "d8f31287ae9b897963642be92a19b1e6cefc5f74f63f496517519ae5b288917c"
+        },
+        {
+          "path": "packages/orbit-observability/src/contract.ts",
+          "sha256": "72aceaef6792dd363c11a3410948408113dce67f7e1c52315638509f401bb679"
+        },
+        {
+          "path": "Data Doc/GOAL_001_OLX_SESSION_OBSERVATIONS_EVIDENCE.json",
+          "sha256": "63d5149d360485560bd74b9ed2723f019e63c5b810d9a06f276f5a9e7ab59e99"
+        },
+        {
+          "path": "Data Doc/GOAL_001_INTEGRATION_PROVIDER_COVERAGE_EVIDENCE.json",
+          "sha256": "f934fc6d6969068a0eda743bb3262168137d467ee13d887329714dc416ee687e"
+        },
+        {
+          "path": "packages/orbit-observability/sql/migrations/340_integration_provider_coverage.sql",
+          "sha256": "f4470c647444ebdf400a581cd2a18d308b5ff67291cc6fc7cba36592f77d3f71"
+        },
+        {
+          "path": "Data Doc/GOAL_001_ADDITIONAL_PROVIDER_OBSERVATIONS_EVIDENCE.json",
+          "sha256": "764a5584bd4e5d88a69572a7d882d032816f10c7a007d9d74e29d688c2636565"
+        },
+        {
+          "path": "packages/orbit-observability/sql/migrations/341_additional_provider_observations.sql",
+          "sha256": "4d237a8208ad508db60a64f7129295701e18a8ad91f7fb653789409f4d2397df"
+        },
+        {
+          "path": "packages/orbit-observability/src/integration-observation-collector.ts",
+          "sha256": "670c58dac2dbdbec223175b97469cbe66eaf617d2667db1bba1f0100d46b4de8"
+        },
+        {
+          "path": "Data Doc/GOAL_001_SEMANTIC_GATEWAY_OBSERVATIONS_EVIDENCE.json",
+          "sha256": "0814e8b7ff4668c73357a5e3e4572df8fff3e2387c4917e7423b3082b883f3cc"
+        },
+        {
+          "path": "forge/app/apps/api/src/architecture-observability.spec.ts",
+          "sha256": "55cad03a0e4a493462b071c91aeebadc9e24a8b2e2309b0c781005341b0e6504"
+        },
+        {
+          "path": "Data Doc/GOAL_001_TELEMETRY_LAYERS_EVIDENCE.json",
+          "sha256": "13e6a972b976f7bb08b0ed891148321cfc9bf88a0a93dcb3d39a80e3b774321d"
+        },
+        {
+          "path": "packages/orbit-observability/src/domain/component-evidence.ts",
+          "sha256": "33393f5c374133d942d364ae25b4640e8ab7d51cff37a8966abed9dc8de06376"
+        },
+        {
+          "path": "packages/orbit-observability/src/domain/observability.ts",
+          "sha256": "20f147c8a1998652d89afa3df64d80a3ecd31e5f15d45eddf96b57d073f8715e"
+        },
+        {
+          "path": "packages/orbit-observability/src/ports/observability.ts",
+          "sha256": "bee003dfc64d5082e39f388dd3feda6f208c2d11b2c17bc45c4f86059b36b803"
+        },
+        {
+          "path": "packages/orbit-observability/src/infrastructure/process-resources.ts",
+          "sha256": "6133d76e7208f794dda02adb5527d917df55015b09463ed1c6efbf64ba4e64b8"
+        },
+        {
+          "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+          "sha256": "7a611914a5cb40a1de2cc6a4ba9fb9a817f4abcc83d61111385d4f34dcfdc05d"
         }
       ]
     }

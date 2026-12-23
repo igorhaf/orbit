@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T14:46:04.929909+00:00",
+  "baseline": "main ded17d51 e alterações locais",
+  "core": "1.19.307",
+  "previousServiceSha256": "21bef5087b101d62d6d353edda753e62b09e777e89131d83dc3e2b6c2fe8c20c",
+  "sources": {
+    "packages/orbit-core/src/calendar/calendar.integration.spec.ts": "c08e8c625dff6ecebfe86f4a6d2e70dd4934cd35a98098e81bba3fe9f8f16afe",
+    "packages/orbit-core/src/calendar/calendar.service.ts": "c8108532006da55e0cf2aa3eb0f1323e9f5dcfb9f5d518bfdeb308491ef45a2d",
+    "packages/orbit-core/src/infrastructure/calendar.ts": "43f39011606792943233030df1fdcf7ad3da46baa46d711cfd9a39fcd7d0b6f7",
+    "packages/orbit-core/src/ports/calendar.ts": "6ce927a0ffbe399567645d23d2a227522a5b2766414fa0afcd1c57af0d908d54",
+    "packages/orbit-core/src/domain/calendar.ts": "c425563ce722815fb1b1a1f4fd3d12a0578f8efc36a35d8e91acc9c631bc0bc5",
+    "packages/orbit-core/src/application/calendar.ts": "30a2246fec72a93fbd704aad5d6adbb87caffe47c0f9904f0462179b335de30a",
+    "packages/orbit-core/package.json": "da1d63e438682032ef6249fd855293a65315e5d63c7ae57efcda2a73b8b8484b",
+    "packages/orbit-core/scaffold/product-manifest.json": "d746bed6d4d967ea3ca693b0e86a99f160ad13ad57b2b4f09454eb074b6799ab",
+    "tools/orbit/dependency-cycles.mjs": "f5164dabdc24c41572ba2ab7414ed4a7bfec48252f622677507cdd20450e82ad"
+  },
+  "tests": {
+    "forge": {
+      "pass": 11,
+      "fail": 0,
+      "skipped": 0
+    },
+    "workspace": {
+      "pass": 11,
+      "fail": 0,
+      "skipped": 0
+    },
+    "rumo": {
+      "pass": 11,
+      "fail": 0,
+      "skipped": 0
+    },
+    "gastro-oceanica": {
+      "pass": 11,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "comparison": {
+    "routes": 12,
+    "matchingItems": 100,
+    "checks": [
+      100,
+      1
+    ],
+    "queries": [
+      2,
+      1
+    ]
+  },
+  "method": [
+    "Metadados de controlador Nest, métodos, parâmetros e exportações comparados com a fonte anterior transpilada.",
+    "Cem fontes sintéticas ativas do mesmo provedor em uma consulta de itens, contando chamadas isEnabled. Uma alteração de título em evento existente, contando consultas one para a resolução do provedor.",
+    "TypeScript e ESLint em cópia isolada. Suítes calendar.integration.spec.ts e microsoft-calendar.spec.ts nas quatro projeções usando PostgreSQL descartável."
+  ],
+  "verified": [
+    "Uma lista incompatível não altera a visibilidade nem o calendário padrão. Duas escolhas simultâneas mantêm só um padrão.",
+    "Duas alterações simultâneas de preferências independentes são preservadas. É possível apagar explicitamente um destino ao desativar a criação automática.",
+    "Vínculo com cartão existente, desvinculação, reversão da criação do cartão após falha de vínculo e nova criação bem-sucedida."
+  ],
+  "limitations": [
+    "Provedores externos simulados. Nenhuma chamada real ao Google ou Microsoft.",
+    "Notificações e sincronização do provedor são posteriores à confirmação no banco. A falha externa não reverte a gravação local.",
+    "Os contadores não medem latência, consumo de tokens ou custo da transação completa."
+  ]
+}

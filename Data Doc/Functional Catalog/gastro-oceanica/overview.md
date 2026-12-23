@@ -1,6 +1,6 @@
 # Catálogo funcional · gastro-oceanica
 
-Identidade gastro-oceanica, contrato Core 1.0.1, fonte compartilhada 1.19.304. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade gastro-oceanica, contrato Core 1.0.1, fonte compartilhada 1.19.317. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/gastro-oceanica/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -93,7 +93,7 @@ Registro forms/submission. submission (Resposta): estado inicial draft. Transiç
 ## gastro-clinic · Gestão clínica administrativa
 
 Versão 1.4.1 · active. Prontuário, histórico, antecedentes protegidos, atendimento, agenda e cadastros da Gastro Oceânica, conforme regras documentadas do produto.
-Dependências versioned-records, workspaces.  Fonte products/gastro-oceanica/app/apps/api/src/gastro-clinic.plugin.ts:348.
+Dependências versioned-records, workspaces.  Fonte products/gastro-oceanica/app/apps/api/src/gastro-clinic.plugin.ts:29.
 Capacidades Consultar prontuários e cadastros clínicos (read) [plugin.gastro-clinic.read]; Administrar cadastros e agenda (write) [plugin.gastro-clinic.write]; Consultar antecedentes de saúde (clinical-read) [plugin.gastro-clinic.clinical.read]; Editar antecedentes de saúde (clinical-write) [plugin.gastro-clinic.clinical.write]; Consultar texto do atendimento (encounter-content-read) [plugin.gastro-clinic.encounter_content.read]; Registrar texto no atendimento (encounter-content-write) [plugin.gastro-clinic.encounter_content.write]; Administrar prontuários e cadastros vinculados (manage-patient-records) [plugin.gastro-clinic.patient.write]; Administrar agendamentos (manage-appointments) [plugin.gastro-clinic.appointment.write]; Administrar ciclo administrativo de atendimentos (manage-encounters) [plugin.gastro-clinic.encounter.write]; Administrar lista de espera (manage-waitlist) [plugin.gastro-clinic.appointment_waitlist.write]; Administrar bloqueios de horário (manage-schedule-blocks) [plugin.gastro-clinic.schedule_block.write]; Administrar especialidades (manage-specialties) [plugin.gastro-clinic.specialty.write]; Administrar equipes (manage-teams) [plugin.gastro-clinic.team_catalog.write]; Administrar contatos auxiliares (manage-contacts) [plugin.gastro-clinic.contact.write]; Administrar modelos de comunicação (manage-communication-templates) [plugin.gastro-clinic.communication_template.write]; Administrar rascunhos de configuração de comunicação (manage-communication-drafts) [plugin.gastro-clinic.communication_setting_draft.write]; Administrar profissionais (manage-professionals) [plugin.gastro-clinic.professional.write]; Administrar disponibilidade profissional (manage-professional-schedule) [plugin.gastro-clinic.professional_schedule.write]; Administrar procedimentos e serviços (manage-services) [plugin.gastro-clinic.service_catalog.write]; Administrar modelos de formulário (manage-clinical-templates) [plugin.gastro-clinic.clinical_template.write]; Administrar convênios (manage-insurance-providers) [plugin.gastro-clinic.insurance_provider.write]; Administrar planos (manage-insurance-plans) [plugin.gastro-clinic.insurance_plan.write]; Administrar coberturas (manage-patient-coverage) [plugin.gastro-clinic.patient_coverage.write].
 Interfaces declaradas Pacientes /extensions/gastro-clinic?kind=patient&view=people; Prontuários /extensions/gastro-clinic?kind=patient; Calendário /calendar; Agendamentos /extensions/gastro-clinic?kind=appointment; Bloqueios de horário /extensions/gastro-clinic?kind=schedule_block; Profissionais /extensions/gastro-clinic?kind=professional; Equipes /extensions/gastro-clinic?kind=team_catalog; Disponibilidade profissional /extensions/gastro-clinic?kind=professional_schedule; Contatos auxiliares /extensions/gastro-clinic?kind=contact; Especialidades /extensions/gastro-clinic?kind=specialty; Procedimentos e serviços /extensions/gastro-clinic?kind=service_catalog; Convênios e planos /extensions/gastro-clinic?kind=insurance_provider; Coberturas /extensions/gastro-clinic?kind=patient_coverage; Modelos de formulário /gastro-templates; Modelos de comunicação /extensions/gastro-clinic?kind=communication_template; Configurações de comunicação · rascunhos /extensions/gastro-clinic?kind=communication_setting_draft; Todos os cadastros /extensions/gastro-clinic.
 
@@ -134,7 +134,7 @@ Registro gastro-clinic/encounter. encounter (Atendimento): estado inicial in_pro
 ## gastro-finance · Financeiro administrativo
 
 Versão 1.7.0 · active. Lançamentos internos vinculados a conta administrativa, liquidações e estornos auditáveis; não emite documentos fiscais.
-Dependências gastro-clinic.  Fonte products/gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts:71.
+Dependências gastro-clinic.  Fonte products/gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts:41.
 Capacidades Consultar lançamentos financeiros (read) [plugin.gastro-finance.read]; Administrar lançamentos financeiros (write) [plugin.gastro-finance.write].
 Interfaces declaradas Financeiro /gastro-finance.
 Rotas de propriedade declarada observadas 32; exemplos DELETE /gastro-finance/workspaces/:workspace/bank-accounts/:id; DELETE /gastro-finance/workspaces/:workspace/categories/:id; DELETE /gastro-finance/workspaces/:workspace/cost-centers/:id; GET /gastro-finance/workspaces/:workspace/account-transfers. As decisões detalhadas pertencem ao inventário de rota.
@@ -142,7 +142,7 @@ Rotas de propriedade declarada observadas 32; exemplos DELETE /gastro-finance/wo
 ## gastro-inventory · Estoque clínico
 
 Versão 1.3.0 · active. Produtos, lotes e movimentos de estoque com saldo transacional e histórico imutável.
-Dependências gastro-clinic.  Fonte products/gastro-oceanica/app/apps/api/src/gastro-inventory.plugin.ts:33.
+Dependências gastro-clinic.  Fonte products/gastro-oceanica/app/apps/api/src/gastro-inventory.plugin.ts:32.
 Capacidades Consultar estoque (read) [plugin.gastro-inventory.read]; Administrar estoque (write) [plugin.gastro-inventory.write].
 Interfaces declaradas Estoque /gastro-inventory.
 Rotas de propriedade declarada observadas 10; exemplos GET /gastro-inventory/products/:id/lots; GET /gastro-inventory/workspaces/:workspace/movements; GET /gastro-inventory/workspaces/:workspace/products; HEAD /gastro-inventory/products/:id/lots. As decisões detalhadas pertencem ao inventário de rota.
@@ -150,14 +150,14 @@ Rotas de propriedade declarada observadas 10; exemplos GET /gastro-inventory/pro
 ## gastro-recent-records · Prontuários recentes
 
 Versão 1.0.0 · active. Projeção de leitura da agenda clínica e dos prontuários autorizados para a navegação do Gastro.
-Dependências gastro-clinic, gastro-units.  Fonte products/gastro-oceanica/app/apps/api/src/plugins/gastro-clinic-sidebar.ts:187.
+Dependências gastro-clinic, gastro-units.  Fonte products/gastro-oceanica/app/apps/api/src/plugins/gastro-clinic-sidebar.ts:56.
 Capacidades Consultar dados clínicos (read) [plugin.gastro-clinic.read].
 Rotas de propriedade declarada observadas 3; exemplos GET /gastro/sidebar/recent-records; HEAD /gastro/sidebar/recent-records; POST /gastro/sidebar/patient-duplicates. As decisões detalhadas pertencem ao inventário de rota.
 
 ## gastro-reports · Relatórios administrativos
 
 Versão 1.3.0 · active. Consultas administrativas somente de leitura de agenda, atendimentos, indicadores demográficos, aniversariantes e cadastros por indicação.
-Dependências gastro-clinic.  Fonte products/gastro-oceanica/app/apps/api/src/gastro-reports.plugin.ts:68.
+Dependências gastro-clinic.  Fonte products/gastro-oceanica/app/apps/api/src/gastro-reports.plugin.ts:15.
 Capacidades Consultar relatórios administrativos (read) [plugin.gastro-reports.read].
 Interfaces declaradas Relatórios /gastro-reports.
 Rotas de propriedade declarada observadas 12; exemplos GET /gastro-reports/workspaces/:workspace/agenda-overview; GET /gastro-reports/workspaces/:workspace/birthdays; GET /gastro-reports/workspaces/:workspace/completed-appointments; GET /gastro-reports/workspaces/:workspace/patient-absences. As decisões detalhadas pertencem ao inventário de rota.
@@ -172,7 +172,7 @@ Rotas de propriedade declarada observadas 11; exemplos DELETE /units/:id/members
 ## gastro-upcoming-appointments · Próximas consultas
 
 Versão 1.0.0 · active. Projeção de leitura da agenda clínica e dos prontuários autorizados para a navegação do Gastro.
-Dependências gastro-clinic, gastro-units.  Fonte products/gastro-oceanica/app/apps/api/src/plugins/gastro-clinic-sidebar.ts:187.
+Dependências gastro-clinic, gastro-units.  Fonte products/gastro-oceanica/app/apps/api/src/plugins/gastro-clinic-sidebar.ts:56.
 Capacidades Consultar dados clínicos (read) [plugin.gastro-clinic.read].
 Rotas de propriedade declarada observadas 4; exemplos GET /gastro/sidebar/arrival-queue; GET /gastro/sidebar/upcoming-appointments; HEAD /gastro/sidebar/arrival-queue; HEAD /gastro/sidebar/upcoming-appointments. As decisões detalhadas pertencem ao inventário de rota.
 
@@ -224,7 +224,7 @@ Capacidades Criar quadros (boards) [boards.write]; Cadastrar projetos (projects)
 ## record-cards · Cartões de registros
 
 Versão 1.0.0 · active. Comentários, anexos, checklist e datas nativos para registros de plugins, com acesso validado no registro original.
-Dependências versioned-records, cards.  Fonte products/gastro-oceanica/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts:10.
+Dependências versioned-records, cards.  Fonte products/gastro-oceanica/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts:6.
 Capacidades Consultar cartões de registros (read) [plugin.record-cards.read]; Colaborar nos cartões de registros (write) [plugin.record-cards.write].
 Rotas de propriedade declarada observadas 8; exemplos GET /record-cards/:plugin/records/:id; GET /record-cards/boards/:board; GET /record-cards/mine; HEAD /record-cards/:plugin/records/:id. As decisões detalhadas pertencem ao inventário de rota.
 
@@ -295,27 +295,27 @@ As regras abaixo são incluídas quando os hashes de suas fontes permanecem vige
 
 ### unidade-escopo-administracao
 
-A administração de unidades exige ROOT. O contexto de unidade para usuário comum exige a associação de proprietário ou membro; a ausência de acesso resulta em rejeição. Fontes products/gastro-oceanica/app/apps/api/src/plugins/gastro-units/units-api.ts:224; products/gastro-oceanica/app/apps/api/src/plugins/gastro-units/units-api.ts:218.
+A administração de unidades exige ROOT. O contexto de unidade para usuário comum exige a associação de proprietário ou membro; a ausência de acesso resulta em rejeição. Fontes products/gastro-oceanica/app/apps/api/src/application/clinic-units.ts:138; products/gastro-oceanica/app/apps/api/src/application/clinic-units.ts:131; products/gastro-oceanica/app/apps/api/src/infrastructure/clinic-units.ts:153.
 
 ### agenda-profissional-servico
 
-A sugestão de agenda verifica serviço ativo do mesmo Grupo, determina a duração pela disponibilidade profissional ou pelo serviço e recusa dados de intervalos inválidos; considera consultas ocupadas e bloqueios ativos durante a janela de busca de 31 dias. Fontes products/gastro-oceanica/app/apps/api/src/gastro-clinic-scheduling.ts:111; products/gastro-oceanica/app/apps/api/src/gastro-clinic-scheduling.ts:130.
+A sugestão de agenda verifica serviço ativo do mesmo Grupo, determina a duração pela disponibilidade profissional ou pelo serviço e recusa dados de intervalos inválidos; considera consultas ocupadas e bloqueios ativos durante a janela de busca de 31 dias. Fontes products/gastro-oceanica/app/apps/api/src/application/clinic-schedule.ts:25; products/gastro-oceanica/app/apps/api/src/application/clinic-schedule.ts:40; products/gastro-oceanica/app/apps/api/src/infrastructure/clinic-schedule.ts:39; products/gastro-oceanica/app/apps/api/src/infrastructure/clinic-schedule.ts:54; products/gastro-oceanica/app/apps/api/src/domain/clinic-schedule.ts:82.
 
 ### dados-clinicos-protegidos
 
-Os antecedentes de saúde têm permissões clínicas próprias de consulta e edição, declaradas separadamente das demais operações do plugin. Os tipos clínicos incluem paciente, atendimento, agenda, cobertura, lista de espera e bloqueios de horário. Fontes products/gastro-oceanica/app/apps/api/src/gastro-clinic.plugin.ts:358; products/gastro-oceanica/app/apps/api/src/gastro-clinic.plugin.ts:720.
+Os antecedentes de saúde têm permissões clínicas próprias de consulta e edição, declaradas separadamente das demais operações do plugin. Os tipos clínicos incluem paciente, atendimento, agenda, cobertura, lista de espera e bloqueios de horário. Fontes products/gastro-oceanica/app/apps/api/src/gastro-clinic.plugin.ts:39; products/gastro-oceanica/app/apps/api/src/gastro-clinic.plugin.ts:370; products/gastro-oceanica/app/apps/api/src/application/gastro-clinic.ts:391; products/gastro-oceanica/app/apps/api/src/domain/gastro-clinic.ts:259.
 
 ### estoque-saldo-e-lotes
 
-Movimentos de estoque exigem quantidade inteira positiva e bloqueiam transacionalmente o produto. A saída não pode exceder o saldo do produto nem o saldo do lote selecionado. O arquivamento do produto exige saldo zero. Fontes products/gastro-oceanica/app/apps/api/src/gastro-inventory.plugin.ts:182; products/gastro-oceanica/app/apps/api/src/gastro-inventory.plugin.ts:218; products/gastro-oceanica/app/apps/api/src/gastro-inventory.plugin.ts:148.
+Movimentos de estoque exigem quantidade inteira positiva e bloqueiam transacionalmente o produto. A saída não pode exceder o saldo do produto nem o saldo do lote selecionado. O arquivamento do produto exige saldo zero. Fontes products/gastro-oceanica/app/apps/api/src/domain/gastro-inventory.ts:62; products/gastro-oceanica/app/apps/api/src/domain/gastro-inventory.ts:86; products/gastro-oceanica/app/apps/api/src/application/gastro-inventory.ts:127; products/gastro-oceanica/app/apps/api/src/application/gastro-inventory.ts:84; products/gastro-oceanica/app/apps/api/src/infrastructure/gastro-inventory.ts:97.
 
 ### liquidacoes-financeiras
 
-O lançamento financeiro é administrativo interno. A liquidação controla a linha sob bloqueio, rejeita valor acima do saldo aberto e registra o movimento com chave de operação, hash da requisição e ator. Fontes products/gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts:516; products/gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts:73.
+O lançamento financeiro é administrativo interno. A liquidação controla a linha sob bloqueio, rejeita valor acima do saldo aberto e registra o movimento com chave de operação, hash da requisição e ator. Fontes products/gastro-oceanica/app/apps/api/src/gastro-finance.plugin.ts:48; products/gastro-oceanica/app/apps/api/src/infrastructure/gastro-finance.ts:429; products/gastro-oceanica/app/apps/api/src/domain/gastro-finance.ts:345; products/gastro-oceanica/app/apps/api/src/infrastructure/gastro-finance.ts:456.
 
 ### relatorios-agenda
 
-O relatório de consultas realizadas agrega estados completed; o relatório de ausências utiliza no_show e agrupamento por paciente. As consultas de relatório trabalham com Grupo não arquivado e intervalo validado. Fontes products/gastro-oceanica/app/apps/api/src/gastro-reports.plugin.ts:100; products/gastro-oceanica/app/apps/api/src/gastro-reports.plugin.ts:104; products/gastro-oceanica/app/apps/api/src/gastro-reports.plugin.ts:394.
+O relatório de consultas realizadas agrega estados completed; o relatório de ausências utiliza no_show e agrupamento por paciente. As consultas de relatório trabalham com Grupo não arquivado e intervalo validado. Fontes products/gastro-oceanica/app/apps/api/src/application/gastro-reports.ts:37; products/gastro-oceanica/app/apps/api/src/application/gastro-reports.ts:51; products/gastro-oceanica/app/apps/api/src/infrastructure/gastro-reports.ts:6; products/gastro-oceanica/app/apps/api/src/domain/gastro-reports.ts:55.
 
 ### grafo-funcional-revisado
 

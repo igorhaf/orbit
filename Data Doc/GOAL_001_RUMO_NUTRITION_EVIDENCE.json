@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "baseline": "main ded17d51 + alterações locais, Core 1.19.311",
+  "capturedAt": "2026-12-21T16:40:54.213754+00:00",
+  "sources": {
+    "products/rumo/app/apps/api/src/domain/rumo-nutrition.ts": "1af6ec4b98d91f25cf8a32b3b1bc45f7f3bcfccf44aa152a37813bf5d5eba359",
+    "products/rumo/app/apps/api/src/ports/rumo-nutrition.ts": "a3460e5992543638b615099ead643d9d75e9ba255ae5b08aa58754790df3baca",
+    "products/rumo/app/apps/api/src/application/rumo-nutrition.ts": "1dc35d75f1fc389a31217f95ef66f44303751f37b60a910868f4cd0f9ef4675f",
+    "products/rumo/app/apps/api/src/infrastructure/rumo-nutrition.ts": "8d52d6a5186e44f9a869c024ab046bd61c4cc264d89f724f6730fc681c1338e6",
+    "products/rumo/app/apps/api/src/plugins/rumo-nutrition-storage.spec.ts": "16b0ca324bd7e7d283ede3bc33680679376adfc403fa79a283f8d082ce27c285",
+    "products/rumo/app/apps/api/src/plugins/rumo-nutrition.spec.ts": "41a50bc82ab7be5c8496d423fd9ed1945e89bba6a062337b42994a88065b25d4",
+    "products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts": "ec9e16e831b35cf9cacb640baa8cb1d76534f4ea9f42f96a53b4ec10fd50595c"
+  },
+  "previousServiceHash": "4be0393948213af93b78306b8ef82bce8bb4dc2aa81fddec299a3e044baa396c",
+  "tests": {
+    "Nutrição, assistente e seleção de ferramentas": {
+      "pass": 49,
+      "fail": 0,
+      "skipped": 0
+    },
+    "Contexto antes e depois em PostgreSQL": {
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "measurement": {
+    "input": "100 refeições com horários distintos, cinco revisões em goals.nutrition e perguntas reiniciadas entre chamadas no banco sintético. Comparação profunda do retorno de queryContext para o mesmo usuário.",
+    "sameResult": true,
+    "sqlCalls": [
+      11,
+      9
+    ],
+    "rowsWithPayloadCiphertext": [
+      106,
+      13
+    ],
+    "rowReductionPercent": 87.74
+  },
+  "commands": [
+    "tsc -p . e ESLint --max-warnings 0 em cópia isolada da API",
+    "../../node_modules/.bin/tsx --test --test-concurrency=1 src/plugins/rumo-assistant*.spec.ts src/plugins/rumo-nutrition*.spec.ts src/plugins/nutrition-engine.spec.ts src/plugins/prompts/assistant-engine.spec.ts"
+  ],
+  "checks": [
+    "Migrações 262 e 263 em schema descartável com dois proprietários sintéticos. Revisões paralelas, perguntas simultâneas, revisão por dependência, exclusão após revogação, isolamento de dados e gravação durante revogação.",
+    "13 refeições no painel, 12 na consulta compacta. Nenhuma revisão histórica carregada no modo compacto."
+  ],
+  "limitations": [
+    "USDA simulado e TACO local. Sem medição de tokens ou latência de provedor. Sem inspeção visual."
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "@orbit/prompts-source",
-  "version": "1.0.55",
+  "version": "1.0.59",
   "private": true,
   "description": "Session, history, deterministic tool selection and provider adapter contracts for Orbit prompts.",
   "files": [
@@ -292,6 +292,54 @@
           "prod",
           "rumo"
         ]
+      },
+      {
+        "source": "src/application/operational-agents.ts",
+        "target": "apps/api/src/application/operational-agents.ts"
+      },
+      {
+        "source": "src/domain/operational-agents.ts",
+        "target": "apps/api/src/domain/operational-agents.ts"
+      },
+      {
+        "source": "src/infrastructure/operational-agents.ts",
+        "target": "apps/api/src/infrastructure/operational-agents.ts"
+      },
+      {
+        "source": "src/ports/operational-agents.ts",
+        "target": "apps/api/src/ports/operational-agents.ts"
+      },
+      {
+        "source": "src/infrastructure/prompt-session-material.spec.ts",
+        "target": "apps/api/src/infrastructure/prompt-session-material.spec.ts"
+      },
+      {
+        "source": "src/infrastructure/prompt-session-material.ts",
+        "target": "apps/api/src/infrastructure/prompt-session-material.ts"
+      },
+      {
+        "source": "src/application/prompt-session.spec.ts",
+        "target": "apps/api/src/application/prompt-session.spec.ts"
+      },
+      {
+        "source": "src/application/prompt-session.ts",
+        "target": "apps/api/src/application/prompt-session.ts"
+      },
+      {
+        "source": "src/domain/prompt-session.ts",
+        "target": "apps/api/src/domain/prompt-session.ts"
+      },
+      {
+        "source": "src/infrastructure/prompt-session.integration.spec.ts",
+        "target": "apps/api/src/infrastructure/prompt-session.integration.spec.ts"
+      },
+      {
+        "source": "src/infrastructure/prompt-session.ts",
+        "target": "apps/api/src/infrastructure/prompt-session.ts"
+      },
+      {
+        "source": "src/ports/prompt-session.ts",
+        "target": "apps/api/src/ports/prompt-session.ts"
       }
     ]
   }

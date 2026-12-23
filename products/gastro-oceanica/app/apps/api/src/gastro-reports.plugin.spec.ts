@@ -8,7 +8,7 @@ const record = (id: string, kind: string, title: string, payload: Record<string,
   ({ id, workspace_id: workspaceId, kind, title, payload, state });
 
 type FixtureRow = { id: string; appointment_at?: string; state?: string; registered_on?: string; patient_id?: string };
-function fixture(options: { rows?: FixtureRow[]; queryResults?: FixtureRow[][]; details?: Record<string, ReturnType<typeof record>>; denied?: string[]; enabled?: boolean; permissionDeniedAt?: number; clinicRead?: boolean } = {}) {
+function fixture(options: { rows?: FixtureRow[]; queryResults?: FixtureRow[][]; details?: Record<string, ReturnType<typeof record>>; denied?: string[]; enabled?: boolean; permissionDeniedAt?: number; clinicRead?: boolean; checkClinic?: () => boolean } = {}) {
   const calls: Array<{ sql: string; values: unknown[] }> = [];
   const permissions: unknown[][] = [];
   const db = {
@@ -16,7 +16,7 @@ function fixture(options: { rows?: FixtureRow[]; queryResults?: FixtureRow[][]; 
     query: async (sql: string, values: unknown[]) => { const index = calls.length; calls.push({ sql, values }); return options.queryResults?.[index] || options.rows || []; },
   };
   let checks = 0;
-  const access = { require: async (...args: unknown[]) => { permissions.push(args); checks += 1; if (options.permissionDeniedAt === checks) throw new HttpException('denied', 403); }, has: async () => options.clinicRead !== false };
+  const access = { require: async (...args: unknown[]) => { permissions.push(args); checks += 1; if (options.permissionDeniedAt === checks) throw new HttpException('denied', 403); }, has: async () => options.checkClinic?.() ?? (options.clinicRead !== false) };
   const plugins = { isEnabled: () => options.enabled !== false };
   const records = { detail: async (_plugin: string, id: string) => {
     if (options.denied?.includes(id)) throw new HttpException('denied', 403);
@@ -352,4 +352,38 @@ test('workspace report permission is required before querying and checked again 
     details: { 'appointment-a': record('appointment-a', 'appointment', 'Do not return', { starts_at: '2026-11-20T13:00:00.000Z', service_id: null }, 'completed') },
   });
   await assert.rejects(deniedBeforeReturn.service.completedAppointments(workspace, 'actor', '2026-11-01', '2026-11-30', 'service'), /denied/);
+});
+
+test('clinical fields require permission through the end of indication and agenda reads', async () => {
+  const indication = fixture({ permissionDeniedAt: 4 });
+  await assert.rejects(indication.service.patientsByIndication(workspace, 'actor', '2026-11-01', '2026-11-30'), /denied/);
+  let checks = 0;
+  const agenda = fixture({ checkClinic: () => ++checks === 1 });
+  const result = await agenda.service.agendaOverview(workspace, 'actor', '2026-11-20T03:00:00.000Z', '2026-11-21T03:00:00.000Z');
+  assert.equal(checks, 2);
+  assert.equal(result.distributions.age_bands, null);
+  assert.equal(result.distributions.age_as_of_utc, null);
+  assert.equal(result.distributions.suppressed_age_bands, false);
+});
+
+test('professional lookup bounds concurrent detail reads and excludes foreign professionals', async () => {
+  const rows = Array.from({ length: 45 }, (_, i) => ({ id: String(i) }));
+  let active = 0;
+  let maximum = 0;
+  const records = { detail: async (_plugin: string, id: string) => {
+    active++;
+    maximum = Math.max(maximum, active);
+    await new Promise<void>(resolve => setImmediate(resolve));
+    active--;
+    return record(id, 'professional', 'Nome ' + id, {}, 'active', id === '44' ? 'foreign' : workspace);
+  } };
+  const service = new GastroReportsService(
+    { one: async () => ({ id: workspace }), query: async () => rows } as never,
+    { require: async () => undefined } as never,
+    { isEnabled: () => true } as never, records as never,
+  );
+  const options = await service.professionalOptions(workspace, 'actor');
+  assert.equal(maximum, 20);
+  assert.equal(options.length, 44);
+  assert.ok(options.every(item => item.id !== '44'));
 });

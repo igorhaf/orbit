@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "rumo",
   "directory": "Data Doc/Functional Catalog/rumo",
-  "sourceCommit": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
-  "coreSourceVersion": "1.19.304",
+  "sourceCommit": "ded17d517cd657ca6363ebf0a7b045757d89a8fc",
+  "coreSourceVersion": "1.19.317",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -3033,8 +3033,8 @@
       "contributions": {},
       "source": {
         "path": "products/rumo/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts",
-        "line": 10,
-        "sha256": "1261d8a6d9462be309a32d279854154776b6933420e56e070380509108ba941f"
+        "line": 6,
+        "sha256": "da7c3400c7b5675c9c7fca42bcd6f02f0e3f52e4d4d5836466b53ac5143b725b"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -3474,8 +3474,8 @@
       },
       "source": {
         "path": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
-        "line": 386,
-        "sha256": "57f0e5e7ccaf91d595744370ce7a712328cc3e790eb87fc8c3b717571e5692fe"
+        "line": 132,
+        "sha256": "ca3d70422ecc38cf274fe2094cad34898086d7aa04c12565bf06b0d5e1654b5b"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -5668,15 +5668,15 @@
       "statement": "A consulta nutricional sem consentimento ativo devolve coleções vazias. Escritas verificam autorização e consentimento do proprietário. Concessão e revogação de consentimento mantêm política versionada e auditoria.",
       "sources": [
         {
-          "path": "products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts",
-          "line": 55,
-          "sha256": "4be0393948213af93b78306b8ef82bce8bb4dc2aa81fddec299a3e044baa396c",
+          "path": "products/rumo/app/apps/api/src/application/rumo-nutrition.ts",
+          "line": 28,
+          "sha256": "1dc35d75f1fc389a31217f95ef66f44303751f37b60a910868f4cd0f9ef4675f",
           "status": "current"
         },
         {
-          "path": "products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts",
-          "line": 99,
-          "sha256": "4be0393948213af93b78306b8ef82bce8bb4dc2aa81fddec299a3e044baa396c",
+          "path": "products/rumo/app/apps/api/src/infrastructure/rumo-nutrition.ts",
+          "line": 202,
+          "sha256": "8d52d6a5186e44f9a869c024ab046bd61c4cc264d89f724f6730fc681c1338e6",
           "status": "current"
         }
       ],
@@ -5691,21 +5691,21 @@
       "statement": "A configuração financeira pertence ao proprietário e guarda credenciais cifradas. A classificação de transação é vinculada ao proprietário e identificador de item e transação. O agente financeiro é consultivo e recebe resultados autorizados das ferramentas.",
       "sources": [
         {
-          "path": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
-          "line": 49,
-          "sha256": "57f0e5e7ccaf91d595744370ce7a712328cc3e790eb87fc8c3b717571e5692fe",
+          "path": "products/rumo/app/apps/api/src/infrastructure/rumo-finance.ts",
+          "line": 98,
+          "sha256": "e02e00ee6f0d4ea8c3d7c35d52c3efc027a4e42700c54d3ff0aa3044a617f24f",
           "status": "current"
         },
         {
-          "path": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
-          "line": 274,
-          "sha256": "57f0e5e7ccaf91d595744370ce7a712328cc3e790eb87fc8c3b717571e5692fe",
+          "path": "products/rumo/app/apps/api/src/infrastructure/rumo-finance.ts",
+          "line": 323,
+          "sha256": "e02e00ee6f0d4ea8c3d7c35d52c3efc027a4e42700c54d3ff0aa3044a617f24f",
           "status": "current"
         },
         {
-          "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
-          "line": 195,
-          "sha256": "d2bcf3111be1d7f5104ec7e6e17b8bd59346f38ef583c631dd601d045314cf37",
+          "path": "products/rumo/app/apps/api/src/domain/rumo-assistant.ts",
+          "line": 43,
+          "sha256": "d46c5cb3c234e2ea295f5ca061668b0e9ff9da615780aeb06552617fd5f8c88c",
           "status": "current"
         }
       ],
@@ -5740,7 +5740,7 @@
         {
           "path": "packages/orbit-observability/src/integration-observation-collector.ts",
           "line": 21,
-          "sha256": "210077fb2a36232be3abb1e9665483e49a916c77bea21ad70f87b8536260d915",
+          "sha256": "670c58dac2dbdbec223175b97469cbe66eaf617d2667db1bba1f0100d46b4de8",
           "status": "current"
         },
         {
@@ -5762,14 +5762,14 @@
       "sources": [
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts",
-          "line": 22,
-          "sha256": "d1a539db05275a2767cc3fc95eec297c40ae54df165498ded90a70932a6cfaff",
+          "line": 21,
+          "sha256": "5be44342b659bfcf07620d482c0847c007f03b61dd4efd90bba3943a2835e23d",
           "status": "current"
         },
         {
           "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts",
-          "line": 24,
-          "sha256": "d1a539db05275a2767cc3fc95eec297c40ae54df165498ded90a70932a6cfaff",
+          "line": 23,
+          "sha256": "5be44342b659bfcf07620d482c0847c007f03b61dd4efd90bba3943a2835e23d",
           "status": "current"
         }
       ],
@@ -5784,15 +5784,27 @@
       "statement": "O serviço organiza produtos e anúncios por proprietário e disponibiliza observações de preço com agregados regionais, incluindo mínimo, mediana e máximo. A prontidão de publicação é uma operação específica do anúncio.",
       "sources": [
         {
-          "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.service.ts",
-          "line": 54,
-          "sha256": "b22af6cd0ea99a9826a78376e4d3ee9d2eb29383699851f52b77ac288e6539eb",
+          "path": "products/rumo/app/apps/api/src/application/rumo-olx-catalog.ts",
+          "line": 81,
+          "sha256": "5cc0a5ce175b13a537e531923e8690bb10893328beb4c90a651cb151745717ed",
           "status": "current"
         },
         {
-          "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.service.ts",
-          "line": 103,
-          "sha256": "b22af6cd0ea99a9826a78376e4d3ee9d2eb29383699851f52b77ac288e6539eb",
+          "path": "products/rumo/app/apps/api/src/infrastructure/rumo-olx-catalog.ts",
+          "line": 75,
+          "sha256": "9cb7928fe20f985d6b2d32e4f66bd73a0091a71d4ee4c4b0a4c97b415efac126",
+          "status": "current"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/infrastructure/rumo-olx-catalog.ts",
+          "line": 190,
+          "sha256": "9cb7928fe20f985d6b2d32e4f66bd73a0091a71d4ee4c4b0a4c97b415efac126",
+          "status": "current"
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/domain/rumo-olx-catalog.ts",
+          "line": 142,
+          "sha256": "f6d3033f227f92493b1172a0a08d848a6d07dd8531239091749e7a857f57b9a2",
           "status": "current"
         }
       ],
@@ -5808,21 +5820,21 @@
       "statement": "As conversas nutricionais e financeiras usam envelopes protegidos por campo. A sessão do assistente e o acesso ao agente especializado são autorizados antes de disponibilizar as ferramentas apropriadas.",
       "sources": [
         {
-          "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
-          "line": 42,
-          "sha256": "d2bcf3111be1d7f5104ec7e6e17b8bd59346f38ef583c631dd601d045314cf37",
+          "path": "products/rumo/app/apps/api/src/infrastructure/rumo-assistant.ts",
+          "line": 12,
+          "sha256": "0fde2dbf4f1b2197a9c3597ef75f2acf6c98d7c2a49458cda2a0dcab3185ec0a",
           "status": "current"
         },
         {
-          "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
-          "line": 44,
-          "sha256": "d2bcf3111be1d7f5104ec7e6e17b8bd59346f38ef583c631dd601d045314cf37",
+          "path": "products/rumo/app/apps/api/src/infrastructure/rumo-assistant.ts",
+          "line": 28,
+          "sha256": "0fde2dbf4f1b2197a9c3597ef75f2acf6c98d7c2a49458cda2a0dcab3185ec0a",
           "status": "current"
         },
         {
-          "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts",
-          "line": 146,
-          "sha256": "d2bcf3111be1d7f5104ec7e6e17b8bd59346f38ef583c631dd601d045314cf37",
+          "path": "products/rumo/app/apps/api/src/application/rumo-assistant.ts",
+          "line": 106,
+          "sha256": "fc7001b2d45becbe32dc3271587f622a5925983a5c84e428cce63c53f7eb04c0",
           "status": "current"
         }
       ],
@@ -5915,7 +5927,7 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 216,
-          "sha256": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b",
+          "sha256": "4a97f57bdf935d69c746384f9aa4a37024a52161675f93d01c96526dd9434412",
           "status": "current"
         },
         {
@@ -6021,8 +6033,8 @@
       "sources": [
         {
           "path": "packages/orbit-core/src/orbit-architecture-prompt.ts",
-          "line": 87,
-          "sha256": "04d92e703010c19134db8899411831865995781d8e42331fc0355da3a9ff1b69",
+          "line": 88,
+          "sha256": "9a11bad740b9ba3f68a51727c3ebfaacf67cb1a805fc9107ee17380a6503c4f4",
           "status": "current"
         },
         {
@@ -6110,6 +6122,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "cb2bb8d6fbf75774b8d7c682668f2dbb77f17ffc0f8d8c74346f33297ee52470",
-  "capturedAt": "2026-12-21T10:31:30.382Z"
+  "fingerprint": "f6cfc3bb759bf32054c32a02a7649548074e3e27c34fdd09579d1fff33ba6e34",
+  "capturedAt": "2026-12-22T13:23:49.749Z"
 }

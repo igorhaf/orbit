@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "baseline": "main ded17d51 + alterações locais, Core 1.19.316",
+  "capturedAt": "2026-12-22T13:20:16.386010+00:00",
+  "sources": {
+    "packages/orbit-core/src/execution/knowledge-record-host.ts": "f9c7d5a69e3fcee110ba5afd71b5e7e940191ccc96e3794028e9aa676fadb8eb",
+    "packages/orbit-core/src/execution/knowledge-host.spec.ts": "fd805ad3430691c9e95d483fe8a088f138e3ada66c7507e728ff4f5d3776cc8d",
+    "packages/orbit-core/src/execution/context-registry.spec.ts": "764b430f30982bc9b2d81da95862c5f02c2c90a24fe159b30d32043bbfb12287"
+  },
+  "tests": {
+    "forge": {
+      "pass": 91,
+      "fail": 0,
+      "skipped": 2
+    },
+    "workspace": {
+      "pass": 77,
+      "fail": 0,
+      "skipped": 4
+    },
+    "rumo": {
+      "pass": 72,
+      "fail": 0,
+      "skipped": 9
+    },
+    "gastro-oceanica": {
+      "pass": 72,
+      "fail": 0,
+      "skipped": 9
+    }
+  },
+  "commands": [
+    "tsx --test --test-concurrency=1 src/execution/{context-bridge-host,context-registry,execution,knowledge-bridge,knowledge-host,execution.integration}.spec.ts por API com PostgreSQL temporário",
+    "node tools/orbit/cli.mjs catalog --functional --verify",
+    "node tools/orbit/cli.mjs shared check"
+  ],
+  "regression": "O retorno HTTP 400 no salvamento da configuração no Workspace foi reproduzido ao ler shared/deterministic-efficiency. Havia 45 de 151 revisões com mais de 64.000 bytes. A verificação de caminho usava o limite de arquivo comum antes do limite de registro estruturado. A cópia corrigida leu a revisão 151. O salvamento na mesma faceta foi aceito.",
+  "limits": {
+    "recordBytes": 1000000,
+    "historyBytes": 16000000,
+    "historyFiles": 4096,
+    "ordinaryBytes": 64000
+  },
+  "changedCatalogKeys": {
+    "dev": [
+      "coreSourceVersion",
+      "rules",
+      "fingerprint",
+      "capturedAt"
+    ],
+    "rumo": [
+      "coreSourceVersion",
+      "fingerprint",
+      "capturedAt"
+    ],
+    "prod": [
+      "coreSourceVersion",
+      "rules",
+      "fingerprint",
+      "capturedAt"
+    ],
+    "gastro-oceanica": [
+      "coreSourceVersion",
+      "fingerprint",
+      "capturedAt"
+    ]
+  },
+  "impact": {
+    "summary": {
+      "analyzedFiles": 3,
+      "unavailableFiles": 0,
+      "changedSymbols": 10,
+      "contractChanges": 0,
+      "implementationChanges": 10,
+      "behavioralChanges": 10,
+      "behaviorUnclassified": 0,
+      "behaviorCategories": {
+        "conditions": 5,
+        "returns": 2,
+        "errors": 0,
+        "calls": 5,
+        "assignments": 6,
+        "asyncControl": 4,
+        "initializers": 0,
+        "moduleBindings": 1
+      },
+      "migrations": 0,
+      "semanticAnalysis": {
+        "proved": 0,
+        "equivalent": 0,
+        "expanded": 0,
+        "narrowed": 0,
+        "mixed": 0,
+        "outputChanged": 0,
+        "reviewRequired": 10,
+        "guardProofs": 0,
+        "scopedBodyProofs": 0,
+        "signatureOnlyReviews": 0,
+        "signatureReviewRequired": 0,
+        "partitionCases": 0,
+        "evaluatedCases": 0,
+        "reviewGroups": 10,
+        "avoidedReviews": 0,
+        "relocationGroups": 0,
+        "relocationReviewSites": 0,
+        "relocationBasis": {
+          "exact-named-declaration": 0,
+          "exact-member-declaration": 0,
+          "identical-named-body": 0,
+          "identical-member-body": 0
+        },
+        "bindingCandidatesObserved": 0,
+        "moduleTargets": {
+          "relativeAliases": 0,
+          "sourceSites": 0,
+          "destinationSites": 0,
+          "resolvedSites": 0,
+          "ambiguousSites": 0,
+          "unavailableSites": 0,
+          "limitedSites": 0,
+          "namedReexportSites": 0,
+          "reexportCycleSites": 0,
+          "reexportLimitedSites": 0,
+          "changedOriginAliases": 0,
+          "directExportSites": 0,
+          "unconfirmedExportSites": 0,
+          "identicalContentAliases": 0,
+          "changedContentAliases": 0,
+          "mixedContentAliases": 0,
+          "unresolvedAliases": 0,
+          "sameSpecifierChangedContentAliases": 0,
+          "physicalTargetsRead": 0,
+          "reexportTargetsRead": 0,
+          "uniqueTargetContents": 0,
+          "reusedTargetContents": 0
+        },
+        "parsedPairs": 3,
+        "reusedPairs": 0
+      }
+    },
+    "selection": {
+      "unit": [
+        "forge/app/apps/api/src/execution/context-bridge-host.spec.ts",
+        "forge/app/apps/api/src/execution/context-registry.spec.ts",
+        "forge/app/apps/api/src/execution/execution.spec.ts",
+        "forge/app/apps/api/src/execution/knowledge-bridge.spec.ts",
+        "forge/app/apps/api/src/execution/knowledge-host.spec.ts",
+        "workspace/app/apps/api/src/execution/context-bridge-host.spec.ts",
+        "workspace/app/apps/api/src/execution/context-registry.spec.ts",
+        "workspace/app/apps/api/src/execution/execution.spec.ts",
+        "workspace/app/apps/api/src/execution/knowledge-bridge.spec.ts",
+        "workspace/app/apps/api/src/execution/knowledge-host.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/context-bridge-host.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/context-registry.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/execution.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/knowledge-bridge.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/knowledge-host.spec.ts",
+        "products/rumo/app/apps/api/src/execution/context-bridge-host.spec.ts",
+        "products/rumo/app/apps/api/src/execution/context-registry.spec.ts",
+        "products/rumo/app/apps/api/src/execution/execution.spec.ts",
+        "products/rumo/app/apps/api/src/execution/knowledge-bridge.spec.ts",
+        "products/rumo/app/apps/api/src/execution/knowledge-host.spec.ts"
+      ],
+      "integration": [
+        "forge/app/apps/api/src/execution/execution.integration.spec.ts",
+        "workspace/app/apps/api/src/execution/execution.integration.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/execution/execution.integration.spec.ts",
+        "products/rumo/app/apps/api/src/execution/execution.integration.spec.ts"
+      ],
+      "browser": [],
+      "tooling": []
+    },
+    "telemetry": "recorded"
+  },
+  "retries": [
+    "O teste de histórico falhou antes da correção. O cenário corrigido confirma o limite normal, a seleção de afirmações revisadas e a rejeição de histórico acima do limite por arquivo.",
+    "Na primeira matriz ocorreram 15 falhas no Rumo e 15 no Gastro porque a preparação do teste selecionava recursos de desenvolvimento proibidos nesses ambientes. O Core 1.19.316 exercita as restrições específicas no teste, sem alterar permissões de execução."
+  ],
+  "limitations": [
+    "Os testes de integração usam bancos temporários. Os testes exclusivos de execução local, de coordenação ou de restrição de produto são omitidos onde o papel não se aplica."
+  ]
+}

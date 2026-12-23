@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Checkpoint GOAL 003 V3",
+  "type": "object",
+  "required": [
+    "goal",
+    "status",
+    "model",
+    "effort",
+    "baseline",
+    "report",
+    "evidence",
+    "tests",
+    "files",
+    "blockers",
+    "next",
+    "return_to",
+    "revision",
+    "contract_sha256",
+    "input_fingerprint"
+  ],
+  "properties": {
+    "goal": {
+      "type": "string",
+      "pattern": "^(P(0[1-9]|1[0-6])|G(0[1-9]|[12][0-9]|3[0-5]))$"
+    },
+    "status": {
+      "enum": [
+        "validado",
+        "reutilizado_validado",
+        "bloqueado",
+        "parcial",
+        "nao_iniciado"
+      ]
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "effort": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "baseline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "repository",
+          "commit",
+          "environment"
+        ],
+        "properties": {
+          "repository": {
+            "type": "string"
+          },
+          "commit": {
+            "type": "string"
+          },
+          "environment": {
+            "type": "string"
+          },
+          "tag": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "report": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "blocked",
+              "deferred_to_owner",
+              "not_applicable"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "real",
+              "fixture",
+              "static",
+              "simulated",
+              "not_run"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "cause",
+          "scope",
+          "resume_condition",
+          "kind",
+          "evidence"
+        ],
+        "properties": {
+          "cause": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resume_condition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "external",
+              "local",
+              "dependency",
+              "authorization"
+            ]
+          }
+        }
+      }
+    },
+    "next": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "return_to": {
+      "type": "object",
+      "required": [
+        "file",
+        "model",
+        "effort"
+      ],
+      "properties": {
+        "file": {
+          "const": "GOAL_003_PRINCIPAL.md"
+        },
+        "model": {
+          "const": "GPT-6 Luna"
+        },
+        "effort": {
+          "const": "High"
+        }
+      }
+    },
+    "branch_release": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "usage": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "measured",
+            "estimated",
+            "unavailable"
+          ]
+        },
+        "uncached": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "cached": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "output": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "credits": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "escalation_approved": {
+      "type": "boolean"
+    },
+    "escalation_reason": {
+      "type": "string"
+    },
+    "revision": {
+      "const": "2026-12-23"
+    },
+    "contract_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "input_fingerprint": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reused_from": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

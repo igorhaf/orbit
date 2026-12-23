@@ -65,3 +65,10 @@ test('public OLX webhook validates plugin, source IP, rate limit and secret befo
   assert.equal(ingested,1);
  } finally {if(previous===undefined)delete process.env.RUMO_OLX_WEBHOOK_SOURCE_IPS;else process.env.RUMO_OLX_WEBHOOK_SOURCE_IPS=previous}
 });
+
+test('rejects coerced availability and repeated image UUIDs before persistence', () => {
+  const image = 'abcdefab-1234-4567-8abc-123456789abc';
+  assert.throws(() => validateProduct({ availability: ['sold'] }, false), /Disponibilidade/);
+  assert.throws(() => validateListing({ selected_image_ids: [image, image.toUpperCase()] }, false), /imagens/);
+  assert.deepEqual(validateListing({ selected_image_ids: [image] }, false), { selected_image_ids: [image] });
+});

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "baseline": "main ded17d51 + alterações locais, Core 1.19.313",
+  "capturedAt": "2026-12-21T17:31:55.973517+00:00",
+  "sources": {
+    "packages/orbit-core/src/git/git.plugin.ts": "596d68a27b5d4a7e59a32121a306e3534156e3a53736feb818b12dceea302b8a",
+    "packages/orbit-core/src/git/pipeline.ts": "15b93be45831fc20d976c87661b559d1276a3d65d8c4457a959081d822d57b37",
+    "packages/orbit-core/src/ports/git-store.ts": "33d19d53dc7647aa96bc2f484f0f2913bd0db0bbf6f2a0a25c71c8265f296109",
+    "packages/orbit-core/src/application/git-project.ts": "beff291378b944b1f7a6baa8bc3ecc921d679a901ef32a7aab8805fa98f1a255",
+    "packages/orbit-core/src/infrastructure/git-store.ts": "7a82c846ececffe62760bf65e00fecd442fdd87049dc371f40c9dad66bce850f"
+  },
+  "tests": {
+    "forge": {
+      "pass": 19,
+      "fail": 0,
+      "skipped": 0
+    },
+    "workspace": {
+      "pass": 19,
+      "fail": 0,
+      "skipped": 0
+    },
+    "products/rumo": {
+      "pass": 19,
+      "fail": 0,
+      "skipped": 0
+    },
+    "products/gastro-oceanica": {
+      "pass": 19,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "commands": [
+    "tsx --test --test-concurrency=1 src/git/*.spec.ts em cada API com PostgreSQL temporário",
+    "tsc -p . e ESLint --max-warnings 0 em cópia isolada"
+  ],
+  "checks": [
+    "SHA-256 dos cinco arquivos nas quatro projeções",
+    "19 casos antes e depois da extração. As falhas iniciais de configuração do ensaio foram corrigidas usando chave efêmera, raiz de projeto e tsconfig da cópia.",
+    "51 chamadas de persistência passaram a 48 métodos de contrato. A integração gerenciada continua com o controle de escrita próprio."
+  ],
+  "limitations": [
+    "As suítes repetem casos nas projeções. Pipelines externos simulados e repositórios locais descartáveis."
+  ]
+}

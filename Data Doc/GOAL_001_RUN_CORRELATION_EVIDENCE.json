@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T14:40:21.212442+00:00",
+  "git": "main ded17d51 + alterações locais",
+  "sources": {
+    "tools/orbit/architecture-run.mjs": "dee2378e99810ae94658c6e2cf9dd426376c6b567a2426f27fc5a033383054f8",
+    "tools/orbit/architecture/check-goal-coverage.mjs": "2ec37562bf08dd87a75d5739b0541431e73914ead0c9dd84ef81636d7ad85d59",
+    "tools/orbit/architecture/integrated-evidence.mjs": "6072378a8feb1ef72615dee581119cd661ad5d1418157ca829ccb4605f2fc08b",
+    "tools/orbit/architecture/integrated-evidence.test.mjs": "5abe68e5c0197c895a5f02b23d044ea1771438b2388a0c777f5502c158ecfe5e",
+    "Data Doc/GOAL_001_INTEGRATED_RUN_RECEIPT.json": "a56ad0f34f17530b1b4fb5a03517040dff34a82b1c16ea08fffeedb03ada1579",
+    "Data Doc/GOAL_001_INTEGRATED_RUN_EVIDENCE.json": "53972842b2528e58602aa420879b5e2c46dd7b56f97dfbbc81d9a4894f87ee7b",
+    "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json": "59bfec837b5b04056f1c17aa0e991157db1256a1a4d71d438d396f5604bf57ee"
+  },
+  "tests": {
+    "integrated": {
+      "pass": 17,
+      "fail": 0,
+      "skipped": 0
+    },
+    "cli": {
+      "pass": 36,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "proof": {
+    "deterministicRunId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+    "linkedEvents": 7,
+    "workspaceEvents": 24,
+    "assistedRunId": "5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+    "assistedStatus": "PARCIAL",
+    "liveBindingsVerified": true
+  },
+  "command": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
+  "limits": [
+    "Somente vínculos das execuções foram consultados no Forge. As observações históricas do Workspace não foram recapturadas.",
+    "Nenhuma chamada de provedor ou teste de escalonamento induzido. Os recibos não são intercambiáveis."
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "technicalPlan": {
+    "current": 26,
+    "stale": 3,
+    "sourceReferences": 5,
+    "uniqueReviewGroups": 2,
+    "avoidedRepeatedSourceReviews": 3,
+    "unavailableGroups": 0
+  },
+  "status": "reconciled",
+  "functional": [
+    {
+      "runtime": "dev",
+      "path": "Data Doc/Knowledge Records/dev/functional-catalog/8b4586fcfe5cedeaf5a8274dcefee0b5011c82fbe0c054db16be8df3c7c30000.json",
+      "revision": 109,
+      "digest": "8b4586fcfe5cedeaf5a8274dcefee0b5011c82fbe0c054db16be8df3c7c30000",
+      "sources": 99,
+      "context": 1
+    },
+    {
+      "runtime": "prod",
+      "path": "Data Doc/Knowledge Records/prod/functional-catalog/f7f080855c4373bf2a2926ce454e6e7266e6d8eea30922d53fc4eb52c2d4fad2.json",
+      "revision": 115,
+      "digest": "f7f080855c4373bf2a2926ce454e6e7266e6d8eea30922d53fc4eb52c2d4fad2",
+      "sources": 85,
+      "context": 5
+    }
+  ],
+  "technical": [
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 98,
+      "digest": "b16435dadf72be6a47d2c7156aea4255ce60b1ef538f5c0951a148fcee778cd7",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/b16435dadf72be6a47d2c7156aea4255ce60b1ef538f5c0951a148fcee778cd7.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 122,
+      "digest": "15cee86f8f8f35a1f689f2a6003461cf553c94259e7eaab9be36f0d2a75667d6",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/15cee86f8f8f35a1f689f2a6003461cf553c94259e7eaab9be36f0d2a75667d6.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/structural-diff",
+      "revision": 75,
+      "digest": "94fa38b557c0a2c4844fa9c66fe517d3d75759649f4ccb5e3ca506356ff592e6",
+      "path": "Data Doc/Knowledge Records/shared/structural-diff/94fa38b557c0a2c4844fa9c66fe517d3d75759649f4ccb5e3ca506356ff592e6.json",
+      "status": "reviewed"
+    }
+  ],
+  "finalPlan": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  }
+}

@@ -3648,6 +3648,23 @@
           "targetSha256": "cbec4e0d32fc62e10e3d413697f335819d150fcf334bc6b26c38564a091c0f53"
         }
       ]
+    },
+    {
+      "schemaVersion": 1,
+      "baseRuntime": "prod",
+      "sourceApp": "workspace/app",
+      "sourceSnapshotSha256": "b864edd2e6ecc1b110be3ff3ba9ab212dd21f8f0031aabf29f694eee03eb10e6",
+      "reason": "No Core 1.19.314, os dois testes de efeitos usam o adaptador transacional. Gastro mantém o teste adicional que verifica autorização e isolamento por espaço no filtro de documentos relacionados a pacientes. Foram aprovados os 46 testes do Gastro e 45 da base.",
+      "recordedAt": "2026-12-21T17:37:42.125Z",
+      "files": [
+        {
+          "path": "apps/api/src/plugins/records/records.spec.ts",
+          "baselineSha256": "9b653c1f76ce5e699a355096c078b0ec14ec47a2fada1a08ef56bf48bdf9907e",
+          "baselineStatus": "captured",
+          "sourceSha256": "519cffdabd6d1c004eaf2737c83af9380a01a60623dd131da8b0ab08177a14d1",
+          "targetSha256": "23277716fe8b3ef3c813393576c9f93287fd6723447b7c122986a6ee7cac77d6"
+        }
+      ]
     }
   ]
 }

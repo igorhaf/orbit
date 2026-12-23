@@ -353,3 +353,32 @@ test('project preparation and revalidation use the injected record access contra
   material='Changed injected reference';await assert.rejects(()=>revalidateKnowledgeCandidates(f.options,catalog),/corpus.*mudou/);
  }finally{await f.cleanup();}
 });
+
+test('reviewed history has its own byte limit while ordinary context stays bounded',async()=>{
+ const f=await fixture('knowledge_retrieval:\n  records: [shared/agenda]\n');
+ try{
+  const directory=join(f.root,knowledgeRecordContract.recordDirectory('shared','agenda'));
+  await mkdir(directory,{recursive:true});
+  const path='docs/reference.md';
+  const record=knowledgeRecordContract.buildKnowledgeRecord({runtime:'shared',key:'agenda',category:'engineering',
+   delivery:{milestone:'fixture',receipt:'x'.repeat(65_000)},baseline:{},
+   sources:[{path,hash:hashContextText(await readFile(join(f.root,path),'utf8'))}],context:[],
+   statements:['Calendário revisado.']},undefined,'2026-12-17T00:00:00Z');
+  const raw=JSON.stringify(record,null,2)+'\n',file=join(directory,record.digest+'.json');
+  assert.ok(Buffer.byteLength(raw)>64_000);
+  await writeFile(file,raw);
+  const current=await knowledgeRecordAccess.readCurrentKnowledgeRecord(f.root,'shared/agenda',orbitContextRuntime);
+  assert.equal(current?.record.digest,record.digest);
+  assert.match(current!.text,/Calendário revisado/);
+  assert.doesNotMatch(current!.text,/xxxx/);
+  const catalog=await prepareKnowledgeCandidates(f.options);
+  const candidate=catalog.candidates.find(item=>item.source.logicalPath===current!.path);
+  assert.ok(candidate);assert.doesNotMatch(candidate.text,/xxxx/);
+  await f.projects.revalidateSelection(f.project,"actor",[candidate.source],{workspaceId:"workspace"});
+  await assert.rejects(()=>f.projects.fileSource(f.project,current!.path,"actor",{}, {type:"knowledge_record"}),/64 KB/);
+  await writeFile(join(f.root,'docs/large.md'),raw);
+  await assert.rejects(()=>knowledgeRecordAccess.readScopedKnowledgeResource(f.root,'docs/large.md',orbitContextRuntime),/64 KB/);
+  await writeFile(file,raw.padEnd(1_000_001));
+  await assert.rejects(()=>knowledgeRecordAccess.readCurrentKnowledgeRecord(f.root,'shared/agenda',orbitContextRuntime),/limite de leitura/);
+ }finally{await f.cleanup()}
+});

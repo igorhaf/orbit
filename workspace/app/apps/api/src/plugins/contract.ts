@@ -255,7 +255,7 @@ export type PluginContribution = {
   profileSimulationExamples?: (context: ProfileSimulationExampleContext) => readonly ProfileSimulationExample[];
  boardCreators?:Array<{id:string;name:string;href:string;permission:string}>;
   /** Opt-in native collaboration, with sensitive title references checked per user. */
-  recordCards?:Array<{kind:string;label:string;description?:string;href?:string;recordParam?:string;board?:RecordBoardDefinition;titleReference?:{plugin:string;idField:string;revisionField:string;titleField:string}}>;
+  recordCards?:Array<{projectEnvironmentId?:string;kind:string;label:string;description?:string;href?:string;recordParam?:string;board?:RecordBoardDefinition;titleReference?:{plugin:string;idField:string;revisionField:string;titleField:string}}>;
 
   /** Domain adapters expose a board backed by their existing authorized records. */
   processBoards?: Array<{id:string;name:string;href:string;permission:string}>;

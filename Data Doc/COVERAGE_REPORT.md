@@ -87970,3 +87970,153 @@ O inventário de 5.609 nós tem 72 ocorrências em 36 grupos a revisar, antes 77
 A primeira validação foi invalidada pela atualização das referências de composição. Após estabilizar as fontes, o Core registrou 614 aprovações, 0 falhas e 4 casos omitidos que passaram separadamente. As suítes focadas tiveram 218 aprovações, nenhuma falha e uma omissão por ser específica de produtos fora da engenharia. Nas quatro APIs compiladas, a porta aponta para o serviço existente e as verificações com dependências simuladas permitiram leitura e negaram escrita. DSR V83 alinhado e 29 registros atuais. Sem teste visual ou chamada real do catálogo remoto.
 
 Ver `GOAL_001_CARD_LAYOUT_LAYERS_EVIDENCE.json`, `GOAL_001_CARD_LAYOUT_LAYERS_ACTIVATION.json` e `GOAL_001_CARD_LAYOUT_LAYERS_KR_RECEIPT.json`.
+
+## 2026-12-21 — Goal 001 · Agentes operacionais em camadas
+
+O inventário passou de 36 para 35 grupos pendentes e de 72 para 67 ocorrências em 5.629 nós. A análise de ciclos, fronteiras e imports locais passou. Os 25 fluxos estão sincronizados. Seis registros foram reconciliados a partir de duas fontes alteradas. Os 29 registros estão atuais. Permanecem parciais as seções 1, 4, 32, 42, 56 e 57. A cobertura de 61/67 mede seções com o mesmo peso. Ainda falta comprovar o fluxo integral em uma execução.
+
+Ver [evidências](GOAL_001_OPERATIONAL_AGENT_LAYERS_EVIDENCE.json), [validação](GOAL_001_OPERATIONAL_AGENT_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_OPERATIONAL_AGENT_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Sincronização pública OLX no Rumo
+
+Seção 4 parcial. O inventário passou de 35 para 34 grupos e de 67 para 66 ocorrências em 5.633 nós. Sincronizados 25 fluxos e 29 registros atuais. A revisão incluiu quatro registros técnicos e o catálogo funcional do Rumo. A seção 42 ainda requer evidência externa.
+
+Ver [evidências](GOAL_001_OLX_WORKER_LAYERS_EVIDENCE.json), [validação](GOAL_001_OLX_WORKER_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_OLX_WORKER_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Múltiplos membros por namespace
+
+A seção 32 continua parcial. A chamada real de impact em sete arquivos OLX registrou telemetria e um alias sem destino comparável. A comprovação de múltiplos membros vem dos pares sintéticos. Revalidamos a regra de ferramentas locais do Workspace e três registros técnicos. Os 29 registros estão atuais. Ver [evidências](GOAL_001_DIFF_MULTI_NAMESPACE_EVIDENCE.json), [validação](GOAL_001_DIFF_MULTI_NAMESPACE_ACTIVATION.json) e [reconciliação](GOAL_001_DIFF_MULTI_NAMESPACE_KR_RECEIPT.json).
+
+A verificação de integridade aceita regras previamente marcadas como desatualizadas. A conferência individual encontrou sete no Workspace e cinco no Forge. As referências a criação e exclusão de quadros e ao serviço de execução foram revistas em `Functional Catalog/{prod,dev}/rules.json`. Após a reconciliação, 70 de 70 entradas têm hashes atuais (24 no Forge, 23 no Workspace, 15 no Rumo e oito no Gastro). Há regras compartilhadas entre produtos. Esse total mede rastreabilidade das fontes, sem comprovar comportamento em produção.
+
+## 2026-12-21 — Goal 001 · Impacto em regras funcionais
+
+O teste em cópia isolada recusou cinco regras do Forge e sete do Workspace após alterar duas fontes. As 70 entradas nos quatro catálogos estão vigentes. Foram verificadas 420 referências com 190 leituras distintas. Cinco registros técnicos reconciliados e 29 atuais. A seção 32 permanece parcial. A seleção usa dependências estáticas e fontes declaradas. O conteúdo funcional requer revisão própria. Ver [evidências](GOAL_001_FUNCTIONAL_RULE_IMPACT_EVIDENCE.json), [validação](GOAL_001_FUNCTIONAL_RULE_IMPACT_ACTIVATION.json) e [reconciliação](GOAL_001_FUNCTIONAL_RULE_IMPACT_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Planejador em camadas
+
+A seção 4 permanece parcial. O inventário de 5.668 nós tem 61 ocorrências em 33 grupos pendentes. Sete registros técnicos e quatro catálogos funcionais foram reconciliados. Os contratos declarados de plugins e rotas foram preservados. A DSR V85 não apontou divergência. Ver [evidências](GOAL_001_PLANNER_LAYERS_EVIDENCE.json), [validação](GOAL_001_PLANNER_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_PLANNER_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Gestão de ambientes no Workspace
+
+A seção 4 permanece parcial. O inventário de 5.674 nós tem 60 ocorrências em 32 grupos pendentes. Os 19 métodos de rota mantiveram caminhos, parâmetros e verbos nos metadados Nest. A comparação cobre a superfície do controlador. Os novos testes simulam os serviços de operação. Ver [evidências](GOAL_001_ENVIRONMENT_OPERATIONS_LAYERS_EVIDENCE.json), [validação](GOAL_001_ENVIRONMENT_OPERATIONS_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_ENVIRONMENT_OPERATIONS_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Material das sessões de prompts
+
+A seção 4 permanece parcial. O inventário de 5.684 nós tem 60 ocorrências em 32 grupos pendentes. As consultas de configuração, listas, histórico e imagens saíram dos quatro serviços. Os serviços ainda combinam orquestração e outras consultas. Ver [evidências](GOAL_001_PROMPT_SESSION_MATERIAL_EVIDENCE.json), [validação](GOAL_001_PROMPT_SESSION_MATERIAL_ACTIVATION.json) e [reconciliação](GOAL_001_PROMPT_SESSION_MATERIAL_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Origem de exportações padrão
+
+A seção 32 continua parcial. O comando impact sobre o analisador de destinos e sua suíte registrou dois arquivos, quatro símbolos e dois contratos em revisão contra ded17d51. A única regra funcional afetada, ferramentas-locais-deterministicas do Workspace, foi revisada com o novo hash e a linha da função. Os quatro catálogos passaram. Ver [evidências](GOAL_001_DIFF_DEFAULT_ORIGIN_EVIDENCE.json), [validação](GOAL_001_DIFF_DEFAULT_ORIGIN_ACTIVATION.json) e [reconciliação](GOAL_001_DIFF_DEFAULT_ORIGIN_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Camadas editoriais do Forge
+
+A seção 4 segue parcial. O inventário cobre 5.694 nós com 55 ocorrências em 27 grupos pendentes, sem ciclos ou violações das fronteiras verificadas. A comparação de 16 rotas Nest manteve os parâmetros, métodos e caminhos. Dez descritores mudaram de fonte no catálogo do Forge, todos com contratos preservados. Ver [evidências](GOAL_001_FORGE_EDITORIAL_LAYERS_EVIDENCE.json), [validação](GOAL_001_FORGE_EDITORIAL_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_FORGE_EDITORIAL_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Acesso a tarefas e auditoria de tipos de cartão
+
+A seção 4 segue parcial. O inventário cobre 5.702 nós com 53 ocorrências em 25 grupos pendentes. As cinco rotas declaradas nas extensões preservam os metadados Nest. Duas conclusões simultâneas em PostgreSQL isolado geraram uma ocorrência e um evento. A auditoria de um cartão respeitou o quadro e a exclusão de itens do cofre. A decisão manual invalidou a prévia anterior. Ver [evidências](GOAL_001_CARD_ACCESS_LAYERS_EVIDENCE.json), [validação](GOAL_001_CARD_ACCESS_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_CARD_ACCESS_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Contagem local de tokens e assistência documental
+
+O teste de contrato passou a exigir nova revisão quando a política muda. A primeira verificação do catálogo detectou a mudança de identidade e uma referência do Rumo exigiu atualização. Os quatro catálogos e cinco registros técnicos foram reconciliados. As medições locais de texto não comprovam economia de cota por projeto. Ver [evidências](GOAL_001_DOCUMENT_TOKEN_AUDIT_EVIDENCE.json), [validação](GOAL_001_DOCUMENT_TOKEN_AUDIT_ACTIVATION.json) e [reconciliação](GOAL_001_DOCUMENT_TOKEN_AUDIT_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Marketplace e chat OLX no Rumo
+
+A seção 4 segue parcial com 51 ocorrências em 23 grupos de fontes entre 5.710 nós. As 11 rotas do Marketplace preservam os metadados Nest. A DSR V87 confirmou os quatro ambientes. A integração usou PostgreSQL temporário, onze migrações e provedor simulado. A OLX externa não foi acionada. Ver [evidências](GOAL_001_MARKETPLACE_CHAT_LAYERS_EVIDENCE.json), [validação](GOAL_001_MARKETPLACE_CHAT_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_MARKETPLACE_CHAT_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Conferência das execuções e eventos
+
+A seção 52 admite desvios condicionais. A execução determinística tem sete eventos vinculados entre os 24 eventos históricos do Workspace. O Forge confirmou os vínculos desta execução e da execução assistida. As observações de MCP, seleção de modelo e orçamento continuam sem uma única trajetória assistida completa. Ver [evidências](GOAL_001_RUN_CORRELATION_EVIDENCE.json), [validação](GOAL_001_RUN_CORRELATION_ACTIVATION.json) e [reconciliação](GOAL_001_RUN_CORRELATION_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Calendário e vínculos com cartões
+
+A seção 4 permanece parcial. Há 46 ocorrências em 22 grupos de fontes no inventário de 5.731 nós. Foram preservados os metadados das doze rotas do calendário e os contratos dos quatro catálogos. Sete registros técnicos e quatro funcionais foram revisados. Não houve autenticação real com Google ou Microsoft. Ver [evidências](GOAL_001_CALENDAR_LAYERS_EVIDENCE.json), [validação](GOAL_001_CALENDAR_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_CALENDAR_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Projeções de tokens por projeto
+
+Dezessete pares locais de contexto somaram 122.051 tokens antes e 16.806 depois (−86,23%). Um par compara a política documental do Rumo. Os outros dezesseis comparam main.ts, db.ts, calendar/types.ts e calendar/calendar.service.ts nos quatro ambientes. Oito resumos limitaram relações a vinte por direção. Os totais e o prefixo das listas coincidiram em cada par. Três versões do inventário aparecem na coleta. Sem prova de equivalência de tarefas completas, economia faturada ou frequência de novas consultas. A cobertura formal continua em 61 de 67 seções. Consulte [amostras e método](GOAL_001_PROJECT_TOKEN_EVIDENCE.json).
+
+## 2026-12-21 — Goal 001 · Google Calendar e Outlook
+
+A seção 4 continua parcial. Restam 36 ocorrências em 20 grupos de fontes no inventário de 5.771 nós. Em PostgreSQL descartável foram verificados concorrência, repetição, isolamento, atualização seletiva, cancelamento e falha após a criação de cartão. O mesmo conjunto sequencial de oito eventos gerou dois pares de vínculos completos na versão anterior e oito na atual. Não houve autenticação Google ou Microsoft nem inspeção visual. Ver [evidências](GOAL_001_CALENDAR_MIRROR_EVIDENCE.json), [validação](GOAL_001_CALENDAR_MIRROR_ACTIVATION.json) e [reconciliação](GOAL_001_CALENDAR_MIRROR_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Sessões de prompts e fila de comentários
+
+A seção 4 permanece parcial com 32 ocorrências em 16 grupos de fontes no inventário de 5.803 nós. As 45 chamadas diretas ao banco nos quatro adaptadores foram transferidas para infraestrutura. A comparação sintática de parâmetros e tipos explícitos encontrou 114 assinaturas públicas preservadas, incluindo construtores. Essa contagem não quantifica economia de tokens ou operações de banco. Ver [evidências](GOAL_001_PROMPT_SESSION_LAYERS_EVIDENCE.json), [validação](GOAL_001_PROMPT_SESSION_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_PROMPT_SESSION_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Cartões vinculados a registros
+
+A seção 4 continua parcial. Restam 26 ocorrências em 14 grupos de fontes entre 5.836 nós. O teste de cartões em banco descartável cobre falha de fase, revisão divergente, concorrência na abertura e no modelo, ordem do checklist, calendário, lembrete e suspensão. Usa autorizações simuladas e um plugin de exemplo. Ver [evidências](GOAL_001_RECORD_CARDS_LAYERS_EVIDENCE.json), [validação](GOAL_001_RECORD_CARDS_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_RECORD_CARDS_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Agenda e unidades do Gastro
+
+A seção 4 continua parcial. Restam 24 ocorrências em 12 grupos de fontes entre 5.844 nós. A agenda manteve os resultados de 192 comparações locais em quatro fusos. Na janela inteiramente ocupada por 5 mil intervalos, formatToParts passou de 44.611 chamadas a zero. O resultado mede trabalho local neste cenário específico. A suíte de unidades simula a autoridade de acesso e usa dados sintéticos. Ver [evidências](GOAL_001_GASTRO_AGENDA_UNITS_EVIDENCE.json), [validação](GOAL_001_GASTRO_AGENDA_UNITS_ACTIVATION.json) e [reconciliação](GOAL_001_GASTRO_AGENDA_UNITS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Estoque do Gastro
+
+A seção 4 continua parcial. Restam 23 ocorrências em 11 grupos de fontes entre 5.849 nós. A suíte do Gastro cobre reentrada, repetição concorrente, conflitos, limites inteiros, histórico e bloqueio de produto arquivado. A validação não inclui inspeção visual. Ver [evidências](GOAL_001_GASTRO_INVENTORY_EVIDENCE.json), [validação](GOAL_001_GASTRO_INVENTORY_ACTIVATION.json) e [reconciliação](GOAL_001_GASTRO_INVENTORY_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Relatórios do Gastro
+
+A seção 4 segue parcial. Restam 22 ocorrências em 10 grupos de fontes entre 5.853 nós. Novos testes cobrem perda de permissão clínica e concorrência das opções de profissionais. Sem inspeção visual. Ver [evidências](GOAL_001_GASTRO_REPORTS_EVIDENCE.json), [validação](GOAL_001_GASTRO_REPORTS_ACTIVATION.json) e [reconciliação](GOAL_001_GASTRO_REPORTS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Catálogo OLX do Rumo
+
+A seção 4 segue parcial. Restam 21 ocorrências em 9 grupos de fontes entre 5.857 nós. Validamos a prontidão, a separação por conta e os preços regionais no banco isolado. A autenticação e as operações reais na OLX seguem sem validação externa. Ver [evidências](GOAL_001_RUMO_OLX_CATALOG_EVIDENCE.json), [validação](GOAL_001_RUMO_OLX_CATALOG_ACTIVATION.json) e [reconciliação](GOAL_001_RUMO_OLX_CATALOG_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Spider do Forge
+
+A seção 4 continua parcial. Restam 20 ocorrências em 8 grupos de fontes entre 5.861 nós. O ensaio PostgreSQL 18 do Spider usa a migração 225 e dados sintéticos. A resposta de IA é simulada. Sem validação externa ou visual. Ver [evidências](GOAL_001_FORGE_SPIDER_EVIDENCE.json), [validação](GOAL_001_FORGE_SPIDER_ACTIVATION.json) e [reconciliação](GOAL_001_FORGE_SPIDER_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Assistente do Rumo
+
+A seção 4 segue parcial com 19 ocorrências em 7 grupos de fontes entre 5.865 nós. A revisão cobriu isolamento por proprietário, troca de agente, revogação de acesso e leitura em esquema anterior à especialização. Ver [evidências](GOAL_001_RUMO_ASSISTANT_EVIDENCE.json), [validação](GOAL_001_RUMO_ASSISTANT_ACTIVATION.json) e [reconciliação](GOAL_001_RUMO_ASSISTANT_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Nutrição do Rumo
+
+A seção 4 segue parcial com 18 ocorrências em 6 grupos de fontes entre 5.869 nós. O teste isolado cobre escrita após revogação, duas revisões simultâneas, perguntas concorrentes, isolamento por proprietário, ativação e revisão de plano e exclusão de dados sintéticos. A chamada USDA foi simulada. O nó usda_fooddata do registro ainda referencia a composição do plugin. A chamada HTTP está em infrastructure/rumo-nutrition.ts. Resta apontar a fonte direta na próxima projeção. Ver [evidências](GOAL_001_RUMO_NUTRITION_EVIDENCE.json), [validação](GOAL_001_RUMO_NUTRITION_ACTIVATION.json) e [reconciliação](GOAL_001_RUMO_NUTRITION_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Finanças do Rumo
+
+A seção 4 permanece parcial com 17 ocorrências em 5 grupos de fontes entre 5.873 nós. A suíte financeira cobre a disputa de sincronização, o isolamento de categorias e rateios, a deduplicação de eventos assinados, as revisões e a leitura de contexto. A API Pluggy foi simulada. Categorias antigas cifradas com UUID divergente não foram migradas. A recuperação exige o identificador original usado na proteção do campo. Ver [evidências](GOAL_001_RUMO_FINANCE_EVIDENCE.json), [validação](GOAL_001_RUMO_FINANCE_ACTIVATION.json) e [reconciliação](GOAL_001_RUMO_FINANCE_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Financeiro do Gastro
+
+A seção 4 permanece parcial com 16 ocorrências em 4 grupos entre 5.877 nós. Testes com PostgreSQL descartável cobriram concorrência, estornos e histórico. Ver [evidências](GOAL_001_GASTRO_FINANCE_EVIDENCE.json), [validação](GOAL_001_GASTRO_FINANCE_ACTIVATION.json) e [reconciliação](GOAL_001_GASTRO_FINANCE_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Plugin clínico do Gastro
+
+A seção 4 permanece parcial com 15 ocorrências em 3 grupos entre 5.879 nós. Comparação das configurações preservou 7 exportações e 18 posições de funções. Os 960 cenários de agenda retornaram os mesmos diagnósticos nas duas versões. Ver [evidências](GOAL_001_GASTRO_CLINIC_EVIDENCE.json), [validação](GOAL_001_GASTRO_CLINIC_ACTIVATION.json) e [reconciliação](GOAL_001_GASTRO_CLINIC_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Serviço de voz no Core 1.19.312
+
+Na seção 4 restam 10 ocorrências em 2 grupos entre 5.899 nós. Os catálogos mudaram apenas na versão do Core, no instante e na assinatura. Estado desejado V92 alinhado e 25 fluxos sincronizados. Sem homologação de dispositivo externo. Ver [evidências](GOAL_001_ALEXA_VOICE_EVIDENCE.json), [validação](GOAL_001_ALEXA_VOICE_ACTIVATION.json) e [reconciliação](GOAL_001_ALEXA_VOICE_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Git no Core 1.19.313
+
+Na seção 4 restam cinco ocorrências de Records entre 5.914 nós. Estado desejado V93 verificado. Ensaios do Git utilizaram repositórios descartáveis e fornecedores de pipeline simulados. Ver [evidências](GOAL_001_GIT_STORE_EVIDENCE.json), [validação](GOAL_001_GIT_STORE_ACTIVATION.json) e [reconciliação](GOAL_001_GIT_STORE_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Records no Core 1.19.314
+
+A seção 4 foi validada no grafo de 5.939 nós. A seção 32 continua parcial. O Diff Analyzer leu 30 arquivos do Core e suas projeções, com zero indisponíveis. Os 22 nomes de métodos públicos e os 76 literais SQL estáticos identificados na versão local anterior foram preservados. Comparações de nomes não provam equivalência de comportamento. Ver [evidências](GOAL_001_RECORD_STORE_EVIDENCE.json), [validação](GOAL_001_RECORD_STORE_ACTIVATION.json) e [reconciliação](GOAL_001_RECORD_STORE_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Inicialização e retenção
+
+As seções 32 e 42 seguem parciais. No recorte de 30 arquivos, 1.175 das 1.240 ocorrências têm classificação comportamental. A redução de 27,8% dos casos sem classificação representa cinco símbolos em cinco cópias. Não mede economia de tokens. A retenção foi exercitada em sete tabelas, sem exclusões nas bases operacionais. Ver [análise](GOAL_001_DIFF_INITIALIZATION_EVIDENCE.json), [validação](GOAL_001_DIFF_INITIALIZATION_ACTIVATION.json), [conciliação](GOAL_001_DIFF_INITIALIZATION_KR_RECEIPT.json) e [retenção](GOAL_001_RETENTION_BATCH_EVIDENCE.json).
+
+## 2026-12-21 — Goal 001 · Retenção de perdas de telemetria
+
+Passaram 110 casos focados, 614 gerais e quatro em separado. Os 110 incluem 18 por API, 30 de agregação, três de sessão, três de Marketplace e dois com relógio controlado. O primeiro ensaio SQL falhou por falta de tabelas e houve falha de compatibilidade antes da revisão do gateway. As suítes finais passaram com esquema público isolado. As seções 32 e 42 continuam parciais. Ver [análise](GOAL_001_LOSS_RETENTION_EVIDENCE.json), [validação](GOAL_001_LOSS_RETENTION_ACTIVATION.json) e [conciliação](GOAL_001_LOSS_RETENTION_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Correlação de execuções assistidas
+
+Passaram 161 testes focados, 614 gerais e quatro suplementares. Em Forge e Workspace, quatro casos exclusivos de ambiente foram omitidos na contraparte. A recuperação escalonada foi testada com executor sintético. Os vínculos reais foram verificados no gateway. A prova da trajetória assistida permanece parcial. Ver [análise](GOAL_001_ASSISTED_BINDINGS_EVIDENCE.json), [validação](GOAL_001_ASSISTED_BINDINGS_ACTIVATION.json) e [conciliação](GOAL_001_ASSISTED_BINDINGS_KR_RECEIPT.json).
+
+## 2026-12-22 — Goal 001 · Histórico de conhecimento
+
+As 30 falhas iniciais de contexto nos produtos levaram à separação de testes por ambiente. Passaram 312 testes focados, com 24 omissões por ambiente, 615 gerais e quatro suplementares. O preflight inicial encontrou serviços parados. As oito unidades nativas foram iniciadas e a saúde dos quatro ambientes foi conferida novamente. Ver [análise](GOAL_001_RECORD_HISTORY_EVIDENCE.json), [validação](GOAL_001_RECORD_HISTORY_ACTIVATION.json) e [conciliação](GOAL_001_RECORD_HISTORY_KR_RECEIPT.json).
+
+## 2026-12-22 — Goal 001 · Seleção de registros no contexto
+
+A preparação falhou em um dos 23 testes antes da correção e passou nos 23 após o ajuste. Contagens finais por ambiente e no Core constam na validação vinculada. Ver [análise](GOAL_001_RECORD_SELECTION_EVIDENCE.json), [validação](GOAL_001_RECORD_SELECTION_ACTIVATION.json) e [conciliação](GOAL_001_RECORD_SELECTION_KR_RECEIPT.json).

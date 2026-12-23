@@ -102,6 +102,36 @@ test('Gastro inventory preserves atomic balances, idempotency, lot rules and imm
     await inventory.move(workspace, actor, { product_id: regular.id, direction: 'exit', quantity: 1, operation_key: randomUUID() });
     await inventory.archiveProduct(regular.id, actor);
     assert.equal((await inventory.movements(workspace, actor) as Array<{ id: string }>).length, 5);
+
+    const receipt = { product_id: lotProduct.id, direction: 'entry', quantity: 1, lot_code: 'LOTE-001', expires_on: expires };
+    const key = randomUUID();
+    const entries = await Promise.all([key, key.toUpperCase()].map(operation_key =>
+      inventory.move(workspace, actor, { ...receipt, operation_key }))) as Array<{ id: string; replayed?: boolean }>;
+    assert.equal(entries[0].id, entries[1].id);
+    assert.equal(entries.filter(entry => entry.replayed).length, 1);
+    await assert.rejects(() => inventory.move(workspace, actor, {
+      ...receipt, expires_on: '2000-01-01', operation_key: randomUUID()
+    }), /validade/i);
+    await assert.rejects(() => inventory.move(workspace, actor, {
+      ...receipt, quantity: 2147483648, operation_key: randomUUID()
+    }), /quantidade/i);
+    await assert.rejects(() => inventory.move(workspace, actor, {
+      ...receipt, quantity: 2147483647, operation_key: randomUUID()
+    }), /saldo/i);
+    const remaining = await inventory.lots(lotProduct.id, actor) as Array<{ current_balance: number }>;
+    assert.equal(remaining.length, 1);
+    assert.equal(Number(remaining[0].current_balance), 4);
+    assert.equal((await inventory.movements(workspace, actor)).length, 6);
+
+    const rename = { name: 'Novo nome', unit: 'frasco' };
+    await inventory.updateProduct(lotProduct.id, actor, rename);
+    await assert.rejects(() => inventory.updateProduct(lotProduct.id, actor, { ...rename, unit: 'caixa' }), /unidade/i);
+    await assert.rejects(() => inventory.updateProduct(lotProduct.id, actor, { ...rename, tracks_lots: false }), /lote/i);
+    const snapshot = await pool.query('SELECT name, unit, tracks_lots, current_balance FROM gastro_inventory_products WHERE id=$1', [lotProduct.id]);
+    assert.deepEqual(snapshot.rows, [{ name: rename.name, unit: rename.unit, tracks_lots: true, current_balance: 4 }]);
+    await assert.rejects(() => inventory.move(workspace, actor, {
+      product_id: regular.id, direction: 'entry', quantity: 1, operation_key: randomUUID()
+    }), /não encontrado/i);
   } finally {
     await pool?.end();
     if (server && server.exitCode === null) {

@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T13:47:49.095377+00:00",
+  "implementationEvidence": "Data Doc/GOAL_001_ENVIRONMENT_OPERATIONS_LAYERS_EVIDENCE.json",
+  "ownership": {
+    "reviewed": 46,
+    "pending": []
+  },
+  "coreGate": {
+    "status": "passed",
+    "commands": [
+      {
+        "id": "forge-plugin-reconciliation",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-canonical-projection",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "forge-architecture-cycles",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-host-registry-contract",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "core-only-tests",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-lint",
+        "status": "passed",
+        "exitCode": 0
+      },
+      {
+        "id": "gastro-oceanica-api-build",
+        "status": "passed",
+        "exitCode": 0
+      }
+    ],
+    "telemetry": {
+      "status": "recorded",
+      "eventId": "93e648e1-0f76-4b4e-b684-de526cd4ad73",
+      "observation": {
+        "schemaVersion": 1,
+        "eventId": "93e648e1-0f76-4b4e-b684-de526cd4ad73",
+        "durationMs": 104695,
+        "component": "validation",
+        "phase": "core_validation_observed",
+        "status": "recorded",
+        "runtimeId": null,
+        "referenceHash": "5a937756f8614a41a6746a93b4eda0a0e56217f3a702fafdb0433c6b6892f9ac",
+        "counters": {
+          "validationChecksPlanned": 7,
+          "validationChecksExecuted": 7,
+          "validationChecksPassed": 7,
+          "validationChecksFailed": 0,
+          "validationChecksCached": 0,
+          "validationChecksBlocked": 0,
+          "validationApprovals": 1,
+          "validationFailures": 0,
+          "validationImpediments": 0,
+          "cliCpuUserMicros": 3682652,
+          "cliCpuSystemMicros": 440942,
+          "cliFilesystemInputs": 0,
+          "cliFilesystemOutputs": 8,
+          "cliPeakRssKiB": 348036
+        }
+      }
+    },
+    "testCounts": {
+      "passed": 614,
+      "failed": 0,
+      "skipped": 4
+    }
+  },
+  "dsr": {
+    "spec": "Data Doc/GOAL_001_PROJECTION_DESIRED_STATE_V85.json",
+    "state": "DESIRED_CHECKS_ALIGNED",
+    "discrepancies": []
+  },
+  "signedOam": {
+    "ok": true,
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricSourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "sourceReadObservations": {
+      "forge": {
+        "elapsedMs": 298,
+        "status": "received"
+      },
+      "workspace": {
+        "elapsedMs": 2696,
+        "status": "received"
+      },
+      "rumo": {
+        "elapsedMs": 115,
+        "status": "received"
+      },
+      "gastro-oceanica": {
+        "elapsedMs": 55,
+        "status": "received"
+      }
+    },
+    "registryCoverage": {
+      "nodes": 148,
+      "nodesWithDeclaredEventBindings": 66,
+      "nodesWithObservedBoundEvents": 32,
+      "relations": 286,
+      "relationsWithInstrumentedReceipts": 9,
+      "relationsWithObservedReceipts": 7
+    },
+    "resourceHistoryComplete": true
+  },
+  "inventory": {
+    "nodes": 5674,
+    "responsibilityReview": {
+      "inferredForwarders": 13,
+      "sourceSites": 60,
+      "distinctSources": 32,
+      "unobservedNodes": 0,
+      "avoidedDuplicateReviews": 28,
+      "basis": "unclassified source nodes; identical declared projections grouped for one responsibility review"
+    },
+    "sourceFingerprint": "9281b6a87d96525a77e2576f2e2e2c87bfae59c654b8ee0fdee6ed7c1d7c06ef",
+    "boundaryGate": "passed",
+    "unresolvedLocalCount": 0
+  },
+  "projection": {
+    "nodes": 148,
+    "relations": 286,
+    "views": 25
+  },
+  "functionalCatalog": [
+    {
+      "runtime": "dev",
+      "fingerprint": "1d0f7f0bc1c9e79a9c8a4e6c1fc687029f4fc4bb8fedc8f0604ee65a3476e1f6",
+      "capturedAt": "2026-12-21T11:21:03.209Z",
+      "plugins": 63,
+      "ruleEvidenceChanged": false,
+      "reviewedRules": 24,
+      "staleRules": 0,
+      "chunks": 198,
+      "overviewBytes": 59919,
+      "sourceHashesVerified": 155
+    },
+    {
+      "runtime": "prod",
+      "fingerprint": "e4442d4bf776c5ee84986df3c205e56f5a8e4658d278d90b3299d45a140cd2e2",
+      "capturedAt": "2026-12-21T11:21:03.284Z",
+      "plugins": 36,
+      "ruleEvidenceChanged": false,
+      "reviewedRules": 23,
+      "staleRules": 0,
+      "chunks": 142,
+      "overviewBytes": 43886,
+      "sourceHashesVerified": 130
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "fingerprint": "701f81daf4a5fdf45a71cd70d079b9944e204476849ec62a99f7778c915f6663",
+      "capturedAt": "2026-12-21T11:21:03.356Z",
+      "plugins": 31,
+      "ruleEvidenceChanged": false,
+      "reviewedRules": 8,
+      "staleRules": 0,
+      "chunks": 119,
+      "overviewBytes": 36919,
+      "sourceHashesVerified": 50
+    },
+    {
+      "runtime": "rumo",
+      "fingerprint": "b194868dbaba967eed0f52527a41170d833d445bcd5d5ac32360f3bd16a9a538",
+      "capturedAt": "2026-12-21T11:21:03.450Z",
+      "plugins": 37,
+      "ruleEvidenceChanged": false,
+      "reviewedRules": 15,
+      "staleRules": 0,
+      "chunks": 128,
+      "overviewBytes": 33685,
+      "sourceHashesVerified": 85
+    }
+  ],
+  "signedFunctionalContracts": {
+    "dev": {
+      "pluginContractsEqual": true,
+      "routeContractEqual": true,
+      "coreRoutesEqual": true,
+      "ruleIdsEqual": true
+    },
+    "rumo": {
+      "pluginContractsEqual": true,
+      "routeContractEqual": true,
+      "coreRoutesEqual": true,
+      "ruleIdsEqual": true
+    },
+    "prod": {
+      "pluginContractsEqual": true,
+      "routeContractEqual": true,
+      "coreRoutesEqual": true,
+      "ruleIdsEqual": true
+    },
+    "gastro-oceanica": {
+      "pluginContractsEqual": true,
+      "routeContractEqual": true,
+      "coreRoutesEqual": true,
+      "ruleIdsEqual": true
+    }
+  },
+  "limitations": [
+    "Medições locais sem homologação externa ou inspeção visual. Restam 32 grupos e seis seções parciais."
+  ],
+  "focusedTests": {
+    "test": {
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0
+    },
+    "obs": {
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    "ownership": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "supplementaryTests": {
+    "passed": 4,
+    "failed": 0,
+    "cases": [
+      "cancelamento e conclusão concorrentes preservam autoridade e estados terminais no PostgreSQL",
+      "code execution HTTP routes reject product runtimes before actor or service access",
+      "worker rejects local code execution outside Forge before accessing dependencies",
+      "product runtimes reject code execution before card, configuration or executor access"
+    ],
+    "environment": "PostgreSQL isolado no Forge para concorrência e Rumo para recusas."
+  }
+}

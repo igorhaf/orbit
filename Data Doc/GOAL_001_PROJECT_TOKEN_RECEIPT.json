@@ -1,0 +1,124 @@
+{
+  "operation": "efficiency",
+  "readOnly": true,
+  "measurements": [
+    {
+      "id": "context-17",
+      "scope": "Soma de 17 pares locais de contexto, o200k_base",
+      "unit": "tokens",
+      "basis": "observed-count",
+      "before": 122051,
+      "after": 16806,
+      "evidence": [
+        "Data Doc/GOAL_001_PROJECT_TOKEN_EVIDENCE.json"
+      ],
+      "reductionPercent": 86.23
+    },
+    {
+      "id": "project-30-extra-0",
+      "scope": "Parcela hipotética de 30% do total original com 0% de consumo adicional sobre o total original",
+      "unit": "tokens",
+      "basis": "scenario",
+      "before": 100,
+      "after": 74.13089610081032,
+      "shares": [
+        {
+          "measurement": "context-17",
+          "percent": 30
+        }
+      ],
+      "overheadPercent": 0,
+      "evidence": [
+        "Data Doc/GOAL_001_PROJECT_TOKEN_EVIDENCE.json"
+      ],
+      "reductionPercent": 25.87
+    },
+    {
+      "id": "project-40-extra-0",
+      "scope": "Parcela hipotética de 40% do total original com 0% de consumo adicional sobre o total original",
+      "unit": "tokens",
+      "basis": "scenario",
+      "before": 100,
+      "after": 65.50786146774709,
+      "shares": [
+        {
+          "measurement": "context-17",
+          "percent": 40
+        }
+      ],
+      "overheadPercent": 0,
+      "evidence": [
+        "Data Doc/GOAL_001_PROJECT_TOKEN_EVIDENCE.json"
+      ],
+      "reductionPercent": 34.49
+    },
+    {
+      "id": "project-50-extra-0",
+      "scope": "Parcela hipotética de 50% do total original com 0% de consumo adicional sobre o total original",
+      "unit": "tokens",
+      "basis": "scenario",
+      "before": 100,
+      "after": 56.884826834683864,
+      "shares": [
+        {
+          "measurement": "context-17",
+          "percent": 50
+        }
+      ],
+      "overheadPercent": 0,
+      "evidence": [
+        "Data Doc/GOAL_001_PROJECT_TOKEN_EVIDENCE.json"
+      ],
+      "reductionPercent": 43.12
+    },
+    {
+      "id": "project-40-extra-5",
+      "scope": "Parcela hipotética de 40% do total original com 5% de consumo adicional sobre o total original",
+      "unit": "tokens",
+      "basis": "scenario",
+      "before": 100,
+      "after": 70.50786146774709,
+      "shares": [
+        {
+          "measurement": "context-17",
+          "percent": 40
+        }
+      ],
+      "overheadPercent": 5,
+      "evidence": [
+        "Data Doc/GOAL_001_PROJECT_TOKEN_EVIDENCE.json"
+      ],
+      "reductionPercent": 29.49
+    }
+  ],
+  "observedTokenComparisons": [],
+  "note": "Compare equivalent scopes and keep measured observations, deterministic operation counts and scenarios separate.",
+  "schemaVersion": 1,
+  "git": "main ded17d51 + alterações locais",
+  "gate": "passed",
+  "telemetry": "recorded",
+  "lteMatchesCli": true,
+  "counts": {
+    "test": {
+      "pass": 28,
+      "fail": 0,
+      "skipped": 0
+    },
+    "gate-final": {
+      "pass": 614,
+      "fail": 0,
+      "skipped": 4
+    },
+    "extra": {
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "hashes": {
+    "tools/orbit/knowledge.mjs": "06eafe72d2bb8532421b7b5aaf96eda57e1580cba9721502bf479ac0fd826b94",
+    "tools/orbit/knowledge.test.mjs": "4b933b0dd9fc7b40adf6bdad18b92fcef490f901bfba5ce6e2414087f2ef5c0e",
+    "Data Doc/GOAL_001_PROJECT_TOKEN_EVIDENCE.json": "75d170ee93bd5b552b641128792d713695369bc96a7ee56989642e565131e483",
+    "Data Doc/GOAL_001_PROJECT_TOKEN_SCENARIOS.json": "b3976961e4ef3ccd99d8ec1f40ba93ab3320f6d2c80c799714fdacde56fc4ee5"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "technicalPlan": {
+    "current": 23,
+    "stale": 6,
+    "sourceReferences": 7,
+    "uniqueReviewGroups": 2,
+    "avoidedRepeatedSourceReviews": 5,
+    "unavailableGroups": 0
+  },
+  "status": "reconciled",
+  "technical": [
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 101,
+      "digest": "9f51ea00469c40eea17ce0a61b3eff3f3b5b2fee35acd7e72ff7737699a153b9",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/9f51ea00469c40eea17ce0a61b3eff3f3b5b2fee35acd7e72ff7737699a153b9.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 113,
+      "digest": "6bd76865e1f2003937b6ff9429e2a5a11073a6e7b92a8918cdda8a2380d2d799",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/6bd76865e1f2003937b6ff9429e2a5a11073a6e7b92a8918cdda8a2380d2d799.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-coverage-planning",
+      "revision": 71,
+      "digest": "337628cfe60ec9872637bacbb9729062bdae1d167760b2f7f1c1e000fe30f426",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/337628cfe60ec9872637bacbb9729062bdae1d167760b2f7f1c1e000fe30f426.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 125,
+      "digest": "c07b348aa578b377cd16cfbbccd232c894e9aadebef01892b22c65f9b858420c",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/c07b348aa578b377cd16cfbbccd232c894e9aadebef01892b22c65f9b858420c.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+      "revision": 98,
+      "digest": "719c14335f87913cf295eda125ca45a8e855d4aefcbed02041602d9a30ed496c",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/719c14335f87913cf295eda125ca45a8e855d4aefcbed02041602d9a30ed496c.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/structural-diff",
+      "revision": 78,
+      "digest": "0e396067495133b4a30349600b857fb2dd43e17890ea7a1734b4d5fbb80a4d86",
+      "path": "Data Doc/Knowledge Records/shared/structural-diff/0e396067495133b4a30349600b857fb2dd43e17890ea7a1734b4d5fbb80a4d86.json",
+      "status": "reviewed"
+    }
+  ],
+  "finalPlan": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  }
+}

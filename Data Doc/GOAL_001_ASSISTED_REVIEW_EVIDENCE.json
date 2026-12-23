@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-22T13:28:28.540030+00:00",
+  "baseline": "main ded17d51 + Core 1.19.317 local",
+  "inspection": {
+    "ok": true,
+    "binding": {
+      "schemaVersion": 1,
+      "runtimeId": "prod",
+      "runId": "d87240dd-31ca-46c8-90bc-41cd89180ee8",
+      "cardId": "9b71b4ff-7bb9-4392-aa81-afa9ba10aae8",
+      "projectId": "b7f09199-8f71-4735-b13c-a1fb6af8e074",
+      "cardRevision": 1,
+      "developmentFacetRevision": 1,
+      "contextManifestId": "ad5fc9c2-4804-40d2-8f58-6a13675fcbb7",
+      "contextManifestHash": "19b8c9ca42ea847025ba70f48249cc09b5812d84e5337e815071b4655b55486f",
+      "dispatchDigest": "895fa0133c0fe7eb4513a7fc5a5e174d45b9dc5fa8254459e2ac7d5144f8f1a6",
+      "action": "review-code",
+      "executor": "codex",
+      "createdAt": "2026-12-22T13:26:41.969Z",
+      "finishedAt": "2026-12-22T13:27:44.244Z",
+      "status": "success",
+      "fileScopeEvidenceHash": "3fa737016128b1cb844416e4ce1de0aa4117d8de2607db74ab8592b32e07adc7"
+    },
+    "assisted": {
+      "agentRecorded": true,
+      "modelReceiptMatched": true,
+      "escalationRecorded": false,
+      "budgetRecorded": true,
+      "mcpConfigured": true,
+      "authorizedResponses": 1,
+      "unverifiedDeliveries": 1
+    }
+  },
+  "observation": {
+    "id": "d87240dd-31ca-46c8-90bc-41cd89180ee8",
+    "run": {
+      "status": "success",
+      "stage": "success",
+      "observed": {
+        "input": 152355,
+        "total": 152970,
+        "output": 615,
+        "cachedInput": 120281
+      },
+      "usage_status": "observed",
+      "scope_status": "available",
+      "files": 0,
+      "model_strategy": "manual",
+      "agent_strategy": "manual"
+    },
+    "events": [
+      {
+        "phase": "authorized",
+        "capability": "context.describe",
+        "status": "authorized",
+        "total": 1
+      },
+      {
+        "phase": "bridge_created",
+        "capability": null,
+        "status": "active",
+        "total": 1
+      },
+      {
+        "phase": "closed",
+        "capability": null,
+        "status": "closed",
+        "total": 1
+      },
+      {
+        "phase": "delivery_unverified",
+        "capability": "context.describe",
+        "status": "unverified",
+        "total": 1
+      },
+      {
+        "phase": "request_received",
+        "capability": "context.describe",
+        "status": "received",
+        "total": 1
+      },
+      {
+        "phase": "response_emitted",
+        "capability": "context.describe",
+        "status": "ok",
+        "total": 1
+      },
+      {
+        "phase": "response_prepared",
+        "capability": "context.describe",
+        "status": "ok",
+        "total": 1
+      }
+    ]
+  },
+  "oamWindow": {
+    "verifiedAt": "2026-12-22T13:27:54.720Z",
+    "hours": 1,
+    "sourceStatus": {
+      "forge": "available",
+      "workspaceNative": "available",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "metricEvents": 78
+  },
+  "limits": [
+    "A janela do OAM inclui outras operações.",
+    "A revisão informou Invalid knowledge query. Não houve resposta de knowledge.search. O registro de context.describe confirma emissão, sem comprovar consumo pelo modelo.",
+    "Agente e modelo manuais. Não houve escalonamento ou recuperação."
+  ]
+}

@@ -1,11 +1,10 @@
 import {HttpException} from '@nestjs/common';
 export const PLUGIN_ID='alexa-orbit';
 export const ENDPOINT='/integrations/alexa/orbit';
-export type Destination={boardId:string;columnId:string};
-export type Configuration={aiEffort?:'low'|'medium'|'high';skillId:string;allowedUserIds:string[];publicEndpoint:string;timeZone:string;taskDestination:Destination|null;purchaseDestination:Destination|null;appointmentDestination:{calendarId:string;boardId?:string;columnId?:string}|null;developmentSimulation:boolean};
+import type {Configuration,VoiceResponse} from '../ports/voice-store';
+export type {Configuration,Destination,VoiceResponse} from '../ports/voice-store';
 export const emptyConfiguration:Configuration={aiEffort:'low',skillId:'',allowedUserIds:[],publicEndpoint:'',timeZone:'',taskDestination:null,purchaseDestination:null,appointmentDestination:null,developmentSimulation:false};
 export type Envelope={version?:string;context?:{System?:{application?:{applicationId?:string};user?:{userId?:string}}};session?:{attributes?:{clarificationJobId?:string;conversationJobId?:string;dialogPhase?:'waiting'|'clarification'|'more'};application?:{applicationId?:string};user?:{userId?:string}};request:{type:string;requestId:string;timestamp:string;locale?:string;intent?:{name:string;slots?:Record<string,{name?:string;value?:string}>}}};
-export type VoiceResponse={version:'1.0';sessionAttributes?:{clarificationJobId?:string;conversationJobId?:string;dialogPhase?:'waiting'|'clarification'|'more'};response:{outputSpeech?:{type:'PlainText';text:string};reprompt?:{outputSpeech:{type:'PlainText';text:string}};shouldEndSession:boolean;directives?:Array<{type:'Dialog.ElicitSlot';slotToElicit:string;updatedIntent?:{name:string;confirmationStatus:'NONE';slots:Record<string,{name:string;confirmationStatus:'NONE'}>}}>}};
 export function response(text?:string,end=true,slot?:string):VoiceResponse{
  const reply:VoiceResponse={version:'1.0',sessionAttributes:{},response:{shouldEndSession:end}};
  if(text)reply.response.outputSpeech={type:'PlainText',text};

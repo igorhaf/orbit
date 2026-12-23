@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "baseline": "main ded17d51 + alterações locais, Core 1.19.311",
+  "capturedAt": "2026-12-21T16:23:20.171655+00:00",
+  "sources": {
+    "forge/app/apps/api/src/infrastructure/external-spider.ts": "d138a58e736ba6b2e3d59fa78c32d8dc73697744f1a38b5f99e3359fd6247dc6",
+    "forge/app/apps/api/src/application/external-spider.ts": "2016a9712456e2db7d0aaf548f4ebb6b03edb774923098b1d23a4c67cf991581",
+    "forge/app/apps/api/src/ports/external-spider.ts": "3a18f40ce27f7214526fd35a23223258a9e11fa94bd573e24c9017716870e032",
+    "forge/app/apps/api/src/domain/external-spider.ts": "0023eef971fbe3ee65b9f4fecdbb59096c58916000899a142fcb22d8ed323912",
+    "forge/app/apps/api/src/plugins/external-project-spider/spider.service.ts": "5f0cb01c68490d738c1bef8dfa671c9628ded55567b55b14892a3305afe4822d",
+    "forge/app/apps/api/src/plugins/external-project-spider/spider-lifecycle.spec.ts": "c47af1a77e15388b7c12f41b1f7b9863aa869a4e2674d12bf92d2b3403f52bbd"
+  },
+  "previousServiceHash": "7977947e69463e69da23e180ee88c381ec74528b5ac3f322af90d77a270f1fcc",
+  "tests": {
+    "Spider do Forge": {
+      "pass": 20,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "commands": [
+    "tsc -p . e ESLint --max-warnings 0 em cópia isolada da API",
+    "tsx --test --test-concurrency=1 src/plugins/external-project-spider/*.spec.ts"
+  ],
+  "comparison": "Antes da separação, dois trabalhos no mesmo milissegundo causaram omissão de resultado. Cursor acima de 2^53 repetiu evento. Seis chamadas em espera no mesmo bloqueio geraram seis registros de aprovação. Elemento nulo na resposta simulada de IA interrompeu o processamento. Ações em listas passavam pela validação escalar.",
+  "after": "PostgreSQL 18 isolado com migração 225. A decisão operacional exige evidências aprovadas do mesmo trabalho e registra somente um evento com seis solicitações. O lote ignora elemento nulo e grava dois rascunhos. Revogação durante a geração impede o segundo lote. Cursores tratados em precisão nativa. Listas recusadas para revisão e ação.",
+  "efficiency": {
+    "method": "Dois ensaios PostgreSQL isolados. Instrumentação client.query uma vez por cliente adquirido. Mesmo cenário de spider-lifecycle.spec.ts com uma evidência aprovada e 40 candidatos observados de estoque com títulos numéricos distintos. IA, permissões e auditoria simuladas. Contagem entre entrada e saída de draftIclinicDemands e depois de operationsJobs(1,older). Confirmados 40 registros review_required nas duas versões.",
+    "unit": "comandos SQL",
+    "drafts": {
+      "before": 44,
+      "after": 6,
+      "insertsBefore": 40,
+      "insertsAfter": 1,
+      "reductionPercent": 86.36
+    },
+    "page": {
+      "before": 2,
+      "after": 1
+    },
+    "limit": "Sem inferir ganho de tempo ou tokens."
+  },
+  "limitations": [
+    "Sem tráfego externo ou provedor de IA real. A contagem não duplica a execução isolada. O caso de concorrência mede somente o caminho de aprovação operacional do Control."
+  ]
+}

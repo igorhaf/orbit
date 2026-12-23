@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T14:25:13.171258+00:00",
+  "baseline": "main ded17d51 + alterações locais",
+  "core": "1.19.306",
+  "sources": {
+    "packages/orbit-core/src/orbit-architecture-prompt.ts": "9a11bad740b9ba3f68a51727c3ebfaacf67cb1a805fc9107ee17380a6503c4f4",
+    "packages/orbit-core/src/plugins/ai/codex-provider.policy.spec.ts": "287091b563bf1f1126753cc415a8bb08a45f8761b92cbc0dd4e1c8765a5fed9f",
+    "packages/orbit-core/src/execution/local-tool-executor.ts": "3ddd9057c73a7234b020abb8a3d52da3b718f2db4e14e98351f4577b79f30b97",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts": "901501a2c2863531bb0cb6b71284d7cfb76106995585084c80c91f511bbb7aaa"
+  },
+  "tests": {
+    "forge-tests": {
+      "pass": 10,
+      "fail": 0,
+      "skipped": 2
+    },
+    "gastro-oceanica-tests": {
+      "pass": 11,
+      "fail": 0,
+      "skipped": 1
+    },
+    "rumo-tests": {
+      "pass": 12,
+      "fail": 0,
+      "skipped": 0
+    },
+    "workspace-tests": {
+      "pass": 10,
+      "fail": 0,
+      "skipped": 2
+    },
+    "rumo-olx": {
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "method": [
+    "gpt-tokenizer 3.4.0, o200k_base, encode(text).length local, sem rede durante a contagem.",
+    "Comparar assistanceArchitecturePolicy para rumo, untrusted=true, sem escopo e com product-document. Só o texto da política.",
+    "Para cada caminho, comparar JSON.stringify da resposta catalog --dependencies --path com JSON.stringify de localDependencyInventory(...).value.data no Forge. Conferir sourceFingerprint e totais nas duas respostas.",
+    "Os pares db.ts precedem a revisão da política no Core 1.19.305. Os pares main.ts usam 1.19.306. As comparações são internas a cada par."
+  ],
+  "originalPolicy": {
+    "path": "rumo/document",
+    "before": 8013,
+    "after": 8013,
+    "reductionPercent": 0,
+    "beforeHash": "88d650f4ab774ef95563a0316169ea3561ad456f0e802c9260cb237a2c14ef30",
+    "afterHash": "88d650f4ab774ef95563a0316169ea3561ad456f0e802c9260cb237a2c14ef30"
+  },
+  "reviewedPolicy": {
+    "path": "rumo/document",
+    "before": 8013,
+    "after": 1046,
+    "reductionPercent": 86.95,
+    "beforeHash": "88d650f4ab774ef95563a0316169ea3561ad456f0e802c9260cb237a2c14ef30",
+    "afterHash": "43c4abfc62f28818e221ead2044d834577db876490fcc04939e8fbe96f1ff52c"
+  },
+  "dependencies": [
+    {
+      "path": "forge/app/apps/api/src/db.ts",
+      "before": 7631,
+      "after": 877,
+      "reductionPercent": 88.51,
+      "beforeHash": "287f0c704c6bba27ed5623684bb705e2aec2b78802859c986fb4476a39beb5e5",
+      "afterHash": "5a2d980128830d3478562bb246ef5a2a8c07636e73f9423934e36e076387bad9",
+      "fingerprint": "5fde94f07c79d6da44c5a62b9a6992de8f83be1acf972328dc32e733e72526aa",
+      "incoming": 106,
+      "outgoing": 2,
+      "includedIncoming": 20,
+      "includedOutgoing": 2
+    },
+    {
+      "path": "workspace/app/apps/api/src/db.ts",
+      "before": 7524,
+      "after": 877,
+      "reductionPercent": 88.34,
+      "beforeHash": "272c53ff9d1d98cb5794e706387016c50799025b150d254bc3d81a39fb64bea4",
+      "afterHash": "3f9ee2a3148b04402b3c7a91de43f7d140a1ed6ccced3babcda7888872901dca",
+      "fingerprint": "5fde94f07c79d6da44c5a62b9a6992de8f83be1acf972328dc32e733e72526aa",
+      "incoming": 97,
+      "outgoing": 2,
+      "includedIncoming": 20,
+      "includedOutgoing": 2
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/db.ts",
+      "before": 8253,
+      "after": 1010,
+      "reductionPercent": 87.76,
+      "beforeHash": "201fe67629cbeff2e9e7ec458ad3a95a63e9ab1b3ea71310dedbca97d2e02c2e",
+      "afterHash": "da8720b4c7f6bcc0d7cb7d9590033e2239bd13774685d937939d57bd8e5ef4a8",
+      "fingerprint": "5fde94f07c79d6da44c5a62b9a6992de8f83be1acf972328dc32e733e72526aa",
+      "incoming": 111,
+      "outgoing": 2,
+      "includedIncoming": 20,
+      "includedOutgoing": 2
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/db.ts",
+      "before": 8593,
+      "after": 1103,
+      "reductionPercent": 87.16,
+      "beforeHash": "a86d4c569e5a750085fa3859d27b0b4047a199d0b7109db65e818b6fa3d0c680",
+      "afterHash": "f17b598cf3e2e3844976da027a9771553d11c4ae7b7f0f2694c449b531072a0b",
+      "fingerprint": "5fde94f07c79d6da44c5a62b9a6992de8f83be1acf972328dc32e733e72526aa",
+      "incoming": 99,
+      "outgoing": 2,
+      "includedIncoming": 20,
+      "includedOutgoing": 2
+    },
+    {
+      "path": "forge/app/apps/api/src/main.ts",
+      "before": 10468,
+      "after": 1404,
+      "reductionPercent": 86.59,
+      "beforeHash": "a43dcedaa9cce398bbadff5fd710c873043a2f1278753d5333be6486e57e97c8",
+      "afterHash": "85ab110e377303d139a61ddfbb32b718135c467a675065b0377b2f57c30f2b73",
+      "fingerprint": "187f0c40b8d50c2d17ee6410328894c22cfe00a782dfe1aeac2efff02c42e1dd",
+      "incoming": 0,
+      "outgoing": 183,
+      "includedIncoming": 0,
+      "includedOutgoing": 20
+    },
+    {
+      "path": "workspace/app/apps/api/src/main.ts",
+      "before": 10546,
+      "after": 1419,
+      "reductionPercent": 86.54,
+      "beforeHash": "1eee56461e896f815be2056562135ff0e68d1576c371eb69d4a2bfb7cb035fb0",
+      "afterHash": "15f013b19d3503cf0a245ddbd26d2ba2228df1859aa9c1f7ab8a2fe85e4b41e9",
+      "fingerprint": "187f0c40b8d50c2d17ee6410328894c22cfe00a782dfe1aeac2efff02c42e1dd",
+      "incoming": 0,
+      "outgoing": 175,
+      "includedIncoming": 0,
+      "includedOutgoing": 20
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/main.ts",
+      "before": 11056,
+      "after": 1536,
+      "reductionPercent": 86.11,
+      "beforeHash": "914c720e1f7a7bfb43fd9d320f5264f397a652060b390cb650eb0e9ad1af1e21",
+      "afterHash": "5d7d66a3585ee0f422dbbcdd49f00b42d6855b84f207389893d9156653508a48",
+      "fingerprint": "187f0c40b8d50c2d17ee6410328894c22cfe00a782dfe1aeac2efff02c42e1dd",
+      "incoming": 0,
+      "outgoing": 183,
+      "includedIncoming": 0,
+      "includedOutgoing": 20
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/main.ts",
+      "before": 11414,
+      "after": 1621,
+      "reductionPercent": 85.8,
+      "beforeHash": "2bce508c870ba11e46e8f00ef10413e9bc07dd0be17099b74c378ff17f1579c3",
+      "afterHash": "de691612a88ea9da8a0ebae4a369f7b349b351ffb54d0dd5743bfa42d25ed878",
+      "fingerprint": "187f0c40b8d50c2d17ee6410328894c22cfe00a782dfe1aeac2efff02c42e1dd",
+      "incoming": 0,
+      "outgoing": 155,
+      "includedIncoming": 0,
+      "includedOutgoing": 20
+    }
+  ],
+  "dependencyTotals": {
+    "before": 75485,
+    "after": 9847,
+    "reductionPercent": 86.96
+  },
+  "review": "A mudança entre 0509c063 e a fonte atual alterou a cláusula Context Bridge. O recorte inclui a cláusula atual e mantém MCP vazio em produtos assistivos. A alteração futura do contrato restaura o texto completo e falha no teste de revisão.",
+  "limitations": [
+    "Inventário limitado a 20 relações por direção. Para análise exaustiva, consultar a resposta completa.",
+    "Contagem local de entradas específicas. Sem consumo faturado, saídas, cache, repetição de chamadas ou comparação integral de projetos.",
+    "Cenário condicional com demais tokens constantes. Para cada 10% do consumo original em blocos elegíveis com corte de 86,95%, a redução global seria de 8,695 pontos percentuais. A fração elegível não foi medida."
+  ]
+}

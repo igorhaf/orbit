@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "baseline": "main ded17d51 + alterações locais, Core 1.19.311",
+  "capturedAt": "2026-12-21T16:15:17.754989+00:00",
+  "sources": {
+    "products/rumo/app/apps/api/src/infrastructure/rumo-olx-catalog.ts": "9cb7928fe20f985d6b2d32e4f66bd73a0091a71d4ee4c4b0a4c97b415efac126",
+    "products/rumo/app/apps/api/src/ports/rumo-olx-catalog.ts": "d0514f666f229fb6df02d60372791eb77d46add2a751eb1189eb7eebfda87d45",
+    "products/rumo/app/apps/api/src/domain/rumo-olx-catalog.ts": "f6d3033f227f92493b1172a0a08d848a6d07dd8531239091749e7a857f57b9a2",
+    "products/rumo/app/apps/api/src/application/rumo-olx-catalog.ts": "5cc0a5ce175b13a537e531923e8690bb10893328beb4c90a651cb151745717ed",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.spec.ts": "5667b1e67a934bbb306bc02bd16224e6169a2ccfb9da2bf779132fca977d0109",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/chat-concurrency.spec.ts": "d8660aefeb3df1c3c5cbb024d3939b31edbc3d97351b77279d5e6cbd08fef81b",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.service.ts": "0e50e610b68e012213cb8a6685d104e171d8ac46e3388b8d1a4a7b140176ccf5"
+  },
+  "previousServiceHash": "b22af6cd0ea99a9826a78376e4d3ee9d2eb29383699851f52b77ac288e6539eb",
+  "tests": {
+    "Rumo Marketplace e OLX": {
+      "pass": 37,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "commands": [
+    "tsc -p . e ESLint --max-warnings 0 em cópia isolada da API",
+    "tsx --test --test-concurrency=1 src/plugins/rumo-olx/*.spec.ts src/plugins/rumo-marketplace*.spec.ts"
+  ],
+  "comparison": "A mesma prova em PostgreSQL 18 passou antes e depois. Verifica isolamento entre proprietários, seleção vazia, imagem válida ou inexistente, produto vendido, exclusão de anúncios próprios e condição distinta dos comparáveis, mínimo 100, mediana 200 e máximo 300 em centavos.",
+  "validation": "Disponibilidade deve ser string. Repetições do mesmo UUID de imagem com caixa diferente são rejeitadas.",
+  "executionPlan": {
+    "method": "PostgreSQL 18, EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) nas duas consultas com o mesmo anúncio e uma imagem válida. Soma recursiva de Actual Loops dos nós com Relation Name rumo_sale_images. Comparação das respostas de publicationReadiness por igualdade profunda.",
+    "before": 3,
+    "after": 1,
+    "unit": "varreduras da relação de imagens na amostra"
+  },
+  "efficiency": "Três subconsultas sobre imagens foram substituídas por uma agregação lateral para contagem, soma e máximo. Um comando SQL nas duas versões. Sem inferir redução de tempo ou tokens.",
+  "limitations": [
+    "Execução local sem login ou publicação na OLX. A suíte repetida conta uma única vez."
+  ]
+}

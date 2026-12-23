@@ -23,3 +23,15 @@ test('event linkage keeps original chronology, replays without duplicate and rej
  previous=JSON.stringify({binding:{runId:'different-run'}});await assert.rejects(()=>linkArchitectureRun(db,access,payload,authority));assert.equal(inserted,1);
  await assert.rejects(()=>linkArchitectureRun(db,access,{...payload,eventIds:[event,event]},authority));
 });
+
+test('run receipts follow the Forge executor and action contract',async()=>{
+ for(const executor of ['codex','plugin','unknown']){
+  for(const action of ['review-code','analyze','implement-feature','execute','unknown']){
+   const db={one:async()=>({...row,executor,action})} as unknown as Db;
+   const result=resolveArchitectureRunBinding(db,actor,run);
+   if(executor==='codex'&&['review-code','analyze','implement-feature'].includes(action)||executor==='plugin'&&action==='execute'){
+    assert.equal((await result).action,action);
+   }else await assert.rejects(result,/Recibo de execução incompleto/);
+  }
+ }
+});

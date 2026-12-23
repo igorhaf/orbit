@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "measurements": [
+    {
+      "id": "context-17",
+      "scope": "17 pares de contexto local com o200k_base",
+      "unit": "tokens",
+      "basis": "observed-count",
+      "before": 123231,
+      "after": 17332,
+      "evidence": [
+        "Data Doc/GOAL_001_PROJECT_TOKEN_CORE_311.jsonl"
+      ]
+    }
+  ],
+  "tokenScenarios": [
+    {
+      "id": "project-30-extra-0",
+      "scope": "30% do consumo original elegível. Consumo adicional de 0% do total original.",
+      "shares": [
+        {
+          "measurement": "context-17",
+          "percent": 30
+        }
+      ],
+      "overheadPercent": 0
+    },
+    {
+      "id": "project-30-extra-5",
+      "scope": "30% do consumo original elegível. Consumo adicional de 5% do total original.",
+      "shares": [
+        {
+          "measurement": "context-17",
+          "percent": 30
+        }
+      ],
+      "overheadPercent": 5
+    },
+    {
+      "id": "project-40-extra-0",
+      "scope": "40% do consumo original elegível. Consumo adicional de 0% do total original.",
+      "shares": [
+        {
+          "measurement": "context-17",
+          "percent": 40
+        }
+      ],
+      "overheadPercent": 0
+    },
+    {
+      "id": "project-40-extra-5",
+      "scope": "40% do consumo original elegível. Consumo adicional de 5% do total original.",
+      "shares": [
+        {
+          "measurement": "context-17",
+          "percent": 40
+        }
+      ],
+      "overheadPercent": 5
+    },
+    {
+      "id": "project-50-extra-0",
+      "scope": "50% do consumo original elegível. Consumo adicional de 0% do total original.",
+      "shares": [
+        {
+          "measurement": "context-17",
+          "percent": 50
+        }
+      ],
+      "overheadPercent": 0
+    },
+    {
+      "id": "project-50-extra-5",
+      "scope": "50% do consumo original elegível. Consumo adicional de 5% do total original.",
+      "shares": [
+        {
+          "measurement": "context-17",
+          "percent": 50
+        }
+      ],
+      "overheadPercent": 5
+    },
+    {
+      "id": "project-40-expand-25",
+      "scope": "40% do consumo original elegível. Probabilidade de 25% de reler integralmente cada um dos 8 recortes truncados. Sem outras despesas.",
+      "shares": [
+        {
+          "measurement": "context-17",
+          "percent": 40
+        }
+      ],
+      "overheadPercent": 6.155837411041052
+    },
+    {
+      "id": "project-40-expand-50",
+      "scope": "40% do consumo original elegível. Probabilidade de 50% de reler integralmente cada um dos 8 recortes truncados. Sem outras despesas.",
+      "shares": [
+        {
+          "measurement": "context-17",
+          "percent": 40
+        }
+      ],
+      "overheadPercent": 12.311674822082104
+    },
+    {
+      "id": "project-40-expand-100",
+      "scope": "40% do consumo original elegível. Probabilidade de 100% de reler integralmente cada um dos 8 recortes truncados. Sem outras despesas.",
+      "shares": [
+        {
+          "measurement": "context-17",
+          "percent": 40
+        }
+      ],
+      "overheadPercent": 24.623349644164207
+    }
+  ]
+}

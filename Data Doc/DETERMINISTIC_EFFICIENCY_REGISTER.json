@@ -1655,6 +1655,160 @@
       "evidence": [
         "Data Doc/GOAL_001_CARD_LAYOUT_LAYERS_EVIDENCE.json"
       ]
+    },
+    {
+      "id": "operational-agent-atomic-lease",
+      "scope": "Chamadas SQL para executar uma etapa operacional com orçamento, sem renovação periódica. Renovação integrada à gravação da etapa e à reserva de orçamento. Finalização condicional.",
+      "unit": "queries",
+      "basis": "observed-count",
+      "before": 9,
+      "after": 6,
+      "evidence": [
+        "Data Doc/GOAL_001_OPERATIONAL_AGENT_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "rumo-olx-public-sync-session",
+      "scope": "Consultas diretas do worker em uma sincronização pública OLX com banco e ledger simulados. Inclui agendamento e consulta ao anúncio.",
+      "unit": "queries",
+      "basis": "observed-count",
+      "before": 3,
+      "after": 2,
+      "evidence": [
+        "Data Doc/GOAL_001_OLX_WORKER_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "diff-multi-namespace-static",
+      "scope": "Pontos sem origem confirmada em oito cenários com múltiplos membros de namespace. A busca adicional é limitada e não elimina a revisão semântica.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 16,
+      "after": 10,
+      "evidence": [
+        "Data Doc/GOAL_001_DIFF_MULTI_NAMESPACE_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "functional-rule-impact-source-groups",
+      "scope": "Referências de regras afetadas por impacto em dois arquivos versus caminhos únicos para inspeção. Inclui dependências. A revisão por regra permanece.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 15,
+      "after": 4,
+      "evidence": [
+        "Data Doc/GOAL_001_FUNCTIONAL_RULE_IMPACT_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "planner-daily-eligibility",
+      "scope": "Consultas SQL para selecionar usuários elegíveis ao planejamento diário com 20 usuários proativos em PostgreSQL isolado, excluindo geração de sugestões.",
+      "unit": "queries",
+      "basis": "observed-count",
+      "before": 21,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_PLANNER_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "prompt-configuration-reads",
+      "scope": "Leituras de seleção e permissões das sessões rastreadas na suíte de filas do Forge com banco simulado.",
+      "unit": "queries",
+      "basis": "observed-count",
+      "before": 52,
+      "after": 26,
+      "evidence": [
+        "Data Doc/GOAL_001_PROMPT_SESSION_MATERIAL_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "forge-home-media-lookup",
+      "scope": "Consultas por URL de mídia na página inicial com cinco referências idênticas por requisição em banco simulado do Forge.",
+      "unit": "queries",
+      "basis": "observed-count",
+      "before": 5,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_FORGE_EDITORIAL_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "rumo-task-board-permissions",
+      "scope": "Verificações de permissão para 100 tarefas em dois quadros por solicitação do assistente em cenário simulado.",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 100,
+      "after": 2,
+      "evidence": [
+        "Data Doc/GOAL_001_CARD_ACCESS_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "workspace-audit-board-reads",
+      "scope": "Leituras de cartões na auditoria semântica de um cartão incluindo o bloqueio transacional em cenário simulado.",
+      "unit": "queries",
+      "basis": "observed-count",
+      "before": 5,
+      "after": 3,
+      "evidence": [
+        "Data Doc/GOAL_001_CARD_ACCESS_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "rumo-reviewed-contract-306",
+      "scope": "Política de entrada em assistência documental explícita OLX no Rumo, só texto do contrato, o200k_base local, sem faturamento",
+      "unit": "tokens",
+      "basis": "observed-count",
+      "before": 8013,
+      "after": 1046,
+      "evidence": [
+        "Data Doc/GOAL_001_DOCUMENT_TOKEN_AUDIT_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "orbit-lte-eight-samples-306",
+      "scope": "Oito consultas focais a db.ts e main.ts nos quatro ambientes, JSON integral contra resumo LTE limitado a 20 relações por direção, o200k_base local, sem faturamento",
+      "unit": "tokens",
+      "basis": "observed-count",
+      "before": 75485,
+      "after": 9847,
+      "evidence": [
+        "Data Doc/GOAL_001_DOCUMENT_TOKEN_AUDIT_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "rumo-olx-chat-dispatch-claim",
+      "scope": "Envio confirmado de um rascunho OLX, comandos de reserva e persistência no chat com dependências simuladas. Exclui autenticação e provedor.",
+      "unit": "queries",
+      "basis": "observed-count",
+      "before": 3,
+      "after": 2,
+      "evidence": [
+        "Data Doc/GOAL_001_MARKETPLACE_CHAT_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "calendar-provider-groups-307",
+      "scope": "Verificações de ativação para 100 fontes sintéticas do mesmo provedor e os mesmos 100 itens",
+      "unit": "operations",
+      "basis": "observed-count",
+      "before": 100,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_CALENDAR_LAYERS_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "calendar-event-provider-307",
+      "scope": "Consultas para localizar o provedor de um evento durante uma atualização de título simulada",
+      "unit": "queries",
+      "basis": "observed-count",
+      "before": 2,
+      "after": 1,
+      "evidence": [
+        "Data Doc/GOAL_001_CALENDAR_LAYERS_EVIDENCE.json"
+      ]
     }
   ]
 }

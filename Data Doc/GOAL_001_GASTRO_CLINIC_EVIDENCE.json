@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "baseline": "main ded17d51 + alterações locais, Core 1.19.311",
+  "capturedAt": "2026-12-21T17:00:24.938228+00:00",
+  "sources": {
+    "products/gastro-oceanica/app/apps/api/src/gastro-clinic.plugin.ts": "d880ea777245486459b9ee3ecc9444994b8e096f7ffa5bec80977cac9bd7008e",
+    "products/gastro-oceanica/app/apps/api/src/application/gastro-clinic.ts": "d37b4f8da657c84f840f47f0a49d7493d068900645d5530adcf50025ff87bfd5",
+    "products/gastro-oceanica/app/apps/api/src/domain/gastro-clinic.ts": "9270ece21af6c9b6416af7c94b21dde2d387d18a7a8ad0d3ac30f15d05b4a992"
+  },
+  "previousPluginHash": "a48220c2c05ee1338b7ab24821a6aeeba04b6ecd8969656f85d97995a78d1c63",
+  "tests": {
+    "API Gastro, agenda, financeiro, relatórios e unidades": {
+      "pass": 83,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "commands": [
+    "tsc -p . e ESLint --max-warnings 0 nos arquivos extraídos em cópia isolada da API",
+    "../../node_modules/.bin/tsx --test --test-concurrency=1 src/gastro*.spec.ts src/clinic-schedule-boundaries.spec.ts src/plugins/gastro-units/*.spec.ts"
+  ],
+  "checks": [
+    "Gastro coverage and waitlist persist",
+    "Gastro agenda blocks overlapping appointments",
+    "patient chart markers are local",
+    "active professional availability constrains"
+  ],
+  "beforeClinic": {
+    "pass": 42,
+    "fail": 0,
+    "skipped": 0
+  },
+  "contract": {
+    "callbacks": 18,
+    "hash": "364551d8b49a60674a9d2e983cafcf242b7135c3658c1c3dfa90a306d9e2b861",
+    "exports": [
+      "clinicalTemplateFieldTypes",
+      "gastroClinicPlugin",
+      "professionalAppointmentDefaults",
+      "validateClinicalTemplate",
+      "validateCommunicationSettingDraft",
+      "validateCommunicationTemplate",
+      "validateProfessionalSchedule"
+    ]
+  },
+  "contractMethod": "Comparação das chaves públicas ordenadas e do JSON da definição em ordem original com funções substituídas por [callback]. Hash SHA-256.",
+  "appointmentComparison": {
+    "zones": [
+      "America/Noronha",
+      "America/Sao_Paulo",
+      "America/Manaus",
+      "America/Rio_Branco",
+      "Invalid/Zone"
+    ],
+    "counts": {
+      "appointment_outside_professional_schedule": 644,
+      "ok": 104,
+      "appointment_overlaps_professional_lunch": 20,
+      "professional_schedule_invalid": 192
+    }
+  },
+  "comparisonMethod": "Fixture do teste active professional availability constrains appointments. Terça das 09 às 17, almoço 12 às 13. Início de 15 em 15 minutos por 48 horas desde 2026-12-01T00:00Z. Duração 30 minutos. Igualdade profunda de todos os diagnósticos antes e depois, agrupados por primeiro código.",
+  "limitations": [
+    "A comparação declarativa não prova equivalência dos corpos das funções. Amostra sintética sem dados reais ou inspeção visual."
+  ]
+}

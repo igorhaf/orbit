@@ -2273,3 +2273,151 @@ O Core compartilha os casos de uso de layout, facetas e impacto. O Workspace pre
 A decoração em lote indexa layouts e impactos por cartão e obtém os plugins uma vez. Nos quatro lotes sintéticos de 100 cartões, as chamadas a registry.list() caíram de 900 para quatro, com igualdade profunda dos resultados. A contagem de chamadas locais não estima tempo, consultas SQL ou tokens.
 
 Ver `GOAL_001_CARD_LAYOUT_LAYERS_EVIDENCE.json`, `GOAL_001_CARD_LAYOUT_LAYERS_ACTIVATION.json` e `GOAL_001_CARD_LAYOUT_LAYERS_KR_RECEIPT.json`.
+
+## 2026-12-21 — Goal 001 · Agentes operacionais em camadas
+
+O adaptador Nest de Prompts mantém a entrada pública. A aplicação coordena a cadeia de agentes por portas. O domínio aplica as regras de seleção e orçamento. A persistência PostgreSQL condiciona a criação da etapa e a reserva à autorização vigente. A perda de autorização impede novos envios e encerra as etapas abertas. Uma requisição já recebida pelo provedor pode continuar.
+
+Ver [evidências](GOAL_001_OPERATIONAL_AGENT_LAYERS_EVIDENCE.json), [validação](GOAL_001_OPERATIONAL_AGENT_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_OPERATIONAL_AGENT_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Sincronização pública OLX no Rumo
+
+No Rumo, RumoOlxWorker coordena o temporizador e impede sobreposição local. ProcessOlxOperations usa portas do ledger, notificações, adaptador e armazenamento. PostgresOlxWorkerStore consulta a sessão apenas para publicar ou editar. Na leitura pública o adaptador recebe um objeto vazio. Respostas de publicação ou confirmação durante leitura são inconclusivas e geram alerta.
+
+Ver [evidências](GOAL_001_OLX_WORKER_LAYERS_EVIDENCE.json), [validação](GOAL_001_OLX_WORKER_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_OLX_WORKER_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Múltiplos membros por namespace
+
+O Diff Analyzer agrupa até oito membros estáticos por alias de namespace e declaração. Cada ponto tem até oito arestas compartilhadas entre os membros. Os ciclos e as obrigações de reexportação são independentes. Uma origem ausente ou ambígua impede confirmar o conjunto. Acesso dinâmico, transferência do namespace e excesso de membros invalidam a inferência. A identidade de origem não prova equivalência de comportamento. Ver [evidências](GOAL_001_DIFF_MULTI_NAMESPACE_EVIDENCE.json), [validação](GOAL_001_DIFF_MULTI_NAMESPACE_ACTIVATION.json) e [reconciliação](GOAL_001_DIFF_MULTI_NAMESPACE_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Impacto em regras funcionais
+
+O comando catalog --functional --verify agora retorna falha para regra desatualizada mesmo se o catálogo salvo já registrava a pendência. O campo ruleEvidenceChanged identifica divergência com a captura. reviewGroups reúne fontes alteradas ou indisponíveis por caminho e identifica cada regra por produto e ID. A verificação não altera os hashes. Em impact, functionalRuleImpact identifica as referências diretas e indiretas sem ler os corpos dos arquivos para essa associação. Inventários ausentes ou inválidos resultam em observação parcial. Ver [evidências](GOAL_001_FUNCTIONAL_RULE_IMPACT_EVIDENCE.json), [validação](GOAL_001_FUNCTIONAL_RULE_IMPACT_ACTIVATION.json) e [reconciliação](GOAL_001_FUNCTIONAL_RULE_IMPACT_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Planejador em camadas
+
+O Planejador mantém a entrada planner/planner.plugin.ts. O controlador encaminha a requisição ao adaptador Nest, que injeta no caso de uso o acesso aos quadros, a persistência e os serviços opcionais de IA e projetos. O domínio ordena blocos uma vez e calcula sete dias de janelas locais entre 9h e 18h, com pelo menos 30 minutos livres. Só aceita propostas para cartões conhecidos, com 15 a 480 minutos e contidas em uma janela. Ver [evidências](GOAL_001_PLANNER_LAYERS_EVIDENCE.json), [validação](GOAL_001_PLANNER_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_PLANNER_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Gestão de ambientes no Workspace
+
+No Workspace, environment-management.ts mantém os quatro símbolos públicos. A API delega a EnvironmentRequests por meio dos adaptadores Nest. As portas isolam saúde, RAG, versões, provisionamento e Spider. Ações de aplicação aceitam apenas strings start, stop e restart. A entrada de projeto verifica listas de strings e o tipo de sourceJobId antes de encaminhar ao serviço. A camada de infraestrutura grava o relatório de compatibilidade com arquivo temporário exclusivo por chamada. Ver [evidências](GOAL_001_ENVIRONMENT_OPERATIONS_LAYERS_EVIDENCE.json), [validação](GOAL_001_ENVIRONMENT_OPERATIONS_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_ENVIRONMENT_OPERATIONS_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Material das sessões de prompts
+
+Em Prompts 1.0.58, infrastructure/prompt-session-material.ts lê habilidades, agente, contexto e permissões em uma única versão da linha. Mantém separadas as projeções de seleção e escopo no manifesto. A revalidação volta a consultar a base. A leitura exclusiva do escopo permanece disponível para sessões sem rastreamento. Cada serviço mantém suas políticas de autorização e decide quando incluir comentários e imagens. Ver [evidências](GOAL_001_PROMPT_SESSION_MATERIAL_EVIDENCE.json), [validação](GOAL_001_PROMPT_SESSION_MATERIAL_ACTIVATION.json) e [reconciliação](GOAL_001_PROMPT_SESSION_MATERIAL_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Origem de exportações padrão
+
+O Diff Analyzer acompanha o identificador de uma importação padrão ou nomeada e o acesso estático a um membro de namespace em export default, inclusive com parênteses e asserções de tipo. Reutiliza a busca relativa com limites por ponto e detecção de ciclos. Declarações de tipo ou ambiente sem implementação, acessos dinâmicos de namespace e colisões observadas exigem revisão. O valor exportado pode depender da ordem de inicialização. Ver [evidências](GOAL_001_DIFF_DEFAULT_ORIGIN_EVIDENCE.json), [validação](GOAL_001_DIFF_DEFAULT_ORIGIN_ACTIVATION.json) e [reconciliação](GOAL_001_DIFF_DEFAULT_ORIGIN_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Camadas editoriais do Forge
+
+O Forge mantém as entradas HTTP da Adope nos plugins e as regras em domain/adope e domain/adope-home. Os casos de uso dependem de portas para agenda, contatos, publicações e edição da página inicial. O repositório de edição bloqueia a linha, aplica a transformação da seção e grava histórico e revisão na mesma transação. A validação da referência iClinic em domain/iclinic-demand exige fonte reconhecida para a categoria observada. Ver [evidências](GOAL_001_FORGE_EDITORIAL_LAYERS_EVIDENCE.json), [validação](GOAL_001_FORGE_EDITORIAL_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_FORGE_EDITORIAL_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Acesso a tarefas e auditoria de tipos de cartão
+
+Rumo compara o quadro autorizado com o da tarefa lida e com o da linha bloqueada. As permissões de leitura são reutilizadas somente dentro da mesma consulta do assistente. O Workspace restringe a leitura pelo identificador do quadro quando informado. A auditoria compara as duas capturas e o conteúdo antes de enviar ao Forge apenas os itens sem auditoria válida. A transação serializável revalida o lote. Um cartão com tipo preservado pode contar também como pendência semântica no resumo do quadro. Ver [evidências](GOAL_001_CARD_ACCESS_LAYERS_EVIDENCE.json), [validação](GOAL_001_CARD_ACCESS_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_CARD_ACCESS_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Contagem local de tokens e assistência documental
+
+A política documental restrita ao Rumo caiu de 8.013 para 1.046 tokens após incluir as restrições atuais do Context Bridge e revisar a assinatura do contrato. Continua obrigatório manter MCP vazio em produtos assistivos. O contrato integral permanece para escopos não elegíveis e volta automaticamente se o texto canônico mudar. Ver [evidências](GOAL_001_DOCUMENT_TOKEN_AUDIT_EVIDENCE.json), [validação](GOAL_001_DOCUMENT_TOKEN_AUDIT_ACTIVATION.json) e [reconciliação](GOAL_001_DOCUMENT_TOKEN_AUDIT_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Marketplace e chat OLX no Rumo
+
+No Rumo, MarketplaceCards valida o acesso ao quadro. A edição bloqueia vínculo, anúncio e produto para capturar o histórico. A transição verifica anúncio e estado esperado. A negociação exige o mesmo vínculo. O chat reserva e lê o rascunho em um único comando. Uma disputa perdida também retorna 404, onde antes a corrida entre leitura e escrita podia retornar 409. O desfecho de rede ambíguo exige conciliação manual e aceita somente sent ou not_sent com confirmação explícita. Ver [evidências](GOAL_001_MARKETPLACE_CHAT_LAYERS_EVIDENCE.json), [validação](GOAL_001_MARKETPLACE_CHAT_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_MARKETPLACE_CHAT_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Conferência das execuções e eventos
+
+Execute `node tools/orbit/architecture/check-goal-coverage.mjs` na raiz para conferir a consistência dos arquivos históricos. Com `--live-bindings`, o verificador consulta o Forge usando o ator de bootstrap. A consulta falha se o serviço estiver indisponível ou se as identidades divergirem. O recibo de vinculação só aceita um evento para cada identificador solicitado, com data e relação temporal consistentes. Ver [evidências](GOAL_001_RUN_CORRELATION_EVIDENCE.json), [validação](GOAL_001_RUN_CORRELATION_ACTIVATION.json) e [reconciliação](GOAL_001_RUN_CORRELATION_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Calendário e vínculos com cartões
+
+O calendário grava visibilidade, seleção, padrão e preferências de espelhamento em uma transação. As escolhas do padrão por esse serviço são serializadas por proprietário. Campos omitidos preservam o valor anterior. Um destino pode ser limpo explicitamente se a criação automática estiver desativada. Uma falha ao criar o vínculo desfaz a inclusão do cartão. A consulta de disponibilidade exclui provedores desativados. Sincronizações externas só ocorrem após a confirmação local e podem falhar separadamente. Ver [evidências](GOAL_001_CALENDAR_LAYERS_EVIDENCE.json), [validação](GOAL_001_CALENDAR_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_CALENDAR_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Projeções de tokens por projeto
+
+Para reproduzir a simulação, use `node tools/orbit/cli.mjs metrics efficiency --spec "Data Doc/GOAL_001_PROJECT_TOKEN_SCENARIOS.json"` ou localEfficiency do Forge com a mesma referência. Em tokenScenarios, cada shares[].measurement identifica uma medição de tokens observada com base positiva. Informe em percent a participação de cada bloco sem sobreposição no consumo original inteiro, incluindo saída. A soma das parcelas tem limite de 100%. O sistema soma as reduções proporcionais e desconta overheadPercent em pontos percentuais do consumo original. O restante permanece constante. Os resultados com basis scenario representam projeções por 100 tokens. As parcelas de 30%, 40% e 50% são hipóteses para planejamento. Produzem 25,87%, 34,49% e 43,12% de redução. No cenário intermediário, 5% de consumo adicional reduzem o ganho para 29,49%. Para calibrar, registrar entradas, saídas, cache e repetições para tarefas equivalentes com e sem compactação, com o mesmo critério de aceite. Consulte [cenários](GOAL_001_PROJECT_TOKEN_SCENARIOS.json).
+
+## 2026-12-21 — Goal 001 · Google Calendar e Outlook
+
+O espelhamento de calendários valida provedor, conexão, titular e agenda. A estratégia por série reutiliza cartões dentro da mesma fonte. Cada ocorrência registra o cartão no evento e no recurso externo. A estratégia por ocorrência mantém cartões separados. O estado do evento e os vínculos locais são gravados juntos. A proteção não reverte efeitos já realizados pelo provedor. Uma colisão de identificadores externos entre agendas da mesma conexão interrompe a nova gravação para preservar o vínculo anterior. Não houve reparo retroativo de dados. Ver [evidências](GOAL_001_CALENDAR_MIRROR_EVIDENCE.json), [validação](GOAL_001_CALENDAR_MIRROR_ACTIVATION.json) e [reconciliação](GOAL_001_CALENDAR_MIRROR_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Sessões de prompts e fila de comentários
+
+A preparação da sessão resolve modelo, esforço e projeto de forma independente na ordem retomada, comentário, cartão, padrões de quadro, projeto e usuário, conforme os campos disponíveis. O projeto é consultado pelo titular. Para comentários salvos o sistema verifica autoria, rótulo e execução anterior. A inclusão na fila confere novamente o cartão e o autor e respeita a transação do chamador. Um pedido concorrente que perde a reserva recebe conflito 409. Só o vencedor solicita o início da fila. Ver [evidências](GOAL_001_PROMPT_SESSION_LAYERS_EVIDENCE.json), [validação](GOAL_001_PROMPT_SESSION_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_PROMPT_SESSION_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Cartões vinculados a registros
+
+A abertura do cartão verifica a revisão sob bloqueio e grava quadro, vínculo e fases em uma transação. Forge e Workspace exigem projectEnvironmentId na contribuição do plugin ao criar um quadro de registro. Gastro e Rumo preservam seu esquema. A leitura aplica permissões do registro e da referência de título. A chave de operação é única por quadro. O checklist preserva ordem e repetições em uma inserção em lote. Na barra lateral clínica a fila considera o dia em Recife. Prontuários de outra unidade são descartados antes de projetar títulos ou possíveis duplicidades. Ver [evidências](GOAL_001_RECORD_CARDS_LAYERS_EVIDENCE.json), [validação](GOAL_001_RECORD_CARDS_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_RECORD_CARDS_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Agenda e unidades do Gastro
+
+O Gastro sugere horários sem reservar. A duração da disponibilidade profissional tem precedência quando válida. A busca de 31 dias ordena intervalos e avança até o primeiro minuto livre após conflitos, preservando fuso, expediente e almoço. A administração de unidades exige ROOT. A lista compara o escopo de acesso com o UUID em texto e a reposição de papéis é atômica. As exclusões de categoria ou conta vinculada retornam conflito para SQLSTATE 23001 e 23503. Ver [evidências](GOAL_001_GASTRO_AGENDA_UNITS_EVIDENCE.json), [validação](GOAL_001_GASTRO_AGENDA_UNITS_ACTIVATION.json) e [reconciliação](GOAL_001_GASTRO_AGENDA_UNITS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Estoque do Gastro
+
+A entrada de estoque aceita o mesmo código de lote com a mesma validade civil. Outra validade gera conflito. O bloqueio por grupo e chave de operação normaliza a caixa do UUID. A repetição com o mesmo conteúdo retorna o movimento existente sem novo crédito. A saída respeita o saldo do produto e do lote. A alteração de unidade ou de controle de lote consulta o histórico sob bloqueio do produto. Ver [evidências](GOAL_001_GASTRO_INVENTORY_EVIDENCE.json), [validação](GOAL_001_GASTRO_INVENTORY_ACTIVATION.json) e [reconciliação](GOAL_001_GASTRO_INVENTORY_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Relatórios do Gastro
+
+O painel de agenda do Gastro exige leitura de relatórios. As faixas etárias exigem também leitura clínica tanto na coleta como na entrega e mantêm a supressão de grupos menores que cinco. A indicação de pacientes exige ambas as permissões até a entrega. As opções de profissionais ativos são lidas em lotes de até 20, dentro do limite anterior de 500 candidatos. Registros de outro Grupo ou tipo não são projetados. Ver [evidências](GOAL_001_GASTRO_REPORTS_EVIDENCE.json), [validação](GOAL_001_GASTRO_REPORTS_ACTIVATION.json) e [reconciliação](GOAL_001_GASTRO_REPORTS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Catálogo OLX do Rumo
+
+O catálogo OLX do Rumo aceita apenas disponibilidade textual prevista e rejeita a repetição de UUIDs de imagens mesmo com grafia em caixas diferentes. A prontidão compara as imagens selecionadas às do mesmo proprietário e produto, respeita a disponibilidade e os limites de quantidade e tamanho. A mediana regional de preços pedidos considera os últimos 90 dias, exclui anúncios próprios e condições explicitamente diferentes. A consulta de prontidão não publica o anúncio. Ver [evidências](GOAL_001_RUMO_OLX_CATALOG_EVIDENCE.json), [validação](GOAL_001_RUMO_OLX_CATALOG_ACTIVATION.json) e [reconciliação](GOAL_001_RUMO_OLX_CATALOG_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Spider do Forge
+
+O Control do Forge exige evidências aprovadas do mesmo rastreio para aprovar uma demanda observada. Aprovações operacionais concorrentes geram uma decisão e um evento. A paginação de trabalhos preserva a precisão do horário no PostgreSQL. O cursor numérico dos eventos circula como texto. Ao gerar rascunhos, o Spider revalida o acesso de escrita e confere as fontes do contexto pela identificação, data de coleta e estado de revisão. Se uma fonte tiver mudado, o lote não é gravado. Rascunhos permanecem sujeitos à revisão humana. Ver [evidências](GOAL_001_FORGE_SPIDER_EVIDENCE.json), [validação](GOAL_001_FORGE_SPIDER_ACTIVATION.json) e [reconciliação](GOAL_001_FORGE_SPIDER_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Assistente do Rumo
+
+No Rumo, a leitura das mensagens de uma conversa especializada exige acesso atual ao módulo correspondente. O assistente recusa tipos desconhecidos. Os metadados da lista permanecem restritos ao proprietário. O vínculo entre proprietário, conversa, tipo e chave do agente fica no turno e condiciona a gravação das mensagens. Ver [evidências](GOAL_001_RUMO_ASSISTANT_EVIDENCE.json), [validação](GOAL_001_RUMO_ASSISTANT_ACTIVATION.json) e [reconciliação](GOAL_001_RUMO_ASSISTANT_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Nutrição do Rumo
+
+O Rumo exige origem textual e confirmação explícita para registrar inferências nutricionais de IA. Cada gravação de dados pessoais confere o consentimento no PostgreSQL. A revogação mantém a opção de apagar os registros próprios. A consulta do assistente registra a pausa de uma pergunta por vez, sem duplicar a mesma pergunta em chamadas concorrentes. O painel mantém o histórico completo dentro dos limites existentes. Ver [evidências](GOAL_001_RUMO_NUTRITION_EVIDENCE.json), [validação](GOAL_001_RUMO_NUTRITION_ACTIVATION.json) e [reconciliação](GOAL_001_RUMO_NUTRITION_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Finanças do Rumo
+
+A conciliação financeira compara valores opostos em contas distintas do mesmo item e moeda, em até 24 horas e com indicação de transferência em uma das descrições. Uma janela ordenada por valor absoluto e tempo substitui a comparação de todos os pares. A suíte reproduz a regra anterior em 600 transações sintéticas. O contexto usa a revisão mais recente de cada informação declarada enquanto válida. O processamento de eventos usa a carga cifrada já obtida na seleção da fila. Ver [evidências](GOAL_001_RUMO_FINANCE_EVIDENCE.json), [validação](GOAL_001_RUMO_FINANCE_ACTIVATION.json) e [reconciliação](GOAL_001_RUMO_FINANCE_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Financeiro do Gastro
+
+Duas solicitações simultâneas de transferência com a mesma chave geram uma transferência e um evento de auditoria. O reenvio preserva os nomes das contas registrados na transferência, mesmo após renomeação. Ver [evidências](GOAL_001_GASTRO_FINANCE_EVIDENCE.json), [validação](GOAL_001_GASTRO_FINANCE_ACTIVATION.json) e [reconciliação](GOAL_001_GASTRO_FINANCE_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Plugin clínico do Gastro
+
+A agenda valida a jornada local nos quatro fusos configuráveis de Noronha, São Paulo, Manaus e Rio Branco. Horários adjacentes ao almoço podem ser aceitos. Sobreposição, mudança de dia local e disponibilidade inválida impedem agendamento. A validação consulta o contrato de registros do Core com bloqueio por profissional. Ver [evidências](GOAL_001_GASTRO_CLINIC_EVIDENCE.json), [validação](GOAL_001_GASTRO_CLINIC_ACTIVATION.json) e [reconciliação](GOAL_001_GASTRO_CLINIC_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Serviço de voz no Core 1.19.312
+
+Na Alexa, skill e ID de pedido identificam a reserva. O proprietário e o hash do conteúdo precisam coincidir para repetir a resposta. Uma execução em andamento devolve aviso e uma falha registrada devolve a mensagem segura. Consultas de conversa e resultado verificam também o falante. Ver [evidências](GOAL_001_ALEXA_VOICE_EVIDENCE.json), [validação](GOAL_001_ALEXA_VOICE_ACTIVATION.json) e [reconciliação](GOAL_001_ALEXA_VOICE_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Git no Core 1.19.313
+
+A leitura do projeto Git verifica a titularidade antes de consultar repositório padrão, repositórios, destinos, colunas e vínculos. Operações de cartão continuam verificando acesso ao quadro e projeto. A integração gerenciada mantém os controles de escrita e publicação. Ver [evidências](GOAL_001_GIT_STORE_EVIDENCE.json), [validação](GOAL_001_GIT_STORE_ACTIVATION.json) e [reconciliação](GOAL_001_GIT_STORE_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Records no Core 1.19.314
+
+A operação de Records adquire o bloqueio da chave por espaço, plugin, ator e operação. A repetição exige o mesmo hash e abre a resposta protegida após liberar a transação. A desativação do plugin antes da gravação provoca reversão. O serviço aplica a visibilidade do ator também ao resultado reutilizado. Ver [evidências](GOAL_001_RECORD_STORE_EVIDENCE.json), [validação](GOAL_001_RECORD_STORE_ACTIVATION.json) e [reconciliação](GOAL_001_RECORD_STORE_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Inicialização e retenção
+
+O Diff Analyzer sinaliza mudanças em valores padrão mesmo com corpo idêntico. O campo implementationChanged continua descrevendo a implementação, enquanto behaviorStatus pode indicar efeito na assinatura. moduleBindings marca vínculos com potencial de execução e ignora importações exclusivamente de tipos explícitos. A emissão depende do compilador. O OAM distingue a janela de consulta do prazo de descarte físico por lotes. Ver [análise](GOAL_001_DIFF_INITIALIZATION_EVIDENCE.json), [validação](GOAL_001_DIFF_INITIALIZATION_ACTIVATION.json), [conciliação](GOAL_001_DIFF_INITIALIZATION_KR_RECEIPT.json) e [retenção](GOAL_001_RETENTION_BATCH_EVIDENCE.json).
+
+## 2026-12-21 — Goal 001 · Retenção de perdas de telemetria
+
+A limpeza física do diário SQLite remove até 10.000 perdas a cada ciclo. A leitura do coletor seleciona apenas entradas com data igual ou posterior ao corte UTC de 30 dias. O mesmo limite vale para relatórios em memória. Um acúmulo de entradas antigas não deve atrasar nem contaminar a entrega de registros válidos. Ver [análise](GOAL_001_LOSS_RETENTION_EVIDENCE.json), [validação](GOAL_001_LOSS_RETENTION_ACTIVATION.json) e [conciliação](GOAL_001_LOSS_RETENTION_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Correlação de execuções assistidas
+
+Para consultar recibos assistidos localmente, use `node tools/orbit/cli.mjs architecture-run inspect --run-id <uuid> --actor-bootstrap --assisted` com acesso autorizado ao Workspace. Após a conferência pelo gateway, o comando abre uma transação de leitura. O campo modelReceiptMatched compara o recibo com o manifesto e a seleção, budgetRecorded indica política registrada e authorizedResponses conta respostas emitidas após autorização. unverifiedDeliveries indica entrega sem confirmação. Um valor ausente em versões antigas não prova que a operação não ocorreu. Ver [análise](GOAL_001_ASSISTED_BINDINGS_EVIDENCE.json), [validação](GOAL_001_ASSISTED_BINDINGS_ACTIVATION.json) e [conciliação](GOAL_001_ASSISTED_BINDINGS_KR_RECEIPT.json).
+
+## 2026-12-22 — Goal 001 · Histórico de conhecimento
+
+Em packages/orbit-core/src/execution/knowledge-record-host.ts, 45 das 151 revisões de shared/deterministic-efficiency excediam o limite de documento comum. A cadeia tem limite agregado de 16 MiB e 4096 revisões. O acesso aos recursos de desenvolvimento continua restrito. Ver [análise](GOAL_001_RECORD_HISTORY_EVIDENCE.json), [validação](GOAL_001_RECORD_HISTORY_ACTIVATION.json) e [conciliação](GOAL_001_RECORD_HISTORY_KR_RECEIPT.json).
+
+## 2026-12-22 — Goal 001 · Seleção de registros no contexto
+
+A preparação de candidatos e a resolução de agente informam a revisão conferida ao ProjectRegistry. A leitura ampliada exige caminho compatível e hash bruto coincidente. Na revalidação, a revisão precisa seguir vigente. A seleção explícita de arquivo continua limitada a 64.000 bytes. Ver [análise](GOAL_001_RECORD_SELECTION_EVIDENCE.json), [validação](GOAL_001_RECORD_SELECTION_ACTIVATION.json) e [conciliação](GOAL_001_RECORD_SELECTION_KR_RECEIPT.json).

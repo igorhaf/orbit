@@ -2,9 +2,8 @@ import {randomUUID} from 'node:crypto';
 import {HttpException,Inject,Injectable} from '@nestjs/common';
 import {Db} from '../../db';
 
-export type OperationKind='publish'|'update'|'sync';
-export type OperationState='queued'|'running'|'awaiting_confirmation'|'intervention'|'completed'|'failed'|'cancelled'|'inconclusive';
-export type ClaimedOperation={id:string;owner_id:string;listing_id:string;kind:OperationKind;state:'running';attempts:number;lease_id:string;lease_until:Date};
+import type {OperationKind,OperationState,ClaimedOperation} from '../../ports/rumo-olx-worker';
+export type {OperationKind,OperationState,ClaimedOperation} from '../../ports/rumo-olx-worker';
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 function uuid(value:string){if(typeof value!=='string'||!UUID.test(value))throw new HttpException('Identificador inválido.',400);return value}
 function fail(message:string,status=409):never{throw new HttpException(message,status)}

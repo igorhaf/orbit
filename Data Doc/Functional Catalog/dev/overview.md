@@ -1,6 +1,6 @@
 # Catálogo funcional · dev
 
-Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.304. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
+Identidade dev, contrato Core 1.0.1, fonte compartilhada 1.19.317. Autoridade: inventário assinado do host e fontes com hash. Os estados ativos, bloqueados e desativados representam a observação capturada.
 
 Manifesto estruturado: Data Doc/Functional Catalog/dev/catalog.json. A disponibilidade de integração externa e a execução de todas as regras distribuídas requerem evidências próprias.
 
@@ -9,48 +9,48 @@ Capacidades de plataforma por família de rota observada: access (38), account (
 ## adope-courses · Formação e cursos Adope
 
 Versão 1.0.0 · blocked. Cursos, chamadas, tópicos, status e conteúdo da seção de formação.
-Dependências adope-site, cms-content. Bloqueado por adope-site, cms-toolkit, crm-toolkit, crm-leads. Fonte forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts:21.
+Dependências adope-site, cms-content. Bloqueado por adope-site, cms-toolkit, crm-toolkit, crm-leads. Fonte forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts:84.
 Capacidades Consultar cursos da Adope (content.read) [adope.courses.read]; Editar cursos da Adope (content.write) [adope.courses.write].
 Interfaces declaradas Formação e cursos Adope /site?section=courses.
 
 ## adope-events · Agenda de eventos Adope
 
 Versão 1.0.0 · blocked. Cadastro e publicação dos eventos exibidos na agenda pública da Adope, com datas próprias e estado editorial.
-Dependências adope-site. Bloqueado por adope-site, cms-toolkit, crm-toolkit, crm-leads. Fonte forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts:76.
+Dependências adope-site. Bloqueado por adope-site, cms-toolkit, crm-toolkit, crm-leads. Fonte forge/app/apps/api/src/plugins/adope-events/adope-events.plugin.ts:16.
 Capacidades Consultar a agenda de eventos (events.read) [adope.events.read]; Editar a agenda de eventos (events.write) [adope.events.write].
 Interfaces declaradas Agenda /site/events.
 
 ## adope-faq · Dúvidas e privacidade Adope
 
 Versão 1.0.0 · blocked. Perguntas frequentes e informações de privacidade exibidas no site.
-Dependências adope-site, cms-content. Bloqueado por adope-site, cms-toolkit, crm-toolkit, crm-leads. Fonte forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts:21.
+Dependências adope-site, cms-content. Bloqueado por adope-site, cms-toolkit, crm-toolkit, crm-leads. Fonte forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts:84.
 Capacidades Consultar dúvidas e privacidade da Adope (content.read) [adope.faq.read]; Editar dúvidas e privacidade da Adope (content.write) [adope.faq.write].
 Interfaces declaradas Dúvidas e privacidade Adope /site?section=faq.
 
 ## adope-homepage · Apresentação e identidade Adope
 
 Versão 1.0.0 · blocked. Textos institucionais, chamada principal, apresentação, percurso e rodapé da home.
-Dependências adope-site, cms-content. Bloqueado por adope-site, cms-toolkit, crm-toolkit, crm-leads. Fonte forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts:21.
+Dependências adope-site, cms-content. Bloqueado por adope-site, cms-toolkit, crm-toolkit, crm-leads. Fonte forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts:84.
 Capacidades Consultar apresentação e identidade da home (content.read) [adope.homepage.read]; Editar apresentação e identidade da home (content.write) [adope.homepage.write].
 Interfaces declaradas Apresentação e identidade Adope /site?section=homepage.
 
 ## adope-membership · Associação Adope
 
 Versão 1.0.0 · blocked. Apresentação da associação, benefícios e chamada para participação.
-Dependências adope-site, cms-content. Bloqueado por adope-site, cms-toolkit, crm-toolkit, crm-leads. Fonte forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts:21.
+Dependências adope-site, cms-content. Bloqueado por adope-site, cms-toolkit, crm-toolkit, crm-leads. Fonte forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts:84.
 Capacidades Consultar conteúdo de associação da Adope (content.read) [adope.membership.read]; Editar conteúdo de associação da Adope (content.write) [adope.membership.write].
 Interfaces declaradas Associação Adope /site?section=membership.
 
 ## adope-site · Site Adope
 
 Versão 1.1.0 · disabled. Composição e identidade editorial do site Adope sobre os plugins CMS base.
-Dependências cms-toolkit, cms-content, cms-media, cms-taxonomy, cms-navigation, cms-templates, crm-toolkit, crm-leads. Bloqueado por cms-toolkit, crm-toolkit, crm-leads. Fonte forge/app/apps/api/src/plugins/cms/adope-site.plugin.ts:6.
+Dependências cms-toolkit, cms-content, cms-media, cms-taxonomy, cms-navigation, cms-templates, crm-toolkit, crm-leads. Bloqueado por cms-toolkit, crm-toolkit, crm-leads. Fonte forge/app/apps/api/src/plugins/cms/adope-site.plugin.ts:9.
 Interfaces declaradas Site /site.
 
 ## adope-site-assets · Imagens do site Adope
 
 Versão 1.0.0 · blocked. Vínculos de imagens da home com a biblioteca de mídia do CMS.
-Dependências adope-site, cms-content, cms-media. Bloqueado por adope-site, cms-toolkit, crm-toolkit, crm-leads. Fonte forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts:21.
+Dependências adope-site, cms-content, cms-media. Bloqueado por adope-site, cms-toolkit, crm-toolkit, crm-leads. Fonte forge/app/apps/api/src/plugins/cms/adope-home.plugin.ts:84.
 Capacidades Consultar imagens do site Adope (content.read) [adope.assets.read]; Editar imagens do site Adope (content.write) [adope.assets.write].
 Interfaces declaradas Imagens do site Adope /site?section=assets.
 
@@ -156,14 +156,14 @@ Registro compliance/case. case (Caso de conformidade): estado inicial open. Tran
 ## crm-leads · Contatos e oportunidades
 
 Versão 1.0.0 · disabled. Recebe contatos consentidos e oferece uma caixa de entrada protegida para acompanhamento.
-Dependências crm-toolkit. Bloqueado por crm-toolkit. Fonte forge/app/apps/api/src/plugins/crm/crm.plugin.ts:24.
+Dependências crm-toolkit. Bloqueado por crm-toolkit. Fonte forge/app/apps/api/src/plugins/crm/crm.plugin.ts:20.
 Capacidades Ler contatos (leads.read) [crm.leads.read]; Acompanhar contatos (leads.write) [crm.leads.write].
 Interfaces declaradas Contatos /crm/leads.
 
 ## crm-toolkit · Toolkit de CRM
 
 Versão 1.0.0 · disabled. Base agnóstica para composição de CRM. Sem subplugins não registra rotas nem recursos de produto.
-Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/plugins/crm/crm.plugin.ts:19.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/plugins/crm/crm.plugin.ts:13.
 
 ## deadlines · Prazos e SLA
 
@@ -230,7 +230,7 @@ Registro forms/submission. submission (Resposta): estado inicial draft. Transiç
 ## git · Git
 
 Versão 1.1.0 · active. Descrição não declarada.
-Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/git/git.plugin.ts:308.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/git/git.plugin.ts:1167.
 Capacidades Ler histórico Git (history.read) [repository.read]; Criar commits (commit.write) [repository.write]; Executar pipelines (pipeline.run) [process.execute].
 Ações Consultar commits do card (history); Criar commit Conventional Commits (commit); Executar add, push ou pull (operation); Operações Git de Delivery (repository_operation); Executar pipeline do projeto (deploy).
 Interfaces declaradas Git e deploy /profile?tab=projects.
@@ -257,7 +257,7 @@ Rotas de propriedade declarada observadas 13; exemplos GET /mail/:provider/messa
 ## google_calendar · Google Calendar
 
 Versão 1.0.0 · active. Descrição não declarada.
-Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/calendar/google-calendar.plugin.ts:1063.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/calendar/google-calendar.plugin.ts:11.
 Capacidades Ler eventos (calendar.events.read); Alterar eventos (calendar.events.write); Consultar disponibilidade (calendar.availability.read).
 Ações Listar calendários (google_calendar.list_calendars) [calendar.events.read]; Listar eventos (google_calendar.list_events) [calendar.events.read]; Obter evento (google_calendar.get_event) [calendar.events.read]; Criar evento (google_calendar.create_event) [calendar.events.write]; Atualizar evento (google_calendar.update_event) [calendar.events.write]; Excluir evento (google_calendar.delete_event) [calendar.events.write]; Consultar disponibilidade (google_calendar.get_availability) [calendar.availability.read].
 Interfaces declaradas Calendar /calendar; Google Calendar /calendar?settings=google_calendar.
@@ -275,7 +275,7 @@ Rotas de propriedade declarada observadas 4; exemplos GET /google/drive/oauth/ca
 ## iclinic-project-spider · Rastreio de referência iClinic
 
 Versão 1.0.0 · disabled. Subplugin de domínio iClinic; agrupa demandas pelos componentes documentados no projeto Gastro e conserva a classificação de evidência.
-Dependências external-project-spider, ai. Bloqueado por external-project-spider. Fonte forge/app/apps/api/src/plugins/external-project-spider/saas/iclinic.ts:21.
+Dependências external-project-spider, ai. Bloqueado por external-project-spider. Fonte forge/app/apps/api/src/plugins/external-project-spider/saas/iclinic.ts:11.
 Capacidades Mapear referência iClinic (iclinic.map) [plugin.iclinic-project-spider.read, plugin.iclinic-project-spider.write].
 Interfaces declaradas Rastreio externo /external-project-spider.
 
@@ -310,7 +310,7 @@ Capacidades Consultar cadernos (read) [notebooks.read]; Gerenciar cadernos (writ
 ## outlook_calendar · Outlook Calendar
 
 Versão 1.0.0 · active. Descrição não declarada.
-Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/calendar/outlook-calendar.plugin.ts:972.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/calendar/outlook-calendar.plugin.ts:131.
 Capacidades Ler eventos Outlook (calendar.events.read); Alterar eventos Outlook (calendar.events.write); Consultar disponibilidade Microsoft (calendar.availability.read).
 Ações Listar calendários Outlook (list_calendars); Listar eventos Outlook (list_events); Obter evento Outlook (get_event); Criar evento Outlook (create_event); Atualizar evento Outlook (update_event); Excluir evento Outlook (delete_event); Consultar disponibilidade Microsoft (get_availability).
 Interfaces declaradas Outlook Calendar /calendar?settings=outlook_calendar.
@@ -328,7 +328,7 @@ Rotas de propriedade declarada observadas 9; exemplos GET /mail/:provider/messag
 ## planner · Planner
 
 Versão 1.0.0 · active. Descrição não declarada.
-Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/planner/planner.plugin.ts:213.
+Dependências nenhuma declarada.  Fonte forge/app/apps/api/src/planner/planner.plugin.ts:16.
 Capacidades Consultar planejamento (plan.read) [plan.read]; Reservar tempo (plan.write) [plan.write]; Sugerir horários (plan.suggest) [plan.suggest].
 Ações Listar blocos (list_blocks); Criar bloco de foco (create_block); Sugerir planejamento (suggest_schedule).
 Rotas de propriedade declarada observadas 12; exemplos DELETE /planner/focus-events/:id/cards/:cardId; DELETE /planner/rules/:id; GET /planner; HEAD /planner. As decisões detalhadas pertencem ao inventário de rota.
@@ -374,7 +374,7 @@ Capacidades Consultar sessões de prompts (read) [plugin.prompts.read]; Enviar p
 ## record-cards · Cartões de registros
 
 Versão 1.0.0 · active. Comentários, anexos, checklist e datas nativos para registros de plugins, com acesso validado no registro original.
-Dependências versioned-records, cards.  Fonte forge/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts:10.
+Dependências versioned-records, cards.  Fonte forge/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts:6.
 Capacidades Consultar cartões de registros (read) [plugin.record-cards.read]; Colaborar nos cartões de registros (write) [plugin.record-cards.write].
 Rotas de propriedade declarada observadas 8; exemplos GET /record-cards/:plugin/records/:id; GET /record-cards/boards/:board; GET /record-cards/mine; HEAD /record-cards/:plugin/records/:id. As decisões detalhadas pertencem ao inventário de rota.
 
@@ -523,6 +523,10 @@ Forge agrega recibos de conexões persistidos com filtros autorizados e mediçõ
 
 A recuperação semântica local é opcional e exige ai.read, fonte documental expressamente declarada e ausência de resultado lexical/relacional. O provedor recusa similaridade ou margem insuficientes. O Bridge exige política semântica capturada e revalida a autorização do corpus; o replay preserva seleção e o cache é isolado por modelo e escopo. O trabalho de recuperação contextual registra contadores de cache lexical e vetorial, requisições, latência e volumes em recibo operacional separado da identidade determinística. As métricas distinguem ausência de medida e zero. O OAM preserva o modelo E5 versionado, filtros de demanda e retenção operacional de 30 dias. Referências de metadados de pacote declaradas compactam a lista de projeções e revalidam seu hash integral. Fontes packages/orbit-core/src/domain/embedding-models.ts:8; packages/orbit-core/src/application/knowledge-vector-ranking.ts:44; packages/orbit-core/src/execution/knowledge-host.ts:258; packages/orbit-core/src/execution/knowledge-bridge.ts:71; packages/orbit-core/src/execution/knowledge-observations.ts:8; packages/orbit-observability/src/infrastructure/observability-queries.ts:304; packages/orbit-core/src/execution/project-registry.ts:55.
 
+### historico-conhecimento-versionado
+
+O histórico de conhecimento técnico exige referência autorizada e revisão ou digest exato. A API do Card admite recuperar a versão capturada por execução do próprio ator, incluindo Cards arquivados, com associação ao projeto e revisão. O Bridge exige concessão histórica capturada, reautorização e limites de resposta. As declarações revisadas mantêm proveniência e validade atual não reavaliada; a recuperação vigente conserva seus próprios critérios. Fontes packages/orbit-core/src/execution/knowledge-host.ts:228; packages/orbit-core/src/execution/execution.service.ts:171; packages/orbit-core/src/execution/execution.controller.ts:15; packages/orbit-core/src/execution/context-bridge-mcp.ts:21.
+
 ### resolucao-agente-conhecimento-revisado
 
 Uma regra determinística de seleção de agente pode exigir registro OKE vigente, expressamente autorizado pelo projeto, e termos das declarações revisadas. Seleção manual e agente já vinculado à revisão mantêm precedência. O registro não concede permissões nem seleciona agentes não registrados. A escolha captura identidade, revisão, hashes e fonte obrigatória; mudanças durante a preparação ou execução exigem reconciliação. Fontes packages/orbit-core/src/execution/agent-resolution-policy.ts:22; packages/orbit-core/src/execution/agent-resolution.ts:97; packages/orbit-core/src/execution/knowledge-host.ts:93; packages/orbit-core/src/execution/execution-decision.ts:28.
@@ -534,6 +538,18 @@ O catálogo funcional revisado e vigente permite projetar entidades de plugins e
 ### monitoramento-agregados-ia
 
 O monitoramento de produto apresenta contagens de filas por rota de execução conhecida, operações do diário de IA, falhas, tokens efetivamente medidos e execuções de agentes, com dados agregados do próprio ambiente. O plugin de IA governa a disponibilidade das métricas assistivas; fontes indisponíveis e modo desconhecido mantêm indicação explícita. Fontes packages/orbit-core/src/monitoring.ts:114; packages/orbit-core/src/monitoring.ts:121; packages/orbit-ui/src/components/product-operations-panel.tsx:27.
+
+### recuperacao-progressiva-controlada
+
+A recuperação exige política explícita do projeto, diagnóstico tipado, tentativas limitadas e execução filha idempotente. Mantém o agente principal da versão. O orquestrador pode autorizar especialista ou escalonar modelo por insuficiência comprovada conforme a política. Checkout incerto, divergência ou ação externa exigem intervenção. O OAM vincula tentativa e decisão sem revelar o diagnóstico. Fontes packages/orbit-core/src/execution/execution-recovery.ts:59; packages/orbit-core/src/execution/execution.service.ts:888; packages/orbit-core/src/execution/execution-decision.ts:43; packages/orbit-observability/src/infrastructure/observability-queries.ts:100.
+
+### catalogo-agentes-desenvolvimento
+
+O catálogo de agentes de desenvolvimento usa documentos estáticos autorizados, com identidade, responsabilidade, competências, capacidades e critérios de validação. As ações apresentadas combinam o executor registrado, a ação declarada e as permissões do ator, projeto e agente. A seleção de execução continua sujeita às políticas existentes. Configurar o perfil não concede novas ferramentas ou permissões. As referências categorizadas do projeto são selecionadas pelo contexto autorizado com versões e proveniência, sem concatenar todo o catálogo. As ações Codex de análise/revisão omitem skills gerais que exigem permissões ausentes, mantendo a exigência de skills expressamente selecionadas. Fontes packages/orbit-core/src/execution/project-registry.ts:164; packages/orbit-core/src/execution/execution.service.ts:142; packages/orbit-core/src/execution/agent-resolution.ts:60; packages/orbit-core/src/execution/project-registry.ts:37; packages/orbit-core/src/execution/knowledge-host.ts:147; packages/orbit-core/src/execution/context-builder.ts:39.
+
+### ferramentas-locais-deterministicas
+
+Executor local: inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura e validação, comparação de eficiência, templates e revisão do conhecimento. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas, cópias equivalentes e fontes desatualizadas do OKE, com hashes e resultados limitados. O OAM agrega bytes efetivamente lidos por inspeção de arquivo e contagens de fontes analisadas ou reaproveitadas em inventários de dependências e planos de revisão OKE, somente a partir de recibos válidos do escopo filtrado. O PSR registra o ciclo de vida de plugins com contadores de elegibilidade, instalação e alinhamento dos ambientes, apresentados no OAM federado. Comandos Git e CLI registram CPU, pico RSS e operações de I/O por recibo quando há medição Linux; o OAM totaliza CPU e conserva o maior pico. Validação (até oito caminhos) retorna provas, fila limitada, relocações, assinaturas e destinos relativos por hash; vínculos, contratos e efeitos pendentes exigem revisão. A validação nativa Forge conserva contadores completos no recibo do Card mesmo em falha, com correlação no OAM. Recibos antigos incompletos ficam sem classificação. Fontes packages/orbit-core/src/plugins/local-tools.plugin.ts:7; packages/orbit-core/src/execution/local-tool-contract.ts:25; packages/orbit-core/src/execution/local-tool-executor.ts:188; packages/orbit-core/src/execution/execution.service.ts:1046; forge/app/apps/api/src/architecture-operations.ts:212; packages/orbit-core/src/execution/process-resource-contract.ts:5; tools/orbit/predicate-diff.mjs:1.
 
 ### memoria-operacional-versionada
 
@@ -555,6 +571,10 @@ Assistência textual e documental admite orçamento por etapa. Registra estimati
 
 Planejamento interativo Forge estima contexto visível e admite turnos por orçamento de etapa, saldo acumulado e tentativas, gravando recibo antes do envio. Histórico por ator, projeto e thread exclui recusas pré-despacho. Consumo cumulativo exige baseline e confirmação do turno; legado sem recibo fica desconhecido. Excesso em turno ativo solicita interrupção única, registrando o retorno RPC. A confirmação RPC não comprova corte de consumo. Fontes forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts:55; forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts:548; packages/orbit-observability/src/infrastructure/observability-queries.ts:7; forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts:30; forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts:204; packages/orbit-core/src/execution/token-budget.ts:104; forge/app/apps/api/src/plugins/codex-ide/planning-budget.ts:101.
 
+### consistencia-conhecimento-revisao-tecnica
+
+O PCE compara a seleção de conhecimento da execução com o registro vigente e com a revisão técnica previamente conciliada. Se afirmações ordenadas, autoridade, categoria e referências de fonte e contexto tiverem exatamente o mesmo hash na cadeia histórica verificada, mudanças de recibo não criam revisão do Card. A equivalência de afirmações normativas controladas preserva a revisão quando a categoria, autoridade, ordem e referências de evidência são idênticas. Conflitos de modalidade sobre a mesma ação são apresentados com índices e hashes. O modelo local pode sugerir relações entre afirmações não resolvidas quando há autorização de IA, mantendo a decisão de revisão independente da similaridade. Alterações comprovadas de conteúdo ou referências continuam exigindo revisão autorizada da faceta de Desenvolvimento. Fontes indisponíveis bloqueiam a conciliação. Fontes packages/orbit-core/src/execution/knowledge-consistency.ts:41; packages/orbit-core/src/execution/knowledge-record-host.ts:121; packages/orbit-core/src/execution/execution.service.ts:210; packages/orbit-core/src/execution/knowledge-semantics.ts:40; packages/orbit-core/src/execution/knowledge-semantic-advisory.ts:12; packages/orbit-core/src/execution/knowledge-consistency.ts:65; packages/orbit-core/src/execution/knowledge-semantic-port.ts:4.
+
 ### compactacao-contexto-autorizada
 
 O compilador mantém material obrigatório e seleções entregues. O compactor usa o saldo para parágrafos documentais opcionais, com busca lexical antes do ranking semântico autorizado. Reutiliza texto literal, posições, hashes e recibo de seleção. Reaplica a captura sem nova consulta externa. O OAM registra métodos, tentativas e estimativas em bytes UTF-8 por Card e execução. Fontes packages/orbit-core/src/application/context-compactor.ts:64; packages/orbit-core/src/execution/context-compiler.ts:219; packages/orbit-core/src/execution/context-builder.ts:126; packages/orbit-observability/src/infrastructure/observability-queries.ts:441.
@@ -566,6 +586,4 @@ A admissão de uma execução de prompt é transacional por Card e revisão, com
 ### trello-escopo-e-criacao-incerta
 
 Quando instalado e ativo, Trello sincroniza apenas cartões comuns do quadro autorizado, revalida a escrita do ator associado à conexão e exige o plugin Cards. Uma criação com resposta inconclusiva bloqueia novo POST até conciliação explícita, preservando a tentativa persistida. Cofre, registros vinculados e cartões de outro quadro não são exportados. Fontes packages/orbit-core/src/plugins/trello/trello-sync.service.ts:45; packages/orbit-core/src/plugins/trello/trello-sync.service.ts:189; packages/orbit-core/sql/migrations/330_trello_sync.sql:34.
-
-Regras que precisam de nova revisão: historico-conhecimento-versionado, recuperacao-progressiva-controlada, catalogo-agentes-desenvolvimento, ferramentas-locais-deterministicas, consistencia-conhecimento-revisao-tecnica.
 

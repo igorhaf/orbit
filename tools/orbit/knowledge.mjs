@@ -536,6 +536,34 @@ async function metrics(options, { root, config, authorizeEfficiencyPath }) {
       const {id,scope,unit,basis,before,after,evidence}=item;
       return {id,scope,unit,basis,before,after,evidence,reductionPercent:before===0?null:Math.round((1-after/before)*10000)/100};
     });
+    // Shares refer to disjoint slices of the original total, including output tokens.
+    if (ledger.tokenScenarios !== undefined) {
+      if (!Array.isArray(ledger.tokenScenarios) || ledger.tokenScenarios.length + measurements.length > 1000)
+        throw new Error('Invalid token scenarios.');
+      const samples = new Map(measurements.filter(item => item.unit === 'tokens' &&
+        ['observed-count', 'observed'].includes(item.basis) && item.before > 0).map(item => [item.id, item]));
+      for (const scenario of ledger.tokenScenarios) {
+        const {id, scope, shares, overheadPercent = 0} = scenario ?? {};
+        if (typeof id !== 'string' || !id.trim() || ids.has(id) || typeof scope !== 'string' || !scope.trim() ||
+            !Array.isArray(shares) || !shares.length || !Number.isFinite(overheadPercent) || overheadPercent < 0)
+          throw new Error('Invalid token scenario.');
+        const used = new Set(), evidence = new Set();
+        let covered = 0, after = 100 + overheadPercent;
+        for (const share of shares) {
+          const sample = samples.get(share?.measurement);
+          if (!sample || used.has(sample.id) || !Number.isFinite(share.percent) || share.percent <= 0)
+            throw new Error('Expected distinct token observations and positive shares.');
+          used.add(sample.id);
+          sample.evidence.forEach(path => evidence.add(path));
+          covered += share.percent;
+          after += share.percent * (sample.after / sample.before - 1);
+        }
+        if (covered > 100 || !Number.isFinite(after * 100)) throw new Error('Invalid token projection or shares above 100%.');
+        ids.add(id);
+        measurements.push({id, scope, unit:'tokens', basis:'scenario', before:100, after, shares:shares.map(({measurement,percent}) => ({measurement,percent})), overheadPercent,
+          evidence:[...evidence], reductionPercent:Math.round((100 - after) * 100) / 100});
+      }
+    }
     return {operation:'efficiency',readOnly:true,measurements,observedTokenComparisons:measurements.filter(item=>item.unit==='tokens'&&item.basis==='observed'),note:'Compare equivalent scopes and keep measured observations, deterministic operation counts and scenarios separate.'};
   }
   return locked(root, path, () => {

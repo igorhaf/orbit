@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "baseline": "main ded17d51 + alterações locais, Core 1.19.311",
+  "capturedAt": "2026-12-21T16:33:27.672654+00:00",
+  "sources": {
+    "products/rumo/app/apps/api/src/infrastructure/rumo-assistant.ts": "0fde2dbf4f1b2197a9c3597ef75f2acf6c98d7c2a49458cda2a0dcab3185ec0a",
+    "products/rumo/app/apps/api/src/ports/rumo-assistant.ts": "1d5d46cb7bac4d7633e1825e61a918ccbe90cde768b0545d46159e5294fe668e",
+    "products/rumo/app/apps/api/src/domain/rumo-assistant.ts": "d46c5cb3c234e2ea295f5ca061668b0e9ff9da615780aeb06552617fd5f8c88c",
+    "products/rumo/app/apps/api/src/application/rumo-assistant.ts": "fc7001b2d45becbe32dc3271587f622a5925983a5c84e428cce63c53f7eb04c0",
+    "products/rumo/app/apps/api/src/plugins/rumo-assistant.spec.ts": "fa9e791bc72b5dc612bdfe48af83fa30136a27e6abe3e3b31439db1095dc0858",
+    "products/rumo/app/apps/api/src/plugins/rumo-assistant-access.spec.ts": "74eb48134c5c87644f8ebc7096615cce25d021c7cc74a9c1717b17784107032e",
+    "products/rumo/app/apps/api/src/plugins/rumo-assistant.ts": "4f2cdbca41f9a7b69fe6e8f1a92897a7a9a968f3c2bb8688c5bc9b86849434cb"
+  },
+  "previousServiceHash": "d2bcf3111be1d7f5104ec7e6e17b8bd59346f38ef583c631dd601d045314cf37",
+  "tests": {
+    "Assistente, agentes, finanças, nutrição e sessões": {
+      "pass": 56,
+      "fail": 0,
+      "skipped": 0
+    },
+    "Persistência PostgreSQL isolada": {
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "commands": [
+    "tsc -p . e ESLint --max-warnings 0 em cópia isolada da API",
+    "../../node_modules/.bin/tsx --test --test-concurrency=1 src/plugins/rumo-assistant*.spec.ts src/plugins/prompts/{session-lifecycle,operational-agents,assistant-engine}.spec.ts src/plugins/rumo-{nutrition,finance}.spec.ts"
+  ],
+  "checks": [
+    "Histórico de finanças e nutrição exige módulo ativo e permissão de leitura antes da consulta de mensagens. Tipo desconhecido é recusado.",
+    "Fixture temporária com migração 262 e usuário sintético. Gravação e leitura com esquema antigo, depois alteração do tipo para finance e rejeição da inclusão e da finalização de mensagem com o vínculo anterior."
+  ],
+  "measurement": {
+    "after": 8,
+    "before": 12,
+    "unit": "Chamadas a db.one e db.query no teste general assistant turn discovers, uma execução por versão com dependências simuladas",
+    "reductionPercent": 33.33
+  },
+  "limitations": [
+    "Sem medição de latência ou tokens de provedor nesse ensaio. A listagem de metadados permanece por proprietário. Sem inspeção visual ou integração externa."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T14:34:46.291414+00:00",
+  "baseline": "main ded17d51 + alterações locais",
+  "core": "1.19.306",
+  "sources": {
+    "products/rumo/app/apps/api/src/plugins/rumo-marketplace-cards.spec.ts": "4115fae91e2b4db0ee8c2629b5994640d6e960fb1fca8c6e8708349477601b15",
+    "products/rumo/app/apps/api/src/plugins/rumo-marketplace-cards.ts": "b08a7c328e359955320d6d30a1019bea1671a3ce6d8109f32c4d56e4af243c75",
+    "products/rumo/app/apps/api/src/infrastructure/rumo-marketplace-cards.ts": "9f1379164f81ba34b7da4b9e38c6f221f7c07fe543516bc222adc4fd99cecf75",
+    "products/rumo/app/apps/api/src/infrastructure/rumo-olx-chat.ts": "1cd039958854294d8d164c0b9c317dfc1bf30c0b30ad4455a97fa51565201aac",
+    "products/rumo/app/apps/api/src/application/rumo-marketplace-cards.ts": "9a7969d88b25263c5a20c8e77ebde9325fb028089065c683b4a5600a9b8ea06f",
+    "products/rumo/app/apps/api/src/application/rumo-olx-chat.ts": "e6ec4b6b466c486c466de49a3108f25e5069dc17c2483518bcfd07a76d87ffa9",
+    "products/rumo/app/apps/api/src/ports/rumo-marketplace-cards.ts": "b1b9162cba6aa7d4be6590c981d3e8adb52735e44414671d18834fd45be4b81f",
+    "products/rumo/app/apps/api/src/ports/rumo-olx-chat.ts": "182f1f5151b4d3f1b70efe7cbdd584c194d6a5075626173d770ee893509cdc91",
+    "products/rumo/app/apps/api/src/domain/rumo-marketplace-cards.ts": "9c1d7388f553079b5efcffdefcd3c8cf3149d5fe9b762d7aa9be35017c19b804",
+    "products/rumo/app/apps/api/src/domain/rumo-olx-chat.ts": "8359357a5c12fed02fa3fc42ce1ff4768602549b937c7ae20673197c1ab70932",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/chat-concurrency.spec.ts": "c62e1f74dbe21cbb22751604de937d28c6f48f014fd4221288ae896ec3d6cfac",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/chat-service.ts": "360e13c7e20a03e6cece44ca4406d75f16b6535183e692e431b8ee49434bb6ce",
+    "tools/orbit/dependency-cycles.mjs": "3c278716ddc973ebef1805ffde6457dde72e02576bf1f29bcad2fce8cd1c4829"
+  },
+  "previousHashes": {
+    "rumo-marketplace-cards.spec.ts": "74b858d66c2030c1ba9cffd00022d6c643ff745ef260d3bb03ef96549c740932",
+    "rumo-marketplace-cards.ts": "0ea79f97d18b07570c707509659684a5dca5611b51c7c24ae57c1ead7fdde231",
+    "chat-service.ts": "fd103b8e5aa2600518a09503147b9968ee29a588feb1c59b1368e1cc51ac41de"
+  },
+  "tests": {
+    "rumo": {
+      "pass": 35,
+      "fail": 0,
+      "skipped": 0
+    },
+    "tools": {
+      "pass": 43,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "isolatedCopy": [
+    "tsc -p .",
+    "eslint --max-warnings 0 nos arquivos modificados"
+  ],
+  "contracts": {
+    "before": 3,
+    "after": 2,
+    "sameResult": true,
+    "dispatchesEach": 1,
+    "marketplaceRoutes": 11
+  },
+  "method": [
+    "Comparação dos metadados Nest de ambos os controladores Marketplace e das exportações do módulo contra as fontes anteriores.",
+    "Mesmo envio de rascunho autorizado com persistência e provedor simulados, contando chamadas one do chat. A primeira fixture esperava status literal e foi corrigida para aceitar o parâmetro SQL.",
+    "Testes PostgreSQL isolados com usuários e cartões mínimos, onze migrações do produto, adaptador de chat e notificações simulados. Repetição com tsx nas fontes aplicadas."
+  ],
+  "verified": [
+    "Oito entregas do mesmo evento geraram uma mensagem e uma notificação. Outro proprietário pode receber a mesma identidade externa sem compartilhar estado.",
+    "Oito tentativas sobre um rascunho geraram um envio e a sequência draft, queued, sent. Falha de transporte deixa resultado inconclusivo sem reenvio automático.",
+    "Trocar vínculo do cartão impede que a edição, a transição e a proposta gravem alterações do anúncio anterior. Histórico de edição captura os valores sob bloqueio."
+  ],
+  "limitations": [
+    "Não houve envio real, homologação da OLX ou inspeção visual.",
+    "A reserva atômica recusa rascunhos indisponíveis com 404 inclusive quando outra chamada ganhou a corrida. Antes, uma disputa entre leitura e atualização podia retornar 409.",
+    "A interrupção do processo após reserva pode deixar a mensagem em queued. Não se supõe entrega única fora do banco.",
+    "Contagem de consultas do chat em sucesso, sem inferência de latência ou economia de tokens."
+  ]
+}

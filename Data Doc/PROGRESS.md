@@ -2335,3 +2335,169 @@ Git main d2c63cd9 com alterações locais. A decoração em lote indexa layouts 
 A primeira validação foi invalidada pela atualização das referências de composição. Após estabilizar as fontes, o Core registrou 614 aprovações, 0 falhas e 4 casos omitidos que passaram separadamente. As suítes focadas tiveram 218 aprovações, nenhuma falha e uma omissão por ser específica de produtos fora da engenharia. Nas quatro APIs compiladas, a porta aponta para o serviço existente e as verificações com dependências simuladas permitiram leitura e negaram escrita. DSR V83 alinhado e 29 registros atuais. Sem teste visual ou chamada real do catálogo remoto.
 
 Ver `GOAL_001_CARD_LAYOUT_LAYERS_EVIDENCE.json`, `GOAL_001_CARD_LAYOUT_LAYERS_ACTIVATION.json` e `GOAL_001_CARD_LAYOUT_LAYERS_KR_RECEIPT.json`.
+
+## 2026-12-21 — Goal 001 · Agentes operacionais em camadas
+
+Publicado em main o commit ded17d51 com 2.543 arquivos. A verificação do Core passou após o envio. A etapa posterior permanece local. O lint do Gastro detectou dois imports de tipos sem uso em 1.0.56. Corrigidos em 1.0.57 e replicados nos quatro ambientes. Na nova execução do Core houve 614 aprovações, 0 falhas e 4 testes pulados. Os quatro casos complementares passaram em PostgreSQL isolado. Os 40 testes focados passaram e podem se sobrepor à suíte.
+
+Ver [evidências](GOAL_001_OPERATIONAL_AGENT_LAYERS_EVIDENCE.json), [validação](GOAL_001_OPERATIONAL_AGENT_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_OPERATIONAL_AGENT_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Sincronização pública OLX no Rumo
+
+Alteração local em main sobre ded17d51. Passaram os 20 testes OLX, TypeScript do Rumo e lint dos sete arquivos. O Core registrou 614 aprovações, 0 falhas e 4 testes pulados. O catálogo inicialmente marcou a regra de idempotência como desatualizada. A comparação confirmou que os dois trechos foram deslocados em uma linha. Novos hashes e revisão funcional recuperaram a regra. A primeira observação OAM teve indisponibilidade no Workspace. A repetição passou.
+
+Ver [evidências](GOAL_001_OLX_WORKER_LAYERS_EVIDENCE.json), [validação](GOAL_001_OLX_WORKER_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_OLX_WORKER_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Múltiplos membros por namespace
+
+Alterações locais sobre ded17d51. Validamos 43 testes do DA, 14 de observabilidade e oito comparações pareadas. O Core registrou 614 aprovações, 0 falhas e 4 casos pulados que passaram em execução separada. A suíte detectou uma leitura indevida da lista de reexportações em acessos dinâmicos durante a otimização. A correção passou na repetição. Ver [evidências](GOAL_001_DIFF_MULTI_NAMESPACE_EVIDENCE.json), [validação](GOAL_001_DIFF_MULTI_NAMESPACE_ACTIVATION.json) e [reconciliação](GOAL_001_DIFF_MULTI_NAMESPACE_KR_RECEIPT.json).
+
+A verificação de integridade aceita regras previamente marcadas como desatualizadas. A conferência individual encontrou sete no Workspace e cinco no Forge. As referências a criação e exclusão de quadros e ao serviço de execução foram revistas em `Functional Catalog/{prod,dev}/rules.json`. Após a reconciliação, 70 de 70 entradas têm hashes atuais (24 no Forge, 23 no Workspace, 15 no Rumo e oito no Gastro). Há regras compartilhadas entre produtos. Esse total mede rastreabilidade das fontes, sem comprovar comportamento em produção.
+
+## 2026-12-21 — Goal 001 · Impacto em regras funcionais
+
+Alteração local em main sobre ded17d51. Dois testes detectaram agrupamento incorreto de regras com o mesmo ID em produtos distintos. Corrigido o uso da identidade do runtime e repetida a suíte com 89 aprovações. A primeira validação do Core foi invalidada por alteração das fontes durante a execução. Na repetição o Core teve 614 aprovações, 0 falhas e 4 casos pulados que passaram separadamente em PostgreSQL isolado. Ver [evidências](GOAL_001_FUNCTIONAL_RULE_IMPACT_EVIDENCE.json), [validação](GOAL_001_FUNCTIONAL_RULE_IMPACT_ACTIVATION.json) e [reconciliação](GOAL_001_FUNCTIONAL_RULE_IMPACT_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Planejador em camadas
+
+Core 1.19.305 local sobre main ded17d51. Os quatro ambientes passaram nos 20 testes do Planejador, incluindo isolamento entre quadros e persistência em PostgreSQL descartável. O Core teve 614 aprovações, 0 falhas e 4 casos pulados que passaram separadamente. Os resultados das suítes podem se sobrepor. Ver [evidências](GOAL_001_PLANNER_LAYERS_EVIDENCE.json), [validação](GOAL_001_PLANNER_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_PLANNER_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Gestão de ambientes no Workspace
+
+Alteração local sobre main ded17d51. Passaram 22 testes do Workspace, 14 de observação e dois de inventário. O Core teve 614 aprovações, 0 falhas e 4 casos pulados que passaram separadamente. TypeScript e lint dos arquivos em cópia temporária passaram. Sem reiniciar ou publicar ambientes. Ver [evidências](GOAL_001_ENVIRONMENT_OPERATIONS_LAYERS_EVIDENCE.json), [validação](GOAL_001_ENVIRONMENT_OPERATIONS_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_ENVIRONMENT_OPERATIONS_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Material das sessões de prompts
+
+Prompts 1.0.58 local sobre main ded17d51. Passaram 12 testes do material nos quatro ambientes e 10 testes das filas do Forge antes e depois. Duas tentativas iniciais falharam por metadados Git ancestrais. A repetição usou /var/tmp. A atualização do registro de responsabilidades invalidou a primeira execução do Core. Na repetição o Core registrou 614 aprovações, 0 falhas e 4 casos pulados que passaram separadamente. TypeScript do Forge e lint do novo módulo e teste passaram em cópia temporária. Ver [evidências](GOAL_001_PROMPT_SESSION_MATERIAL_EVIDENCE.json), [validação](GOAL_001_PROMPT_SESSION_MATERIAL_ACTIVATION.json) e [reconciliação](GOAL_001_PROMPT_SESSION_MATERIAL_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Origem de exportações padrão
+
+Alterações locais sobre main ded17d51. A primeira execução falhou em 14 dos 16 casos iniciais. Após a correção passaram 63 testes do Diff Analyzer, 14 de observabilidade e 113 dos demais arquivos selecionados por impact. Os 20 cenários pareados integram os 63. O Core teve 614 aprovações, 0 falhas e 4 casos pulados que passaram separadamente em PostgreSQL isolado. Ver [evidências](GOAL_001_DIFF_DEFAULT_ORIGIN_EVIDENCE.json), [validação](GOAL_001_DIFF_DEFAULT_ORIGIN_ACTIVATION.json) e [reconciliação](GOAL_001_DIFF_DEFAULT_ORIGIN_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Camadas editoriais do Forge
+
+Alterações locais sobre main ded17d51. Passaram 20 testes de plugins e 46 de catálogo e observabilidade. O Core teve 614 aprovações, 0 falhas e 4 casos pulados que passaram separadamente. O esquema temporário foi corrigido para incluir updated_at antes de repetir a integração. O gateway respondeu na segunda verificação. TypeScript e lint passaram em cópia temporária. Ver [evidências](GOAL_001_FORGE_EDITORIAL_LAYERS_EVIDENCE.json), [validação](GOAL_001_FORGE_EDITORIAL_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_FORGE_EDITORIAL_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Acesso a tarefas e auditoria de tipos de cartão
+
+Alterações locais sobre main ded17d51. Passaram 6 testes de tarefas, 13 de tipos de cartão e 43 de catálogo, responsabilidades e observabilidade. O Core teve 614 aprovações, 0 falhas e 4 casos pulados que passaram separadamente. A repetição da inspeção confirmou saúde alinhada após uma primeira observação incompleta. TypeScript e lint passaram em cópias temporárias. Ver [evidências](GOAL_001_CARD_ACCESS_LAYERS_EVIDENCE.json), [validação](GOAL_001_CARD_ACCESS_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_CARD_ACCESS_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Contagem local de tokens e assistência documental
+
+Core 1.19.306 em main sobre ded17d51, com alterações locais. Nos quatro ambientes, 43 testes da política passaram e cinco foram pulados por escopo. Os dois testes de assistência OLX passaram. No Core, 614 aprovações, 0 falhas e 4 casos pulados cobertos em separado. As suítes podem se sobrepor. Durante a reconstrução automática, houve leituras incompletas do Workspace e do gateway Forge. A repetição confirmou os quatro ambientes alinhados, DSR V87 sem divergência e OAM disponível. Ver [evidências](GOAL_001_DOCUMENT_TOKEN_AUDIT_EVIDENCE.json), [validação](GOAL_001_DOCUMENT_TOKEN_AUDIT_ACTIVATION.json) e [reconciliação](GOAL_001_DOCUMENT_TOKEN_AUDIT_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Marketplace e chat OLX no Rumo
+
+Alterações locais em main sobre ded17d51. Passaram 35 testes de Marketplace e OLX e 43 de catálogo e observabilidade nas fontes aplicadas. No Core, 614 aprovações, 0 falhas e 4 casos pulados cobertos em separado. TypeScript e lint passaram em cópia isolada. O teste comparativo foi ajustado para reconhecer o status parametrizado no SQL. Ver [evidências](GOAL_001_MARKETPLACE_CHAT_LAYERS_EVIDENCE.json), [validação](GOAL_001_MARKETPLACE_CHAT_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_MARKETPLACE_CHAT_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Conferência das execuções e eventos
+
+Em main sobre ded17d51, passaram 17 testes de evidências e 36 de conhecimento e observabilidade. O Core teve 614 aprovações, 0 falhas e 4 casos pulados que passaram em separado. O inventário cobre 5.711 nós e mantém 23 grupos por revisar. Ver [evidências](GOAL_001_RUN_CORRELATION_EVIDENCE.json), [validação](GOAL_001_RUN_CORRELATION_ACTIVATION.json) e [reconciliação](GOAL_001_RUN_CORRELATION_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Calendário e vínculos com cartões
+
+Em main sobre ded17d51, Core 1.19.307 aplicado aos quatro ambientes. Passaram 44 testes de calendário, onze por ambiente. O Core teve 614 aprovações, 0 falhas e 4 casos pulados que passaram em separado. TypeScript, ESLint e quatro casos adicionais de provedor desativado ou identificador inválido passaram em cópia temporária. A primeira observação de saúde foi parcial. A repetição confirmou os quatro ambientes alinhados e a DSR V88 sem divergências. As provas de persistência usaram PostgreSQL descartável. Ver [evidências](GOAL_001_CALENDAR_LAYERS_EVIDENCE.json), [validação](GOAL_001_CALENDAR_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_CALENDAR_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Projeções de tokens por projeto
+
+Na main sobre ded17d51, tools/orbit/knowledge.mjs e knowledge.test.mjs passaram a tratar cenários opcionais em metrics efficiency. A CLI e localEfficiency no Forge devolveram as mesmas cinco linhas. Passaram 28 testes de ferramentas. A primeira aprovação do Core perdeu validade ao atualizar a projeção do registro arquitetural. Nova execução aprovada com 614 testes, quatro omitidos e depois aprovados em PostgreSQL isolado. Seis registros revisados pelo mesmo arquivo. Consulte [recibo](GOAL_001_PROJECT_TOKEN_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Google Calendar e Outlook
+
+Em main sobre ded17d51, o Core 1.19.308 foi projetado nos quatro ambientes. Passaram 78 testes focais (20 no Forge, 19 no Workspace, 20 no Rumo e 19 no Gastro), mais 614 no gate, com 0 falhas e 4 omitidos, estes aprovados em PostgreSQL isolado. A leitura de catálogo falhou duas vezes durante a validação. Nova consulta autenticada respondeu nos quatro runtimes. A comparação local com o código anterior manteve as doze rotas dos provedores. Ver [evidências](GOAL_001_CALENDAR_MIRROR_EVIDENCE.json), [validação](GOAL_001_CALENDAR_MIRROR_ACTIVATION.json) e [reconciliação](GOAL_001_CALENDAR_MIRROR_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Sessões de prompts e fila de comentários
+
+Em main sobre ded17d51, Prompts 1.0.59 projetado em quatro ambientes. Passaram 161 testes focais e 14 verificações dos executores. O gate teve 614 aprovações, 0 falhas e 4 omissões. Quatro testes adicionais passaram em PostgreSQL isolado. A primeira suíte temporária encontrou uma referência Git inválida em /tmp, com duas falhas e uma espera sem conclusão. A repetição com TMPDIR=/var/tmp passou em 16 testes. Ver [evidências](GOAL_001_PROMPT_SESSION_LAYERS_EVIDENCE.json), [validação](GOAL_001_PROMPT_SESSION_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_PROMPT_SESSION_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Nova amostra de contexto
+
+Na main sobre ded17d51 com alterações locais, repetimos via tsx o verificationSource de [evidências](GOAL_001_PROJECT_TOKEN_EVIDENCE.json). Os 17 pares passaram pelas verificações do script. A contagem o200k_base caiu de 123.153 para 17.316 tokens (85,94%). Mantidas as hipóteses de [cenários](GOAL_001_PROJECT_TOKEN_SCENARIOS.json), se 40% dos tokens originais forem elegíveis, a redução projetada é 34,38% antes de novas consultas e 29,38% com consumo adicional de 5% do total original. A amostra sintética cobre política documental e dependências em quatro ambientes. A frequência de expansão dos recortes e a economia de projetos completos continuam sem medição. Os arquivos anteriores preservam a coleta original.
+
+## 2026-12-21 — Goal 001 · Cartões vinculados a registros
+
+Em main sobre ded17d51, o Core 1.19.311 foi projetado nos quatro ambientes. Passaram 200 testes focais, incluindo sete da barra lateral do Gastro. Foram corrigidas duas premissas dos testes sobre a criação do quadro inicial no Workspace e a chave estrangeira de fases do Gastro. A primeira validação do Core detectou o hash antigo do contrato no manifesto. Após a correção, o gate registrou 614 aprovações, 0 falhas e 4 omissões. Quatro testes adicionais passaram em PostgreSQL isolado. Houve sondagens incompletas da web e do OAM do Workspace sob pressão de memória. A repetição confirmou as quatro fontes e a DSR V91 sem divergências. Ver [evidências](GOAL_001_RECORD_CARDS_LAYERS_EVIDENCE.json), [validação](GOAL_001_RECORD_CARDS_LAYERS_ACTIVATION.json) e [reconciliação](GOAL_001_RECORD_CARDS_LAYERS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Agenda e unidades do Gastro
+
+Em main sobre ded17d51, com Core 1.19.311, passaram 81 testes no Gastro com bancos descartáveis. O teste ampliado inicialmente encontrou uma falha de tradução de conflito financeiro. A consulta anterior de membros reproduziu SQLSTATE 42883. Após dois timeouts de catálogo, o limite MemoryHigh da API Gastro passou de 768 para 1.280 MiB. O drop-in de usuário corresponde à cópia em deploy/systemd. MemoryMax de 1.536 MiB e MemorySwapMax de 512 MiB foram preservados. O supervisor manteve o PID e a API respondeu HTTP 200 após a recompilação automática. O PostgreSQL do Forge também ficou em espera por pressão de memória. O drop-in de usuário em forge/deploy/systemd eleva MemoryHigh de 512 a 768 MiB sem trocar o PID nem elevar o teto de 1 GiB. Após uma leitura parcial e um timeout web do Workspace, a nova coleta de 720 horas confirmou quatro fontes e histórico completo. A validação final do Core registrou 614 aprovações, 0 falhas e 4 omissões. Os quatro casos adicionais passaram em separado. Ver [evidências](GOAL_001_GASTRO_AGENDA_UNITS_EVIDENCE.json), [validação](GOAL_001_GASTRO_AGENDA_UNITS_ACTIVATION.json) e [reconciliação](GOAL_001_GASTRO_AGENDA_UNITS_KR_RECEIPT.json).
+
+## 2026-12-21 — Sensibilidade da economia de contexto, Core 1.19.311
+
+Na main ded17d51 com alterações locais, repetimos a coleta de GOAL_001_PROJECT_TOKEN_EVIDENCE.json (verificationSource, tsx e gpt-tokenizer 3.4.0 o200k_base). Uma tentativa foi descartada após divergência entre as versões do catálogo. Na [nova amostra](GOAL_001_PROJECT_TOKEN_CORE_311.jsonl), as 16 consultas de dependências dos quatro ambientes compartilham um fingerprint. Validamos os totais e até 20 vínculos por direção. Com o recorte documental do Rumo, os 17 pares passaram de 123231 para 17332 tokens, redução de 85,94%.
+
+Para reproduzir os [cenários](GOAL_001_PROJECT_TOKEN_CORE_311.json), executar `node scripts/project-token-scenarios.mjs --evidence "Data Doc/GOAL_001_PROJECT_TOKEN_CORE_311.jsonl"` e consultar `node tools/orbit/cli.mjs metrics efficiency --spec "Data Doc/GOAL_001_PROJECT_TOKEN_CORE_311.json"`. O executor local do Forge e a CLI concordaram nas dez linhas. Passaram três testes de scripts/project-token-scenarios.test.mjs e dois testes direcionados de tools/orbit/knowledge.test.mjs.
+
+Com 40% de todos os tokens originais elegíveis, estimamos 34,37% de redução sem despesas extras e 29,37% se novas consultas consumirem 5% do total original. Separadamente, se cada recorte limitado tiver 25%, 50% ou 100% de chance de exigir uma segunda leitura integral, a projeção cai para 28,22%, 22,06% ou 9,75%, respectivamente. A releitura inclui o JSON completo além do recorte inicial. Não somamos o adicional fixo nesses três cenários. São hipóteses para planejamento. Faltam taxas observadas de elegibilidade, releitura, cache e comparações equivalentes de projetos completos para inferir economia efetiva de cota.
+
+## 2026-12-21 — Goal 001 · Estoque do Gastro
+
+Em main sobre ded17d51, Core 1.19.311, o teste ampliado reproduziu o falso conflito de validade. Após a correção passaram 81 testes do Gastro em PostgreSQL isolado, TypeScript e ESLint. Na verificação do Core passaram 614 testes, com 4 ignorados. Os quatro casos complementares passaram em execução isolada. Os 29 registros estão vigentes. Ver [evidências](GOAL_001_GASTRO_INVENTORY_EVIDENCE.json), [validação](GOAL_001_GASTRO_INVENTORY_ACTIVATION.json) e [reconciliação](GOAL_001_GASTRO_INVENTORY_KR_RECEIPT.json).
+
+## 2026-12-21 — Contagem de comandos SQL no estoque
+
+Dois ensaios isolados passaram com a mesma sequência sintética da suíte gastro-inventory.postgres.spec.ts, usando o plugin anterior (SHA-256 `c01c74928e3ce1e73dacda8114fc3c3e0d177b685a14d6ba3f949fb1d3e3fe6e`) e as [fontes atuais](GOAL_001_GASTRO_INVENTORY_EVIDENCE.json). O ensaio instrumentou client.query uma vez por cliente adquirido pelo Pool do PostgreSQL 18 e zerou o contador antes de cada chamada. Inclui transação e verificação de Grupo. Autorização e auditoria foram simuladas como na suíte. A edição de mínimo sem alteração da unidade nem do controle de lote caiu de 7 para 6 comandos. Ativar lotes antes do primeiro movimento passou de 8 para 7. Repetir a entrada com a mesma chave e conteúdo passou de 6 para 5. A soma de uma operação de cada tipo passou de 21 para 18 (14,29%). O ensaio não mede duração, economia de tokens ou frequência em uso real.
+
+## 2026-12-21 — Goal 001 · Relatórios do Gastro
+
+Na main sobre ded17d51, o primeiro ensaio de relatórios apontou uma exigência clínica indevida no painel geral. Corrigimos a revalidação para ocultar somente as faixas etárias quando o acesso clínico é revogado. Passaram 83 testes do Gastro em banco descartável, TypeScript e ESLint. Core 1.19.311 com 614 aprovações e 4 ignorados. Quatro casos adicionais passaram isoladamente. Os 29 registros estão vigentes. Ver [evidências](GOAL_001_GASTRO_REPORTS_EVIDENCE.json), [validação](GOAL_001_GASTRO_REPORTS_ACTIVATION.json) e [reconciliação](GOAL_001_GASTRO_REPORTS_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Catálogo OLX do Rumo
+
+Na main sobre ded17d51, os 37 testes de Marketplace e OLX passaram, incluindo a mesma verificação de prontidão e preços executada antes da separação. TypeScript e ESLint passaram. Core 1.19.311 com 614 aprovações e 4 ignorados. Quatro casos complementares passaram isoladamente. Os 29 registros de conhecimento estão vigentes. O plano PostgreSQL com uma imagem válida registrou uma varredura da tabela de imagens em vez das três anteriores, com resposta idêntica. Ver [evidências](GOAL_001_RUMO_OLX_CATALOG_EVIDENCE.json), [validação](GOAL_001_RUMO_OLX_CATALOG_ACTIVATION.json) e [reconciliação](GOAL_001_RUMO_OLX_CATALOG_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Spider do Forge
+
+Na main sobre ded17d51, a execução anterior com bloqueio controlado produziu seis eventos para seis aprovações da mesma demanda. A nova versão registrou um. O ensaio também reproduziu omissão de trabalho, repetição de evento, erro em item nulo da IA e coerção indevida de ação. Após a correção passaram 20 testes do Spider, TypeScript e ESLint. Core 1.19.311 com 614 aprovações e 4 ignorados. Quatro casos complementares passaram isoladamente. Os 29 registros de conhecimento estão vigentes. Ver [evidências](GOAL_001_FORGE_SPIDER_EVIDENCE.json), [validação](GOAL_001_FORGE_SPIDER_ACTIVATION.json) e [reconciliação](GOAL_001_FORGE_SPIDER_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Assistente do Rumo
+
+Na main sobre ded17d51, passaram 57 testes focados e 614 do Core. Os quatro casos omitidos na execução geral passaram separadamente. O ensaio de um turno geral reduziu de 12 para 8 as chamadas ao banco simulado. A redução de 33,33% se aplica às chamadas desse caso. Não houve medição de tokens ou latência do provedor. Ver [evidências](GOAL_001_RUMO_ASSISTANT_EVIDENCE.json), [validação](GOAL_001_RUMO_ASSISTANT_ACTIVATION.json) e [reconciliação](GOAL_001_RUMO_ASSISTANT_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Nutrição do Rumo
+
+Na main sobre ded17d51, passaram 50 testes focados e 614 do Core. Os quatro casos omitidos na execução geral passaram separadamente. A leitura do contexto nutricional dispensa o histórico de revisões e limita a consulta a 12 refeições no banco. O painel conserva o limite de 100. No ensaio isolado com 100 refeições e cinco revisões, o contexto permaneceu idêntico. As consultas passaram de 11 para 9 e as linhas com conteúdo cifrado de 106 para 13 (87,74% a menos). O ensaio não mediu consumo de tokens. Ver [evidências](GOAL_001_RUMO_NUTRITION_EVIDENCE.json), [validação](GOAL_001_RUMO_NUTRITION_ACTIVATION.json) e [reconciliação](GOAL_001_RUMO_NUTRITION_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Finanças do Rumo
+
+Na main sobre ded17d51, passaram 48 testes focados e 614 do Core. Quatro casos omitidos na execução geral passaram separadamente. O registro USDA agora aponta ao transporte HTTP. O Rumo usa o mesmo UUID ao cifrar e persistir novas categorias e aceita BRL no lançamento gerencial. Em dois ensaios com 1.500 transações, a mediana de CPU do cálculo isolado passou de 213,019 a 5,002 ms (valores mistos) e de 335,464 a 3,258 ms (valores repetidos), com resultados idênticos. Não se mediu a latência total da API ou o consumo de tokens. Ver [evidências](GOAL_001_RUMO_FINANCE_EVIDENCE.json), [validação](GOAL_001_RUMO_FINANCE_ACTIVATION.json) e [reconciliação](GOAL_001_RUMO_FINANCE_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Financeiro do Gastro
+
+Na main sobre ded17d51, passaram 83 testes focados e 614 do Core. Quatro casos omitidos na execução geral passaram separadamente. As 29 revisões estão em dia. Ver [evidências](GOAL_001_GASTRO_FINANCE_EVIDENCE.json), [validação](GOAL_001_GASTRO_FINANCE_ACTIVATION.json) e [reconciliação](GOAL_001_GASTRO_FINANCE_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Plugin clínico do Gastro
+
+Na main sobre ded17d51, passaram 83 testes focados e 614 do Core. Quatro casos omitidos na execução geral passaram separadamente. As 29 revisões estão em dia. Ver [evidências](GOAL_001_GASTRO_CLINIC_EVIDENCE.json), [validação](GOAL_001_GASTRO_CLINIC_ACTIVATION.json) e [reconciliação](GOAL_001_GASTRO_CLINIC_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Serviço de voz no Core 1.19.312
+
+Na main sobre ded17d51, o Core 1.19.312 foi projetado no Forge, Workspace, Rumo e Gastro. Passaram 23 casos por produto, 614 testes gerais e os quatro omitidos em execução separada. Após o reinício, a verificação autenticada confirmou os quatro ambientes alinhados. O inventário foi regenerado por divergência nos contratos públicos das quatro camadas afetadas. Foram atualizadas 11 revisões, com 29 registros atuais. Ver [evidências](GOAL_001_ALEXA_VOICE_EVIDENCE.json), [validação](GOAL_001_ALEXA_VOICE_ACTIVATION.json) e [reconciliação](GOAL_001_ALEXA_VOICE_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Git no Core 1.19.313
+
+Na main sobre ded17d51, o Core 1.19.313 foi sincronizado nos quatro ambientes. Os 19 testes Git passaram em cada produto. A verificação geral aprovou 614 casos e os quatro omitidos passaram separadamente. Foram atualizadas 11 revisões, com 29 registros atuais. Ver [evidências](GOAL_001_GIT_STORE_EVIDENCE.json), [validação](GOAL_001_GIT_STORE_ACTIVATION.json) e [reconciliação](GOAL_001_GIT_STORE_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Records no Core 1.19.314
+
+Na main sobre ded17d51, o Core 1.19.314 foi sincronizado nos quatro ambientes. A suíte de Records passou em cada produto. A verificação geral aprovou 614 casos e os quatro omitidos passaram separadamente. Foram atualizadas 11 revisões, com 29 registros atuais. O Ubuntu registrou interrupções nos validadores temporários de inventário e de Git. Corrigimos a comparação de fontes, conferimos a assinatura contra o arquivo real e testamos seis cenários. As divergências agora encerram a validação com diagnóstico no terminal. Ver [evidências](GOAL_001_RECORD_STORE_EVIDENCE.json), [validação](GOAL_001_RECORD_STORE_ACTIVATION.json) e [reconciliação](GOAL_001_RECORD_STORE_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Inicialização e retenção
+
+Na main sobre ded17d51, passaram 78 testes do analisador e observabilidade, 68 das APIs, 614 do Core e os quatro omitidos em execução separada. Seis testes do validador passaram. O alerta do Ubuntu em /var/tmp/orbit339/evidence.py veio de uma asserção sobre o catálogo. O validador agora confere a fonte alterada e o contrato separadamente e encerra divergências esperadas com mensagem controlada. Nenhum relatório do sistema foi apagado. Ver [análise](GOAL_001_DIFF_INITIALIZATION_EVIDENCE.json), [validação](GOAL_001_DIFF_INITIALIZATION_ACTIVATION.json), [conciliação](GOAL_001_DIFF_INITIALIZATION_KR_RECEIPT.json) e [retenção](GOAL_001_RETENTION_BATCH_EVIDENCE.json).
+
+## 2026-12-21 — Goal 001 · Retenção de perdas de telemetria
+
+Observabilidade 1.0.70 sincronizada em Forge, Workspace, Rumo e Gastro. Reproduzido o reenvio do relatório vencido número 10.001. Corrigidos o filtro e a retomada em memória. A regra de sessão do Rumo foi conferida e teve sua referência atualizada. DSR V95 e vínculos das execuções anteriores conferidos. Ver [análise](GOAL_001_LOSS_RETENTION_EVIDENCE.json), [validação](GOAL_001_LOSS_RETENTION_ACTIVATION.json) e [conciliação](GOAL_001_LOSS_RETENTION_KR_RECEIPT.json).
+
+## 2026-12-21 — Goal 001 · Correlação de execuções assistidas
+
+Corrigido HTTP 409 ao consultar revisão de código já concluída. Os três recibos assistidos concluídos foram conferidos. Duas execuções com falha e uma determinística foram rejeitadas no modo assistido. A correlação também recusou 27 parâmetros divergentes e 12 trocas de execução. Não houve nova chamada de IA. Ver [análise](GOAL_001_ASSISTED_BINDINGS_EVIDENCE.json), [validação](GOAL_001_ASSISTED_BINDINGS_ACTIVATION.json) e [conciliação](GOAL_001_ASSISTED_BINDINGS_KR_RECEIPT.json).
+
+## 2026-12-22 — Goal 001 · Histórico de conhecimento
+
+A gravação da configuração de revisão retornava HTTP 400. Após o ajuste no Core 1.19.316 e a sincronização das projeções, o Workspace aceitou a configuração. A execução é uma etapa separada. Ver [análise](GOAL_001_RECORD_HISTORY_EVIDENCE.json), [validação](GOAL_001_RECORD_HISTORY_ACTIVATION.json) e [conciliação](GOAL_001_RECORD_HISTORY_KR_RECEIPT.json).
+
+## 2026-12-22 — Goal 001 · Seleção de registros no contexto
+
+O cartão de revisão de código passou a incluir o plugin de IA depois do HTTP 409. O HTTP 400 seguinte foi reproduzido na preparação de candidatos. A correção no Core foi projetada em quatro ambientes. Ver [análise](GOAL_001_RECORD_SELECTION_EVIDENCE.json), [validação](GOAL_001_RECORD_SELECTION_ACTIVATION.json) e [conciliação](GOAL_001_RECORD_SELECTION_KR_RECEIPT.json).

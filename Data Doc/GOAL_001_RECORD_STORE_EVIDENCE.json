@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "baseline": "main ded17d51 + alterações locais, Core 1.19.314",
+  "capturedAt": "2026-12-21T17:38:01.898325+00:00",
+  "sources": {
+    "packages/orbit-core/src/plugins/records/records.service.ts": "65e4f396657468da7e0719df50cc53df0d071d3f36db338b6714d1a9ce79a639",
+    "packages/orbit-core/src/plugins/records/record-operation.spec.ts": "33db961896b77883b15c0c49fabe14d98802400532be22c854ed7225c71e119a",
+    "packages/orbit-core/src/domain/record-search.ts": "d849a0406c535d857edb99cb765d5f284295d7cc0cfba839042a296bb4f3410a",
+    "packages/orbit-core/src/application/record-operation.ts": "ff0a0c9bfdf6e4085f6e91e5847de77c169fd58cd95bdbfc8391952e06b38248",
+    "packages/orbit-core/src/ports/record-store.ts": "2daf3ff75c6e80732726b12959a024de7869104ba0afa0fed276aad19ae5c576",
+    "packages/orbit-core/src/infrastructure/record-store.ts": "04350bfd1f0c39de28a124e970c52a2f35c656fe474f2b484b30992dde97a013",
+    "forge/app/apps/api/src/plugins/records/records.spec.ts": "519cffdabd6d1c004eaf2737c83af9380a01a60623dd131da8b0ab08177a14d1",
+    "workspace/app/apps/api/src/plugins/records/records.spec.ts": "519cffdabd6d1c004eaf2737c83af9380a01a60623dd131da8b0ab08177a14d1",
+    "products/rumo/app/apps/api/src/plugins/records/records.spec.ts": "519cffdabd6d1c004eaf2737c83af9380a01a60623dd131da8b0ab08177a14d1",
+    "products/gastro-oceanica/app/apps/api/src/plugins/records/records.spec.ts": "23277716fe8b3ef3c813393576c9f93287fd6723447b7c122986a6ee7cac77d6"
+  },
+  "tests": {
+    "forge": {
+      "pass": 45,
+      "fail": 0,
+      "skipped": 0
+    },
+    "workspace": {
+      "pass": 45,
+      "fail": 0,
+      "skipped": 0
+    },
+    "products/rumo": {
+      "pass": 45,
+      "fail": 0,
+      "skipped": 0
+    },
+    "products/gastro-oceanica": {
+      "pass": 46,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "commands": [
+    "tsx --test --test-concurrency=1 src/plugins/records/*.spec.ts por API com PostgreSQL temporário",
+    "tsc -p . e ESLint --max-warnings 0 na cópia isolada"
+  ],
+  "checks": [
+    "43 casos na linha de base. Duas simulações de cliente passaram a usar o adaptador transacional. Acrescentados dois testes para reenvio e reversão.",
+    "Hashes das seis fontes compartilhadas verificados nas quatro projeções."
+  ],
+  "structural": {
+    "sourceHashBefore": "360253302b6f19a77b92938c66dc66f84c7df6813be36943d4d8738acd345d6c",
+    "publicMethods": [
+      "onModuleInit",
+      "catalog",
+      "calendarWindow",
+      "list",
+      "mine",
+      "downloadRecordAttachment",
+      "publicList",
+      "publicDetail",
+      "publicRelatedList",
+      "summary",
+      "permissions",
+      "cardProjection",
+      "detail",
+      "versionSnapshot",
+      "create",
+      "createGenerated",
+      "version",
+      "transition",
+      "link",
+      "accept",
+      "upload",
+      "download"
+    ],
+    "staticSqlLiterals": 76,
+    "staticSqlEquality": true,
+    "limitations": "A igualdade dos literais SQL e dos nomes públicos não comprova a equivalência de parâmetros, consultas dinâmicas ou comportamento. A análise estrutural parte do HEAD, o comparativo de literais parte da cópia local anterior.",
+    "analysis": {
+      "analyzedFiles": 30,
+      "unavailableFiles": 0,
+      "changedSymbols": 1240,
+      "contractChanges": 750,
+      "implementationChanges": 1240,
+      "behavioralChanges": 1150,
+      "behaviorUnclassified": 90,
+      "behaviorCategories": {
+        "conditions": 225,
+        "returns": 625,
+        "errors": 75,
+        "calls": 755,
+        "assignments": 635,
+        "asyncControl": 210
+      },
+      "migrations": 0,
+      "semanticAnalysis": {
+        "proved": 0,
+        "equivalent": 0,
+        "expanded": 0,
+        "narrowed": 0,
+        "mixed": 0,
+        "outputChanged": 0,
+        "reviewRequired": 1240,
+        "guardProofs": 55,
+        "scopedBodyProofs": 0,
+        "signatureOnlyReviews": 0,
+        "signatureReviewRequired": 0,
+        "partitionCases": 110,
+        "evaluatedCases": 22,
+        "reviewGroups": 247,
+        "avoidedReviews": 993,
+        "relocationGroups": 1,
+        "relocationReviewSites": 10,
+        "relocationBasis": {
+          "exact-named-declaration": 1,
+          "exact-member-declaration": 0,
+          "identical-named-body": 0,
+          "identical-member-body": 0
+        },
+        "bindingCandidatesObserved": 1,
+        "moduleTargets": {
+          "relativeAliases": 1,
+          "sourceSites": 5,
+          "destinationSites": 5,
+          "resolvedSites": 10,
+          "ambiguousSites": 0,
+          "unavailableSites": 0,
+          "limitedSites": 0,
+          "namedReexportSites": 0,
+          "reexportCycleSites": 0,
+          "reexportLimitedSites": 0,
+          "changedOriginAliases": 0,
+          "directExportSites": 0,
+          "unconfirmedExportSites": 10,
+          "identicalContentAliases": 0,
+          "changedContentAliases": 1,
+          "mixedContentAliases": 0,
+          "unresolvedAliases": 0,
+          "sameSpecifierChangedContentAliases": 0,
+          "physicalTargetsRead": 10,
+          "reexportTargetsRead": 0,
+          "uniqueTargetContents": 2,
+          "reusedTargetContents": 8
+        },
+        "parsedPairs": 6,
+        "reusedPairs": 24
+      }
+    }
+  },
+  "limitations": [
+    "A suíte repete casos em ambientes distintos. A análise estrutural não assegura equivalência semântica."
+  ]
+}

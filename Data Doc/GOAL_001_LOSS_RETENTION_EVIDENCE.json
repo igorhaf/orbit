@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "baseline": "main ded17d51 + alterações locais, Observabilidade 1.0.70",
+  "capturedAt": "2026-12-21T17:51:18.382477+00:00",
+  "sources": {
+    "packages/orbit-observability/src/integration-loss-journal.ts": "e3bd796072aa3a16faa1b82f05e7eaa650a98771c999cb46605e83c38faed504",
+    "packages/orbit-observability/src/integration-observation-collector.spec.ts": "3ff6412c41a6a1b44d99e44e8eaebc1cb0c42b697f367a6c585531732dcac8e6",
+    "packages/orbit-observability/src/integration-observation-collector.ts": "670c58dac2dbdbec223175b97469cbe66eaf617d2667db1bba1f0100d46b4de8"
+  },
+  "tests": {
+    "forge-retention": {
+      "pass": 18,
+      "fail": 0,
+      "skipped": 0
+    },
+    "workspace-retention": {
+      "pass": 18,
+      "fail": 0,
+      "skipped": 0
+    },
+    "rumo-retention": {
+      "pass": 18,
+      "fail": 0,
+      "skipped": 0
+    },
+    "gastro-oceanica-retention": {
+      "pass": 18,
+      "fail": 0,
+      "skipped": 0
+    },
+    "market": {
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0
+    },
+    "agg3": {
+      "pass": 30,
+      "fail": 0,
+      "skipped": 0
+    },
+    "session": {
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0
+    },
+    "memory": {
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "regression": "Em SQLite temporário com 10.001 entradas antigas e uma recente, a versão 1.0.69 reenviou o item vencido de número 10.001. A 1.0.70 preservou a poda de 10.000, excluiu vencidos das leituras e enviou apenas o relatório válido. Teste em integration-observation-collector.spec.ts.",
+  "memory": "Relógio controlado com falha de gravação. Mesmo ID reenviado após 30 dias e descartado após 31 dias.",
+  "commands": [
+    "tsx --test --test-concurrency=1 src/{integration-observation-collector,runtime-resource-history}.spec.ts nas quatro APIs",
+    "tsx --test src/architecture-observability.spec.ts no Forge",
+    "tsx --test src/rumo-marketplace-observability.spec.ts e sessão browser-session.spec.ts no Rumo",
+    "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
+    "node tools/orbit/cli.mjs impact --files packages/orbit-observability/src/integration-loss-journal.ts,packages/orbit-observability/src/integration-observation-collector.ts --actor-bootstrap"
+  ],
+  "impact": {
+    "summary": {
+      "analyzedFiles": 2,
+      "unavailableFiles": 0,
+      "changedSymbols": 2,
+      "contractChanges": 1,
+      "implementationChanges": 2,
+      "behavioralChanges": 2,
+      "behaviorUnclassified": 0,
+      "behaviorCategories": {
+        "conditions": 1,
+        "returns": 2,
+        "errors": 0,
+        "calls": 2,
+        "assignments": 1,
+        "asyncControl": 0,
+        "initializers": 1,
+        "moduleBindings": 0
+      },
+      "migrations": 0,
+      "semanticAnalysis": {
+        "proved": 0,
+        "equivalent": 0,
+        "expanded": 0,
+        "narrowed": 0,
+        "mixed": 0,
+        "outputChanged": 0,
+        "reviewRequired": 2,
+        "guardProofs": 0,
+        "scopedBodyProofs": 0,
+        "signatureOnlyReviews": 0,
+        "signatureReviewRequired": 0,
+        "partitionCases": 0,
+        "evaluatedCases": 0,
+        "reviewGroups": 2,
+        "avoidedReviews": 0,
+        "relocationGroups": 0,
+        "relocationReviewSites": 0,
+        "relocationBasis": {
+          "exact-named-declaration": 0,
+          "exact-member-declaration": 0,
+          "identical-named-body": 0,
+          "identical-member-body": 0
+        },
+        "bindingCandidatesObserved": 0,
+        "moduleTargets": {
+          "relativeAliases": 0,
+          "sourceSites": 0,
+          "destinationSites": 0,
+          "resolvedSites": 0,
+          "ambiguousSites": 0,
+          "unavailableSites": 0,
+          "limitedSites": 0,
+          "namedReexportSites": 0,
+          "reexportCycleSites": 0,
+          "reexportLimitedSites": 0,
+          "changedOriginAliases": 0,
+          "directExportSites": 0,
+          "unconfirmedExportSites": 0,
+          "identicalContentAliases": 0,
+          "changedContentAliases": 0,
+          "mixedContentAliases": 0,
+          "unresolvedAliases": 0,
+          "sameSpecifierChangedContentAliases": 0,
+          "physicalTargetsRead": 0,
+          "reexportTargetsRead": 0,
+          "uniqueTargetContents": 0,
+          "reusedTargetContents": 0
+        },
+        "parsedPairs": 2,
+        "reusedPairs": 0
+      }
+    },
+    "impactedFiles": 21,
+    "projectedFiles": 12,
+    "tests": {
+      "unit": [
+        "forge/app/apps/api/src/architecture-observability.spec.ts",
+        "forge/app/apps/api/src/integration-observation-collector.spec.ts",
+        "workspace/app/apps/api/src/integration-observation-collector.spec.ts",
+        "products/gastro-oceanica/app/apps/api/src/integration-observation-collector.spec.ts",
+        "products/rumo/app/apps/api/src/integration-observation-collector.spec.ts",
+        "products/rumo/app/apps/api/src/rumo-marketplace-observability.spec.ts"
+      ],
+      "integration": [],
+      "browser": [],
+      "tooling": []
+    },
+    "functional": {
+      "status": "observed",
+      "authority": "declared-rule-references",
+      "matchedRules": 3,
+      "references": 3,
+      "uniqueSources": 2,
+      "missing": [],
+      "unavailable": [],
+      "groups": [
+        {
+          "path": "workspace/app/apps/api/src/main.ts",
+          "impact": "dependency",
+          "rules": [
+            {
+              "runtime": "prod",
+              "id": "quadros-vinculados"
+            },
+            {
+              "runtime": "prod",
+              "id": "ultimo-quadro-do-projeto"
+            }
+          ]
+        },
+        {
+          "path": "packages/orbit-observability/src/integration-observation-collector.ts",
+          "impact": "direct",
+          "rules": [
+            {
+              "runtime": "rumo",
+              "id": "olx-sessao-e-notificacao"
+            }
+          ]
+        }
+      ]
+    },
+    "telemetry": "recorded"
+  },
+  "semanticReview": {
+    "IntegrationLossJournal.pending": "Parâmetro opcional since preserva leitura administrativa sem corte. O coletor usa >= com UTC ISO e o índice de data e identificador.",
+    "IntegrationObservationCollector.persistLossReport": "O limite de exclusão física não define o que pode ser entregue. O corte se aplica ao envio, à busca por pendentes e à retomada em memória. O comportamento mudou intencionalmente."
+  },
+  "liveBindings": {
+    "deterministicRunId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+    "linkedEvents": 7,
+    "workspaceEvents": 24,
+    "assistedRunId": "5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+    "assistedStatus": "PARCIAL",
+    "liveBindingsVerified": true
+  },
+  "retries": [
+    "14 falhas com banco vazio, depois conflito de criação do esquema public. A cópia apenas da estrutura pública do Forge em PostgreSQL privado resolveu as dependências.",
+    "A primeira execução com esquema teve uma falha de compatibilidade enquanto a revisão de responsabilidade estava pendente. Após revisão dos dois adaptadores e do coletor, 30 de 30 passaram.",
+    "A regra de sessão OLX do Rumo apontava ao hash anterior. Confirmada a igualdade do trecho de validação e atualizada a referência."
+  ],
+  "limitations": [
+    "Rumo testado com tabelas compartilhadas no esquema isolado do Forge. Sem autenticação externa, sem alteração de dados operacionais.",
+    "O controle de idade ocorre na leitura do lote. Uma entrega em trânsito pode atravessar o limite. A limpeza física depende de ciclos ativos."
+  ]
+}

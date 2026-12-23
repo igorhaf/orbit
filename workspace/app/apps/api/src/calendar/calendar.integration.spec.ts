@@ -1,4 +1,6 @@
 import "reflect-metadata";
+import { GoogleCalendarPlugin } from "./google-calendar.plugin";
+import { OutlookCalendarPlugin } from "./outlook-calendar.plugin";
 import "dotenv/config";
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -66,6 +68,37 @@ test("calendar migration persists multiple accounts, sources, mirror items and s
     await assert.rejects(()=>calendar.updateSource(user,sourceId,{auto_create_cards:true,target_board_id:board,target_list_id:otherList}),/pertencer ao quadro de destino/);
     await db.query("INSERT INTO calendar_source_settings(source_id,target_board_id,target_list_id) VALUES($1,$2,$3)",[sourceId,board,list]);
     await assert.rejects(()=>calendar.updateSource(user,sourceId,{target_list_id:otherList}),/pertencer ao quadro de destino/);
+    // A rejected mirror destination must leave the current default and visibility intact.
+    await calendar.updateSource(user, sources[0].id, {is_default:true});
+    await assert.rejects(calendar.updateSource(user,sourceId,{visible:false,is_default:true,target_list_id:otherList}),/pertencer ao quadro de destino/);
+    assert.deepEqual(await db.one('SELECT visible,is_default FROM calendar_sources WHERE id=$1',[sourceId]),{visible:true,is_default:false});
+    assert.equal((await db.one('SELECT is_default FROM calendar_sources WHERE id=$1',[sources[0].id]))?.is_default,true);
+    await assert.rejects(calendar.updateSource(user,sourceId,{recurring_strategy:['series']}),/recorrência inválida/);
+    await Promise.all([sourceId,sources[0].id].map(id=>calendar.updateSource(user,id,{is_default:true})));
+    assert.equal((await db.one('SELECT count(*)::int n FROM calendar_sources WHERE owner_id=$1 AND is_default',[user]))?.n,1);
+    await Promise.all([calendar.updateSource(user,sourceId,{update_linked_cards:true}),calendar.updateSource(user,sourceId,{archive_cancelled_cards:true})]);
+    await calendar.updateSource(user,sourceId,{auto_create_cards:true});
+    await assert.rejects(calendar.updateSource(user,sourceId,{target_list_id:null}),/Selecione o quadro/);
+    await calendar.updateSource(user,sourceId,{auto_create_cards:false,target_board_id:null,target_list_id:null});
+    assert.deepEqual(await db.one('SELECT auto_create_cards,target_board_id,target_list_id,update_linked_cards,archive_cancelled_cards,recurring_strategy FROM calendar_source_settings WHERE source_id=$1',[sourceId]),
+      {auto_create_cards:false,target_board_id:null,target_list_id:null,update_linked_cards:true,archive_cancelled_cards:true,recurring_strategy:'series'});
+    await calendar.updateSource(user,sources[0].id,{update_linked_cards:true});
+    assert.equal((await db.one('SELECT recurring_strategy FROM calendar_source_settings WHERE source_id=$1',[sources[0].id]))?.recurring_strategy,'series');
+    const mirrored=await db.one<{id:string}>("INSERT INTO calendar_items(owner_id,source_id,resource_type,title,start_at) VALUES($1,$2,'event','Fixture','2026-12-01T12:00Z') RETURNING id",[user,sourceId]);
+    assert.ok(mirrored);
+    await calendar.linkCard(user,mirrored.id,{card_id:card});
+    assert.equal((await db.one('SELECT card_id FROM calendar_items WHERE id=$1',[mirrored.id]))?.card_id,card);
+    await calendar.unlink(user,mirrored.id);
+    assert.equal((await db.one('SELECT card_id FROM calendar_items WHERE id=$1',[mirrored.id]))?.card_id,null);
+    // Simulate failure after card creation and check the whole transaction rolled back.
+    await db.query("ALTER TABLE calendar_items ADD CONSTRAINT fixture_no_link CHECK(card_id IS NULL) NOT VALID");
+    const previousCount=await db.one('SELECT count(*) n FROM cards WHERE list_id=$1',[list]);
+    await assert.rejects(calendar.linkCard(user,mirrored.id,{list_id:list}),/fixture_no_link/);
+    assert.deepEqual(await db.one('SELECT count(*) n FROM cards WHERE list_id=$1',[list]),previousCount);
+    await db.query("ALTER TABLE calendar_items DROP CONSTRAINT fixture_no_link");
+    const linked=await calendar.linkCard(user,mirrored.id,{list_id:list});
+    assert.ok(linked.card_id);
+    assert.equal((await db.one('SELECT title FROM cards WHERE id=$1',[linked.card_id]))?.title,'Fixture');
     const sealed = "test-ciphertext";
     const first = (await db.one<{ id: string }>(
       "INSERT INTO integration_connections(owner_id,plugin_id,external_account_id,display_name,credentials_encrypted) VALUES($1,'google_calendar','a','A',$2) RETURNING id",
@@ -118,6 +151,73 @@ test("calendar migration persists multiple accounts, sources, mirror items and s
       ))!.orbit_entity_id,
       card,
     );
+
+    const google = new GoogleCalendarPlugin(db, {} as never);
+    const outlook = new OutlookCalendarPlugin(db, {} as never, {} as never);
+    const calendars = await db.query<Parameters<GoogleCalendarPlugin["persist"]>[0]>(
+      "SELECT * FROM calendar_sources WHERE owner_id=$1 AND provider_id IN ('google_calendar','outlook_calendar') ORDER BY external_id, id",
+      [user],
+    );
+    assert.equal(calendars.length, 4);
+    const seriesCards = new Set<string>();
+    for (const source of calendars) {
+      const isGraph = source.id === outlookSource;
+      await db.query(
+        "INSERT INTO calendar_source_settings(source_id,target_board_id,target_list_id,auto_create_cards,update_linked_cards,archive_cancelled_cards) VALUES($1,$2,$3,true,true,true)",
+        [source.id,board,list],
+      );
+      const start = {dateTime:"2026-11-04T14:00:00Z",timeZone:"UTC"};
+      const end = {dateTime:"2026-11-04T15:00:00Z",timeZone:"UTC"};
+      const save = (suffix:string, version="v1", target=source) => {
+        const id = source.id + suffix;
+        return isGraph
+          ? outlook["persist"](target,{id,start,end,subject:version,seriesMasterId:"common",changeKey:version})
+          : google["persist"](target,{id,start,end,summary:version,recurringEventId:"common",etag:version});
+      };
+      await assert.rejects(save("other","v1",{...source,owner_id:randomUUID()}),/sem acesso/);
+      await assert.rejects(save("other","v1",{...source,connection_id:randomUUID()}),/sem acesso/);
+      const [a,b,repeat] = await Promise.all([save("a"),save("b"),save("a")]);
+      assert.ok(a?.cardId);
+      assert.equal(a.cardId,b?.cardId);
+      assert.equal(a.cardId,repeat?.cardId);
+      seriesCards.add(a.cardId);
+      assert.deepEqual(await db.one(
+        "SELECT count(*)::int n FROM calendar_items i JOIN external_resources r ON r.id=i.external_resource_id WHERE i.source_id=$1 AND i.card_id=$2 AND r.orbit_entity_id=i.card_id AND r.orbit_entity_type='card'",
+        [source.id,a.cardId]),{n:2});
+      await db.query("UPDATE cards SET description='local' WHERE id=$1",[a.cardId]);
+      await db.query(`UPDATE calendar_source_settings SET field_mapping='{"description":false}' WHERE source_id=$1`,[source.id]);
+      await save("b","v2");
+      assert.deepEqual(await db.one("SELECT title,description FROM cards WHERE id=$1",[a.cardId]),{title:"v2",description:"local"});
+      await db.query("UPDATE calendar_source_settings SET recurring_strategy='occurrence' WHERE source_id=$1",[source.id]);
+      const count = () => db.one("SELECT count(*) n FROM cards WHERE list_id=$1",[list]);
+      const beforeFailure = await count();
+      await db.query("CREATE FUNCTION fail_mirror() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'mirror_failure'; END $$");
+      await db.query("CREATE TRIGGER fail_mirror BEFORE UPDATE OF orbit_entity_id ON external_resources FOR EACH ROW EXECUTE FUNCTION fail_mirror()");
+      await assert.rejects(save("c"),/mirror_failure/);
+      assert.deepEqual(await count(),beforeFailure);
+      assert.equal(await db.one("SELECT id FROM external_resources WHERE external_id=$1",[source.id+"c"]),null);
+      assert.equal(await db.one("SELECT id FROM calendar_items WHERE source_id=$1 AND external_id=$2",[source.id,source.id+"c"]),null);
+      await db.query("DROP FUNCTION fail_mirror() CASCADE");
+      const retry=await save("c");
+      assert.ok(retry?.cardId);
+      assert.notEqual(retry.cardId,a.cardId);
+      const id=source.id+"c";
+      if(isGraph) await outlook["persist"](source,{id,isCancelled:true});
+      else await google["persist"](source,{id,status:"cancelled"});
+      assert.equal((await db.one("SELECT archived_at IS NOT NULL archived FROM cards WHERE id=$1",[retry.cardId]))?.archived,true);
+    }
+    assert.equal(seriesCards.size,4);
+    const mixedIds=calendars.map(source=>source.id);
+    const from=new Date("2026-11-01T00:00:00Z"),until=new Date("2026-11-30T00:00:00Z");
+    const outlookItems=await outlook.listItems(user,mixedIds,from,until);
+    const googleItems=await google.listItems(user,mixedIds,from,until);
+    assert.equal(outlookItems.length,3);
+    assert.ok(outlookItems.every(item=>item.sourceId===outlookSource));
+    assert.equal(googleItems.length,9);
+    assert.ok(googleItems.every(item=>item.sourceId!==outlookSource));
+    const [calendarA,calendarB]=calendars.filter(source=>source.connection_id===first);
+    await assert.rejects(google["persist"](calendarB,{id:calendarA.id+"a",etag:"collision",start:{date:"2026-11-04"}}),/outro calendário/);
+    assert.equal((await db.one("SELECT etag FROM external_resources WHERE owner_id=$1 AND connection_id=$2 AND external_id=$3",[user,first,calendarA.id+"a"]))?.etag,"v1");
   } finally {
     await db.query(`DROP SCHEMA ${schema} CASCADE`).catch(() => undefined);
     await db.onModuleDestroy();

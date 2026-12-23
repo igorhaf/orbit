@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "baseline": "main ded17d51 + alterações locais, Core 1.19.311",
+  "capturedAt": "2026-12-21T16:03:54.052764+00:00",
+  "sources": {
+    "products/gastro-oceanica/app/apps/api/src/gastro-inventory.plugin.ts": "62d3d04b3d10b4d8a1a28beb539fe7c06f3b781f68f184d1485625b8b18ca998",
+    "products/gastro-oceanica/app/apps/api/src/gastro-inventory.postgres.spec.ts": "fd3fba0b26459cfe0636ae1b1cb7243efa1f8ef8884589d23a9a75d4c44ea89e",
+    "products/gastro-oceanica/app/apps/api/src/ports/gastro-inventory.ts": "849ad9ccc3ec6700b49940ebcaebb5f93846c0fbd214f7d09b02103387864c29",
+    "products/gastro-oceanica/app/apps/api/src/infrastructure/gastro-inventory.ts": "bdab690d3d2482fa565dfa83fcce86059017250e9641297555e60e94dc958c69",
+    "products/gastro-oceanica/app/apps/api/src/domain/gastro-inventory.ts": "d3dc90fd56c3f2018bde3988198a038944221b0313a7fb1b712184e47b44241a",
+    "products/gastro-oceanica/app/apps/api/src/application/gastro-inventory.ts": "f1e7caef5b904301d4453c279b4173b7389609f8925f00ee1c377afe75784a8e"
+  },
+  "tests": {
+    "Gastro PostgreSQL 18 isolado": {
+      "pass": 81,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "commands": [
+    "tsc -p . e ESLint --max-warnings 0 em cópia isolada dos fontes da API",
+    "tsx --test --test-concurrency=1 src/gastro*.spec.ts src/clinic-schedule-boundaries.spec.ts src/plugins/gastro-units/*.spec.ts"
+  ],
+  "before": "A repetição da mesma validade de lote retornava HTTP 409 na prova ampliada anterior. O driver devolvia uma data e a entrada trazia uma string ISO.",
+  "after": "Validade comparada por dia civil no PostgreSQL. Repetição concorrente com UUID em caixas diferentes preserva um movimento. Validade diferente é rejeitada. Limites de inteiro e de saldo, produto arquivado e alterações de unidade e controle de lote com histórico verificados.",
+  "efficiency": "Na repetição idempotente a consulta do movimento substitui duas consultas. A edição consulta histórico uma vez apenas quando muda a unidade ou o controle de lotes. Contagem estrutural, sem atribuição de ganho de latência.",
+  "limitations": [
+    "A execução isolada e a do repositório cobrem a mesma suíte e contam uma vez.",
+    "Sem inspeção visual, sem homologação com dados de clientes. A auditoria ocorre após confirmação e liberação do cliente."
+  ]
+}

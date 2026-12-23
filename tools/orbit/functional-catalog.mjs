@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { runtimeEnvironment } from './plugin-state.mjs';
@@ -88,15 +88,53 @@ function observedRoutes(root, reference, runtime) {
     pluginRoutes,coreRouteFamilies:[...routeGroups].map(([family,paths])=>({family,methods:paths.size})).sort((a,b)=>a.family.localeCompare(b.family))};
 }
 
-function reviewedRules(root, runtime, directory, sourceCache=new Map()) {
+function ruleInventory(root,runtime,directory) {
   const path=`${directory}/rules.json`;
-  if(!existsSync(safePath(root,path)))return [];
-  const artifact=JSON.parse(readFileSync(safePath(root,path),'utf8'));
+  const file=safePath(root,path);
+  if(!existsSync(file))return [];
+  const stat=lstatSync(file);
+  if(!stat.isFile()||stat.size>2_000_000)throw new Error('Invalid product rule inventory size.');
+  const artifact=JSON.parse(readFileSync(file,'utf8'));
   if(artifact.schemaVersion!==1||artifact.runtime!==runtime||!Array.isArray(artifact.rules))throw new Error('Invalid product rule inventory.');
   const seen=new Set();
   return artifact.rules.map(rule=>{
     if(typeof rule.id!=='string'||seen.has(rule.id)||typeof rule.statement!=='string'||!Array.isArray(rule.sources)||!rule.sources.length)throw new Error('Invalid product rule.');
+    if(!/^[a-z0-9][a-z0-9_-]{0,127}$/.test(rule.id)||rule.sources.some(source=>typeof source?.path!=='string'||!source.path))throw new Error('Invalid product rule reference.');
     seen.add(rule.id);
+    return rule;
+  });
+}
+
+/** Match only paths already selected by the DA. Never read source bodies or
+ * include rule prose, hashes or paths beyond the supplied impact scope. */
+export function functionalRuleImpact({root,config},impact){
+  const direct=new Set(impact.files),affected=new Set(impact.impactedFiles);
+  const groups=new Map(),unavailable=[],missing=[];
+  let matchedRules=0,references=0;
+  for(const {id:runtime} of config.runtimes){
+    let rules;
+    try{
+      const directory=recordContract.functionalCatalogDirectory(runtime);
+      rules=ruleInventory(root,runtime,directory);
+      if(!rules.length){missing.push(runtime);continue;}
+    }catch{unavailable.push(runtime);continue;}
+    for(const rule of rules){
+      const paths=new Set(rule.sources.map(source=>source.path).filter(path=>direct.has(path)||affected.has(path)));
+      if(!paths.size)continue;
+      matchedRules++;
+      for(const path of paths){
+        if(!groups.has(path))groups.set(path,{path,impact:direct.has(path)?'direct':'dependency',rules:[]});
+        groups.get(path).rules.push({runtime,id:rule.id});
+        references++;
+      }
+    }
+  }
+  return {status:unavailable.length||missing.length?'partial':'observed',authority:'declared-rule-references',
+    matchedRules,references,uniqueSources:groups.size,missing,unavailable,groups:[...groups.values()]};
+}
+
+function reviewedRules(root, runtime, directory, sourceCache=new Map()) {
+  return ruleInventory(root,runtime,directory).map(rule=>{
     const sourceObservations=rule.sources.map(reference=>{
       try {const observed=sourceReference(root,reference.path,reference.line,sourceCache);return {...reference,status:observed.sha256===reference.sha256?'current':'changed'};}
       catch {return {...reference,status:'unavailable'};}
@@ -187,6 +225,8 @@ export function verifyFunctionalCatalog({root,config},runtimeId){
   if(!selected.length)throw new Error('Unknown functional catalog runtime.');
   const version=config.sharedPackages.find(item=>item.id==='@orbit/core-source')?.version;
   const sourceCache=new Map();
+  const review=new Map();
+  let references=0;
   const observations=selected.map(runtime=>{
     const directory=recordContract.functionalCatalogDirectory(runtime.id);
     const catalog=JSON.parse(readFileSync(safePath(root,`${directory}/catalog.json`),'utf8'));
@@ -196,7 +236,13 @@ export function verifyFunctionalCatalog({root,config},runtimeId){
       if(sourceReference(root,plugin.source.path,plugin.source.line,sourceCache).sha256!==plugin.source.sha256)throw new Error(`Functional source changed: ${runtime.id}/${plugin.id}.`);
     }
     const rules=reviewedRules(root,runtime.id,directory,sourceCache);
-    if(json(rules)!==json(catalog.rules))throw new Error(`Functional rule evidence changed: ${runtime.id}.`);
+    references+=catalog.plugins.length+rules.reduce((count,rule)=>count+rule.sources.length,0);
+    const ruleEvidenceChanged=json(rules)!==json(catalog.rules);
+    for(const rule of rules)for(const source of rule.sources){
+      if(source.status==='current')continue;
+      if(!review.has(source.path))review.set(source.path,new Map());
+      review.get(source.path).set(runtime.id+'/'+rule.id,{runtime:runtime.id,id:rule.id,status:source.status});
+    }
     if(catalog.routes){
       const routeData=observedRoutes(root,catalog.routes.path,runtime.id);
       if(json(routeData.evidence)!==json(catalog.routes)||json(routeData.coreRouteFamilies)!==json(catalog.coreRouteFamilies))throw new Error(`Route evidence changed: ${runtime.id}.`);
@@ -206,7 +252,10 @@ export function verifyFunctionalCatalog({root,config},runtimeId){
     if(renderFunctionalOverview(catalog)!==overview)throw new Error(`Derived functional overview differs: ${runtime.id}.`);
     const partition=lexical.chunkLexical(overview,{maxBytes:6000,maxChunks:256});
     if(partition.omissions.length)throw new Error(`Functional overview exceeds retrieval block limits: ${runtime.id}.`);
-    return {runtime:runtime.id,fingerprint,capturedAt,plugins:catalog.plugins.length,reviewedRules:catalog.rules.length,staleRules:catalog.rules.filter(rule=>rule.status!=='current').length,chunks:partition.chunks.length,overviewBytes:Buffer.byteLength(overview),sourceHashesVerified:catalog.plugins.length+catalog.rules.reduce((count,rule)=>count+rule.sources.length,0)};
+    return {runtime:runtime.id,fingerprint,capturedAt,plugins:catalog.plugins.length,ruleEvidenceChanged,reviewedRules:rules.length,staleRules:rules.filter(rule=>rule.status!=='current').length,chunks:partition.chunks.length,overviewBytes:Buffer.byteLength(overview),sourceHashesVerified:catalog.plugins.length+rules.reduce((count,rule)=>count+rule.sources.filter(source=>source.status==='current').length,0)};
   });
-  return {operation:'functional-catalog-verification',readOnly:true,ok:true,observations,sourceEvidence:{references:observations.reduce((count,item)=>count+item.sourceHashesVerified,0),uniqueReads:sourceCache.size}};
+  const reviewGroups=[...review].map(([path,rules])=>({path,rules:[...rules.values()]}));
+  return {operation:'functional-catalog-verification',readOnly:true,
+    ok:observations.every(item=>!item.ruleEvidenceChanged&&!item.staleRules),observations,reviewGroups,
+    sourceEvidence:{references,uniqueReads:sourceCache.size}};
 }

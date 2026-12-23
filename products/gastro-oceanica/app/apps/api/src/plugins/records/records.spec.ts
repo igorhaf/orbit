@@ -1,3 +1,4 @@
+import { PostgresRecordTransaction } from '../../infrastructure/record-store';
 import "reflect-metadata";
 import assert from "node:assert/strict";
 import { createServer } from "node:net";
@@ -719,7 +720,7 @@ test("plugin deadline effects update only same-workspace generic clocks and reta
   };
   internal.save = async (...args) => { saved.push(args); return {}; };
   const client = { query: async () => ({ rows: [clock] }) };
-  await internal.applyDeadlineEffects(client, workspaceId, "actor", [{ recordId: deadlineId, event: "pause", reason: "Aguardando complementação." }]);
+  await internal.applyDeadlineEffects(new PostgresRecordTransaction(client as never), workspaceId, "actor", [{ recordId: deadlineId, event: "pause", reason: "Aguardando complementação." }]);
   assert.equal(saved[0][5], "paused");
   assert.equal((saved[0][4] as Record<string, unknown>).paused_at !== null, true);
   assert.equal(saved[0][6], "Aguardando complementação.");
@@ -728,13 +729,13 @@ test("plugin deadline effects update only same-workspace generic clocks and reta
   clock.payload.paused_at = new Date(Date.now() - 120_000).toISOString();
   const dueBeforeResume = String(clock.payload.due_at);
   saved.length = 0;
-  await internal.applyDeadlineEffects(client, workspaceId, "actor", [{ recordId: deadlineId, event: "resume", reason: "Resposta recebida." }]);
+  await internal.applyDeadlineEffects(new PostgresRecordTransaction(client as never), workspaceId, "actor", [{ recordId: deadlineId, event: "resume", reason: "Resposta recebida." }]);
   assert.equal(saved[0][5], "running");
   assert.equal((saved[0][4] as Record<string, unknown>).paused_at, null);
   assert.ok(Date.parse(String((saved[0][4] as Record<string, unknown>).due_at)) > Date.parse(dueBeforeResume));
 
   await assert.rejects(
-    () => internal.applyDeadlineEffects(client, "another-workspace", "actor", [{ recordId: deadlineId, event: "pause", reason: "Não deve atravessar workspace." }]),
+    () => internal.applyDeadlineEffects(new PostgresRecordTransaction(client as never), "another-workspace", "actor", [{ recordId: deadlineId, event: "pause", reason: "Não deve atravessar workspace." }]),
     /neste workspace/,
   );
 });
@@ -756,11 +757,11 @@ test("plugin transition resource-role effects are validated and written atomical
   for (const plugin of genericPlugins) registry.register(plugin);
   const service = new ExtensionRecords({} as never, {} as never, registry, new DocumentScanner());
   const apply = (service as unknown as { applyRecordRoleEffects(client: unknown, workspace: string, actor: string, effects: Array<{ userId: string; roleId: string; recordId: string; effect: "grant" | "revoke" }>): Promise<void> }).applyRecordRoleEffects.bind(service);
-  await apply(client, workspaceId, "actor", [{ userId, roleId: "reviewer", recordId, effect: "grant" }]);
+  await apply(new PostgresRecordTransaction(client as never), workspaceId, "actor", [{ userId, roleId: "reviewer", recordId, effect: "grant" }]);
   assert.ok(calls.some((call) => call.sql.includes("INSERT INTO access_grants") && call.values?.[2] === recordId));
   assert.ok(calls.some((call) => call.sql.includes("UPDATE users SET session_version=session_version+1")));
   assert.ok(calls.some((call) => call.sql.includes("INSERT INTO access_audit") && call.values?.[1] === "role.scope.grant"));
-  await assert.rejects(() => apply(client, workspaceId, "actor", [{ userId, roleId: "invalid role", recordId, effect: "revoke" }]), /Efeito de papel/);
+  await assert.rejects(() => apply(new PostgresRecordTransaction(client as never), workspaceId, "actor", [{ userId, roleId: "invalid role", recordId, effect: "revoke" }]), /Efeito de papel/);
 });
 
 test("plugin validation receives the proposed state transition without changing the record payload", async () => {

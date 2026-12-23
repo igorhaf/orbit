@@ -61,7 +61,8 @@ if (command === 'help' || command === '--help') {
                                           Search one explicitly selected reviewed historical version
   observability verify --actor-email <email>|--actor-bootstrap [--hours 24]  Verify live signed OAM sources and window metrics
   embeddings provision|serve|verify      Prepare and validate the optional local embedding provider
-  architecture-run inspect|link --run-id uuid --actor-bootstrap [--event-id uuid ...]
+  architecture-run inspect --run-id uuid --actor-bootstrap [--assisted]
+  architecture-run link --run-id uuid --actor-bootstrap --event-id uuid ...
                                           Inspect a successful Workspace run or associate existing observed events
   evals compare --suite <file.json> --observations <file.json>  Evaluate recorded AI cases and comparable model results
   plan --spec <file.json>               Assess independent tasks, time and token estimates

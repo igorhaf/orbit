@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "technicalPlan": {
+    "current": 22,
+    "stale": 7,
+    "sourceReferences": 8,
+    "uniqueReviewGroups": 3,
+    "avoidedRepeatedSourceReviews": 5,
+    "unavailableGroups": 0
+  },
+  "status": "reconciled",
+  "functional": [
+    {
+      "runtime": "dev",
+      "path": "Data Doc/Knowledge Records/dev/functional-catalog/6c3ef00d9f39d8ccd739bf3a4750b51558040f3902ef12207807358ea2c816a2.json",
+      "revision": 113,
+      "digest": "6c3ef00d9f39d8ccd739bf3a4750b51558040f3902ef12207807358ea2c816a2",
+      "sources": 99,
+      "context": 1
+    },
+    {
+      "runtime": "prod",
+      "path": "Data Doc/Knowledge Records/prod/functional-catalog/fa4f83f2092c0cea0f3a6bab0f969c9a5091af7445d9dc45e563b106d020c49c.json",
+      "revision": 119,
+      "digest": "fa4f83f2092c0cea0f3a6bab0f969c9a5091af7445d9dc45e563b106d020c49c",
+      "sources": 85,
+      "context": 5
+    },
+    {
+      "runtime": "gastro-oceanica",
+      "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/909e913ec4f765cb8f9649f57acdef4c9bcb6c4a87cd24be750ed3432d141730.json",
+      "revision": 108,
+      "digest": "909e913ec4f765cb8f9649f57acdef4c9bcb6c4a87cd24be750ed3432d141730",
+      "sources": 26,
+      "context": 5
+    },
+    {
+      "runtime": "rumo",
+      "path": "Data Doc/Knowledge Records/rumo/functional-catalog/10568b4f7fb6028eedf43c9b96ee022133511d81dcc5cf256986f28d631d62d4.json",
+      "revision": 111,
+      "digest": "10568b4f7fb6028eedf43c9b96ee022133511d81dcc5cf256986f28d631d62d4",
+      "sources": 56,
+      "context": 5
+    }
+  ],
+  "technical": [
+    {
+      "reference": "shared/architecture-operations",
+      "revision": 105,
+      "digest": "0cb873b08ced5f4418e32eaf59109f6310019bbe3379e9f1fac28228c1acd83a",
+      "path": "Data Doc/Knowledge Records/shared/architecture-operations/0cb873b08ced5f4418e32eaf59109f6310019bbe3379e9f1fac28228c1acd83a.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/architecture-registry-and-scaffold",
+      "revision": 116,
+      "digest": "d99d8ecc8cb0fdc914c6a78794259e84eaa6995ad56f99d73f6e12a52b9b9128",
+      "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/d99d8ecc8cb0fdc914c6a78794259e84eaa6995ad56f99d73f6e12a52b9b9128.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-coverage-planning",
+      "revision": 75,
+      "digest": "3c96dfe18353647b2d4dd67ba1cdb32290b42c53629f2029cb3349b6e21b1280",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/3c96dfe18353647b2d4dd67ba1cdb32290b42c53629f2029cb3349b6e21b1280.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/deterministic-efficiency",
+      "revision": 131,
+      "digest": "aff60cafd0f6b93608ac87ad20830d43b8dbdb8ea0f3f67e7603dd15e2a06c28",
+      "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/aff60cafd0f6b93608ac87ad20830d43b8dbdb8ea0f3f67e7603dd15e2a06c28.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/scaffold-inventory",
+      "revision": 87,
+      "digest": "5113ad97df0f7d0e0e57530d034152c7a1f14e84101023e6d3cc175a2cd14743",
+      "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/5113ad97df0f7d0e0e57530d034152c7a1f14e84101023e6d3cc175a2cd14743.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+      "revision": 100,
+      "digest": "4a579c40174d3297b7fa30e7a70aa1b55a86cf50ff12e4c7b4a138b886b0a5f8",
+      "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/4a579c40174d3297b7fa30e7a70aa1b55a86cf50ff12e4c7b4a138b886b0a5f8.json",
+      "status": "reviewed"
+    },
+    {
+      "reference": "shared/structural-diff",
+      "revision": 83,
+      "digest": "e522f6861ea2037ac26b76f1473ae26b9c4575a62237d529f407e800d2276113",
+      "path": "Data Doc/Knowledge Records/shared/structural-diff/e522f6861ea2037ac26b76f1473ae26b9c4575a62237d529f407e800d2276113.json",
+      "status": "reviewed"
+    }
+  ],
+  "finalPlan": {
+    "current": 29,
+    "stale": 0,
+    "sourceReferences": 0,
+    "uniqueReviewGroups": 0,
+    "avoidedRepeatedSourceReviews": 0,
+    "unavailableGroups": 0
+  }
+}

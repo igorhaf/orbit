@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T10:59:48.355714+00:00",
+  "git": {
+    "branch": "main",
+    "publishedCheckpoint": "ded17d517cd657ca6363ebf0a7b045757d89a8fc",
+    "postPushApproval": "adf8494cb4b2f4a1c255cf948b26e99cd236a4d8bfc0f9924e7fc10a0c9f1912",
+    "dirty": true
+  },
+  "sources": {
+    "packages/orbit-prompts/src/application/operational-agents.ts": "982e310dc275d29551d303138bed7fbe04b2525cc9e399536868fc0763bb19f6",
+    "packages/orbit-prompts/src/infrastructure/operational-agents.ts": "86844dbb3d145a3503bdb3f81097a6c7ba166853d503f428375ba697fcb0a29e",
+    "packages/orbit-prompts/src/domain/operational-agents.ts": "81fb254eb1dad38ceed69ca9975c0b300392e4f6e9563f0d0069b9e8d6df7d14",
+    "packages/orbit-prompts/src/ports/operational-agents.ts": "2af43dfc3a0ae539119039a19e31b16a4077bbd339e35138322dcc5a3e33fb7e",
+    "packages/orbit-prompts/src/operational-agents.spec.ts": "7553c4af0992eda70a8d492bf50b16dc532eda2add88e7d0871382aea705f122",
+    "packages/orbit-prompts/src/operational-agents.ts": "6081427a408cc6c02e941fef5d41aa4cfe2eefab70c2ec9712219827149a27c6"
+  },
+  "oldSource": "a2f8070048a9bd5d2923f815b3f23aa2bff136bec342c15cc34b6848b123aafd",
+  "focusedTests": {
+    "passed": 40,
+    "failed": 0,
+    "skipped": 0
+  },
+  "postgres": {
+    "before": {
+      "singleCalls": 9,
+      "dispatches": 1,
+      "replays": 1
+    },
+    "after": {
+      "singleCalls": 6,
+      "dispatches": 1,
+      "replays": 1,
+      "interrupted": 2,
+      "orphaned": 0,
+      "configurationRollback": true,
+      "duplicateGrantRejected": true
+    },
+    "rumoBuild": {
+      "singleCalls": 6,
+      "dispatches": 1,
+      "replays": 1,
+      "interrupted": 2,
+      "orphaned": 0,
+      "configurationRollback": true,
+      "duplicateGrantRejected": true
+    }
+  },
+  "method": "PostgreSQL descartável, tabela de usuários mínima e migrações 320 e 322. A versão anterior foi transpilada do commit publicado. A nova foi compilada com o tsconfig do Rumo. Contagem de db.query inclui db.one e exclui o replay e o preparo. Uma etapa com provedor simulado em cada versão. Na nova versão, duas solicitações simultâneas de orçamento admitiram uma única reserva.",
+  "limits": "Sem medição de tokens economizados. A autorização vale para uma etapa e não interrompe uma solicitação já recebida por um provedor externo. Para os testes de persistência foram usadas chaves efêmeras e dados sintéticos."
+}

@@ -644,3 +644,26 @@ test('functional graph derives versioned plugin dependencies and reviewed rules 
   assert.doesNotMatch(JSON.stringify(rumo),/Reviewed private test statement/);assert.ok(result.graphs.filter(graph=>graph.runtime!=='rumo').every(graph=>graph.status==='unavailable'));
   context.put(source,'Changed source.');const stale=await execute('knowledge',['graph','--runtime','rumo'],context);assert.equal(stale.graphs[0].status,'unavailable');assert.equal(stale.graphs[0].reason,'record-stale');
 });
+
+test('token scenarios weight baseline shares and charge extra calls without treating estimates as usage', async t => {
+  const context = fixture(t);
+  context.put('docs/sample.json','{}');
+  const sample = {scope:'context',unit:'tokens',basis:'observed-count',before:100,after:20,evidence:['docs/sample.json']};
+  const project = (shares, overheadPercent=0) => {
+    context.put('docs/project.json', JSON.stringify({schemaVersion:1,measurements:[
+      {...sample,id:'a'}, {...sample,id:'b',after:50,basis:'observed'}, {...sample,id:'c',basis:'scenario'},
+      {...sample,id:'d',unit:'queries'}, {...sample,id:'e',before:0}
+    ],tokenScenarios:[{id:'project',scope:'disjoint contexts',shares,overheadPercent}]}));
+    return execute('metrics',['efficiency','--spec','docs/project.json'],context);
+  };
+  const a = {measurement:'a',percent:30}, b = {measurement:'b',percent:20};
+  const result = await project([a,b],4);
+  assert.deepEqual(result.observedTokenComparisons.map(m=>m.id),['b']);
+  const estimate = result.measurements.at(-1);
+  assert.equal(estimate.basis,'scenario');
+  assert.deepEqual([estimate.before,estimate.after,estimate.reductionPercent],[100,70,30]);
+  assert.equal((await project([b],15)).measurements.at(-1).reductionPercent,-5);
+  for (const shares of [[],[a,a],[a,{...b,percent:71}],[{...a,percent:-1}],...['c','d','e','unknown'].map(measurement=>[{measurement,percent:10}])])
+    await assert.rejects(project(shares), /token/i);
+  await assert.rejects(project([a],-1), /token/i);
+});

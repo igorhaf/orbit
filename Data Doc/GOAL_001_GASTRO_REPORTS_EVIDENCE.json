@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "baseline": "main ded17d51 + alterações locais, Core 1.19.311",
+  "capturedAt": "2026-12-21T16:07:58.759136+00:00",
+  "sources": {
+    "products/gastro-oceanica/app/apps/api/src/gastro-reports.plugin.spec.ts": "91271dd3970b20d270d4ea8967c807340f189dc84841bce36944b5356d7918f3",
+    "products/gastro-oceanica/app/apps/api/src/gastro-reports.plugin.ts": "fccecddaf2464a797ade3e84dbd82d6962adffe3db9bbd98b8d589d7606c04e1",
+    "products/gastro-oceanica/app/apps/api/src/domain/gastro-reports.ts": "0b4a0dfb90e6f44793b5ba451be2b138f2b641f2662330dca6994de8dab22595",
+    "products/gastro-oceanica/app/apps/api/src/ports/gastro-reports.ts": "8e3c29655971bba306b126d569b9cad35bae5fd05562b5a6a5eb20357c35b6c9",
+    "products/gastro-oceanica/app/apps/api/src/infrastructure/gastro-reports.ts": "39173103e4a108ab50b06ca5bc23860d833c30e91c9f8acc2c0bed873e83173c",
+    "products/gastro-oceanica/app/apps/api/src/application/gastro-reports.ts": "932811806546d6cf0f4aba24fde131ec8acf7e6fb94810d798c1ed3002ceba72"
+  },
+  "tests": {
+    "Gastro PostgreSQL 18 isolado": {
+      "pass": 83,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "commands": [
+    "tsc -p . e ESLint --max-warnings 0 em cópia isolada dos fontes da API",
+    "tsx --test --test-concurrency=1 src/gastro*.spec.ts src/clinic-schedule-boundaries.spec.ts src/plugins/gastro-units/*.spec.ts"
+  ],
+  "authorization": "Revalidação da leitura clínica antes de devolver indicações e o painel com faixas etárias. Filtragem por tipo e Grupo. Apenas erros 403 e 404 são tratados como referência indisponível.",
+  "efficiency": "Lista com 45 candidatos em teste assíncrono, pico de 20 leituras simultâneas e 44 resultados do Grupo correto. Antes, Promise.all abrangia até 500 candidatos de uma vez.",
+  "limitations": [
+    "Mesma suíte contada uma vez. Concorrência por requisição, sem garantia de ganho de latência ou redução de consultas. Permanece a leitura autorizada por detail.",
+    "Sem inspeção visual ou homologação com dados de clientes."
+  ]
+}

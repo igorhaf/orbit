@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "baseline": "main ded17d51 + alterações locais, Core 1.19.312",
+  "capturedAt": "2026-12-21T17:23:16.868578+00:00",
+  "sources": {
+    "packages/orbit-core/src/alexa-orbit/alexa-orbit.service.ts": "b25b09ff77d799a298f48bbb7a5c3e8005c9d5afabb92384863324af4f7866fd",
+    "packages/orbit-core/src/alexa-orbit/model.ts": "81cf060fe9ed217a0e14b6863cbea69a96acac382d24c3f3cf4b93b9c36af1d8",
+    "packages/orbit-core/src/ports/voice-store.ts": "48a82d8f408c9b80a2baf096d8379f219459bb535b51e9b1c663e9c8240bb7d0",
+    "packages/orbit-core/src/alexa-orbit/voice-request.spec.ts": "094e4a41fe3c9fd9c2cda53b975edce6de445670a13749348ba4d59654ed5d57",
+    "packages/orbit-core/src/application/voice-request.ts": "5538b34cffee7de4751122b22308e785c1cbf62eb220437b1452f65426d77315",
+    "packages/orbit-core/src/infrastructure/voice-store.ts": "c874ff011bda1fa6194ed24cd51fa59db9d1ec942b3e1df76f3bec9d38943239"
+  },
+  "tests": {
+    "forge": {
+      "pass": 23,
+      "fail": 0,
+      "skipped": 0
+    },
+    "workspace": {
+      "pass": 23,
+      "fail": 0,
+      "skipped": 0
+    },
+    "products/rumo": {
+      "pass": 23,
+      "fail": 0,
+      "skipped": 0
+    },
+    "products/gastro-oceanica": {
+      "pass": 23,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "commands": [
+    "tsx --test --test-concurrency=1 src/alexa-orbit/*.spec.ts em cada API"
+  ],
+  "checks": [
+    "Comparação SHA-256 dos seis arquivos nas quatro projeções",
+    "Ensaio anterior ao reinício com PostgreSQL descartável, migrações 063 e 064 e usuários sintéticos. Duas chamadas simultâneas executaram uma vez. Apenas um worker reservou a tarefa. Leitura isolada por dono, skill e falante."
+  ],
+  "limitations": [
+    "Ensaio prévio fora da contagem pois o log temporário se perdeu no reinício. As quatro suítes repetem casos nas projeções. Sem chamadas reais à Alexa."
+  ]
+}

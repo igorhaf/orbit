@@ -81,7 +81,7 @@ const entries = [
   ['bamboo','Bamboo','implemented','packages/orbit-core/src/git/pipeline.ts'],
   ['alexa_certificate','Certificados Alexa','implemented','packages/orbit-core/src/alexa-orbit/security.ts'],
   ['meta_whatsapp','Meta WhatsApp','implemented','products/rumo/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts'],
-  ['usda_fooddata','USDA FoodData Central','implemented','products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts'],
+  ['usda_fooddata','USDA FoodData Central','implemented','products/rumo/app/apps/api/src/infrastructure/rumo-nutrition.ts'],
   ['embedding_local','Embeddings locais','implemented','packages/orbit-core/src/plugins/ai/embeddings.ts'],
   ['embedding_openai','Embeddings OpenAI','implemented','packages/orbit-core/src/plugins/ai/embeddings.ts'],
   ['forge_gateway','Gateway de execução Forge','implemented','packages/orbit-core/src/execution/forge-run-service-client.ts'],

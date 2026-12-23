@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T11:04:41.665338+00:00",
+  "sources": {
+    "products/rumo/app/apps/api/src/domain/rumo-olx-worker.ts": "55706c5b1768fa34ef8d4e9e9f661205f5694e6eee679cdc3655791b4a3449ad",
+    "products/rumo/app/apps/api/src/ports/rumo-olx-worker.ts": "c4e6277fb9f2e3ad580d10329aab97a5416c325ca714b1bc95f8d60ed7b52660",
+    "products/rumo/app/apps/api/src/application/rumo-olx-worker.ts": "c06fdad3a1bf0a9c256b16cf41ef74770089609311c74d38d685a2ab49df5c69",
+    "products/rumo/app/apps/api/src/infrastructure/rumo-olx-worker.ts": "e62766e129efbf9006b4095729f1212cd77bd7e321ed95a69160848cf994f0c3",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/worker.ts": "8a112a6d24e2786c62ded7227f8cbbe1af87942d0ce4fd7a0b90190bfb5cda5d",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/worker.spec.ts": "2de48d7265ca7d8fb4bf32a6ecff466bd378eb3a0f3b9e4af9f60366b0f2f99d",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts": "5be44342b659bfcf07620d482c0847c007f03b61dd4efd90bba3943a2835e23d"
+  },
+  "baseline": "ded17d517cd657ca6363ebf0a7b045757d89a8fc",
+  "focusedTests": {
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "command": "tsx --test --test-concurrency=1 src/plugins/rumo-olx/*.spec.ts",
+    "host": "products/rumo/app/apps/api"
+  },
+  "checks": [
+    "tsc --noEmit -p tsconfig.json",
+    "eslint --max-warnings 0 nos sete arquivos"
+  ],
+  "measurement": {
+    "before": {
+      "queries": [
+        "schedule",
+        "listing",
+        "privateSession"
+      ],
+      "dispatched": 1
+    },
+    "after": {
+      "queries": [
+        "schedule",
+        "listing"
+      ],
+      "dispatched": 1
+    }
+  },
+  "method": "Uma sincronização pública por versão. A mesma simulação de banco, ledger e adaptador foi entregue ao worker do commit de referência transpilado e ao worker local. Contadas apenas as chamadas diretas do worker ao banco, incluindo o agendamento. O ledger é simulado. O teste worker.spec.ts exige dois acessos, sem leitura da sessão e com envio de objeto vazio ao adaptador.",
+  "limits": "Sem tráfego OLX real, autenticação externa, inspeção visual ou medição de tokens. Nenhuma conclusão sobre o volume total de SQL do ledger."
+}

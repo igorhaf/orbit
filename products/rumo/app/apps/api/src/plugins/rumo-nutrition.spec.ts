@@ -33,7 +33,7 @@ test("nutrition migration stores versioned owned records and encrypted payload c
 test("hydration is consent-gated, owner-scoped, encrypted and validated", async () => {
   const priorKey = process.env.ORBIT_DATA_ENCRYPTION_KEY; process.env.ORBIT_DATA_ENCRYPTION_KEY = "test-health-data-encryption-key";
   const statements: Array<{sql:string;values:unknown[]}> = [];
-  const db = { one: async () => ({granted_at:new Date(),revoked_at:null,policy_version:"test"}), query: async (sql:string, values:unknown[] = []) => { statements.push({sql,values}); return []; } };
+  const db = { one: async () => ({granted_at:new Date(),revoked_at:null,policy_version:"test"}), query: async (sql:string, values:unknown[] = []) => { statements.push({sql,values}); return [{id:values[0]}]; } };
   const access = { isProfileSimulation:()=>false, require:async()=>undefined, audit:async()=>undefined };
   const plugins = { isEnabled:()=>true };
   try {

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "runtime": "prod",
   "directory": "Data Doc/Functional Catalog/prod",
-  "sourceCommit": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0",
-  "coreSourceVersion": "1.19.304",
+  "sourceCommit": "ded17d517cd657ca6363ebf0a7b045757d89a8fc",
+  "coreSourceVersion": "1.19.317",
   "coreApi": {
     "version": "1.0.1",
     "pluginApiVersion": 1,
@@ -3868,8 +3868,8 @@
       "contributions": {},
       "source": {
         "path": "workspace/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts",
-        "line": 10,
-        "sha256": "1261d8a6d9462be309a32d279854154776b6933420e56e070380509108ba941f"
+        "line": 6,
+        "sha256": "da7c3400c7b5675c9c7fca42bcd6f02f0e3f52e4d4d5836466b53ac5143b725b"
       },
       "sourceKind": "static-declaration",
       "routePolicies": [
@@ -5604,21 +5604,22 @@
         "project-boards",
         "environment-management"
       ],
+      "statement": "A criação de quadro exige project_environment_id de ambiente cadastrado e a permissão projects.write, além da autorização de quadro e do Grupo aplicável. A associação pertence ao projeto de ambiente.",
       "sources": [
         {
           "path": "workspace/app/apps/api/src/main.ts",
-          "line": 306,
-          "sha256": "e69046d887038dbb930935d7a93b122d62ae2c83644f542874aa9db40c9c0ec0",
-          "status": "changed"
+          "line": 307,
+          "sha256": "65752ef56dbcfa37d0c321ed2c63665fdd6bd42394ab48af9251d29a47a29b14",
+          "status": "current"
         },
         {
           "path": "workspace/app/apps/api/src/main.ts",
-          "line": 310,
-          "sha256": "e69046d887038dbb930935d7a93b122d62ae2c83644f542874aa9db40c9c0ec0",
-          "status": "changed"
+          "line": 312,
+          "sha256": "65752ef56dbcfa37d0c321ed2c63665fdd6bd42394ab48af9251d29a47a29b14",
+          "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "ultimo-quadro-do-projeto",
@@ -5626,21 +5627,22 @@
         "cards",
         "project-boards"
       ],
+      "statement": "A exclusão de quadro exige o proprietário. A linha do projeto é bloqueada durante a contagem de quadros restantes, e o último quadro não pode ser excluído.",
       "sources": [
         {
           "path": "workspace/app/apps/api/src/main.ts",
-          "line": 383,
-          "sha256": "e69046d887038dbb930935d7a93b122d62ae2c83644f542874aa9db40c9c0ec0",
-          "status": "changed"
+          "line": 386,
+          "sha256": "65752ef56dbcfa37d0c321ed2c63665fdd6bd42394ab48af9251d29a47a29b14",
+          "status": "current"
         },
         {
           "path": "workspace/app/apps/api/src/main.ts",
-          "line": 391,
-          "sha256": "e69046d887038dbb930935d7a93b122d62ae2c83644f542874aa9db40c9c0ec0",
-          "status": "changed"
+          "line": 395,
+          "sha256": "65752ef56dbcfa37d0c321ed2c63665fdd6bd42394ab48af9251d29a47a29b14",
+          "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "facetas-card-versionadas",
@@ -5747,14 +5749,14 @@
         },
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
-          "line": 214,
-          "sha256": "b0cbdef61c60cf1f47ad408343eb37be134632cf4b8c4586267cbcdc41e0b7be",
+          "line": 217,
+          "sha256": "6cade992d47529df423e8eafe9d8506031d4f90694b01cc8e0e0f14821237dbf",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 189,
-          "sha256": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b",
+          "sha256": "4a97f57bdf935d69c746384f9aa4a37024a52161675f93d01c96526dd9434412",
           "status": "current"
         },
         {
@@ -5866,7 +5868,7 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 258,
-          "sha256": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b",
+          "sha256": "4a97f57bdf935d69c746384f9aa4a37024a52161675f93d01c96526dd9434412",
           "status": "current"
         },
         {
@@ -5890,7 +5892,7 @@
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
           "line": 55,
-          "sha256": "b0cbdef61c60cf1f47ad408343eb37be134632cf4b8c4586267cbcdc41e0b7be",
+          "sha256": "6cade992d47529df423e8eafe9d8506031d4f90694b01cc8e0e0f14821237dbf",
           "status": "current"
         }
       ],
@@ -5902,18 +5904,19 @@
         "ai",
         "cards"
       ],
+      "statement": "O histórico de conhecimento técnico exige referência autorizada e revisão ou digest exato. A API do Card admite recuperar a versão capturada por execução do próprio ator, incluindo Cards arquivados, com associação ao projeto e revisão. O Bridge exige concessão histórica capturada, reautorização e limites de resposta. As declarações revisadas mantêm proveniência e validade atual não reavaliada; a recuperação vigente conserva seus próprios critérios.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 228,
-          "sha256": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b",
+          "sha256": "4a97f57bdf935d69c746384f9aa4a37024a52161675f93d01c96526dd9434412",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 171,
-          "sha256": "668cace80bb6dacf6c3265499ea8c856047cc57c70286fd635e0cf455b6f11f5",
-          "status": "changed"
+          "sha256": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+          "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.controller.ts",
@@ -5928,7 +5931,7 @@
           "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "resolucao-agente-conhecimento-revisado",
@@ -5953,7 +5956,7 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 93,
-          "sha256": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b",
+          "sha256": "4a97f57bdf935d69c746384f9aa4a37024a52161675f93d01c96526dd9434412",
           "status": "current"
         },
         {
@@ -5982,7 +5985,7 @@
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 216,
-          "sha256": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b",
+          "sha256": "4a97f57bdf935d69c746384f9aa4a37024a52161675f93d01c96526dd9434412",
           "status": "current"
         },
         {
@@ -6028,6 +6031,7 @@
         "ai",
         "software-development"
       ],
+      "statement": "A recuperação de engenharia usa política explícita do projeto, diagnóstico tipado, limites de tentativas e um run filho idempotente. O agente principal da versão é preservado; o orquestrador pode autorizar especialista ou escalonar modelo por insuficiência comprovada na política vigente. Efeitos de checkout não verificados, divergências e ações externas encaminham intervenção. A observabilidade correlaciona tentativa e decisão sem corpo do diagnóstico.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/execution-recovery.ts",
@@ -6038,8 +6042,8 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 888,
-          "sha256": "668cace80bb6dacf6c3265499ea8c856047cc57c70286fd635e0cf455b6f11f5",
-          "status": "changed"
+          "sha256": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+          "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/execution-decision.ts",
@@ -6054,7 +6058,7 @@
           "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "catalogo-agentes-desenvolvimento",
@@ -6062,18 +6066,19 @@
         "ai",
         "software-development"
       ],
+      "statement": "O catálogo de agentes de desenvolvimento usa documentos estáticos autorizados, com identidade, responsabilidade, competências, capacidades e critérios de validação. As ações apresentadas combinam o executor registrado, a ação declarada e as permissões do ator, projeto e agente. A seleção de execução continua sujeita às políticas existentes. Configurar o perfil não concede novas ferramentas ou permissões. As referências categorizadas do projeto são selecionadas pelo contexto autorizado com versões e proveniência, sem concatenar todo o catálogo. As ações Codex de análise/revisão omitem skills gerais que exigem permissões ausentes, mantendo a exigência de skills expressamente selecionadas.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
           "line": 164,
-          "sha256": "b0cbdef61c60cf1f47ad408343eb37be134632cf4b8c4586267cbcdc41e0b7be",
+          "sha256": "6cade992d47529df423e8eafe9d8506031d4f90694b01cc8e0e0f14821237dbf",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
-          "line": 139,
-          "sha256": "668cace80bb6dacf6c3265499ea8c856047cc57c70286fd635e0cf455b6f11f5",
-          "status": "changed"
+          "line": 142,
+          "sha256": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+          "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/agent-resolution.ts",
@@ -6084,13 +6089,13 @@
         {
           "path": "packages/orbit-core/src/execution/project-registry.ts",
           "line": 37,
-          "sha256": "b0cbdef61c60cf1f47ad408343eb37be134632cf4b8c4586267cbcdc41e0b7be",
+          "sha256": "6cade992d47529df423e8eafe9d8506031d4f90694b01cc8e0e0f14821237dbf",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-host.ts",
           "line": 147,
-          "sha256": "23b1333775b3a411902e7589b70f48338682a17adf8c6b0e173b3976041a967b",
+          "sha256": "4a97f57bdf935d69c746384f9aa4a37024a52161675f93d01c96526dd9434412",
           "status": "current"
         },
         {
@@ -6100,7 +6105,7 @@
           "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "ferramentas-locais-deterministicas",
@@ -6108,6 +6113,7 @@
         "local-tools",
         "filesystem"
       ],
+      "statement": "Executor local: inspeção de arquivo, estado e diff Git, inventário de dependências, planejamento de cobertura e validação, comparação de eficiência, templates e revisão do conhecimento. O Forge executa também a validação selecionada com permissão de escrita e escopo. O Workspace encaminha somente as ações de leitura autorizadas. Os recibos estruturados registram latência, bytes, falha e código de processo quando observado. O hash de inspeção remota é conferido por leitura independente; as demais ações remotas têm verificação do contrato de recibo e reautorização. O planejamento de template de plugin aceita modelo de domínio JSON com caminho autorizado e hash rastreável. O planejamento informa explicitamente requisitos principais ou subetapas, com estimativas condicionais separadas das conclusões comprovadas. A captura de escopo mede bytes processados por hash e conteúdo retido; o painel agrega medições disponíveis em recibos íntegros. O inventário agrupa revisões canônicas, cópias equivalentes e fontes desatualizadas do OKE, com hashes e resultados limitados. O OAM agrega bytes efetivamente lidos por inspeção de arquivo e contagens de fontes analisadas ou reaproveitadas em inventários de dependências e planos de revisão OKE, somente a partir de recibos válidos do escopo filtrado. O PSR registra o ciclo de vida de plugins com contadores de elegibilidade, instalação e alinhamento dos ambientes, apresentados no OAM federado. Comandos Git e CLI registram CPU, pico RSS e operações de I/O por recibo quando há medição Linux; o OAM totaliza CPU e conserva o maior pico. Validação (até oito caminhos) retorna provas, fila limitada, relocações, assinaturas e destinos relativos por hash; vínculos, contratos e efeitos pendentes exigem revisão. A validação nativa Forge conserva contadores completos no recibo do Card mesmo em falha, com correlação no OAM. Recibos antigos incompletos ficam sem classificação.",
       "sources": [
         {
           "path": "packages/orbit-core/src/plugins/local-tools.plugin.ts",
@@ -6130,8 +6136,8 @@
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 1046,
-          "sha256": "668cace80bb6dacf6c3265499ea8c856047cc57c70286fd635e0cf455b6f11f5",
-          "status": "changed"
+          "sha256": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+          "status": "current"
         },
         {
           "path": "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.ts",
@@ -6153,12 +6159,12 @@
         },
         {
           "path": "tools/orbit/diff-module-targets.mjs",
-          "line": 1,
-          "sha256": "25dd41f60af5c6156f66158cde692b434df0d3482c82bb2d4e8864de6236762b",
+          "line": 139,
+          "sha256": "e99a5baefeb30f88dd659ec47a9563137f2e734725136677efba1821349e1a69",
           "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "memoria-operacional-versionada",
@@ -6272,6 +6278,7 @@
         "software-development",
         "cards"
       ],
+      "statement": "O PCE compara a seleção de conhecimento da execução com o registro vigente e com a revisão técnica previamente conciliada. Se afirmações ordenadas, autoridade, categoria e referências de fonte e contexto tiverem exatamente o mesmo hash na cadeia histórica verificada, mudanças de recibo não criam revisão do Card. A equivalência de afirmações normativas controladas preserva a revisão quando a categoria, autoridade, ordem e referências de evidência são idênticas. Conflitos de modalidade sobre a mesma ação são apresentados com índices e hashes. O modelo local pode sugerir relações entre afirmações não resolvidas quando há autorização de IA, mantendo a decisão de revisão independente da similaridade. Alterações comprovadas de conteúdo ou referências continuam exigindo revisão autorizada da faceta de Desenvolvimento. Fontes indisponíveis bloqueiam a conciliação.",
       "sources": [
         {
           "path": "packages/orbit-core/src/execution/knowledge-consistency.ts",
@@ -6281,15 +6288,15 @@
         },
         {
           "path": "packages/orbit-core/src/execution/knowledge-record-host.ts",
-          "line": 119,
-          "sha256": "71968923fb46478aa2f277c74ad03bef8cc28e175f36b5e772725e4e670cc1df",
+          "line": 121,
+          "sha256": "f9c7d5a69e3fcee110ba5afd71b5e7e940191ccc96e3794028e9aa676fadb8eb",
           "status": "current"
         },
         {
           "path": "packages/orbit-core/src/execution/execution.service.ts",
           "line": 210,
-          "sha256": "668cace80bb6dacf6c3265499ea8c856047cc57c70286fd635e0cf455b6f11f5",
-          "status": "changed"
+          "sha256": "916031863d220d67f12b4fe6889cecae88ca696c2178bddbd299433cbafb82a0",
+          "status": "current"
         },
         {
           "path": "workspace/app/apps/web/plugins/environment-management/KnowledgeImpactPanel.tsx",
@@ -6322,7 +6329,7 @@
           "status": "current"
         }
       ],
-      "status": "stale"
+      "status": "current"
     },
     {
       "id": "compactacao-contexto-autorizada",
@@ -6406,6 +6413,6 @@
       "status": "current"
     }
   ],
-  "fingerprint": "fbc1b555b67596296ed24b0c2f7d63cd14265371bc92dd7f703682f5f8c2f12a",
-  "capturedAt": "2026-12-21T10:31:29.494Z"
+  "fingerprint": "07fc09db9c058b5cd06d39afcf7756c7815b3675dd1698fc9a82d68984ba4ccc",
+  "capturedAt": "2026-12-22T13:23:49.584Z"
 }

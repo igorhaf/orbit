@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T14:17:40.330594+00:00",
+  "baseline": "main ded17d51 com alterações locais",
+  "sources": {
+    "products/rumo/app/apps/api/src/plugins/task-access.spec.ts": "f38c18fe7681dc1a734bf756c11c931eca3d645b74c6796c23f477a28f28fc31",
+    "products/rumo/app/apps/api/src/plugins/rumo-task-cards.ts": "ef29a2743a2fbc2dff8961da5e03438322d1ca34795acaf6eddc3033339600c5",
+    "products/rumo/app/apps/api/src/application/task-cards.ts": "4a86f2007426c07f567ea74f0c4d27a8f5fcfa117d99546c7044f7b6e808e52e",
+    "products/rumo/app/apps/api/src/infrastructure/task-cards.ts": "f22a291222940cd415ab5cf5b0680649e2bc386b4970afb4816ac1888b30eb2e",
+    "products/rumo/app/apps/api/src/ports/task-cards.ts": "c05b745148ac87e05f3b6ce4e57997dc985a8b19e3241c60ea1732207a567abc",
+    "products/rumo/app/apps/api/src/domain/task-completion.ts": "25fb1e62b8b62f0a9575d3894e6b0b5fd44239affa0ad2e2c8a39ea515d8608a",
+    "workspace/app/apps/api/src/plugins/migration-scope.spec.ts": "80419983b9d0cb919534f03f9e28a37533eab96b163231aa8baeaa3eec1f9070",
+    "workspace/app/apps/api/src/plugins/card-types.ts": "b1579d010fd373c5763f948dc97f65974a42a17d0531342b7310e8ba5d7787c7",
+    "workspace/app/apps/api/src/application/card-migration.ts": "957b5d194e61a4bdcbb5e0f87823dd17841ba1c2c4c1c83f786a97849e4ca47a",
+    "workspace/app/apps/api/src/infrastructure/card-migration.ts": "e9118a10a956a0e4e681b407033bd939fe867b9977ef63fa5d485745aaec237c",
+    "workspace/app/apps/api/src/ports/card-migration.ts": "a7ec40121563eda2cfd2ac61b572caf93358fbe84d8d939404b139baf6cbda65",
+    "workspace/app/apps/api/src/domain/card-migration.ts": "434efb6112cd6eaeb0f7314e33c7cc91cf3676cfc5ba7037e4731b31a45a62ca",
+    "tools/orbit/dependency-cycles.mjs": "ebd55f4df73b8675dc0f099c6a9da889667728dae8354395f7c60a72db7339b2",
+    "orbit.workspace.json": "a6eec3e8b92d1950b1c53cf7f240e8a496533a38242c1f84c7f09820a084f58d"
+  },
+  "previous": {
+    "products/rumo/app/apps/api/src/plugins/rumo-task-cards.ts": "323ac737dcb07a0deb63e68a56c0f662b5f63a4bd87dd9f5d3bb385e457ab419",
+    "workspace/app/apps/api/src/plugins/card-types.ts": "e50a7aabb55bb54640fa63408ae72e6d60468aed8489972c7fc2eef11fd32232"
+  },
+  "tests": {
+    "rumo/live": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "workspace/live": {
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0
+    },
+    "inventory": {
+      "passed": 43,
+      "failed": 0,
+      "skipped": 0
+    },
+    "isolatedPostgres": {
+      "audits": 2,
+      "gatewayCalls": 1,
+      "manualResolutions": 1,
+      "staleBlocked": true,
+      "completions": 2,
+      "occurrences": 1,
+      "jobs": 1
+    }
+  },
+  "comparison": {
+    "rumo": {
+      "before": 100,
+      "after": 2,
+      "identical": true,
+      "routes": 2
+    },
+    "workspace": {
+      "before": 5,
+      "after": 3,
+      "identical": true,
+      "routes": 3
+    }
+  },
+  "priorGroups": 27,
+  "remainingGroups": 25,
+  "method": "Comparação das cinco rotas declaradas nas duas extensões por metadados Nest e dos resultados com as mesmas entradas. No Rumo, 100 tarefas alternadas entre dois quadros com acesso a um deles. No Workspace, uma auditoria de um cartão com contagem dos SELECT de cartões incluindo bloqueio e excluindo a prévia solicitada pelo usuário. TypeScript e lint em cópias. Suítes executadas nas fontes de cada API. PostgreSQL descartável com esquema reduzido, dois pedidos de conclusão simultâneos, exclusão do cofre, auditoria repetida e migração com prévia vencida.",
+  "limits": "Contagens comparativas com portas simuladas. O PostgreSQL isolado usou gateway e permissões simulados, sem chamada a modelo ou medição de tokens. A primeira inspeção do estado desejado não confirmou saúde ao vivo e exigiu nova leitura."
+}

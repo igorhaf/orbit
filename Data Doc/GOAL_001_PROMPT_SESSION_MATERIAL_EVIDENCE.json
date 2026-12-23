@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-21T13:56:01.075945+00:00",
+  "baseline": "ded17d51 com alterações locais",
+  "version": "1.0.58",
+  "sources": {
+    "forge/app/apps/api/src/plugins/ai/prompt-sessions.ts": "25702bcfc7c93300c7cb81aa344528088158efecdc275cd9b2ccf1447c825daa",
+    "packages/orbit-prompts/src/infrastructure/prompt-session-material.spec.ts": "2ee1753d83dbd2c303b3586748baf0b77f30c7ee324da14df99b4e207b70f675",
+    "forge/app/apps/api/src/infrastructure/prompt-session-material.spec.ts": "2ee1753d83dbd2c303b3586748baf0b77f30c7ee324da14df99b4e207b70f675",
+    "packages/orbit-prompts/src/infrastructure/prompt-session-material.ts": "b4e69bc0839e90e58fe474deffbc76529bf7a711aa194d48e256f2e07535b524",
+    "forge/app/apps/api/src/infrastructure/prompt-session-material.ts": "b4e69bc0839e90e58fe474deffbc76529bf7a711aa194d48e256f2e07535b524",
+    "workspace/app/apps/api/src/plugins/ai/prompt-sessions.ts": "bf9804fff872d0309f45ee3966f0e3e6e17e346d218c264a00fac12cb673a838",
+    "workspace/app/apps/api/src/infrastructure/prompt-session-material.spec.ts": "2ee1753d83dbd2c303b3586748baf0b77f30c7ee324da14df99b4e207b70f675",
+    "workspace/app/apps/api/src/infrastructure/prompt-session-material.ts": "b4e69bc0839e90e58fe474deffbc76529bf7a711aa194d48e256f2e07535b524",
+    "products/rumo/app/apps/api/src/plugins/ai/prompt-sessions.ts": "02d6f9e86facbc754506a0b76f068fa5250ed3b29add3d78f974f76a7157b270",
+    "products/rumo/app/apps/api/src/infrastructure/prompt-session-material.spec.ts": "2ee1753d83dbd2c303b3586748baf0b77f30c7ee324da14df99b4e207b70f675",
+    "products/rumo/app/apps/api/src/infrastructure/prompt-session-material.ts": "b4e69bc0839e90e58fe474deffbc76529bf7a711aa194d48e256f2e07535b524",
+    "products/gastro-oceanica/app/apps/api/src/plugins/ai/prompt-sessions.ts": "34b672b8970946ccab198dad61a3ea46bed36565bae0011d995a8cc8073508fe",
+    "products/gastro-oceanica/app/apps/api/src/infrastructure/prompt-session-material.spec.ts": "2ee1753d83dbd2c303b3586748baf0b77f30c7ee324da14df99b4e207b70f675",
+    "products/gastro-oceanica/app/apps/api/src/infrastructure/prompt-session-material.ts": "b4e69bc0839e90e58fe474deffbc76529bf7a711aa194d48e256f2e07535b524",
+    "tools/orbit/context-workers.test.mjs": "d4415c37332eec648ee9af3759cf8e0a39f7cdbe4f9b371dcec3ac16bcf9a3e4",
+    "packages/orbit-prompts/package.json": "6c55ebbca88a0076331eefee7116326ed1b4cb295e012286faaccd1210b1d9a4",
+    "orbit.workspace.json": "fd3ed84b8a3f7f1a669b67eeec4796b209ad75306ae4df04a40db53f735840c2"
+  },
+  "previousHosts": {
+    "forge": "b8ff8aa011cfa58684122e0bc49523ccd2dcb2b7d31a1234c5246f13cabe84d5",
+    "workspace": "a293d896d71cf3af065ab95d45dc17cd4c55b74059f6ce8c888f9e927af68a95",
+    "rumo": "555e3a8eb9aa2c5afa187f49bffd3942acf32fcb74ac7a3902478032c1ac7885",
+    "gastro-oceanica": "77d815b2f7c016b4b6469f2ef1c20807c68cb971d7500377da748d2e7e61ea48"
+  },
+  "tests": {
+    "forge": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "workspace": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "rumo": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "gastro-oceanica": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "before": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "configReads": 52
+    },
+    "after": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "configReads": 26
+    },
+    "runtimeOwnership": {
+      "passed": 2,
+      "failed": 0
+    },
+    "revocation": {
+      "passed": 1,
+      "failed": 0,
+      "method": "Variação temporária de T7/T8 prompt do Forge. Troca da alteração do arquivo de skill por beforePromptAction=()=>{config.permissions=[]}. A recusa de autorização antecede a comparação de conteúdo. A primeira tentativa esperava erro de conteúdo e falhou. Repetição verificou erro de permissões, histórico captured → unavailable, mesma execução na repetição, sem chamada ao provedor.",
+      "scope": "Fila real do serviço com banco e provedor simulados."
+    }
+  },
+  "method": "A suíte context-workers.test.mjs no Forge foi executada antes e depois com contador na função query da base simulada para SELECT de skills,agent ou context,permissions ou ambos em card_execution_configs. TMPDIR=/var/tmp. As duas tentativas anteriores falharam no teste de pasta sem Git por metadados em diretórios ancestrais. Os quatro runtimes executaram prompt-session-material.spec.ts com porta simulada.",
+  "limits": "As contagens excluem outras consultas. Sem medição de tokens, latência real do banco ou consumo do provedor. A política de acesso continua em cada serviço."
+}
