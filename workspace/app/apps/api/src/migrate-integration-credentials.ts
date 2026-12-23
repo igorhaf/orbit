@@ -10,9 +10,12 @@ import {SecretVault} from './secrets';
 import {SINGLE_EMAIL} from './features';
 import {encryptVaultPayload} from './vault-crypto';
 import {parseVaultReference,vaultReference,resolveVaultReference} from './credential-store';
+import {observedJsonRequest} from './plugins/integration-observation';
 
-type Field={key:string;label:string;configured:boolean;vaultReference?:string};
+type Field={key:string;label:string;configured:boolean;vaultReference?:string;secret?:boolean;allowVaultReference?:boolean};
 type Group={id:string;label:string;fields:Field[]};
+const coreGroups=new Set(['google','microsoft','email']);
+const acceptsReference=(group:Group,field:Field)=>coreGroups.has(group.id)||field.secret===true||field.allowVaultReference===true;
 export async function migrateIntegrationCredentials(){
   if(process.env.ORBIT_CREDENTIAL_MIGRATION_APPLY!=='development')throw new Error('Defina ORBIT_CREDENTIAL_MIGRATION_APPLY=development para executar a migração DEV.');
   const paths=[...new Set((process.env.ORBIT_CREDENTIAL_ENV_PATHS||'').split(',').filter(Boolean).map(path=>resolve(path)))];
@@ -25,17 +28,31 @@ export async function migrateIntegrationCredentials(){
   if(process.env.ORBIT_SELENIUM_DB_HOST){const url=new URL(process.env.DATABASE_URL!);url.hostname=process.env.ORBIT_SELENIUM_DB_HOST;process.env.DATABASE_URL=url.toString()}
   const db=new Db(),vault=new SecretVault();
   try{
-    const user=await db.one<{id:string;email:string}>('SELECT id,email FROM users WHERE email=$1',[SINGLE_EMAIL]);if(!user)throw new Error('Administrador não encontrado.');
-    const owner=user.id,token=jwt.sign({sub:owner,email:user.email},process.env.JWT_SECRET!,{expiresIn:'20m'});
+    const user=await db.one<{id:string;email:string;is_root:boolean;disabled:boolean;session_version:number}>('SELECT id,email,is_root,disabled,session_version FROM users WHERE email=$1',[SINGLE_EMAIL]);if(!user?.is_root||user.disabled)throw new Error('Administrador ROOT ativo não encontrado.');
+    const owner=user.id,token=jwt.sign({sub:owner,email:user.email,version:user.session_version},process.env.JWT_SECRET!,{expiresIn:'20m'});
     const base=process.env.ORBIT_CREDENTIAL_API_URL||'http://127.0.0.1:4001';
-    async function get<T>(path:string):Promise<T>{const response=await fetch(base+path,{headers:{authorization:`Bearer ${token}`},signal:AbortSignal.timeout(20000)});if(!response.ok)throw new Error(`Não foi possível consultar ${path}: HTTP ${response.status}.`);return response.json() as Promise<T>}
+    const observe=(receipt:object)=>console.log(JSON.stringify({type:'credential-migration-transport',side:'origin',...receipt}));
+    async function get<T>(path:string):Promise<T>{return observedJsonRequest(observe,'credential_migration',base+path,{headers:{authorization:`Bearer ${token}`},redirect:'error',signal:AbortSignal.timeout(20000)},async(response,json)=>{if(!response.ok)throw new Error(`Não foi possível consultar ${path}: HTTP ${response.status}.`);return await json() as T},{sensitive:true});}
     const core=await get<{groups:Group[]}>('/settings/environment'),catalog=await get<{plugins:Array<{id:string;name:string;configurable:boolean}>}>('/plugins');
-    const groups=core.groups.filter(group=>['google','microsoft','email'].includes(group.id));
+    const groups=core.groups.filter(group=>coreGroups.has(group.id));
     for(const plugin of catalog.plugins.filter(plugin=>plugin.configurable)){const settings=await get<{fields:Field[]}>(`/settings/environment/plugins/${plugin.id}`);groups.push({id:plugin.id,label:plugin.name,fields:settings.fields})}
-    for(const group of groups)for(const field of group.fields)if(stored[field.key]&&!parseVaultReference(stored[field.key]))for(const source of sources.values()){const other=parse(source)[field.key];if(other&&other!==stored[field.key]&&!parseVaultReference(other))throw new Error(`Configurações divergentes em ${field.key}. Migração cancelada.`)}
+    // References already persisted by an earlier attempt must be reapplied after an interrupted API request.
+    const existing:Record<string,string>={};
+    for(const group of groups)for(const field of group.fields){
+      if(!acceptsReference(group,field)||!stored[field.key])continue;
+      const value=stored[field.key],reference=parseVaultReference(value);
+      if(reference){await resolveVaultReference(db,value,owner);existing[field.key]=value;}
+      for(const source of sources.values()){
+        const other=parse(source)[field.key];
+        if(!other||other===value)continue;
+        const otherReference=parseVaultReference(other);
+        // Refuse ambiguous or divergent snapshots before changing the database or files.
+        if(!reference||otherReference||await resolveVaultReference(db,value,owner)!==other)throw new Error(`Configurações divergentes em ${field.key}. Migração cancelada.`);
+      }
+    }
     const backupRoot=resolve(process.env.ORBIT_CREDENTIAL_MIGRATION_BACKUP_DIR||'');if(!process.env.ORBIT_CREDENTIAL_MIGRATION_BACKUP_DIR)throw new Error('Informe uma pasta privada para recuperação da migração.');
     await mkdir(backupRoot,{recursive:true,mode:0o700});
-    const client=await db.pool.connect();const changes:Record<string,string>={},expected:Array<{reference:string;value:string}>=[];const created:string[]=[];
+    const client=await db.pool.connect();const changes:Record<string,string>={...existing},expected:Array<{reference:string;value:string}>=[];const created:string[]=[];
     let committed=false;
     try{
       await client.query('BEGIN');await client.query('SELECT pg_advisory_xact_lock(hashtext($1))',['orbit:vault-credential-migration']);
@@ -52,7 +69,7 @@ export async function migrateIntegrationCredentials(){
         return credentials.map(field=>{const reference=vaultReference(owner,id,field.id);expected.push({reference,value:field.value});return reference});
       }
       const seen=new Set<string>();
-      for(const group of groups){const fields=group.fields.filter(field=>!seen.has(field.key)&&stored[field.key]&&!parseVaultReference(stored[field.key]));for(const field of group.fields)seen.add(field.key);if(!fields.length)continue;
+      for(const group of groups){const fields=group.fields.filter(field=>acceptsReference(group,field)&&!seen.has(field.key)&&stored[field.key]&&!parseVaultReference(stored[field.key]));for(const field of group.fields)if(acceptsReference(group,field))seen.add(field.key);if(!fields.length)continue;
         const refs=await notebook(group.id.startsWith('google')||group.id==='gmail'?'Google':group.id==='microsoft'?'Microsoft':'Integrações',`${group.label} · configuração`,fields.map(field=>({key:field.key,label:field.label,value:stored[field.key]})),`Configuração de ${group.label}. Estes campos substituem os valores diretos da configuração DEV. O seletor de cada variável já fica vinculado à constante correspondente. Credenciais compartilhadas permanecem nas configurações do core; campos específicos permanecem no plugin.`);
         fields.forEach((field,index)=>{changes[field.key]=refs[index]});
       }
@@ -67,10 +84,10 @@ export async function migrateIntegrationCredentials(){
       for(const credential of delivery){const payload=vault.open<{value:string}>(credential.encrypted_value);if(parseVaultReference(payload.value))continue;const [reference]=await notebook('Implantação',`Deploy · ${credential.name}`,[{key:credential.kind,label:credential.name,value:payload.value}],`Credencial de implantação do tipo ${credential.kind}. Servidores, repositórios e pipelines continuam usando o mesmo registro; o valor agora é resolvido pela constante do cofre.`);await client.query('UPDATE delivery_credentials SET encrypted_value=$2 WHERE id=$1',[credential.id,vault.seal({value:reference})])}
       await client.query('COMMIT');committed=true;
       // Database records are visible before changing persisted configuration references.
-      for(const [path,source] of sources){const parsed=parse(source),lines=source.split(/\r?\n/);for(const [key,reference] of Object.entries(changes)){if(!parsed[key])continue;if(parsed[key]!==stored[key]&&!parseVaultReference(parsed[key]))throw new Error(`Configurações divergentes em ${key}; consulte o arquivo de recuperação.`);const pattern=new RegExp(`^\\s*(?:export\\s+)?${key}\\s*=`);for(let index=0;index<lines.length;index++)if(pattern.test(lines[index]))lines[index]=`${key}=${JSON.stringify(reference)}`;}const temporary=`${path}.${randomUUID()}.tmp`;await writeFile(temporary,lines.join('\n'),{mode:0o600,flag:'wx'});await rename(temporary,path)}
+      for(const [path,source] of sources){const parsed=parse(source),lines=source.split(/\r?\n/);for(const [key,reference] of Object.entries(changes)){if(!parsed[key]||parsed[key]===reference)continue;if(parsed[key]!==stored[key]&&await resolveVaultReference(db,reference,owner)!==parsed[key])throw new Error(`Configurações divergentes em ${key}; consulte o arquivo de recuperação.`);const pattern=new RegExp(`^\\s*(?:export\\s+)?${key}\\s*=`);for(let index=0;index<lines.length;index++)if(pattern.test(lines[index]))lines[index]=`${key}=${JSON.stringify(reference)}`;}const next=lines.join('\n');if(next===source)continue;const temporary=`${path}.${randomUUID()}.tmp`;await writeFile(temporary,next,{mode:0o600,flag:'wx'});await rename(temporary,path)}
       for(const entry of expected)if(await resolveVaultReference(db,entry.reference,owner)!==entry.value)throw new Error('Falha de validação da credencial migrada.');
       // Set runtime values through the normal settings API and trigger the existing encrypted config backup.
-      for(const group of groups){const values=Object.fromEntries(group.fields.filter(field=>changes[field.key]).map(field=>[field.key,changes[field.key]]));if(!Object.keys(values).length)continue;const coreGroup=['google','microsoft','email'].includes(group.id);const response=await fetch(base+(coreGroup?'/settings/environment':`/settings/environment/plugins/${group.id}`),{method:'PATCH',headers:{authorization:`Bearer ${token}`,'content-type':'application/json'},body:JSON.stringify({values,clear:[]}),signal:AbortSignal.timeout(120000)});if(!response.ok)throw new Error(`Migração persistida; aplicação em memória de ${group.id} retornou HTTP ${response.status}.`)}
+      for(const group of groups){const values=Object.fromEntries(group.fields.filter(field=>acceptsReference(group,field)&&changes[field.key]).map(field=>[field.key,changes[field.key]]));if(!Object.keys(values).length)continue;const coreGroup=coreGroups.has(group.id);await observedJsonRequest(observe,'credential_migration',base+(coreGroup?'/settings/environment':`/settings/environment/plugins/${group.id}`),{method:'PATCH',headers:{authorization:`Bearer ${token}`,'content-type':'application/json'},body:JSON.stringify({values,clear:[]}),redirect:'error',signal:AbortSignal.timeout(120000)},async(response)=>{await response.body?.cancel();if(!response.ok)throw new Error(`Migração persistida; aplicação em memória de ${group.id} retornou HTTP ${response.status}.`);},{sensitive:true});}
       console.log(JSON.stringify({notebooks:created.length,credentials:expected.length,environmentFields:Object.keys(changes),validated:true,recovery:backup}));
     }catch(error){if(!committed)await client.query('ROLLBACK');throw error}finally{client.release()}
   }finally{await db.pool.end()}

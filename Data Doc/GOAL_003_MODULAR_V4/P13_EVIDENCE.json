@@ -1,0 +1,273 @@
+{
+  "goal": "P13",
+  "capturedAt": "2026-12-23T21:49:08.471571+00:00",
+  "baseline": {
+    "branch": "main",
+    "commit": "34465b70f768a45314308c44d98db01dde21d111",
+    "sourceSha256": "0bdb9e760424020670532fdeed8a9666aa1e5bc58e0637da57699332d43d3b37",
+    "workingTreeAtStart": "clean"
+  },
+  "sourceHashes": {
+    "packages/orbit-core/src/migrate-integration-credentials.ts": "3174b551f97ec2c5f3824c46eee1c47dd44f15cc39263272a308df933c979505",
+    "tools/orbit/credential-migration.postgres.test.mjs": "d1a8c68c3d8fd625ed7f0564c3fca3b8b79572784c86bfe8f8ab4e0dde031f22",
+    "packages/orbit-core/src/credential-store.ts": "3d68c3cd9dd106261c1e918247658a7232a334051150db3aa95ed3d30601af30",
+    "packages/orbit-core/src/plugins/integration-observation.ts": "648e0f8fcee45c458576776abc98d005a8d3889aeadd9182f78df66bb6060407",
+    "packages/orbit-core/src/env-settings.ts": "13b43379d18d73f3735d37a074b9a37217117e53cf3fa1888655ca7194ecc003",
+    "packages/orbit-core/src/api/access.guard.ts": "856ea0731bc473b3819cad16bd9731aece6012b82637badbb47aa75558165e03",
+    "packages/orbit-core/src/application/environment-settings.ts": "773d8d0a085e6f5cbe5935c7c4b1f6e005dff123fca4b64e30a9152cf4710a6f",
+    "packages/orbit-core/src/infrastructure/environment-settings-store.ts": "b2d76b669612d0dd9e3ba56e7a2b9dca4fb86435f190c6bc98255df2d926e907",
+    "packages/orbit-core/package.json": "8551420d0dd8cbf58dc6c408456ebdae2f8dc2570515c07792cc7edf76fdcee1",
+    "packages/orbit-core/scaffold/product-manifest.json": "fb1197741c6a7fa56daf6f5908f0a4ad1e8341ecf9cb45b36c7c601cbfd4599c",
+    "orbit.workspace.json": "6a558821d8dd82e2f8380343009b6cbd5420b694e9d3f47370f91e4fa478ea9c",
+    "forge/app/apps/api/src/migrate-integration-credentials.ts": "3174b551f97ec2c5f3824c46eee1c47dd44f15cc39263272a308df933c979505",
+    "forge/app/orbit.shared-lock.json": "1a77dd974ab860ef6b29f099223e8e889fec39302b9c89a73aacf56e6c98477f",
+    "workspace/app/apps/api/src/migrate-integration-credentials.ts": "3174b551f97ec2c5f3824c46eee1c47dd44f15cc39263272a308df933c979505",
+    "workspace/app/orbit.shared-lock.json": "e180f8bda7adc7c1329ac010ecdcb35746546881610ec88ca53137e59d8daa0b",
+    "products/rumo/app/apps/api/src/migrate-integration-credentials.ts": "3174b551f97ec2c5f3824c46eee1c47dd44f15cc39263272a308df933c979505",
+    "products/rumo/app/orbit.shared-lock.json": "6f2431c9781dbaedf8033d79ad3814f5edf70e7fa9be871f2142112438b50f7d",
+    "products/gastro-oceanica/app/apps/api/src/migrate-integration-credentials.ts": "3174b551f97ec2c5f3824c46eee1c47dd44f15cc39263272a308df933c979505",
+    "products/gastro-oceanica/app/orbit.shared-lock.json": "fa8393311141c6a931a4299853686868435ae8fe694da162a327bbdb909aaff1"
+  },
+  "declaredVersions": {
+    "core": "1.19.321",
+    "observability": "1.0.71"
+  },
+  "tests": {
+    "baselineFailure": {
+      "command": "node --test tools/orbit/credential-migration.postgres.test.mjs",
+      "exitCode": 1,
+      "reason": "Interrupted PATCH persisted references but repeat did not apply them to runtime."
+    },
+    "fixture": {
+      "command": "node --test tools/orbit/credential-migration.postgres.test.mjs",
+      "proofType": "fixture with real command, real access and settings adapters, HTTP loopback and isolated PostgreSQL",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "startedAt": "2026-12-23T21:45:54.564Z",
+      "finishedAt": "2026-12-23T21:45:57.531Z",
+      "summary": {
+        "notebooks": 4,
+        "initialInterruption": 503,
+        "denials": [
+          401,
+          403
+        ],
+        "nonRootCommandRefused": true,
+        "retries": 2,
+        "secondaryFileRecovered": true,
+        "nonSecretFieldPreserved": true,
+        "originTransportReceipts": 14,
+        "destinationStatuses": [
+          401,
+          403,
+          200,
+          200,
+          200,
+          503,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "auditActions": [
+          "access.denied",
+          "vault.credential.resolved",
+          "root.request.attempt"
+        ],
+        "sanitized": true
+      },
+      "receipt": "Data Doc/GOAL_003_MODULAR_V4/P13_KR_CHECK_EVIDENCE.json",
+      "receiptSha256": "ae3493f9215d698fcad5f183a4f125447c036647e3a19da6a8177fdbbbd2d2d9",
+      "databaseIsolation": "Private UNIX socket, listen_addresses empty, data_directory checked, synthetic environment and temporary files. Fixture mounted real controller and guard; no deployed service involved.",
+      "limits": [
+        "Fault injected in test HTTP mount before first PATCH. Destination access audit is actual adapter persistence in isolated DB; status/latency recorded by fixture middleware.",
+        "Encrypted backup read back with synthetic key; no actual production backup or provider.",
+        "Measured request/response body sizes are withheld (null).",
+        "No evidence of recovery before primary file replacement after COMMIT; no claim of all crash/concurrency paths."
+      ]
+    },
+    "sharedCheck": {
+      "command": "node tools/orbit/cli.mjs shared check",
+      "ok": true
+    },
+    "typechecks": [
+      {
+        "app": "forge/app",
+        "exitCode": 0,
+        "durationMs": 23192,
+        "output": ""
+      },
+      {
+        "app": "workspace/app",
+        "exitCode": 0,
+        "durationMs": 18084,
+        "output": ""
+      },
+      {
+        "app": "products/rumo/app",
+        "exitCode": 0,
+        "durationMs": 41116,
+        "output": ""
+      }
+    ],
+    "gateFirstAttempt": {
+      "command": "node tools/orbit/cli.mjs core verify --run",
+      "exitCode": 1,
+      "commandsPassed": 7,
+      "reason": "core-input-changed (test fixture updated during gate); no approval receipt."
+    },
+    "gateFinal": {
+      "command": "node tools/orbit/cli.mjs core verify --run",
+      "exitCode": 0,
+      "verificationStatus": "passed",
+      "commands": [
+        {
+          "id": "forge-plugin-reconciliation",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "forge-canonical-projection",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "forge-architecture-cycles",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "core-host-registry-contract",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "core-only-tests",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "gastro-oceanica-api-lint",
+          "status": "passed",
+          "exitCode": 0
+        },
+        {
+          "id": "gastro-oceanica-api-build",
+          "status": "passed",
+          "exitCode": 0
+        }
+      ],
+      "coreTests": {
+        "passed": 607,
+        "failed": 0,
+        "skipped": 4,
+        "durationMs": 77424
+      },
+      "scaffoldTests": {
+        "passed": 9,
+        "failed": 0
+      },
+      "receipt": {
+        "format": 1,
+        "status": "passed",
+        "timestamp": "2026-12-23T21:49:04.216Z",
+        "fingerprint": "419dcc94c81689c7d118c2ed3c9a3755340e606920605039901b1ff09e1811f7",
+        "versions": {
+          "core": "1.19.321",
+          "ui": "1.5.1",
+          "coreApi": {
+            "version": "1.0.1",
+            "pluginApiVersion": 1,
+            "releaseFormat": 1
+          }
+        },
+        "commitBase": "34465b70f768a45314308c44d98db01dde21d111"
+      },
+      "receiptPath": ".orbit/validations/core-latest.json",
+      "receiptSha256": "f54fc37b99887593a9ac3959c7318ce6f274bdae11b563035dceab6983de329e"
+    }
+  },
+  "dsr": {
+    "proposal": "Data Doc/GOAL_003_MODULAR_V4/P13_DSR_PROPOSTA.json",
+    "state": "DIVERGENT",
+    "promotionReady": false,
+    "discrepancies": [
+      {
+        "kind": "planning-project-map",
+        "runtime": null,
+        "actual": "not-inspected"
+      },
+      {
+        "kind": "telemetry-not-observed",
+        "runtime": "dev",
+        "actual": "not-inspected"
+      },
+      {
+        "kind": "telemetry-not-observed",
+        "runtime": "dev",
+        "actual": "not-inspected"
+      },
+      {
+        "kind": "telemetry-not-observed",
+        "runtime": "prod",
+        "actual": "not-inspected"
+      },
+      {
+        "kind": "telemetry-not-observed",
+        "runtime": "prod",
+        "actual": "not-inspected"
+      },
+      {
+        "kind": "telemetry-not-observed",
+        "runtime": "rumo",
+        "actual": "not-inspected"
+      },
+      {
+        "kind": "telemetry-not-observed",
+        "runtime": "rumo",
+        "actual": "not-inspected"
+      },
+      {
+        "kind": "telemetry-not-observed",
+        "runtime": "gastro-oceanica",
+        "actual": "not-inspected"
+      },
+      {
+        "kind": "telemetry-not-observed",
+        "runtime": "gastro-oceanica",
+        "actual": "not-inspected"
+      }
+    ]
+  },
+  "knowledge": {
+    "impactSummary": {
+      "selected": 0,
+      "current": 0,
+      "stale": 0,
+      "missing": 0,
+      "requiresReview": 0
+    },
+    "reviewPlanSummary": {
+      "current": 15,
+      "stale": 15,
+      "sourceReferences": 32,
+      "uniqueReviewGroups": 10,
+      "avoidedRepeatedSourceReviews": 22,
+      "unavailableGroups": 0
+    },
+    "recordReceipt": "Data Doc/GOAL_003_MODULAR_V4/P13_KR_RECEIPT.json",
+    "baselineUsed": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_BASELINE_ARCHITECTURE_OPERATIONS.json",
+    "historicalBaselineSourceMatchesHead": true
+  },
+  "remaining": [
+    "Durable state spanning committed vault references and initial file replacement; verify interruption before first rename and retry without duplicates.",
+    "Destination native transport status/latency and origin receipts are not published in OAM; no real migration authorized."
+  ]
+}

@@ -3892,6 +3892,19 @@
           "Data Doc/GOAL_003_MODULAR_V4/P12_RELATORIO.md"
         ],
         "remaining": "OAM não tem amostras de componente/conexão na janela; fixture PostgreSQL falha na conexão SCRAM porque a senha não é string. Repetir com observação operacional autorizada e setup isolado válido."
+      },
+      {
+        "goal": "P13",
+        "status": "PARCIAL",
+        "scope": "R19; transporte real isolado HTTP/PG com credenciais sintéticas, ROOT, idempotência após PATCH, backup e recuperação de arquivo secundário.",
+        "evidence": [
+          "Data Doc/GOAL_003_MODULAR_V4/P13_EVIDENCE.json",
+          "Data Doc/GOAL_003_MODULAR_V4/P13_RELATORIO.md",
+          "Data Doc/GOAL_003_MODULAR_V4/P13_KR_RECEIPT.json"
+        ],
+        "remaining": "Janela COMMIT → primeira substituição de arquivo sem plano durável e sem prova de repetição sem duplicação; publicação no OAM não demonstrada.",
+        "revision": "2026-12-23-v4",
+        "updatedAt": "2026-12-23T21:47:51.566570+00:00"
       }
     ]
   }

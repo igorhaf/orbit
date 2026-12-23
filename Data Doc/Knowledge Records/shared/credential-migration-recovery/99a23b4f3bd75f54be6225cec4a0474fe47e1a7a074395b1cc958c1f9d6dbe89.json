@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "credential-migration-recovery",
+  "revision": 1,
+  "previousDigest": null,
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-23T21:46:20.799Z",
+  "contentHash": "63b28551f83525dde2f104a0a0105cc509ce8a44ea2a63515f8ed8b4364e884e",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g003-v4-p13-credential-migration",
+    "mode": "implementation",
+    "reviewFingerprint": "89e8615bbf16231c4b09c78a83e33b4353c3ee4253089f93ab2cf7650f022332",
+    "reviewedAt": "2026-12-23T21:46:19.998Z",
+    "reviewerHash": "4e38131325da38bd6f2ff843b858d2a582dd3c74a7be008721ff1fdc5d0fee16",
+    "reviewNoteHash": "3e8695b39c1f9114596e6c4bf16137c53348e79d3389ea7f6a1434dd843a717f",
+    "requirementsHash": "335f2dee553540fb4fbea42096f7716bcbda97e31da2c2574861171bdc79affc",
+    "acceptanceHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "limitationsHash": "a2d74ab6a915a4ccba3b293e38e6ca5b05b50a30f3d96b0fe34baae1e302d2e0",
+    "checks": [
+      {
+        "id": "d094c758-0a39-4ba7-9053-9b34322f1d8f",
+        "evidenceHash": "ae3493f9215d698fcad5f183a4f125447c036647e3a19da6a8177fdbbbd2d2d9",
+        "executedAt": "2026-12-23T21:45:57.531Z",
+        "sourceFingerprint": "e7464019fe554c0f1499bf342328789675c60f13b129a4e874c6e1745e108b99",
+        "status": "passed"
+      }
+    ],
+    "commit": "34465b70f768a45314308c44d98db01dde21d111",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_BASELINE_ARCHITECTURE_OPERATIONS.json",
+    "hash": "3571bc9b6a28847ffad9b59c35273987544eef8a24f16dbcfdb364fefc706bd5",
+    "runtime": "all-explicit",
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "capturedAt": "2026-12-18T09:41:26.052Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/migrate-integration-credentials.ts",
+      "hash": "3174b551f97ec2c5f3824c46eee1c47dd44f15cc39263272a308df933c979505",
+      "previousHash": "0bdb9e760424020670532fdeed8a9666aa1e5bc58e0637da57699332d43d3b37",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "tools/orbit/credential-migration.postgres.test.mjs",
+      "hash": "d1a8c68c3d8fd625ed7f0564c3fca3b8b79572784c86bfe8f8ab4e0dde031f22",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    }
+  ],
+  "context": [],
+  "statements": [
+    "O transporte administrativo reaplica referências já persistidas após erro HTTP, preserva configuração não elegível do plugin e recusa conta sem ROOT ativo. A prova usa HTTP local e PostgreSQL separado, com recibos sanitizados."
+  ],
+  "digest": "99a23b4f3bd75f54be6225cec4a0474fe47e1a7a074395b1cc958c1f9d6dbe89"
+}

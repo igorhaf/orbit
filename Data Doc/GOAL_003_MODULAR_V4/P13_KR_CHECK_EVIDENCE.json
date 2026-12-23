@@ -1,0 +1,33 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "tools/orbit/credential-migration.postgres.test.mjs"
+  ],
+  "startedAt": "2026-12-23T21:45:54.564Z",
+  "finishedAt": "2026-12-23T21:45:57.531Z",
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "output": "TAP version 13\n# {\"notebooks\":4,\"initialInterruption\":503,\"denials\":[401,403],\"nonRootCommandRefused\":true,\"retries\":2,\"secondaryFileRecovered\":true,\"nonSecretFieldPreserved\":true,\"originTransportReceipts\":14,\"destinationStatuses\":[401,403,200,200,200,503,200,200,200,200,200,200,200,200,200,200],\"auditActions\":[\"access.denied\",\"vault.credential.resolved\",\"root.request.attempt\"],\"sanitized\":true}\n# Subtest: credential migration over isolated HTTP and PostgreSQL: refusal, retry and encrypted recovery\nok 1 - credential migration over isolated HTTP and PostgreSQL: refusal, retry and encrypted recovery\n  ---\n  duration_ms: 2451.345157\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2746.336349\n",
+  "sourcesAtStart": {
+    "mode": "explicit-scopes",
+    "scopes": [
+      "packages/orbit-core/src/migrate-integration-credentials.ts",
+      "forge/app/apps/api/src/migrate-integration-credentials.ts",
+      "tools/orbit/credential-migration.postgres.test.mjs"
+    ],
+    "fingerprint": "e7464019fe554c0f1499bf342328789675c60f13b129a4e874c6e1745e108b99",
+    "fileCount": 3
+  },
+  "sourcesAtEnd": {
+    "mode": "explicit-scopes",
+    "scopes": [
+      "packages/orbit-core/src/migrate-integration-credentials.ts",
+      "forge/app/apps/api/src/migrate-integration-credentials.ts",
+      "tools/orbit/credential-migration.postgres.test.mjs"
+    ],
+    "fingerprint": "e7464019fe554c0f1499bf342328789675c60f13b129a4e874c6e1745e108b99",
+    "fileCount": 3
+  }
+}

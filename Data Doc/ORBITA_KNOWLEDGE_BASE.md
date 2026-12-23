@@ -2456,3 +2456,8 @@ Callbacks de webhooks passam a exigir a tentativa vigente e recibos guardam UUID
 ### 2026-12-23 — P12 observabilidade de gateways parcial
 
 Consulta OAM autorizada de 24 horas confirmou quatro fontes disponíveis, mas zero amostras de componente e zero conexões; ausência de observação não é saúde. O preflight local não substitui probe de gateway/túnel. Fixtures de Cloudflared são sintéticas; uma integração PostgreSQL falhou por senha cliente não textual. Sem túneis, publicação ou mudanças DNS. Retomar com amostras OAM atuais autorizadas e configuração de senha válida para PostgreSQL isolado. Evidências: `GOAL_003_MODULAR_V4/P12_EVIDENCE.json`.
+
+
+### 2026-12-23 — P13 transporte administrativo de credenciais (parcial)
+
+Core 1.19.321 reaplica referências do Cofre após falha HTTP, valida ROOT ativo e versão de sessão, preserva campos de plugin sem suporte a referências e emite recibos de origem sanitizados. A fixture HTTP/PG isolada comprovou 401/403, recusa administrativa, 503, quatro cadernos após duas repetições, backup 0600 criptografado e recuperação de arquivo secundário; 14 recibos de origem coincidem com respostas HTTP do destino. Auditoria do destino comprovada. R19 requer ainda prova de idempotência na janela COMMIT → primeira substituição de arquivo e correlação operacional dos recibos no OAM. Ver `GOAL_003_MODULAR_V4/P13_RELATORIO.md`, `P13_EVIDENCE.json` e `P13_KR_RECEIPT.json`.
