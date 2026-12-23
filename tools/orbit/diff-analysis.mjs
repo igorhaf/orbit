@@ -14,6 +14,7 @@ const bodyRelocationKinds = new Set(['function',...memberKinds]);
 const relocatableKinds = new Set(['function','variable','InterfaceDeclaration','TypeAliasDeclaration','EnumDeclaration',...memberKinds]);
 const relocationBindings = new WeakMap();
 const bodyBearingDeclarations = new WeakSet();
+const initializationSequences = new WeakMap();
 
 const hash = value => createHash('sha256').update(value).digest('hex');
 const code = /\.[cm]?[jt]sx?$/i;
@@ -53,7 +54,15 @@ function readBlobs(root, entries) {
   return result;
 }
 
-const behaviorCategories=['conditions','returns','errors','calls','assignments','asyncControl','initializers','moduleBindings'];
+const behaviorCategories=['conditions','returns','errors','calls','assignments','asyncControl','initializers','moduleBindings','dynamicAccess','receiverAccess'];
+function runtimeModuleDependency(ts,node){
+  if(!ts.isImportDeclaration(node)&&!ts.isExportDeclaration(node))return false;
+  const clause=node.importClause;
+  const bindings=clause?.namedBindings??node.exportClause;
+  const typeOnly=node.isTypeOnly||clause?.isTypeOnly||
+    (!clause?.name&&bindings?.elements?.length&&bindings.elements.every(item=>item.isTypeOnly));
+  return Boolean(node.moduleSpecifier&&!typeOnly);
+}
 /** Identify ordered, observable AST constructs whose interpretation merits review.
  * Only hashes of the constructs are retained; no literal or expression is emitted. */
 function behaviorNodes(ts,node,print,declaration){
@@ -72,6 +81,14 @@ function behaviorNodes(ts,node,print,declaration){
     if(ts.isArrowFunction(current)&&!ts.isBlock(current.body))add('returns',current.body);
     if(ts.isThrowStatement(current)||ts.isCatchClause(current))add('errors',current);
     if(ts.isCallExpression(current)||ts.isNewExpression(current)||ts.isTaggedTemplateExpression(current))add('calls',current);
+    if(ts.isElementAccessExpression(current)||ts.isDeleteExpression(current)||ts.isSpreadElement(current)||ts.isSpreadAssignment(current))add('dynamicAccess',current);
+    if(ts.isPropertyAccessExpression(current)){
+      add('receiverAccess',current);
+      if(current.questionDotToken)add('dynamicAccess',current);
+    }
+    if(ts.isCallExpression(current)&&(ts.isElementAccessExpression(current.expression)||current.questionDotToken||current.expression.kind===ts.SyntaxKind.ImportKeyword))add('dynamicAccess',current);
+    if(current.kind===ts.SyntaxKind.ThisKeyword||current.kind===ts.SyntaxKind.SuperKeyword)add('receiverAccess',current.parent??current);
+    if(ts.isCallExpression(current)&&(ts.isPropertyAccessExpression(current.expression)||ts.isElementAccessExpression(current.expression)))add('receiverAccess',current);
     if(ts.isVariableDeclaration(current)&&current.initializer)add('assignments',current);
     if(ts.isPrefixUnaryExpression(current)||ts.isPostfixUnaryExpression(current))if(current.operator===ts.SyntaxKind.PlusPlusToken||current.operator===ts.SyntaxKind.MinusMinusToken)add('assignments',current);
     if(ts.isAwaitExpression(current)||ts.isYieldExpression(current))add('asyncControl',current);
@@ -81,6 +98,17 @@ function behaviorNodes(ts,node,print,declaration){
   // whole class would double count methods and treat type annotations as effects.
   if(ts.isPropertyDeclaration(declaration)&&declaration.initializer)add('initializers',declaration.initializer);
   if(ts.isClassStaticBlockDeclaration(declaration))add('initializers',declaration.body);
+  if(declaration.name&&ts.isComputedPropertyName(declaration.name)){
+    add('initializers',declaration.name);
+    visit(declaration.name.expression);
+  }
+  for(const decorator of ts.canHaveDecorators(declaration)?ts.getDecorators(declaration)??[]:[]){
+    add('initializers',decorator);visit(decorator.expression);
+  }
+  if(ts.isClassDeclaration(declaration))for(const clause of declaration.heritageClauses??[]){
+    if(clause.token!==ts.SyntaxKind.ExtendsKeyword)continue;
+    for(const type of clause.types){add('initializers',type.expression);visit(type.expression);}
+  }
   if(declaration.body && declaration.parameters){
     for(const [index,parameter] of declaration.parameters.entries()){
       if(ts.isParameterPropertyDeclaration(parameter,declaration))result.assignments.push(hash(JSON.stringify([index,print(parameter.name)])));
@@ -91,15 +119,81 @@ function behaviorNodes(ts,node,print,declaration){
     }
   }
   // Syntactic candidates only. Emission and module side effects depend on the build.
-  if(ts.isImportDeclaration(declaration)||ts.isExportDeclaration(declaration)){
-    const clause=declaration.importClause;
-    const bindings=clause?.namedBindings??declaration.exportClause;
-    const typeOnly=declaration.isTypeOnly||clause?.isTypeOnly||
-      (!clause?.name&&bindings?.elements?.length&&bindings.elements.every(item=>item.isTypeOnly));
-    if(declaration.moduleSpecifier&&!typeOnly)add('moduleBindings',declaration);
-  }
+  if(runtimeModuleDependency(ts,declaration))add('moduleBindings',declaration);
   if(node)visit(node);
   return result;
+}
+
+/** Record evaluation order independently of symbol/body identity. Type-only
+ * declarations and hoisted functions have no initializer in this observation.
+ * Hash identifiers internally, including anonymous expressions, to avoid
+ * surfacing source literals. The result is an ordering candidate for review. */
+function initializationOrder(ts,tree,print){
+  const sequences=new Map();
+  const has=(node,kind)=>node.modifiers?.some(modifier=>modifier.kind===kind);
+  const append=(scope,node,identity=print(node))=>{
+    const entries=sequences.get(scope)??[];
+    entries.push({identity:hash(identity),line:tree.getLineAndCharacterOfPosition(node.getStart(tree)).line+1});
+    sequences.set(scope,entries);
+  };
+  for(const node of tree.statements){
+    if(runtimeModuleDependency(ts,node)){
+      append('module.dependencies',node);continue;
+    }
+    if(ts.isImportDeclaration(node)||ts.isExportDeclaration(node)||ts.isInterfaceDeclaration(node)||
+      ts.isTypeAliasDeclaration(node)||ts.isFunctionDeclaration(node)||has(node,ts.SyntaxKind.DeclareKeyword))continue;
+    if(ts.isVariableStatement(node)){
+      for(const declaration of node.declarationList.declarations)append('module.initialization',declaration,'variable:'+print(declaration.name));
+      continue;
+    }
+    if(ts.isClassDeclaration(node)){
+      const owner=safeSymbol(node.name?.text??'default');
+      append('module.initialization',node,'class:'+owner);
+      for(const member of node.members){
+        if(has(member,ts.SyntaxKind.DeclareKeyword)||has(member,ts.SyntaxKind.AbstractKeyword))continue;
+        const isStatic=has(member,ts.SyntaxKind.StaticKeyword);
+        if(ts.isClassStaticBlockDeclaration(member))append(owner+'.static.initialization',member);
+        if(ts.isPropertyDeclaration(member))append(owner+(isStatic?'.static.initialization':'.instance.initialization'),member,'field:'+print(member.name));
+        if(member.name&&ts.isComputedPropertyName(member.name))append(owner+'.definition',member.name);
+        for(const decorator of ts.canHaveDecorators(member)?ts.getDecorators(member)??[]:[])append(owner+'.definition',decorator);
+      }
+      continue;
+    }
+    append('module.initialization',node,node.name?'declaration:'+print(node.name):print(node));
+  }
+  return sequences;
+}
+
+function orderChanges(before,after){
+  const changes=[];
+  for(const [scope,source] of initializationSequences.get(before)??[]){
+    const destination=initializationSequences.get(after)?.get(scope);
+    if(!destination)continue;
+    const counts=entries=>{
+      const result=new Map();
+      for(const {identity} of entries)result.set(identity,(result.get(identity)??0)+1);
+      return result;
+    };
+    const left=counts(source),right=counts(destination);
+    const shared=new Map([...left].map(([key,n])=>[key,Math.min(n,right.get(key)??0)]));
+    const common=entries=>{
+      const remaining=new Map(shared);
+      return entries.filter(({identity})=>{
+        const n=remaining.get(identity)??0;
+        if(!n)return false;
+        remaining.set(identity,n-1);return true;
+      });
+    };
+    const a=common(source),b=common(destination);
+    if(a.length<2||a.every((entry,index)=>entry.identity===b[index].identity))continue;
+    const beforeLines=a.slice(0,8).map(entry=>entry.line),afterLines=b.slice(0,8).map(entry=>entry.line);
+    changes.push({name:scope,kind:'initialization-order',change:'modified',exported:false,
+      signatureChanged:false,implementationChanged:true,contractSurface:null,contractChanged:false,contractRequiresReview:true,
+      beforeLines,afterLines,beforeEndLines:beforeLines,afterEndLines:afterLines,
+      behavior:[{category:'initializers',beforeCount:a.length,afterCount:b.length}],
+      behaviorStatus:'classified',semantic:{status:'review_required',reason:'initialization-order-changed'}});
+  }
+  return changes;
 }
 function behaviorChanges(before,after){
   return behaviorCategories.flatMap(category=>{
@@ -156,8 +250,11 @@ function moduleBindingInspector(ts,tree) {
           if(previous?.imported!=='*'){
             const members=previous?.members??new Set();
             members.add(member);
+            const namespaceReason=member==='*'
+              ?ts.isElementAccessExpression(parent)&&parent.expression===node?'dynamic-member':'namespace-escape'
+              :members.size>maxNamespaceMembers?'member-limit':null;
             imports.set(binding.local,member==='*'||members.size>maxNamespaceMembers
-              ?{...binding,imported:'*'}:{...binding,imported:member,members});
+              ?{...binding,imported:'*',namespaceReason}:{...binding,imported:member,members});
           }
         }else if(binding)imports.set(binding.local,binding);
         else if(symbol?.declarations?.some(declaration=>!belongs(declaration)))outside.add(symbol);
@@ -180,7 +277,13 @@ function bindingComparison(source,destination){
     if(a?.foreign!==b?.foreign)changed++;
     if(a?.relative||b?.relative)relative++;
   }
-  return {before,after,observation:{status:'lexical-import-observed',sourceImports:before.imports.size,destinationImports:after.imports.size,changedImportBindings:changed,relativeImportBindings:relative,sourceOutsideDeclarations:before.outside,destinationOutsideDeclarations:after.outside,receiverAccess:before.receiver||after.receiver}};
+  const namespaceReview=[];
+  for(const [side,bindings] of [['source',before],['destination',after]]){
+    const reasons=new Map();
+    for(const binding of bindings.imports.values())if(binding.namespaceReason)reasons.set(binding.namespaceReason,(reasons.get(binding.namespaceReason)??0)+1);
+    for(const [reason,count] of reasons)namespaceReview.push({side,reason,count});
+  }
+  return {before,after,observation:{status:'lexical-import-observed',sourceImports:before.imports.size,destinationImports:after.imports.size,changedImportBindings:changed,relativeImportBindings:relative,sourceOutsideDeclarations:before.outside,destinationOutsideDeclarations:after.outside,receiverAccess:before.receiver||after.receiver,...(namespaceReview.length?{namespaceReview}:{})}};
 }
 
 /** Summarize named declarations without emitting source text or literal values. */
@@ -206,7 +309,7 @@ export function sourceSymbols(ts, path, text) {
     if(candidate&&(ts.isFunctionDeclaration(candidate)||ts.isMethodDeclaration(candidate)||ts.isArrowFunction(candidate)||ts.isFunctionExpression(candidate))&&candidate.body)value.predicateNodes.push(candidate);
     symbols.set(key,value);
   }
-  const signature = node => [prints(node.modifiers),prints(node.typeParameters),prints(node.parameters),print(node.type),print(node.questionToken),print(node.asteriskToken)];
+  const signature = node => [prints(node.modifiers),prints(node.typeParameters),prints(node.parameters),print(node.type),print(node.questionToken),print(node.asteriskToken),node.name&&ts.isComputedPropertyName(node.name)?print(node.name):''];
   for (const node of tree.statements) {
     const name=node.name?.text??(has(node,ts.SyntaxKind.DefaultKeyword)?'default':undefined);
     const exported=has(node,ts.SyntaxKind.ExportKeyword)||exports.has(name);
@@ -235,7 +338,7 @@ export function sourceSymbols(ts, path, text) {
     const reexport=ts.isExportDeclaration(node)||ts.isExportAssignment(node);
     add(reexport?'module.exports':ts.isImportDeclaration(node)?'module.imports':'module.statements','module',node,reexport,reexport?print(node):'',ts.isExportAssignment(node)?print(node.expression):reexport?'':print(node),false,undefined,ts.isExportAssignment(node)?node.expression:reexport?undefined:node);
   }
-  return new Map([...symbols].map(([key,value])=>{
+  const result=new Map([...symbols].map(([key,value])=>{
     const summary={name:value.name,kind:value.kind,exported:value.exported,contractSurface:value.contractSurface,implicitContract:value.implicitContract,signature:hash(JSON.stringify(value.signatures)),implementation:hash(JSON.stringify(value.implementations)),lines:value.lines,endLines:value.endLines,behavior:Object.fromEntries(behaviorCategories.map(category=>[category,{count:value.behavior[category].length,hash:hash(JSON.stringify(value.behavior[category]))}]))};
     if(value.predicateNodes.length===1)predicateSources.set(summary,()=>predicateProfile(ts,value.predicateNodes[0],tree,print));
     if(relocatableKinds.has(value.kind)){
@@ -244,6 +347,8 @@ export function sourceSymbols(ts, path, text) {
     }
     return [key,summary];
   }));
+  initializationSequences.set(result,initializationOrder(ts,tree,print));
+  return result;
 }
 
 function diffSymbols(before,after,budget) {
@@ -260,8 +365,11 @@ function diffSymbols(before,after,budget) {
     // when its body is byte-identical. Keep that review independent of a bounded
     // primitive return proof from the implementation.
     if(signatureChanged&&a&&b&&(!semantic||semantic.status==='proved'))semantic={status:'review_required',reason:'declaration-signature-changed',...(semantic?{bodyProof:semantic}:{})};
+    const contractSurface=b?.contractSurface??a?.contractSurface??null;
+    const effectReview=behavior.filter(item=>['initializers','dynamicAccess','receiverAccess','moduleBindings'].includes(item.category)).map(item=>item.category);
+    const runtimeContractReview=Boolean(contractSurface&&(implementationChanged||effectReview.length)&&semantic?.effect!=='equivalent');
     const change={name:symbol.name,kind:symbol.kind,change:!a?'added':!b?'removed':'modified',exported:Boolean(a?.exported||b?.exported),signatureChanged,implementationChanged,
-      contractSurface:b?.contractSurface??a?.contractSurface??null,contractChanged:Boolean(a?.contractSurface||b?.contractSurface)&&signatureChanged,contractRequiresReview:Boolean(a?.implicitContract||b?.implicitContract)&&implementationChanged,beforeLines:a?.lines??[],afterLines:b?.lines??[],beforeEndLines:a?.endLines??[],afterEndLines:b?.endLines??[],behavior,...(semantic?{semantic}:{}),behaviorStatus:behavior.length?'classified':implementationChanged?'unclassified':'unchanged'};
+      contractSurface,contractChanged:Boolean(a?.contractSurface||b?.contractSurface)&&signatureChanged,contractRequiresReview:runtimeContractReview||Boolean(a?.implicitContract||b?.implicitContract)&&implementationChanged,beforeLines:a?.lines??[],afterLines:b?.lines??[],beforeEndLines:a?.endLines??[],afterEndLines:b?.endLines??[],behavior,...(effectReview.length?{effectReview}:{}),...(semantic?{semantic}:{}),behaviorStatus:behavior.length?'classified':implementationChanged?'unclassified':'unchanged'};
     if ((!a || !b) && relocatableKinds.has(symbol.kind) && !symbol.name.split('.').some(part=>part==='<computed>'||part==='default')) {
       const member=memberKinds.has(symbol.kind),parts=symbol.name.split('.');
       const hasBody=bodyBearingDeclarations.has(symbol);
@@ -272,7 +380,7 @@ function diffSymbols(before,after,budget) {
     }
     changes.push(change);
   }
-  return changes;
+  return [...changes,...orderChanges(before,after)];
 }
 
 function category(path) {
@@ -328,7 +436,7 @@ export function analyzeStructuralDiff(root, files, ts, reference='HEAD') {
   const semantic=symbols.filter(symbol=>symbol.semantic).map(symbol=>symbol.semantic),proved=semantic.filter(item=>item.status==='proved'),guards=semantic.flatMap(item=>item.guards??[]),bodyProofs=semantic.flatMap(item=>item.bodyProof?[item.bodyProof]:[]);
   const review=reviewPlan(rows,root,inventory,ts);
   summary.semanticAnalysis={proved:proved.length,equivalent:proved.filter(item=>item.effect==='equivalent').length,expanded:proved.filter(item=>item.effect==='expanded').length,narrowed:proved.filter(item=>item.effect==='narrowed').length,mixed:proved.filter(item=>item.effect==='mixed').length,outputChanged:proved.filter(item=>item.effect==='output_changed').length,reviewRequired:semantic.length-proved.length,guardProofs:guards.length,scopedBodyProofs:bodyProofs.length,signatureOnlyReviews:symbols.filter(symbol=>symbol.signatureChanged&&!symbol.implementationChanged&&symbol.semantic?.status==='review_required').length,signatureReviewRequired:semantic.filter(item=>item.reason==='declaration-signature-changed').length,partitionCases:[...proved,...guards,...bodyProofs].reduce((sum,item)=>sum+item.cases,0),evaluatedCases:semanticCaseBudget-budget.remaining,reviewGroups:review.groups,avoidedReviews:review.avoidedReviews,relocationGroups:review.relocationGroups,relocationReviewSites:review.relocationReviewSites,relocationBasis:review.relocationBasis,bindingCandidatesObserved:review.bindingCandidatesObserved,moduleTargets:review.moduleTargets,parsedPairs:parsedPairs.size,reusedPairs};
-  return {schemaVersion:1,status:summary.unavailableFiles?'partial':'analyzed',base:commit,authority:'git-baseline-and-source-ast',files:rows,summary,semanticReview:review,limitations:['Primitive-domain proofs cover pure supported return expressions and independently identified guards; a changed declaration signature remains under review even when its return body is proved. Guard reachability and other function effects require review.','Partition counts are equivalence cells, not production traffic or estimates of impact frequency. Unavailable or unsupported implementations and non-code changes require domain-specific validation.','Relocation candidates correlate exact declarations or unique named bodies, including class members. Lexical import aliases are inspected in isolated syntax modules for up to 24 detailed candidates; bounded target files are compared across actual baseline and destination sites without executing imports. A restricted TypeScript resolver observes configured aliases and package self references; unsupported project configuration, external packages and unsafe paths require review. Named bindings through relative export lists, imported aliases and wildcard barrels share eight hops per site. Static namespace access to one member follows the same rules. Unresolved branches, conflicting origins, dynamic or mixed namespace uses remain unconfirmed. Direct export declarations and content identity do not prove runtime resolution, initialization, receivers, callers or contracts. Candidates never count as semantic proofs.','Contract and functional validation remain independent of a semantic proof.']};
+  return {schemaVersion:1,status:summary.unavailableFiles?'partial':'analyzed',base:commit,authority:'git-baseline-and-source-ast',files:rows,summary,semanticReview:review,limitations:['Primitive-domain proofs cover pure supported return expressions and independently identified guards; a changed declaration signature remains under review even when its return body is proved. Guard reachability and other function effects require review.','Partition counts are equivalence cells, not production traffic or estimates of impact frequency. Unavailable or unsupported implementations and non-code changes require domain-specific validation.','Relocation candidates correlate exact declarations or unique named bodies, including class members. Lexical import aliases are inspected in isolated syntax modules for up to 24 detailed candidates; bounded target files are compared across actual baseline and destination sites without executing imports. A restricted TypeScript resolver observes configured aliases and package self references; unsupported project configuration, external packages and unsafe paths require review. Named bindings through relative export lists, imported aliases and wildcard barrels share eight hops per site. Static namespace accesses share the bounded member and hop budgets. Dynamic access, namespace escapes, conflicting origins and exhausted budgets require review. Ordered module dependencies and module/class initializers are compared independently of declaration identity, as source observations; dynamic accesses, receivers and runtime contract changes also retain explicit review. Direct export declarations and content identity do not prove runtime resolution, initialization, receivers, callers or contracts. Candidates never count as semantic proofs.','Contract and functional validation remain independent of a semantic proof.']};
 }
 
 /** Exact projected copies share one review entry. Unambiguous matching declarations
@@ -344,7 +452,7 @@ function reviewPlan(rows,root,inventory,ts){
     if(existing){existing.entry.paths.push(row.path);continue;}
     const fingerprint=relocationFingerprints.get(symbol);
     groups.set(key,{symbol,extension,fingerprint,
-      entry:{paths:[row.path],symbol:symbol.name,kind:symbol.kind,reason:symbol.semantic.reason,behavior:symbol.behavior.map(change=>change.category),beforeLines:symbol.beforeLines,beforeEndLines:symbol.beforeEndLines,afterLines:symbol.afterLines,afterEndLines:symbol.afterEndLines,...(symbol.semantic.guards?{guardProofs:symbol.semantic.guards.length}:{}),...(symbol.semantic.bodyProof?{bodyProof:symbol.semantic.bodyProof}:{})}});
+      entry:{paths:[row.path],symbol:symbol.name,kind:symbol.kind,reason:symbol.semantic.reason,behavior:symbol.behavior.map(change=>change.category),...(symbol.effectReview?.length?{effectReview:symbol.effectReview}:{}),beforeLines:symbol.beforeLines,beforeEndLines:symbol.beforeEndLines,afterLines:symbol.afterLines,afterEndLines:symbol.afterEndLines,...(symbol.semantic.guards?{guardProofs:symbol.semantic.guards.length}:{}),...(symbol.semantic.bodyProof?{bodyProof:symbol.semantic.bodyProof}:{})}});
   }
   let relocationGroups=0,relocationReviewSites=0;
   const relocationBasis={'exact-named-declaration':0,'exact-member-declaration':0,'identical-named-body':0,'identical-member-body':0};

@@ -1,0 +1,117 @@
+{
+  "goal": "P05",
+  "status": "validado",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "High",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "d90a14fb6abdf09c29a88ffafea3626d95c3faab",
+      "environment": "main local, P02 parcial preservado"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_MODULAR_V4/P05_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_MODULAR_V4/P05_EVIDENCE.json",
+    "Data Doc/GOAL_001_DIFF_INITIALIZATION_EVIDENCE.json",
+    "Data Doc/GOAL_001_DIFF_MULTI_NAMESPACE_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P04_CHECKPOINT.json",
+    "Data Doc/Knowledge Records/shared/architecture-operations/8e63f444f460f65f26a4896810c225312571b2c980e762dc381b448bb8eeec37.json",
+    "Data Doc/Knowledge Records/shared/deterministic-efficiency/bdb0a1801e086e7af555bc034014301a5b1c8ae09cb14e7bf3961460006622b0.json",
+    "Data Doc/Knowledge Records/shared/structural-diff/b664936f75e6db76b9765c9f3bb18ae60212dbe4a899d551ac2eac2292d69d8f.json",
+    "Data Doc/Knowledge Records/shared/product-registry-health/f4a2a25947018f559b37dde8b9b84ce5186bf2b91e6e50588d2f4a25ab79d353.json"
+  ],
+  "tests": [
+    {
+      "id": "R08",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "85 testes aprovados; fixtures controladas com execução de ordem de módulos/classe, getters, receptores e nomes computados."
+    },
+    {
+      "id": "R09",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Motivos de namespace dinâmico, escape e limite explícitos; ciclo+limite contado uma vez, validador Forge local aceita payloads do analisador; sem promoção automática de equivalência."
+    }
+  ],
+  "files": [
+    "tools/orbit/diff-analysis.mjs",
+    "tools/orbit/diff-module-targets.mjs",
+    "tools/orbit/diff-analysis.test.mjs",
+    "tools/orbit/architecture-observation.mjs",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P05_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P05_RELATORIO.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P05_CHECKPOINT.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P05_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_MODULAR_V4/DESPACHO_ATUAL.json",
+    "Data Doc/Knowledge Records/shared/architecture-operations/8e63f444f460f65f26a4896810c225312571b2c980e762dc381b448bb8eeec37.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P05_architecture-operations_DELIVERY.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P05_architecture-operations_CHECK_EVIDENCE.json",
+    "Data Doc/Knowledge Records/shared/deterministic-efficiency/bdb0a1801e086e7af555bc034014301a5b1c8ae09cb14e7bf3961460006622b0.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P05_deterministic-efficiency_DELIVERY.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P05_deterministic-efficiency_CHECK_EVIDENCE.json",
+    "Data Doc/Knowledge Records/shared/structural-diff/b664936f75e6db76b9765c9f3bb18ae60212dbe4a899d551ac2eac2292d69d8f.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P05_structural-diff_DELIVERY.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P05_structural-diff_CHECK_EVIDENCE.json",
+    "Data Doc/Knowledge Records/shared/product-registry-health/f4a2a25947018f559b37dde8b9b84ce5186bf2b91e6e50588d2f4a25ab79d353.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P05_product-registry-health_DELIVERY.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P05_product-registry-health_CHECK_EVIDENCE.json"
+  ],
+  "blockers": [],
+  "next": "P06",
+  "revision": "2026-12-23-v4",
+  "contract_sha256": "d83fc17ca8ec63fd4e4e9a56fa92d78e930097b43ceca98cf3f83050dba564fc",
+  "input_fingerprint": "8396da17dfac70922fa254149059accfd28ce9e9eddd7dfdc16ccc2fdb2ef2f2",
+  "verification": [
+    {
+      "title": "Ordem de inicialização, efeitos e contrato de telemetria",
+      "mode": "cli",
+      "location": "raiz do monorepo, tools/orbit/diff-analysis.test.mjs e tools/orbit/architecture-observation.test.mjs",
+      "preconditions": [
+        "Node.js, TypeScript e dependências locais do Forge disponíveis.",
+        "As fixtures são executadas em diretórios temporários ou VM controlada, sem serviço real."
+      ],
+      "steps": [
+        "Executar node --test tools/orbit/diff-analysis.test.mjs tools/orbit/architecture-observation.test.mjs.",
+        "Conferir os cenários runtime initialization order, import and reexport dependency order e dynamic reads, bound receivers and computed public member names.",
+        "Conferir os cenários configured aliases, signature-only initializer effects e cycle and hop exhaustion, além dos casos multi-member namespace."
+      ],
+      "expected": "85 pass, 0 fail; ordem e efeitos divergentes observados; razões de revisão e contadores aceitos pelo validador Forge.",
+      "observed": "85 pass, 0 fail. Mudanças observadas em fixtures; payloads do DA aceitos pelo validador Forge local.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P05_EVIDENCE.json",
+      "criteria": [
+        "R08",
+        "R09"
+      ]
+    },
+    {
+      "title": "Revisão de conhecimento local",
+      "mode": "cli",
+      "location": "raiz do monorepo, OKE",
+      "preconditions": [
+        "Artefatos P05 e registros imutáveis locais disponíveis."
+      ],
+      "steps": [
+        "Executar node tools/orbit/cli.mjs knowledge review-plan --all --limit 100.",
+        "Conferir que os quatro registros compartilhados atualizados não estão entre os grupos stale.",
+        "Consultar P05_EVIDENCE.json para os digests e recibos das quatro entregas."
+      ],
+      "expected": "Registros compartilhados P05 atuais; catálogos vinculados ao P02 e demais pendências explícitos.",
+      "observed": "21 atuais, 8 stale, zero indisponíveis; quatro registros compartilhados conciliados.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P05_EVIDENCE.json",
+      "criteria": [
+        "R08",
+        "R09"
+      ]
+    }
+  ]
+}

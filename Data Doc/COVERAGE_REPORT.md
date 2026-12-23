@@ -88125,3 +88125,8 @@ A preparação falhou em um dos 23 testes antes da correção e passou nos 23 ap
 ### 2026-12-23 — P04 resolução de módulos no Diff Analyzer
 
 TypeScript resolve aliases e exports próprios com leitura restrita por snapshot. 66 testes focais aprovados, três registros KR compartilhados conciliados. Configuração herdada, alvos externos e casos ambíguos exigem revisão. Catálogo funcional prod depende da conciliação P02; ver GOAL_003_MODULAR_V4/P04_RELATORIO.md e P04_EVIDENCE.json.
+
+
+### 2026-12-23 — P05 efeitos e contratos (DA)
+
+Ordem de inicialização entre declarações, acessos dinâmicos, efeitos de receptor e limites de namespaces observados com revisão explícita. Fixtures controladas demonstraram a mudança de comportamento, incluindo inicializadores de módulo/classe e receptores. 85 testes passaram e o validador local do Forge aceitou os contadores de aliases, efeitos de assinatura e ciclo+limite. Quatro registros KR compartilhados conciliados. Catálogos funcionais dev/prod aguardam P02; o requisito global 32 continua com as etapas seguintes. Ver GOAL_003_MODULAR_V4/P05_RELATORIO.md e P05_EVIDENCE.json.

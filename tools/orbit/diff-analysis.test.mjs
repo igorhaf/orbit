@@ -5,7 +5,10 @@ import {mkdtempSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {execFileSync} from 'node:child_process';
+import {runInNewContext} from 'node:vm';
+import {fileURLToPath} from 'node:url';
 import {analyzeStructuralDiff,sourceSymbols} from './diff-analysis.mjs';
+import {impactObservation} from './architecture-observation.mjs';
 const ts=createRequire(new URL('../../forge/app/package.json',import.meta.url))('typescript');
 
 test('structural analysis distinguishes signatures and implementations, preserves hashes, and excludes sensitive content',t=>{
@@ -452,11 +455,12 @@ for(const [label,expression,facade,confirmed,reads,limited] of [
   ['member overflow','ns.a+ns.b+ns.c+ns.d+ns.e+ns.f+ns.g+ns.h+ns.i+ns.a', "export * from './hidden-origin'",false,0,0],
 ]){
   test('multi-member namespace preserves a single bounded observation for '+label,t=>{
-    const target=relocatedBarrel(t,'* as ns',{
+    const result=relocatedBarrel(t,'* as ns',{
       facade,
       'hidden-origin':'export const read=()=>VALUE,other=()=>2,a=VALUE,b=2,c=3,d=4,e=5,f=6,g=7,h=8,i=9;',
       'hidden-sibling':'export const other=()=>3;',
-    },expression).summary.semanticAnalysis.moduleTargets;
+    },expression);
+    const target=result.summary.semanticAnalysis.moduleTargets;
     assert.equal(target.relativeAliases,1);
     assert.equal(target.resolvedSites,2);
     assert.equal(target.changedOriginAliases,Number(confirmed));
@@ -464,6 +468,11 @@ for(const [label,expression,facade,confirmed,reads,limited] of [
     assert.equal(target.namedReexportSites,confirmed?2:0);
     assert.equal(target.reexportTargetsRead,reads);
     assert.equal(target.reexportLimitedSites,limited);
+    const reason={'late escape':'namespace-escape','late dynamic':'dynamic-member','member overflow':'member-limit'}[label];
+    if(reason){
+      const relocation=result.semanticReview.entries.find(entry=>entry.relocation).relocation;
+      assert.deepEqual(relocation.bindingObservation.namespaceReview,[{side:'source',reason,count:1},{side:'destination',reason,count:1}]);
+    }
   });
 }
 
@@ -551,6 +560,10 @@ test('configured aliases and package self exports match TypeScript without loadi
   assert.equal(target.resolvedSites,4);
   assert.equal(target.compilerSites.length,4);
   assert.ok(target.compilerSites.every(site=>site.status==='resolved'&&site.provenance.method==='typescript-resolution'));
+  const observation=impactObservation({files:['old/feature.mts','new/feature.mts'],impactedFiles:[],runtimes:[],checks:[],unknownFiles:[],projectedFiles:[],testSelection:{unit:[],integration:[],browser:[],tooling:[]},structural:result});
+  assert.equal(target.relativeAliases,0);
+  assert.equal(observation.moduleTargetCounters.semanticModuleAliases,2);
+  validateForgeFixture(observation);
   assert.equal(result.summary.semanticAnalysis.proved,0);
 });
 
@@ -575,4 +588,118 @@ test('configured resolution refuses external alias paths and unsupported config 
   assert.ok(target.compilerSites.filter(site=>site.side==='destination').every(site=>site.reason==='compiler-config-review-required'));
   assert.doesNotMatch(JSON.stringify(result),/protected-marker|outside\.ts|secrets\/value/);
   assert.equal(result.summary.semanticAnalysis.proved,0);
+});
+
+function compareEffectFixture(t, before, after, name='feature.ts'){
+  const root=mkdtempSync(resolve(tmpdir(),'orbit-effect-fixture-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});
+  writeFileSync(resolve(root,name),before);
+  git('init','--quiet');git('add','.');git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','baseline');
+  writeFileSync(resolve(root,name),after);
+  return analyzeStructuralDiff(root,[name],ts);
+}
+
+function executeControlledFixture(source){
+  const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+  const context={exports:{}};
+  runInNewContext(js,context,{timeout:1000});
+  return context;
+}
+
+function validateForgeFixture(data){
+  const event={schemaVersion:1,eventId:'00000000-0000-4000-8000-000000000001',durationMs:0,component:data.component,phase:data.phase,status:data.status,runtimeId:data.runtimeId,referenceHash:data.referenceHash,counters:{...data.counters,...data.relocationCounters,...data.semanticDetailCounters,...data.moduleTargetCounters}};
+  const forge=fileURLToPath(new URL('../../forge/app/',import.meta.url));
+  execFileSync(process.execPath,['--import','tsx','-e',"const {validateArchitectureObservation}=require('./apps/api/src/architecture-operations.ts'); validateArchitectureObservation(JSON.parse(require('node:fs').readFileSync(0,'utf8')));"],{cwd:forge,input:JSON.stringify(event),stdio:['pipe','pipe','pipe']});
+}
+
+test('runtime initialization order changes across unchanged declarations and fields require review',t=>{
+  const make=(order)=>`
+    const trace:string[]=[];
+    function record(name:string){trace.push(name);return name;}
+    ${order.map(name=>'const '+name+'=record("module-'+name+'");').join('\n')}
+    class Example {
+      ${order.map(name=>'static '+name+'=record("static-'+name+'");').join('\n')}
+      ${order.map(name=>name+'=record("instance-'+name+'");').join('\n')}
+    }
+    new Example();
+    export const observed=trace.join('|');
+  `;
+  const before=make(['first','second']),after=make(['second','first']);
+  assert.equal(executeControlledFixture(before).exports.observed,'module-first|module-second|static-first|static-second|instance-first|instance-second');
+  assert.equal(executeControlledFixture(after).exports.observed,'module-second|module-first|static-second|static-first|instance-second|instance-first');
+  const result=compareEffectFixture(t,before,after);
+  const changes=result.files[0].symbols.filter(symbol=>symbol.kind==='initialization-order');
+  assert.deepEqual(changes.map(symbol=>symbol.name),['module.initialization','Example.static.initialization','Example.instance.initialization']);
+  assert.ok(changes.every(symbol=>symbol.semantic.reason==='initialization-order-changed'&&symbol.contractRequiresReview));
+  assert.equal(result.summary.semanticAnalysis.proved,0);
+  assert.doesNotMatch(JSON.stringify(result),/module-first|static-second|instance-first/);
+});
+
+test('import and reexport dependency order is observed across declaration groups',t=>{
+  const root=mkdtempSync(resolve(tmpdir(),'orbit-module-order-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const git=(...args)=>execFileSync('git',args,{cwd:root,stdio:'pipe'});
+  for(const id of ['first','second'])writeFileSync(resolve(root,id+'.mjs'),`(globalThis.trace??=[]).push("${id}");`);
+  const tail="console.log(globalThis.trace.join('|'));";
+  const before="import './first.mjs'; export * from './second.mjs'; "+tail;
+  const after="export * from './second.mjs'; import './first.mjs'; "+tail;
+  const file=resolve(root,'feature.mjs');
+  writeFileSync(file,before);
+  git('init','--quiet');git('add','.');git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','baseline');
+  assert.equal(execFileSync(process.execPath,[file],{cwd:root,encoding:'utf8'}).trim(),'first|second');
+  writeFileSync(file,after);
+  assert.equal(execFileSync(process.execPath,[file],{cwd:root,encoding:'utf8'}).trim(),'second|first');
+  const result=analyzeStructuralDiff(root,['feature.mjs'],ts);
+  assert.ok(result.files[0].symbols.some(symbol=>symbol.name==='module.dependencies'&&symbol.semantic.reason==='initialization-order-changed'));
+  assert.equal(result.summary.semanticAnalysis.proved,0);
+});
+
+test('dynamic reads, bound receivers and computed public member names preserve runtime contract review',t=>{
+  const before=`
+    export function inspect(obj:any,key:string):number {obj[key];return 1;}
+    export function invoke(obj:any,key:string):number {return obj[key]();}
+    export class View { ['first'](){return 1;} }
+  `;
+  const after=`
+    export function inspect(obj:any,key:string):number {obj['second'];return 1;}
+    export function invoke(obj:any,key:string):number {const call=obj[key];return call.call({value:2});}
+    export class View { ['second'](){return 1;} }
+  `;
+  const old=executeControlledFixture(before).exports,current=executeControlledFixture(after).exports;
+  const trace=[];
+  const object={get first(){trace.push('first');return 0;},get second(){trace.push('second');return 0;},value:1,read(){return this.value;}};
+  old.inspect(object,'first');current.inspect(object,'first');
+  assert.deepEqual(trace,['first','second']);
+  assert.equal(old.invoke(object,'read'),1);assert.equal(current.invoke(object,'read'),2);
+  assert.equal(typeof old.View.prototype.first,'function');assert.equal(typeof current.View.prototype.first,'undefined');
+  const result=compareEffectFixture(t,before,after);
+  const find=name=>result.files[0].symbols.find(symbol=>symbol.name===name);
+  assert.ok(find('inspect').effectReview.includes('dynamicAccess'));
+  assert.ok(find('invoke').effectReview.includes('receiverAccess'));
+  assert.ok(find('View.<computed>').effectReview.includes('initializers'));
+  assert.ok(['inspect','invoke','View.<computed>'].every(name=>find(name).contractRequiresReview&&find(name).semantic.status==='review_required'));
+  assert.equal(result.summary.semanticAnalysis.proved,0);
+});
+
+test('signature-only initializer effects project valid counters into the Forge contract',t=>{
+  const result=compareEffectFixture(t,'export function read(n:number=1):number {return n;}','export function read(n:number=2):number {return n;}');
+  assert.equal(result.summary.behavioralChanges,1);
+  assert.equal(result.summary.implementationChanges,0);
+  const data=impactObservation({files:['feature.ts'],impactedFiles:[],runtimes:[],checks:[],unknownFiles:[],projectedFiles:[],testSelection:{unit:[],integration:[],browser:[],tooling:[]},structural:result});
+  assert.equal(data.counters.classifiedBehaviorChanges,0);
+  assert.equal(data.semanticDetailCounters.semanticSignatureOnlyReviews,1);
+  validateForgeFixture(data);
+});
+
+test('cycle and hop exhaustion on one namespace remain one unconfirmed physical site',t=>{
+  const files={facade:"export {a} from './loop'; export {b} from './level0';",loop:"export {a} from './facade';"};
+  for(let i=0;i<9;i++)files['level'+i]="export {b} from './level"+(i+1)+"';";
+  const result=relocatedBarrel(t,'* as ns',files,'ns.a+ns.b');
+  const target=result.semanticReview.entries.find(entry=>entry.relocation).relocation.targetObservation;
+  assert.equal(target.unconfirmedExportSites,2);
+  assert.equal(target.reexportCycleSites,2);
+  assert.equal(target.reexportLimitedSites,0);
+  assert.equal(target.reexportCycleAndLimitSites,2);
+  validateForgeFixture(impactObservation({files:['old/feature.ts','new/feature.ts'],impactedFiles:[],runtimes:[],checks:[],unknownFiles:[],projectedFiles:[],testSelection:{unit:[],integration:[],browser:[],tooling:[]},structural:result}));
 });

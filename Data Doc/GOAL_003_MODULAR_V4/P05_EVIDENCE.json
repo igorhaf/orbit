@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "goal": "P05",
+  "capturedAt": "2026-12-23T19:48:11.278065+00:00",
+  "baseline": "d90a14fb6abdf09c29a88ffafea3626d95c3faab",
+  "sourceHashes": {
+    "tools/orbit/diff-analysis.mjs": "d41882a59108460b050efaa35f99e605625190943c43806003e6fdf464ba83f0",
+    "tools/orbit/diff-module-targets.mjs": "0d2b629f03e0d9df238a239bb25bb165dc2ddbbc7949147871ed7e414cceb5df",
+    "tools/orbit/diff-analysis.test.mjs": "82e945086532381b79e93441cc33b9a6e761021472ae806cd82665912f7ea863",
+    "tools/orbit/architecture-observation.mjs": "a9448128548dfe462193e469adfe83433843916c4f65e65a8db4b7471b21eb42",
+    "tools/orbit/architecture-observation.test.mjs": "e477f3d6fe2676939e3922496aca0ac564ea9cb37da72315f70fae2f07994a48",
+    "tools/orbit/predicate-diff.mjs": "aa62fcf07e353d821e110950a35eab706e5f056c10a83c935ef39b6a0356e383",
+    "forge/app/apps/api/src/architecture-operations.ts": "33c0c7df83e493fecbaf977148a6af800334462eb496c7a902242b9fb91e2515"
+  },
+  "historicalEvidenceHashes": {
+    "Data Doc/GOAL_001_DIFF_INITIALIZATION_EVIDENCE.json": "25f9663d5e2f7de596c35f07d9d70f3b39d35ebc432d72eaad388f3599d4bcc4",
+    "Data Doc/GOAL_001_DIFF_MULTI_NAMESPACE_EVIDENCE.json": "8522b53b14961ea0a10e59c1dd094a01f1309cbe8c252741e56e3e79ce5a9bee",
+    "Data Doc/GOAL_003_MODULAR_V4/P04_CHECKPOINT.json": "891908c8c188ffa91a8c59aae4f1a91a22f8740357fee60566ada0610a03808d"
+  },
+  "tests": {
+    "command": "node --test tools/orbit/diff-analysis.test.mjs tools/orbit/architecture-observation.test.mjs",
+    "pass": 85,
+    "fail": 0,
+    "type": "fixture",
+    "observations": [
+      {
+        "criterion": "R08",
+        "scenario": "Ordem de inicialização em módulo e classe",
+        "before": "module-first|module-second|static-first|static-second|instance-first|instance-second",
+        "after": "module-second|module-first|static-second|static-first|instance-second|instance-first",
+        "review": "initialization-order-changed"
+      },
+      {
+        "criterion": "R08",
+        "scenario": "Import e reexport, módulos ESM isolados",
+        "before": "first|second",
+        "after": "second|first",
+        "review": "module.dependencies"
+      },
+      {
+        "criterion": "R08",
+        "scenario": "Getters, receptor e método público computado",
+        "before": {
+          "getter": "first",
+          "result": 1,
+          "member": "first"
+        },
+        "after": {
+          "getter": "second",
+          "result": 2,
+          "member": "second"
+        },
+        "review": "dynamicAccess, receiverAccess, initializers, public-contract-review"
+      },
+      {
+        "criterion": "R09",
+        "scenario": "Namespaces dinâmicos, escape e excedente de membros",
+        "review": "dynamic-member, namespace-escape, member-limit; unconfirmed"
+      },
+      {
+        "criterion": "R09",
+        "scenario": "Namespace com ciclo e limite simultâneos",
+        "observed": {
+          "unconfirmedExportSites": 2,
+          "reexportCycleSites": 2,
+          "reexportLimitedSites": 0,
+          "reexportCycleAndLimitSites": 2
+        },
+        "contract": "Forge local aceita os contadores"
+      },
+      {
+        "criterion": "R09",
+        "scenario": "Contadores de alias configurado (P04) e inicializador de assinatura sem alteração do corpo",
+        "observed": {
+          "relativeAliases": 0,
+          "semanticModuleAliases": 2,
+          "classifiedBehaviorChangesForSignatureOnly": 0,
+          "semanticSignatureOnlyReviews": 1
+        },
+        "contract": "Forge local aceita as duas observações"
+      }
+    ]
+  },
+  "knowledgeReconciliation": [
+    {
+      "record": "Data Doc/Knowledge Records/shared/architecture-operations/8e63f444f460f65f26a4896810c225312571b2c980e762dc381b448bb8eeec37.json",
+      "revision": 127,
+      "previousDigest": "998aea3fc001f67bc99d001bb13d7f0df94d110c1ad15350034d9039ae2dca69",
+      "digest": "8e63f444f460f65f26a4896810c225312571b2c980e762dc381b448bb8eeec37",
+      "delivery": "Data Doc/GOAL_003_MODULAR_V4/P05_architecture-operations_DELIVERY.json",
+      "check": "Data Doc/GOAL_003_MODULAR_V4/P05_architecture-operations_CHECK_EVIDENCE.json",
+      "checkHash": "916ff9f0d1d27b12784a91f455cfc70ae5813df728e6fbb6c402d65a793fe6f7",
+      "sourceFingerprint": "85ddcf7cc6811c6cbf838a9c73a14629f7554d37a987a71e2e943f3590ad6407",
+      "status": "passed",
+      "testPass": 85,
+      "testFail": 0
+    },
+    {
+      "record": "Data Doc/Knowledge Records/shared/deterministic-efficiency/bdb0a1801e086e7af555bc034014301a5b1c8ae09cb14e7bf3961460006622b0.json",
+      "revision": 155,
+      "previousDigest": "dc8e1b6f94c28bc45380271092ed99fd3b8d54096d8356933d891e4ecb5f0388",
+      "digest": "bdb0a1801e086e7af555bc034014301a5b1c8ae09cb14e7bf3961460006622b0",
+      "delivery": "Data Doc/GOAL_003_MODULAR_V4/P05_deterministic-efficiency_DELIVERY.json",
+      "check": "Data Doc/GOAL_003_MODULAR_V4/P05_deterministic-efficiency_CHECK_EVIDENCE.json",
+      "checkHash": "438c9db50681a2ef5b25427e6c7931bd43fb78b115defa12e5f625ee26f8ccd9",
+      "sourceFingerprint": "ab3b658b6faf331101a37b37f3b814ebda034dd8e41ef07e48e786c0646bb31d",
+      "status": "passed",
+      "testPass": 85,
+      "testFail": 0
+    },
+    {
+      "record": "Data Doc/Knowledge Records/shared/structural-diff/b664936f75e6db76b9765c9f3bb18ae60212dbe4a899d551ac2eac2292d69d8f.json",
+      "revision": 102,
+      "previousDigest": "3749e485c4d6a6b542da06d088891a9d6a164e35e9cade8add3acf0a47ff2517",
+      "digest": "b664936f75e6db76b9765c9f3bb18ae60212dbe4a899d551ac2eac2292d69d8f",
+      "delivery": "Data Doc/GOAL_003_MODULAR_V4/P05_structural-diff_DELIVERY.json",
+      "check": "Data Doc/GOAL_003_MODULAR_V4/P05_structural-diff_CHECK_EVIDENCE.json",
+      "checkHash": "120bfb71a26781d559da146da0aea8821ce198d1c957c3d2768cc262413dfa87",
+      "sourceFingerprint": "62ca533f37edf897260a59dcc73329aead5e989c0ce73e4cd0931f6d1f4b02d3",
+      "status": "passed",
+      "testPass": 85,
+      "testFail": 0
+    },
+    {
+      "record": "Data Doc/Knowledge Records/shared/product-registry-health/f4a2a25947018f559b37dde8b9b84ce5186bf2b91e6e50588d2f4a25ab79d353.json",
+      "revision": 19,
+      "previousDigest": "9453cb07e827345c6d40efbe43f94735aa5b61a76eca99db6e323d03131e510b",
+      "digest": "f4a2a25947018f559b37dde8b9b84ce5186bf2b91e6e50588d2f4a25ab79d353",
+      "delivery": "Data Doc/GOAL_003_MODULAR_V4/P05_product-registry-health_DELIVERY.json",
+      "check": "Data Doc/GOAL_003_MODULAR_V4/P05_product-registry-health_CHECK_EVIDENCE.json",
+      "checkHash": "65c6756832cb4ac23875e82dfcb9b8a5130ffde575add1dfa04142d65b8c6d19",
+      "sourceFingerprint": "83b43829cfcb70d0253eefd84086461529ef1e5b01c402e4918484a3905d32e5",
+      "status": "passed",
+      "testPass": 85,
+      "testFail": 0
+    }
+  ],
+  "reviewPlan": {
+    "schemaVersion": 1,
+    "operation": "knowledge-review-plan",
+    "readOnly": true,
+    "summary": {
+      "current": 21,
+      "stale": 8,
+      "sourceReferences": 11,
+      "uniqueReviewGroups": 5,
+      "avoidedRepeatedSourceReviews": 6,
+      "unavailableGroups": 0
+    },
+    "groups": [
+      {
+        "id": "dd8a2177fbffd898246708a9b59f8e3cd1fcf0f9722f36532e5dd84f9da21fd8",
+        "path": "packages/orbit-core/src/execution/context-bridge-mcp.ts",
+        "expectedHash": "b8c8ed4b3c8129716395e56cc94ba50bc3ff1a0d04002156c8791b1d65de0405",
+        "observedHash": "f90bc15c0621cb1aa9e853499309445a23b3fcf3c2f2c69b9afb73728f7fe937",
+        "status": "changed",
+        "records": [
+          "dev/forge-codex-mcp-execution",
+          "dev/functional-catalog",
+          "prod/functional-catalog",
+          "shared/context-governance"
+        ]
+      },
+      {
+        "id": "35f86f4d7f92cf285b5de55b0269ee9482ce4139a48ca86cdbb78b876b6b8f57",
+        "path": "packages/orbit-core/scaffold/product-manifest.json",
+        "expectedHash": "486a4d5c83a996acbf8fa89e2572f5a1b9a1aa5f716b815efcfcd6cb101740c0",
+        "observedHash": "bbd128fc6db0f1a9f2ea94ececb691d5bd9edc3dc472ff2aac49eec0718c0a3d",
+        "status": "changed",
+        "records": [
+          "shared/architecture-registry-and-scaffold",
+          "shared/scaffold-inventory",
+          "shared/semantic-retrieval-and-dsr-telemetry"
+        ]
+      },
+      {
+        "id": "2f3b5e28ae25c03769ce587bdd74a7ef041ee63fba6955787021a7404f6f6a25",
+        "path": "tools/orbit/architecture-observation.mjs",
+        "expectedHash": "3b6573556a29dde09d6fb2acf97aa6254241bcb087a60cbe5f51d0edf73cf768",
+        "observedHash": "a9448128548dfe462193e469adfe83433843916c4f65e65a8db4b7471b21eb42",
+        "status": "changed",
+        "records": [
+          "dev/functional-catalog",
+          "prod/functional-catalog"
+        ]
+      },
+      {
+        "id": "dfb524f71d2db1a75a0b5cc241a988fb2aca2ca6a16d7ca7b93dd437c7070001",
+        "path": "README.md",
+        "expectedHash": "9140229529d1cc50509da206929809fad71c848e81849fb515129c5e91f3b039",
+        "observedHash": "99313695da41da13c522754181d3b8e26c5f408102dc4179df8a286c854f6df3",
+        "status": "changed",
+        "records": [
+          "shared/knowledge-reconciliation"
+        ]
+      },
+      {
+        "id": "ed4e58617279309cce9229f520d6774e132a550489d8059ea704d2ce8c6bd050",
+        "path": "tools/orbit/diff-module-targets.mjs",
+        "expectedHash": "e99a5baefeb30f88dd659ec47a9563137f2e734725136677efba1821349e1a69",
+        "observedHash": "0d2b629f03e0d9df238a239bb25bb165dc2ddbbc7949147871ed7e414cceb5df",
+        "status": "changed",
+        "records": [
+          "prod/functional-catalog"
+        ]
+      }
+    ],
+    "records": [
+      {
+        "reference": "dev/forge-codex-mcp-execution",
+        "revision": 57,
+        "digest": "a95cb7047d68db3e4515423cfabed891e62908e76b2853da7f5158631ee9025b",
+        "path": "Data Doc/Knowledge Records/dev/forge-codex-mcp-execution/a95cb7047d68db3e4515423cfabed891e62908e76b2853da7f5158631ee9025b.json",
+        "groups": [
+          "dd8a2177fbffd898246708a9b59f8e3cd1fcf0f9722f36532e5dd84f9da21fd8"
+        ]
+      },
+      {
+        "reference": "dev/functional-catalog",
+        "revision": 122,
+        "digest": "0be0539ea7ce86318175129a8afce3634f911d6775cb9e9f771514ef41b1f780",
+        "path": "Data Doc/Knowledge Records/dev/functional-catalog/0be0539ea7ce86318175129a8afce3634f911d6775cb9e9f771514ef41b1f780.json",
+        "groups": [
+          "2f3b5e28ae25c03769ce587bdd74a7ef041ee63fba6955787021a7404f6f6a25",
+          "dd8a2177fbffd898246708a9b59f8e3cd1fcf0f9722f36532e5dd84f9da21fd8"
+        ]
+      },
+      {
+        "reference": "prod/functional-catalog",
+        "revision": 127,
+        "digest": "18be7361aff2426123a88aba09dd5b4e10167f1ccb040704bf2270aa26d6bad9",
+        "path": "Data Doc/Knowledge Records/prod/functional-catalog/18be7361aff2426123a88aba09dd5b4e10167f1ccb040704bf2270aa26d6bad9.json",
+        "groups": [
+          "2f3b5e28ae25c03769ce587bdd74a7ef041ee63fba6955787021a7404f6f6a25",
+          "dd8a2177fbffd898246708a9b59f8e3cd1fcf0f9722f36532e5dd84f9da21fd8",
+          "ed4e58617279309cce9229f520d6774e132a550489d8059ea704d2ce8c6bd050"
+        ]
+      },
+      {
+        "reference": "shared/architecture-registry-and-scaffold",
+        "revision": 134,
+        "digest": "94a012e658e768df2887bb6c06038fd438dd414f4baf5de1505ef77c54d397f8",
+        "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/94a012e658e768df2887bb6c06038fd438dd414f4baf5de1505ef77c54d397f8.json",
+        "groups": [
+          "35f86f4d7f92cf285b5de55b0269ee9482ce4139a48ca86cdbb78b876b6b8f57"
+        ]
+      },
+      {
+        "reference": "shared/context-governance",
+        "revision": 58,
+        "digest": "d8eb590df069a36539b4e2b57aa4ba4d1fbf1b3b7fbdeea375839d22345faf19",
+        "path": "Data Doc/Knowledge Records/shared/context-governance/d8eb590df069a36539b4e2b57aa4ba4d1fbf1b3b7fbdeea375839d22345faf19.json",
+        "groups": [
+          "dd8a2177fbffd898246708a9b59f8e3cd1fcf0f9722f36532e5dd84f9da21fd8"
+        ]
+      },
+      {
+        "reference": "shared/knowledge-reconciliation",
+        "revision": 97,
+        "digest": "4c32ffa964eab352d5838b8d217e5030f3467d2c4fb18514a914e9fcf9a612f5",
+        "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/4c32ffa964eab352d5838b8d217e5030f3467d2c4fb18514a914e9fcf9a612f5.json",
+        "groups": [
+          "dfb524f71d2db1a75a0b5cc241a988fb2aca2ca6a16d7ca7b93dd437c7070001"
+        ]
+      },
+      {
+        "reference": "shared/scaffold-inventory",
+        "revision": 94,
+        "digest": "0dd7af4ff3d88f2c1dad066f5d1285643982854edc9c850c625e611c888e9844",
+        "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/0dd7af4ff3d88f2c1dad066f5d1285643982854edc9c850c625e611c888e9844.json",
+        "groups": [
+          "35f86f4d7f92cf285b5de55b0269ee9482ce4139a48ca86cdbb78b876b6b8f57"
+        ]
+      },
+      {
+        "reference": "shared/semantic-retrieval-and-dsr-telemetry",
+        "revision": 119,
+        "digest": "fcc545d753a27d6d615df1de043ca8307d881449ec9c49d2bd83c1bf0a4ee5f5",
+        "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/fcc545d753a27d6d615df1de043ca8307d881449ec9c49d2bd83c1bf0a4ee5f5.json",
+        "groups": [
+          "35f86f4d7f92cf285b5de55b0269ee9482ce4139a48ca86cdbb78b876b6b8f57"
+        ]
+      }
+    ],
+    "groupsTruncated": false,
+    "recordsTruncated": false,
+    "limitations": [
+      "groups identify equivalent source changes; each affected knowledge record still requires review",
+      "missing or unavailable sources do not authorize reconciliation"
+    ],
+    "scope": "all",
+    "observations": {
+      "sourceChecks": 2167,
+      "uniqueSourceObservations": 677,
+      "reusedSourceObservations": 1490,
+      "scopeRejected": 0
+    }
+  }
+}

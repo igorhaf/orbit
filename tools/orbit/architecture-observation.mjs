@@ -127,7 +127,15 @@ export function impactObservation(result) {
     Object.assign(counters,{changedSymbols:summary?.changedSymbols??null,contractChanges:summary?.contractChanges??null,implementationChanges:summary?.implementationChanges??null,structuralUnavailable:summary?.unavailableFiles??null,changedMigrations:summary?.migrations??null,projectedFiles:result.projectedFiles.length,unitTests:result.testSelection.unit.length,integrationTests:result.testSelection.integration.length,browserTests:result.testSelection.browser.length,toolingTests:result.testSelection.tooling.length});
   }
   const behavior=structural?.summary?.behaviorCategories;
-  if(behavior)Object.assign(counters,{classifiedBehaviorChanges:structural.summary.behavioralChanges,unclassifiedBehaviorChanges:structural.summary.behaviorUnclassified,conditionChanges:behavior.conditions,returnChanges:behavior.returns,errorHandlingChanges:behavior.errors,callChanges:behavior.calls,assignmentChanges:behavior.assignments,asyncControlChanges:behavior.asyncControl});
+  if(behavior){
+    // Forge's existing counters partition implementation changes. Effects of
+    // signature-only changes remain in the full structural result and its
+    // semantic review, but cannot be added to this older implementation count.
+    const implementations=Array.isArray(structural.files)?structural.files.flatMap(file=>file.symbols??[]).filter(symbol=>symbol.implementationChanged):null;
+    const count=category=>implementations?implementations.filter(symbol=>symbol.behavior.some(change=>change.category===category)).length:behavior[category];
+    const classified=implementations?implementations.filter(symbol=>symbol.behavior.length>0).length:structural.summary.behavioralChanges;
+    Object.assign(counters,{classifiedBehaviorChanges:classified,unclassifiedBehaviorChanges:implementations?implementations.length-classified:structural.summary.behaviorUnclassified,conditionChanges:count('conditions'),returnChanges:count('returns'),errorHandlingChanges:count('errors'),callChanges:count('calls'),assignmentChanges:count('assignments'),asyncControlChanges:count('asyncControl')});
+  }
   const semantic=structural?.summary?.semanticAnalysis;
   if(semantic)Object.assign(counters,{semanticResolvedSymbols:semantic.proved,semanticEquivalentSymbols:semantic.equivalent,semanticChangedSymbols:semantic.proved-semantic.equivalent,semanticReviewRequired:semantic.reviewRequired,semanticGuardProofs:semantic.guardProofs,semanticPartitionCases:semantic.partitionCases,semanticEvaluatedCases:semantic.evaluatedCases,semanticReviewGroups:semantic.reviewGroups,semanticAvoidedReviews:semantic.avoidedReviews,structuralPairsParsed:semantic.parsedPairs,structuralPairsReused:semantic.reusedPairs});
   const relocationCounters=semantic&&boundedResource(semantic.relocationGroups)&&boundedResource(semantic.relocationReviewSites)
@@ -145,7 +153,7 @@ export function impactObservation(result) {
       semanticModuleReexportLimitedSites:target.reexportLimitedSites,semanticModuleChangedOriginAliases:target.changedOriginAliases,
       semanticModuleReexportTargetsRead:target.reexportTargetsRead,
     }),
-    semanticModuleAliases:target.relativeAliases,semanticModuleSites:target.sourceSites+target.destinationSites,
+    semanticModuleAliases:target.identicalContentAliases+target.changedContentAliases+target.mixedContentAliases+target.unresolvedAliases,semanticModuleSites:target.sourceSites+target.destinationSites,
     semanticModuleResolvedSites:target.resolvedSites,semanticModuleAmbiguousSites:target.ambiguousSites,semanticModuleUnavailableSites:target.unavailableSites,semanticModuleLimitedSites:target.limitedSites,
     semanticModuleDirectExportSites:target.directExportSites,semanticModuleUnconfirmedExportSites:target.unconfirmedExportSites,
     semanticModuleIdenticalAliases:target.identicalContentAliases,semanticModuleChangedAliases:target.changedContentAliases,semanticModuleMixedAliases:target.mixedContentAliases,semanticModuleUnresolvedAliases:target.unresolvedAliases,

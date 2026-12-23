@@ -1,0 +1,888 @@
+{
+  "schema": 1,
+  "milestone": "g003-v4-p05-architecture-operations",
+  "runtime": "shared",
+  "mode": "implementation",
+  "createdAt": "2026-12-23T19:45:21.296Z",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Reconciliar exclusivamente as fontes DA e telemetria revisadas em P05, preservando a cadeia KR.",
+      "status": "evidenced",
+      "evidence": [
+        {
+          "path": "packages/orbit-cards/src/card-type-policy.ts",
+          "hash": "49332f79fe7406bf57c5373d891932b170da35aea72c9565aa96f6da8c22406d",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.483Z"
+        },
+        {
+          "path": "packages/orbit-cards/src/card-types-host.ts",
+          "hash": "67085d7177b24c2e87eb4f7c3cab2f9c0df482cdcbc7efce15627f2e4e2a2072",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.512Z"
+        },
+        {
+          "path": "packages/orbit-cards/src/card-types.controller.ts",
+          "hash": "54ae3e255cedd5ac40b6394e25f06797805d6b707f6680f5535adbdcf1418a2e",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.513Z"
+        },
+        {
+          "path": "packages/orbit-cards/src/cards-update.ts",
+          "hash": "690c7229f092103cc512db78002da65560c51915c892199de482a60957d50907",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.514Z"
+        },
+        {
+          "path": "packages/orbit-cards/src/workspace-reconciliation-label-policy.ts",
+          "hash": "362dcf69e61403e5078a1266d6a77b16f2572a25a81e874b39beb476284f304e",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.515Z"
+        },
+        {
+          "path": "packages/orbit-cards/src/workspace-reconciliation-labels.ts",
+          "hash": "f7f2fabf98c80dc81adea2c8b032aa987c5d8dc4f03b1900b7f13f39d39c12db",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.517Z"
+        },
+        {
+          "path": "packages/orbit-core/src/adapters/execution-secret-redaction.ts",
+          "hash": "53160ea7fd7a48e271b1b44cf3df6e60cb953e236ba76c2c0ecfc81b4c649aa0",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.518Z"
+        },
+        {
+          "path": "packages/orbit-core/src/application/access-administration.ts",
+          "hash": "4b5ebcf80930bd46a7e41a3e06b333b12110b0569ae64ed9a04d1ab4232d12a5",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.519Z"
+        },
+        {
+          "path": "packages/orbit-core/src/application/board-membership.ts",
+          "hash": "2a9a0840735b56281bd0fbe0a2c610e63f9a33baea5ae3d942235a5146900d20",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.520Z"
+        },
+        {
+          "path": "packages/orbit-core/src/application/board-views.ts",
+          "hash": "26ab6ca87d8b41d8d805adf35356edf1e5709740f666698b384e208c870c0bd0",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.522Z"
+        },
+        {
+          "path": "packages/orbit-core/src/application/editorial-plugin-setting.ts",
+          "hash": "e2a8729eeefc661f3f5389475d224bbf9723ded1f879b102add073ea1be7203a",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.523Z"
+        },
+        {
+          "path": "packages/orbit-core/src/application/external-integration-authorization.ts",
+          "hash": "2315207f4e8fcd9f0d278f6336a99f1f7163135977a5331cd039203337691bce",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.524Z"
+        },
+        {
+          "path": "packages/orbit-core/src/application/knowledge-vector-ranking.ts",
+          "hash": "516140b054bbc6fdb72bdd0609b5d3917ef0b19b31b7001b3cdd55fac5e5166a",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.525Z"
+        },
+        {
+          "path": "packages/orbit-core/src/application/labels.ts",
+          "hash": "1a63efc186b5ea6d168e2f6f53594a9e79bb80fe93553f6ed0a2b5b2287734b8",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.526Z"
+        },
+        {
+          "path": "packages/orbit-core/src/application/notification-delivery.ts",
+          "hash": "301f90b8205cc9f0b4d48c19310e8db40542ed8589032c9f32f9d500077c8708",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.527Z"
+        },
+        {
+          "path": "packages/orbit-core/src/application/plugin-lifecycle.ts",
+          "hash": "1e5d3850d9ee613f0bb6f238248b918c29b499a89108ceb675c2b43c76e297ad",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.528Z"
+        },
+        {
+          "path": "packages/orbit-core/src/application/plugin-settings.ts",
+          "hash": "a5a4fa730fa0c348c334b6ca1152efc13f8900bf4a4dda42eecb25eb9b6ccceb",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.529Z"
+        },
+        {
+          "path": "packages/orbit-core/src/application/queue-management.ts",
+          "hash": "2f96b691dbe8ee16b9932c12c43a63120aba87b8beb94f8a450c1d1b22286a99",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.530Z"
+        },
+        {
+          "path": "packages/orbit-core/src/application/vault-items.ts",
+          "hash": "263560ca433c502761189c73c5a4f29841afbc16b3162b6b7a95a0f1f146634a",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.531Z"
+        },
+        {
+          "path": "packages/orbit-core/src/dev-watch-core.mjs",
+          "hash": "a008ece5c68b377c3beac5f044a2141d9d558f088725e24df1ec56f2638529e1",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.532Z"
+        },
+        {
+          "path": "packages/orbit-core/src/domain/board-sharing.ts",
+          "hash": "460c63fa6daba1ec9cfdb4ac80599a0a8acdce765ce33fec59e6a5e31044a767",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.533Z"
+        },
+        {
+          "path": "packages/orbit-core/src/domain/browser-resource-observation.ts",
+          "hash": "89ae7b8d046d1aa72a63a2329fa7eba89dd1dc8867fa0d880d18b7567efc0b7c",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.534Z"
+        },
+        {
+          "path": "packages/orbit-core/src/domain/execution-resource-policy.ts",
+          "hash": "f35b12f4717e263ae698fd003511faa23c169112c880593fc2e1af67ce132391",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.535Z"
+        },
+        {
+          "path": "packages/orbit-core/src/domain/knowledge-ranking.ts",
+          "hash": "9c1ef4ce6f7c624bfefc279b097584037ca0b6b6360005f077dd3ee3280f9b1f",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.536Z"
+        },
+        {
+          "path": "packages/orbit-core/src/domain/plugin-installation-policy.ts",
+          "hash": "87f835de0e6fa704bdbcf5609e983c24aa8d105e25210ce9295d2807ba8a9261",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.537Z"
+        },
+        {
+          "path": "packages/orbit-core/src/domain/record-rules.ts",
+          "hash": "e649bdbe3a95c4455b4fc768d6e734bbe1cf64d5f0c866c659326d8419765d26",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.539Z"
+        },
+        {
+          "path": "packages/orbit-core/src/domain/validation-summary.ts",
+          "hash": "b45595a628dc54ffa528ff9ef3634407629ff70562db7feddfdcabd901111617",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.540Z"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/context-compactor.ts",
+          "hash": "5b72452424e115c05ced2f789bd31ec556b3909cc0677f0a64421dc8aa39235a",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.541Z"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
+          "hash": "3ddd9057c73a7234b020abb8a3d52da3b718f2db4e14e98351f4577b79f30b97",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.542Z"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/process-resource-contract.ts",
+          "hash": "d3f5c3e26324fe335ed38124fdd8abbfb910df72c70721923cce44fff73ebe42",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.543Z"
+        },
+        {
+          "path": "packages/orbit-core/src/execution/provider-process.ts",
+          "hash": "7af2d481bf1384b842c2bb4b260c4d70925ef2fcf4e90e7635034fbff676780d",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.544Z"
+        },
+        {
+          "path": "packages/orbit-core/src/infrastructure/access-administration-store.ts",
+          "hash": "620fc56ea077e6eb7241e2ef0642e5af965a3bf9f50c8fc30cd7889d4823f7ae",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.545Z"
+        },
+        {
+          "path": "packages/orbit-core/src/infrastructure/board-membership-store.ts",
+          "hash": "43d455db2cc8247ce5773e18ba781a314df716418749d9e4444b2a108240292a",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.546Z"
+        },
+        {
+          "path": "packages/orbit-core/src/infrastructure/board-view-store.ts",
+          "hash": "18d4601db169162da67a98f9e8258eb0a07a430f02cfa7f99b356260ad2aad98",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.547Z"
+        },
+        {
+          "path": "packages/orbit-core/src/infrastructure/context-operation-observations.ts",
+          "hash": "d81406bc37176f8997905d97806e876187fad0121abb38510483d6929635807a",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.556Z"
+        },
+        {
+          "path": "packages/orbit-core/src/infrastructure/execution-resource-files.ts",
+          "hash": "71dad10d1bc55870787b0fec13eb0ef1ee5c914fa82b7d10390272a2ced355b6",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.558Z"
+        },
+        {
+          "path": "packages/orbit-core/src/infrastructure/interactive-process-resources.ts",
+          "hash": "d867e555f64e30cf139876f6e634650d9f9000008a528533b70ef984d6594ee8",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.559Z"
+        },
+        {
+          "path": "packages/orbit-core/src/infrastructure/knowledge-vector-index.ts",
+          "hash": "479a3abbdde32be6b62d306f99a7bf04d87b203fd36c240fd27d2fe1068231e5",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.560Z"
+        },
+        {
+          "path": "packages/orbit-core/src/infrastructure/label-store.ts",
+          "hash": "6a05df5da94fddfde581bd0809e4bfff304440052661267f79ce91f1771704d8",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.561Z"
+        },
+        {
+          "path": "packages/orbit-core/src/infrastructure/plugin-lifecycle-store.ts",
+          "hash": "6cb32bdb66f67cd0e034d3a9d60420e524e5176a622043a40fef61c74857fb64",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.562Z"
+        },
+        {
+          "path": "packages/orbit-core/src/infrastructure/plugin-operation-observations.ts",
+          "hash": "5a5a4d5e08c50fe098164218f7f68fc721b88eed0d01baed770f3ecf3cbb9a29",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.563Z"
+        },
+        {
+          "path": "packages/orbit-core/src/infrastructure/queue-store.ts",
+          "hash": "67e3c281e773cd3e23e696350b800ce35b6ea187d0075dce8a8984cee2cde9ab",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.564Z"
+        },
+        {
+          "path": "packages/orbit-core/src/infrastructure/vault-item-store.ts",
+          "hash": "c5644aaee51b7a7b990ad4ae0e1317264f3c1bbcdb8a15099114aa7fd76a2d61",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.565Z"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/integration-observation.ts",
+          "hash": "4f605a311e90cd68a48d52a865132560b7cf20047bef886ffdcf7bbfe40643bf",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.566Z"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/records/rules.ts",
+          "hash": "5e3c59e97284ef00e72b3d3c9dfcf3d14ef14a6319915fa1c8793934ca199234",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.567Z"
+        },
+        {
+          "path": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+          "hash": "3322321572a2075f63493b89fc69c596b0c9042935616245495e958bc654f3ad",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.568Z"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/access-administration.ts",
+          "hash": "8987cbbfedcd8c51c3f2da858dfac1174a4394922bcc8fcb621e9a9aaf115a17",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.570Z"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/board-membership.ts",
+          "hash": "a9763eedbef158f8e7205a3a580e504108d1b80f8b4edc8c5246bfce7d1ae333",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.571Z"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/board-views.ts",
+          "hash": "96a39e4b8d2e78b6e88e674baea2a74f268ead2dda3f1115de4ab72a2179118c",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.572Z"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/context-operation-observer.ts",
+          "hash": "620e2bce4390db16c8238b9a4b59d59edf1ebd01d262e5cf1cb821d18d6d2a5b",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.574Z"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/editorial-plugin-settings.ts",
+          "hash": "dd8fa2bda93b1cc83eed45e3457348811d91e2b1db14758c3a9a6dd90135377f",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.575Z"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/execution-context-host.ts",
+          "hash": "43e1c5ecfdcdaf62d281cfef823ac6bd53c1fe7dc7c3fe32d22c2008356f2837",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.576Z"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/execution-resource-security.ts",
+          "hash": "d5ccdfca85fd1c2a762cbecf3eb1828bc6eeb27b803170acf44b4fbaeb3d701b",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.577Z"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/external-integration.ts",
+          "hash": "d170ec717211cdf164dd39f6edbb1752f38b5bbfbc9b5559cb207f1f09538fc6",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.578Z"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/knowledge-vector-index.ts",
+          "hash": "9ae85d8b401711a1a79674db043773996b2f634ddf565665fce187a5b0713a50",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.579Z"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/labels.ts",
+          "hash": "5d198193c7319378264e5d9eb5b9dbffd0959b067f7d81ade2f8851e491d2a0d",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.580Z"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/notification-delivery.ts",
+          "hash": "5bf07aa3a0a1ba92f7a6b5a287ce9ea5f14d97f60a3e4fc7c98c127ceeae139c",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.582Z"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/plugin-lifecycle.ts",
+          "hash": "1a0efe5af4a97e862d42ecfb6357ef71fe3e4064b5f635dfc6a4798560bada6f",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.583Z"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/provider-process-observation.ts",
+          "hash": "e3a6ecec6c604f8b5d34ce362c6beba328cfd247a78f079d6daacd1f96070ed4",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.584Z"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/queue-management.ts",
+          "hash": "410e27bde863fe5c60e5b38c01ba440175366b836cf91b632093efde9d73af9e",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.586Z"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/vault-items.ts",
+          "hash": "7040daf80daec7eecb1a703d3847486cea378f4fd7f852c7160b154ddb4076a5",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.587Z"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/webhook-delivery.ts",
+          "hash": "cde6154a17bba858079d6631947c7f64d9442c98f0591c2e03b1f1a1aaba222f",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.589Z"
+        },
+        {
+          "path": "packages/orbit-core/src/ports/workspace-write-lease.ts",
+          "hash": "8e46378c74c1d6fe5dfd89f88ad0205a5c8902b280e3e238ab1963f91e9af5ac",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.590Z"
+        },
+        {
+          "path": "packages/orbit-observability/sql/migrations/334_context_operation_observations.sql",
+          "hash": "42878581afa9d2866086da5e8c399b4d41b65b9615d857882af721d818690a64",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.591Z"
+        },
+        {
+          "path": "packages/orbit-observability/sql/migrations/335_plugin_operation_observations.sql",
+          "hash": "af8ebb525ffb5f2eb6cc72f0c00979490267b050f69be50b9c7b176cd7c787df",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.592Z"
+        },
+        {
+          "path": "packages/orbit-observability/sql/migrations/336_provider_process_observations.sql",
+          "hash": "360b53cbba9fd32159054c08f38bee37b37576369270683bc02575cf849a6028",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.593Z"
+        },
+        {
+          "path": "packages/orbit-observability/sql/migrations/337_interactive_provider_resources.sql",
+          "hash": "13816ffe30e24ec052bef256070e231913109fa0aad7148a8bda18392ee9647b",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.594Z"
+        },
+        {
+          "path": "packages/orbit-observability/sql/migrations/338_browser_resource_observations.sql",
+          "hash": "793faac880e3d7e7b8b74555fd8d153650892152a37408cb00590cc5d4d43cb7",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.596Z"
+        },
+        {
+          "path": "packages/orbit-observability/sql/migrations/339_olx_session_observations.sql",
+          "hash": "33b991e580fabc90dc0483f533afd7b1e77f907a50d274032bbdf5ffb31d4c8c",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.597Z"
+        },
+        {
+          "path": "packages/orbit-observability/sql/migrations/340_integration_provider_coverage.sql",
+          "hash": "f4470c647444ebdf400a581cd2a18d308b5ff67291cc6fc7cba36592f77d3f71",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.598Z"
+        },
+        {
+          "path": "packages/orbit-observability/sql/migrations/341_additional_provider_observations.sql",
+          "hash": "4d237a8208ad508db60a64f7129295701e18a8ad91f7fb653789409f4d2397df",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.599Z"
+        },
+        {
+          "path": "packages/orbit-observability/sql/migrations/342_semantic_gateway_observations.sql",
+          "hash": "b6bdd23c418238ae7b1d4d8e9fdc31d3b1b456e8f40c1ba726cc44327f5836f8",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.600Z"
+        },
+        {
+          "path": "packages/orbit-observability/src/browser-resource-meter.ts",
+          "hash": "2e0a3db67b03d7d866678d5d8bf2a8f28a1d2b54a4778e705a9e6a7b2994714c",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.601Z"
+        },
+        {
+          "path": "packages/orbit-observability/src/component-evidence.ts",
+          "hash": "52bbac0d3271183d9962020873b78d84a4b762435dd6c6e362769c195635a805",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.603Z"
+        },
+        {
+          "path": "packages/orbit-observability/src/contract.ts",
+          "hash": "72aceaef6792dd363c11a3410948408113dce67f7e1c52315638509f401bb679",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.604Z"
+        },
+        {
+          "path": "packages/orbit-observability/src/integration-loss-journal.ts",
+          "hash": "e3bd796072aa3a16faa1b82f05e7eaa650a98771c999cb46605e83c38faed504",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.605Z"
+        },
+        {
+          "path": "packages/orbit-observability/src/integration-observation-collector.ts",
+          "hash": "670c58dac2dbdbec223175b97469cbe66eaf617d2667db1bba1f0100d46b4de8",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.606Z"
+        },
+        {
+          "path": "packages/orbit-observability/src/runtime-resource-history.ts",
+          "hash": "1d4a803ad328d194bec97a3161dc8e37c2650a505791d3b64d9b34ccc8a57a86",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.608Z"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+          "hash": "e24a19eac519824a88c5952f5e19e7aba08ae0fe84de860ecc90f21978add463",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.609Z"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-configuration.ts",
+          "hash": "059e7313968ee503788ae6c41ad41fad5669dc623fa5f99df77091dfd8128b8a",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.610Z"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-context.ts",
+          "hash": "3a5d4af636cb9621da780fcd8701130dea70faf94a8a75b65bc2df0ce037ba21",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.611Z"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-queue.ts",
+          "hash": "ce32dfba121cfe16d3f5e0c784dff3022072660b12a74fa0c018e731bb1de393",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.612Z"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-run-port.ts",
+          "hash": "cbc8e7c178240b5386a3ccf4b6dde82bf54a2c13e82562ef6f990e92101fd701",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.613Z"
+        },
+        {
+          "path": "packages/orbit-prompts/src/card-prompt-run-repository.ts",
+          "hash": "c3a176509590b6d89afea3554b14dd9ed5894467d1912f17531d42072d14c674",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.615Z"
+        },
+        {
+          "path": "packages/orbit-ui/src/lib/api-contract.ts",
+          "hash": "2fd0d33b45a7e2124f529274edcf2a21878c288361479d7799225b12242f860e",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.616Z"
+        },
+        {
+          "path": "tools/orbit/architecture-observation.mjs",
+          "hash": "a9448128548dfe462193e469adfe83433843916c4f65e65a8db4b7471b21eb42",
+          "note": "Fonte P05 revisada; fixtures DA e telemetria aprovadas.",
+          "recordedAt": "2026-12-23T19:45:26.617Z"
+        },
+        {
+          "path": "tools/orbit/architecture-observation.test.mjs",
+          "hash": "e477f3d6fe2676939e3922496aca0ac564ea9cb37da72315f70fae2f07994a48",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.618Z"
+        },
+        {
+          "path": "tools/orbit/architecture/component-metadata.mjs",
+          "hash": "fa5f9991f7d22a12efdb628ca4a11b8eaea940b35f81e83c0c9619a7e0994a3f",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.619Z"
+        },
+        {
+          "path": "tools/orbit/architecture/registry.mjs",
+          "hash": "87961fd9ce846bd2df27e77851f2c2766ad10dc3aae4d0ac4af5dd5f8df19dee",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.621Z"
+        },
+        {
+          "path": "tools/orbit/catalog.mjs",
+          "hash": "8604846d8eab706355badb30fdb4e53e87929b21a94476212fd603cf577dc299",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.622Z"
+        },
+        {
+          "path": "tools/orbit/cli.mjs",
+          "hash": "c3230031a01c6673dec1c2f6bce0fa3fc896455a97715a6b3cf7af31341facd0",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.623Z"
+        },
+        {
+          "path": "tools/orbit/dependency-cycles.mjs",
+          "hash": "e544bc13f10adaa14a1e7749665d83c81871189b607c15b83ee692fc25908a58",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.625Z"
+        },
+        {
+          "path": "tools/orbit/diff-analysis.mjs",
+          "hash": "d41882a59108460b050efaa35f99e605625190943c43806003e6fdf464ba83f0",
+          "note": "Fonte P05 revisada; fixtures DA e telemetria aprovadas.",
+          "recordedAt": "2026-12-23T19:45:26.626Z"
+        },
+        {
+          "path": "tools/orbit/dsr-telemetry.mjs",
+          "hash": "455b3bc3564c3a31d6b30fefca103ace4ebfc740762546e635c915222286cd75",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.627Z"
+        },
+        {
+          "path": "tools/orbit/knowledge.mjs",
+          "hash": "06eafe72d2bb8532421b7b5aaf96eda57e1580cba9721502bf479ac0fd826b94",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.629Z"
+        },
+        {
+          "path": "tools/orbit/planning-map.mjs",
+          "hash": "ad88bb4f6e5a4ecd8bcf3917ed2acc84c71b2b290ec43fe0a7854315b649b6ea",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.630Z"
+        },
+        {
+          "path": "tools/orbit/plugin-state.mjs",
+          "hash": "34c02ff2b94cdb21e1f296a5b604d1a735dae4eabcb77563afe97a57f2decc69",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.631Z"
+        },
+        {
+          "path": "tools/orbit/predicate-diff.mjs",
+          "hash": "aa62fcf07e353d821e110950a35eab706e5f056c10a83c935ef39b6a0356e383",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.632Z"
+        },
+        {
+          "path": "tools/orbit/preflight.mjs",
+          "hash": "b91258f9b2f473f188f771e734ca902dfb75d6f5de579407171aed2df6f19754",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.633Z"
+        },
+        {
+          "path": "Data Doc/GOAL_001_ASSISTED_BINDINGS_ACTIVATION.json",
+          "hash": "73490a8b08c5794b2f3800f2561ff0d9d17caf86d1cdcc9d204f29b3477a5b8c",
+          "note": "Referência histórica com hash idêntico.",
+          "recordedAt": "2026-12-23T19:45:26.635Z"
+        }
+      ]
+    }
+  ],
+  "acceptance": [
+    "Fixtures atuais DA e telemetria aprovadas, validador Forge local aceita projeção e referências históricas conferidas por hash."
+  ],
+  "changes": [
+    "PSR, DSR, KR, OKE e DA possuem recibos de observação, reconciliação, recuperação ou impacto, conforme a fonte. O Registry atual tem 124 componentes, 246 relações e 25 fluxos, com referências de contratos, versões e histórico; a leitura autenticada verificou as quatro origens operacionais. Relações estruturais e observações de execução possuem evidências distintas. Os dois carregamentos calculados do runtime-health usam declarações compartilhadas com o analisador, com cinco candidatos válidos e zero chamadas observadas sem candidato. São arestas conservadoras de configuração, sem afirmar execução eager. O impacto selecionou runtime-health.test.mjs. O inventário identificou 2.598 de 4.120 nós com responsabilidade, zero ciclos e violações. Duas fontes UI foram revisadas como apresentação e os módulos puros têm diretório de domínio. As fachadas mistas permanecem sob revisão. O Context Compactor preserva material obrigatório e seleções já entregues, preenchendo a capacidade restante com recortes lexicais e ranqueamento semântico autorizado de trechos literais. A prova com modelo local real reduziu um bloco de 955 para 181 bytes estimados; a captura é reaplicada sem novas consultas ao provedor. A telemetria do manifesto persiste oito contadores de volume e método, com escopo filtrado. O requisito 21 foi validado e a cobertura principal avançou para 55/67. Core 1.19.267 separou visualizações de quadros, etiquetas, filas, Cofre e administração de acesso em domínio, aplicação, portas e repositórios PostgreSQL, conservando adaptadores Nest, rotas e mensagens de erro. Quatro bancos descartáveis executaram os cenários de persistência e invariantes. O inventário passou de 74 para 69 grupos e de 241 para 216 ocorrências, sem violações de fronteiras classificadas. Core 1.19.294 separa login social e extensões de cartões em domínio, aplicação, portas, adaptadores, armazenamento e controller. PostgreSQL isolado e replay Git validaram o consumo único de state, compartilhamento da descoberta, vínculo único, preservação de ordem e concorrência em checklists e contextos. Vinte INSERTs de itens, quarenta UPDATEs de reordenação e cinco INSERTs de contextos passaram a um comando por operação. Grupos pendentes passaram de 52 a 49; contratos assinados equivalentes nos quatro runtimes. O Core 1.19.308 separa os adaptadores Google Calendar e Outlook, com projeção transacional de eventos e cartões por fonte. Na repetição local de oito eventos em quatro agendas, os pares de vínculos íntegros passaram de dois para oito. As APIs externas não foram exercitadas.",
+    "O inventário físico acrescenta análise determinística de componentes fortemente conexos e classificação de imports. O grafo observado passou de 23 grupos de ciclos a zero; a revisão explícita de responsabilidades ainda tem 14 dependências canônicas pendentes. O registro arquitetural vincula a nova prova de orçamento aos componentes Forge, TBM, Prompt Engine, Telemetry e OAM; a projeção local de 25 fluxos coincide com a publicada. O Architecture Registry referencia o compilador de prompt compartilhado e a admissão. A prova integrada histórica em PostgreSQL descartável observou a resposta MCP do context.describe e a correlação do run no OAM. O provedor era sintético. O repositório de estado de Prompts foi classificado como infraestrutura. Os gates de ciclos e fronteiras passaram. O registro do Prompt Engine referencia o repositório de execuções e as regras de persistência verificadas. Leitor de política de Bridge fornecido pelo host, com a mesma revalidação de política capturada. Nove grupos canônicos com 45 sites classificados. Gates de ciclos e fronteiras aprovados. Registry relaciona os componentes de execução, Bridge e descoberta aos novos contratos. O gate de fronteiras verifica imports locais que não resolvem nas projeções físicas. Registro arquitetural vincula DA ao broker de ferramentas e agregadores de OAM. DA publica contadores de grupos e ocorrências de relocações, preservando compatibilidade de recibos históricos. Fixtures verificam contadores estruturados e compatibilidade com hosts antigos. Core 1.19.282 separa configuração de ambiente e identidade visual de grupos em domínio, portas, casos de uso, adaptadores e armazenamento. Provas isoladas confirmaram persistência API/web, mascaramento, autorização de grupo, DNS simulado e publicação de domínio verificado. Contratos assinados equivalentes nos quatro hosts; 61 grupos pendentes passaram a 59, sem violações de fronteira ou ciclos. Core 1.19.301 valida a recusa do worker fora do Forge. A versão 1.19.300 separou serviços comuns em portas, aplicação, domínio, controlador e persistência. A execução usa ExecutionFeaturePort. Em PostgreSQL isolado, quatro atribuições Inbox passaram de 16 para 4 instruções e favoritos de quatro para uma atualização. Contratos assinados preservados. Rumo verifica a permissão de leitura uma vez por quadro na mesma solicitação do assistente e recusa a conclusão de tarefa movida de quadro. O Workspace limita a consulta da auditoria ao quadro solicitado e confirma duas capturas antes de enviar o lote ao Forge. Permanecem 25 grupos de fontes por revisar.",
+    "Foram extraídas as portas de persistência, arquivos de backup, revisão editorial e operações de host. A auditoria atual registra zero ciclos e zero violações nos 260 caminhos de responsabilidade explicitamente classificados; o Core bloqueia ambos. Os módulos ainda não classificados são uma limitação registrada. O PSR distingue instalação, ativação, elegibilidade e configuração persistida. O Forge validou e registrou a fase runtime_lifecycle_observed com cinco contadores; o Workspace leu o mesmo resultado federado. Consultas autenticadas confirmaram a disponibilidade de projetos Forge, Workspace e Rumo e o bloqueio do Gastro. As quatro fontes OAM e os runtimes permaneceram alinhados. Observability 1.0.47 confirma relatórios agregados no diário SQLite antes do PostgreSQL, com lotes idempotentes e retenção de 30 dias. Em dois SIGKILL reais, recuperou dois relatórios e três perdas, sem duplicação. O caminho de integração não realiza I/O local. O diário de perdas foi identificado como infraestrutura e os gates de ciclos e fronteiras passaram. O registro arquitetural vincula o novo diário à telemetria existente e a projeção dos 25 fluxos foi verificada. CLI expõe planning-map para auditoria e conciliação idempotente. O registro arquitetural referencia o resolvedor do mapa e o comando determinístico. O caminho aprovado de configuração nativa é reutilizado na inspeção e publicação do mapa. PSR inspeciona o mapa explícito em leitura e diferencia divergência ativa, alias obsoleto e indisponibilidade. Core 1.19.279 separa os casos de uso, o estado OAuth, a persistência e os adaptadores de Dropbox/GitHub; webhooks e notificações separam políticas de entrega, filas PostgreSQL e canais externos. A execução usa a porta de publicação de notificações. As provas isoladas verificaram concorrência do estado OAuth, upserts, claims e retries; os contratos assinados dos quatro hosts permaneceram equivalentes. A revisão reduziu 65 grupos de responsabilidade para 61, com zero violações de fronteira ou ciclos. O Diff Analyzer segue nomes em exportações genéricas e aliases locais importados. Na fixture de convergência foram analisados sete conteúdos distintos em 12 leituras. O Forge aceitou os contadores no validador local. Não há inferência de equivalência funcional. O inventário reconhece o adaptador de chat OLX e os controladores Marketplace do Rumo após separar domínio, aplicação, portas e persistência. Restam 51 ocorrências em 23 grupos sem classificação. O envio simulado usa dois comandos de persistência em vez de três. O Gastro mantém a definição de registros no adaptador do plugin clínico. A aplicação resolve vínculos e bloqueios via RecordValidationContext. O domínio avalia horários, intervalos e modelos. Os sete símbolos exportados e a configuração declarativa permanecem compatíveis.",
+    "O Architecture Registry registra o LTE implementado e associa seus contratos, recibos e métricas observadas. O gate de dependências conserva zero ciclos e violações nas fronteiras classificadas. O inventário classifica o coletor persistente de recursos em infraestrutura. As projeções dos quatro hosts registram a tabela 328 e o verificador permanente confirma as amostras. Os gates de ciclos e fronteiras passaram. O registro apresenta a separação de contratos, HTTP, sessão de navegador e auxiliares de apresentação. O inventário classifica 2873 de 4228 nós e os gates de ciclos e fronteiras passaram. A indexação verifica o conteúdo e o escopo das fontes em cada execução. Quando a sequência de documentos permanece igual, preserva o índice JSON e reaproveita a projeção SQLite atual. A fixture preservou o resultado da consulta e reduziu a mediana de tempo em 23,27%. Retenção de 30 dias inclui recibos de catálogo PCR e tentativas CE em lotes de até 1000. OAM agrega as novas observações PCR/CE com os recibos anteriores, mantendo os contadores distintos e filtros de Card e run. Registry vincula PCR e CE ao contrato, coletor e migração do recibo independente. A classificação dos adaptadores de compartilhamento e Records foi verificada após separar regras e persistência. Restam 81 grupos de fontes. Registro arquitetural referencia o caso de uso, porta, política e PostgreSQL de compartilhamento e domínio de Records. Core 1.19.272 e Observability 1.0.63 incluem Dropbox, GitHub, Gmail, Outlook Mail e Webhooks no contrato de telemetria HTTP. Recibos limitados por tentativa preservam estados e bytes conhecidos; OAuth e perfis omitem volumes. A migração 340 foi verificada nos quatro bancos locais e os contadores foram validados em PostgreSQL isolado, sem chamadas externas reais. O Architecture Registry vincula os cinco componentes ao coletor. Core 1.19.301 valida a recusa do worker fora do Forge. A versão 1.19.300 separou serviços comuns em portas, aplicação, domínio, controlador e persistência. A execução usa ExecutionFeaturePort. Em PostgreSQL isolado, quatro atribuições Inbox passaram de 16 para 4 instruções e favoritos de quatro para uma atualização. Contratos assinados preservados. A verificação do catálogo rejeita regras desatualizadas mesmo se a captura preservou o mesmo estado. O comando impact relacionou 13 regras a quatro caminhos em 15 referências distintas, incluindo dependências. A revisão da regra continua necessária. O Spider do Forge separa adaptador, casos de uso, regras, portas e PostgreSQL. O Control aprova e registra a decisão atomicamente. O lote de rascunhos exige fontes ainda atuais e autorizadas. Testes locais sem chamadas externas.",
+    "A auditoria identifica 1.794 de 3.517 nós por revisão de fonte ou convenções explícitas, mantendo zero ciclos e violações de fronteiras conhecidas. Os 1.723 restantes precisam de análise de responsabilidade. A nova fase behavioral_impact_analyzed publica oito contadores de constructos e implementações classificadas ou inconclusivas. O recibo do DA final foi persistido e consultado pelo OAM real, com gates de ciclo e fronteira aprovados. Registro estrutural incorpora Trello como plugin dependente de Cards, com cliente externo e rotas protegidas. Os quatro runtimes foram observados alinhados por DSR V28. A telemetria dedicada por operação permanece em 42/43. O Prompt Engine usa as funções de compilação de conhecimento diretamente da aplicação. O registro arquitetural aponta para os casos de uso e projeta seus vínculos. As responsabilidades do motor lexical, do adaptador e da persistência foram registradas. Passaram os gates de ciclos e de fronteiras. A fachada anterior de compactação fornece o motor padrão ao caso de uso compatível. As evidências do registro apontam para os casos de uso, portas e adaptadores verificados. O OAM valida os contadores do app-server persistente e registra máximo das duas amostras de RSS distinto do pico de um processo concluído; janelas sobrepostas permanecem sem medição. A forma de recursos distingue o recibo wait4 do intervalo Linux de um processo persistente e valida valores e estados explícitos. O contrato inclui a origem interativa, preservando as origens técnica, de prompt e assistência. O componente projeta contadores próprios de turnos, sobreposição, indisponibilidade, CPU/RSS e I/O; o histórico de CLI mantém a semântica anterior. Codex Bridge vincula o transporte persistente e a medição de intervalo ao inventário de fontes. Core 1.19.298 separa motor e guard de acesso em políticas de domínio, aplicação, portas, repositórios e adaptadores NestJS. PostgreSQL isolado com replay Git comprovou grants equivalentes, precedência de recusa, autorização editorial explícita, bloqueio da conta ROOT, rollback de administração em falha de auditoria e revogação após commit. Seis INSERTs de perfis passaram a um; decisão global consultou cinco fontes SQL em vez de seis. Grupos pendentes de 49 a 48; contratos assinados equivalentes nos quatro runtimes. Prompts 1.0.59 mantém adaptadores de execução específicos dos quatro ambientes e centraliza acesso a dados, seleção de modelo e admissão de comentários. Em PostgreSQL isolado, doze solicitações simultâneas ao mesmo comentário produziram um aceite e onze conflitos 409. Não houve validação externa.",
+    "A conciliação removeu duplicação da edição genérica de quatro hosts, centralizando regras e mantendo portas de autorização e eventos. O inventário classificou a fila compartilhada de Prompts como aplicação, com dependência do contrato de banco e adaptadores dos três hosts. Os gates de ciclos e fronteiras passaram. O registry aponta a fonte canônica e o novo recibo de evidência. A fase semantic_impact_analyzed registra provas, grupos, células e pares; o evento ff590012-9cb1-4287-b8d7-7edcb5f1279b foi lido pelo Workspace, com os onze contadores consistentes. A colaboração recebe o executor e os tipos do contrato público de IA. O inventário classifica a composição Nest da IA como adaptador, a seleção de modelo do Rumo como domínio e a assistência OLX como aplicação. As regras de ciclos e fronteiras seguem ativas. Recebe leitor de política atual do host e revalida antes de recuperar; material, critérios e resultados preservados nas fixtures. Classificados 4.098 de 4.460 arquivos, 362 pendentes em 110 grupos. Seis alvos anteriores com 69 importações conflitantes reconciliados. Novo preview traz 14 conflitos de Bridge e Discovery em três grupos. Registry vincula regras de compatibilidade, compilação, revisão de cards, verificações e isolamento às fontes reais. As referências foram reconciliadas com as observações de captura e verificação de sessão OLX, separadas das publicações. O navegador dedicado registra apenas contagens e amostras locais, com volumes de autenticação desconhecidos; o probe periódico registra estado valid/expired/unknown e metadados HTTP. A prova real de transporte foi local e a migração 339 está presente nos quatro runtimes. Core 1.19.291 separa autenticação de conta, troca de e-mail e MFA em domínio, aplicação, portas, adaptadores e persistência. PostgreSQL isolado validou concorrência na emissão e consumo de tokens e desafios, rollback de convites, invalidação da sessão antiga e persistência do limite de cinco tentativas. Contratos assinados equivalentes nos quatro runtimes. Grupos de responsabilidades pendentes de 55 a 52 e ocorrências de 148 a 133. O worker OLX do Rumo separa processamento, validação dos resultados, portas e acesso ao banco. A sincronização pública deixou de ler a sessão do proprietário. Na simulação houve duas consultas diretas em vez de três, fora do ledger. Relatórios do Gastro separam rotas, aplicação, domínio, portas e persistência. A consulta de profissionais lê até 20 detalhes por lote. Os relatórios de indicação e as faixas etárias da agenda revalidam a permissão clínica antes da entrega.",
+    "DA e PCE reconhecem a proveniência declarada do modelo de domínio, propagam impacto para os artefatos gerados e consumidores estáticos e sinalizam hashes divergentes para análise. A fixture confirma seleção localizada, e a revisão semântica permanece explícita. Os recibos de recuperação contextual registram trabalho lexical e vetorial, cache, latência, volume, seleção, requisições e modelo E5. A prova E5 local e PostgreSQL descartável confirmou dois hits de cache e redução de duas para uma requisição na repetição, com impressão digital idêntica. A atualização Core 1.19.197 e Observability 1.0.40 sincronizou os quatro runtimes. A migração 329 e os gates locais passaram; 46 diferenças de propriedade revisadas, zero pendências e zero discrepâncias no DSR V21. OAM normaliza CPU síncrona lexical e JSON em microssegundos e usa resourceCounters aditivo no contrato federado; recibos legados retêm valores desconhecidos. Lotes completos drenados em setImmediate, fila limitada, recuo para falhas e checkpoint coalescido de perdas em 250 ms. Registro de arquitetura vincula o medidor, contrato e migração às fontes reais. O OAM classifica processos do provedor como assistidos e valida contadores de CPU, I/O e máximo de RSS, mantendo medições ausentes explícitas. A retenção por 30 dias inclui observações do processo local do provedor em lotes limitados. O revisor recebe a identidade autorizada do turno para correlação de processo local, preservando o manifesto e recibo de orçamento. O adaptador de processo foi classificado e as fronteiras estáticas permanecem aprovadas. O OAM projeta os recibos do provedor local com métricas e filtros por fonte, produto, Card, run, agente e modelo. As evidências do processo local estão vinculadas ao Codex Bridge e ao Prompt Engine como dependência compartilhada. Core 1.19.300 separa serviços comuns em portas, aplicação, domínio, controlador e persistência. A execução usa ExecutionFeaturePort. Em PostgreSQL isolado, quatro atribuições Inbox passaram de 16 para 4 instruções e favoritos de quatro para uma atualização. Contratos assinados preservados. Prompts 1.0.57 separa regras, execução, contratos e persistência dos agentes operacionais. Duas interrupções em PostgreSQL isolado não deixaram etapas abertas. O caminho de uma etapa passou de nove para seis chamadas SQL. No Gastro a sugestão de horário e a administração de unidades separam apresentação, aplicação, domínio, portas e PostgreSQL. A revisão de fronteiras abrange 5844 nós. A verificação isolada inclui atribuição atômica de papéis e restrições financeiras. O financeiro continua em revisão arquitetural.",
+    "O inventário declara cópias de texto equivalentes no mesmo caminho por SHA-256 e exclui projeções já registradas. Doze fontes canônicas governam 33 alvos com bytes preservados; a redução de pontos de manutenção da amostra é 63,64%. O broker lê somente cópias no projeto autorizado e as restantes exigem revisão de propriedade. O Architecture Registry inclui colaboração registrada, e o contrato OAM distingue eventos de admissão, conclusão e omissão. As consultas SQL de atribuição passaram em PostgreSQL descartável. Os quatro hosts fornecem recibos filtráveis de integração. Fixture validou valores, deduplicação e retenção; gateway real confirmou as fontes. O recibo de indexação do OKE leva dois contadores opcionais de hashes. O cliente preserva o recibo anterior no Forge legado e conserva os novos valores localmente. A suíte cobre medições completas, falha de medição e compatibilidade sem perder as métricas da CLI. Registry vincula o OAM ao cliente de consultas assinadas, verificador e painel. PSR e DSR recebem observação conhecida de leitura por fonte com formato validado. Quatorze grupos de responsabilidade foram revisados, sem ciclos nem violações físicas nas fronteiras declaradas. O inventário vincula a porta de leitura de registros ao componente de conhecimento versionado. O inventário arquitetural abrange 4693 nós e registra 74 grupos e 241 ocorrências de responsabilidades pendentes; seis grupos a menos que o checkpoint anterior. Importações locais, ciclos e fronteiras classificadas passaram no gate. Prompts 1.0.54 recebe portas de execução do host e repositórios de execução/revisão; as transações e fencing preservam admissão, retomada, publicação e progresso agrupado. São comprovados seis cenários em PostgreSQL descartável com provedor sintético, incluindo revisão registrada sequencial e preservação da execução principal. Cards 1.2.23 separa política agnóstica, adaptador e controlador. Testes nos quatro runtimes confirmam regras de configuração, autorização e extensão Workspace. Cards 1.2.25 separa dependências e sucessões por camada. A fixture PostgreSQL gravou quatro vínculos em uma instrução e leu duas das quatro sucessões para validar o ciclo. O inventário identifica 43 grupos restantes. Core 1.19.305 separa as camadas do Planejador nos quatro ambientes. Com 20 usuários proativos em PostgreSQL descartável, a seleção diária caiu de 21 consultas para uma e manteve os mesmos dez candidatos. Sem medição de tokens. O assistente do Rumo separa HTTP, instruções de domínio, casos de uso, portas e PostgreSQL. O histórico especializado exige acesso atual ao módulo. O vínculo de agente é reutilizado por turno e verificado em cada escrita de mensagem.",
+    "O inventário ampliado reconhece migrations SQL como infraestrutura pela declaração de diretório e cinco módulos canônicos foram revisados. São 2.550 de 4.100 nós classificados, com 1.550 ainda mistos ou sem papel; os gates de ciclos e fronteiras declaradas estão aprovados. O registro atualizado apresenta o DSR implementado, com prova de reconciliação V6 e replay em quatro ambientes observados, sem ações necessárias. O grafo publicado e servido pelo Workspace contém 125 componentes, 247 relações e 25 visões, com as evidências atuais de orçamento, conciliação e dependências. O ponto de entrada CLI inicia a leitura de CPU sob solicitação de observação de impacto, estado ou conhecimento. O cálculo evita atribuir o consumo do banco, APIs ou subprocessos. Observações tipadas aceitam CPU do processo da CLI em microssegundos. Clientes sem a leitura do processo continuam emitindo o recibo anterior. O Forge anterior recebe o formato anterior depois de rejeitar os novos campos. A suíte comprova a leitura antes da publicação e a compatibilidade com o Forge que ainda rejeita os campos de CPU. Consome o store comum para histórico de orçamento e registro de uso, preservando os recibos por turno. Foram conciliados quatro grupos existentes (configuração, identidade visual, modelo Alexa e política de prompts) e classificado o novo domínio de orçamento de prompts. O componente TBM vincula o domínio de planejamento de prompts e o store de recibos ao inventário arquitetural. Core 1.19.274 e Observability 1.0.65 incluem Google Drive, GitHub Actions, GitLab CI, Bamboo, certificados Alexa, WhatsApp e USDA no contrato de telemetria HTTP. Recibos limitados por tentativa preservam estados e bytes conhecidos; WhatsApp omite volumes e CPU; Drive observa upload resumível e streaming de download. A migração 341 foi verificada nos quatro bancos locais e os contadores foram validados em PostgreSQL isolado, sem chamadas externas reais. O Architecture Registry vincula os sete componentes ao coletor. Observabilidade 1.0.69 separa regras de domínio e contratos de consultas PostgreSQL e coleta do processo. Foram preservados 54 exports em execução e 89 saídas SQL comparadas byte a byte. A suíte de banco isolado aprovou 49 testes. O inventário registra 45 grupos e 100 ocorrências pendentes. A alteração de knowledge.mjs se limita à leitura opcional de tokenScenarios em metrics efficiency. A projeção pondera recortes observados do consumo original e desconta custo adicional. As amostras locais não comprovam economia integral nem consumo faturado.",
+    "A consulta global de observabilidade coleta memória e CPU reais dos quatro processos Node de API; consultas filtradas omitem medidas globais. O Workspace calcula CPU média entre amostras contínuas e taxas médias por conexão, com ausência explícita de medidas. A prova autenticada confirma quatro fontes e sete relações com recibos. O inventário identifica módulos exclusivamente de tipos e agrupa 1.495 ocorrências sem papel identificado em 453 grupos de responsabilidade por projeção verificada (69,7% menos locais de revisão). A ferramenta local retorna o grupo dentro do escopo autorizado; o papel das implementações mistas requer avaliação. A CLI reutiliza trechos de fontes com hash atual conferido. A atualização parcial informa ao SQLite qual era a geração do índice anterior e preserva a reclassificação de escopo. A extensão versionada de evidências integra os cinco componentes e mantém agregados legados; validação estrita de contadores e escopo. Inventário de ciclos pode produzir recibo PCE por ator autorizado. Derivação determinística de contadores de dependência, conflitos e catálogos, preservando compatibilidade. CLI documenta inventário com observação por ator autorizado. Projeção SQL nova classificada como infraestrutura; gates aprovados. Os cinco componentes têm vínculos de telemetria e fontes explícitas no Registry. O DA agrupa candidatos de relocação de declarações e métodos idênticos e corpos idênticos com alterações de assinatura ou classe. O compilador inspeciona aliases lexicais na amostra limitada, sem resolver dependências. Mudanças exclusivas de assinatura exigem revisão mesmo com corpo igual. Em 67 fontes ocorreram 390 revisões individuais, 346 grupos e 44 agrupamentos, com 20 assinaturas exclusivas e oito membros idênticos. O Forge validou e persistiu sete contadores adicionais de assinaturas, provas e relocações. O gateway histórico pode registrar a fase comportamental sem fabricar contagens semânticas. O OAM autenticado verificou a observação completa e a projeção Web oferece nomes específicos. O DA segue um membro estático por namespace. Em oito testes pareados, os pontos de exportação inconclusivos caíram de 16 para 10. Acesso dinâmico, escape ou múltiplos membros permanecem sem confirmação. Sem equivalência funcional automática. O Core 1.19.307 mantém doze rotas de calendário e separa regras, casos de uso, portas e persistência nos quatro ambientes. O serviço de calendário grava as preferências em transação e verifica a ativação uma vez por provedor na listagem. A simulação de cem fontes de um único provedor preservou os cem itens.",
+    "O planejador de revisão OKE agrupa fontes obsoletas por caminho e hashes esperados/observados, mantém versões de referência distintas e retorna apenas metadados. Na observação equivalem 45 referências a 11 revisões de fonte e 775.710 bytes de inventário a 18.145 bytes de plano integral. A ação foi executada por Card técnico sem modelo, com recibo OAM observado e configuração da fixture restaurada. O registro arquitetural atualizado mantém 125 componentes e 25 visualizações, vincula a prova de revisão determinística e apresenta as relações vigentes de PCE, KR e ferramentas locais. O processo da CLI captura getrusage no início da operação e antes de publicar a observação. O pico vale desde o início do processo. A CLI inclui pico de RSS desde sua inicialização e deltas de operações de I/O em Linux. O envio conserva compatibilidade com Forge que aceita só CPU ou o recibo original. A suíte cobre o pico absoluto mesmo quando não aumenta, deltas de I/O em Linux e envio compatível com recibos anteriores. O contrato de OAM reconhece o Validation Engine, inclusive classificação determinística das observações CLI do Forge. A CLI conta resultados planejados, executados, aprovados, falhos, reaproveitados e impedidos a partir do resultado real. Os comandos core verify, check e verify aceitam ator explícito para telemetria e medição de recursos do processo. O registro arquitetural vincula a validação Core aos eventos da CLI e ao contrato de persistência. Fixtures determinísticas comprovam aprovação, cache, falha, bloqueio e impedimento por alteração da fonte. O Diff Analyzer compara destinos relativos de módulos em cada ocorrência de relocação entre baseline e fonte atual, sem execução. No recorte real de oito arquivos de identidade visual, 28 ocorrências resolvidas, 12 arquivos de destino lidos e três conteúdos analisados, com nove reutilizações. Três aliases heterogêneos e um sem contraparte continuam em revisão. O broker preservou a evidência em recibo de 12873 bytes; OAM confirmou os 16 contadores. Core 1.19.302 separa CMS e correio por camada. No PostgreSQL isolado, oito conversões concorrentes criaram um cartão e cinco termos foram associados em um INSERT. O esquema CMS histórico foi usado apenas na fixture. Restam 41 grupos para revisão. O inventário classifica quatro entradas de API do Forge e o descritor iClinic após a extração das regras e da persistência. Restam 27 grupos. As cinco referências iguais de mídia da amostra passaram de cinco consultas para uma por requisição. Finanças do Rumo separa rotas, coordenação, regras de transferências, portas, proteção de campos e PostgreSQL. Gravações de sincronização conferem a concessão vigente. O registro USDA aponta à implementação HTTP da nutrição. A validação Pluggy usa dados sintéticos.",
+    "A análise de impacto e o inventário reutilizam a inspeção sintática de chamadas import e require calculadas e retornam localização e contagem. Os dois pontos fora de testes encontram-se em runtime-health. A seleção de testes continua sujeita a dependências indiretas e efeitos de execução. A projeção servida pelo Workspace confirmou a contagem de dois carregamentos com destino calculado no código fora de testes; os 125 componentes e 25 visões permanecem. Os pontos têm identificação por arquivo e linha, sem afirmar o destino efetivo. O DA comprova decisões puras de switch literal e comparações com parâmetros finitos. A observação real dos cinco arquivos encaminhou nove símbolos à revisão. A montagem de contexto usa PluginCatalogPort, preservando a recuperação de manifesto e dependências. A revisão de responsabilidades confirmou 67 grupos adicionais e 306 locais físicos; os gates de ciclos e fronteiras aprovaram e 341 grupos permanecem pendentes. Registry e SDK vinculam manifesto, aplicação, portas e adaptador no grafo observado. O contrato reconhece as operações de plugins como componente próprio, preservando os componentes já versionados. Retenção de 30 dias das operações de plugins em lotes limitados, junto às demais medições. O OAM projeta tentativas, invocações, sucessos, falhas, bloqueios e cancelamentos dos recibos `plugin_operation_observations` nos quatro hosts. Registro arquitetural vincula operações e catálogo ao nó de plugins e às fontes de persistência. Core 1.19.275 e Observability 1.0.67 incluem embeddings locais e OpenAI, gateways Forge/Workspace e disponibilidade Cloudflared no contrato de telemetria HTTP. Recibos limitados por tentativa preservam estados e bytes conhecidos; a federação aceita componentes compartilhados e mantém o isolamento das origens de produto. A migração 342 foi verificada nos quatro bancos locais e os contadores foram validados em PostgreSQL isolado, com três chamadas diagnósticas reais ao provedor local, sem inferência externa paga. O Architecture Registry vincula os cinco componentes ao coletor. Prompts 1.0.55 separa o assistente WhatsApp em três ambientes. O PostgreSQL descartável confirmou proprietário único, deduplicação atômica e 23 reservas de lembretes distintas. Sem envio externo. A gestão de ambientes do Workspace separa controladores, aplicação, domínio, portas, adaptadores e gravação do relatório. As 19 rotas mantêm os metadados Nest. O registro de arquitetura aponta as novas fontes. A nutrição do Rumo separa transporte, casos de uso, regras, portas, PostgreSQL e consulta de alimentos. A escrita exige consentimento vigente, a exclusão permanece disponível após revogação e o contexto do agente lê até 12 refeições sem buscar o histórico de revisões.",
+    "A agregação OAM de Forge, Workspace e Rumo integra recibos de assistência por janela e filtros. Cada fixture PostgreSQL observou três operações, uma medida, uma sem uso por bloqueio prévio e uma desconhecida bloqueada. As fontes operacionais ficaram disponíveis; Gastro não monta a assistência. O plugin Prompts 1.0.30 centraliza admissão, coordenação física, revalidação do contexto, streaming, finalização, cancelamento e resposta de prompts, compartilhados pelas quatro fachadas. A prova com PostgreSQL descartável confirmou admissão única, duas etapas da mesma sessão e manifestos, cancelamento anterior ao provedor e proteção de worker. O DSR V22 observou quatro fontes e zero discrepâncias. O registro arquitetural e a projeção servida coincidem e a propriedade dos hosts está revisada. Formatação de referências migrou para o caso de uso compartilhado, preservando seleção e dados. Preview avalia o mesmo inventário em lote, com propagação hipotética das reexportações; o gate real conserva o papel anterior. CLI aceita um plano de papéis ou uma camada proposta para um arquivo, em leitura somente. 43 grupos revisados, 426 fontes pendentes em 130 grupos. Portas de contexto e políticas de acesso desacopladas. Preview dos seis candidatos seguintes agrega 69 ocorrências em 19 grupos. Registry vincula a porta de contexto, o material de referência, políticas de acesso e análise de dependências às fontes reais. Core 1.19.270 e Cards 1.2.24 projetam etiquetas Codex somente no Workspace via porta genérica de etiquetas exclusivas. O inventário abrange 4888 nós, reduzindo grupos de responsabilidades pendentes de 69 para 65, sem violações de fronteiras classificadas. Core 1.19.270 separa catálogo e planos de instalação, coordenação de configuração legada/editorial e persistência, mantendo a guarda concorrente de quadro e confirmação incerta por observação; 43 testes com geração/ACL PostgreSQL 18 e cinco cenários de coordenação participant foram aprovados. Startup participant permanece condicionado à fronteira PostgreSQL 16. O índice vetorial usa porta de provedor e armazenamento; quatro provas PostgreSQL exercitaram cache e partição, com provedor sintético. Migração 326 permite o contrato de modelos configuráveis no Gastro com checksum e três constraints verificados, preservando IA desativada e cache anterior. O estoque do Gastro separa rotas, aplicação, domínio, portas e persistência. A prova PostgreSQL verifica saldo e idempotência na reentrada do lote. O inventário tem 5849 nós, com 11 grupos pendentes. O financeiro administrativo do Gastro separa a API NestJS, os casos de uso, as regras, os contratos e o PostgreSQL. A gravação e a repetição de uma transferência retornam a mesma projeção sem leitura posterior à confirmação. Liquidações preservam o bloqueio antes da consulta do saldo e a auditoria ocorre após confirmação.",
+    "A assistência documental Rumo OLX recebe sete parágrafos pertinentes do contrato canônico revisado. O perfil explícito é aceito apenas no runtime Rumo e para texto documental sem ferramentas. Mudança de hash do contrato retorna automaticamente à política integral. A fixture entregou o mesmo pedido com 39.901 e 4.056 bytes, redução de 89,83%, sem medir tokens reais ou qualidade de modelo. O orçamento registra hashes e bytes da política entregue. Observability 1.0.43 instrumenta transporte HTTP de Trello, OLX oficial e Pluggy. Coleta opcional em lotes, deduplicação e retenção 30 dias. Teste PostgreSQL comprovou métricas; quatro leituras de gateway retornaram 200 sem eventos de fornecedor. A classificação atual cobre 3791 de 4374 fontes, com 179 grupos pendentes. As fronteiras classificadas passam e 44 dependências candidatas em módulos ainda mistos estão registradas. Arquitetura de descoberta referencia o caso de uso separado, contrato público, fachada e repositório. Projeção atual reproduz 25 fluxos. O OAM classifica como determinísticas as observações de validação nativa e CLI com identidade própria. O registro arquitetural referencia o domínio do resumo e executor interno na validação. As referências alteradas foram reconciliadas com a política de proteção de recursos isolada em domínio, acesso a arquivos em infraestrutura e redação fornecida por portas de host. Os consumidores de aplicação e Prompts preservam os limites e as decisões existentes. A classificação do adaptador eliminou as 39 dependências inicialmente observadas nas fronteiras; a validação do §46 histórico permanece parcial. Core 1.19.285 separa grupos e assistência de IA a cartões em domínio, aplicação, portas, adaptadores e armazenamento. A prova PostgreSQL confirmou autorização, recursos opcionais, concorrência da origem de quadro e histórico de checklist serializado. O replay Git registrou 60 INSERTs anteriores e duas instruções atuais para o mesmo resultado de histórico. Os quatro contratos assinados permaneceram equivalentes; grupos pendentes passaram de 59 a 57. Core 1.19.304 separa layouts de cartões em quatro ambientes. O serviço de execução recebe a porta CardExecutionGuard. Na comparação pareada de 100 cartões por ambiente, 900 consultas ao registro passaram a quatro, preservando os resultados. No Core 1.19.311, cartão, quadro e fases do registro são criados em transação única. A chave por quadro evita repetir um modelo. Ambientes com projeto obrigatório exigem o vínculo declarado pelo plugin. Os testes em PostgreSQL isolado usam um plugin de exemplo e a integração clínica não foi exercitada com dados reais.",
+    "O helper de filtro OAM mantém a assinatura anterior e a classificação das relações com apenas card_id e run_id; as fontes completas solicitam explicitamente os metadados assistivos. A regressão anterior 50430050454 em Forge-OAM foi corrigida e a reexecução PostgreSQL aprovou 18/18 testes OAM, incluindo orçamento interativo pendente sem falso bloqueio. A consulta OAM deriva medidas por comando dos recibos persistidos e rejeita formatos inválidos. O PostgreSQL descartável e uma execução real no Workspace verificaram os agregados e escopo. O scaffold referencia Core 1.19.213. O verificador identifica GoogleCredentials como adaptador e valida o formato das evidências históricas. O inventário classificou 2.997 das 4.309 fontes. O contexto de prompts usa o tipo da porta de memória, preservando o retorno e a composição específica dos hosts. O Memory Engine aponta ao caso de uso canônico, e a projeção atual representa 25 fluxos. As 44 arestas candidatas entre aplicação e seis implementações foram removidas. Classificação 3846/4399, 173 grupos pendentes; gates das fronteiras classificadas e ciclos aprovados. Metadados incluem portas de fila, memória operacional e verificação de facetas na composição observável. As referências foram reconciliadas com a telemetria de recursos de navegador isolado: contagens e volumes medidos de requisições, amostras de CPU local e maior RSS agregado amostrado, recebidos por campos aditivos no OAM. A prova Chromium e PostgreSQL foi isolada; a migração está presente nos quatro runtimes. Login manual, rede remota e recursos de inferência continuam fora da medição homologada. Core 1.19.288 separa Cloudflare Tunnel e Delivery em domínio, aplicação, portas, adaptadores e armazenamento. O lease PostgreSQL protege escritas do tunnel e o Delivery revalida o plano, executa e aprova snapshots persistidos. A prova descartável confirma perda real de sessão, snapshots equivalentes, entrega Git local e regressões; o INSERT de 20 snapshots passou de 20 para um e o redator de três consultas para uma. Contratos assinados equivalentes nos quatro ambientes, grupos pendentes passaram de 57 a 55. O DA agora acompanha até oito membros estáticos por namespace, com oito arestas compartilhadas por ponto. Em oito pares, os pontos inconclusivos caíram de 16 para 10 com aumento de 16 para 32 leituras físicas. Escapes e acessos dinâmicos permanecem inconclusivos. A revisão semântica continua obrigatória. No Rumo, o catálogo OLX separa o adaptador NestJS, as regras de produto e anúncio, os casos de uso, o contrato de persistência e o PostgreSQL. A prontidão agrega as imagens selecionadas em uma passagem. A validação usou dados locais sem publicação externa.",
+    "A revisão 124 (5f8e4aca184284dc9d3e81e07e9d2e56372c3bceb8df65d5e50e495a97e640c4) preserva as evidências históricas. CLI e Forge validam os pares de executor e ação do contrato de despacho. O modo assistido consulta apenas recibos correspondentes no Workspace. Das três execuções Codex concluídas, uma teve duas respostas MCP autorizadas e outra registrou o modelo e o orçamento. Não há prova integrada de ambas no mesmo run. P04 acrescentou resolução TypeScript restrita ao snapshot, observação de aliases e exports próprios, com revisão explícita de configurações e alvos inseguros. As fixtures validaram o contrato local sem promoção de equivalência comportamental. P05 observa ordem de dependências e inicialização por snapshot, efeitos de acesso e receptor, revisão de namespaces dinâmicos e acima dos limites. A telemetria conserva a partição de implementações e conta todos os aliases observados e cada site cíclico/limitado uma vez. As fixtures de comportamento e o validador Forge local confirmam o contrato, sem promoção de equivalência."
+  ],
+  "limitations": [
+    "Análise estática conservadora; execução apenas de fixtures sintéticas, sem observação real de runtime."
+  ],
+  "checks": [
+    {
+      "id": "52cec36f-9160-4254-ad47-e2c3d03a2d2a",
+      "name": "P05-effects-contracts",
+      "command": [
+        "node",
+        "--test",
+        "tools/orbit/diff-analysis.test.mjs",
+        "tools/orbit/architecture-observation.test.mjs"
+      ],
+      "cwd": ".",
+      "startedAt": "2026-12-23T19:45:21.316Z",
+      "finishedAt": "2026-12-23T19:45:26.468Z",
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "status": "passed",
+      "sourcesAtStart": {
+        "mode": "explicit-scopes",
+        "scopes": [
+          "packages/orbit-cards/src/card-type-policy.ts",
+          "packages/orbit-cards/src/card-types-host.ts",
+          "packages/orbit-cards/src/card-types.controller.ts",
+          "packages/orbit-cards/src/cards-update.ts",
+          "packages/orbit-cards/src/workspace-reconciliation-label-policy.ts",
+          "packages/orbit-cards/src/workspace-reconciliation-labels.ts",
+          "packages/orbit-core/src/adapters/execution-secret-redaction.ts",
+          "packages/orbit-core/src/application/access-administration.ts",
+          "packages/orbit-core/src/application/board-membership.ts",
+          "packages/orbit-core/src/application/board-views.ts",
+          "packages/orbit-core/src/application/editorial-plugin-setting.ts",
+          "packages/orbit-core/src/application/external-integration-authorization.ts",
+          "packages/orbit-core/src/application/knowledge-vector-ranking.ts",
+          "packages/orbit-core/src/application/labels.ts",
+          "packages/orbit-core/src/application/notification-delivery.ts",
+          "packages/orbit-core/src/application/plugin-lifecycle.ts",
+          "packages/orbit-core/src/application/plugin-settings.ts",
+          "packages/orbit-core/src/application/queue-management.ts",
+          "packages/orbit-core/src/application/vault-items.ts",
+          "packages/orbit-core/src/dev-watch-core.mjs",
+          "packages/orbit-core/src/domain/board-sharing.ts",
+          "packages/orbit-core/src/domain/browser-resource-observation.ts",
+          "packages/orbit-core/src/domain/execution-resource-policy.ts",
+          "packages/orbit-core/src/domain/knowledge-ranking.ts",
+          "packages/orbit-core/src/domain/plugin-installation-policy.ts",
+          "packages/orbit-core/src/domain/record-rules.ts",
+          "packages/orbit-core/src/domain/validation-summary.ts",
+          "packages/orbit-core/src/execution/context-compactor.ts",
+          "packages/orbit-core/src/execution/local-tool-executor.ts",
+          "packages/orbit-core/src/execution/process-resource-contract.ts",
+          "packages/orbit-core/src/execution/provider-process.ts",
+          "packages/orbit-core/src/infrastructure/access-administration-store.ts",
+          "packages/orbit-core/src/infrastructure/board-membership-store.ts",
+          "packages/orbit-core/src/infrastructure/board-view-store.ts",
+          "packages/orbit-core/src/infrastructure/context-operation-observations.ts",
+          "packages/orbit-core/src/infrastructure/execution-resource-files.ts",
+          "packages/orbit-core/src/infrastructure/interactive-process-resources.ts",
+          "packages/orbit-core/src/infrastructure/knowledge-vector-index.ts",
+          "packages/orbit-core/src/infrastructure/label-store.ts",
+          "packages/orbit-core/src/infrastructure/plugin-lifecycle-store.ts",
+          "packages/orbit-core/src/infrastructure/plugin-operation-observations.ts",
+          "packages/orbit-core/src/infrastructure/queue-store.ts",
+          "packages/orbit-core/src/infrastructure/vault-item-store.ts",
+          "packages/orbit-core/src/plugins/integration-observation.ts",
+          "packages/orbit-core/src/plugins/records/rules.ts",
+          "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+          "packages/orbit-core/src/ports/access-administration.ts",
+          "packages/orbit-core/src/ports/board-membership.ts",
+          "packages/orbit-core/src/ports/board-views.ts",
+          "packages/orbit-core/src/ports/context-operation-observer.ts",
+          "packages/orbit-core/src/ports/editorial-plugin-settings.ts",
+          "packages/orbit-core/src/ports/execution-context-host.ts",
+          "packages/orbit-core/src/ports/execution-resource-security.ts",
+          "packages/orbit-core/src/ports/external-integration.ts",
+          "packages/orbit-core/src/ports/knowledge-vector-index.ts",
+          "packages/orbit-core/src/ports/labels.ts",
+          "packages/orbit-core/src/ports/notification-delivery.ts",
+          "packages/orbit-core/src/ports/plugin-lifecycle.ts",
+          "packages/orbit-core/src/ports/provider-process-observation.ts",
+          "packages/orbit-core/src/ports/queue-management.ts",
+          "packages/orbit-core/src/ports/vault-items.ts",
+          "packages/orbit-core/src/ports/webhook-delivery.ts",
+          "packages/orbit-core/src/ports/workspace-write-lease.ts",
+          "packages/orbit-observability/sql/migrations/334_context_operation_observations.sql",
+          "packages/orbit-observability/sql/migrations/335_plugin_operation_observations.sql",
+          "packages/orbit-observability/sql/migrations/336_provider_process_observations.sql",
+          "packages/orbit-observability/sql/migrations/337_interactive_provider_resources.sql",
+          "packages/orbit-observability/sql/migrations/338_browser_resource_observations.sql",
+          "packages/orbit-observability/sql/migrations/339_olx_session_observations.sql",
+          "packages/orbit-observability/sql/migrations/340_integration_provider_coverage.sql",
+          "packages/orbit-observability/sql/migrations/341_additional_provider_observations.sql",
+          "packages/orbit-observability/sql/migrations/342_semantic_gateway_observations.sql",
+          "packages/orbit-observability/src/browser-resource-meter.ts",
+          "packages/orbit-observability/src/component-evidence.ts",
+          "packages/orbit-observability/src/contract.ts",
+          "packages/orbit-observability/src/integration-loss-journal.ts",
+          "packages/orbit-observability/src/integration-observation-collector.ts",
+          "packages/orbit-observability/src/runtime-resource-history.ts",
+          "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+          "packages/orbit-prompts/src/card-prompt-configuration.ts",
+          "packages/orbit-prompts/src/card-prompt-context.ts",
+          "packages/orbit-prompts/src/card-prompt-queue.ts",
+          "packages/orbit-prompts/src/card-prompt-run-port.ts",
+          "packages/orbit-prompts/src/card-prompt-run-repository.ts",
+          "packages/orbit-ui/src/lib/api-contract.ts",
+          "tools/orbit/architecture-observation.mjs",
+          "tools/orbit/architecture-observation.test.mjs",
+          "tools/orbit/architecture/component-metadata.mjs",
+          "tools/orbit/architecture/registry.mjs",
+          "tools/orbit/catalog.mjs",
+          "tools/orbit/cli.mjs",
+          "tools/orbit/dependency-cycles.mjs",
+          "tools/orbit/diff-analysis.mjs",
+          "tools/orbit/dsr-telemetry.mjs",
+          "tools/orbit/knowledge.mjs",
+          "tools/orbit/planning-map.mjs",
+          "tools/orbit/plugin-state.mjs",
+          "tools/orbit/predicate-diff.mjs",
+          "tools/orbit/preflight.mjs",
+          "Data Doc/GOAL_001_ASSISTED_BINDINGS_ACTIVATION.json",
+          "tools/orbit/diff-module-targets.mjs",
+          "tools/orbit/diff-analysis.test.mjs",
+          "forge/app/apps/api/src/architecture-operations.ts"
+        ],
+        "fingerprint": "85ddcf7cc6811c6cbf838a9c73a14629f7554d37a987a71e2e943f3590ad6407",
+        "fileCount": 103
+      },
+      "sourcesAtEnd": {
+        "mode": "explicit-scopes",
+        "scopes": [
+          "packages/orbit-cards/src/card-type-policy.ts",
+          "packages/orbit-cards/src/card-types-host.ts",
+          "packages/orbit-cards/src/card-types.controller.ts",
+          "packages/orbit-cards/src/cards-update.ts",
+          "packages/orbit-cards/src/workspace-reconciliation-label-policy.ts",
+          "packages/orbit-cards/src/workspace-reconciliation-labels.ts",
+          "packages/orbit-core/src/adapters/execution-secret-redaction.ts",
+          "packages/orbit-core/src/application/access-administration.ts",
+          "packages/orbit-core/src/application/board-membership.ts",
+          "packages/orbit-core/src/application/board-views.ts",
+          "packages/orbit-core/src/application/editorial-plugin-setting.ts",
+          "packages/orbit-core/src/application/external-integration-authorization.ts",
+          "packages/orbit-core/src/application/knowledge-vector-ranking.ts",
+          "packages/orbit-core/src/application/labels.ts",
+          "packages/orbit-core/src/application/notification-delivery.ts",
+          "packages/orbit-core/src/application/plugin-lifecycle.ts",
+          "packages/orbit-core/src/application/plugin-settings.ts",
+          "packages/orbit-core/src/application/queue-management.ts",
+          "packages/orbit-core/src/application/vault-items.ts",
+          "packages/orbit-core/src/dev-watch-core.mjs",
+          "packages/orbit-core/src/domain/board-sharing.ts",
+          "packages/orbit-core/src/domain/browser-resource-observation.ts",
+          "packages/orbit-core/src/domain/execution-resource-policy.ts",
+          "packages/orbit-core/src/domain/knowledge-ranking.ts",
+          "packages/orbit-core/src/domain/plugin-installation-policy.ts",
+          "packages/orbit-core/src/domain/record-rules.ts",
+          "packages/orbit-core/src/domain/validation-summary.ts",
+          "packages/orbit-core/src/execution/context-compactor.ts",
+          "packages/orbit-core/src/execution/local-tool-executor.ts",
+          "packages/orbit-core/src/execution/process-resource-contract.ts",
+          "packages/orbit-core/src/execution/provider-process.ts",
+          "packages/orbit-core/src/infrastructure/access-administration-store.ts",
+          "packages/orbit-core/src/infrastructure/board-membership-store.ts",
+          "packages/orbit-core/src/infrastructure/board-view-store.ts",
+          "packages/orbit-core/src/infrastructure/context-operation-observations.ts",
+          "packages/orbit-core/src/infrastructure/execution-resource-files.ts",
+          "packages/orbit-core/src/infrastructure/interactive-process-resources.ts",
+          "packages/orbit-core/src/infrastructure/knowledge-vector-index.ts",
+          "packages/orbit-core/src/infrastructure/label-store.ts",
+          "packages/orbit-core/src/infrastructure/plugin-lifecycle-store.ts",
+          "packages/orbit-core/src/infrastructure/plugin-operation-observations.ts",
+          "packages/orbit-core/src/infrastructure/queue-store.ts",
+          "packages/orbit-core/src/infrastructure/vault-item-store.ts",
+          "packages/orbit-core/src/plugins/integration-observation.ts",
+          "packages/orbit-core/src/plugins/records/rules.ts",
+          "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+          "packages/orbit-core/src/ports/access-administration.ts",
+          "packages/orbit-core/src/ports/board-membership.ts",
+          "packages/orbit-core/src/ports/board-views.ts",
+          "packages/orbit-core/src/ports/context-operation-observer.ts",
+          "packages/orbit-core/src/ports/editorial-plugin-settings.ts",
+          "packages/orbit-core/src/ports/execution-context-host.ts",
+          "packages/orbit-core/src/ports/execution-resource-security.ts",
+          "packages/orbit-core/src/ports/external-integration.ts",
+          "packages/orbit-core/src/ports/knowledge-vector-index.ts",
+          "packages/orbit-core/src/ports/labels.ts",
+          "packages/orbit-core/src/ports/notification-delivery.ts",
+          "packages/orbit-core/src/ports/plugin-lifecycle.ts",
+          "packages/orbit-core/src/ports/provider-process-observation.ts",
+          "packages/orbit-core/src/ports/queue-management.ts",
+          "packages/orbit-core/src/ports/vault-items.ts",
+          "packages/orbit-core/src/ports/webhook-delivery.ts",
+          "packages/orbit-core/src/ports/workspace-write-lease.ts",
+          "packages/orbit-observability/sql/migrations/334_context_operation_observations.sql",
+          "packages/orbit-observability/sql/migrations/335_plugin_operation_observations.sql",
+          "packages/orbit-observability/sql/migrations/336_provider_process_observations.sql",
+          "packages/orbit-observability/sql/migrations/337_interactive_provider_resources.sql",
+          "packages/orbit-observability/sql/migrations/338_browser_resource_observations.sql",
+          "packages/orbit-observability/sql/migrations/339_olx_session_observations.sql",
+          "packages/orbit-observability/sql/migrations/340_integration_provider_coverage.sql",
+          "packages/orbit-observability/sql/migrations/341_additional_provider_observations.sql",
+          "packages/orbit-observability/sql/migrations/342_semantic_gateway_observations.sql",
+          "packages/orbit-observability/src/browser-resource-meter.ts",
+          "packages/orbit-observability/src/component-evidence.ts",
+          "packages/orbit-observability/src/contract.ts",
+          "packages/orbit-observability/src/integration-loss-journal.ts",
+          "packages/orbit-observability/src/integration-observation-collector.ts",
+          "packages/orbit-observability/src/runtime-resource-history.ts",
+          "packages/orbit-prompts/src/card-prompt-collaboration.ts",
+          "packages/orbit-prompts/src/card-prompt-configuration.ts",
+          "packages/orbit-prompts/src/card-prompt-context.ts",
+          "packages/orbit-prompts/src/card-prompt-queue.ts",
+          "packages/orbit-prompts/src/card-prompt-run-port.ts",
+          "packages/orbit-prompts/src/card-prompt-run-repository.ts",
+          "packages/orbit-ui/src/lib/api-contract.ts",
+          "tools/orbit/architecture-observation.mjs",
+          "tools/orbit/architecture-observation.test.mjs",
+          "tools/orbit/architecture/component-metadata.mjs",
+          "tools/orbit/architecture/registry.mjs",
+          "tools/orbit/catalog.mjs",
+          "tools/orbit/cli.mjs",
+          "tools/orbit/dependency-cycles.mjs",
+          "tools/orbit/diff-analysis.mjs",
+          "tools/orbit/dsr-telemetry.mjs",
+          "tools/orbit/knowledge.mjs",
+          "tools/orbit/planning-map.mjs",
+          "tools/orbit/plugin-state.mjs",
+          "tools/orbit/predicate-diff.mjs",
+          "tools/orbit/preflight.mjs",
+          "Data Doc/GOAL_001_ASSISTED_BINDINGS_ACTIVATION.json",
+          "tools/orbit/diff-module-targets.mjs",
+          "tools/orbit/diff-analysis.test.mjs",
+          "forge/app/apps/api/src/architecture-operations.ts"
+        ],
+        "fingerprint": "85ddcf7cc6811c6cbf838a9c73a14629f7554d37a987a71e2e943f3590ad6407",
+        "fileCount": 103
+      },
+      "evidence": ".orbit/local/deliveries/evidence/g003-v4-p05-architecture-operations-52cec36f-9160-4254-ad47-e2c3d03a2d2a.json",
+      "evidenceHash": "916ff9f0d1d27b12784a91f455cfc70ae5813df728e6fbb6c402d65a793fe6f7"
+    }
+  ],
+  "review": "approved",
+  "functionalReview": {
+    "reviewer": "P05 revisão técnica local",
+    "note": "Diff, fixtures comportamentais e contrato de contadores revisados; referências inalteradas verificadas por hash.",
+    "reviewedAt": "2026-12-23T19:45:26.653Z",
+    "fingerprint": "ba62dae5a5e1a0d7f0a281d35c5644d1b9389fbab753d5bf4dc83acdc7df057b"
+  }
+}

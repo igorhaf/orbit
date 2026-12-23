@@ -3851,6 +3851,16 @@
           "Data Doc/GOAL_003_MODULAR_V4/P04_RELATORIO.md"
         ],
         "remaining": "Catálogo funcional prod stale também por P02; validação comportamental e integração global continuam em etapas próprias."
+      },
+      {
+        "goal": "P05",
+        "status": "VALIDADO",
+        "scope": "R08-R09 em fixtures locais e validação do contrato Forge",
+        "evidence": [
+          "Data Doc/GOAL_003_MODULAR_V4/P05_EVIDENCE.json",
+          "Data Doc/GOAL_003_MODULAR_V4/P05_RELATORIO.md"
+        ],
+        "remaining": "Catálogos dev/prod stale também por P02; revisão de integração global em etapas próprias."
       }
     ]
   }

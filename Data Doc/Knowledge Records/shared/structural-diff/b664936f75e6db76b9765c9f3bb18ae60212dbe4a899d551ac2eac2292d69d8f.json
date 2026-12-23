@@ -1,0 +1,503 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "structural-diff",
+  "revision": 102,
+  "previousDigest": "3749e485c4d6a6b542da06d088891a9d6a164e35e9cade8add3acf0a47ff2517",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-23T19:45:39.578Z",
+  "contentHash": "90d9bd25d8cc48932616e1be46e6e7b2ffdf959280c6071722e3efa91a72f99a",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g003-v4-p05-structural-diff",
+    "mode": "implementation",
+    "reviewFingerprint": "c887fa5b2ea1c3e3286a38d33fa924bc69a5b69472f2d9ff0077c6de4178b478",
+    "reviewedAt": "2026-12-23T19:45:39.310Z",
+    "reviewerHash": "57260ca5c83856c83a1a96261d88af57bc1375b84b4b031b54e3b2e26ca0d71c",
+    "reviewNoteHash": "505ca9f88d38ed71f18d0e821e71445b3d96ead422a0083d436eb3bdaae1e6c1",
+    "requirementsHash": "83e2dbdaf92d2be39a6b3c174a31864860457ddac64d122d99c3df5a27478b05",
+    "acceptanceHash": "6be6a0d8492a0b63e3b829510229a8a9281630ddedcf378ab13d9acad59f2920",
+    "limitationsHash": "2d75b2115046a501b9def64215fe1941eb3eb5cf99edc1620fea6fb4c979cea7",
+    "checks": [
+      {
+        "id": "d3d004e8-c9dd-432f-a88d-c05750237568",
+        "evidenceHash": "120bfb71a26781d559da146da0aea8821ce198d1c957c3d2768cc262413dfa87",
+        "executedAt": "2026-12-23T19:45:39.169Z",
+        "sourceFingerprint": "62ca533f37edf897260a59dcc73329aead5e989c0ce73e4cd0931f6d1f4b02d3",
+        "status": "passed"
+      }
+    ],
+    "commit": "d90a14fb6abdf09c29a88ffafea3626d95c3faab",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
+    "hash": "b6c8006c1a593e29283dbe93d07782dfafceb0e19ee720c3ff2637140e6ba1a5",
+    "runtime": "all-explicit",
+    "commit": "930aa573d6893e77bb97b1925aa72cab2222aa96",
+    "capturedAt": "2026-12-18T23:13:24.444Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "hash": "1e9ae69592b548ea895688b7b473175ec7dad8077c5dcbf52f727c21068a62bc",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
+      "hash": "3ddd9057c73a7234b020abb8a3d52da3b718f2db4e14e98351f4577b79f30b97",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture-observation.mjs",
+      "hash": "a9448128548dfe462193e469adfe83433843916c4f65e65a8db4b7471b21eb42",
+      "previousHash": "86e0256a49d07ff56f6f0e03218769323d192811859e8bc59f1e1f5ce78efafc",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/catalog.mjs",
+      "hash": "8604846d8eab706355badb30fdb4e53e87929b21a94476212fd603cf577dc299",
+      "previousHash": "9f3d4610638046714bf884b156fed719d43289a134adbfd76eaac6546e3704b5",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/consistency.mjs",
+      "hash": "6c30715af3341aae99e08ee7774ac439402cb16d36a4c508225a633bce20206d",
+      "previousHash": "6c30715af3341aae99e08ee7774ac439402cb16d36a4c508225a633bce20206d",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/dependency-cycles.mjs",
+      "hash": "e544bc13f10adaa14a1e7749665d83c81871189b607c15b83ee692fc25908a58",
+      "previousHash": "f16058f5077df53eb06912b9e12e60afc72fba1771a90e47f3f739bfadeaed9d",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/diff-analysis.mjs",
+      "hash": "d41882a59108460b050efaa35f99e605625190943c43806003e6fdf464ba83f0",
+      "previousHash": "29e4c498381c3f347ac360fba1cc11772164cfe1f0cd18ad28c2d4416862b9f7",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/diff-module-targets.mjs",
+      "hash": "0d2b629f03e0d9df238a239bb25bb165dc2ddbbc7949147871ed7e414cceb5df",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/functional-catalog.mjs",
+      "hash": "5199a4db639b3e0eb8c25a8473bea1ea338dfb2d14796e264ddad5fa1a5692da",
+      "previousHash": "be447af5791dea6908f4361737dd8c4243b076f1995ed2629d4ee0ddeae76df0",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/functional-catalog.test.mjs",
+      "hash": "38135237fa4d864edbf309cf972961d682cab7a98c292c667d164e3792444e68",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/integration-gate.mjs",
+      "hash": "fc523ba17542527a3f42bd5b3f7d698139adcdf05687f88dfa88dedc7b8b3c39",
+      "previousHash": "11101af0a8e5c405b7a0d25eba4249a4b1ce85d76ca3bc7798b43cc64140a04a",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/predicate-diff.mjs",
+      "hash": "aa62fcf07e353d821e110950a35eab706e5f056c10a83c935ef39b6a0356e383",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/verify.mjs",
+      "hash": "e04ec5e4c9c9668d6c77f58b9ceb4cd5664cf14cfb15d163239d899fa45a77f0",
+      "previousHash": "242479d4509ad3a6e5b5e68298ec8d78541be307dfb04225471878e17b76f4dc",
+      "change": "changed",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_CARD_VALIDATION_EVIDENCE.json",
+      "hash": "e3222337755c1be33e4f20b786fee33fb7d9bd058f3e30d76a83d6ae296437db"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CMS_MAIL_LAYERS_ACTIVATION.json",
+      "hash": "76009f506b9202ef20d8afeb2f5aec2c479a12509166278a33cc988c9715580a"
+    },
+    {
+      "path": "Data Doc/GOAL_001_COMMAND_RESOURCE_EVIDENCE.json",
+      "hash": "660657c3d36be82e7d2a052654bd6097b210fa9ec7fd122c17898c2358373f89"
+    },
+    {
+      "path": "Data Doc/GOAL_001_COMPONENT_EVIDENCE.json",
+      "hash": "bf75ffd81afa2a77f83ff633cd794207b71c86370d9a9cfb4224cc3f1fd17b96"
+    },
+    {
+      "path": "Data Doc/GOAL_001_COMPUTED_DEPENDENCY_EVIDENCE.json",
+      "hash": "644ac3a85017857b687e1ba2cb244bc28ec04f01bf9f2943515e06473bbfc201"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONFIGURATION_BRANDING_PROMPT_ACTIVATION.json",
+      "hash": "75c81dcc282e77fe85c13defc4c4d35c51b1d694bda9a576fb4c319bfd710266"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json",
+      "hash": "5984c2c51438f0af4ef7c5036e2aa9a41a90a3d2cc182aec4cc29e6551a3934f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json",
+      "hash": "ab30b9fd14de5c6a80ffd0c0cbe115c871e48ef92dc826fd221292876e4fa98c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_HOST_BOUNDARIES_EVIDENCE.json",
+      "hash": "7fc925789d4d62314dbff0109e96b83e5778f3910ea1e9aa62036f39451a3972"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
+      "hash": "06c0da4138da9292a3c68425429f693fe8160b8f1cdd09db6711e2bbc8bec53e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json",
+      "hash": "7d5acd7f67d7cb1c8363deb1f656790f92f2b27062a45c28ced694ce08c3ff8b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DIFF_BARRELS_ACTIVATION.json",
+      "hash": "d0891c5da0033d47f916f252fe28accbd00bb8f924898963878004d732d455b3"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DIFF_DEFAULT_ORIGIN_ACTIVATION.json",
+      "hash": "0bdc0eae1aa542c6a1b101bc506044226ddbbccad67ea1e483a8596ddf138fdc"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DIFF_INITIALIZATION_ACTIVATION.json",
+      "hash": "5ce6ad1e582d459de358eb23b57f55464f75e0619abc7126f47c20edeb7c5607"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DIFF_MODULE_TARGET_ACTIVATION.json",
+      "hash": "b10ba160791df1eea8d1eb5d848fbbc6409473c6849af111cc900c9420eeb71d"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DIFF_MULTI_NAMESPACE_ACTIVATION.json",
+      "hash": "1b48cc3c77b1afc2d4813e6e551dfb3bc2f14be21e681fd13973aff194c3482f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DIFF_NAMESPACE_ACTIVATION.json",
+      "hash": "7a4e72df37d132c9477ed5d53aa545053c9ddb58a645604463a0af356e650fad"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DIFF_REEXPORT_OAM_ACTIVATION.json",
+      "hash": "8676b7b92e00cd4565a3b60d334e0827f304b4268735f79f377e0ad44f27389e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DIFF_RELOCATION_ACTIVATION.json",
+      "hash": "c68d36111fba67597d27f255c0778bb4299e428931aa5524c56cbdb57ebcddae"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DIFF_SIGNATURE_BINDING_ACTIVATION.json",
+      "hash": "a4419b79e3056a2dc4d5009a1ba724f6a96339991a57dc3da863f017ef31c20d"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DISCOVERY_LAYER_RECONCILIATION_EVIDENCE.json",
+      "hash": "374d4abaa9c64925d72c1c92af4c2b9881403b15b73f656f9b0ce8470abc9684"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DISPATCH_EVIDENCE.json",
+      "hash": "cbf19eb3d8cf8e5e9911b702a765da780168236936c668a0883d3b9276844e1e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json",
+      "hash": "bf762861a68636c981e1f50936edb4ef9b02fed61840639837b037661e90c811"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ENVIRONMENT_OPERATIONS_LAYERS_ACTIVATION.json",
+      "hash": "f1ce802550316e8fd1783d95cab47af57401395df10f2fdd2b35dedac015d52d"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EXECUTION_PORTS_RECONCILIATION_EVIDENCE.json",
+      "hash": "9caf1a76dc4b08d6efc5a7d50cdad511b9e07303a0b17d1574a19a9c7ce5a430"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EXECUTION_RESOURCE_SECURITY_ACTIVATION.json",
+      "hash": "9ba2670d2e25353e62222fcdd8762c0a751092c902bc383d628cf4ef142c513b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EXTERNAL_INTEGRATION_NOTIFICATION_LAYERS_ACTIVATION.json",
+      "hash": "c0499844482579ec335501ba16e3a01f67c16f5fbf266a7ec72ee7aee99305d4"
+    },
+    {
+      "path": "Data Doc/GOAL_001_FEATURE_SERVICE_LAYERS_ACTIVATION.json",
+      "hash": "097a4f96c72c89d15a4d3229fe6c3091e7d1d4cd1c56598c440ce1d609e1352e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_FORGE_EDITORIAL_LAYERS_ACTIVATION.json",
+      "hash": "fcf30ab346cfe4fe5baa93ab65ecc2aef2c0fdd2670883426ccd98ed4895bd7f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_FORGE_SPIDER_ACTIVATION.json",
+      "hash": "886b2c87d780f18274e467284305d73c9e5625f2ab339f8b38f1cc46c1d77024"
+    },
+    {
+      "path": "Data Doc/GOAL_001_FUNCTIONAL_RULE_IMPACT_ACTIVATION.json",
+      "hash": "efd2393eb0a7481b6ccf205a5979f0f2f5fada944ced98e477fb08d5b4cbea35"
+    },
+    {
+      "path": "Data Doc/GOAL_001_GASTRO_AGENDA_UNITS_ACTIVATION.json",
+      "hash": "25a984b51c39f5b56374a5db715003aafd945686adabc6fad4c02d515538297b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_GASTRO_CLINIC_ACTIVATION.json",
+      "hash": "6263d87a46fba6591b332cffa5ab2acd474411aec9ea137ddaf633d1cf03c277"
+    },
+    {
+      "path": "Data Doc/GOAL_001_GASTRO_FINANCE_ACTIVATION.json",
+      "hash": "d9ccf1b988d75ab8f61361550a8f99acbb01929ede3e442c414eadec0451b7df"
+    },
+    {
+      "path": "Data Doc/GOAL_001_GASTRO_INVENTORY_ACTIVATION.json",
+      "hash": "274436af937b309b56f09dd53490907a58b7b9ff88d11ff7a370d23710cd1434"
+    },
+    {
+      "path": "Data Doc/GOAL_001_GASTRO_REPORTS_ACTIVATION.json",
+      "hash": "7e4eff3488d43f0cee285d7afd24d202f556db88cce2e16d545c5d28fe8a60bb"
+    },
+    {
+      "path": "Data Doc/GOAL_001_GIT_STORE_ACTIVATION.json",
+      "hash": "63ad2e56103ad7fd1588b30f7288f157b7b0edfc048f33043a00c55592fa7da9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_HOST_AND_REVISION_BOUNDARIES_EVIDENCE.json",
+      "hash": "fe3a97c3ebe62a12142a9d89401cca14db0953e4b72fff6434745ddc79dd4bca"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_LOSS_JOURNAL_EVIDENCE.json",
+      "hash": "41413278e6221d2c472156b0ad2872a9e3810af7f166293eda43f9079933132f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_TRANSPORT_OBSERVABILITY_EVIDENCE.json",
+      "hash": "03e191f5703f13b7a03e7cf800dd344001971984c86acf087193a5be930a7743"
+    },
+    {
+      "path": "Data Doc/GOAL_001_KNOWLEDGE_ACCESS_ACTIVATION.json",
+      "hash": "41007ca677bbc2b8453d29a37917688d0ff7b7f337db5c4dd16fc5e6eecd5687"
+    },
+    {
+      "path": "Data Doc/GOAL_001_KNOWLEDGE_PORTS_EVIDENCE.json",
+      "hash": "ceca7a6cecb57774c94f132d8af137cefb8639bfe7ec52641170163ea6bbaead"
+    },
+    {
+      "path": "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json",
+      "hash": "0836caa114deee7212dbe34f0ac4c80232eafe74f41fd20ddc18f8ce89b5eba2"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+      "hash": "13a4438c99a13641e4361bfd847d9e2a4d4a4732f8cff7208964b83fc0a22797"
+    },
+    {
+      "path": "Data Doc/GOAL_001_MARKETPLACE_CHAT_LAYERS_ACTIVATION.json",
+      "hash": "dc4ea87191b59aa92e179a9ed6324305ce488d04df03389f9331d5a6457ee756"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OLX_WORKER_LAYERS_ACTIVATION.json",
+      "hash": "b1513c1f0429afdf8297aa984484216b7761e761519daca64c71aed6e8d917b5"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OPERATIONAL_AGENT_LAYERS_ACTIVATION.json",
+      "hash": "a002e1c0d8a18c33143f7732f0192f1fe31a21beee26fc2a94d16b17b54bcfdc"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json",
+      "hash": "d5f971288c7092dbe197e90e62976a7cb460d1cfc9c7f32cc4d7784bab41616e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_GATE_RECEIPT.json",
+      "hash": "168186aeb49e321f3b459c43dc9e6e6c84b0cb8c58bcd03dc17e1232d2f1f9ee"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+      "hash": "a65218f2f0271d605d2f64c953129429c7cd94ab4745d613fd5e5f93a57c67c3"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLANNER_LAYERS_ACTIVATION.json",
+      "hash": "5f2ba840d241fdb9c94016dd3faaf6fb85073ca119293da5a3c39f8294f2a3c6"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLANNING_MAP_ACTIVATION.json",
+      "hash": "6ba83b57d3caed13b6f80d63738c71dc6396837e741cfcd73e7d784e0a08663c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json",
+      "hash": "fad6045a364f82e97e6440ae30bfdb0a46f32b58966b2fac1ea7d0a39ee5ad93"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_VECTOR_LABEL_LAYERS_ACTIVATION.json",
+      "hash": "ca0135d8b9aa4406b98f277bf5314bf4452845e5b26f4517ad5e79ae0207c1a8"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json",
+      "hash": "1cc2bf8e4251c2ee3479809b20f0c08d960a47c6ab99c9b167ab42e59ce2f46e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_CARD_LAYER_ACTIVATION.json",
+      "hash": "6eb7b13df78fe7e733e481517e065db9604ab28be113fa05b6a1953a15306e89"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json",
+      "hash": "eebd532a08983dd91e4b25900e47e43ef7de5afd1d382b9c4f61812f03cce239"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json",
+      "hash": "9842237d5b7e246cf9d3826467264e54e32048cc5f16acbbe5e683521714e68b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_QUEUE_EVIDENCE.json",
+      "hash": "50ee6c4ab57092a8d2297c9b0b293ac82f5701e9e7e5b06b22fa74300b52bdba"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_RUN_STORAGE_EVIDENCE.json",
+      "hash": "77148a6497183de680bc2cb384780b3e3e360a017281ad709f9c1f751a08d3e1"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_SESSION_LAYERS_ACTIVATION.json",
+      "hash": "e81e3fed549fc7ca2c972736bc9e46630c335ae4697f6813be770360b7760b33"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROVIDER_PROCESS_RESOURCE_ACTIVATION.json",
+      "hash": "b95258a2e5aa8a9e60ddf27873629847e9ba4619d544b5a3a44fa596875d32ef"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECORD_CARDS_LAYERS_ACTIVATION.json",
+      "hash": "1efd966bd857c8ee48d42634d8c75e51831954fcf33ea23ecedc05c138a95956"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECORD_STORE_ACTIVATION.json",
+      "hash": "57d448b10d0f1dd07485e1e325c2a33775a499c5040621f065cabd65de809afd"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    },
+    {
+      "path": "Data Doc/GOAL_001_REGISTRY_LAYER_RECONCILIATION_EVIDENCE.json",
+      "hash": "bdbccc8c2d795e4627d5a9df7eceafdd406409ec5729c0b27e263a97782133cb"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUMO_ASSISTANT_ACTIVATION.json",
+      "hash": "49dcbff3bbd4b2fca7c73d5613fc255c8fbe8dc9a935cd2e9dbff7a0c80f2fdc"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUMO_FINANCE_ACTIVATION.json",
+      "hash": "4b68fe8b6bffb41a65ccbb68c75f26d79a38d84f37534c255aef871878a8d9d8"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUMO_NUTRITION_ACTIVATION.json",
+      "hash": "479295ea9e486826d7d5c70db1a98d716151e2afb41eae5597f3cc1e2cd8c62c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUMO_OLX_CATALOG_ACTIVATION.json",
+      "hash": "bf7499bda6bc12b88767954b7ef6875798709d42a0bb7084e6ab3e79657002f9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json",
+      "hash": "c048c447b06b2a70c397f3065ab6f55658893c1ca73a50fd4bb58ab1a2728395"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
+      "hash": "5f5869b1aee152f1b3a28ec0e2f43db081335dad74441e46c3950b7907534b9f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json",
+      "hash": "08887d861bbac041e4d4e46d0a12700f7b8d5f78306f15e0fdbc12b1b37c8225"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_DIFF_EVIDENCE.json",
+      "hash": "80905dc4c72ee90e21d0a5e584eb4dd6df379abfa445be144bc5a1367dcfa20b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SETTINGS_BRANDING_LAYERS_ACTIVATION.json",
+      "hash": "74106d16f61f62130dabbb91d36f230ddb9ec2dd1169c0497711481f0571777d"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SHARED_SERVICE_LAYERS_ACTIVATION.json",
+      "hash": "625ddb9afcac2fb916515c6052660786670b6a93a4c512c58c9d6fa4c1d9401f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SOCIAL_CARD_EXTENSIONS_LAYERS_ACTIVATION.json",
+      "hash": "5e363e42b8dcb9c9d5f5414dab8bd7aa6ecce073e109720cb44f87056d2078de"
+    },
+    {
+      "path": "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json",
+      "hash": "55511a9874024d056c5b046edb1b9dadc2501b17ee6ae85016109463f7cc5120"
+    },
+    {
+      "path": "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
+      "hash": "e33264f54632f726f3b0b2c599a645d06515230885a23fa036cd2040d5ac5ea8"
+    },
+    {
+      "path": "Data Doc/GOAL_001_TELEMETRY_LAYERS_ACTIVATION.json",
+      "hash": "e2aa08af287697dcbd94d770e7da6d0d929d81d8924eacb00d08b199e3934e32"
+    },
+    {
+      "path": "Data Doc/GOAL_001_TUNNEL_DELIVERY_LAYERS_ACTIVATION.json",
+      "hash": "3fe7d870aab723f0177df257a962432f3f75b4f4eb2ab0b818ae69137f2fc9f7"
+    },
+    {
+      "path": "Data Doc/GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json",
+      "hash": "5c1cb8930d83573eb41627c357ef8480b520f31d693a017cf61e5216d42d3640"
+    },
+    {
+      "path": "Data Doc/GOAL_001_VALIDATION_ENGINE_EVIDENCE.json",
+      "hash": "524379a680ae0c2118cfd4e9cb266c8a38f991088f20d462e0a3d84bd60c3713"
+    },
+    {
+      "path": "Data Doc/GOAL_001_WHATSAPP_LAYERS_ACTIVATION.json",
+      "hash": "7b81548ab4bc47c9a5f276db0c6a1efbabc7bfd3abd31a854872fa844a4bcf16"
+    },
+    {
+      "path": "Data Doc/GOAL_001_WORKER_GUARD_ACTIVATION.json",
+      "hash": "93c5c09b303939227471595a2249876f9b8e581aec1c84a1115f7fa098fb9068"
+    },
+    {
+      "path": "Data Doc/GOAL_001_WORKSPACE_GROUP_AI_LAYERS_ACTIVATION.json",
+      "hash": "291ab05d7922e4ca9458919a522a74a38a212b0cdf42ecac2f64f48d55ad791d"
+    }
+  ],
+  "statements": [
+    "Diff Analyzer e impact selecionam alterações, consumidores, dependências de código e referências de conhecimento por baseline Git e escopo. O inventário atual identifica as dependências por componentes mais específicos, preservando ambiguidades e contagens de referências sem associação. As provas históricas de promoção e impacto mantêm seus fingerprints próprios. O scaffold referencia Core 1.19.213. O verificador identifica GoogleCredentials como adaptador e valida o formato das evidências históricas. O inventário classificou 2.997 das 4.309 fontes. A classificação dos adaptadores de compartilhamento e Records foi verificada após separar regras e persistência. Restam 81 grupos de fontes. A revisão atualiza as referências para Core 1.19.291 após separar autenticação de conta, e-mail e MFA. Os contratos funcionais anteriores foram preservados; gate, DSR e saúde dos quatro runtimes aprovados. Core 1.19.302 separa CMS e correio por camada. No PostgreSQL isolado, oito conversões concorrentes criaram um cartão e cinco termos foram associados em um INSERT. O esquema CMS histórico foi usado apenas na fixture. Restam 41 grupos para revisão. O DA segue identificadores importados e membros estáticos de namespace em export default. Em 20 pares foram detectadas seis mudanças de origem. Doze pares ficaram inconclusivos e dois conservaram origem direta. A análise leu mais 20 arquivos físicos contando as duas versões. O financeiro administrativo do Gastro separa a API NestJS, os casos de uso, as regras, os contratos e o PostgreSQL. A gravação e a repetição de uma transferência retornam a mesma projeção sem leitura posterior à confirmação. Liquidações preservam o bloqueio antes da consulta do saldo e a auditoria ocorre após confirmação.",
+    "A análise de dependências agora separa ciclos estruturais, eager e potenciais, classifica arestas e usa resultados compartilhados de análise de projeções idênticas. A análise de impacto anterior permanece compatível. Os recibos de ferramentas Git e CLI de inspeção podem incluir medição Linux do comando, preservando suas autorizações, limites e interpretação de impacto. O inventário classifica a composição Nest da IA como adaptador, a seleção de modelo do Rumo como domínio e a assistência OLX como aplicação. As regras de ciclos e fronteiras seguem ativas. A validação remota aceita seleção limitada de até oito caminhos, mantendo sua natureza de leitura e rejeitando caminhos externos, listas inválidas e vírgulas. O gate de fronteiras verifica imports locais que não resolvem nas projeções físicas. DA agrupa relocações inequívocas sem aprovar equivalência de vínculos ou contratos. O Diff Analyzer segue reexportações nomeadas relativas por até oito saltos, agrupa leituras Git por nível e reutiliza blobs. Na amostra de sete fontes de serviços comuns, 247 ocorrências formaram 202 grupos e 45 candidatos a relocação. Nenhuma equivalência foi presumida. A detecção de origem alterada em fachadas idênticas foi validada com fixture Git. No Gastro a sugestão de horário e a administração de unidades separam apresentação, aplicação, domínio, portas e PostgreSQL. A revisão de fronteiras abrange 5844 nós. A verificação isolada inclui atribuição atômica de papéis e restrições financeiras. O financeiro continua em revisão arquitetural.",
+    "O inventário de dependências passou a bloquear desacoplamentos proibidos verificados por responsabilidades explícitas, mesmo em grafos sem ciclos. O relatório preserva os nós não classificados e a evidência estrutural do diff anterior. O inventário identifica responsabilidades comprovadas de encaminhadores puros e ativos não TypeScript; a migração de imports preservou a AST dos corpos e a análise interna de CSS e Python segue fora do escopo. O diário de perdas foi identificado como infraestrutura e os gates de ciclos e fronteiras passaram. Revalidação das referências com a instrumentação de mapa explícito de planejamento e seu estado operacional. A revisão atualiza as referências para Core 1.19.282 após separar configurações de ambiente e identidade visual de grupos. Os contratos funcionais anteriores foram preservados; gate, DSR e saúde dos quatro runtimes aprovados. O Diff Analyzer segue reexportações nomeadas relativas por até oito saltos, agrupa leituras Git por nível e reutiliza blobs. Na amostra de sete fontes de serviços comuns, 247 ocorrências formaram 202 grupos e 45 candidatos a relocação. Nenhuma equivalência foi presumida. A detecção de origem alterada em fachadas idênticas foi validada com fixture Git. Prompts 1.0.59 mantém adaptadores de execução específicos dos quatro ambientes e centraliza acesso a dados, seleção de modelo e admissão de comentários. Em PostgreSQL isolado, doze solicitações simultâneas ao mesmo comentário produziram um aceite e onze conflitos 409. Não houve validação externa.",
+    "O LTE expõe resumo Git e inventário estrutural por argumentos fixos. O Card comprovou essas categorias; o gate estrutural não encontrou ciclos ou violações das fronteiras revisadas. O DA distingue seis famílias de constructos comportamentais por AST e hashes. A análise de nove arquivos classificados apresentou 30 símbolos com indício específico e 16 implementações inconclusivas. O recibo foi observado no OAM; o efeito funcional exige validação. A revisão de responsabilidades confirmou 67 grupos adicionais e 306 locais físicos; os gates de ciclos e fronteiras aprovaram e 341 grupos permanecem pendentes. As referências foram reconciliadas com a telemetria de recursos de navegador isolado: contagens e volumes medidos de requisições, amostras de CPU local e maior RSS agregado amostrado, recebidos por campos aditivos no OAM. A prova Chromium e PostgreSQL foi isolada; a migração está presente nos quatro runtimes. Login manual, rede remota e recursos de inferência continuam fora da medição homologada. Prompts 1.0.57 separa regras, execução, contratos e persistência dos agentes operacionais. Duas interrupções em PostgreSQL isolado não deixaram etapas abertas. O caminho de uma etapa passou de nove para seis chamadas SQL. O Core 1.19.308 separa os adaptadores Google Calendar e Outlook, com projeção transacional de eventos e cartões por fonte. Na repetição local de oito eventos em quatro agendas, os pares de vínculos íntegros passaram de dois para oito. As APIs externas não foram exercitadas.",
+    "A auditoria ampliou as responsabilidades classificadas, sem violação nas fronteiras verificadas. O MDD versiona o modelo e suas fontes geradas, habilitando análise posterior por Diff Analyzer. A inspeção de promoção recebe a evidência de consistência dos catálogos de ativação e ciclo de vida. Os testes focais de preflight, DSR e gate passaram; nenhuma promoção foi executada. As responsabilidades do motor lexical, do adaptador e da persistência foram registradas. Passaram os gates de ciclos e de fronteiras. Quatorze grupos de responsabilidade foram revisados, sem ciclos nem violações físicas nas fronteiras declaradas. O DA agrupa candidatos de relocação de declarações e métodos idênticos e corpos idênticos com alterações de assinatura ou classe. O compilador inspeciona aliases lexicais na amostra limitada, sem resolver dependências. Mudanças exclusivas de assinatura exigem revisão mesmo com corpo igual. Em 67 fontes ocorreram 390 revisões individuais, 346 grupos e 44 agrupamentos, com 20 assinaturas exclusivas e oito membros idênticos. O Forge validou e persistiu sete contadores adicionais de assinaturas, provas e relocações. O gateway histórico pode registrar a fase comportamental sem fabricar contagens semânticas. O OAM autenticado verificou a observação completa e a projeção Web oferece nomes específicos. O Spider do Forge separa adaptador, casos de uso, regras, portas e PostgreSQL. O Control aprova e registra a decisão atomicamente. O lote de rascunhos exige fontes ainda atuais e autorizadas. Testes locais sem chamadas externas.",
+    "O planejamento de cobertura recebe escopo principal ou subetapas, conserva a autorização de leitura e processo e retorna contagens separadas. O broker confirmou 67 requisitos principais e 104 subetapas. DA e PCE reconhecem a proveniência declarada do modelo de domínio, propagam impacto para os artefatos gerados e consumidores estáticos e sinalizam hashes divergentes para análise. A fixture confirma seleção localizada, e a revisão semântica permanece explícita. A classificação atual cobre 3791 de 4374 fontes, com 179 grupos pendentes. As fronteiras classificadas passam e 44 dependências candidatas em módulos ainda mistos estão registradas. A revisão atualiza as referências para Core 1.19.279 após separar integrações externas, webhooks e notificações. Os contratos funcionais anteriores foram preservados; gate, DSR e saúde dos quatro runtimes aprovados. A revisão atualiza as referências para Core 1.19.300 após separar os serviços comuns. Os contratos funcionais anteriores foram preservados; gate, DSR e saúde dos quatro runtimes aprovados. O DA agora acompanha até oito membros estáticos por namespace, com oito arestas compartilhadas por ponto. Em oito pares, os pontos inconclusivos caíram de 16 para 10 com aumento de 16 para 32 leituras físicas. Escapes e acessos dinâmicos permanecem inconclusivos. A revisão semântica continua obrigatória. A nutrição do Rumo separa transporte, casos de uso, regras, portas, PostgreSQL e consulta de alimentos. A escrita exige consentimento vigente, a exclusão permanece disponível após revogação e o contexto do agente lê até 12 refeições sem buscar o histórico de revisões.",
+    "O inventário declara cópias de texto equivalentes no mesmo caminho por SHA-256 e exclui projeções já registradas. Doze fontes canônicas governam 33 alvos com bytes preservados; a redução de pontos de manutenção da amostra é 63,64%. O broker lê somente cópias no projeto autorizado e as restantes exigem revisão de propriedade. Chaves reservadas da fila foram separadas da persistência. A classificação explícita distinguiu identidade, aplicação da fila e infraestrutura, aprovando os gates de camadas. As verificações selecionadas mantêm a reutilização de recibos íntegros e publicam resultado observado quando autorizado. O inventário arquitetural abrange 4693 nós e registra 74 grupos e 241 ocorrências de responsabilidades pendentes; seis grupos a menos que o checkpoint anterior. Importações locais, ciclos e fronteiras classificadas passaram no gate. A revisão atualiza as referências para Core 1.19.298 após separar o motor e o guard de acesso. Os contratos funcionais anteriores foram preservados; gate, DSR e saúde dos quatro runtimes aprovados. A verificação do catálogo rejeita regras desatualizadas mesmo se a captura preservou o mesmo estado. O comando impact relacionou 13 regras a quatro caminhos em 15 referências distintas, incluindo dependências. A revisão da regra continua necessária. Relatórios do Gastro separam rotas, aplicação, domínio, portas e persistência. A consulta de profissionais lê até 20 detalhes por lote. Os relatórios de indicação e as faixas etárias da agenda revalidam a permissão clínica antes da entrega.",
+    "O inventário ampliado reconhece migrations SQL como infraestrutura pela declaração de diretório e cinco módulos canônicos foram revisados. São 2.550 de 4.100 nós classificados, com 1.550 ainda mistos ou sem papel; os gates de ciclos e fronteiras declaradas estão aprovados. A extração da composição do prompt preservou fontes e blocos das quatro fachadas em 12 provas de equivalência. Inventário e gates de camadas/ciclos passaram, com cobertura de responsabilidade ainda parcial. As 44 arestas candidatas entre aplicação e seis implementações foram removidas. Classificação 3846/4399, 173 grupos pendentes; gates das fronteiras classificadas e ciclos aprovados. O Diff Analyzer compara destinos relativos de módulos em cada ocorrência de relocação entre baseline e fonte atual, sem execução. No recorte real de oito arquivos de identidade visual, 28 ocorrências resolvidas, 12 arquivos de destino lidos e três conteúdos analisados, com nove reutilizações. Três aliases heterogêneos e um sem contraparte continuam em revisão. O broker preservou a evidência em recibo de 12873 bytes; OAM confirmou os 16 contadores. A gestão de ambientes do Workspace separa controladores, aplicação, domínio, portas, adaptadores e gravação do relatório. As 19 rotas mantêm os metadados Nest. O registro de arquitetura aponta as novas fontes. No Rumo, o catálogo OLX separa o adaptador NestJS, as regras de produto e anúncio, os casos de uso, o contrato de persistência e o PostgreSQL. A prontidão agrega as imagens selecionadas em uma passagem. A validação usou dados locais sem publicação externa.",
+    "O inventário identifica módulos exclusivamente de tipos e agrupa 1.495 ocorrências sem papel identificado em 453 grupos de responsabilidade por projeção verificada (69,7% menos locais de revisão). A ferramenta local retorna o grupo dentro do escopo autorizado; o papel das implementações mistas requer avaliação. O inventário revisado classifica porta/medição opcional no limite de integração e coletor como infraestrutura, com zero ciclos ou violações observadas. A classificação restante permanece parcial. O recibo de ferramenta local pode preservar um resumo numérico validado da tentativa de validação sem alterar o contrato de sucesso ou falha. A CLI fornece os mesmos contadores a ferramentas internas e observações assinadas, mantendo cache e verificação. A revisão atualiza as referências para Core 1.19.294 após separar login social e extensões de cartões. Os contratos funcionais anteriores foram preservados; gate, DSR e saúde dos quatro runtimes aprovados. Prompts 1.0.55 separa o assistente WhatsApp em três ambientes. O PostgreSQL descartável confirmou proprietário único, deduplicação atômica e 23 reservas de lembretes distintas. Sem envio externo. Rumo verifica a permissão de leitura uma vez por quadro na mesma solicitação do assistente e recusa a conclusão de tarefa movida de quadro. O Workspace limita a consulta da auditoria ao quadro solicitado e confirma duas capturas antes de enviar o lote ao Forge. Permanecem 25 grupos de fontes por revisar.",
+    "O planejador de revisão OKE agrupa fontes obsoletas por caminho e hashes esperados/observados, mantém versões de referência distintas e retorna apenas metadados. Na observação equivalem 45 referências a 11 revisões de fonte e 775.710 bytes de inventário a 18.145 bytes de plano integral. A ação foi executada por Card técnico sem modelo, com recibo OAM observado e configuração da fixture restaurada. O repositório de estado de Prompts foi classificado como infraestrutura. Os gates de ciclos e fronteiras passaram. Foram conciliados quatro grupos existentes (configuração, identidade visual, modelo Alexa e política de prompts) e classificado o novo domínio de orçamento de prompts. A revisão atualiza as referências para Core 1.19.285 após separar grupos e assistência de IA a cartões. Os contratos funcionais anteriores foram preservados; gate, DSR e saúde dos quatro runtimes aprovados. Cards 1.2.25 separa dependências e sucessões por camada. A fixture PostgreSQL gravou quatro vínculos em uma instrução e leu duas das quatro sucessões para validar o ciclo. O inventário identifica 43 grupos restantes. Core 1.19.305 separa as camadas do Planejador nos quatro ambientes. Com 20 usuários proativos em PostgreSQL descartável, a seleção diária caiu de 21 consultas para uma e manteve os mesmos dez candidatos. Sem medição de tokens. O assistente do Rumo separa HTTP, instruções de domínio, casos de uso, portas e PostgreSQL. O histórico especializado exige acesso atual ao módulo. O vínculo de agente é reutilizado por turno e verificado em cada escrita de mensagem.",
+    "A análise de impacto e o inventário reutilizam a inspeção sintática de chamadas import e require calculadas e retornam localização e contagem. Os dois pontos fora de testes encontram-se em runtime-health. A seleção de testes continua sujeita a dependências indiretas e efeitos de execução. O CLI preserva os 23 comandos e 18 módulos, com carregadores preguiçosos de importações literais reconhecidas pelo analisador; 18 arestas foram acrescentadas e os gates de ciclos e fronteiras passaram. Inventário de ciclos pode produzir recibo PCE por ator autorizado. Projeção SQL nova classificada como infraestrutura; gates aprovados. Core 1.19.267 separou visualizações de quadros, etiquetas, filas, Cofre e administração de acesso em domínio, aplicação, portas e repositórios PostgreSQL, conservando adaptadores Nest, rotas e mensagens de erro. Quatro bancos descartáveis executaram os cenários de persistência e invariantes. O inventário passou de 74 para 69 grupos e de 241 para 216 ocorrências, sem violações de fronteiras classificadas. O worker OLX do Rumo separa processamento, validação dos resultados, portas e acesso ao banco. A sincronização pública deixou de ler a sessão do proprietário. Na simulação houve duas consultas diretas em vez de três, fora do ledger. O estoque do Gastro separa rotas, aplicação, domínio, portas e persistência. A prova PostgreSQL verifica saldo e idempotência na reentrada do lote. O inventário tem 5849 nós, com 11 grupos pendentes.",
+    "Os dois carregamentos calculados do runtime-health usam declarações compartilhadas com o analisador, com cinco candidatos válidos e zero chamadas observadas sem candidato. São arestas conservadoras de configuração, sem afirmar execução eager. O impacto selecionou runtime-health.test.mjs. A extração Trello substitui duplicação por serviço canônico com cliente, declaração e API separados. Gates atuais de ciclos e fronteiras passaram, com 1359 fontes físicas sem papel classificado em 426 grupos. Nove grupos canônicos com 45 sites classificados. Gates de ciclos e fronteiras aprovados. As referências alteradas foram reconciliadas com a política de proteção de recursos isolada em domínio, acesso a arquivos em infraestrutura e redação fornecida por portas de host. Os consumidores de aplicação e Prompts preservam os limites e as decisões existentes. A classificação do adaptador eliminou as 39 dependências inicialmente observadas nas fronteiras; a validação do §46 histórico permanece parcial. Core 1.19.304 separa layouts de cartões em quatro ambientes. O serviço de execução recebe a porta CardExecutionGuard. Na comparação pareada de 100 cartões por ambiente, 900 consultas ao registro passaram a quatro, preservando os resultados. No Core 1.19.311, cartão, quadro e fases do registro são criados em transação única. A chave por quadro evita repetir um modelo. Ambientes com projeto obrigatório exigem o vínculo declarado pelo plugin. Os testes em PostgreSQL isolado usam um plugin de exemplo e a integração clínica não foi exercitada com dados reais.",
+    "O inventário identificou 2.598 de 4.120 nós com responsabilidade, zero ciclos e violações. Duas fontes UI foram revisadas como apresentação e os módulos puros têm diretório de domínio. As fachadas mistas permanecem sob revisão. O DA prova retornos puros sob domínios primitivos e comparações locais de guarda sob operandos avaliados. Na amostra histórica real, houve cinco provas de retorno, cinco de guardas, 221 grupos sem prova integral (1042 ocorrências) e 140 pares reaproveitados. Casos complexos e promoção integral permanecem pendentes. O adaptador de processo foi classificado e as fronteiras estáticas permanecem aprovadas. Core 1.19.270 e Cards 1.2.24 projetam etiquetas Codex somente no Workspace via porta genérica de etiquetas exclusivas. O inventário abrange 4888 nós, reduzindo grupos de responsabilidades pendentes de 69 para 65, sem violações de fronteiras classificadas. Observabilidade 1.0.69 separa regras de domínio e contratos de consultas PostgreSQL e coleta do processo. Foram preservados 54 exports em execução e 89 saídas SQL comparadas byte a byte. A suíte de banco isolado aprovou 49 testes. O inventário registra 45 grupos e 100 ocorrências pendentes. O inventário reconhece o adaptador de chat OLX e os controladores Marketplace do Rumo após separar domínio, aplicação, portas e persistência. Restam 51 ocorrências em 23 grupos sem classificação. O envio simulado usa dois comandos de persistência em vez de três. O Gastro mantém a definição de registros no adaptador do plugin clínico. A aplicação resolve vínculos e bloqueios via RecordValidationContext. O domínio avalia horários, intervalos e modelos. Os sete símbolos exportados e a configuração declarativa permanecem compatíveis.",
+    "O Context Compactor preserva material obrigatório e seleções já entregues, preenchendo a capacidade restante com recortes lexicais e ranqueamento semântico autorizado de trechos literais. A prova com modelo local real reduziu um bloco de 955 para 181 bytes estimados; a captura é reaplicada sem novas consultas ao provedor. A telemetria do manifesto persiste oito contadores de volume e método, com escopo filtrado. O requisito 21 foi validado e a cobertura principal avançou para 55/67. O contrato remoto admite camada proposta apenas na operação de inventário, sob a mesma autorização de leitura e processo; outros formatos continuam rejeitados. Preview avalia o mesmo inventário em lote, com propagação hipotética das reexportações; o gate real conserva o papel anterior. 43 grupos revisados, 426 fontes pendentes em 130 grupos. Portas de contexto e políticas de acesso desacopladas. Preview dos seis candidatos seguintes agrega 69 ocorrências em 19 grupos. O DA segue um membro estático por namespace. Em oito testes pareados, os pontos de exportação inconclusivos caíram de 16 para 10. Acesso dinâmico, escape ou múltiplos membros permanecem sem confirmação. Sem equivalência funcional automática. O Core 1.19.307 mantém doze rotas de calendário e separa regras, casos de uso, portas e persistência nos quatro ambientes. O serviço de calendário grava as preferências em transação e verifica a ativação uma vez por provedor na listagem. A simulação de cem fontes de um único provedor preservou os cem itens.",
+    "O inventário de dependências registra o novo módulo compartilhado e suas projeções, com ciclo e fronteira aprovados. A classificação explícita do módulo usa o papel de aplicação. O inventário de dependências incorporou a fonte de infraestrutura e projeções do histórico de recursos, com os gates de ciclos e fronteiras aprovados. O DA comprova decisões puras de switch literal e comparações com parâmetros finitos. A observação real dos cinco arquivos encaminhou nove símbolos à revisão. Classificados 4.098 de 4.460 arquivos, 362 pendentes em 110 grupos. Seis alvos anteriores com 69 importações conflitantes reconciliados. Novo preview traz 14 conflitos de Bridge e Discovery em três grupos. A revisão atualiza as referências para Core 1.19.288 após separar Cloudflare Tunnel e Delivery. Os contratos funcionais anteriores foram preservados; gate, DSR e saúde dos quatro runtimes aprovados. O Diff Analyzer segue nomes em exportações genéricas e aliases locais importados. Na fixture de convergência foram analisados sete conteúdos distintos em 12 leituras. O Forge aceitou os contadores no validador local. Não há inferência de equivalência funcional. O inventário classifica quatro entradas de API do Forge e o descritor iClinic após a extração das regras e da persistência. Restam 27 grupos. As cinco referências iguais de mídia da amostra passaram de cinco consultas para uma por requisição. Finanças do Rumo separa rotas, coordenação, regras de transferências, portas, proteção de campos e PostgreSQL. Gravações de sincronização conferem a concessão vigente. O registro USDA aponta à implementação HTTP da nutrição. A validação Pluggy usa dados sintéticos.",
+    "A revisão 99 (cadf87efce4302497c5d94ee4d8e1e4e3af80a83911905f4a7245df5fb1f8e10) preserva as evidências históricas. O Diff Analyzer identifica inicializadores, propriedades de parâmetros e vínculos de módulos. Na amostra de Records, 65 de 1.240 ocorrências ficaram sem classificação comportamental. A revisão semântica permanece necessária. O estado V94 foi conferido nos quatro ambientes. P04 acrescentou resolução TypeScript restrita ao snapshot, observação de aliases e exports próprios, com revisão explícita de configurações e alvos inseguros. As fixtures validaram o contrato local sem promoção de equivalência comportamental. P05 observa ordem de dependências e inicialização por snapshot, efeitos de acesso e receptor, revisão de namespaces dinâmicos e acima dos limites. A telemetria conserva a partição de implementações e conta todos os aliases observados e cada site cíclico/limitado uma vez. As fixtures de comportamento e o validador Forge local confirmam o contrato, sem promoção de equivalência."
+  ],
+  "digest": "b664936f75e6db76b9765c9f3bb18ae60212dbe4a899d551ac2eac2292d69d8f"
+}

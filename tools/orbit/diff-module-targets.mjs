@@ -365,7 +365,7 @@ export function observeModuleTargets(root,inventory,readBaseline,ts,groups){
   }
   const observations=requests.map(aliases=>{
     const result={status:'bounded-relative-source-observation',relativeAliases:aliases.filter(alias=>alias.relative).length,sourceSites:0,destinationSites:0,resolvedSites:0,ambiguousSites:0,unavailableSites:0,limitedSites:0,namedReexportSites:0,reexportCycleSites:0,reexportLimitedSites:0,changedOriginAliases:0,directExportSites:0,unconfirmedExportSites:0,identicalContentAliases:0,changedContentAliases:0,mixedContentAliases:0,unresolvedAliases:0,sameSpecifierChangedContentAliases:0};
-    const compilerSites=[];
+    const compilerSites=[];let cycleAndLimitSites=0;
     for(const alias of aliases){
       for(const side of ['source','destination'])for(const site of alias[side]){
         if(site.provenance||site.reason)compilerSites.push({side,status:site.target?.contentHash?'resolved':site.status,reason:site.reason??null,provenance:site.provenance??null,contentHash:site.target?.contentHash??null});
@@ -392,8 +392,12 @@ export function observeModuleTargets(root,inventory,readBaseline,ts,groups){
           else if(bindings.length===site.paths.length)result.namedReexportSites++;
           else result.unconfirmedExportSites++;
           if(site.paths.some(branch=>branch.chain))forwarded=true;
-          if(site.paths.some(branch=>branch.cycle))result.reexportCycleSites++;
-          if(site.paths.some(branch=>branch.chainLimited))result.reexportLimitedSites++;
+          const cycle=site.paths.some(branch=>branch.cycle),limited=site.paths.some(branch=>branch.chainLimited);
+          // Forge counts each unconfirmed physical site once. Keep the joint
+          // reason in the detailed observation when both branches failed.
+          if(cycle)result.reexportCycleSites++;
+          else if(limited)result.reexportLimitedSites++;
+          if(cycle&&limited)cycleAndLimitSites++;
           // Retain ordinary named-import comparisons across renamed facades.
           if(bindings.length===site.paths.length)origins[side].add(bindings.length===1?bindings[0][1]:JSON.stringify(bindings));
           else allOrigins=false;
@@ -407,6 +411,7 @@ export function observeModuleTargets(root,inventory,readBaseline,ts,groups){
       else{result.changedContentAliases++;if(alias.sameSpecifier)result.sameSpecifierChangedContentAliases++;}
     }
     if(compilerSites.length)result.compilerSites=compilerSites;
+    if(cycleAndLimitSites)result.reexportCycleAndLimitSites=cycleAndLimitSites;
     return result;
   });
   return {observations,analysis:{physicalTargetsRead,reexportTargetsRead:physicalTargetsRead-initialReads,uniqueTargetContents:analyzed.size,reusedTargetContents:physicalTargetsRead-analyzed.size}};
