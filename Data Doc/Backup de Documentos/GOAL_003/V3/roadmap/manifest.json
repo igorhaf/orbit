@@ -1,0 +1,2792 @@
+{
+  "program": "GOAL 003 — execução modular V3",
+  "revision": "2026-12-23",
+  "source_sha256": "45fc33b5b52b9dbe64694b40fb40239d90f6aef66ff11798c07ee98948122dd2",
+  "source": "Texto colado(1).txt",
+  "principal": {
+    "file": "GOAL_003_PRINCIPAL.md",
+    "model": "GPT-6 Luna",
+    "model_id": "gpt-6-luna",
+    "effort": "High",
+    "speed": "Standard"
+  },
+  "goals": [
+    {
+      "id": "P01",
+      "title": "Conciliar o registro pendente",
+      "family": "Luna",
+      "effort": "High",
+      "profile": "agents/automacao.md",
+      "dependencies": [],
+      "review_dependencies": [],
+      "requirements": [
+        "GOAL001:P01"
+      ],
+      "tests": [
+        "R01",
+        "R02"
+      ],
+      "rationale": "Conciliar KR por CLI e testes delimitados.",
+      "fallback": "GPT-6.2 Sol / Medium",
+      "source_key": "P01",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "speed": "Standard",
+      "file": "goals/GOAL_001_P01_retomada.md",
+      "reference_credits": 0.625,
+      "skills": [
+        ".agents/skills/orbita-retomada/SKILL.md",
+        ".agents/skills/orbita-baseline/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md",
+        ".agents/skills/orbita-docs/SKILL.md"
+      ],
+      "track": "retomada",
+      "next": "P02",
+      "next_target": {
+        "id": "P02",
+        "model": "GPT-6.1 Terra",
+        "effort": "High",
+        "file": "goals/GOAL_001_P02_retomada.md"
+      },
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      }
+    },
+    {
+      "id": "P02",
+      "title": "Diagnosticar a consulta lexical MCP",
+      "family": "Terra",
+      "effort": "High",
+      "profile": "agents/contratos.md",
+      "dependencies": [
+        "P01"
+      ],
+      "review_dependencies": [],
+      "requirements": [
+        "GOAL001:P02"
+      ],
+      "tests": [
+        "R03",
+        "R04"
+      ],
+      "rationale": "Correção focada do contrato MCP e limites; subir para Sol se atravessar adapters.",
+      "fallback": "GPT-6.2 Sol / Medium",
+      "source_key": "P02",
+      "model": "GPT-6.1 Terra",
+      "model_id": "gpt-6.1-terra",
+      "speed": "Standard",
+      "file": "goals/GOAL_001_P02_retomada.md",
+      "reference_credits": 5.625,
+      "skills": [
+        ".agents/skills/orbita-retomada/SKILL.md",
+        ".agents/skills/orbita-context/SKILL.md",
+        ".agents/skills/orbita-contracts/SKILL.md",
+        ".agents/skills/orbita-security/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md"
+      ],
+      "track": "retomada",
+      "next": "P03",
+      "next_target": {
+        "id": "P03",
+        "model": "GPT-6 Luna",
+        "effort": "High",
+        "file": "goals/GOAL_001_P03_retomada.md"
+      },
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      }
+    },
+    {
+      "id": "P03",
+      "title": "Validar o caminho assistido após P02",
+      "family": "Luna",
+      "effort": "High",
+      "profile": "agents/automacao.md",
+      "dependencies": [
+        "P02"
+      ],
+      "review_dependencies": [],
+      "requirements": [
+        "GOAL001:P03"
+      ],
+      "tests": [
+        "R05"
+      ],
+      "rationale": "Inspeção determinística de recibo e uma leitura assistida autorizada, se necessária.",
+      "fallback": "GPT-6.2 Sol / Medium",
+      "source_key": "P03",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "speed": "Standard",
+      "file": "goals/GOAL_001_P03_retomada.md",
+      "reference_credits": 0.625,
+      "skills": [
+        ".agents/skills/orbita-retomada/SKILL.md",
+        ".agents/skills/orbita-context/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md",
+        ".agents/skills/orbita-observability/SKILL.md",
+        ".agents/skills/orbita-security/SKILL.md"
+      ],
+      "track": "retomada",
+      "next": "P04",
+      "next_target": {
+        "id": "P04",
+        "model": "GPT-6.2 Sol",
+        "effort": "Medium",
+        "file": "goals/GOAL_001_P04_retomada.md"
+      },
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      }
+    },
+    {
+      "id": "P04",
+      "title": "Resolver módulos no Diff Analyzer",
+      "family": "Sol",
+      "effort": "Medium",
+      "profile": "agents/engenharia.md",
+      "dependencies": [
+        "P01"
+      ],
+      "review_dependencies": [],
+      "requirements": [
+        "GOAL001:P04"
+      ],
+      "tests": [
+        "R06",
+        "R07"
+      ],
+      "rationale": "Resolução de módulos TypeScript e fronteiras de leitura requer engenharia de compilador.",
+      "fallback": "GPT-6.2 Sol / High",
+      "source_key": "P04",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_001_P04_retomada.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-retomada/SKILL.md",
+        ".agents/skills/orbita-contracts/SKILL.md",
+        ".agents/skills/orbita-reverse-engineering/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md"
+      ],
+      "track": "retomada",
+      "next": "P05",
+      "next_target": {
+        "id": "P05",
+        "model": "GPT-6.2 Sol",
+        "effort": "High",
+        "file": "goals/GOAL_001_P05_retomada.md"
+      },
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      }
+    },
+    {
+      "id": "P05",
+      "title": "Analisar efeitos e contratos",
+      "family": "Sol",
+      "effort": "High",
+      "profile": "agents/contratos.md",
+      "dependencies": [
+        "P04"
+      ],
+      "review_dependencies": [],
+      "requirements": [
+        "GOAL001:P05"
+      ],
+      "tests": [
+        "R08",
+        "R09"
+      ],
+      "rationale": "Efeitos e contratos dinâmicos exigem raciocínio semântico e testes controlados.",
+      "fallback": "GPT-6.3 Astra / Medium",
+      "source_key": "P05",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_001_P05_retomada.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-retomada/SKILL.md",
+        ".agents/skills/orbita-contracts/SKILL.md",
+        ".agents/skills/orbita-reverse-engineering/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md"
+      ],
+      "track": "retomada",
+      "next": "P06",
+      "next_target": {
+        "id": "P06",
+        "model": "GPT-6.1 Terra",
+        "effort": "High",
+        "file": "goals/GOAL_001_P06_retomada.md"
+      },
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      }
+    },
+    {
+      "id": "P06",
+      "title": "Revisar os grupos de identidade visual",
+      "family": "Terra",
+      "effort": "High",
+      "profile": "agents/revisao.md",
+      "dependencies": [
+        "P05"
+      ],
+      "review_dependencies": [],
+      "requirements": [
+        "GOAL001:P06"
+      ],
+      "tests": [
+        "R10"
+      ],
+      "rationale": "Reconciliação de grupos históricos, por scripts e revisão semântica delimitada, não redesign.",
+      "fallback": "GPT-6.2 Sol / Medium",
+      "source_key": "P06",
+      "model": "GPT-6.1 Terra",
+      "model_id": "gpt-6.1-terra",
+      "speed": "Standard",
+      "file": "goals/GOAL_001_P06_retomada.md",
+      "reference_credits": 5.625,
+      "skills": [
+        ".agents/skills/orbita-retomada/SKILL.md",
+        ".agents/skills/orbita-reverse-engineering/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md",
+        ".agents/skills/orbita-docs/SKILL.md"
+      ],
+      "track": "retomada",
+      "next": "P07",
+      "next_target": {
+        "id": "P07",
+        "model": "GPT-6.2 Sol",
+        "effort": "High",
+        "file": "goals/GOAL_001_P07_retomada.md"
+      },
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      }
+    },
+    {
+      "id": "P07",
+      "title": "Integrar o resultado do Diff Analyzer",
+      "family": "Sol",
+      "effort": "High",
+      "profile": "agents/engenharia.md",
+      "dependencies": [
+        "P06"
+      ],
+      "review_dependencies": [],
+      "requirements": [
+        "GOAL001:P07"
+      ],
+      "tests": [
+        "R11"
+      ],
+      "rationale": "Integração transversal de impact e gates críticos.",
+      "fallback": "GPT-6.3 Astra / Medium",
+      "source_key": "P07",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_001_P07_retomada.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-retomada/SKILL.md",
+        ".agents/skills/orbita-contracts/SKILL.md",
+        ".agents/skills/orbita-git-release/SKILL.md",
+        ".agents/skills/orbita-forge-boundary/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md"
+      ],
+      "track": "retomada",
+      "next": "P08",
+      "next_target": {
+        "id": "P08",
+        "model": "GPT-6.2 Sol",
+        "effort": "Medium",
+        "file": "goals/GOAL_001_P08_retomada.md"
+      },
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      }
+    },
+    {
+      "id": "P08",
+      "title": "Correlacionar operações assíncronas",
+      "family": "Sol",
+      "effort": "Medium",
+      "profile": "agents/engenharia.md",
+      "dependencies": [
+        "P01"
+      ],
+      "review_dependencies": [],
+      "requirements": [
+        "GOAL001:P08"
+      ],
+      "tests": [
+        "R12",
+        "R13"
+      ],
+      "rationale": "Propagação assíncrona e concorrência exigem engenharia de múltiplos pontos.",
+      "fallback": "GPT-6.2 Sol / High",
+      "source_key": "P08",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_001_P08_retomada.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-retomada/SKILL.md",
+        ".agents/skills/orbita-observability/SKILL.md",
+        ".agents/skills/orbita-contracts/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md"
+      ],
+      "track": "retomada",
+      "next": "P09",
+      "next_target": {
+        "id": "P09",
+        "model": "GPT-6 Luna",
+        "effort": "High",
+        "file": "goals/GOAL_001_P09_retomada.md"
+      },
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      }
+    },
+    {
+      "id": "P09",
+      "title": "Medir recursos externos e GPU",
+      "family": "Luna",
+      "effort": "High",
+      "profile": "agents/automacao.md",
+      "dependencies": [
+        "P08"
+      ],
+      "review_dependencies": [],
+      "requirements": [
+        "GOAL001:P09"
+      ],
+      "tests": [
+        "R14"
+      ],
+      "rationale": "Inventário de métricas/recibos e fixtures de disponibilidade; sem trabalho caro de GPU.",
+      "fallback": "GPT-6.2 Sol / Medium",
+      "source_key": "P09",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "speed": "Standard",
+      "file": "goals/GOAL_001_P09_retomada.md",
+      "reference_credits": 0.625,
+      "skills": [
+        ".agents/skills/orbita-retomada/SKILL.md",
+        ".agents/skills/orbita-observability/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md"
+      ],
+      "track": "retomada",
+      "next": "P10",
+      "next_target": {
+        "id": "P10",
+        "model": "GPT-6.1 Terra",
+        "effort": "Medium",
+        "file": "goals/GOAL_001_P10_retomada.md"
+      },
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      }
+    },
+    {
+      "id": "P10",
+      "title": "Completar a retenção de telemetria",
+      "family": "Terra",
+      "effort": "Medium",
+      "profile": "agents/engenharia.md",
+      "dependencies": [
+        "P09"
+      ],
+      "review_dependencies": [],
+      "requirements": [
+        "GOAL001:P10"
+      ],
+      "tests": [
+        "R15",
+        "R16"
+      ],
+      "rationale": "Políticas e testes de retenção local delimitados; escalonar se exigir migração complexa.",
+      "fallback": "GPT-6.2 Sol / Medium",
+      "source_key": "P10",
+      "model": "GPT-6.1 Terra",
+      "model_id": "gpt-6.1-terra",
+      "speed": "Standard",
+      "file": "goals/GOAL_001_P10_retomada.md",
+      "reference_credits": 5.625,
+      "skills": [
+        ".agents/skills/orbita-retomada/SKILL.md",
+        ".agents/skills/orbita-observability/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md",
+        ".agents/skills/orbita-security/SKILL.md"
+      ],
+      "track": "retomada",
+      "next": "P11",
+      "next_target": {
+        "id": "P11",
+        "model": "GPT-6.2 Sol",
+        "effort": "Medium",
+        "file": "goals/GOAL_001_P11_retomada.md"
+      },
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      }
+    },
+    {
+      "id": "P11",
+      "title": "Validar falhas e recuperação",
+      "family": "Sol",
+      "effort": "Medium",
+      "profile": "agents/engenharia.md",
+      "dependencies": [
+        "P10"
+      ],
+      "review_dependencies": [],
+      "requirements": [
+        "GOAL001:P11"
+      ],
+      "tests": [
+        "R17"
+      ],
+      "rationale": "Falhas combinadas e recuperação idempotente exigem prova de concorrência.",
+      "fallback": "GPT-6.2 Sol / High",
+      "source_key": "P11",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_001_P11_retomada.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-retomada/SKILL.md",
+        ".agents/skills/orbita-observability/SKILL.md",
+        ".agents/skills/orbita-security/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md"
+      ],
+      "track": "retomada",
+      "next": "P12",
+      "next_target": {
+        "id": "P12",
+        "model": "GPT-6 Luna",
+        "effort": "High",
+        "file": "goals/GOAL_001_P12_retomada.md"
+      },
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      }
+    },
+    {
+      "id": "P12",
+      "title": "Verificar gateways e Cloudflared",
+      "family": "Luna",
+      "effort": "High",
+      "profile": "agents/infra.md",
+      "dependencies": [
+        "P01"
+      ],
+      "review_dependencies": [],
+      "requirements": [
+        "GOAL001:P12"
+      ],
+      "tests": [
+        "R18"
+      ],
+      "rationale": "Health-checks e correlação de serviços configurados, sem alterações externas.",
+      "fallback": "GPT-6.2 Sol / Medium",
+      "source_key": "P12",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "speed": "Standard",
+      "file": "goals/GOAL_001_P12_retomada.md",
+      "reference_credits": 0.625,
+      "skills": [
+        ".agents/skills/orbita-retomada/SKILL.md",
+        ".agents/skills/orbita-observability/SKILL.md",
+        ".agents/skills/orbita-security/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md"
+      ],
+      "track": "retomada",
+      "next": "P13",
+      "next_target": {
+        "id": "P13",
+        "model": "GPT-6.2 Sol",
+        "effort": "High",
+        "file": "goals/GOAL_001_P13_retomada.md"
+      },
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      }
+    },
+    {
+      "id": "P13",
+      "title": "Verificar o transporte de migração de credenciais",
+      "family": "Sol",
+      "effort": "High",
+      "profile": "agents/seguranca.md",
+      "dependencies": [
+        "P01"
+      ],
+      "review_dependencies": [],
+      "requirements": [
+        "GOAL001:P13"
+      ],
+      "tests": [
+        "R19"
+      ],
+      "rationale": "Transporte de credenciais tem risco alto de segurança e consistência.",
+      "fallback": "GPT-6.3 Astra / Medium",
+      "source_key": "P13",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_001_P13_retomada.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-retomada/SKILL.md",
+        ".agents/skills/orbita-security/SKILL.md",
+        ".agents/skills/orbita-contracts/SKILL.md",
+        ".agents/skills/orbita-observability/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md"
+      ],
+      "track": "retomada",
+      "next": "P14",
+      "next_target": {
+        "id": "P14",
+        "model": "GPT-6 Luna",
+        "effort": "High",
+        "file": "goals/GOAL_001_P14_retomada.md"
+      },
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      }
+    },
+    {
+      "id": "P14",
+      "title": "Verificar Rumo e OLX",
+      "family": "Luna",
+      "effort": "High",
+      "profile": "agents/automacao.md",
+      "dependencies": [
+        "P01"
+      ],
+      "review_dependencies": [],
+      "requirements": [
+        "GOAL001:P14"
+      ],
+      "tests": [
+        "R20"
+      ],
+      "rationale": "Reusar health-checks e fixtures de expiração; sem login automatizado.",
+      "fallback": "GPT-6.2 Sol / Medium",
+      "source_key": "P14",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "speed": "Standard",
+      "file": "goals/GOAL_001_P14_retomada.md",
+      "reference_credits": 0.625,
+      "skills": [
+        ".agents/skills/orbita-retomada/SKILL.md",
+        ".agents/skills/orbita-observability/SKILL.md",
+        ".agents/skills/orbita-security/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md"
+      ],
+      "track": "retomada",
+      "next": "P15",
+      "next_target": {
+        "id": "P15",
+        "model": "GPT-6 Luna",
+        "effort": "High",
+        "file": "goals/GOAL_001_P15_retomada.md"
+      },
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      }
+    },
+    {
+      "id": "P15",
+      "title": "Revalidar arquitetura e produtos",
+      "family": "Luna",
+      "effort": "High",
+      "profile": "agents/automacao.md",
+      "dependencies": [],
+      "review_dependencies": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14"
+      ],
+      "requirements": [
+        "GOAL001:P15"
+      ],
+      "tests": [
+        "R21",
+        "R22"
+      ],
+      "rationale": "Executar verificadores locais e revalidar evidências dos fluxos; escalar divergência semântica.",
+      "fallback": "GPT-6.2 Sol / Medium",
+      "source_key": "P15",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "speed": "Standard",
+      "file": "goals/GOAL_001_P15_retomada.md",
+      "reference_credits": 0.625,
+      "skills": [
+        ".agents/skills/orbita-retomada/SKILL.md",
+        ".agents/skills/orbita-baseline/SKILL.md",
+        ".agents/skills/orbita-observability/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md",
+        ".agents/skills/orbita-docs/SKILL.md"
+      ],
+      "track": "retomada",
+      "next": "P16",
+      "next_target": {
+        "id": "P16",
+        "model": "GPT-6 Luna",
+        "effort": "High",
+        "file": "goals/GOAL_001_P16_retomada.md"
+      },
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      }
+    },
+    {
+      "id": "P16",
+      "title": "Consolidar e decidir o encerramento",
+      "family": "Luna",
+      "effort": "High",
+      "profile": "agents/automacao.md",
+      "dependencies": [],
+      "review_dependencies": [
+        "P15"
+      ],
+      "requirements": [
+        "GOAL001:P16"
+      ],
+      "tests": [
+        "R23",
+        "R24"
+      ],
+      "rationale": "Consolidar matriz e relatório sem repetir auditoria.",
+      "fallback": "GPT-6.2 Sol / Medium",
+      "source_key": "P16",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "speed": "Standard",
+      "file": "goals/GOAL_001_P16_retomada.md",
+      "reference_credits": 0.625,
+      "skills": [
+        ".agents/skills/orbita-retomada/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md",
+        ".agents/skills/orbita-docs/SKILL.md"
+      ],
+      "track": "retomada",
+      "next": "G01",
+      "next_target": {
+        "id": "G01",
+        "model": "GPT-6 Luna",
+        "effort": "High",
+        "file": "goals/GOAL_003_01_baseline_inventario_e_ferramentas_de_checkpoint.md"
+      },
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      }
+    },
+    {
+      "title": "Baseline, inventário e ferramentas de checkpoint",
+      "family": "Luna",
+      "effort": "High",
+      "profile": "agents/inventario.md",
+      "dependencies": [
+        "P01"
+      ],
+      "requirements": [
+        "30"
+      ],
+      "tests": [
+        "T01",
+        "T38"
+      ],
+      "rationale": "Busca, hashes, extração e scripts são tarefas delimitadas; Luna High é suficiente quando entradas e critérios estão claros.",
+      "fallback": "GPT-6.2 Sol / Medium",
+      "id": "G01",
+      "source_key": "O01",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_01_baseline_inventario_e_ferramentas_de_checkpoint.md",
+      "reference_credits": 0.625,
+      "skills": [
+        ".agents/skills/orbita-baseline/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md"
+      ],
+      "next": "G02",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G02",
+        "model": "GPT-6.2 Sol",
+        "effort": "Medium",
+        "file": "goals/GOAL_003_02_topologia_dev_homolog_prod_e_repositorios.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": [
+        "P16"
+      ]
+    },
+    {
+      "title": "Topologia DEV/HOMOLOG/PROD e repositórios",
+      "family": "Sol",
+      "effort": "Medium",
+      "profile": "agents/engenharia.md",
+      "dependencies": [
+        "G01"
+      ],
+      "requirements": [
+        "1",
+        "2"
+      ],
+      "tests": [
+        "T10"
+      ],
+      "rationale": "Fronteira entre monorepo, repos externos, branches e runtimes exige engenharia multietapas, sem necessidade inicial de Astra.",
+      "fallback": "GPT-6.2 Sol / High",
+      "id": "G02",
+      "source_key": "O02",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_02_topologia_dev_homolog_prod_e_repositorios.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-git-release/SKILL.md",
+        ".agents/skills/orbita-baseline/SKILL.md"
+      ],
+      "next": "G03",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G03",
+        "model": "GPT-6 Luna",
+        "effort": "High",
+        "file": "goals/GOAL_003_03_engenharia_reversa_deterministica_de_todos_os_ambientes.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "Engenharia reversa determinística de todos os ambientes",
+      "family": "Luna",
+      "effort": "High",
+      "profile": "agents/inventario.md",
+      "dependencies": [
+        "G01",
+        "G02"
+      ],
+      "requirements": [
+        "A5"
+      ],
+      "tests": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "rationale": "Inventário, descoberta de símbolos, normalização e comparação são trabalho delimitado por scripts. Luna High, escalando somente a divergência semântica necessária.",
+      "fallback": "GPT-6.2 Sol / Medium",
+      "id": "G03",
+      "source_key": "REV",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_03_engenharia_reversa_deterministica_de_todos_os_ambientes.md",
+      "reference_credits": 0.625,
+      "skills": [
+        ".agents/skills/orbita-baseline/SKILL.md",
+        ".agents/skills/orbita-reverse-engineering/SKILL.md"
+      ],
+      "next": "G04",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G04",
+        "model": "GPT-6.2 Sol",
+        "effort": "Medium",
+        "file": "goals/GOAL_003_04_identidade_global_e_numeracao_dos_cards.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "Identidade global e numeração dos Cards",
+      "family": "Sol",
+      "effort": "Medium",
+      "profile": "agents/engenharia.md",
+      "dependencies": [
+        "G01",
+        "G02",
+        "G03"
+      ],
+      "requirements": [
+        "7"
+      ],
+      "tests": [
+        "T11"
+      ],
+      "rationale": "Concorrência, migração de identidade e não reutilização de sequencial exigem raciocínio e testes, não apenas geração de campos.",
+      "fallback": "GPT-6.2 Sol / High",
+      "id": "G04",
+      "source_key": "O03",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_04_identidade_global_e_numeracao_dos_cards.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-contracts/SKILL.md"
+      ],
+      "next": "G05",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G05",
+        "model": "GPT-6 Luna",
+        "effort": "High",
+        "file": "goals/GOAL_003_05_gvm_commits_tags_versoes_e_manifests_git.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "GVM: commits, tags, versões e manifests Git",
+      "family": "Luna",
+      "effort": "High",
+      "profile": "agents/automacao.md",
+      "dependencies": [
+        "G02",
+        "G04"
+      ],
+      "requirements": [
+        "8"
+      ],
+      "tests": [
+        "T12"
+      ],
+      "rationale": "Convenções, validação e templates de Git têm regras explícitas; Luna High executa automações sob preflight.",
+      "fallback": "GPT-6.2 Sol / Medium",
+      "id": "G05",
+      "source_key": "O04",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_05_gvm_commits_tags_versoes_e_manifests_git.md",
+      "reference_credits": 0.625,
+      "skills": [
+        ".agents/skills/orbita-git-release/SKILL.md"
+      ],
+      "next": "G06",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G06",
+        "model": "GPT-6.2 Sol",
+        "effort": "Medium",
+        "file": "goals/GOAL_003_06_contratos_compartilhados_conciliacao_e_seguranca_base.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "Contratos compartilhados, conciliação e segurança base",
+      "family": "Sol",
+      "effort": "Medium",
+      "profile": "agents/contratos.md",
+      "dependencies": [
+        "G01",
+        "G02",
+        "G04",
+        "G03"
+      ],
+      "requirements": [
+        "22.2",
+        "24"
+      ],
+      "tests": [
+        "T35"
+      ],
+      "rationale": "Contratos entre módulos existentes e segurança precisam de entendimento de código, sem gastar Max em inspeção repetitiva.",
+      "fallback": "GPT-6.2 Sol / High",
+      "id": "G06",
+      "source_key": "O05",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_06_contratos_compartilhados_conciliacao_e_seguranca_base.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-contracts/SKILL.md",
+        ".agents/skills/orbita-forge-boundary/SKILL.md",
+        ".agents/skills/orbita-security/SKILL.md"
+      ],
+      "next": "G07",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G07",
+        "model": "GPT-6.2 Sol",
+        "effort": "Medium",
+        "file": "goals/GOAL_003_07_forge_core_contratos_de_extensao_e_gate_de_valor.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "Forge/Core: contratos de extensão e gate de valor",
+      "family": "Sol",
+      "effort": "Medium",
+      "profile": "agents/contratos.md",
+      "dependencies": [
+        "G03",
+        "G06"
+      ],
+      "requirements": [
+        "A7"
+      ],
+      "tests": [
+        "N04",
+        "N05",
+        "N06"
+      ],
+      "rationale": "Definir fronteiras e implementar verificações de arquitetura requer entendimento do código; Sol Medium com escopo reduzido.",
+      "fallback": "GPT-6.2 Sol / High",
+      "id": "G07",
+      "source_key": "FIT",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_07_forge_core_contratos_de_extensao_e_gate_de_valor.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-forge-boundary/SKILL.md",
+        ".agents/skills/orbita-contracts/SKILL.md"
+      ],
+      "next": "G08",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G08",
+        "model": "GPT-6.2 Sol",
+        "effort": "High",
+        "file": "goals/GOAL_003_08_refatoracao_incremental_do_forge_e_isolamento_de_extensoes.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "Refatoração incremental do Forge e isolamento de extensões",
+      "family": "Sol",
+      "effort": "High",
+      "profile": "agents/contratos.md",
+      "dependencies": [
+        "G07",
+        "G06",
+        "G03"
+      ],
+      "requirements": [
+        "A7"
+      ],
+      "tests": [
+        "N07",
+        "N08",
+        "N09"
+      ],
+      "rationale": "Refatorar fronteiras sem quebrar consumidores e preservar compatibilidade exige Sol High; limitar o delta a duplicações/acoplamentos comprovados.",
+      "fallback": "GPT-6.3 Astra / Medium",
+      "id": "G08",
+      "source_key": "LEAN",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_08_refatoracao_incremental_do_forge_e_isolamento_de_extensoes.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-forge-boundary/SKILL.md",
+        ".agents/skills/orbita-contracts/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md"
+      ],
+      "next": "G09",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G09",
+        "model": "GPT-6.2 Sol",
+        "effort": "High",
+        "file": "goals/GOAL_003_09_ucs_schemas_outbox_e_consistencia_entre_fontes.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "UCS, schemas, outbox e consistência entre fontes",
+      "family": "Sol",
+      "effort": "High",
+      "profile": "agents/contratos.md",
+      "dependencies": [
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08"
+      ],
+      "requirements": [
+        "11",
+        "13"
+      ],
+      "tests": [
+        "T15",
+        "T18"
+      ],
+      "rationale": "Transações, outbox e compatibilidade de schemas implicam falhas distribuídas; Sol High concentra risco.",
+      "fallback": "GPT-6.3 Astra / Medium",
+      "id": "G09",
+      "source_key": "O06",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_09_ucs_schemas_outbox_e_consistencia_entre_fontes.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-contracts/SKILL.md",
+        ".agents/skills/orbita-context/SKILL.md"
+      ],
+      "next": "G10",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G10",
+        "model": "GPT-6.2 Sol",
+        "effort": "High",
+        "file": "goals/GOAL_003_10_baseline_see_e_autoevolucao_isolada.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "Baseline, SEE e autoevolução isolada",
+      "family": "Sol",
+      "effort": "High",
+      "profile": "agents/infra.md",
+      "dependencies": [
+        "G02",
+        "G05",
+        "G06",
+        "G08"
+      ],
+      "requirements": [
+        "3",
+        "4",
+        "6"
+      ],
+      "tests": [
+        "T03",
+        "T04",
+        "T06"
+      ],
+      "rationale": "Autoevolução e sincronização de gerações exigem precondições, recuperação e compatibilidade; Sol High.",
+      "fallback": "GPT-6.3 Astra / Medium",
+      "id": "G10",
+      "source_key": "O07",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_10_baseline_see_e_autoevolucao_isolada.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-git-release/SKILL.md",
+        ".agents/skills/orbita-baseline/SKILL.md"
+      ],
+      "next": "G11",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G11",
+        "model": "GPT-6.2 Sol",
+        "effort": "High",
+        "file": "goals/GOAL_003_11_control_supervisor_e_bios_visual_independente.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "CONTROL supervisor e BIOS visual independente",
+      "family": "Sol",
+      "effort": "High",
+      "profile": "agents/infra.md",
+      "dependencies": [
+        "G02",
+        "G06",
+        "G10"
+      ],
+      "requirements": [
+        "5"
+      ],
+      "tests": [
+        "T07",
+        "T08",
+        "T09"
+      ],
+      "rationale": "Supervisor independente com autoridade real, APIs e isolamento têm risco de operação; Sol High.",
+      "fallback": "GPT-6.3 Astra / Medium",
+      "id": "G11",
+      "source_key": "O08",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_11_control_supervisor_e_bios_visual_independente.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-git-release/SKILL.md",
+        ".agents/skills/orbita-security/SKILL.md"
+      ],
+      "next": "G12",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G12",
+        "model": "GPT-6.2 Sol",
+        "effort": "High",
+        "file": "goals/GOAL_003_12_grg_promocao_global_deterministica_e_incremental.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "GRG: promoção global determinística e incremental",
+      "family": "Sol",
+      "effort": "High",
+      "profile": "agents/infra.md",
+      "dependencies": [
+        "G09",
+        "G10",
+        "G11",
+        "G07",
+        "G08",
+        "P07"
+      ],
+      "requirements": [
+        "35",
+        "36"
+      ],
+      "tests": [
+        "T05",
+        "T39",
+        "T40",
+        "T41",
+        "T42",
+        "T43",
+        "T44",
+        "T45",
+        "T46",
+        "T47",
+        "T48"
+      ],
+      "rationale": "Conciliação global, isolamento e promoção precisam de rigor transversal; Sol High, todo o processamento recorrente deve ser local.",
+      "fallback": "GPT-6.3 Astra / Medium",
+      "id": "G12",
+      "source_key": "O09",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_12_grg_promocao_global_deterministica_e_incremental.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-git-release/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md",
+        ".agents/skills/orbita-forge-boundary/SKILL.md"
+      ],
+      "next": "G13",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G13",
+        "model": "GPT-6.2 Sol",
+        "effort": "Medium",
+        "file": "goals/GOAL_003_13_cards_json_evr_e_artefatos_por_execucao.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "Cards JSON, EVR e artefatos por execução",
+      "family": "Sol",
+      "effort": "Medium",
+      "profile": "agents/engenharia.md",
+      "dependencies": [
+        "G04",
+        "G05",
+        "G09"
+      ],
+      "requirements": [
+        "9"
+      ],
+      "tests": [
+        "T12",
+        "T16"
+      ],
+      "rationale": "Histórico Git/SQL e EVR exigem integração funcional; Sol Medium com contratos já definidos.",
+      "fallback": "GPT-6.2 Sol / High",
+      "id": "G13",
+      "source_key": "O10",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_13_cards_json_evr_e_artefatos_por_execucao.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-context/SKILL.md",
+        ".agents/skills/orbita-contracts/SKILL.md"
+      ],
+      "next": "G14",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G14",
+        "model": "GPT-6.1 Terra",
+        "effort": "Medium",
+        "file": "goals/GOAL_003_14_comparador_de_json_em_arvore_e_historico_visual.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "Comparador de JSON em árvore e histórico visual",
+      "family": "Terra",
+      "effort": "Medium",
+      "profile": "agents/visual.md",
+      "dependencies": [
+        "G13"
+      ],
+      "requirements": [
+        "10"
+      ],
+      "tests": [
+        "T14"
+      ],
+      "rationale": "Terra é direcionado a raciocínio visual e correções focadas; o algoritmo de diff deve ser local e determinístico.",
+      "fallback": "GPT-6.2 Sol / Medium",
+      "id": "G14",
+      "source_key": "O11",
+      "model": "GPT-6.1 Terra",
+      "model_id": "gpt-6.1-terra",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_14_comparador_de_json_em_arvore_e_historico_visual.md",
+      "reference_credits": 5.625,
+      "skills": [
+        ".agents/skills/orbita-ux/SKILL.md",
+        ".agents/skills/orbita-context/SKILL.md"
+      ],
+      "next": "G15",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G15",
+        "model": "GPT-6.2 Sol",
+        "effort": "Medium",
+        "file": "goals/GOAL_003_15_contexto_opcional_hce_e_ciclo_de_autoridade_do_conhecimento.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "Contexto opcional, HCE e ciclo de autoridade do conhecimento",
+      "family": "Sol",
+      "effort": "Medium",
+      "profile": "agents/contratos.md",
+      "dependencies": [
+        "G06",
+        "G09",
+        "G13",
+        "P02"
+      ],
+      "requirements": [
+        "12",
+        "14",
+        "15"
+      ],
+      "tests": [
+        "T02",
+        "T13",
+        "T17",
+        "T19"
+      ],
+      "rationale": "Autoridade, retrocompatibilidade e impacto de contexto requerem integração entre fontes e validação de dependências.",
+      "fallback": "GPT-6.2 Sol / High",
+      "id": "G15",
+      "source_key": "O12",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_15_contexto_opcional_hce_e_ciclo_de_autoridade_do_conhecimento.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-context/SKILL.md",
+        ".agents/skills/orbita-reverse-engineering/SKILL.md"
+      ],
+      "next": "G16",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G16",
+        "model": "GPT-6.2 Sol",
+        "effort": "Medium",
+        "file": "goals/GOAL_003_16_esm_handoff_e_conclusao_baseada_em_evidencias.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "ESM, handoff e conclusão baseada em evidências",
+      "family": "Sol",
+      "effort": "Medium",
+      "profile": "agents/contratos.md",
+      "dependencies": [
+        "G06",
+        "G09",
+        "G13",
+        "G15",
+        "G07"
+      ],
+      "requirements": [
+        "22-core",
+        "23"
+      ],
+      "tests": [
+        "T27",
+        "T36"
+      ],
+      "rationale": "Máquina de estados e transferências são trabalho de engenharia com contratos explícitos; Sol Medium e testes de falha.",
+      "fallback": "GPT-6.2 Sol / High",
+      "id": "G16",
+      "source_key": "O13",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_16_esm_handoff_e_conclusao_baseada_em_evidencias.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-contracts/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md"
+      ],
+      "next": "G17",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G17",
+        "model": "GPT-6.2 Sol",
+        "effort": "Medium",
+        "file": "goals/GOAL_003_17_agentes_instancias_memoria_e_arp.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "Agentes, instâncias, memória e ARP",
+      "family": "Sol",
+      "effort": "Medium",
+      "profile": "agents/engenharia.md",
+      "dependencies": [
+        "G09",
+        "G15",
+        "G16"
+      ],
+      "requirements": [
+        "16"
+      ],
+      "tests": [
+        "T20",
+        "T21"
+      ],
+      "rationale": "Separar instância, definição, memória e ARP requer implementação de domínio e permissões; Sol Medium.",
+      "fallback": "GPT-6.2 Sol / High",
+      "id": "G17",
+      "source_key": "O14",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_17_agentes_instancias_memoria_e_arp.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-agents/SKILL.md",
+        ".agents/skills/orbita-context/SKILL.md"
+      ],
+      "next": "G18",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G18",
+        "model": "GPT-6.2 Sol",
+        "effort": "High",
+        "file": "goals/GOAL_003_18_acm_conectores_codex_claude_e_pdp.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "ACM, conectores Codex/Claude e PDP",
+      "family": "Sol",
+      "effort": "High",
+      "profile": "agents/seguranca.md",
+      "dependencies": [
+        "G11",
+        "G16",
+        "G17"
+      ],
+      "requirements": [
+        "17"
+      ],
+      "tests": [
+        "T22",
+        "T28"
+      ],
+      "rationale": "Conexões reais, credenciais, erros e APIs heterogêneas elevam a criticidade; Sol High com autenticação limitada.",
+      "fallback": "GPT-6.3 Astra / Medium",
+      "id": "G18",
+      "source_key": "O15",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_18_acm_conectores_codex_claude_e_pdp.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-routing/SKILL.md",
+        ".agents/skills/orbita-security/SKILL.md"
+      ],
+      "next": "G19",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G19",
+        "model": "GPT-6 Luna",
+        "effort": "High",
+        "file": "goals/GOAL_003_19_dmr_catalogo_precos_e_descoberta_de_modelos.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "DMR: catálogo, preços e descoberta de modelos",
+      "family": "Luna",
+      "effort": "High",
+      "profile": "agents/automacao.md",
+      "dependencies": [
+        "G18"
+      ],
+      "requirements": [
+        "18"
+      ],
+      "tests": [
+        "T24",
+        "T25"
+      ],
+      "rationale": "Fontes oficiais, parse/normalização, cache e testes são bem delimitados após ACM; Luna High, escalando somente incompatibilidade real.",
+      "fallback": "GPT-6.2 Sol / Medium",
+      "id": "G19",
+      "source_key": "O16",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_19_dmr_catalogo_precos_e_descoberta_de_modelos.md",
+      "reference_credits": 0.625,
+      "skills": [
+        ".agents/skills/orbita-routing/SKILL.md",
+        ".agents/skills/orbita-baseline/SKILL.md"
+      ],
+      "next": "G20",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G20",
+        "model": "GPT-6.2 Sol",
+        "effort": "High",
+        "file": "goals/GOAL_003_20_mpr_ape_tbm_e_roteamento_multifornecedor.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "MPR, APE, TBM e roteamento multifornecedor",
+      "family": "Sol",
+      "effort": "High",
+      "profile": "agents/contratos.md",
+      "dependencies": [
+        "G16",
+        "G17",
+        "G18",
+        "G19"
+      ],
+      "requirements": [
+        "19"
+      ],
+      "tests": [
+        "T23",
+        "T25",
+        "T26",
+        "T27",
+        "T28"
+      ],
+      "rationale": "Roteamento, política, quota, custo e retomada multi-provider exigem Sol High; função de decisão local.",
+      "fallback": "GPT-6.3 Astra / Medium",
+      "id": "G20",
+      "source_key": "O17",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_20_mpr_ape_tbm_e_roteamento_multifornecedor.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-routing/SKILL.md",
+        ".agents/skills/orbita-security/SKILL.md"
+      ],
+      "next": "G21",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G21",
+        "model": "GPT-6 Luna",
+        "effort": "High",
+        "file": "goals/GOAL_003_21_epr_dados_de_desempenho_e_atribuicao_de_custo.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "EPR: dados de desempenho e atribuição de custo",
+      "family": "Luna",
+      "effort": "High",
+      "profile": "agents/automacao.md",
+      "dependencies": [
+        "G13",
+        "G16",
+        "G19",
+        "G20",
+        "P08"
+      ],
+      "requirements": [
+        "20"
+      ],
+      "tests": [
+        "T29"
+      ],
+      "rationale": "Coortes, cálculo, schema e agregação são processamento estruturado, portanto Luna High.",
+      "fallback": "GPT-6.2 Sol / Medium",
+      "id": "G21",
+      "source_key": "O18",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_21_epr_dados_de_desempenho_e_atribuicao_de_custo.md",
+      "reference_credits": 0.625,
+      "skills": [
+        ".agents/skills/orbita-routing/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md"
+      ],
+      "next": "G22",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G22",
+        "model": "GPT-6.2 Sol",
+        "effort": "Medium",
+        "file": "goals/GOAL_003_22_ocl_e_interface_de_ia_adaptativa.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "OCL e interface de IA adaptativa",
+      "family": "Sol",
+      "effort": "Medium",
+      "profile": "agents/engenharia.md",
+      "dependencies": [
+        "G20",
+        "G21"
+      ],
+      "requirements": [
+        "21"
+      ],
+      "tests": [
+        "T29",
+        "T30"
+      ],
+      "rationale": "Aprendizado adaptativo e UI precisam de integração de políticas; Sol Medium, sem inferência para scoring.",
+      "fallback": "GPT-6.2 Sol / High",
+      "id": "G22",
+      "source_key": "O19",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_22_ocl_e_interface_de_ia_adaptativa.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-routing/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md"
+      ],
+      "next": "G23",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G23",
+        "model": "GPT-6.2 Sol",
+        "effort": "Medium",
+        "file": "goals/GOAL_003_23_oke_e_kr_conhecimento_vivo_e_versionado.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "OKE e KR: conhecimento vivo e versionado",
+      "family": "Sol",
+      "effort": "Medium",
+      "profile": "agents/engenharia.md",
+      "dependencies": [
+        "G13",
+        "G15",
+        "G16",
+        "G21",
+        "G22",
+        "P01",
+        "P02"
+      ],
+      "requirements": [
+        "25"
+      ],
+      "tests": [
+        "T32"
+      ],
+      "rationale": "OKE/KR conciliam fatos e fontes com autoridade; Sol Medium, reutilizando estruturas e projeções.",
+      "fallback": "GPT-6.2 Sol / High",
+      "id": "G23",
+      "source_key": "O20",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_23_oke_e_kr_conhecimento_vivo_e_versionado.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-context/SKILL.md",
+        ".agents/skills/orbita-reverse-engineering/SKILL.md"
+      ],
+      "next": "G24",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G24",
+        "model": "GPT-6.2 Sol",
+        "effort": "High",
+        "file": "goals/GOAL_003_24_jornada_de_feature_multiplos_cards_em_um_goal_contextualizado.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "Jornada de feature: múltiplos Cards em um Goal contextualizado",
+      "family": "Sol",
+      "effort": "High",
+      "profile": "agents/contratos.md",
+      "dependencies": [
+        "G13",
+        "G15",
+        "G16",
+        "G17",
+        "G23",
+        "G07"
+      ],
+      "requirements": [
+        "A1",
+        "A4",
+        "A6"
+      ],
+      "tests": [
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14"
+      ],
+      "rationale": "Agrupamento, grafo de impacto, concorrência e versionamento de contexto exigem engenharia de domínio e testes; Sol High.",
+      "fallback": "GPT-6.3 Astra / Medium",
+      "id": "G24",
+      "source_key": "JOURNEY",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_24_jornada_de_feature_multiplos_cards_em_um_goal_contextualizado.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-feature-journey/SKILL.md",
+        ".agents/skills/orbita-context/SKILL.md"
+      ],
+      "next": "G25",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G25",
+        "model": "GPT-6.2 Sol",
+        "effort": "High",
+        "file": "goals/GOAL_003_25_feature_goal_branch_filha_release_rastreavel.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "Feature Goal → branch filha → release rastreável",
+      "family": "Sol",
+      "effort": "High",
+      "profile": "agents/infra.md",
+      "dependencies": [
+        "G24",
+        "G05",
+        "G10",
+        "G11",
+        "G12"
+      ],
+      "requirements": [
+        "A1",
+        "A6"
+      ],
+      "tests": [
+        "N15",
+        "N16",
+        "N17",
+        "N18"
+      ],
+      "rationale": "Governança Git multi-repositório, baseline, release e recuperação são fronteiras de integridade; Sol High.",
+      "fallback": "GPT-6.3 Astra / Medium",
+      "id": "G25",
+      "source_key": "BRANCH",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_25_feature_goal_branch_filha_release_rastreavel.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-feature-journey/SKILL.md",
+        ".agents/skills/orbita-git-release/SKILL.md"
+      ],
+      "next": "G26",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G26",
+        "model": "GPT-6.2 Sol",
+        "effort": "Medium",
+        "file": "goals/GOAL_003_26_biblioteca_e_administracao_de_agentes_de_desenvolvimento.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "Biblioteca e administração de agentes de desenvolvimento",
+      "family": "Sol",
+      "effort": "Medium",
+      "profile": "agents/engenharia.md",
+      "dependencies": [
+        "G17",
+        "G20",
+        "G23",
+        "G24"
+      ],
+      "requirements": [
+        "A2",
+        "A3"
+      ],
+      "tests": [
+        "N19",
+        "N20",
+        "N21",
+        "N22"
+      ],
+      "rationale": "Integração de catálogo, permissões, seleção por tags e UI administrativa é feature de engenharia delimitada; Sol Medium.",
+      "fallback": "GPT-6.2 Sol / High",
+      "id": "G26",
+      "source_key": "LIBRARY",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_26_biblioteca_e_administracao_de_agentes_de_desenvolvimento.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-agents/SKILL.md",
+        ".agents/skills/orbita-ux/SKILL.md"
+      ],
+      "next": "G27",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G27",
+        "model": "GPT-6.2 Sol",
+        "effort": "Medium",
+        "file": "goals/GOAL_003_27_opa_e_architecture_registry_atlas_dinamico.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "OPA e Architecture Registry: atlas dinâmico",
+      "family": "Sol",
+      "effort": "Medium",
+      "profile": "agents/engenharia.md",
+      "dependencies": [
+        "G12",
+        "G15",
+        "G23",
+        "G03",
+        "G24",
+        "G25",
+        "G26"
+      ],
+      "requirements": [
+        "26"
+      ],
+      "tests": [
+        "T31"
+      ],
+      "rationale": "Atlas tem grafo, relações e fontes de versões; combinar engenharia e UI com Sol Medium.",
+      "fallback": "GPT-6.2 Sol / High",
+      "id": "G27",
+      "source_key": "O21",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_27_opa_e_architecture_registry_atlas_dinamico.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-observability/SKILL.md",
+        ".agents/skills/orbita-context/SKILL.md"
+      ],
+      "next": "G28",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G28",
+        "model": "GPT-6.1 Terra",
+        "effort": "High",
+        "file": "goals/GOAL_003_28_okp_portal_de_conhecimento_e_documentacao_viva.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "OKP: portal de conhecimento e documentação viva",
+      "family": "Terra",
+      "effort": "High",
+      "profile": "agents/visual.md",
+      "dependencies": [
+        "G23",
+        "G27"
+      ],
+      "requirements": [
+        "27"
+      ],
+      "tests": [
+        "T32"
+      ],
+      "rationale": "Terra High para interface de portal e fluxos visuais delimitados sobre OKE/registry existentes.",
+      "fallback": "GPT-6.2 Sol / Medium",
+      "id": "G28",
+      "source_key": "O22",
+      "model": "GPT-6.1 Terra",
+      "model_id": "gpt-6.1-terra",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_28_okp_portal_de_conhecimento_e_documentacao_viva.md",
+      "reference_credits": 5.625,
+      "skills": [
+        ".agents/skills/orbita-ux/SKILL.md",
+        ".agents/skills/orbita-context/SKILL.md"
+      ],
+      "next": "G29",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G29",
+        "model": "GPT-6.2 Sol",
+        "effort": "Medium",
+        "file": "goals/GOAL_003_29_oam_telemetria_console_grg_e_diagramas.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "OAM: telemetria, console, GRG e diagramas",
+      "family": "Sol",
+      "effort": "Medium",
+      "profile": "agents/engenharia.md",
+      "dependencies": [
+        "G12",
+        "G16",
+        "G20",
+        "G22",
+        "G23",
+        "G27",
+        "G28",
+        "G25",
+        "G26",
+        "G07",
+        "G08",
+        "P08"
+      ],
+      "requirements": [
+        "28"
+      ],
+      "tests": [
+        "T31",
+        "T33",
+        "T34",
+        "T48"
+      ],
+      "rationale": "Observabilidade atravessa serviços e eventos; Sol Medium para integração, renderização e testes.",
+      "fallback": "GPT-6.2 Sol / High",
+      "id": "G29",
+      "source_key": "O23",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_29_oam_telemetria_console_grg_e_diagramas.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-observability/SKILL.md",
+        ".agents/skills/orbita-evidence/SKILL.md"
+      ],
+      "next": "G30",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G30",
+        "model": "GPT-6.2 Sol",
+        "effort": "Medium",
+        "file": "goals/GOAL_003_30_wcx_card_canonico_auditoria_de_campos_e_perspectivas.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": [
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14"
+      ]
+    },
+    {
+      "title": "WCX: Card canônico, auditoria de campos e perspectivas",
+      "family": "Sol",
+      "effort": "Medium",
+      "profile": "agents/contratos.md",
+      "dependencies": [
+        "G04",
+        "G13",
+        "G15",
+        "G17",
+        "G23",
+        "G29",
+        "G24",
+        "G26"
+      ],
+      "requirements": [
+        "37-data"
+      ],
+      "tests": [
+        "U01",
+        "U08",
+        "U10",
+        "U11",
+        "U14"
+      ],
+      "rationale": "Modelo de dados e migração das perspectivas requerem entendimento funcional e técnico; Sol Medium.",
+      "fallback": "GPT-6.2 Sol / High",
+      "id": "G30",
+      "source_key": "O24",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_30_wcx_card_canonico_auditoria_de_campos_e_perspectivas.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-ux/SKILL.md",
+        ".agents/skills/orbita-feature-journey/SKILL.md"
+      ],
+      "next": "G31",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G31",
+        "model": "GPT-6.1 Terra",
+        "effort": "High",
+        "file": "goals/GOAL_003_31_wcx_redesign_de_thumbnails_kanban_detalhe_e_acessibilidade.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "WCX: redesign de thumbnails, Kanban, detalhe e acessibilidade",
+      "family": "Terra",
+      "effort": "High",
+      "profile": "agents/designer.md",
+      "dependencies": [
+        "G14",
+        "G29",
+        "G30",
+        "G26"
+      ],
+      "requirements": [
+        "37-ui"
+      ],
+      "tests": [
+        "U01",
+        "U07",
+        "U08",
+        "U09",
+        "U10",
+        "U13",
+        "N22"
+      ],
+      "rationale": "Terra High para reestruturação visual e testes reais sobre contrato prévio, não para refatoração transversal do backend.",
+      "fallback": "GPT-6.2 Sol / Medium",
+      "id": "G31",
+      "source_key": "O25",
+      "model": "GPT-6.1 Terra",
+      "model_id": "gpt-6.1-terra",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_31_wcx_redesign_de_thumbnails_kanban_detalhe_e_acessibilidade.md",
+      "reference_credits": 5.625,
+      "skills": [
+        ".agents/skills/orbita-ux/SKILL.md",
+        ".agents/skills/orbita-agents/SKILL.md"
+      ],
+      "next": "G32",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G32",
+        "model": "GPT-6.2 Sol",
+        "effort": "Medium",
+        "file": "goals/GOAL_003_32_wcx_baa_tsa_qaa_e_autoria_assistida.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "WCX: BAA, TSA, QAA e autoria assistida",
+      "family": "Sol",
+      "effort": "Medium",
+      "profile": "agents/engenharia.md",
+      "dependencies": [
+        "G17",
+        "G20",
+        "G23",
+        "G30",
+        "G31",
+        "G26",
+        "G24"
+      ],
+      "requirements": [
+        "37-agents"
+      ],
+      "tests": [
+        "U02",
+        "U03",
+        "U04",
+        "U05",
+        "U06",
+        "U07",
+        "U11",
+        "U12",
+        "U14",
+        "N22"
+      ],
+      "rationale": "Agentes de autoria precisam de integração ARP/MPR, versionamento e segurança; Sol Medium.",
+      "fallback": "GPT-6.2 Sol / High",
+      "id": "G32",
+      "source_key": "O26",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_32_wcx_baa_tsa_qaa_e_autoria_assistida.md",
+      "reference_credits": 11.25,
+      "skills": [
+        ".agents/skills/orbita-agents/SKILL.md",
+        ".agents/skills/orbita-ux/SKILL.md",
+        ".agents/skills/orbita-context/SKILL.md"
+      ],
+      "next": "G33",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G33",
+        "model": "GPT-6 Luna",
+        "effort": "High",
+        "file": "goals/GOAL_003_33_regressao_integrada_automacoes_e_evidencias_finais.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": []
+    },
+    {
+      "title": "Regressão integrada, automações e evidências finais",
+      "family": "Luna",
+      "effort": "High",
+      "profile": "agents/automacao.md",
+      "dependencies": [],
+      "requirements": [
+        "32"
+      ],
+      "tests": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14",
+        "N15",
+        "N16",
+        "N17",
+        "N18",
+        "N19",
+        "N20",
+        "N21",
+        "N22",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30",
+        "T31",
+        "T32",
+        "T33",
+        "T34",
+        "T35",
+        "T36",
+        "T37",
+        "T38",
+        "T39",
+        "T40",
+        "T41",
+        "T42",
+        "T43",
+        "T44",
+        "T45",
+        "T46",
+        "T47",
+        "T48",
+        "U01",
+        "U02",
+        "U03",
+        "U04",
+        "U05",
+        "U06",
+        "U07",
+        "U08",
+        "U09",
+        "U10",
+        "U11",
+        "U12",
+        "U13",
+        "U14",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R23",
+        "R24"
+      ],
+      "rationale": "Executar matriz/CI e condensar resultados por script é trabalho repetível; Luna High, não revisão semântica extensa.",
+      "fallback": "GPT-6.2 Sol / Medium",
+      "id": "G33",
+      "source_key": "O27",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_33_regressao_integrada_automacoes_e_evidencias_finais.md",
+      "reference_credits": 0.625,
+      "skills": [
+        ".agents/skills/orbita-evidence/SKILL.md",
+        ".agents/skills/orbita-feature-journey/SKILL.md",
+        ".agents/skills/orbita-git-release/SKILL.md"
+      ],
+      "next": "G34",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G34",
+        "model": "GPT-6.3 Astra",
+        "effort": "Medium",
+        "file": "goals/GOAL_003_34_astra_revisao_transversal_critica_e_correcao_de_lacunas.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15",
+        "G16",
+        "G17",
+        "G18",
+        "G19",
+        "G20",
+        "G21",
+        "G22",
+        "G23",
+        "G24",
+        "G25",
+        "G26",
+        "G27",
+        "G28",
+        "G29",
+        "G30",
+        "G31",
+        "G32"
+      ]
+    },
+    {
+      "title": "Astra: revisão transversal crítica e correção de lacunas",
+      "family": "Astra",
+      "effort": "Medium",
+      "profile": "agents/revisao.md",
+      "dependencies": [],
+      "requirements": [],
+      "tests": [
+        "T05",
+        "T15",
+        "T27",
+        "T28",
+        "T35",
+        "T36",
+        "T37",
+        "T40",
+        "T44",
+        "U11",
+        "U14",
+        "N04",
+        "N06",
+        "N09",
+        "N12",
+        "N14",
+        "N16",
+        "N17",
+        "N19",
+        "N21",
+        "R04",
+        "R05",
+        "R07",
+        "R09",
+        "R11",
+        "R13",
+        "R16",
+        "R17",
+        "R19",
+        "R22"
+      ],
+      "rationale": "Astra é mais indicado a investigação complexa entre serviços; reservar Medium apenas para lacunas críticas e evidência filtrada.",
+      "fallback": "GPT-6.3 Astra / High",
+      "id": "G34",
+      "source_key": "O28",
+      "model": "GPT-6.3 Astra",
+      "model_id": "gpt-6.3-astra",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_34_astra_revisao_transversal_critica_e_correcao_de_lacunas.md",
+      "reference_credits": 45.0,
+      "skills": [
+        ".agents/skills/orbita-evidence/SKILL.md",
+        ".agents/skills/orbita-forge-boundary/SKILL.md",
+        ".agents/skills/orbita-security/SKILL.md"
+      ],
+      "next": "G35",
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": {
+        "id": "G35",
+        "model": "GPT-6 Luna",
+        "effort": "High",
+        "file": "goals/GOAL_003_35_consolidacao_final_relatorios_goal_004_e_handoff.md"
+      },
+      "track": "evolucao",
+      "review_dependencies": [
+        "G33"
+      ]
+    },
+    {
+      "title": "Consolidação final, relatórios GOAL 004 e handoff",
+      "family": "Luna",
+      "effort": "High",
+      "profile": "agents/automacao.md",
+      "dependencies": [],
+      "requirements": [
+        "33",
+        "34-final"
+      ],
+      "tests": [
+        "T01",
+        "T36",
+        "T37",
+        "T38",
+        "R23",
+        "R24"
+      ],
+      "rationale": "Exportar relatório, consolidar estados e verificar artefatos por script é tarefa delimitada; Luna High.",
+      "fallback": "GPT-6.2 Sol / Medium",
+      "id": "G35",
+      "source_key": "O29",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "speed": "Standard",
+      "file": "goals/GOAL_003_35_consolidacao_final_relatorios_goal_004_e_handoff.md",
+      "reference_credits": 0.625,
+      "skills": [
+        ".agents/skills/orbita-evidence/SKILL.md",
+        ".agents/skills/orbita-docs/SKILL.md"
+      ],
+      "next": null,
+      "stop": true,
+      "return_to": {
+        "file": "GOAL_003_PRINCIPAL.md",
+        "model": "GPT-6 Luna",
+        "model_id": "gpt-6-luna",
+        "effort": "High",
+        "speed": "Standard"
+      },
+      "next_target": null,
+      "track": "evolucao",
+      "review_dependencies": [
+        "G34"
+      ]
+    }
+  ],
+  "test_count": 108,
+  "reference_mix": {
+    "uncached": 100000,
+    "cached": 500000,
+    "output": 20000
+  },
+  "rates": {
+    "Luna": {
+      "model": "GPT-6 Luna",
+      "cli": "gpt-6-luna",
+      "uncached": 2.5,
+      "cached": 0.25,
+      "output": 12.5
+    },
+    "Terra": {
+      "model": "GPT-6.1 Terra",
+      "cli": "gpt-6.1-terra",
+      "uncached": 25,
+      "cached": 1.25,
+      "output": 125
+    },
+    "Sol": {
+      "model": "GPT-6.2 Sol",
+      "cli": "gpt-6.2-sol",
+      "uncached": 50,
+      "cached": 2.5,
+      "output": 250
+    },
+    "Astra": {
+      "model": "GPT-6.3 Astra",
+      "cli": "gpt-6.3-astra",
+      "uncached": 200,
+      "cached": 10,
+      "output": 1000
+    }
+  },
+  "sources": [
+    {
+      "file": "Texto colado(1).txt",
+      "sha256": "45fc33b5b52b9dbe64694b40fb40239d90f6aef66ff11798c07ee98948122dd2",
+      "role": "arquitetura V2"
+    },
+    {
+      "file": "Texto colado(2).txt",
+      "sha256": "64b5ad8fae66947151438b74c68fba886f40a82e3000afb2a1f9442528877f03",
+      "role": "retomada GOAL 001, evidências de 22/12/2026"
+    }
+  ],
+  "policy": {
+    "priority": "P01–P16, G01–G35; dependências e bloqueios determinam elegibilidade",
+    "checkpoint_path": "Data Doc/GOAL_003_MODULAR_V3",
+    "no_automatic_model_switch": true,
+    "status_is_not_evidence": true,
+    "publication": "no external effects in P; explicit approval for G",
+    "source_coverage": "62/67 reported, not independently verified"
+  }
+}

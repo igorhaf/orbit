@@ -1,10 +1,10 @@
 {
-  "goal": "B00",
+  "goal": "P07",
   "status": "nao_iniciado",
   "model": null,
   "effort": null,
   "baseline": [],
-  "report": "Data Doc/GOAL_003_MODULAR_V4/B00_RELATORIO.md",
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/P07_RELATORIO.md",
   "evidence": [],
   "tests": [],
   "files": [],
@@ -14,9 +14,9 @@
     "type": "unavailable",
     "source": "Exemplo não executado"
   },
-  "next": "P01",
-  "revision": "2026-12-23-v4",
-  "contract_sha256": "476d05d04445a9a7bc5217433c905b0247e2db8ff48d9f02dcd9e292582471b6",
+  "next": "P08",
+  "revision": "goal003-consolidado-1",
+  "contract_sha256": "1c8fa2b1e576d870937ac9eba8c9aa9d019261fcc96a7889888494df1b7fdb58",
   "input_fingerprint": "EXEMPLO NÃO EXECUTADO: substituir por hash dos inputs relevantes",
   "verification": [
     {
@@ -34,7 +34,7 @@
       "status": "not_run",
       "evidence": "substituir por referência ao resultado",
       "criteria": [
-        "B02"
+        "R11"
       ]
     }
   ],

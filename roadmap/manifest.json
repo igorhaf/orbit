@@ -1,6 +1,6 @@
 {
-  "program": "GOAL 003 — execução modular V4",
-  "revision": "2026-12-23-v4",
+  "program": "GOAL 003 — execução consolidada",
+  "revision": "goal003-consolidado-1",
   "source_sha256": "45fc33b5b52b9dbe64694b40fb40239d90f6aef66ff11798c07ee98948122dd2",
   "source": "Texto colado(1).txt",
   "principal": {
@@ -20,7 +20,7 @@
       "dependencies": [],
       "review_dependencies": [],
       "requirements": [
-        "V4:bootstrap"
+        "bootstrap"
       ],
       "tests": [
         "B01",
@@ -33,7 +33,7 @@
       "model": "GPT-6 Luna",
       "model_id": "gpt-6-luna",
       "speed": "Standard",
-      "file": "goals/GOAL_003_B00_preparacao_e_validacao_do_pacote.md",
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_B00_preparacao_e_validacao_do_pacote.md",
       "reference_credits": 0.625,
       "skills": [
         "skills/orbita-baseline/SKILL.md",
@@ -49,7 +49,7 @@
         "model_id": "gpt-6-luna",
         "effort": "High",
         "speed": "Standard",
-        "file": "goals/GOAL_001_P01_retomada.md"
+        "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P01_retomada.md"
       },
       "stop": true
     },
@@ -76,7 +76,7 @@
       "model": "GPT-6 Luna",
       "model_id": "gpt-6-luna",
       "speed": "Standard",
-      "file": "goals/GOAL_001_P01_retomada.md",
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P01_retomada.md",
       "reference_credits": 0.625,
       "skills": [
         "skills/orbita-retomada/SKILL.md",
@@ -92,7 +92,7 @@
         "model_id": "gpt-6.1-terra",
         "effort": "High",
         "speed": "Standard",
-        "file": "goals/GOAL_001_P02_retomada.md"
+        "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P02_retomada.md"
       },
       "stop": true,
       "handoff": "direct_verified_manual_resume"
@@ -120,7 +120,7 @@
       "model": "GPT-6.1 Terra",
       "model_id": "gpt-6.1-terra",
       "speed": "Standard",
-      "file": "goals/GOAL_001_P02_retomada.md",
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P02_retomada.md",
       "reference_credits": 5.625,
       "skills": [
         "skills/orbita-retomada/SKILL.md",
@@ -137,7 +137,7 @@
         "model_id": "gpt-6-luna",
         "effort": "High",
         "speed": "Standard",
-        "file": "goals/GOAL_001_P03_retomada.md"
+        "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P03_retomada.md"
       },
       "stop": true,
       "handoff": "direct_verified_manual_resume"
@@ -164,7 +164,7 @@
       "model": "GPT-6 Luna",
       "model_id": "gpt-6-luna",
       "speed": "Standard",
-      "file": "goals/GOAL_001_P03_retomada.md",
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P03_retomada.md",
       "reference_credits": 0.625,
       "skills": [
         "skills/orbita-retomada/SKILL.md",
@@ -181,7 +181,7 @@
         "model_id": "gpt-6.2-sol",
         "effort": "Medium",
         "speed": "Standard",
-        "file": "goals/GOAL_001_P04_retomada.md"
+        "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P04_retomada.md"
       },
       "stop": true,
       "handoff": "direct_verified_manual_resume"
@@ -209,7 +209,7 @@
       "model": "GPT-6.2 Sol",
       "model_id": "gpt-6.2-sol",
       "speed": "Standard",
-      "file": "goals/GOAL_001_P04_retomada.md",
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P04_retomada.md",
       "reference_credits": 11.25,
       "skills": [
         "skills/orbita-retomada/SKILL.md",
@@ -225,7 +225,7 @@
         "model_id": "gpt-6.2-sol",
         "effort": "High",
         "speed": "Standard",
-        "file": "goals/GOAL_001_P05_retomada.md"
+        "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P05_retomada.md"
       },
       "stop": true,
       "handoff": "direct_verified_manual_resume"
@@ -253,7 +253,7 @@
       "model": "GPT-6.2 Sol",
       "model_id": "gpt-6.2-sol",
       "speed": "Standard",
-      "file": "goals/GOAL_001_P05_retomada.md",
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P05_retomada.md",
       "reference_credits": 11.25,
       "skills": [
         "skills/orbita-retomada/SKILL.md",
@@ -324,9 +324,11 @@
       "effort": "High",
       "profile": "agents/engenharia.md",
       "dependencies": [
+        "P05"
+      ],
+      "review_dependencies": [
         "P06"
       ],
-      "review_dependencies": [],
       "requirements": [
         "GOAL001:P07"
       ],
@@ -356,7 +358,7 @@
         "model_id": "gpt-6.2-sol",
         "effort": "Medium",
         "speed": "Standard",
-        "file": "goals/GOAL_001_P08_retomada.md"
+        "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P08_retomada.md"
       },
       "stop": true,
       "handoff": "direct_verified_manual_resume"
@@ -384,7 +386,7 @@
       "model": "GPT-6.2 Sol",
       "model_id": "gpt-6.2-sol",
       "speed": "Standard",
-      "file": "goals/GOAL_001_P08_retomada.md",
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P08_retomada.md",
       "reference_credits": 11.25,
       "skills": [
         "skills/orbita-retomada/SKILL.md",
@@ -400,7 +402,7 @@
         "model_id": "gpt-6-luna",
         "effort": "High",
         "speed": "Standard",
-        "file": "goals/GOAL_001_P09_retomada.md"
+        "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P09_retomada.md"
       },
       "stop": true,
       "handoff": "direct_verified_manual_resume"
@@ -427,7 +429,7 @@
       "model": "GPT-6 Luna",
       "model_id": "gpt-6-luna",
       "speed": "Standard",
-      "file": "goals/GOAL_001_P09_retomada.md",
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P09_retomada.md",
       "reference_credits": 0.625,
       "skills": [
         "skills/orbita-retomada/SKILL.md",
@@ -442,7 +444,7 @@
         "model_id": "gpt-6.1-terra",
         "effort": "Medium",
         "speed": "Standard",
-        "file": "goals/GOAL_001_P10_retomada.md"
+        "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P10_retomada.md"
       },
       "stop": true,
       "handoff": "direct_verified_manual_resume"
@@ -470,7 +472,7 @@
       "model": "GPT-6.1 Terra",
       "model_id": "gpt-6.1-terra",
       "speed": "Standard",
-      "file": "goals/GOAL_001_P10_retomada.md",
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P10_retomada.md",
       "reference_credits": 5.625,
       "skills": [
         "skills/orbita-retomada/SKILL.md",
@@ -486,7 +488,7 @@
         "model_id": "gpt-6.2-sol",
         "effort": "Medium",
         "speed": "Standard",
-        "file": "goals/GOAL_001_P11_retomada.md"
+        "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P11_retomada.md"
       },
       "stop": true,
       "handoff": "direct_verified_manual_resume"
@@ -513,7 +515,7 @@
       "model": "GPT-6.2 Sol",
       "model_id": "gpt-6.2-sol",
       "speed": "Standard",
-      "file": "goals/GOAL_001_P11_retomada.md",
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P11_retomada.md",
       "reference_credits": 11.25,
       "skills": [
         "skills/orbita-retomada/SKILL.md",
@@ -529,7 +531,7 @@
         "model_id": "gpt-6-luna",
         "effort": "High",
         "speed": "Standard",
-        "file": "goals/GOAL_001_P12_retomada.md"
+        "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P12_retomada.md"
       },
       "stop": true,
       "handoff": "direct_verified_manual_resume"
@@ -556,7 +558,7 @@
       "model": "GPT-6 Luna",
       "model_id": "gpt-6-luna",
       "speed": "Standard",
-      "file": "goals/GOAL_001_P12_retomada.md",
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P12_retomada.md",
       "reference_credits": 0.625,
       "skills": [
         "skills/orbita-retomada/SKILL.md",
@@ -572,7 +574,7 @@
         "model_id": "gpt-6.2-sol",
         "effort": "High",
         "speed": "Standard",
-        "file": "goals/GOAL_001_P13_retomada.md"
+        "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P13_retomada.md"
       },
       "stop": true,
       "handoff": "direct_verified_manual_resume"
@@ -599,7 +601,7 @@
       "model": "GPT-6.2 Sol",
       "model_id": "gpt-6.2-sol",
       "speed": "Standard",
-      "file": "goals/GOAL_001_P13_retomada.md",
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P13_retomada.md",
       "reference_credits": 11.25,
       "skills": [
         "skills/orbita-retomada/SKILL.md",
@@ -760,7 +762,7 @@
         "model_id": "gpt-6-luna",
         "effort": "High",
         "speed": "Standard",
-        "file": "goals/GOAL_003_01_baseline_inventario_e_ferramentas_de_checkpoint.md"
+        "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_01_baseline_inventario_e_ferramentas_de_checkpoint.md"
       },
       "stop": true,
       "handoff": "direct_verified_manual_resume"
@@ -787,7 +789,7 @@
       "model": "GPT-6 Luna",
       "model_id": "gpt-6-luna",
       "speed": "Standard",
-      "file": "goals/GOAL_003_01_baseline_inventario_e_ferramentas_de_checkpoint.md",
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_01_baseline_inventario_e_ferramentas_de_checkpoint.md",
       "reference_credits": 0.625,
       "skills": [
         "skills/orbita-baseline/SKILL.md",
@@ -801,7 +803,7 @@
         "model_id": "gpt-6.2-sol",
         "effort": "Medium",
         "speed": "Standard",
-        "file": "goals/GOAL_003_02_topologia_dev_homolog_prod_e_repositorios.md"
+        "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_02_topologia_dev_homolog_prod_e_repositorios.md"
       },
       "track": "evolucao",
       "review_dependencies": [
@@ -831,7 +833,7 @@
       "model": "GPT-6.2 Sol",
       "model_id": "gpt-6.2-sol",
       "speed": "Standard",
-      "file": "goals/GOAL_003_02_topologia_dev_homolog_prod_e_repositorios.md",
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_02_topologia_dev_homolog_prod_e_repositorios.md",
       "reference_credits": 11.25,
       "skills": [
         "skills/orbita-git-release/SKILL.md",
@@ -2624,12 +2626,207 @@
     }
   ],
   "policy": {
-    "priority": "B00, P01–P16, G01–G35; dependências dirigem elegibilidade",
-    "checkpoint_path": "Data Doc/GOAL_003_MODULAR_V4",
+    "priority": "P07, G03 e demais pendências elegíveis por dependência",
+    "checkpoint_path": "Data Doc/GOAL_003_CONSOLIDADO",
     "no_automatic_model_switch": true,
     "status_is_not_evidence": true,
-    "publication": "no external effects in B/P; explicit approval for G",
+    "publication": "Git no fechamento autorizado após finish. Manter restrições operacionais P e autorizações específicas de promoção.",
     "source_coverage": "62/67 reported, not independently verified",
     "handoff": "direct manual pause/resume; no obligatory Luna roundtrip"
+  },
+  "carry_forward": {
+    "B00": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/B00_CHECKPOINT.json",
+      "sha256": "4fb1bf6a67a33ff78a35a4c2813c47ed668190dbb0b902589a8bf9306d38e43b",
+      "revision": "2026-12-23-v4",
+      "status": "validado"
+    },
+    "P01": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json",
+      "sha256": "c26544e502cd923a97fef83aff7f8dade5886d1139c7281bcff3eb6627cb4c80",
+      "revision": "2026-12-23-v4",
+      "status": "validado"
+    },
+    "P02": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json",
+      "sha256": "a0dc3d577a561dc5ef4f10fc2ef2b549a52cd9045c7d0f4862b66f372f64c237",
+      "revision": "2026-12-23-v4",
+      "status": "reutilizado_validado"
+    },
+    "P03": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json",
+      "sha256": "e72202be42bea069444af8f4894d494a506a7df2c1aa883fedefe2961eab2f55",
+      "revision": "2026-12-23-v4",
+      "status": "validado"
+    },
+    "P04": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_CHECKPOINT.json",
+      "sha256": "891908c8c188ffa91a8c59aae4f1a91a22f8740357fee60566ada0610a03808d",
+      "revision": "2026-12-23-v4",
+      "status": "validado"
+    },
+    "P05": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_CHECKPOINT.json",
+      "sha256": "9ed785f9d5191a5a49b4cffb291d2708ca93690c450acefd2c0687729932b526",
+      "revision": "2026-12-23-v4",
+      "status": "validado"
+    },
+    "P08": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_CHECKPOINT.json",
+      "sha256": "d1bffe2cdb073920e1aa55e4c48e530b4499d4cd115fd1fa6e32f505b7722410",
+      "revision": "2026-12-23-v4",
+      "status": "validado"
+    },
+    "P09": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P09_CHECKPOINT.json",
+      "sha256": "7825830908df43af9f990a62124c5260f967aa434dc1fb0d98159b9dfdd2a8b1",
+      "revision": "2026-12-23-v4",
+      "status": "validado"
+    },
+    "P10": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P10_CHECKPOINT.json",
+      "sha256": "bf705b2850250f4e0c5d178d9a9a604d49312eeede34b563d666d02a026a7f2d",
+      "revision": "2026-12-23-v4",
+      "status": "validado"
+    },
+    "P11": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_CHECKPOINT.json",
+      "sha256": "51940f4e840b17058d530a4c2d305eca68c25244e1657cf74a8c3dd6f83390df",
+      "revision": "2026-12-23-v4",
+      "status": "validado"
+    },
+    "P12": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P12_CHECKPOINT.json",
+      "sha256": "24760f065d2f0630e9c318d4bc64a7bec6ca8f7d2379624e38ae33b36a7d1f49",
+      "revision": "2026-12-23-v4",
+      "status": "validado"
+    },
+    "P13": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_CHECKPOINT.json",
+      "sha256": "c70db8d0fa8b42e01021ad231b608adff116efbbe091f404336d078657a8519b",
+      "revision": "2026-12-23-v4",
+      "status": "validado"
+    },
+    "G01": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G01_CHECKPOINT.json",
+      "sha256": "10847c57597e13198d0b82eebbe36ff9b0e93d3b3793a29888e24aa7fe9024dc",
+      "revision": "2026-12-23-v4",
+      "status": "validado"
+    },
+    "G02": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json",
+      "sha256": "f316c0158564c5f01d5237731dd411f9e8eac15e44e671022b6f77d3ee275d24",
+      "revision": "2026-12-23-v4",
+      "status": "validado"
+    }
+  },
+  "pending_order": [
+    "P07",
+    "G03",
+    "P06",
+    "P14",
+    "P15",
+    "P16",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12",
+    "G13",
+    "G14",
+    "G15",
+    "G16",
+    "G17",
+    "G18",
+    "G19",
+    "G20",
+    "G21",
+    "G22",
+    "G23",
+    "G24",
+    "G25",
+    "G26",
+    "G27",
+    "G28",
+    "G29",
+    "G30",
+    "G31",
+    "G32",
+    "G33",
+    "G34",
+    "G35"
+  ],
+  "historical_review": {
+    "P07": {
+      "P06": {
+        "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P06_RECONSTRUCAO.json": "67000a0fc45da38a5563bcc4e42723234e55ebe314a16d311dc79101ca77aadf",
+        "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P06_CHECKPOINT.json": "7ff31779795749a21bd7fd77cb59d7b2c6b8b0f0d97eab2ef8d45a6f7a49e090"
+      }
+    }
+  },
+  "prior_partial": {
+    "P06": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P06_CHECKPOINT.json",
+      "sha256": "7ff31779795749a21bd7fd77cb59d7b2c6b8b0f0d97eab2ef8d45a6f7a49e090",
+      "revision": "2026-12-23-v4",
+      "status": "parcial",
+      "contract": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P06_retomada.md"
+    },
+    "P14": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P14_CHECKPOINT.json",
+      "sha256": "f26348e4873ea453a51f4f4c1b4f0162a0a99cbd2db5c00c717f6d6b5046606d",
+      "revision": "2026-12-23-v4",
+      "status": "parcial",
+      "contract": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P14_retomada.md"
+    },
+    "P15": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P15_CHECKPOINT.json",
+      "sha256": "fbf64c2a4d0104e10b5c71ad202f1705ae0cf0924e3853aad6787b708033856b",
+      "revision": "2026-12-23-v4",
+      "status": "parcial",
+      "contract": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P15_retomada.md"
+    },
+    "P16": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P16_CHECKPOINT.json",
+      "sha256": "96572c1f726c9ef235c8d19d319c13faf679cdce7b2ddf7efd6e57673b7278a1",
+      "revision": "2026-12-23-v4",
+      "status": "parcial",
+      "contract": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P16_retomada.md"
+    },
+    "G03": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G03_CHECKPOINT.json",
+      "sha256": "4038b3fd95af6b68c482b1029e34e1c9fe8be2cf02f4035dfd0f8ce8cd8cd62c",
+      "revision": "2026-12-23-v4",
+      "status": "parcial",
+      "contract": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_03_engenharia_reversa_deterministica_de_todos_os_ambientes.md"
+    },
+    "G33": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G33_CHECKPOINT.json",
+      "sha256": "1f2cc505a3e4aecd463eeaa27dc8ec431faceb7d0b6ef260c4fccc3f5fcbeabf",
+      "revision": "2026-12-23-v4",
+      "status": "parcial",
+      "contract": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_33_regressao_integrada_automacoes_e_evidencias_finais.md"
+    },
+    "G34": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G34_CHECKPOINT.json",
+      "sha256": "52e1830ac2774918d5dc75e97043a38dc31f32214a94057c9888332c1e685225",
+      "revision": "2026-12-23-v4",
+      "status": "parcial",
+      "contract": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_34_astra_revisao_transversal_critica_e_correcao_de_lacunas.md"
+    },
+    "G35": {
+      "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G35_CHECKPOINT.json",
+      "sha256": "9a626896e758c9a451d76e97371aaebdc7af05e7e6f7c4fede579479ec32dfbb",
+      "revision": "2026-12-23-v4",
+      "status": "parcial",
+      "contract": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_35_consolidacao_final_relatorios_goal_004_e_handoff.md"
+    }
+  },
+  "archive_paths": {
+    "Data Doc/GOAL_003_MODULAR_V4": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos"
   }
 }

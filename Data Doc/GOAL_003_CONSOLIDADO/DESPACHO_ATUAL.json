@@ -1,0 +1,19 @@
+{
+  "revision": "goal003-consolidado-1",
+  "status": "aguardando_autorizacao",
+  "goal": "P07",
+  "title": "Integrar o resultado do Diff Analyzer",
+  "file": "goals/GOAL_001_P07_retomada.md",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "High",
+  "speed": "Standard",
+  "contract_sha256": "1c8fa2b1e576d870937ac9eba8c9aa9d019261fcc96a7889888494df1b7fdb58",
+  "manifest_sha256": "f57fa3eefa25202ae4fce3dfe92a486bfb4bf0010769069d1cbe98da88bfce45",
+  "checkpoint_set_sha256": "a7f92b6f74cad05014ee611d51b87df504b84313cd335522f74a341d6c684527",
+  "checkpoint_before": null,
+  "completed_goal": null,
+  "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
+  "escalated": false,
+  "ticket": "2cd385c11080e65685f8a3be283c7a78c2de4bca17cfb058dcebdb05fba31f36"
+}

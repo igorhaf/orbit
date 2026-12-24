@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Checkpoint GOAL 003 V4",
+  "title": "Checkpoint GOAL 003 consolidado",
   "type": "object",
   "required": [
     "goal",
@@ -234,7 +234,7 @@
       "type": "string"
     },
     "revision": {
-      "const": "2026-12-23-v4"
+      "const": "goal003-consolidado-1"
     },
     "contract_sha256": {
       "type": "string",

@@ -1,0 +1,26 @@
+{
+  "goal": "P01",
+  "status": "nao_iniciado",
+  "model": null,
+  "effort": null,
+  "baseline": [],
+  "report": "Data Doc/GOAL_003_MODULAR_V3/P01_RELATORIO.md",
+  "evidence": [],
+  "tests": [],
+  "files": [],
+  "blockers": [],
+  "branch_release": null,
+  "usage": {
+    "type": "unavailable",
+    "source": "Exemplo não executado"
+  },
+  "next": "P02",
+  "return_to": {
+    "file": "GOAL_003_PRINCIPAL.md",
+    "model": "GPT-6 Luna",
+    "effort": "High"
+  },
+  "revision": "2026-12-23",
+  "contract_sha256": "f0d85857e12f9ab088f59351864c3631d35b9384e9fd3cf1969ce5f9419e8031",
+  "input_fingerprint": "EXEMPLO NÃO EXECUTADO: substituir por hash dos inputs relevantes"
+}

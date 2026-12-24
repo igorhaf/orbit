@@ -1,0 +1,78 @@
+{
+  "status": "proposta_mapeamento_nao_registro_automatico",
+  "rules": "Reusar capacidades e IDs reais do catálogo; definir e publicar apenas papel ausente necessário com autorização. Modelos não fazem parte da identidade. Perfis do Codex não são agentes operacionais do produto.",
+  "roles": [
+    {
+      "alias": "BAA",
+      "name": "Business Analyst Agent",
+      "capabilities": "Negócio, requisitos, critério de aceite",
+      "description_ref": "agents/BAA.md"
+    },
+    {
+      "alias": "TSA",
+      "name": "Technical Specification Agent",
+      "capabilities": "Especificação, impacto e contrato",
+      "description_ref": "agents/TSA.md"
+    },
+    {
+      "alias": "QAA",
+      "name": "Quality Assurance Agent",
+      "capabilities": "Testabilidade, cenários e prontidão",
+      "description_ref": "agents/QAA.md"
+    },
+    {
+      "alias": "DSA",
+      "name": "Designer Agent",
+      "capabilities": "Usabilidade, hierarquia, acessibilidade e design",
+      "description_ref": "agents/DSA.md"
+    },
+    {
+      "alias": "BE",
+      "name": "Backend Engineer",
+      "capabilities": "Implementação backend/contratos",
+      "description_ref": "agents/engenharia.md"
+    },
+    {
+      "alias": "FE",
+      "name": "Frontend Engineer",
+      "capabilities": "UI, integração e teste visual",
+      "description_ref": "agents/visual.md"
+    },
+    {
+      "alias": "DB",
+      "name": "Database Engineer",
+      "capabilities": "Schemas, migrations e concorrência",
+      "description_ref": "agents/contratos.md"
+    },
+    {
+      "alias": "AUTO",
+      "name": "Automation Engineer",
+      "capabilities": "Scripts e redução de inferência",
+      "description_ref": "agents/automacao.md"
+    },
+    {
+      "alias": "INT",
+      "name": "Integration Engineer",
+      "capabilities": "Adapters e APIs",
+      "description_ref": "agents/engenharia.md"
+    },
+    {
+      "alias": "SEC",
+      "name": "Security Reviewer",
+      "capabilities": "Autorização, isolamento e testes negativos",
+      "description_ref": "agents/seguranca.md"
+    },
+    {
+      "alias": "REL",
+      "name": "Release Engineer",
+      "capabilities": "Git, baseline, candidato e gates",
+      "description_ref": "agents/infra.md"
+    },
+    {
+      "alias": "DOC",
+      "name": "Knowledge & Documentation",
+      "capabilities": "Registros/evidências/documentação",
+      "description_ref": "agents/inventario.md"
+    }
+  ]
+}

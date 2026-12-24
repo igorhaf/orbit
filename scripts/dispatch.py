@@ -7,7 +7,7 @@ import bootstrap as B
 DNAME='DESPACHO_ATUAL.json'
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
 def snapshot(path):
-    return hashlib.sha256(json.dumps({i:sha(path/f'{i}_CHECKPOINT.json') for i in R.G},sort_keys=True).encode()).hexdigest()
+    return hashlib.sha256(json.dumps({i:sha(R.checkpoint_file(path,i)) for i in R.G},sort_keys=True).encode()).hexdigest()
 def manifest_hash():return sha(R.ROOT/'roadmap/manifest.json')
 def atomic(path,content):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -23,6 +23,9 @@ def get(path):
     p=path/DNAME
     return json.loads(p.read_text()) if p.exists() else None
 def states(path):
+    for source,archive in R.M['archive_paths'].items():
+        if any(path.resolve().is_relative_to(R.ROOT/base) for base in (source,str(Path(archive).parents[1]))):
+            raise ValueError('pasta histórica reservada. Usar '+R.M['policy']['checkpoint_path'])
     st,err=R.load(path);err+=R.contradictions(st)
     if err:raise ValueError('; '.join(err))
     return st
@@ -38,9 +41,11 @@ def configuration(g,escalated=False):
 def choose(path,retry=None,completed=None,escalated=False):
     st=states(path)
     if retry:
+        if R.consolidated(path) and retry in R.M['carry_forward']:
+            raise ValueError(f'{retry}: contrato arquivado, revisar conciliação')
         if not R.ready(R.G[retry],st):raise ValueError(f'{retry}: dependências não atendidas')
         gid=retry
-    else:gid=next((i for i,g in R.G.items() if st[i]=='nao_iniciado' and R.ready(g,st)),None)
+    else:gid=R.next_goal(path,st)
     if gid and gid!='B00' and R.validation()!=0:raise ValueError('estrutura do pacote inválida; reparar e revalidar antes de avançar')
     if gid:
         g=R.G[gid]

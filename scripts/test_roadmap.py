@@ -77,15 +77,17 @@ class TestRoadmap(unittest.TestCase):
         self.assertEqual(r.returncode,0);self.assertIn('45.000000',r.stdout)
         self.assertNotEqual(run('cost','G34','--uncached','-1','--cached','0','--output','0').returncode,0)
     def test_inventory_emits_hashed_checkpoint_and_reference_index(self):
-        d=ROOT/'Data Doc'/'GOAL_003_MODULAR_V4'
+        d=ROOT/M['policy']['checkpoint_path']
         r=run('inventory','--checkpoints',d,'--baseline','HEAD')
         self.assertIn(r.returncode,{0,1},r.stderr)
         data=json.loads(r.stdout)
         self.assertEqual(data['schema'],'orbit-checkpoint-inventory/1')
         self.assertEqual(data['head'],subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip())
-        self.assertTrue(any(x['goal']=='P16' for x in data['checkpoints']))
+        self.assertTrue(any(x['goal']=='P05' for x in data['checkpoints']))
         self.assertTrue(all('sha256' in x and 'bytes' in x for x in data['evidenceReferences']))
         self.assertNotIn('content',data)
+        self.assertTrue(any(x['path'].endswith('/P05_RELATORIO.md') and x['status']=='present'
+                            for x in data['evidenceReferences']))
     def test_inventory_evidence_delta_is_deterministic(self):
         previous=[{'path':'a.json','sha256':'old'},{'path':'b.json','sha256':'same'},{'path':'gone.json','sha256':'gone'}]
         current=[{'path':'a.json','sha256':'new'},{'path':'b.json','sha256':'same'},{'path':'c.json','sha256':'new'}]
@@ -96,7 +98,7 @@ class TestRoadmap(unittest.TestCase):
         self.assertEqual(roadmap._path_candidates(text),[
             'Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json','tools/orbit/example.test.mjs'])
     def test_inventory_rejects_invalid_baseline(self):
-        r=run('inventory','--checkpoints',ROOT/'Data Doc'/'GOAL_003_MODULAR_V4','--baseline','missing-ref-for-test')
+        r=run('inventory','--checkpoints',ROOT/M['policy']['checkpoint_path'],'--baseline','missing-ref-for-test')
         self.assertEqual(r.returncode,2)
         self.assertIn('inventory failed',r.stderr)
 if __name__=='__main__':unittest.main()

@@ -17,7 +17,7 @@ Luna paga 0,10× Sol em entrada cacheada, e 0,05× em entrada não cacheada/saí
 
 ## Balanceamento por etapa
 
-O catálogo oficial [2,3,4] favorece Luna para tarefas delimitadas, Terra para raciocínio visual e correções focadas, Sol para engenharia cotidiana e Astra para investigação transversal complexa. Não é benchmark do Órbita. O Principal inicia em Luna High; cada retomada usa diretamente o modelo da etapa, sem retorno obrigatório ao Luna. Escolha individual por responsabilidade, risco e verificação:
+O catálogo oficial [2,3,4] favorece Luna para tarefas delimitadas, Terra para raciocínio visual e correções focadas, Sol para engenharia cotidiana e Astra para investigação transversal complexa. Não é benchmark do Órbita. A retomada consolidada começa em P07 com Sol High e Standard; cada retomada usa diretamente o modelo da etapa, sem retorno obrigatório ao Luna. Escolha individual por responsabilidade, risco e verificação:
 
 - Astra Medium: 1 etapas — G34.
 - Luna High: 15 etapas — B00, P01, P03, P09, P12, P14, P15, P16, G01, G03, G05, G19, G21, G33, G35.
@@ -66,4 +66,4 @@ As fontes são para orientar o operador e a verificação do DMR. Não repetir p
 ## V3 (23/12/2026)
 Tarifas mantidas da pesquisa de 21/12, não recotadas nesta revisão. P01–P16 têm configuração própria por risco; reutilização comprovada pode encerrar sem implementação repetida. Não extrapolar 62/67 para custo ou esforço restante. Conferir disponibilidade e tarifas atuais no cliente antes de execução/cobrança.
 
-V4: referências de 21/12/2026 preservadas; não são preços recotados. B00 Luna High. Retomada direta reduz trocas e contexto; não estimar economia real sem medição.
+Histórico de preparação: referências de 21/12/2026 preservadas; não são preços recotados. B00 Luna High. Retomada direta reduz trocas e contexto; não estimar economia real sem medição.

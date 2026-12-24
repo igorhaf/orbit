@@ -9,10 +9,48 @@ GOOD = {'validado','reutilizado_validado'}
 REVIEWED = GOOD | {'parcial','bloqueado'}
 IDS = set(G)
 def digest(g): return hashlib.sha256((ROOT/g['file']).read_bytes()).hexdigest()
+def consolidated(path):
+    return path.resolve()==(ROOT/M['policy']['checkpoint_path']).resolve()
+
+def historical(path,gid):
+    if not consolidated(path): return None
+    if gid in M['carry_forward']: return M['carry_forward'][gid]
+    if not (path/f'{gid}_CHECKPOINT.json').exists(): return M['prior_partial'].get(gid)
+    return None
+
+def checkpoint_file(path,gid):
+    item=historical(path,gid)
+    return ROOT/item['receipt'] if item else path/f'{gid}_CHECKPOINT.json'
+
+def next_goal(path,states):
+    if not consolidated(path):
+        return next((i for i,g in G.items() if states[i]=='nao_iniciado' and ready(g,states)),None)
+    for gid in M['pending_order']:
+        pending=states[gid]=='nao_iniciado' or historical(path,gid) is not None
+        if pending and ready(G[gid],states):
+            return gid
+    return None
+
 def validation():
     errors=[]; seen=set(); order=list(G); testset=set()
     expected=['B00']+[f'P{i:02}' for i in range(1,17)]+[f'G{i:02}' for i in range(1,36)]
     if order!=expected or len(M['goals'])!=len(order): errors.append('IDs/ordem inválidos')
+    pending=M['pending_order']
+    if len(pending)!=len(set(pending)) or set(pending)!=IDS-set(M['carry_forward']):
+        errors.append('Fila consolidada incompatível com o histórico')
+    if {G[i]['file'] for i in pending if i in G}!={str(f.relative_to(ROOT)) for f in (ROOT/'goals').iterdir()}:
+        errors.append('Contratos ativos divergentes da pasta goals')
+    ledger=json.loads((ROOT/'roadmap/CONCILIACAO.json').read_text())['goals']
+    if [r['id'] for r in ledger]!=order:
+        errors.append('Conciliação divergente do manifesto')
+    for row in ledger:
+        gid=row['id']
+        if gid not in G: continue
+        g=G[gid]
+        if row['active']!=(gid in pending) or row['file']!=g['file'] or row['tests']!=g['tests']:
+            errors.append(f'{gid}: critérios ou arquivo divergentes da conciliação')
+        if row['active'] and (ROOT/g['file']).is_file() and digest(g)!=row['contract_sha256']:
+            errors.append(f'{gid}: contrato alterado, atualizar conciliação e índice')
     for i,(gid,g) in enumerate(G.items()):
         if not set(g['dependencies']+g['review_dependencies'])<=seen: errors.append(f'Dependência não anterior: {gid}')
         for path in [g['file'],g['profile'],*g['skills']]:
@@ -39,12 +77,25 @@ def describe(g):
 def load(path):
     states={}; errors=[]
     for gid,g in G.items():
-        p=path/f'{gid}_CHECKPOINT.json'
-        if not p.exists(): states[gid]='nao_iniciado';continue
+        item=historical(path,gid)
+        p=checkpoint_file(path,gid)
+        if item and gid in M['carry_forward'] and (path/f'{gid}_CHECKPOINT.json').exists():
+            errors.append(f'{gid}: checkpoint duplicado sobre histórico validado')
+        if not item and not p.exists(): states[gid]='nao_iniciado';continue
         try:
             c=json.loads(p.read_text(encoding='utf-8'))
+            if not isinstance(c,dict):
+                raise ValueError('formato de checkpoint inválido')
+            revision=M['revision']
+            contract=digest(g)
+            if item:
+                if hashlib.sha256(p.read_bytes()).hexdigest()!=item['sha256'] or c.get('status')!=item['status']:
+                    raise ValueError('recibo histórico divergente')
+                revision=item['revision']
+                if 'contract' in item:
+                    contract=digest({'file':item['contract']})
             required={'goal','status','model','effort','baseline','report','evidence','tests','files','blockers','next','revision','contract_sha256','input_fingerprint','verification','model_id','speed'}
-            if not isinstance(c,dict) or not required<=set(c) or c['goal']!=gid or c['next']!=g['next'] or c['revision']!=M['revision'] or c['contract_sha256']!=digest(g):
+            if not required<=set(c) or c['goal']!=gid or c['next']!=g['next'] or c['revision']!=revision or c['contract_sha256']!=contract:
                 raise ValueError('identidade/versão/contrato incompatível; revalidar, não copiar checkpoint V1/V2/V3')
             st=c['status']
             if st not in REVIEWED|{'nao_iniciado'}: raise ValueError('status desconhecido')
@@ -81,6 +132,13 @@ def load(path):
             states[gid]=st
         except (ValueError,KeyError,OSError,TypeError) as e:
             errors.append(f'{gid}: {e}');states[gid]='inconsistente'
+    if consolidated(path):
+        for target,deps in M['historical_review'].items():
+            for gid,refs in deps.items():
+                if target not in G or gid not in G[target]['review_dependencies']:
+                    errors.append(f'{target}: vínculo histórico de {gid} inválido')
+                elif states[gid] not in GOOD and any(not (ROOT/p).is_file() or digest({'file':p})!=h for p,h in refs.items()):
+                    errors.append(f'{target}: revisão histórica de {gid} divergente')
     return states,errors
 def blocked_ancestor(gid,states):
     pending=[gid]; seen=set()
@@ -112,6 +170,10 @@ def _git(args):
     return p.stdout
 def _repo_path(reference):
     raw=Path(reference)
+    if raw.is_relative_to(ROOT): raw=raw.relative_to(ROOT)
+    for source,archive in M['archive_paths'].items():
+        if raw.is_relative_to(source):
+            raw=Path(archive)/raw.relative_to(source)
     candidate=raw if raw.is_absolute() else ROOT/raw
     resolved=candidate.resolve(strict=False)
     try: relative=resolved.relative_to(ROOT.resolve()).as_posix()
@@ -174,7 +236,7 @@ def build_inventory(checkpoint_dir,baseline_ref='HEAD',previous=None):
     states,errors=load(Path(checkpoint_dir));errors+=contradictions(states)
     checkpoints=[];ref_map={}
     for gid in G:
-        path=Path(checkpoint_dir)/(gid+'_CHECKPOINT.json')
+        path=checkpoint_file(Path(checkpoint_dir),gid)
         if not path.is_file(): continue
         try: checkpoint=json.loads(path.read_text(encoding='utf-8'))
         except (OSError,json.JSONDecodeError): continue
@@ -234,13 +296,16 @@ def status(path,retry=None,only_status=False):
             print(f'{gid}: {st}'+(' (elegível)' if st=='nao_iniciado' and ready(g,states) else ' (aguarda dependências)' if st=='nao_iniciado' else ''))
         return 0
     if retry:
+        if consolidated(path) and retry in M['carry_forward']:
+            print(f'{retry}: contrato arquivado, revisar conciliação',file=sys.stderr)
+            return 2
         if not ready(G[retry],states): print(f'PARAR — {retry} ainda aguarda dependências.',file=sys.stderr);return 2
         print(f'Retomada explícita de {retry}: verificar invalidações e dependentes antes de gravar.');describe(G[retry]);return 0
-    for gid,g in G.items():
-        if states[gid]=='nao_iniciado' and ready(g,states):
-            unresolved=[x for x in G if states[x] in {'parcial','bloqueado'}]
-            if unresolved: print('Pendências preservadas (respeitar escopo/autorizações): '+', '.join(unresolved))
-            describe(g);return 0
+    gid=next_goal(path,states)
+    if gid:
+        unresolved=[x for x in G if states[x] in {'parcial','bloqueado'}]
+        if unresolved: print('Pendências preservadas (respeitar escopo/autorizações): '+', '.join(unresolved))
+        describe(G[gid]);return 0
     if all(v in GOOD for v in states.values()):
         print('Todos os checkpoints declarados validados. Verificar evidências reais, atualidade e GOAL 004 antes de fechar. PARAR.');return 0
     print('PARAR — programa parcial; nenhum Goal novo elegível. Reavaliar bloqueados com --retry ID após resolver condições.')

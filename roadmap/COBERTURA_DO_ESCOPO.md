@@ -73,5 +73,8 @@ Fonte: `referencias/GOAL_001_PROMPTS_RETOMADA_FONTE.md`, SHA256 64b5ad8fae669471
 | P15 | Revalidar arquitetura e produtos | R21, R22 | G27/G29/G33 |
 | P16 | Consolidar e decidir o encerramento | R23, R24 | G01/G33/G35 |
 
-## V4 — correção do pacote e continuidade
-B00 precede P01, valida arquivos/skills visíveis, schemas, manifesto, scripts e fluxo de pausa. B01–B03 adicionais. Todos os P/G da V3 preservam IDs, critérios, escopo, dependências e fonte; somente ajustes de handoff e checkpoint/como testar. P01 depende B00. G33 revalida B01–B03. A verificação do operador é obrigatória em todos.
+## Histórico de preparação e continuidade
+B00 precede P01, valida arquivos/skills visíveis, schemas, manifesto, scripts e fluxo de pausa. B01–B03 adicionais. A conciliação preserva os IDs, os critérios e as fontes. P01 depende B00. G33 revalida B01–B03. A verificação do operador é obrigatória em todos.
+
+## Consolidação
+A execução de R11 exige P05 e revisão do inventário de P06. Conservar R10 parcial até revalidação. G12 depende de P07 validado. Consultar CONCILIACAO.json para os 52 registros.

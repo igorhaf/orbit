@@ -118,7 +118,7 @@ T01–T38 originais; T39–T48 GRG/incremental; U01–U14 WCX (complemento anter
 | R23 | Consolidar matriz e diffs das evidências GOAL 001 §§53–57 | Docs, Git, roteiro de homologação e critérios de §56 rastreados, sem perda de histórico. | P16, G33, G35 |
 | R24 | Decidir encerramento com síntese de até 15 linhas | GOAL 001 encerra só por prova aplicável; pendências mantêm parcial com IDs e condição de retomada. | P16, G33, G35 |
 
-## Preparação do pacote V4
+## Preparação do pacote original
 
 | ID | Cenário | Resultado esperado | Goals responsáveis |
 |---|---|---|---|

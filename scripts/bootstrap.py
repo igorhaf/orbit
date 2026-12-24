@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verificar pacote local, restaurar somente arquivos ausentes de um ZIP V4 conhecido."""
+"""Verificar pacote local, restaurar somente arquivos ausentes de um ZIP consolidado conhecido."""
 import argparse, hashlib, json, sys, zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -27,7 +27,7 @@ def restore(root,zip_path):
     missing,changed=inspect(root); idx=index(root)
     # Verify every candidate before writing anything; only exact known relative names.
     with zipfile.ZipFile(zip_path) as z:
-        prefix='ORBITA_GOAL_003_MODULAR_V4/'
+        prefix='ORBITA_GOAL_003_CONSOLIDADO/'
         if z.read(prefix+INDEX)!=(root/INDEX).read_bytes():raise ValueError('índice do ZIP não coincide com o pacote local')
         data={}
         for rel in missing:

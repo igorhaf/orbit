@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Fluxo de despacho offline. Escreve somente despachos/roteiros em Data Doc; não chama modelo nem executa Goals."""
+import argparse, hashlib, json, os, sys, tempfile
+from pathlib import Path
+import roadmap as R
+import bootstrap as B
+DNAME='DESPACHO_ATUAL.json'
+def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
+def snapshot(path):
+    return hashlib.sha256(json.dumps({i:sha(path/f'{i}_CHECKPOINT.json') for i in R.G},sort_keys=True).encode()).hexdigest()
+def manifest_hash():return sha(R.ROOT/'roadmap/manifest.json')
+def atomic(path,content):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    if path.is_symlink():raise ValueError(f'recusado link simbólico: {path}')
+    fd,tmp=tempfile.mkstemp(dir=path.parent,prefix='.dispatch-')
+    try:
+        with os.fdopen(fd,'w',encoding='utf-8') as f:f.write(content)
+        os.replace(tmp,path)
+    finally:
+        if os.path.exists(tmp):os.unlink(tmp)
+def store(path,d):atomic(path/DNAME,json.dumps(d,ensure_ascii=False,indent=2)+'\n')
+def get(path):
+    p=path/DNAME
+    return json.loads(p.read_text()) if p.exists() else None
+def states(path):
+    st,err=R.load(path);err+=R.contradictions(st)
+    if err:raise ValueError('; '.join(err))
+    return st
+def ticket(d):
+    data={k:d[k] for k in ('revision','goal','model_id','effort','speed','contract_sha256','manifest_sha256','checkpoint_set_sha256')}
+    return hashlib.sha256(json.dumps(data,sort_keys=True).encode()).hexdigest()
+def configuration(g,escalated=False):
+    if not escalated:return {k:g[k] for k in ('model','model_id','effort','speed')}
+    model,effort=[x.strip() for x in g['fallback'].split(' / ',1)]
+    rate=next((r for r in R.M['rates'].values() if r['model']==model),None)
+    if not rate:raise ValueError('fallback não encontrado no catálogo autorizado')
+    return {'model':model,'model_id':rate['cli'],'effort':effort,'speed':g['speed']}
+def choose(path,retry=None,completed=None,escalated=False):
+    st=states(path)
+    if retry:
+        if not R.ready(R.G[retry],st):raise ValueError(f'{retry}: dependências não atendidas')
+        gid=retry
+    else:gid=next((i for i,g in R.G.items() if st[i]=='nao_iniciado' and R.ready(g,st)),None)
+    if gid and gid!='B00' and R.validation()!=0:raise ValueError('estrutura do pacote inválida; reparar e revalidar antes de avançar')
+    if gid:
+        g=R.G[gid]
+        d={'revision':R.M['revision'],'status':'aguardando_autorizacao','goal':gid,'title':g['title'],'file':g['file'],'model':g['model'],'model_id':g['model_id'],'effort':g['effort'],'speed':g['speed'],'contract_sha256':R.digest(g),'manifest_sha256':manifest_hash(),'checkpoint_set_sha256':snapshot(path),'checkpoint_before':sha(path/f'{gid}_CHECKPOINT.json'),'completed_goal':completed,'resume_instruction':'Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.'}
+        d.update(configuration(g,escalated));d['escalated']=escalated
+        d['ticket']=ticket(d)
+    else:
+        d={'revision':R.M['revision'],'status':'concluido_declarado' if all(v in R.GOOD for v in st.values()) else 'bloqueado_sem_elegivel','goal':None,'completed_goal':completed,'pending':{x:v for x,v in st.items() if v not in R.GOOD}}
+    store(path,d);return d
+def display(path,d):
+    if d.get('completed_goal'):
+        f=path/(d['completed_goal']+'_COMO_TESTAR.md')
+        print(f"Como testar/checkpoint: {f}")
+        if f.is_file():
+            c=json.loads((path/(d['completed_goal']+'_CHECKPOINT.json')).read_text())
+            v=c['verification'][0]
+            print(f"Checagem principal: {v['location']} — {v['steps'][0]}\nEsperado: {v['expected']} | Observado: {v['observed']}")
+    if d.get('goal'):
+        print(f"PARADA — {d['goal']}: {d['title']}\nModelo/versão: {d['model']} ({d['model_id']}) | {d['effort']} | {d['speed']}\nArquivo: {d['file']}\nTicket: {d['ticket']}\n{d['resume_instruction']}\nNão iniciar próximo Goal automaticamente.")
+    else:print(f"PARADA — {d['status']}. Pendências: {d.get('pending',{})}. Não presumir conclusão operacional.")
+def validate_pending(path,d):
+    if not d or d.get('status')!='aguardando_autorizacao':raise ValueError('nenhum despacho pendente de autorização')
+    g=R.G[d['goal']]
+    if d.get('revision')!=R.M['revision'] or d.get('manifest_sha256')!=manifest_hash() or d.get('contract_sha256')!=R.digest(g) or d.get('checkpoint_set_sha256')!=snapshot(path) or d.get('ticket')!=ticket(d):raise ValueError('despacho obsoleto; consultar status e solicitar refresh explícito')
+    if d.get('file')!=g['file'] or any(d.get(k)!=v for k,v in configuration(g,d.get('escalated',False)).items()):raise ValueError('despacho adulterado ou divergente')
+    if not R.ready(g,states(path)):raise ValueError('dependências inválidas')
+def pause(path,retry=None,refresh=False,escalated=False):
+    if escalated and not retry:raise ValueError('escalonamento requer --retry ID autorizado')
+    d=get(path)
+    if d and d.get('status')=='em_execucao':raise ValueError('Goal ativo; concluir checkpoint/finish ou registrar bloqueio antes de novo despacho')
+    if d and d.get('status')=='aguardando_autorizacao' and not (retry or refresh):validate_pending(path,d);display(path,d);return
+    display(path,choose(path,retry,d.get('completed_goal') if d else None,escalated))
+def resume(path,tid,confirmation,model_id=None,effort=None,speed=None):
+    d=get(path);validate_pending(path,d)
+    if tid!=d['ticket']:raise ValueError('ticket divergente')
+    if confirmation=='metadados' and None in (model_id,effort,speed):raise ValueError('informar configuração realmente observada')
+    for k,val in [('model_id',model_id),('effort',effort),('speed',speed)]:
+        if val is not None and val!=d[k]:raise ValueError(f'{k} diferente do autorizado; selecionar configuração correta e parar')
+    if d['goal']!='B00' and R.validation()!=0:raise ValueError('estrutura inválida')
+    d['status']='em_execucao';d['approval']={'source':confirmation,'verified_by_script':False,'note':'Confirmação de seleção registrada; script não inspeciona runtime/modelo.'}
+    store(path,d)
+    print(f"DESPACHO AUTORIZADO: {d['goal']} — {d['file']}\nModelo autorizado: {d['model']} ({d['model_id']}) | {d['effort']} | {d['speed']}\nAbrir somente o Goal indicado; executar uma etapa. Confirmação: {confirmation}. Não é detecção automática.")
+def render_check(path,gid,c):
+    lines=[f'# {gid} — Como testar ou checar',f"Estado declarado: {c['status']}",f"Relatório: {c['report']}",'Não confundir instruções de teste com execução observada. Usar apenas ambiente/escopo autorizado.']
+    for i,v in enumerate(c['verification'],1):
+        lines += ['',f"## {i}. {v['title']}",f"- Modo: {v['mode']}",f"- Local/comando/rota: {v['location']}",f"- Critérios: {', '.join(v['criteria'])}",'- Pré-condições:']
+        lines+=['  - '+x for x in v['preconditions']]
+        lines+=['','Passos:']+[f'{i}. {x}' for i,x in enumerate(v['steps'],1)]
+        lines += [f"\n**Esperado:** {v['expected']}",f"**Observado:** {v['observed']}",f"**Estado:** {v['status']}",f"**Evidência:** {v['evidence']}"]
+    if c['blockers']:
+        lines+=['\n## Bloqueios / como retomar']+[f"- {b['cause']} — escopo {b['scope']}; retomar quando {b['resume_condition']}. Evidência: {b['evidence']}" for b in c['blockers']]
+    atomic(path/f'{gid}_COMO_TESTAR.md','\n'.join(lines)+'\n')
+def finish(path,gid):
+    d=get(path)
+    if d and d.get('status')!='em_execucao' and d.get('completed_goal')==gid:
+        display(path,d);return
+    if not d or d.get('status')!='em_execucao' or d.get('goal')!=gid:raise ValueError('Goal não foi autorizado neste despacho')
+    if d.get('ticket')!=ticket(d) or d.get('manifest_sha256')!=manifest_hash() or d.get('contract_sha256')!=R.digest(R.G[gid]):raise ValueError('contrato ou despacho alterado durante execução')
+    p=path/f'{gid}_CHECKPOINT.json'
+    if sha(p) is None or sha(p)==d['checkpoint_before']:raise ValueError('checkpoint novo/atualizado obrigatório')
+    st=states(path)
+    if st[gid] not in R.REVIEWED:raise ValueError('Goal sem conclusão/impedimento documentado')
+    if gid=='B00' and st[gid] in R.GOOD and (R.validation()!=0 or B.check(R.ROOT)!=0):raise ValueError('B00 não pode validar com pacote estruturalmente inválido')
+    c=json.loads(p.read_text())
+    if any(c.get(k)!=d[k] for k in ('model','model_id','effort','speed')):raise ValueError('checkpoint não corresponde ao modelo autorizado neste despacho')
+    render_check(path,gid,c)
+    display(path,choose(path,completed=gid))
+def main():
+    p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='cmd',required=True)
+    for cmd in ('pause','resume','finish','show'):
+        a=sub.add_parser(cmd);a.add_argument('--checkpoints',type=Path,required=True)
+        if cmd=='pause':a.add_argument('--retry',choices=R.G);a.add_argument('--refresh',action='store_true');a.add_argument('--escalate',action='store_true')
+        if cmd=='resume':
+            a.add_argument('--ticket',required=True);a.add_argument('--confirmation',choices=('operador','metadados'),required=True)
+            a.add_argument('--model-id');a.add_argument('--effort');a.add_argument('--speed')
+        if cmd=='finish':a.add_argument('--goal',required=True,choices=R.G)
+    a=p.parse_args()
+    try:
+        if a.cmd=='pause':pause(a.checkpoints,a.retry,a.refresh,a.escalate)
+        elif a.cmd=='resume':resume(a.checkpoints,a.ticket,a.confirmation,a.model_id,a.effort,a.speed)
+        elif a.cmd=='finish':finish(a.checkpoints,a.goal)
+        else:
+            d=get(a.checkpoints)
+            if not d:raise ValueError('nenhum despacho; executar pause')
+            if d.get('status')=='aguardando_autorizacao':validate_pending(a.checkpoints,d)
+            display(a.checkpoints,d)
+        return 0
+    except (ValueError,KeyError,OSError,TypeError) as e:print(f'PARAR — {e}',file=sys.stderr);return 2
+if __name__=='__main__':sys.exit(main())

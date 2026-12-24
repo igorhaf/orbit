@@ -1,0 +1,1056 @@
+{
+  "baseline": "22ea6037ffbce3b2b7db1e17e4d1992dedf9b023",
+  "origins": {
+    "gitV3": "24b08076219908f3bdfa3a705bb838aa6cc5b319",
+    "gitV4": "22ea6037ffbce3b2b7db1e17e4d1992dedf9b023",
+    "contratosV3": 51,
+    "contratosV4": 52,
+    "recibosV4": 141,
+    "legado": "Data Doc/GOAL_003_MODULAR_V4",
+    "destino": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos"
+  },
+  "goals": [
+    {
+      "id": "B00",
+      "title": "Preparar, reparar e validar o pacote completo e a continuidade",
+      "sourceV3": null,
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_B00_preparacao_e_validacao_do_pacote.md",
+      "previous": "validado",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/B00_CHECKPOINT.json",
+      "tests": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "active": false,
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_B00_preparacao_e_validacao_do_pacote.md"
+    },
+    {
+      "id": "P01",
+      "title": "Conciliar o registro pendente",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_001_P01_retomada.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P01_retomada.md",
+      "previous": "validado",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json",
+      "tests": [
+        "R01",
+        "R02"
+      ],
+      "active": false,
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P01_retomada.md"
+    },
+    {
+      "id": "P02",
+      "title": "Diagnosticar a consulta lexical MCP",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_001_P02_retomada.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P02_retomada.md",
+      "previous": "reutilizado_validado",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json",
+      "tests": [
+        "R03",
+        "R04"
+      ],
+      "active": false,
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P02_retomada.md"
+    },
+    {
+      "id": "P03",
+      "title": "Validar o caminho assistido após P02",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_001_P03_retomada.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P03_retomada.md",
+      "previous": "validado",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json",
+      "tests": [
+        "R05"
+      ],
+      "active": false,
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P03_retomada.md"
+    },
+    {
+      "id": "P04",
+      "title": "Resolver módulos no Diff Analyzer",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_001_P04_retomada.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P04_retomada.md",
+      "previous": "validado",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_CHECKPOINT.json",
+      "tests": [
+        "R06",
+        "R07"
+      ],
+      "active": false,
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P04_retomada.md"
+    },
+    {
+      "id": "P05",
+      "title": "Analisar efeitos e contratos",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_001_P05_retomada.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P05_retomada.md",
+      "previous": "validado",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_CHECKPOINT.json",
+      "tests": [
+        "R08",
+        "R09"
+      ],
+      "active": false,
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P05_retomada.md"
+    },
+    {
+      "id": "P06",
+      "title": "Revisar os grupos de identidade visual",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_001_P06_retomada.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P06_retomada.md",
+      "previous": "parcial",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P06_CHECKPOINT.json",
+      "tests": [
+        "R10"
+      ],
+      "active": true,
+      "file": "goals/GOAL_001_P06_retomada.md",
+      "v3Variants": [],
+      "contract_sha256": "986270a18661907750d2722465c0dd1e8ffe803fdd85243bed3a388328ae11d3"
+    },
+    {
+      "id": "P07",
+      "title": "Integrar o resultado do Diff Analyzer",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_001_P07_retomada.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P07_retomada.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "R11"
+      ],
+      "active": true,
+      "file": "goals/GOAL_001_P07_retomada.md",
+      "v3Variants": [],
+      "contract_sha256": "1c8fa2b1e576d870937ac9eba8c9aa9d019261fcc96a7889888494df1b7fdb58"
+    },
+    {
+      "id": "P08",
+      "title": "Correlacionar operações assíncronas",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_001_P08_retomada.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P08_retomada.md",
+      "previous": "validado",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_CHECKPOINT.json",
+      "tests": [
+        "R12",
+        "R13"
+      ],
+      "active": false,
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P08_retomada.md"
+    },
+    {
+      "id": "P09",
+      "title": "Medir recursos externos e GPU",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_001_P09_retomada.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P09_retomada.md",
+      "previous": "validado",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P09_CHECKPOINT.json",
+      "tests": [
+        "R14"
+      ],
+      "active": false,
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P09_retomada.md"
+    },
+    {
+      "id": "P10",
+      "title": "Completar a retenção de telemetria",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_001_P10_retomada.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P10_retomada.md",
+      "previous": "validado",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P10_CHECKPOINT.json",
+      "tests": [
+        "R15",
+        "R16"
+      ],
+      "active": false,
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P10_retomada.md"
+    },
+    {
+      "id": "P11",
+      "title": "Validar falhas e recuperação",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_001_P11_retomada.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P11_retomada.md",
+      "previous": "validado",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_CHECKPOINT.json",
+      "tests": [
+        "R17"
+      ],
+      "active": false,
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P11_retomada.md"
+    },
+    {
+      "id": "P12",
+      "title": "Verificar gateways e Cloudflared",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_001_P12_retomada.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P12_retomada.md",
+      "previous": "validado",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P12_CHECKPOINT.json",
+      "tests": [
+        "R18"
+      ],
+      "active": false,
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P12_retomada.md"
+    },
+    {
+      "id": "P13",
+      "title": "Verificar o transporte de migração de credenciais",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_001_P13_retomada.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P13_retomada.md",
+      "previous": "validado",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_CHECKPOINT.json",
+      "tests": [
+        "R19"
+      ],
+      "active": false,
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P13_retomada.md"
+    },
+    {
+      "id": "P14",
+      "title": "Verificar Rumo e OLX",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_001_P14_retomada.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P14_retomada.md",
+      "previous": "parcial",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P14_CHECKPOINT.json",
+      "tests": [
+        "R20"
+      ],
+      "active": true,
+      "file": "goals/GOAL_001_P14_retomada.md",
+      "v3Variants": [],
+      "contract_sha256": "df7cd121d69c981cc8a2ddea6174e363d1c27b28bc009177dcb184a488dc56bd"
+    },
+    {
+      "id": "P15",
+      "title": "Revalidar arquitetura e produtos",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_001_P15_retomada.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P15_retomada.md",
+      "previous": "parcial",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P15_CHECKPOINT.json",
+      "tests": [
+        "R21",
+        "R22"
+      ],
+      "active": true,
+      "file": "goals/GOAL_001_P15_retomada.md",
+      "v3Variants": [],
+      "contract_sha256": "3ab28747d1774039b3e56e7ff67095e55ca34bd7006d8942dfbca5d2caa78dc9"
+    },
+    {
+      "id": "P16",
+      "title": "Consolidar e decidir o encerramento",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_001_P16_retomada.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_001_P16_retomada.md",
+      "previous": "parcial",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P16_CHECKPOINT.json",
+      "tests": [
+        "R23",
+        "R24"
+      ],
+      "active": true,
+      "file": "goals/GOAL_001_P16_retomada.md",
+      "v3Variants": [],
+      "contract_sha256": "1345e41b529740c1e0495cc7816506df1527c4e5c9a9ac213fdcafe305cea3b0"
+    },
+    {
+      "id": "G01",
+      "title": "Baseline, inventário e ferramentas de checkpoint",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_01_baseline_inventario_e_ferramentas_de_checkpoint.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_01_baseline_inventario_e_ferramentas_de_checkpoint.md",
+      "previous": "validado",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G01_CHECKPOINT.json",
+      "tests": [
+        "T01",
+        "T38"
+      ],
+      "active": false,
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_01_baseline_inventario_e_ferramentas_de_checkpoint.md"
+    },
+    {
+      "id": "G02",
+      "title": "Topologia DEV/HOMOLOG/PROD e repositórios",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_02_topologia_dev_homolog_prod_e_repositorios.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_02_topologia_dev_homolog_prod_e_repositorios.md",
+      "previous": "validado",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json",
+      "tests": [
+        "T10"
+      ],
+      "active": false,
+      "file": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_02_topologia_dev_homolog_prod_e_repositorios.md"
+    },
+    {
+      "id": "G03",
+      "title": "Engenharia reversa determinística de todos os ambientes",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_03_engenharia_reversa_deterministica_de_todos_os_ambientes.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_03_engenharia_reversa_deterministica_de_todos_os_ambientes.md",
+      "previous": "parcial",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G03_CHECKPOINT.json",
+      "tests": [
+        "N01",
+        "N02",
+        "N03"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_03_engenharia_reversa_deterministica_de_todos_os_ambientes.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "813a069148f5f5a67e7b4fb62390caa89ee6c1c12f4cd454737aed71b5ee566f"
+    },
+    {
+      "id": "G04",
+      "title": "Identidade global e numeração dos Cards",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_04_identidade_global_e_numeracao_dos_cards.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_04_identidade_global_e_numeracao_dos_cards.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "T11"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_04_identidade_global_e_numeracao_dos_cards.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "949ee6c8754900c83ad4fcacc0481b3397a9b996f3915be9a12a5063df6fa84a"
+    },
+    {
+      "id": "G05",
+      "title": "GVM: commits, tags, versões e manifests Git",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_05_gvm_commits_tags_versoes_e_manifests_git.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_05_gvm_commits_tags_versoes_e_manifests_git.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "T12"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_05_gvm_commits_tags_versoes_e_manifests_git.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "61b329c6a648aa088722120345637b2a537b385b4d0c00cf31a82200dd8c5742"
+    },
+    {
+      "id": "G06",
+      "title": "Contratos compartilhados, conciliação e segurança base",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_06_contratos_compartilhados_conciliacao_e_seguranca_base.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_06_contratos_compartilhados_conciliacao_e_seguranca_base.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "T35"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_06_contratos_compartilhados_conciliacao_e_seguranca_base.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "138c160d8237a7ec6988bc355e552e82f722590030197e7cf1bf382e4b619497"
+    },
+    {
+      "id": "G07",
+      "title": "Forge/Core: contratos de extensão e gate de valor",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_07_forge_core_contratos_de_extensao_e_gate_de_valor.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_07_forge_core_contratos_de_extensao_e_gate_de_valor.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "N04",
+        "N05",
+        "N06"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_07_forge_core_contratos_de_extensao_e_gate_de_valor.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "a2978fdfd53488d21e9a0933e4714137f2262b7599cce0551358a2be5237bde0"
+    },
+    {
+      "id": "G08",
+      "title": "Refatoração incremental do Forge e isolamento de extensões",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_08_refatoracao_incremental_do_forge_e_isolamento_de_extensoes.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_08_refatoracao_incremental_do_forge_e_isolamento_de_extensoes.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "N07",
+        "N08",
+        "N09"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_08_refatoracao_incremental_do_forge_e_isolamento_de_extensoes.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "dea3825335a861ef88b2085664220fa56bad07a5ae3b716f51c31f31ee34071d"
+    },
+    {
+      "id": "G09",
+      "title": "UCS, schemas, outbox e consistência entre fontes",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_09_ucs_schemas_outbox_e_consistencia_entre_fontes.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_09_ucs_schemas_outbox_e_consistencia_entre_fontes.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "T15",
+        "T18"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_09_ucs_schemas_outbox_e_consistencia_entre_fontes.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "a6b0d4acf84a38f04e194261c0e24a3b36e53345b34b1af4f5cf65238153d7b3"
+    },
+    {
+      "id": "G10",
+      "title": "Baseline, SEE e autoevolução isolada",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_10_baseline_see_e_autoevolucao_isolada.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_10_baseline_see_e_autoevolucao_isolada.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "T03",
+        "T04",
+        "T06"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_10_baseline_see_e_autoevolucao_isolada.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "e0582548fff6ad19b791b56b17cc4a7bf0613634c0d7da1a198a8c961a024f7c"
+    },
+    {
+      "id": "G11",
+      "title": "CONTROL supervisor e BIOS visual independente",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_11_control_supervisor_e_bios_visual_independente.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_11_control_supervisor_e_bios_visual_independente.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "T07",
+        "T08",
+        "T09"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_11_control_supervisor_e_bios_visual_independente.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "9283000f3fbfe8683c311a3d48e73b5d4e77baef7836adfd973213ea53d0435c"
+    },
+    {
+      "id": "G12",
+      "title": "GRG: promoção global determinística e incremental",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_12_grg_promocao_global_deterministica_e_incremental.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_12_grg_promocao_global_deterministica_e_incremental.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "T05",
+        "T39",
+        "T40",
+        "T41",
+        "T42",
+        "T43",
+        "T44",
+        "T45",
+        "T46",
+        "T47",
+        "T48"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_12_grg_promocao_global_deterministica_e_incremental.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "358731071347f9a41771fc5f543d3eccad98521ccbae91844419db9264934076"
+    },
+    {
+      "id": "G13",
+      "title": "Cards JSON, EVR e artefatos por execução",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_13_cards_json_evr_e_artefatos_por_execucao.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_13_cards_json_evr_e_artefatos_por_execucao.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "T12",
+        "T16"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_13_cards_json_evr_e_artefatos_por_execucao.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "d9fc4936e8a402d5425e99a5e2c346da8a1d4a711c0a34749e87467476a605ed"
+    },
+    {
+      "id": "G14",
+      "title": "Comparador de JSON em árvore e histórico visual",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_14_comparador_de_json_em_arvore_e_historico_visual.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_14_comparador_de_json_em_arvore_e_historico_visual.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "T14"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_14_comparador_de_json_em_arvore_e_historico_visual.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "92a68498611a2d820e302de9fc059218770cd9bd9a3df9fbb8c39be011051912"
+    },
+    {
+      "id": "G15",
+      "title": "Contexto opcional, HCE e ciclo de autoridade do conhecimento",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_15_contexto_opcional_hce_e_ciclo_de_autoridade_do_conhecimento.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_15_contexto_opcional_hce_e_ciclo_de_autoridade_do_conhecimento.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "T02",
+        "T13",
+        "T17",
+        "T19"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_15_contexto_opcional_hce_e_ciclo_de_autoridade_do_conhecimento.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "1783281abaf70a45cacb986ad2e611b8a031432a83ec1126ed97930b0691280d"
+    },
+    {
+      "id": "G16",
+      "title": "ESM, handoff e conclusão baseada em evidências",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_16_esm_handoff_e_conclusao_baseada_em_evidencias.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_16_esm_handoff_e_conclusao_baseada_em_evidencias.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "T27",
+        "T36"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_16_esm_handoff_e_conclusao_baseada_em_evidencias.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "5ee53b6d9e678ff21de62322f40a0cfb3b35b34fa72d056ab5304fc3c661674b"
+    },
+    {
+      "id": "G17",
+      "title": "Agentes, instâncias, memória e ARP",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_17_agentes_instancias_memoria_e_arp.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_17_agentes_instancias_memoria_e_arp.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "T20",
+        "T21"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_17_agentes_instancias_memoria_e_arp.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "7303f94b24c1c4c2ce121ed42602ff319a628fbfc3aa1345b10cb473be37cc1b"
+    },
+    {
+      "id": "G18",
+      "title": "ACM, conectores Codex/Claude e PDP",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_18_acm_conectores_codex_claude_e_pdp.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_18_acm_conectores_codex_claude_e_pdp.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "T22",
+        "T28"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_18_acm_conectores_codex_claude_e_pdp.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "59368d4829c414a06f0a1e895728f0561ffc6e21626926c4d43f6189fd159130"
+    },
+    {
+      "id": "G19",
+      "title": "DMR: catálogo, preços e descoberta de modelos",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_19_dmr_catalogo_precos_e_descoberta_de_modelos.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_19_dmr_catalogo_precos_e_descoberta_de_modelos.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "T24",
+        "T25"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_19_dmr_catalogo_precos_e_descoberta_de_modelos.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "73f4640c6f9772fad2faf83b3d5e84831e25949f90a76c75500a66f5075e998c"
+    },
+    {
+      "id": "G20",
+      "title": "MPR, APE, TBM e roteamento multifornecedor",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_20_mpr_ape_tbm_e_roteamento_multifornecedor.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_20_mpr_ape_tbm_e_roteamento_multifornecedor.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "T23",
+        "T25",
+        "T26",
+        "T27",
+        "T28"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_20_mpr_ape_tbm_e_roteamento_multifornecedor.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "c8455e4e63bf054fe283719e9781670c6fd02b38f07c8eb5704d8ec60f8a0e2a"
+    },
+    {
+      "id": "G21",
+      "title": "EPR: dados de desempenho e atribuição de custo",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_21_epr_dados_de_desempenho_e_atribuicao_de_custo.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_21_epr_dados_de_desempenho_e_atribuicao_de_custo.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "T29"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_21_epr_dados_de_desempenho_e_atribuicao_de_custo.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "fe4948b93f397f108414f62a7c7fa03d0a012d59d0c05f5172b24903f80a79bc"
+    },
+    {
+      "id": "G22",
+      "title": "OCL e interface de IA adaptativa",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_22_ocl_e_interface_de_ia_adaptativa.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_22_ocl_e_interface_de_ia_adaptativa.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "T29",
+        "T30"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_22_ocl_e_interface_de_ia_adaptativa.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "019deeccfb8a444a50450f434d65cf6c181311f05cc3cae90846e9a98ea5afb8"
+    },
+    {
+      "id": "G23",
+      "title": "OKE e KR: conhecimento vivo e versionado",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_23_oke_e_kr_conhecimento_vivo_e_versionado.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_23_oke_e_kr_conhecimento_vivo_e_versionado.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "T32"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_23_oke_e_kr_conhecimento_vivo_e_versionado.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "be573630fc4bfb807ea19315d7613e966a00f93020c854886df174261de0db50"
+    },
+    {
+      "id": "G24",
+      "title": "Jornada de feature: múltiplos Cards em um Goal contextualizado",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_24_jornada_de_feature_multiplos_cards_em_um_goal_contextualizado.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_24_jornada_de_feature_multiplos_cards_em_um_goal_contextualizado.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_24_jornada_de_feature_multiplos_cards_em_um_goal_contextualizado.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "788b1082d7cc6fcabddf7d8cfbde7eee80fa7fa7194ea126ab1be9081f1f2cf0"
+    },
+    {
+      "id": "G25",
+      "title": "Feature Goal → branch filha → release rastreável",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_25_feature_goal_branch_filha_release_rastreavel.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_25_feature_goal_branch_filha_release_rastreavel.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "N15",
+        "N16",
+        "N17",
+        "N18"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_25_feature_goal_branch_filha_release_rastreavel.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "8e92e21b958e806072650ceb7feffa20b39af74a17356793e936ef941e4b514c"
+    },
+    {
+      "id": "G26",
+      "title": "Biblioteca e administração de agentes de desenvolvimento",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_26_biblioteca_e_administracao_de_agentes_de_desenvolvimento.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_26_biblioteca_e_administracao_de_agentes_de_desenvolvimento.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "N19",
+        "N20",
+        "N21",
+        "N22"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_26_biblioteca_e_administracao_de_agentes_de_desenvolvimento.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "87efb443b63c23f3754622fad71e09245f234a93b8c4acce253c793db6fdf90f"
+    },
+    {
+      "id": "G27",
+      "title": "OPA e Architecture Registry: atlas dinâmico",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_27_opa_e_architecture_registry_atlas_dinamico.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_27_opa_e_architecture_registry_atlas_dinamico.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "T31"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_27_opa_e_architecture_registry_atlas_dinamico.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "14e14d7664fc9479506ae2b607f13ac28035c30709fb89cac252563204a98c2d"
+    },
+    {
+      "id": "G28",
+      "title": "OKP: portal de conhecimento e documentação viva",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_28_okp_portal_de_conhecimento_e_documentacao_viva.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_28_okp_portal_de_conhecimento_e_documentacao_viva.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "T32"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_28_okp_portal_de_conhecimento_e_documentacao_viva.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "efe033381e58809c4c37b6f9722a7f493a231d34a252882080f9bc75c36ac9a8"
+    },
+    {
+      "id": "G29",
+      "title": "OAM: telemetria, console, GRG e diagramas",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_29_oam_telemetria_console_grg_e_diagramas.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_29_oam_telemetria_console_grg_e_diagramas.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "T31",
+        "T33",
+        "T34",
+        "T48"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_29_oam_telemetria_console_grg_e_diagramas.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "b9c8cf7461747d3be34791c5c6957c97ab4b1b9dc4d0053ab292f3e98e845979"
+    },
+    {
+      "id": "G30",
+      "title": "WCX: Card canônico, auditoria de campos e perspectivas",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_30_wcx_card_canonico_auditoria_de_campos_e_perspectivas.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_30_wcx_card_canonico_auditoria_de_campos_e_perspectivas.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "U01",
+        "U08",
+        "U10",
+        "U11",
+        "U14"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_30_wcx_card_canonico_auditoria_de_campos_e_perspectivas.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "204122a5138f665e13b7550affb2f20eb9c7a7327285c47d76bf3fee1957aaf0"
+    },
+    {
+      "id": "G31",
+      "title": "WCX: redesign de thumbnails, Kanban, detalhe e acessibilidade",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_31_wcx_redesign_de_thumbnails_kanban_detalhe_e_acessibilidade.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_31_wcx_redesign_de_thumbnails_kanban_detalhe_e_acessibilidade.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "U01",
+        "U07",
+        "U08",
+        "U09",
+        "U10",
+        "U13",
+        "N22"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_31_wcx_redesign_de_thumbnails_kanban_detalhe_e_acessibilidade.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "d76bc469ad2bffc83f8c6c5e37bc81a36ccba8424ebf8b6c7cd6305653e6bb31"
+    },
+    {
+      "id": "G32",
+      "title": "WCX: BAA, TSA, QAA e autoria assistida",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_32_wcx_baa_tsa_qaa_e_autoria_assistida.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_32_wcx_baa_tsa_qaa_e_autoria_assistida.md",
+      "previous": "sem checkpoint",
+      "checkpoint": null,
+      "tests": [
+        "U02",
+        "U03",
+        "U04",
+        "U05",
+        "U06",
+        "U07",
+        "U11",
+        "U12",
+        "U14",
+        "N22"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_32_wcx_baa_tsa_qaa_e_autoria_assistida.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "2c8b7cd8cc264316147166aa0d35c4264fd536ec4625e5213fcdc71feef77cf8"
+    },
+    {
+      "id": "G33",
+      "title": "Regressão integrada, automações e evidências finais",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_33_regressao_integrada_automacoes_e_evidencias_finais.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_33_regressao_integrada_automacoes_e_evidencias_finais.md",
+      "previous": "parcial",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G33_CHECKPOINT.json",
+      "tests": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14",
+        "N15",
+        "N16",
+        "N17",
+        "N18",
+        "N19",
+        "N20",
+        "N21",
+        "N22",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30",
+        "T31",
+        "T32",
+        "T33",
+        "T34",
+        "T35",
+        "T36",
+        "T37",
+        "T38",
+        "T39",
+        "T40",
+        "T41",
+        "T42",
+        "T43",
+        "T44",
+        "T45",
+        "T46",
+        "T47",
+        "T48",
+        "U01",
+        "U02",
+        "U03",
+        "U04",
+        "U05",
+        "U06",
+        "U07",
+        "U08",
+        "U09",
+        "U10",
+        "U11",
+        "U12",
+        "U13",
+        "U14",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_33_regressao_integrada_automacoes_e_evidencias_finais.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)",
+        "Executar/registrar os 108 critérios de roadmap/MATRIZ_ACEITE.md (T01–T48, U01–U14, N01–N22, R01–R24); não copiar a matriz para o prompt."
+      ],
+      "contract_sha256": "089d7b8ea6116bb7c8e00cb1892b0f89d6a4b515ae398d9cdccfa0041654b62b"
+    },
+    {
+      "id": "G34",
+      "title": "Astra: revisão transversal crítica e correção de lacunas",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_34_astra_revisao_transversal_critica_e_correcao_de_lacunas.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_34_astra_revisao_transversal_critica_e_correcao_de_lacunas.md",
+      "previous": "parcial",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G34_CHECKPOINT.json",
+      "tests": [
+        "T05",
+        "T15",
+        "T27",
+        "T28",
+        "T35",
+        "T36",
+        "T37",
+        "T40",
+        "T44",
+        "U11",
+        "U14",
+        "N04",
+        "N06",
+        "N09",
+        "N12",
+        "N14",
+        "N16",
+        "N17",
+        "N19",
+        "N21",
+        "R04",
+        "R05",
+        "R07",
+        "R09",
+        "R11",
+        "R13",
+        "R16",
+        "R17",
+        "R19",
+        "R22"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_34_astra_revisao_transversal_critica_e_correcao_de_lacunas.md",
+      "v3Variants": [
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "96a799ed668cd87d2d0e628a642108b3ffaed6059fc1d2ab7bb7e6f9c3cc66c2"
+    },
+    {
+      "id": "G35",
+      "title": "Consolidação final, relatórios GOAL 004 e handoff",
+      "sourceV3": "Data Doc/Backup de Documentos/GOAL_003/V3/goals/GOAL_003_35_consolidacao_final_relatorios_goal_004_e_handoff.md",
+      "sourceV4": "Data Doc/Backup de Documentos/GOAL_003/V4/goals/GOAL_003_35_consolidacao_final_relatorios_goal_004_e_handoff.md",
+      "previous": "parcial",
+      "checkpoint": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G35_CHECKPOINT.json",
+      "tests": [
+        "T01",
+        "T36",
+        "T37",
+        "T38",
+        "R23",
+        "R24"
+      ],
+      "active": true,
+      "file": "goals/GOAL_003_35_consolidacao_final_relatorios_goal_004_e_handoff.md",
+      "v3Variants": [
+        "Arquivo: Data Doc/GOAL_004_V3_RELATORIO_TECNICO.md",
+        "Arquivo: Data Doc/GOAL_004_V3_RESUMO_EXECUTIVO.md",
+        "## Como testar (obrigatório antes de retornar ao Principal)"
+      ],
+      "contract_sha256": "9fa5b1b46e9349480ca7d99eb9b18b76b7a5c1a606ee99015c9147a2b3d90849"
+    }
+  ]
+}

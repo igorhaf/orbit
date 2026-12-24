@@ -1,6 +1,7 @@
 """Testes sintéticos do despacho e integridade. Não executam o produto."""
 import json,tempfile,unittest,subprocess,sys,shutil,zipfile,hashlib
 from pathlib import Path
+from unittest.mock import patch
 from test_roadmap import put, ROOT, G
 import bootstrap as B
 import roadmap as R
@@ -11,6 +12,42 @@ def resume(path,**overrides):
     d=pending(path);args={'ticket':d['ticket'],'confirmation':'operador'}|overrides
     return run('resume',path,*[x for k,v in args.items() for x in ('--'+k,str(v))])
 class Dispatch(unittest.TestCase):
+    def test_consolidated_handoff_preserves_partial_review(self):
+        import dispatch
+        with tempfile.TemporaryDirectory() as d, patch.object(R,'consolidated',return_value=True):
+            path=Path(d)
+            states=dispatch.states(path)
+            self.assertEqual(states['P06'],'parcial')
+            self.assertEqual(sum(s in R.GOOD for s in states.values()),14)
+            self.assertFalse(R.ready(R.G['G12'],states))
+            first=dispatch.choose(path)
+            self.assertEqual((first['goal'],first['model_id'],first['effort'],first['speed']),
+                             ('P07','gpt-6.2-sol','High','Standard'))
+            dispatch.resume(path,first['ticket'],'operador')
+            put(path,'P07')
+            dispatch.finish(path,'P07')
+            self.assertIn('R11',(path/'P07_COMO_TESTAR.md').read_text())
+            self.assertEqual(pending(path)['goal'],'G03')
+            self.assertEqual(pending(path)['status'],'aguardando_autorizacao')
+            self.assertEqual(dispatch.states(path)['P06'],'parcial')
+            with self.assertRaises(ValueError):
+                dispatch.choose(path,retry='B00')
+
+    def test_archive_cannot_receive_dispatch(self):
+        import dispatch
+        for source,archive in R.M['archive_paths'].items():
+            for path in (ROOT/source,ROOT/archive):
+                with self.assertRaisesRegex(ValueError,'pasta histórica'):
+                    dispatch.states(path)
+
+    def test_reconstruction_digest_required(self):
+        import dispatch
+        with tempfile.TemporaryDirectory() as d, patch.object(R,'consolidated',return_value=True):
+            refs=R.M['historical_review']['P07']['P06']
+            with patch.dict(refs,{next(iter(refs)):'0'*64}):
+                with self.assertRaisesRegex(ValueError,'revisão histórica'):
+                    dispatch.choose(Path(d))
+
     def test_pause_and_resume(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d);r=run('pause',p);self.assertEqual(r.returncode,0,r.stderr);self.assertEqual(pending(p)['goal'],'B00')
@@ -82,8 +119,8 @@ class Dispatch(unittest.TestCase):
             (r/B.INDEX).write_text(json.dumps(idx));(r/'skills/y').mkdir(parents=True);(r/'skills/y/SKILL.md').write_text('custom')
             z=p/'source.zip'
             with zipfile.ZipFile(z,'w') as f:
-                f.write(r/B.INDEX,'ORBITA_GOAL_003_MODULAR_V4/'+B.INDEX)
-                for k,v in files.items():f.writestr('ORBITA_GOAL_003_MODULAR_V4/'+k,v)
+                f.write(r/B.INDEX,'ORBITA_GOAL_003_CONSOLIDADO/'+B.INDEX)
+                for k,v in files.items():f.writestr('ORBITA_GOAL_003_CONSOLIDADO/'+k,v)
             self.assertEqual(B.restore(r,z),1)
             self.assertEqual((r/'skills/x/SKILL.md').read_bytes(),files['skills/x/SKILL.md'])
             self.assertEqual((r/'skills/y/SKILL.md').read_text(),'custom')

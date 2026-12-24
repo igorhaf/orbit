@@ -1,6 +1,14 @@
-# Roadmap V4 — 52 entregas, 111 critérios
+# Roadmap consolidado — 52 etapas históricas e ativas, 111 critérios
 
-B00 preflight/correções → P01–P16 retomada → G01–G35 evolução. Ordem nominal não é dependência rígida. Ao concluir, próximo modelo/versão/esforço via despacho direto; parar e autorizar.
+14 validações preservadas e 38 contratos ativos. Disparo por P07, revisão de P06 parcial mediante recibos verificados. Ver a ordem efetiva em `manifest.json` e os estados em `CONCILIACAO.json`. Ordem nominal não é dependência rígida. Ao concluir, próximo modelo/versão/esforço via despacho direto; parar e autorizar.
+
+## Fila inicial
+
+Consultar o ticket antes de retomar. O manifesto guarda a sucessão nominal em next para compatibilidade dos recibos. A ordem abaixo é filtrada pelo despacho conforme os resultados da sessão anterior.
+
+P07 → G03 → P06 → P14 → P15 → P16 → G04 → G05 → G06 → G07 → G08 → G09 → G10 → G11 → G12 → G13 → G14 → G15 → G16 → G17 → G18 → G19 → G20 → G21 → G22 → G23 → G24 → G25 → G26 → G27 → G28 → G29 → G30 → G31 → G32 → G33 → G34 → G35
+
+## Histórico de dependências e configurações
 
 | Goal | Entrega | Modelo / esforço | Fortes | Revisão |
 |---|---|---|---|---|
@@ -11,7 +19,7 @@ B00 preflight/correções → P01–P16 retomada → G01–G35 evolução. Ordem
 | P04 | Resolver módulos no Diff Analyzer | GPT-6.2 Sol / Medium | P01 | — |
 | P05 | Analisar efeitos e contratos | GPT-6.2 Sol / High | P04 | — |
 | P06 | Revisar os grupos de identidade visual | GPT-6.1 Terra / High | P05 | — |
-| P07 | Integrar o resultado do Diff Analyzer | GPT-6.2 Sol / High | P06 | — |
+| P07 | Integrar o resultado do Diff Analyzer | GPT-6.2 Sol / High | P05 | P06 |
 | P08 | Correlacionar operações assíncronas | GPT-6.2 Sol / Medium | P01 | — |
 | P09 | Medir recursos externos e GPU | GPT-6 Luna / High | P08 | — |
 | P10 | Completar a retenção de telemetria | GPT-6.1 Terra / Medium | P09 | — |
