@@ -2597,3 +2597,7 @@ P08 • R12 e R13 validados em fixtures locais. A execução fornece o UUID de o
 ## GOAL 003 Modular V4 — P09 (2026-12-24)
 
 R14 validado com 37 testes focados aprovados; 15 casos PostgreSQL foram ignorados sem `DATABASE_URL`. Recursos de processo e transporte externo existentes foram conferidos; recibos locais de embeddings reutilizados por hash. GPU e hardware remoto continuam desconhecidos, não zero. Ver `GOAL_003_MODULAR_V4/P09_RELATORIO.md` e `P09_RESOURCE_EVIDENCE.json`.
+
+## P10 — retenção parcial
+
+Fixture PostgreSQL isolada 1/1 e suites Forge 19/19; inventário e deduplicação PostgreSQL do coletor permanecem pendentes. Ver `GOAL_003_MODULAR_V4/P10_RELATORIO.md`.

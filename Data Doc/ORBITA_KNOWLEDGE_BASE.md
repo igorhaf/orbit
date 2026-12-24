@@ -2509,3 +2509,7 @@ P08 • R12 e R13 validados em fixtures locais. A execução fornece o UUID de o
 ## P09 — observabilidade de recursos e GPU
 
 R14 usa as métricas existentes de processos, I/O e transporte; preserva desconhecido distinto de zero e não atribui intervalos sobrepostos. GPU e recursos do host remoto não são expostos pelo contrato atual. Evidência P09: `GOAL_003_MODULAR_V4/P09_RESOURCE_EVIDENCE.json`; o estado global do requisito 42 permanece parcial por outras lacunas.
+
+## P10 — retenção parcial
+
+Fixture PostgreSQL isolada 1/1 e suites Forge 19/19; inventário e deduplicação PostgreSQL do coletor permanecem pendentes. Ver `GOAL_003_MODULAR_V4/P10_RELATORIO.md`.

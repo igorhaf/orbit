@@ -1,0 +1,100 @@
+{
+  "goal": "P10",
+  "status": "parcial",
+  "model": "GPT-6.1 Terra",
+  "model_id": "gpt-6.1-terra",
+  "effort": "Medium",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "7b8775a90e41d553830e0673cd4171e7b55b7b85",
+      "environment": "main local; PostgreSQL temporário em socket privado"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_MODULAR_V4/P10_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json"
+  ],
+  "tests": [
+    {
+      "id": "R15",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json",
+      "reason": "Políticas e abrangência integral das fontes pendentes."
+    },
+    {
+      "id": "R16",
+      "status": "blocked",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json",
+      "reason": "Expiração e isolamento aprovados; deduplicação PostgreSQL do coletor ainda sem prova."
+    }
+  ],
+  "files": [
+    "tools/orbit/p10-retention.postgres.test.mjs",
+    "Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P10_RELATORIO.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P10_CHECKPOINT.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P10_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_MODULAR_V4/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md"
+  ],
+  "blockers": [
+    {
+      "cause": "Inventário incompleto e políticas específicas de fontes históricas não demonstradas; deduplicação PostgreSQL do coletor não comprovada.",
+      "scope": "R15 e parcela de deduplicação de R16",
+      "resume_condition": "Inventariar todos os hosts, estabelecer políticas autorizadas e testar idempotência do coletor em PostgreSQL isolado.",
+      "kind": "local",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json"
+    }
+  ],
+  "next": "P11",
+  "revision": "2026-12-23-v4",
+  "contract_sha256": "cab87eaa665cb1a320c252b955b2159c094bec21b8540f36b58fe84145486708",
+  "input_fingerprint": "06d116b1425978045a73c4e1f20b029a9c99ea972eaeb50a89aedf36f03e6435",
+  "verification": [
+    {
+      "title": "Retenção em banco temporário",
+      "mode": "cli",
+      "location": "nice -n 15 timeout 75s node --max-old-space-size=192 --test --test-concurrency=1 tools/orbit/p10-retention.postgres.test.mjs",
+      "preconditions": [
+        "Node, dependências Forge e PostgreSQL nativo com pg_config; usuário não root.",
+        "Nenhuma DATABASE_URL de produto necessária."
+      ],
+      "steps": [
+        "Na raiz executar o comando.",
+        "Conferir 1 PASS e o resultado da fixture."
+      ],
+      "expected": "Sete tabelas respeitam lotes e fronteira, preservando evidência sintética no banco temporário.",
+      "observed": "1 PASS; 0 FAIL. Deduplicação do coletor em PostgreSQL não testada por esta fixture.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json",
+      "criteria": [
+        "R16"
+      ]
+    },
+    {
+      "title": "Revisar fontes e exceções",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json",
+      "preconditions": [
+        "Acesso aos arquivos do repositório."
+      ],
+      "steps": [
+        "Abrir o inventário e consultar classification e policyReferences.",
+        "Confirmar que fontes sem política comprovada permanecem preservadas."
+      ],
+      "expected": "Todas as fontes e políticas têm cobertura comprovada.",
+      "observed": "46 candidatos classificados em quatro arquivos; escopo integral dos hosts e políticas específicas ainda não comprovados.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json",
+      "criteria": [
+        "R15"
+      ]
+    }
+  ]
+}

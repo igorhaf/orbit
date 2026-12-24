@@ -1,0 +1,382 @@
+{
+  "status": "draft_static_candidates",
+  "baseline": "7b8775a90e41d553830e0673cd4171e7b55b7b85",
+  "method": "regex FROM/JOIN; candidates include SQL CTEs and require manual classification; not proof of complete inventory",
+  "sourceHashes": {
+    "packages/orbit-observability/src/infrastructure/observability-queries.ts": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+    "packages/orbit-observability/src/component-evidence.ts": "52bbac0d3271183d9962020873b78d84a4b762435dd6c6e362769c195635a805",
+    "packages/orbit-observability/src/product-native-observability.ts": "e547122189fc191582fd26bff9673230ca96fe005691cd3d99aca8048c70ab2b",
+    "forge/app/apps/api/src/architecture-observability.ts": "bccaa55df73277a1bcc57875452c013d1582d86f16a21fa56cc6e423beec672c"
+  },
+  "candidates": {
+    "ai_activity_events": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "budget_buckets": [
+      "forge/app/apps/api/src/architecture-observability.ts",
+      "packages/orbit-observability/src/product-native-observability.ts"
+    ],
+    "budget_classified": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "budget_receipts": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "budget_values": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "card_ai_runs": [
+      "forge/app/apps/api/src/architecture-observability.ts",
+      "packages/orbit-observability/src/component-evidence.ts",
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+      "packages/orbit-observability/src/product-native-observability.ts"
+    ],
+    "card_dependency_history": [
+      "forge/app/apps/api/src/architecture-observability.ts",
+      "packages/orbit-observability/src/product-native-observability.ts"
+    ],
+    "card_facet_revisions": [
+      "packages/orbit-observability/src/component-evidence.ts"
+    ],
+    "card_revisions": [
+      "packages/orbit-observability/src/component-evidence.ts"
+    ],
+    "card_run_logs": [
+      "forge/app/apps/api/src/architecture-observability.ts",
+      "packages/orbit-observability/src/product-native-observability.ts"
+    ],
+    "card_runs": [
+      "forge/app/apps/api/src/architecture-observability.ts",
+      "packages/orbit-observability/src/component-evidence.ts",
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+      "packages/orbit-observability/src/product-native-observability.ts"
+    ],
+    "card_successions": [
+      "forge/app/apps/api/src/architecture-observability.ts",
+      "packages/orbit-observability/src/component-evidence.ts",
+      "packages/orbit-observability/src/product-native-observability.ts"
+    ],
+    "compaction_buckets": [
+      "forge/app/apps/api/src/architecture-observability.ts",
+      "packages/orbit-observability/src/product-native-observability.ts"
+    ],
+    "compaction_counter_sums": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "connection_buckets": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "context_bridge_events": [
+      "packages/orbit-observability/src/component-evidence.ts",
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "context_manifest_verifications": [
+      "packages/orbit-observability/src/component-evidence.ts",
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "context_operation_observations": [
+      "packages/orbit-observability/src/component-evidence.ts"
+    ],
+    "context_retrieval_observations": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "context_run_manifests": [
+      "forge/app/apps/api/src/architecture-observability.ts",
+      "packages/orbit-observability/src/component-evidence.ts",
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "delivery_audit": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "delivery_runs": [
+      "forge/app/apps/api/src/architecture-observability.ts"
+    ],
+    "delivery_step_runs": [
+      "forge/app/apps/api/src/architecture-observability.ts"
+    ],
+    "discovery_journal_captures": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "discovery_journal_entries": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "discovery_review_decisions": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "discovery_review_publications": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "dsr_buckets": [
+      "forge/app/apps/api/src/architecture-observability.ts"
+    ],
+    "immutable": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "integration_buckets": [
+      "forge/app/apps/api/src/architecture-observability.ts",
+      "packages/orbit-observability/src/product-native-observability.ts"
+    ],
+    "integration_counter_sums": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "integration_observation_losses": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "integration_transport_observations": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "operation_buckets": [
+      "forge/app/apps/api/src/architecture-observability.ts"
+    ],
+    "operational_agent_event_jobs": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "operational_agent_runs": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "operational_agent_steps": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "persisted": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "plugin_operation_observations": [
+      "packages/orbit-observability/src/component-evidence.ts"
+    ],
+    "prompt_turn_usage": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "provider_process_observations": [
+      "packages/orbit-observability/src/component-evidence.ts"
+    ],
+    "retrieval_buckets": [
+      "forge/app/apps/api/src/architecture-observability.ts",
+      "packages/orbit-observability/src/product-native-observability.ts"
+    ],
+    "retrieval_counter_sums": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "the": [
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ],
+    "workspace_codex_run_logs": [
+      "forge/app/apps/api/src/architecture-observability.ts"
+    ],
+    "workspace_codex_runs": [
+      "forge/app/apps/api/src/architecture-observability.ts",
+      "packages/orbit-observability/src/component-evidence.ts",
+      "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+    ]
+  },
+  "classification": {
+    "context_run_manifests": {
+      "group": "context_immutable",
+      "policy": "evidência imutável; expurgo apenas por política administrativa explícita"
+    },
+    "context_manifest_verifications": {
+      "group": "context_immutable",
+      "policy": "evidência imutável; expurgo apenas por política administrativa explícita"
+    },
+    "context_bridge_events": {
+      "group": "context_immutable",
+      "policy": "evidência imutável; expurgo apenas por política administrativa explícita"
+    },
+    "discovery_journal_captures": {
+      "group": "discovery_append_only",
+      "policy": "histórico append-only; expurgo por política administrativa explícita"
+    },
+    "discovery_journal_entries": {
+      "group": "discovery_append_only",
+      "policy": "histórico append-only; expurgo por política administrativa explícita"
+    },
+    "discovery_review_decisions": {
+      "group": "discovery_append_only",
+      "policy": "histórico append-only; expurgo por política administrativa explícita"
+    },
+    "discovery_review_publications": {
+      "group": "discovery_append_only",
+      "policy": "histórico append-only; expurgo por política administrativa explícita"
+    },
+    "context_operation_observations": {
+      "group": "existing_operational_30d",
+      "policy": "30 dias, lotes 1000 ou 10000 conforme coletor"
+    },
+    "context_retrieval_observations": {
+      "group": "existing_operational_30d",
+      "policy": "30 dias, lotes 1000 ou 10000 conforme coletor"
+    },
+    "plugin_operation_observations": {
+      "group": "existing_operational_30d",
+      "policy": "30 dias, lotes 1000 ou 10000 conforme coletor"
+    },
+    "provider_process_observations": {
+      "group": "existing_operational_30d",
+      "policy": "30 dias, lotes 1000 ou 10000 conforme coletor"
+    },
+    "integration_observation_losses": {
+      "group": "existing_operational_30d",
+      "policy": "30 dias, lotes 1000 ou 10000 conforme coletor"
+    },
+    "integration_transport_observations": {
+      "group": "existing_operational_30d",
+      "policy": "30 dias, lotes 1000 ou 10000 conforme coletor"
+    },
+    "card_revisions": {
+      "group": "card_history",
+      "policy": "preservar histórico de domínio; não aplicar retenção do painel"
+    },
+    "card_facet_revisions": {
+      "group": "card_history",
+      "policy": "preservar histórico de domínio; não aplicar retenção do painel"
+    },
+    "card_dependency_history": {
+      "group": "card_history",
+      "policy": "preservar histórico de domínio; não aplicar retenção do painel"
+    },
+    "card_successions": {
+      "group": "card_history",
+      "policy": "preservar histórico de domínio; não aplicar retenção do painel"
+    },
+    "ai_activity_events": {
+      "group": "review_required",
+      "policy": "política específica não demonstrada; preservar até revisão"
+    },
+    "card_ai_runs": {
+      "group": "review_required",
+      "policy": "política específica não demonstrada; preservar até revisão"
+    },
+    "card_run_logs": {
+      "group": "review_required",
+      "policy": "política específica não demonstrada; preservar até revisão"
+    },
+    "card_runs": {
+      "group": "review_required",
+      "policy": "política específica não demonstrada; preservar até revisão"
+    },
+    "delivery_audit": {
+      "group": "review_required",
+      "policy": "política específica não demonstrada; preservar até revisão"
+    },
+    "delivery_runs": {
+      "group": "review_required",
+      "policy": "política específica não demonstrada; preservar até revisão"
+    },
+    "delivery_step_runs": {
+      "group": "review_required",
+      "policy": "política específica não demonstrada; preservar até revisão"
+    },
+    "operational_agent_event_jobs": {
+      "group": "review_required",
+      "policy": "política específica não demonstrada; preservar até revisão"
+    },
+    "operational_agent_runs": {
+      "group": "review_required",
+      "policy": "política específica não demonstrada; preservar até revisão"
+    },
+    "operational_agent_steps": {
+      "group": "review_required",
+      "policy": "política específica não demonstrada; preservar até revisão"
+    },
+    "prompt_turn_usage": {
+      "group": "review_required",
+      "policy": "política específica não demonstrada; preservar até revisão"
+    },
+    "workspace_codex_run_logs": {
+      "group": "review_required",
+      "policy": "política específica não demonstrada; preservar até revisão"
+    },
+    "workspace_codex_runs": {
+      "group": "review_required",
+      "policy": "política específica não demonstrada; preservar até revisão"
+    },
+    "budget_buckets": {
+      "group": "sql_intermediate_or_regex_noise",
+      "policy": "não é fonte persistente identificada nas migrations examinadas; conferir consultas antes de afirmar completude"
+    },
+    "budget_classified": {
+      "group": "sql_intermediate_or_regex_noise",
+      "policy": "não é fonte persistente identificada nas migrations examinadas; conferir consultas antes de afirmar completude"
+    },
+    "budget_receipts": {
+      "group": "sql_intermediate_or_regex_noise",
+      "policy": "não é fonte persistente identificada nas migrations examinadas; conferir consultas antes de afirmar completude"
+    },
+    "budget_values": {
+      "group": "sql_intermediate_or_regex_noise",
+      "policy": "não é fonte persistente identificada nas migrations examinadas; conferir consultas antes de afirmar completude"
+    },
+    "compaction_buckets": {
+      "group": "sql_intermediate_or_regex_noise",
+      "policy": "não é fonte persistente identificada nas migrations examinadas; conferir consultas antes de afirmar completude"
+    },
+    "compaction_counter_sums": {
+      "group": "sql_intermediate_or_regex_noise",
+      "policy": "não é fonte persistente identificada nas migrations examinadas; conferir consultas antes de afirmar completude"
+    },
+    "connection_buckets": {
+      "group": "sql_intermediate_or_regex_noise",
+      "policy": "não é fonte persistente identificada nas migrations examinadas; conferir consultas antes de afirmar completude"
+    },
+    "dsr_buckets": {
+      "group": "sql_intermediate_or_regex_noise",
+      "policy": "não é fonte persistente identificada nas migrations examinadas; conferir consultas antes de afirmar completude"
+    },
+    "immutable": {
+      "group": "sql_intermediate_or_regex_noise",
+      "policy": "não é fonte persistente identificada nas migrations examinadas; conferir consultas antes de afirmar completude"
+    },
+    "integration_buckets": {
+      "group": "sql_intermediate_or_regex_noise",
+      "policy": "não é fonte persistente identificada nas migrations examinadas; conferir consultas antes de afirmar completude"
+    },
+    "integration_counter_sums": {
+      "group": "sql_intermediate_or_regex_noise",
+      "policy": "não é fonte persistente identificada nas migrations examinadas; conferir consultas antes de afirmar completude"
+    },
+    "operation_buckets": {
+      "group": "sql_intermediate_or_regex_noise",
+      "policy": "não é fonte persistente identificada nas migrations examinadas; conferir consultas antes de afirmar completude"
+    },
+    "persisted": {
+      "group": "sql_intermediate_or_regex_noise",
+      "policy": "não é fonte persistente identificada nas migrations examinadas; conferir consultas antes de afirmar completude"
+    },
+    "retrieval_buckets": {
+      "group": "sql_intermediate_or_regex_noise",
+      "policy": "não é fonte persistente identificada nas migrations examinadas; conferir consultas antes de afirmar completude"
+    },
+    "retrieval_counter_sums": {
+      "group": "sql_intermediate_or_regex_noise",
+      "policy": "não é fonte persistente identificada nas migrations examinadas; conferir consultas antes de afirmar completude"
+    },
+    "the": {
+      "group": "sql_intermediate_or_regex_noise",
+      "policy": "não é fonte persistente identificada nas migrations examinadas; conferir consultas antes de afirmar completude"
+    }
+  },
+  "policyReferences": [
+    "packages/orbit-core/src/execution/context-retention.ts",
+    "packages/orbit-observability/src/runtime-resource-history.ts",
+    "packages/orbit-observability/src/integration-observation-collector.ts",
+    "AGENTS.md"
+  ],
+  "knownReuse": {
+    "runtimeResourceHistorySha256MatchesHistoricalBatchReceipt": true,
+    "integrationCollectorSha256MatchesHistoricalBatchReceipt": false,
+    "reason": "A implementação do coletor mudou desde o recibo; revalidar a prova pertinente."
+  },
+  "fixture": {
+    "path": "tools/orbit/p10-retention.postgres.test.mjs",
+    "result": "1 pass, 0 fail, PostgreSQL isolado com socket privado; sete tabelas, duas rodadas de expiração, fronteira e sentinela de evidência; INSERT ON CONFLICT demonstrado somente na sentinela sintética",
+    "limitations": [
+      "não prova deduplicação real do coletor",
+      "não garante inventário exaustivo fora dos arquivos consultados"
+    ]
+  },
+  "validation": {
+    "fixturePostgres": "1 pass; 0 fail; sete tabelas, lotes e fronteira de 30 dias; sentinela de evidência",
+    "collectorAndSampler": "19 pass, 0 fail; inclui replay SQLite e supressão de duplicação no sampler",
+    "fixtureCommand": "nice -n 15 timeout 75s node --max-old-space-size=192 --test --test-concurrency=1 tools/orbit/p10-retention.postgres.test.mjs",
+    "postgresDeduplication": "não comprovada pelo teste de retenção; teste de replay usa SQLite e adaptador de banco simulado"
+  }
+}
