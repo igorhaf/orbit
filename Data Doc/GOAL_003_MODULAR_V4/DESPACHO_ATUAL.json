@@ -10,10 +10,10 @@
   "speed": "Standard",
   "contract_sha256": "aa9c42747623cdc7a22dbb5145e1a88b5c89e47e5170bcbb27cdfd8a181684ea",
   "manifest_sha256": "c5a72599382b01904a3ff370444965a83810418146574285bfda246412ce54a1",
-  "checkpoint_set_sha256": "356095d2f64e3d5b9cf9ce294a3fb2201c48892a2659b74f44545257cffdffb0",
+  "checkpoint_set_sha256": "dbda015bf46b7ac7b19a9f57e7c2e199655b54d4a0919e01f25150bdb408a943",
   "checkpoint_before": null,
   "completed_goal": "P15",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
-  "ticket": "0b98fbc6aea0ce639717793aeaab26a5018561491f8d64b631062a437186d0a4"
+  "ticket": "c355c76ebdf38217531b69a90ee355b771bdaf06dc8dc0316800a53848d129d5"
 }
