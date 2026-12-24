@@ -2476,3 +2476,7 @@ O verificador pode confirmar projeção de Architecture Registry de 25 fluxos ap
 ### P16 — decisão de encerramento do GOAL 001
 
 O status final não é PASS: cobertura recalculada em 62/67 requisitos, 104/104 subrequisitos e 22/22 etapas integradas, com §§1, 32, 42, 56 e 57 parciais. §56 foi conferido requisito a requisito; documentar impedimentos não substitui a prova integral exigida. A síntese P16 é intermediária e não encerra o GOAL 001. Catálogo funcional `dev` divergente, 15 registros KR stale e janela OAM sem eventos, reportados em P15, permanecem limitações atuais daquele escopo. Ver `GOAL_003_MODULAR_V4/P16_EVIDENCE.json`.
+
+## GOAL 003 Modular V4 — G01 (2026-12-24)
+
+Foi adicionada a consulta determinística de inventário de checkpoints e evidências com hashes, deltas e suporte a snapshot anterior. Comando, schema JSON, códigos de retorno, validações, limitações e instruções reproduzíveis estão em `GOAL_003_MODULAR_V4/G01_RELATORIO.md`, `G01_EVIDENCE.json` e `G01_COMO_TESTAR.md`.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Consulta determinística offline. Nunca executa Goals, altera Git/modelo ou confirma operação real."""
-import argparse, hashlib, json, re, sys
+import argparse, hashlib, json, re, subprocess, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 M = json.loads((ROOT/'roadmap/manifest.json').read_text(encoding='utf-8'))
@@ -106,6 +106,125 @@ def contradictions(states):
             if gid in {'P15','P16','G33','G34','G35'} and any(states[d] not in GOOD for d in g['review_dependencies']): result.append(f'{gid}: conclusão indevida com revisão parcial')
     if states['G35'] in GOOD and any(states[x] not in GOOD for x in G if x!='G35'): result.append('G35: programa incompleto')
     return result
+def _git(args):
+    p=subprocess.run(['git','-C',str(ROOT),*args],text=True,capture_output=True)
+    if p.returncode: raise ValueError(p.stderr.strip() or f'git {args[0]} failed')
+    return p.stdout
+def _repo_path(reference):
+    raw=Path(reference)
+    candidate=raw if raw.is_absolute() else ROOT/raw
+    resolved=candidate.resolve(strict=False)
+    try: relative=resolved.relative_to(ROOT.resolve()).as_posix()
+    except ValueError: return None, 'outside-repository'
+    if candidate.is_symlink(): return relative, 'symlink'
+    return relative, None
+def _path_candidates(value):
+    if not isinstance(value,str): return []
+    patterns=(r'(?<![\w.-])Data Doc/Knowledge Records/[^\s,;)|]+',
+              r'(?<![\w.-])Data Doc/[^\s,;)|]+',
+              r'(?<![\w.-])(?:tools|scripts|packages|workspace|forge|products|skills|goals|roadmap|docs|tests|referencias)/[^\s,;)|]+',
+              r'(?<![\w./-])/[A-Za-z0-9_./-]+',
+              r'(?<![\w./-])[A-Za-z0-9_.-]+\.(?:json|md|mjs|js|ts|tsx|yaml|yml|log)(?![\w.-])')
+    found=[]
+    for pattern in patterns:
+        for match in re.findall(pattern,value):
+            candidate=match.strip('`<>[](){}\"\'.,:')
+            if candidate and candidate not in found: found.append(candidate)
+    paths=[x for x in found if '/' in x]
+    paths=[x for x in paths if not any(other.startswith(x+' ') for other in paths)]
+    basenames={Path(p).name for p in paths}
+    return sorted(set(paths)|{x for x in found if '/' not in x and x not in basenames})
+def _checkpoint_references(checkpoint,checkpoint_dir):
+    raw=[]
+    raw.extend(checkpoint.get('evidence',[]) if isinstance(checkpoint.get('evidence'),list) else [])
+    raw.extend(checkpoint.get('files',[]) if isinstance(checkpoint.get('files'),list) else [])
+    if isinstance(checkpoint.get('report'),str): raw.append(checkpoint['report'])
+    for group in ('tests','verification','blockers'):
+        for item in checkpoint.get(group,[]) if isinstance(checkpoint.get(group),list) else []:
+            if isinstance(item,dict) and isinstance(item.get('evidence'),str): raw.append(item['evidence'])
+    refs=set()
+    for item in raw:
+        for candidate in _path_candidates(item):
+            if '/' not in candidate:
+                local=ROOT/candidate
+                checkpoint_local=Path(checkpoint_dir)/candidate
+                if local.is_file(): candidate=local.relative_to(ROOT).as_posix()
+                elif checkpoint_local.is_file(): candidate=checkpoint_local.resolve().relative_to(ROOT.resolve()).as_posix()
+                else: continue
+            refs.add(candidate)
+    return sorted(refs)
+def _hash_delta(current,previous,key):
+    before={x[key]:x.get('sha256') for x in previous if isinstance(x,dict) and isinstance(x.get(key),str)}
+    after={x[key]:x.get('sha256') for x in current if isinstance(x,dict) and isinstance(x.get(key),str)}
+    return {'added':sorted(set(after)-set(before)),
+            'changed':sorted(p for p in set(after)&set(before) if after[p]!=before[p]),
+            'reused':sorted(p for p in set(after)&set(before) if after[p]==before[p]),
+            'removed':sorted(set(before)-set(after))}
+def evidence_delta(current,previous):
+    return _hash_delta(current,previous,'path')
+def path_delta(current,previous):
+    before=set(previous);after=set(current)
+    return {'added':sorted(after-before),'retained':sorted(after&before),'removed':sorted(before-after)}
+def build_inventory(checkpoint_dir,baseline_ref='HEAD',previous=None):
+    baseline=_git(['rev-parse','--verify',baseline_ref+'^{commit}']).strip()
+    head=_git(['rev-parse','HEAD']).strip()
+    branch=_git(['branch','--show-current']).strip() or None
+    changed=[p for p in _git(['diff','--name-only',baseline,'--']).splitlines() if p]
+    untracked=[p for p in _git(['ls-files','--others','--exclude-standard']).splitlines() if p]
+    states,errors=load(Path(checkpoint_dir));errors+=contradictions(states)
+    checkpoints=[];ref_map={}
+    for gid in G:
+        path=Path(checkpoint_dir)/(gid+'_CHECKPOINT.json')
+        if not path.is_file(): continue
+        try: checkpoint=json.loads(path.read_text(encoding='utf-8'))
+        except (OSError,json.JSONDecodeError): continue
+        checkpoint_path=path.resolve(strict=False)
+        try: cp_rel=checkpoint_path.relative_to(ROOT.resolve()).as_posix()
+        except ValueError: cp_rel=f'{gid}_CHECKPOINT.json'
+        checkpoints.append({'goal':gid,'status':states[gid],'path':cp_rel,
+                            'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
+                            'bytes':path.stat().st_size})
+        for ref in _checkpoint_references(checkpoint,path.parent):
+            rel,problem=_repo_path(ref)
+            key=rel if rel is not None else f'external:{Path(ref).name}'
+            target=ROOT/rel if rel is not None else None
+            if problem or target is None or not target.is_file():
+                row={'path':key,'sha256':None,'bytes':None,'status':problem or 'missing'}
+            else:
+                row={'path':key,'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),
+                     'bytes':target.stat().st_size,'status':'present'}
+            ref_map[key]=row
+    references=[ref_map[k] for k in sorted(ref_map)]
+    summary={state:sum(1 for value in states.values() if value==state)
+             for state in sorted(set(states.values()))}
+    previous_refs=previous.get('evidenceReferences',[]) if isinstance(previous,dict) else []
+    previous_checkpoints=previous.get('checkpoints',[]) if isinstance(previous,dict) else []
+    missing=sum(1 for r in references if r['status']!='present')
+    status='invalid' if errors else 'partial' if missing else 'ok'
+    result={'schemaVersion':1,'schema':'orbit-checkpoint-inventory/1','status':status,
+            'repository':'.','branch':branch,'baselineRef':baseline_ref,'baselineCommit':baseline,
+            'head':head,'changedPaths':changed,'untrackedPaths':untracked,
+            'checkpointSummary':summary,'checkpoints':checkpoints,
+            'evidenceReferences':references,'missingEvidenceReferences':missing,
+            'evidenceDelta':evidence_delta(references,previous_refs) if previous is not None else None,
+            'checkpointDelta':_hash_delta(checkpoints,previous_checkpoints,'goal') if previous is not None else None,
+            'worktreeDelta':path_delta(changed+untracked,(previous.get('changedPaths',[])+previous.get('untrackedPaths',[])) if isinstance(previous,dict) else []) if previous is not None else None,
+            'errors':errors}
+    result['inventoryFingerprint']=hashlib.sha256(json.dumps(result,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+    return result
+def inventory(path,baseline_ref='HEAD',previous_path=None):
+    previous=None
+    if previous_path:
+        try: previous=json.loads(Path(previous_path).read_text(encoding='utf-8'))
+        except (OSError,json.JSONDecodeError) as e:
+            print(f'PARAR — previous inventory invalid: {e}',file=sys.stderr);return 2
+        if previous.get('schema')!='orbit-checkpoint-inventory/1' or not isinstance(previous.get('evidenceReferences'),list):
+            print('PARAR — previous inventory schema invalid',file=sys.stderr);return 2
+    try: result=build_inventory(path,baseline_ref,previous)
+    except (ValueError,OSError) as e:
+        print(f'PARAR — inventory failed: {e}',file=sys.stderr);return 2
+    print(json.dumps(result,ensure_ascii=False,indent=2))
+    return 2 if result['status']=='invalid' else 1 if result['status']=='partial' else 0
 def status(path,retry=None,only_status=False):
     states,errors=load(path); errors+=contradictions(states)
     if errors: print('PARAR — checkpoint inconsistente:\n'+'\n'.join(errors),file=sys.stderr);return 2
@@ -135,6 +254,7 @@ def main():
     sub.add_parser('validate')
     a=sub.add_parser('next');a.add_argument('--checkpoints',type=Path,required=True);a.add_argument('--retry',choices=G)
     a=sub.add_parser('status');a.add_argument('--checkpoints',type=Path,required=True)
+    a=sub.add_parser('inventory');a.add_argument('--checkpoints',type=Path,required=True);a.add_argument('--baseline',default='HEAD');a.add_argument('--previous',type=Path)
     a=sub.add_parser('show');a.add_argument('goal',choices=G)
     a=sub.add_parser('cost');a.add_argument('goal',choices=G)
     for k in M['reference_mix']:a.add_argument('--'+k,type=nonnegative,required=True)
@@ -142,6 +262,7 @@ def main():
     if args.cmd=='validate':return validation()
     if args.cmd=='next':return status(args.checkpoints,args.retry)
     if args.cmd=='status':return status(args.checkpoints,only_status=True)
+    if args.cmd=='inventory':return inventory(args.checkpoints,args.baseline,args.previous)
     if args.cmd=='show':describe(G[args.goal]);return 0
     if args.cmd=='cost':
         g=G[args.goal];tar=M['rates'][g['family']]

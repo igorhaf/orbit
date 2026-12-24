@@ -1,0 +1,123 @@
+{
+  "goal": "G01",
+  "baseline_commit": "1858b320bd0f46a9cda0bcd7ee5edc29fc748d06",
+  "branch": "main",
+  "model": {
+    "name": "GPT-6 Luna",
+    "id": "gpt-6-luna",
+    "effort": "High",
+    "speed": "Standard"
+  },
+  "scope": "Automação reutilizável de inventário de checkpoints, hashes e delta; nenhuma edição de produto/runtime.",
+  "implementation": {
+    "command": "python3 scripts/roadmap.py inventory --checkpoints \"Data Doc/GOAL_003_MODULAR_V4\" --baseline HEAD [--previous <snapshot.json]",
+    "schema": "orbit-checkpoint-inventory/1",
+    "output": "JSON em stdout; códigos 0=ok, 1=referência ausente/partial, 2=inválido. Inclui hashes de checkpoints/evidências, branch/HEAD/baseline, mudanças e delta."
+  },
+  "tests": {
+    "roadmap_unit": "15 passed",
+    "dispatch_unit": "10 passed",
+    "roadmap_validate": "OK: 52 etapas, 111 critérios, dependências acíclicas, skills, perfis e paradas.",
+    "api_before": {
+      "forge": {
+        "tests": 627,
+        "pass": 622,
+        "skip": 5,
+        "fail": 0,
+        "seconds": 84.83
+      },
+      "workspace": {
+        "tests": 609,
+        "pass": 605,
+        "skip": 4,
+        "fail": 0,
+        "seconds": 70.57
+      },
+      "gastro": {
+        "tests": 538,
+        "pass": 528,
+        "skip": 10,
+        "fail": 0,
+        "seconds": 85.68
+      },
+      "rumo": {
+        "tests": 617,
+        "pass": 611,
+        "skip": 6,
+        "fail": 0,
+        "seconds": 91.31
+      }
+    },
+    "api_after": {
+      "forge": {
+        "tests": 627,
+        "pass": 622,
+        "skip": 5,
+        "fail": 0,
+        "seconds": 82.25
+      },
+      "workspace": {
+        "tests": 609,
+        "pass": 605,
+        "skip": 4,
+        "fail": 0,
+        "seconds": 79.24
+      },
+      "gastro": {
+        "tests": 538,
+        "pass": 528,
+        "skip": 10,
+        "fail": 0,
+        "seconds": 76.16
+      },
+      "rumo": {
+        "tests": 617,
+        "pass": 611,
+        "skip": 6,
+        "fail": 0,
+        "seconds": 79.37
+      }
+    },
+    "web_affected": {
+      "forge": 34,
+      "workspace": 58,
+      "gastro-oceanica": 45,
+      "rumo": 34
+    },
+    "typechecks": "8/8 passed (API e Web de Forge, Workspace, Gastro Oceânica e Rumo; `tsc --noEmit`)",
+    "plugin_compatibility": "passed (`node scripts/verify-plugin-compatibility.mjs`)",
+    "git_diff_check": "passed"
+  },
+  "inventory_repeatability": {
+    "input": "mesmo estado do checkout, baseline HEAD e conjunto de checkpoints",
+    "runs": 2,
+    "result": "Fingerprint idêntico em duas execuções sobre a mesma entrada; no snapshot anterior ao checkpoint G01: status ok, 12 checkpoints e 187 referências válidas, zero ausentes; snapshot final inclui o checkpoint G01 e suas novas referências."
+  },
+  "incremental_delta": {
+    "previous_snapshot": "/tmp/orbit-g01-inventory-a.json",
+    "evidence_reused": 187,
+    "checkpoints_reused": 12,
+    "retained_worktree_paths": 5,
+    "added_changed_removed": 0
+  },
+  "impact": {
+    "artifact": "/tmp/orbit-g01-impact.json",
+    "selection": "suite unitária API/Web, typecheck e compatibilidade recomendados pelo impact; listas/ambientes foram respeitados."
+  },
+  "limitations": [
+    "Tempos são medições de duração e variam entre execuções; não se atribui redução de tempo ao patch.",
+    "Tokens faturáveis não estão disponíveis no ambiente; nenhuma economia de tokens é alegada.",
+    "Nenhuma UI foi alterada; conferência operacional por CLI e artefatos é a prova aplicável."
+  ],
+  "preserved_local_state": [
+    "Divergências atuais do pacote e alterações existentes foram preservadas.",
+    "`.vscode/settings.json` estava não rastreado e foi mantido fora do escopo e do commit."
+  ],
+  "final_inventory": {
+    "status": "ok",
+    "checkpoints": 13,
+    "evidence_references": 190,
+    "missing": 0,
+    "same_fingerprint_on_repeated_final_snapshot": true
+  }
+}

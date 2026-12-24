@@ -88165,3 +88165,7 @@ Resultado parcial: 62/67 seções validadas; 104/104 subrequisitos e 22/22 etapa
 ## P16 — consolidação final e Definition of Done (2026-12-24)
 
 A execução `check-goal-coverage --live-bindings` confirmou matriz válida, 62/67 requisitos principais, 104/104 subrequisitos, 22/22 etapas integradas e `goalComplete=false`. Permanecem parciais §§1, 32, 42, 56 e 57. O requisito §56 foi reavaliado sem promover lacunas: a integração integral, efeitos semânticos/dinâmicos do Diff Analyzer e telemetria operacional transversal continuam sem prova suficiente. GOAL 001 permanece parcial. Evidência: `GOAL_003_MODULAR_V4/P16_EVIDENCE.json`.
+
+### G01 V4 — automação de inventário
+
+A consulta incremental de checkpoints é reproduzível em `scripts/roadmap.py inventory`; 15 testes roadmap, 10 despacho, 171 testes Web afetados, 2.391 verificações unitárias API em cada baseline e oito typechecks passaram. Detalhes e evidências: `GOAL_003_MODULAR_V4/G01_RELATORIO.md` e `G01_EVIDENCE.json`.

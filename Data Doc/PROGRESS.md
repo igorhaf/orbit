@@ -2560,3 +2560,7 @@ Projeção Architecture Registry sincronizada e verificada (25 fluxos); shared c
 ### 2026-12-24 — P16 Consolidação e decisão (parcial)
 
 Cobertura live recalculada: 62/67 requisitos principais, 104/104 subrequisitos e 22/22 etapas integradas; §§1, 32, 42, 56 e 57 permanecem parciais. A conferência da Definition of Done preservou a matriz e documentou critérios, limites e condições. GOAL 001 não foi encerrado por ausência de prova integral nos §§1, 32 e 42. Ver `GOAL_003_MODULAR_V4/P16_RELATORIO.md` e `P16_EVIDENCE.json`.
+
+## G01 — fundação determinística de inventário (2026-12-24)
+
+Implementado `roadmap.py inventory` com hash e delta de checkpoints/evidências; testes de API e Web, typechecks e compatibilidade passaram. Resultado e limites: `GOAL_003_MODULAR_V4/G01_RELATORIO.md` e `G01_EVIDENCE.json`.

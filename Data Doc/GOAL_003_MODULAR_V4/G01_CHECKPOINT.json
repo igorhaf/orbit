@@ -1,0 +1,110 @@
+{
+  "goal": "G01",
+  "status": "validado",
+  "model": "GPT-6 Luna",
+  "model_id": "gpt-6-luna",
+  "effort": "High",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "1858b320bd0f46a9cda0bcd7ee5edc29fc748d06",
+      "environment": "branch main; baseline observada antes de alterações do G01; validações locais sem acesso a bancos/serviços externos",
+      "tag": null
+    }
+  ],
+  "report": "Data Doc/GOAL_003_MODULAR_V4/G01_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_MODULAR_V4/G01_EVIDENCE.json"
+  ],
+  "tests": [
+    {
+      "id": "T01",
+      "status": "pass",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G01_EVIDENCE.json",
+      "reason": "Suítes API antes/depois sem falhas; 171 testes Web afetados, oito typechecks e verificação de compatibilidade passaram."
+    },
+    {
+      "id": "T38",
+      "status": "pass",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G01_EVIDENCE.json",
+      "reason": "Duas entradas idênticas geraram fingerprint igual; delta incremental reutilizável coberto por teste determinístico."
+    }
+  ],
+  "files": [
+    "scripts/roadmap.py",
+    "scripts/test_roadmap.py",
+    "scripts/test_dispatch.py",
+    "Data Doc/GOAL_003_MODULAR_V4/G01_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/G01_RELATORIO.md",
+    "Data Doc/GOAL_003_MODULAR_V4/G01_CHECKPOINT.json",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md"
+  ],
+  "blockers": [],
+  "next": "G02",
+  "revision": "2026-12-23-v4",
+  "contract_sha256": "008c14486f8c55a42e0565935a5c84e32e3cacde9a78b7d50cb0af728fe23c47",
+  "input_fingerprint": "1b9c11f41fee436af25b4f274c91ffca411eea80a2b417e2563d8c1f9f08567b",
+  "reused_from": [
+    "suítes API locais pré-existentes: repetidas antes e depois da mudança; mesma lista de arquivos/ambientes; logs em /tmp/orbit-g01-before e /tmp/orbit-g01-after"
+  ],
+  "verification": [
+    {
+      "title": "Repetir validação estrutural e automação do inventário",
+      "mode": "cli",
+      "location": "Raiz do repositório; `python3 scripts/roadmap.py validate`, `python3 scripts/test_roadmap.py`, `python3 scripts/test_dispatch.py` e `python3 scripts/roadmap.py inventory --checkpoints \"Data Doc/GOAL_003_MODULAR_V4\" --baseline HEAD`",
+      "preconditions": [
+        "Python 3 disponível; checkout local e checkpoints atuais.",
+        "Os comandos são somente leitura, exceto a execução dos testes temporários."
+      ],
+      "steps": [
+        "Executar `python3 scripts/roadmap.py validate`.",
+        "Executar os dois arquivos de teste Python.",
+        "Executar inventory duas vezes sobre o mesmo estado e comparar `inventoryFingerprint`.",
+        "Para delta, salvar a primeira saída JSON fora do repo e informar seu caminho em `--previous` na segunda execução."
+      ],
+      "expected": "Roadmap válido; 15 testes roadmap e 10 despacho passam; as duas fingerprints coincidem e o delta lista alterações sem ocultar referências ausentes.",
+      "observed": "Validação reportou 52 etapas e 111 critérios. 15 testes roadmap e 10 despacho passaram. Duas execuções idênticas deram fingerprint igual; o inventário final tem status ok, 13 checkpoints, 190 referências e zero ausentes. A comparação anterior reutilizou 187 referências e 12 checkpoints.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G01_EVIDENCE.json",
+      "criteria": [
+        "T38"
+      ]
+    },
+    {
+      "title": "Comparar suites unitárias estáveis antes e depois e checks de compatibilidade",
+      "mode": "cli",
+      "location": "Raiz; listas de testes definidas nos `apps/api/package.json` dos quatro runtimes; seleções Web registradas em `/tmp/orbit-g01-impact.json`",
+      "preconditions": [
+        "Dependências Node já presentes nos runtimes.",
+        "Para Web, definir `TSX_TSCONFIG_PATH=apps/web/tsconfig.json` no cwd de cada runtime."
+      ],
+      "steps": [
+        "Usar os mesmos arquivos unitários API em Forge, Workspace, Gastro e Rumo nos snapshots antes/depois.",
+        "Executar os comandos Web unitários selecionados pelo `impact` com o TSX_TSCONFIG_PATH indicado.",
+        "Executar os oito comandos tsc --noEmit API/Web apontados por impact e `node scripts/verify-plugin-compatibility.mjs`."
+      ],
+      "expected": "Sem falhas novas; contagens API antes/depois iguais; suítes Web direcionadas, typechecks e compatibilidade passam.",
+      "observed": "API antes/depois: 2.391 testes por rodada, 0 falhas; 171 testes Web passaram; 8/8 typechecks e plugin compatibility passaram.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G01_EVIDENCE.json",
+      "criteria": [
+        "T01"
+      ]
+    }
+  ],
+  "escalation_approved": false,
+  "escalation_reason": "",
+  "usage": {
+    "type": "unavailable",
+    "uncached": null,
+    "cached": null,
+    "output": null,
+    "credits": null,
+    "source": "O runtime não expôs telemetria de consumo do modelo; nenhuma estimativa foi registrada."
+  }
+}

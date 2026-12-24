@@ -3,6 +3,7 @@ import json,tempfile,unittest,subprocess,sys,shutil,zipfile,hashlib
 from pathlib import Path
 from test_roadmap import put, ROOT, G
 import bootstrap as B
+import roadmap as R
 CLI=ROOT/'scripts/dispatch.py'
 def run(cmd,path,*args):return subprocess.run([sys.executable,str(CLI),cmd,'--checkpoints',str(path),*args],text=True,capture_output=True)
 def pending(path):return json.loads((path/'DESPACHO_ATUAL.json').read_text())
@@ -28,12 +29,22 @@ class Dispatch(unittest.TestCase):
             self.assertEqual(resume(p,confirmation='metadados',**{'model-id':'gpt-6-luna','effort':'High','speed':'Standard'}).returncode,0)
     def test_direct_handoff_and_guide(self):
         with tempfile.TemporaryDirectory() as d:
-            p=Path(d);run('pause',p);resume(p);put(p,'B00')
-            r=run('finish',p,'--goal','B00');self.assertEqual(r.returncode,0,r.stderr);self.assertIn('Checagem principal',r.stdout)
-            self.assertTrue((p/'B00_COMO_TESTAR.md').is_file());self.assertEqual(pending(p)['goal'],'P01')
-            self.assertEqual(resume(p).returncode,0);put(p,'P01');self.assertEqual(run('finish',p,'--goal','P01').returncode,0)
+            p=Path(d);put(p,'B00');self.assertEqual(run('pause',p,'--retry','P01').returncode,0)
+            self.assertEqual(resume(p).returncode,0);put(p,'P01')
+            r=run('finish',p,'--goal','P01');self.assertEqual(r.returncode,0,r.stderr);self.assertIn('Checagem principal',r.stdout)
+            self.assertTrue((p/'P01_COMO_TESTAR.md').is_file())
             self.assertEqual(pending(p)['goal'],'P02');self.assertEqual(pending(p)['model_id'],'gpt-6.1-terra')
             self.assertEqual(pending(p)['status'],'aguardando_autorizacao')
+    def test_b00_finish_obeys_current_package_integrity(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d);run('pause',p);resume(p);put(p,'B00')
+            integrity=R.validation()==0 and B.check(ROOT)==0
+            r=run('finish',p,'--goal','B00')
+            if integrity:
+                self.assertEqual(r.returncode,0,r.stderr)
+            else:
+                self.assertEqual(r.returncode,2)
+                self.assertIn('B00 não pode validar com pacote estruturalmente inválido',r.stderr)
     def test_stale_ticket(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d);put(p,'B00');run('pause',p);put(p,'P01')
