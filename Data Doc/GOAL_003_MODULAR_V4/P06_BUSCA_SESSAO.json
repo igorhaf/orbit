@@ -1,0 +1,14 @@
+{
+  "capturedAt": "2026-12-24T21:11:01.406860+00:00",
+  "scope": "registros Codex de 20/12/2026",
+  "method": "Busca por símbolos e nomes do analisador e recibo em sessão local da data, sem registrar conteúdo de conversas.",
+  "terms": [
+    "PublicWorkspaceBrandingController.current",
+    "GOAL_001_DIFF_MODULE_TARGET",
+    "diff-module-targets",
+    "relocationGroups"
+  ],
+  "matches": 0,
+  "filesSearched": 1,
+  "limitation": "Não exclui registros em outros diretórios ou bibliotecas não conectadas. Não há vínculo ao snapshot histórico."
+}

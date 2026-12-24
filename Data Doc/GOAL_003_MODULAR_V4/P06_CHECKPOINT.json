@@ -28,7 +28,9 @@
     "Data Doc/GOAL_003_MODULAR_V4/P06_TESTE_BRANDING.json",
     "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_NOVO_TESTE.json",
     "Data Doc/GOAL_003_MODULAR_V4/P06_TESTES_RUNTIME.json",
-    "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_MATRIZ.json"
+    "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_MATRIZ.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_BUSCA_SESSAO.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_SESSAO.json"
   ],
   "tests": [
     {
@@ -56,7 +58,9 @@
     "Data Doc/GOAL_003_MODULAR_V4/P06_TESTE_BRANDING.json",
     "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_NOVO_TESTE.json",
     "Data Doc/GOAL_003_MODULAR_V4/P06_TESTES_RUNTIME.json",
-    "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_MATRIZ.json"
+    "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_MATRIZ.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_BUSCA_SESSAO.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_SESSAO.json"
   ],
   "blockers": [
     {
@@ -70,7 +74,7 @@
   "next": "P07",
   "revision": "2026-12-23-v4",
   "contract_sha256": "d517b18e7c8e5d4691eb77e651376a3d375e9a5287c9139aeb4b874082de67cb",
-  "input_fingerprint": "b7e52c17c431f5987570fa76150dc19601d83111feaace37c2b75594334db021",
+  "input_fingerprint": "1e077a5bb8e0ce23e28e006bbe49ad5d180526e00a4334423765149338769bf2",
   "verification": [
     {
       "title": "Conferir reconstrução e limites históricos",

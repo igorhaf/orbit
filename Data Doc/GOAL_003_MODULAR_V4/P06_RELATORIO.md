@@ -21,3 +21,7 @@ Nove testes do build compilado de workspace-branding no Forge passaram em 580 ms
 ## P06 — Testes focados nos runtimes
 
 Workspace, Rumo e Gastro passaram nove testes de branding cada em builds compilados, em 609, 578 e 555 ms TAP. A prova complementa os nove testes anteriores do Forge. Não identifica o snapshot histórico nem atribui resultados aos 29 grupos. O recibo de relocação com oito entradas refere-se a outro recorte. Evidência: Data Doc/GOAL_003_MODULAR_V4/P06_TESTES_RUNTIME.json. Baseline Git 62cf9476b4bee30e6b984d68fd4d7f0718bc62c3. R10 segue parcial.
+
+## P06 — Busca da saída histórica
+
+Busca por nome do analisador, recibo e símbolo na sessão Codex local de 20/12/2026 não encontrou correspondências. A busca não abrange outras bibliotecas não conectadas. A análise histórica permanece truncada e o vínculo dos 29 grupos não está demonstrado. Evidência: Data Doc/GOAL_003_MODULAR_V4/P06_BUSCA_SESSAO.json. Baseline a5d19211.
