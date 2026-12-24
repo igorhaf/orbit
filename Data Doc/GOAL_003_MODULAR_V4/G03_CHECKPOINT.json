@@ -1,0 +1,124 @@
+{
+  "goal": "G03",
+  "status": "parcial",
+  "model": "GPT-6 Luna",
+  "model_id": "gpt-6-luna",
+  "effort": "High",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "2004a7fa6d50297b18153d86a70e580c876bc95d",
+      "environment": "main; inventário read-only"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_MODULAR_V4/G03_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_MODULAR_V4/G03_EVIDENCE.json"
+  ],
+  "tests": [
+    {
+      "id": "N01",
+      "status": "blocked",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G03_EVIDENCE.json",
+      "reason": "Fontes ausentes para CONTROL e mounts/deploys operacionais de HOMOLOG/PROD."
+    },
+    {
+      "id": "N02",
+      "status": "pass",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G03_EVIDENCE.json"
+    },
+    {
+      "id": "N03",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G03_EVIDENCE.json"
+    }
+  ],
+  "files": [
+    "tools/orbit/cli.mjs",
+    "tools/orbit/reverse-inventory.mjs",
+    "tools/orbit/reverse-inventory.test.mjs",
+    "Data Doc/GOAL_003_MODULAR_V4/G03_RELATORIO.md",
+    "Data Doc/GOAL_003_MODULAR_V4/G03_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/G03_CHECKPOINT.json",
+    "Data Doc/GOAL_003_MODULAR_V4/PROGRESS.md",
+    "Data Doc/GOAL_003_MODULAR_V4/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_MODULAR_V4/ORBITA_KNOWLEDGE_BASE.md"
+  ],
+  "blockers": [
+    {
+      "cause": "Registro operacional e recibos de deployment de CONTROL, ACM e mounts homolog/prod não estão disponíveis no checkout.",
+      "scope": "N01 classificação dos ambientes completos e estado implantado.",
+      "resume_condition": "Conectar fontes OAM/registro autorizadas e recibos de release/deploy, então executar a leitura incremental.",
+      "kind": "external",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G03_EVIDENCE.json"
+    }
+  ],
+  "next": "G04",
+  "revision": "2026-12-23-v4",
+  "contract_sha256": "0fe459f360001668df87ab3a803184c190e817a3e85c204e75132730261d5726",
+  "input_fingerprint": "375ff0ca73114e0ccf18b66356d7f93f028d5afc01decabb7a9788c019e746ec",
+  "verification": [
+    {
+      "title": "Inventário determinístico e reuso de entradas",
+      "mode": "cli",
+      "location": "node tools/orbit/cli.mjs reverse-inventory",
+      "preconditions": [
+        "Node e dependências locais instaladas."
+      ],
+      "steps": [
+        "Executar duas vezes e comparar fingerprint.",
+        "Executar com --previous apontando ao primeiro JSON."
+      ],
+      "expected": "Fingerprint igual e seis entradas reutilizadas.",
+      "observed": "Fingerprint idêntica; seis entradas reutilizadas.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G03_EVIDENCE.json",
+      "criteria": [
+        "N02"
+      ]
+    },
+    {
+      "title": "Divergência sintética em dry-run",
+      "mode": "fixture",
+      "location": "node tools/orbit/cli.mjs reverse-inventory --previous /tmp/g03-final.json --fixture-orphan",
+      "preconditions": [
+        "Inventário base salvo em /tmp."
+      ],
+      "steps": [
+        "Executar fixture de órfão.",
+        "Conferir plan.mode, changes e orphans.",
+        "Conferir que os hashes do registry não mudaram."
+      ],
+      "expected": "Uma proposta report-only sem escrita.",
+      "observed": "Um orphan-fixture em dry-run; registry real sem alteração.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G03_EVIDENCE.json",
+      "criteria": [
+        "N03"
+      ]
+    },
+    {
+      "title": "Runtimes e estado incompleto",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_MODULAR_V4/G03_EVIDENCE.json",
+      "preconditions": [
+        "Checkout no commit G03."
+      ],
+      "steps": [
+        "Conferir runtimes e campos code/registry.",
+        "Conferir unknowns de CONTROL, ACM e deployment."
+      ],
+      "expected": "Quatro runtimes observados e estados ausentes marcados desconhecidos.",
+      "observed": "Quatro runtimes registrados; CONTROL/ACM deploy e mount revision não observados.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G03_EVIDENCE.json",
+      "criteria": [
+        "N01"
+      ]
+    }
+  ]
+}

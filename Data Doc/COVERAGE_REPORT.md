@@ -88173,3 +88173,8 @@ A consulta incremental de checkpoints é reproduzível em `scripts/roadmap.py in
 ## GOAL 003 V4 — G02
 
 G02 validou T10 localmente. A CLI Orbit cruza o registro do Workspace, os perfis, os contratos de plugins e o lock compartilhado. A extração preservou 62 commits por produto e árvores Git idênticas. Consulte [relatório](GOAL_003_MODULAR_V4/G02_RELATORIO.md) e [evidências](GOAL_003_MODULAR_V4/G02_EVIDENCE.json). Sete casos de topologia e 27 testes nas cópias externas passaram. A cobertura anterior do GOAL 001 segue registrada na matriz histórica.
+
+
+## V4 G03
+
+G03 implementou comparação incremental e dry-run de divergência sintética; N01 parcial por ausência de observação operacional.

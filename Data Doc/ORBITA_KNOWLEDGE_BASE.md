@@ -2484,3 +2484,8 @@ Foi adicionada a consulta determinística de inventário de checkpoints e evidê
 ## GOAL 003 V4 — G02
 
 G02 validou T10 localmente. A CLI Orbit cruza o registro do Workspace, os perfis, os contratos de plugins e o lock compartilhado. A extração preservou 62 commits por produto e árvores Git idênticas. Consulte [relatório](GOAL_003_MODULAR_V4/G02_RELATORIO.md) e [evidências](GOAL_003_MODULAR_V4/G02_EVIDENCE.json). O campo stage representa a faixa de validação. As chaves técnicas dev e prod do registry legado identificam Forge e Workspace. A autoridade sobre implantação depende de recibo operacional.
+
+
+## V4 G03
+
+G03 inventaria commits, contratos e manifests registrados, mantendo deployment ausente como unknown.

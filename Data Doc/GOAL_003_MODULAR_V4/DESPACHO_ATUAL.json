@@ -1,19 +1,19 @@
 {
   "revision": "2026-12-23-v4",
   "status": "aguardando_autorizacao",
-  "goal": "G03",
-  "title": "Engenharia reversa determinística de todos os ambientes",
-  "file": "goals/GOAL_003_03_engenharia_reversa_deterministica_de_todos_os_ambientes.md",
+  "goal": "G33",
+  "title": "Regressão integrada, automações e evidências finais",
+  "file": "goals/GOAL_003_33_regressao_integrada_automacoes_e_evidencias_finais.md",
   "model": "GPT-6 Luna",
   "model_id": "gpt-6-luna",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "0fe459f360001668df87ab3a803184c190e817a3e85c204e75132730261d5726",
+  "contract_sha256": "ee60977867bf7a4d3c1d6e8c5799b10acb9cbf1ce9b225a59b28ea2161ea669b",
   "manifest_sha256": "c5a72599382b01904a3ff370444965a83810418146574285bfda246412ce54a1",
-  "checkpoint_set_sha256": "6d36317ae1203f67e3f6175f3b93ecd09b8f93c0ab2b10e84edd2e31ce5753cf",
+  "checkpoint_set_sha256": "ccddfaacd966c4edeb152308d156386e58500acabf5dcfaeb67214c0787b6d0c",
   "checkpoint_before": null,
-  "completed_goal": "G02",
+  "completed_goal": "G03",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
-  "ticket": "cc3b94c2ebaec64ea133dd41f3e9bd77ddfd2b8b1bee2513c5a23fd751cb4ce0"
+  "ticket": "437a6bf3bc29f45ead08356832410ca889b6fe60a5de3362139c0323a4d295bd"
 }

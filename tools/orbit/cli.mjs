@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const [command = 'help', ...args] = process.argv.slice(2);
 const modules = {
-  topology: () => import('./topology.mjs'),
+  topology: () => import('./topology.mjs'), 'reverse-inventory': () => import('./reverse-inventory.mjs'),
   catalog: () => import('./catalog.mjs'), impact: () => import('./catalog.mjs'),
   generate: () => import('./generate.mjs'), migrate: () => import('./generate.mjs'),
   reconcile: () => import('./reconcile.mjs'), core: () => import('./core-environment.mjs'),
@@ -25,7 +25,7 @@ if (command === 'help' || command === '--help') {
   preflight --state --observe --actor-bootstrap|--actor-email email  Attach time-bounded OAM source availability; --record persists bounded PSR metrics
   preflight --state --plugin-config           Read persisted plugin overrides without certifying effective registry
   preflight --state --live-plugins            Read authenticated in-memory plugin and installation catalogs using configured test ROOT credentials
-  topology [--baseline ref] [--directory ../orbit-g02-<id> [--apply]]  Plan, verify or prepare local repositories
+  reverse-inventory [--previous file] [--fixture-orphan]  Build deterministic environment inventory and dry-run delta\n  topology [--baseline ref] [--directory ../orbit-g02-<id> [--apply]]  Plan, verify or prepare local repositories
   planning-map [--write]                Audit or reconcile explicit Workspace–Forge planning mappings
   preflight --state --live-health             Check local HTTP, plugin lifecycle, catalog identity, migration ledger and database isolation
   dsr inspect [--spec relative.json] [--runtime id] [--observe --actor-bootstrap|--actor-email email] [--live-plugins|--live-health]  Compare desired contracts with PSR

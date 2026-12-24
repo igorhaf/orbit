@@ -1,0 +1,183 @@
+{
+  "goal": "G03",
+  "inventory": {
+    "schema": "orbit.reverse-inventory/1",
+    "baseline": "2004a7fa6d50297b18153d86a70e580c876bc95d",
+    "runtimes": [
+      {
+        "id": "dev",
+        "path": "forge/app",
+        "stage": "DEV",
+        "code": {
+          "state": "code-observed",
+          "commit": "2004a7fa6d50297b18153d86a70e580c876bc95d",
+          "tree": "5c8b8d555657450279716497b56f13b555bee2d7"
+        },
+        "registry": {
+          "state": "contract-observed",
+          "id": "orbit-dev",
+          "ports": [
+            3001,
+            4001
+          ]
+        },
+        "plugins": 70,
+        "diagnostics": [],
+        "manifest": "2a979a9fe9d73579d5c27650a872d9bbeec4e667e079402b13fd515c414f3e47"
+      },
+      {
+        "id": "prod",
+        "path": "workspace/app",
+        "stage": "PROD",
+        "code": {
+          "state": "code-observed",
+          "commit": "2004a7fa6d50297b18153d86a70e580c876bc95d",
+          "tree": "5c8b8d555657450279716497b56f13b555bee2d7"
+        },
+        "registry": {
+          "state": "contract-observed",
+          "id": "orbit",
+          "ports": [
+            3000,
+            4000
+          ]
+        },
+        "plugins": 58,
+        "diagnostics": [],
+        "manifest": "2a979a9fe9d73579d5c27650a872d9bbeec4e667e079402b13fd515c414f3e47"
+      },
+      {
+        "id": "gastro-oceanica",
+        "path": "products/gastro-oceanica/app",
+        "stage": "registered-product",
+        "code": {
+          "state": "code-observed",
+          "commit": "2004a7fa6d50297b18153d86a70e580c876bc95d",
+          "tree": "5c8b8d555657450279716497b56f13b555bee2d7"
+        },
+        "registry": {
+          "state": "contract-observed",
+          "id": "gastro-oceanica",
+          "ports": [
+            3011,
+            4011
+          ]
+        },
+        "plugins": 58,
+        "diagnostics": [],
+        "manifest": "254a0e8ff08dfd09112aeec7160ed186386669f240ef787b1d0e5d52010d82b5"
+      },
+      {
+        "id": "rumo",
+        "path": "products/rumo/app",
+        "stage": "registered-product",
+        "code": {
+          "state": "code-observed",
+          "commit": "2004a7fa6d50297b18153d86a70e580c876bc95d",
+          "tree": "5c8b8d555657450279716497b56f13b555bee2d7"
+        },
+        "registry": {
+          "state": "contract-observed",
+          "id": "rumo",
+          "ports": [
+            3012,
+            4012
+          ]
+        },
+        "plugins": 62,
+        "diagnostics": [],
+        "manifest": "b97fdf4b9bebf541ba998e17840a9a833ec43bfc86e84f9d413f05f497502877"
+      }
+    ],
+    "components": {
+      "core": {
+        "state": "code-observed",
+        "path": "packages/orbit-core"
+      },
+      "ui": {
+        "state": "code-observed",
+        "path": "packages/orbit-ui"
+      },
+      "control": {
+        "state": "planned-or-unobserved"
+      },
+      "acm": {
+        "state": "contract-source-observed",
+        "path": "forge/app/apps/api/src/plugins/ai/codex-provider.ts"
+      }
+    },
+    "evidence": {
+      "state": "document-observed",
+      "path": "Data Doc/GOAL_003_MODULAR_V4"
+    },
+    "inputs": {
+      "orbit.workspace.json": "6a558821d8dd82e2f8380343009b6cbd5420b694e9d3f47370f91e4fa478ea9c",
+      "environment-catalog.json": "46864821336e5772d61e02cf00c59d093bb75178083293c5d76a7cc2301e24b1",
+      "forge/app/package.json": "2a979a9fe9d73579d5c27650a872d9bbeec4e667e079402b13fd515c414f3e47",
+      "workspace/app/package.json": "2a979a9fe9d73579d5c27650a872d9bbeec4e667e079402b13fd515c414f3e47",
+      "products/gastro-oceanica/app/package.json": "254a0e8ff08dfd09112aeec7160ed186386669f240ef787b1d0e5d52010d82b5",
+      "products/rumo/app/package.json": "b97fdf4b9bebf541ba998e17840a9a833ec43bfc86e84f9d413f05f497502877"
+    },
+    "fingerprint": "9b0575204646ccd11b524760109061b2d3940648ba512b74e59a054ed2d72feb",
+    "delta": null,
+    "orphans": [],
+    "plan": {
+      "mode": "dry-run",
+      "changes": [],
+      "unknowns": [
+        "CONTROL runtime/repository",
+        "ACM deployment",
+        "HOMOLOG/PROD mounted revisions",
+        "operational process/data observations"
+      ],
+      "preserveHistory": true
+    }
+  },
+  "repeatFingerprint": "9b0575204646ccd11b524760109061b2d3940648ba512b74e59a054ed2d72feb",
+  "delta": {
+    "orbit.workspace.json": "reused",
+    "environment-catalog.json": "reused",
+    "forge/app/package.json": "reused",
+    "workspace/app/package.json": "reused",
+    "products/gastro-oceanica/app/package.json": "reused",
+    "products/rumo/app/package.json": "reused"
+  },
+  "dryRun": {
+    "mode": "dry-run",
+    "changes": [
+      {
+        "path": "registry.applications.orphan-fixture",
+        "action": "report-only",
+        "reason": "synthetic registry divergence; source is unchanged"
+      }
+    ],
+    "unknowns": [
+      "CONTROL runtime/repository",
+      "ACM deployment",
+      "HOMOLOG/PROD mounted revisions",
+      "operational process/data observations"
+    ],
+    "preserveHistory": true,
+    "orphans": [
+      "orphan-fixture"
+    ]
+  },
+  "tests": {
+    "reverseInventory": "3 passed",
+    "baselineTopology": "verified using G02 baseline 3ca8afea",
+    "caveats": "No deployed revisions or authorized operational observations available for Control, ACM, or homolog/prod mounts."
+  },
+  "reused": [
+    "G02_EVIDENCE.json",
+    "P04_EVIDENCE.json",
+    "P05_EVIDENCE.json",
+    "P15_EVIDENCE.json"
+  ],
+  "sourceHashes": {
+    "tools/orbit/reverse-inventory.mjs": "00f899c1c1e2404571a2c2fc3f2ea9ef7ce8bf297ed4851c4959969ea9c97c78",
+    "tools/orbit/reverse-inventory.test.mjs": "ec78f945ea4b4724ac6c071937b565545ad602ea6a5bf09caf7d7b36dae5cf8e",
+    "tools/orbit/cli.mjs": "d5caab3515f1d36133b812f09e8467efedaf6949b8ec1a5e3016598516985338",
+    "orbit.workspace.json": "6a558821d8dd82e2f8380343009b6cbd5420b694e9d3f47370f91e4fa478ea9c",
+    "workspace/app/apps/api/config/environment-catalog.json": "46864821336e5772d61e02cf00c59d093bb75178083293c5d76a7cc2301e24b1"
+  }
+}

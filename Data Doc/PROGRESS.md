@@ -2568,3 +2568,8 @@ Implementado `roadmap.py inventory` com hash e delta de checkpoints/evidências;
 ## GOAL 003 V4 — G02
 
 G02 validou T10 localmente. A CLI Orbit cruza o registro do Workspace, os perfis, os contratos de plugins e o lock compartilhado. A extração preservou 62 commits por produto e árvores Git idênticas. Consulte [relatório](GOAL_003_MODULAR_V4/G02_RELATORIO.md) e [evidências](GOAL_003_MODULAR_V4/G02_EVIDENCE.json). A publicação de repositórios externos aguarda os destinos autorizados.
+
+
+## V4 G03
+
+G03 parcial: inventário CLI incremental, N02/N03 passaram. Estados operacionais ausentes seguem desconhecidos. Consulte GOAL_003_MODULAR_V4/G03_RELATORIO.md.
