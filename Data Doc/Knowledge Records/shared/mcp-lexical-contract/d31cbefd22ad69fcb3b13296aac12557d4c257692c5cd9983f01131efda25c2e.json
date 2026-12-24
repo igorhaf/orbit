@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "mcp-lexical-contract",
+  "revision": 1,
+  "previousDigest": null,
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-24T17:02:14.281Z",
+  "contentHash": "a48ba67ac85fd60c3088124971b0022220a25d953494828d6f4abfc52442def0",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g003-p02-lexical-contract",
+    "mode": "implementation",
+    "reviewFingerprint": "8234034859d7df449e2286df9f1ff21489f1b55a3d1bebe4ddbf1dcf84fee99c",
+    "reviewedAt": "2026-12-24T17:02:09.483Z",
+    "reviewerHash": "205d3bb7a42eba950f329fbeb380c17c0fd4a32fd8a8cab5e1919fdde8507f9d",
+    "reviewNoteHash": "a29850f5f8ed4c1e17c21e3db89bda95eea46753be53a7c8c79e2b4d8c691e09",
+    "requirementsHash": "4aaee7588999fbd16f7cfe651775da72eb1b11a31747b92635576f6101dd2bda",
+    "acceptanceHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "limitationsHash": "6e99594d86e7c59695dad12e195fb65cc9476d1d59847bd196b58c5ca32850b1",
+    "checks": [
+      {
+        "id": "b02abe2f-05d3-4e33-8809-a8df59d94129",
+        "evidenceHash": "3f6051066d3355917f40ed3b1e14f00e94ccf09e5bacdf506a0dc0eb127c2624",
+        "executedAt": "2026-12-24T17:01:56.065Z",
+        "sourceFingerprint": "d63d116d19ff5944a937af7cc3f6964880ecd738cad28ce43bfe02edae806337",
+        "status": "passed"
+      }
+    ],
+    "commit": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
+    "dirtySources": false
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_BASELINE_ARCHITECTURE_OPERATIONS.json",
+    "hash": "3571bc9b6a28847ffad9b59c35273987544eef8a24f16dbcfdb364fefc706bd5",
+    "runtime": "all-explicit",
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "capturedAt": "2026-12-18T09:41:26.052Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge-knowledge.spec.ts",
+      "hash": "1c0646d3397167d86284d5656c695ef058b053da76a97ad9336347c5f115bb36",
+      "previousHash": "a0e54a116ad26381ee7ab0e3e96597ae7ca3444422906584f010b4504aa2ee4f",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge-mcp.spec.ts",
+      "hash": "78fd6d63e395cbd324ce7d95c3ea6560c9a099199c6c3b67a1794e68d4d23791",
+      "previousHash": "78fd6d63e395cbd324ce7d95c3ea6560c9a099199c6c3b67a1794e68d4d23791",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/context-bridge-mcp.ts",
+      "hash": "f90bc15c0621cb1aa9e853499309445a23b3fcf3c2f2c69b9afb73728f7fe937",
+      "previousHash": "9781a55dec265ac220a38f74b5da111fb2f656f720417448684a10a0e971cd7e",
+      "change": "changed",
+      "contract": true
+    }
+  ],
+  "context": [],
+  "statements": [
+    "A busca lexical anuncia limite em bytes UTF-8 e limite de resultados do binding, recusa consulta vazia e excessos com mensagens distintas e preserva o escopo autorizado."
+  ],
+  "digest": "d31cbefd22ad69fcb3b13296aac12557d4c257692c5cd9983f01131efda25c2e"
+}

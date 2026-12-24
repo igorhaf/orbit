@@ -1,0 +1,204 @@
+{
+  "capturedAt": "2026-12-24T17:03:03.723071+00:00",
+  "head": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
+  "model": "gpt-6.1-terra",
+  "confirmation": "operador",
+  "fixture": {
+    "command": [
+      "node",
+      "--max-old-space-size=256",
+      "--import",
+      "./forge/app/node_modules/tsx/dist/loader.mjs",
+      "--test",
+      "--test-concurrency=1",
+      "packages/orbit-core/src/execution/context-bridge-mcp.spec.ts",
+      "packages/orbit-core/src/execution/context-bridge-knowledge.spec.ts"
+    ],
+    "passed": 33,
+    "failed": 0,
+    "exitCode": 0,
+    "elapsedMs": null,
+    "sourceFingerprint": "d63d116d19ff5944a937af7cc3f6964880ecd738cad28ce43bfe02edae806337",
+    "evidence": "Data Doc/GOAL_003_MODULAR_V4/P02_MCP_FIXTURE.json"
+  },
+  "sourceHashes": {
+    "packages/orbit-core/src/execution/context-bridge-mcp.ts": "f90bc15c0621cb1aa9e853499309445a23b3fcf3c2f2c69b9afb73728f7fe937",
+    "packages/orbit-core/src/execution/context-bridge-knowledge.spec.ts": "1c0646d3397167d86284d5656c695ef058b053da76a97ad9336347c5f115bb36",
+    "packages/orbit-core/src/execution/context-bridge-mcp.spec.ts": "78fd6d63e395cbd324ce7d95c3ea6560c9a099199c6c3b67a1794e68d4d23791"
+  },
+  "gate": {
+    "status": "passed",
+    "receipt": {
+      "format": 1,
+      "status": "passed",
+      "timestamp": "2026-12-24T17:01:46.186Z",
+      "fingerprint": "167ad095fcea4d926fe44e352080b7900902f1008074cdc8304dbb3c67c09fdb",
+      "versions": {
+        "core": "1.19.325",
+        "ui": "1.5.1",
+        "coreApi": {
+          "version": "1.0.1",
+          "pluginApiVersion": 1,
+          "releaseFormat": 1
+        }
+      },
+      "commitBase": "f8efecef5a64fd6c1d29125a961f9e23b481779f"
+    },
+    "measurement": "wall=119.16 maxrssKiB=748844 status=0",
+    "commands": 7,
+    "corePassed": 607,
+    "coreSkipped": 4,
+    "scaffoldPassed": 9
+  },
+  "knowledge": {
+    "record": "Data Doc/Knowledge Records/shared/mcp-lexical-contract/d31cbefd22ad69fcb3b13296aac12557d4c257692c5cd9983f01131efda25c2e.json",
+    "digest": "d31cbefd22ad69fcb3b13296aac12557d4c257692c5cd9983f01131efda25c2e",
+    "staleRelated": 6,
+    "records": [
+      {
+        "runtime": "dev",
+        "key": "forge-codex-mcp-execution",
+        "changedSources": [
+          "forge/app/apps/api/src/architecture-observability.spec.ts",
+          "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
+          "packages/orbit-core/src/execution/context-bridge-mcp.ts",
+          "packages/orbit-core/src/execution/execution.service.ts",
+          "packages/orbit-core/src/execution/forge-run-service-client.ts",
+          "packages/orbit-core/src/execution/host-operations.ts",
+          "packages/orbit-core/src/ports/webhook-delivery.ts"
+        ]
+      },
+      {
+        "runtime": "dev",
+        "key": "functional-catalog",
+        "changedSources": [
+          "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "packages/orbit-core/src/execution/context-bridge-mcp.ts",
+          "packages/orbit-core/src/execution/execution.service.ts",
+          "packages/orbit-core/src/monitoring.ts",
+          "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+          "tools/orbit/architecture-observation.mjs"
+        ]
+      },
+      {
+        "runtime": "dev",
+        "key": "prompt-engine-reconciliation",
+        "changedSources": [
+          "forge/app/apps/api/src/main.ts",
+          "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+          "forge/app/apps/api/src/plugins/codex-ide/transport.ts",
+          "packages/orbit-core/src/execution/execution.service.ts",
+          "packages/orbit-observability/src/domain/observability.ts",
+          "packages/orbit-observability/src/infrastructure/observability-queries.ts"
+        ]
+      },
+      {
+        "runtime": "prod",
+        "key": "functional-catalog",
+        "changedSources": [
+          "packages/orbit-core/src/execution/context-bridge-mcp.ts",
+          "packages/orbit-core/src/execution/execution.service.ts",
+          "packages/orbit-core/src/monitoring.ts",
+          "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+          "tools/orbit/architecture-observation.mjs",
+          "tools/orbit/diff-module-targets.mjs",
+          "workspace/app/apps/api/src/main.ts"
+        ]
+      },
+      {
+        "runtime": "shared",
+        "key": "context-governance",
+        "changedSources": [
+          ".orbit/orbit.yaml",
+          "packages/orbit-core/src/execution/context-bridge-mcp.ts",
+          "packages/orbit-core/src/execution/execution.integration.spec.ts",
+          "packages/orbit-core/src/execution/execution.service.ts"
+        ]
+      },
+      {
+        "runtime": "shared",
+        "key": "knowledge-reconciliation",
+        "changedSources": [
+          ".orbit/orbit.yaml",
+          "README.md",
+          "packages/orbit-core/src/execution/execution.integration.spec.ts",
+          "packages/orbit-core/src/execution/execution.service.ts",
+          "packages/orbit-observability/src/domain/observability.ts",
+          "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+          "tools/orbit/cli.mjs",
+          "tools/orbit/regression.mjs"
+        ]
+      }
+    ]
+  },
+  "dsr": {
+    "state": "BLOCKED_BY_PSR",
+    "liveState": "PLUGIN_CATALOG_PARTIALLY_OBSERVED",
+    "promotionReady": false,
+    "globalFindings": [
+      {
+        "status": "WARN",
+        "code": "working-tree",
+        "count": null
+      },
+      {
+        "status": "NOT_VERIFIED",
+        "code": "runtime-owned-product-differences",
+        "count": 8
+      },
+      {
+        "status": "BLOCK",
+        "code": "local-runtime-health",
+        "count": null
+      }
+    ],
+    "runtimes": [
+      {
+        "id": "dev",
+        "api": "available",
+        "web": "available",
+        "migrations": [
+          "343_webhook_operation_correlation.sql",
+          "344_gateway_run_correlation.sql",
+          "345_credential_migration_recovery.sql",
+          "346_credential_migration_transport.sql"
+        ]
+      },
+      {
+        "id": "prod",
+        "api": "available",
+        "web": "unavailable",
+        "migrations": [
+          "343_webhook_operation_correlation.sql",
+          "344_gateway_run_correlation.sql",
+          "345_credential_migration_recovery.sql",
+          "346_credential_migration_transport.sql"
+        ]
+      },
+      {
+        "id": "gastro-oceanica",
+        "api": "available",
+        "web": "available",
+        "migrations": [
+          "343_webhook_operation_correlation.sql",
+          "344_gateway_run_correlation.sql",
+          "345_credential_migration_recovery.sql",
+          "346_credential_migration_transport.sql"
+        ]
+      },
+      {
+        "id": "rumo",
+        "api": "available",
+        "web": "available",
+        "migrations": [
+          "343_webhook_operation_correlation.sql",
+          "344_gateway_run_correlation.sql",
+          "345_credential_migration_recovery.sql",
+          "346_credential_migration_transport.sql"
+        ]
+      }
+    ]
+  },
+  "historicalError": "indeterminada; argumentos não preservados"
+}

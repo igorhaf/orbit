@@ -2529,3 +2529,7 @@ P11 • R17 validado em fixture local com SQLite e PostgreSQL temporários. 1 PA
 ### 2026-12-24 — P13 · R19 validado em ambiente isolado
 
 A migração DEV mantém plano criptografado no banco e trava de sessão até confirmar arquivos e PATCH. A repetição após COMMIT e antes do primeiro rename preservou quatro cadernos. Concorrência e configuração divergente foram recusadas. OAM correlacionou 20 pares sanitizados por UUID, com a falha 503 e a recuperação. Prova HTTP/PostgreSQL local com credenciais sintéticas. Core 1.19.325 e Observabilidade 1.0.73 passaram Forge → Core. A cobertura operacional de §42 segue parcial. Ver [relatório](GOAL_003_MODULAR_V4/P13_RELATORIO.md), [evidências](GOAL_003_MODULAR_V4/P13_EVIDENCE.json) e [checagem](GOAL_003_MODULAR_V4/P13_COMO_TESTAR.md). Baseline main/9ae491fe.
+
+### 2026-12-24 — P02 retomada parcial
+
+33 fixtures MCP aprovadas; Forge → Core passou no commit f8efecef com 607 aprovados e quatro ignorados. Criado KR específico mcp-lexical-contract. Seis registros amplos relacionados permanecem stale. Preflight read-only observou migrações 343–346 ausentes nos quatro runtimes e web Workspace indisponível; DSR permanece bloqueado. Causa do erro histórico indeterminada. Ver GOAL_003_MODULAR_V4/P02_RELATORIO.md e P02_ATUAL_EVIDENCE.json.

@@ -11,3 +11,9 @@ Baseline Git: main/2c6db50838587294af158bf881a192cf423eefdf. Alterações locais
 ## Retomada no HEAD 88a2abd91ea2c2e1a34aecd6169a3ef381bc9b8d
 
 As 33 fixtures MCP passaram novamente em 1,80 s, com execução serial. `shared check` passou para Core 1.19.321 e demais pacotes. O plano OKE atual identificou 14 registros atuais e 17 obsoletos em 13 grupos. A fonte MCP aparece alterada em quatro registros; cada registro exige revisão antes de conciliação. DSR informa apenas DECLARATION_SELF_CHECK e live NOT_VERIFIED. `core verify` sem --run é somente plano. O recibo Core de 7ddc23b5 é histórico e não comprova o snapshot atual. Nenhum registro foi aprovado automaticamente e nenhuma inspeção visual foi feita. P02 continua parcial até conciliação KR/DSR e gates Forge → Core com entradas atuais. Evidência: P02_RETOMADA_EVIDENCE.json.
+
+## Retomada de 24/12/2026 — estado parcial
+
+33 fixtures MCP aprovadas; Forge → Core passou no commit f8efecef com 607 aprovados e quatro ignorados. Criado KR específico mcp-lexical-contract. Seis registros amplos relacionados permanecem stale. Preflight read-only observou migrações 343–346 ausentes nos quatro runtimes e web Workspace indisponível; DSR permanece bloqueado. Causa do erro histórico indeterminada.
+
+O gate sequencial consumiu 119,16 s e pico RSS de 748844 KiB. A fixture confirmou limites, acentos, ausência da consulta nos erros e autorização. As migrações operacionais e a revisão ampla dos registros exigem seus respectivos fluxos autorizados. Evidências e lista de fontes: P02_ATUAL_EVIDENCE.json. Baseline main/f8efecef.

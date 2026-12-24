@@ -3845,9 +3845,11 @@
         "goal": "P02",
         "status": "PARCIAL",
         "evidence": [
-          "Data Doc/GOAL_003_MODULAR_V4/P02_RELATORIO.md"
+          "Data Doc/GOAL_003_MODULAR_V4/P02_RELATORIO.md",
+          "Data Doc/GOAL_003_MODULAR_V4/P02_ATUAL_EVIDENCE.json"
         ],
-        "remaining": "Conciliação KR/DSR e validação Forge → Core; causa histórica indeterminada."
+        "remaining": "Seis registros KR amplos stale. DSR live-health bloqueado por migrações 343–346 ausentes nos quatro runtimes e web Workspace indisponível. Gate Forge → Core e 33 fixtures aprovados.",
+        "updatedAt": "2026-12-24T17:03:03.723071+00:00"
       },
       {
         "goal": "P04",
