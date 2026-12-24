@@ -88214,3 +88214,5 @@ A migração DEV mantém plano criptografado no banco e trava de sessão até co
 ## Reenquadramento do aceite P02 — 24/12/2026
 
 R03 e R04 estão validados pelas 33 fixtures e hashes atuais. O recibo Forge → Core pertence ao commit f8efecef e não autoriza promoção no HEAD atual. A conciliação DSR foi executada e permaneceu bloqueada por saúde operacional. Os seis registros amplos seguem obsoletos. Essas pendências de integração global permanecem atribuídas ao P15, critério R21, sem aprovação automática. A causa histórica continua indeterminada. O checkpoint anterior foi preservado em P02_CHECKPOINT_ANTES_REENQUADRAMENTO.json e no Git f22283db. Nenhum teste pesado foi repetido nesta retomada.
+
+P03 (24/12/2026): recibo assistido histórico inspecionado por CLI read-only. R05 parcial: existe resposta emitida de context.describe, uma entrega não verificada e nenhuma resposta knowledge.search; uso agregado não prova consumo dessa capacidade. Evidência: Data Doc/GOAL_003_MODULAR_V4/P03_EVIDENCE.json.

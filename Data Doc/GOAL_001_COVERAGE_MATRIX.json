@@ -4003,6 +4003,16 @@
           "Data Doc/GOAL_003_MODULAR_V4/P11_RELATORIO.md"
         ],
         "remaining": "Perda antes de persistência simultaneamente indisponível exige medição independente."
+      },
+      {
+        "goal": "P03",
+        "status": "PARCIAL",
+        "evidence": [
+          "Data Doc/GOAL_003_MODULAR_V4/P03_RELATORIO.md",
+          "Data Doc/GOAL_003_MODULAR_V4/P03_EVIDENCE.json"
+        ],
+        "remaining": "R05: recibo não comprova knowledge.search nem consumo por capacidade no mesmo run; entrega context.describe não verificada.",
+        "updatedAt": "2026-12-24T17:12:32.386659+00:00"
       }
     ]
   }
