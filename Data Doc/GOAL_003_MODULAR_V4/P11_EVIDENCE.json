@@ -1,0 +1,61 @@
+{
+  "goal": "P11",
+  "criterion": "R17",
+  "at": "2026-12-24T15:24:49.215124+00:00",
+  "base": "08e130ccc1224fdde51d31e836236c3f2813f859",
+  "sha256": {
+    "tools/orbit/p11-loss-recovery.postgres.test.mjs": "434273b01f886d611d4245ccc5c995918fa7c007f2e86f58cf8dfcd72f21c3bc",
+    "goals/GOAL_001_P11_retomada.md": "2108d0e35b65ea246bacc52dcfd6a56fc55c00fc7ca7df73118b5059c227e849",
+    "Data Doc/GOAL_003_MODULAR_V4/P10_CHECKPOINT.json": "bf705b2850250f4e0c5d178d9a9a604d49312eeede34b563d666d02a026a7f2d",
+    "Data Doc/GOAL_001_INTEGRATION_LOSS_JOURNAL_EVIDENCE.json": "41413278e6221d2c472156b0ad2872a9e3810af7f166293eda43f9079933132f",
+    "Data Doc/GOAL_001_LOSS_RETENTION_EVIDENCE.json": "935c1f9edea2cbbd89cd52d979ce4b42d85cce56cccc3d99736770e38f4adc0d",
+    "forge/app/apps/api/src/integration-observation-collector.ts": "10026adbb4c84a55d48a3447534afe9aa5f5f65410cd44aca32088cc2635d1c3",
+    "workspace/app/apps/api/src/integration-observation-collector.ts": "10026adbb4c84a55d48a3447534afe9aa5f5f65410cd44aca32088cc2635d1c3",
+    "products/rumo/app/apps/api/src/integration-observation-collector.ts": "10026adbb4c84a55d48a3447534afe9aa5f5f65410cd44aca32088cc2635d1c3",
+    "products/gastro-oceanica/app/apps/api/src/integration-observation-collector.ts": "10026adbb4c84a55d48a3447534afe9aa5f5f65410cd44aca32088cc2635d1c3",
+    "forge/app/apps/api/src/integration-loss-journal.ts": "e3bd796072aa3a16faa1b82f05e7eaa650a98771c999cb46605e83c38faed504",
+    "workspace/app/apps/api/src/integration-loss-journal.ts": "e3bd796072aa3a16faa1b82f05e7eaa650a98771c999cb46605e83c38faed504",
+    "products/rumo/app/apps/api/src/integration-loss-journal.ts": "e3bd796072aa3a16faa1b82f05e7eaa650a98771c999cb46605e83c38faed504",
+    "products/gastro-oceanica/app/apps/api/src/integration-loss-journal.ts": "e3bd796072aa3a16faa1b82f05e7eaa650a98771c999cb46605e83c38faed504",
+    "forge/app/apps/api/src/infrastructure/observability-queries.ts": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+    "forge/app/apps/api/src/domain/observability.ts": "20f147c8a1998652d89afa3df64d80a3ecd31e5f15d45eddf96b57d073f8715e",
+    "packages/orbit-observability/sql/migrations/331_integration_transport_observations.sql": "3884db03e95e6d076ac5c4380c683d3799945dbfd2ca3fdd88bcbeb549d85c53",
+    "packages/orbit-observability/sql/migrations/332_integration_observation_coverage.sql": "bfbaefa43319d0f554cae774f3a47277ab5f4d8d61922eedceda77caffe4fa83",
+    "packages/orbit-observability/sql/migrations/333_integration_decode_cpu.sql": "7de6b0a4c9174ff8f696618a8bd3752b8e9bf7c1d1ae14fbe38c429fad2790f6",
+    "packages/orbit-observability/sql/migrations/338_browser_resource_observations.sql": "793faac880e3d7e7b8b74555fd8d153650892152a37408cb00590cc5d4d43cb7",
+    "packages/orbit-observability/sql/migrations/339_olx_session_observations.sql": "33b991e580fabc90dc0483f533afd7b1e77f907a50d274032bbdf5ffb31d4c8c",
+    "packages/orbit-observability/sql/migrations/340_integration_provider_coverage.sql": "f4470c647444ebdf400a581cd2a18d308b5ff67291cc6fc7cba36592f77d3f71",
+    "packages/orbit-observability/sql/migrations/341_additional_provider_observations.sql": "4d237a8208ad508db60a64f7129295701e18a8ad91f7fb653789409f4d2397df",
+    "packages/orbit-observability/sql/migrations/342_semantic_gateway_observations.sql": "b6bdd23c418238ae7b1d4d8e9fdc31d3b1b456e8f40c1ba726cc44327f5836f8",
+    "packages/orbit-observability/sql/migrations/343_webhook_operation_correlation.sql": "397032e6ab32589d3e6921178cd9caf06f4479042513cc2f27573bf83e5a5bc7",
+    "packages/orbit-observability/sql/migrations/344_gateway_run_correlation.sql": "c71633e9f9350ecf0853670bb577d78ef9359b852331c12d0343f0d4d8926fa0"
+  },
+  "command": "nice -n 15 timeout 75s node --max-old-space-size=192 --test --test-concurrency=1 tools/orbit/p11-loss-recovery.postgres.test.mjs",
+  "type": "fixture",
+  "node": "v22.22.1",
+  "result": {
+    "pass": 1,
+    "fail": 0,
+    "skip": 0,
+    "durationMs": 987.000005,
+    "receiptsSubmittedDuringOverload": 2048,
+    "queueMax": 1024,
+    "batch": 128,
+    "overload": 1024,
+    "acceptedTransportRows": 768,
+    "unconfirmedWrites": 256,
+    "invalid": 3,
+    "uniqueReports": 5
+  },
+  "checks": [
+    "PostgreSQL privado por socket e diretório verificados. SQLite temporário. Falhas injetadas no adaptador e recusa real de abertura do diário.",
+    "Falha conjunta preserva contadores em RAM enquanto o processo vive. Dois lotes de 128 têm resultado incerto. OAM soma 256 não confirmados, 1024 descartes e 1 inválido antes das duas provas finais do diário.",
+    "Reabertura após commit sem resposta e repetição após falha de confirmação local preservam IDs e totais. Pendentes esvaziados.",
+    "Campo sintético extra ausente dos parâmetros do banco e arquivos do diário. Metadados do diário restritos a ID, horário e quatro contagens.",
+    "Sem confirmação de ambos ao encerrar, um descarte em memória, zero relatórios persistidos para esse caso. Total recuperável após reabertura desconhecido."
+  ],
+  "limits": [
+    "Sem garantia de recuperação de dados voláteis ou replay de payloads. O rótulo unknown é a interpretação da fixture diante da ausência de relatório, sem detecção automática de queda.",
+    "Capacidade por itens e lote, heap limitado pelo comando. Sem medição de RSS máximo ou injeção de falha operacional. A retomada reabre o diário com nova instância em processo local."
+  ]
+}

@@ -3990,6 +3990,17 @@
           "Data Doc/GOAL_003_MODULAR_V4/P10_RELATORIO.md"
         ],
         "remaining": "Políticas específicas futuras de histórico e auditoria exigem contrato próprio; nenhuma exclusão de domínio autorizada."
+      },
+      {
+        "goal": "P11",
+        "status": "VALIDADO",
+        "updatedAt": "2026-12-24T15:24:49.215124+00:00",
+        "scope": "P11 • R17 validado em fixture local com SQLite e PostgreSQL temporários. 1 PASS, 0 falhas. 2.048 entradas, fila de 1.024, 768 persistidas, 256 sem confirmação e 1.024 descartadas. Cinco relatórios únicos, três inválidos. Sem checkpoint durável, total desconhecido. Ver [relatório](GOAL_003_MODULAR_V4/P11_RELATORIO.md).",
+        "evidence": [
+          "Data Doc/GOAL_003_MODULAR_V4/P11_EVIDENCE.json",
+          "Data Doc/GOAL_003_MODULAR_V4/P11_RELATORIO.md"
+        ],
+        "remaining": "Perda antes de persistência simultaneamente indisponível exige medição independente."
       }
     ]
   }

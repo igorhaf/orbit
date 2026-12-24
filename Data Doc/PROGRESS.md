@@ -2605,3 +2605,7 @@ Fixture PostgreSQL isolada 1/1 e suites Forge 19/19; inventário e deduplicaçã
 P10 retomado: R16 validado em duas fixtures PostgreSQL isoladas; R15 continua parcial por classificação e cobertura das fontes. Ver `GOAL_003_MODULAR_V4/P10_RELATORIO.md`.
 
 P10 validado no escopo OAM: inventário dos quatro hosts, políticas de preservação e agregação; duas fixtures PostgreSQL isoladas. Ver `GOAL_003_MODULAR_V4/P10_RELATORIO.md`.
+
+## Retomada P11 — recuperação do coletor
+
+P11 • R17 validado em fixture local com SQLite e PostgreSQL temporários. 1 PASS, 0 falhas. 2.048 entradas, fila de 1.024, 768 persistidas, 256 sem confirmação e 1.024 descartadas. Cinco relatórios únicos, três inválidos. Sem checkpoint durável, total desconhecido. Ver [relatório](GOAL_003_MODULAR_V4/P11_RELATORIO.md).

@@ -1,0 +1,67 @@
+{
+  "goal": "P11",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "Medium",
+  "speed": "Standard",
+  "revision": "2026-12-23-v4",
+  "contract_sha256": "2108d0e35b65ea246bacc52dcfd6a56fc55c00fc7ca7df73118b5059c227e849",
+  "status": "validado",
+  "baseline": [
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "08e130ccc1224fdde51d31e836236c3f2813f859",
+      "environment": "main local, fixture privada Forge, SQLite e PostgreSQL"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_MODULAR_V4/P11_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_MODULAR_V4/P11_EVIDENCE.json"
+  ],
+  "tests": [
+    {
+      "id": "R17",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P11_EVIDENCE.json",
+      "reason": "1 PASS, 0 falhas. 2.048 entradas, fila de 1.024, 768 persistidas, 256 sem confirmação e 1.024 descartadas. Cinco relatórios únicos, três inválidos. Sem checkpoint durável, total desconhecido."
+    }
+  ],
+  "files": [
+    "tools/orbit/p11-loss-recovery.postgres.test.mjs",
+    "Data Doc/GOAL_003_MODULAR_V4/P11_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P11_RELATORIO.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P11_CHECKPOINT.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P11_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_MODULAR_V4/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "Data Doc/COVERAGE_REPORT.md"
+  ],
+  "blockers": [],
+  "next": "P12",
+  "input_fingerprint": "bc5b6968accb6736a324f0fcea9159174f1d1c5f5306582e497d45d039818165",
+  "verification": [
+    {
+      "title": "Falhas do banco e diário, sobrecarga e reabertura",
+      "mode": "cli",
+      "location": "nice -n 15 timeout 75s node --max-old-space-size=192 --test --test-concurrency=1 tools/orbit/p11-loss-recovery.postgres.test.mjs",
+      "preconditions": [
+        "Na raiz com Node 22.22.1, dependências do Forge e pg_config, initdb e pg_ctl locais, usuário comum."
+      ],
+      "steps": [
+        "Executar o comando na raiz do monorepo.",
+        "Conferir TAP e o JSON de contagens.",
+        "Comparar os cinco relatórios e o campo afterRestartWithoutCheckpoint com a evidência."
+      ],
+      "expected": "Uma fixture passa, sem duplicação, limite de 1.024 na fila, descarte sinalizado, dados privados omitidos e intervalo sem checkpoint desconhecido.",
+      "observed": "1 PASS, 0 falhas. 2.048 entradas, fila de 1.024, 768 persistidas, 256 sem confirmação e 1.024 descartadas. Cinco relatórios únicos, três inválidos. Sem checkpoint durável, total desconhecido.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P11_EVIDENCE.json",
+      "criteria": [
+        "R17"
+      ]
+    }
+  ]
+}

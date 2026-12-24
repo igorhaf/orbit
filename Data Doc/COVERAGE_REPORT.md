@@ -88194,3 +88194,7 @@ Os oito hashes da reconstrução permanecem iguais. R10 permanece parcial por au
 ## Retomada P08 — gateways de execução
 
 P08 • R12 e R13 validados em fixtures locais. A execução fornece o UUID de origem ao enfileirar, ler, cancelar, reautorizar, abrir, usar e fechar o bridge e registrar entrega. O recibo usa o UUID da requisição assinada em cada chamada. A consulta OAM conserva produto e tentativa e expõe o run nos dois gateways. A ativação da migração 344 nos hosts depende de autorização. [Evidências](GOAL_003_MODULAR_V4/P08_GATEWAYS_EVIDENCE.json).
+
+## Retomada P11 — recuperação do coletor
+
+P11 • R17 validado em fixture local com SQLite e PostgreSQL temporários. 1 PASS, 0 falhas. 2.048 entradas, fila de 1.024, 768 persistidas, 256 sem confirmação e 1.024 descartadas. Cinco relatórios únicos, três inválidos. Sem checkpoint durável, total desconhecido. Ver [relatório](GOAL_003_MODULAR_V4/P11_RELATORIO.md).
