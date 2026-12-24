@@ -1,0 +1,57 @@
+{
+  "capturedAt": "2026-12-24T20:58:26.227867+00:00",
+  "sourcesEvidence": "Data Doc/GOAL_001_SETTINGS_BRANDING_LAYERS_EVIDENCE.json",
+  "sourcesCapturedAt": "2026-12-20T12:20:22.114779+00:00",
+  "analysisEvidence": "Data Doc/GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json",
+  "analysisCapturedAt": "2026-12-20T12:32:44.112293+00:00",
+  "sharedBaseline": true,
+  "coreVersion": "1.19.282",
+  "matches": [
+    {
+      "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+      "core": "packages/orbit-core/src/workspaces/workspace-branding.ts",
+      "sha256": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98"
+    },
+    {
+      "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+      "core": "packages/orbit-core/src/workspaces/workspace-branding.controller.ts",
+      "sha256": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d"
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+      "core": "packages/orbit-core/src/workspaces/workspace-branding.ts",
+      "sha256": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98"
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+      "core": "packages/orbit-core/src/workspaces/workspace-branding.controller.ts",
+      "sha256": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+      "core": "packages/orbit-core/src/workspaces/workspace-branding.ts",
+      "sha256": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+      "core": "packages/orbit-core/src/workspaces/workspace-branding.controller.ts",
+      "sha256": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d"
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+      "core": "packages/orbit-core/src/workspaces/workspace-branding.ts",
+      "sha256": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98"
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+      "core": "packages/orbit-core/src/workspaces/workspace-branding.controller.ts",
+      "sha256": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d"
+    }
+  ],
+  "reconstructedGroups": 29,
+  "reconstructedCandidates": 4,
+  "limitations": [
+    "Hashes do recibo anterior identificam arquivos Core. Não identificam os oito arquivos dos runtimes no instante da análise posterior.",
+    "O detalhe histórico está truncado e os testes são agregados. Contagens e hashes não comprovam a identidade dos 29 grupos históricos."
+  ]
+}

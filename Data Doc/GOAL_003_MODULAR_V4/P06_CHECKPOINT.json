@@ -22,7 +22,9 @@
     "Data Doc/GOAL_003_MODULAR_V4/P06_RECONSTRUCAO.json",
     "Data Doc/GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json",
     "Data Doc/GOAL_001_DIFF_RELOCATION_EVIDENCE.json",
-    "Data Doc/GOAL_003_MODULAR_V4/P06_RETOMADA_EVIDENCE.json"
+    "Data Doc/GOAL_003_MODULAR_V4/P06_RETOMADA_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_FONTES_COMPLEMENTARES.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_FONTES.json"
   ],
   "tests": [
     {
@@ -44,11 +46,13 @@
     "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
     "Data Doc/GOAL_003_MODULAR_V4/P06_CHECKPOINT_ANTERIOR.json",
     "Data Doc/GOAL_003_MODULAR_V4/P06_RETOMADA_EVIDENCE.json",
-    "Data Doc/GOAL_003_MODULAR_V4/P06_RELATORIO.md"
+    "Data Doc/GOAL_003_MODULAR_V4/P06_RELATORIO.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_FONTES_COMPLEMENTARES.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_FONTES.json"
   ],
   "blockers": [
     {
-      "cause": "Lista histórica truncada e snapshot de destino sem hashes no recibo.",
+      "cause": "O recibo complementar registra os hashes de dois arquivos Core anteriores à análise, mas não vincula os oito arquivos dos runtimes ao snapshot analisado. A lista histórica está truncada e os testes são agregados.",
       "scope": "R10 e dependência P07",
       "resume_condition": "Localizar lista detalhada e snapshot histórico com identidade verificável; reconciliar os 29 grupos e seus testes.",
       "kind": "local",
@@ -58,7 +62,7 @@
   "next": "P07",
   "revision": "2026-12-23-v4",
   "contract_sha256": "d517b18e7c8e5d4691eb77e651376a3d375e9a5287c9139aeb4b874082de67cb",
-  "input_fingerprint": "d83b20ce4a5a8136d9e07a7335c87bd815f533a0304c908fd46539238e972ad6",
+  "input_fingerprint": "1842b23da5a360804d1fb854fd67fc93472103723bb77d643c74440a8d1d6df0",
   "verification": [
     {
       "title": "Conferir reconstrução e limites históricos",
@@ -73,9 +77,9 @@
         "Confirmar que o recibo registra truncated=true e não contém hashes do destino."
       ],
       "expected": "Inventário atual completo com decisões de revisão; histórico identificado como incompleto.",
-      "observed": "29 grupos na reconstrução, oito hashes atuais iguais aos da reconstrução; destino e lista históricos completos não identificados.",
+      "observed": "29 grupos e quatro candidatos reconstruídos. Oito hashes atuais coincidem com dois hashes Core de recibo anterior; falta vincular os arquivos dos runtimes ao momento da análise e atribuir testes por grupo.",
       "status": "blocked",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P06_RETOMADA_EVIDENCE.json",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P06_FONTES_COMPLEMENTARES.json",
       "criteria": [
         "R10"
       ]

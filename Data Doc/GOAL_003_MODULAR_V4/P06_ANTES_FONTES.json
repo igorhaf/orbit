@@ -1,0 +1,88 @@
+{
+  "goal": "P06",
+  "status": "parcial",
+  "model": "GPT-6.1 Terra",
+  "model_id": "gpt-6.1-terra",
+  "effort": "High",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "087d90686ce1ba859c0bfa350c5ee1b990e87cee",
+      "environment": "main local"
+    },
+    {
+      "repository": "orbit",
+      "commit": "f5f75bf0b03796156254d7eb09f1ae951aa57a2e",
+      "environment": "main; conferência documental read-only"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_MODULAR_V4/P06_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_MODULAR_V4/P06_RECONSTRUCAO.json",
+    "Data Doc/GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json",
+    "Data Doc/GOAL_001_DIFF_RELOCATION_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_RETOMADA_EVIDENCE.json"
+  ],
+  "tests": [
+    {
+      "id": "R10",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P06_RECONSTRUCAO.json",
+      "reason": "Lista histórica truncada e hashes de destino ausentes."
+    }
+  ],
+  "files": [
+    "Data Doc/GOAL_003_MODULAR_V4/P06_RECONSTRUCAO.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_RELATORIO.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_COMO_TESTAR.md",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_CHECKPOINT_ANTERIOR.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_RETOMADA_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_RELATORIO.md"
+  ],
+  "blockers": [
+    {
+      "cause": "Lista histórica truncada e snapshot de destino sem hashes no recibo.",
+      "scope": "R10 e dependência P07",
+      "resume_condition": "Localizar lista detalhada e snapshot histórico com identidade verificável; reconciliar os 29 grupos e seus testes.",
+      "kind": "local",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P06_RETOMADA_EVIDENCE.json"
+    }
+  ],
+  "next": "P07",
+  "revision": "2026-12-23-v4",
+  "contract_sha256": "d517b18e7c8e5d4691eb77e651376a3d375e9a5287c9139aeb4b874082de67cb",
+  "input_fingerprint": "d83b20ce4a5a8136d9e07a7335c87bd815f533a0304c908fd46539238e972ad6",
+  "verification": [
+    {
+      "title": "Conferir reconstrução e limites históricos",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_MODULAR_V4/P06_RECONSTRUCAO.json",
+      "preconditions": [
+        "Acesso aos recibos e ao repositório local."
+      ],
+      "steps": [
+        "Abrir P06_RECONSTRUCAO.json e conferir 29 entradas e quatro candidatos.",
+        "Comparar o recibo GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json, campo actualDiff.review, com o inventário atual.",
+        "Confirmar que o recibo registra truncated=true e não contém hashes do destino."
+      ],
+      "expected": "Inventário atual completo com decisões de revisão; histórico identificado como incompleto.",
+      "observed": "29 grupos na reconstrução, oito hashes atuais iguais aos da reconstrução; destino e lista históricos completos não identificados.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P06_RETOMADA_EVIDENCE.json",
+      "criteria": [
+        "R10"
+      ]
+    }
+  ],
+  "reused_from": [
+    "Data Doc/GOAL_003_MODULAR_V4/P06_CHECKPOINT_ANTERIOR.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_RECONSTRUCAO.json"
+  ]
+}

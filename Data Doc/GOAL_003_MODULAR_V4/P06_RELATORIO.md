@@ -9,3 +9,7 @@ Para concluir R10, recuperar o snapshot de destino e a lista completa/recibo ori
 ## Retomada em f5f75bf0b03796156254d7eb09f1ae951aa57a2e
 
 A recontagem do arquivo P06_RECONSTRUCAO.json contém 29 grupos. Os SHA256 dos oito arquivos atuais coincidem com os oito hashes da reconstrução anterior. O histórico Git disponível do recibo GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json contém uma única versão no commit ded17d51. Nenhum arquivo adicional foi encontrado na busca por caches cujo conteúdo mencione a baseline. O recibo ainda não identifica o snapshot de destino histórico e sua lista detalhada está truncada. A igualdade de contagens e arquivos atuais não prova a identidade dos 29 grupos históricos nem os contratos ou testes individuais. R10 continua bloqueado. Conferência por leitura de JSON e hashes, sem inspeção de interface. Ver P06_RETOMADA_EVIDENCE.json.
+
+## P06 — Recibo complementar de identidade visual
+
+O recibo GOAL_001_SETTINGS_BRANDING_LAYERS_EVIDENCE.json, de 12:20 UTC, registra hashes dos dois arquivos Core. Eles coincidem com os oito arquivos atuais nos quatro runtimes. O recibo da análise dos grupos foi capturado às 12:32 UTC e não registra hashes dos oito arquivos nem prova sua identidade naquele instante. A reconstrução conserva 29 grupos e quatro candidatos. Os testes históricos são agregados, sem atribuição individual. A correspondência histórica continua sem comprovação. Evidência: Data Doc/GOAL_003_MODULAR_V4/P06_FONTES_COMPLEMENTARES.json. Git baseline d96779e5.

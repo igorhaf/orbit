@@ -2639,3 +2639,7 @@ Aplicado teto de 220.000 tokens por execução de review-code no projeto Orbita.
 ## P03 — R05 validado na revisão de 24/12/2026
 
 Recibo ac0adda9-065f-4410-8c78-6742d9b89e80. O Workspace autorizou e emitiu context.describe (1.381 bytes) e knowledge.search (3.685 bytes) no mesmo run. A busca levou 3.932 ms. Agente, modelo, orçamento, consumo agregado, escopo e cinco eventos OAM correlacionados. Entrega ao modelo sem confirmação e consumo por ferramenta desconhecido. O Forge registrou zero arquivos alterados. Uso de 154.946 tokens em um turno dentro do limite de 220.000. Evidência em Data Doc/GOAL_003_MODULAR_V4/P03_MAINTENANCE_EVIDENCE.json. As medições anteriores de expiração permanecem históricas.
+
+## P06 — Recibo complementar de identidade visual
+
+O recibo GOAL_001_SETTINGS_BRANDING_LAYERS_EVIDENCE.json, de 12:20 UTC, registra hashes dos dois arquivos Core. Eles coincidem com os oito arquivos atuais nos quatro runtimes. O recibo da análise dos grupos foi capturado às 12:32 UTC e não registra hashes dos oito arquivos nem prova sua identidade naquele instante. A reconstrução conserva 29 grupos e quatro candidatos. Os testes históricos são agregados, sem atribuição individual. A correspondência histórica continua sem comprovação. Evidência: Data Doc/GOAL_003_MODULAR_V4/P06_FONTES_COMPLEMENTARES.json. Git baseline d96779e5.
