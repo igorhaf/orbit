@@ -6,6 +6,8 @@ import { join, dirname } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { impactReviewReasons } from './impact-evidence.mjs';
+import { inspectIntegration } from './integration-gate.mjs';
+import { execute as delivery } from './knowledge.mjs';
 import { observeConsistency } from './consistency.mjs';
 import { execute as verify } from './verify.mjs';
 import { execute as dsr } from './desired-state.mjs';
@@ -563,8 +565,24 @@ test('impact carries migration risks, shared projections and selected tests thro
   const row=pce.impact.structural.files.find(file=>file.path===migration);
   assert.equal(row.kind,'migration');
   assert.ok(row.risks.includes('migration-review'));
+  const milestone = 'migration-plan';
+  await delivery('delivery', [
+    'init', '--milestone', milestone, '--runtime', dev.id,
+    '--requirement', 'Shared projection', '--acceptance', 'Migration reviewed',
+  ], context);
+  const gate = await inspectIntegration({ milestone, files }, context);
+  assert.equal(gate.impact.impactDigest, result.impactDigest);
+  assert.equal(gate.impact.knowledgeImpact.impactDigest, result.impactDigest);
+  assert.deepEqual(gate.impact.projectedFiles, [projected]);
+  assert.deepEqual(gate.impact.testSelection, result.testSelection);
+  assert.deepEqual(gate.verification.map(check => check.id), validation.checks.map(check => check.id));
+  const gateMigration = gate.impact.structural.files.find(file => file.path === migration);
+  assert.deepEqual(gateMigration.risks, row.risks);
+  assert.equal(gate.decision, 'blocked');
+  assert.ok(gate.blockers.some(item => item.code === 'required-verification-missing'));
   t.diagnostic(JSON.stringify({scenario:'migration',impactDigest:result.impactDigest,
-    risks:row.risks,projections:validation.projectedFiles,checks:validation.checks.map(check=>check.id)}));
+    risks:row.risks,projections:validation.projectedFiles,checks:validation.checks.map(check=>check.id),
+    gateDigest:gate.impact.impactDigest,decision:gate.decision,blockers:[...new Set(gate.blockers.map(item=>item.code))]}));
 });
 
 test('impact requires review for incomplete analysis and unresolved aliases, including sites outside the sample', t => {

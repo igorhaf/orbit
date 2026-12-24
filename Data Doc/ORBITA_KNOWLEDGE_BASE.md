@@ -2580,3 +2580,7 @@ A reprodução da análise atual sobre a baseline histórica retornou 29 grupos 
 ## GOAL 003 consolidado — base 22ea6037ffbc
 
 [Conciliação e retomada](GOAL_003_CONSOLIDADO/CONCILIACAO.md). Dos 52 IDs, 14 têm validação histórica preservada, oito são parciais e 30 aguardam execução oficial. R10 segue parcial. A comprovação de R11 é o próximo trabalho. Os recibos da pasta antiga estão em `Backup de Documentos/GOAL_003/V4/recibos/`.
+
+## 2026-12-24 — Diff Analyzer · revisão de origem e decisão de integração
+
+P07/R11. Para comparar um candidato, fixar a base e os caminhos. Conferir impactDigest em impact, PCE, DSR, validação, OKE e Gate. Com mesma fonte, comandos e revisão, o cache é reaproveitável. Outra revisão alterou a chave e exigiu novas provas com os mesmos hashes de conteúdo. Um recibo divergente falhou na importação e a importação computada ambígua manteve o candidato bloqueado com checks aprovados. O risco migration-review exige conferência do plano de migração. A decisão local não concede permissão para promoção. R10 permanece parcial. Provas locais em 9975e6c872ca e recibos de 4cf99431. Ver [relatório](GOAL_003_CONSOLIDADO/P07_RELATORIO.md) · [recibo](GOAL_003_CONSOLIDADO/P07_EVIDENCE.json) · [roteiro](GOAL_003_CONSOLIDADO/P07_COMO_TESTAR.md).

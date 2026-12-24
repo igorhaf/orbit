@@ -1,0 +1,148 @@
+{
+  "goal": "P07",
+  "status": "validado",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "High",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "9975e6c872cade28aa0e029e19bb29efe3bb163d",
+      "environment": "main, Linux local e Git isolado, v22.22.1"
+    },
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "4cf99431853b30cc2994d931816a2c9daa8095db",
+      "environment": "integração auxiliar reavaliada por hash e escopo"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/P07_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/GOAL_AUX_INTEGRACAO_DIFF_EVIDENCE.json"
+  ],
+  "tests": [
+    {
+      "id": "R11",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json — cli, focused.scenarios, selectedSuites, cache e compatibility. Execução em Git isolado e CLI local em modo de plano. R10 preservado."
+    }
+  ],
+  "files": [
+    "tools/orbit/catalog.test.mjs",
+    "tools/orbit/integration-gate.test.mjs",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_RELATORIO.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json"
+  ],
+  "blockers": [],
+  "next": "P08",
+  "branch_release": null,
+  "usage": {
+    "type": "unavailable",
+    "source": "Atestado manual de configuração. Consumo de créditos não informado."
+  },
+  "revision": "goal003-consolidado-1",
+  "contract_sha256": "1c8fa2b1e576d870937ac9eba8c9aa9d019261fcc96a7889888494df1b7fdb58",
+  "input_fingerprint": "f30e802512813b6542fa9bd96047ce4b25c0daf16b9f1794ef6e65b9c47434d3",
+  "reused_from": [
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/GOAL_AUX_INTEGRACAO_DIFF_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/GOAL_AUX_INTEGRACAO_DIFF_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/GOAL_AUX_INTEGRACAO_DIFF_RELATORIO.md"
+  ],
+  "verification": [
+    {
+      "title": "Comparar a origem no CLI, PCE, DSR, OKE e validação",
+      "mode": "cli",
+      "location": "Terminal na raiz, sem --run. Saídas completas ficam no terminal local.",
+      "preconditions": [
+        "Raiz do repositório, dependências locais do Forge, Git e Node v22.22.1. Uma execução por vez."
+      ],
+      "steps": [
+        "Usar os arquivos dos dois testes publicados em P07 e a base indicada. Executar as quatro linhas em série.",
+        "nice -n 15 timeout 60s node --max-old-space-size=384 tools/orbit/cli.mjs impact --files tools/orbit/catalog.test.mjs,tools/orbit/integration-gate.test.mjs --base 9975e6c872cade28aa0e029e19bb29efe3bb163d",
+        "nice -n 15 timeout 60s node --max-old-space-size=384 tools/orbit/cli.mjs pce inspect --files tools/orbit/catalog.test.mjs,tools/orbit/integration-gate.test.mjs --base 9975e6c872cade28aa0e029e19bb29efe3bb163d",
+        "nice -n 15 timeout 60s node --max-old-space-size=384 tools/orbit/cli.mjs dsr inspect --files tools/orbit/catalog.test.mjs,tools/orbit/integration-gate.test.mjs --base 9975e6c872cade28aa0e029e19bb29efe3bb163d",
+        "nice -n 15 timeout 60s node --max-old-space-size=384 tools/orbit/cli.mjs check --files tools/orbit/catalog.test.mjs,tools/orbit/integration-gate.test.mjs --base 9975e6c872cade28aa0e029e19bb29efe3bb163d",
+        "Comparar structural.base, impact.structural.base e consistencyEvidence.impact.structural.base com a revisão indicada. Comparar impactDigest nos quatro retornos e knowledgeImpact.impactDigest. Conferir testSelection.tooling e checks."
+      ],
+      "expected": "Uma revisão por cenário. OKE observado, seleção dos dois testes alterados e checks de compatibilidade e tooling.",
+      "observed": "Mesma base e digest 3a8884bb1d308cf09500a1d615fee5376001c116586e11650aae9cd833fbe5f5. DSR DECLARATION_SELF_CHECK, OKE observed, check planned. Na amostra auxiliar, reproduzido 7b7f0cfb2f41fcef7c567453e139b425f544d1441186a642a0013013475023db.",
+      "status": "pass",
+      "criteria": [
+        "R11"
+      ],
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json · cli.testDelta e cli.auxScope"
+    },
+    {
+      "title": "Comparar os cinco consumidores no caso seguro e bloquear a importação ambígua",
+      "mode": "fixture",
+      "location": "nice -n 15 timeout 100s node --max-old-space-size=384 --test --test-concurrency=1 --test-name-pattern='impact through verification and gate|impact carries migration risks|impact requires review|verification import consumes|verification plans commands' tools/orbit/integration-gate.test.mjs tools/orbit/verify.test.mjs tools/orbit/knowledge.test.mjs tools/orbit/catalog.test.mjs",
+      "preconditions": [
+        "Raiz do repositório, dependências locais do Forge, Git e Node v22.22.1. Uma execução por vez."
+      ],
+      "steps": [
+        "Executar a linha acima na raiz. O teste cria repositórios Git temporários e executa os checks das fixtures em série.",
+        "Nas linhas TAP safe e ambiguous comparar os cinco valores de consumers com impactDigest do próprio caso. Comparar checks, decision, blockers e promotionReady.",
+        "Confirmar em migration a projeção de core.ts, migration-review e gateDigest igual ao digest. A aprovação do índice seguro vale apenas na fixture."
+      ],
+      "expected": "Seguro aprovado. Ambíguo bloqueado por computed-module-review após checks. Migração com revisão, projeção, typecheck e unidade, bloqueada sem prova completa.",
+      "observed": "Seis aprovações focadas. Safe approved, ambiguous blocked e migration blocked. A base temporária varia por execução. Os dois candidatos não habilitaram promoção.",
+      "status": "pass",
+      "criteria": [
+        "R11"
+      ],
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json · focused.scenarios"
+    },
+    {
+      "title": "Conferir cache, importação, árvore staged e checks escolhidos",
+      "mode": "fixture",
+      "location": "nice -n 15 timeout 100s node --max-old-space-size=384 --test --test-concurrency=1 tools/orbit/catalog.test.mjs tools/orbit/integration-gate.test.mjs",
+      "preconditions": [
+        "Raiz do repositório, dependências locais do Forge, Git e Node v22.22.1. Uma execução por vez."
+      ],
+      "steps": [
+        "Executar as duas suítes selecionadas pelo plano, em série. Acompanhar o caso safe change.",
+        "Verificar que HEAD usa cached. HEAD^ força passed com chave e digest novos para os mesmos sourceHash. O recibo adulterado deve falhar no import-check e a prova de revisão diferente deve ser recusada.",
+        "Executar separadamente na raiz nice -n 15 timeout 70s node --max-old-space-size=384 scripts/verify-plugin-compatibility.mjs"
+      ],
+      "expected": "Cache válido para a mesma revisão. Nova execução se mudar a base. Divergências recusadas, compatibilidade preservada.",
+      "observed": "34 testes passaram. Hash de fonte idêntico, chave nova e verificação reexecutada na segunda base. Recibo adulterado recusado. Troca de conteúdo do índice detectada. Compatibilidade em quatro runtimes.",
+      "status": "pass",
+      "criteria": [
+        "R11"
+      ],
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json · cache, selectedSuites e compatibility"
+    },
+    {
+      "title": "Conferir a procedência, a cobertura de §32 e o limite de R10",
+      "mode": "cli",
+      "location": "node tools/orbit/architecture/check-goal-coverage.mjs",
+      "preconditions": [
+        "Raiz do repositório, dependências locais do Forge, Git e Node v22.22.1. Uma execução por vez."
+      ],
+      "steps": [
+        "Validar os SHA-256 em inputs do recibo e os dois vínculos do manifesto historical_review.P07.P06.",
+        "Conferir 29 grupos, quatro candidatos sob revisão, hashes históricos divergentes e P06 parcial.",
+        "Rodar o comando da matriz na raiz. Conferir §32 e a entrada R11 do consolidado."
+      ],
+      "expected": "Matriz consistente, §32 parcial e R10 aberto. O status de R11 se restringe à integração local.",
+      "observed": "62/67 seções validadas, cinco parciais. 104 subrequisitos e 22 etapas do fluxo validados. As 49 referências deslocadas foram corrigidas por hash. R10 permanece parcial.",
+      "status": "pass",
+      "criteria": [
+        "R11"
+      ],
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json · P06, inputs e GOAL_001_COVERAGE_MATRIX.json"
+    }
+  ]
+}

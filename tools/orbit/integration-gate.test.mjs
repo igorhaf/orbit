@@ -140,9 +140,26 @@ for (const ambiguous of [false, true]) {
     assert.equal(decision.decision,'approved',JSON.stringify(decision.blockers));
     assert.equal(decision.stagedTree,git('write-tree'));
     assert.equal(decision.candidate.head,git('rev-parse','HEAD'));
-    const otherBase = await verify('check',['--files',path,'--base','HEAD^'],fixture);
+    // The two commits have identical trees. Only the impact revision changes.
+    const runAt = base => verify('check', ['--files', path, '--base', base, '--run'], fixture);
+    const cached = await runAt('HEAD');
+    assert.equal(cached.impactDigest, report.impactDigest);
+    assert.deepEqual(cached.checks.map(check => check.key), report.checks.map(check => check.key));
+    assert.ok(cached.checks.every(check => check.status === 'cached'));
+    const otherBase = await runAt('HEAD^');
     assert.notEqual(otherBase.impactDigest,report.impactDigest);
     assert.deepEqual(otherBase.checks.map(item=>item.id),report.checks.map(item=>item.id));
+    assert.equal(otherBase.verificationStatus, 'passed');
+    for (const [index, check] of otherBase.checks.entries()) {
+      const previous = report.checks[index];
+      assert.equal(check.status, 'passed');
+      assert.notEqual(check.key, previous.key);
+      const proof = JSON.parse(readFileSync(join(root, check.evidence), 'utf8'));
+      const original = JSON.parse(readFileSync(join(root, previous.evidence), 'utf8'));
+      assert.match(proof.sourceHash, /^[a-f0-9]{64}$/);
+      assert.equal(proof.sourceHash, original.sourceHash);
+      assert.equal(proof.impactDigest, otherBase.impactDigest);
+    }
     const imported = await delivery('delivery',['report','--milestone',milestone],fixture);
     const stale = evaluateVerification(imported,impact.checks,fixture,otherBase.impactDigest);
     assert.ok(stale.blockers.some(item=>item.code==='required-verification-missing'));

@@ -2668,3 +2668,7 @@ A reprodução da análise atual sobre a baseline histórica retornou 29 grupos 
 ## GOAL 003 consolidado — base 22ea6037ffbc
 
 [Conciliação e retomada](GOAL_003_CONSOLIDADO/CONCILIACAO.md). Dos 52 IDs, 14 têm validação histórica preservada, oito são parciais e 30 aguardam execução oficial. R10 segue parcial. A comprovação de R11 é o próximo trabalho. Os recibos da pasta antiga estão em `Backup de Documentos/GOAL_003/V4/recibos/`.
+
+## 2026-12-24 — P07 · R11 validado no consolidado
+
+O ticket de P07 foi confirmado pelo operador. Em main/9975e6c872ca, conferi as 12 fontes de 4cf99431 e reproduzi o digest anterior no recorte auxiliar. A revisão do delta coincidiu em impact, PCE, DSR, OKE e plano de validação. As provas em Git isolado conferiram o Gate. Ampliei a verificação do cache entre bases idênticas em conteúdo e a inspeção da migração com projeção. Seis testes focados e 34 das suítes selecionadas passaram em série, com sobreposição. Compatibilidade passou nos quatro runtimes. Gate bloqueou a importação ambígua apesar dos checks verdes. R10 segue pendente em P06. G03 é a próxima prioridade do despacho. Conferir [relatório](GOAL_003_CONSOLIDADO/P07_RELATORIO.md) · [recibo](GOAL_003_CONSOLIDADO/P07_EVIDENCE.json) · [roteiro](GOAL_003_CONSOLIDADO/P07_COMO_TESTAR.md).

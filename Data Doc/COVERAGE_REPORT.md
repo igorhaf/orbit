@@ -88257,3 +88257,9 @@ A reprodução da análise atual sobre a baseline histórica retornou 29 grupos 
 ## GOAL 003 consolidado — base 22ea6037ffbc
 
 [Conciliação e retomada](GOAL_003_CONSOLIDADO/CONCILIACAO.md). Dos 52 IDs, 14 têm validação histórica preservada, oito são parciais e 30 aguardam execução oficial. R10 segue parcial. A comprovação de R11 é o próximo trabalho. Os recibos da pasta antiga estão em `Backup de Documentos/GOAL_003/V4/recibos/`.
+
+## 2026-12-24 — GOAL 001 §32 · integração de impact (P07/R11)
+
+R11 validado localmente em cinco consumidores. Caso seguro aprovado para índice isolado. Caso ambíguo bloqueado por computed-module-review. Migração identificada com migration-review, projeção compartilhada e dois checks do ambiente de teste. A revisão divergente invalidou o reuso mesmo com a mesma árvore. Verificações novas em série, seis focadas, 34 nas suítes do delta e compatibilidade em quatro runtimes. DSR em autochecagem declarativa. Nenhuma promoção operacional.
+
+§32 PARCIAL. R10 mantém 29 grupos e quatro candidatos sujeitos à conciliação histórica, e persistem limites de comportamento real. Foram reparadas referências aos recibos arquivados na matriz ativa. O validador determinístico manteve 62 de 67 seções validadas, 104/104 subrequisitos e 22/22 passos. GOAL 001 aberto. Base 9975e6c872ca, integração 4cf99431. Ver [relatório](GOAL_003_CONSOLIDADO/P07_RELATORIO.md) · [recibo](GOAL_003_CONSOLIDADO/P07_EVIDENCE.json) · [roteiro](GOAL_003_CONSOLIDADO/P07_COMO_TESTAR.md).

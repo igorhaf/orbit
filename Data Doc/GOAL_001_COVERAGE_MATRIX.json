@@ -1053,7 +1053,7 @@
       "id": "32",
       "title": "Diff Analyzer",
       "status": "PARCIAL",
-      "scope": "DA compara baseline Git com fontes atuais por AST, símbolos, assinaturas públicas e rotas declaradas, implementações, riscos, migrações, projeções, grafo causal de importações/dependências e seleção de testes. Prova real 100 símbolos, 18 contratos alterados ou sob revisão, 98 implementações, 40 projeções, 75 arquivos impactados; OAM exibiu os contadores. Validation Engine executou seleção focal; Integration Gate consumiu recibo estrutural e aprovou candidato. PCE e DSR consomem a trilha de DA e correlacionam fontes revisadas com hashes atuais; Integration Gate reutiliza a análise de impacto na inspeção de promoção com contratos de conhecimento. O impacto e a validação reutilizam o relatório PCE de registros revisados. A prova real do candidato do gerador aprovou as duas verificações importadas, quatro registros vigentes e zero bloqueios, sem promoção. A proveniência dos modelos e as métricas de captura foram verificadas por ferramentas e fixtures locais. A análise local agora registra chamadas de módulo com destino calculado, sem executar código, e expõe os pontos de revisão no broker e registro arquitetural. Os 23 comandos do CLI conservam os mesmos 18 módulos, todos com importações lazy literais observáveis. Os dois carregamentos calculados runtime-health usam declarações compartilhadas pelo carregador e analisador, com cinco possíveis destinos existentes. O impacto inclui arestas de configuração e seleciona o teste runtime-health quando muda um módulo declarado. O broker limita os candidatos e o OAM expõe a contagem. O DA identifica constructos comportamentais alterados em AST, registra contadores por condições, retornos, exceções, chamadas, atribuições e controle assíncrono. A fase comportamental foi persistida no Forge e seus oito contadores consultados no OAM autenticado. Provas de retorno puro e comparações de guardas por partições primitivas, com fila deduplicada de revisão e recibo PCE/OAM. Na amostra de 177 arquivos houve cinco provas integrais de retorno (uma fonte distinta), cinco provas locais de expressão e 221 grupos sem resolução integral. O DA interpreta switch literal, aliases const simples e comparações com um lado finito. Cinco provas completas em dez exemplos novos. Nove símbolos reais encaminhados para revisão. O DA agrupa relocações de métodos/acessores com declaração idêntica e candidatos com corpo idêntico e assinatura ou classe alterada, exige revisão de vínculos, e observa aliases de importação lexicalmente nos detalhes limitados. Alterações exclusivas de assinatura entram na revisão; prova de retorno é delimitada ao corpo. Em 67 fontes canônicas observou 390 símbolos, 20 alterações exclusivas de assinatura, 44 relocações candidatas (oito métodos/acessores), 346 grupos e 44 revisões duplicadas evitadas. Os sete novos contadores são exibidos pelo OAM autenticado. O broker interno comprovou a mesma estratégia em oito fontes com recibo de 6076 bytes. O DA agora observa destinos relativos diretos das importações em cada ocorrência de relocação, usando o inventário Git para a origem e os arquivos regulares atuais para o destino; detecta conteúdo alterado com mesmo especificador, destinos ambíguos, heterogeneidade e declarações de exportação direta sem executar módulos. No recorte real de oito fontes de identidade visual dos quatro runtimes, 28 ocorrências resolvidas, 12 destinos lidos e três conteúdos analisados; nove análises reaproveitadas. Três aliases com conteúdo heterogêneo permanecem em revisão e um sem contraparte relativa. O broker interno conservou a evidência em recibo inferior a 32 KB e o OAM apresentou os 16 novos contadores. O analisador segue reexportações relativas nomeadas até oito saltos e sinaliza origens alteradas mesmo com fachada idêntica. No recorte real dos serviços comuns, 247 ocorrências resultaram em 202 grupos e 45 candidatos a relocação, sem prova automática de equivalência. Forge e OAM confirmaram cinco métricas adicionais, incluindo leituras indiretas, no evento real de sete arquivos. O broker devolveu 12081 bytes. O DA segue ramificações de export * e aliases locais importados, com limite compartilhado de oito arestas por ponto. A fixture de convergência revelou a origem alterada através de fachadas idênticas. A execução real em sete arquivos de serviços comuns não encontrou reexportações confirmadas e manteve dois aliases sem resolução. O DA identifica a origem de acessos estáticos a um único membro por namespace e declaração. Em oito cenários pareados, 16 pontos de exportação inconclusivos passaram a dez, mantendo revisão semântica em todos. A extensão para até oito membros estáticos compartilha o limite de oito arestas por ponto. Em oito pares adicionais houve seis pontos inconclusivos a menos e 16 leituras físicas adicionais. A comparação de origens requer todos os membros confirmados. O comando impact agrupa regras funcionais por caminhos diretos e dependências. Nos dois arquivos consultados, 13 regras corresponderam a 15 vínculos em quatro fontes. A verificação de catálogo rejeita evidência desatualizada mesmo após nova captura. Em export default o DA segue referências estáticas importadas e membros literais de namespace. Em 20 casos pareados detectou seis mudanças de origem, conservou dois valores diretos e deixou 12 inconclusivos. Na amostra Records do Core 1.19.314, a análise de 30 arquivos agrupou 1.240 ocorrências em 247 grupos, evitando 993 revisões repetidas. Nenhum grupo recebeu equivalência semântica automática. A análise estrutural registra valores padrão, propriedades de parâmetros, inicialização de campos e blocos estáticos, importações e reexportações com possível efeito em execução. Na mesma amostra de Records, passaram de 90 para 65 as ocorrências sem classificação. Os 247 grupos seguem em revisão. Na correção de retenção, o analisador sinalizou os dois métodos modificados, incluindo a assinatura de pending, e selecionou seis suítes executadas. Revisão semântica registrada por método com reprodução da falha na versão anterior.",
+      "scope": "DA compara baseline Git com fontes atuais por AST, símbolos, assinaturas públicas e rotas declaradas, implementações, riscos, migrações, projeções, grafo causal de importações/dependências e seleção de testes. Prova real 100 símbolos, 18 contratos alterados ou sob revisão, 98 implementações, 40 projeções, 75 arquivos impactados; OAM exibiu os contadores. Validation Engine executou seleção focal; Integration Gate consumiu recibo estrutural e aprovou candidato. PCE e DSR consomem a trilha de DA e correlacionam fontes revisadas com hashes atuais; Integration Gate reutiliza a análise de impacto na inspeção de promoção com contratos de conhecimento. O impacto e a validação reutilizam o relatório PCE de registros revisados. A prova real do candidato do gerador aprovou as duas verificações importadas, quatro registros vigentes e zero bloqueios, sem promoção. A proveniência dos modelos e as métricas de captura foram verificadas por ferramentas e fixtures locais. A análise local agora registra chamadas de módulo com destino calculado, sem executar código, e expõe os pontos de revisão no broker e registro arquitetural. Os 23 comandos do CLI conservam os mesmos 18 módulos, todos com importações lazy literais observáveis. Os dois carregamentos calculados runtime-health usam declarações compartilhadas pelo carregador e analisador, com cinco possíveis destinos existentes. O impacto inclui arestas de configuração e seleciona o teste runtime-health quando muda um módulo declarado. O broker limita os candidatos e o OAM expõe a contagem. O DA identifica constructos comportamentais alterados em AST, registra contadores por condições, retornos, exceções, chamadas, atribuições e controle assíncrono. A fase comportamental foi persistida no Forge e seus oito contadores consultados no OAM autenticado. Provas de retorno puro e comparações de guardas por partições primitivas, com fila deduplicada de revisão e recibo PCE/OAM. Na amostra de 177 arquivos houve cinco provas integrais de retorno (uma fonte distinta), cinco provas locais de expressão e 221 grupos sem resolução integral. O DA interpreta switch literal, aliases const simples e comparações com um lado finito. Cinco provas completas em dez exemplos novos. Nove símbolos reais encaminhados para revisão. O DA agrupa relocações de métodos/acessores com declaração idêntica e candidatos com corpo idêntico e assinatura ou classe alterada, exige revisão de vínculos, e observa aliases de importação lexicalmente nos detalhes limitados. Alterações exclusivas de assinatura entram na revisão; prova de retorno é delimitada ao corpo. Em 67 fontes canônicas observou 390 símbolos, 20 alterações exclusivas de assinatura, 44 relocações candidatas (oito métodos/acessores), 346 grupos e 44 revisões duplicadas evitadas. Os sete novos contadores são exibidos pelo OAM autenticado. O broker interno comprovou a mesma estratégia em oito fontes com recibo de 6076 bytes. O DA agora observa destinos relativos diretos das importações em cada ocorrência de relocação, usando o inventário Git para a origem e os arquivos regulares atuais para o destino; detecta conteúdo alterado com mesmo especificador, destinos ambíguos, heterogeneidade e declarações de exportação direta sem executar módulos. No recorte real de oito fontes de identidade visual dos quatro runtimes, 28 ocorrências resolvidas, 12 destinos lidos e três conteúdos analisados; nove análises reaproveitadas. Três aliases com conteúdo heterogêneo permanecem em revisão e um sem contraparte relativa. O broker interno conservou a evidência em recibo inferior a 32 KB e o OAM apresentou os 16 novos contadores. O analisador segue reexportações relativas nomeadas até oito saltos e sinaliza origens alteradas mesmo com fachada idêntica. No recorte real dos serviços comuns, 247 ocorrências resultaram em 202 grupos e 45 candidatos a relocação, sem prova automática de equivalência. Forge e OAM confirmaram cinco métricas adicionais, incluindo leituras indiretas, no evento real de sete arquivos. O broker devolveu 12081 bytes. O DA segue ramificações de export * e aliases locais importados, com limite compartilhado de oito arestas por ponto. A fixture de convergência revelou a origem alterada através de fachadas idênticas. A execução real em sete arquivos de serviços comuns não encontrou reexportações confirmadas e manteve dois aliases sem resolução. O DA identifica a origem de acessos estáticos a um único membro por namespace e declaração. Em oito cenários pareados, 16 pontos de exportação inconclusivos passaram a dez, mantendo revisão semântica em todos. A extensão para até oito membros estáticos compartilha o limite de oito arestas por ponto. Em oito pares adicionais houve seis pontos inconclusivos a menos e 16 leituras físicas adicionais. A comparação de origens requer todos os membros confirmados. O comando impact agrupa regras funcionais por caminhos diretos e dependências. Nos dois arquivos consultados, 13 regras corresponderam a 15 vínculos em quatro fontes. A verificação de catálogo rejeita evidência desatualizada mesmo após nova captura. Em export default o DA segue referências estáticas importadas e membros literais de namespace. Em 20 casos pareados detectou seis mudanças de origem, conservou dois valores diretos e deixou 12 inconclusivos. Na amostra Records do Core 1.19.314, a análise de 30 arquivos agrupou 1.240 ocorrências em 247 grupos, evitando 993 revisões repetidas. Nenhum grupo recebeu equivalência semântica automática. A análise estrutural registra valores padrão, propriedades de parâmetros, inicialização de campos e blocos estáticos, importações e reexportações com possível efeito em execução. Na mesma amostra de Records, passaram de 90 para 65 as ocorrências sem classificação. Os 247 grupos seguem em revisão. Na correção de retenção, o analisador sinalizou os dois métodos modificados, incluindo a assinatura de pending, e selecionou seis suítes executadas. Revisão semântica registrada por método com reprodução da falha na versão anterior. R11 validado em P07. PCE, DSR, Validation Engine, OKE e Integration Gate compartilham a revisão de impact. As fixtures documentam riscos, seleção de testes, projeções e bloqueio por importação calculada ambígua.",
       "evidence": [
         "Data Doc/GOAL_001_CODEX_MCP_EXECUTION_EVIDENCE.json",
         "Data Doc/GOAL_001_INTEGRATION_GATE_EVIDENCE.json",
@@ -1108,9 +1108,11 @@
         "Data Doc/GOAL_001_DIFF_INITIALIZATION_KR_RECEIPT.json",
         "Data Doc/GOAL_001_LOSS_RETENTION_EVIDENCE.json",
         "Data Doc/GOAL_001_LOSS_RETENTION_ACTIVATION.json",
-        "Data Doc/GOAL_001_LOSS_RETENTION_KR_RECEIPT.json"
+        "Data Doc/GOAL_001_LOSS_RETENTION_KR_RECEIPT.json",
+        "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
+        "Data Doc/GOAL_003_CONSOLIDADO/P07_RELATORIO.md"
       ],
-      "remaining": "Revisar efeitos complexos, resolução efetiva de módulos (incluindo pacotes, escapes, acessos dinâmicos e namespaces acima do limite, caminhos ambíguos ou acima dos limites, configuração, ordem e efeitos reais de inicialização, chamadas dinâmicas e receptores), comportamento e contratos em tempo de execução, e promoção integral. O recorte real de identidade visual conserva 29 grupos de revisão, quatro candidatos a relocação, sem equivalência automática; amostras de outros escopos são independentes.",
+      "remaining": "Revisar efeitos complexos, resolução efetiva de módulos (incluindo pacotes, escapes, acessos dinâmicos e namespaces acima do limite, caminhos ambíguos ou acima dos limites, configuração, ordem e efeitos reais de inicialização, chamadas dinâmicas e receptores), comportamento e contratos em tempo de execução, e promoção integral. O recorte real de identidade visual conserva 29 grupos de revisão, quatro candidatos a relocação, sem equivalência automática; amostras de outros escopos são independentes. R10 permanece pendente pela divergência entre a reconstrução e a captura histórica. A revisão de R11 cobre a integração determinística local.",
       "components": [
         "diff"
       ]
@@ -1449,7 +1451,7 @@
         "Data Doc/GOAL_001_ASSISTED_BINDINGS_ACTIVATION.json",
         "Data Doc/GOAL_001_ASSISTED_BINDINGS_KR_RECEIPT.json",
         "Data Doc/GOAL_001_ASSISTED_REVIEW_EVIDENCE.json",
-        "Data Doc/GOAL_003_MODULAR_V4/P09_RESOURCE_EVIDENCE.json"
+        "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P09_RESOURCE_EVIDENCE.json"
       ],
       "remaining": "Operações externas reais (incluindo OLX com autenticação manual) e transporte administrativo de migração de credenciais ainda sem prova operacional integral. Os gateways e Cloudflared foram validados por fixtures; embeddings locais têm recibos reais nos três produtos habilitados. Permanecem atribuição a operações assíncronas, GPU e recursos de hardware remoto não expostos, mantidos como desconhecidos, retenção das demais fontes fora das sete tabelas e do diário SQLite e limitações de perda simultânea disco/banco. Intervalos sobrepostos não são atribuíveis individualmente.",
       "components": [
@@ -1823,7 +1825,7 @@
         "Data Doc/PROGRESS.md",
         "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
         "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json",
-        "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json"
+        "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P16_EVIDENCE.json"
       ],
       "remaining": null,
       "components": []
@@ -1854,7 +1856,7 @@
         "Data Doc/GOAL_001_DOCUMENT_TOKEN_AUDIT_EVIDENCE.json",
         "Data Doc/GOAL_001_DOCUMENT_TOKEN_AUDIT_ACTIVATION.json",
         "Data Doc/GOAL_001_DOCUMENT_TOKEN_AUDIT_KR_RECEIPT.json",
-        "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json"
+        "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P16_EVIDENCE.json"
       ],
       "remaining": null,
       "components": []
@@ -1870,7 +1872,7 @@
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
         "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
-        "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json"
+        "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P16_EVIDENCE.json"
       ],
       "remaining": null,
       "components": []
@@ -1884,8 +1886,8 @@
         "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
-        "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json",
-        "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json"
+        "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P15_EVIDENCE.json",
+        "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P16_EVIDENCE.json"
       ],
       "remaining": "Critérios e impedimentos conferidos em P16, mas §§1, 32 e 42 ainda não têm prova integral; GOAL 001 permanece ativo/parcial.",
       "components": []
@@ -1897,7 +1899,7 @@
       "scope": "Sínteses intermediárias concisas com estado e pendências.",
       "evidence": [
         "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
-        "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json"
+        "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P16_EVIDENCE.json"
       ],
       "remaining": "A síntese P16 é intermediária. Emitir saída de encerramento somente depois de demonstrar os critérios essenciais de §56.",
       "components": []
@@ -3845,8 +3847,8 @@
         "goal": "P02",
         "status": "VALIDADO",
         "evidence": [
-          "Data Doc/GOAL_003_MODULAR_V4/P02_RELATORIO.md",
-          "Data Doc/GOAL_003_MODULAR_V4/P02_ATUAL_EVIDENCE.json"
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_RELATORIO.md",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_ATUAL_EVIDENCE.json"
         ],
         "remaining": "R03/R04 validados por fixtures. Conciliação integrada DSR e seis registros amplos seguem pendentes na revisão P15/R21; não há aprovação operacional nem promoção.",
         "updatedAt": "2026-12-24T17:10:26.782378+00:00"
@@ -3856,8 +3858,8 @@
         "status": "VALIDADO",
         "scope": "R06-R07 em fixtures locais; resolução de módulos e limites",
         "evidence": [
-          "Data Doc/GOAL_003_MODULAR_V4/P04_EVIDENCE.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P04_RELATORIO.md"
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_EVIDENCE.json",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_RELATORIO.md"
         ],
         "remaining": "Catálogo funcional prod stale também por P02; validação comportamental e integração global continuam em etapas próprias."
       },
@@ -3866,8 +3868,8 @@
         "status": "VALIDADO",
         "scope": "R08-R09 em fixtures locais e validação do contrato Forge",
         "evidence": [
-          "Data Doc/GOAL_003_MODULAR_V4/P05_EVIDENCE.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P05_RELATORIO.md"
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_EVIDENCE.json",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_RELATORIO.md"
         ],
         "remaining": "Catálogos dev/prod stale também por P02; revisão de integração global em etapas próprias."
       },
@@ -3875,13 +3877,13 @@
         "goal": "P06",
         "status": "PARCIAL",
         "evidence": [
-          "Data Doc/GOAL_003_MODULAR_V4/P06_RECONSTRUCAO.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P06_RELATORIO.md",
-          "Data Doc/GOAL_003_MODULAR_V4/P06_FONTES_COMPLEMENTARES.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P06_TESTE_BRANDING.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P06_TESTES_RUNTIME.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P06_BUSCA_SESSAO.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P06_HASH_HISTORICO.json"
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P06_RECONSTRUCAO.json",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P06_RELATORIO.md",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P06_FONTES_COMPLEMENTARES.json",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P06_TESTE_BRANDING.json",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P06_TESTES_RUNTIME.json",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P06_BUSCA_SESSAO.json",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P06_HASH_HISTORICO.json"
         ],
         "remaining": "A reprodução atual mantém 29 grupos e quatro candidatos, porém o referenceHash difere. As versões do analisador e do observador registradas não foram encontradas nos blobs Git locais pesquisados.",
         "updatedAt": "2026-12-24T21:32:41.002074+00:00"
@@ -3891,9 +3893,9 @@
         "status": "VALIDADO",
         "scope": "R12: callback webhook condicionado à tentativa e UUID registrado em PostgreSQL isolado; Forge encerra confirmações de turno ambíguas. R13: janelas sobrepostas/desconhecidas e recursos agregados comprovados em fixtures.",
         "evidence": [
-          "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P08_RELATORIO.md",
-          "Data Doc/GOAL_003_MODULAR_V4/P08_GATEWAYS_EVIDENCE.json"
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_EVIDENCE.json",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_RELATORIO.md",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_GATEWAYS_EVIDENCE.json"
         ],
         "remaining": "Gateways e SQL comprovados em fixture. Ativação 344 requer autorização, ownership, DSR operacional e revisão ampla KR."
       },
@@ -3904,8 +3906,8 @@
         "status": "VALIDADO",
         "scope": "R18; consulta OAM read-only de gateways/Cloudflared e fixtures locais, sem efeitos externos.",
         "evidence": [
-          "Data Doc/GOAL_003_MODULAR_V4/P12_EVIDENCE.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P12_RELATORIO.md"
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P12_EVIDENCE.json",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P12_RELATORIO.md"
         ],
         "remaining": "Nenhuma pendência no estado configurado: probes dedicados dos dois gateways aprovados; Cloudflare disabled explicitamente e sem processo, sem inferência de readiness."
       },
@@ -3914,9 +3916,9 @@
         "status": "VALIDADO",
         "scope": "R19; transporte real em HTTP local e PostgreSQL privado com dados sintéticos, recuperação pré-rename e após PATCH, idempotência e correlação OAM.",
         "evidence": [
-          "Data Doc/GOAL_003_MODULAR_V4/P13_EVIDENCE.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P13_RELATORIO.md",
-          "Data Doc/GOAL_003_MODULAR_V4/P13_KR_RECEIPT.json"
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_EVIDENCE.json",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_RELATORIO.md",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_KR_RECEIPT.json"
         ],
         "remaining": "R19 concluído no ambiente isolado. Homologação operacional e §42 global têm escopos próprios.",
         "revision": "2026-12-23-v4",
@@ -3927,8 +3929,8 @@
         "status": "PARCIAL",
         "scope": "R20, consulta OAM autenticada, preflight local e fixtures OLX sintéticas atuais.",
         "evidence": [
-          "Data Doc/GOAL_003_MODULAR_V4/P14_EVIDENCE.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P14_RELATORIO.md"
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P14_EVIDENCE.json",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P14_RELATORIO.md"
         ],
         "remaining": "Zero eventos OLX na janela e nenhuma leitura autorizada de status de sessão atual. Requer fonte/evento atual ou leitura autorizada após autenticação humana.",
         "revision": "2026-12-23-v4",
@@ -3939,8 +3941,8 @@
         "status": "PARCIAL",
         "scope": "R21-R22: checks revalidados, projeção arquitetural sincronizada, 22 etapas integradas preservadas; divergência catalog dev, KR stale e OAM sem eventos registrados.",
         "evidence": [
-          "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P15_RELATORIO.md"
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P15_EVIDENCE.json",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P15_RELATORIO.md"
         ],
         "remaining": "Reconciliar catálogo dev, revisar 10 grupos KR stale e obter evidência operacional OAM; 5 seções globais seguem parciais."
       },
@@ -3949,8 +3951,8 @@
         "status": "PARCIAL",
         "scope": "R23-R24: §§53–55 e documentação consolidados; §56 revisado critério a critério; §57 entregue como síntese intermediária. Contagem recalculada: 62/67, 104/104 subrequisitos, 22/22 etapas integradas.",
         "evidence": [
-          "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P16_RELATORIO.md"
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P16_EVIDENCE.json",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P16_RELATORIO.md"
         ],
         "remaining": "GOAL 001 não pode ser encerrado enquanto §§1, 32 e 42 mantiverem requisitos essenciais parciais; §56 exige prova ou impedimentos documentados, §57 depende do fechamento."
       },
@@ -3959,8 +3961,8 @@
         "status": "VALIDADO",
         "scope": "R14; recursos locais e transporte externo com unidade/origem/janela; GPU não exposta e explicitamente desconhecida, sem falsa medição; concorrência sem dupla atribuição.",
         "evidence": [
-          "Data Doc/GOAL_003_MODULAR_V4/P09_RESOURCE_EVIDENCE.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P09_RELATORIO.md"
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P09_RESOURCE_EVIDENCE.json",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P09_RELATORIO.md"
         ],
         "revision": "2026-12-23-v4",
         "updatedAt": "2026-12-24T14:54:20+00:00"
@@ -3972,8 +3974,8 @@
         "updatedAt": "2026-12-24T15:01:40.090881+00:00",
         "scope": "R15 e R16; retenção das sete tabelas em banco isolado; inventário e deduplicação PostgreSQL incompletos.",
         "evidence": [
-          "Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P10_RELATORIO.md"
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P10_INVENTARIO_CANDIDATOS.json",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P10_RELATORIO.md"
         ],
         "remaining": "Cobertura por fonte e política própria; deduplicação do coletor em PostgreSQL isolado."
       },
@@ -3983,8 +3985,8 @@
         "updatedAt": "2026-12-24T15:16:02.565916+00:00",
         "scope": "R16 deduplicação comprovada com coletor real e PostgreSQL isolado; R15 parcial.",
         "evidence": [
-          "Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P10_RELATORIO.md"
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P10_INVENTARIO_CANDIDATOS.json",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P10_RELATORIO.md"
         ],
         "remaining": "Classificação e política de todas as fontes dos hosts."
       },
@@ -3994,8 +3996,8 @@
         "updatedAt": "2026-12-24T15:20:29.039293+00:00",
         "scope": "R15 fontes OAM dos quatro hosts classificadas, agregação e exceções; R16 duas fixtures PostgreSQL isoladas.",
         "evidence": [
-          "Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P10_RELATORIO.md"
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P10_INVENTARIO_CANDIDATOS.json",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P10_RELATORIO.md"
         ],
         "remaining": "Políticas específicas futuras de histórico e auditoria exigem contrato próprio; nenhuma exclusão de domínio autorizada."
       },
@@ -4005,8 +4007,8 @@
         "updatedAt": "2026-12-24T15:24:49.215124+00:00",
         "scope": "P11 • R17 validado em fixture local com SQLite e PostgreSQL temporários. 1 PASS, 0 falhas. 2.048 entradas, fila de 1.024, 768 persistidas, 256 sem confirmação e 1.024 descartadas. Cinco relatórios únicos, três inválidos. Sem checkpoint durável, total desconhecido. Ver [relatório](GOAL_003_MODULAR_V4/P11_RELATORIO.md).",
         "evidence": [
-          "Data Doc/GOAL_003_MODULAR_V4/P11_EVIDENCE.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P11_RELATORIO.md"
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_EVIDENCE.json",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_RELATORIO.md"
         ],
         "remaining": "Perda antes de persistência simultaneamente indisponível exige medição independente."
       },
@@ -4014,14 +4016,35 @@
         "goal": "P03",
         "status": "VALIDADO",
         "evidence": [
-          "Data Doc/GOAL_003_MODULAR_V4/P03_RELATORIO.md",
-          "Data Doc/GOAL_003_MODULAR_V4/P03_EVIDENCE.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P03_RETRY_EVIDENCE.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO_EVIDENCE.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P03_MAINTENANCE_EVIDENCE.json"
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_RELATORIO.md",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_EVIDENCE.json",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_RETRY_EVIDENCE.json",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CORRECAO_EVIDENCE.json",
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_MAINTENANCE_EVIDENCE.json"
         ],
         "remaining": "R05 atendido. Entrega ao modelo sem confirmação e consumo por ferramenta desconhecido.",
         "updatedAt": "2026-12-24T20:49:30.657Z"
+      }
+    ]
+  },
+  "consolidadoRetomadas": {
+    "description": "Avaliações por critério, em complemento ao histórico. A fase de validação do produto permanece sujeita à evidência aplicável de cada seção.",
+    "entries": [
+      {
+        "goal": "P07",
+        "revision": "goal003-consolidado-1",
+        "status": "VALIDADO",
+        "criteria": [
+          "R11"
+        ],
+        "scope": "R11 validado em P07. PCE, DSR, Validation Engine, OKE e Integration Gate compartilham a revisão de impact. As fixtures documentam riscos, seleção de testes, projeções e bloqueio por importação calculada ambígua.",
+        "evidence": [
+          "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
+          "Data Doc/GOAL_003_CONSOLIDADO/P07_RELATORIO.md",
+          "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json"
+        ],
+        "remaining": "§32 PARCIAL. R10 depende da captura histórica e da revisão individual. Sem promoção operacional ou prova de implantação.",
+        "updatedAt": "2026-12-24T22:19:16+00:00"
       }
     ]
   }
