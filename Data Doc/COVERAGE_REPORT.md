@@ -88232,3 +88232,7 @@ Recibo ac0adda9-065f-4410-8c78-6742d9b89e80. O Workspace autorizou e emitiu cont
 ## P06 — Recibo complementar de identidade visual
 
 O recibo GOAL_001_SETTINGS_BRANDING_LAYERS_EVIDENCE.json, de 12:20 UTC, registra hashes dos dois arquivos Core. Eles coincidem com os oito arquivos atuais nos quatro runtimes. O recibo da análise dos grupos foi capturado às 12:32 UTC e não registra hashes dos oito arquivos nem prova sua identidade naquele instante. A reconstrução conserva 29 grupos e quatro candidatos. Os testes históricos são agregados, sem atribuição individual. A correspondência histórica continua sem comprovação. Evidência: Data Doc/GOAL_003_MODULAR_V4/P06_FONTES_COMPLEMENTARES.json. Git baseline d96779e5.
+
+## P06 — Teste focal no Forge
+
+Nove testes do build compilado de workspace-branding no Forge passaram em 580 ms, com zero falhas. Cobrem validação, contraste, escopo, domínio e proxy. A execução não estabelece identidade dos 29 grupos históricos nem cobertura dos demais runtimes. Busca local pelo símbolo identificou somente a reconstrução e não foram encontrados commits inacessíveis no Git. R10 segue parcial. Evidência: Data Doc/GOAL_003_MODULAR_V4/P06_TESTE_BRANDING.json. Baseline Git 1470f79935498e04577b4a975bba0c55d938f377.

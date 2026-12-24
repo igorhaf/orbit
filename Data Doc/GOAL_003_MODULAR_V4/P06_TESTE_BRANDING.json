@@ -1,0 +1,19 @@
+{
+  "capturedAt": "2026-12-24T21:07:53.442798+00:00",
+  "head": "1470f79935498e04577b4a975bba0c55d938f377",
+  "command": "nice -n 15 timeout 30s node --max-old-space-size=256 --test --test-concurrency=1 forge/app/apps/api/dist/workspaces/workspace-branding.spec.js",
+  "result": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 580.171202
+  },
+  "hashes": {
+    "packages/orbit-core/src/workspaces/workspace-branding.spec.ts": "612f77b8aa5fc01d1add70bd9f63bce60367a0fe8c9abb7ccdd61bd25417a48e",
+    "forge/app/apps/api/dist/workspaces/workspace-branding.spec.js": "24050ea93e215980425229433e1467113e031f691ac9c8cd263a2b6874ef9d70"
+  },
+  "limitations": [
+    "Teste do build compilado Forge; não demonstra equivalência entre os quatro runtimes nem atribui aprovação aos 29 grupos históricos.",
+    "Busca em Data Doc e .orbit/cache pelo símbolo encontrou apenas a reconstrução atual; não foram encontrados commits inacessíveis no Git local."
+  ]
+}

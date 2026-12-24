@@ -24,7 +24,9 @@
     "Data Doc/GOAL_001_DIFF_RELOCATION_EVIDENCE.json",
     "Data Doc/GOAL_003_MODULAR_V4/P06_RETOMADA_EVIDENCE.json",
     "Data Doc/GOAL_003_MODULAR_V4/P06_FONTES_COMPLEMENTARES.json",
-    "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_FONTES.json"
+    "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_FONTES.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_TESTE_BRANDING.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_NOVO_TESTE.json"
   ],
   "tests": [
     {
@@ -48,7 +50,9 @@
     "Data Doc/GOAL_003_MODULAR_V4/P06_RETOMADA_EVIDENCE.json",
     "Data Doc/GOAL_003_MODULAR_V4/P06_RELATORIO.md",
     "Data Doc/GOAL_003_MODULAR_V4/P06_FONTES_COMPLEMENTARES.json",
-    "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_FONTES.json"
+    "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_FONTES.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_TESTE_BRANDING.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_NOVO_TESTE.json"
   ],
   "blockers": [
     {
@@ -62,7 +66,7 @@
   "next": "P07",
   "revision": "2026-12-23-v4",
   "contract_sha256": "d517b18e7c8e5d4691eb77e651376a3d375e9a5287c9139aeb4b874082de67cb",
-  "input_fingerprint": "1842b23da5a360804d1fb854fd67fc93472103723bb77d643c74440a8d1d6df0",
+  "input_fingerprint": "81d5700ce35f3c7ea79b0378b45dff9ed85e4b5f9bb06e0089be5742f029f30d",
   "verification": [
     {
       "title": "Conferir reconstrução e limites históricos",
@@ -80,6 +84,25 @@
       "observed": "29 grupos e quatro candidatos reconstruídos. Oito hashes atuais coincidem com dois hashes Core de recibo anterior; falta vincular os arquivos dos runtimes ao momento da análise e atribuir testes por grupo.",
       "status": "blocked",
       "evidence": "Data Doc/GOAL_003_MODULAR_V4/P06_FONTES_COMPLEMENTARES.json",
+      "criteria": [
+        "R10"
+      ]
+    },
+    {
+      "title": "Executar testes de identidade visual no Forge",
+      "mode": "cli",
+      "location": "nice -n 15 timeout 30s node --max-old-space-size=256 --test --test-concurrency=1 forge/app/apps/api/dist/workspaces/workspace-branding.spec.js",
+      "preconditions": [
+        "Node e build compilado do Forge disponíveis."
+      ],
+      "steps": [
+        "Executar o comando na raiz.",
+        "Conferir nove testes aprovados e zero falhas."
+      ],
+      "expected": "Os nove testes de branding passam no build local.",
+      "observed": "Nove testes aprovados, zero falhas, 580 ms. Sem prova de identidade dos grupos históricos.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P06_TESTE_BRANDING.json",
       "criteria": [
         "R10"
       ]

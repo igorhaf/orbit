@@ -3877,10 +3877,11 @@
         "evidence": [
           "Data Doc/GOAL_003_MODULAR_V4/P06_RECONSTRUCAO.json",
           "Data Doc/GOAL_003_MODULAR_V4/P06_RELATORIO.md",
-          "Data Doc/GOAL_003_MODULAR_V4/P06_FONTES_COMPLEMENTARES.json"
+          "Data Doc/GOAL_003_MODULAR_V4/P06_FONTES_COMPLEMENTARES.json",
+          "Data Doc/GOAL_003_MODULAR_V4/P06_TESTE_BRANDING.json"
         ],
         "remaining": "O recibo complementar registra os hashes de dois arquivos Core anteriores à análise, mas não vincula os oito arquivos dos runtimes ao snapshot analisado. A lista histórica está truncada e os testes são agregados.",
-        "updatedAt": "2026-12-24T20:58:26.227867+00:00"
+        "updatedAt": "2026-12-24T21:07:53.442798+00:00"
       },
       {
         "goal": "P08",

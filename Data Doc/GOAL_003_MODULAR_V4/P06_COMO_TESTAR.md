@@ -20,5 +20,21 @@ Passos:
 **Estado:** blocked
 **Evidência:** Data Doc/GOAL_003_MODULAR_V4/P06_FONTES_COMPLEMENTARES.json
 
+## 2. Executar testes de identidade visual no Forge
+- Modo: cli
+- Local/comando/rota: nice -n 15 timeout 30s node --max-old-space-size=256 --test --test-concurrency=1 forge/app/apps/api/dist/workspaces/workspace-branding.spec.js
+- Critérios: R10
+- Pré-condições:
+  - Node e build compilado do Forge disponíveis.
+
+Passos:
+1. Executar o comando na raiz.
+2. Conferir nove testes aprovados e zero falhas.
+
+**Esperado:** Os nove testes de branding passam no build local.
+**Observado:** Nove testes aprovados, zero falhas, 580 ms. Sem prova de identidade dos grupos históricos.
+**Estado:** pass
+**Evidência:** Data Doc/GOAL_003_MODULAR_V4/P06_TESTE_BRANDING.json
+
 ## Bloqueios / como retomar
 - O recibo complementar registra os hashes de dois arquivos Core anteriores à análise, mas não vincula os oito arquivos dos runtimes ao snapshot analisado. A lista histórica está truncada e os testes são agregados. — escopo R10 e dependência P07; retomar quando Localizar lista detalhada e snapshot histórico com identidade verificável; reconciliar os 29 grupos e seus testes.. Evidência: Data Doc/GOAL_003_MODULAR_V4/P06_RETOMADA_EVIDENCE.json
