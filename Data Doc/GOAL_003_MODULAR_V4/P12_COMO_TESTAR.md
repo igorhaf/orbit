@@ -1,43 +1,76 @@
 # P12 — Como testar ou checar
-Estado declarado: parcial
+Estado declarado: validado
 Relatório: Data Doc/GOAL_003_MODULAR_V4/P12_RELATORIO.md
 Não confundir instruções de teste com execução observada. Usar apenas ambiente/escopo autorizado.
 
-## 1. Consultar OAM operacional sem efeitos externos
+## 1. Confirmar correlação OAM dos gateways
 - Modo: cli
 - Local/comando/rota: raiz do monorepo; node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 24
 - Critérios: R18
 - Pré-condições:
-  - Acesso local autorizado ao OAM e bootstrap do ator disponível.
-  - Consulta limitada a dados de observabilidade; não iniciar processos ou alterar configuração externa.
+  - Bootstrap autorizado para leitura OAM.
+  - Ter executado a leitura signed Forge probe ou existir tráfego gateway recente; não iniciar túnel.
 
 Passos:
 1. Executar `node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 24`.
-2. Conferir status e latência das quatro fontes, número de conexões instrumentadas/observadas e amostras por componente.
-3. Tratar zero amostras como ausência de observação, sem inferir saúde ou indisponibilidade.
+2. Conferir produto, componente, eventos, falhas, knownDurations e averageDurationMs para `workspace_gateway` e `forge_gateway`.
+3. Interpretar o 404 da leitura com UUID inexistente como rejeição esperada e transporte respondente, sem afirmar leitura de run real.
 
-**Esperado:** Fontes, amostras e status/latência/falhas de gateways e Cloudflared correlacionados com origem; lacunas identificadas explicitamente.
-**Observado:** Consulta disponível; quatro fontes responderam (1678/767/591/504 ms), nove relações instrumentadas, zero conexões e zero observações de componente. Estado operacional dos gateways e Cloudflared não comprovado.
-**Estado:** blocked
+**Esperado:** Amostras atuais dos dois gateways atribuídas à origem, com status/falha e duração; conexões persistentes permanecem distintas.
+**Observado:** 2026-12-24 16:11:58 UTC: Forge workspace_gateway 3 eventos/0 falhas/média 92 ms; Workspace forge_gateway 2 eventos/2 falhas esperadas/média 597 ms; 5 métricas/eventos totais, 0 conexões persistentes.
+**Estado:** pass
 **Evidência:** Data Doc/GOAL_003_MODULAR_V4/P12_EVIDENCE.json
 
-## 2. Rodar fixtures focais existentes
-- Modo: fixture
-- Local/comando/rota: forge/app; cloudflare-tunnel.spec.ts e execution.integration.spec.ts
+## 2. Gerar uma amostra assinada read-only de forge_gateway
+- Modo: cli
+- Local/comando/rota: raiz do monorepo; `node tools/orbit/p12-gateway-probe.mjs --confirm-read-only`
 - Critérios: R18
 - Pré-condições:
-  - Dependências locais Forge instaladas.
-  - Fixture PostgreSQL isolada com configuração válida; nenhum banco de produto ou serviço real deve ser alterado.
+  - Workspace ROOT verificado, projeto mapeado e gateway Forge configurado.
+  - A chamada cria nonce anti-replay e recibo OAM; usa UUID sintético inexistente, sem ler conteúdo ou criar run.
 
 Passos:
-1. Executar `cd forge/app && TSX_TSCONFIG_PATH=apps/api/tsconfig.json node --import tsx --test --test-concurrency=1 apps/api/src/cloudflare-tunnel/cloudflare-tunnel.spec.ts apps/api/src/execution/execution.integration.spec.ts`.
-2. Separar fixtures sintéticas de Cloudflared de qualquer evidência de saúde operacional.
-3. Se falhar na conexão PostgreSQL, corrigir apenas o setup isolado e repetir esta suíte focal.
+1. Executar `node tools/orbit/p12-gateway-probe.mjs --confirm-read-only`.
+2. Conferir somente componente, HTTP status e indicação de UUID sintético inexistente.
+3. Executar a consulta OAM da etapa anterior após o flush do coletor.
 
-**Esperado:** Fixtures determinísticas aprovadas; caso PostgreSQL conectado ao cluster temporário e encerrado sem afetar bancos de produto.
-**Observado:** 24 aprovados, 4 ignorados, 1 falha de conexão SCRAM porque a senha do cliente não era string; duração 65137 ms.
-**Estado:** blocked
+**Esperado:** Uma resposta 404 esperada para o recurso sintético e um recibo OAM forge_gateway; nenhum run ou conteúdo de usuário alterado/lido.
+**Observado:** HTTP 404 esperado; conteúdo descartado, run não criado; OAM agregado registra 2 eventos do componente forge_gateway com origem Workspace.
+**Estado:** pass
 **Evidência:** Data Doc/GOAL_003_MODULAR_V4/P12_EVIDENCE.json
 
-## Bloqueios / como retomar
-- The authenticated OAM query returns zero component observations and zero observed connections for the 24-hour interval; local preflight is not a probe of these components. The focused PostgreSQL integration fixture cannot connect because the configured password value is missing or non-string. — escopo R18 gateway and Cloudflared operational correlation; PostgreSQL-backed focused integration case; retomar quando When an authorized, current, read-only OAM sample for forge_gateway/workspace_gateway/cloudflare_ready is available with source and status/latency/failure fields, and the isolated test PostgreSQL setup supplies a textual password, rerun only the OAM query and focused fixture command. Do not start a tunnel or mutate DNS.. Evidência: Data Doc/GOAL_003_MODULAR_V4/P12_EVIDENCE.json
+## 3. Conferir estado real de Cloudflared
+- Modo: cli
+- Local/comando/rota: raiz do monorepo; `node tools/orbit/cli.mjs preflight --state --live-health` e `pgrep -x cloudflared`
+- Critérios: R18
+- Pré-condições:
+  - Bootstrap local read-only disponível.
+  - Não habilitar plugin nem iniciar processo.
+
+Passos:
+1. Executar preflight autenticado local.
+2. Verificar ciclo de vida do `cloudflare-tunnel` em Forge.
+3. Executar busca read-only por processo `cloudflared`.
+
+**Esperado:** Estado explicitamente desativado/ausente classificado como N/A; nenhuma inferência de readiness.
+**Observado:** Forge plugin instalado, enabled=false e configuredEnabled=false; processo ausente. Workspace/Gastro/Rumo não têm o plugin instalado.
+**Estado:** pass
+**Evidência:** Data Doc/GOAL_003_MODULAR_V4/P12_EVIDENCE.json
+
+## 4. Rodar fixtures e typecheck focais
+- Modo: fixture
+- Local/comando/rota: forge/app; cloudflare-tunnel.spec.ts e execution.integration.spec.ts; API tsconfig
+- Critérios: R18
+- Pré-condições:
+  - Dependências Forge existentes.
+  - PostgreSQL temporário isolado em socket Unix e segredo sintético apenas no processo.
+
+Passos:
+1. Executar a suíte focal com o cluster temporário e variáveis sintéticas conforme o recibo.
+2. Executar `./forge/app/apps/api/node_modules/.bin/tsc -p ./forge/app/apps/api/tsconfig.json --noEmit`.
+3. Encerrar o PostgreSQL temporário; não iniciar Cloudflared.
+
+**Esperado:** Fixtures e TypeScript sem falhas, incluindo recibo synthetic workspace_gateway.
+**Observado:** 40 aprovados, 0 falhas, 1 ignorado; typecheck --noEmit passou.
+**Estado:** pass
+**Evidência:** Data Doc/GOAL_003_MODULAR_V4/P12_EVIDENCE.json

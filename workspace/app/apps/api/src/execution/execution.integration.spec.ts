@@ -21,7 +21,7 @@ import {canExecuteCodeLocally} from './runtime-code-policy';
 import {PluginRegistry} from './registries';
 import {defineAction,defineCapability,definePlugin} from '../plugins/sdk';
 import {createBoardFixture} from '../test-support/board-fixture';
-import {callForgeRunGateway} from './forge-run-service-client';
+import {callForgeRunGateway,callWorkspaceGateway} from './forge-run-service-client';
 import {AccessService} from '../access/access';
 import {readDevelopmentSnapshot,writeCardFacet} from '../plugins/card-facet-store';
 import {prepareKnowledgeCandidates} from './knowledge-host';
@@ -32,21 +32,23 @@ import type {executionDecision} from './execution-decision';
 import type {RecoveryAttempt,RecoveryDiagnostic} from './execution-recovery';
 
 test('gateway assina as operações remotas mesmo com transporte simulado',async()=>{
-  const keys=['ORBIT_FORGE_CODEX_SECRET','ORBIT_FORGE_CODEX_ORIGIN','ORBIT_ENV','ORBIT_FORGE_CODEX_LOOPBACK_HTTP'] as const;
+  const keys=['ORBIT_FORGE_CODEX_SECRET','ORBIT_FORGE_CODEX_ORIGIN','ORBIT_FORGE_CODEX_LOOPBACK_HTTP','ORBIT_WORKSPACE_CODEX_ORIGIN','ORBIT_WORKSPACE_CODEX_LOOPBACK_HTTP','ORBIT_ENV'] as const;
   const previous=Object.fromEntries(keys.map(key=>[key,process.env[key]]));const originalFetch=globalThis.fetch;
   const secret='synthetic-gateway-secret-for-testing-only';const operations:string[]=[];const observations:import('../plugins/integration-observation').IntegrationObservation[]=[];const bodies:number[]=[];
   try{
-    process.env.ORBIT_FORGE_CODEX_SECRET=secret;process.env.ORBIT_FORGE_CODEX_ORIGIN='http://127.0.0.1:12345';process.env.ORBIT_ENV='development';process.env.ORBIT_FORGE_CODEX_LOOPBACK_HTTP='1';
+    process.env.ORBIT_FORGE_CODEX_SECRET=secret;process.env.ORBIT_FORGE_CODEX_ORIGIN='http://127.0.0.1:12345';process.env.ORBIT_ENV='development';process.env.ORBIT_FORGE_CODEX_LOOPBACK_HTTP='1';process.env.ORBIT_WORKSPACE_CODEX_ORIGIN='http://127.0.0.1:12346';process.env.ORBIT_WORKSPACE_CODEX_LOOPBACK_HTTP='1';
     globalThis.fetch=async input=>{
       assert.ok(input instanceof Request);const body=await input.text(),headers=input.headers,url=new URL(input.url);
       bodies.push(Buffer.byteLength(body));const digest=createHash('sha256').update(body).digest('hex');
-      const signature=createHmac('sha256',secret).update(['orbit-service-v1','POST',url.pathname,headers.get('x-orbit-audience'),headers.get('x-orbit-expires'),headers.get('x-orbit-nonce'),headers.get('x-orbit-request-id'),digest].join('\n')).digest('hex');
-      assert.equal(headers.get('x-orbit-signature'),signature);assert.equal(headers.get('x-orbit-audience'),'orbit-forge-codex');
-      operations.push((JSON.parse(body) as {operation:string}).operation);
+      const audience=headers.get('x-orbit-audience');const signature=createHmac('sha256',secret).update(['orbit-service-v1','POST',url.pathname,audience,headers.get('x-orbit-expires'),headers.get('x-orbit-nonce'),headers.get('x-orbit-request-id'),digest].join('\n')).digest('hex');
+      assert.equal(headers.get('x-orbit-signature'),signature);assert.ok(['orbit-forge-codex','orbit-workspace-forge-run'].includes(String(audience)));
+      operations.push(`${audience}:${(JSON.parse(body) as {operation:string}).operation}`);
       return new Response(JSON.stringify({id:'synthetic',status:'cancelled'}),{status:200,headers:{'content-type':'application/json'}});
     };
     await callForgeRunGateway({operation:'run_enqueue',actorId:'synthetic'},event=>observations.push(event));await callForgeRunGateway({operation:'run_cancel',sourceRunId:'synthetic'},event=>observations.push(event));
-    assert.deepEqual(operations,['run_enqueue','run_cancel']);assert.deepEqual(observations.map(o=>o.requestBytes),bodies);assert(observations.every(o=>o.component==='forge_gateway'&&o.statusCode===200&&!o.failed));assert.doesNotMatch(JSON.stringify(observations),/synthetic|signature|127\.0\.0\.1/);
+    await callForgeRunGateway({operation:'gateway_health',actorEmail:'fixture@example.invalid'},event=>observations.push(event));
+    await callWorkspaceGateway({operation:'gateway_health',actorEmail:'fixture@example.invalid'},5_000,event=>observations.push(event));
+    assert.deepEqual(operations,['orbit-forge-codex:run_enqueue','orbit-forge-codex:run_cancel','orbit-forge-codex:gateway_health','orbit-workspace-forge-run:gateway_health']);assert.deepEqual(observations.map(o=>o.requestBytes),bodies);assert.deepEqual(observations.map(o=>o.component),['forge_gateway','forge_gateway','forge_gateway','workspace_gateway']);assert(observations.every(o=>o.statusCode===200&&!o.failed));assert.doesNotMatch(JSON.stringify(observations),/synthetic|signature|127\.0\.0\.1/);
   }finally{globalThis.fetch=originalFetch;for(const key of keys){if(previous[key]===undefined)delete process.env[key];else process.env[key]=previous[key]}}
 });
 

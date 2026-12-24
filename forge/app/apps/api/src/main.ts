@@ -1127,7 +1127,7 @@ async function bootstrap() {
           }
           const sourceRequest={actorEmail:request.actorEmail,...request.filters};
           const products=(filters.product?[filters.product]:['workspace','rumo','gastro-oceanica'] as const).filter(product=>filters.component!=='validation'&&(!isComponentEvidenceComponent(filters.component)||componentEvidenceSupportsProduct(filters.component,product)));
-          const sources=Promise.all(products.map(async product=>[product,await observeProductSourceRead(()=>product==='workspace'?callWorkspaceGateway({...sourceRequest,operation:'observability_read'},5_000):readProductObservability(product,sourceRequest))] as const));
+          const sources=Promise.all(products.map(async product=>[product,await observeProductSourceRead(()=>product==='workspace'?callWorkspaceGateway({...sourceRequest,operation:'observability_read'},5_000,app.get(INTEGRATION_OBSERVER)):readProductObservability(product,sourceRequest))] as const));
           const [localResult,remoteResults]=await Promise.all([local,sources]);
           return {...mergeProductSnapshots(localResult.snapshot,Object.fromEntries(remoteResults.map(([product,result])=>[product,result.response]))),sourceReadObservations:{...(!filters.product||filters.product==='workspace'?{forge:localResult.observation}:{}),...Object.fromEntries(remoteResults.map(([product,result])=>[product,result.observation]))}};
         }

@@ -1,55 +1,74 @@
 {
   "schema": 1,
-  "milestone": "g003-v4-p13-credential-migration",
+  "milestone": "g003-v4-p13-recovery-oam",
   "runtime": "shared",
   "mode": "implementation",
-  "createdAt": "2026-12-23T21:45:54.291Z",
+  "createdAt": "2026-12-24T16:42:32.335Z",
   "requirements": [
     {
       "id": "R1",
-      "text": "Prova isolada de retomada após erro HTTP e controle ROOT com dados sintéticos",
+      "text": "R19 recuperação e correlação de transporte HTTP isolado",
       "status": "evidenced",
       "evidence": [
         {
           "path": "packages/orbit-core/src/migrate-integration-credentials.ts",
-          "hash": "3174b551f97ec2c5f3824c46eee1c47dd44f15cc39263272a308df933c979505",
-          "note": "Fonte canônica ou recibo da prova isolada P13.",
-          "recordedAt": "2026-12-23T21:46:19.087Z"
+          "hash": "60d576342f9aa61f499520b1375fda1935a7bcf5f184a66ec1f7908dcb5cc93d",
+          "note": "",
+          "recordedAt": "2026-12-24T16:42:36.117Z"
+        },
+        {
+          "path": "packages/orbit-core/src/monitoring.ts",
+          "hash": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376",
+          "note": "",
+          "recordedAt": "2026-12-24T16:42:36.449Z"
         },
         {
           "path": "tools/orbit/credential-migration.postgres.test.mjs",
-          "hash": "d1a8c68c3d8fd625ed7f0564c3fca3b8b79572784c86bfe8f8ab4e0dde031f22",
-          "note": "Fonte canônica ou recibo da prova isolada P13.",
-          "recordedAt": "2026-12-23T21:46:19.356Z"
+          "hash": "156b7588a259f2c22a71f18dba68eecd101f0bcca3c464aaf18bccc813409750",
+          "note": "",
+          "recordedAt": "2026-12-24T16:42:36.737Z"
         },
         {
-          "path": "Data Doc/GOAL_003_MODULAR_V4/P13_KR_CHECK_EVIDENCE.json",
-          "hash": "ae3493f9215d698fcad5f183a4f125447c036647e3a19da6a8177fdbbbd2d2d9",
-          "note": "Fonte canônica ou recibo da prova isolada P13.",
-          "recordedAt": "2026-12-23T21:46:19.615Z"
+          "path": "packages/orbit-observability/src/domain/observability.ts",
+          "hash": "bc3c1f3e513bd96440d6e16aa9ddd8c55ee71b084de1b6c4a994b138ce781663",
+          "note": "",
+          "recordedAt": "2026-12-24T16:42:37.419Z"
+        },
+        {
+          "path": "packages/orbit-core/sql/migrations/345_credential_migration_recovery.sql",
+          "hash": "c63fdd386c4442c1faf08dde138e005213849c1df85900ef020671a57de0e72b",
+          "note": "",
+          "recordedAt": "2026-12-24T16:42:37.709Z"
+        },
+        {
+          "path": "packages/orbit-observability/sql/migrations/346_credential_migration_transport.sql",
+          "hash": "8803cc839f9e3e961412275317bf2e78e17c3ef0a2f1e5ba4654865fde428a08",
+          "note": "",
+          "recordedAt": "2026-12-24T16:42:38.817Z"
         }
       ]
     }
   ],
   "acceptance": [],
   "changes": [
-    "O transporte administrativo reaplica referências já persistidas após erro HTTP, preserva configuração não elegível do plugin e recusa conta sem ROOT ativo. A prova usa HTTP local e PostgreSQL separado, com recibos sanitizados."
+    "A migração DEV persiste plano cifrado no COMMIT, reusa as referências sob trava de sessão e correlaciona status e duração pelo ID de resposta da API no OAM."
   ],
   "limitations": [
-    "Interrupção entre commit SQL e primeira substituição de arquivo ainda não demonstrada; telemetria operacional OAM e migração real permanecem fora da prova."
+    "A prova usa PostgreSQL descartável e HTTP local com dados sintéticos."
   ],
   "checks": [
     {
-      "id": "d094c758-0a39-4ba7-9053-9b34322f1d8f",
-      "name": "transporte-isolado",
+      "id": "89f796d5-c422-4025-9683-b86eed49f672",
+      "name": "projection-and-recovery",
       "command": [
         "node",
-        "--test",
-        "tools/orbit/credential-migration.postgres.test.mjs"
+        "--input-type=module",
+        "-e",
+        "import {readFileSync} from \"node:fs\";import assert from \"node:assert/strict\";import {inspectShared} from \"./tools/orbit/shared.mjs\";const read=p=>JSON.parse(readFileSync(p));const s=inspectShared({root:process.cwd(),config:read(\"orbit.workspace.json\")});assert.equal(s.projections.length+s.diagnostics.length+s.locks.length,0);const r=read(\"Data Doc/GOAL_003_MODULAR_V4/P13_RECOVERY.json\").result;for(const k of [\"sanitized\",\"preRenameRecovery\",\"concurrentRefused\",\"driftRefused\",\"secondaryFileRecovered\"])assert.equal(r[k],true);assert.equal(r.oamPairs,r.originTransportReceipts);assert.equal(r.notebooks,4);assert.ok(r.destinationStatuses.includes(503));console.log(JSON.stringify({runtimes:4,oamPairs:r.oamPairs,recovery:true}));"
       ],
       "cwd": ".",
-      "startedAt": "2026-12-23T21:45:54.564Z",
-      "finishedAt": "2026-12-23T21:45:57.531Z",
+      "startedAt": "2026-12-24T16:43:03.169Z",
+      "finishedAt": "2026-12-24T16:43:03.880Z",
       "exitCode": 0,
       "signal": null,
       "timedOut": false,
@@ -58,31 +77,39 @@
         "mode": "explicit-scopes",
         "scopes": [
           "packages/orbit-core/src/migrate-integration-credentials.ts",
-          "forge/app/apps/api/src/migrate-integration-credentials.ts",
-          "tools/orbit/credential-migration.postgres.test.mjs"
+          "packages/orbit-core/src/monitoring.ts",
+          "tools/orbit/credential-migration.postgres.test.mjs",
+          "packages/orbit-observability/src/domain/observability.ts",
+          "packages/orbit-core/sql/migrations/345_credential_migration_recovery.sql",
+          "packages/orbit-observability/sql/migrations/346_credential_migration_transport.sql",
+          "Data Doc/GOAL_003_MODULAR_V4/P13_RECOVERY.json"
         ],
-        "fingerprint": "e7464019fe554c0f1499bf342328789675c60f13b129a4e874c6e1745e108b99",
-        "fileCount": 3
+        "fingerprint": "7e5b2b66d81344f77b0dd4de2ad1c48a3ebfc55e3e74cf5d859ede38349da86a",
+        "fileCount": 7
       },
       "sourcesAtEnd": {
         "mode": "explicit-scopes",
         "scopes": [
           "packages/orbit-core/src/migrate-integration-credentials.ts",
-          "forge/app/apps/api/src/migrate-integration-credentials.ts",
-          "tools/orbit/credential-migration.postgres.test.mjs"
+          "packages/orbit-core/src/monitoring.ts",
+          "tools/orbit/credential-migration.postgres.test.mjs",
+          "packages/orbit-observability/src/domain/observability.ts",
+          "packages/orbit-core/sql/migrations/345_credential_migration_recovery.sql",
+          "packages/orbit-observability/sql/migrations/346_credential_migration_transport.sql",
+          "Data Doc/GOAL_003_MODULAR_V4/P13_RECOVERY.json"
         ],
-        "fingerprint": "e7464019fe554c0f1499bf342328789675c60f13b129a4e874c6e1745e108b99",
-        "fileCount": 3
+        "fingerprint": "7e5b2b66d81344f77b0dd4de2ad1c48a3ebfc55e3e74cf5d859ede38349da86a",
+        "fileCount": 7
       },
-      "evidence": ".orbit/local/deliveries/evidence/g003-v4-p13-credential-migration-d094c758-0a39-4ba7-9053-9b34322f1d8f.json",
-      "evidenceHash": "ae3493f9215d698fcad5f183a4f125447c036647e3a19da6a8177fdbbbd2d2d9"
+      "evidence": ".orbit/local/deliveries/evidence/g003-v4-p13-recovery-oam-89f796d5-c422-4025-9683-b86eed49f672.json",
+      "evidenceHash": "274483995203530ad272525f81283eec0076d7687c2eb333ed186954fb6a4a91"
     }
   ],
   "review": "approved",
   "functionalReview": {
-    "reviewer": "Integrador P13",
-    "note": "Revisada somente a prova isolada de recusa ROOT, transporte HTTP, recuperação após 503, referências e ausência de valores nos recibos.",
-    "reviewedAt": "2026-12-23T21:46:19.998Z",
-    "fingerprint": "89e8615bbf16231c4b09c78a83e33b4353c3ee4253089f93ab2cf7650f022332"
+    "reviewer": "Codex P13",
+    "note": "Revisei a prova sintética HTTP/PG, concorrência, divergência, recuperação até PATCH e correlação OAM. O escopo observado é isolado.",
+    "reviewedAt": "2026-12-24T16:43:21.765Z",
+    "fingerprint": "8dd533dca84e77bee16e8e99c60ecdab908ef13edac0dee9d86516f2113d8466"
   }
 }

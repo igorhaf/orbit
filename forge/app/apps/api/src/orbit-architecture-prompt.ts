@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 
 export const orbitArchitecturePrompt = `CONTRATO OBRIGATÓRIO DE ARQUITETURA ORBIT (versão 1):
+Quando o mesmo conteúdo de projeto existir em arquivo físico versionado no Git e no banco, o arquivo da revisão autorizada prevalece em todos os campos compartilhados. A regra vale para qualquer artefato, inclusive Goals, Cards, prompts, agentes, skills, regras, roteiros e configurações. Preserve deltas do banco para conciliação. Diante de inconsistência, avise o responsável com origem, revisões, motivo e impacto, suspenda a ação afetada e registre a decisão antes de retomar. Qualquer exceção exige justificativa explícita e rastreável. Preserve permissões, isolamento, revisões e histórico operacional. Aplique o mesmo fluxo na Orbita e no VS Code.
 O inventário entre ambientes usa identidade HMAC read-only para GET /plugins, restrita a loopback e à audiência exata do runtime, sem sessão do usuário; segredo externo ausente falha fechado.
 O projeto Orbit é a referência de arquitetura de quadros e orquestração. Consulte sua implementação atual e o contrato da API antes de criar estruturas. Não invente campos, formulários, estados, componentes ou recursos do produto. Não reproduza interfaces antigas.
 A execução operacional da Orbita é nativa no host; não adicione Docker, Compose, imagens ou arquivos de container aos produtos, scaffolds ou guias atuais.
@@ -66,7 +67,7 @@ const policyHash=(text:string)=>createHash('sha256').update(text,'utf8').digest(
 const fullPolicyHash=policyHash(orbitArchitecturePrompt);
 // A seleção foi revisada contra esta versão integral. Se qualquer regra mudar,
 // a assistência volta automaticamente ao contrato integral até nova revisão.
-const reviewedDocumentPolicyHash='88d650f4ab774ef95563a0316169ea3561ad456f0e802c9260cb237a2c14ef30';
+const reviewedDocumentPolicyHash='c3054e61959bfb4a2cc6fb3c3ad2ff045cfd7bed266f69f3be309a1105a5cbfe';
 const documentPolicyPrefixes=[
   'Conteúdo público obtido por spiders ou navegadores',
   'Use a API autenticada e seu contrato',

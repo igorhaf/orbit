@@ -1,45 +1,105 @@
 {
   "goal": "P12",
-  "capturedAt": "2026-12-23T21:23:02.315Z",
+  "capturedAt": "2026-12-24T16:28:10.249Z",
   "baseline": {
     "branch": "main",
-    "head": "087d90686ce1ba859c0bfa350c5ee1b990e87cee",
-    "workingTreeChangeCountAtHealthRead": 90
+    "head": "9ae491fedc6372ee8f05134cc87bed4eadbba13e",
+    "workingTreeChangeCountAtHealthRead": 58
   },
   "oam": {
     "command": "node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 24",
-    "proofType": "authorized authenticated read-only operational query",
-    "status": "available",
+    "proofType": "authenticated read-only OAM after two signed gateway_health probes",
+    "verifiedAt": "2026-12-24T16:28:10.249Z",
     "windowHours": 24,
+    "status": "available",
     "sources": {
-      "forge": {"status": "available", "readMs": 1678},
-      "workspaceNative": {"status": "available", "readMs": 767},
-      "rumoNative": {"status": "available", "readMs": 591},
-      "gastroNative": {"status": "available", "readMs": 504}
+      "forge": {
+        "status": "available",
+        "readMs": 1002
+      },
+      "workspaceNative": {
+        "status": "available",
+        "readMs": 205
+      },
+      "rumoNative": {
+        "status": "available",
+        "readMs": 177
+      },
+      "gastroNative": {
+        "status": "available",
+        "readMs": 194
+      }
     },
+    "sampleEvents": 12,
+    "metricEvents": 12,
     "instrumentedConnections": 9,
     "observedConnections": 0,
-    "componentObservations": 0,
-    "metricEvents": 0,
-    "interpretation": "As fontes de consulta responderam; a janela não contém amostras de componentes ou conexões. Isso não comprova disponibilidade nem indisponibilidade de gateways ou Cloudflared."
+    "componentObservations": [
+      {
+        "product": "forge",
+        "component": "workspace_gateway",
+        "events": 7,
+        "failures": 1,
+        "knownDurations": 7,
+        "averageDurationMs": 91,
+        "note": "one earlier development probe lacked ROOT email; final health probe returned 200"
+      },
+      {
+        "product": "workspace",
+        "component": "forge_gateway",
+        "events": 5,
+        "failures": 2,
+        "knownDurations": 5,
+        "averageDurationMs": 500,
+        "note": "two earlier controlled synthetic run_read probes returned expected 404; final health probe returned 200"
+      }
+    ],
+    "sourceReadObservations": {
+      "forge": {
+        "elapsedMs": 1002,
+        "status": "received"
+      },
+      "workspace": {
+        "elapsedMs": 205,
+        "status": "received"
+      },
+      "rumo": {
+        "elapsedMs": 177,
+        "status": "received"
+      },
+      "gastro-oceanica": {
+        "elapsedMs": 194,
+        "status": "received"
+      }
+    },
+    "interpretation": "Both gateway directions have real signed gateway_health probes returning HTTP 200. Aggregate historical failures are retained and separately identified; they do not change the final probe results. There are no observed persistent connections, which is distinct from HTTP request receipts."
   },
   "localHealth": {
     "command": "node tools/orbit/cli.mjs preflight --state --live-health",
     "proofType": "authenticated local read-only health preflight",
     "result": "BLOCK",
     "runtimeHealth": "divergent",
-    "runtimeScope": ["dev", "prod", "gastro-oceanica", "rumo"],
+    "runtimeScope": [
+      "dev",
+      "prod",
+      "gastro-oceanica",
+      "rumo"
+    ],
     "apiChecks": "HTTP 200 for four APIs; observed durations 12, 10, 10, and 9 ms",
     "webChecks": "four local web UI checks timed out after 4 s and were unavailable",
     "cloudflaredProcess": "not observed by read-only process lookup",
     "interpretation": "Health preflight is not a gateway/Cloudflared component probe; no live tunnel was started and no endpoint or DNS was changed."
   },
   "focusedFixtures": {
-    "command": "cd forge/app && TSX_TSCONFIG_PATH=apps/api/tsconfig.json node --import tsx --test --test-concurrency=1 apps/api/src/cloudflare-tunnel/cloudflare-tunnel.spec.ts apps/api/src/execution/execution.integration.spec.ts",
-    "proofType": "local deterministic fixtures; no external provider",
-    "result": {"passed": 24, "failed": 1, "skipped": 4, "durationMs": 65137},
-    "failure": "The PostgreSQL integration case failed at connection setup: SCRAM client password must be a string. This is an environment/configuration blocker, not a passing operational check.",
-    "cloudflaredFixtureCoverage": "Cloudflared adapter and process-manager behavior is exercised by synthetic fixtures; it is not evidence of a running tunnel."
+    "command": "cd forge/app && DATABASE_URL=<temporary isolated unix-socket PostgreSQL with textual fixture password> ORBIT_SECRET_KEY=<synthetic per-run value> TSX_TSCONFIG_PATH=apps/api/tsconfig.json timeout 100s node --import tsx --test --test-concurrency=1 apps/api/src/cloudflare-tunnel/cloudflare-tunnel.spec.ts apps/api/src/execution/execution.integration.spec.ts",
+    "proofType": "deterministic fixtures with disposable temporary PostgreSQL; no external provider",
+    "result": {
+      "passed": 40,
+      "failed": 0,
+      "skipped": 1,
+      "durationMs": 12032
+    },
+    "note": "The signed gateway fixture covers gateway_health and workspace_gateway observation. All fixture data are synthetic."
   },
   "historicalEvidence": {
     "path": "Data Doc/GOAL_001_SEMANTIC_GATEWAY_OBSERVATIONS_EVIDENCE.json",
@@ -48,8 +108,98 @@
     "limitation": "Not reused as current operational health evidence."
   },
   "restrictionsObserved": [
-    "No service restart or process launch",
-    "No tunnel opening, DNS mutation, or endpoint publication",
-    "No secrets or raw health receipts copied into this evidence"
+    "No sudo or supplied OS credentials used",
+    "No manual service restart",
+    "No tunnel enablement/start, DNS mutation or endpoint publication",
+    "Both signed health responses expose only health metadata",
+    "Aggregate historical failures preserved with their synthetic-test reason"
+  ],
+  "runtimeHealth": {
+    "capturedAt": "2026-12-24T15:50:15Z",
+    "command": "node tools/orbit/cli.mjs preflight --state --live-health",
+    "aggregateStatus": "divergent",
+    "apisHttp200": {
+      "dev": 11,
+      "prod": 9,
+      "gastro-oceanica": 8,
+      "rumo": 7
+    },
+    "web": {
+      "dev": "HTTP 200 / 550 ms",
+      "gastro-oceanica": "HTTP 200 / 2325 ms",
+      "prod": "unavailable / 4001 ms",
+      "rumo": "unavailable / 4001 ms"
+    },
+    "interpretation": "Runtime /health is distinct from the signed gateway_health responses; Web timeouts do not negate those gateway results."
+  },
+  "gatewayProbe": {
+    "tool": "tools/orbit/p12-gateway-probe.mjs",
+    "command": "node tools/orbit/p12-gateway-probe.mjs --confirm-read-only",
+    "direction": "Workspace → Forge",
+    "operation": "signed run_read",
+    "syntheticMissingRun": true,
+    "httpStatus": 404,
+    "expected": "Resource not found for synthetic UUID; gateway route responds; OAM records measured status/failure/origin.",
+    "effects": "Anti-replay nonce and bounded OAM receipt only; no run created, no response content read, no card/run content changed."
+  },
+  "codeChange": {
+    "files": [
+      "forge/app/apps/api/src/main.ts",
+      "forge/app/apps/api/src/plugins/codex-ide/codex-ide.controller.ts",
+      "forge/app/apps/api/src/execution/execution.integration.spec.ts",
+      "workspace/app/apps/api/src/main.ts",
+      "tools/orbit/p12-gateway-probe.mjs"
+    ],
+    "change": "Add authenticated read-only gateway_health operations to Forge and Workspace; Forge response also reports current cloudflare plugin-enabled boolean. Pass INTEGRATION_OBSERVER to Forge OAM workspace reads. Add signed transport fixture and a bounded CLI probe for both directions."
+  },
+  "cloudflared": {
+    "runtime": "Forge dev",
+    "pluginInstalled": true,
+    "enabled": false,
+    "configuredEnabled": false,
+    "processObserved": false,
+    "status": "disabled",
+    "readiness": "not_applicable_no_active_tunnel",
+    "observedVia": "Forge gateway_health response plus authenticated lifecycle preflight and read-only process lookup",
+    "interpretation": "No active tunnel is configured. The probe reports disabled explicitly; it does not infer healthy readiness or start a tunnel."
+  },
+  "typecheck": {
+    "command": "./forge/app/apps/api/node_modules/.bin/tsc -p ./forge/app/apps/api/tsconfig.json --noEmit",
+    "result": "pass"
+  },
+  "gatewayHealthProbes": {
+    "tool": "tools/orbit/p12-gateway-probe.mjs",
+    "command": "node tools/orbit/p12-gateway-probe.mjs --confirm-read-only",
+    "proofType": "two authenticated signed runtime health calls with monitoring.read; response restricted to health metadata",
+    "results": [
+      {
+        "component": "forge_gateway",
+        "origin": "workspace",
+        "httpStatus": 200,
+        "status": "available",
+        "observedAt": "2026-12-24T16:28:02.544Z",
+        "cloudflareTunnelEnabled": false
+      },
+      {
+        "component": "workspace_gateway",
+        "origin": "forge",
+        "httpStatus": 200,
+        "status": "available",
+        "observedAt": "2026-12-24T16:28:02.759Z"
+      }
+    ],
+    "effects": "Two anti-replay nonces and two bounded OAM receipts; no run or card mutation, no user content returned. No network destination outside configured signed service origins."
+  },
+  "typechecks": [
+    {
+      "runtime": "forge",
+      "command": "./forge/app/apps/api/node_modules/.bin/tsc -p ./forge/app/apps/api/tsconfig.json --noEmit",
+      "result": "pass"
+    },
+    {
+      "runtime": "workspace",
+      "command": "./workspace/app/node_modules/.bin/tsc -p ./workspace/app/apps/api/tsconfig.json --noEmit",
+      "result": "pass"
+    }
   ]
 }

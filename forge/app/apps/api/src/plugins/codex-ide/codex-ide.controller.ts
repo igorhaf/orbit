@@ -276,6 +276,13 @@ export class CodexIdeService implements OnModuleDestroy{
   if(runOperation){payload={...payload,actorId:await resolveForgeRunActor(this.db,sourceActorId,sourceActorEmail)};delete payload.actorEmail;}
   else if(Object.hasOwn(payload,'actorEmail')){const actorEmail=payload.actorEmail;if(typeof actorEmail!=='string')fail('Identidade inválida.');const actor=await this.access.accountByEmail(actorEmail);payload={...payload,actorId:actor.id};delete payload.actorEmail;}
   const {actorId, projectId, operation, sessionId, text}=payload;
+  if(operation==='gateway_health'){
+   if(Object.keys(payload).some(key=>!['actorId','operation'].includes(key)))fail('Operação inválida.');
+   if(typeof actorId!=='string'||!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(actorId))fail('Identidade inválida.');
+   await this.access.account(actorId);
+   await this.access.require(actorId,'monitoring.read');
+   return {schema:'orbit-gateway-health/1',component:'forge_gateway',status:'available',runtime:orbitContextRuntime,cloudflareTunnelEnabled:this.plugins.isEnabled('cloudflare-tunnel'),observedAt:new Date().toISOString()};
+  }
   if(operation==='reconciliation_models'){
    if(Object.keys(payload).some(key=>!['actorId','operation'].includes(key)))fail('Operação inválida.');
    if(typeof actorId!=='string'||!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(actorId))fail('Identidade inválida.');

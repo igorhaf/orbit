@@ -88198,3 +88198,11 @@ P08 • R12 e R13 validados em fixtures locais. A execução fornece o UUID de o
 ## Retomada P11 — recuperação do coletor
 
 P11 • R17 validado em fixture local com SQLite e PostgreSQL temporários. 1 PASS, 0 falhas. 2.048 entradas, fila de 1.024, 768 persistidas, 256 sem confirmação e 1.024 descartadas. Cinco relatórios únicos, três inválidos. Sem checkpoint durável, total desconhecido. Ver [relatório](GOAL_003_MODULAR_V4/P11_RELATORIO.md).
+
+## Retomada P12 — gateways e Cloudflared
+
+R18 validado. Foram implementados probes dedicados, assinados e read-only em Forge/Workspace; ambos retornam 200 e os recibos OAM incluem origem, duração e falha. A leitura OAM Workspace em Forge também passou a usar IntegrationObserver. Cloudflare Tunnel informa disabled e ausência de processo sem inferir readiness. Suíte focal 40/0/1 e typechecks dos dois runtimes passaram. Ver `GOAL_003_MODULAR_V4/P12_RELATORIO.md` e `P12_EVIDENCE.json`.
+
+### 2026-12-24 — P13 · R19 validado em ambiente isolado
+
+A migração DEV mantém plano criptografado no banco e trava de sessão até confirmar arquivos e PATCH. A repetição após COMMIT e antes do primeiro rename preservou quatro cadernos. Concorrência e configuração divergente foram recusadas. OAM correlacionou 20 pares sanitizados por UUID, com a falha 503 e a recuperação. Prova HTTP/PostgreSQL local com credenciais sintéticas. Core 1.19.325 e Observabilidade 1.0.73 passaram Forge → Core. A cobertura operacional de §42 segue parcial. Ver [relatório](GOAL_003_MODULAR_V4/P13_RELATORIO.md), [evidências](GOAL_003_MODULAR_V4/P13_EVIDENCE.json) e [checagem](GOAL_003_MODULAR_V4/P13_COMO_TESTAR.md). Baseline main/9ae491fe.

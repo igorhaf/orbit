@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.322",
+      "version": "1.19.325",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -2181,6 +2181,10 @@
           ]
         },
         {
+          "source": "sql/migrations/345_credential_migration_recovery.sql",
+          "target": "apps/api/sql/migrations/345_credential_migration_recovery.sql"
+        },
+        {
           "source": "sql/migrations/330_trello_sync.sql",
           "target": "apps/api/sql/migrations/330_trello_sync.sql",
           "runtimes": [
@@ -4046,7 +4050,7 @@
     {
       "id": "@orbit/observability-source",
       "path": "packages/orbit-observability",
-      "version": "1.0.72",
+      "version": "1.0.73",
       "files": [
         {
           "source": "src/contract.ts",
@@ -4169,6 +4173,10 @@
         {
           "source": "sql/migrations/343_webhook_operation_correlation.sql",
           "target": "apps/api/sql/migrations/343_webhook_operation_correlation.sql"
+        },
+        {
+          "source": "sql/migrations/346_credential_migration_transport.sql",
+          "target": "apps/api/sql/migrations/346_credential_migration_transport.sql"
         },
         {
           "source": "sql/migrations/344_gateway_run_correlation.sql",

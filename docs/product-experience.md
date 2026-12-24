@@ -172,6 +172,12 @@ Escritas das filas card_runs e card_ai_runs usam o coordenador físico do Orbit 
 
 Worktrees por execução são opt-in do host e pertencem ao Core, com run/card/revisão/projeto/workspace e commit-base verificáveis. Solicitar isolamento nunca autoriza fallback para o checkout original, cópia de árvore suja, commit, integração ou descarte automático. Preserve resultados e evidências fora da árvore de origem; sucesso do executor não aprova integração. Mantenha common-dir serializado até haver prova isolada de separação segura, não retome sessão de outra worktree e bloqueie actions/checks externos sem autoridade homologada. Worktree não é sandbox universal nem versão integral do contexto. Consulte docs/implementacao-arquitetural/03B-WORKTREES-ISOLADAS-POR-EXECUCAO.md. A experiência deve distinguir execução, resultado preservado, espera por resposta, reconciliação, quarentena e integração ainda não realizada.
 
+## Precedência dos arquivos do projeto
+
+Quando o mesmo conteúdo de projeto existir em arquivo físico versionado no Git e no banco, o arquivo da revisão autorizada prevalece em todos os campos compartilhados. A regra vale para qualquer artefato, inclusive Goals, Cards, prompts, agentes, skills, regras, roteiros e configurações. Preserve deltas do banco para conciliação. Diante de inconsistência, avise o responsável com origem, revisões, motivo e impacto, suspenda a ação afetada e registre a decisão antes de retomar. Qualquer exceção exige justificativa explícita e rastreável. Preserve permissões, isolamento, revisões e histórico operacional. Aplique o mesmo fluxo na Orbita e no VS Code.
+
+Na leitura e na retomada, identifique projeto, ambiente, ID estável, caminho autorizado, commit, hash e revisão da última conciliação. Uma diferença de data por si só mantém a precedência do arquivo. Se houver mudanças concorrentes, exiba a diferença permitida e preserve cada revisão. Um aviso identifica o item afetado, a ação suspensa e como corrigir a fonte ou registrar uma exceção. Confira de novo a revisão antes de aplicar o resultado pela API. A autorização continua sob controle do host.
+
 ## Contexto versionado por execução
 
 As regras desta seção e das seções Context Compiler, Context Bridge, recuperação lexical e Discovery Journal aplicam-se somente a execuções em produtos com IA habilitada. Core mantém contratos e mecanismos reutilizáveis, sem montá-los automaticamente em todos os runtimes. Produtos sem IA não inicializam endpoints, workers, índices, embeddings, memória/RAG ou caches de contexto.

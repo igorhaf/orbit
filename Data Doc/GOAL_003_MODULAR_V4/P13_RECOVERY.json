@@ -1,0 +1,53 @@
+{
+  "command": "node --test tools/orbit/credential-migration.postgres.test.mjs",
+  "result": {
+    "notebooks": 4,
+    "preRenameRecovery": true,
+    "concurrentRefused": true,
+    "driftRefused": true,
+    "oamPairs": 20,
+    "initialInterruption": 503,
+    "denials": [
+      401,
+      403
+    ],
+    "nonRootCommandRefused": true,
+    "retries": 2,
+    "secondaryFileRecovered": true,
+    "nonSecretFieldPreserved": true,
+    "originTransportReceipts": 20,
+    "destinationStatuses": [
+      401,
+      403,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      503,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "auditActions": [
+      "access.denied",
+      "vault.credential.resolved",
+      "root.request.attempt"
+    ],
+    "sanitized": true
+  },
+  "measurement": "wall=5.62 maxrssKiB=149600 status=0",
+  "node": "v22.22.1",
+  "postgres": "PostgreSQL 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)"
+}

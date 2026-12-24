@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "credential-migration-recovery",
+  "revision": 2,
+  "previousDigest": "99a23b4f3bd75f54be6225cec4a0474fe47e1a7a074395b1cc958c1f9d6dbe89",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-24T16:43:25.704Z",
+  "contentHash": "f0aceefe07f3dd4571cc0f780d3e38d29df6fdb305dd75cac6774ca9b04b8764",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g003-v4-p13-recovery-oam",
+    "mode": "implementation",
+    "reviewFingerprint": "8dd533dca84e77bee16e8e99c60ecdab908ef13edac0dee9d86516f2113d8466",
+    "reviewedAt": "2026-12-24T16:43:21.765Z",
+    "reviewerHash": "215cc96d0aadeda64219e22f50f28f7f7116ec4392484781298b5022227a0fec",
+    "reviewNoteHash": "de755e08b39e9058c9db181a7d6c667065c1fa1b808a1ff2e502cf52ac04be08",
+    "requirementsHash": "39ab91f9c0567b1b1a06d45b9e9095d29fe0bc2908beeb77f2b7aaa9562d6f4c",
+    "acceptanceHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "limitationsHash": "b910eaeb8ba967518192139ea1a92f36eb50af1aed739d02f2dc7c40fb43df21",
+    "checks": [
+      {
+        "id": "89f796d5-c422-4025-9683-b86eed49f672",
+        "evidenceHash": "274483995203530ad272525f81283eec0076d7687c2eb333ed186954fb6a4a91",
+        "executedAt": "2026-12-24T16:43:03.880Z",
+        "sourceFingerprint": "7e5b2b66d81344f77b0dd4de2ad1c48a3ebfc55e3e74cf5d859ede38349da86a",
+        "status": "passed"
+      }
+    ],
+    "commit": "9ae491fedc6372ee8f05134cc87bed4eadbba13e",
+    "dirtySources": true
+  },
+  "baseline": {
+    "path": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_BASELINE_ARCHITECTURE_OPERATIONS.json",
+    "hash": "3571bc9b6a28847ffad9b59c35273987544eef8a24f16dbcfdb364fefc706bd5",
+    "runtime": "all-explicit",
+    "commit": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
+    "capturedAt": "2026-12-18T09:41:26.052Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/sql/migrations/345_credential_migration_recovery.sql",
+      "hash": "c63fdd386c4442c1faf08dde138e005213849c1df85900ef020671a57de0e72b",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/migrate-integration-credentials.ts",
+      "hash": "60d576342f9aa61f499520b1375fda1935a7bcf5f184a66ec1f7908dcb5cc93d",
+      "previousHash": "0bdb9e760424020670532fdeed8a9666aa1e5bc58e0637da57699332d43d3b37",
+      "change": "changed",
+      "contract": true
+    },
+    {
+      "path": "packages/orbit-core/src/monitoring.ts",
+      "hash": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376",
+      "previousHash": "8c439dd63c042733dbb261b4664347bbc9a04c42bda2c93c7d1396b888bd8dc1",
+      "change": "changed",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/sql/migrations/346_credential_migration_transport.sql",
+      "hash": "8803cc839f9e3e961412275317bf2e78e17c3ef0a2f1e5ba4654865fde428a08",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/domain/observability.ts",
+      "hash": "bc3c1f3e513bd96440d6e16aa9ddd8c55ee71b084de1b6c4a994b138ce781663",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/credential-migration.postgres.test.mjs",
+      "hash": "156b7588a259f2c22a71f18dba68eecd101f0bcca3c464aaf18bccc813409750",
+      "previousHash": null,
+      "change": "added-to-inventory",
+      "contract": false
+    }
+  ],
+  "context": [],
+  "statements": [
+    "A migração DEV persiste plano cifrado no COMMIT, reusa as referências sob trava de sessão e correlaciona status e duração pelo ID de resposta da API no OAM."
+  ],
+  "digest": "a4148ad6e2d58ca86c86f45fc1184a987490ad323e211f3888f2c0d8b99ca3c3"
+}

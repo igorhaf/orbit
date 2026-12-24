@@ -1335,6 +1335,12 @@ async function bootstrap() {
     },
     dispatch:async payload=>{
       if(payload.operation==='architecture_run_owner')return architectureRunOwner(app.get(Db),app.get(AccessService),payload);
+      if(payload.operation==='gateway_health'){
+        if(Object.keys(payload).some(key=>!['operation','actorEmail'].includes(key))||typeof payload.actorEmail!=='string')throw new HttpException('Solicitação inválida.',400);
+        const access=app.get(AccessService),actor=await access.accountByEmail(payload.actorEmail);
+        await access.require(actor.id,'monitoring.read');
+        return {schema:'orbit-gateway-health/1',component:'workspace_gateway',status:'available',runtime:orbitContextRuntime,observedAt:new Date().toISOString()};
+      }
       if(payload.operation==='observability_read'){
         const request=parseProductObservabilityRequest(payload);
         if(!request)throw new HttpException('Solicitação inválida.',400);

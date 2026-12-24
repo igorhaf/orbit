@@ -1,6 +1,6 @@
 {
   "name": "@orbit/observability-source",
-  "version": "1.0.72",
+  "version": "1.0.73",
   "private": true,
   "description": "Optional read-only product telemetry adapters for the Forge OAM.",
   "files": [
@@ -131,6 +131,10 @@
       {
         "source": "sql/migrations/343_webhook_operation_correlation.sql",
         "target": "apps/api/sql/migrations/343_webhook_operation_correlation.sql"
+      },
+      {
+        "source": "sql/migrations/346_credential_migration_transport.sql",
+        "target": "apps/api/sql/migrations/346_credential_migration_transport.sql"
       },
       {
         "source": "sql/migrations/344_gateway_run_correlation.sql",

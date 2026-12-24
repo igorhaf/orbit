@@ -1,8 +1,8 @@
 {
-  "record": "Data Doc/Knowledge Records/shared/credential-migration-recovery/99a23b4f3bd75f54be6225cec4a0474fe47e1a7a074395b1cc958c1f9d6dbe89.json",
-  "digest": "99a23b4f3bd75f54be6225cec4a0474fe47e1a7a074395b1cc958c1f9d6dbe89",
-  "revision": 1,
-  "checkHash": "ae3493f9215d698fcad5f183a4f125447c036647e3a19da6a8177fdbbbd2d2d9",
+  "record": "Data Doc/Knowledge Records/shared/credential-migration-recovery/a4148ad6e2d58ca86c86f45fc1184a987490ad323e211f3888f2c0d8b99ca3c3.json",
+  "digest": "a4148ad6e2d58ca86c86f45fc1184a987490ad323e211f3888f2c0d8b99ca3c3",
+  "revision": 2,
+  "checkHash": "274483995203530ad272525f81283eec0076d7687c2eb333ed186954fb6a4a91",
   "reviewStatus": "approved",
-  "scope": "Prova isolada revisada, sem homologação operacional."
+  "scope": "A prova usa PostgreSQL descartável e HTTP local com dados sintéticos."
 }

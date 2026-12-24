@@ -9,6 +9,9 @@ agents:
   - forge-reviewer
   - developer
   - qa
+  - orbita-validator
+  - orbita-ux
+  - orbita-business
 agent_resolution:
   rules:
     - agent: forge-reviewer

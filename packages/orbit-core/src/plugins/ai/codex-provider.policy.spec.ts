@@ -196,7 +196,7 @@ test('assistance applies stage budgets before dispatch and records cumulative ob
 
 test('document assistance selects only reviewed policy for the explicit Rumo scope',()=>{
   const selected=assistanceArchitecturePolicy('rumo',true,'product-document');
-  assert.equal(selected.sourceSha256,'88d650f4ab774ef95563a0316169ea3561ad456f0e802c9260cb237a2c14ef30','Review the product policy when the canonical contract changes.');
+  assert.equal(selected.sourceSha256,'c3054e61959bfb4a2cc6fb3c3ad2ff045cfd7bed266f69f3be309a1105a5cbfe','Review the product policy when the canonical contract changes.');
   assert.match(selected.text,/Preserve MCP vazio no modo isolado, em produtos assistivos/);
   assert.equal(selected.kind,'product-document');
   assert.ok(selected.deliveredBytes<selected.fullBytes);

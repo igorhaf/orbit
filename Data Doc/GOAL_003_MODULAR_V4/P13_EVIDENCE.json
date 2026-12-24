@@ -1,53 +1,75 @@
 {
   "goal": "P13",
-  "capturedAt": "2026-12-23T21:49:08.471571+00:00",
+  "capturedAt": "2026-12-24T16:46:34.942757+00:00",
   "baseline": {
     "branch": "main",
-    "commit": "34465b70f768a45314308c44d98db01dde21d111",
-    "sourceSha256": "0bdb9e760424020670532fdeed8a9666aa1e5bc58e0637da57699332d43d3b37",
-    "workingTreeAtStart": "clean"
+    "commit": "9ae491fedc6372ee8f05134cc87bed4eadbba13e",
+    "workingTreeAtStart": "dirty; P12 e alterações anteriores preservadas"
   },
   "sourceHashes": {
-    "packages/orbit-core/src/migrate-integration-credentials.ts": "3174b551f97ec2c5f3824c46eee1c47dd44f15cc39263272a308df933c979505",
-    "tools/orbit/credential-migration.postgres.test.mjs": "d1a8c68c3d8fd625ed7f0564c3fca3b8b79572784c86bfe8f8ab4e0dde031f22",
-    "packages/orbit-core/src/credential-store.ts": "3d68c3cd9dd106261c1e918247658a7232a334051150db3aa95ed3d30601af30",
-    "packages/orbit-core/src/plugins/integration-observation.ts": "648e0f8fcee45c458576776abc98d005a8d3889aeadd9182f78df66bb6060407",
-    "packages/orbit-core/src/env-settings.ts": "13b43379d18d73f3735d37a074b9a37217117e53cf3fa1888655ca7194ecc003",
+    "forge/app/apps/api/sql/migrations/345_credential_migration_recovery.sql": "c63fdd386c4442c1faf08dde138e005213849c1df85900ef020671a57de0e72b",
+    "forge/app/apps/api/sql/migrations/346_credential_migration_transport.sql": "8803cc839f9e3e961412275317bf2e78e17c3ef0a2f1e5ba4654865fde428a08",
+    "forge/app/apps/api/src/domain/observability.ts": "bc3c1f3e513bd96440d6e16aa9ddd8c55ee71b084de1b6c4a994b138ce781663",
+    "forge/app/apps/api/src/execution/execution.integration.spec.ts": "3c2a88c6af15ab3a3178cb928563f47be91387a1e862dbb7284989384d84d6f0",
+    "forge/app/apps/api/src/migrate-integration-credentials.ts": "60d576342f9aa61f499520b1375fda1935a7bcf5f184a66ec1f7908dcb5cc93d",
+    "forge/app/apps/api/src/monitoring.ts": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376",
+    "forge/app/orbit.shared-lock.json": "d966e6fd238517e921ddcfb592cb6d8f8e2ebca981265b7f32e98ae02c0f15da",
+    "orbit.workspace.json": "0aa079048bfbe8188b2fc720fac706a87f09e28061213887e6ba401dd3b82380",
+    "packages/orbit-core/package.json": "7648465314a72d2b3d1c0ab230233d48413efd4e346da56f46b25db4a8c47166",
+    "packages/orbit-core/scaffold/product-manifest.json": "a80511d5e1a98b81f7b8e1130de0cb43ebca687d554b0f7255b2b60d21e755e5",
+    "packages/orbit-core/sql/migrations/345_credential_migration_recovery.sql": "c63fdd386c4442c1faf08dde138e005213849c1df85900ef020671a57de0e72b",
     "packages/orbit-core/src/api/access.guard.ts": "856ea0731bc473b3819cad16bd9731aece6012b82637badbb47aa75558165e03",
     "packages/orbit-core/src/application/environment-settings.ts": "773d8d0a085e6f5cbe5935c7c4b1f6e005dff123fca4b64e30a9152cf4710a6f",
+    "packages/orbit-core/src/credential-store.ts": "3d68c3cd9dd106261c1e918247658a7232a334051150db3aa95ed3d30601af30",
+    "packages/orbit-core/src/env-settings.ts": "13b43379d18d73f3735d37a074b9a37217117e53cf3fa1888655ca7194ecc003",
+    "packages/orbit-core/src/execution/execution.integration.spec.ts": "3c2a88c6af15ab3a3178cb928563f47be91387a1e862dbb7284989384d84d6f0",
     "packages/orbit-core/src/infrastructure/environment-settings-store.ts": "b2d76b669612d0dd9e3ba56e7a2b9dca4fb86435f190c6bc98255df2d926e907",
-    "packages/orbit-core/package.json": "8551420d0dd8cbf58dc6c408456ebdae2f8dc2570515c07792cc7edf76fdcee1",
-    "packages/orbit-core/scaffold/product-manifest.json": "fb1197741c6a7fa56daf6f5908f0a4ad1e8341ecf9cb45b36c7c601cbfd4599c",
-    "orbit.workspace.json": "6a558821d8dd82e2f8380343009b6cbd5420b694e9d3f47370f91e4fa478ea9c",
-    "forge/app/apps/api/src/migrate-integration-credentials.ts": "3174b551f97ec2c5f3824c46eee1c47dd44f15cc39263272a308df933c979505",
-    "forge/app/orbit.shared-lock.json": "1a77dd974ab860ef6b29f099223e8e889fec39302b9c89a73aacf56e6c98477f",
-    "workspace/app/apps/api/src/migrate-integration-credentials.ts": "3174b551f97ec2c5f3824c46eee1c47dd44f15cc39263272a308df933c979505",
-    "workspace/app/orbit.shared-lock.json": "e180f8bda7adc7c1329ac010ecdcb35746546881610ec88ca53137e59d8daa0b",
-    "products/rumo/app/apps/api/src/migrate-integration-credentials.ts": "3174b551f97ec2c5f3824c46eee1c47dd44f15cc39263272a308df933c979505",
-    "products/rumo/app/orbit.shared-lock.json": "6f2431c9781dbaedf8033d79ad3814f5edf70e7fa9be871f2142112438b50f7d",
-    "products/gastro-oceanica/app/apps/api/src/migrate-integration-credentials.ts": "3174b551f97ec2c5f3824c46eee1c47dd44f15cc39263272a308df933c979505",
-    "products/gastro-oceanica/app/orbit.shared-lock.json": "fa8393311141c6a931a4299853686868435ae8fe694da162a327bbdb909aaff1"
+    "packages/orbit-core/src/migrate-integration-credentials.ts": "60d576342f9aa61f499520b1375fda1935a7bcf5f184a66ec1f7908dcb5cc93d",
+    "packages/orbit-core/src/monitoring.ts": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376",
+    "packages/orbit-core/src/plugins/integration-observation.ts": "cec5963e4acb8b3a37d55800d97024d55090c6681c3c4d8773c7f7f06004ca88",
+    "packages/orbit-observability/package.json": "f3d323e3d8cd1fdfecd3359afcc41a2a6234bc5e32973ca30b36e2c397e238ec",
+    "packages/orbit-observability/sql/migrations/346_credential_migration_transport.sql": "8803cc839f9e3e961412275317bf2e78e17c3ef0a2f1e5ba4654865fde428a08",
+    "packages/orbit-observability/src/domain/observability.ts": "bc3c1f3e513bd96440d6e16aa9ddd8c55ee71b084de1b6c4a994b138ce781663",
+    "products/gastro-oceanica/app/apps/api/sql/migrations/345_credential_migration_recovery.sql": "c63fdd386c4442c1faf08dde138e005213849c1df85900ef020671a57de0e72b",
+    "products/gastro-oceanica/app/apps/api/sql/migrations/346_credential_migration_transport.sql": "8803cc839f9e3e961412275317bf2e78e17c3ef0a2f1e5ba4654865fde428a08",
+    "products/gastro-oceanica/app/apps/api/src/domain/observability.ts": "bc3c1f3e513bd96440d6e16aa9ddd8c55ee71b084de1b6c4a994b138ce781663",
+    "products/gastro-oceanica/app/apps/api/src/execution/execution.integration.spec.ts": "3c2a88c6af15ab3a3178cb928563f47be91387a1e862dbb7284989384d84d6f0",
+    "products/gastro-oceanica/app/apps/api/src/migrate-integration-credentials.ts": "60d576342f9aa61f499520b1375fda1935a7bcf5f184a66ec1f7908dcb5cc93d",
+    "products/gastro-oceanica/app/apps/api/src/monitoring.ts": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376",
+    "products/gastro-oceanica/app/orbit.shared-lock.json": "06a3bf27af48712f3e1f1c421144d8fe7b839fbc8dbf76a39e0c4574817cf211",
+    "products/rumo/app/apps/api/sql/migrations/345_credential_migration_recovery.sql": "c63fdd386c4442c1faf08dde138e005213849c1df85900ef020671a57de0e72b",
+    "products/rumo/app/apps/api/sql/migrations/346_credential_migration_transport.sql": "8803cc839f9e3e961412275317bf2e78e17c3ef0a2f1e5ba4654865fde428a08",
+    "products/rumo/app/apps/api/src/domain/observability.ts": "bc3c1f3e513bd96440d6e16aa9ddd8c55ee71b084de1b6c4a994b138ce781663",
+    "products/rumo/app/apps/api/src/execution/execution.integration.spec.ts": "3c2a88c6af15ab3a3178cb928563f47be91387a1e862dbb7284989384d84d6f0",
+    "products/rumo/app/apps/api/src/migrate-integration-credentials.ts": "60d576342f9aa61f499520b1375fda1935a7bcf5f184a66ec1f7908dcb5cc93d",
+    "products/rumo/app/apps/api/src/monitoring.ts": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376",
+    "products/rumo/app/orbit.shared-lock.json": "7e02b177c24d783089cfc21764a018fb13597ed012d06a2b2b4c8ad10fde0db2",
+    "tools/orbit/credential-migration.postgres.test.mjs": "156b7588a259f2c22a71f18dba68eecd101f0bcca3c464aaf18bccc813409750",
+    "workspace/app/apps/api/sql/migrations/345_credential_migration_recovery.sql": "c63fdd386c4442c1faf08dde138e005213849c1df85900ef020671a57de0e72b",
+    "workspace/app/apps/api/sql/migrations/346_credential_migration_transport.sql": "8803cc839f9e3e961412275317bf2e78e17c3ef0a2f1e5ba4654865fde428a08",
+    "workspace/app/apps/api/src/domain/observability.ts": "bc3c1f3e513bd96440d6e16aa9ddd8c55ee71b084de1b6c4a994b138ce781663",
+    "workspace/app/apps/api/src/execution/execution.integration.spec.ts": "3c2a88c6af15ab3a3178cb928563f47be91387a1e862dbb7284989384d84d6f0",
+    "workspace/app/apps/api/src/migrate-integration-credentials.ts": "60d576342f9aa61f499520b1375fda1935a7bcf5f184a66ec1f7908dcb5cc93d",
+    "workspace/app/apps/api/src/monitoring.ts": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376",
+    "workspace/app/orbit.shared-lock.json": "ce32979ee067264e467c95ca9b01dbed5a580af677e24b91743eec3ae4717314"
   },
   "declaredVersions": {
-    "core": "1.19.321",
-    "observability": "1.0.71"
+    "core": "1.19.325",
+    "observability": "1.0.73"
   },
   "tests": {
-    "baselineFailure": {
-      "command": "node --test tools/orbit/credential-migration.postgres.test.mjs",
-      "exitCode": 1,
-      "reason": "Interrupted PATCH persisted references but repeat did not apply them to runtime."
-    },
     "fixture": {
       "command": "node --test tools/orbit/credential-migration.postgres.test.mjs",
-      "proofType": "fixture with real command, real access and settings adapters, HTTP loopback and isolated PostgreSQL",
+      "proofType": "HTTP loopback, PostgreSQL privado, controller, guard, cofre, middleware e coletor reais. Catálogo, segredos e interrupções sintéticos.",
       "exitCode": 0,
       "passed": 1,
       "failed": 0,
-      "startedAt": "2026-12-23T21:45:54.564Z",
-      "finishedAt": "2026-12-23T21:45:57.531Z",
       "summary": {
         "notebooks": 4,
+        "preRenameRecovery": true,
+        "concurrentRefused": true,
+        "driftRefused": true,
+        "oamPairs": 20,
         "initialInterruption": 503,
         "denials": [
           401,
@@ -57,10 +79,16 @@
         "retries": 2,
         "secondaryFileRecovered": true,
         "nonSecretFieldPreserved": true,
-        "originTransportReceipts": 14,
+        "originTransportReceipts": 20,
         "destinationStatuses": [
           401,
           403,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
           200,
           200,
           200,
@@ -83,46 +111,34 @@
         ],
         "sanitized": true
       },
-      "receipt": "Data Doc/GOAL_003_MODULAR_V4/P13_KR_CHECK_EVIDENCE.json",
-      "receiptSha256": "ae3493f9215d698fcad5f183a4f125447c036647e3a19da6a8177fdbbbd2d2d9",
-      "databaseIsolation": "Private UNIX socket, listen_addresses empty, data_directory checked, synthetic environment and temporary files. Fixture mounted real controller and guard; no deployed service involved.",
+      "receipt": "Data Doc/GOAL_003_MODULAR_V4/P13_RECOVERY.json",
+      "receiptSha256": "04668406fbe4b5999c2658a715fe30c5becec9b8f91d21be0a72b4ffe57ef19f",
       "limits": [
-        "Fault injected in test HTTP mount before first PATCH. Destination access audit is actual adapter persistence in isolated DB; status/latency recorded by fixture middleware.",
-        "Encrypted backup read back with synthetic key; no actual production backup or provider.",
-        "Measured request/response body sizes are withheld (null).",
-        "No evidence of recovery before primary file replacement after COMMIT; no claim of all crash/concurrency paths."
+        "A falha é injetada na primeira substituição e no primeiro PATCH. A prova não cobre perda física do disco nem uso operacional."
       ]
     },
     "sharedCheck": {
       "command": "node tools/orbit/cli.mjs shared check",
-      "ok": true
+      "ok": true,
+      "runtimes": 4
     },
     "typechecks": [
       {
-        "app": "forge/app",
+        "app": "forge",
         "exitCode": 0,
-        "durationMs": 23192,
-        "output": ""
+        "seconds": 3.35
       },
       {
-        "app": "workspace/app",
+        "app": "workspace",
         "exitCode": 0,
-        "durationMs": 18084,
-        "output": ""
+        "seconds": 11.59
       },
       {
-        "app": "products/rumo/app",
+        "app": "rumo",
         "exitCode": 0,
-        "durationMs": 41116,
-        "output": ""
+        "seconds": 32.2
       }
     ],
-    "gateFirstAttempt": {
-      "command": "node tools/orbit/cli.mjs core verify --run",
-      "exitCode": 1,
-      "commandsPassed": 7,
-      "reason": "core-input-changed (test fixture updated during gate); no approval receipt."
-    },
     "gateFinal": {
       "command": "node tools/orbit/cli.mjs core verify --run",
       "exitCode": 0,
@@ -168,7 +184,7 @@
         "passed": 607,
         "failed": 0,
         "skipped": 4,
-        "durationMs": 77424
+        "durationMs": 105149
       },
       "scaffoldTests": {
         "passed": 9,
@@ -177,10 +193,10 @@
       "receipt": {
         "format": 1,
         "status": "passed",
-        "timestamp": "2026-12-23T21:49:04.216Z",
-        "fingerprint": "419dcc94c81689c7d118c2ed3c9a3755340e606920605039901b1ff09e1811f7",
+        "timestamp": "2026-12-24T16:43:38.626Z",
+        "fingerprint": "167ad095fcea4d926fe44e352080b7900902f1008074cdc8304dbb3c67c09fdb",
         "versions": {
-          "core": "1.19.321",
+          "core": "1.19.325",
           "ui": "1.5.1",
           "coreApi": {
             "version": "1.0.1",
@@ -188,10 +204,11 @@
             "releaseFormat": 1
           }
         },
-        "commitBase": "34465b70f768a45314308c44d98db01dde21d111"
+        "commitBase": "9ae491fedc6372ee8f05134cc87bed4eadbba13e"
       },
       "receiptPath": ".orbit/validations/core-latest.json",
-      "receiptSha256": "f54fc37b99887593a9ac3959c7318ce6f274bdae11b563035dceab6983de329e"
+      "receiptSha256": "140d27677d1a054af6bfe809849fe6b06562942fcb2473d7e51b06c2b55f8ed9",
+      "measurement": "wall=169.38 maxrssKiB=760944 status=0"
     }
   },
   "dsr": {
@@ -249,25 +266,33 @@
   "knowledge": {
     "impactSummary": {
       "selected": 0,
-      "current": 0,
-      "stale": 0,
+      "current": 2,
+      "stale": 18,
       "missing": 0,
-      "requiresReview": 0
+      "requiresReview": 19
     },
     "reviewPlanSummary": {
-      "current": 15,
-      "stale": 15,
-      "sourceReferences": 32,
-      "uniqueReviewGroups": 10,
-      "avoidedRepeatedSourceReviews": 22,
+      "current": 8,
+      "stale": 23,
+      "sourceReferences": 100,
+      "uniqueReviewGroups": 25,
+      "avoidedRepeatedSourceReviews": 75,
       "unavailableGroups": 0
     },
     "recordReceipt": "Data Doc/GOAL_003_MODULAR_V4/P13_KR_RECEIPT.json",
     "baselineUsed": "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_BASELINE_ARCHITECTURE_OPERATIONS.json",
-    "historicalBaselineSourceMatchesHead": true
+    "revision": 2
   },
-  "remaining": [
-    "Durable state spanning committed vault references and initial file replacement; verify interruption before first rename and retry without duplicates.",
-    "Destination native transport status/latency and origin receipts are not published in OAM; no real migration authorized."
-  ]
+  "remaining": [],
+  "historical": {
+    "baseline": {
+      "branch": "main",
+      "commit": "34465b70f768a45314308c44d98db01dde21d111",
+      "sourceSha256": "0bdb9e760424020670532fdeed8a9666aa1e5bc58e0637da57699332d43d3b37",
+      "workingTreeAtStart": "clean"
+    },
+    "previousStatus": "parcial",
+    "previousEvidence": "git show 9ae491fe:Data Doc/GOAL_003_MODULAR_V4/P13_EVIDENCE.json",
+    "priorKR": "Data Doc/GOAL_003_MODULAR_V4/P13_KR_RECEIPT.json @ 9ae491fe"
+  }
 }

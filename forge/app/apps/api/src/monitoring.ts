@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { Body, Controller, Get, HttpException, Inject, Injectable, Optional, Param, Put, Req } from '@nestjs/common';
 import type { NextFunction, Request, Response } from 'express';
+import {INTEGRATION_OBSERVER, type IntegrationObserver} from './plugins/integration-observation';
 import { Db } from './db';
 import type { AccessRequest } from './access/access';
 import { AccessService } from './access/access';
@@ -26,7 +27,8 @@ export class MonitoringService {
   private readonly requests = new Map<string, Aggregate>();
   private readonly maxSeries = 250;
 
-  constructor(@Inject(Db) private readonly db: Db,@Optional() @Inject(PluginRegistry) private readonly plugins?:PluginRegistry) {}
+  constructor(@Inject(Db) private readonly db: Db,@Optional() @Inject(PluginRegistry) private readonly plugins?:PluginRegistry,
+    @Optional() @Inject(INTEGRATION_OBSERVER) private readonly integrationObserver?:IntegrationObserver) {}
 
   private alertProfile(input: Record<string, unknown>) {
     const allowed = ['enabled', 'minimum_requests', 'failure_rate_percent', 'route_latency_ms', 'queue_failures', 'backup_failures', 'outbound_mail_failures'];
@@ -78,6 +80,22 @@ export class MonitoringService {
     const started = process.hrtime.bigint();
     res.setHeader('X-Orbit-Request-ID', requestId);
     res.locals.orbitRequestId = requestId;
+    // Only a server-generated ID crosses the boundary. The marker grants no permissions.
+    if (this.integrationObserver && req.headers?.['x-orbit-credential-migration'] === '1' &&
+        (req.method === 'GET' && req.path === '/plugins' ||
+         (req.method === 'GET' || req.method === 'PATCH') && /^\/settings\/environment(?:\/plugins\/[^/]+)?$/.test(req.path))) {
+      const method = req.method as 'GET' | 'PATCH';
+      const finish = () => {
+        const statusCode = res.writableFinished ? res.statusCode : null;
+        this.integrationObserver?.({
+          id: requestId, component: 'credential_migration_api', method, attempt: 1,
+          observedAt: new Date().toISOString(), durationMs: Math.round(Number(process.hrtime.bigint() - started) / 1e6),
+          statusCode, failed: statusCode === null || statusCode < 200 || statusCode >= 300,
+          requestBytes: null, responseBytes: null,
+        });
+      };
+      res.once('close', finish);
+    }
     res.once('finish', () => {
       const route = typeof req.route?.path === 'string' && req.route.path.startsWith('/') ? req.route.path : 'unmatched';
       const key = `${String(req.method || 'UNKNOWN').slice(0, 12)} ${String(route).slice(0, 180)}`;

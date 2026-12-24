@@ -34,14 +34,14 @@ export function normalizeRuntimeResources(value:unknown):RuntimeResourceSample|n
   const io=row.io!==undefined?normalizeRuntimeIo(row.io):null;if(row.io!==undefined&&!io)return null;
   return {source:'node-api-process',observedAt:row.observedAt,rssBytes:Number(row.rssBytes),heapUsedBytes:Number(row.heapUsedBytes),heapTotalBytes:Number(row.heapTotalBytes),externalBytes:Number(row.externalBytes),cpuUserMicros:Number(row.cpuUserMicros),cpuSystemMicros:Number(row.cpuSystemMicros),uptimeSeconds:Number(row.uptimeSeconds),...(io?{io}:{})};
 }
-const observedIntegrationComponents=['trello','olx_official','rumo_finance','google_calendar','google_authorization','microsoft_graph','spider','olx_https','olx_browser','olx_session','olx_session_check','dropbox','github','gmail','outlook_mail','webhooks','google_drive','github_actions','gitlab_ci','bamboo','alexa_certificate','meta_whatsapp','usda_fooddata','embedding_local','embedding_openai','forge_gateway','workspace_gateway','cloudflare_ready','integration_collector'] as const;
+const observedIntegrationComponents=['trello','olx_official','rumo_finance','google_calendar','google_authorization','microsoft_graph','spider','olx_https','olx_browser','olx_session','olx_session_check','dropbox','github','gmail','outlook_mail','webhooks','google_drive','github_actions','gitlab_ci','bamboo','alexa_certificate','meta_whatsapp','usda_fooddata','embedding_local','embedding_openai','forge_gateway','workspace_gateway','cloudflare_ready','credential_migration','credential_migration_api','integration_collector'] as const;
 const sharedIntegrationProducts=['forge','workspace','rumo','gastro-oceanica'] as const;
 const integrationProducts:Record<typeof observedIntegrationComponents[number],readonly string[]>={
   trello:['forge','rumo'],olx_official:['rumo'],rumo_finance:['rumo'],
   google_calendar:sharedIntegrationProducts,google_authorization:sharedIntegrationProducts,microsoft_graph:sharedIntegrationProducts,
   spider:['forge'],olx_https:['rumo'],olx_browser:['rumo'],olx_session:['rumo'],olx_session_check:['rumo'],
   dropbox:sharedIntegrationProducts,github:sharedIntegrationProducts,gmail:sharedIntegrationProducts,outlook_mail:sharedIntegrationProducts,
-  webhooks:sharedIntegrationProducts,google_drive:sharedIntegrationProducts,github_actions:sharedIntegrationProducts,gitlab_ci:sharedIntegrationProducts,bamboo:sharedIntegrationProducts,
+  credential_migration:sharedIntegrationProducts,credential_migration_api:sharedIntegrationProducts,webhooks:sharedIntegrationProducts,google_drive:sharedIntegrationProducts,github_actions:sharedIntegrationProducts,gitlab_ci:sharedIntegrationProducts,bamboo:sharedIntegrationProducts,
   alexa_certificate:sharedIntegrationProducts,meta_whatsapp:['forge','workspace','rumo'],usda_fooddata:['rumo'],
   embedding_local:sharedIntegrationProducts,embedding_openai:sharedIntegrationProducts,forge_gateway:sharedIntegrationProducts,workspace_gateway:sharedIntegrationProducts,
   cloudflare_ready:sharedIntegrationProducts,integration_collector:sharedIntegrationProducts,

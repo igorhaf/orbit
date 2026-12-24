@@ -1,0 +1,472 @@
+{
+  "schema": "orbita.validator/1",
+  "version": "1.3.1",
+  "operatorAuth": {
+    "role": "ROOT",
+    "scope": "each-authorized-runtime",
+    "emailRef": "ORBIT_BOOTSTRAP_ROOT_EMAIL",
+    "passwordRef": "ORBIT_BOOTSTRAP_ROOT_PASSWORD",
+    "session": "per-runtime",
+    "onUnavailable": "block-affected"
+  },
+  "historySource": "data/cards/orbita/AUD-000/history.json",
+  "blockPolicy": {
+    "implementation": "kit",
+    "beforeEveryStep": "node tools/orbit/validator-kit.mjs --card ID --expected HASH_KIT --step HASH_HISTORICO",
+    "recordEvent": "node tools/orbit/validator-kit.mjs --expected HASH_KIT --record-event HASH_HISTORICO",
+    "blockedExitCode": 2,
+    "causes": [
+      "decisao-pendente",
+      "inconsistencia",
+      "codigo",
+      "regra-de-negocio",
+      "colisao",
+      "goal-interrompido"
+    ],
+    "events": [
+      "bloqueio",
+      "resolucao",
+      "retomada"
+    ],
+    "scope": "affected-and-dependents",
+    "resume": "explicit-after-revalidation"
+  },
+  "project": "orbita",
+  "authority": "git",
+  "knowledgeSource": "data/knowledge/orbita/AUD-000.md",
+  "onInconsistency": "notify-and-block-affected",
+  "id": "AUD-000",
+  "title": "Da demanda à primeira versão estável da Orbita",
+  "trigger": "manual",
+  "executor": "forge",
+  "knowledge": "orbita-validator",
+  "rule": "orbita-validator",
+  "skill": "orbita-validator",
+  "prompt": "Coordene a auditoria integral da Orbita. Leia a definição física versionada da jornada e confira as revisões autorizadas no Workspace, valide o kit e apresente o grafo com impactos. Concilie primeiro o histórico de bloqueios e apresente Cards impedidos com causas, responsável e caminho de retomada. Percorra as jornadas elegíveis uma vez por conjunto de entradas válido. Para cada ação, reúna só o contexto permitido, confira dependências e vincule o resultado ao Card de origem. Abra correções pela própria Orbita, retome pelo registro da execução e consolide o aceite por feature. Encerre com o dossiê da versão estável e o roteiro técnico e de negócios. Aplique a política de acesso por produto desde o inventário. Nesta fase o Workspace opera exclusivamente com a conta ROOT. Exija RBAC efetivo e bases sintéticas coerentes já populadas no Rumo e na Gastro Oceânica antes do aceite de cada produto.",
+  "profiles": {
+    "inventario": {
+      "agent": "orbita-validator",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "role": "Inventário e integração"
+    },
+    "engenharia": {
+      "agent": "developer",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "role": "Engenharia e contratos",
+      "skill": "implement-feature"
+    },
+    "visual": {
+      "agent": "orbita-ux",
+      "model": "gpt-6.1-terra",
+      "effort": "high",
+      "role": "UX/UI e acessibilidade",
+      "skill": "orbita-validator"
+    },
+    "revisao": {
+      "agent": "qa",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "role": "Revisão por evidência",
+      "skill": "review-code"
+    },
+    "negocios": {
+      "agent": "orbita-business",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "role": "Análise de negócios"
+    },
+    "script": {
+      "role": "Automação determinística",
+      "model": null,
+      "agent": null,
+      "commands": [
+        "npm run orbit -- reverse-inventory",
+        "npm run orbit -- catalog"
+      ]
+    }
+  },
+  "goals": [
+    {
+      "id": "AUD-010",
+      "title": "Inventário integral e kit",
+      "dependsOn": [
+        "AUD-070-C01"
+      ],
+      "cards": [
+        {
+          "id": "AUD-010-C01",
+          "title": "Descobrir as features",
+          "profile": "inventario",
+          "automation": "script",
+          "prompt": "Execute os comandos do perfil script no Forge autorizado e concilie os relatórios com ambientes registrados, catálogo funcional, plugins, rotas, eventos, comandos, jobs e papéis. Indexe cada fonte uma vez por revisão e invalide consumidores por impacto. Consulte accessByProduct. Separe estrutura disponível e operação vigente. Conte contas ativas e cobertura de dados sintéticos por papel e produto pelos canais autorizados, usando apenas IDs de teste e contagens.",
+          "accept": "Matriz produto × feature × superfície × papel, com origem e divergências. Inclua Core como faixa de validação, fluxos sem tela e integrações."
+        },
+        {
+          "id": "AUD-010-C02",
+          "title": "Conciliar recursos",
+          "profile": "inventario",
+          "prompt": "Cruze o kit pessoal autorizado, os recursos dos projetos e os criados na Orbita. Resolva aliases por identidade, conteúdo e contrato. Classifique agentes, skills, prompts, modelos, scripts, plugins, MCPs e ferramentas.",
+          "accept": "Catálogo por projeto, categoria, dono, origem, versão, compatibilidade, escopo, dependências e consumidor. Demonstre um conflito bloqueado e uma composição válida.",
+          "dependsOn": [
+            "AUD-010-C01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AUD-020",
+      "title": "Da entrevista à execução de uma jornada",
+      "dependsOn": [
+        "AUD-010"
+      ],
+      "cards": [
+        {
+          "id": "AUD-020-C01",
+          "title": "Compor o Goal",
+          "profile": "engenharia",
+          "prompt": "Agrupe Cards por feature e dependências. Exiba impacto, contexto mínimo e perfil resolvido por passo. Converta subtarefas em sub-Cards vinculados, com sub-Goals para entregas com aceite próprio. Verifique disparo pelo Card e retomada. Para conteúdo compartilhado, use o arquivo físico versionado como fonte principal. Sinalize inconsistências antes de aplicar alterações.",
+          "accept": "Uma jornada agrega vários Cards com critérios por origem. Ciclo e revisão obsoleta bloqueiam a ação afetada. Repetir o disparo preserva a identidade."
+        },
+        {
+          "id": "AUD-020-C02",
+          "title": "Entrevistar sobre uma alteração",
+          "profile": "visual",
+          "prompt": "Peça mudança de prazo na entrevista do Card. Compare antes e depois. Exercite rejeição, aprovação, clique repetido, edição concorrente e acesso ao histórico antigo.",
+          "accept": "A pessoa vê Goal, sub-Goals, Cards e prompts. Só a aprovação autorizada cria uma revisão. Conflito preserva o texto humano e pede nova decisão. Mantenha os comentários antigos consultáveis. Aplique a edição pela fonte física quando versionada. Confirme a revisão antes do despacho técnico separado.",
+          "dependsOn": [
+            "AUD-020-C01"
+          ]
+        },
+        {
+          "id": "AUD-020-C03",
+          "title": "Mostrar bloqueios, decisões e retomadas no Card e no histórico JSON",
+          "profile": "engenharia",
+          "prompt": "Implemente ou reconcilie o registro por impedimento na Orbita. Reproduza decisão pendente, divergência de fonte, erro de código, regra de negócio conflitante, colisão de escrita e interrupção do Goal. Mostre o motivo no Card, na fila e na entrevista com a IA. Reabra a mesma jornada pela outra interface e compare a trilha JSON. Exercite dois motivos simultâneos, repetição de evento, revisão obsoleta e um fluxo independente.",
+          "accept": "A pessoa identifica causa, origem direta ou herdada, impacto, responsável, decisão solicitada, último passo seguro e condição de retomada. Cada evento tem ID e recibo. Uma causa resolvida preserva as demais. Só a retomada autorizada e revalidada libera a ação. Histórico por Card conserva todas as tentativas. A prova inclui cancelamento, queda do executor, conflito de revisão e regressão pelos dois canais.",
+          "dependsOn": [
+            "AUD-020-C01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AUD-030",
+      "title": "Oficina Clara, assistência técnica de bicicletas",
+      "dependsOn": [
+        "AUD-010"
+      ],
+      "cards": [
+        {
+          "id": "AUD-030-C01",
+          "title": "Definir o piloto",
+          "profile": "negocios",
+          "prompt": "Para a Oficina Clara, SaaS de assistência de bicicletas com dados sintéticos, cubra recepção da bicicleta, registro do problema, orçamento, agenda, reparo e retirada. Relacione cadastro, permissões, ordens de serviço, anexos, agenda, avisos e relatório às capacidades reais. Liste regras de recusa e casos exclusivos dos demais produtos.",
+          "accept": "Cada regra tem origem, ator e resultado esperado. Capacidades específicas dos demais produtos têm jornadas próprias. Peças e pagamentos só entram com requisito comprovado."
+        },
+        {
+          "id": "AUD-030-C02",
+          "title": "Montar a oficina pela Orbita",
+          "profile": "engenharia",
+          "prompt": "Use cadastro autenticado do Workspace, Loja e instalação física pelo Forge. Oriente a navegação pela ordem de serviço. Exercite recepção, mecânica e gestão com contas sintéticas isoladas.",
+          "accept": "Registre origem da base e dependências. Verifique permissões entre Grupos, isolamento do banco, simulação ROOT somente leitura para cada papel inclusive novos e escrita por papel real.",
+          "dependsOn": [
+            "AUD-030-C01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AUD-040",
+      "title": "Roteiro editável e evidências",
+      "dependsOn": [
+        "AUD-010",
+        "AUD-020"
+      ],
+      "cards": [
+        {
+          "id": "AUD-040-C01",
+          "title": "Preparar Playwright",
+          "profile": "engenharia",
+          "prompt": "Controle relógio, idioma, viewport, dados e seletores. Versione o roteiro editável com modo determinístico ou assistido e resultado esperado. Ligue a execução ao botão Executar teste.",
+          "accept": "Salvar apenas versiona. Duas repetições equivalentes reproduzem o resultado funcional. Registre falha, limpeza e repetição. Identifique decisões variáveis."
+        },
+        {
+          "id": "AUD-040-C02",
+          "title": "Revisar a escolha de mídia",
+          "profile": "visual",
+          "prompt": "Use Executar teste com imagem, vídeo, ambos e nenhum. Confira teclado, foco, progresso, erro, cancelamento, celular e desktop.",
+          "accept": "Cada execução entrega exatamente a mídia escolhida e resultados por passo mesmo sem captura. Arquivos sintéticos segregados por jornada e tentativa.",
+          "dependsOn": [
+            "AUD-040-C01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AUD-050",
+      "title": "Engenharia reversa e regressão por feature",
+      "dependsOn": [
+        "AUD-030",
+        "AUD-040",
+        "AUD-060",
+        "AUD-080-C03"
+      ],
+      "cards": [
+        {
+          "id": "AUD-050-C01",
+          "title": "Seguir o fluxo por dentro",
+          "profile": "engenharia",
+          "prompt": "Para cada entrada da matriz, reúna Cards de uma feature em uma jornada. Percorra a regra da tela ou evento até a API e persistência autorizada. Compare intenção, execução e documentação. Inclua negação, repetição, concorrência e falha. Para cada demanda distinta use a identidade projeto/feature, critérios, escopo, dependências e versões do roteiro. Priorize o próprio produto para correções e registre a justificativa de cada intervenção estruturante. Antes de cada linha, confira o critério de acesso do respectivo produto. Se houver bloqueio, mantenha a lacuna no Card correspondente e continue as superfícies independentes.",
+          "accept": "Cada linha traz regra, esperado, observado e resultado. Abra ou reconcilie o Card de cada falha comprovada pela Orbita. Ligue correção e regressão à origem e aos dependentes."
+        },
+        {
+          "id": "AUD-050-C02",
+          "title": "Examinar cada página",
+          "profile": "visual",
+          "prompt": "Visite as rotas por perfil com Playwright. Confira navegação, modais, contraste, recortes, foco, acessibilidade e estados vazio, carregando, sucesso e erro. Repita após correção em condições equivalentes.",
+          "accept": "Matriz de desktop e celular por rota e papel. Relacione diferença funcional ou estética, severidade, mídia escolhida e comportamento antes e depois. Ambiente indisponível tem lacuna própria.",
+          "dependsOn": [
+            "AUD-050-C01"
+          ]
+        },
+        {
+          "id": "AUD-050-C03",
+          "title": "Workspace · operar somente com ROOT nesta fase",
+          "profile": "engenharia",
+          "prompt": "Confirme no Workspace um único usuário operacional habilitado, o ROOT. Valide entrada, quadro, demanda e encaminhamento ao Forge com esse ator. Preserve a estrutura de Grupos, membros, permissões e vínculos de ambiente já aplicada. Adie uso compartilhado, convites e ativação de colaboradores. Em ambiente isolado, confira recusa de acesso por uma identidade sem autorização na interface, na API e na retomada. Registre conflito se encontrar outra conta ativa e preserve os dados para conciliação.",
+          "accept": "Há exatamente uma conta humana operacional habilitada no Workspace e ela é ROOT. Cada operação conserva esse ator. A API recusa a identidade não autorizada, inclusive por acesso direto. Grupos e vínculos existentes continuam íntegros. A prova distingue contas reais, personas sem login e identidades técnicas. Cada dependência de colaboração fica classificada como fora desta fase."
+        },
+        {
+          "id": "AUD-050-C04",
+          "title": "Rumo · comprovar RBAC e dados sintéticos por papel",
+          "profile": "engenharia",
+          "prompt": "Confira no banco isolado do Rumo, pela API autorizada, os papéis vigentes, as permissões efetivas e a população sintética. Use dois Grupos de teste e uma entrega com quadro, listas, Cards em estados diferentes, responsáveis, etiquetas e prazos coerentes. Exercite leitura, edição e administração conforme o catálogo. Confira por papel as telas, as requisições diretas e os vínculos de propriedade. Use o fluxo da Orbita para corrigir dados ausentes ou desalinhados.",
+          "accept": "Todos os papéis globais do Rumo, inclusive os adicionados por plugins ou posteriormente, dispõem de cenário sintético coerente. Exiba os registros permitidos, negue as operações fora do papel e prove isolamento entre Grupos. ROOT simula em leitura, gravação usa ator sintético autorizado em DEV isolado. Reaplicar a carga preserva IDs e contagens. Ausência de prova bloqueia o aceite do Rumo."
+        },
+        {
+          "id": "AUD-050-C05",
+          "title": "Gastro Oceânica · comprovar RBAC e dados sintéticos por papel e unidade",
+          "profile": "engenharia",
+          "prompt": "Confira o catálogo e os privilégios efetivos da Gastro Oceânica. Valide a população sintética vinculando unidade, equipe, profissional, paciente fictício, agenda, atendimento e prontuário versionado. Confira na UI e na API acesso aos dados, ações e campos por papel, unidade e vínculo com o registro de origem. Reproduza tentativa de acesso a outra unidade e a prontuário fora do escopo. Concilie lacunas pela Orbita.",
+          "accept": "Cada papel global, inclusive de plugin e recém-criado, recebe uma persona e dados compatíveis com seu trabalho. Agenda e prontuário possuem vínculos válidos, isolamento por unidade e autorização de origem. Cards só referenciam o registro clínico. ROOT simula em leitura. Escrita somente por ator sintético autorizado em DEV isolado. Carga repetida preserva IDs e contagens. Ausência de prova bloqueia o aceite da Gastro Oceânica."
+        }
+      ]
+    },
+    {
+      "id": "AUD-060",
+      "title": "Paridade entre VS Code e Orbita",
+      "dependsOn": [
+        "AUD-010",
+        "AUD-020"
+      ],
+      "cards": [
+        {
+          "id": "AUD-060-C01",
+          "title": "Comparar as entradas",
+          "profile": "engenharia",
+          "prompt": "Em DEV isolado, prepare a mesma revisão pelo painel e pela extensão. Compare manifesto autorizado, prompt, agente, modelo, escopo, checks e baseline no Forge. Compare bloqueios e IDs de eventos na troca de canal. Interrompa e retome trocando a interface.",
+          "accept": "A identidade, os limites e o histórico acompanham o Card. Repetição evita despacho duplicado. Desconexão, permissão negada e revisão antiga bloqueiam a ação."
+        },
+        {
+          "id": "AUD-060-C02",
+          "title": "Conferir registros e Git",
+          "profile": "revisao",
+          "prompt": "Rastreie duas tentativas, dois Cards e um repositório sem delta. Verifique coordenação física, branch, candidato e bloqueio de hash diferente em simulação.",
+          "accept": "Uma branch por jornada com código nos repositórios afetados. Cada tentativa tem recibo próprio. Gate inválido bloqueia promoção. Lacuna estrutural segue o mesmo fluxo pelo Forge.",
+          "dependsOn": [
+            "AUD-060-C01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AUD-070",
+      "title": "Consumo e economia pela API da Orbita",
+      "dependsOn": [],
+      "cards": [
+        {
+          "id": "AUD-070-C01",
+          "title": "Localizar os recibos internos",
+          "profile": "engenharia",
+          "prompt": "Identifique as APIs autenticadas da Orbita para cada canal e o vínculo entre execução, tentativa e etapa. Confira entrada, saída, cache, chamadas repetidas, cancelamento e falhas. Abra Card na Orbita para cada lacuna. Defina a janela inicial antes de AUD-010 e recupere recibos desde o disparo do programa.",
+          "accept": "Matriz de fontes internas e permissões. Eventos ausentes aparecem como indisponíveis. Cobertura identificada por interface e projeto."
+        },
+        {
+          "id": "AUD-070-C02",
+          "title": "Consultar o indicador processado",
+          "profile": "revisao",
+          "prompt": "Após consolidar as jornadas, consulte a Orbita. Compare identificadores, totais e economia devolvidos pela API com o painel. Confira período, unidade, método, referência e qualidade equivalente.",
+          "accept": "Consumo e economia citam o recibo interno. Cache e agentes aninhados entram uma vez. Sem comparação válida, a Orbita informa economia indisponível.",
+          "dependsOn": [
+            "AUD-070-C01",
+            "AUD-050",
+            "AUD-080",
+            "AUD-060"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AUD-080",
+      "title": "Knowledge, Cards e arquivo documental",
+      "dependsOn": [
+        "AUD-020"
+      ],
+      "cards": [
+        {
+          "id": "AUD-080-C03",
+          "title": "Aplicar a precedência do arquivo físico em toda a Orbita",
+          "profile": "engenharia",
+          "prompt": "Concilie cada artefato compartilhado com o banco pela identidade e revisão Git autorizadas. Confira leitura, edição, importação, retomada, indexação e despacho nos dois canais. Reuse os mecanismos da Orbita e corrija lacunas na origem pelo Forge. Reproduza arquivo atualizado, banco mais recente, fonte ausente, vínculo quebrado e mudanças concorrentes com fixtures.",
+          "accept": "Para todo tipo de conteúdo duplicado, inclusive prompts e Goals, o arquivo válido prevalece. O delta do banco fica rastreável. Inconsistência gera aviso com origem, revisões, causa e impacto, e bloqueia a ação afetada. Uso excepcional do banco requer justificativa registrada. Verifique controle de revisão, permissões e retomada idempotente.",
+          "dependsOn": [
+            "AUD-020"
+          ]
+        },
+        {
+          "id": "AUD-080-C01",
+          "title": "Classificar e converter",
+          "profile": "engenharia",
+          "prompt": "Faça inventário incremental de documentos, contratos, recibos, evidências e leitores. Pelo fluxo da Orbita, produza Markdown qualificado e revisado em data/knowledge/<projeto> e Cards versionados em data/cards/<projeto>. Identifique também todo conteúdo de projeto presente em arquivo e banco, em qualquer pasta e formato.",
+          "accept": "Cada fonte tem destino, motivo, hash e revisão. Demandas preservam IDs e origem. Conteúdo privado mantém escopo e proteção.",
+          "dependsOn": [
+            "AUD-080-C03",
+            "AUD-050"
+          ]
+        },
+        {
+          "id": "AUD-080-C02",
+          "title": "Conciliar e arquivar",
+          "profile": "engenharia",
+          "prompt": "Simule a migração, valide JSON, referências, busca e reimportação idempotente. Reconcilie mudanças com controle de revisão. Arquive fontes aceitas em back_docs com caminhos relativos e manifesto de restauração.",
+          "accept": "Contagens e hashes conferem. Leitores ativos, links e restauração isolada validados antes da troca. Repetir a operação preserva IDs e histórico.",
+          "dependsOn": [
+            "AUD-080-C01",
+            "AUD-080-C03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AUD-090",
+      "title": "Apresentação e decisão de estabilidade",
+      "dependsOn": [
+        "AUD-050",
+        "AUD-060",
+        "AUD-070",
+        "AUD-080"
+      ],
+      "cards": [
+        {
+          "id": "AUD-090-C01",
+          "title": "Consolidar a prova técnica",
+          "profile": "revisao",
+          "prompt": "Feche a matriz integral incluindo piloto. Relacione revisão, defeito, correção, regressão, evidência vigente, Forge → Core, candidato e impedimentos ao roteiro da apresentação.",
+          "accept": "Cada critério tem prova atual verificável ou bloqueio com responsável. Parecer identifica hash exato, ambiente e limites. Cruze Cards impedidos com o histórico JSON por ID, incluindo decisões em aberto, colisões e Goals interrompidos. Bloqueios de critérios obrigatórios impedem aceite estável. Exija recibos de AUD-050-C03, C04 e C05 por ambiente e revisão. O uso individual vale apenas para o Workspace. Para Rumo e Gastro Oceânica, cada papel exige permissão efetiva comprovada e dados sintéticos coerentes e populados."
+        },
+        {
+          "id": "AUD-090-C02",
+          "title": "Cruzar os dois pareceres",
+          "profile": "negocios",
+          "prompt": "Use apresentacao_pp.md. Para cada jornada una a análise técnica ao problema do usuário, efeito observado, economia interna e risco residual. Explicite divergências entre pareceres.",
+          "accept": "Roteiro de 12 slides com fontes e decisão fundamentada de aptidão. Cada afirmação tem evidência e cada pendência tem um Card responsável.",
+          "dependsOn": [
+            "AUD-090-C01"
+          ]
+        }
+      ]
+    }
+  ],
+  "coordinator": "inventario",
+  "featureTemplate": {
+    "goalId": "AUD-050",
+    "key": [
+      "projectId",
+      "featureId"
+    ],
+    "matrix": [
+      "runtime",
+      "surface",
+      "role",
+      "scenario"
+    ],
+    "test": {
+      "trigger": "manual",
+      "mode": "deterministic",
+      "capture": "none",
+      "prompt": "Com a fixture e o acesso definidos para o produto, abra a rota autorizada, execute a ação e confira o resultado após recarregar. No Workspace, use somente ROOT e prove a recusa com requisição de teste isolada. Em Rumo e Gastro Oceânica, confira cada papel, acesso permitido e negado na UI e API e isolamento dos dados sintéticos. Nos demais produtos siga a matriz própria.",
+      "modes": [
+        "deterministic",
+        "assisted"
+      ],
+      "captures": [
+        "none",
+        "image",
+        "video",
+        "both"
+      ],
+      "editable": true
+    },
+    "evidencePath": "<projeto>/<jornada>/<revisao>/<tentativa>/"
+  },
+  "resourcePolicy": {
+    "inheritance": [
+      "project",
+      "goal",
+      "subGoal",
+      "card",
+      "prompt"
+    ],
+    "resolution": "authorized-catalog",
+    "onUnavailable": "block-affected",
+    "operations": [
+      "interview",
+      "plan",
+      "dispatch",
+      "resume",
+      "verify",
+      "reconcile",
+      "release",
+      "rollback"
+    ],
+    "channels": [
+      "orbita",
+      "vscode"
+    ],
+    "commonRules": [
+      "coding",
+      "git",
+      "orbita-validator"
+    ],
+    "skills": [
+      "orbita-validator"
+    ],
+    "knowledge": [
+      "orbita-validator"
+    ],
+    "mcp": []
+  },
+  "accessByProduct": {
+    "workspace": {
+      "mode": "single-user",
+      "soleOperator": "ROOT",
+      "preserveGroupModel": true,
+      "multiUserOperation": "deferred",
+      "gate": "AUD-050-C03"
+    },
+    "rumo": {
+      "mode": "rbac",
+      "roleSource": "runtime-catalog",
+      "syntheticData": "required",
+      "gate": "AUD-050-C04"
+    },
+    "gastro-oceanica": {
+      "mode": "rbac",
+      "roleSource": "runtime-catalog",
+      "syntheticData": "required",
+      "gate": "AUD-050-C05"
+    }
+  }
+}

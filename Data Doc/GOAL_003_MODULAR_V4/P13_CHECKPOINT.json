@@ -1,11 +1,16 @@
 {
   "goal": "P13",
-  "status": "parcial",
+  "status": "validado",
   "model": "GPT-6.2 Sol",
   "model_id": "gpt-6.2-sol",
   "effort": "High",
   "speed": "Standard",
   "baseline": [
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "9ae491fedc6372ee8f05134cc87bed4eadbba13e",
+      "environment": "main DEV local, PostgreSQL descartável e HTTP loopback; alterações locais anteriores preservadas"
+    },
     {
       "repository": "/home/meada/projetos/orbit",
       "commit": "34465b70f768a45314308c44d98db01dde21d111",
@@ -19,15 +24,17 @@
     "Data Doc/GOAL_003_MODULAR_V4/P13_KR_CHECK_EVIDENCE.json",
     "Data Doc/GOAL_003_MODULAR_V4/P13_KR_RECEIPT.json",
     "Data Doc/Knowledge Records/shared/credential-migration-recovery/99a23b4f3bd75f54be6225cec4a0474fe47e1a7a074395b1cc958c1f9d6dbe89.json",
-    ".orbit/validations/core-latest.json"
+    ".orbit/validations/core-latest.json",
+    "Data Doc/Knowledge Records/shared/credential-migration-recovery/a4148ad6e2d58ca86c86f45fc1184a987490ad323e211f3888f2c0d8b99ca3c3.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P13_RECOVERY.json"
   ],
   "tests": [
     {
       "id": "R19",
-      "status": "blocked",
+      "status": "pass",
       "type": "fixture",
       "evidence": "Data Doc/GOAL_003_MODULAR_V4/P13_EVIDENCE.json",
-      "reason": "Recusa de acesso, idempotência após PATCH, arquivo secundário, backup e recibos locais comprovados; falta recuperação garantida na janela COMMIT SQL → primeiro arquivo e correlação real OAM."
+      "reason": "R19 passou com HTTP e PostgreSQL isolados. Interrupção entre COMMIT e primeiro rename e falha HTTP 503 recuperadas com quatro cadernos. OAM correlacionou 20 pares de recibos sanitizados."
     }
   ],
   "files": [
@@ -42,37 +49,57 @@
     "Data Doc/GOAL_003_MODULAR_V4/P13_KR_CHECK_EVIDENCE.json",
     "Data Doc/GOAL_003_MODULAR_V4/P13_KR_DELIVERY.json",
     "Data Doc/GOAL_003_MODULAR_V4/P13_KR_RECEIPT.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P13_RECOVERY.json",
     "Data Doc/GOAL_003_MODULAR_V4/P13_RELATORIO.md",
     "Data Doc/Knowledge Records/shared/credential-migration-recovery/99a23b4f3bd75f54be6225cec4a0474fe47e1a7a074395b1cc958c1f9d6dbe89.json",
+    "Data Doc/Knowledge Records/shared/credential-migration-recovery/a4148ad6e2d58ca86c86f45fc1184a987490ad323e211f3888f2c0d8b99ca3c3.json",
     "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
     "Data Doc/PROGRESS.md",
+    "forge/app/apps/api/sql/migrations/345_credential_migration_recovery.sql",
+    "forge/app/apps/api/sql/migrations/346_credential_migration_transport.sql",
+    "forge/app/apps/api/src/domain/observability.ts",
+    "forge/app/apps/api/src/execution/execution.integration.spec.ts",
     "forge/app/apps/api/src/migrate-integration-credentials.ts",
+    "forge/app/apps/api/src/monitoring.ts",
     "forge/app/orbit.shared-lock.json",
     "orbit.workspace.json",
     "packages/orbit-core/package.json",
     "packages/orbit-core/scaffold/product-manifest.json",
+    "packages/orbit-core/sql/migrations/345_credential_migration_recovery.sql",
+    "packages/orbit-core/src/execution/execution.integration.spec.ts",
     "packages/orbit-core/src/migrate-integration-credentials.ts",
+    "packages/orbit-core/src/monitoring.ts",
+    "packages/orbit-observability/package.json",
+    "packages/orbit-observability/sql/migrations/346_credential_migration_transport.sql",
+    "packages/orbit-observability/src/domain/observability.ts",
+    "products/gastro-oceanica/app/apps/api/sql/migrations/345_credential_migration_recovery.sql",
+    "products/gastro-oceanica/app/apps/api/sql/migrations/346_credential_migration_transport.sql",
+    "products/gastro-oceanica/app/apps/api/src/domain/observability.ts",
+    "products/gastro-oceanica/app/apps/api/src/execution/execution.integration.spec.ts",
     "products/gastro-oceanica/app/apps/api/src/migrate-integration-credentials.ts",
+    "products/gastro-oceanica/app/apps/api/src/monitoring.ts",
     "products/gastro-oceanica/app/orbit.shared-lock.json",
+    "products/rumo/app/apps/api/sql/migrations/345_credential_migration_recovery.sql",
+    "products/rumo/app/apps/api/sql/migrations/346_credential_migration_transport.sql",
+    "products/rumo/app/apps/api/src/domain/observability.ts",
+    "products/rumo/app/apps/api/src/execution/execution.integration.spec.ts",
     "products/rumo/app/apps/api/src/migrate-integration-credentials.ts",
+    "products/rumo/app/apps/api/src/monitoring.ts",
     "products/rumo/app/orbit.shared-lock.json",
     "tools/orbit/credential-migration.postgres.test.mjs",
+    "workspace/app/apps/api/sql/migrations/345_credential_migration_recovery.sql",
+    "workspace/app/apps/api/sql/migrations/346_credential_migration_transport.sql",
+    "workspace/app/apps/api/src/domain/observability.ts",
+    "workspace/app/apps/api/src/execution/execution.integration.spec.ts",
     "workspace/app/apps/api/src/migrate-integration-credentials.ts",
+    "workspace/app/apps/api/src/monitoring.ts",
     "workspace/app/orbit.shared-lock.json"
   ],
-  "blockers": [
-    {
-      "cause": "A primeira referência de configuração ainda pode não estar persistida quando o COMMIT SQL termina; repetir nessa janela pode criar outro caderno. Os recibos de transporte não são publicados no OAM.",
-      "scope": "R19, recuperação de interrupção antes da primeira substituição de arquivo; correlação OAM de status/latência/falhas na origem e destino.",
-      "resume_condition": "Persistir e validar plano/identidade de migração recuperável entre transação e arquivo, serializar até confirmação, reproduzir falha antes do primeiro rename e repetir sem novos cadernos. Instrumentar via contratos existentes a origem/destino e validar com fixture isolada e telemetria sanitizada. Operação real requer autorização separada.",
-      "kind": "local",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P13_RELATORIO.md"
-    }
-  ],
+  "blockers": [],
   "next": "P14",
   "revision": "2026-12-23-v4",
   "contract_sha256": "0f777b356a353335898a148efc192361135608bf68a867cba3e2b94c5c3aa051",
-  "input_fingerprint": "778764d77b6f0d9b1b755e64329c3ce09fabf2d88d33d3bed22579272ab1b260",
+  "input_fingerprint": "936e4a189244ebe84977583bac4f19ed96edfbf64f188661d3782f0b439306b8",
   "verification": [
     {
       "title": "Verificar transporte e recuperação HTTP isolados",
@@ -83,33 +110,33 @@
         "Fixture cria cluster próprio com socket privado e usa somente credenciais e arquivos sintéticos."
       ],
       "steps": [
-        "Executar `node --test tools/orbit/credential-migration.postgres.test.mjs`.",
-        "Conferir o JSON de resumo: 401/403, recusa ROOT, HTTP 503, duas repetições, quatro cadernos, referência do segundo arquivo recuperada.",
-        "Conferir 14 recibos de origem sanitizados, correspondência com status do destino e auditorias access.denied/root.request.attempt/vault.credential.resolved."
+        "Na raiz, execute `node --test tools/orbit/credential-migration.postgres.test.mjs` como usuário comum.",
+        "Conferir no JSON os indicadores preRenameRecovery, concurrentRefused, driftRefused, nonRootCommandRefused, secondaryFileRecovered, nonSecretFieldPreserved, sanitized com valor true.",
+        "Conferir oamPairs, originTransportReceipts com valor 20 e o HTTP 503 entre os status recebidos."
       ],
-      "expected": "Uma prova aprovada; nenhuma duplicação após PATCH interrompido; backup autenticado, sigilo dos recibos e retomada dos valores.",
-      "observed": "1 aprovado, 0 falhas, quatro cadernos, 14 recibos de origem, 401/403 e 503 observados; backup 0600 e arquivo secundário recuperados.",
+      "expected": "Quatro cadernos após todas as repetições, acesso indevido negado e recibos das duas pontas sem conteúdo sensível.",
+      "observed": "R19 passou com HTTP e PostgreSQL isolados. Interrupção entre COMMIT e primeiro rename e falha HTTP 503 recuperadas com quatro cadernos. OAM correlacionou 20 pares de recibos sanitizados.",
       "status": "pass",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P13_EVIDENCE.json",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P13_RECOVERY.json",
       "criteria": [
         "R19"
       ]
     },
     {
-      "title": "Inspecionar limite de recuperação e telemetria",
+      "title": "Verificar retomada antes do primeiro arquivo e correlação OAM",
       "mode": "document",
       "location": "packages/orbit-core/src/migrate-integration-credentials.ts; P13_RELATORIO.md",
       "preconditions": [
         "Código e evidências P13 disponíveis; sem credenciais reais."
       ],
       "steps": [
-        "Localizar COMMIT SQL, primeira substituição atômica de arquivo e PATCH subsequente.",
-        "Conferir no relatório a janela não coberta e distinguir recibos locais de observabilidade OAM.",
-        "Para completar, reproduzir interrupção antes da primeira substituição após plano durável implementado."
+        "Na fixture, localizar a exceção artificial antes do primeiro rename, após COMMIT e junto à tentativa concorrente.",
+        "Confira que o primeiro .env ainda é o original e que o teste rejeita uma alteração divergente.",
+        "Confira os pares por operation_id e id no coletor e o descarte do plano após o PATCH confirmado."
       ],
       "expected": "Identidade recuperável e estável em interrupção após COMMIT, sem novos cadernos; recibos sanitizados correlacionados.",
-      "observed": "Recuperação após persistência da primeira configuração testada; janela anterior e publicação OAM seguem pendentes.",
-      "status": "blocked",
+      "observed": "Os mesmos IDs foram reutilizados. A execução concorrente e a divergência foram recusadas. Todos os pares têm método, duração, status e falha. Os tamanhos de corpo são nulos.",
+      "status": "pass",
       "evidence": "Data Doc/GOAL_003_MODULAR_V4/P13_RELATORIO.md",
       "criteria": [
         "R19"
@@ -128,7 +155,7 @@
         "Se os inputs mudarem, executar `node tools/orbit/cli.mjs core verify --run`."
       ],
       "expected": "Projeções íntegras e sete comandos do gate aprovados.",
-      "observed": "Core 1.19.321, sete comandos passaram, 607 testes Core aprovados, 4 ignorados, 9 scaffold aprovados; typechecks Forge, Workspace, Rumo e build/lint Gastro aprovados.",
+      "observed": "Core 1.19.325 e Observabilidade 1.0.73 nos quatro runtimes. Sete comandos aprovados, 607 testes Core aprovados, quatro ignorados, nove scaffold aprovados, lint/build Gastro e typechecks Forge, Workspace e Rumo aprovados.",
       "status": "pass",
       "evidence": "Data Doc/GOAL_003_MODULAR_V4/P13_EVIDENCE.json",
       "criteria": [

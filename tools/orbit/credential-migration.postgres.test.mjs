@@ -55,14 +55,23 @@ test('credential migration over isolated HTTP and PostgreSQL: refusal, retry and
       CREATE TABLE access_audit(id bigserial PRIMARY KEY,actor_id uuid,action text NOT NULL,target text,scope_type text,scope_id uuid);
       CREATE TABLE integration_connections(id uuid PRIMARY KEY,owner_id uuid,plugin_id text,display_name text,credentials_encrypted text,metadata jsonb DEFAULT '{}',updated_at timestamptz DEFAULT now());
       CREATE TABLE delivery_credentials(id uuid PRIMARY KEY,owner_id uuid,name text,kind text,encrypted_value text);`);
-    for(const migration of ['010_vault.sql','022_vault_categories.sql','023_vault_category_icons_order.sql','038_vault_card_titles.sql'])await db.query(readFileSync(join(app,'apps/api/sql/migrations',migration),'utf8'));
+    for(const migration of ['010_vault.sql','022_vault_categories.sql','023_vault_category_icons_order.sql','038_vault_card_titles.sql','345_credential_migration_recovery.sql'])await db.query(readFileSync(join(app,'apps/api/sql/migrations',migration),'utf8'));
+    const migrations=join(app,'apps/api/sql/migrations');
+    for(const name of readdirSync(migrations).sort().filter(name=>/^(33[12389]|34[0-4]|346)_/.test(name))){
+      await db.query(readFileSync(join(migrations,name),'utf8'));
+    }
     const owner=randomUUID(),reader=randomUUID(),connection=randomUUID(),delivery=randomUUID(),vault=new SecretVault();
     await db.query('INSERT INTO users(id,name,email,is_root,session_version) VALUES($1,$2,$3,true,2),($4,$5,$6,false,0)',[owner,'Fixture ROOT',SINGLE_EMAIL,reader,'Fixture reader','reader@example.invalid']);
     await db.query("INSERT INTO integration_connections(id,owner_id,plugin_id,display_name,credentials_encrypted) VALUES($1,$2,'google','Fixture OAuth',$3)",[connection,owner,vault.seal({access_token:synthetic.oauth,scope:'fixture'})]);
     await db.query("INSERT INTO delivery_credentials VALUES($1,$2,'Fixture deploy','SSH_PASSWORD',$3)",[delivery,owner,vault.seal({value:synthetic.delivery})]);
     const registry=new PluginRegistry('dev');registry.register({id:'credential_fixture',name:'Credential fixture',version:'1.0.0',configuration:[{key:'ORBIT_FIXTURE_TOKEN',label:'Token',secret:true},{key:'ORBIT_FIXTURE_MODE',label:'Mode',secret:false}]});
     const access=new AccessService(db),guard=new AccessGuard(access,db),controller=new EnvironmentSettingsController(new FeaturesService(db),registry,undefined,db);
-    const api=express();api.use(express.json());let interrupt=true;
+    const {IntegrationObservationCollector}=from('integration-observation-collector.ts');
+    const {MonitoringService}=from('monitoring.ts');
+    const collector=new IntegrationObservationCollector(db);
+    const api=express();
+    api.use(new MonitoringService(db,undefined,collector.record).requestMiddleware);
+    api.use(express.json());let interrupt=true;
     // Actual AccessGuard and settings controller; the catalog mount and fault injection belong to the fixture.
     api.use((request,response)=>{void access.runRequest(async()=>{
       const start=performance.now();let status=200,result;
@@ -90,8 +99,27 @@ test('credential migration over isolated HTTP and PostgreSQL: refusal, retry and
     const count=async()=>Number((await db.one('SELECT count(*) FROM vault_items')).count);
     assert.equal(await count(),0);
     assert.equal(readFileSync(envFile,'utf8'),originalEnv);
+    // Stop at the first rename, after the transaction has committed and before any file changes.
+    const pending=async()=>db.one('SELECT plan_encrypted FROM credential_migration_recovery');
+    await assert.rejects(()=>migrateIntegrationCredentials(async()=>{
+      assert.equal(await count(),4);
+      assert.ok(await pending());
+      await assert.rejects(migrateIntegrationCredentials,/já em andamento/);
+      throw new Error('fixture before rename');
+    }),/fixture before rename/);
+    assert.equal(readFileSync(envFile,'utf8'),originalEnv);
+    assert.ok(!readdirSync(dir).some(name=>name.endsWith('.tmp')));
+    const encryptedPlan=(await pending()).plan_encrypted;
+    const plan=vault.open(encryptedPlan);
+    assert.equal(await resolveVaultReference(db,plan.references.SMTP_PASSWORD,owner),synthetic.smtp);
+    for(const path of [envFile,secondaryEnv])writeFileSync(path,originalEnv.replace(synthetic.smtp,'fixture-changed'));
+    await assert.rejects(migrateIntegrationCredentials,/alterada durante a recuperação/);
+    for(const path of [envFile,secondaryEnv])writeFileSync(path,originalEnv);
+    assert.equal(await count(),4);
     await assert.rejects(migrateIntegrationCredentials,/HTTP 503/);
+    assert.equal((await pending()).plan_encrypted,encryptedPlan);
     const file=parse(readFileSync(envFile,'utf8'));
+    assert.equal(file.SMTP_PASSWORD,plan.references.SMTP_PASSWORD);
     const after=await count();assert.equal(after,4);
     assert.equal(file.ORBIT_FIXTURE_MODE,'fixture-mode');
     assert.equal(await resolveVaultReference(db,file.SMTP_PASSWORD,owner),synthetic.smtp);
@@ -116,16 +144,37 @@ test('credential migration over isolated HTTP and PostgreSQL: refusal, retry and
     assert.equal(process.env.SMTP_PASSWORD,synthetic.smtp,'retry must apply persisted reference after interrupted PATCH');
     assert.equal(process.env.ORBIT_FIXTURE_TOKEN,synthetic.plugin,'retry must apply plugin reference');
     await migrateIntegrationCredentials();assert.equal(await count(),after);
+    assert.equal(await pending(),null);
+    await collector.onModuleDestroy();
+    const events=await db.query('SELECT * FROM integration_transport_observations');
+    const origins=events.filter(e=>e.component==='credential_migration');
+    const destinations=events.filter(e=>e.component==='credential_migration_api');
     const audit=await db.query('SELECT action,target,scope_type FROM access_audit ORDER BY id');
     const transport=receipts.map(line=>JSON.parse(line)).filter(receipt=>receipt.type==='credential-migration-transport');
     assert.deepEqual(transport.map(r=>[r.method,r.statusCode]),observations.slice(2).map(r=>[r.method,r.status]));
     assert.ok(transport.every(r=>r.side==='origin'&&r.requestBytes===null&&r.responseBytes===null&&r.durationMs>=0));
     assert.ok(transport.some(r=>r.statusCode===503&&r.failed));
-    const sanitized=JSON.stringify({receipts,observations,audit});
+    assert.equal(origins.length,transport.length);
+    assert.equal(destinations.length,transport.length);
+    assert.equal(new Set(origins.map(e=>e.operation_id)).size,transport.length);
+    for(const receipt of transport){
+      const origin=origins.find(e=>e.id===receipt.id);
+      const destination=destinations.find(e=>e.id===receipt.operationId);
+      assert.equal(origin.operation_id,destination.id);
+      for(const side of [origin,destination]){
+        assert.equal(side.status_code,receipt.statusCode);
+        assert.equal(side.failed,receipt.failed);
+        assert.equal(side.method,receipt.method);
+        assert.ok(side.duration_ms>=0);
+        assert.equal(side.request_bytes,null);
+        assert.equal(side.response_bytes,null);
+      }
+    }
+    const sanitized=JSON.stringify({receipts,observations,audit,events,encryptedPlan});
     for(const value of [...Object.values(synthetic),key,token]){assert.ok(!sanitized.includes(value),'receipt must not contain synthetic secret');assert.ok(!envelope.includes(value),'backup must be encrypted');}
     assert.ok(audit.some(entry=>entry.action==='access.denied'));
     assert.ok(audit.some(entry=>entry.action==='vault.credential.resolved'));
-    originalLog(JSON.stringify({notebooks:after,initialInterruption:503,denials:[401,403],nonRootCommandRefused:true,retries:2,secondaryFileRecovered:true,nonSecretFieldPreserved:true,originTransportReceipts:transport.length,destinationStatuses:observations.map(o=>o.status),auditActions:[...new Set(audit.map(a=>a.action))],sanitized:true}));
+    originalLog(JSON.stringify({notebooks:after,preRenameRecovery:true,concurrentRefused:true,driftRefused:true,oamPairs:origins.length,initialInterruption:503,denials:[401,403],nonRootCommandRefused:true,retries:2,secondaryFileRecovered:true,nonSecretFieldPreserved:true,originTransportReceipts:transport.length,destinationStatuses:observations.map(o=>o.status),auditActions:[...new Set(audit.map(a=>a.action))],sanitized:true}));
   }finally{
     console.log=originalLog;
     if(server)await new Promise(resolve=>server.close(resolve));

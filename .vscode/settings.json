@@ -1,0 +1,7 @@
+{
+  "git.decorations.enabled": true,
+  "explorer.decorations.badges": true,
+  "explorer.decorations.colors": true,
+  "scm.diffDecorations": "all",
+  "scm.diffDecorationsGutterWidth": 3
+}

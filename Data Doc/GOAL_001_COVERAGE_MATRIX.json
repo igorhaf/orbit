@@ -3891,28 +3891,28 @@
       },
       {
         "revision": "2026-12-23-v4",
-        "updatedAt": "2026-12-23T21:23:02Z",
+        "updatedAt": "2026-12-24T16:28:10.249Z",
         "goal": "P12",
-        "status": "PARCIAL",
+        "status": "VALIDADO",
         "scope": "R18; consulta OAM read-only de gateways/Cloudflared e fixtures locais, sem efeitos externos.",
         "evidence": [
           "Data Doc/GOAL_003_MODULAR_V4/P12_EVIDENCE.json",
           "Data Doc/GOAL_003_MODULAR_V4/P12_RELATORIO.md"
         ],
-        "remaining": "OAM não tem amostras de componente/conexão na janela; fixture PostgreSQL falha na conexão SCRAM porque a senha não é string. Repetir com observação operacional autorizada e setup isolado válido."
+        "remaining": "Nenhuma pendência no estado configurado: probes dedicados dos dois gateways aprovados; Cloudflare disabled explicitamente e sem processo, sem inferência de readiness."
       },
       {
         "goal": "P13",
-        "status": "PARCIAL",
-        "scope": "R19; transporte real isolado HTTP/PG com credenciais sintéticas, ROOT, idempotência após PATCH, backup e recuperação de arquivo secundário.",
+        "status": "VALIDADO",
+        "scope": "R19; transporte real em HTTP local e PostgreSQL privado com dados sintéticos, recuperação pré-rename e após PATCH, idempotência e correlação OAM.",
         "evidence": [
           "Data Doc/GOAL_003_MODULAR_V4/P13_EVIDENCE.json",
           "Data Doc/GOAL_003_MODULAR_V4/P13_RELATORIO.md",
           "Data Doc/GOAL_003_MODULAR_V4/P13_KR_RECEIPT.json"
         ],
-        "remaining": "Janela COMMIT → primeira substituição de arquivo sem plano durável e sem prova de repetição sem duplicação; publicação no OAM não demonstrada.",
+        "remaining": "R19 concluído no ambiente isolado. Homologação operacional e §42 global têm escopos próprios.",
         "revision": "2026-12-23-v4",
-        "updatedAt": "2026-12-23T21:47:51.566570+00:00"
+        "updatedAt": "2026-12-24T16:46:34.942757+00:00"
       },
       {
         "goal": "P14",

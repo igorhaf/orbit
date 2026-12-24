@@ -6,6 +6,22 @@
 
 # Runtime data, database files, encrypted backups, and sessions
 **/data/
+# Somente os contratos públicos do kit AUD são versionáveis na árvore operacional.
+!/data/
+/data/*
+!/data/cards/
+/data/cards/*
+!/data/cards/orbita/
+/data/cards/orbita/*
+!/data/cards/orbita/AUD-000/
+/data/cards/orbita/AUD-000/*
+!/data/cards/orbita/AUD-000/current.json
+!/data/cards/orbita/AUD-000/history.json
+!/data/knowledge/
+/data/knowledge/*
+!/data/knowledge/orbita/
+/data/knowledge/orbita/*
+!/data/knowledge/orbita/AUD-000.md
 !products/suinda/data/
 products/suinda/data/*
 !products/suinda/data/config/

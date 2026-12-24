@@ -747,6 +747,10 @@ O total corresponde a **eventos** (incluindo logs), não a execuções ou opera�
 
 O limite operacional do checkpoint anterior foi resolvido. As unidades systemd Rumo/Gastro usam os arquivos `.env` da raiz de cada produto, mas seus watchers haviam iniciado antes da inclusão das variáveis de observabilidade e propagavam ambiente antigo aos filhos. Com zero execuções de cartão ativas nas quatro bases, as duas unidades foram reiniciadas. O gateway assinado Forge→Rumo/Gastro respondeu 200; a cadeia Workspace→Forge→quatro fontes retornou estados `available` para eventos e métricas. O endpoint autenticado do Workspace respondeu 200 em 24 h e 720 h; na janela de 720 h mostrou 12 eventos Workspace tanto na amostra quanto no agregado. Rumo/Gastro responderam sem eventos observados nessa janela. O 403 anterior é histórico; renderização visual e jornada integral do GOAL permanecem sem prova.
 
+### P12 — consulta atual de gateways/Cloudflared
+
+Em 2026-12-24, foram acrescentados probes signed `gateway_health` com `monitoring.read` no Forge e Workspace. O probe CLI retornou 200 em ambos os gateways e gera recibos por origem. A coleta OAM Forge→Workspace também recebeu IntegrationObserver. Agregados de 24 h incluem tentativas de desenvolvimento anteriores; os resultados finais de health são 200. Forge informa Cloudflare Tunnel desativado e sem processo; readiness não é inferida. Sem conexões persistentes observadas. Suíte focal 40/0/1 e typechecks dos dois runtimes passaram. Ver `GOAL_003_MODULAR_V4/P12_EVIDENCE.json`.
+
 ### Verificação reproduzível do OAM
 
 O comando `node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 720` em `tools/orbit/observability.mjs` envia pedido assinado ao Forge, que autoriza o ator e consulta as quatro fontes. Aceita `--actor-email <email>` em vez do e-mail de bootstrap. Retorna somente estados, quantidade de eventos recentes, buckets e total de eventos na janela; não retorna corpos dos eventos, credenciais ou prompt. A fonte de configuração é o `.env` privado da API Workspace. `tools/orbit/observability.test.mjs` valida assinatura, origem e higienização do resumo (2/2). A execução viva passou com 4/4 fontes e 12 eventos na janela de 720 h. Uma resposta bem-sucedida comprova contrato e disponibilidade naquele instante, não a renderização visual.
@@ -2521,3 +2525,7 @@ P10 validado no escopo OAM: inventário dos quatro hosts, políticas de preserva
 ## Retomada P11 — recuperação do coletor
 
 P11 • R17 validado em fixture local com SQLite e PostgreSQL temporários. 1 PASS, 0 falhas. 2.048 entradas, fila de 1.024, 768 persistidas, 256 sem confirmação e 1.024 descartadas. Cinco relatórios únicos, três inválidos. Sem checkpoint durável, total desconhecido. Ver [relatório](GOAL_003_MODULAR_V4/P11_RELATORIO.md).
+
+### 2026-12-24 — P13 · R19 validado em ambiente isolado
+
+A migração DEV mantém plano criptografado no banco e trava de sessão até confirmar arquivos e PATCH. A repetição após COMMIT e antes do primeiro rename preservou quatro cadernos. Concorrência e configuração divergente foram recusadas. OAM correlacionou 20 pares sanitizados por UUID, com a falha 503 e a recuperação. Prova HTTP/PostgreSQL local com credenciais sintéticas. Core 1.19.325 e Observabilidade 1.0.73 passaram Forge → Core. A cobertura operacional de §42 segue parcial. Ver [relatório](GOAL_003_MODULAR_V4/P13_RELATORIO.md), [evidências](GOAL_003_MODULAR_V4/P13_EVIDENCE.json) e [checagem](GOAL_003_MODULAR_V4/P13_COMO_TESTAR.md). Baseline main/9ae491fe.

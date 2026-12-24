@@ -1,5 +1,7 @@
 # Coding rules
 
+Quando o mesmo conteúdo de projeto existir em arquivo físico versionado no Git e no banco, o arquivo da revisão autorizada prevalece em todos os campos compartilhados. A regra vale para qualquer artefato, inclusive Goals, Cards, prompts, agentes, skills, regras, roteiros e configurações. Preserve deltas do banco para conciliação. Diante de inconsistência, avise o responsável com origem, revisões, motivo e impacto, suspenda a ação afetada e registre a decisão antes de retomar. Qualquer exceção exige justificativa explícita e rastreável. Preserve permissões, isolamento, revisões e histórico operacional. Aplique o mesmo fluxo na Orbita e no VS Code.
+
 Preserve the existing architecture, IDs, data, and user changes. Avoid unrelated
 rewrites. Validate inputs and membership at the API boundary. Use parameterized
 SQL. Load only explicitly relevant context, and never read or expose secrets.

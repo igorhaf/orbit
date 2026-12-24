@@ -5,7 +5,7 @@
   "sharedPackages": [
     {
       "id": "@orbit/core-source",
-      "version": "1.19.321"
+      "version": "1.19.325"
     },
     {
       "id": "@orbit/ui-source",
@@ -17,7 +17,7 @@
     },
     {
       "id": "@orbit/observability-source",
-      "version": "1.0.71"
+      "version": "1.0.73"
     },
     {
       "id": "@orbit/prompts-source",
