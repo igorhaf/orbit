@@ -10,11 +10,17 @@
       "repository": "/home/meada/projetos/orbit",
       "commit": "2c6db50838587294af158bf881a192cf423eefdf",
       "environment": "main local"
+    },
+    {
+      "repository": "orbit",
+      "commit": "88a2abd91ea2c2e1a34aecd6169a3ef381bc9b8d",
+      "environment": "main; fixtures locais seriais"
     }
   ],
   "report": "Data Doc/GOAL_003_MODULAR_V4/P02_RELATORIO.md",
   "evidence": [
-    "33 testes focais aprovados; shared check aprovado; relatório P02"
+    "33 testes focais aprovados; shared check aprovado; relatório P02",
+    "Data Doc/GOAL_003_MODULAR_V4/P02_RETOMADA_EVIDENCE.json"
   ],
   "tests": [
     {
@@ -39,41 +45,47 @@
     "Data Doc/PROGRESS.md",
     "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
     "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
-    "docs/implementacao-arquitetural/07B-CONSULTA-LEXICAL-DINAMICA-CONTEXT-BRIDGE.md"
+    "docs/implementacao-arquitetural/07B-CONSULTA-LEXICAL-DINAMICA-CONTEXT-BRIDGE.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P02_RETOMADA_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P02_CHECKPOINT_ANTERIOR_G35.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P02_RELATORIO.md"
   ],
   "blockers": [
     {
-      "cause": "Conciliação de sete registros KR impactados e gates de validação ainda não concluídos.",
+      "cause": "Plano OKE aponta 17 registros obsoletos, incluindo quatro que referenciam a fonte MCP. DSR não verificou estado operacional e os gates atuais não foram executados.",
       "scope": "Validação integrada P02 e consumidores Core",
-      "resume_condition": "Revisar fontes afetadas, reconciliar KR/DSR e executar Forge seguido de Core com evidências atuais.",
+      "resume_condition": "Revisar cada registro afetado, reconciliar KR/DSR e executar Forge seguido de Core em ambiente isolado com recursos e dependências íntegras.",
       "kind": "local",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P02_RELATORIO.md"
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P02_RETOMADA_EVIDENCE.json"
     }
   ],
   "next": "P03",
   "revision": "2026-12-23-v4",
   "contract_sha256": "4047cb0e486996160f10e5a8a0e664f0572a3bbd30bea94831455f5d54f98a8b",
-  "input_fingerprint": "5fbf4b4d26fc30733399a86a5ea2e721ed4dde228a8ab8952340027c89c19425",
+  "input_fingerprint": "3d16445692718c09a9088b231583114fd0b5a1d0c31efffd47fb614e300a8443",
   "verification": [
     {
       "title": "Consultar testes e limites MCP",
       "mode": "cli",
-      "location": "raiz do monorepo",
+      "location": "nice -n 15 timeout 45s node --max-old-space-size=256 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 packages/orbit-core/src/execution/context-bridge-mcp.spec.ts packages/orbit-core/src/execution/context-bridge-knowledge.spec.ts",
       "preconditions": [
         "Node e dependências locais disponíveis."
       ],
       "steps": [
-        "Executar forge/app/node_modules/.bin/tsx --test packages/orbit-core/src/execution/context-bridge-mcp.spec.ts packages/orbit-core/src/execution/context-bridge-knowledge.spec.ts",
-        "Executar node tools/orbit/cli.mjs shared check."
+        "Executar o comando indicado a partir da raiz.",
+        "Conferir 33 aprovações e executar node tools/orbit/cli.mjs shared check."
       ],
-      "expected": "33 testes aprovados e projeções íntegras; erros não incluem texto de consulta.",
-      "observed": "33 testes aprovados, shared check passou; gates e conciliação restantes ainda não executados.",
+      "expected": "33 testes MCP aprovados e projeções íntegras.",
+      "observed": "33/33 aprovados em 1,80 s; shared check passou. Conciliação e gates atuais pendentes.",
       "status": "pass",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P02_RELATORIO.md",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P02_RETOMADA_EVIDENCE.json",
       "criteria": [
         "R03",
         "R04"
       ]
     }
+  ],
+  "reused_from": [
+    "Data Doc/GOAL_003_MODULAR_V4/P02_CHECKPOINT_ANTERIOR_G35.json"
   ]
 }

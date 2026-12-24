@@ -1,0 +1,33 @@
+{
+  "head": "88a2abd91ea2c2e1a34aecd6169a3ef381bc9b8d",
+  "command": "nice -n 15 timeout 45s node --max-old-space-size=256 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 packages/orbit-core/src/execution/context-bridge-mcp.spec.ts packages/orbit-core/src/execution/context-bridge-knowledge.spec.ts",
+  "result": {
+    "tests": 33,
+    "pass": 33,
+    "fail": 0,
+    "durationMs": 1799.862721
+  },
+  "sharedCheck": {
+    "ok": true,
+    "coreVersion": "1.19.321"
+  },
+  "knowledgeReview": {
+    "current": 14,
+    "stale": 17,
+    "groups": 13,
+    "unavailable": 0,
+    "mcpChangedRecords": [
+      "dev/forge-codex-mcp-execution",
+      "dev/functional-catalog",
+      "prod/functional-catalog",
+      "shared/context-governance"
+    ]
+  },
+  "dsr": {
+    "state": "DECLARATION_SELF_CHECK",
+    "liveState": "NOT_VERIFIED",
+    "promotionReady": false
+  },
+  "coreVerify": "planned; historical receipt dated 2026-12-24T12:34:59Z at 7ddc23b5",
+  "historicalError": "indeterminate; arguments unavailable"
+}

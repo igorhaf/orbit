@@ -2493,3 +2493,7 @@ G03 inventaria commits, contratos e manifests registrados, mantendo deployment a
 ## GOAL 004 V4 — handoff parcial
 
 Consolidação registrada no commit `9eac1629c4d9cdbe8151002dab9f6e5b759dff97`. Relatórios [técnico](GOAL_004_V4_RELATORIO_TECNICO.md), [executivo](GOAL_004_V4_RESUMO_EXECUTIVO.md) e [ledger estruturado](GOAL_003_MODULAR_V4/G35_REQUIREMENTS_EVIDENCE.json). Verificar os status parciais em vez de inferir fechamento global.
+
+## P02 retomada
+
+Fixtures MCP 33/33 e shared check passaram. OKE aponta 17 registros obsoletos; conciliação e gate atual pendentes. Ver GOAL_003_MODULAR_V4/P02_RELATORIO.md.

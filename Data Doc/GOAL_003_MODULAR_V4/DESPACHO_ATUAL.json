@@ -2,7 +2,7 @@
   "revision": "2026-12-23-v4",
   "status": "bloqueado_sem_elegivel",
   "goal": null,
-  "completed_goal": "G35",
+  "completed_goal": "P02",
   "pending": {
     "P02": "parcial",
     "P03": "nao_iniciado",

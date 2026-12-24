@@ -1,0 +1,79 @@
+{
+  "goal": "P02",
+  "status": "parcial",
+  "model": "GPT-6.1 Terra",
+  "model_id": "gpt-6.1-terra",
+  "effort": "High",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "2c6db50838587294af158bf881a192cf423eefdf",
+      "environment": "main local"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_MODULAR_V4/P02_RELATORIO.md",
+  "evidence": [
+    "33 testes focais aprovados; shared check aprovado; relatório P02"
+  ],
+  "tests": [
+    {
+      "id": "R03",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "33 testes focais aprovados, incluindo limites UTF-8 e omissão."
+    },
+    {
+      "id": "R04",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Suítes focais cobrem autorização e escopo; argumentos históricos ausentes."
+    }
+  ],
+  "files": [
+    "packages/orbit-core/src/execution/context-bridge-mcp.ts",
+    "packages/orbit-core/src/execution/context-bridge-knowledge.spec.ts",
+    "orbit.workspace.json",
+    "packages/orbit-core/package.json",
+    "packages/orbit-core/scaffold/product-manifest.json",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "docs/implementacao-arquitetural/07B-CONSULTA-LEXICAL-DINAMICA-CONTEXT-BRIDGE.md"
+  ],
+  "blockers": [
+    {
+      "cause": "Conciliação de sete registros KR impactados e gates de validação ainda não concluídos.",
+      "scope": "Validação integrada P02 e consumidores Core",
+      "resume_condition": "Revisar fontes afetadas, reconciliar KR/DSR e executar Forge seguido de Core com evidências atuais.",
+      "kind": "local",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P02_RELATORIO.md"
+    }
+  ],
+  "next": "P03",
+  "revision": "2026-12-23-v4",
+  "contract_sha256": "4047cb0e486996160f10e5a8a0e664f0572a3bbd30bea94831455f5d54f98a8b",
+  "input_fingerprint": "5fbf4b4d26fc30733399a86a5ea2e721ed4dde228a8ab8952340027c89c19425",
+  "verification": [
+    {
+      "title": "Consultar testes e limites MCP",
+      "mode": "cli",
+      "location": "raiz do monorepo",
+      "preconditions": [
+        "Node e dependências locais disponíveis."
+      ],
+      "steps": [
+        "Executar forge/app/node_modules/.bin/tsx --test packages/orbit-core/src/execution/context-bridge-mcp.spec.ts packages/orbit-core/src/execution/context-bridge-knowledge.spec.ts",
+        "Executar node tools/orbit/cli.mjs shared check."
+      ],
+      "expected": "33 testes aprovados e projeções íntegras; erros não incluem texto de consulta.",
+      "observed": "33 testes aprovados, shared check passou; gates e conciliação restantes ainda não executados.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P02_RELATORIO.md",
+      "criteria": [
+        "R03",
+        "R04"
+      ]
+    }
+  ]
+}

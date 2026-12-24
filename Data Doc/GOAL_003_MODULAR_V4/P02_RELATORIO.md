@@ -7,3 +7,7 @@ A suíte focal `forge/app/node_modules/.bin/tsx --test packages/orbit-core/src/e
 Pendências para conclusão: reconciliar os sete registros KR agora obsoletos por mudanças de Core/scaffold (sem aprovar o README preexistente fora do escopo); concluir conciliação DSR e validação obrigatória Forge seguida de Core, e revisar cartões de negócio eventualmente afetados. O plano de revisão mostra 21 atuais, 8 obsoletos (incluindo README anterior), 0 indisponíveis. Sem essas provas não se declara validação global.
 
 Baseline Git: main/2c6db50838587294af158bf881a192cf423eefdf. Alterações locais preservadas; sem commit ou push de etapa parcial. Código canônico, projeções, locks, versão e manifesto de scaffold constam no diff Git.
+
+## Retomada no HEAD 88a2abd91ea2c2e1a34aecd6169a3ef381bc9b8d
+
+As 33 fixtures MCP passaram novamente em 1,80 s, com execução serial. `shared check` passou para Core 1.19.321 e demais pacotes. O plano OKE atual identificou 14 registros atuais e 17 obsoletos em 13 grupos. A fonte MCP aparece alterada em quatro registros; cada registro exige revisão antes de conciliação. DSR informa apenas DECLARATION_SELF_CHECK e live NOT_VERIFIED. `core verify` sem --run é somente plano. O recibo Core de 7ddc23b5 é histórico e não comprova o snapshot atual. Nenhum registro foi aprovado automaticamente e nenhuma inspeção visual foi feita. P02 continua parcial até conciliação KR/DSR e gates Forge → Core com entradas atuais. Evidência: P02_RETOMADA_EVIDENCE.json.
