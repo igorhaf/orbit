@@ -1,0 +1,145 @@
+{
+  "goal": "P15",
+  "status": "parcial",
+  "model": "GPT-6 Luna",
+  "model_id": "gpt-6-luna",
+  "effort": "High",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "b6c7897520d26c89362f1caaec3439a90406d16b",
+      "environment": "branch main; verificações locais determinísticas; projeção arquitetural regenerada"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_MODULAR_V4/P15_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json"
+  ],
+  "tests": [
+    {
+      "id": "R21",
+      "status": "blocked",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json",
+      "reason": "Checks e projeção atualizados; catálogo dev diverge e 15 registros KR estão stale."
+    },
+    {
+      "id": "R22",
+      "status": "blocked",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json",
+      "reason": "22 passos integrados validados; cobertura total contém 5 seções parciais e OAM sem eventos."
+    }
+  ],
+  "files": [
+    "workspace/app/apps/web/public/architecture-registry.json",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P15_RELATORIO.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P15_COMO_TESTAR.md"
+  ],
+  "blockers": [
+    {
+      "cause": "Catálogo funcional `dev` falha identidade/fingerprint; 3 regras stale e 15 registros KR stale em 10 grupos. OAM tem fontes disponíveis, mas nenhuma amostra na janela.",
+      "scope": "R21 catálogo/KR; R22 prova de operação observada.",
+      "resume_condition": "Reconciliar o catálogo `dev` pela fonte autoritativa, revisar os 10 grupos KR stale e obter telemetria operacional observável ou comprovação autorizada; repetir os checks focais.",
+      "kind": "local",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json"
+    }
+  ],
+  "next": "P16",
+  "revision": "2026-12-23-v4",
+  "contract_sha256": "120ca63a0c8ebba0fa9bc508a35f032c5fc8d0d1f4e6789847fbe5adf237d297",
+  "input_fingerprint": "c14601837ed11c5ef8dd96fa453a321ed615a1845e117948c67a6cccefee937f",
+  "verification": [
+    {
+      "title": "Checar consistência compartilhada e projeção arquitetural",
+      "mode": "cli",
+      "location": "Raiz; `node tools/orbit/cli.mjs shared check` e `node tools/orbit/architecture/generate-diagrams.mjs --check-projection`",
+      "preconditions": [
+        "Checkout do repositório em main.",
+        "Comandos somente leitura após projeção já sincronizada."
+      ],
+      "steps": [
+        "Executar shared check.",
+        "Executar o verificador de projeção.",
+        "Conferir versões e quantidade de fluxos."
+      ],
+      "expected": "Pacotes compartilhados alinhados e projeção sincronizada.",
+      "observed": "Shared check aprovado; projeção sincronizada com 25 fluxos.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json",
+      "criteria": [
+        "R21"
+      ]
+    },
+    {
+      "title": "Verificar catálogo, KR e telemetria operacional",
+      "mode": "cli",
+      "location": "Raiz; comandos `catalog --functional --verify`, `knowledge review-plan --all --limit 100`, `observability verify --hours 1 --actor-bootstrap` via Orbit CLI",
+      "preconditions": [
+        "Acesso local ao CLI autorizado; consultas sem efeitos materiais."
+      ],
+      "steps": [
+        "Executar os três comandos.",
+        "Conferir divergência do runtime dev, contagens stale e disponibilidade/eventos OAM.",
+        "Preservar estados parciais/sem amostras no recibo."
+      ],
+      "expected": "Consistência atual demonstrada ou lacunas explícitas.",
+      "observed": "Catálogo dev divergente; 15 KR stale; fontes OAM disponíveis e zero eventos, métricas ou componentes.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json",
+      "criteria": [
+        "R21",
+        "R22"
+      ]
+    },
+    {
+      "title": "Revalidar cobertura integrada e testes determinísticos",
+      "mode": "fixture",
+      "location": "Raiz; `node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings` e Node test runner indicados em P15_EVIDENCE.json",
+      "preconditions": [
+        "Bindings e fixtures locais acessíveis.",
+        "Não misturar execuções distintas."
+      ],
+      "steps": [
+        "Rodar cobertura live-bindings.",
+        "Rodar quatro arquivos de teste focais e planejamento-map.",
+        "Conferir §§1, 32, 42 e 52 e os 22 passos integrados."
+      ],
+      "expected": "Cobertura e testes correspondem aos recibos, mantendo parciais existentes.",
+      "observed": "43 testes focais passaram; o mapa (2 testes) foi repetido isoladamente e está incluído nos 43; 22 passos validados; 62/67 seções validadas, 5 parciais; §52 validado.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json",
+      "criteria": [
+        "R22"
+      ]
+    },
+    {
+      "title": "Checagem manual visual/operacional em DEV",
+      "mode": "cli",
+      "location": "Sem rota UI autorizada nesta trilha; usar recibos locais e comandos CLI acima.",
+      "preconditions": [
+        "Nenhuma inspeção visual manual autorizada em P15."
+      ],
+      "steps": [
+        "Ler P15_EVIDENCE.json.",
+        "Reexecutar os comandos somente leitura e comparar contagens/hashes.",
+        "Para interface, aguardar etapa autorizada com teste funcional automatizado."
+      ],
+      "expected": "Resultados locais reproduzíveis sem operação externa ou inspeção manual.",
+      "observed": "Não executada checagem visual manual; cobertura feita por CLI e testes locais.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json",
+      "criteria": [
+        "R21",
+        "R22"
+      ]
+    }
+  ]
+}

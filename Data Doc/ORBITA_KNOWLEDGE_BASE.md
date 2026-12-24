@@ -2466,3 +2466,8 @@ Core 1.19.321 reaplica referências do Cofre após falha HTTP, valida ROOT ativo
 ### 2026-12-24 — P14 saúde de sessão OLX parcial
 
 A fonte OAM Rumo respondeu em 107 ms, mas retornou zero eventos na janela de 24 h. Preflight local não verifica saúde externa. Fixture atual passou 5 casos e ignorou 1, cobrindo expiração, desconhecido, aviso, privacidade e filtro OAM com dados sintéticos. Hash histórico da implementação de sessão coincide, mas a ausência histórica de sessão não prova estado atual. R20 aguarda evento OLX atual ou leitura autorizada de sessão; sem login, publicação, mensagens, cookies ou CAPTCHA. Ver `GOAL_003_MODULAR_V4/P14_RELATORIO.md` e `P14_EVIDENCE.json`.
+
+
+### P15 — validade de catálogo, KR e projeções
+
+O verificador pode confirmar projeção de Architecture Registry de 25 fluxos após regeneração determinística. Isso não comprova saúde operacional: em P15, OAM tinha fontes disponíveis, mas zero eventos/métricas/componentes. `catalog --functional --verify` identificou divergência de fingerprint em dev; review-plan encontrou 15 stale, preservados como pendência. Consulte `GOAL_003_MODULAR_V4/P15_EVIDENCE.json`.

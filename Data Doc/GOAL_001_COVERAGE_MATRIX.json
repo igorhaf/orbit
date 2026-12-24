@@ -3917,6 +3917,16 @@
         "remaining": "Zero eventos OLX na janela e nenhuma leitura autorizada de status de sessão atual. Requer fonte/evento atual ou leitura autorizada após autenticação humana.",
         "revision": "2026-12-23-v4",
         "updatedAt": "2026-12-24T03:05:39Z"
+      },
+      {
+        "goal": "P15",
+        "status": "PARCIAL",
+        "scope": "R21-R22: checks revalidados, projeção arquitetural sincronizada, 22 etapas integradas preservadas; divergência catalog dev, KR stale e OAM sem eventos registrados.",
+        "evidence": [
+          "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json",
+          "Data Doc/GOAL_003_MODULAR_V4/P15_RELATORIO.md"
+        ],
+        "remaining": "Reconciliar catálogo dev, revisar 10 grupos KR stale e obter evidência operacional OAM; 5 seções globais seguem parciais."
       }
     ]
   }

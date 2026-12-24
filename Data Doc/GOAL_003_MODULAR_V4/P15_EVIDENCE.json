@@ -1,0 +1,191 @@
+{
+  "goal": "P15",
+  "capturedAt": "2026-12-24T03:20:00Z",
+  "baseline": {
+    "branch": "main",
+    "commit": "b6c7897520d26c89362f1caaec3439a90406d16b",
+    "workingTree": "mudanças locais P15 documentadas; sem alteração de código de produto"
+  },
+  "commands": [
+    {
+      "command": "node tools/orbit/cli.mjs shared check",
+      "status": "pass",
+      "summary": "Core 1.19.321 e Observability 1.0.71; pacotes compartilhados alinhados, sem atualização/diagnóstico."
+    },
+    {
+      "command": "node tools/orbit/cli.mjs catalog --functional --verify",
+      "status": "partial",
+      "summary": "Falha: Functional catalog identity or fingerprint differs: dev."
+    },
+    {
+      "command": "node tools/orbit/cli.mjs catalog --functional --runtime dev",
+      "status": "observed",
+      "summary": {
+        "runtime": "dev",
+        "observedAt": "2026-12-24T03:14:54.756Z",
+        "fingerprint": "153233e3b9926fe06a13a1157a1ee18b49d844cb7a6c2a425ba3ab337dd578e0",
+        "plugins": 63,
+        "active": 45,
+        "recordKinds": 18,
+        "actions": 73,
+        "reviewedRules": 24,
+        "staleRules": 3,
+        "overviewBytes": 56923,
+        "catalogPath": "Data Doc/Functional Catalog/dev/catalog.json",
+        "overviewPath": "Data Doc/Functional Catalog/dev/overview.md",
+        "reused": false
+      }
+    },
+    {
+      "command": "node tools/orbit/cli.mjs knowledge review-plan --all --limit 100",
+      "status": "partial",
+      "summary": {
+        "current": null,
+        "stale": null,
+        "sourceReferences": null,
+        "uniqueReviewGroups": null,
+        "avoidedRepeatedReviews": null,
+        "unavailable": null
+      }
+    },
+    {
+      "command": "node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap",
+      "status": "available_no_events",
+      "summary": {
+        "sources": "forge/workspaceNative/rumoNative/gastroNative available",
+        "sampleEvents": 0,
+        "metricEvents": 0,
+        "components": 0
+      }
+    },
+    {
+      "command": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
+      "status": "pass_with_partial_coverage",
+      "summary": {
+        "schemaVersion": 1,
+        "proof": {
+          "reviewRunId": "d87240dd-31ca-46c8-90bc-41cd89180ee8",
+          "deterministicRunId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+          "linkedEvents": 7,
+          "workspaceEvents": 24,
+          "assistedRunId": "5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+          "assistedStatus": "PARCIAL",
+          "liveBindingsVerified": true
+        },
+        "coverageMatrixValid": true,
+        "sections": 67,
+        "sectionStatus": {
+          "VALIDADO": 62,
+          "IMPLEMENTADO": 0,
+          "PARCIAL": 5,
+          "NÃO IMPLEMENTADO": 0,
+          "BLOQUEADO": 0,
+          "LEGADO": 0,
+          "NÃO APLICÁVEL": 0
+        },
+        "subRequirements": 104,
+        "subRequirementStatus": {
+          "VALIDADO": 104,
+          "IMPLEMENTADO": 0,
+          "PARCIAL": 0,
+          "NÃO IMPLEMENTADO": 0,
+          "BLOQUEADO": 0,
+          "LEGADO": 0,
+          "NÃO APLICÁVEL": 0
+        },
+        "integratedSteps": 22,
+        "integratedStatus": {
+          "VALIDADO": 22,
+          "IMPLEMENTADO": 0,
+          "PARCIAL": 0,
+          "NÃO IMPLEMENTADO": 0,
+          "BLOQUEADO": 0,
+          "LEGADO": 0,
+          "NÃO APLICÁVEL": 0
+        },
+        "singleEndToEndProven": true,
+        "goalComplete": false
+      }
+    },
+    {
+      "command": "node tools/orbit/architecture/generate-diagrams.mjs --check-projection",
+      "initial": "fail_divergent_projection",
+      "after_sync": "pass",
+      "summary": "Projeção workspace/app/apps/web/public/architecture-registry.json sincronizada; 25 fluxos."
+    },
+    {
+      "command": "node --test tools/orbit/planning-map.test.mjs tools/orbit/architecture/integrated-evidence.test.mjs tools/orbit/architecture/runtime-ownership.test.mjs tools/orbit/architecture-observation.test.mjs",
+      "status": "pass",
+      "summary": "43 testes aprovados; 0 falhas."
+    },
+    {
+      "command": "node --test tools/orbit/planning-map.test.mjs",
+      "status": "pass",
+      "summary": "2 testes aprovados; 0 falhas."
+    }
+  ],
+  "coverage": {
+    "sections": 67,
+    "validated": 62,
+    "partial": 5,
+    "subRequirementsValidated": 104,
+    "integratedStepsValidated": 22,
+    "singleEndToEndProven": true,
+    "goalComplete": false,
+    "sectionsReviewed": {
+      "1": "PARCIAL",
+      "32": "PARCIAL",
+      "42": "PARCIAL",
+      "52": "VALIDADO"
+    }
+  },
+  "diagramMapping": [
+    {
+      "original": "1 · Camadas",
+      "current": "attached_layers"
+    },
+    {
+      "original": "2 · OKE e contexto",
+      "current": "attached_context"
+    },
+    {
+      "original": "3 · Resolução e execução",
+      "current": "attached_agents"
+    },
+    {
+      "original": "4 · Reconciliação de conhecimento",
+      "current": "attached_knowledge"
+    },
+    {
+      "original": "5 · OAM",
+      "current": "attached_oam"
+    },
+    {
+      "original": "6 · Plugins",
+      "current": "attached_plugins"
+    },
+    {
+      "original": "7 · Rumo",
+      "current": "attached_rumo"
+    },
+    {
+      "original": "8 · OLX",
+      "current": "attached_olx"
+    }
+  ],
+  "projection": {
+    "path": "workspace/app/apps/web/public/architecture-registry.json",
+    "sha256": "4af8287ff1e8546512c029e8d32bc6c98bcc592ce6bcf97192773418d98ae08a",
+    "nodes": 148,
+    "relations": 286,
+    "views": 25,
+    "regeneratedFrom": "tools/orbit/architecture/registry.mjs"
+  },
+  "limits": [
+    "O catálogo funcional dev diverge de identidade/fingerprint; 3 regras observadas stale.",
+    "Knowledge Review Plan encontrou 15 registros stale em 10 grupos; requer revisão/conciliação própria.",
+    "OAM com fontes disponíveis, mas sem eventos/métricas/componentes na hora consultada.",
+    "Matriz preserva cinco seções parciais; P15 não reclassifica a cobertura global.",
+    "Sem inspeção visual manual; verificações de UI limitadas a testes determinísticos e projeções."
+  ]
+}
