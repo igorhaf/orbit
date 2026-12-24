@@ -2471,3 +2471,8 @@ A fonte OAM Rumo respondeu em 107 ms, mas retornou zero eventos na janela de 24 
 ### P15 — validade de catálogo, KR e projeções
 
 O verificador pode confirmar projeção de Architecture Registry de 25 fluxos após regeneração determinística. Isso não comprova saúde operacional: em P15, OAM tinha fontes disponíveis, mas zero eventos/métricas/componentes. `catalog --functional --verify` identificou divergência de fingerprint em dev; review-plan encontrou 15 stale, preservados como pendência. Consulte `GOAL_003_MODULAR_V4/P15_EVIDENCE.json`.
+
+
+### P16 — decisão de encerramento do GOAL 001
+
+O status final não é PASS: cobertura recalculada em 62/67 requisitos, 104/104 subrequisitos e 22/22 etapas integradas, com §§1, 32, 42, 56 e 57 parciais. §56 foi conferido requisito a requisito; documentar impedimentos não substitui a prova integral exigida. A síntese P16 é intermediária e não encerra o GOAL 001. Catálogo funcional `dev` divergente, 15 registros KR stale e janela OAM sem eventos, reportados em P15, permanecem limitações atuais daquele escopo. Ver `GOAL_003_MODULAR_V4/P16_EVIDENCE.json`.

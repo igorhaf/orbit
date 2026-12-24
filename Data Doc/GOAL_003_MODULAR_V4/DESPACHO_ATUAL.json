@@ -1,19 +1,19 @@
 {
   "revision": "2026-12-23-v4",
   "status": "aguardando_autorizacao",
-  "goal": "P16",
-  "title": "Consolidar e decidir o encerramento",
-  "file": "goals/GOAL_001_P16_retomada.md",
+  "goal": "G01",
+  "title": "Baseline, inventário e ferramentas de checkpoint",
+  "file": "goals/GOAL_003_01_baseline_inventario_e_ferramentas_de_checkpoint.md",
   "model": "GPT-6 Luna",
   "model_id": "gpt-6-luna",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "aa9c42747623cdc7a22dbb5145e1a88b5c89e47e5170bcbb27cdfd8a181684ea",
+  "contract_sha256": "008c14486f8c55a42e0565935a5c84e32e3cacde9a78b7d50cb0af728fe23c47",
   "manifest_sha256": "c5a72599382b01904a3ff370444965a83810418146574285bfda246412ce54a1",
-  "checkpoint_set_sha256": "dbda015bf46b7ac7b19a9f57e7c2e199655b54d4a0919e01f25150bdb408a943",
+  "checkpoint_set_sha256": "c9bf50c313733cf9a829c701a537d5ef28cd8a7273361e20bb1403e4f636e1a5",
   "checkpoint_before": null,
-  "completed_goal": "P15",
+  "completed_goal": "P16",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
-  "ticket": "c355c76ebdf38217531b69a90ee355b771bdaf06dc8dc0316800a53848d129d5"
+  "ticket": "49ffe7f70573511d424b0e031a280614ce59b67d3e989659364dfc6dec2949d8"
 }

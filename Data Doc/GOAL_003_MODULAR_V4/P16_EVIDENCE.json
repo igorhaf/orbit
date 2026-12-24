@@ -1,0 +1,169 @@
+{
+  "goal": "P16",
+  "capturedAt": "2026-12-24T04:44:16Z",
+  "result": "PARCIAL",
+  "baseline": {
+    "branch": "main",
+    "commit": "d6818974bf07286a1b462a359160ece9c34dcf58",
+    "worktreeAtStart": "clean except DESPACHO_ATUAL.json authorized by resume",
+    "model": "GPT-6 Luna",
+    "model_id": "gpt-6-luna",
+    "effort": "High",
+    "speed": "Standard"
+  },
+  "coverageCommand": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
+  "coverage": {
+    "schemaVersion": 1,
+    "proof": {
+      "reviewRunId": "d87240dd-31ca-46c8-90bc-41cd89180ee8",
+      "deterministicRunId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+      "linkedEvents": 7,
+      "workspaceEvents": 24,
+      "assistedRunId": "5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+      "assistedStatus": "PARCIAL",
+      "liveBindingsVerified": true
+    },
+    "coverageMatrixValid": true,
+    "sections": 67,
+    "sectionStatus": {
+      "VALIDADO": 62,
+      "IMPLEMENTADO": 0,
+      "PARCIAL": 5,
+      "NÃO IMPLEMENTADO": 0,
+      "BLOQUEADO": 0,
+      "LEGADO": 0,
+      "NÃO APLICÁVEL": 0
+    },
+    "subRequirements": 104,
+    "subRequirementStatus": {
+      "VALIDADO": 104,
+      "IMPLEMENTADO": 0,
+      "PARCIAL": 0,
+      "NÃO IMPLEMENTADO": 0,
+      "BLOQUEADO": 0,
+      "LEGADO": 0,
+      "NÃO APLICÁVEL": 0
+    },
+    "integratedSteps": 22,
+    "integratedStatus": {
+      "VALIDADO": 22,
+      "IMPLEMENTADO": 0,
+      "PARCIAL": 0,
+      "NÃO IMPLEMENTADO": 0,
+      "BLOQUEADO": 0,
+      "LEGADO": 0,
+      "NÃO APLICÁVEL": 0
+    },
+    "singleEndToEndProven": true,
+    "goalComplete": false
+  },
+  "definitionOfDoneReview": {
+    "source": "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md §54.12; GOAL_001_COVERAGE_MATRIX.json §§53–57",
+    "reviewedCriteria": [
+      {
+        "requirement": "1",
+        "status": "PARCIAL",
+        "remaining": "Fechar os requisitos parciais e o fluxo integrado sem confundir entrega de componentes com homologação integral."
+      },
+      {
+        "requirement": "4",
+        "status": "VALIDADO",
+        "remaining": ""
+      },
+      {
+        "requirement": "9",
+        "status": "VALIDADO",
+        "remaining": null
+      },
+      {
+        "requirement": "20",
+        "status": "VALIDADO",
+        "remaining": null
+      },
+      {
+        "requirement": "21",
+        "status": "VALIDADO",
+        "remaining": null
+      },
+      {
+        "requirement": "32",
+        "status": "PARCIAL",
+        "remaining": "Revisar efeitos complexos, resolução efetiva de módulos (incluindo pacotes, escapes, acessos dinâmicos e namespaces acima do limite, caminhos ambíguos ou acima dos limites, configuração, ordem e efeitos reais de inicialização, chamadas dinâmicas e receptores), comportamento e contratos em tempo de execução, e promoção integral. O recorte real de identidade visual conserva 29 grupos de revisão, quatro candidatos a relocação, sem equivalência automática; amostras de outros escopos são independentes."
+      },
+      {
+        "requirement": "42",
+        "status": "PARCIAL",
+        "remaining": "Operações externas reais (incluindo OLX com autenticação manual) e transporte administrativo de migração de credenciais ainda sem prova operacional integral. Os gateways e Cloudflared foram validados por fixtures; embeddings locais têm recibos reais nos três produtos habilitados. Permanecem atribuição a operações assíncronas, consumo de recursos externos/GPU quando indisponível, retenção das demais fontes fora das sete tabelas e do diário SQLite e limitações de perda simultânea disco/banco. Intervalos sobrepostos não são atribuíveis individualmente."
+      },
+      {
+        "requirement": "43",
+        "status": "VALIDADO",
+        "remaining": null
+      },
+      {
+        "requirement": "46",
+        "status": "VALIDADO",
+        "remaining": null
+      },
+      {
+        "requirement": "48",
+        "status": "VALIDADO",
+        "remaining": null
+      },
+      {
+        "requirement": "49",
+        "status": "VALIDADO",
+        "remaining": null
+      },
+      {
+        "requirement": "56",
+        "status": "PARCIAL",
+        "remaining": "Critérios e impedimentos conferidos em P16, mas §§1, 32 e 42 ainda não têm prova integral; GOAL 001 permanece ativo/parcial."
+      },
+      {
+        "requirement": "57",
+        "status": "PARCIAL",
+        "remaining": "A síntese P16 é intermediária. Emitir saída de encerramento somente depois de demonstrar os critérios essenciais de §56."
+      }
+    ],
+    "result": "§56 criteria and real blockers documented; closure criterion is not fully satisfied because §§1,32,42 remain partial."
+  },
+  "sections53to57": {
+    "53": "DOCUMENTATION and receipts present; P16 adds consolidation artifacts.",
+    "54": "Existing consolidated report preserved and updated with a current executive summary/addendum.",
+    "55": "Structured artifacts retained; coverage matrix and registry projection are versioned.",
+    "56": "PARCIAL; essential §§1,32,42 still lack integral proof; blockers are documented.",
+    "57": "PARCIAL; P16 summary is interim, not a closure statement."
+  },
+  "testClassification": {
+    "coverage": "deterministic live-binding registry check",
+    "ui": "not_run; manual visual inspection prohibited in P track",
+    "externalOperations": "not_run in P16; no effects authorized"
+  },
+  "homologationRoute": "P16_RELATORIO.md, aditivo P16; CLI command and reproducible read-only matrix checks.",
+  "limitations": [
+    "Coverage proves status binding and linked integrated receipts, not completion of all 67 criteria.",
+    "No current P16 external operation or visual UI validation.",
+    "P15 blockers remain recorded: functional dev catalog fingerprint divergence, 15 KR stale, OAM window with zero events."
+  ],
+  "sourceHashes": {
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json": "4c0ef3b51d565a1c62635e9ae23bc3c25568aec8cf417706e0f4ab76dbef9828",
+    "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md": "847bb5b9bb7be8b92ad2a90505de289c41325d7da4efb7ded00ad596d269478c",
+    "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json": "ab7cc43be3c56cf46b89c1717ba23aada155189aaeabfddcc508a2d624c0383d"
+  },
+  "outputFiles": [
+    "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P16_RELATORIO.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P16_COMO_TESTAR.md"
+  ],
+  "git": {
+    "baseline": "d6818974bf07286a1b462a359160ece9c34dcf58",
+    "commit": "will be supplied by the enclosing P16 Git close after dispatch finish; no earlier history rewritten"
+  }
+}

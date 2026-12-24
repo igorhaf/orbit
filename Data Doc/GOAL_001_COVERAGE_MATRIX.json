@@ -1821,7 +1821,8 @@
         "Data Doc/COVERAGE_REPORT.md",
         "Data Doc/PROGRESS.md",
         "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
-        "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json"
+        "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json",
+        "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json"
       ],
       "remaining": null,
       "components": []
@@ -1851,7 +1852,8 @@
         "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json",
         "Data Doc/GOAL_001_DOCUMENT_TOKEN_AUDIT_EVIDENCE.json",
         "Data Doc/GOAL_001_DOCUMENT_TOKEN_AUDIT_ACTIVATION.json",
-        "Data Doc/GOAL_001_DOCUMENT_TOKEN_AUDIT_KR_RECEIPT.json"
+        "Data Doc/GOAL_001_DOCUMENT_TOKEN_AUDIT_KR_RECEIPT.json",
+        "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json"
       ],
       "remaining": null,
       "components": []
@@ -1866,7 +1868,8 @@
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json",
-        "Data Doc/GOAL_001_COVERAGE_MATRIX.json"
+        "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+        "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json"
       ],
       "remaining": null,
       "components": []
@@ -1879,9 +1882,11 @@
       "evidence": [
         "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
-        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json"
+        "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
+        "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json",
+        "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json"
       ],
-      "remaining": "Há requisitos essenciais ainda parciais e ausência de prova integral. Goal ativo.",
+      "remaining": "Critérios e impedimentos conferidos em P16, mas §§1, 32 e 42 ainda não têm prova integral; GOAL 001 permanece ativo/parcial.",
       "components": []
     },
     {
@@ -1890,9 +1895,10 @@
       "status": "PARCIAL",
       "scope": "Sínteses intermediárias concisas com estado e pendências.",
       "evidence": [
-        "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md"
+        "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+        "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json"
       ],
-      "remaining": "Entregar síntese final após fechamento do Goal.",
+      "remaining": "A síntese P16 é intermediária. Emitir saída de encerramento somente depois de demonstrar os critérios essenciais de §56.",
       "components": []
     }
   ],
@@ -3927,6 +3933,16 @@
           "Data Doc/GOAL_003_MODULAR_V4/P15_RELATORIO.md"
         ],
         "remaining": "Reconciliar catálogo dev, revisar 10 grupos KR stale e obter evidência operacional OAM; 5 seções globais seguem parciais."
+      },
+      {
+        "goal": "P16",
+        "status": "PARCIAL",
+        "scope": "R23-R24: §§53–55 e documentação consolidados; §56 revisado critério a critério; §57 entregue como síntese intermediária. Contagem recalculada: 62/67, 104/104 subrequisitos, 22/22 etapas integradas.",
+        "evidence": [
+          "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json",
+          "Data Doc/GOAL_003_MODULAR_V4/P16_RELATORIO.md"
+        ],
+        "remaining": "GOAL 001 não pode ser encerrado enquanto §§1, 32 e 42 mantiverem requisitos essenciais parciais; §56 exige prova ou impedimentos documentados, §57 depende do fechamento."
       }
     ]
   }

@@ -4,11 +4,19 @@
 
 **Estado consolidado em 18/12/2026.** O inventário inicial e os checkpoints abaixo preservam a evolução histórica. Consulte [Matriz de cobertura](<GOAL_001_COVERAGE_MATRIX.json>), [Dicionário arquitetural](<ARCHITECTURE_DICTIONARY.md>) e [Diagramas atualizados](<ARCHITECTURE_DIAGRAMS.md>) para os estados e evidências atuais. O Goal mantém critérios essenciais parciais.
 
-## Síntese executiva vigente (19/12/2026 UTC)
+## Síntese executiva histórica (19/12/2026 UTC)
 
 O objetivo é conciliar a plataforma, seus produtos e os mecanismos determinísticos de engenharia para que o próprio Órbita execute demandas rastreáveis com menor custo de IA. A baseline Git `71ba64f` continha 696 alterações preexistentes e quatro ambientes ativos. A implementação preservou esse trabalho, isolou responsabilidades e consolidou Core, UI, Cards, plugins, execução, Context Engine, OKE, geração MDD, registro arquitetural e OAM. A edição genérica de Cards foi centralizada, a recuperação de contexto recebeu escopo incremental e limites, e os oito fluxos anexados possuem representações interativas com vínculos operacionais. A versão Core publicada anteriormente está conciliada nos quatro produtos e a revisão 1.19.176 está verificada localmente.
 
 A matriz atual registra 54/67 requisitos principais, 104/104 subetapas e 22/22 etapas integradas. O estado integral permanece parcial. O pipeline remoto do commit `ba8d63a` aprovou as 39 etapas e produziu artefatos verificados; o checkpoint `7ce46e1` foi sucedido por `ea4ab36`, com a regressão anterior cancelada e a execução de `ea4ab36` aprovada em 39 etapas, com os artefatos oficiais conferidos. As validações locais e os recibos por marco são apresentados nas seções históricas abaixo, evitando somas de suítes sobrepostas. Permanecem as lacunas de fronteira em camadas, cobertura transversal de telemetria e orçamento, validação semântica condicionada, conciliações dependentes de divergências reais e fluxos OLX e Pluggy condicionados ao fornecedor. A matriz estruturada lista provas e critérios de encerramento. O estado de estabilidade da plataforma é sustentado pelos testes e provas operacionais já registrados; a homologação integral ainda depende dos requisitos parciais listados.
+
+## Síntese executiva vigente — consolidação P16 (24/12/2026 UTC)
+
+A revisão determinística da matriz vigente contabiliza **62/67 requisitos principais validados**, **104/104 subrequisitos** e **22/22 etapas integradas**. Os requisitos principais parciais são §§1, 32, 42, 56 e 57. A execução `check-goal-coverage --live-bindings` preserva evidência integrada vinculada e não altera os históricos dos runs; `goalComplete=false`.
+
+A decisão desta etapa é manter o GOAL 001 **parcial**, porque a missão integral (§1), a cobertura de efeitos semânticos/dinâmicos do Diff Analyzer (§32) e a telemetria operacional transversal (§42) ainda têm condições de encerramento não comprovadas. A Definition of Done (§56) exige executar critérios essenciais ou documentar impedimentos reais com evidência; P16 consolidou ambos, mas isso não transforma os três requisitos parciais em aprovados. A saída final (§57) também permanece parcial enquanto a missão não fechar.
+
+Os §§53–55 têm artefatos documentais e estruturados presentes. P15 revalidou a projeção arquitetural e cobertura; divergência do catálogo `dev`, registros KR stale e ausência de eventos OAM foram preservados como pendências. As retomadas P01–P16 registram resultados próprios em `GOAL_003_MODULAR_V4/`; não substituem as provas de fechamento do GOAL 001. Baseline Git desta consolidação: `d6818974bf07286a1b462a359160ece9c34dcf58` (`main`). Evidências P16: `GOAL_003_MODULAR_V4/P16_EVIDENCE.json`; roteiro read-only: `GOAL_003_MODULAR_V4/P16_COMO_TESTAR.md`.
 
 ## 54.1. Resumo executivo e baseline
 
@@ -2141,3 +2149,35 @@ Base main ded17d51 com mudanças locais. DSR V97. Os testes knowledge-host.spec.
 ## 2026-12-22 — Goal 001 · Seleção de registros no contexto
 
 Base main ded17d51 com alterações locais. Core 1.19.317, DSR V98. Fontes em packages/orbit-core/src/execution, arquivos knowledge-host.ts, project-registry.ts e knowledge-host.spec.ts. As linhas citadas no catálogo foram comparadas antes de atualizar as referências. Ver [análise](GOAL_001_RECORD_SELECTION_EVIDENCE.json), [validação](GOAL_001_RECORD_SELECTION_ACTIVATION.json) e [conciliação](GOAL_001_RECORD_SELECTION_KR_RECEIPT.json).
+
+
+## Aditivo P16 — conferência da Definition of Done e roteiro de homologação (24/12/2026 UTC)
+
+A revisão item a item da tabela de pendências da seção 54.12 encontrou o seguinte estado da matriz atual:
+
+| Critério da Definition of Done | Estado atual | Resultado e condição de encerramento |
+|---|---|---|
+| §1 — missão integral | PARCIAL | Depende de fechar os requisitos parciais e demonstrar o fluxo sem confundir componentes entregues com homologação integral. |
+| §4 — arquitetura em camadas | VALIDADO | Mantido conforme matriz; não reaberto por P16. |
+| §9 — PCE | VALIDADO | Mantido conforme matriz. |
+| §20 — Token Budget Manager | VALIDADO | Mantido conforme matriz. |
+| §21 — Context Compactor | VALIDADO | Mantido conforme matriz. |
+| §32 — Diff Analyzer | PARCIAL | Faltam efeitos comportamentais/dinâmicos pertinentes e prova de promoção integral. |
+| §42 — Telemetry Engine | PARCIAL | Faltam operações externas e atribuições/retensão operacionais listadas na própria matriz; fixtures não substituem eventos reais. |
+| §43 — métricas por componente | VALIDADO | Mantido conforme matriz. |
+| §46 — Prompt Engine | VALIDADO | Mantido conforme matriz. |
+| §48 — práticas transversais | VALIDADO | Mantido conforme matriz. |
+| §49 — produtos e plugins | VALIDADO | Mantido dentro do escopo aprovado da matriz; limitações condicionais continuam registradas nos respectivos incrementos. |
+| §56 — Definition of Done | PARCIAL | O inventário de critérios e impedimentos está documentado, mas requisitos essenciais §§1, 32 e 42 continuam sem prova integral. |
+| §57 — saída final | PARCIAL | A síntese P16 é intermediária; a saída de encerramento só cabe após o fechamento da missão. |
+
+Cobertura recalculada pelo comando real `node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings`: matriz válida; 67 seções (62 validadas, 5 parciais), 104/104 subrequisitos, 22/22 etapas integradas; prova E2E determinística vinculada, fluxo assistido parcial, `goalComplete=false`. Os cinco parciais são §§1, 32, 42, 56 e 57. P16 não reclassifica provas antigas nem transforma ausência de telemetria em aprovação.
+
+### Roteiro de homologação atualizado
+
+1. Em checkout `main`, executar `node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings` e conferir as contagens, os IDs parciais e `goalComplete=false` no recibo.
+2. Abrir `Data Doc/GOAL_001_COVERAGE_MATRIX.json` e verificar os estados dos §§1, 4, 9, 20, 21, 32, 42, 43, 46, 48, 49, 56 e 57, confrontando com a tabela acima.
+3. Ler `P16_EVIDENCE.json`, `P15_EVIDENCE.json` e o histórico deste relatório. Não inferir telemetria real a partir de fonte disponível nem considerar teste de fixture como operação externa homologada.
+4. Para inspeção de produto, aguardar Goal autorizado com prova funcional automatizada; nesta trilha P não realizar inspeção visual manual nem operações externas.
+
+**Síntese intermediária P16:** matriz válida, 62/67 requisitos principais, 104/104 subrequisitos e 22/22 etapas integradas. §§1, 32 e 42 seguem parciais, portanto §§56 e 57 também permanecem parciais. §52 mantém prova integrada registrada, sem substituir as lacunas dos requisitos individuais. P15 sincronizou a projeção arquitetural; catálogo `dev` divergente, KR stale e OAM sem eventos permanecem limitações documentadas. GOAL 001 não encerrado. Evidências, condições de retomada e referência Git estão no checkpoint e nos artefatos P16.

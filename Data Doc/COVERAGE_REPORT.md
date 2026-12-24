@@ -88160,3 +88160,8 @@ A fonte OAM Rumo respondeu em 107 ms, mas retornou zero eventos na janela de 24 
 ## P15 — revalidação V4 (2026-12-24)
 
 Resultado parcial: 62/67 seções validadas; 104/104 subrequisitos e 22/22 etapas integradas validados. §§1, 32 e 42 permanecem parciais; §52 validado. A projeção arquitetural está sincronizada; catálogo dev e KR ainda têm divergências/stale e OAM não observou eventos. Evidência: `GOAL_003_MODULAR_V4/P15_EVIDENCE.json`.
+
+
+## P16 — consolidação final e Definition of Done (2026-12-24)
+
+A execução `check-goal-coverage --live-bindings` confirmou matriz válida, 62/67 requisitos principais, 104/104 subrequisitos, 22/22 etapas integradas e `goalComplete=false`. Permanecem parciais §§1, 32, 42, 56 e 57. O requisito §56 foi reavaliado sem promover lacunas: a integração integral, efeitos semânticos/dinâmicos do Diff Analyzer e telemetria operacional transversal continuam sem prova suficiente. GOAL 001 permanece parcial. Evidência: `GOAL_003_MODULAR_V4/P16_EVIDENCE.json`.

@@ -1,0 +1,132 @@
+{
+  "goal": "P16",
+  "status": "parcial",
+  "model": "GPT-6 Luna",
+  "model_id": "gpt-6-luna",
+  "effort": "High",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "d6818974bf07286a1b462a359160ece9c34dcf58",
+      "environment": "branch main; consolidação documental e cobertura CLI determinística, sem operação externa"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_MODULAR_V4/P16_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json"
+  ],
+  "tests": [
+    {
+      "id": "R23",
+      "status": "pass",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json",
+      "reason": "Matriz, relatório, evidências §§53–57 e roteiro atualizados preservando os registros históricos."
+    },
+    {
+      "id": "R24",
+      "status": "pass",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json",
+      "reason": "Decisão parcial fundamentada; síntese intermediária tem 8 linhas e não declara fechamento indevido."
+    }
+  ],
+  "files": [
+    "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P16_RELATORIO.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P16_COMO_TESTAR.md"
+  ],
+  "blockers": [
+    {
+      "cause": "A cobertura atual conserva requisitos essenciais parciais: missão integrada (§1), efeitos semânticos/dinâmicos do Diff Analyzer (§32) e telemetria operacional transversal (§42).",
+      "scope": "R24 e Definition of Done §56; impedem conclusão e saída final §57 do GOAL 001.",
+      "resume_condition": "Resolver e provar os critérios aplicáveis de §§1, 32 e 42 por seus Goals/evidências autorizados; recalcular cobertura e só então decidir §56/§57.",
+      "kind": "dependency",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json"
+    },
+    {
+      "cause": "P15 também encontrou catálogo funcional dev divergente, 15 registros KR stale e OAM sem eventos durante a janela de observação.",
+      "scope": "Pendências registradas em P15 e revalidadas como limites da consolidação.",
+      "resume_condition": "Reconciliar catálogo e 10 grupos KR pela fonte de autoridade e obter evento operacional OAM observável ou prova autorizada; manter o estado parcial até lá.",
+      "kind": "local",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json"
+    }
+  ],
+  "next": "G01",
+  "revision": "2026-12-23-v4",
+  "contract_sha256": "aa9c42747623cdc7a22dbb5145e1a88b5c89e47e5170bcbb27cdfd8a181684ea",
+  "input_fingerprint": "34cb8174d187ea1b3aa3c5927d774ffd0dcb430155975a80c050110a92b4d87b",
+  "verification": [
+    {
+      "title": "Recalcular cobertura e conferir Definition of Done",
+      "mode": "cli",
+      "location": "Raiz; `node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings` e `Data Doc/GOAL_001_COVERAGE_MATRIX.json`",
+      "preconditions": [
+        "Checkout main, ferramentas locais do repositório disponíveis.",
+        "Execução determinística somente leitura."
+      ],
+      "steps": [
+        "Executar check-goal-coverage com live-bindings.",
+        "Conferir validade da matriz e contagens de seções, subrequisitos e passos integrados.",
+        "Conferir critérios 1,4,9,20,21,32,42,43,46,48,49,56,57 na matriz e na seção 54.12 do relatório."
+      ],
+      "expected": "Cobertura recalculada; critérios e parciais explícitos sem promover evidência histórica.",
+      "observed": "Matriz válida; 62/67, 104/104, 22/22, cinco parciais §§1,32,42,56,57; goalComplete=false. Oito critérios da tabela estão validados.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json",
+      "criteria": [
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "title": "Revisar consolidação e roteiro de homologação",
+      "mode": "document",
+      "location": "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md, aditivo P16; Data Doc/GOAL_003_MODULAR_V4/P16_RELATORIO.md",
+      "preconditions": [
+        "Acesso read-only aos relatórios, matriz e recibos P15/P16."
+      ],
+      "steps": [
+        "Conferir a síntese executiva de 24/12 e os §§53–57.",
+        "Verificar a tabela requisito a requisito de §56.",
+        "Seguir os quatro passos do roteiro homologação P16 sem chamar serviços externos."
+      ],
+      "expected": "Histórico preservado; conclusão parcial sustentada; roteiro reproduzível e síntese com até 15 linhas.",
+      "observed": "Aditivo P16 e roteiro incorporados; §56 continua parcial, GOAL001 não encerrado; síntese com 8 linhas.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json",
+      "criteria": [
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "title": "Inspeção visual/operacional do produto",
+      "mode": "cli",
+      "location": "Não executada em P16; apenas o comando de cobertura citado está autorizado para esta verificação.",
+      "preconditions": [
+        "P16 não autoriza inspeção visual manual ou operações externas."
+      ],
+      "steps": [
+        "Para repetir a prova disponível, executar check-goal-coverage.",
+        "Não inferir uso de UI, fornecedor externo ou evento OAM.",
+        "Usar um Goal posterior autorizado para testes visuais/operacionais se ainda necessários."
+      ],
+      "expected": "A ausência é registrada sem converter fixture/estrutura em prova operacional.",
+      "observed": "Não executada checagem visual ou operação externa; limites constam no recibo.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json",
+      "criteria": [
+        "R23",
+        "R24"
+      ]
+    }
+  ]
+}

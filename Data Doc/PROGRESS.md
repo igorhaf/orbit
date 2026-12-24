@@ -2555,3 +2555,8 @@ A fonte OAM Rumo respondeu em 107 ms, mas retornou zero eventos na janela de 24 
 ### 2026-12-24 — P15 Revalidar arquitetura e produtos (parcial)
 
 Projeção Architecture Registry sincronizada e verificada (25 fluxos); shared check e 45 testes focais determinísticos passaram. Cobertura live confirma 22/22 passos integrados e 104/104 subrequisitos, com 62/67 seções validadas. Catálogo funcional dev diverge, há 15 registros KR stale e OAM não observou eventos na janela. Ver `GOAL_003_MODULAR_V4/P15_RELATORIO.md` e `P15_EVIDENCE.json`.
+
+
+### 2026-12-24 — P16 Consolidação e decisão (parcial)
+
+Cobertura live recalculada: 62/67 requisitos principais, 104/104 subrequisitos e 22/22 etapas integradas; §§1, 32, 42, 56 e 57 permanecem parciais. A conferência da Definition of Done preservou a matriz e documentou critérios, limites e condições. GOAL 001 não foi encerrado por ausência de prova integral nos §§1, 32 e 42. Ver `GOAL_003_MODULAR_V4/P16_RELATORIO.md` e `P16_EVIDENCE.json`.
