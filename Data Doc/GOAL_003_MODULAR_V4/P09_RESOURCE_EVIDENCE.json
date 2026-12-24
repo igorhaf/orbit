@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-24T14:54:20+00:00",
+  "goal": "P09",
+  "baselineCommit": "d233f3387c86016190a3546a2a9a115f9b6932af",
+  "model": {
+    "name": "GPT-6 Luna",
+    "id": "gpt-6-luna",
+    "effort": "High",
+    "speed": "Standard",
+    "selection": "atestado explícito do operador"
+  },
+  "criterion": "R14",
+  "sourceHashes": [
+    {
+      "path": "goals/GOAL_001_P09_retomada.md",
+      "sha256": "6eddf68e61413b89764175c4ae154b3b0361ba0f5c9f5320cad955e25f33a4d2"
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/embeddings.ts",
+      "sha256": "8978d797eb313dd6b7a77a34243deb548686c3c730df11f5a3f169d1baf08aa8"
+    },
+    {
+      "path": "packages/orbit-observability/src/infrastructure/process-resources.ts",
+      "sha256": "6133d76e7208f794dda02adb5527d917df55015b09463ed1c6efbf64ba4e64b8"
+    },
+    {
+      "path": "packages/orbit-observability/src/integration-observation-collector.ts",
+      "sha256": "10026adbb4c84a55d48a3447534afe9aa5f5f65410cd44aca32088cc2635d1c3"
+    },
+    {
+      "path": "packages/orbit-observability/src/component-evidence.ts",
+      "sha256": "52bbac0d3271183d9962020873b78d84a4b762435dd6c6e362769c195635a805"
+    },
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.spec.ts",
+      "sha256": "1e5d7d361d2ec299959e2cfe9abe8cf857724a621fc990890841fcee66654988"
+    },
+    {
+      "path": "forge/app/apps/api/src/infrastructure/interactive-process-resources.ts",
+      "sha256": "d867e555f64e30cf139876f6e634650d9f9000008a528533b70ef984d6594ee8"
+    },
+    {
+      "path": "forge/app/apps/api/src/integration-observation-collector.ts",
+      "sha256": "10026adbb4c84a55d48a3447534afe9aa5f5f65410cd44aca32088cc2635d1c3"
+    },
+    {
+      "path": "forge/app/apps/api/src/runtime-resource-history.ts",
+      "sha256": "1d4a803ad328d194bec97a3161dc8e37c2650a505791d3b64d9b34ccc8a57a86"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
+      "sha256": "5f5869b1aee152f1b3a28ec0e2f43db081335dad74441e46c3950b7907534b9f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_GATEWAY_OBSERVATIONS_EVIDENCE.json",
+      "sha256": "0814e8b7ff4668c73357a5e3e4572df8fff3e2387c4917e7423b3082b883f3cc"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROVIDER_PROCESS_RESOURCE_EVIDENCE.json",
+      "sha256": "5711af68f07e7bf5c4df7ad38756bd48c6aebe7372a0e57d627eba991896a762"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTERACTIVE_PROVIDER_RESOURCE_EVIDENCE.json",
+      "sha256": "19f81318b664d2b5e3078a70dc1c19fc4d72bc6d6643ee98e3a32c82591873d9"
+    }
+  ],
+  "measurements": {
+    "runtimeProcess": {
+      "status": "measured",
+      "source": "node-api-process",
+      "metrics": [
+        "rssBytes",
+        "heapUsedBytes",
+        "heapTotalBytes",
+        "externalBytes",
+        "cpuUserMicros",
+        "cpuSystemMicros",
+        "uptimeSeconds"
+      ],
+      "window": "point sample; rates require two samples with a valid elapsed interval",
+      "remoteChildProcessesIncluded": false
+    },
+    "runtimeIoAndDatabase": {
+      "status": "measured where available",
+      "source": [
+        "linux-proc-self-io",
+        "pg_stat_database"
+      ],
+      "metrics": [
+        "physical/logical read-write bytes",
+        "database block hits/reads"
+      ],
+      "window": "runtime samples every 5 minutes; 30-day retention; unknown interval counts remain separate"
+    },
+    "providerProcesses": {
+      "status": "measured when wait4/resource boundary is available",
+      "source": "linux-command-rusage",
+      "metrics": [
+        "userCpuMs",
+        "systemCpuMs",
+        "peakRssKiB",
+        "filesystemInputs",
+        "filesystemOutputs"
+      ],
+      "window": "per completed provider process/run; interrupted or missing receipt stays unknown"
+    },
+    "externalServices": {
+      "status": "measured application transport metadata",
+      "source": "integration transport receipts",
+      "metrics": [
+        "request/response application body bytes when consumed",
+        "HTTP status",
+        "attempts",
+        "duration",
+        "decode CPU when observed"
+      ],
+      "window": "per request and OAM time bucket; unknown byte sizes are null; external host CPU/RAM/GPU is inaccessible"
+    },
+    "embeddings": {
+      "status": "historical real local-provider receipts reused",
+      "observedAt": "2026-12-20",
+      "products": [
+        "workspace/dev",
+        "workspace/prod",
+        "rumo"
+      ],
+      "disabledProduct": "gastro-oceanica",
+      "externalProviderCalls": 0,
+      "currentSourceHashMatches": true,
+      "evidence": "Data Doc/GOAL_001_SEMANTIC_GATEWAY_OBSERVATIONS_EVIDENCE.json"
+    },
+    "gpu": {
+      "status": "unavailable_not_exposed",
+      "unit": "percent or device-specific counters not emitted",
+      "source": "no enabled provider exposes GPU telemetry through the current contract",
+      "window": null,
+      "value": null,
+      "zeroIsNotInferred": true
+    }
+  },
+  "validation": {
+    "command": "env TSX_TSCONFIG_PATH=apps/api/tsconfig.json nice -n 15 timeout 90s node --max-old-space-size=384 --import tsx --test --test-concurrency=1 apps/api/src/infrastructure/interactive-process-resources.spec.ts apps/api/src/architecture-observability.spec.ts apps/api/src/runtime-resource-history.spec.ts apps/api/src/integration-observation-collector.spec.ts",
+    "cwd": "forge/app",
+    "passed": 37,
+    "failed": 0,
+    "skipped": 15,
+    "skipReason": "PostgreSQL integration cases require DATABASE_URL; no product DB was attached to this local run.",
+    "cases": [
+      "runtime OAM keeps source/units and rejects fabricated GPU zero",
+      "unknown CPU/resource values differ from measured zero",
+      "missing process data and PID reuse are unavailable",
+      "concurrent turns/RPCs are classified overlap and never double-attributed",
+      "transport receipts complete once and concurrent attribution is preserved",
+      "resource history requests coalesce and filtered scopes return no global resource sample"
+    ],
+    "externalCalls": 0,
+    "gpuDriverInstall": false,
+    "serviceRestart": false,
+    "initialHarnessAttempt": "The two canonical package specs were first passed to the Forge runner and could not resolve their runtime-local adapter imports; rerun against the supported Forge projections passed."
+  },
+  "limitations": [
+    "No GPU sensor/provider receipt is available; external service hardware resources are outside the observed process/transport boundary.",
+    "Historical embeddings diagnostics are reused only for the matching source hash; no fresh provider or environment configuration probe was made.",
+    "Fifteen PostgreSQL-backed cases were skipped in this run; related isolated database receipts remain linked below."
+  ],
+  "reusedEvidence": [
+    "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
+    "Data Doc/GOAL_001_SEMANTIC_GATEWAY_OBSERVATIONS_EVIDENCE.json",
+    "Data Doc/GOAL_001_PROVIDER_PROCESS_RESOURCE_EVIDENCE.json",
+    "Data Doc/GOAL_001_INTERACTIVE_PROVIDER_RESOURCE_EVIDENCE.json"
+  ]
+}

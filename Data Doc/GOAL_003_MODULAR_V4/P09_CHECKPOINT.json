@@ -1,0 +1,76 @@
+{
+  "goal": "P09",
+  "status": "validado",
+  "model": "GPT-6 Luna",
+  "model_id": "gpt-6-luna",
+  "effort": "High",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "d233f3387c86016190a3546a2a9a115f9b6932af",
+      "environment": "main local; working tree preservado; testes locais serializados; nenhum serviço/provedor externo chamado"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_MODULAR_V4/P09_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_MODULAR_V4/P09_RESOURCE_EVIDENCE.json",
+    "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
+    "Data Doc/GOAL_001_SEMANTIC_GATEWAY_OBSERVATIONS_EVIDENCE.json",
+    "Data Doc/GOAL_001_PROVIDER_PROCESS_RESOURCE_EVIDENCE.json",
+    "Data Doc/GOAL_001_INTERACTIVE_PROVIDER_RESOURCE_EVIDENCE.json"
+  ],
+  "tests": [
+    {
+      "id": "R14",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P09_RESOURCE_EVIDENCE.json",
+      "reason": "OAM, processo, transporte externo, ausência de GPU, indisponibilidade e concorrência; 37 aprovados, 15 PostgreSQL ignorados por pré-condição ausente."
+    }
+  ],
+  "files": [
+    "forge/app/apps/api/src/architecture-observability.spec.ts",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P09_RESOURCE_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P09_RELATORIO.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P09_CHECKPOINT.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P09_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_MODULAR_V4/DESPACHO_ATUAL.json"
+  ],
+  "blockers": [],
+  "next": "P10",
+  "revision": "2026-12-23-v4",
+  "contract_sha256": "6eddf68e61413b89764175c4ae154b3b0361ba0f5c9f5320cad955e25f33a4d2",
+  "input_fingerprint": "f611dc2a6b49dc04432e06fbddd4f322a0d222653d8e343e2596f07be7152416",
+  "verification": [
+    {
+      "title": "Métricas observáveis, GPU ausente e concorrência sem dupla contagem",
+      "mode": "cli",
+      "location": "forge/app: env TSX_TSCONFIG_PATH=apps/api/tsconfig.json nice -n 15 timeout 90s node --max-old-space-size=384 --import tsx --test --test-concurrency=1 apps/api/src/infrastructure/interactive-process-resources.spec.ts apps/api/src/architecture-observability.spec.ts apps/api/src/runtime-resource-history.spec.ts apps/api/src/integration-observation-collector.spec.ts",
+      "preconditions": [
+        "Node e dependências Forge já instalados.",
+        "Não definir DATABASE_URL; nenhuma credencial ou serviço externo é necessário."
+      ],
+      "steps": [
+        "No diretório forge/app executar o comando indicado.",
+        "Conferir o TAP final: 37 PASS, 0 FAIL e 15 SKIP PostgreSQL.",
+        "Confirmar que o teste OAM não publica gpuUtilizationPercent e rejeita um zero inventado; conferir os casos de unknown, missing data e overlap."
+      ],
+      "expected": "CPU/RSS e metadados externos disponíveis preservam unidade/origem/janela; indisponibilidade não vira zero e operações simultâneas não duplicam atribuição. GPU fica sem valor (unknown), sem driver ou chamada externa.",
+      "observed": "37 PASS, 0 FAIL, 15 SKIP. GPU não é exposta; ausência de processo e concorrência são classificadas como unavailable/overlap. Recibos históricos de embeddings foram reutilizados por hash compatível.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P09_RESOURCE_EVIDENCE.json",
+      "criteria": [
+        "R14"
+      ]
+    }
+  ],
+  "usage": {
+    "processElapsedSeconds": null,
+    "cpuOrMemoryDelta": null,
+    "note": "Não há medição confiável de uso de recursos desta sessão; carga foi serializada e limitada a 384 MB de heap."
+  }
+}

@@ -60,6 +60,8 @@ test('transport evidence uses the actual SQL collector, idempotency, retention a
 
 test('runtime resource samples are bounded, process-wide, and unavailable for filtered scopes',async()=>{
   const sample=captureRuntimeResources({});assert.ok(sample);assert.ok(sample.rssBytes>0);
+  assert.equal('gpuUtilizationPercent' in sample,false);
+  assert.equal(normalizeRuntimeResources({...sample,gpuUtilizationPercent:0}),null);
   assert.deepEqual(normalizeRuntimeResources(sample),sample);
   assert.equal(normalizeRuntimeResources({...sample,secret:'private'}),null);
   assert.equal(normalizeRuntimeResources({...sample,cpuUserMicros:-1}),null);

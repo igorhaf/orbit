@@ -2505,3 +2505,7 @@ Os oito hashes da reconstrução permanecem iguais. R10 permanece parcial por au
 ## Retomada P08 — gateways de execução
 
 P08 • R12 e R13 validados em fixtures locais. A execução fornece o UUID de origem ao enfileirar, ler, cancelar, reautorizar, abrir, usar e fechar o bridge e registrar entrega. O recibo usa o UUID da requisição assinada em cada chamada. A consulta OAM conserva produto e tentativa e expõe o run nos dois gateways. A ativação da migração 344 nos hosts depende de autorização. [Evidências](GOAL_003_MODULAR_V4/P08_GATEWAYS_EVIDENCE.json).
+
+## P09 — observabilidade de recursos e GPU
+
+R14 usa as métricas existentes de processos, I/O e transporte; preserva desconhecido distinto de zero e não atribui intervalos sobrepostos. GPU e recursos do host remoto não são expostos pelo contrato atual. Evidência P09: `GOAL_003_MODULAR_V4/P09_RESOURCE_EVIDENCE.json`; o estado global do requisito 42 permanece parcial por outras lacunas.

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "objective": "GOAL - 001 — Implementação, refatoração e conciliação arquitetural integral do Órbita",
   "originalSpecificationSha256": "e3f119cf59c194f82b0339bb6a40392f723f6d8e7fc0065b5b5bf836280f47",
-  "capturedAt": "2026-12-22T13:28:28.540030+00:00",
+  "capturedAt": "2026-12-24T14:54:20+00:00",
   "git": {
     "branch": "main",
     "baseline": "71ba64f82ce4b9f9f35295f04aca6b02c60906a5",
@@ -1448,9 +1448,10 @@
         "Data Doc/GOAL_001_ASSISTED_BINDINGS_EVIDENCE.json",
         "Data Doc/GOAL_001_ASSISTED_BINDINGS_ACTIVATION.json",
         "Data Doc/GOAL_001_ASSISTED_BINDINGS_KR_RECEIPT.json",
-        "Data Doc/GOAL_001_ASSISTED_REVIEW_EVIDENCE.json"
+        "Data Doc/GOAL_001_ASSISTED_REVIEW_EVIDENCE.json",
+        "Data Doc/GOAL_003_MODULAR_V4/P09_RESOURCE_EVIDENCE.json"
       ],
-      "remaining": "Operações externas reais (incluindo OLX com autenticação manual) e transporte administrativo de migração de credenciais ainda sem prova operacional integral. Os gateways e Cloudflared foram validados por fixtures; embeddings locais têm recibos reais nos três produtos habilitados. Permanecem atribuição a operações assíncronas, consumo de recursos externos/GPU quando indisponível, retenção das demais fontes fora das sete tabelas e do diário SQLite e limitações de perda simultânea disco/banco. Intervalos sobrepostos não são atribuíveis individualmente.",
+      "remaining": "Operações externas reais (incluindo OLX com autenticação manual) e transporte administrativo de migração de credenciais ainda sem prova operacional integral. Os gateways e Cloudflared foram validados por fixtures; embeddings locais têm recibos reais nos três produtos habilitados. Permanecem atribuição a operações assíncronas, GPU e recursos de hardware remoto não expostos, mantidos como desconhecidos, retenção das demais fontes fora das sete tabelas e do diário SQLite e limitações de perda simultânea disco/banco. Intervalos sobrepostos não são atribuíveis individualmente.",
       "components": [
         "telemetry",
         "metrics",
@@ -3944,6 +3945,17 @@
           "Data Doc/GOAL_003_MODULAR_V4/P16_RELATORIO.md"
         ],
         "remaining": "GOAL 001 não pode ser encerrado enquanto §§1, 32 e 42 mantiverem requisitos essenciais parciais; §56 exige prova ou impedimentos documentados, §57 depende do fechamento."
+      },
+      {
+        "goal": "P09",
+        "status": "VALIDADO",
+        "scope": "R14; recursos locais e transporte externo com unidade/origem/janela; GPU não exposta e explicitamente desconhecida, sem falsa medição; concorrência sem dupla atribuição.",
+        "evidence": [
+          "Data Doc/GOAL_003_MODULAR_V4/P09_RESOURCE_EVIDENCE.json",
+          "Data Doc/GOAL_003_MODULAR_V4/P09_RELATORIO.md"
+        ],
+        "revision": "2026-12-23-v4",
+        "updatedAt": "2026-12-24T14:54:20+00:00"
       }
     ]
   }
