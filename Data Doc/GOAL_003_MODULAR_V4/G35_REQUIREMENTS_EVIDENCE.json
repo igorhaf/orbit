@@ -1,0 +1,3164 @@
+{
+  "schemaVersion": 1,
+  "goal": "G35",
+  "baselineBeforeG35": "57d4646122bbed86c6fe5dc8f35795611a4fde65",
+  "headAtG35": "9eac1629c4d9cdbe8151002dab9f6e5b759dff97",
+  "branch": "main",
+  "release": "nenhuma",
+  "generatedAt": "2026-12-24",
+  "checkpoints": [
+    {
+      "goal": "B00",
+      "status": "validado",
+      "file": "Data Doc/GOAL_003_MODULAR_V4/B00_CHECKPOINT.json",
+      "report": "Data Doc/GOAL_003_MODULAR_V4/B00_RELATORIO.md",
+      "evidence": [
+        "bootstrap check: 115 arquivos íntegros, incluindo skills visíveis",
+        "roadmap validate: 52 etapas e 111 critérios",
+        "test_roadmap: 11 testes aprovados, incluindo término do status com dependências de revisão compartilhadas",
+        "test_dispatch: 9 testes aprovados; fixture restaura somente ausente e preserva divergente",
+        "dispatch B00 autorizado com ticket 4c0e56c4240193d77dc0ff5e8046021430aad2e7aac1072bb52c07ebf1a8a74f"
+      ],
+      "baseline": [
+        {
+          "repository": "/home/meada/projetos/orbit",
+          "commit": "24b08076219908f3bdfa3a705bb838aa6cc5b319",
+          "environment": "main local; working tree com 88 caminhos previamente modificados; sem checkout/reset",
+          "tag": null
+        }
+      ],
+      "tests": [
+        {
+          "id": "B01",
+          "status": "pass",
+          "evidence": "python3 scripts/bootstrap.py check: exit 0, 115 arquivos íntegros; scripts/test_dispatch.py cobre restore temporário e preservação de divergência",
+          "type": "fixture"
+        },
+        {
+          "id": "B02",
+          "status": "pass",
+          "evidence": "python3 scripts/roadmap.py validate: exit 0; python3 scripts/test_roadmap.py: 11 testes OK, incluindo test_status_terminates_with_shared_review_dependencies",
+          "type": "fixture"
+        },
+        {
+          "id": "B03",
+          "status": "pass",
+          "evidence": "python3 scripts/test_dispatch.py: 9 testes OK; despacho B00 real autorizado com ticket registrado",
+          "type": "fixture"
+        }
+      ],
+      "blockers": [],
+      "next": "P01",
+      "revision": "2026-12-23-v4",
+      "contractSha256": "476d05d04445a9a7bc5217433c905b0247e2db8ff48d9f02dcd9e292582471b6",
+      "fingerprint": "beb9deb4d23ccf7b49017ee078c2578e2eedbb8f2ea5da676157eac283310bba"
+    },
+    {
+      "goal": "G01",
+      "status": "validado",
+      "file": "Data Doc/GOAL_003_MODULAR_V4/G01_CHECKPOINT.json",
+      "report": "Data Doc/GOAL_003_MODULAR_V4/G01_RELATORIO.md",
+      "evidence": [
+        "Data Doc/GOAL_003_MODULAR_V4/G01_EVIDENCE.json"
+      ],
+      "baseline": [
+        {
+          "repository": "/home/meada/projetos/orbit",
+          "commit": "1858b320bd0f46a9cda0bcd7ee5edc29fc748d06",
+          "environment": "branch main; baseline observada antes de alterações do G01; validações locais sem acesso a bancos/serviços externos",
+          "tag": null
+        }
+      ],
+      "tests": [
+        {
+          "id": "T01",
+          "status": "pass",
+          "type": "real",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G01_EVIDENCE.json",
+          "reason": "Suítes API antes/depois sem falhas; 171 testes Web afetados, oito typechecks e verificação de compatibilidade passaram."
+        },
+        {
+          "id": "T38",
+          "status": "pass",
+          "type": "real",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G01_EVIDENCE.json",
+          "reason": "Duas entradas idênticas geraram fingerprint igual; delta incremental reutilizável coberto por teste determinístico."
+        }
+      ],
+      "blockers": [],
+      "next": "G02",
+      "revision": "2026-12-23-v4",
+      "contractSha256": "008c14486f8c55a42e0565935a5c84e32e3cacde9a78b7d50cb0af728fe23c47",
+      "fingerprint": "1b9c11f41fee436af25b4f274c91ffca411eea80a2b417e2563d8c1f9f08567b"
+    },
+    {
+      "goal": "G02",
+      "status": "validado",
+      "file": "Data Doc/GOAL_003_MODULAR_V4/G02_CHECKPOINT.json",
+      "report": "Data Doc/GOAL_003_MODULAR_V4/G02_RELATORIO.md",
+      "evidence": [
+        "Data Doc/GOAL_003_MODULAR_V4/G02_EVIDENCE.json"
+      ],
+      "baseline": [
+        {
+          "repository": "orbit",
+          "commit": "3ca8afea4030ec4913795654a84a06d48f465344",
+          "environment": "main e feature/G02 DEV isolado"
+        },
+        {
+          "repository": "rumo",
+          "commit": "f05e9d4ecd3e85eb2fc6373335ed84e15bfa9c93",
+          "environment": "trees/rumo-dev"
+        },
+        {
+          "repository": "gastro-oceanica",
+          "commit": "96345087510cce4bd0a5bd5c72dd553bf3367ed1",
+          "environment": "trees/gastro-oceanica-dev"
+        }
+      ],
+      "tests": [
+        {
+          "id": "T10",
+          "type": "real",
+          "status": "pass",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G02_EVIDENCE.json",
+          "reason": "Extração local real, igualdade de árvore e histórico, contratos de plugins, scopes e branches verificados."
+        }
+      ],
+      "blockers": [],
+      "next": "G03",
+      "revision": "2026-12-23-v4",
+      "contractSha256": "5cb9bd5182c4f5bcb6ff3ddf93045b891c50da455918d4204f9e69d1056f9308",
+      "fingerprint": "c49d49b889e9fe4fb2fb9d36f83f5c467e4276a45ffd309609f52e57f3afef4a"
+    },
+    {
+      "goal": "G03",
+      "status": "parcial",
+      "file": "Data Doc/GOAL_003_MODULAR_V4/G03_CHECKPOINT.json",
+      "report": "Data Doc/GOAL_003_MODULAR_V4/G03_RELATORIO.md",
+      "evidence": [
+        "Data Doc/GOAL_003_MODULAR_V4/G03_EVIDENCE.json"
+      ],
+      "baseline": [
+        {
+          "repository": "orbit",
+          "commit": "2004a7fa6d50297b18153d86a70e580c876bc95d",
+          "environment": "main; inventário read-only"
+        }
+      ],
+      "tests": [
+        {
+          "id": "N01",
+          "status": "blocked",
+          "type": "real",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G03_EVIDENCE.json",
+          "reason": "Fontes ausentes para CONTROL e mounts/deploys operacionais de HOMOLOG/PROD."
+        },
+        {
+          "id": "N02",
+          "status": "pass",
+          "type": "real",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G03_EVIDENCE.json"
+        },
+        {
+          "id": "N03",
+          "status": "pass",
+          "type": "fixture",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G03_EVIDENCE.json"
+        }
+      ],
+      "blockers": [
+        {
+          "cause": "Registro operacional e recibos de deployment de CONTROL, ACM e mounts homolog/prod não estão disponíveis no checkout.",
+          "scope": "N01 classificação dos ambientes completos e estado implantado.",
+          "resume_condition": "Conectar fontes OAM/registro autorizadas e recibos de release/deploy, então executar a leitura incremental.",
+          "kind": "external",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G03_EVIDENCE.json"
+        }
+      ],
+      "next": "G04",
+      "revision": "2026-12-23-v4",
+      "contractSha256": "0fe459f360001668df87ab3a803184c190e817a3e85c204e75132730261d5726",
+      "fingerprint": "375ff0ca73114e0ccf18b66356d7f93f028d5afc01decabb7a9788c019e746ec"
+    },
+    {
+      "goal": "G33",
+      "status": "parcial",
+      "file": "Data Doc/GOAL_003_MODULAR_V4/G33_CHECKPOINT.json",
+      "report": "Data Doc/GOAL_003_MODULAR_V4/G33_RELATORIO.md",
+      "evidence": [
+        "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+        ".orbit/cache/regression/3919eaf9-043f-4064-b1ac-762119166011/receipt.json"
+      ],
+      "baseline": [
+        {
+          "repository": "orbit",
+          "commit": "7ddc23b53c47bffd97dcc62b0ee363bf963f702a",
+          "environment": "main; regressão local serial, banco efêmero PostgreSQL 18"
+        }
+      ],
+      "tests": [
+        {
+          "id": "N01",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "N02",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "N03",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "N04",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "N05",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "N06",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "N07",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "N08",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "N09",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "N10",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "N11",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "N12",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "N13",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "N14",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "N15",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "N16",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "N17",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "N18",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "N19",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "N20",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "N21",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "N22",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T01",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T02",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T03",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T04",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T05",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T06",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T07",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T08",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T09",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T10",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T11",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T12",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T13",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T14",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T15",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T16",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T17",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T18",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T19",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T20",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T21",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T22",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T23",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T24",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T25",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T26",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T27",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T28",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T29",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T30",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T31",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T32",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T33",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T34",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T35",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T36",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T37",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T38",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T39",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T40",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T41",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T42",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T43",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T44",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T45",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T46",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T47",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "T48",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "U01",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "U02",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "U03",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "U04",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "U05",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "U06",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "U07",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "U08",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "U09",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "U10",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "U11",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "U12",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "U13",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "U14",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R01",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R02",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R03",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R04",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R05",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R06",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R07",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R08",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R09",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R10",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R11",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R12",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R13",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R14",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R15",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R16",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R17",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R18",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R19",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R20",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R21",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R22",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R23",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "R24",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "B01",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "B02",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        },
+        {
+          "id": "B03",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+        }
+      ],
+      "blockers": [
+        {
+          "cause": "Ambiente local sem executável npm; execução via alias pnpm gerou recursão e foi interrompida.",
+          "scope": "Suítes base de API e lint nos quatro runtimes.",
+          "resume_condition": "Executável npm compatível disponível e execução serial por runtime com receipt novo.",
+          "kind": "local",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json"
+        },
+        {
+          "cause": "A etapa tooling requer PostgreSQL nativo 16; só PG18 está instalado.",
+          "scope": "Testes tooling T/U/N/R/B dependentes do gate completo.",
+          "resume_condition": "Disponibilizar binários nativos PostgreSQL 16 via ORBIT_TEST_PG16_BIN.",
+          "kind": "local",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json"
+        }
+      ],
+      "next": "G34",
+      "revision": "2026-12-23-v4",
+      "contractSha256": "ee60977867bf7a4d3c1d6e8c5799b10acb9cbf1ce9b225a59b28ea2161ea669b",
+      "fingerprint": "9d4c94e03b2f1b62b2923be12c7ba4efd71c076df2259ad12ce4cc9f87e4c704"
+    },
+    {
+      "goal": "G34",
+      "status": "parcial",
+      "file": "Data Doc/GOAL_003_MODULAR_V4/G34_CHECKPOINT.json",
+      "report": "Data Doc/GOAL_003_MODULAR_V4/G34_RELATORIO.md",
+      "evidence": [
+        "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+      ],
+      "baseline": [
+        {
+          "repository": "orbit",
+          "commit": "57d4646122bbed86c6fe5dc8f35795611a4fde65",
+          "environment": "main, fixtures DEV temporárias"
+        }
+      ],
+      "tests": [
+        {
+          "id": "T37",
+          "status": "blocked",
+          "type": "fixture",
+          "reason": "O npm nativo está ausente e tooling exige PG16. O Forge tem dependências locais alteradas pelo pnpm. Faltam API, lint, build e e2e completos.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "R07",
+          "status": "pass",
+          "type": "fixture",
+          "reason": "11/11 nas fixtures de caminhos ambíguos, alias externo, ciclos, namespaces e limites de leitura.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "R09",
+          "status": "pass",
+          "type": "fixture",
+          "reason": "11/11 nas fixtures de caminhos ambíguos, alias externo, ciclos, namespaces e limites de leitura.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "R04",
+          "status": "pass",
+          "type": "fixture",
+          "reason": "Core 198, 201, 206, 209 e 212 comprovam orçamento, escopo, recusa e sigilo. P02 conserva causa histórica indeterminada.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "T35",
+          "status": "blocked",
+          "type": "static",
+          "reason": "Core 393, 407 e 457–460 cobrem identidade e escopo. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial da jornada.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "U11",
+          "status": "blocked",
+          "type": "static",
+          "reason": "Core 393, 407 e 457–460 cobrem identidade e escopo. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial da jornada.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "U14",
+          "status": "blocked",
+          "type": "static",
+          "reason": "Core 393, 407 e 457–460 cobrem identidade e escopo. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial da jornada.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "N12",
+          "status": "blocked",
+          "type": "static",
+          "reason": "Core 393, 407 e 457–460 cobrem identidade e escopo. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial da jornada.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "N14",
+          "status": "blocked",
+          "type": "static",
+          "reason": "Core 393, 407 e 457–460 cobrem identidade e escopo. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial da jornada.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "N04",
+          "status": "blocked",
+          "type": "static",
+          "reason": "Core 506 rejeita ciclo de plugin. Falta provar decisão de destino, impacto nos cinco consumidores e bloqueio contínuo no pipeline.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "N06",
+          "status": "blocked",
+          "type": "static",
+          "reason": "Core 506 rejeita ciclo de plugin. Falta provar decisão de destino, impacto nos cinco consumidores e bloqueio contínuo no pipeline.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "N09",
+          "status": "blocked",
+          "type": "static",
+          "reason": "Core 506 rejeita ciclo de plugin. Falta provar decisão de destino, impacto nos cinco consumidores e bloqueio contínuo no pipeline.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "R11",
+          "status": "blocked",
+          "type": "static",
+          "reason": "Core 506 rejeita ciclo de plugin. Falta provar decisão de destino, impacto nos cinco consumidores e bloqueio contínuo no pipeline.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "T05",
+          "status": "blocked",
+          "type": "static",
+          "reason": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "T40",
+          "status": "blocked",
+          "type": "static",
+          "reason": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "T44",
+          "status": "blocked",
+          "type": "static",
+          "reason": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "N16",
+          "status": "blocked",
+          "type": "static",
+          "reason": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "N17",
+          "status": "blocked",
+          "type": "static",
+          "reason": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "T36",
+          "status": "blocked",
+          "type": "static",
+          "reason": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "T15",
+          "status": "blocked",
+          "type": "static",
+          "reason": "Migrações passaram. Falta comprovar outbox entre SQL, Git e índice, expiração, deduplicação, saturação e falha dupla.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "R16",
+          "status": "blocked",
+          "type": "static",
+          "reason": "Migrações passaram. Falta comprovar outbox entre SQL, Git e índice, expiração, deduplicação, saturação e falha dupla.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "R17",
+          "status": "blocked",
+          "type": "static",
+          "reason": "Migrações passaram. Falta comprovar outbox entre SQL, Git e índice, expiração, deduplicação, saturação e falha dupla.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "T27",
+          "status": "blocked",
+          "type": "static",
+          "reason": "Falta correlacionar o mesmo run autorizado entre Workspace e Forge. Não há prova de seleção, ACL da biblioteca, limite de tentativas ou recusa de transferência.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "T28",
+          "status": "blocked",
+          "type": "static",
+          "reason": "Falta correlacionar o mesmo run autorizado entre Workspace e Forge. Não há prova de seleção, ACL da biblioteca, limite de tentativas ou recusa de transferência.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "N19",
+          "status": "blocked",
+          "type": "static",
+          "reason": "Falta correlacionar o mesmo run autorizado entre Workspace e Forge. Não há prova de seleção, ACL da biblioteca, limite de tentativas ou recusa de transferência.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "N21",
+          "status": "blocked",
+          "type": "static",
+          "reason": "Falta correlacionar o mesmo run autorizado entre Workspace e Forge. Não há prova de seleção, ACL da biblioteca, limite de tentativas ou recusa de transferência.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "R05",
+          "status": "blocked",
+          "type": "static",
+          "reason": "Falta correlacionar o mesmo run autorizado entre Workspace e Forge. Não há prova de seleção, ACL da biblioteca, limite de tentativas ou recusa de transferência.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "R13",
+          "status": "blocked",
+          "type": "static",
+          "reason": "P08 evidencia atribuição em fixture. Mudaram lock e versão do Core. P15 registra 22 passos, cinco seções parciais e OAM sem eventos. Não há nova correlação integral.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "R22",
+          "status": "blocked",
+          "type": "static",
+          "reason": "P08 evidencia atribuição em fixture. Mudaram lock e versão do Core. P15 registra 22 passos, cinco seções parciais e OAM sem eventos. Não há nova correlação integral.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "id": "R19",
+          "status": "blocked",
+          "type": "static",
+          "reason": "P13 e fonte do Core confirmam COMMIT antes do primeiro rename e liberação do lock transacional. A repetição pode duplicar cadernos.",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        }
+      ],
+      "blockers": [
+        {
+          "cause": "O npm nativo está ausente e tooling exige PG16. O Forge tem dependências locais alteradas pelo pnpm. Faltam API, lint, build e e2e completos.",
+          "scope": "T37",
+          "resume_condition": "Restabelecer dependências do lock aprovado em DEV isolado, npm nativo e PG16. Validar um runtime por vez.",
+          "kind": "local",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "cause": "Core 393, 407 e 457–460 cobrem identidade e escopo. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial da jornada.",
+          "scope": "T35 U11 U14 N12 N14",
+          "resume_condition": "Exigir testes G06/G24/G30/G32 de duas identidades e revisões concorrentes, sem fechamento indevido.",
+          "kind": "dependency",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "cause": "Core 506 rejeita ciclo de plugin. Falta provar decisão de destino, impacto nos cinco consumidores e bloqueio contínuo no pipeline.",
+          "scope": "N04 N06 N09 R11",
+          "resume_condition": "Confrontar a mesma revisão nos cinco consumidores de P07 e as negativas de G07/G08.",
+          "kind": "dependency",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "cause": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado.",
+          "scope": "T05 T40 T44 N16 N17 T36",
+          "resume_condition": "Exigir G12/G16/G25 com dois repos alterados e um intacto, rejeição de prova ausente, contador de inferência e versão observada.",
+          "kind": "dependency",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "cause": "Migrações passaram. Falta comprovar outbox entre SQL, Git e índice, expiração, deduplicação, saturação e falha dupla.",
+          "scope": "T15 R16 R17",
+          "resume_condition": "Usar banco descartável em P10/P11/G09 e comparar efeitos após replay e perda de diário.",
+          "kind": "dependency",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "cause": "Falta correlacionar o mesmo run autorizado entre Workspace e Forge. Não há prova de seleção, ACL da biblioteca, limite de tentativas ou recusa de transferência.",
+          "scope": "T27 T28 N19 N21 R05",
+          "resume_condition": "Exigir P03 autorizado e fixtures G16/G18/G20/G26 com fornecedor proibido e falha transitória.",
+          "kind": "authorization",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "cause": "P08 evidencia atribuição em fixture. Mudaram lock e versão do Core. P15 registra 22 passos, cinco seções parciais e OAM sem eventos. Não há nova correlação integral.",
+          "scope": "R13 R22",
+          "resume_condition": "Revalidar sobreposição no mesmo ambiente e comparar o run de P15 com recibos OAM correspondentes.",
+          "kind": "dependency",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        },
+        {
+          "cause": "P13 e fonte do Core confirmam COMMIT antes do primeiro rename e liberação do lock transacional. A repetição pode duplicar cadernos.",
+          "scope": "R19",
+          "resume_condition": "Exigir plano durável e prova de recuperação após COMMIT sem duplicação, em fixture sintética isolada, com recibos das duas pontas.",
+          "kind": "dependency",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+        }
+      ],
+      "next": "G35",
+      "revision": "2026-12-23-v4",
+      "contractSha256": "d1355372e9eae6e5993d1453b60d2439cae7efea635427eb1ccbb9a6e9da7e68",
+      "fingerprint": "65669294a7912beb7b80850cae221bfb8198da68b84448a0e7ca83a56bcf685d"
+    },
+    {
+      "goal": "P01",
+      "status": "validado",
+      "file": "Data Doc/GOAL_003_MODULAR_V4/P01_CHECKPOINT.json",
+      "report": "Data Doc/GOAL_003_MODULAR_V4/P01_RELATORIO.md",
+      "evidence": [
+        "Data Doc/GOAL_001_ASSISTED_REVIEW_EVIDENCE.json — contexto histórico e limitações assistidas",
+        "Data Doc/GOAL_001_KNOWLEDGE_SOURCE_SNAPSHOT.json — baseline all-explicit válida, 5036 fontes current",
+        "Data Doc/Knowledge Records/shared/integrated-run-result/26854c1781a71b4cbc4c2d8ac7f60e3dec3923b17572e03fec0fca54fc5e93f3.json — revisão anterior 37 preservada",
+        "Data Doc/Knowledge Records/shared/integrated-run-result/bc1772aa0fbdca4662c162ca68b1ce4cf7d627cd93a359e740824da2e17241af.json — revisão atual 38",
+        "Data Doc/GOAL_003_MODULAR_V4/P01_KR_DELIVERY.json e P01_KR_CHECK_EVIDENCE.json — entrega KR focal e teste verificado",
+        "node --test tools/orbit/architecture/integrated-evidence.test.mjs — 25 pass, 0 fail"
+      ],
+      "baseline": [
+        {
+          "repository": "/home/meada/projetos/orbit",
+          "commit": "24b08076219908f3bdfa3a705bb838aa6cc5b319",
+          "environment": "main local; alterações preexistentes preservadas; sem checkout/reset",
+          "tag": null
+        }
+      ],
+      "tests": [
+        {
+          "id": "R01",
+          "status": "pass",
+          "type": "real",
+          "evidence": "knowledge review-plan pós-reconciliação: 28 current, 1 stale (README/shared/knowledge-reconciliation), 0 unavailable; integrado-run-result removido dos grupos stale. Registro 38 tem 22 fontes, com hashes observados atuais para integrated-evidence.mjs e .test.mjs."
+        },
+        {
+          "id": "R02",
+          "status": "pass",
+          "type": "fixture",
+          "evidence": "node --test tools/orbit/architecture/integrated-evidence.test.mjs: 25 testes aprovados, 0 falhas; delivery report focal completed/verification passed; CLI KR persistiu revisão 38."
+        }
+      ],
+      "blockers": [],
+      "next": "P02",
+      "revision": "2026-12-23-v4",
+      "contractSha256": "1de0b804f36b7bb6189c678db4f991a16e98799e94ad05e26d1d8a10e54d8546",
+      "fingerprint": "0673b84d34a46caa5bcc5898dd92626d525fdc666875f8b44091fe00b141a5ae"
+    },
+    {
+      "goal": "P02",
+      "status": "parcial",
+      "file": "Data Doc/GOAL_003_MODULAR_V4/P02_CHECKPOINT.json",
+      "report": "Data Doc/GOAL_003_MODULAR_V4/P02_RELATORIO.md",
+      "evidence": [
+        "33 testes focais aprovados; shared check aprovado; relatório P02"
+      ],
+      "baseline": [
+        {
+          "repository": "/home/meada/projetos/orbit",
+          "commit": "2c6db50838587294af158bf881a192cf423eefdf",
+          "environment": "main local"
+        }
+      ],
+      "tests": [
+        {
+          "id": "R03",
+          "status": "pass",
+          "type": "fixture",
+          "evidence": "33 testes focais aprovados, incluindo limites UTF-8 e omissão."
+        },
+        {
+          "id": "R04",
+          "status": "pass",
+          "type": "fixture",
+          "evidence": "Suítes focais cobrem autorização e escopo; argumentos históricos ausentes."
+        }
+      ],
+      "blockers": [
+        {
+          "cause": "Conciliação de sete registros KR impactados e gates de validação ainda não concluídos.",
+          "scope": "Validação integrada P02 e consumidores Core",
+          "resume_condition": "Revisar fontes afetadas, reconciliar KR/DSR e executar Forge seguido de Core com evidências atuais.",
+          "kind": "local",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/P02_RELATORIO.md"
+        }
+      ],
+      "next": "P03",
+      "revision": "2026-12-23-v4",
+      "contractSha256": "4047cb0e486996160f10e5a8a0e664f0572a3bbd30bea94831455f5d54f98a8b",
+      "fingerprint": "5fbf4b4d26fc30733399a86a5ea2e721ed4dde228a8ab8952340027c89c19425"
+    },
+    {
+      "goal": "P04",
+      "status": "validado",
+      "file": "Data Doc/GOAL_003_MODULAR_V4/P04_CHECKPOINT.json",
+      "report": "Data Doc/GOAL_003_MODULAR_V4/P04_RELATORIO.md",
+      "evidence": [
+        "Data Doc/GOAL_003_MODULAR_V4/P04_EVIDENCE.json",
+        "Data Doc/Knowledge Records/shared/architecture-operations/998aea3fc001f67bc99d001bb13d7f0df94d110c1ad15350034d9039ae2dca69.json",
+        "Data Doc/Knowledge Records/shared/deterministic-efficiency/dc8e1b6f94c28bc45380271092ed99fd3b8d54096d8356933d891e4ecb5f0388.json",
+        "Data Doc/Knowledge Records/shared/structural-diff/3749e485c4d6a6b542da06d088891a9d6a164e35e9cade8add3acf0a47ff2517.json"
+      ],
+      "baseline": [
+        {
+          "repository": "/home/meada/projetos/orbit",
+          "commit": "2c6db50838587294af158bf881a192cf423eefdf",
+          "environment": "main local, P02 parcial existente"
+        }
+      ],
+      "tests": [
+        {
+          "id": "R06",
+          "status": "pass",
+          "type": "fixture",
+          "evidence": "66 testes aprovados; comparação com resolução TypeScript em fixture aliases e exports próprios."
+        },
+        {
+          "id": "R07",
+          "status": "pass",
+          "type": "fixture",
+          "evidence": "Ambiguidades, escape, fonte sensível e configuração herdada permanecem em revisão; nenhuma execução de módulos."
+        }
+      ],
+      "blockers": [],
+      "next": "P05",
+      "revision": "2026-12-23-v4",
+      "contractSha256": "439853c9d1092a607e41dcb277a870fd87089cc8a73cfb8eee5ab94a82b0e44a",
+      "fingerprint": "f5ed34461b3f9dde28fb837170b794c9905d3c580693b7d3e6f1a34c695e338d"
+    },
+    {
+      "goal": "P05",
+      "status": "validado",
+      "file": "Data Doc/GOAL_003_MODULAR_V4/P05_CHECKPOINT.json",
+      "report": "Data Doc/GOAL_003_MODULAR_V4/P05_RELATORIO.md",
+      "evidence": [
+        "Data Doc/GOAL_003_MODULAR_V4/P05_EVIDENCE.json",
+        "Data Doc/GOAL_001_DIFF_INITIALIZATION_EVIDENCE.json",
+        "Data Doc/GOAL_001_DIFF_MULTI_NAMESPACE_EVIDENCE.json",
+        "Data Doc/GOAL_003_MODULAR_V4/P04_CHECKPOINT.json",
+        "Data Doc/Knowledge Records/shared/architecture-operations/8e63f444f460f65f26a4896810c225312571b2c980e762dc381b448bb8eeec37.json",
+        "Data Doc/Knowledge Records/shared/deterministic-efficiency/bdb0a1801e086e7af555bc034014301a5b1c8ae09cb14e7bf3961460006622b0.json",
+        "Data Doc/Knowledge Records/shared/structural-diff/b664936f75e6db76b9765c9f3bb18ae60212dbe4a899d551ac2eac2292d69d8f.json",
+        "Data Doc/Knowledge Records/shared/product-registry-health/f4a2a25947018f559b37dde8b9b84ce5186bf2b91e6e50588d2f4a25ab79d353.json"
+      ],
+      "baseline": [
+        {
+          "repository": "/home/meada/projetos/orbit",
+          "commit": "d90a14fb6abdf09c29a88ffafea3626d95c3faab",
+          "environment": "main local, P02 parcial preservado"
+        }
+      ],
+      "tests": [
+        {
+          "id": "R08",
+          "status": "pass",
+          "type": "fixture",
+          "evidence": "85 testes aprovados; fixtures controladas com execução de ordem de módulos/classe, getters, receptores e nomes computados."
+        },
+        {
+          "id": "R09",
+          "status": "pass",
+          "type": "fixture",
+          "evidence": "Motivos de namespace dinâmico, escape e limite explícitos; ciclo+limite contado uma vez, validador Forge local aceita payloads do analisador; sem promoção automática de equivalência."
+        }
+      ],
+      "blockers": [],
+      "next": "P06",
+      "revision": "2026-12-23-v4",
+      "contractSha256": "d83fc17ca8ec63fd4e4e9a56fa92d78e930097b43ceca98cf3f83050dba564fc",
+      "fingerprint": "8396da17dfac70922fa254149059accfd28ce9e9eddd7dfdc16ccc2fdb2ef2f2"
+    },
+    {
+      "goal": "P06",
+      "status": "parcial",
+      "file": "Data Doc/GOAL_003_MODULAR_V4/P06_CHECKPOINT.json",
+      "report": "Data Doc/GOAL_003_MODULAR_V4/P06_RELATORIO.md",
+      "evidence": [
+        "Data Doc/GOAL_003_MODULAR_V4/P06_RECONSTRUCAO.json",
+        "Data Doc/GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json",
+        "Data Doc/GOAL_001_DIFF_RELOCATION_EVIDENCE.json"
+      ],
+      "baseline": [
+        {
+          "repository": "/home/meada/projetos/orbit",
+          "commit": "087d90686ce1ba859c0bfa350c5ee1b990e87cee",
+          "environment": "main local"
+        }
+      ],
+      "tests": [
+        {
+          "id": "R10",
+          "status": "blocked",
+          "type": "static",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/P06_RECONSTRUCAO.json",
+          "reason": "Lista histórica truncada e hashes de destino ausentes."
+        }
+      ],
+      "blockers": [
+        {
+          "cause": "Lista histórica truncada e snapshot de destino sem hashes no recibo.",
+          "scope": "R10 e dependência P07",
+          "resume_condition": "Localizar lista detalhada e snapshot histórico com identidade verificável; reconciliar os 29 grupos e seus testes.",
+          "kind": "local",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/P06_RECONSTRUCAO.json"
+        }
+      ],
+      "next": "P07",
+      "revision": "2026-12-23-v4",
+      "contractSha256": "d517b18e7c8e5d4691eb77e651376a3d375e9a5287c9139aeb4b874082de67cb",
+      "fingerprint": "a1b0f575ffe9492ebd0b67c58939f7687ce4e058b213b370ab96d900e9c15223"
+    },
+    {
+      "goal": "P08",
+      "status": "parcial",
+      "file": "Data Doc/GOAL_003_MODULAR_V4/P08_CHECKPOINT.json",
+      "report": "Data Doc/GOAL_003_MODULAR_V4/P08_RELATORIO.md",
+      "evidence": [
+        "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json",
+        "Data Doc/GOAL_001_TELEMETRY_THREAD_CPU_EVIDENCE.json",
+        "Data Doc/GOAL_001_RUN_CORRELATION_EVIDENCE.json",
+        "Data Doc/GOAL_003_MODULAR_V4/P08_DSR_PROPOSTA.json",
+        "Data Doc/GOAL_003_MODULAR_V4/P08_KR_RECEIPT.json",
+        "Data Doc/Knowledge Records/shared/async-operation-correlation/ef3ed105d688e3c9a6fa9fd872c4b6575dc38b6b27445506ffb338f6cd3e103a.json",
+        ".orbit/validations/core-latest.json"
+      ],
+      "baseline": [
+        {
+          "repository": "/home/meada/projetos/orbit",
+          "commit": "087d90686ce1ba859c0bfa350c5ee1b990e87cee",
+          "environment": "main local, P02/P06 parciais preservados; fixtures isoladas"
+        }
+      ],
+      "tests": [
+        {
+          "id": "R12",
+          "status": "blocked",
+          "type": "fixture",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json",
+          "reason": "Claim/reclaim, callback tardio e correlação webhook comprovados; falta vínculo operação/run nos transportes restantes e projeção compatível no OAM. Ativação real da migração requer autorização."
+        },
+        {
+          "id": "R13",
+          "status": "pass",
+          "type": "fixture",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json",
+          "reason": "Janelas sobrepostas e timeout indisponibilizam atribuição individual, contador de processo fica agregado, recibo webhook duplicado não aumenta contagem."
+        }
+      ],
+      "blockers": [
+        {
+          "cause": "Transportes de gateway/integrações restantes não vinculam explicitamente identidade local/remota de run; SQL de eventos preserva run_id nulo.",
+          "scope": "R12; P09, G21 e G29 dependem de P08.",
+          "resume_condition": "Completar vínculo a partir da autoridade da execução e do claim, validar callbacks/cancelamentos e deduplicação em fixture multi-run, integrar a consulta OAM. Revalidar migração nos runtimes autorizados e registros KR/DSR afetados.",
+          "kind": "local",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json"
+        }
+      ],
+      "next": "P09",
+      "revision": "2026-12-23-v4",
+      "contractSha256": "7554b90bc03084ef014cdd987bf46f6321b6e62342d29de381efe486844bcd0f",
+      "fingerprint": "2f857aaeba7fc0396bb95c5aaa38f08949a89eda77d28e2b24fe1d260e69940b"
+    },
+    {
+      "goal": "P12",
+      "status": "parcial",
+      "file": "Data Doc/GOAL_003_MODULAR_V4/P12_CHECKPOINT.json",
+      "report": "Data Doc/GOAL_003_MODULAR_V4/P12_RELATORIO.md",
+      "evidence": [
+        "Data Doc/GOAL_003_MODULAR_V4/P12_EVIDENCE.json",
+        "Data Doc/GOAL_001_SEMANTIC_GATEWAY_OBSERVATIONS_EVIDENCE.json"
+      ],
+      "baseline": [
+        {
+          "repository": "/home/meada/projetos/orbit",
+          "commit": "087d90686ce1ba859c0bfa350c5ee1b990e87cee",
+          "environment": "main local; pre-existing P02/P06/P08 and other working-tree changes preserved"
+        }
+      ],
+      "tests": [
+        {
+          "id": "R18",
+          "status": "blocked",
+          "type": "real",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/P12_EVIDENCE.json",
+          "reason": "OAM sources available but component observations are absent; no current gateway/Cloudflared state can be claimed. Local integration fixture also fails at PostgreSQL connection setup because its password is not a string."
+        },
+        {
+          "id": "R18-cloudflared-fixtures",
+          "status": "pass",
+          "type": "fixture",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/P12_EVIDENCE.json",
+          "reason": "Cloudflared adapter/process-manager behavior was covered by deterministic synthetic fixtures; this does not establish operational tunnel health."
+        }
+      ],
+      "blockers": [
+        {
+          "cause": "The authenticated OAM query returns zero component observations and zero observed connections for the 24-hour interval; local preflight is not a probe of these components. The focused PostgreSQL integration fixture cannot connect because the configured password value is missing or non-string.",
+          "scope": "R18 gateway and Cloudflared operational correlation; PostgreSQL-backed focused integration case",
+          "resume_condition": "When an authorized, current, read-only OAM sample for forge_gateway/workspace_gateway/cloudflare_ready is available with source and status/latency/failure fields, and the isolated test PostgreSQL setup supplies a textual password, rerun only the OAM query and focused fixture command. Do not start a tunnel or mutate DNS.",
+          "kind": "local",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/P12_EVIDENCE.json"
+        }
+      ],
+      "next": "P13",
+      "revision": "2026-12-23-v4",
+      "contractSha256": "ca18b7870ddcd123c5b2459181f66e66234337614e9bde770bc39883b2ab6954",
+      "fingerprint": "6d3d7b5fd93f5f323a3d1817789c57ad2532f68bac9fddd8f777fcd3073a8c6a"
+    },
+    {
+      "goal": "P13",
+      "status": "parcial",
+      "file": "Data Doc/GOAL_003_MODULAR_V4/P13_CHECKPOINT.json",
+      "report": "Data Doc/GOAL_003_MODULAR_V4/P13_RELATORIO.md",
+      "evidence": [
+        "Data Doc/GOAL_003_MODULAR_V4/P13_EVIDENCE.json",
+        "Data Doc/GOAL_003_MODULAR_V4/P13_DSR_PROPOSTA.json",
+        "Data Doc/GOAL_003_MODULAR_V4/P13_KR_CHECK_EVIDENCE.json",
+        "Data Doc/GOAL_003_MODULAR_V4/P13_KR_RECEIPT.json",
+        "Data Doc/Knowledge Records/shared/credential-migration-recovery/99a23b4f3bd75f54be6225cec4a0474fe47e1a7a074395b1cc958c1f9d6dbe89.json",
+        ".orbit/validations/core-latest.json"
+      ],
+      "baseline": [
+        {
+          "repository": "/home/meada/projetos/orbit",
+          "commit": "34465b70f768a45314308c44d98db01dde21d111",
+          "environment": "main local; HTTP loopback e PostgreSQL nativo temporário com dados sintéticos"
+        }
+      ],
+      "tests": [
+        {
+          "id": "R19",
+          "status": "blocked",
+          "type": "fixture",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/P13_EVIDENCE.json",
+          "reason": "Recusa de acesso, idempotência após PATCH, arquivo secundário, backup e recibos locais comprovados; falta recuperação garantida na janela COMMIT SQL → primeiro arquivo e correlação real OAM."
+        }
+      ],
+      "blockers": [
+        {
+          "cause": "A primeira referência de configuração ainda pode não estar persistida quando o COMMIT SQL termina; repetir nessa janela pode criar outro caderno. Os recibos de transporte não são publicados no OAM.",
+          "scope": "R19, recuperação de interrupção antes da primeira substituição de arquivo; correlação OAM de status/latência/falhas na origem e destino.",
+          "resume_condition": "Persistir e validar plano/identidade de migração recuperável entre transação e arquivo, serializar até confirmação, reproduzir falha antes do primeiro rename e repetir sem novos cadernos. Instrumentar via contratos existentes a origem/destino e validar com fixture isolada e telemetria sanitizada. Operação real requer autorização separada.",
+          "kind": "local",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/P13_RELATORIO.md"
+        }
+      ],
+      "next": "P14",
+      "revision": "2026-12-23-v4",
+      "contractSha256": "0f777b356a353335898a148efc192361135608bf68a867cba3e2b94c5c3aa051",
+      "fingerprint": "778764d77b6f0d9b1b755e64329c3ce09fabf2d88d33d3bed22579272ab1b260"
+    },
+    {
+      "goal": "P14",
+      "status": "parcial",
+      "file": "Data Doc/GOAL_003_MODULAR_V4/P14_CHECKPOINT.json",
+      "report": "Data Doc/GOAL_003_MODULAR_V4/P14_RELATORIO.md",
+      "evidence": [
+        "Data Doc/GOAL_003_MODULAR_V4/P14_EVIDENCE.json",
+        "Data Doc/GOAL_001_OLX_SESSION_OBSERVATIONS_EVIDENCE.json",
+        "Data Doc/GOAL_001_OLX_SESSION_OBSERVATIONS_ACTIVATION.json"
+      ],
+      "baseline": [
+        {
+          "repository": "/home/meada/projetos/orbit",
+          "commit": "78554d0e5a16ff36cc926d94682dd753dea48dd4",
+          "environment": "main local, leitura OAM autorizada; fixtures Rumo sintéticas"
+        }
+      ],
+      "tests": [
+        {
+          "id": "R20",
+          "status": "blocked",
+          "type": "real",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/P14_EVIDENCE.json",
+          "reason": "OAM Rumo respondeu mas não encontrou eventos OLX. Preflight não verifica saúde externa e não foi disponibilizada leitura autorizada do estado atual da sessão."
+        },
+        {
+          "id": "R20-fixture",
+          "status": "pass",
+          "type": "fixture",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/P14_EVIDENCE.json",
+          "reason": "5 testes passaram e 1 foi ignorado com respostas/cookies sintéticos; expiração e observabilidade foram verificadas sem OLX real."
+        }
+      ],
+      "blockers": [
+        {
+          "cause": "A janela OAM não contém evento de integração OLX e a leitura bootstrap disponível não expõe o estado da sessão do ator. O inventário de sessão encontrado é histórico.",
+          "scope": "R20, validade atual da sessão OLX, alerta de expiração e correlação operacional de origem.",
+          "resume_condition": "Obter evento atual `olx_session_check` no OAM ou leitura read-only autorizada do estado de sessão Rumo. Quando houver autenticação humana, concluir o acesso no fluxo normal e retomar com consulta read-only autorizada.",
+          "kind": "external",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/P14_EVIDENCE.json"
+        }
+      ],
+      "next": "P15",
+      "revision": "2026-12-23-v4",
+      "contractSha256": "0bccb355c1cc96d2d661df671e9bc58bcab4dfe8bd936bf617d082459a60bb29",
+      "fingerprint": "23ebecc1b326d52e1a6d0ba534388dd137fc3c05bca4dd41f22577e257256964"
+    },
+    {
+      "goal": "P15",
+      "status": "parcial",
+      "file": "Data Doc/GOAL_003_MODULAR_V4/P15_CHECKPOINT.json",
+      "report": "Data Doc/GOAL_003_MODULAR_V4/P15_RELATORIO.md",
+      "evidence": [
+        "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json"
+      ],
+      "baseline": [
+        {
+          "repository": "/home/meada/projetos/orbit",
+          "commit": "b6c7897520d26c89362f1caaec3439a90406d16b",
+          "environment": "branch main; verificações locais determinísticas; projeção arquitetural regenerada"
+        }
+      ],
+      "tests": [
+        {
+          "id": "R21",
+          "status": "blocked",
+          "type": "real",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json",
+          "reason": "Checks e projeção atualizados; catálogo dev diverge e 15 registros KR estão stale."
+        },
+        {
+          "id": "R22",
+          "status": "blocked",
+          "type": "real",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json",
+          "reason": "22 passos integrados validados; cobertura total contém 5 seções parciais e OAM sem eventos."
+        }
+      ],
+      "blockers": [
+        {
+          "cause": "Catálogo funcional `dev` falha identidade/fingerprint; 3 regras stale e 15 registros KR stale em 10 grupos. OAM tem fontes disponíveis, mas nenhuma amostra na janela.",
+          "scope": "R21 catálogo/KR; R22 prova de operação observada.",
+          "resume_condition": "Reconciliar o catálogo `dev` pela fonte autoritativa, revisar os 10 grupos KR stale e obter telemetria operacional observável ou comprovação autorizada; repetir os checks focais.",
+          "kind": "local",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json"
+        }
+      ],
+      "next": "P16",
+      "revision": "2026-12-23-v4",
+      "contractSha256": "120ca63a0c8ebba0fa9bc508a35f032c5fc8d0d1f4e6789847fbe5adf237d297",
+      "fingerprint": "c14601837ed11c5ef8dd96fa453a321ed615a1845e117948c67a6cccefee937f"
+    },
+    {
+      "goal": "P16",
+      "status": "parcial",
+      "file": "Data Doc/GOAL_003_MODULAR_V4/P16_CHECKPOINT.json",
+      "report": "Data Doc/GOAL_003_MODULAR_V4/P16_RELATORIO.md",
+      "evidence": [
+        "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json"
+      ],
+      "baseline": [
+        {
+          "repository": "/home/meada/projetos/orbit",
+          "commit": "d6818974bf07286a1b462a359160ece9c34dcf58",
+          "environment": "branch main; consolidação documental e cobertura CLI determinística, sem operação externa"
+        }
+      ],
+      "tests": [
+        {
+          "id": "R23",
+          "status": "pass",
+          "type": "real",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json",
+          "reason": "Matriz, relatório, evidências §§53–57 e roteiro atualizados preservando os registros históricos."
+        },
+        {
+          "id": "R24",
+          "status": "pass",
+          "type": "real",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json",
+          "reason": "Decisão parcial fundamentada; síntese intermediária tem 8 linhas e não declara fechamento indevido."
+        }
+      ],
+      "blockers": [
+        {
+          "cause": "A cobertura atual conserva requisitos essenciais parciais: missão integrada (§1), efeitos semânticos/dinâmicos do Diff Analyzer (§32) e telemetria operacional transversal (§42).",
+          "scope": "R24 e Definition of Done §56; impedem conclusão e saída final §57 do GOAL 001.",
+          "resume_condition": "Resolver e provar os critérios aplicáveis de §§1, 32 e 42 por seus Goals/evidências autorizados; recalcular cobertura e só então decidir §56/§57.",
+          "kind": "dependency",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json"
+        },
+        {
+          "cause": "P15 também encontrou catálogo funcional dev divergente, 15 registros KR stale e OAM sem eventos durante a janela de observação.",
+          "scope": "Pendências registradas em P15 e revalidadas como limites da consolidação.",
+          "resume_condition": "Reconciliar catálogo e 10 grupos KR pela fonte de autoridade e obter evento operacional OAM observável ou prova autorizada; manter o estado parcial até lá.",
+          "kind": "local",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json"
+        }
+      ],
+      "next": "G01",
+      "revision": "2026-12-23-v4",
+      "contractSha256": "aa9c42747623cdc7a22dbb5145e1a88b5c89e47e5170bcbb27cdfd8a181684ea",
+      "fingerprint": "34cb8174d187ea1b3aa3c5927d774ffd0dcb430155975a80c050110a92b4d87b"
+    }
+  ],
+  "criteria": [
+    {
+      "goal": "B00",
+      "id": "B01",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "python3 scripts/bootstrap.py check: exit 0, 115 arquivos íntegros; scripts/test_dispatch.py cobre restore temporário e preservação de divergência",
+      "reason": null
+    },
+    {
+      "goal": "B00",
+      "id": "B02",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "python3 scripts/roadmap.py validate: exit 0; python3 scripts/test_roadmap.py: 11 testes OK, incluindo test_status_terminates_with_shared_review_dependencies",
+      "reason": null
+    },
+    {
+      "goal": "B00",
+      "id": "B03",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "python3 scripts/test_dispatch.py: 9 testes OK; despacho B00 real autorizado com ticket registrado",
+      "reason": null
+    },
+    {
+      "goal": "G01",
+      "id": "T01",
+      "status": "pass",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G01_EVIDENCE.json",
+      "reason": "Suítes API antes/depois sem falhas; 171 testes Web afetados, oito typechecks e verificação de compatibilidade passaram."
+    },
+    {
+      "goal": "G01",
+      "id": "T38",
+      "status": "pass",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G01_EVIDENCE.json",
+      "reason": "Duas entradas idênticas geraram fingerprint igual; delta incremental reutilizável coberto por teste determinístico."
+    },
+    {
+      "goal": "G02",
+      "id": "T10",
+      "status": "pass",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G02_EVIDENCE.json",
+      "reason": "Extração local real, igualdade de árvore e histórico, contratos de plugins, scopes e branches verificados."
+    },
+    {
+      "goal": "G03",
+      "id": "N01",
+      "status": "blocked",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G03_EVIDENCE.json",
+      "reason": "Fontes ausentes para CONTROL e mounts/deploys operacionais de HOMOLOG/PROD."
+    },
+    {
+      "goal": "G03",
+      "id": "N02",
+      "status": "pass",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G03_EVIDENCE.json",
+      "reason": null
+    },
+    {
+      "goal": "G03",
+      "id": "N03",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G03_EVIDENCE.json",
+      "reason": null
+    },
+    {
+      "goal": "G33",
+      "id": "N01",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "N02",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "N03",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "N04",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "N05",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "N06",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "N07",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "N08",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "N09",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "N10",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "N11",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "N12",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "N13",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "N14",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "N15",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "N16",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "N17",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "N18",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "N19",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "N20",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "N21",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "N22",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T01",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T02",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T03",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T04",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T05",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T06",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T07",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T08",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T09",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T10",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T11",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T12",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T13",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T14",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T15",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T16",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T17",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T18",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T19",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T20",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T21",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T22",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T23",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T24",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T25",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T26",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T27",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T28",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T29",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T30",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T31",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T32",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T33",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T34",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T35",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T36",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T37",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T38",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T39",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T40",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T41",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T42",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T43",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T44",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T45",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T46",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T47",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "T48",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "U01",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "U02",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "U03",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "U04",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "U05",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "U06",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "U07",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "U08",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "U09",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "U10",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "U11",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "U12",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "U13",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "U14",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R01",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R02",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R03",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R04",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R05",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R06",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R07",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R08",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R09",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R10",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R11",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R12",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R13",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R14",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R15",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R16",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R17",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R18",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R19",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R20",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R21",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R22",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R23",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "R24",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "B01",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "B02",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G33",
+      "id": "B03",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este critério não está provado pelo receipt integrado disponível; manter como pendência explícita."
+    },
+    {
+      "goal": "G34",
+      "id": "T37",
+      "status": "blocked",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "O npm nativo está ausente e tooling exige PG16. O Forge tem dependências locais alteradas pelo pnpm. Faltam API, lint, build e e2e completos."
+    },
+    {
+      "goal": "G34",
+      "id": "R07",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "11/11 nas fixtures de caminhos ambíguos, alias externo, ciclos, namespaces e limites de leitura."
+    },
+    {
+      "goal": "G34",
+      "id": "R09",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "11/11 nas fixtures de caminhos ambíguos, alias externo, ciclos, namespaces e limites de leitura."
+    },
+    {
+      "goal": "G34",
+      "id": "R04",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "Core 198, 201, 206, 209 e 212 comprovam orçamento, escopo, recusa e sigilo. P02 conserva causa histórica indeterminada."
+    },
+    {
+      "goal": "G34",
+      "id": "T35",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "Core 393, 407 e 457–460 cobrem identidade e escopo. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial da jornada."
+    },
+    {
+      "goal": "G34",
+      "id": "U11",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "Core 393, 407 e 457–460 cobrem identidade e escopo. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial da jornada."
+    },
+    {
+      "goal": "G34",
+      "id": "U14",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "Core 393, 407 e 457–460 cobrem identidade e escopo. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial da jornada."
+    },
+    {
+      "goal": "G34",
+      "id": "N12",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "Core 393, 407 e 457–460 cobrem identidade e escopo. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial da jornada."
+    },
+    {
+      "goal": "G34",
+      "id": "N14",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "Core 393, 407 e 457–460 cobrem identidade e escopo. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial da jornada."
+    },
+    {
+      "goal": "G34",
+      "id": "N04",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "Core 506 rejeita ciclo de plugin. Falta provar decisão de destino, impacto nos cinco consumidores e bloqueio contínuo no pipeline."
+    },
+    {
+      "goal": "G34",
+      "id": "N06",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "Core 506 rejeita ciclo de plugin. Falta provar decisão de destino, impacto nos cinco consumidores e bloqueio contínuo no pipeline."
+    },
+    {
+      "goal": "G34",
+      "id": "N09",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "Core 506 rejeita ciclo de plugin. Falta provar decisão de destino, impacto nos cinco consumidores e bloqueio contínuo no pipeline."
+    },
+    {
+      "goal": "G34",
+      "id": "R11",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "Core 506 rejeita ciclo de plugin. Falta provar decisão de destino, impacto nos cinco consumidores e bloqueio contínuo no pipeline."
+    },
+    {
+      "goal": "G34",
+      "id": "T05",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado."
+    },
+    {
+      "goal": "G34",
+      "id": "T40",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado."
+    },
+    {
+      "goal": "G34",
+      "id": "T44",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado."
+    },
+    {
+      "goal": "G34",
+      "id": "N16",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado."
+    },
+    {
+      "goal": "G34",
+      "id": "N17",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado."
+    },
+    {
+      "goal": "G34",
+      "id": "T36",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado."
+    },
+    {
+      "goal": "G34",
+      "id": "T15",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "Migrações passaram. Falta comprovar outbox entre SQL, Git e índice, expiração, deduplicação, saturação e falha dupla."
+    },
+    {
+      "goal": "G34",
+      "id": "R16",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "Migrações passaram. Falta comprovar outbox entre SQL, Git e índice, expiração, deduplicação, saturação e falha dupla."
+    },
+    {
+      "goal": "G34",
+      "id": "R17",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "Migrações passaram. Falta comprovar outbox entre SQL, Git e índice, expiração, deduplicação, saturação e falha dupla."
+    },
+    {
+      "goal": "G34",
+      "id": "T27",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "Falta correlacionar o mesmo run autorizado entre Workspace e Forge. Não há prova de seleção, ACL da biblioteca, limite de tentativas ou recusa de transferência."
+    },
+    {
+      "goal": "G34",
+      "id": "T28",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "Falta correlacionar o mesmo run autorizado entre Workspace e Forge. Não há prova de seleção, ACL da biblioteca, limite de tentativas ou recusa de transferência."
+    },
+    {
+      "goal": "G34",
+      "id": "N19",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "Falta correlacionar o mesmo run autorizado entre Workspace e Forge. Não há prova de seleção, ACL da biblioteca, limite de tentativas ou recusa de transferência."
+    },
+    {
+      "goal": "G34",
+      "id": "N21",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "Falta correlacionar o mesmo run autorizado entre Workspace e Forge. Não há prova de seleção, ACL da biblioteca, limite de tentativas ou recusa de transferência."
+    },
+    {
+      "goal": "G34",
+      "id": "R05",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "Falta correlacionar o mesmo run autorizado entre Workspace e Forge. Não há prova de seleção, ACL da biblioteca, limite de tentativas ou recusa de transferência."
+    },
+    {
+      "goal": "G34",
+      "id": "R13",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "P08 evidencia atribuição em fixture. Mudaram lock e versão do Core. P15 registra 22 passos, cinco seções parciais e OAM sem eventos. Não há nova correlação integral."
+    },
+    {
+      "goal": "G34",
+      "id": "R22",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "P08 evidencia atribuição em fixture. Mudaram lock e versão do Core. P15 registra 22 passos, cinco seções parciais e OAM sem eventos. Não há nova correlação integral."
+    },
+    {
+      "goal": "G34",
+      "id": "R19",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "reason": "P13 e fonte do Core confirmam COMMIT antes do primeiro rename e liberação do lock transacional. A repetição pode duplicar cadernos."
+    },
+    {
+      "goal": "P01",
+      "id": "R01",
+      "status": "pass",
+      "type": "real",
+      "evidence": "knowledge review-plan pós-reconciliação: 28 current, 1 stale (README/shared/knowledge-reconciliation), 0 unavailable; integrado-run-result removido dos grupos stale. Registro 38 tem 22 fontes, com hashes observados atuais para integrated-evidence.mjs e .test.mjs.",
+      "reason": null
+    },
+    {
+      "goal": "P01",
+      "id": "R02",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "node --test tools/orbit/architecture/integrated-evidence.test.mjs: 25 testes aprovados, 0 falhas; delivery report focal completed/verification passed; CLI KR persistiu revisão 38.",
+      "reason": null
+    },
+    {
+      "goal": "P02",
+      "id": "R03",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "33 testes focais aprovados, incluindo limites UTF-8 e omissão.",
+      "reason": null
+    },
+    {
+      "goal": "P02",
+      "id": "R04",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Suítes focais cobrem autorização e escopo; argumentos históricos ausentes.",
+      "reason": null
+    },
+    {
+      "goal": "P04",
+      "id": "R06",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "66 testes aprovados; comparação com resolução TypeScript em fixture aliases e exports próprios.",
+      "reason": null
+    },
+    {
+      "goal": "P04",
+      "id": "R07",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Ambiguidades, escape, fonte sensível e configuração herdada permanecem em revisão; nenhuma execução de módulos.",
+      "reason": null
+    },
+    {
+      "goal": "P05",
+      "id": "R08",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "85 testes aprovados; fixtures controladas com execução de ordem de módulos/classe, getters, receptores e nomes computados.",
+      "reason": null
+    },
+    {
+      "goal": "P05",
+      "id": "R09",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Motivos de namespace dinâmico, escape e limite explícitos; ciclo+limite contado uma vez, validador Forge local aceita payloads do analisador; sem promoção automática de equivalência.",
+      "reason": null
+    },
+    {
+      "goal": "P06",
+      "id": "R10",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P06_RECONSTRUCAO.json",
+      "reason": "Lista histórica truncada e hashes de destino ausentes."
+    },
+    {
+      "goal": "P08",
+      "id": "R12",
+      "status": "blocked",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json",
+      "reason": "Claim/reclaim, callback tardio e correlação webhook comprovados; falta vínculo operação/run nos transportes restantes e projeção compatível no OAM. Ativação real da migração requer autorização."
+    },
+    {
+      "goal": "P08",
+      "id": "R13",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json",
+      "reason": "Janelas sobrepostas e timeout indisponibilizam atribuição individual, contador de processo fica agregado, recibo webhook duplicado não aumenta contagem."
+    },
+    {
+      "goal": "P12",
+      "id": "R18",
+      "status": "blocked",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P12_EVIDENCE.json",
+      "reason": "OAM sources available but component observations are absent; no current gateway/Cloudflared state can be claimed. Local integration fixture also fails at PostgreSQL connection setup because its password is not a string."
+    },
+    {
+      "goal": "P12",
+      "id": "R18-cloudflared-fixtures",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P12_EVIDENCE.json",
+      "reason": "Cloudflared adapter/process-manager behavior was covered by deterministic synthetic fixtures; this does not establish operational tunnel health."
+    },
+    {
+      "goal": "P13",
+      "id": "R19",
+      "status": "blocked",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P13_EVIDENCE.json",
+      "reason": "Recusa de acesso, idempotência após PATCH, arquivo secundário, backup e recibos locais comprovados; falta recuperação garantida na janela COMMIT SQL → primeiro arquivo e correlação real OAM."
+    },
+    {
+      "goal": "P14",
+      "id": "R20",
+      "status": "blocked",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P14_EVIDENCE.json",
+      "reason": "OAM Rumo respondeu mas não encontrou eventos OLX. Preflight não verifica saúde externa e não foi disponibilizada leitura autorizada do estado atual da sessão."
+    },
+    {
+      "goal": "P14",
+      "id": "R20-fixture",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P14_EVIDENCE.json",
+      "reason": "5 testes passaram e 1 foi ignorado com respostas/cookies sintéticos; expiração e observabilidade foram verificadas sem OLX real."
+    },
+    {
+      "goal": "P15",
+      "id": "R21",
+      "status": "blocked",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json",
+      "reason": "Checks e projeção atualizados; catálogo dev diverge e 15 registros KR estão stale."
+    },
+    {
+      "goal": "P15",
+      "id": "R22",
+      "status": "blocked",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P15_EVIDENCE.json",
+      "reason": "22 passos integrados validados; cobertura total contém 5 seções parciais e OAM sem eventos."
+    },
+    {
+      "goal": "P16",
+      "id": "R23",
+      "status": "pass",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json",
+      "reason": "Matriz, relatório, evidências §§53–57 e roteiro atualizados preservando os registros históricos."
+    },
+    {
+      "goal": "P16",
+      "id": "R24",
+      "status": "pass",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P16_EVIDENCE.json",
+      "reason": "Decisão parcial fundamentada; síntese intermediária tem 8 linhas e não declara fechamento indevido."
+    }
+  ],
+  "statusCounts": {
+    "pass": 24,
+    "blocked": 146
+  },
+  "goalCounts": {
+    "B00": "validado",
+    "G01": "validado",
+    "G02": "validado",
+    "G03": "parcial",
+    "G33": "parcial",
+    "G34": "parcial",
+    "P01": "validado",
+    "P02": "parcial",
+    "P04": "validado",
+    "P05": "validado",
+    "P06": "parcial",
+    "P08": "parcial",
+    "P12": "parcial",
+    "P13": "parcial",
+    "P14": "parcial",
+    "P15": "parcial",
+    "P16": "parcial"
+  }
+}

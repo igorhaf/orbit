@@ -88178,3 +88178,7 @@ G02 validou T10 localmente. A CLI Orbit cruza o registro do Workspace, os perfis
 ## V4 G03
 
 G03 implementou comparação incremental e dry-run de divergência sintética; N01 parcial por ausência de observação operacional.
+
+## GOAL 004 V4 — handoff parcial
+
+Consolidação registrada no commit `9eac1629c4d9cdbe8151002dab9f6e5b759dff97`. Relatórios [técnico](GOAL_004_V4_RELATORIO_TECNICO.md), [executivo](GOAL_004_V4_RESUMO_EXECUTIVO.md) e [ledger estruturado](GOAL_003_MODULAR_V4/G35_REQUIREMENTS_EVIDENCE.json). Verificar os status parciais em vez de inferir fechamento global.

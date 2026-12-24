@@ -2577,3 +2577,7 @@ G03 parcial: inventário CLI incremental, N02/N03 passaram. Estados operacionais
 ## V4 G34 — revisão parcial
 
 Proteção contra recursão de npm no executor e 17 testes focais aprovados. G33 continua parcial. Ver [riscos, evidências e retomada](GOAL_003_MODULAR_V4/G34_RELATORIO.md).
+
+## GOAL 004 V4 — handoff parcial
+
+Consolidação registrada no commit `9eac1629c4d9cdbe8151002dab9f6e5b759dff97`. Relatórios [técnico](GOAL_004_V4_RELATORIO_TECNICO.md), [executivo](GOAL_004_V4_RESUMO_EXECUTIVO.md) e [ledger estruturado](GOAL_003_MODULAR_V4/G35_REQUIREMENTS_EVIDENCE.json). Verificar os status parciais em vez de inferir fechamento global.
