@@ -1,0 +1,47 @@
+{
+  "capturedAt": "2026-12-24T21:09:23.458200+00:00",
+  "head": "62cf9476b4bee30e6b984d68fd4d7f0718bc62c3",
+  "tests": [
+    {
+      "runtime": "workspace/app",
+      "command": "nice -n 15 timeout 30s node --max-old-space-size=256 --test --test-concurrency=1 workspace/app/apps/api/dist/workspaces/workspace-branding.spec.js",
+      "result": {
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0,
+        "durationMs": 609.378178
+      },
+      "sourceSha256": "612f77b8aa5fc01d1add70bd9f63bce60367a0fe8c9abb7ccdd61bd25417a48e",
+      "compiledSha256": "24050ea93e215980425229433e1467113e031f691ac9c8cd263a2b6874ef9d70"
+    },
+    {
+      "runtime": "products/rumo/app",
+      "command": "nice -n 15 timeout 30s node --max-old-space-size=256 --test --test-concurrency=1 products/rumo/app/apps/api/dist/workspaces/workspace-branding.spec.js",
+      "result": {
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0,
+        "durationMs": 577.525244
+      },
+      "sourceSha256": "612f77b8aa5fc01d1add70bd9f63bce60367a0fe8c9abb7ccdd61bd25417a48e",
+      "compiledSha256": "24050ea93e215980425229433e1467113e031f691ac9c8cd263a2b6874ef9d70"
+    },
+    {
+      "runtime": "products/gastro-oceanica/app",
+      "command": "nice -n 15 timeout 30s node --max-old-space-size=256 --test --test-concurrency=1 products/gastro-oceanica/app/apps/api/dist/workspaces/workspace-branding.spec.js",
+      "result": {
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0,
+        "durationMs": 555.32668
+      },
+      "sourceSha256": "612f77b8aa5fc01d1add70bd9f63bce60367a0fe8c9abb7ccdd61bd25417a48e",
+      "compiledSha256": "24050ea93e215980425229433e1467113e031f691ac9c8cd263a2b6874ef9d70"
+    }
+  ],
+  "previousForge": "Data Doc/GOAL_003_MODULAR_V4/P06_TESTE_BRANDING.json",
+  "limitations": [
+    "Testes sobre builds compilados, não associam resultados aos grupos históricos.",
+    "A lista histórica dos grupos permanece incompleta."
+  ]
+}

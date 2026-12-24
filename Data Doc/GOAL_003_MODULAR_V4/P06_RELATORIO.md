@@ -17,3 +17,7 @@ O recibo GOAL_001_SETTINGS_BRANDING_LAYERS_EVIDENCE.json, de 12:20 UTC, registra
 ## P06 — Teste focal no Forge
 
 Nove testes do build compilado de workspace-branding no Forge passaram em 580 ms, com zero falhas. Cobrem validação, contraste, escopo, domínio e proxy. A execução não estabelece identidade dos 29 grupos históricos nem cobertura dos demais runtimes. Busca local pelo símbolo identificou somente a reconstrução e não foram encontrados commits inacessíveis no Git. R10 segue parcial. Evidência: Data Doc/GOAL_003_MODULAR_V4/P06_TESTE_BRANDING.json. Baseline Git 1470f79935498e04577b4a975bba0c55d938f377.
+
+## P06 — Testes focados nos runtimes
+
+Workspace, Rumo e Gastro passaram nove testes de branding cada em builds compilados, em 609, 578 e 555 ms TAP. A prova complementa os nove testes anteriores do Forge. Não identifica o snapshot histórico nem atribui resultados aos 29 grupos. O recibo de relocação com oito entradas refere-se a outro recorte. Evidência: Data Doc/GOAL_003_MODULAR_V4/P06_TESTES_RUNTIME.json. Baseline Git 62cf9476b4bee30e6b984d68fd4d7f0718bc62c3. R10 segue parcial.
