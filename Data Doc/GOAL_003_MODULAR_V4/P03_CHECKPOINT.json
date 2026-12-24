@@ -1,11 +1,16 @@
 {
   "goal": "P03",
-  "status": "parcial",
+  "status": "validado",
   "model": "GPT-6.2 Sol",
   "model_id": "gpt-6.2-sol",
   "effort": "Medium",
   "speed": "Standard",
   "baseline": [
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "5b4d5785e3b315bab3f7a85f5ff1975dde96ea03",
+      "environment": "main. Inspeção de recibos após janela aprovada."
+    },
     {
       "repository": "/home/meada/projetos/orbit",
       "commit": "2d4b19330e2981038f395168de58f7c0a8bac6e0",
@@ -29,15 +34,17 @@
     "Data Doc/GOAL_003_MODULAR_V4/P03_RETRY_EVIDENCE.json",
     "Data Doc/GOAL_003_MODULAR_V4/P03_ANTERIOR.json",
     "Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO_EVIDENCE.json",
-    "Data Doc/GOAL_003_MODULAR_V4/P03_ANTES_CORRECAO.json"
+    "Data Doc/GOAL_003_MODULAR_V4/P03_ANTES_CORRECAO.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P03_MAINTENANCE_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P03_ANTES_MANUTENCAO.json"
   ],
   "tests": [
     {
       "id": "R05",
-      "status": "blocked",
       "type": "real",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO_EVIDENCE.json",
-      "reason": "Os dois hosts ainda usam o prazo configurado de 2.000 ms. O recibo de 59da2a60 continua sem resposta da busca. A fixture com 5.000 ms passou."
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_MAINTENANCE_EVIDENCE.json",
+      "reason": "O Workspace autorizou e emitiu context.describe (1.381 bytes) e knowledge.search (3.685 bytes) no mesmo run. A busca levou 3.932 ms. Agente, modelo, orçamento, consumo agregado, escopo e cinco eventos OAM correlacionados. Entrega ao modelo sem confirmação e consumo por ferramenta desconhecido."
     }
   ],
   "files": [
@@ -57,35 +64,30 @@
     "Data Doc/GOAL_003_MODULAR_V4/P03_ANTES_CORRECAO.json",
     "Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO_EVIDENCE.json",
     "tools/orbit/p03-knowledge-probe.mjs",
-    ".orbit/orbit.yaml"
+    ".orbit/orbit.yaml",
+    "Data Doc/GOAL_003_MODULAR_V4/P03_MAINTENANCE_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P03_ANTES_MANUTENCAO.json"
   ],
-  "blockers": [
-    {
-      "kind": "external",
-      "cause": "Os dois hosts ainda usam o prazo configurado de 2.000 ms. O recibo de 59da2a60 continua sem resposta da busca. A fixture com 5.000 ms passou.",
-      "scope": "R05, busca dinâmica MCP do Workspace",
-      "resume_condition": "Ativar de forma coordenada ORBIT_CONTEXT_BRIDGE_REQUEST_TIMEOUT_MS=5000 nos hosts autorizados do Workspace e Forge. Conferir prazo em novo manifesto, limite finito de review-code no catálogo e uma tentativa idempotente autorizada. Inspecionar as duas capacidades no mesmo run.",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO_EVIDENCE.json"
-    }
-  ],
+  "blockers": [],
   "next": "P04",
   "revision": "2026-12-23-v4",
   "verification": [
     {
-      "title": "Medir a busca local com prazo de 5 s",
+      "title": "Conferir recibo real Workspace → Forge de 24/12",
       "mode": "fixture",
-      "location": "ORBIT_CONTEXT_COMPILER_ENABLED=1 ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED=1 ORBIT_CONTEXT_BRIDGE_ENABLED=1 ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED=1 ORBIT_CONTEXT_BRIDGE_REQUEST_TIMEOUT_MS=5000 nice -n 15 timeout 35s node --max-old-space-size=320 tools/orbit/p03-knowledge-probe.mjs",
+      "location": "node tools/orbit/cli.mjs architecture-run inspect --run-id ac0adda9-065f-4410-8c78-6742d9b89e80 --actor-bootstrap --assisted",
       "preconditions": [
-        "Raiz do monorepo com APIs locais compiladas e recursos do projeto disponíveis."
+        "Acesso local autorizado ao Workspace e Forge, Node disponível e recibo preservado."
       ],
       "steps": [
-        "Executar o comando indicado na raiz, em série.",
-        "Conferir limite, tempo e resultado no terminal."
+        "Executar a inspeção na raiz em modo de leitura.",
+        "Conferir binding do run e os contadores authorizedResponses=2 e unverifiedDeliveries=2.",
+        "Abrir P03_MAINTENANCE_EVIDENCE.json e relacionar authorized e response_emitted por bridge_id, request_id e capacidade. Conferir hashes, tempos, tokens, arquivos e eventos OAM pelo runId."
       ],
-      "expected": "Busca válida, teto finito e rejeição após revogação.",
-      "observed": "1.807 ms, 12 candidatos, resposta de 2.171 bytes, teto de 220.000 tokens e revogação confirmada.",
+      "expected": "As duas respostas são autorizadas e emitidas no mesmo run com escopo, roteamento, orçamento, uso e OAM. Classificar entrega e consumo separadamente.",
+      "observed": "O Workspace autorizou e emitiu context.describe (1.381 bytes) e knowledge.search (3.685 bytes) no mesmo run. A busca levou 3.932 ms. Agente, modelo, orçamento, consumo agregado, escopo e cinco eventos OAM correlacionados. Entrega ao modelo sem confirmação e consumo por ferramenta desconhecido.",
       "status": "pass",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO_EVIDENCE.json",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_MAINTENANCE_EVIDENCE.json",
       "criteria": [
         "R05"
       ]
@@ -102,30 +104,28 @@
         "Conferir limite, tempo e resultado no terminal."
       ],
       "expected": "Ambos os hosts configurados com 5.000 ms.",
-      "observed": "2.000 ms em dev e prod. Código 2.",
-      "status": "blocked",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO_EVIDENCE.json",
+      "observed": "Forge e Workspace com prazo de 5.000 ms. Código 0. As duas APIs responderam HTTP 200.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_MAINTENANCE_EVIDENCE.json",
       "criteria": [
         "R05"
       ]
     },
     {
-      "title": "Conferir a revisão de 24/12 e a recusa da busca",
-      "mode": "cli",
-      "location": "node tools/orbit/cli.mjs architecture-run inspect --run-id 59da2a60-6078-489b-a42f-79513a48223c --actor-bootstrap --assisted",
+      "title": "Medir a busca local com prazo de 5 s",
+      "mode": "fixture",
+      "location": "ORBIT_CONTEXT_COMPILER_ENABLED=1 ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED=1 ORBIT_CONTEXT_BRIDGE_ENABLED=1 ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED=1 ORBIT_CONTEXT_BRIDGE_REQUEST_TIMEOUT_MS=5000 nice -n 15 timeout 35s node --max-old-space-size=320 tools/orbit/p03-knowledge-probe.mjs",
       "preconditions": [
-        "Checkout local em main com Node e recibo histórico disponível.",
-        "Inspeção read-only, sem emitir chamada assistida."
+        "Raiz do monorepo com APIs locais compiladas e recursos do projeto disponíveis."
       ],
       "steps": [
-        "Executar o comando na raiz com acesso local autorizado para inspeção.",
-        "Conferir o identificador, o escopo e as contagens no recibo.",
-        "Consultar events no JSON de evidência e comparar as fases de cada capacidade por event_sequence."
+        "Executar o comando indicado na raiz, em série.",
+        "Conferir limite, tempo e resultado no terminal."
       ],
-      "expected": "As duas capacidades têm autorização e resposta emitida no mesmo run. Entrega e consumo são registrados conforme evidência disponível.",
-      "observed": "knowledge.search recebeu autorização e excedeu 2.000 ms em 2.001 ms. O canal foi revogado antes da emissão da resposta. context.describe emitiu 1.381 bytes. Uma entrega sem confirmação. Uso observado de 192.410 tokens, zero arquivos modificados.",
-      "status": "blocked",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_RETRY_EVIDENCE.json",
+      "expected": "Busca válida, teto finito e rejeição após revogação.",
+      "observed": "1.807 ms, 12 candidatos, resposta de 2.171 bytes, teto de 220.000 tokens e revogação confirmada.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO_EVIDENCE.json",
       "criteria": [
         "R05"
       ]
@@ -151,7 +151,7 @@
     }
   ],
   "contract_sha256": "a842ca96f83a0a03fdbba0850c7c345ab2515227699ea4204bb0c62be0ba853e",
-  "input_fingerprint": "9ada6ce72192175658ad0a0491f8b7496f8ebda134a44fe8b2919727f05fe9ee",
+  "input_fingerprint": "c756403b6242fe250b6fc8974b20e03764cf34f5a7024cf372fbddfa7ebec16b",
   "escalation_approved": true,
-  "escalation_reason": "Operador aceitou o complemento de correção no modelo alternativo catalogado Sol Medium Standard."
+  "escalation_reason": "Retomada automática autorizada com Sol Medium Standard já confirmado para a correção de R05."
 }

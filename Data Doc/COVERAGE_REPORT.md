@@ -88224,3 +88224,7 @@ knowledge.search recebeu autorização e excedeu 2.000 ms em 2.001 ms. O canal f
 ## P03 — Ajuste local de orçamento e prazo de busca
 
 Aplicado teto de 220.000 tokens por execução de review-code no projeto Orbita. A consulta local levou 1.807 ms para 12 fontes. Com atraso simulado de 40 ms por autorização, expirou aos 2 s e terminou em 2.965 ms com prazo de 5 s. Os dois hosts ainda usam o prazo configurado de 2.000 ms. O recibo de 59da2a60 continua sem resposta da busca. A fixture com 5.000 ms passou. Evidência em Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO_EVIDENCE.json. R05 parcial.
+
+## P03 — R05 validado na revisão de 24/12/2026
+
+Recibo ac0adda9-065f-4410-8c78-6742d9b89e80. O Workspace autorizou e emitiu context.describe (1.381 bytes) e knowledge.search (3.685 bytes) no mesmo run. A busca levou 3.932 ms. Agente, modelo, orçamento, consumo agregado, escopo e cinco eventos OAM correlacionados. Entrega ao modelo sem confirmação e consumo por ferramenta desconhecido. O Forge registrou zero arquivos alterados. Uso de 154.946 tokens em um turno dentro do limite de 220.000. Evidência em Data Doc/GOAL_003_MODULAR_V4/P03_MAINTENANCE_EVIDENCE.json. As medições anteriores de expiração permanecem históricas.

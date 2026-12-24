@@ -4006,15 +4006,16 @@
       },
       {
         "goal": "P03",
-        "status": "PARCIAL",
+        "status": "VALIDADO",
         "evidence": [
           "Data Doc/GOAL_003_MODULAR_V4/P03_RELATORIO.md",
           "Data Doc/GOAL_003_MODULAR_V4/P03_EVIDENCE.json",
           "Data Doc/GOAL_003_MODULAR_V4/P03_RETRY_EVIDENCE.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO_EVIDENCE.json"
+          "Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO_EVIDENCE.json",
+          "Data Doc/GOAL_003_MODULAR_V4/P03_MAINTENANCE_EVIDENCE.json"
         ],
-        "remaining": "Os dois hosts ainda usam o prazo configurado de 2.000 ms. O recibo de 59da2a60 continua sem resposta da busca. A fixture com 5.000 ms passou. Ativar de forma coordenada ORBIT_CONTEXT_BRIDGE_REQUEST_TIMEOUT_MS=5000 nos hosts autorizados do Workspace e Forge. Conferir prazo em novo manifesto, limite finito de review-code no catálogo e uma tentativa idempotente autorizada. Inspecionar as duas capacidades no mesmo run.",
-        "updatedAt": "2026-12-24T20:38:42.205716+00:00"
+        "remaining": "R05 atendido. Entrega ao modelo sem confirmação e consumo por ferramenta desconhecido.",
+        "updatedAt": "2026-12-24T20:49:30.657Z"
       }
     ]
   }

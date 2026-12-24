@@ -1,0 +1,275 @@
+{
+  "runId": "ac0adda9-065f-4410-8c78-6742d9b89e80",
+  "command": "node tools/orbit/cli.mjs architecture-run inspect --run-id ac0adda9-065f-4410-8c78-6742d9b89e80 --actor-bootstrap --assisted",
+  "inspection": {
+    "ok": true,
+    "binding": {
+      "schemaVersion": 1,
+      "runtimeId": "prod",
+      "runId": "ac0adda9-065f-4410-8c78-6742d9b89e80",
+      "cardId": "9b71b4ff-7bb9-4392-aa81-afa9ba10aae8",
+      "projectId": "b7f09199-8f71-4735-b13c-a1fb6af8e074",
+      "cardRevision": 1,
+      "developmentFacetRevision": 1,
+      "contextManifestId": "fd18d83f-d6cd-41c3-8c46-a7eb0de69e45",
+      "contextManifestHash": "2fb1ba0176b331924c7b99119b4c5c3799e1f6f13dc80a545df8b19ac02fe87a",
+      "dispatchDigest": "42caa3e28744e37c5f58c5bfbb1d63ec77c9a8a2a374fd2e4a067762bf5c946f",
+      "action": "review-code",
+      "executor": "codex",
+      "createdAt": "2026-12-24T20:47:49.747Z",
+      "finishedAt": "2026-12-24T20:48:28.341Z",
+      "status": "success",
+      "fileScopeEvidenceHash": "a2b4153604861ea134c5152fca6b473567169fe395bf2b02668c143663d33364"
+    },
+    "assisted": {
+      "agentRecorded": true,
+      "modelReceiptMatched": true,
+      "escalationRecorded": false,
+      "budgetRecorded": true,
+      "mcpConfigured": true,
+      "authorizedResponses": 2,
+      "unverifiedDeliveries": 2
+    }
+  },
+  "run": {
+    "id": "ac0adda9-065f-4410-8c78-6742d9b89e80",
+    "status": "success",
+    "stage": "success",
+    "turns": "1",
+    "measured": "1",
+    "manifest_id": "fd18d83f-d6cd-41c3-8c46-a7eb0de69e45",
+    "fingerprint": "5161a4b1dcf35e36c2a3fd5ea27d546b543798a154b0848484f9852bee6f64a4",
+    "budget_version": "1",
+    "observed": {
+      "input": 154460,
+      "total": 154946,
+      "output": 486,
+      "cachedInput": 125669
+    },
+    "usage_status": "observed",
+    "budget_status": "within_limit",
+    "scope_status": "available",
+    "files": 0,
+    "model_strategy": "manual",
+    "agent_strategy": "pinned",
+    "timeout_ms": "5000",
+    "limits": {
+      "input": null,
+      "total": 220000,
+      "output": null,
+      "attempts": null
+    },
+    "model": "gpt-6-luna",
+    "plan_event": "prod_budget_plan:ac0adda9-065f-4410-8c78-6742d9b89e80",
+    "usage_event": "prod_budget_usage:ac0adda9-065f-4410-8c78-6742d9b89e80"
+  },
+  "events": [
+    {
+      "event_sequence": "34",
+      "request_id": null,
+      "bridge_id": "98567cc3-dd84-4dbc-b908-1a1e7727ec04",
+      "capability": null,
+      "phase": "bridge_created",
+      "status": "active",
+      "reason": null,
+      "returned_bytes": 0,
+      "observed_at": "2026-12-24T20:47:58.813Z",
+      "hashed": false
+    },
+    {
+      "event_sequence": "35",
+      "request_id": "68d76ee6-7ba5-455c-9289-67d4b6c93a9d",
+      "bridge_id": "98567cc3-dd84-4dbc-b908-1a1e7727ec04",
+      "capability": "context.describe",
+      "phase": "request_received",
+      "status": "received",
+      "reason": null,
+      "returned_bytes": 0,
+      "observed_at": "2026-12-24T20:48:08.917Z",
+      "hashed": false
+    },
+    {
+      "event_sequence": "36",
+      "request_id": "68d76ee6-7ba5-455c-9289-67d4b6c93a9d",
+      "bridge_id": "98567cc3-dd84-4dbc-b908-1a1e7727ec04",
+      "capability": "context.describe",
+      "phase": "authorized",
+      "status": "authorized",
+      "reason": null,
+      "returned_bytes": 0,
+      "observed_at": "2026-12-24T20:48:08.985Z",
+      "hashed": false
+    },
+    {
+      "event_sequence": "37",
+      "request_id": "68d76ee6-7ba5-455c-9289-67d4b6c93a9d",
+      "bridge_id": "98567cc3-dd84-4dbc-b908-1a1e7727ec04",
+      "capability": "context.describe",
+      "phase": "response_prepared",
+      "status": "ok",
+      "reason": null,
+      "returned_bytes": 1381,
+      "observed_at": "2026-12-24T20:48:09.266Z",
+      "hashed": true
+    },
+    {
+      "event_sequence": "38",
+      "request_id": "68d76ee6-7ba5-455c-9289-67d4b6c93a9d",
+      "bridge_id": "98567cc3-dd84-4dbc-b908-1a1e7727ec04",
+      "capability": "context.describe",
+      "phase": "delivery_unverified",
+      "status": "unverified",
+      "reason": "model_delivery_not_observed",
+      "returned_bytes": 0,
+      "observed_at": "2026-12-24T20:48:10.204Z",
+      "hashed": false
+    },
+    {
+      "event_sequence": "39",
+      "request_id": "68d76ee6-7ba5-455c-9289-67d4b6c93a9d",
+      "bridge_id": "98567cc3-dd84-4dbc-b908-1a1e7727ec04",
+      "capability": "context.describe",
+      "phase": "response_emitted",
+      "status": "ok",
+      "reason": null,
+      "returned_bytes": 1381,
+      "observed_at": "2026-12-24T20:48:10.266Z",
+      "hashed": true
+    },
+    {
+      "event_sequence": "40",
+      "request_id": "fa1334f6-d2e7-41b6-8502-b3b3b442128e",
+      "bridge_id": "98567cc3-dd84-4dbc-b908-1a1e7727ec04",
+      "capability": "knowledge.search",
+      "phase": "request_received",
+      "status": "received",
+      "reason": null,
+      "returned_bytes": 0,
+      "observed_at": "2026-12-24T20:48:12.071Z",
+      "hashed": false
+    },
+    {
+      "event_sequence": "41",
+      "request_id": "fa1334f6-d2e7-41b6-8502-b3b3b442128e",
+      "bridge_id": "98567cc3-dd84-4dbc-b908-1a1e7727ec04",
+      "capability": "knowledge.search",
+      "phase": "authorized",
+      "status": "authorized",
+      "reason": null,
+      "returned_bytes": 0,
+      "observed_at": "2026-12-24T20:48:12.126Z",
+      "hashed": false
+    },
+    {
+      "event_sequence": "42",
+      "request_id": "fa1334f6-d2e7-41b6-8502-b3b3b442128e",
+      "bridge_id": "98567cc3-dd84-4dbc-b908-1a1e7727ec04",
+      "capability": "knowledge.search",
+      "phase": "response_prepared",
+      "status": "ok",
+      "reason": null,
+      "returned_bytes": 3685,
+      "observed_at": "2026-12-24T20:48:14.838Z",
+      "hashed": true
+    },
+    {
+      "event_sequence": "43",
+      "request_id": "fa1334f6-d2e7-41b6-8502-b3b3b442128e",
+      "bridge_id": "98567cc3-dd84-4dbc-b908-1a1e7727ec04",
+      "capability": "knowledge.search",
+      "phase": "delivery_unverified",
+      "status": "unverified",
+      "reason": "model_delivery_not_observed",
+      "returned_bytes": 0,
+      "observed_at": "2026-12-24T20:48:15.946Z",
+      "hashed": false
+    },
+    {
+      "event_sequence": "44",
+      "request_id": "fa1334f6-d2e7-41b6-8502-b3b3b442128e",
+      "bridge_id": "98567cc3-dd84-4dbc-b908-1a1e7727ec04",
+      "capability": "knowledge.search",
+      "phase": "response_emitted",
+      "status": "ok",
+      "reason": null,
+      "returned_bytes": 3685,
+      "observed_at": "2026-12-24T20:48:16.003Z",
+      "hashed": true
+    },
+    {
+      "event_sequence": "45",
+      "request_id": null,
+      "bridge_id": "98567cc3-dd84-4dbc-b908-1a1e7727ec04",
+      "capability": null,
+      "phase": "closed",
+      "status": "closed",
+      "reason": "remote_finished",
+      "returned_bytes": 0,
+      "observed_at": "2026-12-24T20:48:24.706Z",
+      "hashed": false
+    }
+  ],
+  "capabilities": [
+    {
+      "capability": "context.describe",
+      "elapsedMs": 1349,
+      "emittedBytes": 1381,
+      "delivery": "unverified",
+      "modelConsumption": "unknown"
+    },
+    {
+      "capability": "knowledge.search",
+      "elapsedMs": 3932,
+      "emittedBytes": 3685,
+      "delivery": "unverified",
+      "modelConsumption": "unknown"
+    }
+  ],
+  "oam": [
+    {
+      "id": "workspace_agent_resolution:ac0adda9-065f-4410-8c78-6742d9b89e80",
+      "component": "arp",
+      "operation": "pinned",
+      "status": "selected"
+    },
+    {
+      "id": "workspace_budget_plan:ac0adda9-065f-4410-8c78-6742d9b89e80",
+      "component": "budget",
+      "operation": "estimated",
+      "status": "recorded"
+    },
+    {
+      "id": "workspace_budget_usage:ac0adda9-065f-4410-8c78-6742d9b89e80",
+      "component": "budget",
+      "operation": "observed",
+      "status": "within_limit"
+    },
+    {
+      "id": "workspace_model_routing:ac0adda9-065f-4410-8c78-6742d9b89e80",
+      "component": "router",
+      "operation": "manual",
+      "status": "selected"
+    },
+    {
+      "id": "workspace_revision_budget:ac0adda9-065f-4410-8c78-6742d9b89e80",
+      "component": "budget",
+      "operation": "revision_observed",
+      "status": "observed"
+    }
+  ],
+  "oamSource": "Workspace, agentResolutionEventsSql e modelBudgetEventsSql no mesmo run, janela de uma hora",
+  "capturedAt": "2026-12-24T20:49:30.657Z",
+  "requestKey": "p03:cc99596f-41b9-49b6-a7a6-9dccbfd5da59",
+  "attemptsSent": 1,
+  "clientCancelAfterSeconds": 120,
+  "health": {
+    "forge": 200,
+    "workspace": 200,
+    "timeoutMs": 5000,
+    "source": "processos das APIs e configuração persistida"
+  },
+  "previous": [
+    "P03_RETRY_EVIDENCE.json",
+    "P03_CORRECAO_EVIDENCE.json"
+  ]
+}
