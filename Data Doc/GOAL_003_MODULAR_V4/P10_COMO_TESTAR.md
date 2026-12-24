@@ -36,5 +36,21 @@ Passos:
 **Estado:** blocked
 **Evidência:** Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json
 
+## 3. Deduplicação do coletor em PostgreSQL isolado
+- Modo: cli
+- Local/comando/rota: nice -n 15 timeout 75s node --max-old-space-size=192 --test --test-concurrency=1 tools/orbit/webhook-correlation.postgres.test.mjs
+- Critérios: R16
+- Pré-condições:
+  - Node, dependências Forge e PostgreSQL nativo disponíveis; usuário comum.
+
+Passos:
+1. Na raiz executar o comando.
+2. Conferir 1 PASS e recibos repetidos persistidos uma vez.
+
+**Esperado:** O coletor real impede duplicação de recibos no banco isolado.
+**Observado:** 1 PASS, 0 FAIL; fixture com coletor real e PostgreSQL de socket privado.
+**Estado:** pass
+**Evidência:** Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json
+
 ## Bloqueios / como retomar
-- Inventário incompleto e políticas específicas de fontes históricas não demonstradas; deduplicação PostgreSQL do coletor não comprovada. — escopo R15 e parcela de deduplicação de R16; retomar quando Inventariar todos os hosts, estabelecer políticas autorizadas e testar idempotência do coletor em PostgreSQL isolado.. Evidência: Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json
+- Fontes adicionais dos quatro hosts incluem registros de domínio e autorização; cobertura completa e políticas específicas não foram aprovadas ou comprovadas. — escopo R15: inventário integral e política por fonte; retomar quando Concluir classificação e política autorizada de cada fonte e comprovar abrangência dos hosts sem excluir evidências.. Evidência: Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json

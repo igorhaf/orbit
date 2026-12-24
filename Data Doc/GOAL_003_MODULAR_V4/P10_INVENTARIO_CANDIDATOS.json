@@ -378,5 +378,183 @@
     "collectorAndSampler": "19 pass, 0 fail; inclui replay SQLite e supressão de duplicação no sampler",
     "fixtureCommand": "nice -n 15 timeout 75s node --max-old-space-size=192 --test --test-concurrency=1 tools/orbit/p10-retention.postgres.test.mjs",
     "postgresDeduplication": "não comprovada pelo teste de retenção; teste de replay usa SQLite e adaptador de banco simulado"
+  },
+  "hostReview": {
+    "files": {
+      "forge/app/apps/api/src/architecture-observability.ts": "bccaa55df73277a1bcc57875452c013d1582d86f16a21fa56cc6e423beec672c",
+      "forge/app/apps/api/src/component-evidence.ts": "52bbac0d3271183d9962020873b78d84a4b762435dd6c6e362769c195635a805",
+      "forge/app/apps/api/src/infrastructure/observability-queries.ts": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+      "workspace/app/apps/api/src/architecture-observability.ts": "272073537407246f37e3ea248057fbf01f94e3978e6eddf145f111e256f405c4",
+      "workspace/app/apps/api/src/workspace-native-observability.ts": "e325be02e7818994032af9357676e22f695b0384fe667440d51de0a1129c2401",
+      "workspace/app/apps/api/src/component-evidence.ts": "52bbac0d3271183d9962020873b78d84a4b762435dd6c6e362769c195635a805",
+      "workspace/app/apps/api/src/infrastructure/observability-queries.ts": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+      "products/rumo/app/apps/api/src/product-native-observability.ts": "e547122189fc191582fd26bff9673230ca96fe005691cd3d99aca8048c70ab2b",
+      "products/rumo/app/apps/api/src/component-evidence.ts": "52bbac0d3271183d9962020873b78d84a4b762435dd6c6e362769c195635a805",
+      "products/rumo/app/apps/api/src/infrastructure/observability-queries.ts": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+      "products/gastro-oceanica/app/apps/api/src/product-native-observability.ts": "e547122189fc191582fd26bff9673230ca96fe005691cd3d99aca8048c70ab2b",
+      "products/gastro-oceanica/app/apps/api/src/component-evidence.ts": "52bbac0d3271183d9962020873b78d84a4b762435dd6c6e362769c195635a805",
+      "products/gastro-oceanica/app/apps/api/src/infrastructure/observability-queries.ts": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f"
+    },
+    "newCandidates": {
+      "LATERAL": [
+        "forge/app/apps/api/src/architecture-observability.ts",
+        "forge/app/apps/api/src/component-evidence.ts",
+        "forge/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/gastro-oceanica/app/apps/api/src/component-evidence.ts",
+        "products/gastro-oceanica/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/gastro-oceanica/app/apps/api/src/product-native-observability.ts",
+        "products/rumo/app/apps/api/src/component-evidence.ts",
+        "products/rumo/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/rumo/app/apps/api/src/product-native-observability.ts",
+        "workspace/app/apps/api/src/component-evidence.ts",
+        "workspace/app/apps/api/src/infrastructure/observability-queries.ts",
+        "workspace/app/apps/api/src/workspace-native-observability.ts"
+      ],
+      "boards": [
+        "workspace/app/apps/api/src/architecture-observability.ts"
+      ],
+      "bucketed": [
+        "forge/app/apps/api/src/architecture-observability.ts",
+        "products/gastro-oceanica/app/apps/api/src/product-native-observability.ts",
+        "products/rumo/app/apps/api/src/product-native-observability.ts",
+        "workspace/app/apps/api/src/workspace-native-observability.ts"
+      ],
+      "cards": [
+        "workspace/app/apps/api/src/architecture-observability.ts"
+      ],
+      "compaction_counter_values": [
+        "forge/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/gastro-oceanica/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/rumo/app/apps/api/src/infrastructure/observability-queries.ts",
+        "workspace/app/apps/api/src/infrastructure/observability-queries.ts"
+      ],
+      "compaction_receipts": [
+        "forge/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/gastro-oceanica/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/rumo/app/apps/api/src/infrastructure/observability-queries.ts",
+        "workspace/app/apps/api/src/infrastructure/observability-queries.ts"
+      ],
+      "component_evidence": [
+        "forge/app/apps/api/src/component-evidence.ts",
+        "products/gastro-oceanica/app/apps/api/src/component-evidence.ts",
+        "products/rumo/app/apps/api/src/component-evidence.ts",
+        "workspace/app/apps/api/src/component-evidence.ts"
+      ],
+      "component_evidence_buckets": [
+        "forge/app/apps/api/src/component-evidence.ts",
+        "products/gastro-oceanica/app/apps/api/src/component-evidence.ts",
+        "products/rumo/app/apps/api/src/component-evidence.ts",
+        "workspace/app/apps/api/src/component-evidence.ts"
+      ],
+      "component_evidence_counter_sums": [
+        "forge/app/apps/api/src/component-evidence.ts",
+        "products/gastro-oceanica/app/apps/api/src/component-evidence.ts",
+        "products/rumo/app/apps/api/src/component-evidence.ts",
+        "workspace/app/apps/api/src/component-evidence.ts"
+      ],
+      "component_evidence_counters": [
+        "forge/app/apps/api/src/component-evidence.ts",
+        "products/gastro-oceanica/app/apps/api/src/component-evidence.ts",
+        "products/rumo/app/apps/api/src/component-evidence.ts",
+        "workspace/app/apps/api/src/component-evidence.ts"
+      ],
+      "component_evidence_filtered": [
+        "forge/app/apps/api/src/component-evidence.ts",
+        "products/gastro-oceanica/app/apps/api/src/component-evidence.ts",
+        "products/rumo/app/apps/api/src/component-evidence.ts",
+        "workspace/app/apps/api/src/component-evidence.ts"
+      ],
+      "component_evidence_recent": [
+        "forge/app/apps/api/src/component-evidence.ts",
+        "products/gastro-oceanica/app/apps/api/src/component-evidence.ts",
+        "products/rumo/app/apps/api/src/component-evidence.ts",
+        "workspace/app/apps/api/src/component-evidence.ts"
+      ],
+      "component_evidence_values": [
+        "forge/app/apps/api/src/component-evidence.ts",
+        "products/gastro-oceanica/app/apps/api/src/component-evidence.ts",
+        "products/rumo/app/apps/api/src/component-evidence.ts",
+        "workspace/app/apps/api/src/component-evidence.ts"
+      ],
+      "connection_observations": [
+        "forge/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/gastro-oceanica/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/rumo/app/apps/api/src/infrastructure/observability-queries.ts",
+        "workspace/app/apps/api/src/infrastructure/observability-queries.ts"
+      ],
+      "filtered": [
+        "forge/app/apps/api/src/architecture-observability.ts",
+        "forge/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/gastro-oceanica/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/gastro-oceanica/app/apps/api/src/product-native-observability.ts",
+        "products/rumo/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/rumo/app/apps/api/src/product-native-observability.ts",
+        "workspace/app/apps/api/src/infrastructure/observability-queries.ts",
+        "workspace/app/apps/api/src/workspace-native-observability.ts"
+      ],
+      "integration_counter_values": [
+        "forge/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/gastro-oceanica/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/rumo/app/apps/api/src/infrastructure/observability-queries.ts",
+        "workspace/app/apps/api/src/infrastructure/observability-queries.ts"
+      ],
+      "integration_receipts": [
+        "forge/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/gastro-oceanica/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/rumo/app/apps/api/src/infrastructure/observability-queries.ts",
+        "workspace/app/apps/api/src/infrastructure/observability-queries.ts"
+      ],
+      "jsonb_array_elements": [
+        "forge/app/apps/api/src/component-evidence.ts",
+        "forge/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/gastro-oceanica/app/apps/api/src/component-evidence.ts",
+        "products/gastro-oceanica/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/rumo/app/apps/api/src/component-evidence.ts",
+        "products/rumo/app/apps/api/src/infrastructure/observability-queries.ts",
+        "workspace/app/apps/api/src/component-evidence.ts",
+        "workspace/app/apps/api/src/infrastructure/observability-queries.ts"
+      ],
+      "jsonb_each": [
+        "forge/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/gastro-oceanica/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/rumo/app/apps/api/src/infrastructure/observability-queries.ts",
+        "workspace/app/apps/api/src/infrastructure/observability-queries.ts"
+      ],
+      "lists": [
+        "workspace/app/apps/api/src/architecture-observability.ts"
+      ],
+      "model_cost_receipts": [
+        "forge/app/apps/api/src/architecture-observability.ts",
+        "products/gastro-oceanica/app/apps/api/src/product-native-observability.ts",
+        "products/rumo/app/apps/api/src/product-native-observability.ts",
+        "workspace/app/apps/api/src/workspace-native-observability.ts"
+      ],
+      "recent": [
+        "forge/app/apps/api/src/architecture-observability.ts",
+        "products/gastro-oceanica/app/apps/api/src/product-native-observability.ts",
+        "products/rumo/app/apps/api/src/product-native-observability.ts",
+        "workspace/app/apps/api/src/workspace-native-observability.ts"
+      ],
+      "retrieval_counter_values": [
+        "forge/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/gastro-oceanica/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/rumo/app/apps/api/src/infrastructure/observability-queries.ts",
+        "workspace/app/apps/api/src/infrastructure/observability-queries.ts"
+      ],
+      "retrieval_receipts": [
+        "forge/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/gastro-oceanica/app/apps/api/src/infrastructure/observability-queries.ts",
+        "products/rumo/app/apps/api/src/infrastructure/observability-queries.ts",
+        "workspace/app/apps/api/src/infrastructure/observability-queries.ts"
+      ],
+      "vault_items": [
+        "workspace/app/apps/api/src/architecture-observability.ts"
+      ]
+    },
+    "method": "extração estática FROM/JOIN; inclui CTE e texto; requer classificação"
+  },
+  "collectorPostgresFixture": {
+    "command": "nice -n 15 timeout 75s node --max-old-space-size=192 --test --test-concurrency=1 tools/orbit/webhook-correlation.postgres.test.mjs",
+    "result": "1 PASS, 0 FAIL; recibos repetidos persistidos uma vez em PostgreSQL isolado por coletor real"
   }
 }

@@ -26,10 +26,10 @@
     },
     {
       "id": "R16",
-      "status": "blocked",
+      "status": "pass",
       "type": "fixture",
       "evidence": "Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json",
-      "reason": "Expiração e isolamento aprovados; deduplicação PostgreSQL do coletor ainda sem prova."
+      "reason": "Expiração em sete tabelas e deduplicação do coletor real por fixtures separadas em PostgreSQL isolado."
     }
   ],
   "files": [
@@ -45,9 +45,9 @@
   ],
   "blockers": [
     {
-      "cause": "Inventário incompleto e políticas específicas de fontes históricas não demonstradas; deduplicação PostgreSQL do coletor não comprovada.",
-      "scope": "R15 e parcela de deduplicação de R16",
-      "resume_condition": "Inventariar todos os hosts, estabelecer políticas autorizadas e testar idempotência do coletor em PostgreSQL isolado.",
+      "cause": "Fontes adicionais dos quatro hosts incluem registros de domínio e autorização; cobertura completa e políticas específicas não foram aprovadas ou comprovadas.",
+      "scope": "R15: inventário integral e política por fonte",
+      "resume_condition": "Concluir classificação e política autorizada de cada fonte e comprovar abrangência dos hosts sem excluir evidências.",
       "kind": "local",
       "evidence": "Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json"
     }
@@ -55,7 +55,7 @@
   "next": "P11",
   "revision": "2026-12-23-v4",
   "contract_sha256": "cab87eaa665cb1a320c252b955b2159c094bec21b8540f36b58fe84145486708",
-  "input_fingerprint": "06d116b1425978045a73c4e1f20b029a9c99ea972eaeb50a89aedf36f03e6435",
+  "input_fingerprint": "07967f0e6b293d9abcef4057e0453ac97a2a506ffb4e1f90aa9bf818248df59b",
   "verification": [
     {
       "title": "Retenção em banco temporário",
@@ -94,6 +94,25 @@
       "evidence": "Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json",
       "criteria": [
         "R15"
+      ]
+    },
+    {
+      "title": "Deduplicação do coletor em PostgreSQL isolado",
+      "mode": "cli",
+      "location": "nice -n 15 timeout 75s node --max-old-space-size=192 --test --test-concurrency=1 tools/orbit/webhook-correlation.postgres.test.mjs",
+      "preconditions": [
+        "Node, dependências Forge e PostgreSQL nativo disponíveis; usuário comum."
+      ],
+      "steps": [
+        "Na raiz executar o comando.",
+        "Conferir 1 PASS e recibos repetidos persistidos uma vez."
+      ],
+      "expected": "O coletor real impede duplicação de recibos no banco isolado.",
+      "observed": "1 PASS, 0 FAIL; fixture com coletor real e PostgreSQL de socket privado.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json",
+      "criteria": [
+        "R16"
       ]
     }
   ]

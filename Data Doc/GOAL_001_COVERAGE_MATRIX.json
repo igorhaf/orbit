@@ -3968,6 +3968,17 @@
           "Data Doc/GOAL_003_MODULAR_V4/P10_RELATORIO.md"
         ],
         "remaining": "Cobertura por fonte e política própria; deduplicação do coletor em PostgreSQL isolado."
+      },
+      {
+        "goal": "P10",
+        "status": "PARCIAL",
+        "updatedAt": "2026-12-24T15:16:02.565916+00:00",
+        "scope": "R16 deduplicação comprovada com coletor real e PostgreSQL isolado; R15 parcial.",
+        "evidence": [
+          "Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json",
+          "Data Doc/GOAL_003_MODULAR_V4/P10_RELATORIO.md"
+        ],
+        "remaining": "Classificação e política de todas as fontes dos hosts."
       }
     ]
   }

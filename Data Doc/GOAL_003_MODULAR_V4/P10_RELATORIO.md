@@ -9,3 +9,7 @@ Fixture PostgreSQL isolada: 1/1 passou; as consultas atuais das sete tabelas pro
 Pendências: cobrir todas as fontes de todos os hosts; definir políticas próprias para as fontes de execução e auditoria sem prazo demonstrado; provar deduplicação do coletor em PostgreSQL isolado. Condição de retomada: inventário completo por contrato/fonte e políticas aprovadas, com fixture de persistência idempotente. Nenhum dado real foi removido.
 
 Arquivos: `tools/orbit/p10-retention.postgres.test.mjs`, inventário P10, checkpoint, roteiro, despacho, matriz de cobertura, progresso e base de conhecimento.
+
+## Retomada autorizada
+
+A fixture `tools/orbit/webhook-correlation.postgres.test.mjs` passou 1/1 e testou o coletor real, com repetição de recibos em PostgreSQL isolado; R16 passa. A extração adicional dos quatro hosts examinou 13 arquivos e encontrou referências a `boards`, `cards`, `lists` e `vault_items`, que permanecem protegidas como fontes de domínio/autorização. A classificação e abrangência integral de R15 ainda não estão comprovadas. As alterações locais preexistentes no checkout foram preservadas.
