@@ -1,0 +1,965 @@
+{
+  "goal": "G33",
+  "status": "parcial",
+  "model": "GPT-6 Luna",
+  "model_id": "gpt-6-luna",
+  "effort": "High",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "7ddc23b53c47bffd97dcc62b0ee363bf963f702a",
+      "environment": "main; regress\u00e3o local serial, banco ef\u00eamero PostgreSQL 18"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_MODULAR_V4/G33_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+    ".orbit/cache/regression/3919eaf9-043f-4064-b1ac-762119166011/receipt.json"
+  ],
+  "tests": [
+    {
+      "id": "N01",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "N02",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "N03",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "N04",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "N05",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "N06",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "N07",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "N08",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "N09",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "N10",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "N11",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "N12",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "N13",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "N14",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "N15",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "N16",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "N17",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "N18",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "N19",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "N20",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "N21",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "N22",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T01",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T02",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T03",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T04",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T05",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T06",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T07",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T08",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T09",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T10",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T11",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T12",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T13",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T14",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T15",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T16",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T17",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T18",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T19",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T20",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T21",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T22",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T23",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T24",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T25",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T26",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T27",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T28",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T29",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T30",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T31",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T32",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T33",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T34",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T35",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T36",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T37",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T38",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T39",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T40",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T41",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T42",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T43",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T44",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T45",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T46",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T47",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "T48",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "U01",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "U02",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "U03",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "U04",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "U05",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "U06",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "U07",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "U08",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "U09",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "U10",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "U11",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "U12",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "U13",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "U14",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R01",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R02",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R03",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R04",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R05",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R06",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R07",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R08",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R09",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R10",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R11",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R12",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R13",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R14",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R15",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R16",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R17",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R18",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R19",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R20",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R21",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R22",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R23",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "R24",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "B01",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "B02",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    },
+    {
+      "id": "B03",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Este crit\u00e9rio n\u00e3o est\u00e1 provado pelo receipt integrado dispon\u00edvel; manter como pend\u00eancia expl\u00edcita."
+    }
+  ],
+  "files": [
+    "Data Doc/GOAL_003_MODULAR_V4/G33_RELATORIO.md",
+    "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/G33_CHECKPOINT.json"
+  ],
+  "blockers": [
+    {
+      "cause": "Ambiente local sem execut\u00e1vel npm; execu\u00e7\u00e3o via alias pnpm gerou recurs\u00e3o e foi interrompida.",
+      "scope": "Su\u00edtes base de API e lint nos quatro runtimes.",
+      "resume_condition": "Execut\u00e1vel npm compat\u00edvel dispon\u00edvel e execu\u00e7\u00e3o serial por runtime com receipt novo.",
+      "kind": "local",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json"
+    },
+    {
+      "cause": "A etapa tooling requer PostgreSQL nativo 16; s\u00f3 PG18 est\u00e1 instalado.",
+      "scope": "Testes tooling T/U/N/R/B dependentes do gate completo.",
+      "resume_condition": "Disponibilizar bin\u00e1rios nativos PostgreSQL 16 via ORBIT_TEST_PG16_BIN.",
+      "kind": "local",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json"
+    }
+  ],
+  "next": "G34",
+  "revision": "2026-12-23-v4",
+  "contract_sha256": "ee60977867bf7a4d3c1d6e8c5799b10acb9cbf1ce9b225a59b28ea2161ea669b",
+  "input_fingerprint": "9d4c94e03b2f1b62b2923be12c7ba4efd71c076df2259ad12ce4cc9f87e4c704",
+  "reused_from": [
+    ".orbit/cache/regression/3919eaf9-043f-4064-b1ac-762119166011/receipt.json"
+  ],
+  "verification": [
+    {
+      "title": "Inspecionar receipt integrado existente",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "preconditions": [
+        "Checkout main no commit base registrado; receipt local preservado."
+      ],
+      "steps": [
+        "Abrir receipt referenciado.",
+        "Conferir sourceBefore/sourceAfter e passos por runtime.",
+        "Verificar sa\u00eddas de Core, web, supplemental, typecheck, API base, lint e tooling."
+      ],
+      "expected": "Fontes est\u00e1veis; resultados pass/fail/blocked preservados sem declarar cobertura integral.",
+      "observed": "Core e etapas web/supplemental/typecheck passaram; API/lint falharam sem npm; tooling bloqueado sem PG16.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "criteria": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14",
+        "N15",
+        "N16",
+        "N17",
+        "N18",
+        "N19",
+        "N20",
+        "N21",
+        "N22",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30",
+        "T31",
+        "T32",
+        "T33",
+        "T34",
+        "T35",
+        "T36",
+        "T37",
+        "T38",
+        "T39",
+        "T40",
+        "T41",
+        "T42",
+        "T43",
+        "T44",
+        "T45",
+        "T46",
+        "T47",
+        "T48",
+        "U01",
+        "U02",
+        "U03",
+        "U04",
+        "U05",
+        "U06",
+        "U07",
+        "U08",
+        "U09",
+        "U10",
+        "U11",
+        "U12",
+        "U13",
+        "U14",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "B01",
+        "B02",
+        "B03"
+      ]
+    }
+  ],
+  "escalation_approved": false,
+  "escalation_reason": "",
+  "usage": {
+    "type": "unavailable",
+    "source": "Medi\u00e7\u00e3o de tokens/recursos n\u00e3o dispon\u00edvel; n\u00e3o estimada."
+  }
+}
