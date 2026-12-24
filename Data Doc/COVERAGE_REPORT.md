@@ -88150,3 +88150,8 @@ R18: fontes OAM disponíveis, porém sem eventos de componente ou conexões obse
 ### 2026-12-23 — P13 transporte administrativo de credenciais (parcial)
 
 Core 1.19.321 reaplica referências do Cofre após falha HTTP, valida ROOT ativo e versão de sessão, preserva campos de plugin sem suporte a referências e emite recibos de origem sanitizados. A fixture HTTP/PG isolada comprovou 401/403, recusa administrativa, 503, quatro cadernos após duas repetições, backup 0600 criptografado e recuperação de arquivo secundário; 14 recibos de origem coincidem com respostas HTTP do destino. Auditoria do destino comprovada. R19 requer ainda prova de idempotência na janela COMMIT → primeira substituição de arquivo e correlação operacional dos recibos no OAM. Ver `GOAL_003_MODULAR_V4/P13_RELATORIO.md`, `P13_EVIDENCE.json` e `P13_KR_RECEIPT.json`.
+
+
+### 2026-12-24 — P14 saúde de sessão OLX parcial
+
+A fonte OAM Rumo respondeu em 107 ms, mas retornou zero eventos na janela de 24 h. Preflight local não verifica saúde externa. Fixture atual passou 5 casos e ignorou 1, cobrindo expiração, desconhecido, aviso, privacidade e filtro OAM com dados sintéticos. Hash histórico da implementação de sessão coincide, mas a ausência histórica de sessão não prova estado atual. R20 aguarda evento OLX atual ou leitura autorizada de sessão; sem login, publicação, mensagens, cookies ou CAPTCHA. Ver `GOAL_003_MODULAR_V4/P14_RELATORIO.md` e `P14_EVIDENCE.json`.

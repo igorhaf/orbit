@@ -1,0 +1,124 @@
+{
+  "goal": "P14",
+  "status": "parcial",
+  "model": "GPT-6 Luna",
+  "model_id": "gpt-6-luna",
+  "effort": "High",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "78554d0e5a16ff36cc926d94682dd753dea48dd4",
+      "environment": "main local, leitura OAM autorizada; fixtures Rumo sintéticas"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_MODULAR_V4/P14_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_MODULAR_V4/P14_EVIDENCE.json",
+    "Data Doc/GOAL_001_OLX_SESSION_OBSERVATIONS_EVIDENCE.json",
+    "Data Doc/GOAL_001_OLX_SESSION_OBSERVATIONS_ACTIVATION.json"
+  ],
+  "tests": [
+    {
+      "id": "R20",
+      "status": "blocked",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P14_EVIDENCE.json",
+      "reason": "OAM Rumo respondeu mas não encontrou eventos OLX. Preflight não verifica saúde externa e não foi disponibilizada leitura autorizada do estado atual da sessão."
+    },
+    {
+      "id": "R20-fixture",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P14_EVIDENCE.json",
+      "reason": "5 testes passaram e 1 foi ignorado com respostas/cookies sintéticos; expiração e observabilidade foram verificadas sem OLX real."
+    }
+  ],
+  "files": [
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P14_CHECKPOINT.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P14_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P14_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P14_RELATORIO.md"
+  ],
+  "blockers": [
+    {
+      "cause": "A janela OAM não contém evento de integração OLX e a leitura bootstrap disponível não expõe o estado da sessão do ator. O inventário de sessão encontrado é histórico.",
+      "scope": "R20, validade atual da sessão OLX, alerta de expiração e correlação operacional de origem.",
+      "resume_condition": "Obter evento atual `olx_session_check` no OAM ou leitura read-only autorizada do estado de sessão Rumo. Quando houver autenticação humana, concluir o acesso no fluxo normal e retomar com consulta read-only autorizada.",
+      "kind": "external",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P14_EVIDENCE.json"
+    }
+  ],
+  "next": "P15",
+  "revision": "2026-12-23-v4",
+  "contract_sha256": "0bccb355c1cc96d2d661df671e9bc58bcab4dfe8bd936bf617d082459a60bb29",
+  "input_fingerprint": "23ebecc1b326d52e1a6d0ba534388dd137fc3c05bca4dd41f22577e257256964",
+  "verification": [
+    {
+      "title": "Consultar observabilidade Rumo e OLX",
+      "mode": "cli",
+      "location": "Raiz; `node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 24`",
+      "preconditions": [
+        "Bootstrap OAM autorizado.",
+        "Consulta sem alteração de sessão ou operação OLX."
+      ],
+      "steps": [
+        "Executar o comando de observabilidade de 24 horas.",
+        "Conferir sourceStatus/metricSourceStatus de Rumo e contagens de evento/componentes.",
+        "Se não houver amostras OLX, registrar estado operacional como não observado."
+      ],
+      "expected": "Fonte Rumo disponível e evento OLX atual com estado de sessão, resultado, timestamp e origem quando emitido.",
+      "observed": "Fonte disponível em 107 ms; zero eventos e zero observações de componente em 24 h. Estado de sessão atual não provado.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P14_EVIDENCE.json",
+      "criteria": [
+        "R20"
+      ]
+    },
+    {
+      "title": "Executar fixtures de sessão e telemetria Rumo",
+      "mode": "fixture",
+      "location": "products/rumo/app; browser-session.spec.ts e rumo-marketplace-observability.spec.ts",
+      "preconditions": [
+        "Dependências locais Rumo instaladas.",
+        "Fixtures usam respostas sintéticas, sem sessão OLX real."
+      ],
+      "steps": [
+        "Executar `cd products/rumo/app && TSX_TSCONFIG_PATH=apps/api/tsconfig.json node --import tsx --test --test-concurrency=1 apps/api/src/plugins/rumo-olx/browser-session.spec.ts apps/api/src/rumo-marketplace-observability.spec.ts`.",
+        "Conferir classificação de respostas 401, redirects reconhecidos, respostas desconhecidas e falha de rede.",
+        "Conferir que recibos omitem cookie, URL de login, identidade e corpos."
+      ],
+      "expected": "Fixtures distinguem validade/expiração/desconhecido e observações ficam sanitizadas; nenhuma chamada ao provedor.",
+      "observed": "5 aprovados, 0 falhas, 1 ignorado; Playwright e respostas sintéticas locais.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P14_EVIDENCE.json",
+      "criteria": [
+        "R20"
+      ]
+    },
+    {
+      "title": "Conferir baseline histórica e limite operacional",
+      "mode": "document",
+      "location": "Data Doc/GOAL_001_OLX_SESSION_OBSERVATIONS_EVIDENCE.json e P14_EVIDENCE.json",
+      "preconditions": [
+        "Acesso aos arquivos de evidência e fontes atuais."
+      ],
+      "steps": [
+        "Comparar hashes dos arquivos de sessão atuais com os hashes históricos registrados.",
+        "Conferir que o inventário histórico indicava zero sessão configurada e identificar a data original.",
+        "Separar essa fotografia histórica da janela OAM atual."
+      ],
+      "expected": "Hash identificado por fonte; evidência histórica não apresentada como estado atual.",
+      "observed": "Hashes de browser-session.ts e browser-resource-observation.ts coincidem; inventário antigo registrava zero sessões, mas não prova estado atual.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P14_EVIDENCE.json",
+      "criteria": [
+        "R20"
+      ]
+    }
+  ]
+}

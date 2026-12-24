@@ -1,19 +1,19 @@
 {
   "revision": "2026-12-23-v4",
   "status": "aguardando_autorizacao",
-  "goal": "P14",
-  "title": "Verificar Rumo e OLX",
-  "file": "goals/GOAL_001_P14_retomada.md",
+  "goal": "P15",
+  "title": "Revalidar arquitetura e produtos",
+  "file": "goals/GOAL_001_P15_retomada.md",
   "model": "GPT-6 Luna",
   "model_id": "gpt-6-luna",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "0bccb355c1cc96d2d661df671e9bc58bcab4dfe8bd936bf617d082459a60bb29",
+  "contract_sha256": "120ca63a0c8ebba0fa9bc508a35f032c5fc8d0d1f4e6789847fbe5adf237d297",
   "manifest_sha256": "c5a72599382b01904a3ff370444965a83810418146574285bfda246412ce54a1",
-  "checkpoint_set_sha256": "c2c423cae1850684fc5c3363c5243f6d9eebaf0909a84bac16a6fe5f84f833c2",
+  "checkpoint_set_sha256": "cd8475e454f1c351f263ff52ea60e67d122291aabee7b432fd8f26be9f95b650",
   "checkpoint_before": null,
-  "completed_goal": "P13",
+  "completed_goal": "P14",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
-  "ticket": "6c496e452adfaf45fb9fff3babb2c05192edeaac4cd7712294a934b43f3b3578"
+  "ticket": "f9d6c18e213ffaf922ed1d6b93a97f387506d66364be200ed0031ab89cabd934"
 }

@@ -1,0 +1,84 @@
+{
+  "goal": "P14",
+  "capturedAt": "2026-12-24T03:05:39.986Z",
+  "baseline": {
+    "branch": "main",
+    "commit": "78554d0e5a16ff36cc926d94682dd753dea48dd4",
+    "workingTree": "clean before dispatch"
+  },
+  "oam": {
+    "command": "node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 24",
+    "status": "available",
+    "windowHours": 24,
+    "rumoSource": "available",
+    "rumoMetricSource": "available",
+    "rumoReadMs": 107,
+    "sampleEvents": 0,
+    "metricEvents": 0,
+    "observedConnections": 0,
+    "componentObservations": 0,
+    "interpretation": "Fontes Rumo responderam. Nenhum evento de integração OLX foi observado na janela, então estado de sessão e falhas atuais não são estabelecidos."
+  },
+  "localHealth": {
+    "command": "node tools/orbit/cli.mjs preflight --runtime rumo --state --live-health",
+    "result": "BLOCK",
+    "runtimeHealth": "divergent",
+    "scope": [
+      "rumo"
+    ],
+    "limitations": [
+      "working-tree-can-change-after-inspection",
+      "desired-state-not-compared",
+      "live-plugin-catalog-visible-only",
+      "lifecycle-observes-eligible-plugins-only",
+      "provider-health-not-verified",
+      "external-provider-and-functional-health-not-certified"
+    ],
+    "providerHealth": "not verified by this command"
+  },
+  "historicalFixture": {
+    "path": "Data Doc/GOAL_001_OLX_SESSION_OBSERVATIONS_EVIDENCE.json",
+    "historicalLiveSessionInventory": {
+      "sessions": 0,
+      "configured": 0,
+      "due": 0,
+      "observationEvents": 0
+    },
+    "historicalObservationAt": "2026-12-20T10:04:08.183545+00:00",
+    "sourceHashMatches": {
+      "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts": true,
+      "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.spec.ts": false,
+      "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-resource-observation.ts": true,
+      "products/rumo/app/apps/api/src/rumo-marketplace-observability.spec.ts": false
+    },
+    "limitation": "Inventário sem sessão é histórico. Hashes confirmam apenas fontes individuais, não estado operacional atual."
+  },
+  "focusedTests": {
+    "command": "cd products/rumo/app && TSX_TSCONFIG_PATH=apps/api/tsconfig.json node --import tsx --test --test-concurrency=1 apps/api/src/plugins/rumo-olx/browser-session.spec.ts apps/api/src/rumo-marketplace-observability.spec.ts",
+    "proofType": "local fixture with Playwright and synthetic responses, no OLX request",
+    "passed": 5,
+    "failed": 0,
+    "skipped": 1,
+    "durationMs": 1916,
+    "covers": [
+      "401 and recognized login redirects classified expired",
+      "200 recognized route valid and ambiguous/403 unknown",
+      "expired notification only on transition",
+      "network failure reported unknown",
+      "credentials/cookies/URLs omitted from observations",
+      "OAM Rumo query filters and bounds sample"
+    ]
+  },
+  "sourceHashes": {
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts": "e192f790d38cf3cc644bfa71acfcf05a3b4b6308aac5a60535538785ac8b4412",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.spec.ts": "e9a237df4303f0b6b3465cac6f32a89c01fb2ae3f88dfc9866d9bf84c776946e",
+    "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-resource-observation.ts": "3e3dd8735aaab5fa5bfe0bebed047b48daed50ceb0067392340087a6041a49f7",
+    "products/rumo/app/apps/api/src/rumo-marketplace-observability.spec.ts": "4814a3c28835eacc74e9d37df70d52e7b870243f705b02c65a39528c22faa910"
+  },
+  "restrictions": [
+    "No OLX login, publication, message, cookie export, CAPTCHA or 2FA automation",
+    "No provider network request made by focused tests",
+    "No secrets included in evidence"
+  ],
+  "blocker": "Current authorized OAM has no OLX component samples; live session status is not exposed by the available read-only bootstrap query. Authentication status requires an authorized human session or current authorized source event."
+}

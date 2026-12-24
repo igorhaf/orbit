@@ -3905,6 +3905,18 @@
         "remaining": "Janela COMMIT → primeira substituição de arquivo sem plano durável e sem prova de repetição sem duplicação; publicação no OAM não demonstrada.",
         "revision": "2026-12-23-v4",
         "updatedAt": "2026-12-23T21:47:51.566570+00:00"
+      },
+      {
+        "goal": "P14",
+        "status": "PARCIAL",
+        "scope": "R20, consulta OAM autenticada, preflight local e fixtures OLX sintéticas atuais.",
+        "evidence": [
+          "Data Doc/GOAL_003_MODULAR_V4/P14_EVIDENCE.json",
+          "Data Doc/GOAL_003_MODULAR_V4/P14_RELATORIO.md"
+        ],
+        "remaining": "Zero eventos OLX na janela e nenhuma leitura autorizada de status de sessão atual. Requer fonte/evento atual ou leitura autorizada após autenticação humana.",
+        "revision": "2026-12-23-v4",
+        "updatedAt": "2026-12-24T03:05:39Z"
       }
     ]
   }
