@@ -1,8 +1,44 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {regressionPlan,reportedTestCounts,reportedFailureNames,supplementalApiTests} from './regression.mjs';
+import {mkdirSync,mkdtempSync,rmSync,symlinkSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {delimiter,join} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {execute,productNpm,regressionPlan,reportedTestCounts,reportedFailureNames,supplementalApiTests} from './regression.mjs';
+
+test('product regression refuses an absent npm and shadowing shims before launching suites',t=>{
+  const dir=mkdtempSync(join(tmpdir(),'orbit-npm-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  assert.throws(()=>productNpm(dir),/missing/);
+  const bin=join(dir,'bin'),cli=join(bin,'npm-cli.js');
+  mkdirSync(bin);
+  writeFileSync(join(dir,'package.json'),JSON.stringify({name:'npm',bin:{npm:'bin/npm-cli.js'}}));
+  writeFileSync(cli,'',{mode:0o700});
+  symlinkSync(cli,join(bin,'npm'));
+  assert.equal(productNpm(bin),join(bin,'npm'));
+  writeFileSync(join(dir,'npm'),'#!/bin/sh\nexec pnpm "$@"\n',{mode:0o700});
+  assert.throws(()=>productNpm(dir+delimiter+bin),/Unrecognized/);
+});
 
 const config={runtimes:[{id:'dev',app:'forge/app'},{id:'prod',app:'workspace/app'}]};
+
+test('product regression records a blocked receipt before database setup on unsupported npm',async t=>{
+  const root=mkdtempSync(join(tmpdir(),'orbit-preflight-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  execFileSync('git',['init','-q'],{cwd:root});
+  const oldExecPath=process.execPath;
+  // Isolate launcher discovery even on machines with npm next to node.
+  writeFileSync(join(root,'npm'),'#!/bin/sh\nexit 1\n',{mode:0o700});
+  try{
+    process.execPath=join(root,'node');
+    const receipt=await execute('regression',['--only','products','--run'],{root,config});
+    assert.equal(receipt.ok,false);
+    assert.equal(receipt.sourcesStable,true);
+    assert.equal(receipt.steps.length,1);
+    assert.equal(receipt.steps[0].status,'blocked');
+    assert.match(receipt.steps[0].reason,/Unrecognized npm/);
+  }finally{process.execPath=oldExecPath;}
+});
 
 test('regression scopes limit execution to the requested runtime and suite',()=>{
   assert.deepEqual(regressionPlan(config,['--only','products','--runtime','prod']),{

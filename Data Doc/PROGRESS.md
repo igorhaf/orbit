@@ -2573,3 +2573,7 @@ G02 validou T10 localmente. A CLI Orbit cruza o registro do Workspace, os perfis
 ## V4 G03
 
 G03 parcial: inventário CLI incremental, N02/N03 passaram. Estados operacionais ausentes seguem desconhecidos. Consulte GOAL_003_MODULAR_V4/G03_RELATORIO.md.
+
+## V4 G34 — revisão parcial
+
+Proteção contra recursão de npm no executor e 17 testes focais aprovados. G33 continua parcial. Ver [riscos, evidências e retomada](GOAL_003_MODULAR_V4/G34_RELATORIO.md).

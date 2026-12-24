@@ -1,0 +1,522 @@
+{
+  "model": "GPT-6.3 Astra",
+  "model_id": "gpt-6.3-astra",
+  "effort": "Medium",
+  "speed": "Standard",
+  "next": "G35",
+  "goal": "G34",
+  "revision": "2026-12-23-v4",
+  "contract_sha256": "d1355372e9eae6e5993d1453b60d2439cae7efea635427eb1ccbb9a6e9da7e68",
+  "input_fingerprint": "65669294a7912beb7b80850cae221bfb8198da68b84448a0e7ca83a56bcf685d",
+  "status": "parcial",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "57d4646122bbed86c6fe5dc8f35795611a4fde65",
+      "environment": "main, fixtures DEV temporárias"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_MODULAR_V4/G34_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+  ],
+  "tests": [
+    {
+      "id": "T37",
+      "status": "blocked",
+      "type": "fixture",
+      "reason": "O npm nativo está ausente e tooling exige PG16. O Forge tem dependências locais alteradas pelo pnpm. Faltam API, lint, build e e2e completos.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "R07",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "11/11 nas fixtures de caminhos ambíguos, alias externo, ciclos, namespaces e limites de leitura.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "R09",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "11/11 nas fixtures de caminhos ambíguos, alias externo, ciclos, namespaces e limites de leitura.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "R04",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Core 198, 201, 206, 209 e 212 comprovam orçamento, escopo, recusa e sigilo. P02 conserva causa histórica indeterminada.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "T35",
+      "status": "blocked",
+      "type": "static",
+      "reason": "Core 393, 407 e 457–460 cobrem identidade e escopo. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial da jornada.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "U11",
+      "status": "blocked",
+      "type": "static",
+      "reason": "Core 393, 407 e 457–460 cobrem identidade e escopo. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial da jornada.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "U14",
+      "status": "blocked",
+      "type": "static",
+      "reason": "Core 393, 407 e 457–460 cobrem identidade e escopo. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial da jornada.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "N12",
+      "status": "blocked",
+      "type": "static",
+      "reason": "Core 393, 407 e 457–460 cobrem identidade e escopo. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial da jornada.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "N14",
+      "status": "blocked",
+      "type": "static",
+      "reason": "Core 393, 407 e 457–460 cobrem identidade e escopo. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial da jornada.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "N04",
+      "status": "blocked",
+      "type": "static",
+      "reason": "Core 506 rejeita ciclo de plugin. Falta provar decisão de destino, impacto nos cinco consumidores e bloqueio contínuo no pipeline.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "N06",
+      "status": "blocked",
+      "type": "static",
+      "reason": "Core 506 rejeita ciclo de plugin. Falta provar decisão de destino, impacto nos cinco consumidores e bloqueio contínuo no pipeline.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "N09",
+      "status": "blocked",
+      "type": "static",
+      "reason": "Core 506 rejeita ciclo de plugin. Falta provar decisão de destino, impacto nos cinco consumidores e bloqueio contínuo no pipeline.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "R11",
+      "status": "blocked",
+      "type": "static",
+      "reason": "Core 506 rejeita ciclo de plugin. Falta provar decisão de destino, impacto nos cinco consumidores e bloqueio contínuo no pipeline.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "T05",
+      "status": "blocked",
+      "type": "static",
+      "reason": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "T40",
+      "status": "blocked",
+      "type": "static",
+      "reason": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "T44",
+      "status": "blocked",
+      "type": "static",
+      "reason": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "N16",
+      "status": "blocked",
+      "type": "static",
+      "reason": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "N17",
+      "status": "blocked",
+      "type": "static",
+      "reason": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "T36",
+      "status": "blocked",
+      "type": "static",
+      "reason": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "T15",
+      "status": "blocked",
+      "type": "static",
+      "reason": "Migrações passaram. Falta comprovar outbox entre SQL, Git e índice, expiração, deduplicação, saturação e falha dupla.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "R16",
+      "status": "blocked",
+      "type": "static",
+      "reason": "Migrações passaram. Falta comprovar outbox entre SQL, Git e índice, expiração, deduplicação, saturação e falha dupla.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "R17",
+      "status": "blocked",
+      "type": "static",
+      "reason": "Migrações passaram. Falta comprovar outbox entre SQL, Git e índice, expiração, deduplicação, saturação e falha dupla.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "T27",
+      "status": "blocked",
+      "type": "static",
+      "reason": "Falta correlacionar o mesmo run autorizado entre Workspace e Forge. Não há prova de seleção, ACL da biblioteca, limite de tentativas ou recusa de transferência.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "T28",
+      "status": "blocked",
+      "type": "static",
+      "reason": "Falta correlacionar o mesmo run autorizado entre Workspace e Forge. Não há prova de seleção, ACL da biblioteca, limite de tentativas ou recusa de transferência.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "N19",
+      "status": "blocked",
+      "type": "static",
+      "reason": "Falta correlacionar o mesmo run autorizado entre Workspace e Forge. Não há prova de seleção, ACL da biblioteca, limite de tentativas ou recusa de transferência.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "N21",
+      "status": "blocked",
+      "type": "static",
+      "reason": "Falta correlacionar o mesmo run autorizado entre Workspace e Forge. Não há prova de seleção, ACL da biblioteca, limite de tentativas ou recusa de transferência.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "R05",
+      "status": "blocked",
+      "type": "static",
+      "reason": "Falta correlacionar o mesmo run autorizado entre Workspace e Forge. Não há prova de seleção, ACL da biblioteca, limite de tentativas ou recusa de transferência.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "R13",
+      "status": "blocked",
+      "type": "static",
+      "reason": "P08 evidencia atribuição em fixture. Mudaram lock e versão do Core. P15 registra 22 passos, cinco seções parciais e OAM sem eventos. Não há nova correlação integral.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "R22",
+      "status": "blocked",
+      "type": "static",
+      "reason": "P08 evidencia atribuição em fixture. Mudaram lock e versão do Core. P15 registra 22 passos, cinco seções parciais e OAM sem eventos. Não há nova correlação integral.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "id": "R19",
+      "status": "blocked",
+      "type": "static",
+      "reason": "P13 e fonte do Core confirmam COMMIT antes do primeiro rename e liberação do lock transacional. A repetição pode duplicar cadernos.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    }
+  ],
+  "verification": [
+    {
+      "title": "Execução dos produtos",
+      "criteria": [
+        "T37"
+      ],
+      "mode": "fixture",
+      "location": "nice -n 15 timeout 10s node --max-old-space-size=128 --test --test-concurrency=1 tools/orbit/regression.test.mjs",
+      "preconditions": [
+        "Linux, Git e Node 22 na raiz. Diff Analyzer usa TypeScript local do Forge."
+      ],
+      "steps": [
+        "Executar somente o comando indicado.",
+        "Conferir os totais e os cenários no TAP."
+      ],
+      "expected": "Seis testes passam. O lançador incompatível gera products blocked antes do banco.",
+      "observed": "6/6, incluindo recibo bloqueado antes do banco. O npm nativo está ausente e tooling exige PG16. O Forge tem dependências locais alteradas pelo pnpm. Faltam API, lint, build e e2e completos.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "title": "Resolução de módulos",
+      "criteria": [
+        "R07",
+        "R09"
+      ],
+      "mode": "fixture",
+      "location": "nice -n 15 timeout 15s node --max-old-space-size=192 --test --test-concurrency=1 --test-name-pattern='relative target evidence|configured resolution refuses|cycle and hop exhaustion|multi-member namespace' tools/orbit/diff-analysis.test.mjs",
+      "preconditions": [
+        "Linux, Git e Node 22 na raiz. Diff Analyzer usa TypeScript local do Forge."
+      ],
+      "steps": [
+        "Executar somente o comando indicado.",
+        "Conferir os totais e os cenários no TAP."
+      ],
+      "expected": "Conferir que a ambiguidade continua pendente de revisão.",
+      "observed": "11/11 nas fixtures de caminhos ambíguos, alias externo, ciclos, namespaces e limites de leitura.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "title": "Autorização MCP",
+      "criteria": [
+        "R04"
+      ],
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "preconditions": [
+        "Checkout com Data Doc e matriz V4."
+      ],
+      "steps": [
+        "Localizar os IDs na seção de riscos e em roadmap/MATRIZ_ACEITE.md.",
+        "Conferir os identificadores no extrato Core e P02_RELATORIO.md."
+      ],
+      "expected": "Conferir os identificadores no extrato Core e P02_RELATORIO.md.",
+      "observed": "Core 198, 201, 206, 209 e 212 comprovam orçamento, escopo, recusa e sigilo. P02 conserva causa histórica indeterminada.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "title": "Identidade e jornada de Cards",
+      "criteria": [
+        "T35",
+        "U11",
+        "U14",
+        "N12",
+        "N14"
+      ],
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "preconditions": [
+        "Checkout com Data Doc e matriz V4."
+      ],
+      "steps": [
+        "Localizar os IDs na seção de riscos e em roadmap/MATRIZ_ACEITE.md.",
+        "Exigir testes G06/G24/G30/G32 de duas identidades e revisões concorrentes, sem fechamento indevido."
+      ],
+      "expected": "Prova vinculada à mesma revisão para todos os cenários do grupo.",
+      "observed": "Core 393, 407 e 457–460 cobrem identidade e escopo. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial da jornada.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "title": "Fronteira Forge e Core",
+      "criteria": [
+        "N04",
+        "N06",
+        "N09",
+        "R11"
+      ],
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "preconditions": [
+        "Checkout com Data Doc e matriz V4."
+      ],
+      "steps": [
+        "Localizar os IDs na seção de riscos e em roadmap/MATRIZ_ACEITE.md.",
+        "Confrontar a mesma revisão nos cinco consumidores de P07 e as negativas de G07/G08."
+      ],
+      "expected": "Prova vinculada à mesma revisão para todos os cenários do grupo.",
+      "observed": "Core 506 rejeita ciclo de plugin. Falta provar decisão de destino, impacto nos cinco consumidores e bloqueio contínuo no pipeline.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "title": "Promoção e composição",
+      "criteria": [
+        "T05",
+        "T40",
+        "T44",
+        "N16",
+        "N17",
+        "T36"
+      ],
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "preconditions": [
+        "Checkout com Data Doc e matriz V4."
+      ],
+      "steps": [
+        "Localizar os IDs na seção de riscos e em roadmap/MATRIZ_ACEITE.md.",
+        "Exigir G12/G16/G25 com dois repos alterados e um intacto, rejeição de prova ausente, contador de inferência e versão observada."
+      ],
+      "expected": "Prova vinculada à mesma revisão para todos os cenários do grupo.",
+      "observed": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "title": "Persistência e recuperação",
+      "criteria": [
+        "T15",
+        "R16",
+        "R17"
+      ],
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "preconditions": [
+        "Checkout com Data Doc e matriz V4."
+      ],
+      "steps": [
+        "Localizar os IDs na seção de riscos e em roadmap/MATRIZ_ACEITE.md.",
+        "Usar banco descartável em P10/P11/G09 e comparar efeitos após replay e perda de diário."
+      ],
+      "expected": "Prova vinculada à mesma revisão para todos os cenários do grupo.",
+      "observed": "Migrações passaram. Falta comprovar outbox entre SQL, Git e índice, expiração, deduplicação, saturação e falha dupla.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "title": "Agentes e fornecedores",
+      "criteria": [
+        "T27",
+        "T28",
+        "N19",
+        "N21",
+        "R05"
+      ],
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "preconditions": [
+        "Checkout com Data Doc e matriz V4."
+      ],
+      "steps": [
+        "Localizar os IDs na seção de riscos e em roadmap/MATRIZ_ACEITE.md.",
+        "Exigir P03 autorizado e fixtures G16/G18/G20/G26 com fornecedor proibido e falha transitória."
+      ],
+      "expected": "Prova vinculada à mesma revisão para todos os cenários do grupo.",
+      "observed": "Falta correlacionar o mesmo run autorizado entre Workspace e Forge. Não há prova de seleção, ACL da biblioteca, limite de tentativas ou recusa de transferência.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "title": "Medições e execução integrada",
+      "criteria": [
+        "R13",
+        "R22"
+      ],
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "preconditions": [
+        "Checkout com Data Doc e matriz V4."
+      ],
+      "steps": [
+        "Localizar os IDs na seção de riscos e em roadmap/MATRIZ_ACEITE.md.",
+        "Revalidar sobreposição no mesmo ambiente e comparar o run de P15 com recibos OAM correspondentes."
+      ],
+      "expected": "Prova vinculada à mesma revisão para todos os cenários do grupo.",
+      "observed": "P08 evidencia atribuição em fixture. Mudaram lock e versão do Core. P15 registra 22 passos, cinco seções parciais e OAM sem eventos. Não há nova correlação integral.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "title": "Transação de credenciais",
+      "criteria": [
+        "R19"
+      ],
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+      "preconditions": [
+        "Checkout com Data Doc e matriz V4."
+      ],
+      "steps": [
+        "Localizar os IDs na seção de riscos e em roadmap/MATRIZ_ACEITE.md.",
+        "Exigir plano durável e prova de recuperação após COMMIT sem duplicação, em fixture sintética isolada, com recibos das duas pontas."
+      ],
+      "expected": "Prova vinculada à mesma revisão para todos os cenários do grupo.",
+      "observed": "P13 e fonte do Core confirmam COMMIT antes do primeiro rename e liberação do lock transacional. A repetição pode duplicar cadernos.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    }
+  ],
+  "blockers": [
+    {
+      "cause": "O npm nativo está ausente e tooling exige PG16. O Forge tem dependências locais alteradas pelo pnpm. Faltam API, lint, build e e2e completos.",
+      "scope": "T37",
+      "resume_condition": "Restabelecer dependências do lock aprovado em DEV isolado, npm nativo e PG16. Validar um runtime por vez.",
+      "kind": "local",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "cause": "Core 393, 407 e 457–460 cobrem identidade e escopo. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial da jornada.",
+      "scope": "T35 U11 U14 N12 N14",
+      "resume_condition": "Exigir testes G06/G24/G30/G32 de duas identidades e revisões concorrentes, sem fechamento indevido.",
+      "kind": "dependency",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "cause": "Core 506 rejeita ciclo de plugin. Falta provar decisão de destino, impacto nos cinco consumidores e bloqueio contínuo no pipeline.",
+      "scope": "N04 N06 N09 R11",
+      "resume_condition": "Confrontar a mesma revisão nos cinco consumidores de P07 e as negativas de G07/G08.",
+      "kind": "dependency",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "cause": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado.",
+      "scope": "T05 T40 T44 N16 N17 T36",
+      "resume_condition": "Exigir G12/G16/G25 com dois repos alterados e um intacto, rejeição de prova ausente, contador de inferência e versão observada.",
+      "kind": "dependency",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "cause": "Migrações passaram. Falta comprovar outbox entre SQL, Git e índice, expiração, deduplicação, saturação e falha dupla.",
+      "scope": "T15 R16 R17",
+      "resume_condition": "Usar banco descartável em P10/P11/G09 e comparar efeitos após replay e perda de diário.",
+      "kind": "dependency",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "cause": "Falta correlacionar o mesmo run autorizado entre Workspace e Forge. Não há prova de seleção, ACL da biblioteca, limite de tentativas ou recusa de transferência.",
+      "scope": "T27 T28 N19 N21 R05",
+      "resume_condition": "Exigir P03 autorizado e fixtures G16/G18/G20/G26 com fornecedor proibido e falha transitória.",
+      "kind": "authorization",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "cause": "P08 evidencia atribuição em fixture. Mudaram lock e versão do Core. P15 registra 22 passos, cinco seções parciais e OAM sem eventos. Não há nova correlação integral.",
+      "scope": "R13 R22",
+      "resume_condition": "Revalidar sobreposição no mesmo ambiente e comparar o run de P15 com recibos OAM correspondentes.",
+      "kind": "dependency",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    },
+    {
+      "cause": "P13 e fonte do Core confirmam COMMIT antes do primeiro rename e liberação do lock transacional. A repetição pode duplicar cadernos.",
+      "scope": "R19",
+      "resume_condition": "Exigir plano durável e prova de recuperação após COMMIT sem duplicação, em fixture sintética isolada, com recibos das duas pontas.",
+      "kind": "dependency",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json"
+    }
+  ],
+  "files": [
+    "tools/orbit/regression.mjs",
+    "tools/orbit/regression.test.mjs",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/GOAL_003_MODULAR_V4/G34_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/G34_RELATORIO.md",
+    "Data Doc/GOAL_003_MODULAR_V4/G34_CHECKPOINT.json",
+    "Data Doc/GOAL_003_MODULAR_V4/G34_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_MODULAR_V4/DESPACHO_ATUAL.json"
+  ],
+  "reused_from": [
+    "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+    ".orbit/cache/regression/3919eaf9-043f-4064-b1ac-762119166011/receipt.json"
+  ],
+  "usage": {
+    "type": "unavailable"
+  }
+}

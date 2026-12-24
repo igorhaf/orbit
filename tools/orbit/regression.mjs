@@ -1,7 +1,7 @@
 import {createHash,randomBytes,randomUUID,randomInt} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {existsSync,mkdirSync,mkdtempSync,readdirSync,rmSync,readFileSync,writeFileSync,realpathSync} from 'node:fs';
-import {resolve,join,relative,dirname} from 'node:path';
+import {resolve,join,relative,dirname,delimiter,isAbsolute} from 'node:path';
 import {tmpdir} from 'node:os';
 import {run,getVerificationSnapshot} from './verification-runtime.mjs';
 import {pg16TestBin,assertPostgres16TestBin} from './pg16-test-bin.mjs';
@@ -10,6 +10,22 @@ const digest=value=>createHash('sha256').update(value).digest('hex');
 const groups=['tooling','core','products'];
 const selectableGroups=[...groups,'web','supplemental'];
 const flag=(args,key)=>{const i=args.indexOf(key);return i<0?null:args[i+1];};
+// The workspace lint script invokes npm again with -w. A pnpm shim can
+// re-enter the root script indefinitely, even with suite concurrency 1.
+export function productNpm(path){
+  for(const dir of path.split(delimiter)){
+    if(!isAbsolute(dir))continue;
+    const bin=join(dir,'npm');
+    if(!existsSync(bin))continue;
+    try{
+      const cli=realpathSync(bin),root=dirname(dirname(cli));
+      const pkg=JSON.parse(readFileSync(join(root,'package.json'),'utf8'));
+      if(pkg.name==='npm'&&pkg.bin?.npm==='bin/npm-cli.js'&&cli===join(root,pkg.bin.npm))return bin;
+    }catch{/* Refuse unknown wrappers without executing them. */}
+    throw new Error('Unrecognized npm launcher. Use native npm CLI without a pnpm shim.');
+  }
+  throw new Error('Native npm CLI missing from PATH. Product suites require npm workspace semantics.');
+}
 export function regressionPlan(config,args=[]){
   for(let i=0;i<args.length;i++){
     if(args[i]==='--run')continue;
@@ -117,6 +133,7 @@ export async function execute(_command,args,{root,config}){
     if(plan.groups.includes('supplemental'))for(const runtime of plan.runtimes)await apiSupplemental(runtime);
     if(plan.groups.includes('products')){
       try{
+        const npm=productNpm(env.PATH);
         pgBin=realpathSync(process.env.ORBIT_TEST_PG_NATIVE_BIN||execFileSync('pg_config',['--bindir'],{encoding:'utf8',timeout:5000}).trim());
         const version=execFileSync(join(pgBin,'postgres'),['--version'],{encoding:'utf8',timeout:5000}).trim();
         if(!/^postgres \(PostgreSQL\) (?:1[6-9]|[2-9]\d)\./.test(version))throw new Error('PostgreSQL nativo compatível não encontrado.');
@@ -131,13 +148,13 @@ export async function execute(_command,args,{root,config}){
             const url=`postgresql://orbit_fixture@localhost/${database}?host=${encodeURIComponent(socket)}&port=${port}`;
             const testEnv={ORBIT_TEST_RUNTIME:runtime.id,DATABASE_URL:url,ORBIT_TEST_DB_ADMIN_URL:url,ORBIT_REGRESSION_DATA_DIRECTORY:realpathSync(data)};
             if(!await step(`${runtime.id}-${suite}-migrations`,[process.execPath,'--import','tsx','-e',bootstrap],api,testEnv,150_000)){record(`${runtime.id}-${suite}`,'blocked','Disposable schema initialization failed.');continue;}
-            await step(`${runtime.id}-${suite}`,suite==='unit'?['npm','test']:['npm','run','test:integration'],api,testEnv);
+            await step(`${runtime.id}-${suite}`,suite==='unit'?[npm,'test']:[npm,'run','test:integration'],api,testEnv);
             if(suite==='unit'&&runtime.id==='dev'&&existsSync(join(api,'src/architecture-observability.spec.ts')))await step('forge-oam',[process.execPath,'--import','tsx','--test','--test-concurrency=1','src/architecture-observability.spec.ts'],api,testEnv);
             if(suite==='unit')await apiSupplemental(runtime,testEnv);
           }
           await webUnit(runtime);
           for(const part of ['api','web'])await step(`${runtime.id}-${part}-typecheck`,[process.execPath,join(app,'node_modules/typescript/bin/tsc'),'--noEmit','--incremental','false','-p','tsconfig.json'],join(app,`apps/${part}`),{ORBIT_TEST_RUNTIME:runtime.id});
-          await step(`${runtime.id}-lint`,['npm','run','lint'],app,{ORBIT_TEST_RUNTIME:runtime.id});
+          await step(`${runtime.id}-lint`,[npm,'run','lint'],app,{ORBIT_TEST_RUNTIME:runtime.id});
         }
       }catch(error){record('products','blocked',String(error.message??error).split('\n')[0]);}
     }

@@ -1,0 +1,111 @@
+{
+  "baseline": "57d4646122bbed86c6fe5dc8f35795611a4fde65",
+  "inputs": {
+    "tools/orbit/regression.mjs": "48d5cbd14fade2f7aab3cc7eb34da1933eea70300d604ff5c54b765323d71c4a",
+    "tools/orbit/regression.test.mjs": "2f0d4d6a62e74d96c20e0529effc94a5bf2cef894830d7f317142eee2e6cd504",
+    "tools/orbit/diff-analysis.test.mjs": "82e945086532381b79e93441cc33b9a6e761021472ae806cd82665912f7ea863",
+    "packages/orbit-core/src/migrate-integration-credentials.ts": "3174b551f97ec2c5f3824c46eee1c47dd44f15cc39263272a308df933c979505",
+    "roadmap/MATRIZ_ACEITE.md": "dfb5e2484fe8d8c159e1de81d738ddd807f564cbe46d377bfb09b9199a629417",
+    "Data Doc/GOAL_003_MODULAR_V4/G33_CHECKPOINT.json": "1f2cc505a3e4aecd463eeaa27dc8ec431faceb7d0b6ef260c4fccc3f5fcbeabf",
+    "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json": "6f40f9d5cb7f50072f9ef0698962e7243f2e8ac05e2357ca9ef7bee9b3b824ae",
+    "Data Doc/GOAL_003_MODULAR_V4/P02_RELATORIO.md": "50a5b4519e5e7d1e1d04a135339fd02723fdd47883c44ff7bbc25a74f0872bbd",
+    "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json": "a3e56318f71cd34c480504ea7a3a4d992678f9a96e594da1268cfefe58bc5925",
+    "Data Doc/GOAL_003_MODULAR_V4/P13_RELATORIO.md": "994a99f5c1bf894a1876fcc1d734ff2720a7f2d136e55ca39cefe60e24329bf8",
+    "Data Doc/GOAL_003_MODULAR_V4/P15_CHECKPOINT.json": "fbf64c2a4d0104e10b5c71ad202f1705ae0cf0924e3853aad6787b708033856b"
+  },
+  "G33": {
+    "receipt": "9d4c94e03b2f1b62b2923be12c7ba4efd71c076df2259ad12ce4cc9f87e4c704",
+    "verifiedLogs": 38,
+    "passed": 26,
+    "failed": 12,
+    "blocked": 1,
+    "core": [
+      "ok 198 - D11 repeated searches exhaust shared binding budget",
+      "ok 201 - D16 different candidate actor/workspace/runtime/project cannot enter a binding",
+      "ok 206 - D20 invalid MCP capability initialization fails closed, legacy retains five tools",
+      "ok 209 - MCP search explains byte and limit failures without exposing queries",
+      "ok 212 - Codex MCP diagnostics preserve split lines, redact secrets and bound retained messages",
+      "ok 393 - enqueue replay binds the original actor, mode and technical revision",
+      "ok 407 - scope rejects traversal, secrets, dependencies and unsupported shapes",
+      "ok 457 - R12/R13 scope runtimeId cannot be forged by candidates",
+      "ok 458 - R12/R13 scope workspaceId cannot be forged by candidates",
+      "ok 459 - R12/R13 scope projectId cannot be forged by candidates",
+      "ok 460 - R12/R13 scope actorId cannot be forged by candidates",
+      "ok 506 - rejects a dependency cycle without retaining the cyclic plugin"
+    ]
+  },
+  "fixtures": [
+    {
+      "command": "nice -n 15 timeout 10s node --max-old-space-size=128 --test --test-concurrency=1 tools/orbit/regression.test.mjs",
+      "passed": 6,
+      "ms": 364
+    },
+    {
+      "command": "nice -n 15 timeout 15s node --max-old-space-size=192 --test --test-concurrency=1 --test-name-pattern='relative target evidence|configured resolution refuses|cycle and hop exhaustion|multi-member namespace' tools/orbit/diff-analysis.test.mjs",
+      "passed": 11,
+      "ms": 4619
+    }
+  ],
+  "riscos": [
+    {
+      "ids": "T37",
+      "title": "Execução dos produtos",
+      "observed": "O npm nativo está ausente e tooling exige PG16. O Forge tem dependências locais alteradas pelo pnpm. Faltam API, lint, build e e2e completos.",
+      "check": "Restabelecer dependências do lock aprovado em DEV isolado, npm nativo e PG16. Validar um runtime por vez."
+    },
+    {
+      "ids": "R07 R09",
+      "title": "Resolução de módulos",
+      "observed": "11/11 nas fixtures de caminhos ambíguos, alias externo, ciclos, namespaces e limites de leitura.",
+      "check": "Conferir que a ambiguidade continua pendente de revisão."
+    },
+    {
+      "ids": "R04",
+      "title": "Autorização MCP",
+      "observed": "Core 198, 201, 206, 209 e 212 comprovam orçamento, escopo, recusa e sigilo. P02 conserva causa histórica indeterminada.",
+      "check": "Conferir os identificadores no extrato Core e P02_RELATORIO.md."
+    },
+    {
+      "ids": "T35 U11 U14 N12 N14",
+      "title": "Identidade e jornada de Cards",
+      "observed": "Core 393, 407 e 457–460 cobrem identidade e escopo. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial da jornada.",
+      "check": "Exigir testes G06/G24/G30/G32 de duas identidades e revisões concorrentes, sem fechamento indevido."
+    },
+    {
+      "ids": "N04 N06 N09 R11",
+      "title": "Fronteira Forge e Core",
+      "observed": "Core 506 rejeita ciclo de plugin. Falta provar decisão de destino, impacto nos cinco consumidores e bloqueio contínuo no pipeline.",
+      "check": "Confrontar a mesma revisão nos cinco consumidores de P07 e as negativas de G07/G08."
+    },
+    {
+      "ids": "T05 T40 T44 N16 N17 T36",
+      "title": "Promoção e composição",
+      "observed": "G33 tem ok=false. Não há manifesto da jornada com hashes, seleção de repositórios e gate de promoção comprovado.",
+      "check": "Exigir G12/G16/G25 com dois repos alterados e um intacto, rejeição de prova ausente, contador de inferência e versão observada."
+    },
+    {
+      "ids": "T15 R16 R17",
+      "title": "Persistência e recuperação",
+      "observed": "Migrações passaram. Falta comprovar outbox entre SQL, Git e índice, expiração, deduplicação, saturação e falha dupla.",
+      "check": "Usar banco descartável em P10/P11/G09 e comparar efeitos após replay e perda de diário."
+    },
+    {
+      "ids": "T27 T28 N19 N21 R05",
+      "title": "Agentes e fornecedores",
+      "observed": "Falta correlacionar o mesmo run autorizado entre Workspace e Forge. Não há prova de seleção, ACL da biblioteca, limite de tentativas ou recusa de transferência.",
+      "check": "Exigir P03 autorizado e fixtures G16/G18/G20/G26 com fornecedor proibido e falha transitória."
+    },
+    {
+      "ids": "R13 R22",
+      "title": "Medições e execução integrada",
+      "observed": "P08 evidencia atribuição em fixture. Mudaram lock e versão do Core. P15 registra 22 passos, cinco seções parciais e OAM sem eventos. Não há nova correlação integral.",
+      "check": "Revalidar sobreposição no mesmo ambiente e comparar o run de P15 com recibos OAM correspondentes."
+    },
+    {
+      "ids": "R19",
+      "title": "Transação de credenciais",
+      "observed": "P13 e fonte do Core confirmam COMMIT antes do primeiro rename e liberação do lock transacional. A repetição pode duplicar cadernos.",
+      "check": "Exigir plano durável e prova de recuperação após COMMIT sem duplicação, em fixture sintética isolada, com recibos das duas pontas."
+    }
+  ]
+}
