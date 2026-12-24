@@ -295,7 +295,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     const local=await this.db.one<{id:string;project_id:string;status:string;stage:string;metadata:RunMetadata;card_id:string}>('SELECT id,project_id,status,stage,metadata,card_id FROM card_runs WHERE id=$1',[id]);
     const remote=local?.metadata?.forge_remote;if(!local||!['queued','running'].includes(local.status)||typeof remote?.dispatch_digest!=='string'||!local.project_id)return;
     const cursor=/^\d{1,20}$/.test(String(remote.synced_log_id||'0'))?String(remote.synced_log_id||'0'):'0';
-    const result=await this.hostOperations.callForgeRunGateway({actorId:user,actorEmail:await this.hostOperations.verifiedRunActorEmail(user),projectId:local.project_id,operation:'run_read',sourceRunId:id,afterLogId:cursor}) as ForgeRunStatus;
+    const result=await this.hostOperations.callForgeRunGateway({actorId:user,actorEmail:await this.hostOperations.verifiedRunActorEmail(user),projectId:local.project_id,operation:'run_read',sourceRunId:id,afterLogId:cursor},id) as ForgeRunStatus;
     if(result.id!==id||typeof result.status!=='string'||!['queued','running','success','failed','cancelled'].includes(result.status)||typeof result.stage!=='string')return;
     const logs:unknown[]=Array.isArray(result.logs)?result.logs.slice(0,500) as unknown[]:[];
     const client=await this.db.pool.connect();let changed=false;
@@ -698,7 +698,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       if(remoteDispatch){
         try{
           this.hostOperations.assertDevelopmentSnapshot(await this.hostOperations.readDevelopmentSnapshot(id),revision,facet);
-          const accepted=await this.hostOperations.callForgeRunGateway({actorId:user,actorEmail:await this.hostOperations.verifiedRunActorEmail(user),projectId:remoteDispatch.sourceProjectId,operation:'run_enqueue',run:remoteDispatch}) as {id?:string;status?:string};
+          const accepted=await this.hostOperations.callForgeRunGateway({actorId:user,actorEmail:await this.hostOperations.verifiedRunActorEmail(user),projectId:remoteDispatch.sourceProjectId,operation:'run_enqueue',run:remoteDispatch},run.id) as {id?:string;status?:string};
           if(accepted?.id!==run.id)throw new Error('O Forge retornou um identificador diferente.');
           await this.db.query("UPDATE card_runs SET metadata=jsonb_set(COALESCE(metadata,'{}'::jsonb),'{forge_remote,state}','\"dispatched\"'::jsonb,true) WHERE id=$1 AND status='queued'",[run.id]);
         }catch(error){
@@ -718,7 +718,7 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
     if(String(orbitContextRuntime)==='prod'){
       const remote=await this.db.one<{project_id:string;metadata:RunMetadata}>('SELECT project_id,metadata FROM card_runs WHERE id=$1',[id]);
       if(remote?.metadata?.forge_remote?.dispatch_digest){
-        const result=await this.hostOperations.callForgeRunGateway({actorId:user,actorEmail:await this.hostOperations.verifiedRunActorEmail(user),projectId:remote.project_id,operation:'run_cancel',sourceRunId:id}) as {id?:string};
+        const result=await this.hostOperations.callForgeRunGateway({actorId:user,actorEmail:await this.hostOperations.verifiedRunActorEmail(user),projectId:remote.project_id,operation:'run_cancel',sourceRunId:id},id) as {id?:string};
         if(result?.id!==id)throw new HttpException('O Forge não confirmou o cancelamento.',503);
         await this.syncForgeRun(id,user);return {ok:true};
       }
@@ -978,12 +978,12 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
       if(!input.permissions.includes('filesystem.read')||!deterministic&&!input.permissions.includes('process.execute'))throw new Error('Permissões insuficientes para execução no Forge.');
       await this.workspaceRuns.stage(id,'authorization','Revalidando cartão, permissões e manifesto no Workspace.');
       const authorization={operation:'authorize_run',actorId:input.actorId,sourceRunId:input.sourceRunId,sourceCardId:input.sourceCardId,sourceProjectId:input.sourceProjectId,cardRevision:input.cardRevision,developmentFacetRevision:input.developmentFacetRevision,developmentFacetHash:input.developmentFacetHash,contextManifestId:input.contextManifestId,contextManifestHash:input.contextManifestHash,promptHash:input.promptHash,dispatchDigest:input.dispatchDigest};
-      const source=await this.hostOperations.authorizeWorkspaceRun(authorization);
+      const source=await this.hostOperations.authorizeWorkspaceRun(authorization,id);
       const forgeActorId=await this.hostOperations.resolveForgeRunActor(run.actor_id,source.actorEmail);
       if(input.contextDeliveryHash&&(!source.contextDelivery||hashContextValue(source.contextDelivery)!==input.contextDeliveryHash)||input.projectChecksHash&&(!source.projectChecks||hashContextValue(source.projectChecks)!==input.projectChecksHash))throw new Error('Políticas remotas divergentes do snapshot autorizado.');
       if(source.contextDelivery&&(deterministic||source.contextDelivery.compiledHash!==input.promptHash))throw new Error('Entrega compilada remota incompatível.');
       const reauthorize=async()=>{
-        const current=await this.hostOperations.authorizeWorkspaceRun(authorization);
+        const current=await this.hostOperations.authorizeWorkspaceRun(authorization,id);
         if(await this.hostOperations.resolveForgeRunActor(run.actor_id,current.actorEmail)!==forgeActorId)throw new Error('Identidade do Forge mudou durante a execução.');
         if(!isDeepStrictEqual(current.contextDelivery,source.contextDelivery)||!isDeepStrictEqual(current.projectChecks,source.projectChecks))throw new Error('Políticas remotas mudaram durante a execução.');
         await this.projects.get(run.forge_project_id,forgeActorId);
@@ -1019,14 +1019,14 @@ export class CardExecutionService implements OnModuleInit,OnModuleDestroy {
         let closeRemoteBridge:(()=>Promise<void>)|undefined;
         try{
           if(source.contextDelivery?.dynamicContextBudgetBytes){
-            const opened=await this.hostOperations.callWorkspaceGateway({...authorization,operation:'bridge_open',ownerId:lease.owner},10_000);
+            const opened=await this.hostOperations.callWorkspaceGateway({...authorization,operation:'bridge_open',ownerId:lease.owner},10_000,id);
             const descriptor=opened.bridge as import('./context-manifest').ContextObject|undefined;
             if(opened.authorized!==true||opened.dispatchDigest!==input.dispatchDigest||!descriptor||!isId(descriptor.bridgeId)||descriptor.runId!==id||descriptor.manifestId!==input.contextManifestId||descriptor.compiledHash!==input.promptHash||descriptor.readOnly!==true)throw new Error('Vínculo remoto do Bridge inválido.');
             const binding={sourceRunId:id,actorId:input.actorId,dispatchDigest:input.dispatchDigest,ownerId:lease.owner,bridgeId:descriptor.bridgeId};
-            closeRemoteBridge=async()=>{await this.hostOperations.callWorkspaceGateway({...binding,operation:'bridge_close'},8_000)};
-            remoteBridge={descriptor,codexMcp:true,signal:AbortSignal.any([controller.signal,lease.signal]),exchange:async request=>{await lease.assertActive();const result=await this.hostOperations.callWorkspaceGateway({...binding,operation:'bridge_exchange',request},8_000);await lease.assertActive();if(!Object.hasOwn(result,'response'))throw new Error('Resposta remota do Bridge inválida.');return result.response;}};
+            closeRemoteBridge=async()=>{await this.hostOperations.callWorkspaceGateway({...binding,operation:'bridge_close'},8_000,id)};
+            remoteBridge={descriptor,codexMcp:true,signal:AbortSignal.any([controller.signal,lease.signal]),exchange:async request=>{await lease.assertActive();const result=await this.hostOperations.callWorkspaceGateway({...binding,operation:'bridge_exchange',request},8_000,id);await lease.assertActive();if(!Object.hasOwn(result,'response'))throw new Error('Resposta remota do Bridge inválida.');return result.response;}};
           }
-          output=await executor.execute({providerProcessContext:{cardRevision:input.cardRevision,projectId:input.sourceProjectId,actorId:input.actorId},runId:id,cardId:input.sourceCardId,userId:forgeActorId,projectId:project.id,title:input.title,prompt:input.prompt,workingDirectory,projectRoot:project.root,permissions:input.permissions,action:input.action,integrations:input.integrations??[],signal:AbortSignal.any([controller.signal,lease.signal]),model:input.model,usageBudget:source.contextDelivery?.usageBudget,onUsage:receipt=>{aiUsage=receipt},writeScope:input.writeScope,...(source.contextDelivery?{contextDelivery:{...source.contextDelivery,onDelivery:async receipt=>{await lease.assertActive();await this.hostOperations.authorizeWorkspaceRun({...authorization,operation:'record_delivery',receipt});await lease.assertActive()}}}:{}),...(remoteBridge?{contextBridge:remoteBridge}:{}),onProgress:message=>this.workspaceRuns.stage(id,'executor',message)});
+          output=await executor.execute({providerProcessContext:{cardRevision:input.cardRevision,projectId:input.sourceProjectId,actorId:input.actorId},runId:id,cardId:input.sourceCardId,userId:forgeActorId,projectId:project.id,title:input.title,prompt:input.prompt,workingDirectory,projectRoot:project.root,permissions:input.permissions,action:input.action,integrations:input.integrations??[],signal:AbortSignal.any([controller.signal,lease.signal]),model:input.model,usageBudget:source.contextDelivery?.usageBudget,onUsage:receipt=>{aiUsage=receipt},writeScope:input.writeScope,...(source.contextDelivery?{contextDelivery:{...source.contextDelivery,onDelivery:async receipt=>{await lease.assertActive();await this.hostOperations.authorizeWorkspaceRun({...authorization,operation:'record_delivery',receipt},id);await lease.assertActive()}}}:{}),...(remoteBridge?{contextBridge:remoteBridge}:{}),onProgress:message=>this.workspaceRuns.stage(id,'executor',message)});
         }finally{if(closeRemoteBridge)await closeRemoteBridge();}
         if(!output||typeof output.summary!=='string'||!Array.isArray(output.outputs)||output.outputs.length>30||Buffer.byteLength(JSON.stringify(output))>199744)throw new Error('Resultado do executor inválido.');
         if(deterministic){

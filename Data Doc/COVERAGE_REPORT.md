@@ -88190,3 +88190,7 @@ Fixtures MCP 33/33 e shared check passaram. OKE aponta 17 registros obsoletos; c
 ## P06 retomada
 
 Os oito hashes da reconstrução permanecem iguais. R10 permanece parcial por ausência da lista detalhada e snapshot histórico identificados. Ver GOAL_003_MODULAR_V4/P06_RETOMADA_EVIDENCE.json.
+
+## Retomada P08 — gateways de execução
+
+P08 • R12 e R13 validados em fixtures locais. A execução fornece o UUID de origem ao enfileirar, ler, cancelar, reautorizar, abrir, usar e fechar o bridge e registrar entrega. O recibo usa o UUID da requisição assinada em cada chamada. A consulta OAM conserva produto e tentativa e expõe o run nos dois gateways. A ativação da migração 344 nos hosts depende de autorização. [Evidências](GOAL_003_MODULAR_V4/P08_GATEWAYS_EVIDENCE.json).

@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.321",
+      "version": "1.19.322",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -4046,7 +4046,7 @@
     {
       "id": "@orbit/observability-source",
       "path": "packages/orbit-observability",
-      "version": "1.0.71",
+      "version": "1.0.72",
       "files": [
         {
           "source": "src/contract.ts",
@@ -4169,6 +4169,10 @@
         {
           "source": "sql/migrations/343_webhook_operation_correlation.sql",
           "target": "apps/api/sql/migrations/343_webhook_operation_correlation.sql"
+        },
+        {
+          "source": "sql/migrations/344_gateway_run_correlation.sql",
+          "target": "apps/api/sql/migrations/344_gateway_run_correlation.sql"
         },
         {
           "source": "src/browser-resource-meter.ts",

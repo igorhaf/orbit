@@ -1,0 +1,119 @@
+{
+  "goal": "P08",
+  "base": "40e4e9d7c9ec1e0d5ec6d008ad80a269d060033b",
+  "sourceHashes": {
+    ".orbit/validations/core-latest.json": "e0669613ffe3b6ddd728445584a7417c398dac9b52c585bb31bc412a2c037bb7",
+    "forge/app/apps/api/src/execution/execution.service.ts": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
+    "forge/app/apps/api/src/execution/forge-run-service-client.ts": "95ba9d964d427739ec6a172a10536f5ba17c8b68c48ab4697ecf73fc393688bf",
+    "forge/app/apps/api/src/execution/host-adapters.ts": "96250fa5117a90fa79af855a967fa49e83d4f0ab537187b232dd97c69f47454e",
+    "forge/app/apps/api/src/execution/host-operations.ts": "785552de991e8a82061ae0bfbab01b8296f98de7da6b0e04760895d47a1e126a",
+    "forge/app/apps/api/src/infrastructure/observability-queries.ts": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+    "forge/app/apps/api/src/integration-observation-collector.ts": "10026adbb4c84a55d48a3447534afe9aa5f5f65410cd44aca32088cc2635d1c3",
+    "forge/app/apps/api/src/plugins/integration-observation.ts": "cec5963e4acb8b3a37d55800d97024d55090c6681c3c4d8773c7f7f06004ca88",
+    "forge/app/orbit.shared-lock.json": "c04636914f61fb5b97451de59e89d246666c13bb91640fe47d2f3700f3d60494",
+    "orbit.workspace.json": "e48f924d2b8b38fd59bc52b1afc9ac2606d61d796247e05028518a21b17e9c66",
+    "packages/orbit-core/package.json": "91e0019b1d0a0ff5852bdf84df4ba2d6eb4de9dc4b7715c38d1f5540249bdd86",
+    "packages/orbit-core/scaffold/product-manifest.json": "93668da69c694208f5d84554eccc1b22319630b594e79cf411eb849d5b048c9c",
+    "packages/orbit-core/src/execution/execution.service.ts": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
+    "packages/orbit-core/src/execution/forge-run-service-client.ts": "95ba9d964d427739ec6a172a10536f5ba17c8b68c48ab4697ecf73fc393688bf",
+    "packages/orbit-core/src/execution/host-adapters.ts": "96250fa5117a90fa79af855a967fa49e83d4f0ab537187b232dd97c69f47454e",
+    "packages/orbit-core/src/execution/host-operations.ts": "785552de991e8a82061ae0bfbab01b8296f98de7da6b0e04760895d47a1e126a",
+    "packages/orbit-core/src/plugins/integration-observation.ts": "cec5963e4acb8b3a37d55800d97024d55090c6681c3c4d8773c7f7f06004ca88",
+    "packages/orbit-observability/package.json": "d55635806b1184d72e1d8386d98f2bc26ecb6f452ed2197e287859e6b0f6cc8e",
+    "packages/orbit-observability/src/infrastructure/observability-queries.ts": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+    "packages/orbit-observability/src/integration-observation-collector.ts": "10026adbb4c84a55d48a3447534afe9aa5f5f65410cd44aca32088cc2635d1c3",
+    "products/gastro-oceanica/app/apps/api/src/execution/execution.service.ts": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
+    "products/gastro-oceanica/app/apps/api/src/execution/forge-run-service-client.ts": "95ba9d964d427739ec6a172a10536f5ba17c8b68c48ab4697ecf73fc393688bf",
+    "products/gastro-oceanica/app/apps/api/src/execution/host-adapters.ts": "96250fa5117a90fa79af855a967fa49e83d4f0ab537187b232dd97c69f47454e",
+    "products/gastro-oceanica/app/apps/api/src/execution/host-operations.ts": "785552de991e8a82061ae0bfbab01b8296f98de7da6b0e04760895d47a1e126a",
+    "products/gastro-oceanica/app/apps/api/src/infrastructure/observability-queries.ts": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+    "products/gastro-oceanica/app/apps/api/src/integration-observation-collector.ts": "10026adbb4c84a55d48a3447534afe9aa5f5f65410cd44aca32088cc2635d1c3",
+    "products/gastro-oceanica/app/apps/api/src/plugins/integration-observation.ts": "cec5963e4acb8b3a37d55800d97024d55090c6681c3c4d8773c7f7f06004ca88",
+    "products/gastro-oceanica/app/orbit.shared-lock.json": "475d732d68c434830f3c6845268b34eb15dd7882ed53ef0e85c769153926ee7b",
+    "products/rumo/app/apps/api/src/execution/execution.service.ts": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
+    "products/rumo/app/apps/api/src/execution/forge-run-service-client.ts": "95ba9d964d427739ec6a172a10536f5ba17c8b68c48ab4697ecf73fc393688bf",
+    "products/rumo/app/apps/api/src/execution/host-adapters.ts": "96250fa5117a90fa79af855a967fa49e83d4f0ab537187b232dd97c69f47454e",
+    "products/rumo/app/apps/api/src/execution/host-operations.ts": "785552de991e8a82061ae0bfbab01b8296f98de7da6b0e04760895d47a1e126a",
+    "products/rumo/app/apps/api/src/infrastructure/observability-queries.ts": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+    "products/rumo/app/apps/api/src/integration-observation-collector.ts": "10026adbb4c84a55d48a3447534afe9aa5f5f65410cd44aca32088cc2635d1c3",
+    "products/rumo/app/apps/api/src/plugins/integration-observation.ts": "cec5963e4acb8b3a37d55800d97024d55090c6681c3c4d8773c7f7f06004ca88",
+    "products/rumo/app/orbit.shared-lock.json": "bc01b1623f4ec167a0f99ca38f95ed0b9a018fa661984fee5125aba5dfa052d3",
+    "tools/orbit/webhook-correlation.postgres.test.mjs": "2169f8bf402e5de029e9726e7696bfbd98987a49b86ff4e70f22229131982782",
+    "workspace/app/apps/api/src/execution/execution.service.ts": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
+    "workspace/app/apps/api/src/execution/forge-run-service-client.ts": "95ba9d964d427739ec6a172a10536f5ba17c8b68c48ab4697ecf73fc393688bf",
+    "workspace/app/apps/api/src/execution/host-adapters.ts": "96250fa5117a90fa79af855a967fa49e83d4f0ab537187b232dd97c69f47454e",
+    "workspace/app/apps/api/src/execution/host-operations.ts": "785552de991e8a82061ae0bfbab01b8296f98de7da6b0e04760895d47a1e126a",
+    "workspace/app/apps/api/src/infrastructure/observability-queries.ts": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+    "workspace/app/apps/api/src/integration-observation-collector.ts": "10026adbb4c84a55d48a3447534afe9aa5f5f65410cd44aca32088cc2635d1c3",
+    "workspace/app/apps/api/src/plugins/integration-observation.ts": "cec5963e4acb8b3a37d55800d97024d55090c6681c3c4d8773c7f7f06004ca88",
+    "workspace/app/orbit.shared-lock.json": "d78fc2eb36863a3f82654fc5dd5750b0aa157cc9265b4de2ee96122787f480f3",
+    "forge/app/apps/api/sql/migrations/344_gateway_run_correlation.sql": "c71633e9f9350ecf0853670bb577d78ef9359b852331c12d0343f0d4d8926fa0",
+    "packages/orbit-observability/sql/migrations/344_gateway_run_correlation.sql": "c71633e9f9350ecf0853670bb577d78ef9359b852331c12d0343f0d4d8926fa0",
+    "products/gastro-oceanica/app/apps/api/sql/migrations/344_gateway_run_correlation.sql": "c71633e9f9350ecf0853670bb577d78ef9359b852331c12d0343f0d4d8926fa0",
+    "products/rumo/app/apps/api/sql/migrations/344_gateway_run_correlation.sql": "c71633e9f9350ecf0853670bb577d78ef9359b852331c12d0343f0d4d8926fa0",
+    "workspace/app/apps/api/sql/migrations/344_gateway_run_correlation.sql": "c71633e9f9350ecf0853670bb577d78ef9359b852331c12d0343f0d4d8926fa0"
+  },
+  "tests": [
+    {
+      "command": "nice -n 15 timeout 50s node --max-old-space-size=192 --test --test-concurrency=1 tools/orbit/webhook-correlation.postgres.test.mjs",
+      "passed": 1,
+      "db": "PostgreSQL 18 privado, socket, HTTP simulado",
+      "assertions": [
+        "343 sem run",
+        "344 fila com dois claims, retorno invertido, recusa 409, falha offline e cancelamento",
+        "4 recibos ligados a dois runs, 2 para cada um, mesmo id reenviado não soma",
+        "4 transportes sem run e uma perda agregada",
+        "projeção OAM para cada origem sobre a mesma base"
+      ]
+    },
+    {
+      "command": "env TSX_TSCONFIG_PATH=apps/api/tsconfig.json nice -n 15 timeout 30s node --max-old-space-size=256 --import tsx --test --test-concurrency=1 apps/api/src/execution/workspace-run-repository.spec.ts",
+      "cwd": "forge/app",
+      "passed": 14,
+      "skipped": 0,
+      "fixture": "DATABASE_URL restrita ao socket de initdb temporário com listen_addresses vazio",
+      "initialSkipped": 1
+    },
+    {
+      "command": "env TSX_TSCONFIG_PATH=apps/api/tsconfig.json nice -n 15 timeout 40s node --max-old-space-size=256 --import ./node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 apps/api/src/integration-observation-collector.spec.ts apps/api/src/plugins/codex-ide/codex-transport.spec.ts apps/api/src/plugins/webhook-delivery-claim.spec.ts",
+      "cwd": "forge/app",
+      "passed": 19,
+      "firstAttempt": "18/19 sem TSX_TSCONFIG_PATH, refeito com configuração API"
+    },
+    {
+      "command": "env TSX_TSCONFIG_PATH=apps/api/tsconfig.json nice -n 15 timeout 30s node --max-old-space-size=256 --import tsx --test --test-concurrency=1 apps/api/src/plugins/codex-ide/{codex-transport,planning-budget}.spec.ts apps/api/src/infrastructure/interactive-process-resources.spec.ts",
+      "cwd": "forge/app",
+      "passed": 10
+    },
+    {
+      "command": "env TSX_TSCONFIG_PATH=apps/api/tsconfig.json nice -n 15 timeout 30s node --max-old-space-size=256 --import tsx --test --test-concurrency=1 --test-name-pattern 'runtime resource samples are bounded' apps/api/src/architecture-observability.spec.ts",
+      "cwd": "forge/app",
+      "passed": 1
+    },
+    {
+      "command": "nice -n 18 timeout 240s env GOMAXPROCS=1 NODE_OPTIONS=--max-old-space-size=1024 node tools/orbit/cli.mjs core verify --run",
+      "receipt": ".orbit/validations/core-latest.json",
+      "sha256": "e0669613ffe3b6ddd728445584a7417c398dac9b52c585bb31bc412a2c037bb7",
+      "status": "passed",
+      "passedCommands": 7,
+      "corePassed": 607,
+      "coreSkipped": 4
+    }
+  ],
+  "knowledge": {
+    "record": "Data Doc/Knowledge Records/shared/async-operation-correlation/c0f13aabe4b6e3eb18a568d381b44f284ddbb94961bcab9834d35696461799c4.json",
+    "sha256": "d9434e375ca17de7aacc888881b0d5e8b966eb0bef3ac7530c87ea2080c28705",
+    "scope": "shared/async-operation-correlation",
+    "globalStale": 23
+  },
+  "dsr": {
+    "spec": "Data Doc/GOAL_003_MODULAR_V4/P08_DSR_GATEWAYS.json",
+    "state": "DIVERGENT",
+    "remaining": [
+      "planning-project-map",
+      "telemetry-not-observed nos quatro runtimes, duas verificações cada"
+    ],
+    "live": "NOT_VERIFIED",
+    "promotionReady": false
+  }
+}

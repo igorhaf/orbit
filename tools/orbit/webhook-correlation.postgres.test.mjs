@@ -41,6 +41,18 @@ test('isolated PostgreSQL correlates webhook claims and rejects stale callbacks 
     await db.query("INSERT INTO integration_transport_observations(id,component,method,attempt,observed_at,duration_ms,failed) VALUES($1,'webhooks','POST',1,now(),1,false)",[legacy]);
     await db.query(readFileSync(join(dirSql,'343_webhook_operation_correlation.sql'),'utf8'));
     assert.equal((await db.one('SELECT operation_id FROM integration_transport_observations WHERE id=$1',[legacy])).operation_id,null);
+    // A 343 database still accepts transport events during the rolling upgrade.
+    const {integrationTransportEventsSql}=req(join(app,'apps/api/src/product-observability-contract.ts'));
+    const events=(product='forge')=>db.query(
+      ('SELECT * FROM ('+integrationTransportEventsSql(product)+') AS receipts(id,component,phase,status,card_id,run_id)').replaceAll('$6','$1'),[1]);
+    const gateway=new IntegrationObservationCollector(db);
+    const a=randomUUID(),b=randomUUID();
+    const receipt=(runId,component='forge_gateway')=>({id:randomUUID(),component,method:'POST',attempt:1,runId,observedAt:new Date().toISOString(),durationMs:1,statusCode:200,requestBytes:1,responseBytes:1,failed:false});
+    gateway.record(receipt(a));
+    await gateway.flush();
+    assert.equal((await events())[0].run_id,null);
+    await gateway.onModuleDestroy();
+    await db.query(readFileSync(join(dirSql,'344_gateway_run_correlation.sql'),'utf8'));
     const workspace=randomUUID(),sub=randomUUID(),event=randomUUID(),delivery=randomUUID();
     await db.query('INSERT INTO workspaces VALUES($1)',[workspace]);
     await db.query("INSERT INTO webhook_subscriptions(id,workspace_id,endpoint,event_types,secret_ciphertext) VALUES($1,$2,'https://fixture.invalid',ARRAY['record.created'],'synthetic')",[sub,workspace]);
@@ -61,7 +73,75 @@ test('isolated PostgreSQL correlates webhook claims and rejects stale callbacks 
     await collector.flush();
     const rows=await db.query('SELECT attempt,failed FROM integration_transport_observations WHERE operation_id=$1 ORDER BY attempt',[delivery]);
     assert.deepEqual(rows,[{attempt:1,failed:true},{attempt:2,failed:false}]);
-    assert.equal((await db.one('SELECT count(*)::int AS count FROM integration_transport_observations')).count,3);
+    assert.equal((await db.one('SELECT count(*)::int AS count FROM integration_transport_observations')).count,4);
+    const {callForgeRunGateway,callWorkspaceGateway}=req(join(app,'apps/api/src/execution/forge-run-service-client.ts'));
+    const {WorkspaceRunRepository}=req(join(app,'apps/api/src/execution/workspace-run-repository.ts'));
+    const worker=new WorkspaceRunRepository({pool,one:db.one});
+    const actor=randomUUID(),project=randomUUID();
+    await db.query(`CREATE TABLE workspace_codex_runs(source_run_id uuid PRIMARY KEY,actor_id uuid,forge_project_id uuid,
+      status text,stage text,worker_id text,cancel_requested boolean DEFAULT false,created_at timestamptz DEFAULT now(),
+      heartbeat_at timestamptz,started_at timestamptz,finished_at timestamptz,output jsonb,error text)`);
+    await db.query('CREATE TABLE workspace_codex_run_logs(source_run_id uuid,stage text,message text)');
+    const claim=async id=>{
+      await db.query("INSERT INTO workspace_codex_runs(source_run_id,actor_id,forge_project_id,status) VALUES($1,$2,$3,'queued')",[id,actor,project]);
+      return worker.claim();
+    };
+    const original=globalThis.fetch,keys=['ORBIT_FORGE_CODEX_SECRET','ORBIT_FORGE_CODEX_ORIGIN','ORBIT_WORKSPACE_CODEX_ORIGIN'];
+    const saved=keys.map(key=>process.env[key]);
+    const receipts=[],ids=[];
+    try{
+      process.env.ORBIT_FORGE_CODEX_SECRET=randomUUID();
+      process.env.ORBIT_FORGE_CODEX_ORIGIN=process.env.ORBIT_WORKSPACE_CODEX_ORIGIN='https://fixture.invalid';
+      let release;
+      const pending=new Promise(resolve=>{release=resolve});
+      globalThis.fetch=async request=>{
+        ids.push(request.headers.get('x-orbit-request-id'));
+        const {operation}=await request.json();
+        if(operation==='run_enqueue')await pending;
+        return new Response('{}',{status:operation==='record_delivery'?409:200});
+      };
+      const record=event=>receipts.push(event);
+      const firstRun=await claim(a),secondRun=await claim(b);
+      const queued=callForgeRunGateway({operation:'run_enqueue',run:{sourceRunId:a}},record,a);
+      await assert.rejects(callWorkspaceGateway({operation:'record_delivery',sourceRunId:secondRun.source_run_id},8000,record,secondRun.source_run_id),error=>error.status===409);
+      await worker.finish(b,'failed');
+      await worker.cancel(actor,a,project);
+      await callForgeRunGateway({operation:'run_cancel',sourceRunId:firstRun.source_run_id},record,a);
+      await worker.finish(a,'success');
+      release();
+      await queued;
+      await worker.finish(a,'failed');
+      assert.deepEqual(await db.query("SELECT source_run_id,status FROM workspace_codex_runs ORDER BY status"),[
+        {source_run_id:a,status:'cancelled'},{source_run_id:b,status:'failed'}]);
+      assert.deepEqual(receipts.map(item=>item.id),[ids[1],ids[2],ids[0]]);
+      assert.deepEqual(receipts.map(item=>item.runId),[b,a,a]);
+      assert.doesNotMatch(JSON.stringify(receipts),/fixture.invalid|sourceRunId|signature/);
+      await callForgeRunGateway({operation:'run_read',sourceRunId:b},record);
+      assert.equal(receipts.pop().runId,undefined);
+      globalThis.fetch=async()=>{throw new Error('synthetic offline')};
+      await assert.rejects(callForgeRunGateway({operation:'run_read'},record,b),error=>error.status===503);
+      assert.equal(receipts[3].failed,true);
+      assert.equal(receipts[3].statusCode,null);
+    }finally{
+      globalThis.fetch=original;
+      keys.forEach((key,i)=>{if(saved[i]===undefined)delete process.env[key];else process.env[key]=saved[i]});
+    }
+    const [callback,cancel,enqueue,offline]=receipts;
+    for(const item of [callback,cancel,enqueue,enqueue,offline,receipt(a,'webhooks'),receipt('invalid')])collector.record(item);
+    await collector.flush();
+    collector.record(callback);
+    await collector.flush();
+    const projected=await events();
+    assert.equal(projected.length,9);
+    assert.equal(projected.filter(row=>row.component==='integration_collector').length,1);
+    assert.equal(projected.filter(row=>row.run_id===a).length,2);
+    assert.equal(projected.filter(row=>row.run_id===b).length,2);
+    assert.ok(projected.filter(row=>row.run_id===b).every(row=>row.status==='failed'));
+    for(const product of ['forge','workspace']){
+      const linked=(await events(product)).filter(row=>row.run_id);
+      assert.deepEqual(linked.map(row=>row.id).sort(),receipts.map(event=>product+'_integration_transport:'+event.id).sort());
+    }
+    assert.equal(projected.filter(row=>row.run_id===null).length,5);
     await collector.onModuleDestroy();
   }finally{
     await pool?.end();

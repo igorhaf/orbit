@@ -13,6 +13,8 @@ export type IntegrationOperationResult=BrowserOperationResult|BrowserSessionResu
 export type IntegrationObservation={
   id:string; component:string; method:IntegrationMethod; attempt:number;
   operationId?:string;
+  /** Execution identity supplied by the host, independent of the request body. */
+  runId?:string;
   observedAt:string; durationMs:number; statusCode:number|null;
   requestBytes:number|null; responseBytes:number|null; failed:boolean;
   operationResult?:IntegrationOperationResult;

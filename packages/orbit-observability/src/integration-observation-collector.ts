@@ -24,6 +24,7 @@ function valid(event:IntegrationObservation):boolean{
   const result=event.operationResult;
   const cpu=event.responseDecodeCpuMicros??null;
   if(event.browserResources!==undefined&&(!browser||!isBrowserResourceObservation(event.browserResources)||session&&event.browserResources.browserRequestsSized!==0))return false;
+  if(event.runId!==undefined&&(!['forge_gateway','workspace_gateway'].includes(event.component)||event.method!=='POST'||typeof event.runId!=='string'||!uuid.test(event.runId)))return false;
   if(event.operationId!==undefined&&(event.component!=='webhooks'||typeof event.operationId!=='string'||!uuid.test(event.operationId)))return false;
   if(!nullableCount(cpu)||cpu!==null&&(browser||check||event.responseBytes===null))return false;
   if(browser){
@@ -52,6 +53,7 @@ export class IntegrationObservationCollector {
   private lossCheckpointTask:ReturnType<typeof setTimeout>|undefined;
   private retryNotBefore=0;
   private correlationRetryAt=0;
+  private runRetryAt=0;
   private dropped=0;
   private losses=emptyLosses();
   private unconfirmedReport:IntegrationLossReport|undefined;
@@ -63,8 +65,8 @@ export class IntegrationObservationCollector {
     if(!valid(event)){this.lose('invalid');return;}
     if(this.queue.length>=capacity){this.lose('overload');return;}
     // Construct a fixed payload; extra fields from a caller never enter the queue.
-    const {id,component,method,attempt,operationId,observedAt,durationMs,statusCode,requestBytes,responseBytes,failed,operationResult,responseDecodeCpuMicros,browserResources}=event;
-    this.queue.push({id,component,method,attempt,operationId,observedAt,durationMs,statusCode,requestBytes,responseBytes,failed,operationResult,responseDecodeCpuMicros,browserResources:browserResources?{...browserResources}:undefined});
+    const {id,component,method,attempt,operationId,runId,observedAt,durationMs,statusCode,requestBytes,responseBytes,failed,operationResult,responseDecodeCpuMicros,browserResources}=event;
+    this.queue.push({id,component,method,attempt,operationId,runId,observedAt,durationMs,statusCode,requestBytes,responseBytes,failed,operationResult,responseDecodeCpuMicros,browserResources:browserResources?{...browserResources}:undefined});
     this.scheduleDrain();
   };
 
@@ -120,19 +122,28 @@ export class IntegrationObservationCollector {
 
   private async persist(batch:IntegrationObservation[],prune:boolean){
     if(batch.length)try{
-      const insert=(correlated:boolean)=>this.db.query(`INSERT INTO integration_transport_observations(id,component,method,attempt,${correlated?'operation_id,':''}observed_at,duration_ms,status_code,request_bytes,response_bytes,failed,operation_result,decode_cpu_micros,
+      const insert=(correlated:boolean,withRun=false)=>this.db.query(`INSERT INTO integration_transport_observations(id,component,method,attempt,${correlated?'operation_id,':''}${withRun?'gateway_run_id,':''}observed_at,duration_ms,status_code,request_bytes,response_bytes,failed,operation_result,decode_cpu_micros,
           browser_requests_started,browser_requests_finished,browser_requests_failed,browser_requests_sized,browser_request_body_bytes,browser_response_body_bytes,
           browser_cpu_samples,browser_observed_cpu_micros,browser_rss_samples,browser_sampled_peak_rss_kib)
-        SELECT id,component,method,attempt,${correlated?'"operationId",':''}"observedAt","durationMs","statusCode","requestBytes","responseBytes",failed,"operationResult","responseDecodeCpuMicros",
+        SELECT id,component,method,attempt,${correlated?'"operationId",':''}${withRun?'"runId",':''}"observedAt","durationMs","statusCode","requestBytes","responseBytes",failed,"operationResult","responseDecodeCpuMicros",
           ("browserResources"->>'browserRequestsStarted')::bigint,("browserResources"->>'browserRequestsFinished')::bigint,
           ("browserResources"->>'browserRequestsFailed')::bigint,("browserResources"->>'browserRequestsSized')::bigint,
           ("browserResources"->>'browserRequestBodyBytes')::bigint,("browserResources"->>'browserResponseBodyBytes')::bigint,
           ("browserResources"->>'browserCpuSamples')::bigint,("browserResources"->>'browserObservedCpuMicros')::bigint,
           ("browserResources"->>'browserRssSamples')::bigint,("browserResources"->>'browserSampledPeakRssKiB')::bigint
-        FROM jsonb_to_recordset($1::jsonb) AS e(id uuid,component text,method text,attempt integer,"operationId" uuid,"observedAt" timestamptz,"durationMs" integer,"statusCode" integer,"requestBytes" bigint,"responseBytes" bigint,failed boolean,"operationResult" text,"responseDecodeCpuMicros" bigint,"browserResources" jsonb)
+        FROM jsonb_to_recordset($1::jsonb) AS e(id uuid,component text,method text,attempt integer,"operationId" uuid,"runId" uuid,"observedAt" timestamptz,"durationMs" integer,"statusCode" integer,"requestBytes" bigint,"responseBytes" bigint,failed boolean,"operationResult" text,"responseDecodeCpuMicros" bigint,"browserResources" jsonb)
         ON CONFLICT DO NOTHING`,[JSON.stringify(batch)]);
       const correlated=Date.now()>=this.correlationRetryAt;
-      try{await insert(correlated);}
+      const withRun=correlated&&Date.now()>=this.runRetryAt&&batch.some(event=>event.runId);
+      try{
+        try{await insert(correlated,withRun);}
+        catch(error){
+          const issue=error as {code?:string;message?:string};
+          if(!withRun||issue.code!=='42703'||!issue.message?.includes('gateway_run_id'))throw error;
+          this.runRetryAt=Date.now()+retentionIntervalMs;
+          await insert(correlated);
+        }
+      }
       catch(error){
         // During staged migration, preserve old transport receipts. Retry the
         // new column periodically; absent correlation remains explicitly NULL.

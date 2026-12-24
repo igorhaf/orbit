@@ -3879,13 +3879,14 @@
       },
       {
         "goal": "P08",
-        "status": "PARCIAL",
+        "status": "VALIDADO",
         "scope": "R12: callback webhook condicionado à tentativa e UUID registrado em PostgreSQL isolado; Forge encerra confirmações de turno ambíguas. R13: janelas sobrepostas/desconhecidas e recursos agregados comprovados em fixtures.",
         "evidence": [
           "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P08_RELATORIO.md"
+          "Data Doc/GOAL_003_MODULAR_V4/P08_RELATORIO.md",
+          "Data Doc/GOAL_003_MODULAR_V4/P08_GATEWAYS_EVIDENCE.json"
         ],
-        "remaining": "Propagação autorizada de run/operação nos transportes restantes e contrato OAM; migração real somente após autorização, revisão KR/DSR e propriedade dos hosts."
+        "remaining": "Gateways e SQL comprovados em fixture. Ativação 344 requer autorização, ownership, DSR operacional e revisão ampla KR."
       },
       {
         "revision": "2026-12-23-v4",

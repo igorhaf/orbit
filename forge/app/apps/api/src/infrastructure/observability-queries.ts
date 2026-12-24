@@ -365,8 +365,8 @@ export function remoteOperationCounterProjection(kind:'retrieval'|'integration')
 export function integrationTransportEventsSql(source:'forge'|'workspace'|'product'){
   const product=source==='product'?'$7::text':`'${source}'::text`;
   return `SELECT (${product}||'_integration_transport:'||id)::text,component,CASE WHEN component='olx_session' THEN 'browser_session' WHEN component='olx_session_check' THEN 'session_check_'||operation_result WHEN method='BROWSER' THEN 'browser_operation' ELSE 'http_'||lower(method) END,CASE WHEN component='olx_session_check' THEN CASE WHEN failed THEN 'failed' ELSE 'recorded' END ELSE COALESCE(operation_result,CASE WHEN failed THEN 'failed' ELSE 'recorded' END) END,
-    NULL::uuid,NULL::uuid,NULL::uuid,NULL::int,NULL::text,NULL::text,NULL::text,observed_at,duration_ms,attempt,NULL::int,NULL::uuid,${product}
-    FROM integration_transport_observations WHERE observed_at>=now()-($6::int*interval '1 hour') AND observed_at<=now()
+    NULL::uuid,CASE WHEN component IN ('forge_gateway','workspace_gateway') THEN (to_jsonb(transport)->>'gateway_run_id')::uuid END,NULL::uuid,NULL::int,NULL::text,NULL::text,NULL::text,observed_at,duration_ms,attempt,NULL::int,NULL::uuid,${product}
+    FROM integration_transport_observations transport WHERE observed_at>=now()-($6::int*interval '1 hour') AND observed_at<=now()
     UNION ALL SELECT (${product}||'_integration_loss:'||id)::text,'integration_collector','collection_loss','observed',
       NULL::uuid,NULL::uuid,NULL::uuid,NULL::int,NULL::text,NULL::text,NULL::text,observed_at,NULL::int,NULL::int,NULL::int,NULL::uuid,${product}
     FROM integration_observation_losses WHERE observed_at>=now()-($6::int*interval '1 hour') AND observed_at<=now()`;

@@ -52,9 +52,9 @@ export function composeExecutionHostOperations(db:DatabasePort,observer?:Integra
     registerLocalTools:plugins=>{plugins.register(filesystemPlugin());plugins.register(localToolsPlugin);},
     contextTechnicalState,
     bridgeHistory:(manifestId,limit)=>bridge.history(manifestId,limit),
-    authorizeWorkspaceRun:payload=>authorizeWorkspaceRun(payload,observer),
-    callForgeRunGateway:payload=>callForgeRunGateway(payload,observer),
-    callWorkspaceGateway:(payload,timeoutMs)=>callWorkspaceGateway(payload,timeoutMs,observer),
+    authorizeWorkspaceRun:(payload,runId)=>authorizeWorkspaceRun(payload,observer,runId),
+    callForgeRunGateway:(payload,runId)=>callForgeRunGateway(payload,observer,runId),
+    callWorkspaceGateway:(payload,timeoutMs,runId)=>callWorkspaceGateway(payload,timeoutMs,observer,runId),
     verifiedRunActorEmail:actorId=>verifiedRunActorEmail(db,actorId),
     resolveForgeRunActor:(actorId,email)=>resolveForgeRunActor(db,actorId,email),
   };

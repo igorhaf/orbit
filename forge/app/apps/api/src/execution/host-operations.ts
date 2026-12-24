@@ -46,9 +46,9 @@ export interface ExecutionHostOperations {
   registerLocalTools(plugins:PluginRegistryPort):void;
   contextTechnicalState(root:string,request?:TechnicalCheckoutReference):Promise<TechnicalContextState>;
   bridgeHistory(manifestId:string,limit:number):Promise<StoredBridgeAuditEvent[]>;
-  callForgeRunGateway(payload:Record<string,unknown>):Promise<unknown>;
-  callWorkspaceGateway(payload:Record<string,unknown>,timeoutMs?:number):Promise<Record<string,unknown>>;
-  authorizeWorkspaceRun(payload:Record<string,unknown>):Promise<{authorized:boolean;dispatchDigest:string;actorEmail?:string;contextDelivery?:ContextDeliveryDescriptor;projectChecks?:string[][]}>;
+  callForgeRunGateway(payload:Record<string,unknown>,runId:string):Promise<unknown>;
+  callWorkspaceGateway(payload:Record<string,unknown>,timeoutMs:number,runId:string):Promise<Record<string,unknown>>;
+  authorizeWorkspaceRun(payload:Record<string,unknown>,runId:string):Promise<{authorized:boolean;dispatchDigest:string;actorEmail?:string;contextDelivery?:ContextDeliveryDescriptor;projectChecks?:string[][]}>;
   verifiedRunActorEmail(actorId:string):Promise<string|undefined>;
   resolveForgeRunActor(sourceActorId:unknown,email:unknown):Promise<string>;
 }
