@@ -1,11 +1,16 @@
 {
   "goal": "P03",
   "status": "parcial",
-  "model": "GPT-6 Luna",
-  "model_id": "gpt-6-luna",
-  "effort": "High",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "Medium",
   "speed": "Standard",
   "baseline": [
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "27b32c22e372c851c7a8ba0e6ee869cd8ddb0e6b",
+      "environment": "main, Workspace → Forge, review-code"
+    },
     {
       "repository": "/home/meada/projetos/orbit",
       "commit": "5f8ad167",
@@ -15,15 +20,17 @@
   "report": "Data Doc/GOAL_003_MODULAR_V4/P03_RELATORIO.md",
   "evidence": [
     "Data Doc/GOAL_003_MODULAR_V4/P03_EVIDENCE.json",
-    "Data Doc/GOAL_001_ASSISTED_REVIEW_EVIDENCE.json"
+    "Data Doc/GOAL_001_ASSISTED_REVIEW_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P03_RETRY_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P03_ANTERIOR.json"
   ],
   "tests": [
     {
       "id": "R05",
       "status": "blocked",
-      "type": "assisted-receipt",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_EVIDENCE.json",
-      "reason": "Recibo real tem context.describe e entrega não verificada; não registra knowledge.search nem consumo atribuível."
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_RETRY_EVIDENCE.json",
+      "reason": "knowledge.search recebeu autorização e excedeu 2.000 ms em 2.001 ms. O canal foi revogado antes da emissão da resposta."
     }
   ],
   "files": [
@@ -33,42 +40,68 @@
     "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
     "Data Doc/PROGRESS.md",
     "Data Doc/COVERAGE_REPORT.md",
-    "Data Doc/ORBITA_KNOWLEDGE_BASE.md"
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P03_RETRY_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P03_ANTERIOR.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P03_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_MODULAR_V4/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO.md"
   ],
   "blockers": [
     {
-      "kind": "authorization",
-      "cause": "O recibo não comprova uma resposta knowledge.search nem consumo dessa capacidade no mesmo run; registra uma entrega não verificada.",
-      "scope": "R05, caminho assistido Workspace → Forge",
-      "resume_condition": "Nova revisão assistida autorizada com orçamento limitado, chave idempotente e ambiente apropriado, verificando emissão, entrega e consumo no mesmo run.",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_EVIDENCE.json"
+      "kind": "local",
+      "cause": "knowledge.search recebeu autorização e excedeu 2.000 ms em 2.001 ms. O canal foi revogado antes da emissão da resposta.",
+      "scope": "R05, busca dinâmica MCP do Workspace",
+      "resume_condition": "Investigar a latência da recuperação lexical em ambiente isolado, preservar as verificações de acesso e validar o ajuste no host. Exigir orçamento finito e novo recibo autorizado com ambas as respostas no mesmo run.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_RETRY_EVIDENCE.json"
     }
   ],
   "next": "P04",
   "revision": "2026-12-23-v4",
   "verification": [
     {
-      "title": "Inspecionar recibo assistido existente",
+      "title": "Conferir a revisão de 24/12 e a recusa da busca",
       "mode": "cli",
-      "location": "node tools/orbit/cli.mjs architecture-run inspect --run-id d87240dd-31ca-46c8-90bc-41cd89180ee8 --actor-bootstrap --assisted",
+      "location": "node tools/orbit/cli.mjs architecture-run inspect --run-id 59da2a60-6078-489b-a42f-79513a48223c --actor-bootstrap --assisted",
       "preconditions": [
         "Checkout local em main com Node e recibo histórico disponível.",
         "Inspeção read-only, sem emitir chamada assistida."
       ],
       "steps": [
-        "Executar o comando na raiz do repositório.",
-        "Conferir binding, agente/modelo, orçamento, uso, escopo, eventos de emissão e entregas.",
-        "Verificar se knowledge.search foi emitido e se houve entrega verificada no mesmo run."
+        "Executar o comando na raiz com acesso local autorizado para inspeção.",
+        "Conferir o identificador, o escopo e as contagens no recibo.",
+        "Consultar events no JSON de evidência e comparar as fases de cada capacidade por event_sequence."
       ],
-      "expected": "R05 correlaciona autorização, emissão, entrega e consumo de context.describe e knowledge.search no mesmo run.",
-      "observed": "Binding, modelo/agente manuais, orçamento, uso agregado e escopo estão registrados. Só context.describe tem resposta emitida; uma entrega não foi verificada. Não há evento knowledge.search, portanto seu consumo não é demonstrado.",
+      "expected": "As duas capacidades têm autorização e resposta emitida no mesmo run. Entrega e consumo são registrados conforme evidência disponível.",
+      "observed": "knowledge.search recebeu autorização e excedeu 2.000 ms em 2.001 ms. O canal foi revogado antes da emissão da resposta. context.describe emitiu 1.381 bytes. Uma entrega sem confirmação. Uso observado de 192.410 tokens, zero arquivos modificados.",
       "status": "blocked",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_EVIDENCE.json",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_RETRY_EVIDENCE.json",
+      "criteria": [
+        "R05"
+      ]
+    },
+    {
+      "title": "Reproduzir encerramento seguro em fixture",
+      "mode": "fixture",
+      "location": "nice -n 15 timeout 30s node --max-old-space-size=256 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-name-pattern='D13/D14 timeout' packages/orbit-core/src/execution/context-bridge-knowledge.spec.ts",
+      "preconditions": [
+        "Node e dependências locais do Forge disponíveis."
+      ],
+      "steps": [
+        "Executar o comando na raiz.",
+        "Conferir o resultado do cenário D13/D14."
+      ],
+      "expected": "Cancelamento ou expiração suprime conteúdo tardio e encerra callbacks.",
+      "observed": "1 teste aprovado, zero falhas. Duração TAP 591 ms. A fixture cobre apenas a revogação local.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_RELATORIO.md",
       "criteria": [
         "R05"
       ]
     }
   ],
   "contract_sha256": "a842ca96f83a0a03fdbba0850c7c345ab2515227699ea4204bb0c62be0ba853e",
-  "input_fingerprint": "ee68efa25074972df8e79ce5fb1c432442e0905402d95412520bf58c04562c33"
+  "input_fingerprint": "41f091e56eb32a2a97f09f20c9e34cfe835743a8be264cfd62c7cbfab4a45ec7",
+  "escalation_approved": true,
+  "escalation_reason": "Operador autorizou a retomada automática e confirmou Sol Medium Standard no despacho alternativo após divergência de modelo."
 }

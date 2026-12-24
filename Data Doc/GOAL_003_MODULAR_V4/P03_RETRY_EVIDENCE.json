@@ -1,0 +1,177 @@
+{
+  "capturedAt": "2026-12-24T20:29:24.630Z",
+  "runId": "59da2a60-6078-489b-a42f-79513a48223c",
+  "command": "node tools/orbit/cli.mjs architecture-run inspect --run-id 59da2a60-6078-489b-a42f-79513a48223c --actor-bootstrap --assisted",
+  "inspection": {
+    "ok": true,
+    "binding": {
+      "schemaVersion": 1,
+      "runtimeId": "prod",
+      "runId": "59da2a60-6078-489b-a42f-79513a48223c",
+      "cardId": "9b71b4ff-7bb9-4392-aa81-afa9ba10aae8",
+      "projectId": "b7f09199-8f71-4735-b13c-a1fb6af8e074",
+      "cardRevision": 1,
+      "developmentFacetRevision": 1,
+      "contextManifestId": "262a9711-2d0c-47a2-8f29-6468fdf2f88a",
+      "contextManifestHash": "c911b7ac589a2689781acb3d3e2516c42ce71f1e6143786a6cb71258e619dfa5",
+      "dispatchDigest": "f823bf138c019d3c3ce031b53884f11b52a2ba1b144948c9abd05525119d9f3b",
+      "action": "review-code",
+      "executor": "codex",
+      "createdAt": "2026-12-24T20:27:47.549Z",
+      "finishedAt": "2026-12-24T20:28:27.964Z",
+      "status": "success",
+      "fileScopeEvidenceHash": "fd7428c896dba7c2f0480b3a75a9af461c428e302f6944f96b01448c15e43621"
+    },
+    "assisted": {
+      "agentRecorded": true,
+      "modelReceiptMatched": true,
+      "escalationRecorded": false,
+      "budgetRecorded": true,
+      "mcpConfigured": true,
+      "authorizedResponses": 1,
+      "unverifiedDeliveries": 1
+    }
+  },
+  "run": {
+    "status": "success",
+    "stage": "success",
+    "observed": {
+      "input": 191842,
+      "total": 192410,
+      "output": 568,
+      "cachedInput": 164142
+    },
+    "usage_status": "observed",
+    "budget_status": "unlimited",
+    "scope_status": "available",
+    "files": 0,
+    "model_strategy": "manual",
+    "agent_strategy": "pinned",
+    "timeout_ms": "2000",
+    "limits": {
+      "input": null,
+      "total": null,
+      "output": null,
+      "attempts": null
+    },
+    "model": "gpt-6-luna",
+    "plan_event": "prod_budget_plan:59da2a60-6078-489b-a42f-79513a48223c",
+    "usage_event": "prod_budget_usage:59da2a60-6078-489b-a42f-79513a48223c"
+  },
+  "events": [
+    {
+      "event_sequence": "24",
+      "capability": null,
+      "phase": "bridge_created",
+      "status": "active",
+      "reason": null,
+      "returned_bytes": 0,
+      "observed_at": "2026-12-24T20:27:54.708Z",
+      "hashed": false
+    },
+    {
+      "event_sequence": "25",
+      "capability": "context.describe",
+      "phase": "request_received",
+      "status": "received",
+      "reason": null,
+      "returned_bytes": 0,
+      "observed_at": "2026-12-24T20:28:07.483Z",
+      "hashed": false
+    },
+    {
+      "event_sequence": "26",
+      "capability": "context.describe",
+      "phase": "authorized",
+      "status": "authorized",
+      "reason": null,
+      "returned_bytes": 0,
+      "observed_at": "2026-12-24T20:28:07.546Z",
+      "hashed": false
+    },
+    {
+      "event_sequence": "27",
+      "capability": "context.describe",
+      "phase": "response_prepared",
+      "status": "ok",
+      "reason": null,
+      "returned_bytes": 1381,
+      "observed_at": "2026-12-24T20:28:08.014Z",
+      "hashed": true
+    },
+    {
+      "event_sequence": "28",
+      "capability": "context.describe",
+      "phase": "delivery_unverified",
+      "status": "unverified",
+      "reason": "model_delivery_not_observed",
+      "returned_bytes": 0,
+      "observed_at": "2026-12-24T20:28:08.045Z",
+      "hashed": false
+    },
+    {
+      "event_sequence": "29",
+      "capability": "context.describe",
+      "phase": "response_emitted",
+      "status": "ok",
+      "reason": null,
+      "returned_bytes": 1381,
+      "observed_at": "2026-12-24T20:28:08.100Z",
+      "hashed": true
+    },
+    {
+      "event_sequence": "30",
+      "capability": "knowledge.search",
+      "phase": "request_received",
+      "status": "received",
+      "reason": null,
+      "returned_bytes": 0,
+      "observed_at": "2026-12-24T20:28:10.902Z",
+      "hashed": false
+    },
+    {
+      "event_sequence": "31",
+      "capability": "knowledge.search",
+      "phase": "authorized",
+      "status": "authorized",
+      "reason": null,
+      "returned_bytes": 0,
+      "observed_at": "2026-12-24T20:28:10.961Z",
+      "hashed": false
+    },
+    {
+      "event_sequence": "32",
+      "capability": "knowledge.search",
+      "phase": "denied",
+      "status": "refused",
+      "reason": "bridge_request_timeout",
+      "returned_bytes": 0,
+      "observed_at": "2026-12-24T20:28:12.903Z",
+      "hashed": false
+    },
+    {
+      "event_sequence": "33",
+      "capability": null,
+      "phase": "revoked",
+      "status": "revoked",
+      "reason": "request_timeout",
+      "returned_bytes": 0,
+      "observed_at": "2026-12-24T20:28:12.903Z",
+      "hashed": false
+    }
+  ],
+  "timing": {
+    "describeMs": 617,
+    "searchMs": 2001
+  },
+  "limits": {
+    "maxReviews": 1,
+    "clientCancellationAfterSeconds": 120,
+    "tokenCapConfigured": false
+  },
+  "requestKey": "p03:c572cff5-0703-481a-bbd8-88b0bca07c6b",
+  "previous": "P03_EVIDENCE.json",
+  "delivery": "unverified",
+  "consumptionByCapability": "unknown",
+  "observability": "Projeção local Workspace das fontes de orçamento OAM correlacionadas por run_id. Ingestão central não aferida."
+}

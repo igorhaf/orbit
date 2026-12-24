@@ -4009,10 +4009,11 @@
         "status": "PARCIAL",
         "evidence": [
           "Data Doc/GOAL_003_MODULAR_V4/P03_RELATORIO.md",
-          "Data Doc/GOAL_003_MODULAR_V4/P03_EVIDENCE.json"
+          "Data Doc/GOAL_003_MODULAR_V4/P03_EVIDENCE.json",
+          "Data Doc/GOAL_003_MODULAR_V4/P03_RETRY_EVIDENCE.json"
         ],
-        "remaining": "R05: recibo não comprova knowledge.search nem consumo por capacidade no mesmo run; entrega context.describe não verificada.",
-        "updatedAt": "2026-12-24T17:12:32.386659+00:00"
+        "remaining": "knowledge.search recebeu autorização e excedeu 2.000 ms em 2.001 ms. O canal foi revogado antes da emissão da resposta. Investigar a latência da recuperação lexical em ambiente isolado, preservar as verificações de acesso e validar o ajuste no host. Exigir orçamento finito e novo recibo autorizado com ambas as respostas no mesmo run.",
+        "updatedAt": "2026-12-24T20:29:24.630Z"
       }
     ]
   }
