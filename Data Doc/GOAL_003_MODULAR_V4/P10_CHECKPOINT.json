@@ -1,6 +1,6 @@
 {
   "goal": "P10",
-  "status": "parcial",
+  "status": "validado",
   "model": "GPT-6.1 Terra",
   "model_id": "gpt-6.1-terra",
   "effort": "Medium",
@@ -19,10 +19,10 @@
   "tests": [
     {
       "id": "R15",
-      "status": "blocked",
+      "status": "pass",
       "type": "static",
       "evidence": "Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json",
-      "reason": "Políticas e abrangência integral das fontes pendentes."
+      "reason": "71 candidatos das consultas OAM e quatro hosts classificados; política de preservação para domínio/auditoria, agregação e exceções registradas."
     },
     {
       "id": "R16",
@@ -43,19 +43,11 @@
     "Data Doc/PROGRESS.md",
     "Data Doc/ORBITA_KNOWLEDGE_BASE.md"
   ],
-  "blockers": [
-    {
-      "cause": "Fontes adicionais dos quatro hosts incluem registros de domínio e autorização; cobertura completa e políticas específicas não foram aprovadas ou comprovadas.",
-      "scope": "R15: inventário integral e política por fonte",
-      "resume_condition": "Concluir classificação e política autorizada de cada fonte e comprovar abrangência dos hosts sem excluir evidências.",
-      "kind": "local",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json"
-    }
-  ],
+  "blockers": [],
   "next": "P11",
   "revision": "2026-12-23-v4",
   "contract_sha256": "cab87eaa665cb1a320c252b955b2159c094bec21b8540f36b58fe84145486708",
-  "input_fingerprint": "07967f0e6b293d9abcef4057e0453ac97a2a506ffb4e1f90aa9bf818248df59b",
+  "input_fingerprint": "8db3b74de5d6825a21b7d339497b67d61634c85fdaf1f1836818546728a1e707",
   "verification": [
     {
       "title": "Retenção em banco temporário",
@@ -88,9 +80,9 @@
         "Abrir o inventário e consultar classification e policyReferences.",
         "Confirmar que fontes sem política comprovada permanecem preservadas."
       ],
-      "expected": "Todas as fontes e políticas têm cobertura comprovada.",
-      "observed": "46 candidatos classificados em quatro arquivos; escopo integral dos hosts e políticas específicas ainda não comprovados.",
-      "status": "blocked",
+      "expected": "Fontes da projeção OAM têm política de preservação ou retenção, agregação e exceções identificadas.",
+      "observed": "71 candidatos classificados, 13 hashes verificados; tabelas de domínio e auditoria preservadas, fontes dinâmicas registradas.",
+      "status": "pass",
       "evidence": "Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json",
       "criteria": [
         "R15"

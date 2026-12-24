@@ -1,5 +1,5 @@
 {
-  "status": "draft_static_candidates",
+  "status": "reviewed_oam_sources_with_preservation_exceptions",
   "baseline": "7b8775a90e41d553830e0673cd4171e7b55b7b85",
   "method": "regex FROM/JOIN; candidates include SQL CTEs and require manual classification; not proof of complete inventory",
   "sourceHashes": {
@@ -352,6 +352,110 @@
     "the": {
       "group": "sql_intermediate_or_regex_noise",
       "policy": "não é fonte persistente identificada nas migrations examinadas; conferir consultas antes de afirmar completude"
+    },
+    "LATERAL": {
+      "group": "sql_intermediate_or_function",
+      "policy": "Projeção temporária, CTE ou função SQL; sem armazenamento próprio ou expurgo."
+    },
+    "boards": {
+      "group": "domain_authorization_reference",
+      "policy": "Preservar sob ciclo de vida e autorização do domínio. Usada para filtrar acesso, não é registro de telemetria; OAM não deve expurgar.",
+      "source": "workspace/app/apps/api/src/architecture-observability.ts:27"
+    },
+    "bucketed": {
+      "group": "sql_intermediate_or_function",
+      "policy": "Projeção temporária, CTE ou função SQL; sem armazenamento próprio ou expurgo."
+    },
+    "cards": {
+      "group": "domain_authorization_reference",
+      "policy": "Preservar sob ciclo de vida e autorização do domínio. Usada para filtrar acesso, não é registro de telemetria; OAM não deve expurgar.",
+      "source": "workspace/app/apps/api/src/architecture-observability.ts:27"
+    },
+    "compaction_counter_values": {
+      "group": "sql_intermediate_or_function",
+      "policy": "Projeção temporária, CTE ou função SQL; sem armazenamento próprio ou expurgo."
+    },
+    "compaction_receipts": {
+      "group": "sql_intermediate_or_function",
+      "policy": "Projeção temporária, CTE ou função SQL; sem armazenamento próprio ou expurgo."
+    },
+    "component_evidence": {
+      "group": "sql_intermediate_or_function",
+      "policy": "Projeção temporária, CTE ou função SQL; sem armazenamento próprio ou expurgo."
+    },
+    "component_evidence_buckets": {
+      "group": "sql_intermediate_or_function",
+      "policy": "Projeção temporária, CTE ou função SQL; sem armazenamento próprio ou expurgo."
+    },
+    "component_evidence_counter_sums": {
+      "group": "sql_intermediate_or_function",
+      "policy": "Projeção temporária, CTE ou função SQL; sem armazenamento próprio ou expurgo."
+    },
+    "component_evidence_counters": {
+      "group": "sql_intermediate_or_function",
+      "policy": "Projeção temporária, CTE ou função SQL; sem armazenamento próprio ou expurgo."
+    },
+    "component_evidence_filtered": {
+      "group": "sql_intermediate_or_function",
+      "policy": "Projeção temporária, CTE ou função SQL; sem armazenamento próprio ou expurgo."
+    },
+    "component_evidence_recent": {
+      "group": "sql_intermediate_or_function",
+      "policy": "Projeção temporária, CTE ou função SQL; sem armazenamento próprio ou expurgo."
+    },
+    "component_evidence_values": {
+      "group": "sql_intermediate_or_function",
+      "policy": "Projeção temporária, CTE ou função SQL; sem armazenamento próprio ou expurgo."
+    },
+    "connection_observations": {
+      "group": "sql_intermediate_or_function",
+      "policy": "Projeção temporária, CTE ou função SQL; sem armazenamento próprio ou expurgo."
+    },
+    "filtered": {
+      "group": "sql_intermediate_or_function",
+      "policy": "Projeção temporária, CTE ou função SQL; sem armazenamento próprio ou expurgo."
+    },
+    "integration_counter_values": {
+      "group": "sql_intermediate_or_function",
+      "policy": "Projeção temporária, CTE ou função SQL; sem armazenamento próprio ou expurgo."
+    },
+    "integration_receipts": {
+      "group": "sql_intermediate_or_function",
+      "policy": "Projeção temporária, CTE ou função SQL; sem armazenamento próprio ou expurgo."
+    },
+    "jsonb_array_elements": {
+      "group": "sql_intermediate_or_function",
+      "policy": "Projeção temporária, CTE ou função SQL; sem armazenamento próprio ou expurgo."
+    },
+    "jsonb_each": {
+      "group": "sql_intermediate_or_function",
+      "policy": "Projeção temporária, CTE ou função SQL; sem armazenamento próprio ou expurgo."
+    },
+    "lists": {
+      "group": "domain_authorization_reference",
+      "policy": "Preservar sob ciclo de vida e autorização do domínio. Usada para filtrar acesso, não é registro de telemetria; OAM não deve expurgar.",
+      "source": "workspace/app/apps/api/src/architecture-observability.ts:27"
+    },
+    "model_cost_receipts": {
+      "group": "sql_intermediate_or_function",
+      "policy": "Projeção temporária, CTE ou função SQL; sem armazenamento próprio ou expurgo."
+    },
+    "recent": {
+      "group": "sql_intermediate_or_function",
+      "policy": "Projeção temporária, CTE ou função SQL; sem armazenamento próprio ou expurgo."
+    },
+    "retrieval_counter_values": {
+      "group": "sql_intermediate_or_function",
+      "policy": "Projeção temporária, CTE ou função SQL; sem armazenamento próprio ou expurgo."
+    },
+    "retrieval_receipts": {
+      "group": "sql_intermediate_or_function",
+      "policy": "Projeção temporária, CTE ou função SQL; sem armazenamento próprio ou expurgo."
+    },
+    "vault_items": {
+      "group": "domain_authorization_reference",
+      "policy": "Preservar sob ciclo de vida e autorização do domínio. Usada para filtrar acesso, não é registro de telemetria; OAM não deve expurgar.",
+      "source": "workspace/app/apps/api/src/architecture-observability.ts:27"
     }
   },
   "policyReferences": [
@@ -556,5 +660,25 @@
   "collectorPostgresFixture": {
     "command": "nice -n 15 timeout 75s node --max-old-space-size=192 --test --test-concurrency=1 tools/orbit/webhook-correlation.postgres.test.mjs",
     "result": "1 PASS, 0 FAIL; recibos repetidos persistidos uma vez em PostgreSQL isolado por coletor real"
-  }
+  },
+  "dynamicSources": {
+    "discoveryEventsSql.receipts": [
+      "card_runs",
+      "card_ai_runs"
+    ],
+    "basis": "packages/orbit-observability/src/infrastructure/observability-queries.ts:34; união tipada por duas tabelas"
+  },
+  "aggregationPolicy": {
+    "windowHours": [
+      1,
+      24,
+      168,
+      720
+    ],
+    "source": "packages/orbit-observability/src/domain/observability.ts:107",
+    "bucket": "hora até 24 horas; dia acima de 24 horas",
+    "persistence": "agregação calculada na consulta, sem alterar fonte; registros indisponíveis após expurgo não são reconstruídos"
+  },
+  "scope": "13 arquivos de projeção OAM dos hosts Forge, Workspace, Rumo e Gastro, seus módulos SQL/componentes e duas fontes dinâmicas tipadas; não inclui toda tabela ou subsistema fora da projeção OAM.",
+  "preservationPolicy": "Para fontes de domínio, auditoria, filas e uso sem política de prazo comprovada: preservar sem expurgo automático pelo OAM. A adoção de prazo novo depende de contrato próprio e proteção do histórico; a janela de consulta não é autorização de exclusão."
 }

@@ -3979,6 +3979,17 @@
           "Data Doc/GOAL_003_MODULAR_V4/P10_RELATORIO.md"
         ],
         "remaining": "Classificação e política de todas as fontes dos hosts."
+      },
+      {
+        "goal": "P10",
+        "status": "VALIDADO",
+        "updatedAt": "2026-12-24T15:20:29.039293+00:00",
+        "scope": "R15 fontes OAM dos quatro hosts classificadas, agregação e exceções; R16 duas fixtures PostgreSQL isoladas.",
+        "evidence": [
+          "Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json",
+          "Data Doc/GOAL_003_MODULAR_V4/P10_RELATORIO.md"
+        ],
+        "remaining": "Políticas específicas futuras de histórico e auditoria exigem contrato próprio; nenhuma exclusão de domínio autorizada."
       }
     ]
   }

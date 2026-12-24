@@ -13,3 +13,7 @@ Arquivos: `tools/orbit/p10-retention.postgres.test.mjs`, inventário P10, checkp
 ## Retomada autorizada
 
 A fixture `tools/orbit/webhook-correlation.postgres.test.mjs` passou 1/1 e testou o coletor real, com repetição de recibos em PostgreSQL isolado; R16 passa. A extração adicional dos quatro hosts examinou 13 arquivos e encontrou referências a `boards`, `cards`, `lists` e `vault_items`, que permanecem protegidas como fontes de domínio/autorização. A classificação e abrangência integral de R15 ainda não estão comprovadas. As alterações locais preexistentes no checkout foram preservadas.
+
+## Conclusão da retomada
+
+R15 validado para as fontes das projeções OAM dos quatro hosts: 71 candidatos classificados e hashes de 13 arquivos verificados. `boards`, `cards`, `lists` e `vault_items` são referências de autorização/domínio e seguem seus ciclos próprios; execução, uso e auditoria sem prazo comprovado são preservados, com expurgo dependente de política específica. A agregação usa janelas 1/24/168/720h e buckets por hora/dia; janela de consulta não determina exclusão. R16 inclui duas fixtures PostgreSQL isoladas; nenhum dado operacional foi alterado. A abrangência é a projeção OAM identificada, não todas as tabelas ou subsistemas do monorepo.

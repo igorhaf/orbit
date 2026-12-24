@@ -2603,3 +2603,5 @@ R14 validado com 37 testes focados aprovados; 15 casos PostgreSQL foram ignorado
 Fixture PostgreSQL isolada 1/1 e suites Forge 19/19; inventário e deduplicação PostgreSQL do coletor permanecem pendentes. Ver `GOAL_003_MODULAR_V4/P10_RELATORIO.md`.
 
 P10 retomado: R16 validado em duas fixtures PostgreSQL isoladas; R15 continua parcial por classificação e cobertura das fontes. Ver `GOAL_003_MODULAR_V4/P10_RELATORIO.md`.
+
+P10 validado no escopo OAM: inventário dos quatro hosts, políticas de preservação e agregação; duas fixtures PostgreSQL isoladas. Ver `GOAL_003_MODULAR_V4/P10_RELATORIO.md`.

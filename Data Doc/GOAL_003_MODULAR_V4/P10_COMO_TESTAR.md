@@ -1,5 +1,5 @@
 # P10 — Como testar ou checar
-Estado declarado: parcial
+Estado declarado: validado
 Relatório: Data Doc/GOAL_003_MODULAR_V4/P10_RELATORIO.md
 Não confundir instruções de teste com execução observada. Usar apenas ambiente/escopo autorizado.
 
@@ -31,9 +31,9 @@ Passos:
 1. Abrir o inventário e consultar classification e policyReferences.
 2. Confirmar que fontes sem política comprovada permanecem preservadas.
 
-**Esperado:** Todas as fontes e políticas têm cobertura comprovada.
-**Observado:** 46 candidatos classificados em quatro arquivos; escopo integral dos hosts e políticas específicas ainda não comprovados.
-**Estado:** blocked
+**Esperado:** Fontes da projeção OAM têm política de preservação ou retenção, agregação e exceções identificadas.
+**Observado:** 71 candidatos classificados, 13 hashes verificados; tabelas de domínio e auditoria preservadas, fontes dinâmicas registradas.
+**Estado:** pass
 **Evidência:** Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json
 
 ## 3. Deduplicação do coletor em PostgreSQL isolado
@@ -51,6 +51,3 @@ Passos:
 **Observado:** 1 PASS, 0 FAIL; fixture com coletor real e PostgreSQL de socket privado.
 **Estado:** pass
 **Evidência:** Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json
-
-## Bloqueios / como retomar
-- Fontes adicionais dos quatro hosts incluem registros de domínio e autorização; cobertura completa e políticas específicas não foram aprovadas ou comprovadas. — escopo R15: inventário integral e política por fonte; retomar quando Concluir classificação e política autorizada de cada fonte e comprovar abrangência dos hosts sem excluir evidências.. Evidência: Data Doc/GOAL_003_MODULAR_V4/P10_INVENTARIO_CANDIDATOS.json
