@@ -25,3 +25,7 @@ Workspace, Rumo e Gastro passaram nove testes de branding cada em builds compila
 ## P06 — Busca da saída histórica
 
 Busca por nome do analisador, recibo e símbolo na sessão Codex local de 20/12/2026 não encontrou correspondências. A busca não abrange outras bibliotecas não conectadas. A análise histórica permanece truncada e o vínculo dos 29 grupos não está demonstrado. Evidência: Data Doc/GOAL_003_MODULAR_V4/P06_BUSCA_SESSAO.json. Baseline a5d19211.
+
+## P06 — Comparação do hash histórico
+
+A reprodução da análise atual sobre a baseline histórica retornou 29 grupos e quatro candidatos. O referenceHash atual 5e5e81f5cf24137cf1a3350f53b0b9f2d55ef6b2621a6f26413b35f6012bf376 difere do histórico 249af1f24ad9136e29bfe63a998937b369888cf0892ae633fc04c86d9f05e90b. O hash inclui entradas e analisador, portanto não identifica sozinho qual componente mudou. Foram examinados 9.140 blobs Git locais entre 5 KB e 500 KB; as versões de diff-analysis, diff-module-targets e architecture-observation registradas no recibo não foram encontradas. A evidência e o limite da busca estão em Data Doc/GOAL_003_MODULAR_V4/P06_HASH_HISTORICO.json. Git baseline 4cf99431853b30cc2994d931816a2c9daa8095db. R10 permanece parcial.

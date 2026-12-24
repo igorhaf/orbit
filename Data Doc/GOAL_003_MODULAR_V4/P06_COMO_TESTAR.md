@@ -16,9 +16,9 @@ Passos:
 3. Confirmar que o recibo registra truncated=true e não contém hashes do destino.
 
 **Esperado:** Inventário atual completo com decisões de revisão; histórico identificado como incompleto.
-**Observado:** 29 grupos e quatro candidatos reconstruídos. Oito hashes atuais coincidem com dois hashes Core de recibo anterior; falta vincular os arquivos dos runtimes ao momento da análise e atribuir testes por grupo.
+**Observado:** 29 grupos e quatro candidatos reconstruídos, mas referenceHash histórico diverge; fontes históricas principais não encontradas no Git local.
 **Estado:** blocked
-**Evidência:** Data Doc/GOAL_003_MODULAR_V4/P06_FONTES_COMPLEMENTARES.json
+**Evidência:** Data Doc/GOAL_003_MODULAR_V4/P06_HASH_HISTORICO.json
 
 ## 2. Executar testes de identidade visual no Forge
 - Modo: cli
@@ -53,4 +53,4 @@ Passos:
 **Evidência:** Data Doc/GOAL_003_MODULAR_V4/P06_TESTES_RUNTIME.json
 
 ## Bloqueios / como retomar
-- O recibo complementar registra os hashes de dois arquivos Core anteriores à análise, mas não vincula os oito arquivos dos runtimes ao snapshot analisado. A lista histórica está truncada e os testes são agregados. — escopo R10 e dependência P07; retomar quando Localizar lista detalhada e snapshot histórico com identidade verificável; reconciliar os 29 grupos e seus testes.. Evidência: Data Doc/GOAL_003_MODULAR_V4/P06_RETOMADA_EVIDENCE.json
+- A reprodução atual mantém 29 grupos e quatro candidatos, porém o referenceHash difere. As versões do analisador e do observador registradas não foram encontradas nos blobs Git locais pesquisados. — escopo R10 e dependência P07; retomar quando Recuperar fontes e snapshot da análise histórica e reproduzir o referenceHash; reconciliar os grupos e os testes por símbolo.. Evidência: Data Doc/GOAL_003_MODULAR_V4/P06_RETOMADA_EVIDENCE.json

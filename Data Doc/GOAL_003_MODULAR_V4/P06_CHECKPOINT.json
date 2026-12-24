@@ -30,7 +30,9 @@
     "Data Doc/GOAL_003_MODULAR_V4/P06_TESTES_RUNTIME.json",
     "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_MATRIZ.json",
     "Data Doc/GOAL_003_MODULAR_V4/P06_BUSCA_SESSAO.json",
-    "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_SESSAO.json"
+    "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_SESSAO.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_HASH_HISTORICO.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_HASH.json"
   ],
   "tests": [
     {
@@ -60,13 +62,15 @@
     "Data Doc/GOAL_003_MODULAR_V4/P06_TESTES_RUNTIME.json",
     "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_MATRIZ.json",
     "Data Doc/GOAL_003_MODULAR_V4/P06_BUSCA_SESSAO.json",
-    "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_SESSAO.json"
+    "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_SESSAO.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_HASH_HISTORICO.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_ANTES_HASH.json"
   ],
   "blockers": [
     {
-      "cause": "O recibo complementar registra os hashes de dois arquivos Core anteriores à análise, mas não vincula os oito arquivos dos runtimes ao snapshot analisado. A lista histórica está truncada e os testes são agregados.",
+      "cause": "A reprodução atual mantém 29 grupos e quatro candidatos, porém o referenceHash difere. As versões do analisador e do observador registradas não foram encontradas nos blobs Git locais pesquisados.",
       "scope": "R10 e dependência P07",
-      "resume_condition": "Localizar lista detalhada e snapshot histórico com identidade verificável; reconciliar os 29 grupos e seus testes.",
+      "resume_condition": "Recuperar fontes e snapshot da análise histórica e reproduzir o referenceHash; reconciliar os grupos e os testes por símbolo.",
       "kind": "local",
       "evidence": "Data Doc/GOAL_003_MODULAR_V4/P06_RETOMADA_EVIDENCE.json"
     }
@@ -74,7 +78,7 @@
   "next": "P07",
   "revision": "2026-12-23-v4",
   "contract_sha256": "d517b18e7c8e5d4691eb77e651376a3d375e9a5287c9139aeb4b874082de67cb",
-  "input_fingerprint": "1e077a5bb8e0ce23e28e006bbe49ad5d180526e00a4334423765149338769bf2",
+  "input_fingerprint": "4dc4b795f7d31bf45045aec2304aa265ce8762acb3888e6c1343cab91f030e02",
   "verification": [
     {
       "title": "Conferir reconstrução e limites históricos",
@@ -89,9 +93,9 @@
         "Confirmar que o recibo registra truncated=true e não contém hashes do destino."
       ],
       "expected": "Inventário atual completo com decisões de revisão; histórico identificado como incompleto.",
-      "observed": "29 grupos e quatro candidatos reconstruídos. Oito hashes atuais coincidem com dois hashes Core de recibo anterior; falta vincular os arquivos dos runtimes ao momento da análise e atribuir testes por grupo.",
+      "observed": "29 grupos e quatro candidatos reconstruídos, mas referenceHash histórico diverge; fontes históricas principais não encontradas no Git local.",
       "status": "blocked",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P06_FONTES_COMPLEMENTARES.json",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P06_HASH_HISTORICO.json",
       "criteria": [
         "R10"
       ]

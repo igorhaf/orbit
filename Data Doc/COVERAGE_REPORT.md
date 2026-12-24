@@ -88248,3 +88248,7 @@ Busca por nome do analisador, recibo e símbolo na sessão Codex local de 20/12/
 ## Integração auxiliar do Diff Analyzer
 
 A etapa auxiliar foi validada em 935062cb com as alterações registradas no recibo. A CLI produziu o mesmo impactDigest para impact, PCE, DSR, Validation Engine e OKE. O Gate em Git isolado aprovou o candidato simples e bloqueou a importação dinâmica ambígua, mesmo após as verificações passarem. Os 153 testes focados passaram em série. P06/R10 segue parcial. O aceite de P07 e a liberação de G12 dependem do fluxo oficial V4. Relatório em Data Doc/GOAL_003_MODULAR_V4/GOAL_AUX_INTEGRACAO_DIFF_RELATORIO.md.
+
+## P06 — Comparação do hash histórico
+
+A reprodução da análise atual sobre a baseline histórica retornou 29 grupos e quatro candidatos. O referenceHash atual 5e5e81f5cf24137cf1a3350f53b0b9f2d55ef6b2621a6f26413b35f6012bf376 difere do histórico 249af1f24ad9136e29bfe63a998937b369888cf0892ae633fc04c86d9f05e90b. O hash inclui entradas e analisador, portanto não identifica sozinho qual componente mudou. Foram examinados 9.140 blobs Git locais entre 5 KB e 500 KB; as versões de diff-analysis, diff-module-targets e architecture-observation registradas no recibo não foram encontradas. A evidência e o limite da busca estão em Data Doc/GOAL_003_MODULAR_V4/P06_HASH_HISTORICO.json. Git baseline 4cf99431853b30cc2994d931816a2c9daa8095db. R10 permanece parcial.

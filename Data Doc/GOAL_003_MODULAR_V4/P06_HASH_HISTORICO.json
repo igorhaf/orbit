@@ -1,0 +1,25 @@
+{
+  "capturedAt": "2026-12-24T21:32:41.002074+00:00",
+  "head": "4cf99431853b30cc2994d931816a2c9daa8095db",
+  "historicalReferenceHash": "249af1f24ad9136e29bfe63a998937b369888cf0892ae633fc04c86d9f05e90b",
+  "currentReferenceHash": "5e5e81f5cf24137cf1a3350f53b0b9f2d55ef6b2621a6f26413b35f6012bf376",
+  "reconstruction": {
+    "groups": 29,
+    "relocations": 4,
+    "status": "analyzed",
+    "base": "d2c63cd9d1519f85b60698491a3498b64bf6b0e0"
+  },
+  "gitSearch": {
+    "blobObjectsRead": 9140,
+    "onlyMatchingTool": "tools/orbit/architecture-observation.test.mjs",
+    "missing": [
+      "tools/orbit/diff-analysis.mjs",
+      "tools/orbit/diff-module-targets.mjs",
+      "tools/orbit/architecture-observation.mjs"
+    ]
+  },
+  "limitations": [
+    "O referenceHash inclui fontes, impacto, análise estrutural e contadores; sua divergência não identifica qual entrada mudou.",
+    "A consulta considerou blobs locais entre 5 KB e 500 KB e objetos em todos os refs."
+  ]
+}

@@ -3880,10 +3880,11 @@
           "Data Doc/GOAL_003_MODULAR_V4/P06_FONTES_COMPLEMENTARES.json",
           "Data Doc/GOAL_003_MODULAR_V4/P06_TESTE_BRANDING.json",
           "Data Doc/GOAL_003_MODULAR_V4/P06_TESTES_RUNTIME.json",
-          "Data Doc/GOAL_003_MODULAR_V4/P06_BUSCA_SESSAO.json"
+          "Data Doc/GOAL_003_MODULAR_V4/P06_BUSCA_SESSAO.json",
+          "Data Doc/GOAL_003_MODULAR_V4/P06_HASH_HISTORICO.json"
         ],
-        "remaining": "O recibo complementar registra os hashes de dois arquivos Core anteriores à análise, mas não vincula os oito arquivos dos runtimes ao snapshot analisado. A lista histórica está truncada e os testes são agregados.",
-        "updatedAt": "2026-12-24T21:11:01.406860+00:00"
+        "remaining": "A reprodução atual mantém 29 grupos e quatro candidatos, porém o referenceHash difere. As versões do analisador e do observador registradas não foram encontradas nos blobs Git locais pesquisados.",
+        "updatedAt": "2026-12-24T21:32:41.002074+00:00"
       },
       {
         "goal": "P08",
