@@ -2631,3 +2631,7 @@ P03 (24/12/2026): recibo assistido histórico inspecionado por CLI read-only. R0
 ## P03 — Revisão assistida de 24/12/2026 (R05 parcial)
 
 knowledge.search recebeu autorização e excedeu 2.000 ms em 2.001 ms. O canal foi revogado antes da emissão da resposta. A execução 59da2a60-6078-489b-a42f-79513a48223c terminou com zero arquivos alterados. Evidência em Data Doc/GOAL_003_MODULAR_V4/P03_RETRY_EVIDENCE.json. Investigar a latência da recuperação lexical em ambiente isolado, preservar as verificações de acesso e validar o ajuste no host. Exigir orçamento finito e novo recibo autorizado com ambas as respostas no mesmo run.
+
+## P03 — Ajuste local de orçamento e prazo de busca
+
+Aplicado teto de 220.000 tokens por execução de review-code no projeto Orbita. A consulta local levou 1.807 ms para 12 fontes. Com atraso simulado de 40 ms por autorização, expirou aos 2 s e terminou em 2.965 ms com prazo de 5 s. Os dois hosts ainda usam o prazo configurado de 2.000 ms. O recibo de 59da2a60 continua sem resposta da busca. A fixture com 5.000 ms passou. Evidência em Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO_EVIDENCE.json. R05 parcial.

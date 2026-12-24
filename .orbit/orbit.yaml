@@ -29,6 +29,10 @@ skills:
   - implement-feature
   - create-tests
   - review-code
+token_budget:
+  stages:
+    review-code:
+      max_total: 220000
 rules:
   - coding
   - git

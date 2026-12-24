@@ -1,0 +1,191 @@
+{
+  "goal": "P03",
+  "baseline": "2d4b19330e2981038f395168de58f7c0a8bac6e0",
+  "capturedAt": "2026-12-24T20:38:42.205716+00:00",
+  "inputs": {
+    "tools/orbit/p03-knowledge-probe.mjs": "950c637d31d03dcf292af6c8191d8c07c4d09878f61c583edf3e0092c8a02337",
+    ".orbit/orbit.yaml": "d8f81e50c5c89fe4ac90340a9d89b2f29c6581b75724f5f4d23ada893b192e4d",
+    "Data Doc/GOAL_003_MODULAR_V4/P03_RETRY_EVIDENCE.json": "41f091e56eb32a2a97f09f20c9e34cfe835743a8be264cfd62c7cbfab4a45ec7",
+    "Data Doc/GOAL_003_MODULAR_V4/P03_ANTES_CORRECAO.json": "e2821a0cdb19c6c7cc374255ab836f3ee037ab161da8419b22381c423ff6af89"
+  },
+  "fixture": {
+    "limit": 220000,
+    "timeout": 5000,
+    "simulatedDelay": 0,
+    "searchMs": 1807,
+    "candidates": 12,
+    "phases": [
+      "request_received",
+      "authorized",
+      "response_prepared",
+      "delivery_unverified",
+      "closed"
+    ],
+    "responseBytes": 2171,
+    "timings": {
+      "authorization": [
+        30,
+        27,
+        29,
+        24,
+        27,
+        28,
+        23,
+        22,
+        26,
+        19,
+        21,
+        19,
+        23,
+        25,
+        22,
+        22,
+        26,
+        22,
+        23,
+        22,
+        26,
+        21,
+        22,
+        23,
+        29,
+        22,
+        25,
+        23,
+        22
+      ],
+      "catalog": [
+        523,
+        543
+      ],
+      "retrieval": [
+        494
+      ],
+      "selection": [
+        0,
+        9,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        8
+      ]
+    }
+  },
+  "simulated": {
+    "limit": 220000,
+    "timeout": 5000,
+    "simulatedDelay": 40,
+    "searchMs": 2965,
+    "candidates": 12,
+    "phases": [
+      "request_received",
+      "authorized",
+      "response_prepared",
+      "delivery_unverified",
+      "closed"
+    ],
+    "responseBytes": 2171,
+    "timings": {
+      "authorization": [
+        69,
+        68,
+        77,
+        71,
+        70,
+        63,
+        67,
+        65,
+        63,
+        65,
+        65,
+        64,
+        61,
+        64,
+        65,
+        65,
+        65,
+        62,
+        60,
+        65,
+        65,
+        65,
+        63,
+        59,
+        64,
+        63,
+        63,
+        60,
+        63
+      ],
+      "catalog": [
+        542,
+        499
+      ],
+      "retrieval": [
+        1322
+      ],
+      "selection": [
+        0,
+        9,
+        1,
+        0,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        6
+      ]
+    }
+  },
+  "control": {
+    "timeout": 2000,
+    "simulatedDelay": 40,
+    "error": "bridge_request_timeout"
+  },
+  "hostCheck": {
+    "dev": 2000,
+    "prod": 2000,
+    "exitCode": 2,
+    "source": "runtimeEnvironment, somente valores do prazo configurado"
+  },
+  "focusedTests": {
+    "passed": 5,
+    "failed": 0,
+    "source": "workspace/app/apps/api/dist/execution",
+    "fixture": "D13/D14 timeout or cancel executada pelo tsx com sucesso"
+  },
+  "externalReviews": 0
+}

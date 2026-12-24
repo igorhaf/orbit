@@ -8,6 +8,11 @@
   "baseline": [
     {
       "repository": "/home/meada/projetos/orbit",
+      "commit": "2d4b19330e2981038f395168de58f7c0a8bac6e0",
+      "environment": "main, fixture isolada e leitura de configuração de host"
+    },
+    {
+      "repository": "/home/meada/projetos/orbit",
       "commit": "27b32c22e372c851c7a8ba0e6ee869cd8ddb0e6b",
       "environment": "main, Workspace → Forge, review-code"
     },
@@ -22,15 +27,17 @@
     "Data Doc/GOAL_003_MODULAR_V4/P03_EVIDENCE.json",
     "Data Doc/GOAL_001_ASSISTED_REVIEW_EVIDENCE.json",
     "Data Doc/GOAL_003_MODULAR_V4/P03_RETRY_EVIDENCE.json",
-    "Data Doc/GOAL_003_MODULAR_V4/P03_ANTERIOR.json"
+    "Data Doc/GOAL_003_MODULAR_V4/P03_ANTERIOR.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P03_ANTES_CORRECAO.json"
   ],
   "tests": [
     {
       "id": "R05",
       "status": "blocked",
       "type": "real",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_RETRY_EVIDENCE.json",
-      "reason": "knowledge.search recebeu autorização e excedeu 2.000 ms em 2.001 ms. O canal foi revogado antes da emissão da resposta."
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO_EVIDENCE.json",
+      "reason": "Os dois hosts ainda usam o prazo configurado de 2.000 ms. O recibo de 59da2a60 continua sem resposta da busca. A fixture com 5.000 ms passou."
     }
   ],
   "files": [
@@ -45,20 +52,63 @@
     "Data Doc/GOAL_003_MODULAR_V4/P03_ANTERIOR.json",
     "Data Doc/GOAL_003_MODULAR_V4/P03_COMO_TESTAR.md",
     "Data Doc/GOAL_003_MODULAR_V4/DESPACHO_ATUAL.json",
-    "Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO.md"
+    "Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P03_ANTES_CORRECAO.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO_EVIDENCE.json",
+    "tools/orbit/p03-knowledge-probe.mjs",
+    ".orbit/orbit.yaml"
   ],
   "blockers": [
     {
-      "kind": "local",
-      "cause": "knowledge.search recebeu autorização e excedeu 2.000 ms em 2.001 ms. O canal foi revogado antes da emissão da resposta.",
+      "kind": "external",
+      "cause": "Os dois hosts ainda usam o prazo configurado de 2.000 ms. O recibo de 59da2a60 continua sem resposta da busca. A fixture com 5.000 ms passou.",
       "scope": "R05, busca dinâmica MCP do Workspace",
-      "resume_condition": "Investigar a latência da recuperação lexical em ambiente isolado, preservar as verificações de acesso e validar o ajuste no host. Exigir orçamento finito e novo recibo autorizado com ambas as respostas no mesmo run.",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_RETRY_EVIDENCE.json"
+      "resume_condition": "Ativar de forma coordenada ORBIT_CONTEXT_BRIDGE_REQUEST_TIMEOUT_MS=5000 nos hosts autorizados do Workspace e Forge. Conferir prazo em novo manifesto, limite finito de review-code no catálogo e uma tentativa idempotente autorizada. Inspecionar as duas capacidades no mesmo run.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO_EVIDENCE.json"
     }
   ],
   "next": "P04",
   "revision": "2026-12-23-v4",
   "verification": [
+    {
+      "title": "Medir a busca local com prazo de 5 s",
+      "mode": "fixture",
+      "location": "ORBIT_CONTEXT_COMPILER_ENABLED=1 ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED=1 ORBIT_CONTEXT_BRIDGE_ENABLED=1 ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED=1 ORBIT_CONTEXT_BRIDGE_REQUEST_TIMEOUT_MS=5000 nice -n 15 timeout 35s node --max-old-space-size=320 tools/orbit/p03-knowledge-probe.mjs",
+      "preconditions": [
+        "Raiz do monorepo com APIs locais compiladas e recursos do projeto disponíveis."
+      ],
+      "steps": [
+        "Executar o comando indicado na raiz, em série.",
+        "Conferir limite, tempo e resultado no terminal."
+      ],
+      "expected": "Busca válida, teto finito e rejeição após revogação.",
+      "observed": "1.807 ms, 12 candidatos, resposta de 2.171 bytes, teto de 220.000 tokens e revogação confirmada.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO_EVIDENCE.json",
+      "criteria": [
+        "R05"
+      ]
+    },
+    {
+      "title": "Verificar prazo persistido nos hosts",
+      "mode": "cli",
+      "location": "ORBIT_CONTEXT_COMPILER_ENABLED=1 ORBIT_KNOWLEDGE_RETRIEVAL_ENABLED=1 ORBIT_CONTEXT_BRIDGE_ENABLED=1 ORBIT_CONTEXT_BRIDGE_KNOWLEDGE_ENABLED=1 ORBIT_CONTEXT_BRIDGE_REQUEST_TIMEOUT_MS=5000 nice -n 15 timeout 35s node --max-old-space-size=320 tools/orbit/p03-knowledge-probe.mjs --check-hosts",
+      "preconditions": [
+        "Raiz do monorepo com APIs locais compiladas e recursos do projeto disponíveis."
+      ],
+      "steps": [
+        "Executar o comando indicado na raiz, em série.",
+        "Conferir limite, tempo e resultado no terminal."
+      ],
+      "expected": "Ambos os hosts configurados com 5.000 ms.",
+      "observed": "2.000 ms em dev e prod. Código 2.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P03_CORRECAO_EVIDENCE.json",
+      "criteria": [
+        "R05"
+      ]
+    },
     {
       "title": "Conferir a revisão de 24/12 e a recusa da busca",
       "mode": "cli",
@@ -101,7 +151,7 @@
     }
   ],
   "contract_sha256": "a842ca96f83a0a03fdbba0850c7c345ab2515227699ea4204bb0c62be0ba853e",
-  "input_fingerprint": "41f091e56eb32a2a97f09f20c9e34cfe835743a8be264cfd62c7cbfab4a45ec7",
+  "input_fingerprint": "9ada6ce72192175658ad0a0491f8b7496f8ebda134a44fe8b2919727f05fe9ee",
   "escalation_approved": true,
-  "escalation_reason": "Operador autorizou a retomada automática e confirmou Sol Medium Standard no despacho alternativo após divergência de modelo."
+  "escalation_reason": "Operador aceitou o complemento de correção no modelo alternativo catalogado Sol Medium Standard."
 }
