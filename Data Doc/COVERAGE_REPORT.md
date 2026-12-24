@@ -88169,3 +88169,7 @@ A execução `check-goal-coverage --live-bindings` confirmou matriz válida, 62/
 ### G01 V4 — automação de inventário
 
 A consulta incremental de checkpoints é reproduzível em `scripts/roadmap.py inventory`; 15 testes roadmap, 10 despacho, 171 testes Web afetados, 2.391 verificações unitárias API em cada baseline e oito typechecks passaram. Detalhes e evidências: `GOAL_003_MODULAR_V4/G01_RELATORIO.md` e `G01_EVIDENCE.json`.
+
+## GOAL 003 V4 — G02
+
+G02 validou T10 localmente. A CLI Orbit cruza o registro do Workspace, os perfis, os contratos de plugins e o lock compartilhado. A extração preservou 62 commits por produto e árvores Git idênticas. Consulte [relatório](GOAL_003_MODULAR_V4/G02_RELATORIO.md) e [evidências](GOAL_003_MODULAR_V4/G02_EVIDENCE.json). Sete casos de topologia e 27 testes nas cópias externas passaram. A cobertura anterior do GOAL 001 segue registrada na matriz histórica.

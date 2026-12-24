@@ -2564,3 +2564,7 @@ Cobertura live recalculada: 62/67 requisitos principais, 104/104 subrequisitos e
 ## G01 — fundação determinística de inventário (2026-12-24)
 
 Implementado `roadmap.py inventory` com hash e delta de checkpoints/evidências; testes de API e Web, typechecks e compatibilidade passaram. Resultado e limites: `GOAL_003_MODULAR_V4/G01_RELATORIO.md` e `G01_EVIDENCE.json`.
+
+## GOAL 003 V4 — G02
+
+G02 validou T10 localmente. A CLI Orbit cruza o registro do Workspace, os perfis, os contratos de plugins e o lock compartilhado. A extração preservou 62 commits por produto e árvores Git idênticas. Consulte [relatório](GOAL_003_MODULAR_V4/G02_RELATORIO.md) e [evidências](GOAL_003_MODULAR_V4/G02_EVIDENCE.json). A publicação de repositórios externos aguarda os destinos autorizados.
