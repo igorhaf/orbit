@@ -1,3 +1,4 @@
+import { impactReviewReasons } from './impact-evidence.mjs';
 import { validationActorArguments, validationObservation, observeArchitecture } from './architecture-observation.mjs';
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
@@ -6,8 +7,8 @@ import { execute as catalogCommand } from './catalog.mjs';
 import { execute as sharedCommand, safePath } from './shared.mjs';
 
 const hash = value => createHash('sha256').update(value).digest('hex');
-import {getVerificationSnapshot,verificationCommand,verificationScopes,milestoneChecks,run} from './verification-runtime.mjs';
-export {getVerificationSnapshot,verificationCommand,verificationScopes,verificationFileInScope,milestoneChecks,run} from './verification-runtime.mjs';
+import {getVerificationSnapshot,verificationKey,verificationCommand,verificationScopes,milestoneChecks,run} from './verification-runtime.mjs';
+export {getVerificationSnapshot,verificationKey,verificationCommand,verificationScopes,verificationFileInScope,milestoneChecks,run} from './verification-runtime.mjs';
 
 export async function execute(command, args, context) {
   const parsed = validationActorArguments(args);
@@ -32,6 +33,7 @@ async function executeVerification(command, args, context) {
   const shared = await sharedCommand('shared', ['check', ...(selected ? ['--runtime', selected] : [])], context);
   const catalog = await catalogCommand('catalog', selected ? ['--runtime', selected] : [], context);
   const impact = await catalogCommand('impact', args, context);
+  const { impactDigest } = impact;
   let checks = [...impact.checks];
   const milestone = args.includes('--milestone');
   if (milestone) {
@@ -39,7 +41,7 @@ async function executeVerification(command, args, context) {
     checks = milestoneChecks(checks, runtimes, { focused: args.includes('--files') });
   }
   checks = [...new Map(checks.filter(check => !selected || !config.runtimes.some(item => check.id.startsWith(`${item.id}:`)) || check.id.startsWith(`${selected}:`)).map(check => [check.id, check])).values()];
-  const result = { ok: shared.ok && catalog.ok, verificationStatus: 'planned', mode: milestone ? 'milestone' : 'impact', shared, catalog: { ok: catalog.ok, diagnostics: catalog.diagnostics, runtimes: catalog.runtimes.map(item => ({ id: item.id, pluginCount: item.plugins.length })) }, changedFiles: impact.files, conservative: impact.conservative, structural: impact.structural?.summary ?? null, semanticReview:impact.structural?.semanticReview??null, knowledgeImpact:impact.knowledgeImpact, testSelection: impact.testSelection, checks: checks.map(check => ({ ...check, status: 'planned' })), functionalReview: 'pending', note: 'Commands run sequentially with --run. No application lifecycle, database mutation or browser startup is part of these checks.' };
+  const result = { ok: shared.ok && catalog.ok, verificationStatus: 'planned', mode: milestone ? 'milestone' : 'impact', shared, catalog: { ok: catalog.ok, diagnostics: catalog.diagnostics, runtimes: catalog.runtimes.map(item => ({ id: item.id, pluginCount: item.plugins.length })) }, changedFiles: impact.files, impactDigest, projectedFiles: impact.projectedFiles, impactReviewReasons: impactReviewReasons(impact), conservative: impact.conservative, structural: impact.structural?.summary ?? null, semanticReview:impact.structural?.semanticReview??null, knowledgeImpact:impact.knowledgeImpact, testSelection: impact.testSelection, checks: checks.map(check => ({ ...check, status: 'planned' })), functionalReview: 'pending', note: 'Commands run sequentially with --run. No application lifecycle, database mutation or browser startup is part of these checks.' };
   if (!args.includes('--run') || !result.ok) return result;
   const cacheDirectory = resolve(root, '.orbit/cache/checks');
   mkdirSync(cacheDirectory, { recursive: true });
@@ -48,7 +50,7 @@ async function executeVerification(command, args, context) {
     const before = getVerificationSnapshot(root, scopes);
     const actual = verificationCommand(check, root, config);
     const environment = check.env || {};
-    const key = hash(JSON.stringify({ id: check.id, command: actual, cwd: check.cwd, environment, snapshot: before }));
+    const key = verificationKey(check, actual, before, impactDigest);
     const cachePath = resolve(cacheDirectory, `${key}.cache.json`);
     if (!milestone && !args.includes('--no-cache') && existsSync(cachePath)) {
       try {
@@ -56,7 +58,7 @@ async function executeVerification(command, args, context) {
         if (cached.key === key && typeof cached.evidence === 'string' && cached.evidenceHash) {
           const evidencePath = safePath(root, cached.evidence);
           const raw = readFileSync(evidencePath, 'utf8'), evidence = JSON.parse(raw);
-          if (hash(raw) === cached.evidenceHash && evidence.exitCode === 0 && evidence.sourcesStable === true && !evidence.timedOut && evidence.key === key) {
+          if (hash(raw) === cached.evidenceHash && evidence.exitCode === 0 && evidence.sourcesStable === true && !evidence.timedOut && evidence.key === key && evidence.impactDigest === impactDigest) {
             check.status = 'cached'; check.evidence = cached.evidence; check.executedAt = evidence.executedAt; check.key = key; check.evidenceHash = cached.evidenceHash; continue;
           }
         }
@@ -67,7 +69,7 @@ async function executeVerification(command, args, context) {
     const after = getVerificationSnapshot(root, scopes);
     const stable = before === after;
     const executionId = randomUUID();
-    const evidence = { ...execution, id: check.id, key, executionId, command: actual, cwd: check.cwd, environment, sourceHash: before, sourcesStable: stable, executedAt: new Date().toISOString() };
+    const evidence = { ...execution, impactDigest, id: check.id, key, executionId, command: actual, cwd: check.cwd, environment, sourceHash: before, sourcesStable: stable, executedAt: new Date().toISOString() };
     const evidencePath = resolve(cacheDirectory, `${key}-${executionId}.json`);
     const temporary = `${evidencePath}.${randomUUID()}.tmp`;
     const raw = `${JSON.stringify(evidence, null, 2)}\n`;

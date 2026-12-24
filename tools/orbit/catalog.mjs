@@ -1,3 +1,4 @@
+import { impactDigest } from './impact-evidence.mjs';
 import { safePath } from './shared.mjs';
 import { dependencyCycleObservation, impactObservation, observationActor, observeArchitecture } from './architecture-observation.mjs';
 import { analyzeStructuralDiff } from './diff-analysis.mjs';
@@ -143,8 +144,9 @@ function configuredModuleReview(root,config,sites,knownPaths=new Set(),projectRo
   });
 }
 
-function computedModuleSummary(sites){
-  return {count:sites.length,files:new Set(sites.map(site=>site.from)).size,configuredSites:sites.filter(site=>site.status==='configured').length,unresolvedSites:sites.filter(site=>site.status!=='configured').length};
+function computedModuleSummary(sites, affected){
+  const unresolvedAffectedSites = affected && sites.filter(site => site.status !== 'configured' && affected.has(site.from)).length;
+  return {count:sites.length,...(affected ? {unresolvedAffectedSites} : {}),files:new Set(sites.map(site=>site.from)).size,configuredSites:sites.filter(site=>site.status==='configured').length,unresolvedSites:sites.filter(site=>site.status!=='configured').length};
 }
 
 /** Imports depend on source bytes, while path resolution depends on each copy.
@@ -683,7 +685,7 @@ export function analyzeImpact(root, config, inputFiles, {reference} = {}) {
     const {tests,computedSites,scannedTooling}=toolingTests(files);
     if (files.some(path => path.startsWith('tools/orbit/')) && tests.length) checks.push(check('orbit-tooling', '.', ['node', '--test', '--test-concurrency=1', ...tests], 'Development tooling changed.', { env: { ORBIT_TEST_RUNTIME: 'dev' } }));
     const computed=configuredModuleReview(root,config,computedSites,knownPaths);
-    return {files, impactedFiles:files, runtimes:[], checks, ...structuralReceipt, projectedFiles:[], dependencyTrace:[], testSelection:{tooling:tests,unit:[],integration:[],browser:[]}, computedModuleReview:{scannedTooling,scannedRuntimeSources:false,...computedModuleSummary(computed),sites:computed.slice(0,100),truncated:computed.length>100}, unknownFiles:[], conservative:false, requiresMilestone:files.length>0, notes:['Tooling/documentation fast path: application ASTs are not loaded.', 'Computed module call sites require review before treating the literal dependency trace as exhaustive.', 'Existing mandatory card checks still apply.']};
+    return {files, impactedFiles:files, runtimes:[], checks, ...structuralReceipt, projectedFiles:[], dependencyTrace:[], testSelection:{tooling:tests,unit:[],integration:[],browser:[]}, computedModuleReview:{scannedTooling,scannedRuntimeSources:false,...computedModuleSummary(computed,new Set(files)),sites:computed.slice(0,100),truncated:computed.length>100}, unknownFiles:[], conservative:false, requiresMilestone:files.length>0, notes:['Tooling/documentation fast path: application ASTs are not loaded.', 'Computed module call sites require review before treating the literal dependency trace as exhaustive.', 'Existing mandatory card checks still apply.']};
   }
   const scanImports=importScanner(root,knownPaths), reverse = new Map(), edgeKinds=new Map(), sourceFiles = [];
   function addEdge(from,to,kind){
@@ -774,7 +776,7 @@ export function analyzeImpact(root, config, inputFiles, {reference} = {}) {
   const combined=new Map();for(const site of [...moduleSites,...configuredModuleReview(root,config,computedSites,knownPaths)])combined.set(`${site.from}:${site.line}:${site.column}`,site);
   const computed=[...combined.values()];
   if (toolingChanged.some(path => /^(?:tools\/orbit\/|orbit\.workspace\.json|package\.json)/.test(path)) && toolTests.length) checks.push(check('orbit-tooling', '.', ['node', '--test', '--test-concurrency=1', ...toolTests], 'Development tooling changed or consumes a changed declared runtime module.', { timeout: 900_000, env: { ORBIT_TEST_RUNTIME: 'dev' } }));
-  return { files, impactedFiles: [...impacted].sort(), runtimes, checks, ...structuralReceipt, ...(modelImpact.length?{modelImpact}:{}), projectedFiles, dependencyTrace, importScan:scanImports.counts(), testSelection,computedModuleReview:{scannedTooling,scannedRuntimeSources:true,...computedModuleSummary(computed),sites:computed.slice(0,100),truncated:computed.length>100}, unknownFiles: unknown, conservative: unknown.length > 0 || runtimes.some(runtime=>runtime.conservative), requiresMilestone: files.length > 0, notes: ['Checks are recommendations only; no process is executed.', 'Configured module edges identify possible targets; unresolved calls and actual execution paths require review.', 'Existing card write_scope and post_execution_checks remain mandatory.', 'The milestone broadens functional and integration coverage; service lifecycle and browser execution follow project authorization rules.'] };
+  return { files, impactedFiles: [...impacted].sort(), runtimes, checks, ...structuralReceipt, ...(modelImpact.length?{modelImpact}:{}), projectedFiles, dependencyTrace, importScan:scanImports.counts(), testSelection,computedModuleReview:{scannedTooling,scannedRuntimeSources:true,...computedModuleSummary(computed,impacted),sites:computed.slice(0,100),truncated:computed.length>100}, unknownFiles: unknown, conservative: unknown.length > 0 || runtimes.some(runtime=>runtime.conservative), requiresMilestone: files.length > 0, notes: ['Checks are recommendations only; no process is executed.', 'Configured module edges identify possible targets; unresolved calls and actual execution paths require review.', 'Existing card write_scope and post_execution_checks remain mandatory.', 'The milestone broadens functional and integration coverage; service lifecycle and browser execution follow project authorization rules.'] };
 }
 
 export async function execute(command, args, context) {
@@ -809,6 +811,7 @@ export async function execute(command, args, context) {
     const started=Date.now(),result=analyzeImpact(context.root,context.config,changedFiles(context.root,args),{reference:option(args,'--base')||'HEAD'});
     const {observeKnowledgeImpact}=await import('./knowledge-impact.mjs');
     const {functionalRuleImpact}=await import('./functional-catalog.mjs');
+    result.impactDigest = impactDigest(result);
     result.functionalRuleImpact=functionalRuleImpact(context,result);
     const knowledgeImpact=await observeKnowledgeImpact(context,result);
     return actor?{...result,knowledgeImpact,telemetry:await observeArchitecture(context,impactObservation({...result,knowledgeImpact}),actor,Date.now()-started)}:{...result,knowledgeImpact};

@@ -28,7 +28,7 @@ if (command === 'help' || command === '--help') {
   reverse-inventory [--previous file] [--fixture-orphan]  Build deterministic environment inventory and dry-run delta\n  topology [--baseline ref] [--directory ../orbit-g02-<id> [--apply]]  Plan, verify or prepare local repositories
   planning-map [--write]                Audit or reconcile explicit Workspace–Forge planning mappings
   preflight --state --live-health             Check local HTTP, plugin lifecycle, catalog identity, migration ledger and database isolation
-  dsr inspect [--spec relative.json] [--runtime id] [--observe --actor-bootstrap|--actor-email email] [--live-plugins|--live-health]  Compare desired contracts with PSR
+  dsr inspect [--files path,... [--base ref]] [--spec relative.json] [--runtime id] [--observe --actor-bootstrap|--actor-email email] [--live-plugins|--live-health]  Compare desired contracts with PSR
   dsr reconcile --spec relative.json [--runtime id] [--write] [--dispatch --actor-bootstrap]  Apply approved projections or dispatch bound Cards
   catalog [--runtime id]                 Discover real plugin definitions and contracts
   catalog --functional [--runtime id] [--routes delta.json] [--write|--verify]  Observe signed functional manifests and generate product-scoped knowledge

@@ -2655,3 +2655,7 @@ Workspace, Rumo e Gastro passaram nove testes de branding cada em builds compila
 ## P06 — Busca da saída histórica
 
 Busca por nome do analisador, recibo e símbolo na sessão Codex local de 20/12/2026 não encontrou correspondências. A busca não abrange outras bibliotecas não conectadas. A análise histórica permanece truncada e o vínculo dos 29 grupos não está demonstrado. Evidência: Data Doc/GOAL_003_MODULAR_V4/P06_BUSCA_SESSAO.json. Baseline a5d19211.
+
+## Integração auxiliar do Diff Analyzer
+
+A etapa auxiliar foi validada em 935062cb com as alterações registradas no recibo. A CLI produziu o mesmo impactDigest para impact, PCE, DSR, Validation Engine e OKE. O Gate em Git isolado aprovou o candidato simples e bloqueou a importação dinâmica ambígua, mesmo após as verificações passarem. Os 153 testes focados passaram em série. P06/R10 segue parcial. O aceite de P07 e a liberação de G12 dependem do fluxo oficial V4. Relatório em Data Doc/GOAL_003_MODULAR_V4/GOAL_AUX_INTEGRACAO_DIFF_RELATORIO.md.

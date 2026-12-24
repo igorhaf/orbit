@@ -70,6 +70,7 @@ test('PCE correlates reviewed sources with DA and DSR only reconciles explicit k
   assert.equal(report.summary.selected, 1);
   const desired = { schemaVersion: 1, authority: 'approved', source: 'approved-spec', sharedPackages: [], runtimes: [{ id: 'dev' }], knowledgeRecords: [target] };
   const stale = reconcileDesiredState(desired, psr, report);
+  assert.equal(stale.impactDigest, report.impactDigest);
   assert.equal(stale.discrepancies[0].kind, 'knowledge-record-stale');
   assert.equal(stale.discrepancies[0].evidence.impactDigest, report.impactDigest);
   assert.equal(stale.actions.length, 1);

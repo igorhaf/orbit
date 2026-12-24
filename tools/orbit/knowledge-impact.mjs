@@ -1,4 +1,4 @@
-import {createHash} from 'node:crypto';
+import { impactDigest, impactEvidence } from './impact-evidence.mjs';
 import {execute as knowledge} from './knowledge.mjs';
 
 const identity = ({ runtime, key }) => `${runtime}/${key}`;
@@ -25,10 +25,9 @@ export function consistencyReport(records, impact, targets = []) {
     findings.push({ ...target, status: 'missing', selected: true, sources: [], reviewRequired: true });
     requested.delete(identity(target));
   }
-  const evidence = impact ? { files: impact.files, impactedFiles: impact.impactedFiles,
-    dependencyTrace: impact.dependencyTrace, projectedFiles: impact.projectedFiles, structural: impact.structural, ...(impact.modelImpact?{modelImpact:impact.modelImpact}:{}) } : null;
+  const evidence = impact ? impactEvidence(impact) : null;
   return { schemaVersion: 1, operation: 'project-consistency', readOnly: true,
-    impact: evidence, impactDigest: evidence ? createHash('sha256').update(JSON.stringify(evidence)).digest('hex') : null,
+    impact: evidence, impactDigest: evidence ? impactDigest(impact) : null,
     knowledgeRecords: findings, summary: {
       selected: findings.filter(item => item.selected).length,
       current: findings.filter(item => item.status === 'current').length,
@@ -47,5 +46,5 @@ export function knowledgeImpactReceipt(report) {
 
 export async function observeKnowledgeImpact(context, impact) {
   try { const {records}=await knowledge('knowledge',['records','--runtime','shared','--all'],context); return knowledgeImpactReceipt(consistencyReport(records,impact)); }
-  catch { return {schemaVersion:1,status:'unavailable',reason:'knowledge-inventory-unverified',summary:null,records:[]}; }
+  catch { return {schemaVersion:1,status:'unavailable',impactDigest:impactDigest(impact),reason:'knowledge-inventory-unverified',summary:null,records:[]}; }
 }

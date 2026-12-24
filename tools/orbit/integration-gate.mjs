@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
+import { impactDigest, impactReviewReasons } from './impact-evidence.mjs';
 import { analyzeImpact } from './catalog.mjs';
 import { execute as delivery } from './knowledge.mjs';
 import { preflight, projectState, withObservabilityReceipt } from './preflight.mjs';
@@ -11,7 +12,7 @@ import { observeConsistency, knowledgeImpactReceipt, observeKnowledgeImpact } fr
 import { withLivePluginCatalog } from './plugin-state.mjs';
 import { execute as observe } from './observability.mjs';
 import { safePath } from './shared.mjs';
-import { milestoneChecks, verificationCommand, verificationScopes, verificationFileInScope } from './verify.mjs';
+import { milestoneChecks, verificationKey, verificationCommand, verificationScopes, verificationFileInScope } from './verify.mjs';
 
 const digest = value => createHash('sha256').update(value).digest('hex');
 const excluded = /(?:^|\/)(?:\.git|node_modules|\.next[^/]*|dist|backups?|data|sessions?|\.env(?:\.[^/]*)?|\.orbit\/(?:local|cache|sessions)|credentials?|secrets?)(?:\/|$)|\.(?:pem|key|p12|pfx|enc)$/i;
@@ -144,7 +145,7 @@ export async function authorizeIndex(options, context) {
 }
 
 /** The delivery report has already revalidated every imported verification receipt. */
-export function evaluateVerification(report, required, context) {
+export function evaluateVerification(report, required, context, expectedImpact) {
   const blockers = [];
   if (report.status !== 'completed' || !report.functionalReviewCurrent || report.manifest.mode !== 'implementation')
     blockers.push({ code: 'review-required', status: report.status });
@@ -153,13 +154,13 @@ export function evaluateVerification(report, required, context) {
     const command = verificationCommand(check, context.root, context.config);
     const scopes = verificationScopes(context.config, check);
     const executed = active.find(item => item.name === check.id && item.provenance?.kind === 'orbit-verify'
+      && item.provenance.impactDigest === expectedImpact
       && item.provenance.verificationId === check.id && item.status === 'passed'
       && item.evidenceVerified && item.sourcesCurrent && item.cwd === check.cwd
       && isDeepStrictEqual(item.command, command) && isDeepStrictEqual(item.provenance.scopes, scopes)
-      && item.provenance.verificationKey === digest(JSON.stringify({ id: check.id, command, cwd: check.cwd,
-        environment: check.env || {}, snapshot: item.provenance.sourceHash })));
+      && item.provenance.verificationKey === verificationKey(check, command, item.provenance.sourceHash, expectedImpact));
     if (!executed) blockers.push({ code: 'required-verification-missing', check: check.id });
-    return { id: check.id, status: executed ? 'passed' : 'missing', evidenceHash: executed?.evidenceHash ?? null,
+    return { id: check.id, impactDigest: executed?.provenance.impactDigest ?? null, status: executed ? 'passed' : 'missing', evidenceHash: executed?.evidenceHash ?? null,
       sourceHash: executed?.provenance.sourceHash ?? null };
   });
   if (!required.length) blockers.push({ code: 'no-impact-checks' });
@@ -204,7 +205,10 @@ export async function inspectIntegration(options, context) {
   const allScopes = [...new Set(required.flatMap(check => verificationScopes(config, check)))];
   const initialIndex = options.index ? inspectStagedTree(root, before, allScopes) : null;
   const report = await delivery('delivery', ['report', '--milestone', options.milestone], context);
-  const { blockers, checks } = evaluateVerification(report, required, context);
+  const revision = impactDigest(impact);
+  const { blockers, checks } = evaluateVerification(report, required, context, revision);
+  const reviewReasons = impactReviewReasons(impact);
+  if (reviewReasons.length) blockers.push({ code: 'impact-review-required', reasons: reviewReasons });
   if (initialIndex) blockers.push(...initialIndex.blockers);
   const verifiedScopes = required.filter(check => checks.some(result => result.id === check.id && result.status === 'passed'))
     .flatMap(check => verificationScopes(config, check));
@@ -235,13 +239,13 @@ export async function inspectIntegration(options, context) {
     const desiredSource = JSON.parse(desiredBytes.toString('utf8'));
     const psr = await withLivePluginCatalog(withObservabilityReceipt(projectState(state, config, root),
       await observe('observability', ['verify', '--actor-bootstrap'], context)), root, config);
-    const consistency = desiredSource.knowledgeRecords?.length ? await observeConsistency(context, { targets: desiredSource.knowledgeRecords, impact }) : undefined;
-    if(consistency)knowledgeImpact=knowledgeImpactReceipt(consistency);
+    const consistency = await observeConsistency(context, { targets: desiredSource.knowledgeRecords ?? [], impact });
+    knowledgeImpact = knowledgeImpactReceipt(consistency);
     const reconciliation = reconcileDesiredState(desiredSource, psr, consistency);
     desired = { state: reconciliation.state, discrepancies: reconciliation.discrepancies,
       independent: reconciliation.independentDesiredState, authority: desiredSource.authority,
       specPath: options.spec, specHash: digest(desiredBytes), observedAt: psr.observabilityProbe?.observedAt ?? null,
-      ...(consistency ? { consistencyEvidence: consistency } : {}) };
+      impactDigest: reconciliation.impactDigest, consistencyEvidence: consistency };
     if (desired.authority !== 'approved' || !desired.independent || desired.state !== 'DESIRED_CHECKS_ALIGNED') blockers.push({ code: 'desired-state-unverified', state: desired.state });
     if (config.sharedPackages.some(pkg => !desiredSource.sharedPackages.some(expected => expected.id === pkg.id)) ||
         config.runtimes.some(runtime => !desiredSource.runtimes.some(expected => expected.id === runtime.id &&
@@ -254,6 +258,8 @@ export async function inspectIntegration(options, context) {
       blockers.push({ code: 'live-state-unverified' });
   }
   if(!knowledgeImpact)knowledgeImpact=await observeKnowledgeImpact(context,impact);
+  if (knowledgeImpact.impactDigest !== revision || (desired && desired.impactDigest !== revision))
+    blockers.push({ code: 'impact-revision-mismatch' });
   // Recheck the review after the architecture and operational inspection.
   const finalReview = await delivery('delivery', ['report', '--milestone', options.milestone], context);
   if (!finalReview.functionalReviewCurrent ||
@@ -271,7 +277,7 @@ export async function inspectIntegration(options, context) {
     scope: options.promotion ? 'promotion' : 'candidate', milestone: options.milestone, candidate: after,
     index: options.index === true, stagedTree: finalIndex?.tree ?? null,
     review: { status: finalReview.status, current: finalReview.functionalReviewCurrent, fingerprint: finalReview.manifest.functionalReview?.fingerprint ?? null },
-    impact: { files: impact.files, runtimes: impact.runtimes.map(runtime => runtime.id), conservative: impact.conservative, affectedFileCount: impact.impactedFiles.length, structural:impact.structural, projectedFiles:impact.projectedFiles, dependencyTrace:impact.dependencyTrace, testSelection:impact.testSelection, knowledgeImpact },
+    impact: { impactDigest: revision, reviewReasons, files: impact.files, runtimes: impact.runtimes.map(runtime => runtime.id), conservative: impact.conservative, affectedFileCount: impact.impactedFiles.length, structural:impact.structural, projectedFiles:impact.projectedFiles, dependencyTrace:impact.dependencyTrace, testSelection:impact.testSelection, knowledgeImpact },
     verification: checks, preflight: { status: state.status, summary: state.summary,
       warnings: state.findings.filter(finding => finding.status === 'WARN').map(finding => ({ code: finding.code, runtime: finding.runtime ?? null, count: finding.count ?? null })) },
     desiredState: desired, blockers,

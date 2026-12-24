@@ -20,6 +20,12 @@ export function getVerificationSnapshot(root, scopes) {
   return state.digest('hex');
 }
 
+// Older receipts omit impactDigest. Their original keys remain readable for audits.
+export function verificationKey(check, command, snapshot, impactDigest) {
+  return hash(JSON.stringify({ id: check.id, command, cwd: check.cwd,
+    environment: check.env || {}, impactDigest, snapshot }));
+}
+
 export function verificationCommand(check, root, config) {
   const command = [...check.command];
   // npm exec may fetch a missing executable. Resolve the installed compiler only.
@@ -35,7 +41,7 @@ export function verificationCommand(check, root, config) {
 
 export function verificationScopes(config, check) {
   const runtime = config.runtimes.find(item => check.id.startsWith(`${item.id}:`));
-  return runtime ? [runtime.app, 'packages', 'orbit.workspace.json', 'tools/orbit/verify.mjs', 'tools/orbit/catalog.mjs', 'tools/orbit/diff-analysis.mjs','tools/orbit/verification-runtime.mjs','tools/orbit/dependency-cycles.mjs','tools/orbit/knowledge-impact.mjs'] : ['tools/orbit', 'scripts', 'packages', 'orbit.workspace.json', 'package.json', ...config.runtimes.map(item => item.app)];
+  return runtime ? [runtime.app, 'packages', 'orbit.workspace.json', 'tools/orbit/verify.mjs', 'tools/orbit/catalog.mjs', 'tools/orbit/diff-analysis.mjs','tools/orbit/verification-runtime.mjs','tools/orbit/dependency-cycles.mjs','tools/orbit/knowledge-impact.mjs','tools/orbit/impact-evidence.mjs'] : ['tools/orbit', 'scripts', 'packages', 'orbit.workspace.json', 'package.json', ...config.runtimes.map(item => item.app)];
 }
 
 export function milestoneChecks(impactChecks, runtimes, { focused = false } = {}) {

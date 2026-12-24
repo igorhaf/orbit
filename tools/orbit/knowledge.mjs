@@ -655,7 +655,7 @@ function verificationProof(context, check, helpers, snapshots = new Map()) {
   const actual = helpers.verificationCommand(check, root, config);
   const scopes = helpers.verificationScopes(config, check);
   const environment = check.env || {};
-  const key = hash(JSON.stringify({ id: check.id, command: actual, cwd: check.cwd, environment, snapshot: evidence.sourceHash }));
+  const key = helpers.verificationKey(check, actual, evidence.sourceHash, evidence.impactDigest);
   if (hash(raw) !== check.evidenceHash || evidence.exitCode !== 0 || evidence.sourcesStable !== true || evidence.timedOut !== false || evidence.error
     || evidence.id !== check.id || evidence.key !== check.key || evidence.key !== key || evidenceReference[1] !== key
     || (evidenceReference[2] && evidence.executionId !== evidenceReference[2])
@@ -677,8 +677,9 @@ export async function importVerificationChecks(context, { milestone, reportPath 
   const before = sourceSnapshot(root), { report, reportHash } = verificationReport(root, reportPath), snapshots = new Map();
   const checks = report.checks.map((check) => {
     const { evidence, scopes, sourcesCurrent } = verificationProof(context, check, helpers, snapshots);
+    if (report.impactDigest !== evidence.impactDigest) throw new Error('Impact digest differs from verification evidence.');
     if (!sourcesCurrent) throw new Error(`Verification evidence is stale for ${check.id}; execute verification against the current sources first.`);
-    return { id: randomUUID(), name: check.id, command: evidence.command, cwd: evidence.cwd, startedAt: new Date(Date.parse(evidence.executedAt) - evidence.elapsedMs).toISOString(), finishedAt: evidence.executedAt, executedAt: evidence.executedAt, exitCode: evidence.exitCode, timedOut: evidence.timedOut, status: 'passed', evidence: check.evidence, evidenceHash: check.evidenceHash, sourcesAtStart: before, provenance: { kind: 'orbit-verify', mode: check.status === 'cached' ? 'cached' : 'executed', report: reportPath, reportHash, verificationId: check.id, verificationKey: check.key, sourceHash: evidence.sourceHash, scopes } };
+    return { id: randomUUID(), name: check.id, command: evidence.command, cwd: evidence.cwd, startedAt: new Date(Date.parse(evidence.executedAt) - evidence.elapsedMs).toISOString(), finishedAt: evidence.executedAt, executedAt: evidence.executedAt, exitCode: evidence.exitCode, timedOut: evidence.timedOut, status: 'passed', evidence: check.evidence, evidenceHash: check.evidenceHash, sourcesAtStart: before, provenance: { kind: 'orbit-verify', mode: check.status === 'cached' ? 'cached' : 'executed', report: reportPath, reportHash, verificationId: check.id, verificationKey: check.key, impactDigest: evidence.impactDigest, sourceHash: evidence.sourceHash, scopes } };
   });
   const after = sourceSnapshot(root);
   if (before.fingerprint !== after.fingerprint) throw new Error('Sources changed during verification import; retry after integration.');
@@ -705,6 +706,8 @@ async function deliveryReport(context, path, manifest) {
         const original = report.checks.find((item) => item.id === check.provenance.verificationId);
         if (!original || original.key !== check.provenance.verificationKey || original.evidenceHash !== check.evidenceHash) throw new Error('Imported check does not match its report.');
         const proof = verificationProof(context, original, verificationHelpers, importedSnapshots);
+        if (proof.evidence.impactDigest !== report.impactDigest || proof.evidence.impactDigest !== check.provenance.impactDigest)
+          throw new Error('Impact digest differs from imported verification.');
         verified = proof.evidence.exitCode === check.exitCode && JSON.stringify(proof.evidence.command) === JSON.stringify(check.command) && proof.evidence.executedAt === check.executedAt;
         importedSourcesCurrent = proof.sourcesCurrent;
       } else {

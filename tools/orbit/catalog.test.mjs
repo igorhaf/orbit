@@ -5,6 +5,10 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { impactReviewReasons } from './impact-evidence.mjs';
+import { observeConsistency } from './consistency.mjs';
+import { execute as verify } from './verify.mjs';
+import { execute as dsr } from './desired-state.mjs';
 import { buildKnowledgeRecord, persistKnowledgeRecord } from './knowledge-reconciliation.mjs';
 import { catalogRuntime, diagnosePlugins, buildCatalog, analyzeImpact, dependencyInventory, execute } from './catalog.mjs';
 import { responsibilityLayer } from './dependency-cycles.mjs';
@@ -520,4 +524,70 @@ test('boundary verification rejects a missing local import in one physical runti
   mapping.runtimes.push('prod');write(`${prod.app}/apps/api/src/ports/policy.ts`,port);
   const passed=dependencyInventory(root,config,{verifyBoundaries:true});
   assert.equal(passed.importGate,'passed');assert.equal(passed.unresolvedLocalCount,0);assert.equal(passed.ok,true);
+});
+
+test('impact carries migration risks, shared projections and selected tests through the same revision', async t => {
+  const {root,write,runtime} = fixture(t);
+  const dev = runtime();
+  const config = {schemaVersion:1,runtimes:[dev],sharedPackages:[{
+    id:'core',version:'1.0.0',path:'packages/core',files:[{source:'src/core.ts',target:'apps/api/src/core.ts'}]
+  }]};
+  const source='packages/core/src/core.ts';
+  const projected=dev.app+'/apps/api/src/core.ts';
+  const migration=dev.app+'/apps/api/sql/migrations/002_fixture.sql';
+  const spec=dev.app+'/apps/api/src/core.spec.ts';
+  const git=(...args)=>execFileSync('git',args,{cwd:root});
+  git('init','-q');
+  write('orbit.workspace.json',JSON.stringify(config));
+  write('packages/core/package.json',JSON.stringify({name:'core',version:'1.0.0',orbit:{files:config.sharedPackages[0].files}}));
+  write(source,'export const value=1;');
+  write(projected,'export const value=1;');
+  write(spec,"import './core';");
+  git('add','.');
+  git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','fixture');
+  write(source,'export const value=2;');
+  write(migration,'CREATE TABLE sample(id integer);');
+  const context={root,config},files=[source,migration],args=['--files',files.join(',')];
+  const result=await execute('impact',args,context);
+  const pce=await observeConsistency(context,{files});
+  const desired=await dsr('dsr',['inspect',...args],context);
+  const validation=await verify('check',args,context);
+  assert.equal(result.knowledgeImpact.status,'observed');
+  for(const consumer of [pce,desired,result.knowledgeImpact,validation])
+    assert.equal(consumer.impactDigest,result.impactDigest);
+  assert.deepEqual(validation.projectedFiles,[projected]);
+  assert.deepEqual(pce.impact.projectedFiles,validation.projectedFiles);
+  assert.deepEqual(desired.consistencyEvidence.impact.testSelection,validation.testSelection);
+  assert.ok(validation.checks.some(check=>check.id==='dev:api:unit'));
+  assert.ok(validation.structural);
+  const row=pce.impact.structural.files.find(file=>file.path===migration);
+  assert.equal(row.kind,'migration');
+  assert.ok(row.risks.includes('migration-review'));
+  t.diagnostic(JSON.stringify({scenario:'migration',impactDigest:result.impactDigest,
+    risks:row.risks,projections:validation.projectedFiles,checks:validation.checks.map(check=>check.id)}));
+});
+
+test('impact requires review for incomplete analysis and unresolved aliases, including sites outside the sample', t => {
+  const {root,write,runtime} = fixture(t);
+  const config = {runtimes:[runtime()],sharedPackages:[]};
+  const path = 'tools/orbit/late.mjs';
+  const git = (...args) => execFileSync('git',args,{cwd:root});
+  git('init','-q');
+  write(path,'export const value=1;');
+  git('add','.');
+  git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','baseline');
+  write(path,'export const broken = ;');
+  const partial=analyzeImpact(root,config,[path],{reference:'HEAD'});
+  assert.ok(impactReviewReasons(partial).includes('structural-analysis-incomplete'));
+  write('tools/orbit/early.mjs',Array.from({length:101},(_,i)=>'export const load'+i+' = path=>import(path);').join('\n'));
+  write(path,'export const load = path=>import(path);');
+  const late=analyzeImpact(root,config,[path],{reference:'HEAD'});
+  assert.equal(late.computedModuleReview.truncated,true);
+  assert.equal(late.computedModuleReview.unresolvedAffectedSites,1);
+  assert.ok(impactReviewReasons(late).includes('computed-module-review'));
+  write(path,'export const value=2;');
+  const safe=analyzeImpact(root,config,[path],{reference:'HEAD'});
+  assert.deepEqual(impactReviewReasons(safe),[]);
+  const targets={ambiguousSites:1,unresolvedAliases:1};
+  assert.deepEqual(impactReviewReasons({...safe,structural:{...safe.structural,semanticReview:{moduleTargets:targets}}}),['module-target-review']);
 });

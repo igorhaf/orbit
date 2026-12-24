@@ -1,0 +1,132 @@
+{
+  "goal": "GOAL_AUX_INTEGRACAO_DIFF",
+  "baseline": "935062cb6739168a9549753b238f95f920afa6ab",
+  "branch": "main",
+  "timestamp": "2026-12-24T21:25:07.690828+00:00",
+  "inputs": {
+    "Data Doc/GOAL_003_MODULAR_V4/P05_CHECKPOINT.json": "9ed785f9d5191a5a49b4cffb291d2708ca93690c450acefd2c0687729932b526",
+    "Data Doc/GOAL_003_MODULAR_V4/P06_CHECKPOINT.json": "085c29105cf9ccdb170a95e5cf57e6cb5864813cb3abb1b7aa7c78fc9b72ee6f",
+    "Data Doc/GOAL_003_MODULAR_V4/DESPACHO_ATUAL.json": "27f45e1ff730ec94b3d1e18655123645b0bf4723d3b92622c530bd39a179c4b2",
+    "roadmap/manifest.json": "c5a72599382b01904a3ff370444965a83810418146574285bfda246412ce54a1",
+    "Data Doc/GOAL_003_MODULAR_V4/GOAL_AUX_INTEGRACAO_DIFF.md": "0b7acb0494d9afb795f5e8e2088b8f305ab7ec333e5d86c2f4b2b92ee4317af4"
+  },
+  "toolSources": {
+    "tools/orbit/catalog.mjs": "fb7d8dbc74056c6c6cfb549f04578f244dd3be1964ea4a3f745a02c4781dcfe4",
+    "tools/orbit/catalog.test.mjs": "fa7a0962841eaa62eb264c47ebac459e72a81486e543547d3ea43f46d1f49278",
+    "tools/orbit/cli.mjs": "57c9d811c74ff4ed38274144c1239dad87b21a44141de53c4a665e5ec6c8ff26",
+    "tools/orbit/desired-state.mjs": "f785b3254a3346e5a86442200d7443311fd70a13bb502e0a1d2d6b559347ee3c",
+    "tools/orbit/desired-state.test.mjs": "c8d4732c725e45fc5f415fc5f43b919a4da4fd7cf6d92a430fdd2ae57121ddf1",
+    "tools/orbit/impact-evidence.mjs": "4a46a17e8fa923f8a635fcdc8c9f0757a34f5a60aa624295a84715fbd73f15f7",
+    "tools/orbit/integration-gate.mjs": "618e96ad3b0a54c9c7dcc63212821210908ebe484abebeb97957acb4f148ab45",
+    "tools/orbit/integration-gate.test.mjs": "fd1f4a3aa287125e39c8cf1858e4104273987c6f326d2bd1320900e07a5abcda",
+    "tools/orbit/knowledge-impact.mjs": "ad2fca853163205c538ab1549c39c613570799f6766d754641bb32df70ff716c",
+    "tools/orbit/knowledge.mjs": "0a763dddf077c0024b2864e22fed121f76f518705e94354bff3a486134d3e0f8",
+    "tools/orbit/verification-runtime.mjs": "812c67e959e968bfd9ba397d3d33f33283b767ba4e5dedccec2d529220b6e2ae",
+    "tools/orbit/verify.mjs": "1ca486b679555680f1d74fe387b62bf1d9a27545f27d78cbe36dcab43299a467"
+  },
+  "real": {
+    "base": "935062cb6739168a9549753b238f95f920afa6ab",
+    "files": "tools/orbit/catalog.mjs,tools/orbit/catalog.test.mjs,tools/orbit/cli.mjs,tools/orbit/desired-state.mjs,tools/orbit/desired-state.test.mjs,tools/orbit/impact-evidence.mjs,tools/orbit/integration-gate.mjs,tools/orbit/integration-gate.test.mjs,tools/orbit/knowledge-impact.mjs,tools/orbit/knowledge.mjs,tools/orbit/verification-runtime.mjs,tools/orbit/verify.mjs",
+    "revisions": [
+      "7b7f0cfb2f41fcef7c567453e139b425f544d1441186a642a0013013475023db",
+      "7b7f0cfb2f41fcef7c567453e139b425f544d1441186a642a0013013475023db",
+      "7b7f0cfb2f41fcef7c567453e139b425f544d1441186a642a0013013475023db",
+      "7b7f0cfb2f41fcef7c567453e139b425f544d1441186a642a0013013475023db",
+      "7b7f0cfb2f41fcef7c567453e139b425f544d1441186a642a0013013475023db"
+    ],
+    "oke": "observed",
+    "validation": "planned",
+    "dsr": "DECLARATION_SELF_CHECK",
+    "checks": [
+      "plugin-compatibility",
+      "orbit-tooling"
+    ],
+    "selection": 62,
+    "reasons": []
+  },
+  "revisionOrder": [
+    "impact",
+    "PCE",
+    "DSR",
+    "Validation Engine",
+    "OKE"
+  ],
+  "fixtureTests": {
+    "command": "nice -n 15 timeout 100s node --max-old-space-size=384 --test --test-concurrency=1 tools/orbit/integration-gate.test.mjs tools/orbit/verify.test.mjs tools/orbit/desired-state.test.mjs tools/orbit/knowledge.test.mjs tools/orbit/catalog.test.mjs tools/orbit/diff-analysis.test.mjs tools/orbit/dsr-dispatch.test.mjs tools/orbit/dsr-telemetry.test.mjs",
+    "summary": {
+      "tests": 153,
+      "pass": 153,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "elapsedMs": 12519,
+    "scenarios": [
+      {
+        "scenario": "migration",
+        "impactDigest": "6ffe3eafc06cd2d7ad5aeb3cdf7f9fe6f2486f884750ec6362fd14aba484ea04",
+        "risks": [
+          "migration-review"
+        ],
+        "projections": [
+          "forge/app/apps/api/src/core.ts"
+        ],
+        "checks": [
+          "dev:api:typecheck",
+          "dev:api:unit"
+        ]
+      },
+      {
+        "scenario": "safe",
+        "base": "f9b19104f484738c6e125769eb201748c2b1d30a",
+        "consumers": {
+          "pce": "bf3ef8f95bafd349619c8eb8ca792aa20d01c77d8ce8c190527c4d5d62dc0177",
+          "dsr": "bf3ef8f95bafd349619c8eb8ca792aa20d01c77d8ce8c190527c4d5d62dc0177",
+          "validation": "bf3ef8f95bafd349619c8eb8ca792aa20d01c77d8ce8c190527c4d5d62dc0177",
+          "oke": "bf3ef8f95bafd349619c8eb8ca792aa20d01c77d8ce8c190527c4d5d62dc0177",
+          "gate": "bf3ef8f95bafd349619c8eb8ca792aa20d01c77d8ce8c190527c4d5d62dc0177"
+        },
+        "impactDigest": "bf3ef8f95bafd349619c8eb8ca792aa20d01c77d8ce8c190527c4d5d62dc0177",
+        "decision": "approved",
+        "checks": [
+          "plugin-compatibility",
+          "orbit-tooling"
+        ],
+        "blockers": [],
+        "promotionReady": false
+      },
+      {
+        "scenario": "ambiguous",
+        "base": "2fb2090e5160c834134601ab520875d1f367b6e8",
+        "consumers": {
+          "pce": "275fe450f873622579bd1d91d6a73bede14d4a5be2a67e844a3a3786cbba9a38",
+          "dsr": "275fe450f873622579bd1d91d6a73bede14d4a5be2a67e844a3a3786cbba9a38",
+          "validation": "275fe450f873622579bd1d91d6a73bede14d4a5be2a67e844a3a3786cbba9a38",
+          "oke": "275fe450f873622579bd1d91d6a73bede14d4a5be2a67e844a3a3786cbba9a38",
+          "gate": "275fe450f873622579bd1d91d6a73bede14d4a5be2a67e844a3a3786cbba9a38"
+        },
+        "impactDigest": "275fe450f873622579bd1d91d6a73bede14d4a5be2a67e844a3a3786cbba9a38",
+        "decision": "blocked",
+        "checks": [
+          "plugin-compatibility",
+          "orbit-tooling"
+        ],
+        "blockers": [
+          {
+            "code": "impact-review-required",
+            "reasons": [
+              "computed-module-review"
+            ]
+          }
+        ],
+        "promotionReady": false
+      }
+    ]
+  },
+  "node": "v22.22.1",
+  "limits": [
+    "Gate exercitado em repositórios temporários com Git, checks e revisão de fixture.",
+    "Check real em modo de plano. DSR local usa a declaração do workspace."
+  ]
+}

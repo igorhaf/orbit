@@ -211,7 +211,7 @@ export function reconcileDesiredState(desired, psr, consistency) {
       status: psr.observabilityProbe.status, observedAt: psr.observabilityProbe.observedAt, hours: psr.observabilityProbe.hours,
       sources: psr.runtimes.map(runtime => ({ runtime: runtime.id, ...runtime.observed.telemetry })),
     } : null,
-    ...(consistency ? { consistencyEvidence: consistency } : {}),
+    ...(consistency ? { consistencyEvidence: consistency, impactDigest: consistency.impactDigest } : {}),
     discrepancies, actions, actionOrder: ordered, actionGraphStatus: remaining.size ? 'CYCLE' : 'ACYCLIC',
     limitations: ['live-state-not-fully-verified', 'catalog-excludes-hidden-plugins', 'automatic-actions-require-a-verified-write-plan', 'other-actions-require-independent-review'],
   };
@@ -356,7 +356,7 @@ export async function applyDesiredState(desired, before, context, observe, write
 
 export async function execute(command, args, context) {
   if (command !== 'dsr' || !['inspect', 'reconcile'].includes(args[0])) throw new Error('Use dsr inspect ou dsr reconcile [--spec relative.json] [--runtime id] [--write].');
-  let specPath, runtimeId, observe = false, livePlugins = false, liveHealth = false, actorBootstrap = false, actorEmail, write = false, dispatch = false;
+  let files, reference, specPath, runtimeId, observe = false, livePlugins = false, liveHealth = false, actorBootstrap = false, actorEmail, write = false, dispatch = false;
   for (let i = 1; i < args.length; i++) {
     const key = args[i];
     if (key === '--observe') { observe = true; continue; }
@@ -368,10 +368,16 @@ export async function execute(command, args, context) {
     const value = args[++i];
     if (!value || value.startsWith('--')) throw new Error(`${key} requires a value`);
     if (key === '--spec') specPath = value;
+    else if (args[0] === 'inspect' && key === '--files') {
+      files = value.split(',').filter(Boolean);
+      if (!files.length) throw new Error('Select at least one impact path.');
+    }
+    else if (args[0] === 'inspect' && key === '--base') reference = value;
     else if (key === '--runtime') runtimeId = value;
     else if (key === '--actor-email') actorEmail = value;
     else throw new Error(`Unknown DSR argument: ${key}`);
   }
+  if (reference && !files) throw new Error('--base requires --files for DSR inspection.');
   if (dispatch && (!write || !actorBootstrap || actorEmail)) throw new Error('Use --dispatch com --write e --actor-bootstrap.');
   if (observe && actorBootstrap === Boolean(actorEmail) || !observe && !dispatch && (actorBootstrap || actorEmail))
     throw new Error('Use --observe with exactly one of --actor-bootstrap or --actor-email.');
@@ -393,7 +399,9 @@ export async function execute(command, args, context) {
       ...(observe ? ['--observe', actorBootstrap ? '--actor-bootstrap' : '--actor-email', ...(actorBootstrap ? [] : [actorEmail])] : []),
       ...(liveHealth ? ['--live-health'] : livePlugins ? ['--live-plugins'] : [])], current)
       : projectState(preflight(current, runtimeId), current.config, current.root);
-    const consistency = desired.knowledgeRecords?.length ? await observeConsistency(current, { targets: desired.knowledgeRecords }) : undefined;
+    const consistency = files || desired.knowledgeRecords?.length
+      ? await observeConsistency(current, { targets: desired.knowledgeRecords ?? [], files, reference })
+      : undefined;
     return reconcileDesiredState(desired, receipt, consistency);
   };
   const started=performance.now();

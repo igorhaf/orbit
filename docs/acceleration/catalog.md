@@ -42,3 +42,20 @@ const all = buildCatalog(root, config);
 const impact = analyzeImpact(root, config, changedPaths);
 const result = await execute('catalog', ['--runtime', 'dev'], { root, config });
 ```
+
+## Revisão de impacto na verificação e na integração
+
+Para comparar a mesma mudança, informe os mesmos caminhos e a mesma base Git a partir da raiz. Os comandos de inspeção e planejamento abaixo trabalham sobre o checkout atual.
+
+```sh
+node tools/orbit/cli.mjs impact --files tools/orbit/verify.mjs --base HEAD
+node tools/orbit/cli.mjs pce inspect --files tools/orbit/verify.mjs --base HEAD
+node tools/orbit/cli.mjs dsr inspect --files tools/orbit/verify.mjs --base HEAD
+node tools/orbit/cli.mjs check --files tools/orbit/verify.mjs --base HEAD
+```
+
+Compare `impactDigest` nos quatro resultados, em `knowledgeImpact.impactDigest` do OKE e em `impact.impactDigest` do recibo de integração. O SHA-256 identifica a base Git e o resultado determinístico da análise, incluindo análise estrutural, dependências, projeções, seleção de testes, comandos e módulos computados. O histórico de conhecimento tem revisões próprias. Confira também o estado de disponibilidade do inventário e a validade dos registros. A DSR usa os arquivos explícitos para inspeção e só concilia como requisitos de conhecimento os registros selecionados pela especificação.
+
+O comando `check` planeja. A execução com `--run` vincula a revisão à chave do cache e ao arquivo de evidência. Para integrar, gere o relatório sobre HEAD e a lista exata de arquivos do candidato, importe o resultado com `delivery import-check`, registre a revisão funcional e execute `integration inspect` no mesmo escopo. A promoção inclui a verificação do marco e da especificação aprovada. Recibos antigos continuam consultáveis. Para usar um plano anterior à introdução de `impactDigest` no Gate, gere nova verificação e revise a entrega.
+
+O Gate solicita revisão quando a análise estrutural é incompleta, há destinos relativos ambíguos ou pendentes de resolução, ou uma carga computada sem destino configurado afeta o candidato. A contagem considera todos os locais antes do recorte de 100 exemplos. Corrija a origem da ambiguidade ou registre os candidatos de módulo no contrato suportado e gere nova evidência. O Gate também verifica o escopo dos arquivos, o índice, a atualidade das fontes e os demais critérios de promoção.
