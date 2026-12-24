@@ -17,3 +17,7 @@ As 33 fixtures MCP passaram novamente em 1,80 s, com execução serial. `shared 
 33 fixtures MCP aprovadas; Forge → Core passou no commit f8efecef com 607 aprovados e quatro ignorados. Criado KR específico mcp-lexical-contract. Seis registros amplos relacionados permanecem stale. Preflight read-only observou migrações 343–346 ausentes nos quatro runtimes e web Workspace indisponível; DSR permanece bloqueado. Causa do erro histórico indeterminada.
 
 O gate sequencial consumiu 119,16 s e pico RSS de 748844 KiB. A fixture confirmou limites, acentos, ausência da consulta nos erros e autorização. As migrações operacionais e a revisão ampla dos registros exigem seus respectivos fluxos autorizados. Evidências e lista de fontes: P02_ATUAL_EVIDENCE.json. Baseline main/f8efecef.
+
+## Reenquadramento do aceite P02 — 24/12/2026
+
+R03 e R04 estão validados pelas 33 fixtures e hashes atuais. O recibo Forge → Core pertence ao commit f8efecef e não autoriza promoção no HEAD atual. A conciliação DSR foi executada e permaneceu bloqueada por saúde operacional. Os seis registros amplos seguem obsoletos. Essas pendências de integração global permanecem atribuídas ao P15, critério R21, sem aprovação automática. A causa histórica continua indeterminada. O checkpoint anterior foi preservado em P02_CHECKPOINT_ANTES_REENQUADRAMENTO.json e no Git f22283db. Nenhum teste pesado foi repetido nesta retomada.

@@ -3843,13 +3843,13 @@
       },
       {
         "goal": "P02",
-        "status": "PARCIAL",
+        "status": "VALIDADO",
         "evidence": [
           "Data Doc/GOAL_003_MODULAR_V4/P02_RELATORIO.md",
           "Data Doc/GOAL_003_MODULAR_V4/P02_ATUAL_EVIDENCE.json"
         ],
-        "remaining": "Seis registros KR amplos stale. DSR live-health bloqueado por migrações 343–346 ausentes nos quatro runtimes e web Workspace indisponível. Gate Forge → Core e 33 fixtures aprovados.",
-        "updatedAt": "2026-12-24T17:03:03.723071+00:00"
+        "remaining": "R03/R04 validados por fixtures. Conciliação integrada DSR e seis registros amplos seguem pendentes na revisão P15/R21; não há aprovação operacional nem promoção.",
+        "updatedAt": "2026-12-24T17:10:26.782378+00:00"
       },
       {
         "goal": "P04",

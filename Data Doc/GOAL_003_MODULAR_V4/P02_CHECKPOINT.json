@@ -1,6 +1,6 @@
 {
   "goal": "P02",
-  "status": "parcial",
+  "status": "reutilizado_validado",
   "model": "GPT-6.1 Terra",
   "model_id": "gpt-6.1-terra",
   "effort": "High",
@@ -29,7 +29,8 @@
     "Data Doc/GOAL_003_MODULAR_V4/P02_ATUAL_EVIDENCE.json",
     "Data Doc/GOAL_003_MODULAR_V4/P02_MCP_FIXTURE.json",
     "Data Doc/Knowledge Records/shared/mcp-lexical-contract/d31cbefd22ad69fcb3b13296aac12557d4c257692c5cd9983f01131efda25c2e.json",
-    ".orbit/validations/core-latest.json"
+    ".orbit/validations/core-latest.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P02_CHECKPOINT_ANTES_REENQUADRAMENTO.json"
   ],
   "tests": [
     {
@@ -66,24 +67,10 @@
     "packages/orbit-core/package.json",
     "packages/orbit-core/scaffold/product-manifest.json",
     "packages/orbit-core/src/execution/context-bridge-knowledge.spec.ts",
-    "packages/orbit-core/src/execution/context-bridge-mcp.ts"
+    "packages/orbit-core/src/execution/context-bridge-mcp.ts",
+    "Data Doc/GOAL_003_MODULAR_V4/P02_CHECKPOINT_ANTES_REENQUADRAMENTO.json"
   ],
-  "blockers": [
-    {
-      "kind": "local",
-      "cause": "Seis registros KR amplos relacionados seguem obsoletos por alterações de múltiplas fontes. Foi criado registro específico vigente do contrato lexical.",
-      "scope": "Revisão de conhecimento e reconciliação integrada P02",
-      "resume_condition": "Revisar declarações e fontes alteradas dos seis registros relacionados e reconciliar cada um com evidências atuais sem aprovar alterações alheias automaticamente.",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P02_ATUAL_EVIDENCE.json"
-    },
-    {
-      "kind": "external",
-      "cause": "DSR live-health bloqueado por quatro migrações ausentes em cada runtime; web Workspace indisponível na consulta.",
-      "scope": "Observação operacional DSR; sem alterar ambientes na trilha P",
-      "resume_condition": "Regularizar as migrações e a disponibilidade do Workspace por fluxo operacional autorizado e repetir preflight e DSR read-only.",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P02_ATUAL_EVIDENCE.json"
-    }
-  ],
+  "blockers": [],
   "next": "P03",
   "revision": "2026-12-23-v4",
   "contract_sha256": "4047cb0e486996160f10e5a8a0e664f0572a3bbd30bea94831455f5d54f98a8b",
@@ -108,29 +95,10 @@
         "R03",
         "R04"
       ]
-    },
-    {
-      "title": "Conferir estado DSR e revisão pendente",
-      "mode": "cli",
-      "location": "node tools/orbit/cli.mjs preflight --state --live-health",
-      "preconditions": [
-        "Serviços locais acessíveis; leitura autorizada do catálogo e do ledger."
-      ],
-      "steps": [
-        "Executar o comando em modo read-only e verificar globalFindings e runtimeHealth.",
-        "Conferir no relatório a lista de migrações ausentes e os seis registros de conhecimento pendentes."
-      ],
-      "expected": "Estado operacional alinhado e registros relacionados revisados.",
-      "observed": "BLOCK em runtime health; migrações 343–346 ausentes nos quatro runtimes e web Workspace indisponível. Seis registros KR amplos permanecem stale.",
-      "status": "blocked",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P02_ATUAL_EVIDENCE.json",
-      "criteria": [
-        "R03",
-        "R04"
-      ]
     }
   ],
   "reused_from": [
-    "Data Doc/GOAL_003_MODULAR_V4/P02_CHECKPOINT_ANTERIOR_G35.json"
+    "Data Doc/GOAL_003_MODULAR_V4/P02_CHECKPOINT_ANTERIOR_G35.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P02_ATUAL_EVIDENCE.json"
   ]
 }

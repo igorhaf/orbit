@@ -88210,3 +88210,7 @@ A migração DEV mantém plano criptografado no banco e trava de sessão até co
 ### 2026-12-24 — P02 retomada parcial
 
 33 fixtures MCP aprovadas; Forge → Core passou no commit f8efecef com 607 aprovados e quatro ignorados. Criado KR específico mcp-lexical-contract. Seis registros amplos relacionados permanecem stale. Preflight read-only observou migrações 343–346 ausentes nos quatro runtimes e web Workspace indisponível; DSR permanece bloqueado. Causa do erro histórico indeterminada. Ver GOAL_003_MODULAR_V4/P02_RELATORIO.md e P02_ATUAL_EVIDENCE.json.
+
+## Reenquadramento do aceite P02 — 24/12/2026
+
+R03 e R04 estão validados pelas 33 fixtures e hashes atuais. O recibo Forge → Core pertence ao commit f8efecef e não autoriza promoção no HEAD atual. A conciliação DSR foi executada e permaneceu bloqueada por saúde operacional. Os seis registros amplos seguem obsoletos. Essas pendências de integração global permanecem atribuídas ao P15, critério R21, sem aprovação automática. A causa histórica continua indeterminada. O checkpoint anterior foi preservado em P02_CHECKPOINT_ANTES_REENQUADRAMENTO.json e no Git f22283db. Nenhum teste pesado foi repetido nesta retomada.

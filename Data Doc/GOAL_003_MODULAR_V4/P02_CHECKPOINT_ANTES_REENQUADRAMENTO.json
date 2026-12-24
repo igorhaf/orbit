@@ -1,0 +1,136 @@
+{
+  "goal": "P02",
+  "status": "parcial",
+  "model": "GPT-6.1 Terra",
+  "model_id": "gpt-6.1-terra",
+  "effort": "High",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
+      "environment": "main; fixtures locais, consulta operacional read-only"
+    },
+    {
+      "repository": "/home/meada/projetos/orbit",
+      "commit": "2c6db50838587294af158bf881a192cf423eefdf",
+      "environment": "main local"
+    },
+    {
+      "repository": "orbit",
+      "commit": "88a2abd91ea2c2e1a34aecd6169a3ef381bc9b8d",
+      "environment": "main; fixtures locais seriais"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_MODULAR_V4/P02_RELATORIO.md",
+  "evidence": [
+    "33 testes focais aprovados; shared check aprovado; relatório P02",
+    "Data Doc/GOAL_003_MODULAR_V4/P02_RETOMADA_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P02_ATUAL_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P02_MCP_FIXTURE.json",
+    "Data Doc/Knowledge Records/shared/mcp-lexical-contract/d31cbefd22ad69fcb3b13296aac12557d4c257692c5cd9983f01131efda25c2e.json",
+    ".orbit/validations/core-latest.json"
+  ],
+  "tests": [
+    {
+      "id": "R03",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P02_ATUAL_EVIDENCE.json",
+      "reason": "33 fixtures passaram; contrato, escopo, rejeições e limites conferidos; causa histórica indeterminada."
+    },
+    {
+      "id": "R04",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P02_ATUAL_EVIDENCE.json",
+      "reason": "33 fixtures passaram; contrato, escopo, rejeições e limites conferidos; causa histórica indeterminada."
+    }
+  ],
+  "files": [
+    ".orbit/validations/core-latest.json",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/GOAL_003_MODULAR_V4/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P02_ATUAL_EVIDENCE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P02_CHECKPOINT_ANTERIOR_G35.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P02_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P02_MCP_FIXTURE.json",
+    "Data Doc/GOAL_003_MODULAR_V4/P02_RELATORIO.md",
+    "Data Doc/GOAL_003_MODULAR_V4/P02_RETOMADA_EVIDENCE.json",
+    "Data Doc/Knowledge Records/shared/mcp-lexical-contract/d31cbefd22ad69fcb3b13296aac12557d4c257692c5cd9983f01131efda25c2e.json",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "Data Doc/PROGRESS.md",
+    "docs/implementacao-arquitetural/07B-CONSULTA-LEXICAL-DINAMICA-CONTEXT-BRIDGE.md",
+    "orbit.workspace.json",
+    "packages/orbit-core/package.json",
+    "packages/orbit-core/scaffold/product-manifest.json",
+    "packages/orbit-core/src/execution/context-bridge-knowledge.spec.ts",
+    "packages/orbit-core/src/execution/context-bridge-mcp.ts"
+  ],
+  "blockers": [
+    {
+      "kind": "local",
+      "cause": "Seis registros KR amplos relacionados seguem obsoletos por alterações de múltiplas fontes. Foi criado registro específico vigente do contrato lexical.",
+      "scope": "Revisão de conhecimento e reconciliação integrada P02",
+      "resume_condition": "Revisar declarações e fontes alteradas dos seis registros relacionados e reconciliar cada um com evidências atuais sem aprovar alterações alheias automaticamente.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P02_ATUAL_EVIDENCE.json"
+    },
+    {
+      "kind": "external",
+      "cause": "DSR live-health bloqueado por quatro migrações ausentes em cada runtime; web Workspace indisponível na consulta.",
+      "scope": "Observação operacional DSR; sem alterar ambientes na trilha P",
+      "resume_condition": "Regularizar as migrações e a disponibilidade do Workspace por fluxo operacional autorizado e repetir preflight e DSR read-only.",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P02_ATUAL_EVIDENCE.json"
+    }
+  ],
+  "next": "P03",
+  "revision": "2026-12-23-v4",
+  "contract_sha256": "4047cb0e486996160f10e5a8a0e664f0572a3bbd30bea94831455f5d54f98a8b",
+  "input_fingerprint": "af44484067193b7aa2cc04a6cdf6453319260e2be9feabe6c593c2b24b922ead",
+  "verification": [
+    {
+      "title": "Consultar testes e limites MCP",
+      "mode": "cli",
+      "location": "nice -n 15 timeout 45s node --max-old-space-size=256 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 packages/orbit-core/src/execution/context-bridge-mcp.spec.ts packages/orbit-core/src/execution/context-bridge-knowledge.spec.ts",
+      "preconditions": [
+        "Node e dependências locais disponíveis."
+      ],
+      "steps": [
+        "Executar o comando indicado a partir da raiz.",
+        "Conferir 33 aprovações e executar node tools/orbit/cli.mjs shared check."
+      ],
+      "expected": "33 testes MCP aprovados e projeções íntegras.",
+      "observed": "33/33 aprovados; shared check íntegro; novo registro KR específico; gate Forge → Core aprovado.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P02_ATUAL_EVIDENCE.json",
+      "criteria": [
+        "R03",
+        "R04"
+      ]
+    },
+    {
+      "title": "Conferir estado DSR e revisão pendente",
+      "mode": "cli",
+      "location": "node tools/orbit/cli.mjs preflight --state --live-health",
+      "preconditions": [
+        "Serviços locais acessíveis; leitura autorizada do catálogo e do ledger."
+      ],
+      "steps": [
+        "Executar o comando em modo read-only e verificar globalFindings e runtimeHealth.",
+        "Conferir no relatório a lista de migrações ausentes e os seis registros de conhecimento pendentes."
+      ],
+      "expected": "Estado operacional alinhado e registros relacionados revisados.",
+      "observed": "BLOCK em runtime health; migrações 343–346 ausentes nos quatro runtimes e web Workspace indisponível. Seis registros KR amplos permanecem stale.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/P02_ATUAL_EVIDENCE.json",
+      "criteria": [
+        "R03",
+        "R04"
+      ]
+    }
+  ],
+  "reused_from": [
+    "Data Doc/GOAL_003_MODULAR_V4/P02_CHECKPOINT_ANTERIOR_G35.json"
+  ]
+}
