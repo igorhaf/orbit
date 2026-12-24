@@ -2585,3 +2585,7 @@ Consolidação registrada no commit `9eac1629c4d9cdbe8151002dab9f6e5b759dff97`. 
 ## P02 retomada
 
 Fixtures MCP 33/33 e shared check passaram. OKE aponta 17 registros obsoletos; conciliação e gate atual pendentes. Ver GOAL_003_MODULAR_V4/P02_RELATORIO.md.
+
+## P06 retomada
+
+Os oito hashes da reconstrução permanecem iguais. R10 permanece parcial por ausência da lista detalhada e snapshot histórico identificados. Ver GOAL_003_MODULAR_V4/P06_RETOMADA_EVIDENCE.json.

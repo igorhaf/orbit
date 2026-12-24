@@ -1,0 +1,45 @@
+{
+  "head": "f5f75bf0b03796156254d7eb09f1ae951aa57a2e",
+  "source": "Data Doc/GOAL_003_MODULAR_V4/P06_RECONSTRUCAO.json",
+  "groupCount": 29,
+  "hashes": {
+    "forge/app/apps/api/src/workspaces/workspace-branding.ts": {
+      "expected": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98",
+      "observed": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98"
+    },
+    "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts": {
+      "expected": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d",
+      "observed": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d"
+    },
+    "workspace/app/apps/api/src/workspaces/workspace-branding.ts": {
+      "expected": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98",
+      "observed": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98"
+    },
+    "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts": {
+      "expected": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d",
+      "observed": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d"
+    },
+    "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts": {
+      "expected": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98",
+      "observed": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98"
+    },
+    "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts": {
+      "expected": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d",
+      "observed": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d"
+    },
+    "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts": {
+      "expected": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98",
+      "observed": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98"
+    },
+    "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts": {
+      "expected": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d",
+      "observed": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d"
+    }
+  },
+  "historyCommand": "git log --all --format=%h -- Data Doc/GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json",
+  "historyCommits": [
+    "ded17d51"
+  ],
+  "historicalIdentity": "not proven",
+  "reason": "Recibo truncado e hashes do destino histórico ausentes. Igualdade dos arquivos atuais com reconstrução não prova identidade do snapshot histórico."
+}

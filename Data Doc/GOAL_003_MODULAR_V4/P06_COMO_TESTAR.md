@@ -16,9 +16,9 @@ Passos:
 3. Confirmar que o recibo registra truncated=true e não contém hashes do destino.
 
 **Esperado:** Inventário atual completo com decisões de revisão; histórico identificado como incompleto.
-**Observado:** 29 grupos e quatro candidatos reconstruídos; correspondência histórica individual não comprovada.
+**Observado:** 29 grupos na reconstrução, oito hashes atuais iguais aos da reconstrução; destino e lista históricos completos não identificados.
 **Estado:** blocked
-**Evidência:** Data Doc/GOAL_003_MODULAR_V4/P06_RECONSTRUCAO.json
+**Evidência:** Data Doc/GOAL_003_MODULAR_V4/P06_RETOMADA_EVIDENCE.json
 
 ## Bloqueios / como retomar
-- Lista histórica truncada e snapshot de destino sem hashes no recibo. — escopo R10 e dependência P07; retomar quando Localizar lista detalhada e snapshot histórico com identidade verificável; reconciliar os 29 grupos e seus testes.. Evidência: Data Doc/GOAL_003_MODULAR_V4/P06_RECONSTRUCAO.json
+- Lista histórica truncada e snapshot de destino sem hashes no recibo. — escopo R10 e dependência P07; retomar quando Localizar lista detalhada e snapshot histórico com identidade verificável; reconciliar os 29 grupos e seus testes.. Evidência: Data Doc/GOAL_003_MODULAR_V4/P06_RETOMADA_EVIDENCE.json
