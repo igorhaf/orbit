@@ -2690,3 +2690,7 @@ OAM respondeu na janela atual de 24h, porém sem observação OLX; health check 
 ## 2026-12-25 — P15 · revisão global parcial
 
 `shared check` e projeção de diagramas passaram; cobertura reportou 62/67 seções, 104/104 subrequisitos e 22/22 passos com cinco seções parciais e Goal incompleto. Catálogo funcional dev falhou identidade/fingerprint; plano KR encontrou 26 fontes stale/32 grupos. OAM de uma hora não observou recibos entre nove relações instrumentadas. R10 e R20 continuam parciais. Ver `GOAL_003_CONSOLIDADO/P15_EVIDENCE.json` e relatório.
+
+## 2026-12-25 — P16 · fechamento GOAL 001 não aprovado
+
+Consolidação atual: 62/67 seções validadas; §§1, 32, 42, 56 e 57 parciais; 104/104 subrequisitos e 22/22 passos registrados. GOAL 001 permanece ativo/parcial. P07/R11 validado; P06/R10, P14/R20 e P15/R21 preservam condições abertas. Ver `GOAL_003_CONSOLIDADO/P16_RELATORIO.md` e `P16_EVIDENCE.json`.

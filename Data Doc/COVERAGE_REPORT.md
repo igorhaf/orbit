@@ -88279,3 +88279,7 @@ Fonte OAM atual disponível, sem componente/evento OLX na amostra; health check 
 ## P15 consolidado — revisão global parcial (25/12/2026)
 
 Projeções compartilhadas e registry de arquitetura passaram. Catálogo funcional dev diverge; KR contém 26 fontes stale e um grupo indisponível; OAM de uma hora não observou recibos de integração. O verificador reporta 62/67 seções, 104 subrequisitos e 22 passos, mas GOAL 001 permanece aberto. Ver `GOAL_003_CONSOLIDADO/P15_EVIDENCE.json`.
+
+## P16 — decisão de encerramento GOAL 001 (25/12/2026)
+
+A matriz registra 62/67 seções validadas e cinco parciais (§§1, 32, 42, 56, 57). O DoD §56 e saída final §57 não foram satisfeitos. GOAL 001 permanece aberto. Evidência em `GOAL_003_CONSOLIDADO/P16_EVIDENCE.json`.

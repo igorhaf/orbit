@@ -2181,3 +2181,8 @@ Cobertura recalculada pelo comando real `node tools/orbit/architecture/check-goa
 4. Para inspeção de produto, aguardar Goal autorizado com prova funcional automatizada; nesta trilha P não realizar inspeção visual manual nem operações externas.
 
 **Síntese intermediária P16:** matriz válida, 62/67 requisitos principais, 104/104 subrequisitos e 22/22 etapas integradas. §§1, 32 e 42 seguem parciais, portanto §§56 e 57 também permanecem parciais. §52 mantém prova integrada registrada, sem substituir as lacunas dos requisitos individuais. P15 sincronizou a projeção arquitetural; catálogo `dev` divergente, KR stale e OAM sem eventos permanecem limitações documentadas. GOAL 001 não encerrado. Evidências, condições de retomada e referência Git estão no checkpoint e nos artefatos P16.
+
+
+## Revisão P16 do GOAL 003 consolidado — 25/12/2026
+
+A matriz vigente contém 67 requisitos: 62 validados e cinco parciais (§§1, 32, 42, 56 e 57), 104/104 subrequisitos validados e 22/22 passos integrados reportados. §§1, 32 e 42 continuam sem prova integral; §56 não satisfaz o DoD e §57 não pode ser emitido como encerramento. P06/R10, P14/R20 e P15/R21 preservam os bloqueios e as condições de retomada. P07/R11 continua validado. Esta revisão não encerra GOAL 001 nem GOAL 003. Evidências por etapa estão em `Data Doc/GOAL_003_CONSOLIDADO/`.

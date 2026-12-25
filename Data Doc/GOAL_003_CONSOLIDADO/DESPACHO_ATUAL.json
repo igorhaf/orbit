@@ -1,19 +1,19 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "P16",
-  "title": "Consolidar e decidir o encerramento",
-  "file": "goals/GOAL_001_P16_retomada.md",
+  "goal": "G33",
+  "title": "Regressão integrada, automações e evidências finais",
+  "file": "goals/GOAL_003_33_regressao_integrada_automacoes_e_evidencias_finais.md",
   "model": "GPT-6 Luna",
   "model_id": "gpt-6-luna",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "1345e41b529740c1e0495cc7816506df1527c4e5c9a9ac213fdcafe305cea3b0",
+  "contract_sha256": "089d7b8ea6116bb7c8e00cb1892b0f89d6a4b515ae398d9cdccfa0041654b62b",
   "manifest_sha256": "f57fa3eefa25202ae4fce3dfe92a486bfb4bf0010769069d1cbe98da88bfce45",
-  "checkpoint_set_sha256": "8ba55b49c03e4ebd10a0c591e26a37aa767e7d7ce02e02d93a925a0a206504a5",
+  "checkpoint_set_sha256": "8427df970c5c5bc9c40b306f7a791dad88e1c9e529e283a6d331bd0ba53c8f4c",
   "checkpoint_before": null,
-  "completed_goal": "P15",
+  "completed_goal": "P16",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
-  "ticket": "aabf69393812eb7c42d8034fd965245af2aca14c1ff3a642d21996bdf54d1c75"
+  "ticket": "2dd3b72b94a288ffc52f17223b9e24ae8d5630b2a64193cd27f3ddea72a734b9"
 }

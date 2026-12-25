@@ -1,0 +1,122 @@
+{
+  "goal": "P16",
+  "status": "parcial",
+  "model": "GPT-6 Luna",
+  "model_id": "gpt-6-luna",
+  "effort": "High",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "4940292f86ea598b143b391bdba978b4d6ed9057",
+      "environment": "main"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "R23",
+      "status": "pass",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
+      "reason": "Matriz e síntese consolidadas; histórico preservado, checkpoints parciais vinculados."
+    },
+    {
+      "id": "R24",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
+      "reason": "§56 permanece parcial por §§1, 32 e 42; §57 não é saída final."
+    }
+  ],
+  "files": [
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_COMO_TESTAR.md",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md"
+  ],
+  "blockers": [
+    {
+      "cause": "§§1, 32 e 42 ainda não têm evidência integral; §56/§57 dependem desses critérios.",
+      "scope": "Encerramento GOAL 001 e respectiva saída final; não impede Goals independentes do GOAL 003.",
+      "resume_condition": "Resolver os requisitos pelos Goals autorizados, revalidar a matriz real e recalcular §56/§57.",
+      "kind": "dependency",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json"
+    },
+    {
+      "cause": "Catálogo funcional dev, fontes KR stale e telemetria sem receipts seguem pendentes conforme P15.",
+      "scope": "R21 e governança/evidência integrada.",
+      "resume_condition": "Reconciliar cada fonte pelo owner e obter telemetria correlacionada atual.",
+      "kind": "local",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json"
+    }
+  ],
+  "next": "G01",
+  "branch_release": null,
+  "usage": {
+    "type": "unavailable",
+    "source": "Medição de uso do provider indisponível."
+  },
+  "revision": "goal003-consolidado-1",
+  "contract_sha256": "1345e41b529740c1e0495cc7816506df1527c4e5c9a9ac213fdcafe305cea3b0",
+  "input_fingerprint": "f8d20acc7daa8be8e46c3c1eece2afe35c2ffc2ca6aaeaecc4c3e2ea30c69f90",
+  "reused_from": [
+    "P06/P07/P14/P15 consolidados e matriz vigente; sem repetir auditorias de produto."
+  ],
+  "verification": [
+    {
+      "title": "R23 — conferir matriz, checkpoints e síntese",
+      "mode": "cli",
+      "location": "Raiz do monorepo; GOAL_001_COVERAGE_MATRIX.json e checkpoints consolidados",
+      "preconditions": [
+        "Python 3",
+        "Matriz atualizada e arquivos P06/P07/P14/P15 presentes"
+      ],
+      "steps": [
+        "Executar python3 tools/orbit/architecture/check-goal-coverage.mjs --live-bindings.",
+        "Conferir 67 requisitos e estados, 104 subrequisitos e 22 passos na saída e matriz.",
+        "Conferir entradas P06/P07/P14/P15 e P16 em consolidadoRetomadas sem alterar recibos arquivados."
+      ],
+      "expected": "Consolidar os estados reais e manter parciais e vínculos de evidência.",
+      "observed": "62/67 validados, cinco parciais, 104/104 subrequisitos e 22/22 passos; entrada P15 única; P07 validado; P06/P14/P15 parciais.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
+      "criteria": [
+        "R23"
+      ]
+    },
+    {
+      "title": "R24 — decisão de encerramento e síntese",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md",
+      "preconditions": [
+        "Conferir estados das seções 1, 32, 42, 56 e 57 na matriz atual"
+      ],
+      "steps": [
+        "Verificar estado PARCIAL de §§1, 32 e 42.",
+        "Verificar que §56 e §57 continuam parciais e que relatório não declara fechamento.",
+        "Contar a síntese executiva e conferir condições de retomada."
+      ],
+      "expected": "Não encerrar GOAL 001 enquanto critérios essenciais estiverem parciais.",
+      "observed": "GOAL 001 explicitamente ativo/parcial; §§1, 32, 42, 56 e 57 parciais.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
+      "criteria": [
+        "R24"
+      ]
+    }
+  ]
+}

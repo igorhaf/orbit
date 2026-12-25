@@ -1889,7 +1889,7 @@
         "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P15_EVIDENCE.json",
         "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P16_EVIDENCE.json"
       ],
-      "remaining": "Critérios e impedimentos conferidos em P16, mas §§1, 32 e 42 ainda não têm prova integral; GOAL 001 permanece ativo/parcial.",
+      "remaining": "P16 confirmou que §§1, 32 e 42 continuam parciais; GOAL 001 permanece ativo/parcial.",
       "components": []
     },
     {
@@ -1901,7 +1901,7 @@
         "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
         "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P16_EVIDENCE.json"
       ],
-      "remaining": "A síntese P16 é intermediária. Emitir saída de encerramento somente depois de demonstrar os critérios essenciais de §56.",
+      "remaining": "Síntese de P16 é intermediária; saída final depende de critérios essenciais de §56.",
       "components": []
     }
   ],
@@ -4094,20 +4094,20 @@
         "updatedAt": "2026-12-25T04:39:30.520110+00:00"
       },
       {
-        "goal": "P15",
+        "goal": "P16",
         "revision": "goal003-consolidado-1",
         "status": "PARCIAL",
         "criteria": [
-          "R21",
-          "R22"
+          "R23",
+          "R24"
         ],
-        "scope": "shared check e projeções passam; catálogo dev diverge; 26 fontes KR stale; OAM sem recibos de relações no intervalo.",
+        "scope": "Matriz consolidada e reavaliada; §56 e §57 permanecem parciais por §§1, 32 e 42.",
         "evidence": [
-          "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
-          "Data Doc/GOAL_003_CONSOLIDADO/P15_RELATORIO.md"
+          "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
+          "Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md"
         ],
-        "remaining": "Reconciliar catálogo e KR por owners e obter telemetria correlacionada; GOAL 001 continua aberto.",
-        "updatedAt": "2026-12-25T04:40:04.607678+00:00"
+        "remaining": "Provar §§1, 32 e 42 pelos Goals/evidências autorizados; depois recalcular §56 e decidir §57.",
+        "updatedAt": "2026-12-25T04:41:47.468055+00:00"
       }
     ]
   }

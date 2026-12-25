@@ -1,0 +1,11 @@
+{
+  "goal":"P16",
+  "result":"parcial",
+  "baseline":"4940292f86ea598b143b391bdba978b4d6ed9057",
+  "matrix":{"sections":67,"validated":62,"partial":5,"partialIds":["1","32","42","56","57"],"subRequirements":104,"validatedSubRequirements":104,"integratedSteps":22,"validatedIntegratedSteps":22},
+  "stepStatus":{"P06":"parcial/R10","P07":"validado/R11","P14":"parcial/R20","P15":"parcial/R21-R22"},
+  "decision":"GOAL 001 remains active/partial. Sections 1, 32 and 42 lack complete applicable proof; §56 DoD remains partial and §57 is not a final closure statement.",
+  "resumeConditions":["Prove §1 mission-wide integrated flow under current evidence and applicable gates.","Resolve §32 semantic/dynamic Diff Analyzer effects, historical R10 correspondence and remaining runtime/promotion evidence.","Resolve §42 operational telemetry gaps, provider/session proof and listed resource/retention uncertainties."],
+  "evidence":"Current GOAL_001_COVERAGE_MATRIX.json and P06/P07/P14/P15 consolidated checkpoints; archived P16 evidence confirms prior partial state.",
+  "history":"P15 duplicate identical consolidated entry from same resumed turn removed; one authoritative P15 entry retained. No historical receipts were modified."
+}

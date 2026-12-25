@@ -2600,3 +2600,7 @@ OAM agregado disponível não substitui evento por integração. Ausência de ob
 ### P15 consolidado — estado da revisão global
 
 A projeção de 25 fluxos e cinco pacotes compartilhados está alinhada no corte P15. Isso não valida catálogo funcional: dev divergiu em identidade/fingerprint. O plano KR mostra 26 fontes stale e uma indisponível; OAM de uma hora não observou receipts de relação. Preservar essas pendências conforme `GOAL_003_CONSOLIDADO/P15_EVIDENCE.json`.
+
+### P16 consolidado — decisão sobre GOAL 001
+
+A validação de 104 subrequisitos e 22 passos não fecha o objetivo enquanto §§1, 32 e 42 estiverem parciais. §56 e §57 seguem parciais; não anunciar encerramento. Consultar `GOAL_003_CONSOLIDADO/P16_EVIDENCE.json`.
