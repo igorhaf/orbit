@@ -2620,3 +2620,7 @@ O handoff GOAL 004 consolidado está em `GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.m
 ### G03 resumed
 
 G03 incremental inventory revalidated. Missing OAM/deployment is kept unknown. Evidence in G03_REVALIDATION.json.
+
+### P06 — revalidação
+
+29 grupos e quatro candidatos recontados. Oito arquivos conservam seus hashes. R10 permanece parcial devido à ausência de prova da correspondência histórica e dos vínculos por símbolo. Consulte GOAL_003_CONSOLIDADO/P06_REVALIDACAO.json.

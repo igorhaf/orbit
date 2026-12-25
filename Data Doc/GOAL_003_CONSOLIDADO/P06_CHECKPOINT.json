@@ -8,12 +8,13 @@
   "baseline": [
     {
       "repository": "orbit",
-      "commit": "19a62d6667ae5e25bf84a3b01db804601b57ad84",
+      "commit": "3743dbf455a4a3376e6f9ed30c0e8d56b1ba7d4e",
       "environment": "main"
     }
   ],
   "report": "Data Doc/GOAL_003_CONSOLIDADO/P06_RELATORIO.md",
   "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_REVALIDACAO.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P06_EVIDENCE.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P06_GRUPOS_RASTREIO.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P06_GRUPOS_PRELIMINAR.md",
@@ -25,7 +26,7 @@
       "status": "blocked",
       "type": "static",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P06_EVIDENCE.json",
-      "reason": "Captura histórica truncada, hash divergente e vínculos por símbolo não comprovados."
+      "reason": "29 grupos e quatro candidatos, oito arquivos inalterados; hash histórico divergente e bindings por símbolo sem comprovação."
     }
   ],
   "files": [
@@ -39,7 +40,8 @@
     "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
     "Data Doc/PROGRESS.md",
     "Data Doc/COVERAGE_REPORT.md",
-    "Data Doc/ORBITA_KNOWLEDGE_BASE.md"
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_REVALIDACAO.json"
   ],
   "blockers": [
     {
@@ -58,7 +60,7 @@
   },
   "revision": "goal003-consolidado-1",
   "contract_sha256": "986270a18661907750d2722465c0dd1e8ffe803fdd85243bed3a388328ae11d3",
-  "input_fingerprint": "21f1846918b1640dc608753564003afd4983eaf95fe272d66c706a07ad6337a7",
+  "input_fingerprint": "dbff0e1a8a45c3a89cc499774438e7fb55202efc669e8a05972cd49e3cea21c8",
   "reused_from": [
     "P06_RECONSTRUCAO, P06_HASH_HISTORICO, P06_TESTES_RUNTIME e checkpoint arquivados; P07/R11 validado."
   ],
@@ -76,9 +78,9 @@
         "Comparar os hashes históricos em P06_HASH_HISTORICO.json e manter a pendência caso divirjam."
       ],
       "expected": "29 grupos e quatro candidatos com fontes, revisão e lacunas; identidade histórica não comprovada é mantida como pendente.",
-      "observed": "29 IDs únicos e quatro candidatos, todos com avaliação individual; hash histórico divergente e cobertura histórica por símbolo ausente.",
+      "observed": "29 IDs únicos, quatro candidatos, oito hashes atuais iguais ao histórico. Identidade histórica e cobertura por símbolo ainda não comprovadas.",
       "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P06_EVIDENCE.json",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P06_REVALIDACAO.json",
       "criteria": [
         "R10"
       ]

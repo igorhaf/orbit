@@ -7,3 +7,7 @@ A fonte histórica detalhada está truncada; o hash de referência reproduzido d
 Os oito arquivos do recorte reconstruído coincidem com os hashes registrados; cinco recibos coincidem com o índice arquivado. Os testes fonte e compilado de Workspace, Rumo e Gastro correspondem aos hashes dos recibos. Nove testes por runtime foram registrados anteriormente em builds compilados; não há prova de todos os inputs transitivos do build, logo não são apresentados como teste atual dos 29 grupos. Não foi feita inspeção visual, execução de serviço, DNS real ou alteração de código de produto. P07/R11 permanece validado; §32 e R10 permanecem parciais.
 
 Os artefatos de P06 foram gerados em `Data Doc/GOAL_003_CONSOLIDADO/`; a matriz, progresso, base de conhecimento e cobertura foram complementados sem apagar histórico. O roteiro de conferência é gerado por `dispatch.py finish`. Git: base `19a62d66`, publicação da documentação após finish conforme Principal. Não há release ou promoção operacional.
+
+## Revalidação
+
+No HEAD 3743dbf455a4a3376e6f9ed30c0e8d56b1ba7d4e, recontados 29 grupos e quatro candidatos, com oito arquivos do recorte inalterados por SHA-256. A identidade histórica continua indeterminada e R10 permanece parcial. Nenhum teste de runtime foi repetido nesta retomada. Evidência em P06_REVALIDACAO.json.

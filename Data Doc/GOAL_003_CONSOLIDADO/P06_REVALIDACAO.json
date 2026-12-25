@@ -1,0 +1,52 @@
+{
+  "baseline": "3743dbf455a4a3376e6f9ed30c0e8d56b1ba7d4e",
+  "trace_sha256": "21f1846918b1640dc608753564003afd4983eaf95fe272d66c706a07ad6337a7",
+  "group_count": 29,
+  "candidate_count": 4,
+  "files": [
+    {
+      "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+      "historical_sha256": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98",
+      "current_sha256": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98"
+    },
+    {
+      "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+      "historical_sha256": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d",
+      "current_sha256": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d"
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+      "historical_sha256": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98",
+      "current_sha256": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98"
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+      "historical_sha256": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d",
+      "current_sha256": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+      "historical_sha256": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98",
+      "current_sha256": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98"
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+      "historical_sha256": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d",
+      "current_sha256": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d"
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+      "historical_sha256": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98",
+      "current_sha256": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98"
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+      "historical_sha256": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d",
+      "current_sha256": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d"
+    }
+  ],
+  "changed_count": 0,
+  "historical_correspondence": "indeterminada",
+  "runtime_tests": "não executados nesta retomada",
+  "limitations": "Hash histórico divergente e bindings/testes por símbolo ainda não comprovados."
+}

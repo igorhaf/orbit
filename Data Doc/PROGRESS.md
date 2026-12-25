@@ -2719,3 +2719,7 @@ OAM respondeu sem evento de componente OLX; preflight Rumo permanece BLOCK/NOT_V
 ### P16 decisão de cobertura
 
 Cobertura atual não autoriza fechar GOAL 001. Cinco seções seguem parciais; GOAL 003 continua e deve avançar pelos Goals independentes.
+
+### P06 — revalidação
+
+29 grupos e quatro candidatos recontados. Oito arquivos conservam seus hashes. R10 permanece parcial devido à ausência de prova da correspondência histórica e dos vínculos por símbolo. Consulte GOAL_003_CONSOLIDADO/P06_REVALIDACAO.json.

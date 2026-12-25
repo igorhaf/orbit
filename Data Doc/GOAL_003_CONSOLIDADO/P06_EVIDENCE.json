@@ -21,5 +21,12 @@
     "Identidade exata dos grupos históricos indeterminada; hash da reconstrução diverge.",
     "Vínculos de origem históricos e cobertura por símbolo não estão comprovados.",
     "R10 permanece parcial; não prova implantação."
-  ]
+  ],
+  "revalidation": {
+    "file": "Data Doc/GOAL_003_CONSOLIDADO/P06_REVALIDACAO.json",
+    "baseline": "3743dbf455a4a3376e6f9ed30c0e8d56b1ba7d4e",
+    "groups": 29,
+    "candidates": 4,
+    "changed_files": 0
+  }
 }
