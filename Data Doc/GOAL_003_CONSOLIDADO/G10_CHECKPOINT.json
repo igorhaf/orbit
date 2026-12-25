@@ -1,0 +1,210 @@
+{
+  "goal": "G10",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "High",
+  "speed": "Standard",
+  "revision": "goal003-consolidado-1",
+  "contract_sha256": "e0582548fff6ad19b791b56b17cc4a7bf0613634c0d7da1a198a8c961a024f7c",
+  "status": "validado",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "e5bc844b0cbacc7b5c3fed942ae83d87a766ca38",
+      "environment": "main · DEV local isolado"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G10_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G10_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G05_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "T03",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G10_EVIDENCE.json",
+      "reason": "Card 1 e recibo reconciled. Três alvos em c9a031807a17. Versão 1.0.1, commit 09501dfa3d3e, 9 verificações em quatro consumidores. Forge e Workspace saudáveis, escopo candidato, artefato 06f7535f82006d7b preservado na réplica. A geração ociosa foi preparada."
+    },
+    {
+      "id": "T04",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G10_EVIDENCE.json",
+      "reason": "Workspace DEV dirty, Forge e Core behind. Ocupação detectada à parte. Rascunho preservado. Grupo retido em c9a031807a17, nova composição em 09501dfa3d3e. Bloqueio e retomada aprovados."
+    },
+    {
+      "id": "T06",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G10_EVIDENCE.json",
+      "reason": "SQLSTATE 22012, perda da confirmação e erro de saúde compensados. Uma interrupção recuperada. Quatro reversões registradas em 26 eventos. Seis backups com restauração verificada. Seis recusas de admissão. LKG c9a031807a17 e expansão compatível preservados."
+    }
+  ],
+  "files": [
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G10_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G10_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G10_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G10_RELATORIO.md",
+    "Data Doc/PROGRESS.md",
+    "docs/acceleration/evolution.md",
+    "tools/orbit/architecture/component-metadata.mjs",
+    "tools/orbit/cli.mjs",
+    "tools/orbit/evolution-engineering.mjs",
+    "tools/orbit/evolution-laboratory.mjs",
+    "tools/orbit/evolution-runtime.mjs",
+    "tools/orbit/evolution.mjs",
+    "tools/orbit/evolution.test.mjs",
+    "tools/orbit/generation-baseline.mjs",
+    "tools/orbit/generation-release.mjs",
+    "tools/orbit/generation-store.mjs",
+    "workspace/app/apps/web/public/architecture-registry.json"
+  ],
+  "blockers": [],
+  "next": "G11",
+  "branch_release": {
+    "branch": "feature/G10",
+    "base": "e5bc844b0cbacc7b5c3fed942ae83d87a766ca38",
+    "release": null,
+    "note": "Candidato DEV sobre main. Tags e manifest de laboratório em repositório descartável. Promoção global reservada ao GRG."
+  },
+  "input_fingerprint": "46af33a37874edb4d425e0195b4873cb71ccab2825512472cf6c5a84fc7fb582",
+  "reused_from": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G05_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json"
+  ],
+  "verification": [
+    {
+      "title": "T03 · Conferir o ambiente conhecido",
+      "location": "nice -n 15 timeout 145s node --max-old-space-size=640 tools/orbit/cli.mjs evolution inspect --directory ../orbit-g02-candidate",
+      "mode": "cli",
+      "preconditions": [
+        "Na raiz do checkout DEV, Node 22 com dependências de desenvolvimento do Forge instaladas e Git disponível.",
+        "Para reproduzir a comparação de G02, conservar ../orbit-g02-candidate com as refs originais. O comando sem diretório permite verificar o plano sem essa comparação."
+      ],
+      "steps": [
+        "Executar a inspeção na raiz DEV com o candidato irmão de G02 já existente. Na ausência do candidato executar node tools/orbit/cli.mjs evolution inspect e conferir apenas o plano e a origem.",
+        "Comparar head, current.hash, current.differences, observations e comparison. Ler baseline.reason e as duas autoridades.",
+        "Consultar versão e hash de cada runtime em current.runtimes. Verificar a integridade dos pacotes em current.sharedPackages."
+      ],
+      "expected": "O inventário distingue alterações do checkout e ausência de prova global. Cada árvore preserva seus arquivos, referência e autoridade. Uma composição incerta retém a solicitação.",
+      "observed": "21 alvos. Referência 3ca8afea4030. Cinco grupos divergentes e zero inconsistências internas atuais. Origem unproven, baseline nula, promoção desativada.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G10_EVIDENCE.json",
+      "criteria": [
+        "T03"
+      ]
+    },
+    {
+      "title": "T03 · Desenvolver na geração isolada e identificar o candidato",
+      "location": "nice -n 15 timeout 145s node --max-old-space-size=640 tools/orbit/cli.mjs evolution demo",
+      "mode": "cli",
+      "preconditions": [
+        "Na raiz do checkout DEV, Node 22 com dependências de desenvolvimento do Forge instaladas e Git disponível.",
+        "PostgreSQL 16 nativo com ORBIT_TEST_PG16_BIN apontado à instalação verificada, usuário sem privilégio de root, Git local e espaço para diretórios descartáveis. A fixture dá preferência exclusiva a socket Unix privado.",
+        "A suíte usa binários nativos initdb, postgres, pg_ctl, pg_dump e pg_restore. Executar em série. O banco é privado da fixture."
+      ],
+      "steps": [
+        "Executar uma vez e guardar a saída da CLI. Reutilizar o mesmo JSON nos demais critérios. Conferir workspace, baseline, observed e development.targets.",
+        "Comparar o hash de partida dos três alvos. Ler candidate.files, checks, context, gate e service. Conferir a revisão em workspace.revision. Conferir o vínculo pelo digest em evidence.inputs.",
+        "Comparar commit, artifact, tag, manifest e migrationDigest em homolog e replica. Conferir evidence.status, next.revision, next.verified e next.idle."
+      ],
+      "expected": "Demanda versionada, integração Core e consumidores verificados, origem reconciliada por duas assinaturas. Mesmos bits saudáveis nos dois destinos locais, ponteiro DEV ocioso sucessor e recibo consolidado.",
+      "observed": "Card 1 e recibo reconciled. Três alvos em c9a031807a17. Versão 1.0.1, commit 09501dfa3d3e, 9 verificações em quatro consumidores. Forge e Workspace saudáveis, escopo candidato, artefato 06f7535f82006d7b preservado na réplica. A geração ociosa foi preparada.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G10_EVIDENCE.json",
+      "criteria": [
+        "T03"
+      ]
+    },
+    {
+      "title": "T04 · Comparar ocupação, rascunhos e histórico Git",
+      "location": "nice -n 15 timeout 145s node --max-old-space-size=640 tools/orbit/cli.mjs evolution demo",
+      "mode": "cli",
+      "preconditions": [
+        "Na raiz do checkout DEV, Node 22 com dependências de desenvolvimento do Forge instaladas e Git disponível.",
+        "PostgreSQL 16 nativo com ORBIT_TEST_PG16_BIN apontado à instalação verificada, usuário sem privilégio de root, Git local e espaço para diretórios descartáveis. A fixture dá preferência exclusiva a socket Unix privado.",
+        "A suíte usa binários nativos initdb, postgres, pg_ctl, pg_dump e pg_restore. Executar em série. O banco é privado da fixture."
+      ],
+      "steps": [
+        "Examinar conflicts.conflicts e conflicts.lease no JSON do ensaio. Verificar que os registros têm ações de preservação.",
+        "Conferir conflicts.preserved, next.previous, next.pending, next.eligible e next.observations. Comparar as origens, o trabalho sujo e as duas árvores atrasadas.",
+        "Usar a suíte serial do roteiro para conferir contenção entre conexões, interrupção, recusa da autorização vencida e avanço por sucessor."
+      ],
+      "expected": "O trabalho concorrente permanece no local de origem. O gestor mantém o grupo ocupado, indica a conciliação e prepara a nova origem apenas no grupo ocioso.",
+      "observed": "Workspace DEV dirty, Forge e Core behind. Ocupação detectada à parte. Rascunho preservado. Grupo retido em c9a031807a17, nova composição em 09501dfa3d3e. Bloqueio e retomada aprovados.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G10_EVIDENCE.json",
+      "criteria": [
+        "T04"
+      ]
+    },
+    {
+      "title": "T06 · Recuperar a versão saudável e preservar os dados",
+      "location": "nice -n 15 timeout 145s node --max-old-space-size=640 tools/orbit/cli.mjs evolution demo",
+      "mode": "cli",
+      "preconditions": [
+        "Na raiz do checkout DEV, Node 22 com dependências de desenvolvimento do Forge instaladas e Git disponível.",
+        "PostgreSQL 16 nativo com ORBIT_TEST_PG16_BIN apontado à instalação verificada, usuário sem privilégio de root, Git local e espaço para diretórios descartáveis. A fixture dá preferência exclusiva a socket Unix privado.",
+        "A suíte usa binários nativos initdb, postgres, pg_ctl, pg_dump e pg_restore. Executar em série. O banco é privado da fixture."
+      ],
+      "steps": [
+        "Em history conferir a ordem de intent com backupVerified, migrated, switched, verified e healthy. Comparar os seis itens em refused.",
+        "Localizar os erros em failures, o commit anterior restaurado, healthy, data.action e automaticRestore. Verificar ausência de healthy para cada tentativa falha.",
+        "Ler recovery e os dois recibos saudáveis finais. Conferir o mesmo hash da imagem, a revisão das duas sondas e a estratégia de dados em migration."
+      ],
+      "expected": "A transação SQL falha de forma segura. Perda da confirmação e smoke negativo retornam à geração saudável. A interrupção exige recuperação e o replay é idempotente. O aceite final pertence às novas tentativas.",
+      "observed": "SQLSTATE 22012, perda da confirmação e erro de saúde compensados. Uma interrupção recuperada. Quatro reversões registradas em 26 eventos. Seis backups com restauração verificada. Seis recusas de admissão. LKG c9a031807a17 e expansão compatível preservados.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G10_EVIDENCE.json",
+      "criteria": [
+        "T06"
+      ]
+    },
+    {
+      "title": "T04 · Tentar avanços conflitantes sem tocar o repositório do operador",
+      "location": "nice -n 16 timeout 145s node --max-old-space-size=710 --test --test-concurrency=1 --test-reporter=tap tools/orbit/evolution.test.mjs",
+      "mode": "fixture",
+      "preconditions": [
+        "Na raiz do checkout DEV, Node 22 com dependências de desenvolvimento do Forge instaladas e Git disponível.",
+        "PostgreSQL 16 nativo com ORBIT_TEST_PG16_BIN apontado à instalação verificada, usuário sem privilégio de root, Git local e espaço para diretórios descartáveis. A fixture dá preferência exclusiva a socket Unix privado."
+      ],
+      "steps": [
+        "Rodar a suíte com o mesmo ambiente PostgreSQL 16 do ensaio. Conferir o resumo TAP e os três casos T04.",
+        "Acompanhar a interrupção com trava ocupada e a tentativa com prova nula. Comparar a retomada com a origem imutável e a repetição.",
+        "Conferir a preservação do índice e do commit adiantado, o bloqueio de divergência, a aprovação expirada e a sequência regressiva."
+      ],
+      "expected": "Processos concorrentes não conseguem publicar gerações conflitantes. O conflito mantém a árvore e o índice no lugar. Um sucessor válido avança o ponteiro de modo idempotente.",
+      "observed": "Seis casos passaram, incluindo três de T04, zero omissões. O ponteiro resistiu à interrupção e à expiração do aval e passou à sequência 2 com a origem anterior preservada.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G10_EVIDENCE.json",
+      "criteria": [
+        "T04"
+      ]
+    }
+  ],
+  "usage": {
+    "type": "unavailable",
+    "source": "Sem recibo de créditos do provedor. Métricas dos processos DEV e dos cenários sintéticos registradas no JSON."
+  }
+}

@@ -88332,3 +88332,7 @@ Forge preservou 70 plugins e o hash do catálogo com 110 leituras a menos. Na fi
 ## G09 · UCS, schemas, outbox e consistência entre fontes
 
 T15 e T18 validados em DEV isolado. A recuperação manteve um Card, um commit e uma tag na revisão reenviada. 17 schemas, 10 consumidores e dois compiladores de produto. Na amostra, o contexto passou de 21584 para 8695 bytes. Incremental com recibo de 2293 bytes. T15 aprovado em laboratório SQL/Git/OKE. T18 aprovado em dois compiladores e dez perfis. O teste com provedor híbrido real e a topologia externa continuam sujeitos a seus requisitos. [Relatório](GOAL_003_CONSOLIDADO/G09_RELATORIO.md) · [Checkpoint](GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json) · [Roteiro](GOAL_003_CONSOLIDADO/G09_COMO_TESTAR.md) · [Evidência](GOAL_003_CONSOLIDADO/G09_EVIDENCE.json)
+
+## G10 · Baseline, SEE e autoevolução isolada
+
+T03, T04 e T06 passaram em DEV isolado. A geração estável verificou quatro consumidores e o mesmo artefato chegou aos dois destinos de laboratório. O sincronizador preservou o trabalho concorrente. Três falhas e uma interrupção recuperaram a versão saudável. T03 verificou a geração isolada, T04 preservou as edições e T06 comprovou a recuperação. A versão de serviço requer evidência atual e autorização global. [Relatório](GOAL_003_CONSOLIDADO/G10_RELATORIO.md) · [Checkpoint](GOAL_003_CONSOLIDADO/G10_CHECKPOINT.json) · [Roteiro](GOAL_003_CONSOLIDADO/G10_COMO_TESTAR.md) · [Evidência](GOAL_003_CONSOLIDADO/G10_EVIDENCE.json)

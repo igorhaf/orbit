@@ -1,19 +1,19 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "G10",
-  "title": "Baseline, SEE e autoevolução isolada",
-  "file": "goals/GOAL_003_10_baseline_see_e_autoevolucao_isolada.md",
+  "goal": "G11",
+  "title": "CONTROL supervisor e BIOS visual independente",
+  "file": "goals/GOAL_003_11_control_supervisor_e_bios_visual_independente.md",
   "model": "GPT-6.2 Sol",
   "model_id": "gpt-6.2-sol",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "e0582548fff6ad19b791b56b17cc4a7bf0613634c0d7da1a198a8c961a024f7c",
+  "contract_sha256": "9283000f3fbfe8683c311a3d48e73b5d4e77baef7836adfd973213ea53d0435c",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "ddb0a89533e74851720035c4d2a281850d9b510eadf21061dad420a44542b18e",
+  "checkpoint_set_sha256": "fea1282758aab82b475d06f195f22457fa1c950965adab0cbc6fc2fc2105cb0d",
   "checkpoint_before": null,
-  "completed_goal": "G09",
+  "completed_goal": "G10",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
-  "ticket": "c5f225ed3f13ed64a5e0ba5340f88f318b1bc11d033234281f06a0f943a2ed73"
+  "ticket": "084b088d220cff7dfa4ae6fe040e0023cab88279c543375ea9364547dc40d573"
 }
