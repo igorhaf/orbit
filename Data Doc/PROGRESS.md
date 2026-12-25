@@ -2702,3 +2702,7 @@ Checks estruturais, plano serial, projeções e pacotes compartilhados passaram.
 ### G34 consolidado — revisão parcial
 
 107 testes focais passaram em série. G33 ainda precisa da matriz completa por runtime. [Relatório e condições de retomada](GOAL_003_CONSOLIDADO/G34_RELATORIO.md).
+
+### GOAL 003 G35 — consolidado parcial
+
+Criados o ledger de critérios, relatório técnico e resumo executivo GOAL 004 consolidado. O ledger registra somente checkpoints atuais da pasta consolidada e deixa etapas sem checkpoint como não iniciadas. A validação estrutural não fecha os fluxos globais. Consulte `GOAL_003_CONSOLIDADO/G35_RELATORIO.md` e `GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md`.

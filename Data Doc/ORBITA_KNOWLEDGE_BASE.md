@@ -2612,3 +2612,7 @@ O runner determinístico executa tooling/core/products serialmente. A suíte too
 ### G34 consolidado — revisão parcial
 
 Para regressão em DEV, conferir o npm também nos diretórios .bin ancestrais e usar dependências do lock em cópia limpa. PG16 privado validou R16, R17 e R19. [Relatório e condições de retomada](GOAL_003_CONSOLIDADO/G34_RELATORIO.md).
+
+### Consolidação GOAL 004
+
+O handoff GOAL 004 consolidado está em `GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md` e `GOAL_004_CONSOLIDADO_RELATORIO_TECNICO.md`. `GOAL_004_REPORT.md` continua sendo o relatório histórico de Cards e não foi substituído. Ledger G35 em `GOAL_003_CONSOLIDADO/G35_REQUIREMENTS_EVIDENCE.json`.

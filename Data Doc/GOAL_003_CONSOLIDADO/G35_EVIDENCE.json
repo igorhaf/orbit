@@ -1,0 +1,59 @@
+{
+  "baseline": "701dd67105162b36645f56182d6e04baae5150f3",
+  "inputs": {
+    "roadmap/manifest.json": "f57fa3eefa25202ae4fce3dfe92a486bfb4bf0010769069d1cbe98da88bfce45",
+    "roadmap/checkpoint.schema.json": "b8b69406a3ec8fcbf46fbe45192047975952ee578de9acc85e267df4e2f55afd",
+    "GOAL_003_PRINCIPAL.md": "fd6ac19c676c4971bc57d3cc77be55bf7b2a3ffc705223934b48ee81725aa436",
+    "goals/GOAL_003_35_consolidacao_final_relatorios_goal_004_e_handoff.md": "9fa5b1b46e9349480ca7d99eb9b18b76b7a5c1a606ee99015c9147a2b3d90849",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json": "c5e8c33555bb01b49fb17e4811a72cabbc48fafa54e4370acd62081fc6b37d74",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json": "c54afbb93a6a2f07e9796f97d5b09f130c4cd2f91d8108dc0fea704a7f69120c",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md": "6a5099ad48c7aa59343fe73f2f44801f75491214495d14b0458c1472a431838f",
+    "Data Doc/GOAL_003_CONSOLIDADO/G35_REQUIREMENTS_EVIDENCE.json": "674a1efd3e77160e0d07121b8e83caf735cf3e1140e8e5158b7eb1b594b3b6a9",
+    "Data Doc/GOAL_004_CONSOLIDADO_RELATORIO_TECNICO.md": "501b5cb8bfd37905264a1bbe4b944f9ec554f70a1a4fb42fc411faf454108ce2",
+    "Data Doc/GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md": "09a648c103c9ed531814a93b10c96193b25df2b0cf2650042c5acc40618c6b26"
+  },
+  "validation": [
+    "roadmap validate",
+    "bootstrap check"
+  ],
+  "tests": {
+    "T01": [
+      "partial",
+      "fixture",
+      "Amostragem consolidada disponível, sem regressão completa.",
+      "Matriz comparativa integral dos runtimes."
+    ],
+    "T36": [
+      "blocked",
+      "not_run",
+      "Fluxo único até baseline não comprovado.",
+      "Executar Goals proprietários e coletar evidência integrada."
+    ],
+    "T37": [
+      "partial",
+      "fixture",
+      "G34 focal passou; matriz completa G33 segue parcial.",
+      "Completar regressão por runtime com ferramentas e ambientes válidos."
+    ],
+    "T38": [
+      "partial",
+      "static",
+      "Validadores e agregação JSON determinísticos passaram; reprodução de todos artefatos e economia mensurada não comprovadas.",
+      "Verificar regeneração integral e medir retrabalho equivalente."
+    ],
+    "R23": [
+      "partial",
+      "static",
+      "Inventário inclui checkpoints e critérios com referências, sem auditoria operacional global.",
+      "Reconciliar 111 critérios com evidência vigente e escopo próprio."
+    ],
+    "R24": [
+      "partial",
+      "static",
+      "Handoff consolidado e relatórios anteriores preservados. O programa tem Goals não iniciados/parciais.",
+      "Completar dependências aplicáveis e revisar a cobertura final."
+    ]
+  },
+  "ledger": "Data Doc/GOAL_003_CONSOLIDADO/G35_REQUIREMENTS_EVIDENCE.json",
+  "claims": "Apenas estados declarados e evidências linkadas; sem validação global."
+}

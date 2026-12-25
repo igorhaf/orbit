@@ -1,0 +1,2650 @@
+{
+  "schemaVersion": 1,
+  "program": "GOAL 003 consolidado / handoff GOAL 004",
+  "revision": "goal003-consolidado-1",
+  "baseline": "701dd67105162b36645f56182d6e04baae5150f3",
+  "sourceHashes": {
+    "roadmap/manifest.json": "f57fa3eefa25202ae4fce3dfe92a486bfb4bf0010769069d1cbe98da88bfce45",
+    "roadmap/checkpoint.schema.json": "b8b69406a3ec8fcbf46fbe45192047975952ee578de9acc85e267df4e2f55afd",
+    "GOAL_003_PRINCIPAL.md": "fd6ac19c676c4971bc57d3cc77be55bf7b2a3ffc705223934b48ee81725aa436",
+    "goals/GOAL_003_35_consolidacao_final_relatorios_goal_004_e_handoff.md": "9fa5b1b46e9349480ca7d99eb9b18b76b7a5c1a606ee99015c9147a2b3d90849",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json": "c5e8c33555bb01b49fb17e4811a72cabbc48fafa54e4370acd62081fc6b37d74",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json": "c54afbb93a6a2f07e9796f97d5b09f130c4cd2f91d8108dc0fea704a7f69120c",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md": "6a5099ad48c7aa59343fe73f2f44801f75491214495d14b0458c1472a431838f",
+    "Data Doc/GOAL_004_V4_RELATORIO_TECNICO.md": "456bb6f667a62458c5888bacccd931ae6d3c5f91b1ac2cbf06827653739d66d8",
+    "Data Doc/GOAL_004_V4_RESUMO_EXECUTIVO.md": "c9f5987c1aeb572f126112fd03bc31d1fd62009d8df5a7a5bb87acabd21c76bc",
+    "Data Doc/GOAL_004_REPORT.md": "644be8a6cc9ade083bc0b6c460e1ab044e852b76cae76ea8f4dcf1557c7dfd69"
+  },
+  "totals": {
+    "nao_iniciado": 44,
+    "parcial": 7,
+    "validado": 1
+  },
+  "goals": [
+    {
+      "id": "B00",
+      "title": "Preparar, reparar e validar o pacote completo e a continuidade",
+      "status": "nao_iniciado",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "B01",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "B02",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "B03",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "P01",
+      "title": "Conciliar o registro pendente",
+      "status": "nao_iniciado",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "R01",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "R02",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "P02",
+      "title": "Diagnosticar a consulta lexical MCP",
+      "status": "nao_iniciado",
+      "model": "GPT-6.1 Terra",
+      "model_id": "gpt-6.1-terra",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "R03",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "R04",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "P03",
+      "title": "Validar o caminho assistido após P02",
+      "status": "nao_iniciado",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "R05",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "P04",
+      "title": "Resolver módulos no Diff Analyzer",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "Medium",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "R06",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "R07",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "P05",
+      "title": "Analisar efeitos e contratos",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "R08",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "R09",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "P06",
+      "title": "Revisar os grupos de identidade visual",
+      "status": "parcial",
+      "model": "GPT-6.1 Terra",
+      "model_id": "gpt-6.1-terra",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+      "baseline": [
+        {
+          "repository": "orbit",
+          "commit": "19a62d6667ae5e25bf84a3b01db804601b57ad84",
+          "environment": "main"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "R10",
+          "status": "blocked",
+          "type": "static",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P06_EVIDENCE.json",
+          "reason": "Captura histórica truncada, hash divergente e vínculos por símbolo não comprovados."
+        }
+      ],
+      "blockers": [
+        {
+          "cause": "Captura histórica truncada e referenceHash divergente; versões originais do analisador não localizadas nas buscas registradas.",
+          "scope": "R10, identidade dos 29 grupos e quatro candidatos históricos",
+          "resume_condition": "Obter snapshot e analisadores originais, reproduzir referência e reconciliar individualmente bindings e testes por símbolo.",
+          "kind": "external",
+          "evidence": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P06_HASH_HISTORICO.json"
+        }
+      ],
+      "report": "Data Doc/GOAL_003_CONSOLIDADO/P06_RELATORIO.md"
+    },
+    {
+      "id": "P07",
+      "title": "Integrar o resultado do Diff Analyzer",
+      "status": "validado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+      "baseline": [
+        {
+          "repository": "/home/meada/projetos/orbit",
+          "commit": "9975e6c872cade28aa0e029e19bb29efe3bb163d",
+          "environment": "main, Linux local e Git isolado, v22.22.1"
+        },
+        {
+          "repository": "/home/meada/projetos/orbit",
+          "commit": "4cf99431853b30cc2994d931816a2c9daa8095db",
+          "environment": "integração auxiliar reavaliada por hash e escopo"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "R11",
+          "status": "pass",
+          "type": "fixture",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json — cli, focused.scenarios, selectedSuites, cache e compatibility. Execução em Git isolado e CLI local em modo de plano. R10 preservado.",
+          "reason": null
+        }
+      ],
+      "blockers": [],
+      "report": "Data Doc/GOAL_003_CONSOLIDADO/P07_RELATORIO.md"
+    },
+    {
+      "id": "P08",
+      "title": "Correlacionar operações assíncronas",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "Medium",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "R12",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "R13",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "P09",
+      "title": "Medir recursos externos e GPU",
+      "status": "nao_iniciado",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "R14",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "P10",
+      "title": "Completar a retenção de telemetria",
+      "status": "nao_iniciado",
+      "model": "GPT-6.1 Terra",
+      "model_id": "gpt-6.1-terra",
+      "effort": "Medium",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "R15",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "R16",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "P11",
+      "title": "Validar falhas e recuperação",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "Medium",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "R17",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "P12",
+      "title": "Verificar gateways e Cloudflared",
+      "status": "nao_iniciado",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "R18",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "P13",
+      "title": "Verificar o transporte de migração de credenciais",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "R19",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "P14",
+      "title": "Verificar Rumo e OLX",
+      "status": "parcial",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
+      "baseline": [
+        {
+          "repository": "orbit",
+          "commit": "6696f03871075448bb4708b4ace0fbb5f9af9c41",
+          "environment": "main"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "R20",
+          "status": "blocked",
+          "type": "real",
+          "evidence": "P14_EVIDENCE.json · oam/rumoHealth",
+          "reason": "OAM não contém evento OLX atual; leitura bootstrap não expõe estado de sessão."
+        }
+      ],
+      "blockers": [
+        {
+          "cause": "Não há evento OLX na janela OAM e leitura bootstrap não revela sessão do ator.",
+          "scope": "R20: validade de sessão e expiração atual OLX no Rumo.",
+          "resume_condition": "Obter evento olx_session_check atual ou fonte read-only autorizada do estado de sessão do Rumo.",
+          "kind": "external",
+          "evidence": "P14_EVIDENCE.json · blocker"
+        }
+      ],
+      "report": "Data Doc/GOAL_003_CONSOLIDADO/P14_RELATORIO.md"
+    },
+    {
+      "id": "P15",
+      "title": "Revalidar arquitetura e produtos",
+      "status": "parcial",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json",
+      "baseline": [
+        {
+          "repository": "orbit",
+          "commit": "4bc3d5e6221e33dae411c456f03f99be10f2a5c4",
+          "environment": "main"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "R21",
+          "status": "blocked",
+          "type": "real",
+          "evidence": "P15_EVIDENCE.json · functionalCatalog, knowledgeReview, oam",
+          "reason": "Catálogo dev diverge, KR tem stale e OAM não tem receipts observados."
+        },
+        {
+          "id": "R22",
+          "status": "pass",
+          "type": "static",
+          "evidence": "P15_EVIDENCE.json · goalCoverage",
+          "reason": "Verificador reporta 22 passos, 104 subrequisitos e 62/67 seções; declara Goal incompleto e cinco seções parciais."
+        }
+      ],
+      "blockers": [
+        {
+          "cause": "Catálogo funcional dev diverge e há 26 fontes stale em 32 grupos, uma indisponível.",
+          "scope": "R21, catálogo e registros de conhecimento afetados.",
+          "resume_condition": "Reconciliar cada fonte no owner adequado e repetir checks focados.",
+          "kind": "local",
+          "evidence": "P15_EVIDENCE.json · functionalCatalog e knowledgeReview"
+        },
+        {
+          "cause": "OAM não observou receipts nas relações instrumentadas durante a janela de uma hora.",
+          "scope": "Telemetria operacional integrada.",
+          "resume_condition": "Obter receipts autorizados e correlacionados em janela pertinente.",
+          "kind": "external",
+          "evidence": "P15_EVIDENCE.json · oam"
+        }
+      ],
+      "report": "Data Doc/GOAL_003_CONSOLIDADO/P15_RELATORIO.md"
+    },
+    {
+      "id": "P16",
+      "title": "Consolidar e decidir o encerramento",
+      "status": "parcial",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json",
+      "baseline": [
+        {
+          "repository": "orbit",
+          "commit": "4940292f86ea598b143b391bdba978b4d6ed9057",
+          "environment": "main"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "R23",
+          "status": "pass",
+          "type": "real",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
+          "reason": "Matriz e síntese consolidadas; histórico preservado, checkpoints parciais vinculados."
+        },
+        {
+          "id": "R24",
+          "status": "blocked",
+          "type": "static",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
+          "reason": "§56 permanece parcial por §§1, 32 e 42; §57 não é saída final."
+        }
+      ],
+      "blockers": [
+        {
+          "cause": "§§1, 32 e 42 ainda não têm evidência integral; §56/§57 dependem desses critérios.",
+          "scope": "Encerramento GOAL 001 e respectiva saída final; não impede Goals independentes do GOAL 003.",
+          "resume_condition": "Resolver os requisitos pelos Goals autorizados, revalidar a matriz real e recalcular §56/§57.",
+          "kind": "dependency",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json"
+        },
+        {
+          "cause": "Catálogo funcional dev, fontes KR stale e telemetria sem receipts seguem pendentes conforme P15.",
+          "scope": "R21 e governança/evidência integrada.",
+          "resume_condition": "Reconciliar cada fonte pelo owner e obter telemetria correlacionada atual.",
+          "kind": "local",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json"
+        }
+      ],
+      "report": "Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md"
+    },
+    {
+      "id": "G01",
+      "title": "Baseline, inventário e ferramentas de checkpoint",
+      "status": "nao_iniciado",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T01",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T38",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G02",
+      "title": "Topologia DEV/HOMOLOG/PROD e repositórios",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "Medium",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T10",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G03",
+      "title": "Engenharia reversa determinística de todos os ambientes",
+      "status": "parcial",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": "Data Doc/GOAL_003_CONSOLIDADO/G03_CHECKPOINT.json",
+      "baseline": [
+        {
+          "repository": "orbit",
+          "commit": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "environment": "feature/G03; corte main local",
+          "tag": null
+        }
+      ],
+      "criteria": [
+        {
+          "id": "N01",
+          "status": "pass",
+          "type": "real",
+          "evidence": "G03_EVIDENCE.json · inventory.coverage; os 84 fatos sem origem operacional ficam desconhecidos, com escopo e coleta atribuída.",
+          "reason": null
+        },
+        {
+          "id": "N02",
+          "status": "pass",
+          "type": "real",
+          "evidence": "G03_EVIDENCE.json · inventory.steady_repeat e first_delta; fingerprint estável no repeat após delta de fonte, 4 caches reutilizados, zero rescans.",
+          "reason": null
+        },
+        {
+          "id": "N03",
+          "status": "pass",
+          "type": "fixture",
+          "evidence": "G03_EVIDENCE.json · tests[N03]; divergências e artefato órfão geram apenas propostas, sem escrita ou ação destrutiva.",
+          "reason": null
+        }
+      ],
+      "blockers": [
+        {
+          "cause": "Não há export operacional autorizado de OAM/registry nem recibos sanitizados de mount/deployment para os targets externos; 84 fatos permanecem unknown.",
+          "scope": "CONTROL, ACM, mount/release homolog e prod; nenhum acesso ao vivo foi feito.",
+          "resume_condition": "Disponibilizar fonte OAM/registro e recibos autorizados, sanitizados, pinados e com identidade/escopo/horário; reexecutar somente os targets afetados.",
+          "kind": "external",
+          "evidence": "G03_EVIDENCE.json · blockers[0] e G03_INVENTARIO.json · environments/plan.unknowns"
+        },
+        {
+          "cause": "Refs, worktrees e árvores observadas diferem do recorte de extração G02 em alvos report-only; a proveniência de checkout não está completa.",
+          "scope": "Candidatos locais G02 e fontes atuais do monorepo.",
+          "resume_condition": "Revisar divergências e estabelecer refs/worktree-base autorizados antes de qualquer conciliação mutável.",
+          "kind": "local",
+          "evidence": "G03_INVENTARIO.json · plan.changes, environments e evidence"
+        }
+      ],
+      "report": "Data Doc/GOAL_003_CONSOLIDADO/G03_RELATORIO.md"
+    },
+    {
+      "id": "G04",
+      "title": "Identidade global e numeração dos Cards",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "Medium",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T11",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G05",
+      "title": "GVM: commits, tags, versões e manifests Git",
+      "status": "nao_iniciado",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T12",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G06",
+      "title": "Contratos compartilhados, conciliação e segurança base",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "Medium",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T35",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G07",
+      "title": "Forge/Core: contratos de extensão e gate de valor",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "Medium",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "N04",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "N05",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "N06",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G08",
+      "title": "Refatoração incremental do Forge e isolamento de extensões",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "N07",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "N08",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "N09",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G09",
+      "title": "UCS, schemas, outbox e consistência entre fontes",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T15",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T18",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G10",
+      "title": "Baseline, SEE e autoevolução isolada",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T03",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T04",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T06",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G11",
+      "title": "CONTROL supervisor e BIOS visual independente",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T07",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T08",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T09",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G12",
+      "title": "GRG: promoção global determinística e incremental",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T05",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T39",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T40",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T41",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T42",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T43",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T44",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T45",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T46",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T47",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T48",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G13",
+      "title": "Cards JSON, EVR e artefatos por execução",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "Medium",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T12",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T16",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G14",
+      "title": "Comparador de JSON em árvore e histórico visual",
+      "status": "nao_iniciado",
+      "model": "GPT-6.1 Terra",
+      "model_id": "gpt-6.1-terra",
+      "effort": "Medium",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T14",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G15",
+      "title": "Contexto opcional, HCE e ciclo de autoridade do conhecimento",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "Medium",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T02",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T13",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T17",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T19",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G16",
+      "title": "ESM, handoff e conclusão baseada em evidências",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "Medium",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T27",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T36",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G17",
+      "title": "Agentes, instâncias, memória e ARP",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "Medium",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T20",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T21",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G18",
+      "title": "ACM, conectores Codex/Claude e PDP",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T22",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T28",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G19",
+      "title": "DMR: catálogo, preços e descoberta de modelos",
+      "status": "nao_iniciado",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T24",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T25",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G20",
+      "title": "MPR, APE, TBM e roteamento multifornecedor",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T23",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T25",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T26",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T27",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T28",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G21",
+      "title": "EPR: dados de desempenho e atribuição de custo",
+      "status": "nao_iniciado",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T29",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G22",
+      "title": "OCL e interface de IA adaptativa",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "Medium",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T29",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T30",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G23",
+      "title": "OKE e KR: conhecimento vivo e versionado",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "Medium",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T32",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G24",
+      "title": "Jornada de feature: múltiplos Cards em um Goal contextualizado",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "N10",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "N11",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "N12",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "N13",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "N14",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G25",
+      "title": "Feature Goal → branch filha → release rastreável",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "N15",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "N16",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "N17",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "N18",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G26",
+      "title": "Biblioteca e administração de agentes de desenvolvimento",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "Medium",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "N19",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "N20",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "N21",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "N22",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G27",
+      "title": "OPA e Architecture Registry: atlas dinâmico",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "Medium",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T31",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G28",
+      "title": "OKP: portal de conhecimento e documentação viva",
+      "status": "nao_iniciado",
+      "model": "GPT-6.1 Terra",
+      "model_id": "gpt-6.1-terra",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T32",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G29",
+      "title": "OAM: telemetria, console, GRG e diagramas",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "Medium",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T31",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T33",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T34",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T48",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G30",
+      "title": "WCX: Card canônico, auditoria de campos e perspectivas",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "Medium",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "U01",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "U08",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "U10",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "U11",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "U14",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G31",
+      "title": "WCX: redesign de thumbnails, Kanban, detalhe e acessibilidade",
+      "status": "nao_iniciado",
+      "model": "GPT-6.1 Terra",
+      "model_id": "gpt-6.1-terra",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "U01",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "U07",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "U08",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "U09",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "U10",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "U13",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "N22",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G32",
+      "title": "WCX: BAA, TSA, QAA e autoria assistida",
+      "status": "nao_iniciado",
+      "model": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "effort": "Medium",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "U02",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "U03",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "U04",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "U05",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "U06",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "U07",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "U11",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "U12",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "U14",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "N22",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    },
+    {
+      "id": "G33",
+      "title": "Regressão integrada, automações e evidências finais",
+      "status": "parcial",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json",
+      "baseline": [
+        {
+          "repository": "orbit",
+          "commit": "a805756ffb23b76b8524cd6878a95aa27e8f7614",
+          "environment": "main"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "N01",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "N02",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "N03",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "N04",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "N05",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "N06",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "N07",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "N08",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "N09",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "N10",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "N11",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "N12",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "N13",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "N14",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "N15",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "N16",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "N17",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "N18",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "N19",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "N20",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "N21",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "N22",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T01",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T02",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T03",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T04",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T05",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T06",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T07",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T08",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T09",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T10",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T11",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T12",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T13",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T14",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T15",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T16",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T17",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T18",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T19",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T20",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T21",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T22",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T23",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T24",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T25",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T26",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T27",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T28",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T29",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T30",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T31",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T32",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T33",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T34",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T35",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T36",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T37",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T38",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T39",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T40",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T41",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T42",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T43",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T44",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T45",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T46",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T47",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "T48",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "U01",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "U02",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "U03",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "U04",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "U05",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "U06",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "U07",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "U08",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "U09",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "U10",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "U11",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "U12",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "U13",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "U14",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R01",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R02",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R03",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R04",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R05",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R06",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R07",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R08",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R09",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R10",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R11",
+          "status": "pass",
+          "type": "real",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+          "reason": "P07/R11 validado no corte vigente."
+        },
+        {
+          "id": "R12",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R13",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R14",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R15",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R16",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R17",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R18",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R19",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R20",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R21",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R22",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "R23",
+          "status": "pass",
+          "type": "real",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json",
+          "reason": "P16 consolidou e decidiu manter GOAL 001 parcial."
+        },
+        {
+          "id": "R24",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "B01",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "B02",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        },
+        {
+          "id": "B03",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+          "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+        }
+      ],
+      "blockers": [
+        {
+          "cause": "npm executável ausente e o shim pnpm anterior entrou em recursão.",
+          "scope": "Suites completas por runtime.",
+          "resume_condition": "Disponibilizar npm compatível ou wrapper funcional verificado e executar runtimes em série.",
+          "kind": "local",
+          "evidence": "G33_EVIDENCE.json · runtime e commands"
+        },
+        {
+          "cause": "PostgreSQL 16 ausente; somente PostgreSQL 18.7 identificado.",
+          "scope": "Tooling/regressão integral com banco.",
+          "resume_condition": "Disponibilizar PG16 nativo e configurar ORBIT_TEST_PG16_BIN.",
+          "kind": "local",
+          "evidence": "G33_EVIDENCE.json · runtime"
+        }
+      ],
+      "report": "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md"
+    },
+    {
+      "id": "G34",
+      "title": "Astra: revisão transversal crítica e correção de lacunas",
+      "status": "parcial",
+      "model": "GPT-6.3 Astra",
+      "model_id": "gpt-6.3-astra",
+      "effort": "Medium",
+      "speed": "Standard",
+      "checkpoint": "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json",
+      "baseline": [
+        {
+          "repository": "orbit",
+          "commit": "518473bc11643a85a1e9bbf6e93067cfc0470c92",
+          "environment": "main"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "T05",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Promoção",
+          "reason": "Gate local rejeita prova obsoleta. Faltam jornada completa, composição multi-repo e versão observada."
+        },
+        {
+          "id": "T15",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Reconciliação",
+          "reason": "Recuperação OAM e de cadernos não comprova outbox SQL, Git e índice."
+        },
+        {
+          "id": "T27",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Agentes e fallback",
+          "reason": "O run P03 não comprova seleção determinística, ACL da biblioteca ou limites de transferência."
+        },
+        {
+          "id": "T28",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Agentes e fallback",
+          "reason": "O run P03 não comprova seleção determinística, ACL da biblioteca ou limites de transferência."
+        },
+        {
+          "id": "T35",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Cards e autoridade",
+          "reason": "MCP e transporte têm negativas. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial."
+        },
+        {
+          "id": "T36",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Promoção",
+          "reason": "Gate local rejeita prova obsoleta. Faltam jornada completa, composição multi-repo e versão observada."
+        },
+        {
+          "id": "T37",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Matriz G33",
+          "reason": "Ambiente focal recuperado. Faltam API completa, lint, build e e2e por runtime."
+        },
+        {
+          "id": "T40",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Promoção",
+          "reason": "Gate local rejeita prova obsoleta. Faltam jornada completa, composição multi-repo e versão observada."
+        },
+        {
+          "id": "T44",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Promoção",
+          "reason": "Gate local rejeita prova obsoleta. Faltam jornada completa, composição multi-repo e versão observada."
+        },
+        {
+          "id": "U11",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Cards e autoridade",
+          "reason": "MCP e transporte têm negativas. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial."
+        },
+        {
+          "id": "U14",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Cards e autoridade",
+          "reason": "MCP e transporte têm negativas. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial."
+        },
+        {
+          "id": "N04",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Forge e Core",
+          "reason": "Ciclo já recusado em Core 506 histórico. P07 cobre impacto, mas faltam decisão de destino e bloqueio contínuo."
+        },
+        {
+          "id": "N06",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Forge e Core",
+          "reason": "Ciclo já recusado em Core 506 histórico. P07 cobre impacto, mas faltam decisão de destino e bloqueio contínuo."
+        },
+        {
+          "id": "N09",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Forge e Core",
+          "reason": "Ciclo já recusado em Core 506 histórico. P07 cobre impacto, mas faltam decisão de destino e bloqueio contínuo."
+        },
+        {
+          "id": "N12",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Cards e autoridade",
+          "reason": "MCP e transporte têm negativas. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial."
+        },
+        {
+          "id": "N14",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Cards e autoridade",
+          "reason": "MCP e transporte têm negativas. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial."
+        },
+        {
+          "id": "N16",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Promoção",
+          "reason": "Gate local rejeita prova obsoleta. Faltam jornada completa, composição multi-repo e versão observada."
+        },
+        {
+          "id": "N17",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Promoção",
+          "reason": "Gate local rejeita prova obsoleta. Faltam jornada completa, composição multi-repo e versão observada."
+        },
+        {
+          "id": "N19",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Agentes e fallback",
+          "reason": "O run P03 não comprova seleção determinística, ACL da biblioteca ou limites de transferência."
+        },
+        {
+          "id": "N21",
+          "status": "blocked",
+          "type": "not_run",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Agentes e fallback",
+          "reason": "O run P03 não comprova seleção determinística, ACL da biblioteca ou limites de transferência."
+        },
+        {
+          "id": "R04",
+          "status": "pass",
+          "type": "fixture",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · MCP e emissão autorizada",
+          "reason": "R04 com 33 fixtures e três hashes atuais. Causa histórica indeterminada. O Workspace autorizou e emitiu context.describe (1.381 bytes) e knowledge.search (3.685 bytes) no mesmo run. A busca levou 3.932 ms. Agente, modelo, orçamento, consumo agregado, escopo e cinco eventos OAM correlacionados. Entrega ao modelo sem confirmação e consumo por ferramenta desconhecido."
+        },
+        {
+          "id": "R05",
+          "status": "pass",
+          "type": "real",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · MCP e emissão autorizada",
+          "reason": "R04 com 33 fixtures e três hashes atuais. Causa histórica indeterminada. O Workspace autorizou e emitiu context.describe (1.381 bytes) e knowledge.search (3.685 bytes) no mesmo run. A busca levou 3.932 ms. Agente, modelo, orçamento, consumo agregado, escopo e cinco eventos OAM correlacionados. Entrega ao modelo sem confirmação e consumo por ferramenta desconhecido."
+        },
+        {
+          "id": "R07",
+          "status": "pass",
+          "type": "fixture",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Impacto, revisão e proteção do executor",
+          "reason": "87/87. P07 cobre PCE, DSR, Validation Engine, OKE e Integration Gate na mesma revisão. O teste atual rejeitou divergências e preservou revisão para ambiguidade, escapes e incerteza de namespace."
+        },
+        {
+          "id": "R09",
+          "status": "pass",
+          "type": "fixture",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Impacto, revisão e proteção do executor",
+          "reason": "87/87. P07 cobre PCE, DSR, Validation Engine, OKE e Integration Gate na mesma revisão. O teste atual rejeitou divergências e preservou revisão para ambiguidade, escapes e incerteza de namespace."
+        },
+        {
+          "id": "R11",
+          "status": "pass",
+          "type": "fixture",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Impacto, revisão e proteção do executor",
+          "reason": "87/87. P07 cobre PCE, DSR, Validation Engine, OKE e Integration Gate na mesma revisão. O teste atual rejeitou divergências e preservou revisão para ambiguidade, escapes e incerteza de namespace."
+        },
+        {
+          "id": "R13",
+          "status": "pass",
+          "type": "fixture",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Forge isolado",
+          "reason": "17/17 na API e 3/3 em PostgreSQL. Sobreposição sem dupla contagem. Retenção em lotes. Cinco relatórios duráveis e 256 sem confirmação. Após 503, quatro cadernos e 20 pares OAM. Recusas 401/403."
+        },
+        {
+          "id": "R16",
+          "status": "pass",
+          "type": "fixture",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Forge isolado",
+          "reason": "17/17 na API e 3/3 em PostgreSQL. Sobreposição sem dupla contagem. Retenção em lotes. Cinco relatórios duráveis e 256 sem confirmação. Após 503, quatro cadernos e 20 pares OAM. Recusas 401/403."
+        },
+        {
+          "id": "R17",
+          "status": "pass",
+          "type": "fixture",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Forge isolado",
+          "reason": "17/17 na API e 3/3 em PostgreSQL. Sobreposição sem dupla contagem. Retenção em lotes. Cinco relatórios duráveis e 256 sem confirmação. Após 503, quatro cadernos e 20 pares OAM. Recusas 401/403."
+        },
+        {
+          "id": "R19",
+          "status": "pass",
+          "type": "fixture",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Forge isolado",
+          "reason": "17/17 na API e 3/3 em PostgreSQL. Sobreposição sem dupla contagem. Retenção em lotes. Cinco relatórios duráveis e 256 sem confirmação. Após 503, quatro cadernos e 20 pares OAM. Recusas 401/403."
+        },
+        {
+          "id": "R22",
+          "status": "pass",
+          "type": "static",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Cobertura integrada",
+          "reason": "22/22 e 104 subrequisitos. 62/67 seções, §§1,32,42,56,57 parciais. R10 continua parcial. Sem prova assistida integral."
+        }
+      ],
+      "blockers": [
+        {
+          "scope": "T37",
+          "kind": "dependency",
+          "cause": "Ambiente focal recuperado. Faltam API completa, lint, build e e2e por runtime.",
+          "resume_condition": "G33 deve usar npm nativo, PG16 e dependências limpas em DEV, um runtime por vez.",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md"
+        },
+        {
+          "scope": "T35 U11 U14 N12 N14",
+          "kind": "dependency",
+          "cause": "MCP e transporte têm negativas. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial.",
+          "resume_condition": "G06/G24/G30/G32 devem exercitar dois atores e revisões concorrentes sem fechamento indevido.",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md"
+        },
+        {
+          "scope": "N04 N06 N09",
+          "kind": "dependency",
+          "cause": "Ciclo já recusado em Core 506 histórico. P07 cobre impacto, mas faltam decisão de destino e bloqueio contínuo.",
+          "resume_condition": "G07/G08 devem rejeitar regra de produto no Core, ciclos e API incompatível no pipeline.",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md"
+        },
+        {
+          "scope": "T05 T36 T40 T44 N16 N17",
+          "kind": "dependency",
+          "cause": "Gate local rejeita prova obsoleta. Faltam jornada completa, composição multi-repo e versão observada.",
+          "resume_condition": "G12/G16/G25 devem testar dois repositórios alterados e um intacto, promoção simulada com hash e contador zero, recusa sem prova.",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md"
+        },
+        {
+          "scope": "T15",
+          "kind": "dependency",
+          "cause": "Recuperação OAM e de cadernos não comprova outbox SQL, Git e índice.",
+          "resume_condition": "G09 deve interromper entre destinos e comparar versões, tags e estado do painel após replay.",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md"
+        },
+        {
+          "scope": "T27 T28 N19 N21",
+          "kind": "dependency",
+          "cause": "O run P03 não comprova seleção determinística, ACL da biblioteca ou limites de transferência.",
+          "resume_condition": "G16/G18/G20/G26 devem simular fornecedor proibido, erro transitório, limite de tentativas e retomada sem efeitos duplicados.",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md"
+        }
+      ],
+      "report": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md"
+    },
+    {
+      "id": "G35",
+      "title": "Consolidação final, relatórios GOAL 004 e handoff",
+      "status": "nao_iniciado",
+      "model": "GPT-6 Luna",
+      "model_id": "gpt-6-luna",
+      "effort": "High",
+      "speed": "Standard",
+      "checkpoint": null,
+      "baseline": [],
+      "criteria": [
+        {
+          "id": "T01",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T36",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T37",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "T38",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "R23",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        },
+        {
+          "id": "R24",
+          "status": "sem_evidencia_no_checkpoint",
+          "type": "not_run"
+        }
+      ],
+      "blockers": [],
+      "report": null
+    }
+  ],
+  "limitations": [
+    "Checkpoints ausentes permanecem não iniciados, sem inferência por arquivos históricos.",
+    "Estados refletem declaração por etapa e evidências referenciadas, não validação uniforme dos critérios globais.",
+    "Relatórios V4 e GOAL 004 de Cards preservados como históricos e não sobrescritos."
+  ]
+}

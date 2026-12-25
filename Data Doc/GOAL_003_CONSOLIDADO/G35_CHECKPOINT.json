@@ -1,0 +1,222 @@
+{
+  "goal": "G35",
+  "status": "parcial",
+  "model": "GPT-6 Luna",
+  "model_id": "gpt-6-luna",
+  "effort": "High",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "701dd67105162b36645f56182d6e04baae5150f3",
+      "environment": "main"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G35_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G35_REQUIREMENTS_EVIDENCE.json"
+  ],
+  "tests": [
+    {
+      "id": "T01",
+      "status": "blocked",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
+      "reason": "Amostragem consolidada disponível, sem regressão completa."
+    },
+    {
+      "id": "T36",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
+      "reason": "Fluxo único até baseline não comprovado."
+    },
+    {
+      "id": "T37",
+      "status": "blocked",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
+      "reason": "G34 focal passou; matriz completa G33 segue parcial."
+    },
+    {
+      "id": "T38",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
+      "reason": "Validadores e agregação JSON determinísticos passaram; reprodução de todos artefatos e economia mensurada não comprovadas."
+    },
+    {
+      "id": "R23",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
+      "reason": "Inventário inclui checkpoints e critérios com referências, sem auditoria operacional global."
+    },
+    {
+      "id": "R24",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
+      "reason": "Handoff consolidado e relatórios anteriores preservados. O programa tem Goals não iniciados/parciais."
+    }
+  ],
+  "files": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G35_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G35_REQUIREMENTS_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G35_RELATORIO.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G35_COMO_TESTAR.md",
+    "Data Doc/GOAL_004_CONSOLIDADO_RELATORIO_TECNICO.md",
+    "Data Doc/GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md"
+  ],
+  "blockers": [
+    {
+      "kind": "dependency",
+      "cause": "G35 agrega Goals que não estão validados e depende de provas ainda ausentes nos fluxos integrados e regressão completa.",
+      "scope": "Conclusão integral do GOAL 003 e confirmação de T01/T36/T37/T38/R23/R24 como validados.",
+      "resume_condition": "Executar os Goals pendentes conforme despacho, consolidar evidências atuais e repetir os gates aplicáveis.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_RELATORIO.md"
+    }
+  ],
+  "next": null,
+  "revision": "goal003-consolidado-1",
+  "contract_sha256": "9fa5b1b46e9349480ca7d99eb9b18b76b7a5c1a606ee99015c9147a2b3d90849",
+  "input_fingerprint": "b94cbe69a0ed72810e043ea18eb484c3015d1f9ac7bd6eebc6e105bb21c303df",
+  "verification": [
+    {
+      "title": "T01 — Amostragem consolidada disponível, sem regressão completa.",
+      "mode": "cli",
+      "location": "Raiz do monorepo e Data Doc/GOAL_003_CONSOLIDADO",
+      "preconditions": [
+        "Checkout main no commit 701dd67105162b36645f56182d6e04baae5150f3",
+        "Não promover nem executar ação externa."
+      ],
+      "steps": [
+        "Executar python3 -B scripts/roadmap.py validate.",
+        "Executar python3 -B scripts/bootstrap.py check.",
+        "Consultar G35_REQUIREMENTS_EVIDENCE.json e a evidência indicada."
+      ],
+      "expected": "Matriz comparativa integral dos runtimes.",
+      "observed": "Amostragem consolidada disponível, sem regressão completa.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
+      "criteria": [
+        "T01"
+      ]
+    },
+    {
+      "title": "T36 — Fluxo único até baseline não comprovado.",
+      "mode": "document",
+      "location": "Raiz do monorepo e Data Doc/GOAL_003_CONSOLIDADO",
+      "preconditions": [
+        "Checkout main no commit 701dd67105162b36645f56182d6e04baae5150f3",
+        "Não promover nem executar ação externa."
+      ],
+      "steps": [
+        "Executar python3 -B scripts/roadmap.py validate.",
+        "Executar python3 -B scripts/bootstrap.py check.",
+        "Consultar G35_REQUIREMENTS_EVIDENCE.json e a evidência indicada."
+      ],
+      "expected": "Executar Goals proprietários e coletar evidência integrada.",
+      "observed": "Fluxo único até baseline não comprovado.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
+      "criteria": [
+        "T36"
+      ]
+    },
+    {
+      "title": "T37 — G34 focal passou; matriz completa G33 segue parcial.",
+      "mode": "cli",
+      "location": "Raiz do monorepo e Data Doc/GOAL_003_CONSOLIDADO",
+      "preconditions": [
+        "Checkout main no commit 701dd67105162b36645f56182d6e04baae5150f3",
+        "Não promover nem executar ação externa."
+      ],
+      "steps": [
+        "Executar python3 -B scripts/roadmap.py validate.",
+        "Executar python3 -B scripts/bootstrap.py check.",
+        "Consultar G35_REQUIREMENTS_EVIDENCE.json e a evidência indicada."
+      ],
+      "expected": "Completar regressão por runtime com ferramentas e ambientes válidos.",
+      "observed": "G34 focal passou; matriz completa G33 segue parcial.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
+      "criteria": [
+        "T37"
+      ]
+    },
+    {
+      "title": "T38 — Validadores e agregação JSON determinísticos passaram; reprodução de todos artefatos e economia mensurada não comprovadas.",
+      "mode": "cli",
+      "location": "Raiz do monorepo e Data Doc/GOAL_003_CONSOLIDADO",
+      "preconditions": [
+        "Checkout main no commit 701dd67105162b36645f56182d6e04baae5150f3",
+        "Não promover nem executar ação externa."
+      ],
+      "steps": [
+        "Executar python3 -B scripts/roadmap.py validate.",
+        "Executar python3 -B scripts/bootstrap.py check.",
+        "Consultar G35_REQUIREMENTS_EVIDENCE.json e a evidência indicada."
+      ],
+      "expected": "Verificar regeneração integral e medir retrabalho equivalente.",
+      "observed": "Validadores e agregação JSON determinísticos passaram; reprodução de todos artefatos e economia mensurada não comprovadas.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
+      "criteria": [
+        "T38"
+      ]
+    },
+    {
+      "title": "R23 — Inventário inclui checkpoints e critérios com referências, sem auditoria operacional global.",
+      "mode": "document",
+      "location": "Raiz do monorepo e Data Doc/GOAL_003_CONSOLIDADO",
+      "preconditions": [
+        "Checkout main no commit 701dd67105162b36645f56182d6e04baae5150f3",
+        "Não promover nem executar ação externa."
+      ],
+      "steps": [
+        "Executar python3 -B scripts/roadmap.py validate.",
+        "Executar python3 -B scripts/bootstrap.py check.",
+        "Consultar G35_REQUIREMENTS_EVIDENCE.json e a evidência indicada."
+      ],
+      "expected": "Reconciliar 111 critérios com evidência vigente e escopo próprio.",
+      "observed": "Inventário inclui checkpoints e critérios com referências, sem auditoria operacional global.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
+      "criteria": [
+        "R23"
+      ]
+    },
+    {
+      "title": "R24 — Handoff consolidado e relatórios anteriores preservados. O programa tem Goals não iniciados/parciais.",
+      "mode": "document",
+      "location": "Raiz do monorepo e Data Doc/GOAL_003_CONSOLIDADO",
+      "preconditions": [
+        "Checkout main no commit 701dd67105162b36645f56182d6e04baae5150f3",
+        "Não promover nem executar ação externa."
+      ],
+      "steps": [
+        "Executar python3 -B scripts/roadmap.py validate.",
+        "Executar python3 -B scripts/bootstrap.py check.",
+        "Consultar G35_REQUIREMENTS_EVIDENCE.json e a evidência indicada."
+      ],
+      "expected": "Completar dependências aplicáveis e revisar a cobertura final.",
+      "observed": "Handoff consolidado e relatórios anteriores preservados. O programa tem Goals não iniciados/parciais.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
+      "criteria": [
+        "R24"
+      ]
+    }
+  ],
+  "branch_release": null,
+  "usage": {
+    "type": "unavailable",
+    "source": "Provider não disponibilizou medição de tokens/custo."
+  }
+}

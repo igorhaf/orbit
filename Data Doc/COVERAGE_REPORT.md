@@ -88291,3 +88291,7 @@ Bootstrap, roadmap, plano serial, shared check e 25 projeções passaram. Ausên
 ### G34 consolidado — revisão parcial
 
 10/30 critérios com prova delimitada e 20 bloqueados. R22 estático, R10 parcial. [Relatório e condições de retomada](GOAL_003_CONSOLIDADO/G34_RELATORIO.md).
+
+### Handoff G35
+
+A matriz por Goal e critério foi exportada para `GOAL_003_CONSOLIDADO/G35_REQUIREMENTS_EVIDENCE.json`. Os status foram derivados dos checkpoints presentes, sem promover evidência histórica automaticamente. O programa continua parcial, com T36 bloqueado e R10 pendente.
