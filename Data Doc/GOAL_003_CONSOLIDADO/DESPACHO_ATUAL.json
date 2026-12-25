@@ -1,19 +1,19 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "G06",
-  "title": "Contratos compartilhados, conciliação e segurança base",
-  "file": "goals/GOAL_003_06_contratos_compartilhados_conciliacao_e_seguranca_base.md",
+  "goal": "G07",
+  "title": "Forge/Core: contratos de extensão e gate de valor",
+  "file": "goals/GOAL_003_07_forge_core_contratos_de_extensao_e_gate_de_valor.md",
   "model": "GPT-6.2 Sol",
   "model_id": "gpt-6.2-sol",
   "effort": "Medium",
   "speed": "Standard",
-  "contract_sha256": "138c160d8237a7ec6988bc355e552e82f722590030197e7cf1bf382e4b619497",
+  "contract_sha256": "a2978fdfd53488d21e9a0933e4714137f2262b7599cce0551358a2be5237bde0",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "dc71febdc6270efccccf38a26fd6f700926e62d11726d75db03967f8423facba",
+  "checkpoint_set_sha256": "f43df855017b53f8e2dcaf2c6a9a3cd89aa9092a81b819f7fe05b4753154332a",
   "checkpoint_before": null,
-  "completed_goal": "G03",
+  "completed_goal": "G06",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
-  "ticket": "300e1df650401db66f6d1df4318d2617ff2b13493ef3c8b41716cb6bc5bc6adb"
+  "ticket": "d05963878d5e223460ba3082be47d867238f230657071427cff494b6796fa939"
 }

@@ -1,0 +1,666 @@
+{
+  "goal": "G06",
+  "baseline": "55e89dc51ee212fad7035d3fc88b6052ee6c39ec",
+  "observed_at": "2026-12-25T15:18:35.637982+00:00",
+  "branch": "feature/G06",
+  "inputs": {
+    "goals/GOAL_003_06_contratos_compartilhados_conciliacao_e_seguranca_base.md": "138c160d8237a7ec6988bc355e552e82f722590030197e7cf1bf382e4b619497",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "orbit.workspace.json": "0e01eb7ef2b5b23c0efba47490ba3fcde9559bbe23325af0b738d7fc9b4bfcb5",
+    "workspace/app/apps/web/public/architecture-registry.json": "55e64bd1cc7e628954f82a00037dcc8ca320bbd3358ab95dc27109ab6fb5439a",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G01_CHECKPOINT.json": "10847c57597e13198d0b82eebbe36ff9b0e93d3b3793a29888e24aa7fe9024dc",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json": "f316c0158564c5f01d5237731dd411f9e8eac15e44e671022b6f77d3ee275d24",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_CHECKPOINT.json": "28d7480c4af2917b02e694e618a980ff1b043b5dde5d4d0ac673e94c765b24ef",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_CHECKPOINT.json": "b68a302f35c43a3689e4872d5ec08c7ba5d828edc82023534feda54ee23e4159",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json": "a0dc3d577a561dc5ef4f10fc2ef2b549a52cd9045c7d0f4862b66f372f64c237",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_CHECKPOINT.json": "c70db8d0fa8b42e01021ad231b608adff116efbbe091f404336d078657a8519b",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "packages/orbit-core/package.json": "4ed02896989830ba753de3553fe4e307be6684b7efa5e3c220a9f45bbc3277a3",
+    "packages/orbit-core/src/adapters/execution-secret-redaction.ts": "85df7abf55b3499cff35989e3c5ee370462ce133b5faccbd826d50fbbb141ded",
+    "packages/orbit-core/src/domain/execution-input-validation.ts": "d0a0aa260b98d3c1c625f429d2db799d8fa29172ea42d2d733cc753ee2df1ad6",
+    "packages/orbit-core/src/domain/execution-resource-policy.ts": "b79964382f5957eafaa58f3932acc53bf4f7cab8aac7a3fa3a643c6f5286559a",
+    "packages/orbit-core/src/execution/context-delivery.spec.ts": "6ec3e2a0df350d53358b440ac345f02e67ac1865b0973d32b046031fa655635f",
+    "packages/orbit-core/src/execution/local-tool-executor.spec.ts": "033f7add19d4a19bd0f496a1c7a43cf7c2b91fa8cbebe22fc2659f7eb13fd768"
+  },
+  "delta": {
+    "forge/app/apps/api/src/adapters/execution-secret-redaction.ts": "85df7abf55b3499cff35989e3c5ee370462ce133b5faccbd826d50fbbb141ded",
+    "forge/app/apps/api/src/domain/execution-input-validation.ts": "d0a0aa260b98d3c1c625f429d2db799d8fa29172ea42d2d733cc753ee2df1ad6",
+    "forge/app/apps/api/src/domain/execution-resource-policy.ts": "b79964382f5957eafaa58f3932acc53bf4f7cab8aac7a3fa3a643c6f5286559a",
+    "forge/app/apps/api/src/execution/context-delivery.spec.ts": "6ec3e2a0df350d53358b440ac345f02e67ac1865b0973d32b046031fa655635f",
+    "forge/app/apps/api/src/execution/local-tool-executor.spec.ts": "033f7add19d4a19bd0f496a1c7a43cf7c2b91fa8cbebe22fc2659f7eb13fd768",
+    "forge/app/orbit.shared-lock.json": "a1d4b12f35e26117799ff76663f5c03abce24bf31aea765c25bcf8f9a295d65b",
+    "orbit.workspace.json": "0e01eb7ef2b5b23c0efba47490ba3fcde9559bbe23325af0b738d7fc9b4bfcb5",
+    "packages/orbit-core/package.json": "4ed02896989830ba753de3553fe4e307be6684b7efa5e3c220a9f45bbc3277a3",
+    "packages/orbit-core/src/adapters/execution-secret-redaction.ts": "85df7abf55b3499cff35989e3c5ee370462ce133b5faccbd826d50fbbb141ded",
+    "packages/orbit-core/src/domain/execution-input-validation.ts": "d0a0aa260b98d3c1c625f429d2db799d8fa29172ea42d2d733cc753ee2df1ad6",
+    "packages/orbit-core/src/domain/execution-resource-policy.ts": "b79964382f5957eafaa58f3932acc53bf4f7cab8aac7a3fa3a643c6f5286559a",
+    "packages/orbit-core/src/execution/context-delivery.spec.ts": "6ec3e2a0df350d53358b440ac345f02e67ac1865b0973d32b046031fa655635f",
+    "packages/orbit-core/src/execution/local-tool-executor.spec.ts": "033f7add19d4a19bd0f496a1c7a43cf7c2b91fa8cbebe22fc2659f7eb13fd768",
+    "products/gastro-oceanica/app/apps/api/src/adapters/execution-secret-redaction.ts": "85df7abf55b3499cff35989e3c5ee370462ce133b5faccbd826d50fbbb141ded",
+    "products/gastro-oceanica/app/apps/api/src/domain/execution-input-validation.ts": "d0a0aa260b98d3c1c625f429d2db799d8fa29172ea42d2d733cc753ee2df1ad6",
+    "products/gastro-oceanica/app/apps/api/src/domain/execution-resource-policy.ts": "b79964382f5957eafaa58f3932acc53bf4f7cab8aac7a3fa3a643c6f5286559a",
+    "products/gastro-oceanica/app/apps/api/src/execution/context-delivery.spec.ts": "6ec3e2a0df350d53358b440ac345f02e67ac1865b0973d32b046031fa655635f",
+    "products/gastro-oceanica/app/apps/api/src/execution/local-tool-executor.spec.ts": "033f7add19d4a19bd0f496a1c7a43cf7c2b91fa8cbebe22fc2659f7eb13fd768",
+    "products/gastro-oceanica/app/orbit.shared-lock.json": "8f70652a86d52545f83e6c698b64838c9d432a243e8a607731e83642bf2bbcf2",
+    "products/rumo/app/apps/api/src/adapters/execution-secret-redaction.ts": "85df7abf55b3499cff35989e3c5ee370462ce133b5faccbd826d50fbbb141ded",
+    "products/rumo/app/apps/api/src/domain/execution-input-validation.ts": "d0a0aa260b98d3c1c625f429d2db799d8fa29172ea42d2d733cc753ee2df1ad6",
+    "products/rumo/app/apps/api/src/domain/execution-resource-policy.ts": "b79964382f5957eafaa58f3932acc53bf4f7cab8aac7a3fa3a643c6f5286559a",
+    "products/rumo/app/apps/api/src/execution/context-delivery.spec.ts": "6ec3e2a0df350d53358b440ac345f02e67ac1865b0973d32b046031fa655635f",
+    "products/rumo/app/apps/api/src/execution/local-tool-executor.spec.ts": "033f7add19d4a19bd0f496a1c7a43cf7c2b91fa8cbebe22fc2659f7eb13fd768",
+    "products/rumo/app/orbit.shared-lock.json": "86ff35d0303344a60d209beae50775bd157e17becf537a5e6c763244ed70a018",
+    "workspace/app/apps/api/src/adapters/execution-secret-redaction.ts": "85df7abf55b3499cff35989e3c5ee370462ce133b5faccbd826d50fbbb141ded",
+    "workspace/app/apps/api/src/domain/execution-input-validation.ts": "d0a0aa260b98d3c1c625f429d2db799d8fa29172ea42d2d733cc753ee2df1ad6",
+    "workspace/app/apps/api/src/domain/execution-resource-policy.ts": "b79964382f5957eafaa58f3932acc53bf4f7cab8aac7a3fa3a643c6f5286559a",
+    "workspace/app/apps/api/src/execution/context-delivery.spec.ts": "6ec3e2a0df350d53358b440ac345f02e67ac1865b0973d32b046031fa655635f",
+    "workspace/app/apps/api/src/execution/local-tool-executor.spec.ts": "033f7add19d4a19bd0f496a1c7a43cf7c2b91fa8cbebe22fc2659f7eb13fd768",
+    "workspace/app/orbit.shared-lock.json": "bec3e3d0bc4bd1de7e594fab78b47efde4e421edae16016b1abbd533bdf38289"
+  },
+  "contract_map": {
+    "validation": [
+      null,
+      "Core Validation",
+      "tools/orbit/core-environment.mjs"
+    ],
+    "control": [
+      null,
+      "Controle administrativo (Workspace)",
+      "workspace/app/apps/api/src/plugins/environment-management"
+    ],
+    "plugin_sdk": [
+      null,
+      "Plugin SDK / Registry",
+      "packages/orbit-core/src/plugins"
+    ],
+    "plugins": [
+      null,
+      "Plugins",
+      "packages"
+    ],
+    "cvm": [
+      "CVM",
+      "Card Version Manager",
+      "forge/app/apps/api/src/card-versions.ts"
+    ],
+    "psr": [
+      "PSR",
+      "Project State Registry",
+      "tools/orbit/preflight.mjs"
+    ],
+    "pce": [
+      "PCE",
+      "Project Consistency Engine",
+      "packages/orbit-cards/src/card-dependency-graph.ts"
+    ],
+    "dsr": [
+      "DSR",
+      "Desired State Reconciler",
+      "tools/orbit/desired-state.mjs"
+    ],
+    "pcr": [
+      "PCR",
+      "Project Context Registry",
+      "packages/orbit-core/src/execution/project-registry.ts"
+    ],
+    "ce": [
+      "CE",
+      "Context Engine",
+      "forge/app/apps/api/src/execution/context-builder.ts"
+    ],
+    "cc": [
+      "CC",
+      "Context Compiler",
+      "forge/app/apps/api/src/execution/context-compiler.ts"
+    ],
+    "memory": [
+      "ME",
+      "Memory Engine",
+      "packages/orbit-core/src/application/operational-memory.ts"
+    ],
+    "versioned": [
+      null,
+      "Versioned RAG",
+      "packages/orbit-core/src/execution/knowledge-record-host.ts"
+    ],
+    "graph": [
+      "GraphRAG",
+      "GraphRAG",
+      "packages/orbit-core/src/execution/knowledge-graph.ts"
+    ],
+    "bridge": [
+      null,
+      "Context Bridge",
+      "forge/app/apps/api/src/execution/context-bridge.ts"
+    ],
+    "mcp": [
+      "MCP",
+      "MCP Adapter",
+      "packages/orbit-core/src/execution/codex-context-bridge.ts"
+    ],
+    "agent_registry": [
+      null,
+      "Agent Registry",
+      "packages/orbit-core/src/execution/project-registry.ts"
+    ],
+    "router": [
+      "MR",
+      "Model Router",
+      "packages/orbit-core/src/execution/model-router.ts"
+    ],
+    "compactor": [
+      "CP",
+      "Context Compactor",
+      "packages/orbit-core/src/application/context-compactor.ts"
+    ],
+    "orchestrator": [
+      null,
+      "Execution Orchestrator",
+      "packages/orbit-core/src/execution/execution.service.ts"
+    ],
+    "codex": [
+      "CB",
+      "Codex Bridge",
+      "forge/app/apps/api/src/plugins/codex-ide"
+    ],
+    "tools": [
+      "LTE",
+      "Local Tool Executor",
+      "packages/orbit-core/src/execution/local-tool-executor.ts"
+    ],
+    "mdd": [
+      "MDD",
+      "Model-Driven Development",
+      "tools/orbit/domain-model.mjs"
+    ],
+    "diff": [
+      "DA",
+      "Diff Analyzer",
+      "tools/orbit/diff-analysis.mjs"
+    ],
+    "gate": [
+      "IG",
+      "Integration Gate",
+      "packages/orbit-core/src/git/integration-gate.ts"
+    ],
+    "oke": [
+      "OKE",
+      "Orbita Knowledge Engine",
+      "tools/orbit/knowledge.mjs"
+    ],
+    "forge_gateway": [
+      null,
+      "Gateway de execução Forge",
+      "packages/orbit-core/src/execution/forge-run-service-client.ts"
+    ],
+    "workspace_gateway": [
+      null,
+      "Gateway de execução Workspace",
+      "packages/orbit-core/src/execution/forge-run-service-client.ts"
+    ],
+    "agent_authorization": [
+      null,
+      "Agente cadastrado e autorizado",
+      "packages/orbit-core/src/execution/agent-resolution.ts"
+    ],
+    "tests_evidence": [
+      null,
+      "Testes e evidências",
+      "tools/orbit/verify.mjs"
+    ]
+  },
+  "impact": {
+    "command": "node tools/orbit/cli.mjs impact --files packages/orbit-core/src/adapters/execution-secret-redaction.ts,packages/orbit-core/src/domain/execution-input-validation.ts,packages/orbit-core/src/domain/execution-resource-policy.ts,packages/orbit-core/src/execution/context-delivery.spec.ts,packages/orbit-core/src/execution/local-tool-executor.spec.ts",
+    "digest": "c52b26a954a37e7f2ad8bb6a0e5cc16e57e72017cd43881b2498dbe5ac332d5a",
+    "files": 298,
+    "unknown": [],
+    "milestone": true
+  },
+  "shared": {
+    "id": "@orbit/core-source",
+    "version": "1.19.340",
+    "integrity": "95db667bcee6f563ffa1e65291daa4290209f9439321e48d4ea86e084a3dabff",
+    "fileCount": 728
+  },
+  "matrix": [
+    {
+      "id": "plugin-compatibility",
+      "seconds": 1.9,
+      "exit": 0,
+      "counts": [],
+      "files": 0,
+      "t35": [],
+      "skips": []
+    },
+    {
+      "id": "dev:unit:affected",
+      "seconds": 79.54,
+      "exit": 0,
+      "counts": [
+        "# tests 631",
+        "# pass 609",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 22",
+        "# todo 0"
+      ],
+      "files": 81,
+      "t35": [
+        "# Subtest: T35 execution evidence masks structured secrets, Git patches and quoted context"
+      ],
+      "skips": [
+        "ok 112 - transport evidence uses the actual SQL collector, idempotency, retention and OAM filters # SKIP",
+        "ok 122 - OAM executa as uniões de metadados em PostgreSQL real com transação somente leitura # SKIP",
+        "ok 123 - OAM projects persisted Integration Gate decisions and counts blocked decisions without exposing evidence payloads # ",
+        "ok 124 - OAM projects discovery proposals and review decisions without their statements or reasons # SKIP",
+        "ok 126 - OAM restringe os eventos ao quadro e classifica a rota persistida da execução # SKIP",
+        "ok 127 - OAM aggregates interactive planning receipts while a pending measurement remains running # SKIP",
+        "ok 129 - connection I/O aggregates precise receipts under the same Card and run filters # SKIP",
+        "ok 130 - OAM projects the recovery parent, specialist attempt and intervention without diagnostic content # SKIP",
+        "ok 131 - OAM aggregates observed file reads and reuse of local tool analyses without result contents # SKIP",
+        "ok 132 - compaction telemetry retains estimates and method counts within the selected Card scope # SKIP",
+        "ok 133 - retrieval observations aggregate measured cache work, preserve nulls, and filter local embedding models # SKIP",
+        "ok 134 - OAM totals CLI CPU and I/O, takes the peak RSS maximum and leaves legacy observations unmeasured # SKIP",
+        "ok 135 - component evidence projects persisted revisions, context and audit receipts with isolated scope # SKIP",
+        "ok 137 - OAM projects actual Card validation tool receipts and preserves unknown historical attempts # SKIP",
+        "ok 138 - plugin operation metadata persists through the registry and correlates native and remote runs # SKIP",
+        "ok 267 - code execution HTTP routes reject product runtimes before actor or service access # SKIP The dev runtime is allowed ",
+        "ok 268 - worker rejects local code execution outside Forge before accessing dependencies # SKIP",
+        "ok 278 - product runtimes reject code execution before card, configuration or executor access # SKIP",
+        "ok 362 - cancelamento e conclusão concorrentes preservam autoridade e estados terminais no PostgreSQL # SKIP DATABASE_URL nec",
+        "ok 424 - Codex text and prompt boundaries preserve product restrictions without invoking a provider # SKIP Engineering runtim",
+        "ok 431 - document policy bytes match the envelope delivered to the simulated provider # SKIP The explicit reduced document po",
+        "ok 518 - Spider lifecycle with isolated PostgreSQL and no network # SKIP"
+      ],
+      "reuse": "Somente a spec de broker mudou após a matriz DEV. Revalidação isolada em brokerDev."
+    },
+    {
+      "id": "prod:unit:affected",
+      "seconds": 72.18,
+      "exit": 0,
+      "counts": [
+        "# tests 575",
+        "# pass 569",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 6",
+        "# todo 0"
+      ],
+      "files": 67,
+      "t35": [
+        "# Subtest: T35 execution evidence masks structured secrets, Git patches and quoted context"
+      ],
+      "skips": [
+        "ok 204 - code execution HTTP routes reject product runtimes before actor or service access # SKIP The prod runtime is allowed",
+        "ok 215 - product runtimes reject code execution before card, configuration or executor access # SKIP",
+        "ok 298 - cancelamento e conclusão concorrentes preservam autoridade e estados terminais no PostgreSQL # SKIP DATABASE_URL nec",
+        "ok 352 - Codex text and prompt boundaries preserve product restrictions without invoking a provider # SKIP Engineering runtim",
+        "ok 359 - document policy bytes match the envelope delivered to the simulated provider # SKIP The explicit reduced document po",
+        "ok 432 - Codex IDE authorization fails before access or registry calls in product runtimes # SKIP Engineering runtimes may us"
+      ]
+    },
+    {
+      "id": "gastro-oceanica:unit:affected",
+      "seconds": 71.15,
+      "exit": 0,
+      "counts": [
+        "# tests 586",
+        "# pass 574",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 12",
+        "# todo 0"
+      ],
+      "files": 75,
+      "t35": [
+        "# Subtest: T35 execution evidence masks structured secrets, Git patches and quoted context"
+      ],
+      "skips": [
+        "ok 206 - POST forwards the expected technical revision independently from the base revision # SKIP",
+        "ok 210 - project resources support optional directories, yml files and actionable diagnostics # SKIP project agents and skill",
+        "ok 211 - project skill prompts combine defaults, agent skills and card-specific skills # SKIP project agents and skills are u",
+        "ok 216 - enqueue rejects missing, incomplete or stale facets before config or project access # SKIP",
+        "ok 217 - enqueue replay binds the original actor, mode and technical revision # SKIP",
+        "ok 219 - Forge authorization rejects altered identity and current facet drift even with a matching dispatch digest # SKIP",
+        "ok 296 - cancelamento e conclusão concorrentes preservam autoridade e estados terminais no PostgreSQL # SKIP DATABASE_URL nec",
+        "ok 344 - Gastro coverage and waitlist persist with workspace authorization and protected beneficiary number in disposable Pos",
+        "ok 349 - Gastro finance enforces idempotency, serial settlement, transfers, reversals and immutable history in disposable Pos",
+        "ok 353 - Gastro inventory preserves atomic balances, idempotency, lot rules and immutable history in disposable PostgreSQL # ",
+        "ok 371 - Gastro completed-attendance report reads authorized current records in a disposable PostgreSQL 16 cluster # SKIP Pos",
+        "ok 429 - document policy bytes match the envelope delivered to the simulated provider # SKIP The explicit reduced document po"
+      ]
+    },
+    {
+      "id": "rumo:unit:affected",
+      "seconds": 80.06,
+      "exit": 1,
+      "counts": [
+        "# tests 594",
+        "# pass 585",
+        "# fail 1",
+        "# cancelled 0",
+        "# skipped 8",
+        "# todo 0"
+      ],
+      "files": 80,
+      "t35": [
+        "# Subtest: T35 execution evidence masks structured secrets, Git patches and quoted context"
+      ],
+      "skips": [
+        "ok 216 - POST forwards the expected technical revision independently from the base revision # SKIP",
+        "ok 220 - project resources support optional directories, yml files and actionable diagnostics # SKIP project agents and skill",
+        "ok 221 - project skill prompts combine defaults, agent skills and card-specific skills # SKIP project agents and skills are u",
+        "ok 226 - enqueue rejects missing, incomplete or stale facets before config or project access # SKIP",
+        "ok 227 - enqueue replay binds the original actor, mode and technical revision # SKIP",
+        "ok 229 - Forge authorization rejects altered identity and current facet drift even with a matching dispatch digest # SKIP",
+        "ok 306 - cancelamento e conclusão concorrentes preservam autoridade e estados terminais no PostgreSQL # SKIP DATABASE_URL nec",
+        "ok 530 - isolated PostgreSQL serializes revisions, limits context and checks current consent on insert # SKIP"
+      ],
+      "retry": "rumoPg"
+    }
+  ],
+  "summary": "2338 aprovados, 48 ignorados, 0 falhas pendentes em 2386 casos da matriz serial. T35 passou nos quatro runtimes.",
+  "checks": {
+    "cli": {
+      "command": "nice -n 15 timeout 100s node --max-old-space-size=768 --test --test-concurrency=1 tools/orbit/{desired-state,diff-analysis,integration-gate,catalog}.test.mjs",
+      "exit": 0,
+      "seconds": 9.19,
+      "counts": [
+        "# tests 120",
+        "# pass 120",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0"
+      ],
+      "cases": [
+        "ok 1 - a changed domain model selects the generated plugin and exposes provenance drift",
+        "ok 6 - catalog resolves factory parameters, class metadata, helpers, imports and capability permissions without executing source",
+        "ok 10 - uses conservative impact for unknown shared configuration and scopes known runtime changes",
+        "ok 36 - plugin review actions follow declared dependencies and expose cycles",
+        "ok 40 - approved DSR fixes a real stale projection and lock atomically, verifies and replays idempotently",
+        "ok 51 - single evaluated operand comparisons give scoped evidence without claiming full object or call behavior",
+        "ok 72 - namespace observation respects lexical scope and escapes in ns.read()",
+        "ok 73 - namespace observation respects lexical scope and escapes in ns?.read() + ns[\"read\"]()",
+        "ok 74 - namespace observation respects lexical scope and escapes in ns.read() + ((ns)=>ns.other())(local)",
+        "ok 75 - namespace observation respects lexical scope and escapes in ns[key]()"
+      ]
+    },
+    "api2": {
+      "command": "ORBIT_TEST_RUNTIME=dev TSX_TSCONFIG_PATH=forge/app/apps/api/tsconfig.json nice -n 15 timeout 100s node --max-old-space-size=768 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=tap forge/app/apps/api/src/execution/{context-registry,execution.controller,execution,isolated-execution-policy,knowledge-host,knowledge-bridge}.spec.ts forge/app/apps/api/src/plugins/codex-ide/forge-gateway.spec.ts",
+      "exit": 0,
+      "seconds": 8.22,
+      "counts": [
+        "# tests 82",
+        "# pass 79",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 3",
+        "# todo 0"
+      ],
+      "cases": [
+        "ok 5 - explicit rule and knowledge selections enforce their declared permissions",
+        "ok 6 - changes to unselected documents do not change selected source semantics",
+        "ok 14 - selected related cards cannot cross the authorized workspace",
+        "ok 26 - plugin and executor registries enforce schemas, capabilities and permissions",
+        "ok 28 - archived run history enforces board membership, kind and vault without allowing mutations",
+        "ok 31 - enqueue replay binds the original actor, mode and technical revision",
+        "ok 44 - 07B permission revocation and cancelled bindings do not return chunks",
+        "ok 47 - dynamic bridge retrieval preserves the captured graph, provenance and query scope",
+        "ok 48 - R11 explicit catalog excludes unselected and unauthorized resources and redacts full bodies",
+        "ok 60 - record configuration excludes other runtime scopes and direct historical JSON paths"
+      ]
+    },
+    "api3": {
+      "command": "ORBIT_TEST_RUNTIME=dev TSX_TSCONFIG_PATH=forge/app/apps/api/tsconfig.json nice -n 15 timeout 100s node --max-old-space-size=768 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=tap forge/app/apps/api/src/execution/{context-delivery,context-bridge,context-bridge-adapter,context-bridge-mcp,knowledge-retrieval,operational-memory,local-tool-executor,context-bridge-knowledge,context-compiler,execution-decision}.spec.ts forge/app/apps/api/src/plugins/codex-ide/forge-run-gateway.spec.ts forge/app/apps/api/src/{architecture-observability,card-versions,plugins/contract,plugins/ai/codex-provider.policy}.spec.ts workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.spec.ts",
+      "exit": 0,
+      "seconds": 10.81,
+      "counts": [
+        "# tests 216",
+        "# pass 199",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 17",
+        "# todo 0"
+      ],
+      "cases": [
+        "ok 2 - runtime resource samples are bounded, process-wide, and unavailable for filtered scopes",
+        "ok 17 - federated connection receipts preserve unknown sizes, strip payloads and reject foreign/duplicate buckets",
+        "ok 37 - B1 local protocol initializes deterministically and exposes only five read-only capabilities",
+        "ok 39 - B14 closing an adapter revokes its bound handle and an old channel cannot be replayed",
+        "ok 44 - B19 anonymous stream adapter accepts fragmented UTF-8 NDJSON and drains before revocation",
+        "ok 51 - D7/D15 permissions revoked prevent query and do not expose private counts",
+        "ok 66 - MCP search explains byte and limit failures without exposing queries",
+        "ok 80 - B1/B2: host-bound identity and canonical protocol remain deterministic without exposing private roots",
+        "ok 82 - B4: selected source read returns bounded data with historical and observed hashes, never privileged instructions",
+        "ok 83 - B5: arbitrary opaque source and unselected read allowlist cannot grant filesystem access"
+      ]
+    },
+    "auth": {
+      "command": "ORBIT_TEST_RUNTIME=dev TSX_TSCONFIG_PATH=forge/app/apps/api/tsconfig.json nice -n 15 timeout 100s node --max-old-space-size=768 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=tap forge/app/apps/api/src/{access/route-policy-audit,plugins/ai/knowledge-retention,plugins/sdk,execution/context-bridge-peer,execution/context-bridge-host,git/path,git/rules}.spec.ts",
+      "exit": 0,
+      "seconds": 7.25,
+      "counts": [
+        "# tests 32",
+        "# pass 31",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 1",
+        "# todo 0"
+      ],
+      "cases": [
+        "ok 3 - route audit uses the exact guard classifiers without executing a resource query",
+        "ok 5 - route audit rejects non-root accounts before reading mounted routes",
+        "ok 6 - actual guard checks resource ownership, target board membership and additional execution permissions",
+        "ok 8 - B2/B4/B8 host reauthorizes real registry sources and exposes partial freshness with redacted data",
+        "ok 10 - B11/B12/B13 host denies membership, revision, worker, terminal, permission or plugin revocation",
+        "ok 18 - F9/F10 revocation suppresses pending host response and endpoint reuse"
+      ]
+    },
+    "product": {
+      "command": "ORBIT_TEST_RUNTIME=rumo TSX_TSCONFIG_PATH=products/rumo/app/apps/api/tsconfig.json nice -n 15 timeout 100s node --max-old-space-size=768 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=tap products/rumo/app/apps/api/src/execution/{execution.controller,execution,runtime-code-policy}.spec.ts",
+      "exit": 0,
+      "seconds": 3.21,
+      "counts": [
+        "# tests 25",
+        "# pass 19",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 6",
+        "# todo 0"
+      ],
+      "cases": [
+        "ok 9 - plugin and executor registries enforce schemas, capabilities and permissions",
+        "ok 11 - archived run history enforces board membership, kind and vault without allowing mutations",
+        "ok 21 - assistive-only runtimes do not expose project development agents, skills, rules or knowledge",
+        "ok 25 - Workspace exposes development plugins without local execution authority"
+      ]
+    },
+    "workspace": {
+      "command": "ORBIT_TEST_RUNTIME=prod TSX_TSCONFIG_PATH=workspace/app/apps/api/tsconfig.json nice -n 15 timeout 100s node --max-old-space-size=768 --import ./workspace/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=tap workspace/app/apps/api/src/{plugins/environment-management/*.spec,execution/runtime-code-policy.spec,git/integration-gate.spec,execution/execution.controller.spec}.ts",
+      "exit": 0,
+      "seconds": 3.27,
+      "counts": [
+        "# tests 19",
+        "# pass 18",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 1",
+        "# todo 0"
+      ],
+      "cases": [
+        "ok 6 - assistive-only runtimes do not expose project development agents, skills, rules or knowledge",
+        "ok 10 - Workspace exposes development plugins without local execution authority",
+        "ok 11 - only an approved index receipt can authorize a specific tree and parent",
+        "ok 13 - disabled plugin and denied requests do not reach environment or spider ports",
+        "ok 14 - metrics accept only known periods and reads do not acquire manage privileges",
+        "ok 17 - spider and release requests preserve cursor, actor, method and management permissions"
+      ]
+    },
+    "pg": {
+      "command": "ORBIT_TEST_PG16_BIN=/caminho/pg16/bin nice -n 15 timeout 90s node --max-old-space-size=640 --test --test-concurrency=1 tools/orbit/{context-bridge,demand-knowledge}.postgres.test.mjs",
+      "exit": 0,
+      "seconds": 3.33,
+      "counts": [
+        "# tests 10",
+        "# pass 10",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0"
+      ],
+      "cases": [
+        "ok 1 - 06 Bridge query audit uses additive immutable SQL207 and only disposable PG16",
+        "ok 2 - Cards dependency knowledge is scoped, versioned and recovered by OKE and Bridge in native PostgreSQL"
+      ]
+    },
+    "oam": {
+      "command": "ORBIT_TEST_PG16_BIN=/caminho/pg16/bin python3 /tmp/orbit-g06-isolated.py",
+      "exit": 0,
+      "seconds": 6.16,
+      "counts": [
+        "# tests 4",
+        "# pass 4",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0"
+      ],
+      "cases": [
+        "ok 1 - OAM projects persisted Integration Gate decisions and counts blocked decisions without exposing evidence payloads",
+        "ok 2 - OAM projects discovery proposals and review decisions without their statements or reasons",
+        "ok 3 - OAM restringe os eventos ao quadro e classifica a rota persistida da execução",
+        "ok 4 - retention expires only idle vector cache rows and preserves immutable evidence in PostgreSQL"
+      ]
+    },
+    "focused": {
+      "command": "ORBIT_TEST_RUNTIME=dev TSX_TSCONFIG_PATH=forge/app/apps/api/tsconfig.json nice -n 15 timeout 100s node --max-old-space-size=768 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=tap forge/app/apps/api/src/execution/{context-delivery,project-checks,execution,context-bridge-knowledge,discovery-journal,knowledge-host}.spec.ts forge/app/apps/api/src/git/integration-gate.spec.ts",
+      "exit": 0,
+      "seconds": 17.57,
+      "counts": [
+        "# tests 96",
+        "# pass 95",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 1",
+        "# todo 0"
+      ],
+      "cases": [
+        "ok 5 - D7/D15 permissions revoked prevent query and do not expose private counts",
+        "ok 20 - MCP search explains byte and limit failures without exposing queries",
+        "ok 22 - delivery refuses unbudgeted adapter overhead and never exposes source text",
+        "ok 26 - T35 execution evidence masks structured secrets, Git patches and quoted context",
+        "ok 33 - J5/J21 changed source version, hash, scope or trust never becomes verified",
+        "ok 43 - J17 privacy review is scoped to exact complete envelope and project, not statement only",
+        "ok 57 - plugin and executor registries enforce schemas, capabilities and permissions",
+        "ok 59 - archived run history enforces board membership, kind and vault without allowing mutations",
+        "ok 62 - enqueue replay binds the original actor, mode and technical revision",
+        "ok 67 - R11 explicit catalog excludes unselected and unauthorized resources and redacts full bodies"
+      ]
+    },
+    "brokerDev": {
+      "command": "ORBIT_TEST_RUNTIME=dev TSX_TSCONFIG_PATH=forge/app/apps/api/tsconfig.json nice -n 15 timeout 100s node --max-old-space-size=768 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=tap forge/app/apps/api/src/execution/local-tool-executor.spec.ts",
+      "exit": 0,
+      "seconds": 1.26,
+      "counts": [
+        "# tests 3",
+        "# pass 3",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0"
+      ],
+      "cases": [
+        "ok 2 - file metadata is streamed, permission-scoped and does not disclose content or reserved files",
+        "ok 3 - Git inspection uses fixed commands, preserves the working tree and refuses a foreign CLI root"
+      ]
+    },
+    "tools": {
+      "command": "ORBIT_TEST_RUNTIME=prod TSX_TSCONFIG_PATH=workspace/app/apps/api/tsconfig.json nice -n 15 timeout 100s node --max-old-space-size=768 --import ./workspace/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=tap workspace/app/apps/api/src/execution/local-tool-executor.spec.ts",
+      "exit": 0,
+      "seconds": 1.7,
+      "counts": [
+        "# tests 2",
+        "# pass 2",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0"
+      ],
+      "cases": [
+        "ok 2 - T35 non-Forge hosts refuse local filesystem and Git even with a developer registry"
+      ]
+    },
+    "rumoPg": {
+      "command": "ORBIT_TEST_PG16_BIN=/caminho/pg16/bin ORBIT_TEST_RUNTIME=rumo TSX_TSCONFIG_PATH=products/rumo/app/apps/api/tsconfig.json nice -n 15 timeout 100s node --max-old-space-size=768 --import ./products/rumo/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=tap products/rumo/app/apps/api/src/plugins/rumo-task-reminders.postgres.spec.ts",
+      "exit": 0,
+      "seconds": 1.59,
+      "counts": [
+        "# tests 1",
+        "# pass 1",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0"
+      ],
+      "cases": []
+    }
+  },
+  "typechecks": [
+    {
+      "command": "nice -n 15 timeout 95s node --max-old-space-size=1410 forge/app/node_modules/typescript/bin/tsc -p forge/app/apps/api/tsconfig.json --noEmit --incremental false --pretty false",
+      "exit": 0
+    },
+    {
+      "command": "nice -n 15 timeout 95s node --max-old-space-size=1410 workspace/app/node_modules/typescript/bin/tsc -p workspace/app/apps/api/tsconfig.json --noEmit --incremental false --pretty false",
+      "exit": 0,
+      "seconds": 12.61
+    },
+    {
+      "command": "nice -n 15 timeout 95s node --max-old-space-size=1410 products/rumo/app/node_modules/typescript/bin/tsc -p products/rumo/app/apps/api/tsconfig.json --noEmit --incremental false --pretty false",
+      "exit": 0,
+      "seconds": 33.36
+    },
+    {
+      "command": "nice -n 15 timeout 95s node --max-old-space-size=1410 products/gastro-oceanica/app/node_modules/typescript/bin/tsc -p products/gastro-oceanica/app/apps/api/tsconfig.json --noEmit --incremental false --pretty false",
+      "exit": 0,
+      "seconds": 13.68
+    }
+  ],
+  "reproduction": {
+    "impact": "node tools/orbit/cli.mjs impact --files packages/orbit-core/src/adapters/execution-secret-redaction.ts,packages/orbit-core/src/domain/execution-input-validation.ts,packages/orbit-core/src/domain/execution-resource-policy.ts,packages/orbit-core/src/execution/context-delivery.spec.ts,packages/orbit-core/src/execution/local-tool-executor.spec.ts",
+    "runner": "import os, json, subprocess, time, re, pathlib, tempfile\nplan=json.loads(subprocess.check_output(['node', 'tools/orbit/cli.mjs', 'impact', '--files', 'packages/orbit-core/src/adapters/execution-secret-redaction.ts,packages/orbit-core/src/domain/execution-input-validation.ts,packages/orbit-core/src/domain/execution-resource-policy.ts,packages/orbit-core/src/execution/context-delivery.spec.ts,packages/orbit-core/src/execution/local-tool-executor.spec.ts']))\nresults=[]\nwith tempfile.TemporaryDirectory(prefix='orbit-g06-suite-') as temp:\n for c in plan['checks']:\n  if 'typecheck' in c['id']:continue\n  cmd=c['command']\n  env=dict(PATH=os.environ['PATH'],HOME=temp,TMPDIR=temp,NODE_ENV='test',LC_ALL='C.UTF-8',DATABASE_URL='',DOTENV_CONFIG_PATH=temp+'/empty',TZ='UTC',**c.get('env',{}))\n  env['ORBIT_TEST_PG16_BIN']=os.environ['ORBIT_TEST_PG16_BIN']\n  if 'unit' in c['id']:\n   env['ORBIT_TEST_RUNTIME']=c['id'].split(':')[0]\n   cmd=cmd[:5]+sorted(set(cmd[5:]))\n  start=time.monotonic()\n  p=subprocess.run(['nice','-n','15','timeout','260s',cmd[0],'--max-old-space-size=860',*cmd[1:]],cwd=c['cwd'],env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)\n  lines=p.stdout.splitlines()\n  stats=[l for l in lines if re.match('^# (tests|pass|fail|cancelled|todo|skipped) ',l)]\n  print(c['id'],p.returncode,stats,flush=True)\n  results.append(dict(id=c['id'],seconds=round(time.monotonic()-start,2),exit=p.returncode,counts=stats,files=len(cmd[5:]),t35=[l for l in lines if 'T35 execution' in l][:1],skips=[l[:125] for l in lines if '# SKIP' in l]))\n  print(json.dumps(results[-1]))\n  if p.returncode:\n   print('\\\\n'.join(l[:170] for l in lines if 'not ok' in l or 'Error:' in l or 'error:' in l)[:1000],flush=True)\n   break\n",
+    "operator": "Salvar runner em arquivo .py temporário e executar python3 na raiz DEV isolada. Ler a saída serial no terminal. Conferir counts e skips por runtime. Exportar ORBIT_TEST_PG16_BIN para a instalação PG16 descartável disponível."
+  },
+  "notes": [
+    "Workspace detectou duas expectativas incompatíveis com o host e rejeitou leitura de arquivo e git-status. A spec agora testa 403 antes de efeitos nos três hosts fora de Forge. Forge reaproveita a bateria e o recibo brokerDev comprova a spec atual.",
+    "Contagem por execução. Baterias focais se sobrepõem à matriz e entre si. Os skips variam por runtime e dependência de banco.",
+    "A chamada inicial da raiz falhou ao carregar cinco módulos. As baterias api2 e api3 registram o uso do tsconfig e do perfil DEV.",
+    "A projeção do gate e de descobertas precisa de schema. O script do relatório usa o bootstrap oficial em cluster temporário.",
+    "Cobertura local T35. R10 parcial, promoção condicionada aos recibos externos de G03."
+  ],
+  "shared_check": "node tools/orbit/cli.mjs shared check",
+  "plugin_check": "node scripts/verify-plugin-compatibility.mjs",
+  "scope": "G06 local, incluindo fixtures PG16 descartáveis e testes de contratos em código real.",
+  "reviewed_dependencies": {
+    "G01": "validado",
+    "G02": "validado",
+    "G03": "validado",
+    "G04": "validado",
+    "P02": "reutilizado_validado",
+    "P07": "validado",
+    "P13": "validado",
+    "P06": "parcial"
+  },
+  "historical_limits": [
+    "P07/R11 em 5ae4b6e1",
+    "P06/R10 parcial até prova de conciliação histórica",
+    "G03 com 84 fatos desconhecidos de operação"
+  ],
+  "initial_failures": [
+    "Execução da raiz sem tsconfig da API, 5 módulos falharam no carregamento.",
+    "Cluster vazio em duas consultas OAM, o schema completo era necessário.",
+    "Workspace recusou duas operações locais esperadas pela antiga fixture de Forge. A suite foi corrigida e rodada integralmente nesse host.",
+    "Rumo teve um caso PostgreSQL sem ORBIT_TEST_PG16_BIN. A reexecução desse arquivo isolado foi aprovada (rumoPg). A contagem final considera somente o último resultado desse caso."
+  ],
+  "matrix_scope": "Os comandos do impacto compararam os quatro runtimes com os cinco inputs canônicos. A matriz DEV foi executada antes do ajuste exclusivo à spec do broker e complementada por brokerDev. Os typechecks cobrem a implementação, com a revisão posterior da spec executada via tsx."
+}

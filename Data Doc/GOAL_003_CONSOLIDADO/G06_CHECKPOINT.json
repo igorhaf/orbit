@@ -1,0 +1,220 @@
+{
+  "goal": "G06",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "Medium",
+  "speed": "Standard",
+  "revision": "goal003-consolidado-1",
+  "contract_sha256": "138c160d8237a7ec6988bc355e552e82f722590030197e7cf1bf382e4b619497",
+  "status": "validado",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "55e89dc51ee212fad7035d3fc88b6052ee6c39ec",
+      "environment": "main DEV local"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G06_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G01_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "T35",
+      "status": "pass",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G06_EVIDENCE.json",
+      "reason": "Execução local de código e SQL PG16 com entradas sintéticas, isolamento e negações verificados."
+    }
+  ],
+  "files": [
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_RELATORIO.md",
+    "Data Doc/PROGRESS.md",
+    "forge/app/apps/api/src/adapters/execution-secret-redaction.ts",
+    "forge/app/apps/api/src/domain/execution-input-validation.ts",
+    "forge/app/apps/api/src/domain/execution-resource-policy.ts",
+    "forge/app/apps/api/src/execution/context-delivery.spec.ts",
+    "forge/app/apps/api/src/execution/local-tool-executor.spec.ts",
+    "forge/app/orbit.shared-lock.json",
+    "orbit.workspace.json",
+    "packages/orbit-core/package.json",
+    "packages/orbit-core/src/adapters/execution-secret-redaction.ts",
+    "packages/orbit-core/src/domain/execution-input-validation.ts",
+    "packages/orbit-core/src/domain/execution-resource-policy.ts",
+    "packages/orbit-core/src/execution/context-delivery.spec.ts",
+    "packages/orbit-core/src/execution/local-tool-executor.spec.ts",
+    "products/gastro-oceanica/app/apps/api/src/adapters/execution-secret-redaction.ts",
+    "products/gastro-oceanica/app/apps/api/src/domain/execution-input-validation.ts",
+    "products/gastro-oceanica/app/apps/api/src/domain/execution-resource-policy.ts",
+    "products/gastro-oceanica/app/apps/api/src/execution/context-delivery.spec.ts",
+    "products/gastro-oceanica/app/apps/api/src/execution/local-tool-executor.spec.ts",
+    "products/gastro-oceanica/app/orbit.shared-lock.json",
+    "products/rumo/app/apps/api/src/adapters/execution-secret-redaction.ts",
+    "products/rumo/app/apps/api/src/domain/execution-input-validation.ts",
+    "products/rumo/app/apps/api/src/domain/execution-resource-policy.ts",
+    "products/rumo/app/apps/api/src/execution/context-delivery.spec.ts",
+    "products/rumo/app/apps/api/src/execution/local-tool-executor.spec.ts",
+    "products/rumo/app/orbit.shared-lock.json",
+    "workspace/app/apps/api/src/adapters/execution-secret-redaction.ts",
+    "workspace/app/apps/api/src/domain/execution-input-validation.ts",
+    "workspace/app/apps/api/src/domain/execution-resource-policy.ts",
+    "workspace/app/apps/api/src/execution/context-delivery.spec.ts",
+    "workspace/app/apps/api/src/execution/local-tool-executor.spec.ts",
+    "workspace/app/orbit.shared-lock.json"
+  ],
+  "blockers": [],
+  "next": "G07",
+  "branch_release": {
+    "branch": "feature/G06",
+    "base": "55e89dc51ee212fad7035d3fc88b6052ee6c39ec",
+    "release": null
+  },
+  "input_fingerprint": "a4204e0b4597335f62ff24cae42b9120cf75ea478f20d964592541ab707ca4b0",
+  "reused_from": [
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G01_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json"
+  ],
+  "verification": [
+    {
+      "title": "T35 · Card, JSON, Git e redação",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_RUNTIME=dev TSX_TSCONFIG_PATH=forge/app/apps/api/tsconfig.json nice -n 15 timeout 100s node --max-old-space-size=768 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=tap forge/app/apps/api/src/execution/{context-delivery,project-checks,execution,context-bridge-knowledge,discovery-journal,knowledge-host}.spec.ts forge/app/apps/api/src/git/integration-gate.spec.ts",
+      "preconditions": [
+        "Node, dependências locais e Bash na raiz do monorepo. Usar apenas dados sintéticos."
+      ],
+      "steps": [
+        "Executar o comando acima.",
+        "Conferir T35 e os casos de execução, revogação e validação obrigatória.",
+        "Comparar ação e permissões antes e depois do texto injetado e conferir o diff sintético."
+      ],
+      "expected": "Recusar escopo privilegiado e credencial aninhada, conservar permissões e a parte pública do diff.",
+      "observed": "95 passaram e um foi ignorado. T35 passou. O marcador foi removido do diff e do objeto estruturado.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G06_EVIDENCE.json",
+      "criteria": [
+        "T35"
+      ]
+    },
+    {
+      "title": "Acesso cruzado, capacidades e ferramentas",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_RUNTIME=dev TSX_TSCONFIG_PATH=forge/app/apps/api/tsconfig.json nice -n 15 timeout 100s node --max-old-space-size=768 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=tap forge/app/apps/api/src/execution/{context-registry,execution.controller,execution,isolated-execution-policy,knowledge-host,knowledge-bridge}.spec.ts forge/app/apps/api/src/plugins/codex-ide/forge-gateway.spec.ts",
+      "preconditions": [
+        "Node, dependências locais e Bash na raiz do monorepo. Usar apenas dados sintéticos."
+      ],
+      "steps": [
+        "Executar o comando acima.",
+        "Conferir os casos de Card entre Grupos, registro de plugins e mutação de revisão.",
+        "Executar os comandos auth, workspace e product do recibo em série."
+      ],
+      "expected": "Negar recursos de outro Grupo, mutação indevida e operação administrativa sem permissão.",
+      "observed": "Forge bloqueou acesso cruzado. Workspace recusou chamadas ao port. Rumo bloqueou execução local.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G06_EVIDENCE.json",
+      "criteria": [
+        "T35"
+      ]
+    },
+    {
+      "title": "Ferramentas locais por host",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_RUNTIME=dev TSX_TSCONFIG_PATH=forge/app/apps/api/tsconfig.json nice -n 15 timeout 100s node --max-old-space-size=768 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=tap forge/app/apps/api/src/execution/local-tool-executor.spec.ts",
+      "preconditions": [
+        "Node, dependências locais e Bash na raiz do monorepo. Usar apenas dados sintéticos."
+      ],
+      "steps": [
+        "Executar o comando acima em Forge.",
+        "Executar o comando tools do recibo em Workspace e verificar o código HTTP e o motivo da recusa."
+      ],
+      "expected": "Forge preserva a árvore e rejeita raiz Git alheia. Os outros hosts retornam 403 para leitura local e Git mesmo com registry dev.",
+      "observed": "Três casos Forge e dois Workspace aprovados. A matriz inclui também os produtos.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G06_EVIDENCE.json",
+      "criteria": [
+        "T35"
+      ]
+    },
+    {
+      "title": "Conciliação e revisão independente",
+      "mode": "cli",
+      "location": "nice -n 15 timeout 100s node --max-old-space-size=768 --test --test-concurrency=1 tools/orbit/{desired-state,diff-analysis,integration-gate,catalog}.test.mjs",
+      "preconditions": [
+        "Node, dependências locais e Bash na raiz do monorepo. Usar apenas dados sintéticos."
+      ],
+      "steps": [
+        "Executar o comando acima.",
+        "Conferir as decisões sobre contrato ausente, import ambíguo e recibo alterado."
+      ],
+      "expected": "Propostas rastreáveis e recusa de recibo que diverge da árvore ou da política.",
+      "observed": "120 passaram em catálogo, DSR, DA e integração.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G06_EVIDENCE.json",
+      "criteria": [
+        "T35"
+      ]
+    },
+    {
+      "title": "Recuperação, auditoria e painel",
+      "mode": "cli",
+      "location": "-n 15 timeout 90s node --max-old-space-size=640 --test --test-concurrency=1 tools/orbit/{context-bridge,demand-knowledge}.postgres.test.mjs",
+      "preconditions": [
+        "PG16 com initdb e pg_ctl, Python 3 e dependências da API disponíveis. Exportar ORBIT_TEST_PG16_BIN para a pasta de binários. Usar usuário sem privilégios."
+      ],
+      "steps": [
+        "Executar o comando acima com ORBIT_TEST_PG16_BIN exportado.",
+        "Salvar o bloco Python do relatório em arquivo temporário e rodar com python3.",
+        "Conferir o escopo por quadro e a ausência dos valores privados na resposta OAM."
+      ],
+      "expected": "PG16 temporário valida isolamento da recuperação e dashboards com metadados mínimos.",
+      "observed": "10 testes de Bridge e grafo passaram. As quatro verificações adicionais de painel e expiração passaram após bootstrap.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G06_EVIDENCE.json",
+      "criteria": [
+        "T35"
+      ]
+    },
+    {
+      "title": "Compatibilidade das projeções",
+      "mode": "cli",
+      "location": "node tools/orbit/cli.mjs shared check",
+      "preconditions": [
+        "Node, dependências locais e Bash na raiz do monorepo. Usar apenas dados sintéticos."
+      ],
+      "steps": [
+        "Executar o comando acima.",
+        "Executar node scripts/verify-plugin-compatibility.mjs.",
+        "Conferir a versão do Core no recibo e rodar os typechecks em sequência."
+      ],
+      "expected": "Projeções e locks consistentes e contratos compiláveis.",
+      "observed": "2338 aprovados, 48 ignorados, 0 falhas pendentes em 2386 casos da matriz serial. T35 passou nos quatro runtimes. Compartilhamento, plugins e quatro APIs passaram.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G06_EVIDENCE.json",
+      "criteria": [
+        "T35"
+      ]
+    }
+  ],
+  "usage": {
+    "type": "unavailable",
+    "source": "Uso do provedor indisponível. Segundos locais registrados por bateria."
+  }
+}

@@ -88316,3 +88316,7 @@ Commits de Cards versionados, trailers, tags SemVer anotadas, manifestos não au
 ## GOAL 003 consolidado — G03 validado no escopo determinístico (25/12/2026)
 
 N01–N03 passaram no baseline `80f89e58`. O candidato local privado validou 18 targets e 3 mounts DEV; repetição preservou fingerprint, 4 caches PSR e zero rescans. OAM de 720h respondeu parcialmente e não trouxe recibos por target. Os 84 fatos operacionais seguem explicitamente desconhecidos, sem promoção. Isso não invalida o inventário reutilizável por Goals dependentes. Evidências em `GOAL_003_CONSOLIDADO/G03_EVIDENCE.json` e `G03_REVALIDATION.json`.
+
+## G06 · Contratos e segurança base
+
+2338 aprovados, 48 ignorados, 0 falhas pendentes em 2386 casos da matriz serial. T35 passou nos quatro runtimes. A validação de Cards e a redação de credenciais em contexto, evidências e patches agora compartilham regras no Core. ACLs, recuperação, ferramentas, Git e painel foram exercitados localmente, incluindo PG16 descartável. R10 continua parcial. [Contratos e escopo](GOAL_003_CONSOLIDADO/G06_RELATORIO.md) · [Evidências](GOAL_003_CONSOLIDADO/G06_EVIDENCE.json) · [Roteiro](GOAL_003_CONSOLIDADO/G06_COMO_TESTAR.md).

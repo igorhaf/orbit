@@ -2742,3 +2742,7 @@ Commits de Cards com código permanente recebem subject `[CARD][número] - descr
 
 
 O inventário determinístico foi atualizado no baseline `80f89e58` e passou N01–N03. O candidato local privado foi verificado em 18 alvos e três mounts DEV; repeat manteve o fingerprint, reutilizou quatro caches e fez zero rescans. A leitura OAM de 720h foi parcial (Workspace Native indisponível, zero recibos por target); 84 fatos continuam `unknown` com owners e retry. Isso não autoriza estado operacional ou promoção, mas não bloqueia G06. P06/R10 permanece pendente. Consulte `GOAL_003_CONSOLIDADO/G03_RELATORIO.md`, `G03_INVENTARIO.json`, `G03_EVIDENCE.json` e `G03_CHECKPOINT.json`.
+
+## G06 · Contratos e segurança base
+
+2338 aprovados, 48 ignorados, 0 falhas pendentes em 2386 casos da matriz serial. T35 passou nos quatro runtimes. A validação de Cards e a redação de credenciais em contexto, evidências e patches agora compartilham regras no Core. ACLs, recuperação, ferramentas, Git e painel foram exercitados localmente, incluindo PG16 descartável. R10 continua parcial. [Contratos e escopo](GOAL_003_CONSOLIDADO/G06_RELATORIO.md) · [Evidências](GOAL_003_CONSOLIDADO/G06_EVIDENCE.json) · [Roteiro](GOAL_003_CONSOLIDADO/G06_COMO_TESTAR.md).

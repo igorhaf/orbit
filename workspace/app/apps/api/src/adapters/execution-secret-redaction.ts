@@ -1,4 +1,4 @@
-import {containsSecretText as containsSecret,redactContext as redactMaterial} from '../domain/execution-resource-policy';
+import {sensitiveExecutionKey,containsSecretText as containsSecret,redactContext as redactMaterial} from '../domain/execution-resource-policy';
 
 export function containsSecretText(value:string){return containsSecret(value,process.env)}
 export function redactContext(value:string){return redactMaterial(value,process.env)}
@@ -7,6 +7,6 @@ export function redactFileChanges<T extends {diff:string}>(changes:T[]):T[]{retu
 export function scrub(value:unknown):unknown {
   if(typeof value==='string')return redact(value);
   if(Array.isArray(value))return value.map(scrub);
-  if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([key,item])=>[key,/(?:password|secret|token|credential|api[_-]?key)/i.test(key)?'[REDACTED]':scrub(item)]));
+  if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([key,item])=>[key,sensitiveExecutionKey.test(key)?'[REDACTED]':scrub(item)]));
   return value;
 }

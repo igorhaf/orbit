@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import {ForbiddenException} from '@nestjs/common';
+import {orbitContextRuntime} from '../orbit-architecture';
 import {mkdtemp,writeFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -25,6 +27,24 @@ test('local tool broker discovers authorized actions while preserving product ru
  assert.equal(registry('rumo').list().some(plugin=>plugin.id==='local-tools'),false);
 });
 
+// A forged developer registry must never override the physical host policy.
+if (String(orbitContextRuntime)!=='dev') {
+  test('T35 non-Forge hosts refuse local filesystem and Git even with a developer registry',async()=>{
+    const broker=registry('dev');
+    const scope=input(tmpdir());
+    for(const request of [
+      {plugin:'local-tools',action:'inspect-file',config:{path:'document.txt'}},
+      {plugin:'local-tools',action:'git-status',config:{}},
+    ]){
+      await assert.rejects(()=>broker.execute(request,scope),error=>{
+        assert.ok(error instanceof ForbiddenException);
+        assert.equal(error.getStatus(),403);
+        assert.equal((error.getResponse() as {code:string}).code,'local_code_execution_unavailable');
+        return true;
+      });
+    }
+  });
+} else {
 test('file metadata is streamed, permission-scoped and does not disclose content or reserved files',async()=>{
  const root=await mkdtemp(join(tmpdir(),'orbit-tool-file-'));
  try{
@@ -56,3 +76,4 @@ test('Git inspection uses fixed commands, preserves the working tree and refuses
   await assert.rejects(()=>broker.execute({plugin:'local-tools',action:'dependency-inventory',config:{path:'document.txt'}},scope),error=>{assert.ok(error instanceof LocalToolExecutionError);assert.match(error.message,/monorepo autorizado/);assert.equal(localToolFailureOutput(error)?.outputs[0].value.status,'failed');assert.equal(error.receipt.resultBytes,0);return true;});
  }finally{await rm(root,{recursive:true,force:true})}
 });
+}
