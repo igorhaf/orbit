@@ -2682,3 +2682,7 @@ O snapshot registra 84 fatos de deployment/mount/registry/operação como descon
 ## 2026-12-25 — P06 consolidado, revisão R10 parcial
 
 Os 29 grupos reconstruídos e quatro candidatos receberam rastreio individual em `GOAL_003_CONSOLIDADO/P06_GRUPOS_RASTREIO.json`, com revisão das rotas, autorização, injeção e testes históricos disponíveis. O hash histórico divergente e a captura truncada impedem comprovar a identidade exata dos grupos; R10/§32 seguem parciais. Ver `P06_RELATORIO.md` e `P06_EVIDENCE.json` na mesma pasta.
+
+## 2026-12-25 — P14 · R20 parcial
+
+OAM respondeu na janela atual de 24h, porém sem observação OLX; health check Rumo marcou BLOCK/divergent e não certifica o provedor externo. Fixtures atuais: 5 passaram, 1 skip; nenhuma chamada OLX. Estado da sessão atual permanece desconhecido até evento `olx_session_check` ou fonte read-only autorizada. Ver `GOAL_003_CONSOLIDADO/P14_RELATORIO.md` e `P14_EVIDENCE.json`.

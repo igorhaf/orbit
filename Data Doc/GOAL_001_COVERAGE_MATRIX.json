@@ -4061,6 +4061,21 @@
         ],
         "remaining": "R10 e §32 parciais até conciliar a captura histórica e vínculos/testes por símbolo.",
         "updatedAt": "2026-12-25T04:17:04.127653+00:00"
+      },
+      {
+        "goal": "P14",
+        "revision": "goal003-consolidado-1",
+        "status": "PARCIAL",
+        "criteria": [
+          "R20"
+        ],
+        "scope": "OAM atual disponível sem amostra OLX; fixture de expiração atual passou, sem estado de sessão real.",
+        "evidence": [
+          "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
+          "Data Doc/GOAL_003_CONSOLIDADO/P14_RELATORIO.md"
+        ],
+        "remaining": "R20 aguarda evento olx_session_check atual ou leitura read-only autorizada da sessão Rumo.",
+        "updatedAt": "2026-12-25T04:35:00.768050+00:00"
       }
     ]
   }

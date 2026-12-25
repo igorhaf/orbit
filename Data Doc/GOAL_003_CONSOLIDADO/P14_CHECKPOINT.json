@@ -1,0 +1,110 @@
+{
+  "goal": "P14",
+  "status": "parcial",
+  "model": "GPT-6 Luna",
+  "model_id": "gpt-6-luna",
+  "effort": "High",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "6696f03871075448bb4708b4ace0fbb5f9af9c41",
+      "environment": "main"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/P14_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P14_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "R20",
+      "status": "blocked",
+      "type": "real",
+      "evidence": "P14_EVIDENCE.json · oam/rumoHealth",
+      "reason": "OAM não contém evento OLX atual; leitura bootstrap não expõe estado de sessão."
+    },
+    {
+      "id": "R20-fixture",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "P14_EVIDENCE.json · fixtures",
+      "reason": "5 passaram, 1 skip; respostas sintéticas."
+    }
+  ],
+  "files": [
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_RELATORIO.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_COMO_TESTAR.md",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md"
+  ],
+  "blockers": [
+    {
+      "cause": "Não há evento OLX na janela OAM e leitura bootstrap não revela sessão do ator.",
+      "scope": "R20: validade de sessão e expiração atual OLX no Rumo.",
+      "resume_condition": "Obter evento olx_session_check atual ou fonte read-only autorizada do estado de sessão do Rumo.",
+      "kind": "external",
+      "evidence": "P14_EVIDENCE.json · blocker"
+    }
+  ],
+  "next": "P15",
+  "branch_release": null,
+  "usage": {
+    "type": "unavailable",
+    "source": "Medição de uso do provider indisponível."
+  },
+  "revision": "goal003-consolidado-1",
+  "contract_sha256": "df7cd121d69c981cc8a2ddea6174e363d1c27b28bc009177dcb184a488dc56bd",
+  "input_fingerprint": "3d22b216217378069d0e1c8047a7a8221d91c21d6be29fc8cb3c78ae456c3fa5",
+  "reused_from": [
+    "Recibo P14 arquivado e hash indexado; fixtures históricas reusadas após nova validação atual."
+  ],
+  "verification": [
+    {
+      "title": "R20 — OAM e saúde OLX",
+      "mode": "cli",
+      "location": "Raiz do monorepo; fontes OAM e health read-only",
+      "preconditions": [
+        "Atores/bootstrap configurados",
+        "Nenhum login ou chamada OLX necessária"
+      ],
+      "steps": [
+        "Executar node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 24.",
+        "Conferir fontes Rumo e componentObservations sem expor corpos de eventos.",
+        "Executar node tools/orbit/cli.mjs preflight --runtime rumo --state --live-health e conferir status e limitações."
+      ],
+      "expected": "Evento OLX atual correlacionado ou estado explicitamente não observado; health não deve ser confundido com provider.",
+      "observed": "OAM disponível, zero observações OLX; preflight BLOCK, runtime divergent, source NOT_VERIFIED.",
+      "status": "blocked",
+      "evidence": "P14_EVIDENCE.json · oam e rumoHealth",
+      "criteria": [
+        "R20"
+      ]
+    },
+    {
+      "title": "Expiração e observabilidade em fixture",
+      "mode": "fixture",
+      "location": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.spec.ts e apps/api/src/rumo-marketplace-observability.spec.ts",
+      "preconditions": [
+        "Node e tsx local",
+        "respostas sintéticas"
+      ],
+      "steps": [
+        "Executar o comando completo em P14_EVIDENCE.json · fixtures.command.",
+        "Conferir contagens e testes de resposta ambígua, expiração e redação."
+      ],
+      "expected": "Expiração só com prova explícita; estado ambíguo/rede desconhecida; sem segredos nos eventos.",
+      "observed": "5 pass, 0 fail, 1 skip em 6339 ms.",
+      "status": "pass",
+      "evidence": "P14_EVIDENCE.json · fixtures",
+      "criteria": [
+        "R20"
+      ]
+    }
+  ]
+}

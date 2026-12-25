@@ -2592,3 +2592,7 @@ P07/R11. Para comparar um candidato, fixar a base e os caminhos. Conferir impact
 ### P06 consolidado — rastreio de identidade visual
 
 Os controllers de branding dos quatro runtimes injetam o serviço; operações administrativas passam ator e Grupo pela autorização, enquanto a rota pública consulta host em conexão segura. As observações são estáticas e não identificam por si sós o evento histórico truncado. Decisões individuais e lacunas em `GOAL_003_CONSOLIDADO/P06_GRUPOS_RASTREIO.json`; R10 segue parcial.
+
+### P14 consolidado — OLX
+
+OAM agregado disponível não substitui evento por integração. Ausência de observação `olx_session_check` deixa a sessão OLX desconhecida. Fixtures sintéticas validam classificação e redação, não estado operacional. R20 aguarda fonte atual autorizada; ver `GOAL_003_CONSOLIDADO/P14_EVIDENCE.json`.

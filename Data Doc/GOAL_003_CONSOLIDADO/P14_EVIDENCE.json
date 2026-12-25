@@ -1,0 +1,42 @@
+{
+  "goal": "P14",
+  "result": "parcial",
+  "baseline": "6696f03871075448bb4708b4ace0fbb5f9af9c41",
+  "model": {"name":"GPT-6 Luna","id":"gpt-6-luna","effort":"High","speed":"Standard"},
+  "oam": {
+    "command":"node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 24",
+    "verifiedAt":"2026-12-25T04:33:23.900Z",
+    "status":"available",
+    "sources":{"forge":"available","workspaceNative":"available","rumoNative":"available","gastroNative":"available"},
+    "sampleEvents":100,
+    "rumoComponentObservations":0,
+    "olxComponentObservations":0,
+    "interpretation":"Fonte Rumo respondeu. A resposta agregada atual não contém componente OLX e não expõe estado de sessão. Ausência de evento não comprova sessão válida nem expirada."
+  },
+  "rumoHealth": {
+    "command":"node tools/orbit/cli.mjs preflight --runtime rumo --state --live-health",
+    "status":"BLOCK",
+    "runtimeHealth":"divergent",
+    "sourceStatus":"NOT_VERIFIED",
+    "providerHealth":"not verified by this command",
+    "limitations":["desired-state-not-compared","provider-health-not-verified","external-provider-and-functional-health-not-certified"]
+  },
+  "fixtures": {
+    "command":"cd products/rumo/app && TSX_TSCONFIG_PATH=apps/api/tsconfig.json node --import tsx --test --test-concurrency=1 apps/api/src/plugins/rumo-olx/browser-session.spec.ts apps/api/src/rumo-marketplace-observability.spec.ts",
+    "passed":5,"failed":0,"skipped":1,"durationMs":6339,
+    "proof":"local fixture / synthetic responses; no OLX request",
+    "covers":["explicit authentication evidence classified expired","ambiguous/403 state remains unknown","expiration alert only on transition","network failure remains unknown","no credentials/cookies/URLs in observations","OAM query filters and bounds samples"]
+  },
+  "reused": {
+    "archive_index":"Data Doc/Backup de Documentos/GOAL_003/SHA256.json",
+    "receipts":["P14_CHECKPOINT.json","P14_EVIDENCE.json"],
+    "historical_live_session":"not current; not treated as evidence of present session"
+  },
+  "blocker": {
+    "kind":"external",
+    "cause":"OAM não emitiu amostra OLX na janela e a leitura bootstrap não expõe estado atual da sessão do ator.",
+    "scope":"R20: sessão, expiração e alerta OLX atuais no Rumo.",
+    "resume_condition":"Obter evento atual olx_session_check no OAM ou uma leitura read-only autorizada do estado de sessão do Rumo, após autenticação humana normal se necessária.",
+    "evidence":"oam, rumoHealth e fixtures acima"
+  }
+}

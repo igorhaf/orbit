@@ -88271,3 +88271,7 @@ A reconstrução estática e candidata cobre 4 runtimes configurados, 18 alvos p
 ## P06 consolidado — R10 parcial (25/12/2026)
 
 29 grupos reconstruídos, quatro candidatos rastreados e decisão individual documentada. Oito arquivos coincidem com hashes da reconstrução; cinco recibos conferem com índice arquivado. Hash histórico divergente, captura truncada e testes não vinculados por símbolo mantêm R10/§32 parciais. Ver `GOAL_003_CONSOLIDADO/P06_EVIDENCE.json` e `P06_GRUPOS_RASTREIO.json`.
+
+## P14 consolidado — R20 parcial (25/12/2026)
+
+Fonte OAM atual disponível, sem componente/evento OLX na amostra; health check Rumo retorna BLOCK e `providerHealth` não verificado. Testes sintéticos focados: 5 pass, 1 skip. Sem prova de sessão atual. Evidência em `GOAL_003_CONSOLIDADO/P14_EVIDENCE.json`.
