@@ -6,7 +6,7 @@ const fields = {
   RAG:['card','decision','evidence','memory','contract','component','domain.inventory'],
   DA:['component','diff','contract'], PCE:['rule','diff','contract','test','evidence'],
   DSR:['rule','diff','contract','test','evidence'], ARP:['profile','contract','component'],
-  MPR:['model','profile'], OKE:['artifact','decision','rule','evidence','tool','test','result','domain.inventory'],
+  MPR:['model','profile'], OKE:['cards.snapshot','cards.evr','artifact','decision','rule','evidence','tool','test','result','domain.inventory'],
 };
 const profilePolicy = {
   PCR:['scope + ids + relations','pinned references'],

@@ -4,10 +4,19 @@ import {consumerProfiles} from './ucs-context.mjs';
 // The CLI offers schema inspection and an opt-in, fully disposable rehearsal.
 // Service hosts must inject their own pool, projections and authority checks.
 export async function execute(command,args) {
-  if(command!=='ucs'||args.length!==1)throw new Error('Use ucs registry|profiles|demo');
+  if(command!=='ucs'||args.length!==1)throw new Error('Use ucs registry|profiles|demo|cards-demo');
   if(args[0]==='registry')return {schemaVersion:1,types:registeredSchemas()};
   if(args[0]==='profiles')return {schemaVersion:1,consumers:consumerProfiles()};
-  if(args[0]!=='demo')throw new Error('Use ucs registry|profiles|demo');
+  if(args[0]==='cards-demo'){
+    const {rehearseCardsJson}=await import('./cards-json-fixture.mjs');
+    const cleanup=[];
+    try {
+      return await rehearseCardsJson({after:callback=>cleanup.unshift(callback)});
+    } finally {
+      for(const close of cleanup)await close();
+    }
+  }
+  if(args[0]!=='demo')throw new Error('Use ucs registry|profiles|demo|cards-demo');
   const {install}=await import('./ucs-fixture.mjs');
   const {recordChange,drainOne,reconcileEvent}=await import('./ucs-ledger.mjs');
   const {samples}=await import('./ucs-examples.mjs');

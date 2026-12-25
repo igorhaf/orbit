@@ -23,7 +23,7 @@ const fixture=()=>{
 
 test('T18 every registered schema round-trips through a versioned adapter and rejects unknown data',()=>{
   const cases=samples();
-  assert.equal(cases.length,17);
+  assert.equal(cases.length,19);
   assert.equal(new Set(registeredSchemas().map(row=>row.schema.$id)).size,cases.length);
   for(const item of cases){
     const old={schemaVersion:0,kind:item.type,data:item.payload};

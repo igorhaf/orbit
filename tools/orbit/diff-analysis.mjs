@@ -511,3 +511,28 @@ function reviewPlan(rows,root,inventory,ts){
   const moduleTargets=Object.fromEntries(['relativeAliases','sourceSites','destinationSites','resolvedSites','ambiguousSites','unavailableSites','limitedSites','namedReexportSites','reexportCycleSites','reexportLimitedSites','changedOriginAliases','directExportSites','unconfirmedExportSites','identicalContentAliases','changedContentAliases','mixedContentAliases','unresolvedAliases','sameSpecifierChangedContentAliases'].map(name=>[name,targetObservations.reduce((sum,item)=>sum+item[name],0)]));
   return {groups:groups.size,reviewRequired:total,avoidedReviews:total-groups.size,relocationGroups,relocationReviewSites,relocationBasis,bindingCandidatesObserved:entries.filter(entry=>entry.relocation?.bindingObservation.status==='lexical-import-observed').length,moduleTargets:{...moduleTargets,...targetAnalysis},entries,truncated:groups.size>entries.length};
 }
+
+/** Compare exact Git trees without consulting the mutable checkout or invoking diff drivers. */
+export function executionTreeDiff(git,baseline,tree,allowPath) {
+  const entries=git('diff-tree','-r','--raw','--no-renames','--no-abbrev','--no-ext-diff','-z',baseline,tree)
+    .split('\0');
+  entries.pop();
+  const changes=[];
+  let excluded=0;
+  for(let index=0;index<entries.length;index+=2){
+    const [metadata,path]=entries.slice(index,index+2);
+    const match=/^:(\d{6}) (\d{6}) ([0-9a-f]+) ([0-9a-f]+) ([ADMT])$/.exec(metadata);
+    if(!match||!path)throw new Error('Invalid Git tree diff');
+    if(sensitive.test(path)||!allowPath(path)){
+      excluded++;
+      continue;
+    }
+    const [,beforeMode,afterMode,before,after,status]=match;
+    const category=path.startsWith('Data Doc/')||documentation.test(path)?'documentation':
+      path.includes('/migrations/')?'migration':path.includes('/projections/')?'projection':
+      /(?:test|spec)\.[cm]?[jt]sx?$/i.test(path)?'test':
+      /\.(?:json|ya?ml|sql|toml)$/i.test(path)?'contract-or-configuration':code.test(path)?'code':'other';
+    changes.push({path,category,status,before,after,beforeMode,afterMode});
+  }
+  return {changes,excluded,changed:changes.length+excluded>0};
+}

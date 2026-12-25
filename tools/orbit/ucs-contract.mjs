@@ -20,6 +20,8 @@ const list = (items,maxItems=32) => ({type:'array',items,maxItems,uniqueItems:tr
 const fields = properties => ({type:'object',properties,additionalProperties:false,required:Object.keys(properties)});
 const ref = fields({id,version:revision,hash});
 const blob = fields({hash,bytes:{type:'integer',minimum:0,maximum:Number.MAX_SAFE_INTEGER},key:id});
+const gitObject = {type:'string',pattern:'^(?:[0-9a-f]{40}|[0-9a-f]{64})$'};
+const cardIdentity = fields({id,version:revision});
 const referenceFields = {authority:list(ref),dependencies:list(ref)};
 const definitions = {
   card: {title:text,description:text},
@@ -38,6 +40,10 @@ const definitions = {
   evidence: {criterion:id,summary:text,essential:{type:'boolean'},blob},
   memory: {eligibility:{const:'reviewed'},summary:text},
   artifact: {mediaType:text,blob},
+  'cards.snapshot': {card:cardIdentity,sourceHash:hash,blob},
+  'cards.evr': {card:cardIdentity,executionId:id,attempt:revision,baseline:gitObject,tree:gitObject,
+    status:{enum:['completed','failed','canceled','transferred','interrupted']},changed:{type:'boolean'},
+    diffComplete:{type:'boolean'},snapshotHash:hash,contextHash:hash,blob},
   'domain.inventory': {sku:id,quantity:{type:'integer',minimum:0,maximum:2147483647}},
 };
 export const types = Object.freeze(Object.keys(definitions));
@@ -57,7 +63,7 @@ const exampleOf = schema => {
   if (schema.type==='array')return [];
   if (schema.type==='boolean')return true;
   if (schema.type==='integer')return 1;
-  return schema===hash?exampleHash:'example';
+  return schema===hash || schema===gitObject ? exampleHash : 'example';
 };
 const registry=new Map();
 for (const [kind,payload] of Object.entries(definitions)) {

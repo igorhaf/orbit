@@ -1,19 +1,19 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "G13",
-  "title": "Cards JSON, EVR e artefatos por execução",
-  "file": "goals/GOAL_003_13_cards_json_evr_e_artefatos_por_execucao.md",
-  "model": "GPT-6.2 Sol",
-  "model_id": "gpt-6.2-sol",
+  "goal": "G14",
+  "title": "Comparador de JSON em árvore e histórico visual",
+  "file": "goals/GOAL_003_14_comparador_de_json_em_arvore_e_historico_visual.md",
+  "model": "GPT-6.1 Terra",
+  "model_id": "gpt-6.1-terra",
   "effort": "Medium",
   "speed": "Standard",
-  "contract_sha256": "d9fc4936e8a402d5425e99a5e2c346da8a1d4a711c0a34749e87467476a605ed",
+  "contract_sha256": "92a68498611a2d820e302de9fc059218770cd9bd9a3df9fbb8c39be011051912",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "eb76c3e41650c69b23891a5d05bc267055d466f8b5d9387a2791cbfee63280bf",
+  "checkpoint_set_sha256": "ad6f177831e3e3c1ebf4455bbd4a601afb7f721630ec7e2fc87f8468763c0691",
   "checkpoint_before": null,
-  "completed_goal": "G12",
+  "completed_goal": "G13",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
-  "ticket": "441086ba77d33b1b586e947db6f986c1dbc7e41fc0a81cd857cda7702b92b0bc"
+  "ticket": "e60bec27af0ba7d25ecd7f1ba067ec40f057dbdc42583e854d2c574fde557391"
 }
