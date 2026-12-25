@@ -88283,3 +88283,7 @@ Projeções compartilhadas e registry de arquitetura passaram. Catálogo funcion
 ## P16 — decisão de encerramento GOAL 001 (25/12/2026)
 
 A matriz registra 62/67 seções validadas e cinco parciais (§§1, 32, 42, 56, 57). O DoD §56 e saída final §57 não foram satisfeitos. GOAL 001 permanece aberto. Evidência em `GOAL_003_CONSOLIDADO/P16_EVIDENCE.json`.
+
+## G33 — regressão integrada parcial (25/12/2026)
+
+Bootstrap, roadmap, plano serial, shared check e 25 projeções passaram. Ausência de npm funcional e PostgreSQL 16 impede executar matriz completa; 111 IDs permanecem individualizados no checkpoint, com somente R11/R23 reusados como pass. Sem certificação global ou de produção.

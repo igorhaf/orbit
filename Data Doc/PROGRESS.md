@@ -2694,3 +2694,7 @@ OAM respondeu na janela atual de 24h, porém sem observação OLX; health check 
 ## 2026-12-25 — P16 · fechamento GOAL 001 não aprovado
 
 Consolidação atual: 62/67 seções validadas; §§1, 32, 42, 56 e 57 parciais; 104/104 subrequisitos e 22/22 passos registrados. GOAL 001 permanece ativo/parcial. P07/R11 validado; P06/R10, P14/R20 e P15/R21 preservam condições abertas. Ver `GOAL_003_CONSOLIDADO/P16_RELATORIO.md` e `P16_EVIDENCE.json`.
+
+## 2026-12-25 — G33 · regressão final parcial
+
+Checks estruturais, plano serial, projeções e pacotes compartilhados passaram. Matriz de 111 critérios não foi integralmente executada: falta npm funcional e PostgreSQL nativo 16 (local há PG18.7). R11 e R23 foram reusados; demais estados permanecem sem PASS novo no checkpoint. Ver `GOAL_003_CONSOLIDADO/G33_RELATORIO.md` e `G33_EVIDENCE.json`.

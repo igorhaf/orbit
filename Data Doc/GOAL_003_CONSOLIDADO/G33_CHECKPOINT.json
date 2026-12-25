@@ -1,0 +1,971 @@
+{
+  "goal": "G33",
+  "status": "parcial",
+  "model": "GPT-6 Luna",
+  "model_id": "gpt-6-luna",
+  "effort": "High",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "a805756ffb23b76b8524cd6878a95aa27e8f7614",
+      "environment": "main"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G33_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "N01",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "N02",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "N03",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "N04",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "N05",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "N06",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "N07",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "N08",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "N09",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "N10",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "N11",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "N12",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "N13",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "N14",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "N15",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "N16",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "N17",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "N18",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "N19",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "N20",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "N21",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "N22",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T01",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T02",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T03",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T04",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T05",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T06",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T07",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T08",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T09",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T10",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T11",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T12",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T13",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T14",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T15",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T16",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T17",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T18",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T19",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T20",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T21",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T22",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T23",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T24",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T25",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T26",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T27",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T28",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T29",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T30",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T31",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T32",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T33",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T34",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T35",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T36",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T37",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T38",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T39",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T40",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T41",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T42",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T43",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T44",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T45",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T46",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T47",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "T48",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "U01",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "U02",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "U03",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "U04",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "U05",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "U06",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "U07",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "U08",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "U09",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "U10",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "U11",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "U12",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "U13",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "U14",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R01",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R02",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R03",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R04",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R05",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R06",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R07",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R08",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R09",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R10",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R11",
+      "status": "pass",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+      "reason": "P07/R11 validado no corte vigente."
+    },
+    {
+      "id": "R12",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R13",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R14",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R15",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R16",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R17",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R18",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R19",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R20",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R21",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R22",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "R23",
+      "status": "pass",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json",
+      "reason": "P16 consolidou e decidiu manter GOAL 001 parcial."
+    },
+    {
+      "id": "R24",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "B01",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "B02",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    },
+    {
+      "id": "B03",
+      "status": "blocked",
+      "type": "not_run",
+      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
+      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+    }
+  ],
+  "files": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_COMO_TESTAR.md",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md"
+  ],
+  "blockers": [
+    {
+      "cause": "npm executável ausente e o shim pnpm anterior entrou em recursão.",
+      "scope": "Suites completas por runtime.",
+      "resume_condition": "Disponibilizar npm compatível ou wrapper funcional verificado e executar runtimes em série.",
+      "kind": "local",
+      "evidence": "G33_EVIDENCE.json · runtime e commands"
+    },
+    {
+      "cause": "PostgreSQL 16 ausente; somente PostgreSQL 18.7 identificado.",
+      "scope": "Tooling/regressão integral com banco.",
+      "resume_condition": "Disponibilizar PG16 nativo e configurar ORBIT_TEST_PG16_BIN.",
+      "kind": "local",
+      "evidence": "G33_EVIDENCE.json · runtime"
+    }
+  ],
+  "next": "G34",
+  "branch_release": null,
+  "usage": {
+    "type": "unavailable",
+    "source": "Medição do provider não disponível."
+  },
+  "revision": "goal003-consolidado-1",
+  "contract_sha256": "089d7b8ea6116bb7c8e00cb1892b0f89d6a4b515ae398d9cdccfa0041654b62b",
+  "input_fingerprint": "bad0ea58b462745815d5ca5115e32c61a2c9a3d75ed07639acd2c467a8c77588",
+  "reused_from": [
+    "Checkpoint G33 arquivado e recibo pinado; P07/R11 e P16/R23 atuais."
+  ],
+  "verification": [
+    {
+      "title": "Matriz integrada e condições do runner",
+      "mode": "cli",
+      "location": "Raiz do monorepo",
+      "preconditions": [
+        "Node v22.22.1",
+        "Comandos de planejamento não iniciam runtime"
+      ],
+      "steps": [
+        "Executar python3 -B scripts/bootstrap.py check.",
+        "Executar python3 -B scripts/roadmap.py validate.",
+        "Executar node tools/orbit/cli.mjs regression sem --run.",
+        "Confirmar npm ausente, PostgreSQL 18.7 e ORBIT_TEST_PG16_BIN ausente.",
+        "Consultar G33_CHECKPOINT.json para estado individual dos 111 IDs."
+      ],
+      "expected": "Verificar estrutura e planejar matriz; não declarar execução de testes dependentes do runtime ausente.",
+      "observed": "141 arquivos íntegros, 52 Goals/111 critérios; plano serial; npm e PG16 ausentes. R11/R23 reusados; restante bloqueado/não reexecutado.",
+      "status": "blocked",
+      "evidence": "G33_EVIDENCE.json · commands/runtime/tests",
+      "criteria": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14",
+        "N15",
+        "N16",
+        "N17",
+        "N18",
+        "N19",
+        "N20",
+        "N21",
+        "N22",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30",
+        "T31",
+        "T32",
+        "T33",
+        "T34",
+        "T35",
+        "T36",
+        "T37",
+        "T38",
+        "T39",
+        "T40",
+        "T41",
+        "T42",
+        "T43",
+        "T44",
+        "T45",
+        "T46",
+        "T47",
+        "T48",
+        "U01",
+        "U02",
+        "U03",
+        "U04",
+        "U05",
+        "U06",
+        "U07",
+        "U08",
+        "U09",
+        "U10",
+        "U11",
+        "U12",
+        "U13",
+        "U14",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "B01",
+        "B02",
+        "B03"
+      ]
+    }
+  ]
+}

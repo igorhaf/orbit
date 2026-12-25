@@ -2604,3 +2604,7 @@ A projeção de 25 fluxos e cinco pacotes compartilhados está alinhada no corte
 ### P16 consolidado — decisão sobre GOAL 001
 
 A validação de 104 subrequisitos e 22 passos não fecha o objetivo enquanto §§1, 32 e 42 estiverem parciais. §56 e §57 seguem parciais; não anunciar encerramento. Consultar `GOAL_003_CONSOLIDADO/P16_EVIDENCE.json`.
+
+### G33 — limite da regressão final
+
+O runner determinístico executa tooling/core/products serialmente. A suíte tooling depende de PostgreSQL 16 nativo; a máquina observada tem PostgreSQL 18.7 e não tem npm executável. O plano sem `--run` não prova testes. Consultar `GOAL_003_CONSOLIDADO/G33_EVIDENCE.json` antes de reutilizar cobertura.
