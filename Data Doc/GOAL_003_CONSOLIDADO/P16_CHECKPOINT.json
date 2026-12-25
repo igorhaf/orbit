@@ -8,7 +8,7 @@
   "baseline": [
     {
       "repository": "orbit",
-      "commit": "4940292f86ea598b143b391bdba978b4d6ed9057",
+      "commit": "7bb79b54a2dc64a1986cb5f0a5ae957958260c80",
       "environment": "main"
     }
   ],
@@ -27,14 +27,14 @@
       "status": "pass",
       "type": "real",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
-      "reason": "Matriz e síntese consolidadas; histórico preservado, checkpoints parciais vinculados."
+      "reason": "Coverage atual 62/67 seções, 104/104 subrequisitos, 22/22 passos determinísticos; parciais mantidos."
     },
     {
       "id": "R24",
       "status": "blocked",
       "type": "static",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
-      "reason": "§56 permanece parcial por §§1, 32 e 42; §57 não é saída final."
+      "reason": "goalComplete=false; §§1,32,42,56,57 parciais, saída GOAL 001 não pode ser final."
     }
   ],
   "files": [
@@ -72,7 +72,7 @@
   },
   "revision": "goal003-consolidado-1",
   "contract_sha256": "1345e41b529740c1e0495cc7816506df1527c4e5c9a9ac213fdcafe305cea3b0",
-  "input_fingerprint": "f8d20acc7daa8be8e46c3c1eece2afe35c2ffc2ca6aaeaecc4c3e2ea30c69f90",
+  "input_fingerprint": "69dadd12c0233088770a4bcef25cc1432c897e74a90fa8c6d743262f0af0bee4",
   "reused_from": [
     "P06/P07/P14/P15 consolidados e matriz vigente; sem repetir auditorias de produto."
   ],
