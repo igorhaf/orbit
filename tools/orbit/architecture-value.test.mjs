@@ -21,7 +21,7 @@ function fixture(t,toolOnly=false){
   t.after(()=>rmSync(root,{recursive:true,force:true}));
   const write=(path,body)=>{mkdirSync(dirname(join(root,path)),{recursive:true});writeFileSync(join(root,path),body);};
   const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
-  const config={runtimes:[{id:'dev',app:'forge/app'},{id:'prod',app:'workspace/app'},{id:'rumo',app:'products/rumo/app'}],
+  const config={schemaVersion:1,runtimes:[{id:'dev',app:'forge/app'},{id:'prod',app:'workspace/app'},{id:'rumo',app:'products/rumo/app'}],
     sharedPackages:[{id:'core',path:'packages/orbit-core',files:[{source:'src/size.ts',target:'apps/api/src/size.ts'}]}]};
   git('init','-q');
   const original='export function size(value:string):number {return value.length;}';
@@ -47,7 +47,7 @@ function fixture(t,toolOnly=false){
   function inspect(paths){
     const graph=valueInventory();
     const candidate={head:git('rev-parse','HEAD'),files:paths.map(path=>({path,state:'present',mode:420,sha256:digest(readFileSync(join(root,path)))}))};
-    const impact=inspectImpactGraph(root,config,paths,{reference:candidate.head,onImport:graph.onImport});
+    const impact=inspectImpactGraph(root,config,paths,{reference:candidate.head,graph});
     const options={root,config,graph,candidate,impact,milestone:'value-test'};
     return {options,decision:assessValue(options)};
   }
@@ -241,4 +241,43 @@ test('N05 reviewed baseline discovery reports reusable names without claiming eq
   assert.ok(decision.existingCandidates.includes(core+'size.ts'),JSON.stringify(decision.blockers));
   assert.equal(decision.changes[0].publicChanges[0].name,'size');
   assert.equal(decision.status,'blocked');
+});
+
+test('N09 the same placement decision blocks impact, PCE, DSR, validation and integration until repair',async t=>{
+  const {execute:pce}=await import('./consistency.mjs');
+  const {execute:dsr,applyDesiredState,desiredFromWorkspace}=await import('./desired-state.mjs');
+  const {root,config,write,git}=fixture(t,true);
+  const path=forge+'policy.ts', context={root,config}, args=['--files',path], milestone='value-test';
+  const data="export const rule = 'rumo';";
+  write(path,data);
+  const impact=analyzeImpact(root,config,[path],{reference:'HEAD'});
+  const boundary=impact.structural.boundary;
+  assert.equal(impact.ok,false);
+  assert.deepEqual(boundary.proposals,[{path,destination:'product'}]);
+  assert.ok(boundary.blockers.some(item=>item.code==='wrong-owner'));
+  const consistency=await pce('pce',['inspect',...args],context);
+  const desired=await dsr('dsr',['inspect',...args],context);
+  const validation=await verify('check',[...args,'--run'],context);
+  await delivery('delivery',['init','--milestone',milestone,'--runtime','dev','--requirement','Isolate','--acceptance','Required evidence'],context);
+  git('add',path);
+  const receipt=await inspectIntegration({milestone,files:[path],index:true},context);
+  assert.ok(receipt.stagedTree);
+  for(const report of [consistency,desired,validation,receipt])assert.equal(report.ok,false);
+  for(const report of [consistency,desired,validation,receipt.impact])assert.equal(report.impactDigest,impactDigest(impact));
+  assert.deepEqual(consistency.impact.structural.boundary,boundary);
+  assert.equal(desired.state,'BLOCKED_BY_BOUNDARY');
+  await assert.rejects(applyDesiredState(desiredFromWorkspace(config),desired,context,()=>assert.fail('no apply')),/ownership/);
+  assert.equal(validation.verificationStatus,'blocked');
+  assert.ok(validation.checks.every(item=>item.status==='planned'));
+  assert.ok(receipt.blockers.some(item=>item.code==='wrong-owner'));
+  assert.equal(receipt.promotionReady,false);
+  write(path,'export const rule = (adapter:()=>string) => adapter();');
+  write('products/rumo/app/apps/api/src/policy.ts',data);
+  const repaired=await pce('pce',['inspect',...args],context);
+  assert.equal(repaired.impact.structural.boundary.status,'review');
+  assert.notEqual(repaired.impactDigest,consistency.impactDigest);
+  const next=await inspectIntegration({milestone,files:[path]},context);
+  assert.ok(!next.blockers.some(item=>item.code==='wrong-owner'));
+  assert.ok(next.blockers.some(item=>item.code==='reviewed-adr-required'));
+  assert.equal(next.promotionReady,false);
 });

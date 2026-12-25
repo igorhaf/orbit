@@ -196,11 +196,13 @@ export function reconcileDesiredState(desired, psr, consistency) {
     for (const action of ready) { ordered.push(action.id); remaining.delete(action.id); }
   }
   // The source manifest and PSR are distinct receipts. Neither proves live configuration.
-  const state = psr.status === 'BLOCK' ? 'BLOCKED_BY_PSR' : discrepancies.length ? 'DIVERGENT'
+  const blockedByBoundary = consistency?.impact?.structural?.boundary?.status === 'blocked';
+  const state = blockedByBoundary ? 'BLOCKED_BY_BOUNDARY' : psr.status === 'BLOCK' ? 'BLOCKED_BY_PSR' : discrepancies.length ? 'DIVERGENT'
     : desired.authority === 'workspace-declaration' ? 'DECLARATION_SELF_CHECK' : 'DESIRED_CHECKS_ALIGNED';
   return {
     schemaVersion: 1, operation: 'desired-state-reconciliation', readOnly: true, written: false,
     authority: desired.authority, desiredSource: desired.source, psrGit: psr.git,
+    ...(blockedByBoundary ? {ok:false} : {}),
     state, independentDesiredState: desired.authority !== 'workspace-declaration',
     psrStatus: psr.status ?? 'NOT_VERIFIED', liveState: psr.observabilityProbe && psr.runtimes.some(runtime => runtime.observed?.livePluginState?.status === 'available')
       ? 'OAM_AND_PLUGIN_CATALOG_PARTIALLY_OBSERVED' : psr.observabilityProbe ? 'OAM_PARTIALLY_OBSERVED'
@@ -267,6 +269,7 @@ function projectionPlan(context, runtime, desired, before) {
  * silently treated as successful or converted to unrelated code changes. */
 export async function applyDesiredState(desired, before, context, observe, write = false, assertAuthorityCurrent = () => {}, dispatch, authorityHash = digest(JSON.stringify(desired))) {
   validate(desired);
+  if (before.state === 'BLOCKED_BY_BOUNDARY') throw new Error('Resolve architectural ownership before reconciliation.');
   if (dispatch && !write) throw new Error('O despacho exige aplicação autorizada.');
   if (write && desired.authority !== 'approved') throw new Error('Use uma especificação aprovada para aplicar a conciliação.');
   const ordered = before.actionOrder.map(id => before.actions.find(action => action.id === id));

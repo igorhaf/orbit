@@ -201,7 +201,7 @@ export async function execute(command, args, context) {
     const {root,config}=context;
     const candidate=candidateSnapshot(root,options.files);
     const graph=valueInventory();
-    const impact=inspectImpactGraph(root,config,options.files,{reference:candidate.head,onImport:graph.onImport});
+    const impact=inspectImpactGraph(root,config,options.files,{reference:candidate.head,graph});
     const proposal=assessValue({root,config,candidate,impact,graph,milestone:options.milestone});
     return {operation:'architecture-value-preview',decision:'proposal',impactDigest:impactDigest(impact),
       ...proposal,authority:'read-only',promotionAuthority:false};
@@ -213,7 +213,7 @@ export async function inspectIntegration(options, context) {
   const { root, config } = context;
   const before = candidateSnapshot(root, options.files);
   const graph = before.files.some(file=>destination(file.path)) ? valueInventory() : null;
-  const impact = inspectImpactGraph(root, config, options.files, {reference:before.head,onImport:graph?.onImport});
+  const impact = inspectImpactGraph(root, config, options.files, {reference:before.head,graph});
   const required = options.promotion ? milestoneChecks(impact.checks, config.runtimes) : impact.checks;
   const allScopes = [...new Set(required.flatMap(check => verificationScopes(config, check)))];
   const initialIndex = options.index ? inspectStagedTree(root, before, allScopes) : null;

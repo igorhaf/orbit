@@ -14,14 +14,14 @@ import { execute as dsr } from './desired-state.mjs';
 import { buildKnowledgeRecord, persistKnowledgeRecord } from './knowledge-reconciliation.mjs';
 import { catalogRuntime, diagnosePlugins, buildCatalog, analyzeImpact, dependencyInventory, execute } from './catalog.mjs';
 import { responsibilityLayer } from './dependency-cycles.mjs';
+import { loadWorkspaceConfig } from './workspace-config.mjs';
 import { modeledPluginFiles } from './domain-model.mjs';
 
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'orbit-catalog-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const write = (path, content) => { const absolute = join(root, path); mkdirSync(dirname(absolute), { recursive: true }); writeFileSync(absolute, content); };
-  const runtime = (id = 'dev') => {
-    const app = id === 'dev' ? 'forge/app' : id === 'prod' ? 'workspace/app' : `${id}/app`;
+  const runtime = (id = 'dev', app = id === 'dev' ? 'forge/app' : id === 'prod' ? 'workspace/app' : `${id}/app`) => {
     const result = { id, app };
     write(`${result.app}/apps/api/core-version.json`, JSON.stringify({ version: '1.2.0', pluginApiVersion: 1 }));
     write(`${result.app}/apps/api/package.json`, JSON.stringify({ scripts: { test: 'tsx --test src/a.spec.ts' } }));
@@ -608,4 +608,58 @@ test('impact requires review for incomplete analysis and unresolved aliases, inc
   assert.deepEqual(impactReviewReasons(safe),[]);
   const targets={ambiguousSites:1,unresolvedAliases:1};
   assert.deepEqual(impactReviewReasons({...safe,structural:{...safe.structural,semanticReview:{moduleTargets:targets}}}),['module-target-review']);
+});
+
+test('N08 a product owns a static adapter, its cache and its validation plan', t => {
+  const {root,write,runtime}=fixture(t);
+  const dev=runtime(), prod=runtime('prod'), product=runtime('new-shop','products/new-shop/app');
+  write('orbit.workspace.json',JSON.stringify({schemaVersion:1,runtimes:[dev,prod],sharedPackages:[]}));
+  write('products/new-shop/product.profile.json',JSON.stringify({...product,ports:{api:4101,web:3101}}));
+  const config=loadWorkspaceConfig(root);
+  assert.equal(config.runtimes.at(-1).id,product.id);
+  const directory=product.app+'/apps/api/src/';
+  const source=directory+'billing.ts', manifest=directory+'product-contracts/shop-domain-contracts.json';
+  const plugin={id:'billing',name:'Billing',version:'1.0.0',dependencies:[]};
+  const definition="throw new Error('Static catalog must never run the connector'); export const billingPlugin="+JSON.stringify(plugin)+";";
+  const main="import {billingPlugin} from './billing'; registry.register(billingPlugin);";
+  const record={schemaVersion:1,id:'new-shop-domain-contracts',sourceRuntime:product.id,
+    ownership:'product',execution:'not-installed-in-forge',plugins:[{...plugin,source}]};
+  const save=data=>write(manifest,JSON.stringify(data));
+  const baseline=catalogRuntime(root,dev);
+  write(source,definition);
+  write(directory+'main.ts',main);
+  save(record);
+  const catalog=buildCatalog(root,config);
+  assert.equal(catalog.ok,true,JSON.stringify(catalog.diagnostics));
+  const host=catalog.runtimes.find(item=>item.id==='dev');
+  assert.equal(host.cache.hit,true);
+  assert.equal(host.cache.fingerprint,baseline.cache.fingerprint);
+  assert.deepEqual(host.plugins,[]);
+  assert.deepEqual(catalog.runtimes.at(-1).externalContracts,[record]);
+  const impact=analyzeImpact(root,config,[source,manifest,directory+'main.ts']);
+  assert.deepEqual(impact.runtimes.map(item=>item.id),[product.id]);
+  assert.deepEqual(impact.projectedFiles,[]);
+  assert.deepEqual(impact.checks.map(item=>item.id),['new-shop:api:typecheck']);
+  assert.equal(catalogRuntime(root,product).cache.hit,true);
+  for(const override of [{version:'2.0.0'},{source:'../foreign.ts'},{dependencies:['missing']},{parentPlugin:'alien'}]){
+    save({...record,plugins:[{...record.plugins[0],...override}]});
+    const changed=buildCatalog(root,config);
+    assert.equal(changed.runtimes.at(-1).cache.hit,false);
+    assert.ok(changed.diagnostics.some(item=>item.code==='external-product-contract-drift'));
+    assert.equal(changed.runtimes[0].cache.hit,true);
+  }
+  save({...record,execution:'install-in-forge'});
+  assert.equal(buildCatalog(root,config).ok,false);
+  save({...record,sourceRuntime:'other'});
+  assert.equal(buildCatalog(root,config).ok,false);
+  save({...record,plugins:[...record.plugins,...record.plugins]});
+  assert.ok(buildCatalog(root,config).diagnostics.some(item=>item.code==='duplicate-product-claim'));
+  write(manifest,'{');
+  assert.equal(buildCatalog(root,config).ok,false);
+  save(record);
+  write('forge/app/apps/api/src/billing.ts',definition);
+  write('forge/app/apps/api/src/main.ts',main);
+  assert.ok(buildCatalog(root,config).diagnostics.some(item=>item.code==='product-installed-in-forge'));
+  rmSync(join(root,'forge/app/apps/api/src'),{recursive:true});
+  assert.equal(buildCatalog(root,config).ok,true);
 });

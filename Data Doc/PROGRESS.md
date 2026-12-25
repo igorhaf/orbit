@@ -2750,3 +2750,7 @@ O inventário determinístico foi atualizado no baseline `80f89e58` e passou N01
 ## G07 · Gate de valor e fronteiras de engenharia
 
 Gate de valor integrado ao IG e ao Registry. N04–N06 passaram em Git local. A bateria focada registrou 183 aprovações. A retomada serial complementar registrou 139 aprovações, 1 caso ignorado e duas falhas verificadas à parte. O orçamento interrompeu a primeira matriz ampliada. O plano Core voltou a reconhecer o scaffold candidato após refresh controlado. P06/R10 permanece parcial. [Relatório e ADR](GOAL_003_CONSOLIDADO/G07_RELATORIO.md) · [Evidência](GOAL_003_CONSOLIDADO/G07_EVIDENCE.json) · [Checkpoint](GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json) · [Roteiro](GOAL_003_CONSOLIDADO/G07_COMO_TESTAR.md).
+
+## G08 · Refatoração incremental do Forge e isolamento de extensões
+
+Forge preservou 70 plugins e o hash do catálogo com 110 leituras a menos. Na fixture, a extensão acionou apenas a API do novo produto. O pipeline bloqueou a regra específica no host e manteve as exigências de revisão após o reparo. Testes seriais e PostgreSQL 16 temporário. P06/R10 continua parcial. O próximo despacho é G09. [Relatório](GOAL_003_CONSOLIDADO/G08_RELATORIO.md) · [Provas](GOAL_003_CONSOLIDADO/G08_EVIDENCE.json) · [Roteiro](GOAL_003_CONSOLIDADO/G08_COMO_TESTAR.md)

@@ -1,0 +1,198 @@
+{
+  "goal": "G08",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "High",
+  "speed": "Standard",
+  "revision": "goal003-consolidado-1",
+  "contract_sha256": "dea3825335a861ef88b2085664220fa56bad07a5ae3b716f51c31f31ee34071d",
+  "status": "validado",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "45b996710224a01a0edc21da26383ad0a86d768a",
+      "environment": "main · DEV local"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G08_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "N07",
+      "status": "pass",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json",
+      "reason": "786 → 676 leituras síncronas em 675 arquivos, 70 plugins e mesmo SHA-256 do catálogo. Sem erro."
+    },
+    {
+      "id": "N08",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json",
+      "reason": "O perfil new-shop foi descoberto. O plano selecionou somente new-shop:api:typecheck. O hash do cache de dev ficou estável e nove classes de divergência foram recusadas."
+    },
+    {
+      "id": "N09",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json",
+      "reason": "O Git temporário manteve o índice sem autorização de integração. O mesmo digest vinculou as cinco verificações. A correção removeu a objeção de propriedade e conservou a exigência de ADR."
+    }
+  ],
+  "files": [
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_MEDICAO.mjs",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_RELATORIO.md",
+    "Data Doc/PROGRESS.md",
+    "docs/acceleration/catalog.md",
+    "scripts/verify-plugin-compatibility.mjs",
+    "tools/orbit/architecture-value.test.mjs",
+    "tools/orbit/architecture/component-metadata.mjs",
+    "tools/orbit/architecture/value-gate.mjs",
+    "tools/orbit/catalog.mjs",
+    "tools/orbit/catalog.test.mjs",
+    "tools/orbit/desired-state.mjs",
+    "tools/orbit/impact-evidence.mjs",
+    "tools/orbit/integration-gate.mjs",
+    "tools/orbit/knowledge-impact.mjs",
+    "tools/orbit/product-contracts.mjs",
+    "tools/orbit/reverse-inventory.mjs",
+    "tools/orbit/source-parser.mjs",
+    "tools/orbit/verification-runtime.mjs",
+    "tools/orbit/verify.mjs",
+    "workspace/app/apps/web/public/architecture-registry.json"
+  ],
+  "blockers": [],
+  "next": "G09",
+  "branch_release": {
+    "branch": "feature/G08",
+    "base": "45b996710224a01a0edc21da26383ad0a86d768a",
+    "release": null,
+    "note": "Candidato DEV do monorepo. Integração temporária em fixture. GRG global reservado ao G12."
+  },
+  "input_fingerprint": "569f074c44d98e1eca1d983099e8516fe7b43db7d6aa242a2ae28b6316d4fe60",
+  "reused_from": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json"
+  ],
+  "verification": [
+    {
+      "title": "N07 · Conferir o catálogo estático do Forge",
+      "mode": "cli",
+      "location": "nice -n 15 timeout 35s node --max-old-space-size=700 \"Data Doc/GOAL_003_CONSOLIDADO/G08_MEDICAO.mjs\" G08",
+      "preconditions": [
+        "Raiz do monorepo DEV, Node 22, Git, TypeScript do Forge instalado e espaço para dados temporários."
+      ],
+      "steps": [
+        "Executar o comando na raiz com a carga serial indicada.",
+        "Conferir os campos fingerprint, reads, bytes e plugins contra measurement. Para repetir a base, levar só este instrumento ao checkout DEV isolado do commit 45b996710224a01a0edc21da26383ad0a86d768a e trocar o rótulo G08 por esse SHA.",
+        "Comparar com Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json."
+      ],
+      "expected": "Manter o mesmo conteúdo e diminuir leituras no mesmo conjunto de fontes.",
+      "observed": "786 → 676 leituras síncronas em 675 arquivos, 70 plugins e mesmo SHA-256 do catálogo. Sem erro.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json",
+      "criteria": [
+        "N07"
+      ]
+    },
+    {
+      "title": "N08 · Instalar a definição somente no produto de teste",
+      "mode": "fixture",
+      "location": "nice -n 15 node --max-old-space-size=600 --test --test-concurrency=1 --test-reporter=spec --test-name-pattern=N08 tools/orbit/catalog.test.mjs",
+      "preconditions": [
+        "Raiz do monorepo DEV, Node 22, Git, TypeScript do Forge instalado e espaço para dados temporários."
+      ],
+      "steps": [
+        "Executar o comando na raiz com a carga serial indicada.",
+        "Conferir o perfil temporário, o plano de arquivos e a alteração de versão declarada. O teste remove sua pasta ao sair.",
+        "Comparar com Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json."
+      ],
+      "expected": "O produto recebe o adaptador. Divergência de versão e registro no Forge impedem a aceitação.",
+      "observed": "O perfil new-shop foi descoberto. O plano selecionou somente new-shop:api:typecheck. O hash do cache de dev ficou estável e nove classes de divergência foram recusadas.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json",
+      "criteria": [
+        "N08"
+      ]
+    },
+    {
+      "title": "N08 · Conferir os contratos reais em DEV",
+      "mode": "cli",
+      "location": "nice -n 15 node --max-old-space-size=700 scripts/verify-plugin-compatibility.mjs",
+      "preconditions": [
+        "Raiz do monorepo DEV, Node 22, Git, TypeScript do Forge instalado e espaço para dados temporários."
+      ],
+      "steps": [
+        "Executar o comando na raiz com a carga serial indicada.",
+        "Conferir a saída de compatibilidade dos runtimes e depois rodar node tools/orbit/cli.mjs core verify.",
+        "Comparar com Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json."
+      ],
+      "expected": "Compatibilidade de plugins aprovada antes do plano de Core.",
+      "observed": "Contratos alinhados em 4 runtimes; verificações funcionais de produto em 4. Core ok, scaffold planejado.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json",
+      "criteria": [
+        "N08"
+      ]
+    },
+    {
+      "title": "N09 · Rejeitar regra de produto no Forge e corrigir o destino",
+      "mode": "fixture",
+      "location": "nice -n 15 node --max-old-space-size=600 --test --test-concurrency=1 --test-reporter=spec --test-name-pattern=N09 tools/orbit/architecture-value.test.mjs",
+      "preconditions": [
+        "Raiz do monorepo DEV, Node 22, Git, TypeScript do Forge instalado e espaço para dados temporários."
+      ],
+      "steps": [
+        "Executar o comando na raiz com a carga serial indicada.",
+        "Conferir o caso N09. O teste altera fonte e índice em repositório descartável, simula uma validação com execução e move a regra para o produto.",
+        "Comparar com Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json."
+      ],
+      "expected": "DA, PCE, DSR, validação e integração bloqueiam o mesmo delta. A correção pede nova revisão.",
+      "observed": "O Git temporário manteve o índice sem autorização de integração. O mesmo digest vinculou as cinco verificações. A correção removeu a objeção de propriedade e conservou a exigência de ADR.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json",
+      "criteria": [
+        "N09"
+      ]
+    },
+    {
+      "title": "N09 · Conferir a projeção do Workspace",
+      "mode": "cli",
+      "location": "node tools/orbit/architecture/generate-diagrams.mjs --check-projection",
+      "preconditions": [
+        "Raiz do monorepo DEV, Node 22, Git, TypeScript do Forge instalado e espaço para dados temporários."
+      ],
+      "steps": [
+        "Executar o comando na raiz com a carga serial indicada.",
+        "Comparar o registro gerado e o JSON usado pelo diagrama.",
+        "Comparar com Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json."
+      ],
+      "expected": "A projeção coincide com a fonte.",
+      "observed": "Architecture Registry: projeção sincronizada, 25 fluxos.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json",
+      "criteria": [
+        "N09"
+      ]
+    }
+  ],
+  "usage": {
+    "type": "unavailable",
+    "source": "Consumo do provedor não exposto. Medições de processo constam no recibo local."
+  }
+}

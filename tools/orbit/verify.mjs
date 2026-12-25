@@ -42,6 +42,8 @@ async function executeVerification(command, args, context) {
   }
   checks = [...new Map(checks.filter(check => !selected || !config.runtimes.some(item => check.id.startsWith(`${item.id}:`)) || check.id.startsWith(`${selected}:`)).map(check => [check.id, check])).values()];
   const result = { ok: shared.ok && catalog.ok, verificationStatus: 'planned', mode: milestone ? 'milestone' : 'impact', shared, catalog: { ok: catalog.ok, diagnostics: catalog.diagnostics, runtimes: catalog.runtimes.map(item => ({ id: item.id, pluginCount: item.plugins.length })) }, changedFiles: impact.files, impactDigest, projectedFiles: impact.projectedFiles, impactReviewReasons: impactReviewReasons(impact), conservative: impact.conservative, structural: impact.structural?.summary ?? null, semanticReview:impact.structural?.semanticReview??null, knowledgeImpact:impact.knowledgeImpact, testSelection: impact.testSelection, checks: checks.map(check => ({ ...check, status: 'planned' })), functionalReview: 'pending', note: 'Commands run sequentially with --run. No application lifecycle, database mutation or browser startup is part of these checks.' };
+  if (impact.structural?.boundary?.status === 'blocked')
+    return {...result, ok:false, verificationStatus:'blocked', boundary:impact.structural.boundary};
   if (!args.includes('--run') || !result.ok) return result;
   const cacheDirectory = resolve(root, '.orbit/cache/checks');
   mkdirSync(cacheDirectory, { recursive: true });

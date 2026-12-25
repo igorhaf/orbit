@@ -27,6 +27,7 @@ export function consistencyReport(records, impact, targets = []) {
   }
   const evidence = impact ? impactEvidence(impact) : null;
   return { schemaVersion: 1, operation: 'project-consistency', readOnly: true,
+    ...(impact?.structural?.boundary?.status === 'blocked' ? {ok:false} : {}),
     impact: evidence, impactDigest: evidence ? impactDigest(impact) : null,
     knowledgeRecords: findings, summary: {
       selected: findings.filter(item => item.selected).length,

@@ -1,0 +1,358 @@
+{
+  "goal": "G08",
+  "base": "45b996710224a01a0edc21da26383ad0a86d768a",
+  "branch": "feature/G08",
+  "timestamp": "2026-12-25T16:19:52.793760+00:00",
+  "inputs": {
+    "AGENTS.md": "535c2cfced3d87a42f6ad45cb932809de876f0f1befc01e1951a8392039f1bcd",
+    "GOAL_003_PRINCIPAL.md": "fd6ac19c676c4971bc57d3cc77be55bf7b2a3ffc705223934b48ee81725aa436",
+    "goals/GOAL_003_08_refatoracao_incremental_do_forge_e_isolamento_de_extensoes.md": "dea3825335a861ef88b2085664220fa56bad07a5ae3b716f51c31f31ee34071d",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "orbit.workspace.json": "0e01eb7ef2b5b23c0efba47490ba3fcde9559bbe23325af0b738d7fc9b4bfcb5",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_CHECKPOINT.json": "28d7480c4af2917b02e694e618a980ff1b043b5dde5d4d0ac673e94c765b24ef",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json": "9d4562307d57b3089346ba9c7478a338b776f52549234fa95b037dbe20ec1de8",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json": "a400fb55d50e12bc940d3922c0fc11819af3695a83816e4f6bd724f30b633885",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
+    "tools/orbit/core-environment.test.mjs": "b20f8227f5fc70dce3fc640293c04a7291e4ce160c20d4a9fc74d47a016c50d2",
+    "tools/orbit/desired-state.test.mjs": "c8d4732c725e45fc5f415fc5f43b919a4da4fd7cf6d92a430fdd2ae57121ddf1",
+    "tools/orbit/generate.test.mjs": "1eb37f67302db7f0c8d2d9a19b244105c2047e86ccf48fd4323c61de0a4973a4",
+    "tools/orbit/integration-gate.test.mjs": "459d4b473e78b438133f578d70eb349765e0dbb5151bd895dc8472b096d4dd79",
+    "tools/orbit/knowledge.test.mjs": "4b933b0dd9fc7b40adf6bdad18b92fcef490f901bfba5ce6e2414087f2ef5c0e",
+    "tools/orbit/plan.test.mjs": "b6d5c2baaf298bacc427b32f279f480c5b0a4634e984d8c2bce9a2a824dbb64c",
+    "tools/orbit/preflight.test.mjs": "a2f6baa98b11ce313883a2e4fba7fd969a11b708b131ed712fe2174014e6a414",
+    "tools/orbit/reconcile.test.mjs": "012ddf3a5ff392d8c11a6f3d5357e3205e4e219ac6194cc7ec5e9be961060af9",
+    "tools/orbit/regression.test.mjs": "a237aaa19d36e59fdb242e901065fad664feaf49782a6a838578d70c9467f81b",
+    "tools/orbit/reverse-inventory.test.mjs": "a6061f8781143c76223911d8aa6592595e50272a96d9c865c9858e84aa1cd478",
+    "tools/orbit/topology.test.mjs": "41e49523eebe96c2f116c203cccff079cd9db2dbb09b93f59cd876bdd2bb82a0",
+    "tools/orbit/verify.test.mjs": "ec25ef00b7d0167ad3750d5f8a091492a16e7a1d866ed2b912552c67f3e316b1",
+    "forge/app/apps/api/src/product-contracts/gastro-domain-contracts.json": "890c62c99576a2ff16d14d39c9a57ebd2d460fd5edd33ccd2f9155c7189a74bb"
+  },
+  "candidate": {
+    "docs/acceleration/catalog.md": "1eeed1924efa95160fbbd8f25b763c5ea16cf1d390ae74c3465dc19e5aef2947",
+    "scripts/verify-plugin-compatibility.mjs": "0132893de309f08621b4c1b63fec67f46c7d90a4babb5a677a34c218932404a1",
+    "tools/orbit/architecture-value.test.mjs": "06b2c5024420f425f1f70e46b04f1aaa0b10ea0a91a28b2c8807105e06679739",
+    "tools/orbit/architecture/component-metadata.mjs": "79b57c7eec6316f7040b4d1c724c13df3e7f251288ebf246ed6984d3f723d914",
+    "tools/orbit/architecture/value-gate.mjs": "73d6c29c60123eec70fcfbc1bdfe7a9b5ee48778a2878e18dba3cf3bec5b8b73",
+    "tools/orbit/catalog.mjs": "7a1d516ff39887a22cb56c0b224cb44531e15d885c9f1c3f6196bfd38cd7a3eb",
+    "tools/orbit/catalog.test.mjs": "8dc801bff0f92fd0b7fde14f7f6860ee0872c51c9f451a2e6a83abacaf1fe6b8",
+    "tools/orbit/desired-state.mjs": "55c2cee3d643fb25cc5b0692a2d52522663e88c5a00915059d4ad17d14d04efc",
+    "tools/orbit/impact-evidence.mjs": "30e93ff2cb012823ca3916762927ed33ad60128c344d72967e608d8d400393a4",
+    "tools/orbit/integration-gate.mjs": "6cadf939d083674dd040654505603cb3026e8c3605179c017947c5217f1fcd24",
+    "tools/orbit/knowledge-impact.mjs": "56928831ebefc5d64bade0ea58acbc42f3f391044f863944d4e5d147436df2f4",
+    "tools/orbit/product-contracts.mjs": "a801e1b6f05c9a2ab1235be08535b69640db70b76eebef846afcc362ca5f4a35",
+    "tools/orbit/reverse-inventory.mjs": "6525bd879085372fa0a37cffdccd0a23882ec10c6c99086dfd589487103588d7",
+    "tools/orbit/source-parser.mjs": "f770ca862dbcbda37e73fed31bb088df22bad9ef4b0bff24d5bb245fcfefdd27",
+    "tools/orbit/verification-runtime.mjs": "27f4a168eb1cf70de70e99a1a1306a3a4826fceea1fc148d54a7d1157282f937",
+    "tools/orbit/verify.mjs": "0946999a745791c03e46cc9806b07293a08370e8868d53062d2ec806be2c7893",
+    "workspace/app/apps/web/public/architecture-registry.json": "c612645ac62469e8ce57943174c0e01318e1f8ecbcac0ddd1076420c1a49899e",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_MEDICAO.mjs": "7dc983c5bcd391f6d110713483411bc8aae0c94a2b85ddc5da5f9268460694ae"
+  },
+  "input_fingerprint": "569f074c44d98e1eca1d983099e8516fe7b43db7d6aa242a2ae28b6316d4fe60",
+  "baselineReceipts": {
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_CHECKPOINT.json": "55e89dc5",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json": "50ceeac2",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json": "45b99671",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "7e6d774c",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "5ae4b6e1"
+  },
+  "measurement": {
+    "command": "nice -n 15 timeout 35s node --max-old-space-size=700 \"Data Doc/GOAL_003_CONSOLIDADO/G08_MEDICAO.mjs\" G08",
+    "baseline": {
+      "name": "catalogRuntime(dev) cache:false",
+      "head": "45b99671",
+      "node": "v22.22.1",
+      "files": 675,
+      "reads": 786,
+      "bytes": 4487467,
+      "seconds": 0.677,
+      "rssKiB": 179576,
+      "plugins": 70,
+      "contracts": [
+        "gastro-oceanica-domain-contracts"
+      ],
+      "errors": 0,
+      "fingerprint": "a5c3321375f76d0008c0e87de2fc4abb83eb280e24ca8b2cdd2e349899f45263"
+    },
+    "candidate": {
+      "name": "catalogRuntime(dev) cache:false",
+      "head": "feature/G08",
+      "node": "v22.22.1",
+      "files": 675,
+      "reads": 676,
+      "bytes": 3742407,
+      "seconds": 0.773,
+      "rssKiB": 177980,
+      "plugins": 70,
+      "contracts": [
+        "gastro-oceanica-domain-contracts"
+      ],
+      "errors": 0,
+      "fingerprint": "a5c3321375f76d0008c0e87de2fc4abb83eb280e24ca8b2cdd2e349899f45263"
+    },
+    "intermediate": [
+      {
+        "name": "catalogRuntime(dev) cache:false",
+        "head": "45b99671-delta",
+        "node": "v22.22.1",
+        "files": 675,
+        "reads": 676,
+        "bytes": 3742407,
+        "seconds": 0.703,
+        "rssKiB": 180940,
+        "plugins": 70,
+        "contracts": [
+          "gastro-oceanica-domain-contracts"
+        ],
+        "errors": 0,
+        "fingerprint": "a5c3321375f76d0008c0e87de2fc4abb83eb280e24ca8b2cdd2e349899f45263"
+      },
+      {
+        "name": "catalogRuntime(dev) cache:false",
+        "head": "G08-local",
+        "node": "v22.22.1",
+        "files": 675,
+        "reads": 676,
+        "bytes": 3742407,
+        "seconds": 0.789,
+        "rssKiB": 180040,
+        "plugins": 70,
+        "contracts": [
+          "gastro-oceanica-domain-contracts"
+        ],
+        "errors": 0,
+        "fingerprint": "a5c3321375f76d0008c0e87de2fc4abb83eb280e24ca8b2cdd2e349899f45263"
+      }
+    ],
+    "method": "Processo novo, mesmo DEV e Node, cache de metadados desativado. Contador de readFileSync dentro da API do Forge. Hash de JSON sem a propriedade cache. RSS de processo e tempo de uma amostra sujeitos a ruído."
+  },
+  "impact": {
+    "paths": [
+      "tools/orbit/product-contracts.mjs",
+      "tools/orbit/source-parser.mjs",
+      "scripts/verify-plugin-compatibility.mjs",
+      "tools/orbit/architecture-value.test.mjs",
+      "tools/orbit/architecture/component-metadata.mjs",
+      "tools/orbit/architecture/value-gate.mjs",
+      "tools/orbit/catalog.mjs",
+      "tools/orbit/catalog.test.mjs",
+      "tools/orbit/desired-state.mjs",
+      "tools/orbit/impact-evidence.mjs",
+      "tools/orbit/integration-gate.mjs",
+      "tools/orbit/knowledge-impact.mjs",
+      "tools/orbit/reverse-inventory.mjs",
+      "tools/orbit/verification-runtime.mjs",
+      "tools/orbit/verify.mjs",
+      "workspace/app/apps/web/public/architecture-registry.json"
+    ],
+    "impactDigest": "b8dd6be81a0dcde268be4ca500dc5605b26f5b735686b05a8fcbe59ecec526c9",
+    "knowledge": "observed",
+    "tests": [
+      "tools/orbit/architecture-value.test.mjs",
+      "tools/orbit/catalog.test.mjs",
+      "tools/orbit/core-environment.test.mjs",
+      "tools/orbit/desired-state.test.mjs",
+      "tools/orbit/generate.test.mjs",
+      "tools/orbit/integration-gate.test.mjs",
+      "tools/orbit/knowledge.test.mjs",
+      "tools/orbit/plan.test.mjs",
+      "tools/orbit/preflight.test.mjs",
+      "tools/orbit/reconcile.test.mjs",
+      "tools/orbit/regression.test.mjs",
+      "tools/orbit/reverse-inventory.test.mjs",
+      "tools/orbit/topology.test.mjs",
+      "tools/orbit/verify.test.mjs"
+    ],
+    "runtimes": [
+      "prod"
+    ],
+    "unknownFiles": [],
+    "checks": [
+      "plugin-compatibility",
+      "prod:web:typecheck",
+      "prod:web:unit:affected",
+      "orbit-tooling"
+    ]
+  },
+  "scope": "Caminhos de engenharia antes da atualização de docs. Produtos reais afetados somente pela projeção do Registry.",
+  "suites": {
+    "final": {
+      "command": "nice -n 15 timeout 240s node --max-old-space-size=700 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=tap tools/orbit/architecture-observation.test.mjs tools/orbit/architecture-value.test.mjs tools/orbit/architecture/runtime-ownership.test.mjs tools/orbit/catalog.test.mjs tools/orbit/core-environment.test.mjs tools/orbit/desired-state.test.mjs tools/orbit/diff-analysis.test.mjs tools/orbit/generate.test.mjs tools/orbit/integration-gate.test.mjs tools/orbit/knowledge.test.mjs tools/orbit/plan.test.mjs tools/orbit/plugin-state.test.mjs tools/orbit/preflight.test.mjs tools/orbit/reconcile.test.mjs tools/orbit/regression.test.mjs tools/orbit/reverse-inventory.test.mjs tools/orbit/shared.test.mjs tools/orbit/topology.test.mjs tools/orbit/verify.test.mjs",
+      "exit": 0,
+      "seconds": 38.933,
+      "rssKiB": 332256,
+      "summary": [
+        "ok 25 - N09 the same placement decision blocks impact, PCE, DSR, validation and integration until repair",
+        "ok 57 - N08 a product owns a static adapter, its cache and its validation plan",
+        "# tests 263",
+        "# pass 262",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 1",
+        "# todo 0",
+        "# duration_ms 38808.087708"
+      ],
+      "omissions": [
+        "ok 258 - com diretório local fornecido, reaplicar apenas verifica o inventário # SKIP"
+      ],
+      "environment": "TSX_TSCONFIG_PATH ausente, ORBIT_TEST_PG16_BIN apontado aos binários 16 locais."
+    },
+    "support": {
+      "command": "nice -n 15 timeout 240s node --max-old-space-size=700 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=tap tools/orbit/core-scaffold.test.mjs tools/orbit/shared.test.mjs tools/orbit/plugin-state.test.mjs tools/orbit/knowledge-reconciliation.test.mjs tools/orbit/verification-runtime.test.mjs tools/orbit/registry-foundation.test.mjs",
+      "exit": 0,
+      "seconds": 4.131,
+      "rssKiB": 249340,
+      "summary": [
+        "# tests 40",
+        "# pass 40",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 4012.095067"
+      ],
+      "omissions": [],
+      "environment": "TSX_TSCONFIG_PATH ausente"
+    },
+    "delta": {
+      "command": "nice -n 15 timeout 240s node --max-old-space-size=700 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=tap tools/orbit/architecture-value.test.mjs tools/orbit/catalog.test.mjs tools/orbit/desired-state.test.mjs tools/orbit/integration-gate.test.mjs tools/orbit/knowledge.test.mjs tools/orbit/preflight.test.mjs tools/orbit/reverse-inventory.test.mjs tools/orbit/verify.test.mjs",
+      "exit": 0,
+      "seconds": 23.261,
+      "rssKiB": 296816,
+      "summary": [
+        "ok 11 - N09 the same placement decision blocks impact, PCE, DSR, validation and integration until repair",
+        "ok 41 - N08 a product owns a static adapter, its cache and its validation plan",
+        "# tests 105",
+        "# pass 105",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 23139.9843"
+      ],
+      "omissions": []
+    },
+    "host": {
+      "command": "nice -n 15 timeout 240s node --max-old-space-size=700 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=tap workspace/app/apps/api/src/git/versioning.spec.ts workspace/app/apps/api/src/git/workflow.spec.ts workspace/app/apps/api/src/git/draft.spec.ts workspace/app/apps/api/src/git/integration-gate.spec.ts workspace/app/apps/api/src/delivery/delivery.spec.ts workspace/app/apps/api/src/execution/execution.spec.ts workspace/app/apps/api/src/plugins/codex-ide/codex-ide.reconciliation.spec.ts workspace/app/apps/api/src/migrate.spec.ts",
+      "exit": 0,
+      "seconds": 6.176,
+      "rssKiB": 158760,
+      "summary": [
+        "# tests 32",
+        "# pass 31",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 1",
+        "# todo 0",
+        "# duration_ms 6054.823279"
+      ],
+      "omissions": [
+        "ok 16 - product runtimes reject code execution before card, configuration or executor access # SKIP"
+      ],
+      "environment": "TSX_TSCONFIG_PATH=workspace/app/apps/api/tsconfig.json ORBIT_TEST_RUNTIME=prod"
+    },
+    "pg": {
+      "command": "nice -n 15 timeout 240s node --max-old-space-size=700 --import tsx --test --test-concurrency=1 --test-reporter=tap src/plugins/codex-ide/codex-ide.reconciliation.integration.spec.ts src/git/integration-gate.integration.spec.ts src/plugins/codex-ide/codex-ide.spec.ts src/execution/execution.spec.ts",
+      "exit": 0,
+      "seconds": 8.847,
+      "rssKiB": 174368,
+      "summary": [
+        "# tests 49",
+        "# pass 47",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 2",
+        "# todo 0",
+        "# duration_ms 8730.993421"
+      ],
+      "omissions": [
+        "ok 9 - product runtimes reject code execution before card, configuration or executor access # SKIP",
+        "ok 30 - Codex IDE authorization fails before access or registry calls in product runtimes # SKIP Engineering runtimes may use Codex IDE."
+      ],
+      "cwd": "workspace/app/apps/api",
+      "environment": "PostgreSQL 16 em diretório temporário, socket Unix privado e schemas descartáveis. Administrador somente da fixture. ORBIT_TEST_RUNTIME=prod. Forge substituído pelo transporte de teste."
+    }
+  },
+  "checks": [
+    {
+      "id": "prod:web:typecheck",
+      "cwd": "workspace/app",
+      "command": "nice -n 15 timeout 90s node --max-old-space-size=1090 node_modules/typescript/bin/tsc --noEmit --incremental false -p apps/web/tsconfig.json",
+      "reason": "Web source or a dependency changed.",
+      "exit": 0,
+      "seconds": 19.105,
+      "output": ""
+    },
+    {
+      "id": "prod:web:unit:affected",
+      "cwd": "workspace/app",
+      "command": "nice -n 15 timeout 90s node --max-old-space-size=700 --import tsx --test --test-concurrency=1 apps/web/plugins/environment-management/architecture-graph.spec.ts",
+      "reason": "Web tests affected by dependencies or configuration.",
+      "env": {
+        "TSX_TSCONFIG_PATH": "apps/web/tsconfig.json"
+      },
+      "exit": 0,
+      "seconds": 1.034,
+      "output": "TAP version 13\n# Subtest: all registered flows render every structural node once with bounded coordinates\nok 1 - all registered flows render every structural node once with bounded coordinates\n  ---\n  duration_ms: 6.370182\n  type: 'test'\n  ...\n# Subtest: collapsing a branch retains shared descendants reachable from another parent\nok 2 - collapsing a branch retains shared descendants reachable from another parent\n  ---\n  duration_ms: 1.494712\n  type: 'test'\n  ...\n# Subtest: a cyclic source graph is reported without "
+    },
+    {
+      "id": "projection",
+      "cwd": ".",
+      "command": "nice -n 15 timeout 90s node --max-old-space-size=700 tools/orbit/architecture/generate-diagrams.mjs --check-projection",
+      "exit": 0,
+      "seconds": 0.194,
+      "output": "Architecture Registry: projeção sincronizada, 25 fluxos.\n"
+    },
+    {
+      "id": "compatibility",
+      "cwd": ".",
+      "command": "nice -n 15 timeout 90s node --max-old-space-size=700 scripts/verify-plugin-compatibility.mjs",
+      "exit": 0,
+      "seconds": 0.774,
+      "output": "Contratos alinhados em 4 runtimes; verificações funcionais de produto em 4.\n"
+    },
+    {
+      "id": "candidate",
+      "cwd": ".",
+      "command": "nice -n 15 timeout 90s node --max-old-space-size=700 \"Data Doc/GOAL_003_CONSOLIDADO/G08_MEDICAO.mjs\" G08-local",
+      "exit": 0,
+      "seconds": 1.023,
+      "output": "{\"name\":\"catalogRuntime(dev) cache:false\",\"head\":\"G08-local\",\"node\":\"v22.22.1\",\"files\":675,\"reads\":676,\"bytes\":3742407,\"seconds\":0.789,\"rssKiB\":180040,\"plugins\":70,\"contracts\":[\"gastro-oceanica-domain-contracts\"],\"errors\":0,\"fingerprint\":\"a5c3321375f76d0008c0e87de2fc4abb83eb280e24ca8b2cdd2e349899f45263\"}\n"
+    },
+    {
+      "id": "core",
+      "cwd": ".",
+      "command": "nice -n 15 timeout 90s node --max-old-space-size=700 tools/orbit/cli.mjs core verify",
+      "exit": 0,
+      "seconds": 1.207
+    }
+  ],
+  "core": {
+    "mode": "two-stage-validation",
+    "ok": true,
+    "scaffold": {
+      "fingerprint": "681f2c1b8c920df4ce59228b76c9f7734dfc42c76c8fc20203d89fbd4bad1c1f",
+      "status": "planned"
+    }
+  },
+  "product": {
+    "command": "TSX_TSCONFIG_PATH=products/rumo/app/apps/api/tsconfig.json ORBIT_TEST_RUNTIME=rumo nice -n 15 timeout 32s node --max-old-space-size=480 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=tap --test-name-pattern='product runtimes reject code execution' products/rumo/app/apps/api/src/execution/execution.spec.ts",
+    "exit": 0,
+    "pass": 1
+  },
+  "historicalAttempts": [
+    "A retomada recebeu uma falha antiga do carregador ./versioning. A fonte está rastreada e o teste de versão passou com o tsconfig do host.",
+    "Primeira execução do host com tsx na raiz sem o tsconfig da API falhou em decorators. Reexecução host e integração pg usaram a configuração própria.",
+    "A primeira bateria encontrou git ausente na desestruturação da fixture N09 após acrescentar prova de índice. Corrigido no teste e revalidado no conjunto final e delta."
+  ],
+  "coverage": {
+    "N07": "786 → 676 leituras síncronas em 675 arquivos, 70 plugins e mesmo SHA-256 do catálogo. Sem erro.",
+    "N08": "O perfil new-shop foi descoberto. O plano selecionou somente new-shop:api:typecheck. O hash do cache de dev ficou estável e nove classes de divergência foram recusadas.",
+    "N09": "O Git temporário manteve o índice sem autorização de integração. O mesmo digest vinculou as cinco verificações. A correção removeu a objeção de propriedade e conservou a exigência de ADR."
+  },
+  "scopeLimits": [
+    "Integração local com Forge simulado, sem emissão real de sessão.",
+    "Interface estática e plano de impacto local. A execução comercial, revisão independente, GRG global e release exigem seus próprios recibos.",
+    "P06/R10 parcial. A conciliação de Cards sintéticos não demonstra a conciliação histórica."
+  ]
+}

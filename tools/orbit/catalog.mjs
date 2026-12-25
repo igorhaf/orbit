@@ -7,7 +7,9 @@ import { inspectDomainModelImpact } from './domain-model.mjs';
 import {runtimeModuleDependencies,runtimeModuleCandidates} from './runtime-module-dependencies.mjs';
 import { readFileSync, existsSync, readdirSync, statSync, lstatSync, realpathSync, mkdirSync, writeFileSync, renameSync } from 'node:fs';
 import { resolve, relative, dirname, extname, join, sep } from 'node:path';
-import { createRequire } from 'node:module';
+import { readProductContracts, checkProductContracts, productContractFile } from './product-contracts.mjs';
+import { parser } from './source-parser.mjs';
+import { boundaryReview, destination, valueInventory } from './architecture/value-gate.mjs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 
@@ -15,7 +17,9 @@ const UNKNOWN = Symbol('unresolved static expression');
 const ORIGIN = Symbol('source');
 const slash = value => value.split(sep).join('/');
 const unique = values => [...new Set(values)];
-const toolHash = createHash('sha256').update(readFileSync(new URL(import.meta.url))).digest('hex');
+const toolHash = createHash('sha256').update(readFileSync(new URL(import.meta.url)))
+  .update(readFileSync(new URL('./product-contracts.mjs', import.meta.url)))
+  .update(readFileSync(new URL('./source-parser.mjs', import.meta.url))).digest('hex');
 const excluded = new Set(['node_modules', '.git', '.next', 'dist', 'data', 'backups', '.cache', 'sessions']);
 
 function walk(root, accept, output = []) {
@@ -27,12 +31,6 @@ function walk(root, accept, output = []) {
     else if (accept(path)) output.push(path);
   }
   return output;
-}
-function parser(root) {
-  for (const base of unique([root, join(root, 'forge/app'), resolve(import.meta.dirname, '../../forge/app')])) {
-    try { return createRequire(join(base, 'package.json'))('typescript'); } catch { /* try next local installation */ }
-  }
-  throw new Error('TypeScript parser unavailable. Run npm install in forge/app before building the catalog.');
 }
 // Resolve the same pinned compiler for declaration-level ownership hints.
 export function architectureParser(root) {
@@ -211,9 +209,9 @@ function importScanner(root, knownPaths, collectDeclarations=false) {
 /** A bounded TypeScript AST interpreter for metadata. It never evaluates source JavaScript. */
 function scanner(root) {
   const ts = parser(root), modules = new Map();
-  const load = path => {
+  const load = (path, text) => {
     if (modules.has(path)) return modules.get(path);
-    const source = ts.createSourceFile(path, readFileSync(path, 'utf8'), ts.ScriptTarget.Latest, true);
+    const source = ts.createSourceFile(path, text ?? readFileSync(path, 'utf8'), ts.ScriptTarget.Latest, true);
     const module = { path, source, declarations: new Map(), imports: new Map(), reexports: new Map() };
     modules.set(path, module);
     for (const statement of source.statements) {
@@ -545,10 +543,12 @@ function metadataCache(root, runtime, sources, versionPath) {
 export function catalogRuntime(root, runtime, existingScan, options = {}) {
   const app = resolve(root, runtime.app), base = join(app, 'apps/api/src');
   const sources = walk(base, path => /\.[cm]?tsx?$/.test(path) && !/\.(?:spec|test)\.tsx?$/.test(path));
-  const externalContractsPath = join(base, 'product-contracts/gastro-domain-contracts.json');
-  if (existsSync(externalContractsPath)) sources.push(externalContractsPath);
+  const directory = join(base, 'product-contracts');
+  const contracts = existsSync(directory) && lstatSync(directory).isDirectory()
+    ? readdirSync(directory, {withFileTypes:true}).filter(entry => entry.isFile())
+      .map(entry => join(directory,entry.name)).filter(productContractFile).sort() : [];
   const versionPath = join(app, 'apps/api/core-version.json');
-  const cache = options.cache === false ? { save() {} } : metadataCache(root, runtime, sources, versionPath);
+  const cache = options.cache === false ? { save() {} } : metadataCache(root, runtime, [...sources, ...contracts], versionPath);
   if (cache.cached) return {...cache.cached, cache:{hit:true, fingerprint:cache.fingerprint}};
   const scan = existingScan || scanner(root), {ts} = scan;
   const plugins = [], seen = new Map(), diagnostics = [];
@@ -594,8 +594,9 @@ export function catalogRuntime(root, runtime, existingScan, options = {}) {
   // Include exported definitions not yet wired into a runtime, making generated plugins visible.
   for (const file of sources) {
     // Only potential definition modules need an AST; regular domain code is hash-checked.
-    if (!/\b(?:PluginDefinition|RecordPlugin|definePlugin)\b|export\s+(?:const|function)\s+\w*plugin/i.test(readFileSync(file, 'utf8'))) continue;
-    const module = scan.load(file);
+    const text = scan.modules.get(file)?.source.text ?? readFileSync(file, 'utf8');
+    if (!/\b(?:PluginDefinition|RecordPlugin|definePlugin)\b|export\s+(?:const|function)\s+\w*plugin/i.test(text)) continue;
+    const module = scan.load(file, text);
     for (const [name, declaration] of module.declarations) {
       if (!declaration || (!/plugin/i.test(name) && !/PluginDefinition/.test(declaration.parent?.type?.getText(module.source) || ''))) continue;
       const value = scan.evaluate(declaration, module);
@@ -608,8 +609,7 @@ export function catalogRuntime(root, runtime, existingScan, options = {}) {
   else diagnostics.push({ severity: 'warning', code: 'core-version-unavailable', path: slash(relative(root, versionPath)) });
   plugins.sort((left, right) => left.id.localeCompare(right.id));
   diagnostics.push(...diagnosePlugins(plugins, coreVersion));
-  let externalContracts=[];
-  if(existsSync(externalContractsPath))try{externalContracts=[JSON.parse(readFileSync(externalContractsPath,'utf8'))]}catch{diagnostics.push({severity:'error',code:'invalid-external-product-contract',path:slash(relative(root,externalContractsPath))})}
+  const externalContracts = readProductContracts(root, runtime.id, contracts, diagnostics);
   const result = { id: runtime.id, app: runtime.app, coreVersion, plugins, externalContracts, diagnostics };
   cache.save(result, scan.modules.keys());
   return {...result, cache:{hit:false, fingerprint:cache.fingerprint}};
@@ -621,6 +621,7 @@ export function buildCatalog(root, config, runtimeId, options = {}) {
   if (runtimeId && !selected.length) throw new Error(`Unknown runtime: ${runtimeId}`);
   const runtimes = selected.map(runtime => catalogRuntime(root, runtime, undefined, options));
   const diagnostics = runtimes.flatMap(runtime => runtime.diagnostics.map(item => ({ runtime: runtime.id, ...item })));
+  checkProductContracts(runtimes, diagnostics);
   const versions = new Map();
   for (const runtime of runtimes) for (const plugin of runtime.plugins) {
     if (!plugin.registered) continue;
@@ -658,13 +659,23 @@ export function analyzeImpact(root, config, inputFiles, {reference} = {}) {
 }
 
 // Optional streaming observation is deliberately excluded from the P07 receipt.
-export function inspectImpactGraph(root, config, inputFiles, {reference,onImport} = {}) {
+export function inspectImpactGraph(root, config, inputFiles, {reference,onImport,graph} = {}) {
   for (const path of inputFiles) if (!inside(root, path)) throw new Error(`Changed path escapes the repository: ${path}`);
   const files = unique(inputFiles.map(path => slash(relative(root, resolve(root, path))))).sort();
   const knownPaths = new Set(files);
   for(const pkg of config.sharedPackages||[])for(const mapping of pkg.files||[])for(const runtime of config.runtimes)if(!mapping.runtimes||mapping.runtimes.includes(runtime.id))knownPaths.add(slash(join(runtime.app,mapping.target)));
   const structural = reference === undefined ? undefined : analyzeStructuralDiff(root, files, parser(root), reference);
   const structuralReceipt = structural ? {structural} : {};
+  const protectedPaths = files.filter(path => ['core','forge','extension'].includes(destination(path)));
+  const review = Boolean(structural && protectedPaths.length);
+  const inventory = graph ?? (review ? valueInventory() : null);
+  const observeImport = inventory && onImport && onImport !== inventory.onImport
+    ? (from,to,specifier) => {
+        inventory.onImport(from,to,specifier);
+        onImport(from,to,specifier);
+      }
+    : inventory?.onImport ?? onImport;
+
   const modelImpact=inspectDomainModelImpact(root,config,files);
   const toolingTests = changed => {
     const sources=walk(resolve(root,'tools/orbit'),path=>/\.[cm]?[jt]sx?$/.test(path));
@@ -674,7 +685,7 @@ export function inspectImpactGraph(root, config, inputFiles, {reference,onImport
     if(!tools.length)return {tests:[],computedSites:[],scannedTooling:false};
     const reverse=new Map(),scan=importScanner(root,knownPaths);
     for(const file of sources)for(const {to:target,specifier} of scan.inspect(file)){
-      onImport?.(slash(relative(root,file)),target&&slash(relative(root,target)),specifier);
+      observeImport?.(slash(relative(root,file)),target&&slash(relative(root,target)),specifier);
       if(!target)continue;
       const key=slash(relative(root,target));if(!reverse.has(key))reverse.set(key,new Set());reverse.get(key).add(slash(relative(root,file)));
     }
@@ -712,13 +723,13 @@ export function inspectImpactGraph(root, config, inputFiles, {reference,onImport
   sourceFiles.push(...unique(runtimeModuleDependencies.map(item=>resolve(root,item.source))).filter(path=>existsSync(path)&&statSync(path).isFile()&&inside(root,realpathSync(path))));
   for (const file of unique(sourceFiles)) {
     for (const {to:target,specifier} of scanImports.inspect(file)) {
-      onImport?.(slash(relative(root,file)),target&&slash(relative(root,target)),specifier);
+      observeImport?.(slash(relative(root,file)),target&&slash(relative(root,target)),specifier);
       if (target) addEdge(slash(relative(root,target)),slash(relative(root,file)),'import');
     }
   }
   const moduleSites=configuredModuleReview(root,config,scanImports.computedSites(),knownPaths);
   for(const site of moduleSites)for(const candidate of site.candidates)if(candidate.available||candidate.knownPath){
-    onImport?.(site.from,candidate.path,candidate.path);
+    observeImport?.(site.from,candidate.path,candidate.path);
     addEdge(candidate.path,site.from,'configured-module');
   }
   const pluginCatalogs = new Map();
@@ -729,9 +740,13 @@ export function inspectImpactGraph(root, config, inputFiles, {reference,onImport
     for (const plugin of catalog.plugins) for (const dependency of Array.isArray(plugin.dependencies) ? plugin.dependencies : []) {
       const owner = byId.get(dependency);
       if (!owner) continue;
-      onImport?.(plugin.path,owner.path,dependency);
+      observeImport?.(plugin.path,owner.path,dependency);
       addEdge(owner.path,plugin.path,'plugin-dependency');
     }
+  }
+  if (review) {
+    structural.boundary = boundaryReview(root, config, protectedPaths, structural, inventory);
+    if (structural.boundary.status === 'blocked') structuralReceipt.ok = false;
   }
   const sharedRoots = [];
   for (const shared of config.sharedPackages || []) {

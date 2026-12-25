@@ -5,6 +5,7 @@ import { resolve, dirname } from 'node:path';
 import { parseArgs } from 'node:util';
 import { loadWorkspaceConfig } from './workspace-config.mjs';
 import { safePath } from './shared.mjs';
+import { productContractFile } from './product-contracts.mjs';
 import { preflight, projectState } from './preflight.mjs';
 import { registry as architecture } from './architecture/registry.mjs';
 import { reviewedSharedKnowledge, readRecordHistory } from './knowledge-reconciliation.mjs';
@@ -102,7 +103,7 @@ function sourceInputs(config) {
   const paths = config.runtimes.map(item=>item.app);
   const files = git('ls-files','--cached','--others','--exclude-standard','-z','--',...paths)
     .split('\0').filter(file => file && !/(?:^|\/)(?:node_modules|dist|data|sessions|\.next|backups|\.orbit)\//.test(file)
-      && (/\.[cm]?[jt]sx?$/.test(file) || /\/(?:package|product\.profile|orbit\.shared-lock|core-version|tsconfig|gastro-domain-contracts)\.json$/.test(file)));
+      && (/\.[cm]?[jt]sx?$/.test(file) || /\/(?:package|product\.profile|orbit\.shared-lock|core-version|tsconfig)\.json$/.test(file) || productContractFile(file)));
   return files;
 }
 
@@ -369,7 +370,7 @@ export function inventory({previous,fixture=false,directory,observations,pin,pre
   const operational = readObservations(observations,pin,targets,provenance.checkedAt);
   const candidates = inspectCandidates(root,directory??g02.directory,plan.targets);
   const version=hashFiles([
-    'tools/orbit/reverse-inventory.mjs','tools/orbit/inventory-observations.mjs','tools/orbit/catalog.mjs',
+    'tools/orbit/reverse-inventory.mjs','tools/orbit/inventory-observations.mjs','tools/orbit/catalog.mjs','tools/orbit/product-contracts.mjs','tools/orbit/source-parser.mjs','tools/orbit/architecture/value-gate.mjs',
     'tools/orbit/preflight.mjs','tools/orbit/shared.mjs','tools/orbit/workspace-config.mjs','tools/orbit/topology.mjs',
     'tools/orbit/runtime-module-dependencies.mjs','tools/orbit/dependency-cycles.mjs','tools/orbit/diff-analysis.mjs',
     'tools/orbit/architecture/registry.mjs','tools/orbit/architecture/component-metadata.mjs',

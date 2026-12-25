@@ -341,17 +341,10 @@ try {
   }
   const registered = new Map(catalog.runtimes.map(runtime => [runtime.id, new Set(runtime.plugins.filter(plugin => plugin.registered).map(plugin => plugin.id))]));
   const forgeRuntime=catalog.runtimes.find(runtime=>runtime.id==='dev');
-  const gastroRuntime=catalog.runtimes.find(runtime=>runtime.id==='gastro-oceanica');
+  // Legacy presence and cardinality remain mandatory. The catalog checks each binding.
   const gastroContract=forgeRuntime?.externalContracts?.find(item=>item.id==='gastro-oceanica-domain-contracts');
   if(!gastroContract||gastroContract.sourceRuntime!=='gastro-oceanica'||gastroContract.ownership!=='product'||gastroContract.execution!=='not-installed-in-forge')errors.push('Forge: contratos de domínio Gastro ausentes ou marcados como executáveis no Forge');
   else if(!Array.isArray(gastroContract.plugins)||gastroContract.plugins.length!==7)errors.push('Forge: o contrato Gastro precisa enumerar os quatro plugins de domínio e três subplugins de composição');
-  else for(const contract of gastroContract.plugins){
-    const actual=gastroRuntime?.plugins.find(plugin=>plugin.id===contract.id);
-    if(!actual?.registered)errors.push(`Gastro: plugin declarado sem registro físico (${contract.id})`);
-    else if(actual.version!==contract.version||actual.parentPlugin!==contract.parentPlugin||JSON.stringify([...actual.dependencies].sort())!==JSON.stringify([...contract.dependencies].sort()))errors.push(`Forge/Gastro: contrato externo divergente (${contract.id})`);
-    if(typeof contract.source!=='string'||!existsSync(resolve(root,contract.source)))errors.push(`Forge: origem do contrato Gastro ausente (${contract.id})`);
-    if(registered.get('dev')?.has(contract.id))errors.push(`Forge: plugin Gastro não pode ser instalado como runtime de domínio (${contract.id})`);
-  }
   const workspacePlugins = registered.get('prod');
   const codePlugins = new Set(['codex-ide', 'local-tools', 'software-development']);
   for (const runtimeId of workspaceManifest.runtimes.map(runtime => runtime.id).filter(id => !['dev', 'prod'].includes(id))) {

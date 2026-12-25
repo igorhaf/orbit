@@ -3,7 +3,7 @@ import {execFileSync} from 'node:child_process';
 import {lstatSync,readFileSync} from 'node:fs';
 import {dependencyCycles,responsibilityLayer} from '../dependency-cycles.mjs';
 import {safePath} from '../shared.mjs';
-import {architectureParser} from '../catalog.mjs';
+import {parser} from '../source-parser.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const core = 'packages/orbit-core/';
@@ -22,7 +22,7 @@ export function destination(path) {
 
 function changedResponsibility(root,file,row,products) {
   if(!source.test(file.path)||!file.sha256||row?.status!=='analyzed')return null;
-  const ts=architectureParser(root);
+  const ts=parser(root);
   const tree=ts.createSourceFile(file.path,readFileSync(safePath(root,file.path),'utf8'),ts.ScriptTarget.Latest,true);
   const changed=new Set();
   for(const symbol of row.symbols)for(const line of symbol.afterLines??[])changed.add(line);
@@ -44,8 +44,8 @@ function changedResponsibility(root,file,row,products) {
 }
 
 function suggested(name,products) {
-  const segments=name.toLowerCase().split(/[/_.-]/);
-  if(products.some(id=>segments.includes(id.toLowerCase())))return 'product';
+  const normalized = '-' + name.toLowerCase().replace(/[/_.]/g,'-') + '-';
+  if(products.some(id=>normalized.includes('-'+id.toLowerCase()+'-')))return 'product';
   if(reserved.test(name)||name.startsWith('products/'))return 'product';
   if(specialized.test(name)||/^packages\/orbit-(?:cards|prompts|ui)(?:\/|$)/.test(name))return 'extension';
   if(name.startsWith('workspace/'))return 'workspace';
@@ -184,6 +184,25 @@ function validateDecision(adr, facts, report, blockers) {
   }
 }
 
+// The DA owns the import traversal. Share the same placement decision with the
+// delivery gate, which additionally verifies the ADR, consumers and test receipts.
+export function boundaryReview(root, config, paths, structural, graph) {
+  const products=config.runtimes.filter(r=>!['dev','prod'].includes(r.id)).map(r=>r.id);
+  const rows=new Map((structural?.files??[]).map(row=>[row.path,row]));
+  const blockers=[], proposals=[];
+  for (const path of paths) {
+    const row=rows.get(path), layer=destination(path);
+    const file={path,sha256:row?.currentHash}, symbols=row?.symbols??[];
+    const hint=suggested(file.path,products)??changedResponsibility(root,file,row,products)??symbols.filter(s=>s.change!=='removed')
+      .map(s=>suggested(s.name.replace(/([a-z])([A-Z])/g,'$1-$2'),products)).find(Boolean);
+    const misplaced = layer!=='tool' && (hint==='product'||(hint==='extension'&&layer!=='extension'));
+    if (misplaced) blockers.push({code:'wrong-owner',path,suggested:hint});
+    proposals.push({path,destination:misplaced?hint:layer});
+  }
+  const cycles=inspectGraph(graph,paths,products,blockers);
+  return {status:blockers.length?'blocked':'review',proposals,blockers,cycles};
+}
+
 export function assessValue({root,config,candidate,impact,graph,report,checks=[],milestone}){
   const rows=impact.structural?.files??[];
   const runtimeChange=candidate.files.some(file=>['core','forge','extension'].includes(destination(file.path)));
@@ -205,7 +224,10 @@ export function assessValue({root,config,candidate,impact,graph,report,checks=[]
     added.get(symbol.name).push(row.path);
   }
   const alternatives=existingCandidates(root,candidate.head,added,blockers);
-  const products=config.runtimes.filter(r=>!['dev','prod'].includes(r.id)).map(r=>r.id);
+  const boundary = runtimeChange ? impact.structural?.boundary
+    : boundaryReview(root,config,protectedFiles.map(file=>file.path),impact.structural,graph);
+  if (!boundary) blockers.push({code:'missing-boundary-review'});
+  else blockers.push(...boundary.blockers);
   for(const file of protectedFiles){
     const row=byPath.get(file.path);
     const layer=destination(file.path);
@@ -215,9 +237,6 @@ export function assessValue({root,config,candidate,impact,graph,report,checks=[]
     const api=symbols.filter(s=>s.exported||s.contractSurface);
     if(api.some(s=>s.change==='removed'||s.change==='modified'&&s.signatureChanged))block('breaking-contract');
     if(row?.change==='removed'&&source.test(file.path))block('removal-needs-migration');
-    const hint=suggested(file.path,products)??changedResponsibility(root,file,row,products)??symbols.filter(s=>s.change!=='removed')
-      .map(s=>suggested(s.name.replace(/([a-z])([A-Z])/g,'$1-$2'),products)).find(Boolean);
-    if(layer!=='tool'&&(hint==='product'||(hint==='extension'&&layer!=='extension')))block('wrong-owner',hint);
     const similar=api.filter(s=>s.change==='added'&&added.get(s.name)?.some(other=>other!==file.path&&
       !impact.projectedFiles.includes(other)&&!impact.projectedFiles.includes(file.path))).map(s=>s.name);
 
@@ -230,7 +249,7 @@ export function assessValue({root,config,candidate,impact,graph,report,checks=[]
       publicChanges:api.map(s=>({name:s.name,change:s.change,signatureChanged:s.signatureChanged})),
       reviewRequired:row?.kind!=='code'||symbols.some(s=>s.contractChanged||s.contractRequiresReview||s.semantic?.status==='review_required')});
   }
-  const cycles=inspectGraph(graph,protectedFiles.map(f=>f.path),products,blockers);
+  const cycles=boundary?.cycles??[];
   if(impact.structural?.base!==candidate.head||impact.structural?.status!=='analyzed')blockers.push({code:'incomplete-baseline'});
   const consumers=impact.runtimes.map(r=>r.id);
   const tests=Object.values(impact.testSelection).flat();

@@ -16,6 +16,7 @@ export function impactReviewReasons(impact) {
   const reasons = [];
   const { structural, computedModuleReview } = impact;
   if (structural?.status !== 'analyzed') reasons.push('structural-analysis-incomplete');
+  if (structural?.boundary?.status === 'blocked') reasons.push('architecture-boundary');
   const targets = structural?.semanticReview?.moduleTargets;
   if (targets?.ambiguousSites || targets?.unresolvedAliases || targets?.limitedSites)
     reasons.push('module-target-review');
