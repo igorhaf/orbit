@@ -39,3 +39,7 @@ Essas pendências impedem declarar conclusão operacional do G03. Não bloqueiam
 Código: `tools/orbit/reverse-inventory.mjs`, `tools/orbit/inventory-observations.mjs`, `tools/orbit/reverse-inventory.test.mjs`, `tools/orbit/cli.mjs`; projeção canônica gerada: `workspace/app/apps/web/public/architecture-registry.json`. Documentação: `docs/acceleration/README.md`, `Data Doc/PROGRESS.md`, `Data Doc/COVERAGE_REPORT.md`, `Data Doc/ORBITA_KNOWLEDGE_BASE.md`, `Data Doc/GOAL_003_CONSOLIDADO/CONCILIACAO.md`. Evidências e snapshot: `G03_EVIDENCE.json`, `G03_INVENTARIO.json`.
 
 Checkout da entrega: branch candidata `feature/G03`, base `5ae4b6e1d68e487cf0b66f2af3544e72aa254e99`. O commit e a integração em `main` são registrados após `dispatch.py finish`, conforme Principal; não há release operacional.
+
+## Retomada no HEAD 1aab36cb6165737b0d18b525ec6e79c352ea60c5
+
+A leitura local registrou quatro runtimes, 18 alvos, 15 refs, três worktrees e 84 fatos ausentes. O segundo inventário preservou o fingerprint, reutilizou quatro caches e não rescaneou runtimes. `node --test --test-concurrency=1 tools/orbit/reverse-inventory.test.mjs` passou 4/4. As fontes de deployment/OAM de CONTROL, ACM e mounts homolog/prod seguem indisponíveis. A etapa continua parcial. Nenhuma conexão live ou promoção ocorreu. Evidência resumida em `G03_REVALIDATION.json`.

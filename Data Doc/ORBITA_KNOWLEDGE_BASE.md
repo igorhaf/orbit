@@ -2616,3 +2616,7 @@ Para regressão em DEV, conferir o npm também nos diretórios .bin ancestrais e
 ### Consolidação GOAL 004
 
 O handoff GOAL 004 consolidado está em `GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md` e `GOAL_004_CONSOLIDADO_RELATORIO_TECNICO.md`. `GOAL_004_REPORT.md` continua sendo o relatório histórico de Cards e não foi substituído. Ledger G35 em `GOAL_003_CONSOLIDADO/G35_REQUIREMENTS_EVIDENCE.json`.
+
+### G03 resumed
+
+G03 incremental inventory revalidated. Missing OAM/deployment is kept unknown. Evidence in G03_REVALIDATION.json.

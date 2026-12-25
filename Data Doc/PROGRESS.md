@@ -2706,3 +2706,7 @@ Checks estruturais, plano serial, projeções e pacotes compartilhados passaram.
 ### GOAL 003 G35 — consolidado parcial
 
 Criados o ledger de critérios, relatório técnico e resumo executivo GOAL 004 consolidado. O ledger registra somente checkpoints atuais da pasta consolidada e deixa etapas sem checkpoint como não iniciadas. A validação estrutural não fecha os fluxos globais. Consulte `GOAL_003_CONSOLIDADO/G35_RELATORIO.md` e `GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md`.
+
+### G03 resumed
+
+Inventory repeat at current HEAD produced stable fingerprint, four cache hits, zero rescans and 4/4 fixtures. 84 operational facts still lack OAM/deployment source.

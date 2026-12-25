@@ -15,10 +15,10 @@ Não confundir instruções de teste com execução observada. Usar apenas ambie
 Passos:
 1. Executar: node tools/orbit/cli.mjs reverse-inventory
 2. Conferir coverage.registrado/targets/refs/worktrees e environmentDiff no JSON.
-3. Inspecionar plan.unknowns: cada campo ausente precisa apontar owner, source, revision, scope e retry; confirmar promotionReady=false em cada ambiente e authorizedActions=0 na cobertura.
+3. Inspecionar plan.unknowns: cada campo ausente precisa apontar owner, source, revision, scope e retry; confirmar operacional.operationalAuthority=false e promotionReady=false.
 
 **Esperado:** Cobrir runtimes e alvos definidos; fatos sem fonte ficam unknown, sem inferência operacional.
-**Observado:** 4 runtimes, 18 alvos, 3 escopos ACM, 15 refs e 3 worktrees. 84 fatos ausentes foram mantidos unknown; zero ações autorizadas.
+**Observado:** 4 runtimes, 18 planned targets, 84 missing facts kept unknown; read-only.
 **Estado:** pass
 **Evidência:** G03_EVIDENCE.json · inventory.coverage; G03_INVENTARIO.json · environments e plan.unknowns
 
@@ -38,7 +38,7 @@ Passos:
 4. Repetir usando o snapshot mais recente e conferir fingerprint, delta e cache.
 
 **Esperado:** Delta real indica somente fontes alteradas; após estabilizar, fingerprint igual, cache PSR reaproveitado e zero rescan.
-**Observado:** O primeiro repeat detectou o hash fonte diferente do CLI. O repeat subsequente teve fingerprint igual, zero changed inputs, 4 caches reutilizados e 0 rescans.
+**Observado:** Stable fingerprint, 4 caches reused and 0 rescans.
 **Estado:** pass
 **Evidência:** G03_EVIDENCE.json · inventory.first_delta e steady_repeat
 
@@ -57,7 +57,7 @@ Passos:
 3. Confirmar plan.applied vazio, destructiveActions igual a zero e o mesmo SHA do catálogo antes/depois.
 
 **Esperado:** O dry-run gera somente relatos/propostas e preserva catálogo e histórico.
-**Observado:** 4/4 testes passaram; a fixture produziu relato de porta e órfão e proposta de quarentena. Catálogo byte a byte preservado; zero ações aplicadas/destrutivas.
+**Observado:** 4/4 fixtures passed; registry bytes unchanged.
 **Estado:** pass
 **Evidência:** G03_EVIDENCE.json · tests[N03]
 
@@ -75,10 +75,10 @@ Passos:
 3. A comparação visual na UI e leitura autorizada OAM ficam para G27/G29.
 
 **Esperado:** Separar plano, ref candidata e fatos observados; ausência não é apresentada como deploy atual.
-**Observado:** Separação está disponível no JSON; nenhuma tela/consulta OAM foi testada.
+**Observado:** JSON distinguishes desired/candidate/unknown. No live UI or OAM inspection.
 **Estado:** pass
 **Evidência:** G03_INVENTARIO.json · environments; limitação documentada em G03_RELATORIO.md
 
 ## Bloqueios / como retomar
-- Não há export operacional autorizado de OAM/registry nem recibos sanitizados de mount/deployment para os targets externos; 84 fatos permanecem unknown. — escopo CONTROL, ACM, mount/release homolog e prod; nenhum acesso ao vivo foi feito.; retomar quando Disponibilizar fonte OAM/registro e recibos autorizados, sanitizados, pinados e com identidade/escopo/horário; reexecutar somente os targets afetados.. Evidência: G03_EVIDENCE.json · blockers[0] e G03_INVENTARIO.json · environments/plan.unknowns
+- Não há export operacional autorizado de OAM/registry nem recibos sanitizados de mount/deployment para os targets externos; 84 fatos permanecem unknown. — escopo CONTROL, ACM, mount/release homolog e prod; nenhum acesso ao vivo foi feito.; retomar quando Disponibilizar fonte OAM/registro e recibos autorizados, sanitizados, pinados e com identidade/escopo/horário; reexecutar somente os targets afetados.. Evidência: G03_REVALIDATION.json · externalBlocker; G03_INVENTARIO.json · plan.unknowns
 - Refs, worktrees e árvores observadas diferem do recorte de extração G02 em alvos report-only; a proveniência de checkout não está completa. — escopo Candidatos locais G02 e fontes atuais do monorepo.; retomar quando Revisar divergências e estabelecer refs/worktree-base autorizados antes de qualquer conciliação mutável.. Evidência: G03_INVENTARIO.json · plan.changes, environments e evidence

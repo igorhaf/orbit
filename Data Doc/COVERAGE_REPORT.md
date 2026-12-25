@@ -88295,3 +88295,7 @@ Bootstrap, roadmap, plano serial, shared check e 25 projeções passaram. Ausên
 ### Handoff G35
 
 A matriz por Goal e critério foi exportada para `GOAL_003_CONSOLIDADO/G35_REQUIREMENTS_EVIDENCE.json`. Os status foram derivados dos checkpoints presentes, sem promover evidência histórica automaticamente. O programa continua parcial, com T36 bloqueado e R10 pendente.
+
+### G03 resumed
+
+G03 N01–N03 revalidated locally. Coverage: four runtimes and 18 targets. 84 facts remain unknown due to missing authorized source.
