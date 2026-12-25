@@ -1,0 +1,20 @@
+{
+  "goal":"P15",
+  "result":"parcial",
+  "baseline":"4bc3d5e6221e33dae411c456f03f99be10f2a5c4",
+  "checks":{
+    "sharedCheck":{"command":"node tools/orbit/cli.mjs shared check","status":"pass","packages":5,"updates":0,"locks":0,"diagnostics":0},
+    "functionalCatalog":{"command":"node tools/orbit/cli.mjs catalog --functional --verify","status":"fail","error":"Functional catalog identity or fingerprint differs: dev."},
+    "knowledgeReview":{"command":"node tools/orbit/cli.mjs knowledge review-plan --all --limit 100","status":"partial","current":6,"stale":26,"uniqueGroups":32,"sourceReferences":125,"reusedSourceObservations":1501,"unavailableGroups":1},
+    "oam":{"command":"node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap","verifiedAt":"2026-12-25T04:38:25.655Z","status":"available","sampleEvents":2,"metricEvents":2,"observedBoundRelations":0,"instrumentedRelations":9},
+    "goalCoverage":{"command":"node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings","status":"pass","sections":67,"validated":62,"partial":5,"subRequirements":104,"subRequirementsValidated":104,"integratedSteps":22,"integratedValidated":22,"e2eProof":true,"goalComplete":false},
+    "architectureProjection":{"command":"node tools/orbit/architecture/generate-diagrams.mjs --check-projection","status":"pass","flows":25,"projection":"synchronized"},
+    "core":{"command":"node tools/orbit/cli.mjs core verify","status":"planned","registeredForgePlugins":65,"verificationStatus":"planned","scaffold":"planned","run":false}
+  },
+  "blockers":[
+    {"kind":"local","scope":"dev functional catalog","cause":"catalog --functional --verify reports identity/fingerprint mismatch.","condition":"Reconcile catalog from authoritative source under its owning Goal and rerun focused verification."},
+    {"kind":"local","scope":"knowledge records","cause":"26 stale source records in 32 review groups; one group unavailable.","condition":"Review source changes individually and reconcile records under owners; missing sources do not authorize writes."},
+    {"kind":"external","scope":"operational telemetry","cause":"OAM has available sources but zero observed receipts among nine instrumented relations in this one-hour window.","condition":"Collect authorized event evidence before asserting live coverage."}
+  ],
+  "interpretation":"P06/R10 and P14/R20 remain partial. Validation totals from the coverage checker do not override those blockers or close GOAL 001."
+}

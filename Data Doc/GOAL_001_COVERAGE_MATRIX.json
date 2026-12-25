@@ -4076,6 +4076,38 @@
         ],
         "remaining": "R20 aguarda evento olx_session_check atual ou leitura read-only autorizada da sessão Rumo.",
         "updatedAt": "2026-12-25T04:35:00.768050+00:00"
+      },
+      {
+        "goal": "P15",
+        "revision": "goal003-consolidado-1",
+        "status": "PARCIAL",
+        "criteria": [
+          "R21",
+          "R22"
+        ],
+        "scope": "shared check e projeções passam; catálogo dev diverge; 26 fontes KR stale; OAM sem recibos de relações no intervalo.",
+        "evidence": [
+          "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+          "Data Doc/GOAL_003_CONSOLIDADO/P15_RELATORIO.md"
+        ],
+        "remaining": "Reconciliar catálogo e KR por owners e obter telemetria correlacionada; GOAL 001 continua aberto.",
+        "updatedAt": "2026-12-25T04:39:30.520110+00:00"
+      },
+      {
+        "goal": "P15",
+        "revision": "goal003-consolidado-1",
+        "status": "PARCIAL",
+        "criteria": [
+          "R21",
+          "R22"
+        ],
+        "scope": "shared check e projeções passam; catálogo dev diverge; 26 fontes KR stale; OAM sem recibos de relações no intervalo.",
+        "evidence": [
+          "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+          "Data Doc/GOAL_003_CONSOLIDADO/P15_RELATORIO.md"
+        ],
+        "remaining": "Reconciliar catálogo e KR por owners e obter telemetria correlacionada; GOAL 001 continua aberto.",
+        "updatedAt": "2026-12-25T04:40:04.607678+00:00"
       }
     ]
   }

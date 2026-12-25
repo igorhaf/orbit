@@ -1,0 +1,120 @@
+{
+  "goal": "P15",
+  "status": "parcial",
+  "model": "GPT-6 Luna",
+  "model_id": "gpt-6-luna",
+  "effort": "High",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "4bc3d5e6221e33dae411c456f03f99be10f2a5c4",
+      "environment": "main"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/P15_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "R21",
+      "status": "blocked",
+      "type": "real",
+      "evidence": "P15_EVIDENCE.json · functionalCatalog, knowledgeReview, oam",
+      "reason": "Catálogo dev diverge, KR tem stale e OAM não tem receipts observados."
+    },
+    {
+      "id": "R22",
+      "status": "pass",
+      "type": "static",
+      "evidence": "P15_EVIDENCE.json · goalCoverage",
+      "reason": "Verificador reporta 22 passos, 104 subrequisitos e 62/67 seções; declara Goal incompleto e cinco seções parciais."
+    }
+  ],
+  "files": [
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_RELATORIO.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_COMO_TESTAR.md",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md"
+  ],
+  "blockers": [
+    {
+      "cause": "Catálogo funcional dev diverge e há 26 fontes stale em 32 grupos, uma indisponível.",
+      "scope": "R21, catálogo e registros de conhecimento afetados.",
+      "resume_condition": "Reconciliar cada fonte no owner adequado e repetir checks focados.",
+      "kind": "local",
+      "evidence": "P15_EVIDENCE.json · functionalCatalog e knowledgeReview"
+    },
+    {
+      "cause": "OAM não observou receipts nas relações instrumentadas durante a janela de uma hora.",
+      "scope": "Telemetria operacional integrada.",
+      "resume_condition": "Obter receipts autorizados e correlacionados em janela pertinente.",
+      "kind": "external",
+      "evidence": "P15_EVIDENCE.json · oam"
+    }
+  ],
+  "next": "P16",
+  "branch_release": null,
+  "usage": {
+    "type": "unavailable",
+    "source": "Medição de uso do provider indisponível."
+  },
+  "revision": "goal003-consolidado-1",
+  "contract_sha256": "3ab28747d1774039b3e56e7ff67095e55ca34bd7006d8942dfbca5d2caa78dc9",
+  "input_fingerprint": "39096732eff97ef387bc6aab7cf75fb7d50e8b4d1b88b5f90112d6a80b10f80b",
+  "reused_from": [
+    "P06 e P14 parciais, recibos e verificador de cobertura atual; sem reexecução de testes de UI."
+  ],
+  "verification": [
+    {
+      "title": "R21 — CLI, projeções, catálogo, KR e OAM",
+      "mode": "cli",
+      "location": "Raiz do monorepo",
+      "preconditions": [
+        "Node local",
+        "Bootstrap OAM disponível",
+        "Nenhum --write ou --run"
+      ],
+      "steps": [
+        "Executar node tools/orbit/cli.mjs shared check.",
+        "Executar node tools/orbit/cli.mjs catalog --functional --verify.",
+        "Executar node tools/orbit/cli.mjs knowledge review-plan --all --limit 100.",
+        "Executar node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap.",
+        "Executar node tools/orbit/architecture/generate-diagrams.mjs --check-projection."
+      ],
+      "expected": "Verificar identidade, fontes stale, receipts e projeção sem escrever.",
+      "observed": "shared check e projeção passaram; catálogo dev falhou; 26 fontes stale/32 grupos; OAM disponível com zero receipts observados de 9 relações.",
+      "status": "blocked",
+      "evidence": "P15_EVIDENCE.json · checks",
+      "criteria": [
+        "R21"
+      ]
+    },
+    {
+      "title": "R22 — cobertura de seções e passos",
+      "mode": "cli",
+      "location": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
+      "preconditions": [
+        "Matriz de cobertura legível"
+      ],
+      "steps": [
+        "Executar o verificador live-bindings.",
+        "Conferir 67 seções, subrequisitos, 22 passos, E2E e goalComplete."
+      ],
+      "expected": "Contagens ligadas à matriz atual; parciais e GOAL incompleto continuam explícitos.",
+      "observed": "62/67, cinco parciais, 104/104, 22/22, E2E true, goalComplete false.",
+      "status": "pass",
+      "evidence": "P15_EVIDENCE.json · goalCoverage",
+      "criteria": [
+        "R22"
+      ]
+    }
+  ]
+}

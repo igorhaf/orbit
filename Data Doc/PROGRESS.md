@@ -2686,3 +2686,7 @@ Os 29 grupos reconstruídos e quatro candidatos receberam rastreio individual em
 ## 2026-12-25 — P14 · R20 parcial
 
 OAM respondeu na janela atual de 24h, porém sem observação OLX; health check Rumo marcou BLOCK/divergent e não certifica o provedor externo. Fixtures atuais: 5 passaram, 1 skip; nenhuma chamada OLX. Estado da sessão atual permanece desconhecido até evento `olx_session_check` ou fonte read-only autorizada. Ver `GOAL_003_CONSOLIDADO/P14_RELATORIO.md` e `P14_EVIDENCE.json`.
+
+## 2026-12-25 — P15 · revisão global parcial
+
+`shared check` e projeção de diagramas passaram; cobertura reportou 62/67 seções, 104/104 subrequisitos e 22/22 passos com cinco seções parciais e Goal incompleto. Catálogo funcional dev falhou identidade/fingerprint; plano KR encontrou 26 fontes stale/32 grupos. OAM de uma hora não observou recibos entre nove relações instrumentadas. R10 e R20 continuam parciais. Ver `GOAL_003_CONSOLIDADO/P15_EVIDENCE.json` e relatório.

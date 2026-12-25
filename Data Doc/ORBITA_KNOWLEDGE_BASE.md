@@ -2596,3 +2596,7 @@ Os controllers de branding dos quatro runtimes injetam o serviço; operações a
 ### P14 consolidado — OLX
 
 OAM agregado disponível não substitui evento por integração. Ausência de observação `olx_session_check` deixa a sessão OLX desconhecida. Fixtures sintéticas validam classificação e redação, não estado operacional. R20 aguarda fonte atual autorizada; ver `GOAL_003_CONSOLIDADO/P14_EVIDENCE.json`.
+
+### P15 consolidado — estado da revisão global
+
+A projeção de 25 fluxos e cinco pacotes compartilhados está alinhada no corte P15. Isso não valida catálogo funcional: dev divergiu em identidade/fingerprint. O plano KR mostra 26 fontes stale e uma indisponível; OAM de uma hora não observou receipts de relação. Preservar essas pendências conforme `GOAL_003_CONSOLIDADO/P15_EVIDENCE.json`.

@@ -88275,3 +88275,7 @@ A reconstrução estática e candidata cobre 4 runtimes configurados, 18 alvos p
 ## P14 consolidado — R20 parcial (25/12/2026)
 
 Fonte OAM atual disponível, sem componente/evento OLX na amostra; health check Rumo retorna BLOCK e `providerHealth` não verificado. Testes sintéticos focados: 5 pass, 1 skip. Sem prova de sessão atual. Evidência em `GOAL_003_CONSOLIDADO/P14_EVIDENCE.json`.
+
+## P15 consolidado — revisão global parcial (25/12/2026)
+
+Projeções compartilhadas e registry de arquitetura passaram. Catálogo funcional dev diverge; KR contém 26 fontes stale e um grupo indisponível; OAM de uma hora não observou recibos de integração. O verificador reporta 62/67 seções, 104 subrequisitos e 22 passos, mas GOAL 001 permanece aberto. Ver `GOAL_003_CONSOLIDADO/P15_EVIDENCE.json`.
