@@ -6,12 +6,13 @@
   "baseline": [
     {
       "repository": "orbit",
-      "commit": "1aab36cb6165737b0d18b525ec6e79c352ea60c5",
+      "commit": "7e6d774c3ce8b008434d88480f25d8da5622c3d5",
       "environment": "main"
     }
   ],
   "report": "Data Doc/GOAL_003_CONSOLIDADO/G03_RELATORIO.md",
   "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_REVALIDATION.json",
     "Data Doc/GOAL_003_CONSOLIDADO/G03_REVALIDATION.json",
     "Data Doc/GOAL_003_CONSOLIDADO/G03_EVIDENCE.json",
     "Data Doc/GOAL_003_CONSOLIDADO/G03_INVENTARIO.json",
@@ -24,8 +25,8 @@
       "id": "N01",
       "status": "pass",
       "type": "real",
-      "evidence": "G03_REVALIDATION.json · current.coverage",
-      "reason": "4 runtimes, 18 targets, 84 facts without operational source remain unknown; read-only."
+      "evidence": "G03_REVALIDATION.json",
+      "reason": "Inventário local cobre 4 runtimes/18 alvos. A janela OAM 24h respondeu com 100 eventos, porém a amostra não tinha metadados CONTROL/ACM/mount/deployment. Os 84 fatos continuam unknown."
     },
     {
       "id": "N02",
@@ -89,7 +90,7 @@
   },
   "revision": "goal003-consolidado-1",
   "contract_sha256": "813a069148f5f5a67e7b4fb62390caa89ee6c1c12f4cd454737aed71b5ee566f",
-  "input_fingerprint": "f141f01e76432df7f69dae409f4e26b5175ffeee87166edc78882cea33e298f7",
+  "input_fingerprint": "09afbc929fe6ff8a7c93e715e189636e95ce386af47c1d881da28ad82ae3a936",
   "reused_from": [
     "P04–P07 e P15: mapas/diagramas e provas estáticas versionadas pertinentes; sem repetir auditoria geral.",
     "P07/R11: validado em 5ae4b6e1; não substitui fontes operacionais.",

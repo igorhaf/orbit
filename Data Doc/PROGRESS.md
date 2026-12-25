@@ -2723,3 +2723,7 @@ Cobertura atual não autoriza fechar GOAL 001. Cinco seções seguem parciais; G
 ### P06 — revalidação
 
 29 grupos e quatro candidatos recontados. Oito arquivos conservam seus hashes. R10 permanece parcial devido à ausência de prova da correspondência histórica e dos vínculos por símbolo. Consulte GOAL_003_CONSOLIDADO/P06_REVALIDACAO.json.
+
+### G03 — OAM read-only
+
+Janela de 24h respondeu com 100 eventos, sem observações identificadas para CONTROL/ACM/mount/deployment. Os fatos continuam unknown por falta de recibo autoritativo.

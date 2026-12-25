@@ -43,3 +43,7 @@ Checkout da entrega: branch candidata `feature/G03`, base `5ae4b6e1d68e487cf0b66
 ## Retomada no HEAD 1aab36cb6165737b0d18b525ec6e79c352ea60c5
 
 A leitura local registrou quatro runtimes, 18 alvos, 15 refs, três worktrees e 84 fatos ausentes. O segundo inventário preservou o fingerprint, reutilizou quatro caches e não rescaneou runtimes. `node --test --test-concurrency=1 tools/orbit/reverse-inventory.test.mjs` passou 4/4. As fontes de deployment/OAM de CONTROL, ACM e mounts homolog/prod seguem indisponíveis. A etapa continua parcial. Nenhuma conexão live ou promoção ocorreu. Evidência resumida em `G03_REVALIDATION.json`.
+
+## Verificação OAM adicional
+
+A consulta read-only da janela de 24 horas respondeu com 100 eventos e 17 observações de componente. Nenhuma amostra correspondia a metadados de CONTROL, ACM, mount ou deployment. Isso descreve somente a amostra da janela, não prova ausência no sistema inteiro. Os 84 fatos seguem unknown e G03 continua parcial.
