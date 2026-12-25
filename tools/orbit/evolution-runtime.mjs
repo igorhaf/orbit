@@ -26,19 +26,19 @@ process.stdout.write(JSON.stringify(require('./'+id+'/'+id+'-entry.js').readines
 
 export function buildFixture(root,version){
   requireState(!dirty(root),'uncommitted-artifact');
-  const modules={};
+  const modules={},consumerChecks={};
   for(const {id,app} of loadWorkspaceConfig(root).runtimes){
-    if(!hosts[id])continue;
     const source=join(root,app,'apps/api/src');
-    for(const name of [id+'-entry',id+'-generation','domain/card-revision']){
+    for(const name of [...(hosts[id]?[id+'-entry']:[]),id+'-generation','domain/card-revision']){
       const input=readFileSync(join(source,name+'.ts'),'utf8');
       const result=ts.transpileModule(input,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022},
         reportDiagnostics:true});
       requireState(!result.diagnostics.length,'generation-build-failed');
-      modules[id+'/'+name+'.js']=result.outputText;
+      const output=hosts[id]?modules:consumerChecks;
+      output[id+'/'+name+'.js']=result.outputText;
     }
   }
-  return JSON.stringify({commit:head(root),version,modules},null,2)+'\n';
+  return JSON.stringify({commit:head(root),version,modules,consumerChecks},null,2)+'\n';
 }
 
 export function checkArtifact(home,release){

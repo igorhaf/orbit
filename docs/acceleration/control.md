@@ -28,3 +28,7 @@ O segundo aciona a confirmação da tela Ambientes com uma sessão de ensaio. A 
 O host vigente usa a gestão anterior até a transferência explícita. Assim que o processo do Workspace seleciona CONTROL, todas as ações de processo dependem dessa conexão, inclusive após perda do arquivo ou da API. A BIOS atende diretamente em loopback e usa acesso próprio. Cada operação exige alvo registrado, escopo, geração conferida, identificação e trava. Uma repetição válida recupera o recibo. Falhas de saúde acionam a compensação conforme a imagem conhecida.
 
 O host estável exige unidade protegida, política, armazenamento privado e aprovações independentes. O bootstrap externo verifica a imagem e a sequência de atualização, troca o ponteiro e restaura a versão saudável se a substituição falhar. A instalação no host e a adoção operacional dependem da aprovação de release. A supervisão de processo do ACM admite apenas metadados recentes autorizados. A integração de provedores e quotas pertence a G18.
+
+## G12 · Conciliação global e validação incremental
+
+O modo estável exige um comprovante global assinado pelos dois aprovadores e um inventário independente mantido pelo host. O bootstrap verifica a imagem selecionada. Para o processo de aplicação, o adaptador nativo vincula o grant ao alvo, tentativa, revisão, predecessor e artefato homologado. A API nativa do Workspace aceita a verificação local e recusa publicação direta. Ver [G12](global-reconciliation.md) e o README do candidato. A instalação no host real depende da transferência formal de autoridade.

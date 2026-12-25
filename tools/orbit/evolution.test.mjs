@@ -1,10 +1,11 @@
 import test from 'node:test';
+import {publishSnapshot} from './reconciliation-observation.mjs';
 import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,rmSync,existsSync,writeFileSync,readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {join,dirname} from 'node:path';
 import {topology} from './topology.mjs';
-import {git,head,inspectTree,createVersionManifest,resolveBaseline} from './generation-baseline.mjs';
+import {git,head,inspectTree,createVersionManifest,resolveBaseline,fingerprint} from './generation-baseline.mjs';
 import {journal,persist,readState,withEnvironmentLocks,syncDevelopment} from './generation-store.mjs';
 import {admission} from './generation-release.mjs';
 import {laboratoryAuthority,laboratoryOrigin,startDevelopment} from './evolution-laboratory.mjs';
@@ -100,7 +101,13 @@ test('T04 | advance the generation only after the final lease and approval check
   const pointer=join(home,'current-dev.json');
   const parent=readState(pointer);
   git(repo,'commit','--allow-empty','-qm','Approved successor');
-  const successor=laboratoryOrigin(plan,composition,{...release,commit:head(repo)},authority,2);
+  // This lease-only test supplies the signed successor's exact matrix. The
+  // full cycle below sources it from the active supervisor and both receipts.
+  const entries=origin.receipt.manifest.payload.releases.map(({id})=>({id,release}));
+  assert.throws(()=>laboratoryOrigin(plan,composition,{...release,commit:head(repo)},authority,2),/followup-matrix/);
+  const evidence={...release,commit:head(repo),manifest:fingerprint({candidate:head(repo),origin:parent.proof})};
+  const successor=laboratoryOrigin(plan,composition,{...evidence,reconciliation:{sequence:2,predecessor:parent.proof,
+    candidate:evidence.manifest,artifact:release.artifact,entries,matrix:fingerprint(entries)}},authority,2);
   const options={...dev.options,apply:true,baseline:successor.resolveProof(),resolveProof:successor.resolveProof};
   let approved=true;
   await assert.rejects(syncDevelopment({...options,authorize:()=>approved,interrupt:()=>{approved=false;}}),/sync-approval-expired/);
@@ -132,7 +139,7 @@ test('T06 | immutable receipts, operator log integrity, protected targets and CL
 test('T03 T04 T06 | actual DEV cycle and stable supervisor recovery', {
   skip:existsSync(join(pg16TestBin(),'pg_ctl'))?false:'ORBIT_TEST_PG16_BIN required for the native fixture',
   timeout:120000
-},async()=>{
+},async t=>{
   const report=await execute('evolution',['demo'],{root:process.cwd()});
   const {candidate,baseline,development,workspace,conflicts,failures,recovery,history,homolog,replica,evidence,next}=report;
   assert.equal(report.environment,'laboratory');
@@ -160,7 +167,29 @@ test('T03 T04 T06 | actual DEV cycle and stable supervisor recovery', {
     assert.equal(replica[field],homolog[field]);
   }
   assert.equal(replica.migrationDigest,homolog.migrationDigest);
-  assert.equal(report.refused.length,6);
+  assert.equal(report.refused.length,7);
+  assert.ok(report.refused.some(row=>row.label==='altered-after-homolog'));
+  const {events,projection}=report.reconciliation;
+  assert.deepEqual(events.map(row=>row.stage),['homolog','replica']);
+  assert.ok(events.every(row=>row.component==='gate' && row.nodes.includes('gate') &&
+    row.referenceHash===events[0].referenceHash && row.measured.calls===0 && row.measured.tokens===0));
+  assert.equal(events[1].baseline,next.manifest);
+  assert.equal(events[0].targets[0].artifact,events[1].targets[0].artifact);
+  assert.equal(projection.cycle,'replica');
+  assert.equal(projection.gate,'approved');
+  const place=mkdtempSync(join(tmpdir(),'orbit-grg-proof-'));
+  t.after(()=>rmSync(place,{recursive:true,force:true}));
+  const view=publishSnapshot(place,report);
+  t.after(()=>rmSync(dirname(view.dashboard),{recursive:true,force:true}));
+  assert.match(readFileSync(view.dashboard,'utf8'),/Integration Gate/);
+  assert.deepEqual(JSON.parse(readFileSync(view.evidencePath,'utf8')),report.reconciliation);
+  assert.throws(()=>publishSnapshot(place,{...report,environment:'prod'}),/snapshot/);
+  assert.throws(()=>publishSnapshot(place,{...report,operationalAuthority:true}),/snapshot/);
+  assert.throws(()=>publishSnapshot(place,{...report,next:{...next,manifest:next.revision}}),/snapshot/);
+  assert.deepEqual(events[1].reused,['acm','control']);
+  assert.ok(events[1].revalidated.includes('core') && events[1].revalidated.length===5);
+  assert.ok(events[1].components.filter(row=>row.action==='reuse').every(row=>row.commit===report.baseline.baseline));
+  assert.ok(events[1].components.every(row=>row.source && row.tag && row.proof));
   assert.equal(failures.length,3);
   assert.equal(failures[0].reason,'22012');
   for(const item of failures){
@@ -173,5 +202,17 @@ test('T03 T04 T06 | actual DEV cycle and stable supervisor recovery', {
   const intents=history.filter(entry=>entry.type==='intent');
   assert.equal(intents.length,6);
   assert.ok(intents.every(entry=>entry.backupVerified));
-  assert.equal(history.at(-1).type,'healthy');
+  assert.equal(history.at(-1).type,'global-reconciliation');
+  assert.equal(history.at(-2).type,'healthy');
+  assert.equal(history.at(-2).digest,replica.digest);
+  assert.equal(report.evidence.inputs.reconciliation.at(-1),history.at(-1).digest);
+  t.diagnostic(JSON.stringify({tests:['T05','T40','T43','T44','T45','T46','T47','T48'],
+    candidate:candidate.commit,manifest:candidate.manifest,
+    baseline:baseline.manifest,baselineAfter:next.manifest,clean:next.idle,development:next.previous,
+    eligible:next.eligible,homolog:homolog.artifact,replica:replica.artifact,refused:report.refused,
+    components:events[1].components.map(row=>({id:row.id,commit:row.commit,version:row.version,
+      artifact:row.artifact,action:row.action,invalidatedBy:row.invalidatedBy,proof:row.proof})),
+    transitions:events.map(({digest,referenceHash,matrixHash,stage,gate,measured,nodes,at,baseline})=>
+      ({digest,referenceHash,matrixHash,stage,gate,measured,nodes,at,baseline})),
+    evidence:report.evidence.inputs.reconciliation}));
 });

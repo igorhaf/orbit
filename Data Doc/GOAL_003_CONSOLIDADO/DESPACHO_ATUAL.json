@@ -1,19 +1,19 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "G12",
-  "title": "GRG: promoção global determinística e incremental",
-  "file": "goals/GOAL_003_12_grg_promocao_global_deterministica_e_incremental.md",
+  "goal": "G13",
+  "title": "Cards JSON, EVR e artefatos por execução",
+  "file": "goals/GOAL_003_13_cards_json_evr_e_artefatos_por_execucao.md",
   "model": "GPT-6.2 Sol",
   "model_id": "gpt-6.2-sol",
-  "effort": "High",
+  "effort": "Medium",
   "speed": "Standard",
-  "contract_sha256": "358731071347f9a41771fc5f543d3eccad98521ccbae91844419db9264934076",
+  "contract_sha256": "d9fc4936e8a402d5425e99a5e2c346da8a1d4a711c0a34749e87467476a605ed",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "1530aacbd696cdad3b922a7152999e0f03b0001346b9a83b94343d3957fd0dd6",
+  "checkpoint_set_sha256": "eb76c3e41650c69b23891a5d05bc267055d466f8b5d9387a2791cbfee63280bf",
   "checkpoint_before": null,
-  "completed_goal": "G11",
+  "completed_goal": "G12",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
-  "ticket": "9ddfd00c1d9311b875fb07411e2881fb83b59869cea465abf504a3b740c3d00a"
+  "ticket": "441086ba77d33b1b586e947db6f986c1dbc7e41fc0a81cd857cda7702b92b0bc"
 }

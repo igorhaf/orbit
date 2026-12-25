@@ -14,7 +14,7 @@ export function checkIntegrity(){
 
 export function controlContract(){
   const {repository,branch,preview,stable,sha256}=checkIntegrity();
-  return {repository,kind:'native',commercial:false,status:'dev-candidate',owner:'G11',
+  return {repository,kind:'native',commercial:false,status:'dev-candidate',owner:'G12',
     evidence:'tools/orbit/control/candidate.json',sourceHash:sha256,operationalAuthority:false,
     authority:'workspace-until-approved-handover',runtimeIndependent:true,
     stages:[branch,preview,stable].map((ref,index)=>({branch:ref,previewOnly:index<2,

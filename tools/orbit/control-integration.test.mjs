@@ -140,3 +140,16 @@ test('T09 | one entry point in the existing environments page retains the protec
     'Detalhes','/environment-management/jobs','environments.manage','/environments/','stop','restart','confirm('])assert.ok(page.includes(marker),marker);
   assert.doesNotMatch(page,/ORBIT_CONTROL_CONNECTION|x-orbit-proof|Authorization:/i);
 });
+
+test('G12 | a legacy plan cannot skip the global gate during handover',async t=>{
+  const original=process.env;
+  process.env={...original};
+  t.after(()=>{process.env=original;});
+  delete process.env.ORBIT_CONTROL_MODE;
+  delete process.env.ORBIT_CONTROL_CONNECTION;
+  const service=new ReleaseOperationsService();
+  assert.equal(service.capabilities.nativePromotion,false);
+  assert.equal(service.capabilities.publication,false);
+  await assert.rejects(service.handle('/jobs','POST','manager',{target:'prod',operation:'update',planId:'old'}),
+    error=>error.status===409 && /GRG/.test(error.message));
+});

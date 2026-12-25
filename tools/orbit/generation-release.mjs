@@ -1,3 +1,4 @@
+import {verifyTransition} from './global-reconciliation.mjs';
 import {join} from 'node:path';
 import {readFileSync} from 'node:fs';
 import {verifyProof,verifyVersionManifest,git,createVersionManifest,formalTagName,formalVersionTagMessage,
@@ -50,7 +51,7 @@ export function admission(manifest,target,previous,attempt,homolog=null){
     manifest:manifest.manifestSha256,artifact:manifest.payload.artifact,homolog};
 }
 
-export function transitionManager({home,repo,approver,supervisor,adapter,admitted,verifyEvidence}){
+export function transitionManager({home,repo,approver,supervisor,adapter,admitted,verifyEvidence,reconciliation}){
   requireState(approver && supervisor && !approver.equals(supervisor),'independent-authorities-required');
   const pointer=target=>join(home,'deployed-'+identity(target)+'.json');
   const current=target=>readState(pointer(target));
@@ -69,11 +70,18 @@ export function transitionManager({home,repo,approver,supervisor,adapter,admitte
     requireState(body.migration?.hash===hash(git(repo,'show',body.commit+':'+body.migration.path)+'\n') &&
       fingerprint(git(repo,'show',body.commit+':'+body.migration.path)+'\n')===adapter.settings.expansion,'migration-drift');
     requireState(body.compatibility==='expand' && adapter.canRestore===true,'data-convergence-required');
+    let homolog;
     if(subject.target==='replica'){
       const evidence=journal(home).events.find(entry=>entry.digest===subject.homolog);
+      homolog=evidence;
       requireState(evidence?.type==='healthy' && evidence.target==='homolog' && evidence.manifest===subject.manifest &&
-        evidence.artifact===subject.artifact && current('homolog').receipt===evidence.verification,'homolog-required');
+        evidence.artifact===subject.artifact && current('homolog').receipt===evidence.verification &&
+        ['commit','tag','artifact','configuration','manifest','composition','migrationDigest'].every(
+          field=>current('homolog')[field]===evidence[field]),'homolog-required');
     }
+    requireState(typeof reconciliation?.observe==='function','global-gate-required');
+    const live=reconciliation.observe(manifest);
+    verifyTransition(manifest,{stage:'laboratory',approver,supervisor},live,homolog);
   }
   async function compensate(log,intent,reason){
     const {target,attempt,prior:previous,manifest}=intent;

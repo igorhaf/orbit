@@ -1,9 +1,9 @@
 diff --git a/README.md b/README.md
 new file mode 100644
-index 0000000..ffb8bf3
+index 0000000..afd8327
 --- /dev/null
 +++ b/README.md
-@@ -0,0 +1,38 @@
+@@ -0,0 +1,42 @@
 +# Órbita CONTROL
 +
 +Candidato nativo de G11. Node 22.22 para Linux com SQLite nativo. A BIOS atende em loopback e usa login HTTP Basic com papel e chave individual. As ações passam pelo mesmo contrato que o Workspace.
@@ -42,6 +42,10 @@ index 0000000..ffb8bf3
 +O bootstrap mantém o ponteiro confiável, a sequência máxima e a última imagem reconhecida fora das árvores Git. Depois de interrupção na troca, o operador retoma pelo verbo de restauração do bootstrap externo. O armazenamento de operação limita o processo a uma instância gravadora com lease SQLite. O adaptador de catálogo chama somente as unidades e as portas conhecidas pelo host. Uma observação ausente, desatualizada ou divergente bloqueia a implantação. A saúde do processo ACM é observada de forma independente da identidade do provedor. Quando o host entrega observação autenticada com menos de 60 segundos, a BIOS projeta apenas estado, capacidades enumeradas e limites numéricos permitidos. O bootstrap utiliza release independente e o Gate global continua externo.
 +
 +A BIOS atende apenas em 127.0.0.1. O adaptador Workspace recebe escopo de processos dos aplicativos, com MAC do pedido e resposta, sujeito pseudonimizado, limite de relógio e recibo. A sessão do navegador do Workspace permanece no produto. As chaves de operador, observador e integração permanecem separadas. O adapter de laboratório tem um grupo HTTP descartável por alvo no lugar das unidades nativas de produto. Os componentes reais de produção ficam sob a autoridade anterior até a adoção formal.
++
++## G12 · Autorização global
++
++O operador instala o bootstrap em separado e fixa as chaves Ed25519 independentes de review e host. O processo estável recebe do bootstrap a função de validação. O envelope assinado inclui o alvo, ação, operação, antecessor, commit, tag, versão, digest homologado e prazo de até cinco minutos. globalGate é a projeção de produção da composição homologada e aprovada no Forge. Contém a matriz completa com recibos, hashes do inventário, origens, política, estados e homologação. O host confere os dois aprovadores, o alvo, os campos e o hash da matriz antes de aceitar uma unidade já preparada. No ciclo de recuperação do próprio supervisor a política externa verifica a seleção e a última imagem estável. A implantação da raiz de confiança continua pendente de autorização independente. O inventário independente fica no arquivo protegido global-inventory.json, schema orbit.global-registry/1, com a lista ids completa. A inclusão de um alvo exige que ele seja contemplado nas duas aprovações.
 diff --git a/api.mjs b/api.mjs
 new file mode 100644
 index 0000000..a73e046
@@ -288,10 +292,10 @@ index 0000000..d48dec9
 +}
 diff --git a/bootstrap.mjs b/bootstrap.mjs
 new file mode 100644
-index 0000000..46221cc
+index 0000000..9ce4c6b
 --- /dev/null
 +++ b/bootstrap.mjs
-@@ -0,0 +1,170 @@
+@@ -0,0 +1,203 @@
 +// External root of trust. Install this entry separately from all versioned
 +// directories. It has only built-in imports and never imports a candidate to
 +// determine whether that candidate is trusted.
@@ -324,18 +328,50 @@ index 0000000..46221cc
 +  return sha(JSON.stringify(packageFiles.map(file=>[file,sha(read(join(folder,file)))])));
 +}
 +
-+export function verifyRelease(grant,keys,observed){
++// Two independently pinned host keys approve the entire GRG projection.
++// The approver binds a healthy homolog receipt to the exact installed bytes.
++export function verifyGlobalGrant(grant,keys,inventory){
 +  const {body,review,host}=grant;
 +  const data=Buffer.from(JSON.stringify(body));
 +  need(keys.length===2 && !keys[0].equals(keys[1]) && keys.every(key=>key.asymmetricKeyType==='ed25519') &&
 +    verify(null,data,keys[0],Buffer.from(review,'base64')) &&
 +    verify(null,data,keys[1],Buffer.from(host,'base64')),'two-stable-approvals-required');
++  const proof=body.globalGate;
++  const digest=value=>typeof value==='string' && /^[a-f0-9]{64}$/.test(value);
++  const id=body.component==='control'?'control':body.target;
++  const item=proof?.targets?.[id];
++  need(proof?.schema==='orbit.global-reconciliation/1' && proof.decision==='approved' &&
++    proof.stage==='prod' && proof.issuer==='forge' && proof.authority==='control' &&
++    [proof.manifest,proof.registry,proof.matrix,proof.gate,proof.impact,proof.origin,proof.policy,proof.live,
++      proof.desired,proof.homologReceipt].every(digest) && proof.homologState==='healthy' &&
++    body.stage==='prod' && body.operatorApproved===true && proof.registryCount===Object.keys(proof.targets).length &&
++    Array.isArray(inventory) && inventory.length===proof.registryCount &&
++    inventory.every(key=>Object.hasOwn(proof.targets,key)) && new Set(inventory).size===inventory.length &&
++    proof.registryCount>=7 && ['core','forge','workspace','control','acm'].every(key=>Object.hasOwn(proof.targets,key)) &&
++    Object.hasOwn(proof.targets,id) && Object.entries(proof.targets).every(([name,row])=>
++      /^[a-z0-9][a-z0-9_-]{0,79}$/.test(name) && digest(row.artifact) && row.artifact===row.homolog &&
++      digest(row.contract) && digest(row.proof) && /^[0-9a-f]{40}(?:[0-9a-f]{24})?$/.test(row.commit) &&
++      /^\d+\.\d+\.\d+$/.test(row.version) && row.tag===name+'/'+row.version) &&
++    proof.matrix===sha(JSON.stringify(proof.targets)) &&
++    item.artifact===body.artifact && item.commit===body.commit && item.tag===body.tag && item.version===body.version &&
++    item.artifact===body.homolog && Number.isSafeInteger(proof.issuedAt) && proof.issuedAt<=Date.now() &&
++    Date.parse(body.expires)>proof.issuedAt && Date.parse(body.expires)-proof.issuedAt<=300000,'stable-release-required');
++  return body;
++}
++export function verifyRelease(grant,keys,observed,inventory){
++  const body=verifyGlobalGrant(grant,keys,inventory);
 +  need(body.component==='control' && body.branch==='control' && body.stage==='prod' && body.operatorApproved===true &&
-+    body.globalGate===true && body.homolog===body.artifact && body.artifact===observed &&
++    body.homolog===body.artifact && body.artifact===observed &&
 +    /^[a-f0-9]{64}$/.test(body.artifact) && /^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(body.commit) &&
 +    /^[0-9]+\.[0-9]+\.[0-9]+$/.test(body.version) && body.tag==='control/'+body.version &&
 +    Number.isSafeInteger(body.sequence) && body.sequence>0,'stable-release-required');
 +  return body;
++}
++// The independent host catalog is operator-owned, never supplied by a grant.
++function approvedInventory(){
++  const registry=JSON.parse(protectedBytes(join(base,'global-inventory.json')));
++  need(registry?.schema==='orbit.global-registry/1' && Array.isArray(registry.ids),'registry-required');
++  return registry.ids;
 +}
 +function trustedRelease(hash){
 +  need(/^[0-9a-f]{64}$/.test(hash),'invalid-artifact');
@@ -346,7 +382,7 @@ index 0000000..46221cc
 +  trustedDirectory(folder);
 +  const keys=['review','host'].map(id=>createPublicKey(protectedBytes(join(base,id+'.pem'))));
 +  const approval=JSON.parse(protectedBytes(join(base,'approved',hash+'.json')));
-+  const identity=verifyRelease(approval,keys,imageDigest(folder,protectedBytes));
++  const identity=verifyRelease(approval,keys,imageDigest(folder,protectedBytes),approvedInventory());
 +  need(identity.artifact===hash,'misplaced-artifact');
 +  return {folder,identity};
 +}
@@ -418,9 +454,10 @@ index 0000000..46221cc
 +  need(release.sequence<=pointer.sequence && (!pointer.pending ||
 +    (release.sequence===pointer.sequence && Date.parse(release.expires)>Date.now())),'service-grant-drift');
 +  const credentials=JSON.parse(readFileSync('/run/credentials/orbit-control.service/control.json'));
++  const keys=['review','host'].map(id=>createPublicKey(protectedBytes(join(base,id+'.pem'))));
 +  const {native}=await import(pathToFileURL(join(folder,'native.mjs')).href);
 +  const {launch}=await import(pathToFileURL(join(folder,'service.mjs')).href);
-+  const instance=await launch({stage:'prod',adapter:native(profile),credentials,home:serviceHome,port:profile.port,identity:release});
++  const instance=await launch({stage:'prod',adapter:native(profile,approval=>verifyGlobalGrant(approval,keys,approvedInventory())),credentials,home:serviceHome,port:profile.port,identity:release});
 +  process.once('SIGTERM',async()=>{await instance.close();process.exit(0);});
 +}
 +
@@ -529,10 +566,11 @@ index 0000000..c708e07
 +}
 diff --git a/control.test.mjs b/control.test.mjs
 new file mode 100644
-index 0000000..e164cb5
+index 0000000..87728b3
 --- /dev/null
 +++ b/control.test.mjs
-@@ -0,0 +1,285 @@
+@@ -0,0 +1,303 @@
++import {createHash} from 'node:crypto';
 +import {test} from 'node:test';
 +import assert from 'node:assert/strict';
 +import {once} from 'node:events';
@@ -548,7 +586,7 @@ index 0000000..e164cb5
 +import {launch} from './service.mjs';
 +import {connectionFacts} from './catalog.mjs';
 +import {native} from './native.mjs';
-+import {bootstrap,imageDigest,verifyRelease} from './bootstrap.mjs';
++import {bootstrap,imageDigest,verifyRelease,verifyGlobalGrant} from './bootstrap.mjs';
 +
 +async function rig(t,stage='laboratory',options={}){
 +  const app=await launch({stage,...options});
@@ -701,19 +739,36 @@ index 0000000..e164cb5
 +test('T08 | external bootstrap pins both approvals and restores the previous reachable CONTROL',async t=>{
 +  const keys=Array.from({length:2},()=>generateKeyPairSync('ed25519'));
 +  const pub=keys.map(pair=>pair.publicKey),artifact=imageDigest(import.meta.dirname);
++  const pin='3'.repeat(64);
++  const row={commit:'a'.repeat(40),artifact,homolog:artifact,version:'1.2.3',tag:'control/1.2.3',proof:pin,contract:pin};
++  const targets=Object.fromEntries(['forge','control','core','workspace','rumo','gastro-oceanica','acm'].map(id=>[id,{...row,tag:id+'/'+row.version}]));
++  const globalGate={schema:'orbit.global-reconciliation/1',stage:'prod',issuer:'forge',authority:'control',decision:'approved',
++    targets,registryCount:Object.keys(targets).length,issuedAt:Date.now(),homologState:'healthy',manifest:pin,registry:pin,
++    gate:pin,impact:pin,origin:pin,policy:pin,live:pin,desired:pin,homologReceipt:pin,
++    matrix:createHash('sha256').update(JSON.stringify(targets)).digest('hex')};
 +  const body={component:'control',branch:'control',stage:'prod',artifact,homolog:artifact,version:'1.2.3',tag:'control/1.2.3',
-+    commit:'a'.repeat(40),sequence:1,operatorApproved:true,globalGate:true,expires:new Date(Date.now()+45000).toISOString()};
++    commit:'a'.repeat(40),sequence:1,operatorApproved:true,globalGate,expires:new Date(Date.now()+45000).toISOString()};
 +  const grant=content=>({body:content,...Object.fromEntries(['review','host'].map((role,i)=>
 +    [role,sign(null,Buffer.from(JSON.stringify(content)),keys[i].privateKey).toString('base64')]))});
-+  const check=(payload,probe=artifact)=>verifyRelease(grant(payload),pub,probe);
++  const check=(payload,probe=artifact)=>verifyRelease(grant(payload),pub,probe,Object.keys(targets));
 +  for(const field of [{stage:'dev'},{branch:'control-homolog'},{homolog:'wrong'},{globalGate:false},{operatorApproved:false}])
 +    assert.throws(()=>check({...body,...field}),/stable-release/);
 +  assert.throws(()=>check(body,'b'.repeat(64)),/stable-release/);
 +  assert.throws(()=>verifyRelease(grant(body),[pub[0],pub[0]],artifact),/approvals/);
 +  const home=mkdtempSync(join(tmpdir(),'orbit-bootstrap-test-'));
 +  const pointer=join(home,'selection.json');
++  assert.throws(()=>check({...body,globalGate:true}),/stable-release/);
++  assert.throws(()=>check({...body,globalGate:{...globalGate,stage:'laboratory'}}),/stable-release/);
++  assert.throws(()=>check({...body,globalGate:{...globalGate,homologReceipt:null}}),/stable-release/);
++  assert.throws(()=>verifyRelease(grant(body),pub,artifact,[...Object.keys(targets),'new-product']),/stable-release/);
 +  const old=grant(body);
-+  const next=grant({...body,artifact:'b'.repeat(64),homolog:'b'.repeat(64),sequence:2,predecessor:artifact});
++  assert.ok(check(body));
++  const altered=structuredClone(old);
++  altered.body.globalGate.targets.core.version='0.0.0';
++  assert.throws(()=>verifyGlobalGrant(altered,pub),/approvals/);
++  const updated={...targets,control:{...row,artifact:'b'.repeat(64),homolog:'b'.repeat(64)}};
++  const next=grant({...body,...updated.control,sequence:2,predecessor:artifact,globalGate:{...globalGate,
++    targets:updated,matrix:createHash('sha256').update(JSON.stringify(updated)).digest('hex')}});
 +  const accepted=new Map([[artifact,old],[next.body.artifact,next]]);
 +  let child,endpoint;
 +  async function stop(){
@@ -727,7 +782,7 @@ index 0000000..e164cb5
 +  const host={
 +    read:()=>existsSync(pointer)?JSON.parse(readFileSync(pointer,'utf8')):{sequence:0,good:null},
 +    write:value=>writeFileSync(pointer,JSON.stringify(value)),
-+    verify:hash=>verifyRelease(accepted.get(hash),pub,hash),
++    verify:hash=>verifyRelease(accepted.get(hash),pub,hash,Object.keys(targets)),
 +    stop,async start(){
 +      await stop();
 +      child=spawn(process.execPath,[join(import.meta.dirname,'service.mjs'),'laboratory'],
@@ -944,10 +999,10 @@ index 0000000..757641d
 +}
 diff --git a/native.mjs b/native.mjs
 new file mode 100644
-index 0000000..ab34c16
+index 0000000..1202767
 --- /dev/null
 +++ b/native.mjs
-@@ -0,0 +1,120 @@
+@@ -0,0 +1,121 @@
 +import {execFile} from 'node:child_process';
 +import {promisify} from 'node:util';
 +import {readFileSync,lstatSync,realpathSync,statfsSync} from 'node:fs';
@@ -986,7 +1041,7 @@ index 0000000..ab34c16
 +
 +// Imported only by the stable entry after verifying the host's release pin.
 +// The host owns approved native slots. No command or unit comes from a client.
-+export function native(policy){
++export function native(policy,verifyGlobal){
 +  check(process.getuid()!==0 && policy.uid===process.getuid() && policy.stage==='prod','stable-host-only');
 +  const fixed=JSON.parse(sealed(join(configRoot,'host.json')));
 +  check(JSON.stringify(fixed)===JSON.stringify(policy),'host-policy-substituted');
@@ -1042,13 +1097,14 @@ index 0000000..ab34c16
 +    mode:'prod',operationalAuthority:true,ids:[...entries.keys()],initial:id=>entries.get(id),observe,
 +    approved(id,action,operation,previous){
 +      registered(id);
-+      // G12 supplies the protected gate receipt and an individually prepared
-+      // unit. Both are required, including for reconciliation.
-+      const grant=JSON.parse(sealed(join(configRoot,'grants',operation+'.json')));
++      // Approval is bound to this operation and re-read before switching.
++      check(typeof verifyGlobal==='function','global-receipt-required',403);
++      const grant=verifyGlobal(JSON.parse(sealed(join(configRoot,'grants',operation+'.json'))));
 +      check(grant.stage==='prod' && grant.target===id && grant.action===action &&
 +        grant.predecessor===previous.baseline && grant.operation===operation && grant.homolog===grant.artifact &&
 +        grant.component==='application' &&
-+        grant.globalGate===true && grant.operatorApproved===true && Date.parse(grant.expires)>Date.now(),
++        grant.globalGate.targets[id].predecessor===grant.predecessor && grant.globalGate.manifest===grant.baseline &&
++        grant.globalGate.issuedAt<=Date.now() && Date.parse(grant.expires)>Date.now(),
 +        'external-gate-required',403);
 +      return version(grant);
 +    },

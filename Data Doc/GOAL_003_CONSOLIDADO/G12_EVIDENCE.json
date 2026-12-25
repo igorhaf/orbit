@@ -1,0 +1,1347 @@
+{
+  "goal": "G12",
+  "at": "2026-12-25T20:16:38.804364+00:00",
+  "stage": "isolated DEV and read-only registry",
+  "baseline": {
+    "repository": "orbit",
+    "commit": "2b3beab48e75016498532b6e199a3bbe90bd277a",
+    "environment": "monorepo main local e origin/main em DEV"
+  },
+  "branch": "feature/G12",
+  "contract": "goals/GOAL_003_12_grg_promocao_global_deterministica_e_incremental.md",
+  "inputs": {
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json": "a400fb55d50e12bc940d3922c0fc11819af3695a83816e4f6bd724f30b633885",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json": "aa41b150cc021b83e8a85edb86baa0bbfb26e2bb27848b09c0dfce1b03e6fcf4",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json": "c006a164b9f533e1573adaa798a2986043e38b01ad37a631c07c9368c6428921",
+    "Data Doc/GOAL_003_CONSOLIDADO/G10_CHECKPOINT.json": "0560dc398d09090c5ae785e4b9c51a2aa509b23343edbc54ac0057de979f608a",
+    "Data Doc/GOAL_003_CONSOLIDADO/G11_CHECKPOINT.json": "d186bc85399083b9b6bfcdc36a3be816126471cd167575ce6a7da826791414c1",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json": "f316c0158564c5f01d5237731dd411f9e8eac15e44e671022b6f77d3ee275d24",
+    "goals/GOAL_003_12_grg_promocao_global_deterministica_e_incremental.md": "358731071347f9a41771fc5f543d3eccad98521ccbae91844419db9264934076",
+    "AGENTS.md": "535c2cfced3d87a42f6ad45cb932809de876f0f1befc01e1951a8392039f1bcd",
+    "GOAL_003_PRINCIPAL.md": "fd6ac19c676c4971bc57d3cc77be55bf7b2a3ffc705223934b48ee81725aa436",
+    "REGRAS_DO_PACOTE.md": "5112ff3073dd522c5ba6a48c06f5ec304d510dd38f1f389604a32288dbb1ed68",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "tools/orbit/diff-analysis.mjs": "d41882a59108460b050efaa35f99e605625190943c43806003e6fdf464ba83f0",
+    "tools/orbit/impact-evidence.mjs": "30e93ff2cb012823ca3916762927ed33ad60128c344d72967e608d8d400393a4",
+    "tools/orbit/catalog.mjs": "7a1d516ff39887a22cb56c0b224cb44531e15d885c9f1c3f6196bfd38cd7a3eb",
+    "tools/orbit/desired-state.mjs": "55c2cee3d643fb25cc5b0692a2d52522663e88c5a00915059d4ad17d14d04efc",
+    "tools/orbit/architecture/value-gate.mjs": "73d6c29c60123eec70fcfbc1bdfe7a9b5ee48778a2878e18dba3cf3bec5b8b73",
+    "tools/orbit/topology.mjs": "21aff6216de99b1f2def725c65ce7258a9039bfe43a58e2f1945cad5697eab6c",
+    "tools/orbit/generation-store.mjs": "07c462e341aa4d4797ecc0e980488affb78b55c87b17cf4d51c2ef5206dbbb46",
+    "tools/orbit/verify.mjs": "0946999a745791c03e46cc9806b07293a08370e8868d53062d2ec806be2c7893",
+    "Data Doc/GOAL_003_CONSOLIDADO/G11_EVIDENCE.json": "21e4ed5da7b574536992a0b297239f5b616aa96307585609ab0f2fe16cf6ccbe",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json": "7383a69d0be808070cf9660c3c9e52bd6bd697d34a9f98ececda842d146ddf03",
+    "tools/orbit/architecture-observation.test.mjs": "e477f3d6fe2676939e3922496aca0ac564ea9cb37da72315f70fae2f07994a48",
+    "tools/orbit/architecture-value.test.mjs": "06b2c5024420f425f1f70e46b04f1aaa0b10ea0a91a28b2c8807105e06679739",
+    "tools/orbit/architecture/integrated-evidence.test.mjs": "0705bcaa57c20cdf0e2bbd730afd76ab2b139131c562772949ed57be72fb6f96",
+    "tools/orbit/architecture/runtime-ownership.test.mjs": "c3cca7a1c1671da90141b74ade51ed46d77312769bd7ee636cc6b43de70c88a0",
+    "tools/orbit/card-revision-ui.test.mjs": "706a87cd11f3616b076bcd6dec73d9ad11b70bf3d5078f11bffd2cbbdd54f2c8",
+    "tools/orbit/card-revisions.postgres.test.mjs": "6ca4310c818cfe676f14d65613ef2e422070a6b34e48bdfa1a2008147b89caf0",
+    "tools/orbit/card-version-enqueue.test.mjs": "a7d98606061b9c114d66bb2bcda05364fb80c479ab76d1edfffc98f94d799181",
+    "tools/orbit/catalog.test.mjs": "8dc801bff0f92fd0b7fde14f7f6860ee0872c51c9f451a2e6a83abacaf1fe6b8",
+    "tools/orbit/context-bridge-adapter.test.mjs": "05e3317c9d7b28f7f92ef1593926f546c4038e07d8b9a61f30632593c5881ed2",
+    "tools/orbit/context-bridge-mcp-supervised.test.mjs": "ad17aac01c0ea880c1484ea7f5584b886ab9d14b2f8c04c10d39dc5b954bc83a",
+    "tools/orbit/context-bridge-mcp.test.mjs": "2c472e47c7f0521aee404c915d2500102807f498c4641964200a7a2c4e17db43",
+    "tools/orbit/context-bridge-provider.test.mjs": "9843219095cb663442b95210828fb9fbe795fce3498b37ff4c55dc6d5081819c",
+    "tools/orbit/context-bridge-workers.test.mjs": "3788373c0767c42bba843b74aa922890c183b7a5c344ee3db4817fdb1e595ebd",
+    "tools/orbit/context-bridge.postgres.test.mjs": "41bd1aabbdbf606f80ca1d0a154d50fc02a947ada35553399966ae4bc902efb8",
+    "tools/orbit/context-compiler-provider.test.mjs": "303eecab51ed69490783cff47240afddeed8aff43987e1d716bc3bed3c837ac8",
+    "tools/orbit/context-compiler-workers.test.mjs": "121323df461c3df83df260a1886d9c0020f9501d67506bf46649848e898e8be4",
+    "tools/orbit/context-manifests.postgres.test.mjs": "da2f2bbf4229b9f80aae86f06fb71716c72275a468da3a8c94e933c648ccc4a2",
+    "tools/orbit/context-workers.test.mjs": "d4415c37332eec648ee9af3759cf8e0a39f7cdbe4f9b371dcec3ac16bcf9a3e4",
+    "tools/orbit/control-integration.test.mjs": "68e6ddcfc0bc3a0b004ea99a694fcdf0e2f7fbc00df3aae231d3b28f968eb104",
+    "tools/orbit/core-environment.test.mjs": "b20f8227f5fc70dce3fc640293c04a7291e4ce160c20d4a9fc74d47a016c50d2",
+    "tools/orbit/core-scaffold.test.mjs": "3ba2b1b32c0d39c73074a0868118b78896e8c8479b55845b5b099afca91ebf31",
+    "tools/orbit/credential-migration.postgres.test.mjs": "156b7588a259f2c22a71f18dba68eecd101f0bcca3c464aaf18bccc813409750",
+    "tools/orbit/demand-knowledge.postgres.test.mjs": "7d49550b08164063f2ee0bac8a22e86c6708860c24e8b86ad1e289974215015d",
+    "tools/orbit/desired-state.test.mjs": "c8d4732c725e45fc5f415fc5f43b919a4da4fd7cf6d92a430fdd2ae57121ddf1",
+    "tools/orbit/diff-analysis.test.mjs": "82e945086532381b79e93441cc33b9a6e761021472ae806cd82665912f7ea863",
+    "tools/orbit/discovery-editorial-access.test.mjs": "afb1c24cbe42cc285ac1ae8b1b59b3b21abffe823bf24252a7f8f864b1535def",
+    "tools/orbit/discovery-journal-workers.test.mjs": "83357abfa6c94d499263a40bdbc20b76eddc3b827de5b011400af409dd157aca",
+    "tools/orbit/discovery-journal.postgres.test.mjs": "0c4a59e2e1c05988b01f9d3c40cfbddc7b2397a975a0e05fd2e815783a63a3c2",
+    "tools/orbit/discovery-review-authority.postgres.test.mjs": "8aa2d1579bfdeacc616f53073f6a2ff1ca80d4b9e26e3cd28fd365881054533f",
+    "tools/orbit/dsr-dispatch.test.mjs": "344eeb430ea96e2dbcaf294996027b1966ac88e701c9e58595daa36f1f54ae11",
+    "tools/orbit/dsr-telemetry.test.mjs": "974ed50a5c2dc3fc333ca4c218b318b9a48a101eb7cda89c78c56a63880f881c",
+    "tools/orbit/evals.test.mjs": "f7e03e10422062ad109781c6e23cbf125d195cab6a9f7a5adf74764ba77abd05",
+    "tools/orbit/evolution.test.mjs": "b1cafa63a10ddea1b21a160dbc22325dbb4d4c8ab92a59dabe41900716d90188",
+    "tools/orbit/functional-catalog.test.mjs": "38135237fa4d864edbf309cf972961d682cab7a98c292c667d164e3792444e68",
+    "tools/orbit/generate.test.mjs": "1eb37f67302db7f0c8d2d9a19b244105c2047e86ccf48fd4323c61de0a4973a4",
+    "tools/orbit/global-reconciliation.test.mjs": "2d98ef99a5f6bfa05a8a581750713a76d6b0ee22a8caba7d1ff0068cb1323cf0",
+    "tools/orbit/integration-gate.test.mjs": "459d4b473e78b438133f578d70eb349765e0dbb5151bd895dc8472b096d4dd79",
+    "tools/orbit/isolated-checkout.test.mjs": "1e54799725feab9d8b64127ecfbf51fe05e2eea05a52656282d2b872221566ad",
+    "tools/orbit/isolated-provider.test.mjs": "5d87ae73a0264ae75bd0e9abcfbdada8b9c75413ce8708461f644d9b93710ff4",
+    "tools/orbit/isolated-workers.test.mjs": "a220a00e46c862cc3061c37c8b0786826670004a5f1bd1ed86eed44e4b38cdf2",
+    "tools/orbit/knowledge-bridge-workers.test.mjs": "007587977640057b9a2a35f15aaa05d840cf4d598521cf34df022ee078f03a13",
+    "tools/orbit/knowledge-lexical.test.mjs": "d4f32c1f87d376d78166ef963c5d96a7ed42920c0b6c906120f167937b0dc752",
+    "tools/orbit/knowledge-retrieval-workers.test.mjs": "dba582d8a08f1772718d615e6620cf1a062456328fbbe1210d4a7d70b6ad648f",
+    "tools/orbit/knowledge.test.mjs": "4b933b0dd9fc7b40adf6bdad18b92fcef490f901bfba5ce6e2414087f2ef5c0e",
+    "tools/orbit/local-embeddings.postgres.test.mjs": "47137b5407c8b178ed4e54286ad91338d9d1b9b5ffa3b6963f0fb66301e7606d",
+    "tools/orbit/observability.test.mjs": "8c9396164005c2953c2b472e2052f14a3d82446eef626c2b9c0fea97968e7e2e",
+    "tools/orbit/p10-retention.postgres.test.mjs": "07b6bdec56e86ef75c775c08525e16bdf846d1f5027e7555a1ae5117e677e38e",
+    "tools/orbit/p11-loss-recovery.postgres.test.mjs": "434273b01f886d611d4245ccc5c995918fa7c007f2e86f58cf8dfcd72f21c3bc",
+    "tools/orbit/plan.test.mjs": "b6d5c2baaf298bacc427b32f279f480c5b0a4634e984d8c2bce9a2a824dbb64c",
+    "tools/orbit/planning-map.test.mjs": "3be5909c9ae5a0f23d1e4cf1f69bbfadb95f187a1d125fa241d898d98cd44f50",
+    "tools/orbit/plugin-state.test.mjs": "725d9bdbde5e7e7d6cea453c78650af65589b6aa7d21ef65bff8217a93c0aa5c",
+    "tools/orbit/preflight.test.mjs": "a2f6baa98b11ce313883a2e4fba7fd969a11b708b131ed712fe2174014e6a414",
+    "tools/orbit/reconcile.test.mjs": "012ddf3a5ff392d8c11a6f3d5357e3205e4e219ac6194cc7ec5e9be961060af9",
+    "tools/orbit/registry-foundation.test.mjs": "61c474fa1d0c2e2f91533641f1c4e19c50a7f18ef4fc255131be0e3ec1b92a69",
+    "tools/orbit/regression.test.mjs": "a237aaa19d36e59fdb242e901065fad664feaf49782a6a838578d70c9467f81b",
+    "tools/orbit/reverse-inventory.test.mjs": "a6061f8781143c76223911d8aa6592595e50272a96d9c865c9858e84aa1cd478",
+    "tools/orbit/run-native.test.mjs": "975a34426633cd1625c7cfa6b825efbf6ae123646d9e5b36a212b2894f07304d",
+    "tools/orbit/runtime-example-config.test.mjs": "5a76d6dc33a410511c33c0a9040bccbfe1f4e2c0b8551b6c1a7bc958df20bc3d",
+    "tools/orbit/runtime-health.test.mjs": "c5788755e36bca2f3e3eac77ddd7c3b226ec68896960206ff61195862107e703",
+    "tools/orbit/shared.test.mjs": "dc80435589d65600cc82c6b23d13cadbbc79e6f3581dc9f64414b5cbb1eca997",
+    "tools/orbit/topology.test.mjs": "41e49523eebe96c2f116c203cccff079cd9db2dbb09b93f59cd876bdd2bb82a0",
+    "tools/orbit/ucs.postgres.test.mjs": "552585e6e27cce848e4c3f1661cd62d6fd08fe34d0da88fc964ddea83c90460c",
+    "tools/orbit/ucs.test.mjs": "a828ec8caaa9ff4968533d28cdb0851152ff70fcb5a09e0c23655154f59a5723",
+    "tools/orbit/validator-blocks.test.mjs": "acc35a1a19083f900bbb0f188107de1ba845e3aaaaf5c7c187dde4a1daf7cc95",
+    "tools/orbit/verify.test.mjs": "ec25ef00b7d0167ad3750d5f8a091492a16e7a1d866ed2b912552c67f3e316b1",
+    "tools/orbit/webhook-correlation.postgres.test.mjs": "2169f8bf402e5de029e9726e7696bfbd98987a49b86ff4e70f22229131982782",
+    "tools/orbit/workspace-coordinator.postgres.test.mjs": "5369cd115be6081a9e503f8e63eb5ae9c42654edb009ec4524634a5257f023a9",
+    "tools/orbit/workspace-identity.postgres.test.mjs": "b5a1c7a98ec35a564306da564a40c7dd0dfec6f6942556885f63a0eb5c1b5ac7",
+    "tools/orbit/workspace-workers.test.mjs": "0874c5ebcd49c8820e73d738e05c6373c1f4752a019c525d103c5a9d29adb5b6"
+  },
+  "candidate": {
+    "tools/orbit/global-reconciliation.mjs": "5de37e7d019747a692e8cc47f1f865f1c60116e1da6cbf8e002edd86cd038713",
+    "tools/orbit/global-reconciliation.test.mjs": "2d98ef99a5f6bfa05a8a581750713a76d6b0ee22a8caba7d1ff0068cb1323cf0",
+    "tools/orbit/reconciliation-laboratory.mjs": "6a2ee3ae8bf946cbf2c775f9bcbec7df52d76075bac299881662eeda38ba2032",
+    "tools/orbit/reconciliation-observation.mjs": "42a280e5e513fe622c30a1037a91c4824f7e5a1d12e9bbdc76889c4fc497d3fc",
+    "tools/orbit/architecture/component-metadata.mjs": "bfd2f6cd1f2c87587dedb1b9bcba88d2b2f9ef7615a8623b14bd48cf47996521",
+    "tools/orbit/cli.mjs": "c50833bdccbf96707df4e37e4b9ec1183347eed0c23acf37e574ffa60b05fdbe",
+    "tools/orbit/control-integration.test.mjs": "68e6ddcfc0bc3a0b004ea99a694fcdf0e2f7fbc00df3aae231d3b28f968eb104",
+    "tools/orbit/control-registry.mjs": "ce945723e33cbdb62d156b85e2c6c58a28727b9c8d1caaf5e98fd885d2bef390",
+    "tools/orbit/control/candidate.json": "eceaeda6825dd88ace30f45600f8e2ce7ce66fae6ffbfc206102df2a2f26328d",
+    "tools/orbit/control/orbit-control.patch": "08fc920883b83985571cae26640c355301a63b50ef468cb917f89a144d53def3",
+    "tools/orbit/evolution-engineering.mjs": "f668ca36bcd6ec718ef46194a5785875a4cde839719ad37d3d19fe8180c7cc4b",
+    "tools/orbit/evolution-laboratory.mjs": "e6cede7b891a9e96a4e8efad94b33904cfb027bada16c1a9be7ca26827d3776d",
+    "tools/orbit/evolution-runtime.mjs": "2d5a5719180ff5c1fb788d775791b337253c638acc0dc7447ff38b7a375fd9e2",
+    "tools/orbit/evolution.mjs": "f9f5584fdfbfead7c802849eb70bf06b2d81a6e4165a4914acecdd898a1528cb",
+    "tools/orbit/evolution.test.mjs": "b1cafa63a10ddea1b21a160dbc22325dbb4d4c8ab92a59dabe41900716d90188",
+    "tools/orbit/generation-baseline.mjs": "e1534393808ebf0ede211060f776b5b65d27ff0a5cf7bcc927f51f2db8afc2c6",
+    "tools/orbit/generation-release.mjs": "28f6819aff276de013bd5de90a3f1cda23eed84cab4395c5eea6641191d76484",
+    "tools/orbit/integration-gate.mjs": "cd8f0bfcb7b8b3c34238cf86586e505dbff2e7228621303083da26102f7c37a9",
+    "tools/orbit/reverse-inventory.mjs": "47aa4dc298bdd4bfedda889507680a6157676d1aa3d1dfd0f2d87f5815f6daa5",
+    "workspace/app/apps/api/src/plugins/environment-management/runtime/release-operations.ts": "280cd4b96fe0d0557c288890538097ff2806d3d041a986b8b491b183436759c4",
+    "workspace/app/apps/web/plugins/environment-management/ProductionPipelinePage.tsx": "80dccb431b5ba2db59177d473bc636e56d79469af6614f618eaaa443ca26d8be",
+    "workspace/app/apps/web/public/architecture-registry.json": "1fca8c1162bb509738a2fac884c9ef5ae63080a546f0f8440ca13dcf2a52922e"
+  },
+  "input_fingerprint": "1a508b4a9b356e74d193bff2559c51ca59a771f2acf85b1922debe893b410c7c",
+  "checks": {
+    "overlap": {
+      "id": "overlap",
+      "command": "nice -n 16 taskset -c 0 timeout 119s node --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 tools/orbit/architecture-observation.test.mjs tools/orbit/architecture-value.test.mjs tools/orbit/architecture/integrated-evidence.test.mjs tools/orbit/architecture/runtime-ownership.test.mjs tools/orbit/catalog.test.mjs tools/orbit/control-integration.test.mjs tools/orbit/functional-catalog.test.mjs tools/orbit/global-reconciliation.test.mjs tools/orbit/integration-gate.test.mjs tools/orbit/reverse-inventory.test.mjs tools/orbit/topology.test.mjs",
+      "cwd": ".",
+      "status": 0,
+      "seconds": 37.822,
+      "maxRSSKiB": 300628,
+      "SHA256": "a51d01893010dadac000588a84c5f1d6088dfb8521317a6d49b518ac59d0512d",
+      "profile": "Node serial ORBIT_TEST_RUNTIME=prod, NODE_ENV=test",
+      "heap": 621,
+      "summary": [
+        "# tests 112",
+        "# pass 111",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 1",
+        "# duration_ms 37688.825441"
+      ],
+      "skips": [
+        "ok 111 - com diretório local fornecido, reaplicar apenas verifica o inventário # SKIP"
+      ],
+      "evidence": [
+        {
+          "test": "T09",
+          "authority": "control",
+          "ui": "EnvironmentsPage.restart",
+          "calls": 1,
+          "operationId": "1d924a24-6538-479d-acb7-7276dfccab81",
+          "pidBefore": 399529,
+          "pidAfter": 399564,
+          "receipt": "done",
+          "offline": "503",
+          "nativeMutations": 0,
+          "realTargets": 0
+        }
+      ]
+    },
+    "delta-tools": {
+      "id": "delta-tools",
+      "command": "nice -n 16 taskset -c 0 timeout 166s node --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 tools/orbit/core-environment.test.mjs tools/orbit/desired-state.test.mjs tools/orbit/diff-analysis.test.mjs tools/orbit/dsr-telemetry.test.mjs tools/orbit/knowledge.test.mjs tools/orbit/observability.test.mjs tools/orbit/preflight.test.mjs tools/orbit/reconcile.test.mjs tools/orbit/registry-foundation.test.mjs tools/orbit/shared.test.mjs tools/orbit/verify.test.mjs",
+      "cwd": ".",
+      "status": 0,
+      "seconds": 22.949,
+      "maxRSSKiB": 250644,
+      "SHA256": "b469f78dd7b0f6fef172c9d2e0d81b62c6025ef3f364c6bee03b9e277e3be83b",
+      "profile": "Node serial ORBIT_TEST_RUNTIME=prod, NODE_ENV=test",
+      "heap": 599,
+      "summary": [
+        "# tests 170",
+        "# pass 170",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# duration_ms 22816.851374"
+      ],
+      "skips": [],
+      "evidence": []
+    },
+    "plugins": {
+      "id": "plugins",
+      "command": "nice -n 16 taskset -c 0 timeout 72s node scripts/verify-plugin-compatibility.mjs",
+      "cwd": ".",
+      "status": 0,
+      "seconds": 0.974,
+      "maxRSSKiB": 108168,
+      "SHA256": "c429b1607631a866b18ce75fb817932f3fa78de3485b7d1dff592dd2394a55a2",
+      "profile": "Node serial ORBIT_TEST_RUNTIME=prod, NODE_ENV=test",
+      "heap": 622
+    },
+    "projection": {
+      "id": "projection",
+      "command": "nice -n 16 taskset -c 0 timeout 72s node tools/orbit/architecture/generate-diagrams.mjs --check-projection",
+      "cwd": ".",
+      "status": 0,
+      "seconds": 0.23,
+      "maxRSSKiB": 108168,
+      "SHA256": "078db5e37778adb5f7dfb9ccedba35c760b8fa2680b451811eb0bd16e8781096",
+      "profile": "Node serial ORBIT_TEST_RUNTIME=prod, NODE_ENV=test",
+      "heap": 622
+    },
+    "environment-web": {
+      "id": "environment-web",
+      "command": "nice -n 16 taskset -c 0 timeout 72s node --import tsx --test --test-concurrency=1 apps/web/plugins/environment-management/architecture-graph.spec.ts apps/web/plugins/environment-management/architecture-observability-metrics.spec.ts",
+      "cwd": "workspace/app",
+      "status": 0,
+      "seconds": 1.082,
+      "maxRSSKiB": 108168,
+      "SHA256": "4a8a344c142f1b44980deb44873ac83838b03f34e2d87cbef007f4b5e00c3597",
+      "profile": "Node serial ORBIT_TEST_RUNTIME=prod, NODE_ENV=test",
+      "heap": 622,
+      "summary": [
+        "# tests 15",
+        "# pass 15",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# duration_ms 952.160224"
+      ],
+      "skips": [],
+      "evidence": []
+    },
+    "api": {
+      "id": "api",
+      "command": "nice -n 16 taskset -c 0 timeout 72s node --import tsx --test --test-concurrency=1 --test-reporter=tap src/plugins/environment-management/environment-operations.spec.ts src/plugins/environment-management/runtime/model.spec.ts src/plugins/environment-management/runtime/release-operations.spec.ts src/git/versioning.spec.ts src/git/integration-gate.spec.ts src/access/environment-inventory-auth.spec.ts",
+      "cwd": "workspace/app/apps/api",
+      "status": 0,
+      "seconds": 5.166,
+      "maxRSSKiB": 140636,
+      "SHA256": "b100068767df716e702775e1e719b54ffce17e5a1118ce52bcd94487c4724ce5",
+      "profile": "Node serial ORBIT_TEST_RUNTIME=prod, NODE_ENV=test",
+      "heap": 622,
+      "summary": [
+        "# tests 19",
+        "# pass 19",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# duration_ms 5036.412761"
+      ],
+      "skips": [],
+      "evidence": []
+    },
+    "unit-grg": {
+      "id": "unit-grg",
+      "command": "nice -n 16 taskset -c 0 timeout 42s node --test --test-concurrency=1 tools/orbit/global-reconciliation.test.mjs",
+      "cwd": ".",
+      "status": 0,
+      "seconds": 4.385,
+      "maxRSSKiB": 242836,
+      "SHA256": "b6861fd0216c6f749a2cd026f76cbd35b552a5d66abbe79d97b56ba4cc0a6936",
+      "profile": "Node serial ORBIT_TEST_RUNTIME=prod, NODE_ENV=test",
+      "heap": 365,
+      "summary": [
+        "# tests 6",
+        "# pass 6",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# duration_ms 4121.630978"
+      ],
+      "skips": [],
+      "evidence": []
+    },
+    "native-full": {
+      "id": "native-full",
+      "command": "nice -n 16 taskset -c 0 timeout 65s node tools/orbit/control-candidate.mjs test",
+      "cwd": ".",
+      "status": 0,
+      "seconds": 5.369,
+      "maxRSSKiB": 140636,
+      "SHA256": "632ea77537ba6c9d716166f082598ecda450ef67bfaaa97999dfa13e2fb5336d",
+      "profile": "Node serial ORBIT_TEST_RUNTIME=prod, NODE_ENV=test",
+      "heap": 295,
+      "summary": [
+        "# tests 9",
+        "# pass 9",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# duration_ms 5102.549758"
+      ],
+      "skips": [],
+      "evidence": [
+        {
+          "id": "T07",
+          "hosts": "stopped",
+          "operation": "2823a5c1-217c-4e9c-8c73-e3455b91820d",
+          "api": "healthy",
+          "bios": "authenticated",
+          "operationalAuthority": false,
+          "components": 21
+        },
+        {
+          "id": "T07",
+          "blocked": "scope,confirm,replay,lease,origin",
+          "first": "0.11.1",
+          "after": "0.11.2",
+          "recovery": "compensated",
+          "expected": "93a847400f0f844f729db8fa5f200786b2b10b45aafc6a32e33d4631be381642",
+          "observed": "93a847400f0f844f729db8fa5f200786b2b10b45aafc6a32e33d4631be381642",
+          "failed": "cc7892ff-688d-404e-b307-2d1bb2e1a953"
+        },
+        {
+          "id": "T08",
+          "signers": 2,
+          "restored": "efab63851790c85b96e705465f884b7730671526ce802b32466f04de39a8cae8",
+          "authority": false,
+          "verified": false,
+          "sequence": 2,
+          "boot": "ready-after-restoration"
+        }
+      ]
+    },
+    "apps-t09": {
+      "id": "apps-t09",
+      "command": "nice -n 16 taskset -c 0 timeout 46s node --test --test-concurrency=1 tools/orbit/control-integration.test.mjs",
+      "cwd": ".",
+      "status": 0,
+      "seconds": 3.41,
+      "maxRSSKiB": 195556,
+      "SHA256": "a0bae0486291ea0819f1ad939e8beb5aa0eed5583f10efcc46c5c654008ee5da",
+      "profile": "Node serial ORBIT_TEST_RUNTIME=prod, NODE_ENV=test",
+      "heap": 405,
+      "summary": [
+        "# tests 3",
+        "# pass 3",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 0",
+        "# duration_ms 3270.96306"
+      ],
+      "skips": [],
+      "evidence": [
+        {
+          "test": "T09",
+          "authority": "control",
+          "ui": "EnvironmentsPage.restart",
+          "calls": 1,
+          "operationId": "2c6dc203-34d8-4c3b-90e3-5330dac9c515",
+          "pidBefore": 409631,
+          "pidAfter": 409667,
+          "receipt": "done",
+          "offline": "503",
+          "nativeMutations": 0,
+          "realTargets": 0
+        }
+      ]
+    },
+    "scopeFinal": {
+      "command": [
+        "nice",
+        "-n",
+        "16",
+        "taskset",
+        "-c",
+        "0",
+        "timeout",
+        "185s",
+        "node",
+        "tools/orbit/cli.mjs",
+        "evolution",
+        "inventory"
+      ],
+      "exit": 0,
+      "tree": "201c2155f01190e5ca30c33f699b7fb72565579d",
+      "base": "2b3beab48e75016498532b6e199a3bbe90bd277a",
+      "seconds": 6.074,
+      "maxRSSKiB": 259132,
+      "sha256": "42e0e7a2f07620aa484cb30566119cf05726fae8554e4984741671801958b350"
+    },
+    "receipt": {
+      "command": [
+        "nice",
+        "-n",
+        "16",
+        "taskset",
+        "-c",
+        "0",
+        "timeout",
+        "185s",
+        "node",
+        "tools/orbit/cli.mjs",
+        "evolution",
+        "grg"
+      ],
+      "exit": 0,
+      "tree": "201c2155f01190e5ca30c33f699b7fb72565579d",
+      "base": "2b3beab48e75016498532b6e199a3bbe90bd277a",
+      "seconds": 40.09,
+      "maxRSSKiB": 246276,
+      "sha256": "8acc120fd0015ffff023eb9b741d6f20b0f2c8e866fcffc0abbb6b697dd42af1"
+    },
+    "realLab": {
+      "command": [
+        "nice",
+        "-n",
+        "16",
+        "taskset",
+        "-c",
+        "0",
+        "timeout",
+        "185s",
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tools/orbit/evolution.test.mjs"
+      ],
+      "exit": 0,
+      "tree": "201c2155f01190e5ca30c33f699b7fb72565579d",
+      "base": "2b3beab48e75016498532b6e199a3bbe90bd277a",
+      "seconds": 46.407,
+      "maxRSSKiB": 264496,
+      "sha256": "53f2f2dedc5d394129e92b124bb48f7a20466489b303032316c2dd4f89fcf33e",
+      "summary": [
+        "# tests 6",
+        "# pass 6",
+        "# fail 0",
+        "# skipped 0",
+        "# duration_ms 46277.767429"
+      ]
+    },
+    "build": {
+      "command": "nice -n 18 taskset -c 0 timeout 325 npm run build",
+      "exit": 0,
+      "seconds": 213.4,
+      "maxRSSKiB": 840096,
+      "sha256": "15a415a3f99eb8a0e41e5a4ce7fca2496a811fd1ab1d1e0038f63fc5ff39d72f",
+      "cwd": "workspace/app · árvore privada, uma CPU"
+    }
+  },
+  "laboratory": {
+    "environment": "laboratory",
+    "operationalAuthority": false,
+    "promotionAuthorized": false,
+    "authority": "ephemeral, independent keys",
+    "monitoring": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVENTOS.json",
+    "dashboard": "Data Doc/GOAL_003_CONSOLIDADO/G12_PAINEL.html",
+    "dashSHA256": "58becbccfa840a0defb295f24f62eb580d1dcd714044cb1e406e20b973d82622",
+    "recordsSHA256": "05a0633793847d4833bffba4f83f7b015293fb42d31d1b2f09c41ce065453443",
+    "observed": [
+      {
+        "target": "homolog",
+        "revision": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+        "artifact": "8fb383d5dafa117bf2c5fdfd7b7c07f303e4b5ce824ad387b9c576b61ed6356e",
+        "receipt": "02319f302fd9e011054f862403468626fe368afca9fe4446d72eca1cd759cd97"
+      },
+      {
+        "target": "replica",
+        "revision": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+        "artifact": "8fb383d5dafa117bf2c5fdfd7b7c07f303e4b5ce824ad387b9c576b61ed6356e",
+        "receipt": "e0c656389ced5faf818bb35f293b9b86d5f248d22f8c33ff5875fbc2b80366ef"
+      }
+    ],
+    "predecessor": {
+      "status": "resolved",
+      "sequence": 1,
+      "baseline": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+      "manifest": "9a4a590ad42432f630eaf16c6660fef17d306f9cb0fe6253836ef01bb1c1edba",
+      "scopes": [
+        {
+          "id": "workspace",
+          "repository": "orbit",
+          "commit": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+          "tag": "laboratory/1.0.0",
+          "version": "1.0.0"
+        },
+        {
+          "id": "forge",
+          "repository": "orbit",
+          "commit": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+          "tag": "laboratory/1.0.0",
+          "version": "1.0.0"
+        },
+        {
+          "id": "core",
+          "repository": "orbit",
+          "commit": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+          "tag": "laboratory/1.0.0",
+          "version": "1.0.0"
+        },
+        {
+          "id": "rumo",
+          "repository": "rumo",
+          "commit": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+          "tag": "laboratory/1.0.0",
+          "version": "1.0.0"
+        },
+        {
+          "id": "gastro-oceanica",
+          "repository": "gastro-oceanica",
+          "commit": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+          "tag": "laboratory/1.0.0",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    "artifact": "2f0d01a2b4ecb4e60e00923b727074ab8c54636668dc6e82bb2d6f684c4a1b95",
+    "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+    "manifest": "ed3210ee53fb5c40be4c825bdd64378d6e106dc52bb64efc5411911e0fd1b28e",
+    "version": "1.0.1",
+    "tag": "laboratory/1.0.1",
+    "parent": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+    "verifiedNext": "82ae58f5e4a2d792a846de341eeda8bc03f19d4a66fd4c03595638cc295f3429",
+    "homolog": {
+      "digest": "18f2f9312fe7b1d84a0fbcabebdc046bd901155e0471bb483384b0398c449334",
+      "artifact": "2f0d01a2b4ecb4e60e00923b727074ab8c54636668dc6e82bb2d6f684c4a1b95",
+      "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+      "tag": "laboratory/1.0.1",
+      "manifest": "ed3210ee53fb5c40be4c825bdd64378d6e106dc52bb64efc5411911e0fd1b28e",
+      "verification": "68b125f6a02f6c51e0cb8c9b5fe9e7d0e5186f01777ad62bfec2712ed85a8cc7",
+      "configuration": "28065372033b7fad3311b403978e1b0f1cb132a60d06f0e8d125acf572a8822b"
+    },
+    "replica": {
+      "digest": "6c1237b6b4cd8070b23dd0ef3434a15939d5b59215cdfb48c23f86c1248f9cec",
+      "artifact": "2f0d01a2b4ecb4e60e00923b727074ab8c54636668dc6e82bb2d6f684c4a1b95",
+      "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+      "tag": "laboratory/1.0.1",
+      "manifest": "ed3210ee53fb5c40be4c825bdd64378d6e106dc52bb64efc5411911e0fd1b28e",
+      "verification": "34085061c758689bc0f179cf782e761f4d575354aa1694ef92367f2cb4a5853b",
+      "configuration": "28065372033b7fad3311b403978e1b0f1cb132a60d06f0e8d125acf572a8822b"
+    },
+    "reconciliation": [
+      "7db55a32c405bf97583e9ffe4dd42a1251c46c4b495df6ea969b9a5bc8fd79c4",
+      "787d2c6c768fafcf808a7cb1a897b42fd7212d260876afa9a1f606e4087baea2"
+    ],
+    "selection": [
+      "docs/architecture/value/see-c8b035c4-4e54-4911-9444-e591ddddeb30.json",
+      "forge/app/apps/api/src/dev-generation.ts",
+      "forge/app/apps/api/src/domain/card-revision.ts",
+      "forge/app/orbit.shared-lock.json",
+      "orbit.workspace.json",
+      "packages/orbit-core/package.json",
+      "packages/orbit-core/src/domain/card-revision.ts",
+      "products/gastro-oceanica/app/apps/api/src/domain/card-revision.ts",
+      "products/gastro-oceanica/app/orbit.shared-lock.json",
+      "products/rumo/app/apps/api/src/domain/card-revision.ts",
+      "products/rumo/app/orbit.shared-lock.json",
+      "workspace/app/apps/api/sql/migrations/001_generation.sql",
+      "workspace/app/apps/api/src/domain/card-revision.ts",
+      "workspace/app/apps/api/src/prod-generation.ts",
+      "workspace/app/orbit.shared-lock.json"
+    ],
+    "history": [
+      {
+        "type": "seed",
+        "sequence": 1,
+        "digest": "02319f302fd9e011054f862403468626fe368afca9fe4446d72eca1cd759cd97",
+        "target": "homolog"
+      },
+      {
+        "type": "seed",
+        "sequence": 2,
+        "digest": "e0c656389ced5faf818bb35f293b9b86d5f248d22f8c33ff5875fbc2b80366ef",
+        "target": "replica"
+      },
+      {
+        "type": "intent",
+        "sequence": 3,
+        "digest": "069cb7cbe14540fe5abfe33c8063e79561a2b6bdf9442636dc0bb0ba0c801904",
+        "target": "homolog",
+        "attempt": "migration",
+        "backupVerified": true
+      },
+      {
+        "type": "failed",
+        "sequence": 4,
+        "digest": "2a0c41cfa37822e0983d554077c9e4ccd90dc21cdfb4c4793d68139ef4e303b9",
+        "target": "homolog",
+        "attempt": "migration",
+        "phase": "migration"
+      },
+      {
+        "type": "rolled-back",
+        "sequence": 5,
+        "digest": "cedb43f28a057765889b71f29427909c080ea1c3d689678a9d1e5dbb87fc2e73",
+        "target": "homolog",
+        "attempt": "migration"
+      },
+      {
+        "type": "intent",
+        "sequence": 6,
+        "digest": "690bd24fe21dea11dd787db038b28e1aea5baf86a399031f6229e2d9cf89742b",
+        "target": "homolog",
+        "attempt": "cutover",
+        "backupVerified": true
+      },
+      {
+        "type": "migrated",
+        "sequence": 7,
+        "digest": "15d6e4019ac7ee29fe23cae51f17b1d7cb2727794cc7941e2410bd610c3ac8be",
+        "target": "homolog",
+        "attempt": "cutover"
+      },
+      {
+        "type": "failed",
+        "sequence": 8,
+        "digest": "9a699d1870099163ca542f4eb14e573e98965d841cb615af88b10c44f384f5dc",
+        "target": "homolog",
+        "attempt": "cutover",
+        "phase": "cutover"
+      },
+      {
+        "type": "rolled-back",
+        "sequence": 9,
+        "digest": "8546634bdd13957cda6e61b00294b2c0a20556b08094269896309417271ed118",
+        "target": "homolog",
+        "attempt": "cutover"
+      },
+      {
+        "type": "intent",
+        "sequence": 10,
+        "digest": "a725c69169f12d15eed0ad48bb831efed84edd5dbe7a48af2c2ec259f3fbe622",
+        "target": "homolog",
+        "attempt": "smoke",
+        "backupVerified": true
+      },
+      {
+        "type": "migrated",
+        "sequence": 11,
+        "digest": "3ae1a45e0ad0f7e4ad050a581b9050804861147bd0afd5fb60b80cdf654876ba",
+        "target": "homolog",
+        "attempt": "smoke"
+      },
+      {
+        "type": "switched",
+        "sequence": 12,
+        "digest": "45e4920589af9673029231e4400671906ba972f2230064fd481ff2a6c89ac09c",
+        "target": "homolog",
+        "attempt": "smoke"
+      },
+      {
+        "type": "failed",
+        "sequence": 13,
+        "digest": "31a14f1641066c7429e3478c137c23e75d126564884dd3ae526b0bbcd6219f1a",
+        "target": "homolog",
+        "attempt": "smoke",
+        "phase": "smoke"
+      },
+      {
+        "type": "rolled-back",
+        "sequence": 14,
+        "digest": "effd33c0267bba0b668cf8bfb97e1fb16537e34ba8c5c315e625800bcc8b7b11",
+        "target": "homolog",
+        "attempt": "smoke"
+      },
+      {
+        "type": "intent",
+        "sequence": 15,
+        "digest": "655349d3341f5e4ba5372402f8342ded2faf51b96fcfd77cb07f07d595d0efd7",
+        "target": "homolog",
+        "attempt": "interrupted",
+        "backupVerified": true
+      },
+      {
+        "type": "rolled-back",
+        "sequence": 16,
+        "digest": "cc82b994891c66a45aaec270ec94c14276fc4991390e80cb273f569a87d41e9b",
+        "target": "homolog",
+        "attempt": "interrupted"
+      },
+      {
+        "type": "intent",
+        "sequence": 17,
+        "digest": "034e40dca40277ba7a1aec7d1b584d18d8d21011621d1f6b1b9246312f46d1b7",
+        "target": "homolog",
+        "attempt": "qualified",
+        "backupVerified": true
+      },
+      {
+        "type": "migrated",
+        "sequence": 18,
+        "digest": "b1925bda4ab0aa84d34f39ae7f4ef9b4676eb3debc5325cbbb44e47649ed8697",
+        "target": "homolog",
+        "attempt": "qualified"
+      },
+      {
+        "type": "switched",
+        "sequence": 19,
+        "digest": "8b91b1cb56c95237ba42d67aa224495e393238a85685a5528142e5399c4cfabc",
+        "target": "homolog",
+        "attempt": "qualified"
+      },
+      {
+        "type": "verified",
+        "sequence": 20,
+        "digest": "68b125f6a02f6c51e0cb8c9b5fe9e7d0e5186f01777ad62bfec2712ed85a8cc7",
+        "target": "homolog",
+        "attempt": "qualified"
+      },
+      {
+        "type": "healthy",
+        "sequence": 21,
+        "digest": "18f2f9312fe7b1d84a0fbcabebdc046bd901155e0471bb483384b0398c449334",
+        "target": "homolog",
+        "attempt": "qualified"
+      },
+      {
+        "type": "global-reconciliation",
+        "sequence": 22,
+        "digest": "7db55a32c405bf97583e9ffe4dd42a1251c46c4b495df6ea969b9a5bc8fd79c4"
+      },
+      {
+        "type": "intent",
+        "sequence": 23,
+        "digest": "30c0327a00537b69bfbd3461126b01b5e2632cd956a79366309df4f0a2745e61",
+        "target": "replica",
+        "attempt": "replicated",
+        "backupVerified": true
+      },
+      {
+        "type": "migrated",
+        "sequence": 24,
+        "digest": "2d5ab7f2a1589bd3bfc6bc4333187d2371cf3470e56933361e082c7760e25ad6",
+        "target": "replica",
+        "attempt": "replicated"
+      },
+      {
+        "type": "switched",
+        "sequence": 25,
+        "digest": "919a840ca8a6e4728f517a072359ed0c9c9cd19dce6d1747ad95e2d833a34e38",
+        "target": "replica",
+        "attempt": "replicated"
+      },
+      {
+        "type": "verified",
+        "sequence": 26,
+        "digest": "34085061c758689bc0f179cf782e761f4d575354aa1694ef92367f2cb4a5853b",
+        "target": "replica",
+        "attempt": "replicated"
+      },
+      {
+        "type": "healthy",
+        "sequence": 27,
+        "digest": "6c1237b6b4cd8070b23dd0ef3434a15939d5b59215cdfb48c23f86c1248f9cec",
+        "target": "replica",
+        "attempt": "replicated"
+      },
+      {
+        "type": "global-reconciliation",
+        "sequence": 28,
+        "digest": "787d2c6c768fafcf808a7cb1a897b42fd7212d260876afa9a1f606e4087baea2"
+      }
+    ],
+    "refused": [
+      {
+        "label": "real-target",
+        "reason": "global-gate-required"
+      },
+      {
+        "label": "self-approval",
+        "reason": "independent-approval-required"
+      },
+      {
+        "label": "skip-homolog",
+        "reason": "homolog-required"
+      },
+      {
+        "label": "edited-manifest",
+        "reason": "candidate-drift"
+      },
+      {
+        "label": "pending-recovery",
+        "reason": "recovery-required"
+      },
+      {
+        "label": "replay",
+        "reason": "attempt-already-recorded"
+      },
+      {
+        "label": "altered-after-homolog",
+        "reason": "candidate-drift"
+      }
+    ],
+    "faults": [
+      {
+        "phase": "migration",
+        "restored": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+        "healthy": true
+      },
+      {
+        "phase": "cutover",
+        "restored": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+        "healthy": true
+      },
+      {
+        "phase": "smoke",
+        "restored": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+        "healthy": true
+      }
+    ],
+    "idle": "successor-prepared",
+    "pending": [
+      {
+        "id": "workspace-dev",
+        "status": "dirty",
+        "action": "preserve-and-reconcile",
+        "head": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+        "desired": "eff1c57d700da1665809c0d8101ef45d2cf46cd8"
+      }
+    ],
+    "cacheProfiles": {
+      "revalidated": [
+        "core",
+        "forge",
+        "gastro-oceanica",
+        "rumo",
+        "workspace"
+      ],
+      "reused": [
+        "acm",
+        "control"
+      ]
+    },
+    "gate": "6d55808ab07843f17315deee97cd39da6705f8d4451834914866696895532eff",
+    "verification": [
+      {
+        "id": "plugin-compatibility",
+        "evidenceHash": "31f7c5415cef2c1f0bccce811ba39d1e1d2a5cfb3136da1750a2f11ad3b70f68"
+      },
+      {
+        "id": "dev:api:typecheck",
+        "evidenceHash": "f63682bca28bd9145c7d47756cb6987c0249fd07a52c2cd6a8329179c2f561bd"
+      },
+      {
+        "id": "dev:unit:affected",
+        "evidenceHash": "6f54d2520c1da0d83dbbf157b5e656c8b51dfe9c9326beb2ee8003706fd5a180"
+      },
+      {
+        "id": "prod:api:typecheck",
+        "evidenceHash": "991e9b32c0d9ecd8e0b9354110c66be7b42389fade9fe1ee8017a8142441a0cd"
+      },
+      {
+        "id": "prod:unit:affected",
+        "evidenceHash": "31816c07df71448bee40ed01b482c9464dc2116bcfb4759e48483d687962a670"
+      },
+      {
+        "id": "gastro-oceanica:api:typecheck",
+        "evidenceHash": "d3464cfe14c39c83952e784f6f6e9d503d27c42c9e0c3118b242bad30d955d85"
+      },
+      {
+        "id": "gastro-oceanica:unit:affected",
+        "evidenceHash": "95ca23ab995c090dcfaf1705596bee7d5a4f5c22ab36bfa1bb06def229c19205"
+      },
+      {
+        "id": "rumo:api:typecheck",
+        "evidenceHash": "b893405c56a1a8842e917dd0e943faf72253b9679030acee38bdaf9e9827c8a6"
+      },
+      {
+        "id": "rumo:unit:affected",
+        "evidenceHash": "c52e0856a1c398ad5c9d9bc1da74d922ac75f5d02df9db48868532063508cb1b"
+      }
+    ],
+    "untouchedHistorical": "parcial",
+    "usage": {
+      "cpuMicros": 1564239,
+      "calls": 0,
+      "tokens": 0,
+      "source": "node-http-and-undici-during-sync-grg"
+    }
+  },
+  "control": {
+    "repository": "orbit-control",
+    "input": "26ca8f0ceb036f1577cc6079020828ec57fe03fd",
+    "intent": "feature/G12",
+    "localOnly": true,
+    "candidate": {
+      "repository": "orbit-control",
+      "branch": "control-dev",
+      "stage": "dev",
+      "preview": "control-homolog",
+      "stable": "control",
+      "authority": false,
+      "owner": "G12",
+      "sha256": "08fc920883b83985571cae26640c355301a63b50ef468cb917f89a144d53def3",
+      "files": {
+        "README.md": "e839d4ea89cb67dacd78673df69c5b79bea3cad1c55d4620c80f6759c4399886",
+        "api.mjs": "2814acbeed03b2458a085718e4d21a39a14afd7c637e585f232848d0314b8197",
+        "bios.mjs": "acc7641e5dd62e8daed09070b3fae4ab811940c093e71c30e1479be80c677b1d",
+        "bootstrap.mjs": "24d626aa6dda19ac77b8927d9851aca3483464222a78c5371cab276f30806b92",
+        "catalog.mjs": "6826756d340dabbdeb144f01270e736f0091a9ddef9329acd1cee0244e0ed4e1",
+        "control.test.mjs": "df12c58f8688ffa29fcc78645f7acebddb115107c618544fc6e42e735fa292e3",
+        "disposable.mjs": "1254dfe2f68e84a5a184d4f3bcb54d2e26153769bd24e0da8d7a10d8b21fa4f5",
+        "laboratory.mjs": "0cfd25c212b1c008bc166e5d67bbe457b29c056df42cb448d848358bad61e12c",
+        "native.mjs": "1deecf2109c1ca53114d54b3bc597ae9f1115270d27dbe24b69cdbab6b090692",
+        "orbit-control.service": "01227a2565e63839ab7ae0b26ab90eecb905a7cec876b3beb27c41f26424410e",
+        "service.mjs": "94932483e38a828cc021866822266c75ed1595dc4b47ca4e246029ea50f7a9b4",
+        "supervisor.mjs": "cf259e1569df7a96748797fbf543176f8f904291fbb8caee37af6631ed8f2bc8"
+      }
+    },
+    "stableAuthority": false
+  },
+  "inventory": {
+    "operator": false,
+    "stage": "DEV",
+    "decision": "blocked",
+    "readOnly": true,
+    "tree": "201c2155f01190e5ca30c33f699b7fb72565579d",
+    "base": "2b3beab48e75016498532b6e199a3bbe90bd277a",
+    "inventory": "c80522c2021cd35ed412de1e7b50d7c4ce17c8ced75ba6ef20d8b4546ad5108f",
+    "applications": [
+      [
+        "forge",
+        "1.0.0"
+      ],
+      [
+        "gastro-oceanica",
+        "1.0.0"
+      ],
+      [
+        "rumo",
+        "1.0.0"
+      ],
+      [
+        "workspace",
+        "1.0.0"
+      ]
+    ],
+    "perKind": {
+      "shared": 5,
+      "connection": 1,
+      "supervisor": 1,
+      "application": 4,
+      "plugin": 211
+    },
+    "count": 222,
+    "catalog": [
+      "control",
+      "core",
+      "forge",
+      "gastro-oceanica",
+      "rumo",
+      "workspace"
+    ],
+    "blockers": [
+      "stable-release-and-supervisor-unobserved",
+      "P06-R10-partial-production-hold",
+      "control-handover-required",
+      "acm-not-stable",
+      "unregistered-dependency:gastro-oceanica/alexa-orbit->gastro-oceanica/ai"
+    ],
+    "control": {
+      "repository": "orbit-control",
+      "kind": "native",
+      "commercial": false,
+      "status": "dev-candidate",
+      "owner": "G12",
+      "evidence": "tools/orbit/control/candidate.json",
+      "sourceHash": "08fc920883b83985571cae26640c355301a63b50ef468cb917f89a144d53def3",
+      "operationalAuthority": false,
+      "authority": "workspace-until-approved-handover",
+      "runtimeIndependent": true,
+      "stages": [
+        {
+          "branch": "control-dev",
+          "previewOnly": true,
+          "mounted": false,
+          "operationalAuthority": false,
+          "observed": null
+        },
+        {
+          "branch": "control-homolog",
+          "previewOnly": true,
+          "mounted": false,
+          "operationalAuthority": false,
+          "observed": null
+        },
+        {
+          "branch": "control",
+          "previewOnly": false,
+          "mounted": false,
+          "operationalAuthority": false,
+          "observed": null
+        }
+      ]
+    },
+    "policy": {
+      "analyzer": "d41882a59108460b050efaa35f99e605625190943c43806003e6fdf464ba83f0",
+      "R10": "parcial",
+      "previousInputs": "db68528f5347239546c67afd88679b3e5c7632c0972e4b82098b23741a6b0c0a",
+      "checkpoint": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
+      "validators": {
+        "diff-analysis": "d41882a59108460b050efaa35f99e605625190943c43806003e6fdf464ba83f0",
+        "impact-evidence": "30e93ff2cb012823ca3916762927ed33ad60128c344d72967e608d8d400393a4",
+        "knowledge-impact": "56928831ebefc5d64bade0ea58acbc42f3f391044f863944d4e5d147436df2f4",
+        "integration-gate": "cd8f0bfcb7b8b3c34238cf86586e505dbff2e7228621303083da26102f7c37a9",
+        "verify": "0946999a745791c03e46cc9806b07293a08370e8868d53062d2ec806be2c7893",
+        "catalog": "7a1d516ff39887a22cb56c0b224cb44531e15d885c9f1c3f6196bfd38cd7a3eb"
+      }
+    },
+    "unclassified": {
+      "status": "unknown",
+      "tokens": null,
+      "observedAt": null,
+      "gate": "unknown",
+      "baseline": null
+    },
+    "counters": {
+      "calls": null,
+      "tokens": null
+    }
+  },
+  "impact": {
+    "paths": [
+      "tools/orbit/global-reconciliation.mjs",
+      "tools/orbit/global-reconciliation.test.mjs",
+      "tools/orbit/reconciliation-laboratory.mjs",
+      "tools/orbit/reconciliation-observation.mjs",
+      "tools/orbit/architecture/component-metadata.mjs",
+      "tools/orbit/cli.mjs",
+      "tools/orbit/control-integration.test.mjs",
+      "tools/orbit/control-registry.mjs",
+      "tools/orbit/control/candidate.json",
+      "tools/orbit/control/orbit-control.patch",
+      "tools/orbit/evolution-engineering.mjs",
+      "tools/orbit/evolution-laboratory.mjs",
+      "tools/orbit/evolution-runtime.mjs",
+      "tools/orbit/evolution.mjs",
+      "tools/orbit/evolution.test.mjs",
+      "tools/orbit/generation-baseline.mjs",
+      "tools/orbit/generation-release.mjs",
+      "tools/orbit/integration-gate.mjs",
+      "tools/orbit/reverse-inventory.mjs",
+      "workspace/app/apps/api/src/plugins/environment-management/runtime/release-operations.ts",
+      "workspace/app/apps/web/plugins/environment-management/ProductionPipelinePage.tsx",
+      "workspace/app/apps/web/public/architecture-registry.json"
+    ],
+    "impactDigest": "5c14353e1cb3fd4b05221068fdec33fb30877bf517eccb908dac58a0f54f7abd",
+    "knowledge": "observed",
+    "tests": [
+      "tools/orbit/architecture-observation.test.mjs",
+      "tools/orbit/architecture-value.test.mjs",
+      "tools/orbit/architecture/integrated-evidence.test.mjs",
+      "tools/orbit/architecture/runtime-ownership.test.mjs",
+      "tools/orbit/card-revision-ui.test.mjs",
+      "tools/orbit/card-revisions.postgres.test.mjs",
+      "tools/orbit/card-version-enqueue.test.mjs",
+      "tools/orbit/catalog.test.mjs",
+      "tools/orbit/context-bridge-adapter.test.mjs",
+      "tools/orbit/context-bridge-mcp-supervised.test.mjs",
+      "tools/orbit/context-bridge-mcp.test.mjs",
+      "tools/orbit/context-bridge-provider.test.mjs",
+      "tools/orbit/context-bridge-workers.test.mjs",
+      "tools/orbit/context-bridge.postgres.test.mjs",
+      "tools/orbit/context-compiler-provider.test.mjs",
+      "tools/orbit/context-compiler-workers.test.mjs",
+      "tools/orbit/context-manifests.postgres.test.mjs",
+      "tools/orbit/context-workers.test.mjs",
+      "tools/orbit/control-integration.test.mjs",
+      "tools/orbit/core-environment.test.mjs",
+      "tools/orbit/core-scaffold.test.mjs",
+      "tools/orbit/credential-migration.postgres.test.mjs",
+      "tools/orbit/demand-knowledge.postgres.test.mjs",
+      "tools/orbit/desired-state.test.mjs",
+      "tools/orbit/diff-analysis.test.mjs",
+      "tools/orbit/discovery-editorial-access.test.mjs",
+      "tools/orbit/discovery-journal-workers.test.mjs",
+      "tools/orbit/discovery-journal.postgres.test.mjs",
+      "tools/orbit/discovery-review-authority.postgres.test.mjs",
+      "tools/orbit/dsr-dispatch.test.mjs",
+      "tools/orbit/dsr-telemetry.test.mjs",
+      "tools/orbit/evals.test.mjs",
+      "tools/orbit/evolution.test.mjs",
+      "tools/orbit/functional-catalog.test.mjs",
+      "tools/orbit/generate.test.mjs",
+      "tools/orbit/global-reconciliation.test.mjs",
+      "tools/orbit/integration-gate.test.mjs",
+      "tools/orbit/isolated-checkout.test.mjs",
+      "tools/orbit/isolated-provider.test.mjs",
+      "tools/orbit/isolated-workers.test.mjs",
+      "tools/orbit/knowledge-bridge-workers.test.mjs",
+      "tools/orbit/knowledge-lexical.test.mjs",
+      "tools/orbit/knowledge-retrieval-workers.test.mjs",
+      "tools/orbit/knowledge.test.mjs",
+      "tools/orbit/local-embeddings.postgres.test.mjs",
+      "tools/orbit/observability.test.mjs",
+      "tools/orbit/p10-retention.postgres.test.mjs",
+      "tools/orbit/p11-loss-recovery.postgres.test.mjs",
+      "tools/orbit/plan.test.mjs",
+      "tools/orbit/planning-map.test.mjs",
+      "tools/orbit/plugin-state.test.mjs",
+      "tools/orbit/preflight.test.mjs",
+      "tools/orbit/reconcile.test.mjs",
+      "tools/orbit/registry-foundation.test.mjs",
+      "tools/orbit/regression.test.mjs",
+      "tools/orbit/reverse-inventory.test.mjs",
+      "tools/orbit/run-native.test.mjs",
+      "tools/orbit/runtime-example-config.test.mjs",
+      "tools/orbit/runtime-health.test.mjs",
+      "tools/orbit/shared.test.mjs",
+      "tools/orbit/topology.test.mjs",
+      "tools/orbit/ucs.postgres.test.mjs",
+      "tools/orbit/ucs.test.mjs",
+      "tools/orbit/validator-blocks.test.mjs",
+      "tools/orbit/verify.test.mjs",
+      "tools/orbit/webhook-correlation.postgres.test.mjs",
+      "tools/orbit/workspace-coordinator.postgres.test.mjs",
+      "tools/orbit/workspace-identity.postgres.test.mjs",
+      "tools/orbit/workspace-workers.test.mjs"
+    ],
+    "runtimes": [
+      "prod"
+    ],
+    "unknownFiles": [],
+    "checks": [
+      "plugin-compatibility",
+      "prod:api:typecheck",
+      "prod:web:typecheck",
+      "prod:unit:affected",
+      "prod:web:unit:affected",
+      "orbit-tooling"
+    ]
+  },
+  "receiptSelection": {
+    "selected": 69,
+    "ran": [
+      "tools/orbit/architecture-observation.test.mjs",
+      "tools/orbit/architecture-value.test.mjs",
+      "tools/orbit/architecture/integrated-evidence.test.mjs",
+      "tools/orbit/architecture/runtime-ownership.test.mjs",
+      "tools/orbit/catalog.test.mjs",
+      "tools/orbit/control-integration.test.mjs",
+      "tools/orbit/core-environment.test.mjs",
+      "tools/orbit/desired-state.test.mjs",
+      "tools/orbit/diff-analysis.test.mjs",
+      "tools/orbit/dsr-telemetry.test.mjs",
+      "tools/orbit/evolution.test.mjs",
+      "tools/orbit/functional-catalog.test.mjs",
+      "tools/orbit/global-reconciliation.test.mjs",
+      "tools/orbit/integration-gate.test.mjs",
+      "tools/orbit/knowledge.test.mjs",
+      "tools/orbit/observability.test.mjs",
+      "tools/orbit/preflight.test.mjs",
+      "tools/orbit/reconcile.test.mjs",
+      "tools/orbit/registry-foundation.test.mjs",
+      "tools/orbit/reverse-inventory.test.mjs",
+      "tools/orbit/shared.test.mjs",
+      "tools/orbit/topology.test.mjs",
+      "tools/orbit/verify.test.mjs"
+    ],
+    "referenceOnly": [
+      "tools/orbit/card-revision-ui.test.mjs",
+      "tools/orbit/card-revisions.postgres.test.mjs",
+      "tools/orbit/card-version-enqueue.test.mjs",
+      "tools/orbit/context-bridge-adapter.test.mjs",
+      "tools/orbit/context-bridge-mcp-supervised.test.mjs",
+      "tools/orbit/context-bridge-mcp.test.mjs",
+      "tools/orbit/context-bridge-provider.test.mjs",
+      "tools/orbit/context-bridge-workers.test.mjs",
+      "tools/orbit/context-bridge.postgres.test.mjs",
+      "tools/orbit/context-compiler-provider.test.mjs",
+      "tools/orbit/context-compiler-workers.test.mjs",
+      "tools/orbit/context-manifests.postgres.test.mjs",
+      "tools/orbit/context-workers.test.mjs",
+      "tools/orbit/core-scaffold.test.mjs",
+      "tools/orbit/credential-migration.postgres.test.mjs",
+      "tools/orbit/demand-knowledge.postgres.test.mjs",
+      "tools/orbit/discovery-editorial-access.test.mjs",
+      "tools/orbit/discovery-journal-workers.test.mjs",
+      "tools/orbit/discovery-journal.postgres.test.mjs",
+      "tools/orbit/discovery-review-authority.postgres.test.mjs",
+      "tools/orbit/dsr-dispatch.test.mjs",
+      "tools/orbit/evals.test.mjs",
+      "tools/orbit/generate.test.mjs",
+      "tools/orbit/isolated-checkout.test.mjs",
+      "tools/orbit/isolated-provider.test.mjs",
+      "tools/orbit/isolated-workers.test.mjs",
+      "tools/orbit/knowledge-bridge-workers.test.mjs",
+      "tools/orbit/knowledge-lexical.test.mjs",
+      "tools/orbit/knowledge-retrieval-workers.test.mjs",
+      "tools/orbit/local-embeddings.postgres.test.mjs",
+      "tools/orbit/p10-retention.postgres.test.mjs",
+      "tools/orbit/p11-loss-recovery.postgres.test.mjs",
+      "tools/orbit/plan.test.mjs",
+      "tools/orbit/planning-map.test.mjs",
+      "tools/orbit/plugin-state.test.mjs",
+      "tools/orbit/regression.test.mjs",
+      "tools/orbit/run-native.test.mjs",
+      "tools/orbit/runtime-example-config.test.mjs",
+      "tools/orbit/runtime-health.test.mjs",
+      "tools/orbit/ucs.postgres.test.mjs",
+      "tools/orbit/ucs.test.mjs",
+      "tools/orbit/validator-blocks.test.mjs",
+      "tools/orbit/webhook-correlation.postgres.test.mjs",
+      "tools/orbit/workspace-coordinator.postgres.test.mjs",
+      "tools/orbit/workspace-identity.postgres.test.mjs",
+      "tools/orbit/workspace-workers.test.mjs"
+    ],
+    "upstream": "Data Doc/GOAL_003_CONSOLIDADO/G11_EVIDENCE.json",
+    "inheritedSkips": [
+      "ok 25 - Real local hybrid retrieval prioritizes lexical/graph and preserves model-scoped PostgreSQL cache and replay # SKIP Real local provider must be running",
+      "ok 119 - com diretório local fornecido, reaplicar apenas verifica o inventário # SKIP"
+    ],
+    "rationale": "Hashes de suites históricas e seleção DA de G11 conferidos. Apenas contexto histórico para arquivos sem delta. Nenhuma omissão de origem foi contada como passagem. Validações da composição candidata e do handoff executadas à parte."
+  },
+  "attempts": [
+    "O ensaio DEV revelou a ausência do provedor Forge descartável, deriva na âncora de observação, revisão obrigatória do manifest de hosts e cobertura incompleta das duas projeções sem servidor. O ensaio posterior incluiu os quatro consumidores e as referências fixas.",
+    "Recuperação inicial do recibo global exigiu correção do digest canônico do manifesto. Ajuste do histórico testado com o encadeamento G09. O teste de lease passou a anexar a composição assinada da geração sucessora.",
+    "O primeiro relatório visual recusou um diretório de cache compartilhado. Os arquivos já saem em pasta privada, com 0600 e criação exclusiva.",
+    "O primeiro bootstrap recusou a fixture sem o inventário protegido. A prova final conferiu catálogo completo e recusa de cobertura incompleta."
+  ],
+  "outcome": [
+    {
+      "id": "T05",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Quatro consumidores do Core passaram pelas verificações reais. O mesmo release 1.0.1 e o SHA-256 2f0d01a2b4ecb4e60e00923b727074ab8c54636668dc6e82bb2d6f684c4a1b95 chegaram aos dois destinos saudáveis. O destino real foi recusado.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    },
+    {
+      "id": "T39",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "A validação recebeu apenas product. Os cinco pares de chave e prova restantes conservaram a evidência. A inspeção local percorreu 222 entradas e manteve as cinco restrições de produção.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    },
+    {
+      "id": "T40",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Na janela síncrona de decisão, os canais Node HTTP e Undici contaram 0 chamadas, 0 tokens. Sem provedor medido, tokens e chamadas do host ficaram nulos. Promoção material continua desautorizada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    },
+    {
+      "id": "T41",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "O segundo planejamento consumiu os recibos sem chamar o validador. A matriz do ciclo conservou as versões de ACM e CONTROL em 1.0.0.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    },
+    {
+      "id": "T42",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Mudanças pertinentes atingiram plugin, extensão e aplicação. Mudança da política de um alvo propagou a revisão aos dependentes. Configuração e aceitação globais invalidaram o catálogo inteiro.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    },
+    {
+      "id": "T43",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "O núcleo atingiu os três níveis indiretos. A busca terminou com ciclo e conservou as provas independentes. O ciclo integrado também detectou os quatro hosts consumidores.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    },
+    {
+      "id": "T44",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "O gate rejeitou prova ausente e composição alterada. A API recusou a requisição antiga com HTTP 409. O supervisor exigiu recibo protegido e duas assinaturas. O inventário real bloqueou gastro-oceanica/alexa-orbit->gastro-oceanica/ai.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    },
+    {
+      "id": "T45",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "A origem ficou indexada. O diretório workspace-dev preservou o arquivo concorrente. O grupo em uso manteve a baseline anterior e uma reconciliação aberta.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    },
+    {
+      "id": "T46",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "candidate-drift após alteração dos bytes. A réplica recebeu o hash original. Controle de configuração e prova da homologação também passaram.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    },
+    {
+      "id": "T47",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "A composição assinada avançou para a sequência 2 em 82ae58f5e4a2d792a846de341eeda8bc03f19d4a66fd4c03595638cc295f3429. O grupo ocioso recebeu a geração sucessora, o grupo ocupado reteve uma pendência sem perder as mudanças.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    },
+    {
+      "id": "T48",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "O ensaio gravou dois eventos da mesma matriz com nós registrados e recibo conciliado em G09. A réplica mostrou cinco revalidações, dois reúsos e dois alvos lógicos saudáveis ao longo do ciclo. HTML e JSON verificados por código. A integração da tela permanente pertence a G29.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    }
+  ],
+  "references": [
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G10_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G11_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json"
+  ],
+  "deliverables": [
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_EVENTOS.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_PAINEL.html",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_RELATORIO.md",
+    "Data Doc/GOAL_004_CONSOLIDADO_RELATORIO_TECNICO.md",
+    "Data Doc/GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md",
+    "Data Doc/PROGRESS.md",
+    "docs/acceleration/control.md",
+    "docs/acceleration/evolution.md",
+    "docs/acceleration/global-reconciliation.md",
+    "tools/orbit/architecture/component-metadata.mjs",
+    "tools/orbit/cli.mjs",
+    "tools/orbit/control-integration.test.mjs",
+    "tools/orbit/control-registry.mjs",
+    "tools/orbit/control/candidate.json",
+    "tools/orbit/control/orbit-control.patch",
+    "tools/orbit/evolution-engineering.mjs",
+    "tools/orbit/evolution-laboratory.mjs",
+    "tools/orbit/evolution-runtime.mjs",
+    "tools/orbit/evolution.mjs",
+    "tools/orbit/evolution.test.mjs",
+    "tools/orbit/generation-baseline.mjs",
+    "tools/orbit/generation-release.mjs",
+    "tools/orbit/global-reconciliation.mjs",
+    "tools/orbit/global-reconciliation.test.mjs",
+    "tools/orbit/integration-gate.mjs",
+    "tools/orbit/reconciliation-laboratory.mjs",
+    "tools/orbit/reconciliation-observation.mjs",
+    "tools/orbit/reverse-inventory.mjs",
+    "workspace/app/apps/api/src/plugins/environment-management/runtime/release-operations.ts",
+    "workspace/app/apps/web/plugins/environment-management/ProductionPipelinePage.tsx",
+    "workspace/app/apps/web/public/architecture-registry.json"
+  ],
+  "limits": [
+    "Nenhuma implantação real. Controle operacional e ACM sem transferência. Parâmetros e pares de aprovação são privados e descartáveis na fixture. R10 de P06 parcial.",
+    "A matriz global do ensaio tem sete entradas. O catálogo DEV real é maior, possui cinco bloqueios e fica retido.",
+    "Cenários T39, T41 e T42 usam o planejador com grafo sintético e provas de teste isoladas. Nenhum artefato real de produto foi publicado.",
+    "Uma verificação de inventário opcional requer ORBIT_TOPOLOGY_FIXTURE e ficou omitida. A prova do diretório original G02 não foi recriada.",
+    "O painel HTML foi verificado automaticamente por asserções de conteúdo e correspondência com o recibo. Validação visual pelo operador e painel permanente ficam pendentes.",
+    "Sem recibo do provedor para a sessão. Contadores do intervalo síncrono incluem somente os canais instrumentados."
+  ]
+}

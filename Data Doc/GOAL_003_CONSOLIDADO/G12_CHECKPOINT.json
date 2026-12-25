@@ -1,0 +1,397 @@
+{
+  "goal": "G12",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "High",
+  "speed": "Standard",
+  "revision": "goal003-consolidado-1",
+  "contract_sha256": "358731071347f9a41771fc5f543d3eccad98521ccbae91844419db9264934076",
+  "status": "validado",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "2b3beab48e75016498532b6e199a3bbe90bd277a",
+      "environment": "monorepo main local e origin/main em DEV"
+    },
+    {
+      "repository": "orbit-control",
+      "commit": "26ca8f0ceb036f1577cc6079020828ec57fe03fd",
+      "environment": "checkout DEV irmão, protegido e local"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G12_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_EVENTOS.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_PAINEL.html",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G10_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G11_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "T05",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Quatro consumidores do Core passaram pelas verificações reais. O mesmo release 1.0.1 e o SHA-256 2f0d01a2b4ecb4e60e00923b727074ab8c54636668dc6e82bb2d6f684c4a1b95 chegaram aos dois destinos saudáveis. O destino real foi recusado.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    },
+    {
+      "id": "T39",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "A validação recebeu apenas product. Os cinco pares de chave e prova restantes conservaram a evidência. A inspeção local percorreu 222 entradas e manteve as cinco restrições de produção.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    },
+    {
+      "id": "T40",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Na janela síncrona de decisão, os canais Node HTTP e Undici contaram 0 chamadas, 0 tokens. Sem provedor medido, tokens e chamadas do host ficaram nulos. Promoção material continua desautorizada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    },
+    {
+      "id": "T41",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "O segundo planejamento consumiu os recibos sem chamar o validador. A matriz do ciclo conservou as versões de ACM e CONTROL em 1.0.0.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    },
+    {
+      "id": "T42",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Mudanças pertinentes atingiram plugin, extensão e aplicação. Mudança da política de um alvo propagou a revisão aos dependentes. Configuração e aceitação globais invalidaram o catálogo inteiro.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    },
+    {
+      "id": "T43",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "O núcleo atingiu os três níveis indiretos. A busca terminou com ciclo e conservou as provas independentes. O ciclo integrado também detectou os quatro hosts consumidores.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    },
+    {
+      "id": "T44",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "O gate rejeitou prova ausente e composição alterada. A API recusou a requisição antiga com HTTP 409. O supervisor exigiu recibo protegido e duas assinaturas. O inventário real bloqueou gastro-oceanica/alexa-orbit->gastro-oceanica/ai.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    },
+    {
+      "id": "T45",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "A origem ficou indexada. O diretório workspace-dev preservou o arquivo concorrente. O grupo em uso manteve a baseline anterior e uma reconciliação aberta.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    },
+    {
+      "id": "T46",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "candidate-drift após alteração dos bytes. A réplica recebeu o hash original. Controle de configuração e prova da homologação também passaram.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    },
+    {
+      "id": "T47",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "A composição assinada avançou para a sequência 2 em 82ae58f5e4a2d792a846de341eeda8bc03f19d4a66fd4c03595638cc295f3429. O grupo ocioso recebeu a geração sucessora, o grupo ocupado reteve uma pendência sem perder as mudanças.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    },
+    {
+      "id": "T48",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "O ensaio gravou dois eventos da mesma matriz com nós registrados e recibo conciliado em G09. A réplica mostrou cinco revalidações, dois reúsos e dois alvos lógicos saudáveis ao longo do ciclo. HTML e JSON verificados por código. A integração da tela permanente pertence a G29.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json"
+    }
+  ],
+  "files": [
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_EVENTOS.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_PAINEL.html",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_RELATORIO.md",
+    "Data Doc/GOAL_004_CONSOLIDADO_RELATORIO_TECNICO.md",
+    "Data Doc/GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md",
+    "Data Doc/PROGRESS.md",
+    "docs/acceleration/control.md",
+    "docs/acceleration/evolution.md",
+    "docs/acceleration/global-reconciliation.md",
+    "tools/orbit/architecture/component-metadata.mjs",
+    "tools/orbit/cli.mjs",
+    "tools/orbit/control-integration.test.mjs",
+    "tools/orbit/control-registry.mjs",
+    "tools/orbit/control/candidate.json",
+    "tools/orbit/control/orbit-control.patch",
+    "tools/orbit/evolution-engineering.mjs",
+    "tools/orbit/evolution-laboratory.mjs",
+    "tools/orbit/evolution-runtime.mjs",
+    "tools/orbit/evolution.mjs",
+    "tools/orbit/evolution.test.mjs",
+    "tools/orbit/generation-baseline.mjs",
+    "tools/orbit/generation-release.mjs",
+    "tools/orbit/global-reconciliation.mjs",
+    "tools/orbit/global-reconciliation.test.mjs",
+    "tools/orbit/integration-gate.mjs",
+    "tools/orbit/reconciliation-laboratory.mjs",
+    "tools/orbit/reconciliation-observation.mjs",
+    "tools/orbit/reverse-inventory.mjs",
+    "workspace/app/apps/api/src/plugins/environment-management/runtime/release-operations.ts",
+    "workspace/app/apps/web/plugins/environment-management/ProductionPipelinePage.tsx",
+    "workspace/app/apps/web/public/architecture-registry.json"
+  ],
+  "blockers": [],
+  "next": "G13",
+  "branch_release": {
+    "branch": "feature/G12",
+    "base": "2b3beab48e75016498532b6e199a3bbe90bd277a",
+    "release": null,
+    "note": "Candidato local em DEV e matriz do laboratório. Supervisor independente, sem upstream. Controle ativado em produção e publicação comercial continuam retidos. Validar pin de entrada em tools/orbit/control/candidate.json."
+  },
+  "input_fingerprint": "1a508b4a9b356e74d193bff2559c51ca59a771f2acf85b1922debe893b410c7c",
+  "reused_from": [
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G10_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G11_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json"
+  ],
+  "verification": [
+    {
+      "title": "T05 · Comparar o mesmo pacote nas três fases de ensaio",
+      "location": "node tools/orbit/cli.mjs evolution grg",
+      "mode": "cli",
+      "preconditions": [
+        "Na raiz de um checkout DEV autorizado, Linux, Git e Node 22.22, dependências de desenvolvimento locais, um núcleo livre. Executar em série. Sem chave, login ou autoridade de produção.",
+        "Usar usuário local sem privilégios, PostgreSQL 16 de ensaio em diretório privado, porta efêmera, diretório temporário gravável e espaço para as worktrees temporárias. ORBIT_TEST_PG16_BIN deve apontar para a pasta que contém pg_ctl, initdb e postgres. O laboratório cria e encerra seu próprio cluster e filhos locais."
+      ],
+      "steps": [
+        "Executar o comando uma vez. Preservar a saída do candidato e os dois caminhos locais informados ao final. Usar essa mesma execução nos outros critérios do ciclo.",
+        "Conferir arquivos e nove recibos em candidate. Em reconciliation.events conferir a matriz de versões, ações e o estado do Gate.",
+        "Comparar commit, manifest, tag e artifact de candidate, homolog e replica. Conferir health.ok e a igualdade dos digests. A réplica local ocupa o papel de PROD isolado.",
+        "Comparar as provas do supervisor com a execução local de node tools/orbit/control-candidate.mjs test e conferir a recusa do grant booleano."
+      ],
+      "expected": "Gate exige composição compatível, promoção do artefato validado; versões reais e evidências na UI",
+      "observed": "Quatro consumidores do Core passaram pelas verificações reais. O mesmo release 1.0.1 e o SHA-256 2f0d01a2b4ecb4e60e00923b727074ab8c54636668dc6e82bb2d6f684c4a1b95 chegaram aos dois destinos saudáveis. O destino real foi recusado.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
+      "criteria": [
+        "T05"
+      ]
+    },
+    {
+      "title": "T39 · Isolar o delta de um único produto",
+      "location": "node --test --test-concurrency=1 tools/orbit/global-reconciliation.test.mjs",
+      "mode": "cli",
+      "preconditions": [
+        "Na raiz de um checkout DEV autorizado, Linux, Git e Node 22.22, dependências de desenvolvimento locais, um núcleo livre. Executar em série. Sem chave, login ou autoridade de produção."
+      ],
+      "steps": [
+        "Localizar T39 T41. Comparar o catálogo inicial de seis entradas da fixture com a revisão que altera o hash de product.",
+        "Conferir a lista dos validadores chamados e os pins das cinco entradas inalteradas. Para examinar o escopo DEV real, executar node tools/orbit/cli.mjs evolution inventory e comparar catalog, components e blockers."
+      ],
+      "expected": "GRG verifica composição global, sem alterar componentes não afetados.",
+      "observed": "A validação recebeu apenas product. Os cinco pares de chave e prova restantes conservaram a evidência. A inspeção local percorreu 222 entradas e manteve as cinco restrições de produção.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
+      "criteria": [
+        "T39"
+      ]
+    },
+    {
+      "title": "T40 · Medir o trecho determinístico sem conflito",
+      "location": "node tools/orbit/cli.mjs evolution grg",
+      "mode": "cli",
+      "preconditions": [
+        "Na raiz de um checkout DEV autorizado, Linux, Git e Node 22.22, dependências de desenvolvimento locais, um núcleo livre. Executar em série. Sem chave, login ou autoridade de produção.",
+        "Usar usuário local sem privilégios, PostgreSQL 16 de ensaio em diretório privado, porta efêmera, diretório temporário gravável e espaço para as worktrees temporárias. ORBIT_TEST_PG16_BIN deve apontar para a pasta que contém pg_ctl, initdb e postgres. O laboratório cria e encerra seu próprio cluster e filhos locais."
+      ],
+      "steps": [
+        "Usar o recibo do T05, sem repetir o build. Conferir os dois campos measured em reconciliation.events.",
+        "Comparar calls, tokens, cpuMicros e source. Executar evolution inventory e comparar os campos de consumo quando não há amostra."
+      ],
+      "expected": "Gate, validação local, manifesto e promoção simulada ocorrem com zero chamadas adicionais de inferência; comprovar contador/eventos.",
+      "observed": "Na janela síncrona de decisão, os canais Node HTTP e Undici contaram 0 chamadas, 0 tokens. Sem provedor medido, tokens e chamadas do host ficaram nulos. Promoção material continua desautorizada.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
+      "criteria": [
+        "T40"
+      ]
+    },
+    {
+      "title": "T41 · Reaproveitar uma prova dentro da validade",
+      "location": "node --test --test-concurrency=1 tools/orbit/global-reconciliation.test.mjs",
+      "mode": "cli",
+      "preconditions": [
+        "Na raiz de um checkout DEV autorizado, Linux, Git e Node 22.22, dependências de desenvolvimento locais, um núcleo livre. Executar em série. Sem chave, login ou autoridade de produção."
+      ],
+      "steps": [
+        "Conferir o segundo planejamento em T39 T41 depois de instalar os recibos ainda válidos. A função de teste extra falha se chamada.",
+        "No recibo do T05, comparar a origem, versão, tag, artefato e prova dos dois componentes reutilizados."
+      ],
+      "expected": "Reutilização verificável, sem rebuild/reteste desnecessário.",
+      "observed": "O segundo planejamento consumiu os recibos sem chamar o validador. A matriz do ciclo conservou as versões de ACM e CONTROL em 1.0.0.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
+      "criteria": [
+        "T41"
+      ]
+    },
+    {
+      "title": "T42 · Invalidar contratos e critérios",
+      "location": "node --test --test-concurrency=1 tools/orbit/global-reconciliation.test.mjs",
+      "mode": "cli",
+      "preconditions": [
+        "Na raiz de um checkout DEV autorizado, Linux, Git e Node 22.22, dependências de desenvolvimento locais, um núcleo livre. Executar em série. Sem chave, login ou autoridade de produção."
+      ],
+      "steps": [
+        "No cenário T42 T43, observar as variações de contrato, migrations, versão, configuração e regra de aceite do plugin.",
+        "Conferir a lista invalidatedBy e a diferença entre uma prova expirada e uma mudança de código. Alterar um campo do recibo e exigir nova validação."
+      ],
+      "expected": "Invalidar seletivamente provas pertinentes; repetir validações obrigatórias.",
+      "observed": "Mudanças pertinentes atingiram plugin, extensão e aplicação. Mudança da política de um alvo propagou a revisão aos dependentes. Configuração e aceitação globais invalidaram o catálogo inteiro.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
+      "criteria": [
+        "T42"
+      ]
+    },
+    {
+      "title": "T43 · Percorrer consumidores indiretos",
+      "location": "node --test --test-concurrency=1 tools/orbit/global-reconciliation.test.mjs",
+      "mode": "cli",
+      "preconditions": [
+        "Na raiz de um checkout DEV autorizado, Linux, Git e Node 22.22, dependências de desenvolvimento locais, um núcleo livre. Executar em série. Sem chave, login ou autoridade de produção."
+      ],
+      "steps": [
+        "Executar o caso T42 T43. A entrada dos componentes contém as arestas core → plugin → extensão → aplicação.",
+        "Alterar a fonte de core no plano e inspecionar a causa na aplicação. Conferir o nó independente e repetir com o ciclo do teste."
+      ],
+      "expected": "Impacto transitivo detectado por grafo.",
+      "observed": "O núcleo atingiu os três níveis indiretos. A busca terminou com ciclo e conservou as provas independentes. O ciclo integrado também detectou os quatro hosts consumidores.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
+      "criteria": [
+        "T43"
+      ]
+    },
+    {
+      "title": "T44 · Rejeitar falta de escopo, revisão e evidência",
+      "location": "node --test --test-concurrency=1 tools/orbit/global-reconciliation.test.mjs",
+      "mode": "cli",
+      "preconditions": [
+        "Na raiz de um checkout DEV autorizado, Linux, Git e Node 22.22, dependências de desenvolvimento locais, um núcleo livre. Executar em série. Sem chave, login ou autoridade de produção."
+      ],
+      "steps": [
+        "Localizar T39 T44 e T44 T46. Inspecionar recusas de dependência desconhecida, prova ausente, duas chaves coincidentes, revisão de impacto divergente e estado observado incompatível.",
+        "Executar node --test --test-concurrency=1 tools/orbit/control-integration.test.mjs e node tools/orbit/control-candidate.mjs test para verificar a negativa dos caminhos antigos.",
+        "Conferir blockers em node tools/orbit/cli.mjs evolution inventory. Preservar as dependências ausentes para análise do produto."
+      ],
+      "expected": "Promoção bloqueada com motivo e precondição.",
+      "observed": "O gate rejeitou prova ausente e composição alterada. A API recusou a requisição antiga com HTTP 409. O supervisor exigiu recibo protegido e duas assinaturas. O inventário real bloqueou gastro-oceanica/alexa-orbit->gastro-oceanica/ai.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
+      "criteria": [
+        "T44"
+      ]
+    },
+    {
+      "title": "T45 · Preservar um DEV que possui edição concorrente",
+      "location": "node --test --test-concurrency=1 tools/orbit/evolution.test.mjs",
+      "mode": "cli",
+      "preconditions": [
+        "Na raiz de um checkout DEV autorizado, Linux, Git e Node 22.22, dependências de desenvolvimento locais, um núcleo livre. Executar em série. Sem chave, login ou autoridade de produção.",
+        "Usar usuário local sem privilégios, PostgreSQL 16 de ensaio em diretório privado, porta efêmera, diretório temporário gravável e espaço para as worktrees temporárias. ORBIT_TEST_PG16_BIN deve apontar para a pasta que contém pg_ctl, initdb e postgres. O laboratório cria e encerra seu próprio cluster e filhos locais."
+      ],
+      "steps": [
+        "Na suíte serial observar T04. A worktree com arquivo local e o grupo ocupado devem continuar no predecessor.",
+        "No JSON de T05 comparar development.origin, baseline, next.previous e next.pending. Conferir que o candidato segue o commit formal da demanda e que o operador recebe a divergência."
+      ],
+      "expected": "Não sobrescrever; candidato usa versão identificada e escopo aprovado.",
+      "observed": "A origem ficou indexada. O diretório workspace-dev preservou o arquivo concorrente. O grupo em uso manteve a baseline anterior e uma reconciliação aberta.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
+      "criteria": [
+        "T45"
+      ]
+    },
+    {
+      "title": "T46 · Rejeitar adulteração posterior à homologação",
+      "location": "node --test --test-concurrency=1 tools/orbit/evolution.test.mjs",
+      "mode": "cli",
+      "preconditions": [
+        "Na raiz de um checkout DEV autorizado, Linux, Git e Node 22.22, dependências de desenvolvimento locais, um núcleo livre. Executar em série. Sem chave, login ou autoridade de produção.",
+        "Usar usuário local sem privilégios, PostgreSQL 16 de ensaio em diretório privado, porta efêmera, diretório temporário gravável e espaço para as worktrees temporárias. ORBIT_TEST_PG16_BIN deve apontar para a pasta que contém pg_ctl, initdb e postgres. O laboratório cria e encerra seu próprio cluster e filhos locais."
+      ],
+      "steps": [
+        "Verificar no ciclo T03 T04 T06 o caso altered-after-homolog. O teste acrescenta um byte ao pacote de laboratório logo após a aprovação.",
+        "Comparar a recusa, o digest de homolog e o de replica após a reposição dos mesmos bytes no diretório de teste. Conferir também a expiração e a troca de assinatura na suíte unitária."
+      ],
+      "expected": "Promoção rejeitada; somente hash homologado passa.",
+      "observed": "candidate-drift após alteração dos bytes. A réplica recebeu o hash original. Controle de configuração e prova da homologação também passaram.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
+      "criteria": [
+        "T46"
+      ]
+    },
+    {
+      "title": "T47 · Registrar a próxima geração e alinhar DEV com segurança",
+      "location": "node tools/orbit/cli.mjs evolution grg",
+      "mode": "cli",
+      "preconditions": [
+        "Na raiz de um checkout DEV autorizado, Linux, Git e Node 22.22, dependências de desenvolvimento locais, um núcleo livre. Executar em série. Sem chave, login ou autoridade de produção.",
+        "Usar usuário local sem privilégios, PostgreSQL 16 de ensaio em diretório privado, porta efêmera, diretório temporário gravável e espaço para as worktrees temporárias. ORBIT_TEST_PG16_BIN deve apontar para a pasta que contém pg_ctl, initdb e postgres. O laboratório cria e encerra seu próprio cluster e filhos locais."
+      ],
+      "steps": [
+        "Na saída de T05 compare next.revision a candidate.commit. Confira next.verified e o hash da nova baseline nos eventos.",
+        "Inspecionar next.idle, next.eligible, next.pending e next.previous. Conferir a restauração após falha e o histórico sequencial do supervisor."
+      ],
+      "expected": "Nova baseline registrada, alinhamento seguro sem perder trabalho.",
+      "observed": "A composição assinada avançou para a sequência 2 em 82ae58f5e4a2d792a846de341eeda8bc03f19d4a66fd4c03595638cc295f3429. O grupo ocioso recebeu a geração sucessora, o grupo ocupado reteve uma pendência sem perder as mudanças.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
+      "criteria": [
+        "T47"
+      ]
+    },
+    {
+      "title": "T48 · Conferir a projeção local de monitoramento e arquitetura",
+      "location": "node tools/orbit/cli.mjs evolution grg",
+      "mode": "cli",
+      "preconditions": [
+        "Na raiz de um checkout DEV autorizado, Linux, Git e Node 22.22, dependências de desenvolvimento locais, um núcleo livre. Executar em série. Sem chave, login ou autoridade de produção.",
+        "Usar usuário local sem privilégios, PostgreSQL 16 de ensaio em diretório privado, porta efêmera, diretório temporário gravável e espaço para as worktrees temporárias. ORBIT_TEST_PG16_BIN deve apontar para a pasta que contém pg_ctl, initdb e postgres. O laboratório cria e encerra seu próprio cluster e filhos locais."
+      ],
+      "steps": [
+        "Usar o arquivo indicado em dashboard ou ler Data Doc/GOAL_003_CONSOLIDADO/G12_PAINEL.html e Data Doc/GOAL_003_CONSOLIDADO/G12_EVENTOS.json em modo local seguro. A página é autônoma e funciona sem serviço externo.",
+        "No histórico OPA comparar esses dois artefatos, o estado de saúde, a baseline, chamadas e tokens. Na matriz OAM localizar consumidores do Core, prova e versão dos itens reutilizados.",
+        "No terminal rodar node --test --test-concurrency=1 tools/orbit/global-reconciliation.test.mjs e localizar T48. Comparar relógio no futuro, atraso de mais de 60 segundos, ausência de eventos e bloqueio. Consultar os dois digests em evidence.inputs.reconciliation."
+      ],
+      "expected": "Versões e revalidado/reusado, estado e consumo real visíveis; atraso/desconhecido explícitos.",
+      "observed": "O ensaio gravou dois eventos da mesma matriz com nós registrados e recibo conciliado em G09. A réplica mostrou cinco revalidações, dois reúsos e dois alvos lógicos saudáveis ao longo do ciclo. HTML e JSON verificados por código. A integração da tela permanente pertence a G29.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
+      "criteria": [
+        "T48"
+      ]
+    }
+  ],
+  "usage": {
+    "type": "unavailable",
+    "source": "Sem recibo da conta do provedor. CPU, duração, chamadas e tokens determinísticos do GRG de laboratório em G12_EVENTOS.json."
+  }
+}

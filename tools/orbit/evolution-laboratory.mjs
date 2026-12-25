@@ -1,3 +1,4 @@
+import {readFileSync,writeFileSync} from 'node:fs';
 import {generateKeyPairSync,sign} from 'node:crypto';
 import {join,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -12,6 +13,7 @@ import {recordChange,drainOne,reconcileEvent} from './ucs-ledger.mjs';
 import {seedEngineeringFixture,qualifyDevelopment,workspaceDemand,isolateDependencies} from './evolution-engineering.mjs';
 import {git,head,requireState,hash,fingerprint,sourceComposition,resolveBaseline,createVersionManifest,verifyProof} from './generation-baseline.mjs';
 import {persist,syncDevelopment,journal,checkoutAt,readState} from './generation-store.mjs';
+import {laboratoryGate} from './reconciliation-laboratory.mjs';
 import {composeCandidate,publishCandidate,admission,transitionManager} from './generation-release.mjs';
 import {buildFixture,checkArtifact,isolatedAdapter} from './evolution-runtime.mjs';
 
@@ -35,7 +37,17 @@ export function laboratoryOrigin(plan,composition,release,authority,sequence=1){
       contract:runtime?.contract??composition.hash,migrations:runtime?.migrations??fingerprint(composition.runtimes.map(r=>r.migrations)),
       scaffold:composition.scaffold,health:'verified'};
   });
-  const manifest=createVersionManifest({stage:'laboratory',operation:'global-reconciled',registry,sequence,releases});
+  const reconciled=release.reconciliation;
+  if(sequence>1){
+    const parent=reconciled?.predecessor;
+    requireState(reconciled && reconciled.sequence===sequence && parent &&
+      reconciled.candidate===release.manifest && reconciled.artifact===release.artifact &&
+      reconciled.entries.length && reconciled.matrix===fingerprint(reconciled.entries) &&
+      reconciled.entries.every(row=>row.release?.commit && row.release.tag && row.release.version),
+      'missing-followup-matrix');
+  }
+  const manifest=createVersionManifest({stage:'laboratory',operation:'global-reconciled',registry,sequence,releases,
+    ...(reconciled?{reconciliation:reconciled}:{})});
   const receipt={manifest,...authority.approve(manifest)};
   const policy={stage:'laboratory',registry,registryHash:composition.registry,approver:authority.approver,supervisor:authority.supervisor,
     confirm:item=>releases.some(row=>fingerprint(row)===fingerprint(item))};
@@ -66,7 +78,12 @@ async function consolidate(fixture,workspace,manifest,receipt,history){
   const components=['cli','orchestrator','git','gate','control'];
   const nodes=components.map(id=>registry.nodes.find(node=>node.id===id));
   requireState(nodes.every(Boolean) && receipt.type==='healthy','unverified-registry-link');
+  const transitions=history.filter(event=>event.type==='global-reconciliation');
+  requireState(transitions.length===2 && transitions.every(event=>event.observation.component==='gate' &&
+    event.observation.referenceHash===manifest.payload.reconciliation.body.manifestSha256 &&
+    event.observation.nodes.includes('gate')),'missing-global-observations');
   const inputs={demand:workspace.digest,manifest:manifest.manifestSha256,gate:manifest.payload.gate,
+    reconciliation:transitions.map(row=>row.digest),
     registry:fingerprint(JSON.parse(JSON.stringify(nodes))),release:receipt.digest,commit:receipt.commit,
     restored:history.filter(event=>event.type==='rolled-back').map(event=>event.digest)};
   const text=JSON.stringify(inputs);
@@ -173,12 +190,20 @@ async function run(home,fixture){
     trusted.revisionHash===context.revisionHash && gate.candidate.head===baseline.baseline && trusted.demand.cardId===workspace.cardId);
   const candidate=checkoutAt(repo,join(home,'candidate'),result.commit);
   const artifact=buildFixture(candidate,result.version);
-  const manifest=composeCandidate({root:candidate,origin:baseline,result,artifact,settings:adapter.settings,
+  const draft=composeCandidate({root:candidate,origin:baseline,result,artifact,settings:adapter.settings,
     compatibility:'expand',demand:trusted.demand});
+  const image=JSON.parse(artifact);
+  const probe=join(home,'artifacts',draft.payload.artifact+'.json');
+  persist(probe,image,{immutable:true});
+  const exercise=checkArtifact(home,draft.payload);
+  const reconciliation=laboratoryGate({root:candidate,repo,origin,baseline,seed,observed,plan,authority,result,
+    request,service:exercise,artifact,home});
+  const approved=reconciliation.reconcile(draft);
+  const manifest=createVersionManifest({...draft.payload,reconciliation:approved});
   publishCandidate(repo,home,manifest,artifact);
-  const service=checkArtifact(home,manifest.payload);
+  const service=exercise;
   requireState(service.every(host=>host.ok),'invalid-candidate-readiness');
-  const manager=transitionManager({repo,home,...authority,adapter,
+  const manager=transitionManager({repo,home,...authority,adapter,reconciliation,
     verifyEvidence:value=>value.manifestSha256===manifest.manifestSha256 &&
       fingerprint(value)===fingerprint(readState(join(home,'versions',manifest.manifestSha256+'.json'))),
     admitted:subject=>subject.manifest===manifest.manifestSha256 && subject.predecessor===initial});
@@ -223,16 +248,32 @@ async function run(home,fixture){
   requireState(interrupted.restored===initial && interrupted.health.ok &&
     (await manager.recover('homolog')).action==='nothing-pending','interruption-replay');
   const homolog=await manager.deploy(ticket('qualified'));
+  reconciliation.record(manifest,'homolog',[homolog],baseline.manifest);
   await reject('replay',ticket('qualified'),'attempt-already-recorded');
+  // The operator cannot substitute a new digest between health and activation.
+  const driftPath=join(home,'artifacts',manifest.payload.artifact+'.json');
+  const pinned=readFileSync(driftPath);
+  const refusedArtifact=async()=>{
+    try{
+      writeFileSync(driftPath,Buffer.concat([pinned,Buffer.from(' ')]));
+      await reject('altered-after-homolog',ticket('tamper','replica',homolog.digest),'candidate-drift');
+    }finally{writeFileSync(driftPath,pinned);}
+  };
+  await refusedArtifact();
   const replica=await manager.deploy(ticket('replicated','replica',homolog.digest));
   requireState(replica.artifact===homolog.artifact && replica.commit===homolog.commit,'release-rebuilt');
-  const history=journal(home).events;
-  const evidence=await consolidate(fixture,workspace,manifest,replica,history);
-  const nextRelease={...replica,health:'verified'};
+  const matrix=manifest.payload.reconciliation.body.payload.matrix;
+  const nextRelease={...replica,health:'verified',reconciliation:{sequence:baseline.sequence+1,predecessor:baseline.manifest,
+    candidate:manifest.manifestSha256,artifact:replica.artifact,replicaEvidence:replica.digest,homologEvidence:homolog.digest,
+    analysis:approved.body.payload.analysis.revision,receipt:approved.body.manifestSha256,
+    entries:matrix,matrix:fingerprint(matrix)}};
   const followup=laboratoryOrigin(plan,manifest.payload.composition,nextRelease,authority,2);
   const verified=await observeRelease(home,repo,adapter,followup,manifest.payload.composition,nextRelease);
   const next=resolveBaseline(plan,[origin.receipt,followup.receipt],followup.policy);
   requireState(next.status==='resolved' && next.baseline===result.commit,'new-origin-not-verified');
+  reconciliation.record(manifest,'replica',[replica],next.manifest);
+  const history=journal(home).events;
+  const evidence=await consolidate(fixture,workspace,manifest,replica,history);
   const drift=await syncDevelopment({...dev.options,baseline:next,resolveProof:followup.resolveProof});
   requireState(!drift.eligible && drift.conflicts.some(item=>item.status==='dirty'),'work-in-progress-lost');
   // A separate idle cohort can consume the same proof. The leased DEV group
@@ -254,10 +295,10 @@ async function run(home,fixture){
     candidate:{commit:result.commit,tree:result.tree,version:result.version,files:result.files,tag:manifest.payload.tag,
       artifact:manifest.payload.artifact,manifest:manifest.manifestSha256,checks:result.checks,context:result.context,service,
       consumers:result.consumers,gate:result.gate.decision,scope:result.gate.scope},
-    evidence,refused,failures,recovery:{attempt:interrupted.attempt,reason:interrupted.reason,restored:interrupted.restored,
+    reconciliation:reconciliation.summary(),evidence,refused,failures,recovery:{attempt:interrupted.attempt,reason:interrupted.reason,restored:interrupted.restored,
       healthy:interrupted.health.ok,idempotent:true},homolog,replica,history:history.map(({type,sequence,digest,target,attempt,phase,snapshot})=>
       ({type,sequence,digest,target,attempt,phase,backupVerified:snapshot?.verified})),
-    next:{revision:next.baseline,verified,idle:successor.action,previous:head(dev.prepared.root),pending,eligible:drift.eligible,observations:drift.observations}};
+    next:{revision:next.baseline,manifest:next.manifest,verified,idle:successor.action,previous:head(dev.prepared.root),pending,eligible:drift.eligible,observations:drift.observations}};
 }
 
 export async function rehearse(){

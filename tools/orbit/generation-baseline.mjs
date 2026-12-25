@@ -33,13 +33,14 @@ const optional=(root,file)=>existsSync(join(root,file))?stamp(join(root,file)):n
 const tip=(repo,name)=>git(repo,'for-each-ref','--format=%(objectname) %(refname)',name).split('\n')
   .find(line=>line.endsWith(' '+name))?.split(' ')[0]??null;
 
-export function sourceComposition(root) {
+export function sourceComposition(root,observeCatalog) {
   const revision=head(root),config=loadWorkspaceConfig(root);
   const shared=inspectShared({root,config});
   const differences=[...shared.diagnostics.map(item=>item.code),...shared.projections.map(item=>'projection:'+item.path),
     ...shared.locks.map(item=>'lock:'+item.path)];
   const catalog=buildCatalog(root,config,undefined,{cache:false});
   for(const item of catalog.diagnostics)if(item.severity==='error')differences.push((item.runtime??'global')+':'+item.code);
+  observeCatalog?.(catalog,config);
   const runtimes=config.runtimes.map(runtime=>{
     const app=runtime.app,info=catalog.runtimes.find(item=>item.id===runtime.id);
     const plugins=info.plugins.filter(item=>item.registered);

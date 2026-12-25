@@ -33,6 +33,8 @@ export async function seedEngineeringFixture(root,plan) {
   git(root,'init','-q','--initial-branch=main');
   write('.gitignore','.orbit/\nnode_modules/\n');
   write('orbit.workspace.json',JSON.stringify(config));
+  // Keep the pre-G18 DEV provider under the real Forge ownership path.
+  write('forge/app/apps/api/src/plugins/ai/codex-provider.ts',"export const offlineProvider={available:false};\n");
   write('packages/orbit-core/package.json',JSON.stringify({name:'core',version:'1.0.0',orbit:{files:config.sharedPackages[0].files}}));
   write(template,git(orbitRoot,'show','HEAD:'+template)+'\n');
   write('packages/orbit-core/scaffold/product-manifest.json',JSON.stringify({schemaVersion:1,entry:target}));

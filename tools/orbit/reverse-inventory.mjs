@@ -289,7 +289,7 @@ export function reconcileTargets(plan, runtimes, observations, candidates, prove
     if (!candidate && component!=='acm') {
       const absent = operationalFacts(target,null,provenance).facts.registry;
       pending.push('repository');
-      facts.repository = {...absent,owner:component==='control'?'G11':'Forge / G02',source:repository+'.git/refs/heads/'+branch,
+      facts.repository = {...absent,owner:component==='control'?plan.control.owner:'Forge / G02',source:repository+'.git/refs/heads/'+branch,
         retry:'Disponibilizar identidade Git e ref local do candidato G02 ao operador.'};
     }
     if (candidate && target.desired && candidate.revision!==target.desired)
@@ -339,7 +339,7 @@ function components(plan, registry, inputs) {
   inputs[path]=fileHash(path);
   const operations = registry.nodes.find(n=>n.id==='control');
   return { ...shared,
-    control:{state:'local-candidate-only',source:'G11',repository:plan.control.repository,
+    control:{state:'local-candidate-only',source:plan.control.owner,repository:plan.control.repository,
       candidateHash:plan.control.sourceHash,operationalAuthority:false,stages:plan.control.stages,
       existingAdministration:{id:operations.id,path:operations.path,scope:'workspace-only'},owner:plan.control.owner},
     acm:{state:inputs[path]?'contract-source-observed':'unknown',path,sourceHash:inputs[path],code:codeAt(path),

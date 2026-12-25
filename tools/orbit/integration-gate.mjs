@@ -285,10 +285,15 @@ export async function inspectIntegration(options, context) {
   if (desired && desired.specHash !== digest(readFileSync(safePath(root, options.spec)))) blockers.push({ code: 'desired-state-changed' });
   const finalIndex = options.index ? inspectStagedTree(root, after, allScopes) : null;
   if (finalIndex && (finalIndex.blockers.length || initialIndex.tree !== finalIndex.tree)) blockers.push({ code: 'index-changed-or-unverified' });
+  // A full preflight is necessary but cannot sign a component set or a host grant.
+  const localPreflight=options.promotion && !blockers.length;
+  if (options.promotion) blockers.push({code:'global-reconciliation-required'});
   const decision = blockers.length ? 'blocked' : 'approved';
   const receipt = {
     schemaVersion: 1, operation: 'integration-gate', id: randomUUID(), observedAt: new Date().toISOString(),
-    ok: decision === 'approved', decision, promotionReady: Boolean(options.promotion && decision === 'approved'),
+    ok: decision === 'approved', decision, promotionReady: false,
+    ...(options.promotion?{globalGate:{decision:'blocked',localPreflight,receipt:null,
+      reason:'global-reconciliation-required',operationalAuthority:false}}:{}),
     scope: options.promotion ? 'promotion' : 'candidate', milestone: options.milestone, candidate: after,
     index: options.index === true, stagedTree: finalIndex?.tree ?? null,
     review: { status: finalReview.status, current: finalReview.functionalReviewCurrent, fingerprint: finalReview.manifest.functionalReview?.fingerprint ?? null },

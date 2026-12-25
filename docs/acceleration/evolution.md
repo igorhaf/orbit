@@ -37,3 +37,7 @@ O gerenciador de baseline exige origem fixada pelo host e confirmação externa 
 O supervisor estável guarda a intenção e a geração saudável anterior. Cada transição exige um identificador inédito e aprovações distintas sobre o alvo, o antecessor, o manifest, o artefato e a prova de homologação aplicável. A operação verifica o backup por restauração independente e compara as colunas e os dados. A expansão aditiva é a única migração admitida no ensaio. Dados incompatíveis exigem reconciliação manual. A reversão da aplicação mantém alterações compatíveis. Um banco de serviço exige política específica de recuperação.
 
 O adaptador de laboratório testa a fronteira de CONTROL. G11 é responsável pelo supervisor externo e pela tela de ambientes. G12 detém o gate global. O registro operacional é consultável pelo terminal. G23 e G27–G29 recebem as projeções e contratos de conhecimento, arquitetura e monitoramento. A geração só autoriza homologação e réplica locais em DEV. O comando público de inspeção é somente leitura.
+
+## G12 · Conciliação global e validação incremental
+
+O GRG integra o Gate do Forge com a baseline assinada. A transição observa o predecessor, a revisão DA, o catálogo e as projeções antes de admitir o manifesto. O supervisor verifica novamente a aprovação em cada troca de artefato. Execute `node tools/orbit/cli.mjs evolution inventory` para o diagnóstico de DEV e `node tools/orbit/cli.mjs evolution grg` para o ensaio privado completo. Consulte o [contrato e os testes](global-reconciliation.md).

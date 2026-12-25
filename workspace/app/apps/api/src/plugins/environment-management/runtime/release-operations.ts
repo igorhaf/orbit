@@ -21,7 +21,7 @@ const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const releaseOperationsCapabilities = Object.freeze({
   runtime: 'native', inventory: true, historyReadOnly: true,
   nativeProcessActions: '/api/applications/:id/actions',
-  plans: true, validationJobs: true, publication: true, nativePromotion: true, cloning: false,
+  plans: true, validationJobs: true, publication: false, nativePromotion: false, cloning: false,
   rollback: false, databaseRestore: false,
 });
 
@@ -45,7 +45,7 @@ async function json(path: string): Promise<unknown> {
 @Injectable()
 export class ReleaseOperationsService {
   get capabilities(){
-    return controlSelected()?{...releaseOperationsCapabilities,publication:false,nativePromotion:false}:releaseOperationsCapabilities;
+    return releaseOperationsCapabilities;
   }
   private readonly activeReleases = new Set<string>();
 
@@ -327,11 +327,12 @@ export class ReleaseOperationsService {
 
     if (core && targetCore && core.pluginApiVersion !== targetCore.pluginApiVersion) blockers.push('Forge e Workspace declaram APIs de plugin incompatíveis.');
 
-    if(controlSelected())blockers.push('Publicação exige autorização global e transição pelo CONTROL.');
+    const validationReady=blockers.length===0;
+    blockers.push('Publicação requer composição GRG aprovada, homologação e autorização independente no CONTROL.');
     const plan = {
       id: randomUUID(), target: 'prod', source: 'dev', actor: identifier(actor) || 'local-control',
       createdAt: new Date().toISOString(), sourceHead, targetHead, sourceBranch, targetBranch, dirty, core, targetCore,
-      blockers: [...new Set(blockers)], ready: blockers.length === 0,
+      blockers: [...new Set(blockers)], validationReady, ready: false,
       steps: ['Conferir identidade, branch main e árvore Git limpa', 'Verificar commits e manifestos do Core', 'shared check --runtime prod', 'Lint e build do Workspace', 'Revalidar checkout antes do restart', 'Reiniciar API e Web do Workspace', 'Confirmar healthchecks de API e Web'],
     };
     if (persist) await this.writePlan(plan);
@@ -413,20 +414,6 @@ export class ReleaseOperationsService {
     await this.pipelineEvent(job, `Concluído: ${label}`, String(job.stage));
   }
 
-  private async healthy(url: string) {
-    try { const response = await fetch(url, { signal: AbortSignal.timeout(1800), cache: 'no-store' }); return response.status === 200; }
-    catch { return false; }
-  }
-
-  private async waitForHealth(job: Item & { id: string }, label: string, url: string) {
-    const deadline = Date.now() + 45_000;
-    while (Date.now() < deadline) {
-      if (await this.healthy(url)) { await this.pipelineLog(job.id, `${label}: HTTP 200`); return; }
-      await new Promise(resolveWait => setTimeout(resolveWait, 1500));
-    }
-    throw new Error(`${label} não respondeu HTTP 200 após o restart. Não houve rollback automático.`);
-  }
-
   private async startPipeline(plan: Item, actor: string, operation: 'check' | 'update') {
     if (this.activeReleases.has('prod')) throw new HttpException('Já existe uma operação de produção em andamento.', 409);
     const id = randomUUID();
@@ -451,13 +438,12 @@ export class ReleaseOperationsService {
   private async executePipeline(job: Item & { id: string }, plan: Item, operation: 'check' | 'update') {
     const lockPath = join(historyRoot, 'locks', 'native-prod.lock');
     let lock: Awaited<ReturnType<typeof open>> | undefined;
-    let published = false;
     try {
       await mkdir(join(historyRoot, 'locks'), { recursive: true, mode: 0o700 });
       lock = await open(lockPath, 'wx', 0o600);
       await lock.writeFile(job.id, 'utf8');
       let current = await this.plan('prod', String(job.actor), false);
-      if (current.ready !== true || current.sourceHead !== plan.sourceHead || current.targetHead !== plan.targetHead) {
+      if (current.validationReady !== true || current.sourceHead !== plan.sourceHead || current.targetHead !== plan.targetHead) {
         const blockers = Array.isArray(current.blockers) ? current.blockers.join(' ') : 'O checkout mudou após a preparação.';
         throw Object.assign(new Error(`Pré-verificação bloqueada: ${blockers}`), { blocked: true });
       }
@@ -475,7 +461,7 @@ export class ReleaseOperationsService {
       await this.runCommand(job, 'npm run build', 'npm', ['run', 'build'], workspacePath, 20 * 60_000);
 
       current = await this.plan('prod', String(job.actor), false);
-      if (current.ready !== true || current.sourceHead !== plan.sourceHead || current.targetHead !== plan.targetHead) {
+      if (current.validationReady !== true || current.sourceHead !== plan.sourceHead || current.targetHead !== plan.targetHead) {
         throw Object.assign(new Error('O repositório mudou durante a validação. O restart foi bloqueado.'), { blocked: true });
       }
       await this.pipelineEvent(job, 'Revalidação concluída: branch main, árvore limpa e commits inalterados.', 'recheck');
@@ -484,46 +470,17 @@ export class ReleaseOperationsService {
         return;
       }
 
-      if(controlSelected())throw Object.assign(new Error('CONTROL selecionado. Publicação local bloqueada.'),{blocked:true});
-      // The production path is already workspace/app in this checkout. Restart only the exact two approved units.
-      await this.pipelineEvent(job, 'Reiniciando a API allowlisted do Workspace.', 'restart');
-      published = true;
-      if(controlSelected())throw Object.assign(new Error('Transferência ao CONTROL em curso.'),{blocked:true});
-      await this.runCommand(job, 'systemctl --user restart native-orbit-api.service', 'systemctl', ['--user', 'restart', 'native-orbit-api.service'], orbitRoot, 90_000);
-      await this.pipelineEvent(job, 'Reiniciando o frontend allowlisted do Workspace.', 'restart');
-      if(controlSelected())throw Object.assign(new Error('Transferência ao CONTROL em curso.'),{blocked:true});
-      await this.runCommand(job, 'systemctl --user restart native-orbit-web.service', 'systemctl', ['--user', 'restart', 'native-orbit-web.service'], orbitRoot, 90_000);
-
-      await this.pipelineEvent(job, 'Aguardando saúde da API e do frontend do Workspace.', 'verify');
-      await this.waitForHealth(job, 'API Workspace', 'http://127.0.0.1:4000/health');
-      await this.waitForHealth(job, 'Web Workspace', 'http://127.0.0.1:3000/');
-
-      const installed = {
-        head: String(plan.targetHead), sourceHead: String(plan.sourceHead), core: plan.core,
-        installedAt: new Date().toISOString(), jobId: job.id,
-      };
-      const markerDirectory = join(historyRoot, 'installed');
-      await mkdir(markerDirectory, { recursive: true, mode: 0o700 });
-      const marker = join(markerDirectory, 'prod.json'), temporary = `${marker}.${process.pid}.tmp`;
-      await writeFile(temporary, JSON.stringify(installed, null, 2), { mode: 0o600 });
-      await rename(temporary, marker);
-      await this.pipelineEvent(job, 'Versão validada e registrada no estado privado do Workspace; nenhum banco foi alterado.', 'complete', 'success');
+      throw Object.assign(new Error('Somente CONTROL pode publicar um manifesto homologado pelo GRG.'),{blocked:true});
     } catch (error) {
       const blocked = Boolean((error as Error & { blocked?: boolean }).blocked);
       const message = error instanceof Error ? error.message : 'Falha desconhecida na pipeline.';
-      await this.pipelineEvent(job, `${blocked ? 'Bloqueado' : 'Falha'}: ${message}${published ? ' A unidade de produção já foi reiniciada; o Workspace não executa rollback automático.' : ' O restart não foi iniciado.'}`, String(job.stage || 'preflight'), blocked ? 'blocked' : 'failed');
+      await this.pipelineEvent(job, `${blocked ? 'Bloqueado' : 'Falha'}: ${message} O restart não foi iniciado.`, String(job.stage || 'preflight'), blocked ? 'blocked' : 'failed');
     } finally {
       if (lock) {
         await lock.close().catch(() => undefined);
         try { if ((await readFile(lockPath, 'utf8')) === job.id) await unlink(lockPath); } catch { /* Leave uncertain ownership untouched. */ }
       }
     }
-  }
-
-  private async savedPlan(id: unknown): Promise<Item> {
-    if (typeof id !== 'string' || !uuid.test(id)) throw new HttpException('Identificador de plano inválido.', 400);
-    try { return object(await json(join(historyRoot, 'plans', `${id}.json`))); }
-    catch { throw new HttpException('Plano inexistente ou expirado.', 404); }
   }
 
   private async job(id: string): Promise<Item> {
@@ -600,13 +557,9 @@ export class ReleaseOperationsService {
         throw new HttpException('A pipeline permitida é Forge → Workspace (prod), com operação check ou update.', 400);
       }
       const operation = body.operation as 'check' | 'update';
-      if(operation==='update' && controlSelected())
-        throw new HttpException('A publicação via CONTROL aguarda autorização global.',409);
-      const plan = operation === 'update' ? await this.savedPlan(body.planId) : await this.plan('prod', actor || '');
-      if (plan.target !== 'prod') throw new HttpException('O plano não corresponde ao destino Workspace.', 409);
-      if (operation === 'update' && (plan.ready !== true || !Array.isArray(plan.blockers) || plan.blockers.length)) {
-        throw new HttpException({ message: 'Pipeline bloqueado na pré-verificação. Nenhuma unidade do Workspace foi reiniciada.', blockers: plan.blockers || ['Plano indisponível'], capabilities: this.capabilities }, 409);
-      }
+      if(operation==='update')
+        throw new HttpException('Publicação exige GRG, homologação e autorização no CONTROL.',409);
+      const plan = await this.plan('prod', actor || '');
       return this.startPipeline(plan, actor || '', operation);
     }
     if (method === 'POST' && /^\/jobs\/[a-f0-9-]{36}\/recover$/i.test(route)) {

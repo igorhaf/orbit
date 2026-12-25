@@ -1,0 +1,725 @@
+{
+  "events": [
+    {
+      "schema": "orbit.grg-event/1",
+      "component": "gate",
+      "nodes": [
+        "gate",
+        "git",
+        "control",
+        "forge",
+        "oam",
+        "delivery"
+      ],
+      "cycleId": "6d55808ab07843f17315deee97cd39da6705f8d4451834914866696895532eff",
+      "componentIndex": [
+        "acm",
+        "control",
+        "core",
+        "forge",
+        "gastro-oceanica",
+        "rumo",
+        "workspace"
+      ],
+      "hostAuthority": "control",
+      "topology": "ecb992e67d3783fc900f123036c71e4017e3d6abf299488db9c8b5219902b4db",
+      "gateHash": "6d55808ab07843f17315deee97cd39da6705f8d4451834914866696895532eff",
+      "matrixHash": "2a69407fe45520c438c6b445d100a012dd6acae93e2e4bedb888618a1e7dcd25",
+      "analysis": "5a51c82fb9f00b400338ce6531669cb44d5919932fd487d034781501e9f83f94",
+      "referenceHash": "873cae60cd5d5367bb8d157aa53e28c093b5017fc4126661da40973127eff2b1",
+      "at": 1798229343065,
+      "stage": "homolog",
+      "baseline": "9a4a590ad42432f630eaf16c6660fef17d306f9cb0fe6253836ef01bb1c1edba",
+      "targets": [
+        {
+          "target": "homolog",
+          "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+          "version": "1.0.1",
+          "tag": "laboratory/1.0.1",
+          "artifact": "2f0d01a2b4ecb4e60e00923b727074ab8c54636668dc6e82bb2d6f684c4a1b95",
+          "configuration": "28065372033b7fad3311b403978e1b0f1cb132a60d06f0e8d125acf572a8822b",
+          "composition": "a5b030d6ab14e5e687968ccedc83d5a224c2aef194f17954be86bbd5dfd4607b",
+          "manifest": "ed3210ee53fb5c40be4c825bdd64378d6e106dc52bb64efc5411911e0fd1b28e",
+          "migrationDigest": "51f1482228ed56ba757dcd17a21b2ea456f6e1ed867251e10f5b45b055ed59d2",
+          "at": "2026-12-25T20:09:03.063Z",
+          "health": {
+            "ok": true,
+            "hosts": [
+              {
+                "component": "forge",
+                "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+                "generation": "1.0.1",
+                "healthy": true,
+                "ok": true
+              },
+              {
+                "component": "workspace",
+                "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+                "generation": "1.0.1",
+                "healthy": true,
+                "ok": true
+              }
+            ],
+            "drift": [],
+            "data": {
+              "columns": "de9b0abec8d979d15432a339320e4965a667cdb83e653d613bccec52eec60fd0",
+              "data": "d9d1926d1d4d3e49a83db4d6afd56ed43b91ccac0393ea15c6af565780cc3e85",
+              "rows": 1
+            }
+          },
+          "migration": {
+            "strategy": "expand",
+            "schema": "de9b0abec8d979d15432a339320e4965a667cdb83e653d613bccec52eec60fd0",
+            "contraction": "deferred"
+          },
+          "attempt": "qualified",
+          "verification": "68b125f6a02f6c51e0cb8c9b5fe9e7d0e5186f01777ad62bfec2712ed85a8cc7",
+          "schemaVersion": 1,
+          "sequence": 21,
+          "previous": "68b125f6a02f6c51e0cb8c9b5fe9e7d0e5186f01777ad62bfec2712ed85a8cc7",
+          "type": "healthy",
+          "digest": "18f2f9312fe7b1d84a0fbcabebdc046bd901155e0471bb483384b0398c449334"
+        }
+      ],
+      "components": [
+        {
+          "id": "acm",
+          "version": "1.0.0",
+          "source": "61acac3734fe1529606c1151620cb7ede69952d8484d998f41fd252dc256b5dd",
+          "dependencies": [],
+          "componentVersion": "planned",
+          "kind": "connection",
+          "expected": "dfb44fa2f25650cf22eea81087a4cafd7a2d7ea6db7dfafeb1a7bb0dc83ddf0f",
+          "contract": "337a59e68b110e7ea44dfb3544a0bd5fe624a6b8ac2e834bbb12676be24e8042",
+          "action": "reuse",
+          "invalidatedBy": [],
+          "proof": "12e8cf3c766d93941f4dc9897fb56578f595bac1af2e4a6c26e8e7a9168dbc5b",
+          "commit": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+          "tag": "laboratory/1.0.0",
+          "artifact": "8fb383d5dafa117bf2c5fdfd7b7c07f303e4b5ce824ad387b9c576b61ed6356e"
+        },
+        {
+          "id": "control",
+          "version": "1.0.0",
+          "source": "08fc920883b83985571cae26640c355301a63b50ef468cb917f89a144d53def3",
+          "dependencies": [],
+          "componentVersion": "control-dev",
+          "kind": "supervisor",
+          "expected": "9b3b5c942489798bcb490518ab78a62feeedfffde49bfa5d022a28eb3a1e7144",
+          "contract": "d131bccdc35edf9fd6cfc3150cbdc33403e6353a0243fd580c49f96ea9d0c211",
+          "action": "reuse",
+          "invalidatedBy": [],
+          "proof": "124faebb132f286aba739dea1f3028496fa1b0f6ba5e087981304c3652199056",
+          "commit": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+          "tag": "laboratory/1.0.0",
+          "artifact": "8fb383d5dafa117bf2c5fdfd7b7c07f303e4b5ce824ad387b9c576b61ed6356e"
+        },
+        {
+          "id": "core",
+          "version": "1.0.1",
+          "source": "1e8ad02e3d6f248db27fb2217b28ea764527a07f",
+          "dependencies": [],
+          "componentVersion": "1.0.1",
+          "kind": "shared",
+          "expected": "e4563d4e3e44e70265660c7f592d1df8426e9267e312dc6676cc431da50e43ba",
+          "contract": "6c0ffefd9af8b277387cf41c2e34f14831f6bc36c272b32b7b451a1a5e4b0f87",
+          "action": "revalidate",
+          "invalidatedBy": [
+            "core"
+          ],
+          "proof": "2593a968d441370e6b22df2a61c41472724ef97fe358010971062f434a9320c2",
+          "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+          "tag": "laboratory/1.0.1",
+          "artifact": "ce5bbdc1c46a5d9270ee5f7b59a16ab973ffc8d37d0ae29c20c6d9f53c2eb7b7"
+        },
+        {
+          "id": "forge",
+          "version": "1.0.1",
+          "source": "3d8915e9931192693d87e6f3c0adab55dfe48c54",
+          "dependencies": [
+            "core"
+          ],
+          "componentVersion": "1.0.0",
+          "kind": "application",
+          "expected": "8d8aa24fa836dde09a8ef3681c63604637d7fafbab7fbb88053b62b3062cebb9",
+          "contract": "99bcfca61a865fe7ac5bb675250de956e8e0fb175d59adac80bb2fb177154a2c",
+          "action": "revalidate",
+          "invalidatedBy": [
+            "core",
+            "forge"
+          ],
+          "proof": "ccf6a3035e1dc4fd6dd29c2a38185573b325a70b35104da0b2ba84d87408198c",
+          "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+          "tag": "laboratory/1.0.1",
+          "artifact": "3cf27674c1b26972e4fb58be935adc8786493c7376f617c614254e172ede2fec"
+        },
+        {
+          "id": "gastro-oceanica",
+          "version": "1.0.1",
+          "source": "d5ff67703d159956d05af3422fe389e438fbfcf7",
+          "dependencies": [
+            "core"
+          ],
+          "componentVersion": "1.0.0",
+          "kind": "application",
+          "expected": "6f3155469027c5fcc793ed8efa9fc5b8a591e6dbc984c3a59346188de8fd5c64",
+          "contract": "99bcfca61a865fe7ac5bb675250de956e8e0fb175d59adac80bb2fb177154a2c",
+          "action": "revalidate",
+          "invalidatedBy": [
+            "core",
+            "gastro-oceanica"
+          ],
+          "proof": "fc7f3643862f0dfdce9aa5180e1a3eab6822c024548ac6339ceeca9f891173ec",
+          "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+          "tag": "laboratory/1.0.1",
+          "artifact": "cb78b87a2e175e91241b43d2a1c613090f1bd0b761e87f4b9937ac51796ebf9d"
+        },
+        {
+          "id": "rumo",
+          "version": "1.0.1",
+          "source": "d7269cb8f2f81deb6069e8ee5672554e482dcf2b",
+          "dependencies": [
+            "core"
+          ],
+          "componentVersion": "1.0.0",
+          "kind": "application",
+          "expected": "39bb72e651bef44a60a141cf12c456e8473f26fe19aaabb9a3bc2a023c9ec238",
+          "contract": "99bcfca61a865fe7ac5bb675250de956e8e0fb175d59adac80bb2fb177154a2c",
+          "action": "revalidate",
+          "invalidatedBy": [
+            "core",
+            "rumo"
+          ],
+          "proof": "7510b7975538f9b8f42805331b206cfd60f6182b5b1545ac5a2493f4286f2c78",
+          "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+          "tag": "laboratory/1.0.1",
+          "artifact": "26ec9345f1d234ddb31dcae46cbf814daea1c1304fabb58789536769ce1def8e"
+        },
+        {
+          "id": "workspace",
+          "version": "1.0.1",
+          "source": "afab91f52c96d5204367174b6b1260a7b3f24f46",
+          "dependencies": [
+            "core"
+          ],
+          "componentVersion": "1.0.0",
+          "kind": "application",
+          "expected": "0cda6ff46f4b1c06dbcb33e7cf3eb0b9607a690b843e42cb487f8adfe944cbfc",
+          "contract": "99bcfca61a865fe7ac5bb675250de956e8e0fb175d59adac80bb2fb177154a2c",
+          "action": "revalidate",
+          "invalidatedBy": [
+            "core",
+            "workspace"
+          ],
+          "proof": "29b7097b58c96e4fc56d3f1eda8e63b1414bdf30ae71b81eefb770c5ff819211",
+          "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+          "tag": "laboratory/1.0.1",
+          "artifact": "29a0ce844ca07270856820af42b2fa4bf0db0123caeeabda561a7a8c1a02c3cd"
+        }
+      ],
+      "blockers": [],
+      "gate": "approved",
+      "measured": {
+        "cpuMicros": 1156301,
+        "calls": 0,
+        "tokens": 0,
+        "source": "node-http-and-undici-during-sync-grg"
+      },
+      "versions": {
+        "dev": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+        "candidate": "eff1c57d700da1665809c0d8101ef45d2cf46cd8"
+      },
+      "durationMs": 6282,
+      "deterministic": 7,
+      "revalidated": [
+        "core",
+        "forge",
+        "gastro-oceanica",
+        "rumo",
+        "workspace"
+      ],
+      "reused": [
+        "acm",
+        "control"
+      ],
+      "digest": "7db55a32c405bf97583e9ffe4dd42a1251c46c4b495df6ea969b9a5bc8fd79c4"
+    },
+    {
+      "schema": "orbit.grg-event/1",
+      "component": "gate",
+      "nodes": [
+        "gate",
+        "git",
+        "control",
+        "forge",
+        "oam",
+        "delivery"
+      ],
+      "cycleId": "6d55808ab07843f17315deee97cd39da6705f8d4451834914866696895532eff",
+      "componentIndex": [
+        "acm",
+        "control",
+        "core",
+        "forge",
+        "gastro-oceanica",
+        "rumo",
+        "workspace"
+      ],
+      "hostAuthority": "control",
+      "topology": "ecb992e67d3783fc900f123036c71e4017e3d6abf299488db9c8b5219902b4db",
+      "gateHash": "6d55808ab07843f17315deee97cd39da6705f8d4451834914866696895532eff",
+      "matrixHash": "2a69407fe45520c438c6b445d100a012dd6acae93e2e4bedb888618a1e7dcd25",
+      "analysis": "5a51c82fb9f00b400338ce6531669cb44d5919932fd487d034781501e9f83f94",
+      "referenceHash": "873cae60cd5d5367bb8d157aa53e28c093b5017fc4126661da40973127eff2b1",
+      "at": 1798229345953,
+      "stage": "replica",
+      "baseline": "82ae58f5e4a2d792a846de341eeda8bc03f19d4a66fd4c03595638cc295f3429",
+      "targets": [
+        {
+          "target": "replica",
+          "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+          "version": "1.0.1",
+          "tag": "laboratory/1.0.1",
+          "artifact": "2f0d01a2b4ecb4e60e00923b727074ab8c54636668dc6e82bb2d6f684c4a1b95",
+          "configuration": "28065372033b7fad3311b403978e1b0f1cb132a60d06f0e8d125acf572a8822b",
+          "composition": "a5b030d6ab14e5e687968ccedc83d5a224c2aef194f17954be86bbd5dfd4607b",
+          "manifest": "ed3210ee53fb5c40be4c825bdd64378d6e106dc52bb64efc5411911e0fd1b28e",
+          "migrationDigest": "51f1482228ed56ba757dcd17a21b2ea456f6e1ed867251e10f5b45b055ed59d2",
+          "at": "2026-12-25T20:09:04.283Z",
+          "health": {
+            "ok": true,
+            "hosts": [
+              {
+                "component": "forge",
+                "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+                "generation": "1.0.1",
+                "healthy": true,
+                "ok": true
+              },
+              {
+                "component": "workspace",
+                "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+                "generation": "1.0.1",
+                "healthy": true,
+                "ok": true
+              }
+            ],
+            "drift": [],
+            "data": {
+              "columns": "de9b0abec8d979d15432a339320e4965a667cdb83e653d613bccec52eec60fd0",
+              "data": "d9d1926d1d4d3e49a83db4d6afd56ed43b91ccac0393ea15c6af565780cc3e85",
+              "rows": 1
+            }
+          },
+          "migration": {
+            "strategy": "expand",
+            "schema": "de9b0abec8d979d15432a339320e4965a667cdb83e653d613bccec52eec60fd0",
+            "contraction": "deferred"
+          },
+          "attempt": "replicated",
+          "verification": "34085061c758689bc0f179cf782e761f4d575354aa1694ef92367f2cb4a5853b",
+          "schemaVersion": 1,
+          "sequence": 27,
+          "previous": "34085061c758689bc0f179cf782e761f4d575354aa1694ef92367f2cb4a5853b",
+          "type": "healthy",
+          "digest": "6c1237b6b4cd8070b23dd0ef3434a15939d5b59215cdfb48c23f86c1248f9cec"
+        }
+      ],
+      "components": [
+        {
+          "id": "acm",
+          "version": "1.0.0",
+          "source": "61acac3734fe1529606c1151620cb7ede69952d8484d998f41fd252dc256b5dd",
+          "dependencies": [],
+          "componentVersion": "planned",
+          "kind": "connection",
+          "expected": "dfb44fa2f25650cf22eea81087a4cafd7a2d7ea6db7dfafeb1a7bb0dc83ddf0f",
+          "contract": "337a59e68b110e7ea44dfb3544a0bd5fe624a6b8ac2e834bbb12676be24e8042",
+          "action": "reuse",
+          "invalidatedBy": [],
+          "proof": "12e8cf3c766d93941f4dc9897fb56578f595bac1af2e4a6c26e8e7a9168dbc5b",
+          "commit": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+          "tag": "laboratory/1.0.0",
+          "artifact": "8fb383d5dafa117bf2c5fdfd7b7c07f303e4b5ce824ad387b9c576b61ed6356e"
+        },
+        {
+          "id": "control",
+          "version": "1.0.0",
+          "source": "08fc920883b83985571cae26640c355301a63b50ef468cb917f89a144d53def3",
+          "dependencies": [],
+          "componentVersion": "control-dev",
+          "kind": "supervisor",
+          "expected": "9b3b5c942489798bcb490518ab78a62feeedfffde49bfa5d022a28eb3a1e7144",
+          "contract": "d131bccdc35edf9fd6cfc3150cbdc33403e6353a0243fd580c49f96ea9d0c211",
+          "action": "reuse",
+          "invalidatedBy": [],
+          "proof": "124faebb132f286aba739dea1f3028496fa1b0f6ba5e087981304c3652199056",
+          "commit": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+          "tag": "laboratory/1.0.0",
+          "artifact": "8fb383d5dafa117bf2c5fdfd7b7c07f303e4b5ce824ad387b9c576b61ed6356e"
+        },
+        {
+          "id": "core",
+          "version": "1.0.1",
+          "source": "1e8ad02e3d6f248db27fb2217b28ea764527a07f",
+          "dependencies": [],
+          "componentVersion": "1.0.1",
+          "kind": "shared",
+          "expected": "e4563d4e3e44e70265660c7f592d1df8426e9267e312dc6676cc431da50e43ba",
+          "contract": "6c0ffefd9af8b277387cf41c2e34f14831f6bc36c272b32b7b451a1a5e4b0f87",
+          "action": "revalidate",
+          "invalidatedBy": [
+            "core"
+          ],
+          "proof": "2593a968d441370e6b22df2a61c41472724ef97fe358010971062f434a9320c2",
+          "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+          "tag": "laboratory/1.0.1",
+          "artifact": "ce5bbdc1c46a5d9270ee5f7b59a16ab973ffc8d37d0ae29c20c6d9f53c2eb7b7"
+        },
+        {
+          "id": "forge",
+          "version": "1.0.1",
+          "source": "3d8915e9931192693d87e6f3c0adab55dfe48c54",
+          "dependencies": [
+            "core"
+          ],
+          "componentVersion": "1.0.0",
+          "kind": "application",
+          "expected": "8d8aa24fa836dde09a8ef3681c63604637d7fafbab7fbb88053b62b3062cebb9",
+          "contract": "99bcfca61a865fe7ac5bb675250de956e8e0fb175d59adac80bb2fb177154a2c",
+          "action": "revalidate",
+          "invalidatedBy": [
+            "core",
+            "forge"
+          ],
+          "proof": "ccf6a3035e1dc4fd6dd29c2a38185573b325a70b35104da0b2ba84d87408198c",
+          "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+          "tag": "laboratory/1.0.1",
+          "artifact": "3cf27674c1b26972e4fb58be935adc8786493c7376f617c614254e172ede2fec"
+        },
+        {
+          "id": "gastro-oceanica",
+          "version": "1.0.1",
+          "source": "d5ff67703d159956d05af3422fe389e438fbfcf7",
+          "dependencies": [
+            "core"
+          ],
+          "componentVersion": "1.0.0",
+          "kind": "application",
+          "expected": "6f3155469027c5fcc793ed8efa9fc5b8a591e6dbc984c3a59346188de8fd5c64",
+          "contract": "99bcfca61a865fe7ac5bb675250de956e8e0fb175d59adac80bb2fb177154a2c",
+          "action": "revalidate",
+          "invalidatedBy": [
+            "core",
+            "gastro-oceanica"
+          ],
+          "proof": "fc7f3643862f0dfdce9aa5180e1a3eab6822c024548ac6339ceeca9f891173ec",
+          "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+          "tag": "laboratory/1.0.1",
+          "artifact": "cb78b87a2e175e91241b43d2a1c613090f1bd0b761e87f4b9937ac51796ebf9d"
+        },
+        {
+          "id": "rumo",
+          "version": "1.0.1",
+          "source": "d7269cb8f2f81deb6069e8ee5672554e482dcf2b",
+          "dependencies": [
+            "core"
+          ],
+          "componentVersion": "1.0.0",
+          "kind": "application",
+          "expected": "39bb72e651bef44a60a141cf12c456e8473f26fe19aaabb9a3bc2a023c9ec238",
+          "contract": "99bcfca61a865fe7ac5bb675250de956e8e0fb175d59adac80bb2fb177154a2c",
+          "action": "revalidate",
+          "invalidatedBy": [
+            "core",
+            "rumo"
+          ],
+          "proof": "7510b7975538f9b8f42805331b206cfd60f6182b5b1545ac5a2493f4286f2c78",
+          "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+          "tag": "laboratory/1.0.1",
+          "artifact": "26ec9345f1d234ddb31dcae46cbf814daea1c1304fabb58789536769ce1def8e"
+        },
+        {
+          "id": "workspace",
+          "version": "1.0.1",
+          "source": "afab91f52c96d5204367174b6b1260a7b3f24f46",
+          "dependencies": [
+            "core"
+          ],
+          "componentVersion": "1.0.0",
+          "kind": "application",
+          "expected": "0cda6ff46f4b1c06dbcb33e7cf3eb0b9607a690b843e42cb487f8adfe944cbfc",
+          "contract": "99bcfca61a865fe7ac5bb675250de956e8e0fb175d59adac80bb2fb177154a2c",
+          "action": "revalidate",
+          "invalidatedBy": [
+            "core",
+            "workspace"
+          ],
+          "proof": "29b7097b58c96e4fc56d3f1eda8e63b1414bdf30ae71b81eefb770c5ff819211",
+          "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+          "tag": "laboratory/1.0.1",
+          "artifact": "29a0ce844ca07270856820af42b2fa4bf0db0123caeeabda561a7a8c1a02c3cd"
+        }
+      ],
+      "blockers": [],
+      "gate": "approved",
+      "measured": {
+        "cpuMicros": 1564239,
+        "calls": 0,
+        "tokens": 0,
+        "source": "node-http-and-undici-during-sync-grg"
+      },
+      "versions": {
+        "dev": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+        "candidate": "eff1c57d700da1665809c0d8101ef45d2cf46cd8"
+      },
+      "durationMs": 9170,
+      "deterministic": 7,
+      "revalidated": [
+        "core",
+        "forge",
+        "gastro-oceanica",
+        "rumo",
+        "workspace"
+      ],
+      "reused": [
+        "acm",
+        "control"
+      ],
+      "digest": "787d2c6c768fafcf808a7cb1a897b42fd7212d260876afa9a1f606e4087baea2"
+    }
+  ],
+  "projection": {
+    "status": "observed",
+    "ageMs": 688,
+    "observedAt": 1798229345953,
+    "gate": "approved",
+    "versions": {
+      "dev": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+      "candidate": "eff1c57d700da1665809c0d8101ef45d2cf46cd8"
+    },
+    "cycle": "replica",
+    "blockers": [],
+    "targets": [
+      {
+        "target": "replica",
+        "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+        "version": "1.0.1",
+        "tag": "laboratory/1.0.1",
+        "artifact": "2f0d01a2b4ecb4e60e00923b727074ab8c54636668dc6e82bb2d6f684c4a1b95",
+        "configuration": "28065372033b7fad3311b403978e1b0f1cb132a60d06f0e8d125acf572a8822b",
+        "composition": "a5b030d6ab14e5e687968ccedc83d5a224c2aef194f17954be86bbd5dfd4607b",
+        "manifest": "ed3210ee53fb5c40be4c825bdd64378d6e106dc52bb64efc5411911e0fd1b28e",
+        "migrationDigest": "51f1482228ed56ba757dcd17a21b2ea456f6e1ed867251e10f5b45b055ed59d2",
+        "at": "2026-12-25T20:09:04.283Z",
+        "health": {
+          "ok": true,
+          "hosts": [
+            {
+              "component": "forge",
+              "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+              "generation": "1.0.1",
+              "healthy": true,
+              "ok": true
+            },
+            {
+              "component": "workspace",
+              "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+              "generation": "1.0.1",
+              "healthy": true,
+              "ok": true
+            }
+          ],
+          "drift": [],
+          "data": {
+            "columns": "de9b0abec8d979d15432a339320e4965a667cdb83e653d613bccec52eec60fd0",
+            "data": "d9d1926d1d4d3e49a83db4d6afd56ed43b91ccac0393ea15c6af565780cc3e85",
+            "rows": 1
+          }
+        },
+        "migration": {
+          "strategy": "expand",
+          "schema": "de9b0abec8d979d15432a339320e4965a667cdb83e653d613bccec52eec60fd0",
+          "contraction": "deferred"
+        },
+        "attempt": "replicated",
+        "verification": "34085061c758689bc0f179cf782e761f4d575354aa1694ef92367f2cb4a5853b",
+        "schemaVersion": 1,
+        "sequence": 27,
+        "previous": "34085061c758689bc0f179cf782e761f4d575354aa1694ef92367f2cb4a5853b",
+        "type": "healthy",
+        "digest": "6c1237b6b4cd8070b23dd0ef3434a15939d5b59215cdfb48c23f86c1248f9cec"
+      }
+    ],
+    "components": [
+      {
+        "id": "acm",
+        "version": "1.0.0",
+        "source": "61acac3734fe1529606c1151620cb7ede69952d8484d998f41fd252dc256b5dd",
+        "dependencies": [],
+        "componentVersion": "planned",
+        "kind": "connection",
+        "expected": "dfb44fa2f25650cf22eea81087a4cafd7a2d7ea6db7dfafeb1a7bb0dc83ddf0f",
+        "contract": "337a59e68b110e7ea44dfb3544a0bd5fe624a6b8ac2e834bbb12676be24e8042",
+        "action": "reuse",
+        "invalidatedBy": [],
+        "proof": "12e8cf3c766d93941f4dc9897fb56578f595bac1af2e4a6c26e8e7a9168dbc5b",
+        "commit": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+        "tag": "laboratory/1.0.0",
+        "artifact": "8fb383d5dafa117bf2c5fdfd7b7c07f303e4b5ce824ad387b9c576b61ed6356e"
+      },
+      {
+        "id": "control",
+        "version": "1.0.0",
+        "source": "08fc920883b83985571cae26640c355301a63b50ef468cb917f89a144d53def3",
+        "dependencies": [],
+        "componentVersion": "control-dev",
+        "kind": "supervisor",
+        "expected": "9b3b5c942489798bcb490518ab78a62feeedfffde49bfa5d022a28eb3a1e7144",
+        "contract": "d131bccdc35edf9fd6cfc3150cbdc33403e6353a0243fd580c49f96ea9d0c211",
+        "action": "reuse",
+        "invalidatedBy": [],
+        "proof": "124faebb132f286aba739dea1f3028496fa1b0f6ba5e087981304c3652199056",
+        "commit": "13f7f35f1ba337364a4acdc81670e8805e572f1b",
+        "tag": "laboratory/1.0.0",
+        "artifact": "8fb383d5dafa117bf2c5fdfd7b7c07f303e4b5ce824ad387b9c576b61ed6356e"
+      },
+      {
+        "id": "core",
+        "version": "1.0.1",
+        "source": "1e8ad02e3d6f248db27fb2217b28ea764527a07f",
+        "dependencies": [],
+        "componentVersion": "1.0.1",
+        "kind": "shared",
+        "expected": "e4563d4e3e44e70265660c7f592d1df8426e9267e312dc6676cc431da50e43ba",
+        "contract": "6c0ffefd9af8b277387cf41c2e34f14831f6bc36c272b32b7b451a1a5e4b0f87",
+        "action": "revalidate",
+        "invalidatedBy": [
+          "core"
+        ],
+        "proof": "2593a968d441370e6b22df2a61c41472724ef97fe358010971062f434a9320c2",
+        "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+        "tag": "laboratory/1.0.1",
+        "artifact": "ce5bbdc1c46a5d9270ee5f7b59a16ab973ffc8d37d0ae29c20c6d9f53c2eb7b7"
+      },
+      {
+        "id": "forge",
+        "version": "1.0.1",
+        "source": "3d8915e9931192693d87e6f3c0adab55dfe48c54",
+        "dependencies": [
+          "core"
+        ],
+        "componentVersion": "1.0.0",
+        "kind": "application",
+        "expected": "8d8aa24fa836dde09a8ef3681c63604637d7fafbab7fbb88053b62b3062cebb9",
+        "contract": "99bcfca61a865fe7ac5bb675250de956e8e0fb175d59adac80bb2fb177154a2c",
+        "action": "revalidate",
+        "invalidatedBy": [
+          "core",
+          "forge"
+        ],
+        "proof": "ccf6a3035e1dc4fd6dd29c2a38185573b325a70b35104da0b2ba84d87408198c",
+        "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+        "tag": "laboratory/1.0.1",
+        "artifact": "3cf27674c1b26972e4fb58be935adc8786493c7376f617c614254e172ede2fec"
+      },
+      {
+        "id": "gastro-oceanica",
+        "version": "1.0.1",
+        "source": "d5ff67703d159956d05af3422fe389e438fbfcf7",
+        "dependencies": [
+          "core"
+        ],
+        "componentVersion": "1.0.0",
+        "kind": "application",
+        "expected": "6f3155469027c5fcc793ed8efa9fc5b8a591e6dbc984c3a59346188de8fd5c64",
+        "contract": "99bcfca61a865fe7ac5bb675250de956e8e0fb175d59adac80bb2fb177154a2c",
+        "action": "revalidate",
+        "invalidatedBy": [
+          "core",
+          "gastro-oceanica"
+        ],
+        "proof": "fc7f3643862f0dfdce9aa5180e1a3eab6822c024548ac6339ceeca9f891173ec",
+        "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+        "tag": "laboratory/1.0.1",
+        "artifact": "cb78b87a2e175e91241b43d2a1c613090f1bd0b761e87f4b9937ac51796ebf9d"
+      },
+      {
+        "id": "rumo",
+        "version": "1.0.1",
+        "source": "d7269cb8f2f81deb6069e8ee5672554e482dcf2b",
+        "dependencies": [
+          "core"
+        ],
+        "componentVersion": "1.0.0",
+        "kind": "application",
+        "expected": "39bb72e651bef44a60a141cf12c456e8473f26fe19aaabb9a3bc2a023c9ec238",
+        "contract": "99bcfca61a865fe7ac5bb675250de956e8e0fb175d59adac80bb2fb177154a2c",
+        "action": "revalidate",
+        "invalidatedBy": [
+          "core",
+          "rumo"
+        ],
+        "proof": "7510b7975538f9b8f42805331b206cfd60f6182b5b1545ac5a2493f4286f2c78",
+        "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+        "tag": "laboratory/1.0.1",
+        "artifact": "26ec9345f1d234ddb31dcae46cbf814daea1c1304fabb58789536769ce1def8e"
+      },
+      {
+        "id": "workspace",
+        "version": "1.0.1",
+        "source": "afab91f52c96d5204367174b6b1260a7b3f24f46",
+        "dependencies": [
+          "core"
+        ],
+        "componentVersion": "1.0.0",
+        "kind": "application",
+        "expected": "0cda6ff46f4b1c06dbcb33e7cf3eb0b9607a690b843e42cb487f8adfe944cbfc",
+        "contract": "99bcfca61a865fe7ac5bb675250de956e8e0fb175d59adac80bb2fb177154a2c",
+        "action": "revalidate",
+        "invalidatedBy": [
+          "core",
+          "workspace"
+        ],
+        "proof": "29b7097b58c96e4fc56d3f1eda8e63b1414bdf30ae71b81eefb770c5ff819211",
+        "commit": "eff1c57d700da1665809c0d8101ef45d2cf46cd8",
+        "tag": "laboratory/1.0.1",
+        "artifact": "29a0ce844ca07270856820af42b2fa4bf0db0123caeeabda561a7a8c1a02c3cd"
+      }
+    ],
+    "baseline": "82ae58f5e4a2d792a846de341eeda8bc03f19d4a66fd4c03595638cc295f3429",
+    "measured": {
+      "cpuMicros": 1564239,
+      "calls": 0,
+      "tokens": 0,
+      "source": "node-http-and-undici-during-sync-grg"
+    },
+    "tokens": 0,
+    "avoidedInference": null,
+    "revalidated": [
+      "core",
+      "forge",
+      "gastro-oceanica",
+      "rumo",
+      "workspace"
+    ],
+    "reused": [
+      "acm",
+      "control"
+    ],
+    "nodes": [
+      "gate",
+      "git",
+      "control",
+      "forge",
+      "oam",
+      "delivery"
+    ],
+    "proof": "873cae60cd5d5367bb8d157aa53e28c093b5017fc4126661da40973127eff2b1",
+    "durationMs": 9170
+  },
+  "baseline": "9a4a590ad42432f630eaf16c6660fef17d306f9cb0fe6253836ef01bb1c1edba",
+  "authority": false,
+  "scope": "laboratory",
+  "historical": "parcial"
+}
