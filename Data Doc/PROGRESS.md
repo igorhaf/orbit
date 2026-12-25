@@ -2698,3 +2698,7 @@ Consolidação atual: 62/67 seções validadas; §§1, 32, 42, 56 e 57 parciais;
 ## 2026-12-25 — G33 · regressão final parcial
 
 Checks estruturais, plano serial, projeções e pacotes compartilhados passaram. Matriz de 111 critérios não foi integralmente executada: falta npm funcional e PostgreSQL nativo 16 (local há PG18.7). R11 e R23 foram reusados; demais estados permanecem sem PASS novo no checkpoint. Ver `GOAL_003_CONSOLIDADO/G33_RELATORIO.md` e `G33_EVIDENCE.json`.
+
+### G34 consolidado — revisão parcial
+
+107 testes focais passaram em série. G33 ainda precisa da matriz completa por runtime. [Relatório e condições de retomada](GOAL_003_CONSOLIDADO/G34_RELATORIO.md).

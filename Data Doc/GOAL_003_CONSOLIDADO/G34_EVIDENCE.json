@@ -1,0 +1,195 @@
+{
+  "baseline": "518473bc11643a85a1e9bbf6e93067cfc0470c92",
+  "branch": "feature/G34",
+  "inputs": {
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G34_CHECKPOINT.json": "52e1830ac2774918d5dc75e97043a38dc31f32214a94057c9888332c1e685225",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G34_EVIDENCE.json": "555e81600ffc0ed3358bacbb416119aed7aa56f61b5a75cd24b1a6c5f6420132",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G34_RELATORIO.md": "1d5f916fe4b4625ed81b92582a72db7af9ecd07faf7b80335c02a09444f7bdf6",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_ATUAL_EVIDENCE.json": "b783ef21caad854fa9db5306df46baae425eeaf95277916381fc9949029e938f",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_MAINTENANCE_EVIDENCE.json": "c756403b6242fe250b6fc8974b20e03764cf34f5a7024cf372fbddfa7ebec16b",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json": "e72202be42bea069444af8f4894d494a506a7df2c1aa883fedefe2961eab2f55",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_RELATORIO.md": "58309c3cc72823eb54044144baaeb080f2123be78772a3eb480a7794a3468e4c",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json": "7383a69d0be808070cf9660c3c9e52bd6bd697d34a9f98ececda842d146ddf03",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json": "39096732eff97ef387bc6aab7cf75fb7d50e8b4d1b88b5f90112d6a80b10f80b",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md": "2919b3d8cd386df78ed221fcf74de04dd8a66a8b48c909cdaf9978bd6295cdda",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": "3219a1e54e0af1dfd85af1d7b274f72645dc9e4cba87e24bc89a2959190b0103",
+    "roadmap/manifest.json": "f57fa3eefa25202ae4fce3dfe92a486bfb4bf0010769069d1cbe98da88bfce45",
+    "goals/GOAL_003_34_astra_revisao_transversal_critica_e_correcao_de_lacunas.md": "96a799ed668cd87d2d0e628a642108b3ffaed6059fc1d2ab7bb7e6f9c3cc66c2",
+    "tools/orbit/regression.mjs": "9af12b4eb4dc5858772fee5dc369f794d73ab8c3a43cc448442a50347991b56d",
+    "tools/orbit/regression.test.mjs": "a237aaa19d36e59fdb242e901065fad664feaf49782a6a838578d70c9467f81b",
+    "tools/orbit/credential-migration.postgres.test.mjs": "156b7588a259f2c22a71f18dba68eecd101f0bcca3c464aaf18bccc813409750",
+    "tools/orbit/p10-retention.postgres.test.mjs": "07b6bdec56e86ef75c775c08525e16bdf846d1f5027e7555a1ae5117e677e38e",
+    "tools/orbit/p11-loss-recovery.postgres.test.mjs": "434273b01f886d611d4245ccc5c995918fa7c007f2e86f58cf8dfcd72f21c3bc",
+    "forge/app/package-lock.json": "4e98e6a738029c8f44fc67ca9ccae7f28a28f893027feefe148afaf2a6399674",
+    "workspace/app/package-lock.json": "4e98e6a738029c8f44fc67ca9ccae7f28a28f893027feefe148afaf2a6399674",
+    "products/gastro-oceanica/app/package-lock.json": "18f4eeba14575f096ba59cfe53b3bef199040923a5bfe1c1db5aa75093943101",
+    "products/rumo/app/package-lock.json": "58a1c634d7499b7c70458a87c6deffc4c785561146a6f1ba3e3d18526c76fa10"
+  },
+  "environment": {
+    "host": "Node 22.22.1, PostgreSQL 18.7. npm fora do PATH padrão.",
+    "dev": "Node 24.20.0 via NVM, npm 11.19.0, PG 16.2 local. 734 pacotes em 10 s. Sem scripts de instalação. Quatro locks com 842 entradas, declarações raiz/api/web compatíveis. Forge original com marcador pnpm preservado.",
+    "packages": {
+      "libicu74_74.2-1ubuntu3_amd64.deb": "d29c97a21a3e3254731cfac186e4d4e611e5e67d2c9a0430f6acfbd9acaefa2e",
+      "postgresql-16_16.2-1ubuntu4_amd64.deb": "7f25383e8f39ca99f4886b7b2cbb31c62534ac924e3a61da3f0e8e6456091e69",
+      "libxml2_2.9.14+dfsg-1.3ubuntu3_amd64.deb": "8c4efd7abe155df3cf0f9b64d659f2d866215785f8e8c44234fbb341d58cc967",
+      "postgresql-client-16_16.2-1ubuntu4_amd64.deb": "d9f308ba17d9ac027d3a44fd07e5464e3d69407fb609a7d3ecd6e81937e5282d"
+    },
+    "origin": "Ubuntu noble main amd64, InRelease verificado com chave de arquivo Ubuntu, SHA256 do índice e dos pacotes conferidos. Extração privada, sem instalação no host."
+  },
+  "runs": [
+    {
+      "command": "nice -n 15 timeout 90s node --max-old-space-size=420 --test --test-concurrency=1 tools/orbit/regression.test.mjs tools/orbit/integration-gate.test.mjs tools/orbit/diff-analysis.test.mjs tools/orbit/observability.test.mjs",
+      "passed": 87,
+      "failed": 0,
+      "skipped": 0,
+      "ms": 7709.407807
+    },
+    {
+      "command": "env -i PATH=$NODE_BIN:/usr/bin:/bin LANG=C.UTF-8 ORBIT_TEST_PG16_BIN=$DEV/bin ORBIT_TEST_RUNTIME=dev TSX_TSCONFIG_PATH=forge/app/apps/api/tsconfig.json nice -n 16 timeout 85s node --max-old-space-size=384 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 forge/app/apps/api/src/integration-observation-collector.spec.ts forge/app/apps/api/src/infrastructure/interactive-process-resources.spec.ts",
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "ms": 979.074012
+    },
+    {
+      "command": "env -i PATH=$NODE_BIN:/usr/bin:/bin LANG=C.UTF-8 ORBIT_TEST_PG16_BIN=$DEV/bin ORBIT_TEST_RUNTIME=dev TSX_TSCONFIG_PATH=forge/app/apps/api/tsconfig.json nice -n 16 timeout 85s node --max-old-space-size=384 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 tools/orbit/credential-migration.postgres.test.mjs tools/orbit/p10-retention.postgres.test.mjs",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "ms": 3709.316289
+    },
+    {
+      "command": "env -i PATH=$NODE_BIN:/usr/bin:/bin LANG=C.UTF-8 ORBIT_TEST_PG16_BIN=$DEV/bin ORBIT_TEST_RUNTIME=dev TSX_TSCONFIG_PATH=forge/app/apps/api/tsconfig.json nice -n 16 timeout 85s node --max-old-space-size=384 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 tools/orbit/p11-loss-recovery.postgres.test.mjs",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "ms": 825.99826
+    }
+  ],
+  "R05": {
+    "runId": "ac0adda9-065f-4410-8c78-6742d9b89e80",
+    "scope": "O Workspace autorizou e emitiu context.describe (1.381 bytes) e knowledge.search (3.685 bytes) no mesmo run. A busca levou 3.932 ms. Agente, modelo, orçamento, consumo agregado, escopo e cinco eventos OAM correlacionados. Entrega ao modelo sem confirmação e consumo por ferramenta desconhecido."
+  },
+  "R17": {
+    "firstAttempt": "ENOENT no diretório de migrações ausente da cópia. Incluído do mesmo HEAD antes da repetição.",
+    "durableReports": 5,
+    "overload": 1024,
+    "invalid": 3,
+    "unconfirmed": 256,
+    "afterRestartWithoutCheckpoint": "unknown"
+  },
+  "R19": {
+    "notebooks": 4,
+    "preRenameRecovery": true,
+    "concurrentRefused": true,
+    "driftRefused": true,
+    "oamPairs": 20,
+    "initialInterruption": 503,
+    "denials": [
+      401,
+      403
+    ],
+    "nonRootCommandRefused": true,
+    "retries": 2,
+    "secondaryFileRecovered": true,
+    "nonSecretFieldPreserved": true,
+    "originTransportReceipts": 20,
+    "sanitized": true
+  },
+  "R22": {
+    "command": "node tools/orbit/architecture/check-goal-coverage.mjs",
+    "integrated": 22,
+    "subrequirements": 104,
+    "partial": [
+      1,
+      32,
+      42,
+      56,
+      57
+    ],
+    "singleEndToEndProven": true,
+    "goalComplete": false
+  },
+  "criteria": {
+    "MCP e emissão autorizada": {
+      "ids": [
+        "R04",
+        "R05"
+      ],
+      "result": "R04 com 33 fixtures e três hashes atuais. Causa histórica indeterminada. O Workspace autorizou e emitiu context.describe (1.381 bytes) e knowledge.search (3.685 bytes) no mesmo run. A busca levou 3.932 ms. Agente, modelo, orçamento, consumo agregado, escopo e cinco eventos OAM correlacionados. Entrega ao modelo sem confirmação e consumo por ferramenta desconhecido."
+    },
+    "Impacto, revisão e proteção do executor": {
+      "ids": [
+        "R07",
+        "R09",
+        "R11"
+      ],
+      "result": "87/87. P07 cobre PCE, DSR, Validation Engine, OKE e Integration Gate na mesma revisão. O teste atual rejeitou divergências e preservou revisão para ambiguidade, escapes e incerteza de namespace."
+    },
+    "Forge isolado": {
+      "ids": [
+        "R13",
+        "R16",
+        "R17",
+        "R19"
+      ],
+      "result": "17/17 na API e 3/3 em PostgreSQL. Sobreposição sem dupla contagem. Retenção em lotes. Cinco relatórios duráveis e 256 sem confirmação. Após 503, quatro cadernos e 20 pares OAM. Recusas 401/403."
+    },
+    "Cobertura integrada": {
+      "ids": [
+        "R22"
+      ],
+      "result": "22/22 e 104 subrequisitos. 62/67 seções, §§1,32,42,56,57 parciais. R10 continua parcial. Sem prova assistida integral."
+    },
+    "Matriz G33": {
+      "ids": [
+        "T37"
+      ],
+      "result": "Ambiente focal recuperado. Faltam API completa, lint, build e e2e por runtime."
+    },
+    "Cards e autoridade": {
+      "ids": [
+        "T35",
+        "U11",
+        "U14",
+        "N12",
+        "N14"
+      ],
+      "result": "MCP e transporte têm negativas. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial."
+    },
+    "Forge e Core": {
+      "ids": [
+        "N04",
+        "N06",
+        "N09"
+      ],
+      "result": "Ciclo já recusado em Core 506 histórico. P07 cobre impacto, mas faltam decisão de destino e bloqueio contínuo."
+    },
+    "Promoção": {
+      "ids": [
+        "T05",
+        "T36",
+        "T40",
+        "T44",
+        "N16",
+        "N17"
+      ],
+      "result": "Gate local rejeita prova obsoleta. Faltam jornada completa, composição multi-repo e versão observada."
+    },
+    "Reconciliação": {
+      "ids": [
+        "T15"
+      ],
+      "result": "Recuperação OAM e de cadernos não comprova outbox SQL, Git e índice."
+    },
+    "Agentes e fallback": {
+      "ids": [
+        "T27",
+        "T28",
+        "N19",
+        "N21"
+      ],
+      "result": "O run P03 não comprova seleção determinística, ACL da biblioteca ou limites de transferência."
+    }
+  }
+}

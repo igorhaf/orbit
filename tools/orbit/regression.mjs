@@ -12,15 +12,25 @@ const selectableGroups=[...groups,'web','supplemental'];
 const flag=(args,key)=>{const i=args.indexOf(key);return i<0?null:args[i+1];};
 // The workspace lint script invokes npm again with -w. A pnpm shim can
 // re-enter the root script indefinitely, even with suite concurrency 1.
-export function productNpm(path){
+export function productNpm(path,apps=[]){
   for(const dir of path.split(delimiter)){
-    if(!isAbsolute(dir))continue;
+    if(!isAbsolute(dir))throw new Error('Unrecognized npm lookup in relative PATH.');
     const bin=join(dir,'npm');
     if(!existsSync(bin))continue;
     try{
       const cli=realpathSync(bin),root=dirname(dirname(cli));
       const pkg=JSON.parse(readFileSync(join(root,'package.json'),'utf8'));
-      if(pkg.name==='npm'&&pkg.bin?.npm==='bin/npm-cli.js'&&cli===join(root,pkg.bin.npm))return bin;
+      if(pkg.name==='npm'&&pkg.bin?.npm==='bin/npm-cli.js'&&cli===join(root,pkg.bin.npm)){
+        // npm run prepends local and ancestor .bin directories before PATH.
+        for(const app of apps){
+          for(let parent=resolve(app);;parent=dirname(parent)){
+            const local=join(parent,'node_modules','.bin','npm');
+            if(existsSync(local)&&realpathSync(local)!==cli)throw new Error('Shadowed npm');
+            if(parent===dirname(parent))break;
+          }
+        }
+        return bin;
+      }
     }catch{/* Refuse unknown wrappers without executing them. */}
     throw new Error('Unrecognized npm launcher. Use native npm CLI without a pnpm shim.');
   }
@@ -80,7 +90,7 @@ const bootstrap=`const fs=require('node:fs');const {Pool}=require('pg');const {m
 export async function execute(_command,args,{root,config}){
   const plan=regressionPlan(config,args);
   if(!args.includes('--run'))return {schemaVersion:1,operation:'regression-plan',...plan};
-  const scopes=['tools/orbit','packages','orbit.workspace.json','.orbit/orbit.yaml',...plan.runtimes.flatMap(item=>[`${item.app}/apps`,`${item.app}/package.json`,`${item.app}/orbit.shared-lock.json`])];
+  const scopes=['tools/orbit','packages','orbit.workspace.json','.orbit/orbit.yaml',...plan.runtimes.flatMap(item=>[`${item.app}/apps`,`${item.app}/package.json`,`${item.app}/package-lock.json`,`${item.app}/pnpm-lock.yaml`,`${item.app}/orbit.shared-lock.json`])];
   const before=getVerificationSnapshot(root,scopes);
   const directory=mkdtempSync(join(existsSync('/var/tmp')?'/var/tmp':tmpdir(),'orbit-regression-'));
   const logDirectory=join(root,'.orbit/cache/regression',randomUUID());mkdirSync(logDirectory,{recursive:true,mode:0o700});
@@ -133,7 +143,7 @@ export async function execute(_command,args,{root,config}){
     if(plan.groups.includes('supplemental'))for(const runtime of plan.runtimes)await apiSupplemental(runtime);
     if(plan.groups.includes('products')){
       try{
-        const npm=productNpm(env.PATH);
+        const npm=productNpm(env.PATH,plan.runtimes.map(runtime=>join(root,runtime.app)));
         pgBin=realpathSync(process.env.ORBIT_TEST_PG_NATIVE_BIN||execFileSync('pg_config',['--bindir'],{encoding:'utf8',timeout:5000}).trim());
         const version=execFileSync(join(pgBin,'postgres'),['--version'],{encoding:'utf8',timeout:5000}).trim();
         if(!/^postgres \(PostgreSQL\) (?:1[6-9]|[2-9]\d)\./.test(version))throw new Error('PostgreSQL nativo compatível não encontrado.');

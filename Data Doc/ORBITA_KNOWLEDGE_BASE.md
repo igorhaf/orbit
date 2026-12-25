@@ -2608,3 +2608,7 @@ A validação de 104 subrequisitos e 22 passos não fecha o objetivo enquanto §
 ### G33 — limite da regressão final
 
 O runner determinístico executa tooling/core/products serialmente. A suíte tooling depende de PostgreSQL 16 nativo; a máquina observada tem PostgreSQL 18.7 e não tem npm executável. O plano sem `--run` não prova testes. Consultar `GOAL_003_CONSOLIDADO/G33_EVIDENCE.json` antes de reutilizar cobertura.
+
+### G34 consolidado — revisão parcial
+
+Para regressão em DEV, conferir o npm também nos diretórios .bin ancestrais e usar dependências do lock em cópia limpa. PG16 privado validou R16, R17 e R19. [Relatório e condições de retomada](GOAL_003_CONSOLIDADO/G34_RELATORIO.md).

@@ -88287,3 +88287,7 @@ A matriz registra 62/67 seções validadas e cinco parciais (§§1, 32, 42, 56, 
 ## G33 — regressão integrada parcial (25/12/2026)
 
 Bootstrap, roadmap, plano serial, shared check e 25 projeções passaram. Ausência de npm funcional e PostgreSQL 16 impede executar matriz completa; 111 IDs permanecem individualizados no checkpoint, com somente R11/R23 reusados como pass. Sem certificação global ou de produção.
+
+### G34 consolidado — revisão parcial
+
+10/30 critérios com prova delimitada e 20 bloqueados. R22 estático, R10 parcial. [Relatório e condições de retomada](GOAL_003_CONSOLIDADO/G34_RELATORIO.md).

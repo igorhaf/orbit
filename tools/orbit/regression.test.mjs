@@ -17,6 +17,12 @@ test('product regression refuses an absent npm and shadowing shims before launch
   symlinkSync(cli,join(bin,'npm'));
   assert.equal(productNpm(bin),join(bin,'npm'));
   writeFileSync(join(dir,'npm'),'#!/bin/sh\nexec pnpm "$@"\n',{mode:0o700});
+  const app=join(dir,'forge','app'),local=join(dir,'node_modules','.bin');
+  mkdirSync(local,{recursive:true});
+  assert.equal(productNpm(bin,[app]),join(bin,'npm'));
+  symlinkSync(join(dir,'npm'),join(local,'npm'));
+  assert.throws(()=>productNpm(bin,[app]),/Unrecognized/);
+  assert.throws(()=>productNpm('.'+delimiter+bin),/Unrecognized/);
   assert.throws(()=>productNpm(dir+delimiter+bin),/Unrecognized/);
 });
 
@@ -37,6 +43,15 @@ test('product regression records a blocked receipt before database setup on unsu
     assert.equal(receipt.steps.length,1);
     assert.equal(receipt.steps[0].status,'blocked');
     assert.match(receipt.steps[0].reason,/Unrecognized npm/);
+    const app=join(root,'forge/app');
+    mkdirSync(app,{recursive:true});
+    let snapshot=receipt.sourceBefore;
+    for(const lock of ['package-lock.json','pnpm-lock.yaml']){
+      writeFileSync(join(app,lock),'changed');
+      const next=await execute('regression',['--only','products','--run'],{root,config});
+      assert.notEqual(next.sourceBefore,snapshot);
+      snapshot=next.sourceBefore;
+    }
   }finally{process.execPath=oldExecPath;}
 });
 
