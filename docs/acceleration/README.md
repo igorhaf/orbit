@@ -205,3 +205,20 @@ O manifesto versionado do scaffold permanece em `candidate`: o gate valida seu i
 ## Topologia local e extração de produtos
 
 Execute `node tools/orbit/cli.mjs topology` para planejar a partir de HEAD. A CLI exige histórico completo e dependências locais do catálogo. Use `--baseline <sha>` para fixar a geração. Com `--directory ../orbit-g02-<id>`, confere árvores, histórico, refs, locks, contratos e worktrees locais. Acrescente `--apply` para criar uma área privada nova. Um destino existente aciona somente conferência. Em falha, preserve a área parcial para inspeção. O JSON identifica repositórios, branches, caminhos, escopos, commits e reservas. Saída 1 indica divergência. Um campo deployed vazio requer evidência operacional. A publicação remota depende de autorização e destino específico. Consulte o roteiro de G02 em Data Doc/Backup de Documentos/GOAL_003/V4/recibos.
+
+### Inventário incremental de ambientes
+
+`node tools/orbit/cli.mjs reverse-inventory` reconstrói o recorte versionado de runtimes e catálogos, PSR estático, registry de arquitetura, alvos do plano G02 e refs/worktrees no candidato privado. Guarde o JSON como snapshot de trabalho e passe-o na repetição com `--previous <arquivo> --previous-sha256 <sha256>`; o pin verifica integridade do arquivo, não identidade nem autoridade operacional. A chave de cache inclui runtime, HEAD/tree, fontes, contratos, pacotes compartilhados, Node e scanner. O cache cobre somente PSR de fonte: refs locais e observações operacionais são relidas em cada chamada. `delta` distingue entradas adicionadas, alteradas, removidas e reutilizadas.
+
+Observações operacionais só entram por export sanitizado e autorizado, passado em `--observations <arquivo> --sha256 <sha256>`. O contrato `orbit.inventory-observations/1` exige `schema`, `asOf` UTC e `records`; cada registro liga `target`, `repository`, `stage`, `observedAt`, `source`, `identity` e `facts`. Facts aceitos são identidade do registry, revisão montada, revisão/tag/digest de deployment e estado operacional; targets Core aceitam apenas registry e mount. A coleta não consulta host, OAM ou serviço e o pin não comprova emissor. Ausência fica `unknown`, com owner, fonte e condição para nova coleta. O instante padrão identifica o corte Git, não uma observação ao vivo; `--checked-at` permite fixar corte UTC reproduzível. `--fixture-orphan` apenas injeta divergências em memória para verificar o dry-run. Não use `--write` com este comando: ele não possui modo de escrita.
+
+Exemplo read-only, em série:
+
+```bash
+node tools/orbit/cli.mjs reverse-inventory > /tmp/orbita-g03.json
+sha256sum /tmp/orbita-g03.json
+node tools/orbit/cli.mjs reverse-inventory --previous /tmp/orbita-g03.json --previous-sha256 <sha256-do-arquivo>
+node --test --test-concurrency=1 tools/orbit/reverse-inventory.test.mjs
+```
+
+O primeiro JSON é o baseline; na repetição, confira `fingerprint`, `cache`, `delta` e `coverage`. Uma divergência simulada deve produzir somente `plan.changes`/quarentena proposta, com `plan.applied=[]`, `destructiveActions=0` e fontes intactas. Resultados G03 versionados e limitações atuais estão em `Data Doc/GOAL_003_CONSOLIDADO/G03_RELATORIO.md` e `G03_EVIDENCE.json`.

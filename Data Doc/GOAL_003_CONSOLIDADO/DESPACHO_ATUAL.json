@@ -1,19 +1,19 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "G03",
-  "title": "Engenharia reversa determinística de todos os ambientes",
-  "file": "goals/GOAL_003_03_engenharia_reversa_deterministica_de_todos_os_ambientes.md",
-  "model": "GPT-6 Luna",
-  "model_id": "gpt-6-luna",
+  "goal": "P06",
+  "title": "Revisar os grupos de identidade visual",
+  "file": "goals/GOAL_001_P06_retomada.md",
+  "model": "GPT-6.1 Terra",
+  "model_id": "gpt-6.1-terra",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "813a069148f5f5a67e7b4fb62390caa89ee6c1c12f4cd454737aed71b5ee566f",
+  "contract_sha256": "986270a18661907750d2722465c0dd1e8ffe803fdd85243bed3a388328ae11d3",
   "manifest_sha256": "f57fa3eefa25202ae4fce3dfe92a486bfb4bf0010769069d1cbe98da88bfce45",
-  "checkpoint_set_sha256": "489cf990ec7713a0b4576a85d0b659ce5a7bc325e6767bfecdb13d9c4dc6dc26",
+  "checkpoint_set_sha256": "d3c37d5a4d1e10bec03b4672f7b210b90783eeb1279a12899ae213467ebc95d9",
   "checkpoint_before": null,
-  "completed_goal": "P07",
+  "completed_goal": "G03",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
-  "ticket": "46382e904c3ca665fcbc3e9816a52497ab36dcf7b371cc29fd98a4bac392d2d4"
+  "ticket": "3ff283c3e370ab40e5474359874f99721b83c358677cdffb28849a8721c737b0"
 }

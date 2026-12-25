@@ -1,0 +1,142 @@
+{
+  "goal": "G03",
+  "status": "parcial",
+  "model": "GPT-6 Luna",
+  "effort": "High",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+      "environment": "feature/G03; corte main local",
+      "tag": null
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G03_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_INVENTARIO.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G03_EVIDENCE.json"
+  ],
+  "tests": [
+    {"id":"N01","status":"pass","type":"real","evidence":"G03_EVIDENCE.json · inventory.coverage; os 84 fatos sem origem operacional ficam desconhecidos, com escopo e coleta atribuída."},
+    {"id":"N02","status":"pass","type":"real","evidence":"G03_EVIDENCE.json · inventory.steady_repeat e first_delta; fingerprint estável no repeat após delta de fonte, 4 caches reutilizados, zero rescans."},
+    {"id":"N03","status":"pass","type":"fixture","evidence":"G03_EVIDENCE.json · tests[N03]; divergências e artefato órfão geram apenas propostas, sem escrita ou ação destrutiva."}
+  ],
+  "files": [
+    "tools/orbit/reverse-inventory.mjs",
+    "tools/orbit/inventory-observations.mjs",
+    "tools/orbit/reverse-inventory.test.mjs",
+    "tools/orbit/cli.mjs",
+    "workspace/app/apps/web/public/architecture-registry.json",
+    "docs/acceleration/README.md",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/CONCILIACAO.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_RELATORIO.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_INVENTARIO.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_COMO_TESTAR.md"
+  ],
+  "blockers": [
+    {
+      "cause": "Não há export operacional autorizado de OAM/registry nem recibos sanitizados de mount/deployment para os targets externos; 84 fatos permanecem unknown.",
+      "scope": "CONTROL, ACM, mount/release homolog e prod; nenhum acesso ao vivo foi feito.",
+      "resume_condition": "Disponibilizar fonte OAM/registro e recibos autorizados, sanitizados, pinados e com identidade/escopo/horário; reexecutar somente os targets afetados.",
+      "kind": "external",
+      "evidence": "G03_EVIDENCE.json · blockers[0] e G03_INVENTARIO.json · environments/plan.unknowns"
+    },
+    {
+      "cause": "Refs, worktrees e árvores observadas diferem do recorte de extração G02 em alvos report-only; a proveniência de checkout não está completa.",
+      "scope": "Candidatos locais G02 e fontes atuais do monorepo.",
+      "resume_condition": "Revisar divergências e estabelecer refs/worktree-base autorizados antes de qualquer conciliação mutável.",
+      "kind": "local",
+      "evidence": "G03_INVENTARIO.json · plan.changes, environments e evidence"
+    }
+  ],
+  "next": "G04",
+  "branch_release": {
+    "branch": "feature/G03",
+    "base": "main/5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+    "release": null,
+    "note": "Candidato local; sem deploy ou release. Fechamento Git após dispatch.py finish."
+  },
+  "usage": {"type":"unavailable","source":"Medições do provider não expostas; tempo de CLI/teste registrado separadamente em G03_EVIDENCE.json."},
+  "revision": "goal003-consolidado-1",
+  "contract_sha256": "813a069148f5f5a67e7b4fb62390caa89ee6c1c12f4cd454737aed71b5ee566f",
+  "input_fingerprint": "46f75926c0e76e3886362f5550b52d560f91c218a5680804d74b0e668525ce37",
+  "reused_from": [
+    "P04–P07 e P15: mapas/diagramas e provas estáticas versionadas pertinentes; sem repetir auditoria geral.",
+    "P07/R11: validado em 5ae4b6e1; não substitui fontes operacionais.",
+    "G02: plano local aprovado e hashes dos recibos arquivados.",
+    "G03 V4: recibo histórico conferido via índice arquivado; não usado como estado operacional atual."
+  ],
+  "verification": [
+    {
+      "title": "N01 — inventário e tratamento de ausência",
+      "mode": "cli",
+      "location": "Raiz do monorepo; saída integral no terminal e snapshot G03_INVENTARIO.json",
+      "preconditions": ["Node v24.20.0 local", "HEAD e fontes do G02 disponíveis", "nenhum runtime precisa ser iniciado"],
+      "steps": [
+        "Executar: node tools/orbit/cli.mjs reverse-inventory",
+        "Conferir coverage.registrado/targets/refs/worktrees e environmentDiff no JSON.",
+        "Inspecionar plan.unknowns: cada campo ausente precisa apontar owner, source, revision, scope e retry; confirmar operacional.operationalAuthority=false e promotionReady=false."
+      ],
+      "expected": "Cobrir runtimes e alvos definidos; fatos sem fonte ficam unknown, sem inferência operacional.",
+      "observed": "4 runtimes, 18 alvos, 3 escopos ACM, 15 refs e 3 worktrees. 84 fatos ausentes foram mantidos unknown; zero ações autorizadas.",
+      "status": "pass",
+      "evidence": "G03_EVIDENCE.json · inventory.coverage; G03_INVENTARIO.json · environments e plan.unknowns",
+      "criteria": ["N01"]
+    },
+    {
+      "title": "N02 — repeat, fingerprint e cache PSR",
+      "mode": "cli",
+      "location": "Raiz do monorepo; arquivo local de snapshot escolhido pelo operador",
+      "preconditions": ["Conservar o snapshot produzido pelo passo cold", "SHA-256 local disponível", "não alterar fonte entre as duas leituras estáveis"],
+      "steps": [
+        "Executar node tools/orbit/cli.mjs reverse-inventory > /tmp/orbita-g03.json.",
+        "Calcular sha256sum /tmp/orbita-g03.json.",
+        "Executar node tools/orbit/cli.mjs reverse-inventory --previous /tmp/orbita-g03.json --previous-sha256 <sha256>.",
+        "Repetir usando o snapshot mais recente e conferir fingerprint, delta e cache."
+      ],
+      "expected": "Delta real indica somente fontes alteradas; após estabilizar, fingerprint igual, cache PSR reaproveitado e zero rescan.",
+      "observed": "O primeiro repeat detectou o hash fonte diferente do CLI. O repeat subsequente teve fingerprint igual, zero changed inputs, 4 caches reutilizados e 0 rescans.",
+      "status": "pass",
+      "evidence": "G03_EVIDENCE.json · inventory.first_delta e steady_repeat",
+      "criteria": ["N02"]
+    },
+    {
+      "title": "N03 — divergências/artefato sem proprietário em fixture",
+      "mode": "fixture",
+      "location": "Raiz do monorepo; tools/orbit/reverse-inventory.test.mjs",
+      "preconditions": ["Node v24.20.0", "suite serializada", "catálogo de ambiente legível"],
+      "steps": [
+        "Executar node --test --test-concurrency=1 tools/orbit/reverse-inventory.test.mjs.",
+        "Conferir o teste N03: orphan-fixture, port-divergence e artifact-without-owner.",
+        "Confirmar plan.applied vazio, destructiveActions igual a zero e o mesmo SHA do catálogo antes/depois."
+      ],
+      "expected": "O dry-run gera somente relatos/propostas e preserva catálogo e histórico.",
+      "observed": "4/4 testes passaram; a fixture produziu relato de porta e órfão e proposta de quarentena. Catálogo byte a byte preservado; zero ações aplicadas/destrutivas.",
+      "status": "pass",
+      "evidence": "G03_EVIDENCE.json · tests[N03]",
+      "criteria": ["N03"]
+    },
+    {
+      "title": "Verificar visualmente estados desejado/observado/implantado",
+      "mode": "document",
+      "location": "Saída JSON do comando reverse-inventory; UI/OAM de gestão não validada nesta etapa",
+      "preconditions": ["Acesso read-only à raiz do repositório", "nenhuma conexão de serviço"],
+      "steps": ["Conferir lado a lado desired, candidate, facts.mount e facts.deployment por target no snapshot.", "Tratar null/unknown como dado ausente; não atribuir estado ao vivo.", "A comparação visual na UI e leitura autorizada OAM ficam para G27/G29."],
+      "expected": "Separar plano, ref candidata e fatos observados; ausência não é apresentada como deploy atual.",
+      "observed": "Separação está disponível no JSON; nenhuma tela/consulta OAM foi testada.",
+      "status": "pass",
+      "evidence": "G03_INVENTARIO.json · environments; limitação documentada em G03_RELATORIO.md",
+      "criteria": ["N01"]
+    }
+  ],
+  "model_id": "gpt-6-luna",
+  "speed": "Standard"
+}

@@ -25,7 +25,8 @@ if (command === 'help' || command === '--help') {
   preflight --state --observe --actor-bootstrap|--actor-email email  Attach time-bounded OAM source availability; --record persists bounded PSR metrics
   preflight --state --plugin-config           Read persisted plugin overrides without certifying effective registry
   preflight --state --live-plugins            Read authenticated in-memory plugin and installation catalogs using configured test ROOT credentials
-  reverse-inventory [--previous file] [--fixture-orphan]  Build deterministic environment inventory and dry-run delta\n  topology [--baseline ref] [--directory ../orbit-g02-<id> [--apply]]  Plan, verify or prepare local repositories
+  reverse-inventory [--previous file] [--previous-sha256 hash] [--directory ../orbit-g02-<id>] [--observations file --sha256 hash] [--checked-at UTC] [--fixture-orphan]  Build deterministic environment inventory and dry-run delta
+  topology [--baseline ref] [--directory ../orbit-g02-<id> [--apply]]  Plan, verify or prepare local repositories
   planning-map [--write]                Audit or reconcile explicit Workspace–Forge planning mappings
   preflight --state --live-health             Check local HTTP, plugin lifecycle, catalog identity, migration ledger and database isolation
   dsr inspect [--files path,... [--base ref]] [--spec relative.json] [--runtime id] [--observe --actor-bootstrap|--actor-email email] [--live-plugins|--live-health]  Compare desired contracts with PSR
