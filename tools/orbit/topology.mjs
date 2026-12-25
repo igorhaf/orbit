@@ -1,3 +1,4 @@
+import {controlContract} from './control-registry.mjs';
 /** Local candidate only. Run without a directory to inspect the plan. */
 import {execFileSync} from 'node:child_process';
 import {existsSync, mkdirSync, readFileSync, realpathSync, statSync} from 'node:fs';
@@ -119,7 +120,7 @@ export function topology({baseline='HEAD', directory, apply=false}={}) {
   validateTargets(targets);
   const plan = {schema:'orbit.topology/1',baseline:commit,mode:'plan',projects,targets,
     registry:'workspace/app/apps/api/config/environment-catalog.json',
-    control:{repository:'orbit-control',kind:'native',commercial:false,status:'planned',owner:'G11'},
+    control:controlContract(),
     generation:{executor:'forge',interface:'workspace',foundation:'core',ui:'packages/orbit-ui',promotion:'blocked'},
     featureParent:'<component>-dev',featureBranch:'feature/<goal>',
     compatibility:{source:commit,products:products,gate:'catalog+shared-lock+tree',projection:'products/<id>/app -> <id>.git:app'},

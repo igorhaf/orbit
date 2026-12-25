@@ -1,19 +1,19 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "G11",
-  "title": "CONTROL supervisor e BIOS visual independente",
-  "file": "goals/GOAL_003_11_control_supervisor_e_bios_visual_independente.md",
+  "goal": "G12",
+  "title": "GRG: promoção global determinística e incremental",
+  "file": "goals/GOAL_003_12_grg_promocao_global_deterministica_e_incremental.md",
   "model": "GPT-6.2 Sol",
   "model_id": "gpt-6.2-sol",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "9283000f3fbfe8683c311a3d48e73b5d4e77baef7836adfd973213ea53d0435c",
+  "contract_sha256": "358731071347f9a41771fc5f543d3eccad98521ccbae91844419db9264934076",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "fea1282758aab82b475d06f195f22457fa1c950965adab0cbc6fc2fc2105cb0d",
+  "checkpoint_set_sha256": "1530aacbd696cdad3b922a7152999e0f03b0001346b9a83b94343d3957fd0dd6",
   "checkpoint_before": null,
-  "completed_goal": "G10",
+  "completed_goal": "G11",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
-  "ticket": "084b088d220cff7dfa4ae6fe040e0023cab88279c543375ea9364547dc40d573"
+  "ticket": "9ddfd00c1d9311b875fb07411e2881fb83b59869cea465abf504a3b740c3d00a"
 }

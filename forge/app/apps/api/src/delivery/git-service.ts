@@ -11,7 +11,6 @@ import {createVersionManifest,formalTagName,formalVersionTagMessage} from '../gi
 
 type Repository={id:string;project_id:string;relative_path:string;branches:string[];local_path:string};
 type Remote={id:string;repository_id:string;name:string;url:string;credential_id:string|null;default_branch:string|null};
-const name=(input:unknown)=>{if(typeof input!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(input))throw new Error('Remote inválido.');return input};
 const tagName=(input:unknown)=>{if(typeof input!=='string'||input.length>120||!/^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(input)||input.includes('..')||input.includes('//')||input.endsWith('/')||input.endsWith('.')||input.endsWith('.lock'))throw new Error('Tag inválida.');return input};
 const uuid=(input:unknown):input is string=>typeof input==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(input);
 const str=(input:unknown,label:string)=>{if(typeof input!=='string'||!input.trim()||input.length>1000)throw new Error(`${label} inválido.`);return input.trim()};

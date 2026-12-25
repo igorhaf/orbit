@@ -339,7 +339,8 @@ function components(plan, registry, inputs) {
   inputs[path]=fileHash(path);
   const operations = registry.nodes.find(n=>n.id==='control');
   return { ...shared,
-    control:{state:'planned-or-unobserved',source:'G02',repository:plan.control.repository,
+    control:{state:'local-candidate-only',source:'G11',repository:plan.control.repository,
+      candidateHash:plan.control.sourceHash,operationalAuthority:false,stages:plan.control.stages,
       existingAdministration:{id:operations.id,path:operations.path,scope:'workspace-only'},owner:plan.control.owner},
     acm:{state:inputs[path]?'contract-source-observed':'unknown',path,sourceHash:inputs[path],code:codeAt(path),
       intended:plan.acm.candidatePath,owner:plan.acm.owner,authority:'planned',sourceDoesNotProveService:true},

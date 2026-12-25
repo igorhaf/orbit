@@ -14,7 +14,7 @@ export type CardCommitSnapshot={
 };
 
 const clean=(value:unknown,label:string,max=180)=>{
-  if(typeof value!=='string'||!value.trim()||value.length>max||/[\r\n\0\x00-\x1f\x7f]/.test(value))throw new Error(`${label} inválido.`);
+  if(typeof value!=='string'||!value.trim()||value.length>max||Array.from(value).some(character=>{const code=character.charCodeAt(0);return code<32||code===127;}))throw new Error(`${label} inválido.`);
   return value.trim();
 };
 const hash=/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/i;

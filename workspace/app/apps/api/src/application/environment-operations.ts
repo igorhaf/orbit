@@ -29,7 +29,7 @@ export class EnvironmentRequests {
       return this.ports.releases.handle(path, body ? 'POST' : 'GET', user, body, authorization);
     const action = /^\/applications\/([a-z][a-z0-9-]{0,79})\/actions$/.exec(route);
     if (action && body && Object.keys(body).every((key) => key === 'action'))
-      return this.dispatchAction(action[1], body.action);
+      return this.dispatchAction(user, action[1], body.action);
     if (route === '/provision/environments' && body) return this.ports.provisioning.createEnvironment(body);
     if (route === '/provision/workspaces' && !body) return this.ports.provisioning.workspaceGroups(authorization);
     if (route === '/provision/options' && !body) return this.ports.provisioning.provisioningOptions(authorization);
@@ -58,13 +58,14 @@ export class EnvironmentRequests {
     return this.ports.fail('Recurso de rastreio inexistente.', 404);
   }
 
-  private dispatchAction(id: string, action: unknown) {
+  private dispatchAction(user:string, id: string, action: unknown) {
     if (!validAction(action)) return this.ports.fail('Ação inválida.', 400);
+    if(this.ports.host.authorizedAction)return this.ports.host.authorizedAction(user,id,action);
     return this.ports.host.action(id, action);
   }
   async action(user: string, id: string, action: unknown) {
     this.enabled();
     await this.ports.authorize(user, 'environments.manage');
-    return this.dispatchAction(id, action);
+    return this.dispatchAction(user, id, action);
   }
 }

@@ -1,4 +1,5 @@
 import { ConflictException, HttpException, Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
+import {controlSelected, controlStatus, controlAction, controlSummary} from './control-client';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { readFileSync, appendFileSync } from 'node:fs';
@@ -18,6 +19,7 @@ export class PlatformHealthService {
   private hostSample?: { total: number; idle: number };
 
   private async command(executable: string, args: string[], timeout = 10000) {
+    if(controlSelected())throw new ServiceUnavailableException('Autoridade transferida ao CONTROL.');
     return (await execute(executable, args, { timeout, maxBuffer: 1024 * 1024, env: process.env })).stdout;
   }
 
@@ -43,6 +45,20 @@ export class PlatformHealthService {
   }
 
   async overview() {
+    if(controlSelected()){
+      const control=await controlStatus();
+      const applications=readRegistry().applications.map(app=>{
+        const host=control?.available?control.status.environments.find(item=>item.target===app.id):null;
+        const components=host?.processes.map(proc=>({name:proc.unit||app.name,state:proc.state,pid:proc.pid,
+          memoryBytes:proc.rss??0,cpuPercent:0}))??[];
+        return {id:app.id,name:app.name,path:app.path,webUrl:app.webUrl,mode:'control',
+          status:host?.healthy?'running':host?.running===false?'stopped':'unavailable',
+          health:host?.healthy?'CONTROL verificou a saúde do ambiente':'Estado de serviço indisponível ou degradado no CONTROL.',
+          controlsAvailable:Boolean(host?.actions.length && app.nativeReady && !app.monitoringOnly),
+          memoryBytes:components.reduce((total,row)=>total+row.memoryBytes,0),cpuPercent:0,components};
+      });
+      return {host:this.host(),applications,phase:'control',supervisor:controlSummary(control)};
+    }
     if (this.cache && Date.now() - this.cache.at < 2000) return this.cache.value;
     if (this.pending) return this.pending;
     this.pending = this.loadOverview().then(value => { this.cache = { at: Date.now(), value }; return value; }).finally(() => { this.pending = undefined; });
@@ -92,10 +108,19 @@ export class PlatformHealthService {
   }
 
 
-  async action(id: string, action: Action) {
+  async authorizedAction(actor:string,id:string,action:Action){
+    return this.action(id,action,actor);
+  }
+
+  async action(id: string, action: Action, actor?:string) {
     const app = readRegistry().applications.find(a => a.id === id); if (!app) throw new NotFoundException('Aplicação não encontrada');
     if (app.monitoringOnly) throw new ConflictException('Este ambiente está listado para monitoramento; as ações de processo não estão configuradas.');
     if (!app.nativeReady) throw new ConflictException('Migração em andamento: aplicação ainda não liberada.');
+    if(controlSelected()){
+      if(!actor)throw new ConflictException('É necessário identificar o operador do Workspace.');
+      this.cache=undefined;
+      return controlAction(actor,id,action);
+    }
     if (this.locks.has(id)) throw new ConflictException('Outra operação está em andamento nesta aplicação.');
     this.locks.add(id); this.cache = undefined;
     try {

@@ -4,8 +4,8 @@
   "packages": [
     {
       "id": "@orbit/core-source",
-      "version": "1.19.340",
-      "integrity": "95db667bcee6f563ffa1e65291daa4290209f9439321e48d4ea86e084a3dabff",
+      "version": "1.19.341",
+      "integrity": "4365655fe6bf2a4f2026ce2d8563990ae36b24ba8f7ae2ed62a235d64a04eb49",
       "files": {
         "apps/api/dev-watch-core.mjs": "a008ece5c68b377c3beac5f044a2141d9d558f088725e24df1ec56f2638529e1",
         "apps/api/sql/migrations/318_private_service_nonces.sql": "99e6d7c29c919b12a6bcee85bfec36dda5592ae2b9c3c3e555150758496fc167",
@@ -122,7 +122,7 @@
         "apps/api/src/delivery/delivery.integration.spec.ts": "2568e268cdcf1bfa3616ea979935f73df220feec52054aeafc909a0476c61d1d",
         "apps/api/src/delivery/delivery.spec.ts": "7506517bbff0e527c048f2bc749e64b12d2a5347142e726a29c0811263923895",
         "apps/api/src/delivery/executors.ts": "eb391726e39c28e94f8472d8cc45cc50d1e5f27ccd675c75f13195f3fccdb28d",
-        "apps/api/src/delivery/git-service.ts": "5be315b6baea9979b5578a34e8ea5e31377d4a890d309d24d15a27e6ba026ebb",
+        "apps/api/src/delivery/git-service.ts": "183f6ff496c13953fedba212a5616d656df5fbeeae455eab1e181e79a2e065d4",
         "apps/api/src/delivery/handlers.ts": "0ce60525a192ba8a40d62dbb9befd808050bfa60ecde5695a66c229ca11e7d03",
         "apps/api/src/delivery/management.ts": "7808a3315266239b136613315e74b5db04587468e8db90ff7fa5f8a94baf787a",
         "apps/api/src/delivery/runner.ts": "8d77a9b91c96d50e9ee4ff8de0d977e606b84ee28969e981785d1bdf45e482d4",
@@ -280,7 +280,7 @@
         "apps/api/src/git/rules.spec.ts": "ee5d5ff00d61eba40d9f3bf4423c368a77921792d564349232e60eb27967a39e",
         "apps/api/src/git/rules.ts": "778878dcb28a5cc4dce82d6a61ee99d3e59a44245a5ec87dad512b80f4d70851",
         "apps/api/src/git/versioning.spec.ts": "afe7c5a38cb823cd5e795f3247faa9c9a8afe18a1ae35aa28fdf4769569b1426",
-        "apps/api/src/git/versioning.ts": "c9428fb410073d97a2898f5bfb3a3ae60ed6d42b8faf9470dd4a200e6405e707",
+        "apps/api/src/git/versioning.ts": "ac96b359336e3d23c402cdddecdfa4dd1cef2fa28a5ab16a4c601fa57e6c22b3",
         "apps/api/src/git/workflow.spec.ts": "6941a1aac3f795d77500fb4387d4b41faed96541cd43be04cb18553564d3e590",
         "apps/api/src/github/github.client.ts": "1df0c64b59a4c46938e5332a98702c6801f48af2192cedbaf4bd037439da4f2f",
         "apps/api/src/github/github.plugin.ts": "ae8406894b5aca4b67a6a02222577c172c3e166ca8c5b00928489afc85e25639",

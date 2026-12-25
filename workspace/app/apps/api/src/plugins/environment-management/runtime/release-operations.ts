@@ -1,5 +1,6 @@
 import {inventoryHeaders} from '../../../access/environment-inventory-auth';
 import { HttpException, Injectable } from '@nestjs/common';
+import {controlSelected,controlStatus,controlSummary} from './control-client';
 import { execFile, spawn } from 'node:child_process';
 import { appendFileSync, statSync } from 'node:fs';
 import { mkdir, open, readFile, readdir, realpath, rename, stat, unlink, writeFile } from 'node:fs/promises';
@@ -43,7 +44,9 @@ async function json(path: string): Promise<unknown> {
 
 @Injectable()
 export class ReleaseOperationsService {
-  readonly capabilities = releaseOperationsCapabilities;
+  get capabilities(){
+    return controlSelected()?{...releaseOperationsCapabilities,publication:false,nativePromotion:false}:releaseOperationsCapabilities;
+  }
   private readonly activeReleases = new Set<string>();
 
   private async catalog(): Promise<Array<Item & { id: string }>> {
@@ -142,7 +145,7 @@ export class ReleaseOperationsService {
     } catch { return { error: 'Não foi possível consultar a API do ambiente.' }; }
   }
 
-  private async environment(value: Item & { id: string }): Promise<Item> {
+  private async environment(value: Item & { id: string },control:Awaited<ReturnType<typeof controlStatus>>=null): Promise<Item> {
     const path = typeof value.path === 'string' ? resolve(value.path) : '';
     const id = releaseId(value.id);
     const result: Item = {
@@ -217,10 +220,21 @@ export class ReleaseOperationsService {
     const components = configured.length ? configured : ['api', 'web'].map(kind => ({
       kind, unit: `native-${value.id}-${kind}.service`,
     }));
-    result.services = (await Promise.all(components.map(component => this.component(
-      component.unit,
-      component.kind === 'api' ? value.apiUrl : component.kind === 'web' ? value.webUrl : undefined,
-    )))).filter(Boolean);
+    if(controlSelected()){
+      result.protected=true;
+      const host=control?.available?control.status.environments.find(row=>row.target===value.id):null;
+      result.services=host?.processes.map(proc=>({name:proc.unit||value.id,state:proc.state,
+        health:host.healthy?'healthy':host.running?'unhealthy':'unknown',runtime:'control'}))??[];
+      result.processManagementAvailable=Boolean(result.processManagementAvailable && host?.actions.length);
+      if(host?.running===false && Array.isArray(result.services) && !result.services.length)
+        result.services=[{name:value.id,state:'inactive',health:'unknown',runtime:'control'}];
+      result.reason=control?.available?'Processos sob responsabilidade do CONTROL.':'CONTROL indisponível. Ações de processo bloqueadas.';
+    }else{
+      result.services = (await Promise.all(components.map(component => this.component(
+        component.unit,
+        component.kind === 'api' ? value.apiUrl : component.kind === 'web' ? value.webUrl : undefined,
+      )))).filter(Boolean);
+    }
     if (id === 'prod') {
       try {
         const installed = object(await json(join(historyRoot, 'installed/prod.json')));
@@ -313,6 +327,7 @@ export class ReleaseOperationsService {
 
     if (core && targetCore && core.pluginApiVersion !== targetCore.pluginApiVersion) blockers.push('Forge e Workspace declaram APIs de plugin incompatíveis.');
 
+    if(controlSelected())blockers.push('Publicação exige autorização global e transição pelo CONTROL.');
     const plan = {
       id: randomUUID(), target: 'prod', source: 'dev', actor: identifier(actor) || 'local-control',
       createdAt: new Date().toISOString(), sourceHead, targetHead, sourceBranch, targetBranch, dirty, core, targetCore,
@@ -469,11 +484,14 @@ export class ReleaseOperationsService {
         return;
       }
 
+      if(controlSelected())throw Object.assign(new Error('CONTROL selecionado. Publicação local bloqueada.'),{blocked:true});
       // The production path is already workspace/app in this checkout. Restart only the exact two approved units.
       await this.pipelineEvent(job, 'Reiniciando a API allowlisted do Workspace.', 'restart');
       published = true;
+      if(controlSelected())throw Object.assign(new Error('Transferência ao CONTROL em curso.'),{blocked:true});
       await this.runCommand(job, 'systemctl --user restart native-orbit-api.service', 'systemctl', ['--user', 'restart', 'native-orbit-api.service'], orbitRoot, 90_000);
       await this.pipelineEvent(job, 'Reiniciando o frontend allowlisted do Workspace.', 'restart');
+      if(controlSelected())throw Object.assign(new Error('Transferência ao CONTROL em curso.'),{blocked:true});
       await this.runCommand(job, 'systemctl --user restart native-orbit-web.service', 'systemctl', ['--user', 'restart', 'native-orbit-web.service'], orbitRoot, 90_000);
 
       await this.pipelineEvent(job, 'Aguardando saúde da API e do frontend do Workspace.', 'verify');
@@ -550,10 +568,11 @@ export class ReleaseOperationsService {
     if (method === 'GET' && route === '/health') return { status: 'ok', runtime: 'native', capabilities: this.capabilities };
     if (method === 'GET' && route === '/capabilities') return this.capabilities;
     if (method === 'GET' && route === '/environments') {
+      const control=await controlStatus();
       let environments: Item[];
-      try { environments = await Promise.all((await this.catalog()).map(item => this.environment(item))); }
+      try { environments = await Promise.all((await this.catalog()).map(item => this.environment(item,control))); }
       catch { throw new HttpException('Catálogo de ambientes indisponível.', 503); }
-      return { environments, jobs: await this.jobs(), capabilities: this.capabilities };
+      return { environments, jobs: await this.jobs(), capabilities: this.capabilities, supervisor:controlSummary(control) };
     }
     if (method === 'GET' && route === '/jobs') return { jobs: await this.jobs(), capabilities: this.capabilities };
     const match = /^\/jobs\/([a-f0-9-]{36})(\/log)?$/i.exec(route);
@@ -581,6 +600,8 @@ export class ReleaseOperationsService {
         throw new HttpException('A pipeline permitida é Forge → Workspace (prod), com operação check ou update.', 400);
       }
       const operation = body.operation as 'check' | 'update';
+      if(operation==='update' && controlSelected())
+        throw new HttpException('A publicação via CONTROL aguarda autorização global.',409);
       const plan = operation === 'update' ? await this.savedPlan(body.planId) : await this.plan('prod', actor || '');
       if (plan.target !== 'prod') throw new HttpException('O plano não corresponde ao destino Workspace.', 409);
       if (operation === 'update' && (plan.ready !== true || !Array.isArray(plan.blockers) || plan.blockers.length)) {

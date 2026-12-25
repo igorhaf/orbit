@@ -13,7 +13,7 @@ export interface EnvironmentPorts {
   enabled(): boolean;
   authorize(user: string, permission: 'environments.read' | 'environments.manage'): Promise<unknown>;
   fail(message: string, status: number): never;
-  host: { overview(): Promise<unknown>; action(id: string, action: EnvironmentAction): Promise<unknown> };
+  host: { overview(): Promise<unknown>; authorizedAction?(actor:string,id:string,action:EnvironmentAction):Promise<unknown>; action(id: string, action: EnvironmentAction): Promise<unknown> };
   rag: { overview(): Promise<unknown>; aiEconomy(days: number): Promise<unknown> };
   releases: {
     handle(

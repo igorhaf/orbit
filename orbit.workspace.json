@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.340",
+      "version": "1.19.341",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",

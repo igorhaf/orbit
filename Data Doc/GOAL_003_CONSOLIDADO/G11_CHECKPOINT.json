@@ -1,0 +1,175 @@
+{
+  "goal": "G11",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "High",
+  "speed": "Standard",
+  "revision": "goal003-consolidado-1",
+  "contract_sha256": "9283000f3fbfe8683c311a3d48e73b5d4e77baef7836adfd973213ea53d0435c",
+  "status": "validado",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "d7e69d6c13858864ca546e745ee11d72d9345dc6",
+      "environment": "main · DEV isolado"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G11_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G11_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G10_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "T07",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G11_EVIDENCE.json",
+      "reason": "Com Forge e Workspace descartáveis parados, a BIOS autenticada e a API responderam. A recuperação funcionou. A falha induzida compensou a operação com o hash anterior."
+    },
+    {
+      "id": "T08",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G11_EVIDENCE.json",
+      "reason": "As duas prévias recusaram escrita. O bootstrap externo verificou duas assinaturas e restaurou a versão saudável após falha. Autoridade real desativada."
+    },
+    {
+      "id": "T09",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G11_EVIDENCE.json",
+      "reason": "A confirmação da página gerou uma chamada, PID diferente e recibo done comum à BIOS e ao Workspace. API offline devolveu 503 com zero mutações nativas."
+    }
+  ],
+  "files": [
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G11_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G11_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G11_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G11_RELATORIO.md",
+    "Data Doc/PROGRESS.md",
+    "docs/acceleration/README.md",
+    "docs/acceleration/control.md",
+    "forge/app/apps/api/src/delivery/git-service.ts",
+    "forge/app/apps/api/src/git/versioning.ts",
+    "forge/app/orbit.shared-lock.json",
+    "orbit.workspace.json",
+    "packages/orbit-core/package.json",
+    "packages/orbit-core/scaffold/product-manifest.json",
+    "packages/orbit-core/src/delivery/git-service.ts",
+    "packages/orbit-core/src/git/versioning.ts",
+    "products/gastro-oceanica/app/apps/api/src/delivery/git-service.ts",
+    "products/gastro-oceanica/app/apps/api/src/git/versioning.ts",
+    "products/gastro-oceanica/app/orbit.shared-lock.json",
+    "products/rumo/app/apps/api/src/delivery/git-service.ts",
+    "products/rumo/app/apps/api/src/git/versioning.ts",
+    "products/rumo/app/orbit.shared-lock.json",
+    "tools/orbit/architecture/component-metadata.mjs",
+    "tools/orbit/control-candidate.mjs",
+    "tools/orbit/control-integration.test.mjs",
+    "tools/orbit/control-registry.mjs",
+    "tools/orbit/control-workspace-view.mjs",
+    "tools/orbit/control/candidate.json",
+    "tools/orbit/control/orbit-control.patch",
+    "tools/orbit/reverse-inventory.mjs",
+    "tools/orbit/topology.mjs",
+    "workspace/app/apps/api/src/application/environment-operations.ts",
+    "workspace/app/apps/api/src/delivery/git-service.ts",
+    "workspace/app/apps/api/src/git/versioning.ts",
+    "workspace/app/apps/api/src/plugins/environment-management/runtime/control-client.ts",
+    "workspace/app/apps/api/src/plugins/environment-management/runtime/host-monitor.ts",
+    "workspace/app/apps/api/src/plugins/environment-management/runtime/release-operations.ts",
+    "workspace/app/apps/api/src/ports/environment-operations.ts",
+    "workspace/app/apps/web/plugins/environment-management/EnvironmentsPage.tsx",
+    "workspace/app/apps/web/public/architecture-registry.json",
+    "workspace/app/orbit.shared-lock.json"
+  ],
+  "blockers": [],
+  "next": "G12",
+  "branch_release": {
+    "branch": "feature/G11",
+    "base": "d7e69d6c13858864ca546e745ee11d72d9345dc6",
+    "release": null,
+    "note": "Candidato DEV. orbit-control local em control-dev, sem remoto. Recuperar SHA do monorepo por git log -1 sobre o checkpoint e conferir a fonte independente por candidate.json."
+  },
+  "input_fingerprint": "41c20d0afc0213b1f0d574fd82681ab63e04bc7ea2dc5107d87e98716cd8a9d2",
+  "reused_from": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G10_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json"
+  ],
+  "verification": [
+    {
+      "title": "T07 · Recuperar processos com ambos os hosts indisponíveis",
+      "location": "node tools/orbit/control-candidate.mjs test",
+      "mode": "cli",
+      "preconditions": [
+        "Checkout DEV limpo, Linux, Git e Node 22.22. Dependências locais do Workspace instaladas. Portas efêmeras e diretório temporário privado disponíveis. Executar os ensaios em série."
+      ],
+      "steps": [
+        "Executar o comando e verificar os casos T07 no TAP.",
+        "Conferir hosts, api e bios com os dois filhos HTTP parados. Conferir a ação de recuperação pela BIOS e a saúde posterior.",
+        "Conferir a rejeição de repetição divergente, origem indevida, geração vencida e trava ocupada. Comparar os hashes após compensação e revisar o teste de retomada."
+      ],
+      "expected": "BIOS e API independentes. Somente ações válidas recuperam os filhos. Compensação restaura a imagem saudável e o histórico identifica a falha.",
+      "observed": "Com Forge e Workspace descartáveis parados, a BIOS autenticada e a API responderam. A recuperação funcionou. A falha induzida compensou a operação com o hash anterior.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G11_EVIDENCE.json",
+      "criteria": [
+        "T07"
+      ]
+    },
+    {
+      "title": "T08 · Restringir candidatos e restaurar o supervisor externo",
+      "location": "node tools/orbit/control-candidate.mjs test",
+      "mode": "cli",
+      "preconditions": [
+        "Checkout DEV limpo, Linux, Git e Node 22.22. Dependências locais do Workspace instaladas. Portas efêmeras e diretório temporário privado disponíveis. Executar os ensaios em série."
+      ],
+      "steps": [
+        "Usar a mesma execução de T07 e localizar os casos T08.",
+        "Conferir as duas prévias, a autoridade, a recusa de mutações e a ausência de conexão administrativa.",
+        "Verificar o ensaio do bootstrap externo, as duas aprovações e o retorno à versão anterior após a falha de saúde."
+      ],
+      "expected": "DEV e HOMOLOG ficam em leitura sintética. O bootstrap restaura o supervisor validado. Ações de host permanecem bloqueadas.",
+      "observed": "As duas prévias recusaram escrita. O bootstrap externo verificou duas assinaturas e restaurou a versão saudável após falha. Autoridade real desativada.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G11_EVIDENCE.json",
+      "criteria": [
+        "T08"
+      ]
+    },
+    {
+      "title": "T09 · Reiniciar pelo Workspace e conferir a BIOS",
+      "location": "node --test --test-concurrency=1 tools/orbit/control-integration.test.mjs",
+      "mode": "cli",
+      "preconditions": [
+        "Checkout DEV limpo, Linux, Git e Node 22.22. Dependências locais do Workspace instaladas. Portas efêmeras e diretório temporário privado disponíveis. Executar os ensaios em série."
+      ],
+      "steps": [
+        "Executar na raiz. A integração usa a tela /environments e autorização de ensaio.",
+        "Conferir no TAP uma submissão, mudança do PID e o mesmo operationId no histórico e no recibo.",
+        "Conferir o resultado offline após encerrar a API e a ausência de mutações no host. Para inspeção visual usar docs/acceleration/control.md em DEV isolado."
+      ],
+      "expected": "Uma confirmação dispara um reinício descartável por CONTROL. Ambos os históricos concordam. A indisponibilidade bloqueia o gerenciamento.",
+      "observed": "A confirmação da página gerou uma chamada, PID diferente e recibo done comum à BIOS e ao Workspace. API offline devolveu 503 com zero mutações nativas.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G11_EVIDENCE.json",
+      "criteria": [
+        "T09"
+      ]
+    }
+  ],
+  "usage": {
+    "type": "unavailable",
+    "source": "Sem recibo do provedor. Tempos e memória dos ensaios disponíveis no JSON."
+  }
+}

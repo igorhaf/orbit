@@ -11,7 +11,12 @@ import type { User } from '@/lib/api-contract';
 type Service={name:string;state:string;health:string;runtime?:string;subState?:string;startedAt?:string};
 type Environment={id:string;processApplicationId?:string;name:string;upstream?:string;protected:boolean;monitoringOnly?:boolean;processManagementAvailable?:boolean;reason?:string;branch:string;head?:string;dirty?:boolean;port:number;error?:string;runtime?:{core:{version:string;pluginApiVersion:number}|null;pendingBootstrap?:boolean;compatibilityGeneratedAt?:string;pluginInventorySource?:'live'|'snapshot';pluginInventoryError?:string;plugins?:Array<{id:string;name:string;version:string;parentPlugin:string|null;enabled:boolean|null;dependencies:string[]}>};installed?:{installedAt:string;sourceHead:string}|null;services?:Service[]};
 type Job={id:string;target:string;operation:string;status:string;createdAt:string;updatedAt:string};
-type State={environments:Environment[];jobs:Job[]};
+type Supervisor={
+ state:'legacy'|'offline'|'laboratory'|'prod';url?:string;stages:string[];
+ refs?:{branch:string;status:string;commit?:string}[];
+ recent?:{id:string;target:string;type:string;action:string;at:string}[];
+};
+type State={environments:Environment[];jobs:Job[];supervisor?:Supervisor};
 function serviceStarting(service:Service){const startedAt=service.startedAt?Date.parse(service.startedAt):Number.NaN;return service.state==='active'&&service.health==='unhealthy'&&Number.isFinite(startedAt)&&Date.now()-startedAt<60_000;}
 function environmentHealth(env:Environment){
  if(env.error)return {label:'Falha de leitura',tone:'red' as const};
@@ -41,7 +46,8 @@ export default function EnvironmentsPage(){
  const refresh=useCallback(async()=>{const data=await api<State>('/environment-management');setState(data);setInventoryUpdatedAt(new Date().toISOString());setError('');return data},[]);
  useEffect(()=>{if(!canRead)return;let active=true,inFlight=false;const load=async()=>{if(inFlight)return;inFlight=true;try{const data=await api<State>('/environment-management');if(active)setState(data)}catch(cause){if(active)setError((cause as Error).message)}finally{inFlight=false}};void load();const timer=window.setInterval(()=>void load(),5000);return()=>{active=false;clearInterval(timer)}},[canRead]);
  async function validate(env:Environment){setBusy(env.id);setError('');try{await send('/environment-management/jobs','POST',{target:env.id,operation:'check'});await refresh()}catch(cause){setError((cause as Error).message)}finally{setBusy('')}}
- async function processAction(env:Environment,action:'start'|'stop'|'restart'){setBusy(env.id);setError('');try{await send(`/environment-management/applications/${encodeURIComponent(env.processApplicationId||env.id)}/actions`,'POST',{action});await refresh()}catch(cause){setError((cause as Error).message)}finally{setBusy('')}}
+ const [receipt,setReceipt]=useState('');
+ async function processAction(env:Environment,action:'start'|'stop'|'restart'){setBusy(env.id);setError('');setReceipt('');try{const result=await send<{operationId?:string}>(`/environment-management/applications/${encodeURIComponent(env.processApplicationId||env.id)}/actions`,'POST',{action});if(result?.operationId)setReceipt(result.operationId);await refresh()}catch(cause){setError((cause as Error).message)}finally{setBusy('')}}
  const healthyCount=state.environments.filter(env=>environmentHealth(env).tone==='green').length;
  const attentionCount=state.environments.filter(env=>['amber','red'].includes(environmentHealth(env).tone)).length;
  const runningCount=state.jobs.filter(job=>!['success','failed','blocked','interrupted','recovery_required','recovered'].includes(job.status)).length;
@@ -50,6 +56,22 @@ export default function EnvironmentsPage(){
   <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="max-w-3xl text-sm text-[#626f86]">Estado, compatibilidade e operações do ciclo de vida em um só lugar. Os dados e as configurações continuam isolados por ambiente.</p>{inventoryUpdatedAt&&<p role="status" className="mt-1 text-xs text-[#626f86]">Inventários consultados às {new Date(inventoryUpdatedAt).toLocaleTimeString('pt-BR')} · {inventoryPendingCount} pendentes</p>}</div><div className="flex flex-wrap gap-2"><a href="/release-pipeline" className={`${button} !bg-[#44546f]`}>Pipeline Forge → Produção</a><button className={`${button} !bg-[#44546f]`} disabled={Boolean(busy)} onClick={()=>{setBusy('refresh');void refresh().catch(cause=>setError((cause as Error).message)).finally(()=>setBusy(''))}}><RefreshCw size={15} className="mr-2 inline"/>{busy==='refresh'?'Consultando inventários…':'Atualizar inventários'}</button></div></div>
   {error&&<p role="alert" className="rounded-lg bg-[#ffebe6] p-4 text-[#ae2a19]">{error}</p>}
   {!availability.ready?<p>Carregando permissões…</p>:!canRead?<p className={panel}>A gestão de ambientes não está disponível para seu perfil nesta instância.</p>:<>
+   {state.supervisor&&<section className={panel+' space-y-3'} aria-label="Supervisor operacional">
+    <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-base font-semibold">Supervisor CONTROL</h2>
+     {state.supervisor.url&&<a className={button} href={state.supervisor.url} target="_blank" rel="noreferrer">Abrir BIOS <ExternalLink size={15}/></a>}</div>
+    {state.supervisor.state==='offline'?<p role="alert" className="rounded-lg bg-[#ffebe6] p-3 text-[#ae2a19]">Control API indisponível. Ações de processo bloqueadas.</p>:
+     <p className="text-sm text-[#44546f]">{state.supervisor.state==='legacy'?'Administração atual do Workspace ativa. A transferência para CONTROL aguarda homologação.':
+      state.supervisor.state==='laboratory'?'Ensaio local com processos descartáveis.':'CONTROL PROD supervisiona os processos.'}</p>}
+    <div className="flex flex-wrap gap-3">{state.supervisor.stages.map(ref=>{
+      const entry=state.supervisor?.refs?.find(item=>item.branch===ref);
+      return <span className="min-w-0 break-words rounded-md bg-[#f1f3f5] px-3 py-2 text-sm" key={ref}>
+       <strong>{ref==='control'?'PROD':ref==='control-dev'?'DEV':'HOMOLOG'}</strong> · {ref} · {ref==='control'?
+        state.supervisor?.state==='prod'?'Supervisor efetivo':'Ativação pendente':'Candidato isolado'} {entry?.commit?.slice(0,12)}</span>})}</div>
+    {receipt&&<p role="status" className="break-all text-sm text-[#216e4e]">Operação confirmada pelo CONTROL · {receipt}</p>}
+    {Boolean(state.supervisor.recent?.length)&&<details><summary className="cursor-pointer py-3 text-sm font-semibold">Histórico do supervisor</summary>
+     <ul className="space-y-2 text-sm">{state.supervisor.recent?.map(entry=><li key={entry.id+entry.type} className="break-all">
+      {entry.target} · {entry.action} · {entry.type} · {entry.id}</li>)}</ul></details>}
+   </section>}
    <section aria-label="Resumo dos ambientes" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"><Summary label="Ambientes" value={state.environments.length} detail="No catálogo do Workspace"/><Summary label="Saudáveis" value={healthyCount} detail="Todos os serviços verificados" tone={healthyCount?'green':'neutral'}/><Summary label="Precisam de atenção" value={attentionCount} detail="Serviços parados, falhas ou estados parciais" tone={attentionCount?'amber':'neutral'}/><Summary label="Operações em andamento" value={runningCount} detail="Atualizado automaticamente" tone={runningCount?'amber':'neutral'}/></section>
    <section aria-labelledby="environment-list-title" className="space-y-3"><div className="flex flex-wrap items-center justify-between gap-2"><div><h2 id="environment-list-title" className="text-lg font-bold">Ambientes cadastrados</h2><p className="text-sm text-[#626f86]">Acompanhe saúde, versão e ações de cada ambiente no mesmo cartão.</p></div><span className="flex items-center gap-2 text-xs text-[#626f86]"><Activity size={15}/>Atualização a cada 5 segundos</span></div>
     <div className="grid gap-4 xl:grid-cols-2">{state.environments.map(env=>{const health=environmentHealth(env),upstreamName=state.environments.find(item=>item.id===env.upstream)?.name||env.upstream,pluginCount=env.runtime?.plugins?.length,serviceRunning=env.services?.some(service=>service.state==='active')||false;return <article key={env.id} className={`${panel} flex min-w-0 flex-col gap-4`}>

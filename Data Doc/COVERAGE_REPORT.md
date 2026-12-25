@@ -88336,3 +88336,7 @@ T15 e T18 validados em DEV isolado. A recuperação manteve um Card, um commit e
 ## G10 · Baseline, SEE e autoevolução isolada
 
 T03, T04 e T06 passaram em DEV isolado. A geração estável verificou quatro consumidores e o mesmo artefato chegou aos dois destinos de laboratório. O sincronizador preservou o trabalho concorrente. Três falhas e uma interrupção recuperaram a versão saudável. T03 verificou a geração isolada, T04 preservou as edições e T06 comprovou a recuperação. A versão de serviço requer evidência atual e autorização global. [Relatório](GOAL_003_CONSOLIDADO/G10_RELATORIO.md) · [Checkpoint](GOAL_003_CONSOLIDADO/G10_CHECKPOINT.json) · [Roteiro](GOAL_003_CONSOLIDADO/G10_COMO_TESTAR.md) · [Evidência](GOAL_003_CONSOLIDADO/G10_EVIDENCE.json)
+
+## G11 · CONTROL supervisor e BIOS visual independente
+
+A BIOS recuperou Forge e Workspace descartáveis com ambos fora do ar. DEV e HOMOLOG ficaram sem autoridade. A tela Ambientes e a BIOS exibiram o mesmo recibo de reinício. T07, T08 e T09 passaram em 11 casos com processos filhos e HTTP local. Inspeção visual pelo operador descrita no manual. [Relatório](GOAL_003_CONSOLIDADO/G11_RELATORIO.md) · [Checkpoint](GOAL_003_CONSOLIDADO/G11_CHECKPOINT.json) · [Roteiro](GOAL_003_CONSOLIDADO/G11_COMO_TESTAR.md) · [Recibos](GOAL_003_CONSOLIDADO/G11_EVIDENCE.json)

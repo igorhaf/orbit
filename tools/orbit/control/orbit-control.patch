@@ -1,0 +1,1402 @@
+diff --git a/README.md b/README.md
+new file mode 100644
+index 0000000..ffb8bf3
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,38 @@
++# Órbita CONTROL
++
++Candidato nativo de G11. Node 22.22 para Linux com SQLite nativo. A BIOS atende em loopback e usa login HTTP Basic com papel e chave individual. As ações passam pelo mesmo contrato que o Workspace.
++
++## Verificação privada
++
++Execute em série a partir do repositório de desenvolvimento.
++
++```sh
++node --test --test-concurrency=1 control.test.mjs
++node service.mjs laboratory
++```
++
++Abra o endereço `endpoint` registrado no terminal. Use o usuário `operator` ou `observer` e apenas o respectivo valor do arquivo privado indicado em `access`. O campo `link` aponta a uma segunda credencial privada, restrita ao Workspace descartável. Encerre o teste com Ctrl+C para fechar as sondas e remover a área temporária. Nunca inclua essas credenciais na URL, em logs ou em commits.
++
++As prévias `node service.mjs dev` e `node service.mjs homolog` têm somente leitura sintética. O laboratório cria filhos locais de teste sob demanda, com IPC privado, portas efêmeras e ambiente mínimo. O ID identifica sempre um alvo do catálogo. A única expansão da imagem de laboratório é fixa em Forge. O processo ACM permite verificar supervisão e disponibilidade. O conhecimento de identidade, modelos, quotas e integrações depende do contrato de G18.
++
++## Supervisor estável
++
++O bootstrap externo é a única entrada de inicialização do host aprovado. A unidade declarativa mantém o serviço separado do Forge, Workspace e de bancos de produto. O operador da máquina provisiona contas distintas, armazenamento privado, os dois pinos públicos de aprovação, política e imagens imutáveis. A raiz de confiança está fora das imagens, sob controle do host. Cada aprovação assina os mesmos bytes JSON de body, ordenados como no recibo. A sequência deve crescer, o predecessor deve ser a geração boa e a imagem testada deve ter o mesmo SHA-256. Cabe ao operador provisionar a release protegida, com arquivos mínimos listados em bootstrap.mjs. O candidato local tem zero concessões reais.
++
++O bootstrap confiável aceita install com digest aprovado, start, stop e restore. A autoridade externa executa essas funções com trava persistente. O processo interno recebe uma referência verificada e só entra pelo caminho fixado do serviço independente. A operação de instalação troca um ponteiro e verifica prontidão. Em falha, o host relança e verifica o último artefato assinado funcional. O caminho de recuperação precisa existir em disco antes de instalar. Atualizações do bootstrap têm cadeia de autorização própria. Não substitua o bootstrap pelo recebido junto de uma versão candidata.
++
++O perfil verificado de host fixa uid, stage prod, port e targets por identificador. Cada alvo declara commit, version, artifact, tag, release e baseline. A política protege a observação do slot instalado e os recibos externos. Os IDs são os nomes nativos do catálogo. Os arquivos das autoridades pertencem ao host de lançamento, fora do alcance da conta de operação. Os comandos de processo usam o gerenciador nativo com unidades já conhecidas. O host deve separar a conta de serviço dos processos candidatos e restringir a rede ao loopback. Ações de implantação, promoção e sincronização exigem um recibo protegido de G12, amarrado a uma única operação, predecessora e imagem de homologação. Lacunas bloqueiam a troca.
++
++## Contrato local
++
++- GET /v1/status retorna matriz, serviços, origem conhecida, imagens, recursos, conexões e últimos eventos.
++- POST /v1/operations recebe somente id UUID v4, target, action, baseline SHA-256, dryRun e confirm. Requer JSON, cabeçalho X-Orbit-Control de valor 1 e autorização. Chaves diferentes têm papéis operator, observer e workspace. A interface solicita confirmação para ações sensíveis. A origem muda apenas com saúde observada. O papel Workspace só delega o ciclo de vida após verificação de permissão no host.
++- GET /v1/operations/<id> consulta o resultado idempotente. Reutilizar um ID com outro corpo resulta em conflito. Falhas e compensações têm recibo próprio.
++- O armazenamento SQLite usa transações imediatas, trava por alvo e eventos com digests encadeados. Um supervisor estável recupera transições administrativas pendentes antes de receber novas escritas. Um supervisor sem prova de saúde exige conciliação.
++- O laboratório não carrega autoridades reais. Toda aprovação local e todo artefato de teste pertencem ao ensaio. A integração nativa efetiva exige homologação e aprovação do operador em etapa própria.
++
++## Conciliação, disponibilidade e escopo
++
++O bootstrap mantém o ponteiro confiável, a sequência máxima e a última imagem reconhecida fora das árvores Git. Depois de interrupção na troca, o operador retoma pelo verbo de restauração do bootstrap externo. O armazenamento de operação limita o processo a uma instância gravadora com lease SQLite. O adaptador de catálogo chama somente as unidades e as portas conhecidas pelo host. Uma observação ausente, desatualizada ou divergente bloqueia a implantação. A saúde do processo ACM é observada de forma independente da identidade do provedor. Quando o host entrega observação autenticada com menos de 60 segundos, a BIOS projeta apenas estado, capacidades enumeradas e limites numéricos permitidos. O bootstrap utiliza release independente e o Gate global continua externo.
++
++A BIOS atende apenas em 127.0.0.1. O adaptador Workspace recebe escopo de processos dos aplicativos, com MAC do pedido e resposta, sujeito pseudonimizado, limite de relógio e recibo. A sessão do navegador do Workspace permanece no produto. As chaves de operador, observador e integração permanecem separadas. O adapter de laboratório tem um grupo HTTP descartável por alvo no lugar das unidades nativas de produto. Os componentes reais de produção ficam sob a autoridade anterior até a adoção formal.
+diff --git a/api.mjs b/api.mjs
+new file mode 100644
+index 0000000..a73e046
+--- /dev/null
++++ b/api.mjs
+@@ -0,0 +1,139 @@
++import {createServer} from 'node:http';
++import {createHmac,timingSafeEqual,randomBytes} from 'node:crypto';
++import {check,Fault,exact} from './catalog.mjs';
++import {bios,message} from './bios.mjs';
++
++export const token=()=>randomBytes(32).toString('hex');
++const constant=(a,b)=>typeof a==='string' && a.length<=320 && Buffer.byteLength(a)===Buffer.byteLength(b) &&
++  timingSafeEqual(Buffer.from(a),Buffer.from(b));
++
++async function payload(req){
++  let size=0;
++  const chunks=[];
++  for await(const part of req){
++    size+=part.length;
++    check(size<=4096,'payload-limit',413);
++    chunks.push(part);
++  }
++  return Buffer.concat(chunks).toString('utf8');
++}
++export function controlApi(manager,mode,credentials){
++  const proofKey=randomBytes(32);
++  const requests=new Map();
++  for(const [name,value] of Object.entries(credentials))
++    check(['operator','observer','workspace'].includes(name) && /^[a-f0-9]{64}$/.test(value) &&
++      Object.values(credentials).filter(x=>x===value).length===1,'credential-policy');
++  check(credentials.operator,'no-operator');
++  if(mode==='prod')check(credentials.workspace && credentials.observer,'incomplete-host-identities');
++  let online=false;
++  const signature=(role,item,expires)=>expires+'.'+createHmac('sha256',proofKey)
++    .update(JSON.stringify([role,item.id,item.target,item.action,item.baseline,expires])).digest('hex');
++  function principal(req,body){
++    if(req.headers['x-orbit-request']){
++      const nonce=req.headers['x-orbit-request'];
++      const actor=req.headers['x-orbit-actor'];
++      const instant=Number.parseInt(typeof nonce==='string'?nonce.slice(0,12):'',16);
++      check(Number.isSafeInteger(instant) && Math.abs(Date.now()-instant)<20000,'workspace-clock',403);
++      check(credentials.workspace && typeof nonce==='string' && /^[a-f0-9]{64}$/.test(nonce) &&
++        typeof actor==='string' && /^[a-f0-9]{64}$/.test(actor),'workspace-scope',403);
++      const mac=createHmac('sha256',credentials.workspace).update(JSON.stringify([req.method,req.url,nonce,actor,body])).digest('hex');
++      check(constant(req.headers['x-orbit-proof'],mac),'workspace-proof',403);
++      const now=Date.now();
++      for(const [key,expires] of requests)if(expires<now)requests.delete(key);
++      check(!requests.has(nonce) && requests.size<4096,'workspace-replay',409);
++      requests.set(nonce,now+60000);
++      return 'workspace';
++    }
++
++    for(const [role,secret] of Object.entries(credentials)){
++      if(role!=='workspace' && req.url.startsWith('/v1/') && constant(req.headers.authorization,'Bearer '+secret))return role;
++      if(role!=='workspace' && constant(req.headers.authorization,'Basic '+Buffer.from(role+':'+secret).toString('base64')))return role;
++    }
++    throw new Fault('authentication-required',401);
++  }
++  function reply(res,code,data,html=false){
++    if(res.workspaceNonce){
++      const proof=createHmac('sha256',credentials.workspace)
++        .update(JSON.stringify([code,res.workspaceNonce,data])).digest('hex');
++      res.setHeader('X-Orbit-Receipt',proof);
++    }
++    res.writeHead(code,{'Content-Type':html?'text/html; charset=utf-8':'application/json; charset=utf-8',
++      'Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
++      'Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin',
++      'X-Frame-Options':'DENY',...(code===401 && html?{'WWW-Authenticate':'Basic realm="CONTROL"'}:{})});
++    res.end(html?data:JSON.stringify(data));
++  }
++  const server=createServer({maxHeaderSize:8192,headersTimeout:5500,requestTimeout:7000,keepAliveTimeout:1000},async(req,res)=>{
++    const html=req.url==='/'||req.url==='/operation';
++    const endpoint='127.0.0.1:'+server.address().port;
++    try{
++      check(req.headers.host===endpoint,'invalid-host',403);
++      check(!req.headers.origin || req.headers.origin==='http://'+endpoint,'foreign-origin',403);
++      check(req.rawHeaders.filter((_,i)=>i%2===0).map(name=>name.toLowerCase()).filter(name=>
++        ['authorization','host','x-orbit-proof','x-orbit-actor','x-orbit-request'].includes(name)).every((name,index,headers)=>
++        headers.indexOf(name)===index),'ambiguous-authentication',400);
++      const body=req.method==='POST'?await payload(req):'';
++      const role=principal(req,body);
++      if(role==='workspace'){
++        check(req.url==='/v1/status'||req.url==='/v1/operations'||
++          /^\/v1\/operations\/[a-f0-9-]{36}$/.test(req.url),'outside-scope',403);
++        res.workspaceNonce=req.headers['x-orbit-request'];
++      }
++      check(online,'starting',503);
++      if(req.method==='GET' && req.url==='/'){
++        const state=await manager.snapshot(role);
++        return reply(res,200,bios(state,item=>signature(role,item,Date.now()+120000)),true);
++      }
++      if(req.method==='GET' && req.url==='/v1/status')return reply(res,200,await manager.snapshot(role));
++      if(req.method==='GET' && /^\/v1\/operations\/[a-f0-9-]{36}$/.test(req.url)){
++        const operation=req.url.split('/').at(-1);
++        const result=manager.operation(operation);
++        if(role==='workspace')check(manager.history().some(row=>row.id===operation && row.actor===req.headers['x-orbit-actor']),
++          'receipt-not-authorized',403);
++        check(role!=='workspace' || result.target!=='acm','outside-scope',403);
++        return reply(res,200,result);
++      }
++      check(req.method==='POST' && ['/v1/operations','/operation'].includes(req.url),'unknown-operation',404);
++      check(!['dev','homolog'].includes(mode),'candidate-has-no-authority',403);
++
++      let input;
++      if(html){
++        check(req.headers.origin==='http://'+endpoint && req.headers['content-type']==='application/x-www-form-urlencoded','form-origin',403);
++        const form=new URLSearchParams(body);
++        check(form.size===new Set(form.keys()).size,'repeated-field',400);
++        const {proof,confirm,...request}=Object.fromEntries(form);
++        exact(request,['id','action','baseline','target']);
++        const expires=Number(proof?.split('.')[0]);
++        check(Number.isSafeInteger(expires)&&expires>Date.now()&&constant(proof,signature(role,request,expires)),'form-expired',403);
++        input={...request,confirm:confirm==='yes',dryRun:false};
++      }else{
++        check(req.headers['content-type']==='application/json' && req.headers['x-orbit-control']==='1','protocol-required',415);
++        try{input=JSON.parse(body);}catch{throw new Fault('invalid-json',400);}
++      }
++      const result=await manager.perform(role,input,role==='workspace'?req.headers['x-orbit-actor']:role);
++      if(html)return reply(res,result.ok?200:409,message(mode,result.ok?'Operação confirmada':'Operação pendente ou recusada',
++        result.target+' · '+result.action+' · '+result.status+' · '+result.code+' · '+result.id),true);
++      reply(res,result.status==='pending'?202:result.ok?200:409,result);
++    }catch(error){
++      const fault=error instanceof Fault?error:new Fault('supervisor-unavailable',503);
++      if(html)return reply(res,fault.status,message(mode,'Acesso ou operação indisponível',fault.message),true);
++      reply(res,fault.status,{ok:false,code:fault.message});
++    }
++  });
++  server.maxConnections=16;
++  return {
++    async open(port){
++      await new Promise((ok,fail)=>{
++        server.once('error',fail);
++        server.listen(port,'127.0.0.1',ok);
++      });
++      try{await manager.initialize();online=true;}catch(error){await this.close();throw error;}
++      return 'http://127.0.0.1:'+server.address().port;
++    },
++    async close(){
++      online=false;
++      await new Promise(done=>server.close(done));
++      await manager.close();
++    }
++  };
++}
+diff --git a/bios.mjs b/bios.mjs
+new file mode 100644
+index 0000000..d48dec9
+--- /dev/null
++++ b/bios.mjs
+@@ -0,0 +1,93 @@
++import {randomUUID} from 'node:crypto';
++import {sensitive} from './catalog.mjs';
++
++const escape=value=>String(value??'—').replace(/[&<>"']/g,letter=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[letter]));
++const short=value=>value?'<code title="'+escape(value)+'">'+escape(value.slice(0,12))+'</code>':'—';
++const labels={start:'Iniciar',stop:'Parar',restart:'Reiniciar',recover:'Recuperar',sync:'Sincronizar',deploy:'Instalar',promote:'Promover'};
++const stages={dev:'DEV',homolog:'HOMOLOG',prod:'PROD'};
++const bytes=value=>Number.isFinite(value)?Math.round(value/1048576)+' MiB':'—';
++const styles=String.raw`*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#192e3c;background:#f2f6f6}
++header,.heading,nav,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.heading{justify-content:space-between}
++header{background:#112c36;color:white;padding:18px max(5vw,18px)}.word,.mode{color:white}.word{font-size:21px;text-decoration:none}.word strong{font-weight:550;letter-spacing:.08em;margin-left:8px}.mode{color:#a9ebe1}
++main{width:min(1180px,92%);margin:24px auto 68px}h1{font-size:clamp(24px,4vw,36px);margin:22px 0 6px;letter-spacing:-.04em}
++h2{margin:32px 0 14px;font-size:21px}h3{font-size:19px;margin:0}p,dl,li{color:#415664;font-size:14px;overflow-wrap:anywhere}
++aside{padding:12px 16px;background:#e1efee;border-left:4px solid #146965}a,summary{color:#105f67;font-weight:600;text-underline-offset:.2em}
++a,button,summary{display:inline-flex;align-items:center;min-height:44px}nav{column-gap:24px}summary{cursor:pointer}summary:before{content:'＋';margin-right:4px}details[open] summary:before{content:'−'}
++.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(335px,100%),1fr));gap:15px}
++article,.scroll,ol{min-width:0;background:white;border:1px solid #cfdbdd;border-radius:10px}article{padding:19px;display:flex;flex-direction:column}
++.good,.pending{font-size:13px;padding:4px 9px;border-radius:5px}.good{background:#daf4e5;color:#126246}.pending{background:#fff0d3;color:#754510}
++dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px}dd{margin:0;color:#173749;font-weight:600}code{font-size:13px}
++.controls{margin-top:auto;border-top:1px solid #dae4e8;gap:0 12px}.action[open]{width:100%}form{background:#f3f7f8;padding:14px;border-radius:6px}label{display:block;margin:10px 0}
++button{font:inherit;cursor:pointer;border:none;border-radius:6px;padding:8px 14px;background:#075e61;color:white}input{accent-color:#075e61}
++.scroll{overflow:auto}table{border-collapse:collapse;font-size:14px;width:100%;white-space:nowrap}th,td,li{padding:12px;border-bottom:1px solid #dfebee;text-align:left}thead{background:#e2eeee}ol{list-style:none;padding:0}
++:focus-visible{outline:3px solid #b9510e;outline-offset:3px}@media(max-width:510px){header,nav{gap:6px 14px}article{padding:14px}header .mode{font-size:14px}}
++`;
++function frame(stage,content){
++  return '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
++    '<title>CONTROL · BIOS | Órbita</title><style>'+styles+'</style><header><a href="/" class="word">Órbita <strong>CONTROL</strong></a>'+
++    '<span class="mode">'+escape(stage)+'</span></header><main>'+content+'</main></html>';
++}
++export function message(stage,title,detail){
++  return frame(stage,'<h1>'+escape(title)+'</h1><p role="status">'+escape(detail)+'</p><a href="/">Voltar à BIOS</a>');
++}
++function field(name,value){
++  return '<input type="hidden" name="'+name+'" value="'+escape(value)+'">';
++}
++function operations(row,issue){
++  const controls=row.actions.map(action=>{
++    const request={id:randomUUID(),target:row.target,action,baseline:row.knownGood.baseline};
++    const name=labels[action];
++    const confirmation=sensitive.includes(action)?
++      '<label><input type="checkbox" name="confirm" value="yes" required> Confirmo '+name.toLowerCase()+' em '+escape(row.name)+'</label>':'';
++    return '<details class="action"><summary>'+name+'</summary><form method="post" action="/operation">'+
++      Object.entries({...request,proof:issue(request)}).map(([key,value])=>field(key,value)).join('')+
++      '<p>Alvo '+escape(row.target)+' · Origem '+short(request.baseline)+'</p>'+
++      (action==='recover'?'<p>Restaurar a última geração saudável e verificar os serviços.</p>':'')+
++      (['stop','restart'].includes(action)?'<p>Ação com interrupção de serviço.</p>':'')+
++      (['sync','deploy','promote'].includes(action)?'<p>Operação <code>'+request.id+'</code></p><p>Exige artefato conciliado e autorização externa para esta operação.</p>':'')+
++      confirmation+'<button type="submit">Executar '+name.toLowerCase()+'</button></form></details>';
++  });
++  return controls.length?'<div class="controls">'+controls.join('')+'</div>':'';
++}
++function card(row,issue){
++  const state=row.error?'Sem observação':row.healthy?'Saudável':row.running?'Com falha':'Parado';
++  const actual=row.effective;
++  return '<article><div class="heading"><h3>'+escape(row.name)+'</h3><b class="'+(row.healthy?'good':'pending')+'">'+state+'</b></div>'+
++    '<p>'+escape(row.target)+' · '+escape(row.repository)+' / '+escape(row.branch)+'</p>'+
++    '<dl><dt>Desejada</dt><dd>'+escape(row.desired?.version)+'</dd><dt>Efetiva</dt><dd>'+escape(actual?.version)+'</dd>'+
++    '<dt>Commit</dt><dd>'+short(actual?.commit)+'</dd><dt>Tag</dt><dd>'+escape(actual?.tag)+'</dd>'+
++    '<dt>Release</dt><dd>'+escape(actual?.release)+'</dd><dt>Origem estável</dt><dd>'+short(row.knownGood?.baseline)+'</dd>'+
++    '<dt>Portas</dt><dd>'+escape(row.ports.join(', ')||'—')+'</dd><dt>Disco livre</dt><dd>'+bytes(row.diskFree)+'</dd></dl>'+
++    (row.processes.length?'':'<p>PID, CPU e RAM sem amostra.</p>')+
++    row.processes.map(item=>'<p>'+escape(item.unit??'Sonda local')+' · PID '+escape(item.pid)+' · '+escape(item.state)+
++      '<br>RAM '+bytes(item.rss)+' · CPU '+(Number.isFinite(item.cpuMicros)?(item.cpuMicros/1e6).toFixed(2)+' s':'—')+'</p>').join('')+
++    (row.drift?'<p role="alert">Estado divergente. Verifique a geração conhecida antes de recuperar.</p>':'')+
++    operations(row,issue)+'</article>';
++}
++export function bios(snapshot,issue){
++  const {matrix,environments,events,connections,mode,supervisor}=snapshot;
++  const preview=['dev','homolog'].includes(mode);
++  const title=preview?'Candidato '+stages[mode]+' · Simulação':mode==='laboratory'?'Laboratório · Processos descartáveis':'PROD · Supervisor autorizado';
++  const heading='<nav><a href="#services">Serviços</a><a href="#matrix">Referências</a><a href="#connections">Conectividade</a><a href="#audit">Histórico</a></nav>'+
++    '<div class="heading"><h1>BIOS de ambientes</h1><a class="refresh" href="/">Atualizar</a></div>'+
++    '<p>Geração '+escape(supervisor.version)+' · '+short(supervisor.commit)+' · '+escape(supervisor.branch)+'</p>'+
++    (preview?'<aside>Prévia isolada com dados sintéticos. Operações de infraestrutura estão bloqueadas.</aside>':
++      mode==='laboratory'?'<aside>Ensaio local. Ações atingem somente serviços descartáveis.</aside>':'');
++  const refs=matrix.map(item=>'<tr><th scope="row">'+escape(item.component)+'</th><td>'+escape(item.repository)+'</td><td>'+
++    stages[item.stage]+'</td><td>'+escape(item.branch)+'</td><td>'+short(item.commit)+'</td><td>'+escape(item.tag)+'</td><td>'+
++    escape(item.release)+'</td><td>'+short(item.baseline)+'</td><td>'+escape(item.status)+'</td></tr>').join('');
++  const logs=events.map(event=>'<li><time>'+escape(event.at)+'</time> · '+escape(event.actor.length===64?'Workspace':event.actor)+' · '+escape(event.target)+' · '+
++    escape(event.action)+'<br><b>'+escape(event.type)+'</b> '+escape(event.code)+' · <code>'+escape(event.id)+'</code></li>').join('');
++  return frame(title,heading+'<h2 id="services">Serviços e recuperação</h2><section class="grid">'+
++    environments.map(row=>card(row,issue)).join('')+'</section><h2 id="matrix">Referências por componente</h2>'+
++    '<div class="scroll" tabindex="0" role="region" aria-label="Matriz de versões"><table><thead><tr>'+
++    ['Componente','Repositório','Etapa','Branch','Commit','Tag','Release','Baseline','Situação'].map(label=>'<th>'+label+'</th>').join('')+
++    '</tr></thead><tbody>'+refs+'</tbody></table></div><h2 id="connections">Conexões ACM</h2>'+
++    (connections.map(row=>'<p>Serviço '+(row.available===null?'sem observação':row.available?'disponível':'indisponível')+
++      ' · Autenticação '+escape(({connected:'ativa',disconnected:'desconectada',pending:'pendente',
++        expired:'expirada',denied:'recusada'})[row.authentication]??'desconhecida')+
++      '<br>Capacidades: '+escape(row.capabilities.join(', ')||'sem dados')+
++      ' · Limites: '+escape(row.limits?Object.entries(row.limits).map(([name,n])=>name+' '+n).join(', '):'sem dados')+
++      (row.at?' · '+escape(row.at):'')+'</p>').join('')||'<p>Sem conexão registrada neste escopo.</p>')+
++    '<h2 id="audit">Histórico operacional</h2><ol>'+logs+'</ol>');
++}
+diff --git a/bootstrap.mjs b/bootstrap.mjs
+new file mode 100644
+index 0000000..46221cc
+--- /dev/null
++++ b/bootstrap.mjs
+@@ -0,0 +1,170 @@
++// External root of trust. Install this entry separately from all versioned
++// directories. It has only built-in imports and never imports a candidate to
++// determine whether that candidate is trusted.
++import {readFileSync,realpathSync,lstatSync,writeFileSync,renameSync,openSync,fsyncSync,closeSync,
++  existsSync} from 'node:fs';
++import {fileURLToPath,pathToFileURL} from 'node:url';
++import {join} from 'node:path';
++import {randomUUID,createHash,createPublicKey,verify} from 'node:crypto';
++import {execFileSync} from 'node:child_process';
++import {DatabaseSync} from 'node:sqlite';
++import {setTimeout as wait} from 'node:timers/promises';
++
++const base='/etc/orbit-control';
++const serviceHome='/var/lib/orbit-control';
++const selected=join(base,'selection.json');
++const packageFiles=["api.mjs", "bios.mjs", "catalog.mjs", "disposable.mjs", "laboratory.mjs", "native.mjs", "service.mjs", "supervisor.mjs"];
++function need(value,code){if(!value)throw Error(code);}
++const sha=value=>createHash('sha256').update(value).digest('hex');
++function protectedBytes(path){
++  const info=lstatSync(path);
++  need(realpathSync(path)===path && info.uid===0 && !(info.mode&0o022) &&
++    info.isFile() && info.nlink===1 && info.size<=256*1024,'untrusted-file');
++  return readFileSync(path);
++}
++function trustedDirectory(path){
++  const stat=lstatSync(path);
++  need(realpathSync(path)===path && stat.uid===0 && stat.isDirectory() && !(stat.mode&0o022),'untrusted-directory');
++}
++export function imageDigest(folder,read=readFileSync){
++  return sha(JSON.stringify(packageFiles.map(file=>[file,sha(read(join(folder,file)))])));
++}
++
++export function verifyRelease(grant,keys,observed){
++  const {body,review,host}=grant;
++  const data=Buffer.from(JSON.stringify(body));
++  need(keys.length===2 && !keys[0].equals(keys[1]) && keys.every(key=>key.asymmetricKeyType==='ed25519') &&
++    verify(null,data,keys[0],Buffer.from(review,'base64')) &&
++    verify(null,data,keys[1],Buffer.from(host,'base64')),'two-stable-approvals-required');
++  need(body.component==='control' && body.branch==='control' && body.stage==='prod' && body.operatorApproved===true &&
++    body.globalGate===true && body.homolog===body.artifact && body.artifact===observed &&
++    /^[a-f0-9]{64}$/.test(body.artifact) && /^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(body.commit) &&
++    /^[0-9]+\.[0-9]+\.[0-9]+$/.test(body.version) && body.tag==='control/'+body.version &&
++    Number.isSafeInteger(body.sequence) && body.sequence>0,'stable-release-required');
++  return body;
++}
++function trustedRelease(hash){
++  need(/^[0-9a-f]{64}$/.test(hash),'invalid-artifact');
++  const folder=join('/opt/orbit-control/releases',hash);
++  trustedDirectory('/opt/orbit-control');
++  trustedDirectory('/opt/orbit-control/releases');
++  trustedDirectory(join(base,'approved'));
++  trustedDirectory(folder);
++  const keys=['review','host'].map(id=>createPublicKey(protectedBytes(join(base,id+'.pem'))));
++  const approval=JSON.parse(protectedBytes(join(base,'approved',hash+'.json')));
++  const identity=verifyRelease(approval,keys,imageDigest(folder,protectedBytes));
++  need(identity.artifact===hash,'misplaced-artifact');
++  return {folder,identity};
++}
++function readPointer(){
++  return existsSync(selected)?JSON.parse(protectedBytes(selected)):{active:null,good:null,sequence:0};
++}
++function savePointer(value){
++  const file=selected+'.'+randomUUID();
++  writeFileSync(file,JSON.stringify(value),{flag:'wx',mode:0o644,flush:true});
++  renameSync(file,selected);
++  const fd=openSync(base,'r');
++  try{fsyncSync(fd);}finally{closeSync(fd);}
++}
++
++// Power loss after selection leaves a pending pointer. The native supervisor
++// always selects the previous verified image until readiness is acknowledged.
++export async function bootstrap(action,artifact,host){
++  need(['install','start','restore','stop'].includes(action),'unknown-bootstrap-operation');
++  const prior=host.read();
++  need(Number.isSafeInteger(prior.sequence) && prior.sequence>=0 &&
++    (prior.good===null || /^[a-f0-9]{64}$/.test(prior.good)),'invalid-bootstrap-pointer');
++  if(action==='stop'){
++    await host.stop();
++    return {action,stopped:true};
++  }
++  const next=action==='install'?artifact:prior.good;
++  need(next,'missing-known-good');
++  const release=host.verify(next);
++  if(action==='install'){
++    need(!prior.pending,'recover-before-install');
++    need(release.sequence>prior.sequence && (release.predecessor??null)===prior.good &&
++      Date.parse(release.expires)>Date.now(),'expired-or-stale-grant');
++  }
++  const sequence=Math.max(prior.sequence,release.sequence);
++  const state={active:next,good:prior.good,sequence,pending:true};
++  host.write(state);
++  try{
++    await host.start(next);
++    need(await host.ready(release),'bootstrap-health-failed');
++    host.write({...state,pending:false,good:next});
++    return {action,active:next,verified:true};
++  }catch{
++    await host.stop();
++    host.write({...state,active:prior.good,pending:false});
++    if(!prior.good)throw Error('first-start-failed');
++    const good=host.verify(prior.good);
++    await host.start(prior.good);
++    need(await host.ready(good),'manual-bootstrap-recovery-required');
++    return {action,restored:prior.good,verified:false};
++  }
++}
++
++function identity(){
++  trustedDirectory(base);
++  const profile=JSON.parse(protectedBytes(join(base,'host.json')));
++  need(profile.stage==='prod' && Number.isInteger(profile.port) && profile.port>1023 && profile.port<=65535 &&
++    Number.isInteger(profile.uid) && profile.uid>0,'invalid-supervisor-host');
++  return profile;
++}
++async function run(){
++  const profile=identity();
++  need(realpathSync(process.argv[1])==='/usr/local/lib/orbit-control/bootstrap.mjs','external-bootstrap-only');
++  trustedDirectory('/usr/local/lib/orbit-control');
++  protectedBytes(process.argv[1]);
++  need(process.getuid()===profile.uid,'wrong-host-account');
++  const pointer=readPointer();
++  need(pointer && (pointer.pending===true || pointer.active===pointer.good),'unreconciled-service-pointer');
++  const {folder,identity:release}=trustedRelease(pointer.active);
++  need(release.sequence<=pointer.sequence && (!pointer.pending ||
++    (release.sequence===pointer.sequence && Date.parse(release.expires)>Date.now())),'service-grant-drift');
++  const credentials=JSON.parse(readFileSync('/run/credentials/orbit-control.service/control.json'));
++  const {native}=await import(pathToFileURL(join(folder,'native.mjs')).href);
++  const {launch}=await import(pathToFileURL(join(folder,'service.mjs')).href);
++  const instance=await launch({stage:'prod',adapter:native(profile),credentials,home:serviceHome,port:profile.port,identity:release});
++  process.once('SIGTERM',async()=>{await instance.close();process.exit(0);});
++}
++
++async function manage(action,artifact){
++  need(process.getuid()===0,'host-operator-required');
++  need(realpathSync(process.argv[1])==='/usr/local/lib/orbit-control/bootstrap.mjs','external-bootstrap-only');
++  trustedDirectory('/usr/local/lib/orbit-control');
++  protectedBytes(process.argv[1]);
++  const profile=identity();
++  const lock=new DatabaseSync(join(base,'bootstrap.sqlite'));
++  const invoke=verb=>execFileSync('/usr/bin/systemctl',[verb,'orbit-control.service'],
++    {env:{LANG:'C',PATH:'/usr/bin:/bin'},stdio:'pipe',timeout:40000});
++  try{
++    lock.exec('PRAGMA busy_timeout=0; BEGIN IMMEDIATE');
++    const result=await bootstrap(action,artifact,{
++      read:readPointer,verify:key=>trustedRelease(key).identity,write:savePointer,
++      stop:()=>invoke('stop'),start:()=>invoke('restart'),
++      async ready(expected){
++        const key=JSON.parse(protectedBytes(join(base,'credentials.json'))).observer;
++        for(let i=0;i<10;i++){
++          try{
++            const response=await fetch('http://127.0.0.1:'+profile.port+'/v1/status',{
++              headers:{Authorization:'Bearer '+key},redirect:'error',signal:AbortSignal.timeout(1800)});
++            const data=await response.json();
++            if(data.operationalAuthority && data.mode==='prod' && data.supervisor.artifact===expected.artifact)return true;
++          }catch{/* Wait only for the pinned service. */}
++          await wait(350);
++        }
++        return false;
++      }
++    });
++    console.log(JSON.stringify(result));
++    if(result.verified===false)process.exitCode=1;
++  }finally{lock.close();}
++}
++if(process.argv[1]===fileURLToPath(import.meta.url)){
++  const [verb,hash,...extra]=process.argv.slice(2);
++  need(!extra.length && (verb==='install' || !hash),'unexpected-arguments');
++  if(verb==='run')await run();
++  else await manage(verb,hash);
++}
+diff --git a/catalog.mjs b/catalog.mjs
+new file mode 100644
+index 0000000..c708e07
+--- /dev/null
++++ b/catalog.mjs
+@@ -0,0 +1,59 @@
++// Logical identities come from the host catalog. The HTTP caller can only
++// select one of these IDs, never a command, service, socket or checkout.
++export const components = [
++  ['control','CONTROL','orbit-control',null],
++  ['forge','Forge','orbit','orbit-dev',3001,4001],
++  ['workspace','Workspace','orbit','orbit',3000,4000],
++  ['core','Core','orbit',null],
++  ['rumo','Rumo','rumo','rumo',3012,4012],
++  ['gastro-oceanica','Gastro Oceânica','gastro-oceanica','gastro-oceanica',3011,4011],
++  ['acm','ACM','orbit-control','acm']
++].map(([id,name,repository,application,web,api])=>Object.freeze({
++  id,name,repository,application,ports:web?[web,api]:[],
++  units:!application?[]:application==='acm'?['orbit-acm.service']:['api','web'].map(kind=>'native-'+application+'-'+kind+'.service')
++}));
++export const targets=components.filter(item=>item.application);
++export const actions=['start','stop','restart','recover','sync','deploy','promote'];
++export const sensitive=actions.filter(item=>item!=='start');
++export const stages=['dev','homolog','prod'];
++export const branch=(id,stage)=>id+(stage==='prod'?'':'-'+stage);
++export const sha=/^[0-9a-f]{64}$/;
++export const revision=/^[a-f0-9]{40}(?:[0-9a-f]{24})?$/;
++export class Fault extends Error {
++  constructor(message,status=409){super(message);this.status=status;}
++}
++export function check(value,message,status){
++  if(!value)throw new Fault(message,status);
++}
++export function exact(value,keys){
++  check(value && typeof value==='object' && !Array.isArray(value) &&
++    Object.keys(value).sort().join('|')===[...keys].sort().join('|') &&
++    Object.keys(value).every(key=>keys.includes(key)),'invalid-fields',400);
++}
++export function targetFor(id){
++  const target=targets.find(row=>row.application===id);
++  check(target,'unregistered-target',404);
++  return target;
++}
++export function safeVersion(value){
++  check(typeof value==='string' && /^[a-z0-9][a-z0-9._-]{0,64}$/.test(value),'invalid-version',400);
++  return value;
++}
++
++// Optional, already-redacted observation supplied by the trusted connection
++// host. Missing fields are unknown. Free text and provider content never cross.
++export function connectionFacts(observation,at=Date.now()){
++  const empty={authentication:'unknown',capabilities:[],limits:null,scope:'process-only'};
++  if(!observation || !Number.isFinite(Date.parse(observation.at)) ||
++     Date.parse(observation.at)>at || at-Date.parse(observation.at)>60000)return empty;
++  const known=['connected','disconnected','pending','expired','denied'];
++  const capabilities=['text','images','files','audio','tool-use','streaming','session-status'];
++  const limits=Object.fromEntries(['remaining','concurrent','perMinute','windowSeconds'].flatMap(name=>{
++    const amount=observation.limits?.[name];
++    return Number.isSafeInteger(amount) && amount>=0?[[name,amount]]:[];
++  }));
++  return {scope:'reported',at:new Date(Date.parse(observation.at)).toISOString(),
++    authentication:known.includes(observation.authentication)?observation.authentication:'unknown',
++    capabilities:capabilities.filter(name=>Array.isArray(observation.capabilities)&&observation.capabilities.includes(name)),
++    limits:Object.keys(limits).length?limits:null};
++}
+diff --git a/control.test.mjs b/control.test.mjs
+new file mode 100644
+index 0000000..e164cb5
+--- /dev/null
++++ b/control.test.mjs
+@@ -0,0 +1,285 @@
++import {test} from 'node:test';
++import assert from 'node:assert/strict';
++import {once} from 'node:events';
++import {mkdtempSync,rmSync,writeFileSync,readFileSync,existsSync} from 'node:fs';
++import {join} from 'node:path';
++import {tmpdir} from 'node:os';
++import {randomUUID,sign,generateKeyPairSync} from 'node:crypto';
++import {spawn} from 'node:child_process';
++import {createInterface} from 'node:readline';
++import {DatabaseSync} from 'node:sqlite';
++import {supervisor} from './supervisor.mjs';
++import {laboratory} from './laboratory.mjs';
++import {launch} from './service.mjs';
++import {connectionFacts} from './catalog.mjs';
++import {native} from './native.mjs';
++import {bootstrap,imageDigest,verifyRelease} from './bootstrap.mjs';
++
++async function rig(t,stage='laboratory',options={}){
++  const app=await launch({stage,...options});
++  t.after(()=>app.close());
++  const call=async(path,role='operator',body,headers={})=>fetch(app.endpoint+path,{
++    method:body?'POST':'GET',body:body?JSON.stringify(body):undefined,
++    headers:{Authorization:'Bearer '+app.credentials[role],'X-Orbit-Control':'1','Content-Type':'application/json',...headers}
++  });
++  const snapshot=async()=>{const result=await call('/v1/status');assert.equal(result.status,200);return result.json();};
++  const action=async(request,role='operator',status=200)=>{
++    const result=await call('/v1/operations',role,request);
++    const data=await result.json();
++    assert.equal(result.status,status,JSON.stringify({actual:result.status,code:data.code}));
++    return data;
++  };
++  const row=async id=>(await snapshot()).environments.find(row=>row.target===id);
++  const task=async(target,action)=>({target,action,confirm:true,baseline:(await row(target)).knownGood.baseline,
++    id:randomUUID(),dryRun:false});
++  const html=async(role='operator')=>{
++    const res=await call('/',role,null,{Authorization:'Basic '+Buffer.from(role+':'+app.credentials[role]).toString('base64')});
++    assert.equal(res.status,200);
++    assert.match(res.headers.get('content-security-policy'),/frame-ancestors 'none'/);
++    return res.text();
++  };
++  return {...app,call,snapshot,action,row,task,html};
++}
++
++test('T07 | independent BIOS recovers real disposable children after both application hosts stop',async t=>{
++  const lab=await rig(t);
++  const original=await lab.snapshot();
++  assert.equal(original.operationalAuthority,false);
++  assert.equal(original.connections[0].authentication,'disconnected');
++  assert.equal(original.matrix.length,21);
++  assert.equal(original.environments.filter(item=>item.target==='core').length,0);
++  for(const id of ['orbit-dev','orbit']){
++    const task=await lab.task(id,'start');
++    assert.equal((await lab.action({...task,dryRun:true})).status,'planned');
++    assert.equal((await lab.row(id)).running,false);
++    await lab.action(task);
++    const active=await lab.row(id);
++    assert.ok(active.running && active.healthy && active.ports.length===1 && active.processes[0].pid>1);
++    assert.equal((await fetch('http://127.0.0.1:'+active.ports[0]+'/health')).status,200);
++    await lab.action(await lab.task(id,'stop'));
++    assert.equal((await lab.row(id)).running,false);
++    await assert.rejects(fetch('http://127.0.0.1:'+active.ports[0]+'/health'));
++  }
++  const formPage=await lab.html();
++  for(const text of ['BIOS','CONTROL','DEV','HOMOLOG','PROD','CPU','RAM','ACM','viewport','Recuperar'])assert.ok(formPage.includes(text),text);
++  assert.ok(!formPage.includes(lab.credentials.operator));
++  assert.doesNotMatch(await lab.html('observer'),/<form/);
++  const forms=[...formPage.matchAll(/<form [^>]+>([\s\S]+?)<\/form>/g)];
++  const form=forms.map(([_,body])=>Object.fromEntries([...body.matchAll(/type="hidden" name="([^"]+)" value="([^"]+)"/g)]
++    .map(([,name,value])=>[name,value]))).find(item=>item.target==='orbit-dev' && item.action==='recover');
++  assert.ok(form);
++  const submit=(input,origin=lab.endpoint)=>fetch(lab.endpoint+'/operation',{method:'POST',headers:{
++    Authorization:'Basic '+Buffer.from('operator:'+lab.credentials.operator).toString('base64'),Origin:origin,
++    'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(input)});
++  assert.equal((await submit({...form,confirm:'yes'},'http://attacker.invalid')).status,403);
++  assert.equal((await submit({...form,target:'orbit',confirm:'yes'})).status,403);
++  assert.equal((await submit(form)).status,428);
++  assert.equal((await submit({...form,confirm:'yes'})).status,200);
++  const forge=await lab.row('orbit-dev');
++  assert.ok(forge.healthy);
++  const replay=await submit({...form,confirm:'yes'});
++  assert.equal(replay.status,200);
++  assert.equal((await lab.row('orbit-dev')).processes[0].pid,forge.processes[0].pid);
++  await lab.action(await lab.task('orbit','recover'));
++  assert.ok((await lab.row('orbit')).healthy);
++  const html=await lab.html();
++  assert.ok(html.includes(form.id) && html.includes(forge.actual.version));
++  t.diagnostic(JSON.stringify({id:'T07',hosts:'stopped',operation:form.id,
++    api:'healthy',bios:'authenticated',operationalAuthority:false,components:original.matrix.length}));
++  assert.equal((await lab.snapshot()).events.filter(entry=>entry.id===form.id && entry.type==='done').length,1);
++});
++
++test('T07 | authorization, replay binding, exclusive locks, stale baselines and compensation',async t=>{
++  const lab=await rig(t);
++  const start=await lab.task('orbit-dev','start');
++  assert.equal((await fetch(lab.endpoint+'/v1/status')).status,401);
++  assert.equal((await lab.call('/v1/status','operator',null,{Origin:'http://other.invalid'})).status,403);
++  await lab.action(start,'observer',403);
++  await lab.action({...start,target:'control-dev'},'operator',404);
++  await lab.action({...start,target:'__proto__'},'operator',404);
++  await lab.action({...start,command:'forbidden'},'operator',400);
++  await lab.action({...start,action:'exec'},'operator',400);
++  await lab.action({...start,baseline:'f'.repeat(64)},'operator',412);
++  await lab.action(start);
++  await lab.action({...start,action:'restart'},'operator',409);
++  const restart=await lab.task('orbit-dev','restart');
++  await lab.action({...restart,confirm:false},'operator',428);
++  const first=lab.manager.perform('operator',restart);
++  first.catch(()=>{});
++  await assert.rejects(lab.manager.perform('operator',{...restart,id:randomUUID()}),/target-locked/);
++  const pending=await lab.manager.perform('operator',restart);
++  assert.equal(pending.status,'running');
++  const receipt=await first;
++  assert.ok(receipt.ok);
++  assert.deepEqual(await lab.action(restart),receipt);
++  const before=await lab.row(start.target);
++  lab.backend.inject(start.target,'smoke');
++  const deploy=await lab.task(start.target,'deploy');
++  const failed=await lab.action(deploy,'operator',409);
++  assert.equal(failed.status,'compensated');
++  const restored=await lab.row(start.target);
++  assert.equal(restored.actual.baseline,before.actual.baseline);
++  assert.equal(restored.healthy,true);
++  assert.ok((await lab.action({...deploy,id:randomUUID()})).ok);
++  const active=await lab.row(start.target);
++  assert.equal(active.actual.version,'0.11.2');
++  assert.equal(active.drift,false);
++  const duplicate=await lab.action({...deploy,id:randomUUID(),baseline:active.effective.baseline},'operator',409);
++  assert.equal(duplicate.code,'already-installed');
++  await lab.action({...restart,id:randomUUID()},'operator',412);
++  assert.ok(!JSON.stringify(await lab.snapshot()).includes(lab.credentials.workspace));
++  t.diagnostic(JSON.stringify({id:'T07',blocked:'scope,confirm,replay,lease,origin',first:before.effective.version,
++    after:active.effective.version,recovery:failed.status,expected:before.effective.baseline,
++    observed:restored.effective.baseline,failed:failed.id}));
++});
++
++test('T07 | timeout clears only its target and a later recovery succeeds',async t=>{
++  const app=await rig(t,'laboratory',{timeout:630});
++  app.backend.inject('orbit-dev','delay');
++  const failed=await app.action(await app.task('orbit-dev','start'),'operator',409);
++  assert.equal(failed.code,'timeout');
++  assert.ok((await app.action(await app.task('orbit-dev','recover'))).ok);
++  assert.ok((await app.row('orbit-dev')).healthy);
++});
++
++for(const stage of ['dev','homolog'])test('T08 | '+stage+' preview has no backend, process access, production credentials or mutation API',async t=>{
++  const app=await rig(t,stage);
++  const data=await app.snapshot();
++  assert.equal(app.backend,undefined);
++  assert.equal(data.operationalAuthority,false);
++  assert.equal(data.supervisor.branch,'control-'+stage);
++  assert.equal(data.connections[0].authentication,'unknown');
++  assert.ok(data.matrix.every(row=>row.operationalAuthority===false));
++  assert.equal(app.credentials.workspace,undefined);
++  assert.ok(data.environments.every(item=>!item.actions.length && !item.processes.length));
++  const page=await app.html();
++  assert.match(page,/Prévia isolada/);
++  assert.doesNotMatch(page,/<form/);
++  for(const target of ['orbit-dev','orbit','acm','control','control-dev','unregistered'])
++    for(const action of ['start','stop','restart','recover','sync','deploy','promote'])
++      await app.action({target,action},'operator',403);
++  await assert.rejects(launch({stage,adapter:{operationalAuthority:true}}),/authority-boundary/);
++  await assert.rejects(launch({stage:'prod',identity:{branch:'control-dev'},adapter:{mode:'prod',operationalAuthority:true}}),/authority-boundary/);
++  assert.throws(()=>native({stage,uid:process.getuid()}),/stable-host-only/);
++});
++
++test('T08 | external bootstrap pins both approvals and restores the previous reachable CONTROL',async t=>{
++  const keys=Array.from({length:2},()=>generateKeyPairSync('ed25519'));
++  const pub=keys.map(pair=>pair.publicKey),artifact=imageDigest(import.meta.dirname);
++  const body={component:'control',branch:'control',stage:'prod',artifact,homolog:artifact,version:'1.2.3',tag:'control/1.2.3',
++    commit:'a'.repeat(40),sequence:1,operatorApproved:true,globalGate:true,expires:new Date(Date.now()+45000).toISOString()};
++  const grant=content=>({body:content,...Object.fromEntries(['review','host'].map((role,i)=>
++    [role,sign(null,Buffer.from(JSON.stringify(content)),keys[i].privateKey).toString('base64')]))});
++  const check=(payload,probe=artifact)=>verifyRelease(grant(payload),pub,probe);
++  for(const field of [{stage:'dev'},{branch:'control-homolog'},{homolog:'wrong'},{globalGate:false},{operatorApproved:false}])
++    assert.throws(()=>check({...body,...field}),/stable-release/);
++  assert.throws(()=>check(body,'b'.repeat(64)),/stable-release/);
++  assert.throws(()=>verifyRelease(grant(body),[pub[0],pub[0]],artifact),/approvals/);
++  const home=mkdtempSync(join(tmpdir(),'orbit-bootstrap-test-'));
++  const pointer=join(home,'selection.json');
++  const old=grant(body);
++  const next=grant({...body,artifact:'b'.repeat(64),homolog:'b'.repeat(64),sequence:2,predecessor:artifact});
++  const accepted=new Map([[artifact,old],[next.body.artifact,next]]);
++  let child,endpoint;
++  async function stop(){
++    if(!child)return;
++    const done=once(child,'exit');
++    child.kill('SIGTERM');
++    await done;
++    child=null;
++  }
++  t.after(async()=>{await stop();rmSync(home,{recursive:true,force:true});});
++  const host={
++    read:()=>existsSync(pointer)?JSON.parse(readFileSync(pointer,'utf8')):{sequence:0,good:null},
++    write:value=>writeFileSync(pointer,JSON.stringify(value)),
++    verify:hash=>verifyRelease(accepted.get(hash),pub,hash),
++    stop,async start(){
++      await stop();
++      child=spawn(process.execPath,[join(import.meta.dirname,'service.mjs'),'laboratory'],
++        {env:{LANG:'C',TZ:'UTC'},cwd:home,stdio:['ignore','pipe','ignore']});
++      const [json]=await once(createInterface({input:child.stdout}),'line',{signal:AbortSignal.timeout(4500)});
++      endpoint=JSON.parse(json);
++    },
++    async ready(info){
++      const {observer}=JSON.parse(readFileSync(endpoint.access,'utf8'));
++      const response=await fetch(endpoint.endpoint+'/v1/status',{headers:{Authorization:'Bearer '+observer}});
++      return response.status===200 && info.artifact===imageDigest(import.meta.dirname);
++    }
++  };
++  assert.ok((await bootstrap('install',artifact,host)).verified);
++  await assert.rejects(bootstrap('install',artifact,host),/stale/);
++  const result=await bootstrap('install',next.body.artifact,host);
++  assert.equal(result.restored,artifact);
++  assert.equal(result.verified,false);
++  assert.equal(host.read().active,artifact);
++  assert.equal(host.read().sequence,2);
++  assert.ok((await bootstrap('restore',null,host)).verified);
++  assert.ok((await bootstrap('stop',null,host)).stopped);
++  assert.ok((await bootstrap('start',null,host)).verified);
++  t.diagnostic(JSON.stringify({id:'T08',signers:2,restored:result.restored,authority:false,verified:result.verified,
++    sequence:host.read().sequence,boot:'ready-after-restoration'}));
++});
++
++test('T07 | a host restart reconciles stored intent and validates the event chain',async t=>{
++  const temp=mkdtempSync(join(tmpdir(),'orbit-state-'));
++  const create=()=>supervisor({home:temp,adapter:laboratory(temp),identity:{branch:'laboratory'},timeout:950});
++  const backend=create();
++  await backend.initialize();
++  assert.throws(create,/already-running/);
++  const target='orbit-dev';
++  const baseline=(await backend.snapshot('operator')).environments[0].knownGood.baseline;
++  const start={id:randomUUID(),action:'start',target,baseline,confirm:true,dryRun:false};
++  const result=await backend.perform('operator',start);
++  assert.equal(result.status,'done');
++  await backend.close();
++  const db=new DatabaseSync(join(temp,'control.sqlite'));
++  const key=randomUUID();
++  db.prepare("INSERT INTO operations VALUES (?,?,?,?,?,'running',NULL)").run(key,'a'.repeat(64),target,'operator','restart');
++  db.close();
++  const restored=create();
++  try{
++    await restored.initialize();
++    assert.equal(restored.operation(key).status,'interrupted');
++    assert.equal((await restored.perform('operator',start)).id,start.id);
++    const fresh=(await restored.snapshot('operator')).environments[0];
++    assert.equal(fresh.running,false);
++    const grant=await restored.perform('operator',{...start,action:'recover',id:randomUUID()});
++    assert.ok(grant.ok);
++    assert.ok((await restored.snapshot('operator')).environments[0].healthy);
++    assert.equal(restored.history().filter(row=>row.id===key).length,1);
++  }finally{await restored.close();}
++  const ledger=new DatabaseSync(join(temp,'control.sqlite'));
++  ledger.prepare('UPDATE events SET digest=? WHERE seq=1').run('e'.repeat(64));
++  ledger.close();
++  const compromised=create();
++  try{await assert.rejects(compromised.initialize(),/audit|recovery-record/);}
++  finally{await compromised.close();rmSync(temp,{recursive:true,force:true});}
++});
++
++test('T08 | no workspace delegation for connection sessions, self-replacement, global publication or arbitrary arguments',async t=>{
++  const app=await rig(t);
++  const state=await app.manager.snapshot('workspace');
++  const item=state.environments[0];
++  const base={target:item.target,id:randomUUID(),baseline:item.knownGood.baseline,action:'restart',confirm:true,dryRun:false};
++  for(const action of ['recover','sync','deploy','promote'])
++    await assert.rejects(app.manager.perform('workspace',{...base,action}),/scope-denied/);
++  for(const target of ['acm','control','control-dev','control-homolog','workspace-dev','unknown','constructor','../orbit'])
++    await assert.rejects(app.manager.perform('workspace',{...base,target}),/scope-denied|unregistered-target/);
++  await assert.rejects(app.manager.perform('operator',{...base,port:4000}),/invalid-fields/);
++  const bad=await app.call('/v1/status','operator',undefined,{'X-Orbit-Request':'f'.repeat(64)});
++  assert.equal(bad.status,403);
++  assert.equal((await app.snapshot()).events.length,0);
++});
++
++test('T07 | connection inventory returns only fresh known fields and excludes credentials',()=>{
++  const now=Date.now();
++  const raw={at:new Date(now).toISOString(),authentication:'connected',capabilities:['session-status','private-body'],
++    token:'sensitive-marker',limits:{remaining:0,concurrent:2,token:'sensitive-marker'}};
++  const projection=connectionFacts(raw,now);
++  assert.deepEqual(projection.capabilities,['session-status']);
++  assert.deepEqual(projection.limits,{remaining:0,concurrent:2});
++  assert.equal(projection.authentication,'connected');
++  assert.doesNotMatch(JSON.stringify(projection),/private-body|sensitive-marker/);
++  assert.equal(connectionFacts(raw,now+61000).authentication,'unknown');
++  assert.equal(connectionFacts(raw,now-3).limits,null);
++});
+diff --git a/disposable.mjs b/disposable.mjs
+new file mode 100644
+index 0000000..0320a4e
+--- /dev/null
++++ b/disposable.mjs
+@@ -0,0 +1,11 @@
++// This program has no native operations or credential adapters. It only
++// answers health probes on the ephemeral socket allocated to this process.
++import {createServer} from 'node:http';
++
++const server=createServer((request,response)=>{
++  if(request.method!=='GET' || request.url!=='/health')return response.writeHead(404).end();
++  response.setHeader('Content-Type','application/json');
++  response.end(JSON.stringify({component:process.argv[2],baseline:process.argv[3]}));
++});
++process.on('disconnect',()=>process.exit(0));
++server.listen(0,'127.0.0.1',()=>process.send({port:server.address().port}));
+diff --git a/laboratory.mjs b/laboratory.mjs
+new file mode 100644
+index 0000000..757641d
+--- /dev/null
++++ b/laboratory.mjs
+@@ -0,0 +1,101 @@
++import {fork} from 'node:child_process';
++import {once} from 'node:events';
++import {readFileSync,statfsSync} from 'node:fs';
++import {setTimeout as sleep} from 'node:timers/promises';
++import {createHash} from 'node:crypto';
++import {join} from 'node:path';
++import {check,targets,components,stages,branch,targetFor} from './catalog.mjs';
++
++export const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
++const worker=new URL('./disposable.mjs',import.meta.url);
++const image=digest(readFileSync(worker));
++
++export function generation(id,sequence){
++  const commit=digest(id+':synthetic:'+sequence).slice(0,40);
++  return {commit,version:'0.11.'+sequence,tag:'laboratory/'+id+'/0.11.'+sequence,
++    artifact:image,baseline:digest(commit+':'+image),release:'fixture-'+sequence};
++}
++
++export function inventory(){
++  return components.flatMap(row=>stages.map(stage=>({
++    component:row.name,repository:row.repository,stage,branch:branch(row.id,stage),
++    status:row.id==='core'?'Validação':stage==='prod'?'Referência reservada':'Candidato sob demanda',
++    operationalAuthority:false
++  })));
++}
++
++// Each instrument is owned by its IPC handle. Losing the host closes the
++// channel and terminates the fixture. There is no PID supplied by a caller.
++export function laboratory(home){
++  const children=new Map(),faults=new Map();
++  const take=(id,phase)=>faults.get(id)===phase && faults.delete(id);
++  async function stop(id){
++    const child=children.get(id);
++    if(!child)return;
++    const done=once(child,'exit').catch(()=>{});
++    if(child.connected)child.disconnect();
++    if(child.exitCode===null && child.signalCode===null){
++      const timer=setTimeout(()=>child.kill('SIGKILL'),1000);
++      try{await done;}finally{clearTimeout(timer);}
++    }
++    children.delete(id);
++  }
++  async function start(id,release,signal){
++    check(!children.has(id) && image===release.artifact && digest(readFileSync(worker))===image,'image-drift');
++    const child=fork(worker,[id,release.baseline],{cwd:home,env:{LANG:'C',TZ:'UTC'},execArgv:['--max-old-space-size=48'],
++      stdio:['ignore','ignore','ignore','ipc']});
++    children.set(id,child);
++    child.on('exit',()=>{if(children.get(id)===child)children.delete(id);});
++    try{
++      const [message]=await once(child,'message',{signal});
++      check(Number.isInteger(message?.port) && message.port>1023,'port-not-ready');
++      child.port=message.port;
++      child.release=release;
++    }catch{
++      await stop(id);
++      throw new Error('launch-failed');
++    }
++  }
++  async function observe(id){
++    const child=children.get(id);
++    if(!child?.port)return {running:Boolean(child),healthy:false,ports:[],processes:[]};
++    let healthy=false;
++    try{
++      const response=await fetch('http://127.0.0.1:'+child.port+'/health',{redirect:'error',signal:AbortSignal.timeout(650)});
++      const data=await response.json();
++      healthy=response.ok && data.component===id && data.baseline===child.release.baseline;
++    }catch{/* A failed probe is an observation. */}
++    const memory=process.memoryUsage();
++    let rss=null,cpuMicros=null;
++    try{
++      const status=readFileSync('/proc/'+child.pid+'/status','utf8');
++      rss=Number(status.match(/VmRSS:\s+(\d+)/)?.[1]??0)*1024||null;
++      cpuMicros=child.cpuUsage?.().user??null;
++    }catch{/* Optional process telemetry. */}
++    const disk=statfsSync(home);
++    return {running:true,healthy,ports:[child.port],actual:child.release,
++      processes:[{pid:child.pid,state:'active',rss,cpuMicros}],diskFree:disk.bavail*disk.bsize,
++      hostRss:memory.rss};
++  }
++  async function change(id,action,release,signal){
++    targetFor(id);
++    if(take(id,'delay'))await sleep(6000,null,{signal});
++    if(action!=='start')await stop(id);
++    signal.throwIfAborted();
++    if(action!=='stop' && !children.has(id))await start(id,release,signal);
++    if(take(id,'smoke'))throw Error('unhealthy');
++  }
++  return {
++    mode:'laboratory',operationalAuthority:false,observe,change,
++    connection:()=>({at:new Date().toISOString(),authentication:'disconnected',capabilities:['session-status'],
++      limits:{concurrent:1},source:'laboratory'}),
++    initial:id=>generation(id,1),
++    // Only a fixed, inert expansion is available in the disposable store.
++    approved(id,action){
++      check(['sync','deploy','promote'].includes(action) && id==='orbit-dev','gate-required');
++      return generation(id,2);
++    },
++    async close(){for(const id of [...children.keys()])await stop(id);},
++    inject:(id,phase)=>faults.set(id,phase)
++  };
++}
+diff --git a/native.mjs b/native.mjs
+new file mode 100644
+index 0000000..ab34c16
+--- /dev/null
++++ b/native.mjs
+@@ -0,0 +1,120 @@
++import {execFile} from 'node:child_process';
++import {promisify} from 'node:util';
++import {readFileSync,lstatSync,realpathSync,statfsSync} from 'node:fs';
++import {join} from 'node:path';
++import {check,targetFor,targets,sha,revision,safeVersion} from './catalog.mjs';
++
++const execute=promisify(execFile);
++const env={PATH:'/usr/bin:/bin',LANG:'C',SYSTEMD_PAGER:'',XDG_RUNTIME_DIR:'/run/user/'+process.getuid()};
++export const configRoot='/etc/orbit-control';
++export const stateRoot='/var/lib/orbit-control';
++
++export function sealed(path){
++  const info=lstatSync(path);
++  check(realpathSync(path)===path && info.uid===0 && !(info.mode&0o022) &&
++    info.isFile() && info.nlink===1 && info.size<131072,'untrusted-host-file');
++  return readFileSync(path);
++}
++function version(info){
++  check(info && sha.test(info.baseline) && sha.test(info.artifact) && revision.test(info.commit),'unverified-image');
++  return {baseline:info.baseline,artifact:info.artifact,commit:info.commit,
++    version:safeVersion(info.version),release:safeVersion(info.release),tag:safeVersion(info.tag)};
++}
++async function system(args,signal){
++  const result=await execute('/usr/bin/systemctl',['--user','--no-pager',...args],
++    {timeout:8000,killSignal:'SIGKILL',maxBuffer:16384,env,signal});
++  return result.stdout;
++}
++const numeric=value=>/^[0-9]{1,15}$/.test(value??'')?Number(value):null;
++async function unitInfo(unit,signal){
++  const result=await system(['show',unit,'-p','ActiveState,SubState,MemoryCurrent,CPUUsageNSec,MainPID'],signal);
++  const info=Object.fromEntries(result.trim().split('\n').map(line=>line.split('=')));
++  const state=['active','failed','inactive','activating','deactivating'].includes(info.ActiveState)?info.ActiveState:'unknown';
++  return {unit,pid:numeric(info.MainPID),state,rss:numeric(info.MemoryCurrent),
++    cpuMicros:numeric(info.CPUUsageNSec)===null?null:Math.floor(numeric(info.CPUUsageNSec)/1000)};
++}
++
++// Imported only by the stable entry after verifying the host's release pin.
++// The host owns approved native slots. No command or unit comes from a client.
++export function native(policy){
++  check(process.getuid()!==0 && policy.uid===process.getuid() && policy.stage==='prod','stable-host-only');
++  const fixed=JSON.parse(sealed(join(configRoot,'host.json')));
++  check(JSON.stringify(fixed)===JSON.stringify(policy),'host-policy-substituted');
++  const units=new Set();
++  const entries=new Map();
++  for(const row of policy.targets){
++    const app=targetFor(row.id);
++    check(row.id===app.application && row.id!=='control' && row.id!=='core','unexpected-host-target');
++    check(!entries.has(row.id) && app.units.every(unit=>!units.has(unit)),'duplicate-ownership');
++    for(const unit of app.units)units.add(unit);
++    entries.set(row.id,version(row));
++  }
++  function registered(id){
++    check(entries.has(id),'target-outside-policy',403);
++    return targetFor(id);
++  }
++  function installed(id){
++    registered(id);
++    const record=JSON.parse(sealed(join(configRoot,'observed',id+'.json')));
++    check(record.id===id,'wrong-observation');
++    return version(record);
++  }
++  async function observe(id,signal){
++    const app=registered(id);
++    const processes=[];
++    for(const unit of app.units)processes.push(await unitInfo(unit,signal));
++    check(processes.every(item=>item.state!=='unknown'),'unknown-unit-state');
++    const running=processes.some(item=>item.state!=='inactive');
++    let healthy=processes.every(item=>item.state==='active');
++    for(const [index,port] of app.ports.entries()){
++      try{
++        const response=await fetch('http://127.0.0.1:'+port+(index?'/health':'/'),
++          {redirect:'error',signal:AbortSignal.any([signal,AbortSignal.timeout(1200)])});
++        await response.body?.cancel();
++        healthy=healthy && response.status===200;
++        // An unowned listener cannot be taken over, even on start.
++        if(processes.every(row=>row.state==='inactive'))throw Error('unowned-listener');
++      }catch(error){
++        if(error.message==='unowned-listener')throw error;
++        healthy=false;
++      }
++    }
++    const disk=statfsSync(stateRoot);
++    return {running,healthy,actual:installed(id),ports:app.ports,processes,diskFree:disk.bavail*disk.bsize};
++  }
++  function connection(){
++    if(!entries.has('acm'))return null;
++    try{return JSON.parse(sealed(join(configRoot,'observed','acm-status.json')));}
++    catch{return null;}
++  }
++  return {
++    connection,
++    mode:'prod',operationalAuthority:true,ids:[...entries.keys()],initial:id=>entries.get(id),observe,
++    approved(id,action,operation,previous){
++      registered(id);
++      // G12 supplies the protected gate receipt and an individually prepared
++      // unit. Both are required, including for reconciliation.
++      const grant=JSON.parse(sealed(join(configRoot,'grants',operation+'.json')));
++      check(grant.stage==='prod' && grant.target===id && grant.action===action &&
++        grant.predecessor===previous.baseline && grant.operation===operation && grant.homolog===grant.artifact &&
++        grant.component==='application' &&
++        grant.globalGate===true && grant.operatorApproved===true && Date.parse(grant.expires)>Date.now(),
++        'external-gate-required',403);
++      return version(grant);
++    },
++    async change(id,action,release,signal,operation){
++      const {units}=registered(id);
++      if(['deploy','promote','sync'].includes(action)){
++        const grant=this.approved(id,action,operation,installed(id));
++        check(grant.baseline===release.baseline && grant.artifact===release.artifact,'pinned-deployment-drift');
++        await system(['start','orbit-approved-'+operation+'.service'],signal);
++      }else{
++        check(['start','stop','restart','recover'].includes(action),'invalid-action');
++        const verb=action==='recover'?'restart':action;
++        check(installed(id).baseline===release.baseline,'installation-drift');
++        await system([verb,...(verb==='stop'?[...units].reverse():units)],signal);
++      }
++    },
++    async close(){}
++  };
++}
+diff --git a/orbit-control.service b/orbit-control.service
+new file mode 100644
+index 0000000..94c150f
+--- /dev/null
++++ b/orbit-control.service
+@@ -0,0 +1,35 @@
++[Unit]
++Description=Orbit independent stable CONTROL
++After=local-fs.target
++StartLimitBurst=3
++StartLimitIntervalSec=120
++
++[Service]
++Type=exec
++User=orbit-control
++Group=orbit-control
++StateDirectory=orbit-control
++StateDirectoryMode=0700
++WorkingDirectory=/var/lib/orbit-control
++ExecStart=/usr/bin/node --max-old-space-size=160 /usr/local/lib/orbit-control/bootstrap.mjs run
++LoadCredential=control.json:/etc/orbit-control/credentials.json
++Environment=NODE_ENV=production
++UnsetEnvironment=NODE_OPTIONS NODE_PATH DATABASE_URL PGHOST PGPASSWORD
++Restart=on-failure
++RestartSec=4
++TimeoutStopSec=18
++NoNewPrivileges=true
++PrivateTmp=true
++ProtectHome=true
++ProtectSystem=strict
++ProtectKernelTunables=true
++ProtectControlGroups=true
++RestrictAddressFamilies=AF_INET AF_UNIX
++IPAddressDeny=any
++IPAddressAllow=localhost
++TasksMax=32
++MemoryMax=350M
++UMask=0077
++
++[Install]
++WantedBy=multi-user.target
+diff --git a/service.mjs b/service.mjs
+new file mode 100644
+index 0000000..ac22f49
+--- /dev/null
++++ b/service.mjs
+@@ -0,0 +1,73 @@
++import {mkdtempSync,writeFileSync,readFileSync,realpathSync,statSync,rmSync} from 'node:fs';
++import {tmpdir} from 'node:os';
++import {join} from 'node:path';
++import {fileURLToPath} from 'node:url';
++import {controlApi,token} from './api.mjs';
++import {check,targets,branch} from './catalog.mjs';
++import {laboratory,inventory,generation,digest} from './laboratory.mjs';
++import {supervisor} from './supervisor.mjs';
++
++function preview(stage,identity){
++  return {
++    async initialize(){},
++    async close(){},
++    async snapshot(){
++      return {schemaVersion:1,supervisor:identity,mode:stage,operationalAuthority:false,
++        matrix:inventory().map(row=>row.branch===identity.branch?{...row,...identity,status:'Prévia isolada'}:row),
++        environments:targets.map(target=>({target:target.application,name:target.name,repository:target.repository,
++          branch:branch(target.id,stage),desired:generation(target.id,2),knownGood:generation(target.id,1),
++          effective:null,running:null,ports:[],healthy:false,processes:[],actions:[],error:'candidate-only'})),
++        events:[],connections:[{type:'ACM',available:null,authentication:'unknown',
++          capabilities:[],limits:null,scope:'preview-only'}]};
++    }
++  };
++}
++
++export async function launch({stage,port=0,identity,credentials,home,adapter,timeout}){
++  check(['dev','homolog','laboratory','prod'].includes(stage) && Number.isSafeInteger(port) && port>=0 && port<=65535,'invalid-binding');
++  const demo=stage==='laboratory',stable=stage==='prod';
++  check(stable?(adapter?.operationalAuthority && adapter.mode==='prod' && identity.branch==='control'):
++    !adapter && !identity,'authority-boundary');
++  if(stable)check(process.getuid()!==0 && home==='/var/lib/orbit-control' &&
++    realpathSync(import.meta.dirname)==='/opt/orbit-control/releases/'+identity.artifact,'untrusted-stable-path');
++  const path=stable?home:mkdtempSync(join(tmpdir(),'orbit-control-'));
++  const stat=statSync(path);
++  check(realpathSync(path)===path && stat.uid===process.getuid() && stat.isDirectory() && !(stat.mode&0o077),'unsafe-storage');
++  const auth=stable?credentials:{operator:token(),observer:token(),...(demo?{workspace:token()}:{})};
++  const fixed=identity??{...generation('control',1),branch:stage==='laboratory'?'laboratory':branch('control',stage),
++    artifact:digest(readFileSync(import.meta.filename))};
++  const backend=demo?laboratory(path):adapter;
++  const manager=stable||demo?supervisor({home:path,adapter:backend,identity:fixed,timeout}):preview(stage,fixed);
++  const api=controlApi(manager,stage,auth);
++  let endpoint;
++  try{endpoint=await api.open(port);}
++  catch(error){
++    await manager.close().catch(()=>{});
++    if(!stable)rmSync(path,{recursive:true,force:true});
++    throw error;
++  }
++  let closed=false;
++  return {endpoint,home:path,credentials:auth,backend,manager,
++    async close(){
++      if(closed)return;
++      closed=true;
++      await api.close();
++      if(!stable)rmSync(path,{recursive:true,force:true});
++    }};
++}
++
++if(process.argv[1]===fileURLToPath(import.meta.url)){
++  process.umask(0o077);
++  const [stage,...extra]=process.argv.slice(2);
++  check(!extra.length && ['dev','homolog','laboratory'].includes(stage),'use-dev-homolog-or-laboratory');
++  const instance=await launch({stage});
++  const access=join(instance.home,'access.json');
++  const {workspace,...interactive}=instance.credentials;
++  writeFileSync(access,JSON.stringify(interactive),{mode:0o600,flag:'wx'});
++  const link=workspace?join(instance.home,'workspace.json'):undefined;
++  if(link)writeFileSync(link,JSON.stringify({endpoint:instance.endpoint,secret:workspace}),{mode:0o600,flag:'wx'});
++  console.log(JSON.stringify({endpoint:instance.endpoint,access,link,stage,operationalAuthority:false}));
++  const cleanup=async()=>{await instance.close();process.exit(0);};
++  process.once('SIGTERM',cleanup);
++  process.once('SIGINT',cleanup);
++}
+diff --git a/supervisor.mjs b/supervisor.mjs
+new file mode 100644
+index 0000000..50aa79f
+--- /dev/null
++++ b/supervisor.mjs
+@@ -0,0 +1,206 @@
++import {DatabaseSync} from 'node:sqlite';
++import {join} from 'node:path';
++import {randomUUID,createHash} from 'node:crypto';
++import {setTimeout as wait} from 'node:timers/promises';
++import {connectionFacts,actions,sensitive,check,exact,targetFor,targets,Fault,sha} from './catalog.mjs';
++import {inventory} from './laboratory.mjs';
++
++const hash=data=>createHash('sha256').update(JSON.stringify(data)).digest('hex');
++const signedActions=['deploy','promote','sync'];
++const cut=(object,keys)=>Object.fromEntries(keys.map(key=>[key,object[key]]));
++const allowed=(role,target,action)=>role==='operator' ||
++  (role==='workspace' && target!=='acm' && ['start','stop','restart'].includes(action));
++
++function validate(request,role){
++  exact(request,['id','target','action','baseline','confirm','dryRun']);
++  const {id,target,action,baseline,confirm,dryRun}=request;
++  check(typeof id==='string' && /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(id)
++    && typeof dryRun==='boolean' && typeof confirm==='boolean' && typeof baseline==='string' &&
++    sha.test(baseline) && actions.includes(action),'invalid-operation',400);
++  targetFor(target);
++  check(allowed(role,target,action),'scope-denied',403);
++  check(dryRun || !sensitive.includes(action) || confirm===true,'confirmation-required',428);
++}
++
++export function supervisor({home,adapter,identity,timeout=12500}){
++  const lease=new DatabaseSync(join(home,'supervisor-lock.sqlite'));
++  try{lease.exec('PRAGMA busy_timeout=0; BEGIN IMMEDIATE');}
++  catch{lease.close();throw new Fault('supervisor-already-running',423);}
++  const db=new DatabaseSync(join(home,'control.sqlite'));
++  db.exec('PRAGMA busy_timeout=200; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;'+
++    'CREATE TABLE IF NOT EXISTS deployments(id TEXT PRIMARY KEY, generation TEXT, previous TEXT, desired TEXT);'+
++    'CREATE TABLE IF NOT EXISTS operations(id TEXT PRIMARY KEY, subject TEXT, target TEXT, actor TEXT, action TEXT, status TEXT, response TEXT);'+
++    'CREATE UNIQUE INDEX IF NOT EXISTS target_lock ON operations(target) WHERE status IN (\'running\',\'recovering\');'+
++    'CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY,operation TEXT,entry TEXT,digest TEXT);');
++  function atomic(fn){
++    db.exec('BEGIN IMMEDIATE');
++    try{const result=fn();db.exec('COMMIT');return result;}
++    catch(error){db.exec('ROLLBACK');throw error;}
++  }
++  const ids=adapter.ids??targets.map(row=>row.application);
++  const row=id=>db.prepare('SELECT * FROM deployments WHERE id=?').get(id);
++  const state=id=>{
++    const item=row(id);
++    check(item,'out-of-policy',403);
++    return {generation:JSON.parse(item.generation),previous:JSON.parse(item.previous),desired:JSON.parse(item.desired)};
++  };
++  function record(operation,type,code){
++    const last=db.prepare('SELECT digest FROM events ORDER BY seq DESC LIMIT 1').get();
++    const event={id:operation.id,target:operation.target,actor:operation.actor,action:operation.action,
++      type,code,at:new Date().toISOString(),previous:last?.digest??null};
++    db.prepare('INSERT INTO events(operation,entry,digest) VALUES(?,?,?)').run(event.id,JSON.stringify(event),hash(event));
++  }
++  function history(){
++    const ordered=db.prepare('SELECT seq,entry,digest FROM events ORDER BY seq DESC LIMIT 49').all();
++    return ordered.slice(0,48).map(({entry,digest,seq},offset)=>{
++      const previous=ordered[offset+1];
++      check((seq===1 || previous?.seq===seq-1) && JSON.parse(entry).previous===(previous?.digest??null),'broken-audit-chain');
++      check(hash(JSON.parse(entry))===digest,'corrupt-audit');
++      return {...JSON.parse(entry),digest};
++    });
++  }
++  const op=id=>db.prepare('SELECT * FROM operations WHERE id=?').get(id);
++  const publicOp=entry=>entry.response?JSON.parse(entry.response):{...cut(entry,['id','target','action','status']),ok:false,code:'pending'};
++  const now=()=>AbortSignal.timeout(timeout);
++  function settle(entry,status,code,verified=null){
++    const result={...cut(entry,['id','target','action']),ok:status==='done',status,code,
++      generation:verified?.baseline??state(entry.target).generation.baseline,at:new Date().toISOString()};
++    return atomic(()=>{
++      if(verified){
++        const before=state(entry.target).generation;
++        const prior=verified.baseline===before.baseline?state(entry.target).previous:before;
++        db.prepare('UPDATE deployments SET generation=?,previous=?,desired=? WHERE id=?').run(
++          JSON.stringify(verified),JSON.stringify(prior),JSON.stringify(verified),entry.target);
++      }
++      db.prepare('UPDATE operations SET status=?,response=? WHERE id=?').run(status,JSON.stringify(result),entry.id);
++      record(entry,status,code);
++      return result;
++    });
++  }
++  function ready(status,generation){
++    return status.healthy && status.running && status.actual?.baseline===generation.baseline &&
++      status.actual.artifact===generation.artifact && status.actual.commit===generation.commit;
++  }
++  async function verify(id,release,stopped,signal){
++    for(let index=0;index<5;index++){
++      signal.throwIfAborted();
++      const observation=await adapter.observe(id,signal);
++      signal.throwIfAborted();
++      if(stopped?observation.running===false:ready(observation,release))return;
++      await wait(90,null,{signal});
++    }
++    throw new Error('health-mismatch');
++  }
++  async function compensate(entry,before,reason){
++    try{
++      const signal=now();
++      await adapter.change(entry.target,'recover',before,signal,entry.id);
++      await verify(entry.target,before,false,signal);
++    }catch{
++      return settle(entry,'failed','manual-reconciliation');
++    }
++    return settle(entry,'compensated',reason,before);
++  }
++  // Single external service owns the listening socket before initialize runs.
++  async function initialize(){
++    let prior=null;
++    for(const entry of db.prepare('SELECT entry,digest FROM events ORDER BY seq').iterate()){
++      const data=JSON.parse(entry.entry);
++      check(data.previous===prior && hash(data)===entry.digest,'broken-recovery-record');
++      prior=entry.digest;
++    }
++    for(const id of ids){
++      targetFor(id);
++      const value=JSON.stringify(adapter.initial(id));
++      db.prepare('INSERT OR IGNORE INTO deployments VALUES(?,?,?,?)').run(id,value,'null',value);
++    }
++    for(const entry of db.prepare("SELECT * FROM operations WHERE status IN ('running','recovering')").all()){
++      if(!ids.includes(entry.target))continue;
++      const generation=state(entry.target).generation;
++      if(signedActions.includes(entry.action))await compensate(entry,generation,'lost-supervisor');
++      else settle(entry,'interrupted','reobserve-before-retry');
++    }
++  }
++
++  async function perform(role,request,actor=role){
++    validate(request,role);
++    if(role==='workspace')check(typeof actor==='string' && sha.test(actor),'workspace-actor-required',403);
++    const {target,id,action,baseline,dryRun}=request;
++    check(ids.includes(target),'outside-policy',403);
++    const previous=state(target).generation;
++    const subject=hash({role,actor,target,id,action,baseline,confirm:request.confirm,dryRun});
++    const replay=op(id);
++    if(replay){
++      check(replay.subject===subject,'operation-mismatch');
++      return publicOp(replay);
++    }
++    const entry={id,target,action,actor};
++    const deploying=signedActions.includes(action);
++    let release=previous;
++    // All writes, including the intent, are serialized with the specific target.
++    atomic(()=>{
++      check(!db.prepare("SELECT id FROM operations WHERE target=? AND status IN ('running','recovering')").get(target),'target-locked',423);
++      check(baseline===previous.baseline,'baseline-changed',412);
++      if(deploying){
++        release=adapter.approved(target,action,id,previous);
++        check(sha.test(release?.baseline) && release.baseline!==previous.baseline,'already-installed');
++      }
++      if(dryRun)return;
++      db.prepare("INSERT INTO operations VALUES (?,?,?,?,?,'running',NULL)").run(id,subject,target,actor,action);
++      db.prepare('UPDATE deployments SET desired=? WHERE id=?').run(JSON.stringify(release),target);
++      record(entry,'running','intent-stored');
++    });
++    const signal=now();
++    let changed=false;
++    try{
++      const observed=await adapter.observe(target,signal);
++      signal.throwIfAborted();
++      check(observed.running===false || ready(observed,previous) || ['stop','recover'].includes(action),'observed-drift');
++      if(deploying)check(ready(observed,previous),'missing-healthy-origin');
++      if(dryRun)return {ok:true,status:'planned',target,id,action,generation:release.baseline};
++      const noop=(action==='start' && ready(observed,previous)) || (action==='stop' && observed.running===false);
++      if(!noop){
++        changed=true;
++        signal.throwIfAborted();
++        await adapter.change(target,action,release,signal,id);
++        await verify(target,release,action==='stop',signal);
++      }
++      return settle(entry,'done',noop?'already-converged':'verified',action==='stop'?null:release);
++    }catch(error){
++      if(dryRun)throw new Fault('preflight-denied');
++      const code=signal.aborted?'timeout':error instanceof Fault?error.message:'operation-failed';
++      if(changed && deploying)return compensate(entry,previous,code);
++      return settle(entry,'failed',code);
++    }
++  }
++
++  async function snapshot(role){
++    const environments=[];
++    for(const id of ids){
++      if(role==='workspace' && id==='acm')continue;
++      const target=targetFor(id);
++      const {generation,desired}=state(id);
++      let observation;
++      try{observation=await adapter.observe(id,now());}
++      catch{observation={running:null,healthy:false,ports:[],processes:[],error:'diagnostic-unavailable'};}
++      const eligible=actions.filter(action=>allowed(role,id,action) && !observation.error &&
++        (!signedActions.includes(action) || adapter.mode==='prod' || id==='orbit-dev'));
++      environments.push({target:id,name:target.name,component:target.id,repository:target.repository,
++        branch:target.id,desired,effective:observation.actual??null,knownGood:generation,
++        drift:observation.running===true && !ready(observation,generation),...observation,actions:eligible});
++    }
++    const matrix=inventory().map(row=>{
++      const target=environments.find(item=>item.component===row.branch);
++      const active=row.branch==='control'?(adapter.operationalAuthority?identity:null):target?.effective;
++      return {...row,...(active?{...active,status:adapter.operationalAuthority?'Supervisão validada':'Observação isolada'}:{}),
++        operationalAuthority:row.stage==='prod' && adapter.operationalAuthority && Boolean(active)};
++    });
++    const events=history().filter(entry=>role!=='workspace' || entry.target!=='acm').map(event=>
++      role==='workspace'?cut(event,['id','type','action','target','at','code']):event);
++    return {schemaVersion:1,supervisor:identity,mode:adapter.mode,operationalAuthority:adapter.operationalAuthority,
++      matrix,environments,events,connections:environments.filter(row=>row.target==='acm').map(row=>({
++        type:'ACM',available:row.error?null:row.healthy,...connectionFacts(adapter.connection?.())}))};
++  }
++  return {perform,snapshot,initialize,history,operation:id=>{const row=op(id);check(row,'operation-missing',404);return publicOp(row);},
++    close:async()=>{try{await adapter.close();}finally{db.close();lease.close();}}};
++}

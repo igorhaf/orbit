@@ -2762,3 +2762,7 @@ T15 e T18 validados em DEV isolado. A recuperação manteve um Card, um commit e
 ## G10 · Baseline, SEE e autoevolução isolada
 
 T03, T04 e T06 passaram em DEV isolado. A geração estável verificou quatro consumidores e o mesmo artefato chegou aos dois destinos de laboratório. O sincronizador preservou o trabalho concorrente. Três falhas e uma interrupção recuperaram a versão saudável. O próximo despacho nominal é G11. P06/R10 segue parcial. [Relatório](GOAL_003_CONSOLIDADO/G10_RELATORIO.md) · [Checkpoint](GOAL_003_CONSOLIDADO/G10_CHECKPOINT.json) · [Roteiro](GOAL_003_CONSOLIDADO/G10_COMO_TESTAR.md) · [Evidência](GOAL_003_CONSOLIDADO/G10_EVIDENCE.json)
+
+## G11 · CONTROL supervisor e BIOS visual independente
+
+A BIOS recuperou Forge e Workspace descartáveis com ambos fora do ar. DEV e HOMOLOG ficaram sem autoridade. A tela Ambientes e a BIOS exibiram o mesmo recibo de reinício. Candidato local control-dev. A entrega efetiva depende da homologação e da transferência de autoridade. [Relatório](GOAL_003_CONSOLIDADO/G11_RELATORIO.md) · [Checkpoint](GOAL_003_CONSOLIDADO/G11_CHECKPOINT.json) · [Roteiro](GOAL_003_CONSOLIDADO/G11_COMO_TESTAR.md) · [Recibos](GOAL_003_CONSOLIDADO/G11_EVIDENCE.json)

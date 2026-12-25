@@ -1,0 +1,24 @@
+{
+  "repository": "orbit-control",
+  "branch": "control-dev",
+  "stage": "dev",
+  "preview": "control-homolog",
+  "stable": "control",
+  "authority": false,
+  "owner": "G11",
+  "sha256": "125a36542d71248f7ff0d1476417f9f12071bd62e358e80a448a51d4ac11e33d",
+  "files": {
+    "README.md": "58d893e472ecec347af9ade5abe681ae4664578403c035d640a0383cea3eb332",
+    "api.mjs": "2814acbeed03b2458a085718e4d21a39a14afd7c637e585f232848d0314b8197",
+    "bios.mjs": "acc7641e5dd62e8daed09070b3fae4ab811940c093e71c30e1479be80c677b1d",
+    "bootstrap.mjs": "5c6df1105b332b336b3d7c984658f8b5bd560c72545ca951d152485e031ccffa",
+    "catalog.mjs": "6826756d340dabbdeb144f01270e736f0091a9ddef9329acd1cee0244e0ed4e1",
+    "control.test.mjs": "562ac8bb8526637dec52e39af0460b5402ced055064da525024b7e8c6c719ee0",
+    "disposable.mjs": "1254dfe2f68e84a5a184d4f3bcb54d2e26153769bd24e0da8d7a10d8b21fa4f5",
+    "laboratory.mjs": "0cfd25c212b1c008bc166e5d67bbe457b29c056df42cb448d848358bad61e12c",
+    "native.mjs": "054c4345471e5c4234c9a95258a706a81eb93e1f039c9fd78b233ef3debb73bd",
+    "orbit-control.service": "01227a2565e63839ab7ae0b26ab90eecb905a7cec876b3beb27c41f26424410e",
+    "service.mjs": "94932483e38a828cc021866822266c75ed1595dc4b47ca4e246029ea50f7a9b4",
+    "supervisor.mjs": "cf259e1569df7a96748797fbf543176f8f904291fbb8caee37af6631ed8f2bc8"
+  }
+}
