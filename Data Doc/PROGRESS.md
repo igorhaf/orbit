@@ -2710,3 +2710,7 @@ Criados o ledger de critérios, relatório técnico e resumo executivo GOAL 004 
 ### G03 resumed
 
 Inventory repeat at current HEAD produced stable fingerprint, four cache hits, zero rescans and 4/4 fixtures. 84 operational facts still lack OAM/deployment source.
+
+### P14 revalidado
+
+OAM respondeu sem evento de componente OLX; preflight Rumo permanece BLOCK/NOT_VERIFIED. Fixture de sessão passou 5/5 e 1 skip. Sem operação externa.

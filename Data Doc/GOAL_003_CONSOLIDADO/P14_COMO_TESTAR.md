@@ -17,7 +17,7 @@ Passos:
 3. Executar node tools/orbit/cli.mjs preflight --runtime rumo --state --live-health e conferir status e limitações.
 
 **Esperado:** Evento OLX atual correlacionado ou estado explicitamente não observado; health não deve ser confundido com provider.
-**Observado:** OAM disponível, zero observações OLX; preflight BLOCK, runtime divergent, source NOT_VERIFIED.
+**Observado:** OAM disponível sem observação OLX; preflight Rumo BLOCK/NOT_VERIFIED. Fixture 5 pass, 1 skip.
 **Estado:** blocked
 **Evidência:** P14_EVIDENCE.json · oam e rumoHealth
 
@@ -34,7 +34,7 @@ Passos:
 2. Conferir contagens e testes de resposta ambígua, expiração e redação.
 
 **Esperado:** Expiração só com prova explícita; estado ambíguo/rede desconhecida; sem segredos nos eventos.
-**Observado:** 5 pass, 0 fail, 1 skip em 6339 ms.
+**Observado:** OAM disponível sem observação OLX; preflight Rumo BLOCK/NOT_VERIFIED. Fixture 5 pass, 1 skip.
 **Estado:** pass
 **Evidência:** P14_EVIDENCE.json · fixtures
 
