@@ -2,6 +2,8 @@
 
 Os comandos deste documento rodam no Node da máquina a partir da raiz do monorepo. Não exigem banco, embeddings, conta externa ou serviços Orbit ativos. O módulo `tools/orbit/knowledge.mjs` exporta `execute(command, args, { root, config })`; o CLI apenas encaminha argumentos e imprime o resultado serializável.
 
+O contrato de contexto compartilhado usa a mesma serialização canônica dos manifests e reaproveita a indexação lexical por escopo. O registro de aprovações exige o digest externo da revisão. Consulte [o contrato UCS e o roteiro de recuperação](ucs.md) para inspecionar schemas, perfis e recibos. A demonstração de recuperação nessa página inicia um PostgreSQL 16 descartável em DEV.
+
 ## Recuperação local para desenvolver produtos
 
 ```sh

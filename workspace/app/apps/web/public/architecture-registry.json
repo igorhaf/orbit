@@ -783,6 +783,7 @@
         "projectedTo": []
       },
       "contracts": [
+        "tools/orbit/ucs.mjs",
         "tools/orbit/cli.mjs",
         "tools/orbit/plan.mjs",
         "tools/orbit/workflow.mjs",
@@ -6909,6 +6910,8 @@
         "projectedTo": []
       },
       "contracts": [
+        "tools/orbit/ucs-ledger.mjs",
+        "tools/orbit/ucs-ledger.sql",
         "tools/orbit/desired-state.mjs",
         "forge/app/apps/api/src/architecture-run-link.ts"
       ],
@@ -7593,6 +7596,8 @@
         ]
       },
       "contracts": [
+        "tools/orbit/ucs-contract.mjs",
+        "tools/orbit/ucs-context.mjs",
         "packages/orbit-observability/src/component-evidence.ts",
         "packages/orbit-core/src/ports/context-operation-observer.ts",
         "packages/orbit-core/src/infrastructure/context-operation-observations.ts",
@@ -10327,6 +10332,7 @@
         ]
       },
       "contracts": [
+        "tools/orbit/ucs-projections.mjs",
         "packages/orbit-core/src/ports/knowledge-record-access.ts",
         "packages/orbit-core/src/execution/knowledge-history-contract.ts",
         "packages/orbit-core/src/execution/knowledge-record-host.ts",

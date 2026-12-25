@@ -1,0 +1,1030 @@
+{
+  "goal": "G09",
+  "timestamp": "2026-12-25T17:13:34.416785+00:00",
+  "baseline": "fca4a4749dcec6a0fe3bdc40ffc2ae24f4a4d09e",
+  "branch": "feature/G09",
+  "subject": "UCS v1 · candidato DEV, sem ativação global",
+  "scope": "Dados sintéticos, PG16 Unix privado, Git bare, OKE real isolado, portal e atlas em arquivos locais.",
+  "inputs": {
+    "goals/GOAL_003_09_ucs_schemas_outbox_e_consistencia_entre_fontes.md": "a6b0d4acf84a38f04e194261c0e24a3b36e53345b34b1af4f5cf65238153d7b3",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "AGENTS.md": "535c2cfced3d87a42f6ad45cb932809de876f0f1befc01e1951a8392039f1bcd",
+    "GOAL_003_PRINCIPAL.md": "fd6ac19c676c4971bc57d3cc77be55bf7b2a3ffc705223934b48ee81725aa436",
+    "REGRAS_DO_PACOTE.md": "5112ff3073dd522c5ba6a48c06f5ec304d510dd38f1f389604a32288dbb1ed68",
+    "orbit.workspace.json": "0e01eb7ef2b5b23c0efba47490ba3fcde9559bbe23325af0b738d7fc9b4bfcb5",
+    "tools/orbit/pg16-test-bin.mjs": "873aed3440580e7e8ad7f37d4ad3d8026171a994a70abb808823bea5830cc5b6",
+    "tools/orbit/knowledge-bank.mjs": "ee2e9a4033caa818b2562faab85abd7c88110338d6a8c84db640b457a878080b",
+    "tools/orbit/knowledge-reconciliation.mjs": "ba6bf02d89fb7d8b8871212e60d41c77b6a85038ff1122f19ad4b1112d05c2d6",
+    "tools/orbit/consistency.mjs": "6c30715af3341aae99e08ee7774ac439402cb16d36a4c508225a633bce20206d",
+    "tools/orbit/knowledge-impact.mjs": "56928831ebefc5d64bade0ea58acbc42f3f391044f863944d4e5d147436df2f4",
+    "tools/orbit/desired-state.mjs": "55c2cee3d643fb25cc5b0692a2d52522663e88c5a00915059d4ad17d14d04efc",
+    "packages/orbit-core/sql/migrations/157_card_revisions.sql": "9b27fe92e7678e1e40cc7b1a0244ef26dfa0bc4ec24fbe886fe73093401cf6f5",
+    "packages/orbit-core/src/git/integration-gate.ts": "1c60307e758d2543873fd26c4f55ea5772bd593f78e867353c3aaa9cd0b58231",
+    "packages/orbit-core/src/execution/knowledge-record-contract.js": "4ee457cde4dda637fd176eb749289cb859d503d59e4b09e84cdd2f8e611114a5",
+    "packages/orbit-core/src/execution/context-compiler.ts": "8b52725f182ce3f38c92a1878fdba7bc1c27c767afbb596c6410aba984c71698",
+    "packages/orbit-core/src/execution/context-manifest.ts": "a6497de47834d62f514cb0f17833452ccae5c1ce07ba5f5da2b1e0293095f25b",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_CHECKPOINT.json": "b68a302f35c43a3689e4872d5ec08c7ba5d828edc82023534feda54ee23e4159",
+    "Data Doc/GOAL_003_CONSOLIDADO/G05_CHECKPOINT.json": "7ab30522f22c2f0f944fe15ab308379cc1922442d98704748ab766c44b7c4c9f",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json": "9d4562307d57b3089346ba9c7478a338b776f52549234fa95b037dbe20ec1de8",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json": "a400fb55d50e12bc940d3922c0fc11819af3695a83816e4f6bd724f30b633885",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json": "aa41b150cc021b83e8a85edb86baa0bbfb26e2bb27848b09c0dfce1b03e6fcf4",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
+    "workspace/app/apps/api/src/execution/context-compiler.ts": "8b52725f182ce3f38c92a1878fdba7bc1c27c767afbb596c6410aba984c71698",
+    "workspace/app/apps/api/src/execution/context-manifest.ts": "a6497de47834d62f514cb0f17833452ccae5c1ce07ba5f5da2b1e0293095f25b",
+    "products/rumo/app/apps/api/src/execution/context-compiler.ts": "8b52725f182ce3f38c92a1878fdba7bc1c27c767afbb596c6410aba984c71698",
+    "products/rumo/app/apps/api/src/execution/context-manifest.ts": "a6497de47834d62f514cb0f17833452ccae5c1ce07ba5f5da2b1e0293095f25b",
+    "tools/orbit/architecture-observation.test.mjs": "e477f3d6fe2676939e3922496aca0ac564ea9cb37da72315f70fae2f07994a48",
+    "tools/orbit/architecture-value.test.mjs": "06b2c5024420f425f1f70e46b04f1aaa0b10ea0a91a28b2c8807105e06679739",
+    "tools/orbit/architecture/integrated-evidence.test.mjs": "0705bcaa57c20cdf0e2bbd730afd76ab2b139131c562772949ed57be72fb6f96",
+    "tools/orbit/architecture/runtime-ownership.test.mjs": "c3cca7a1c1671da90141b74ade51ed46d77312769bd7ee636cc6b43de70c88a0",
+    "tools/orbit/card-revision-ui.test.mjs": "706a87cd11f3616b076bcd6dec73d9ad11b70bf3d5078f11bffd2cbbdd54f2c8",
+    "tools/orbit/card-version-enqueue.test.mjs": "a7d98606061b9c114d66bb2bcda05364fb80c479ab76d1edfffc98f94d799181",
+    "tools/orbit/catalog.test.mjs": "8dc801bff0f92fd0b7fde14f7f6860ee0872c51c9f451a2e6a83abacaf1fe6b8",
+    "tools/orbit/context-bridge-adapter.test.mjs": "05e3317c9d7b28f7f92ef1593926f546c4038e07d8b9a61f30632593c5881ed2",
+    "tools/orbit/context-bridge-mcp-supervised.test.mjs": "ad17aac01c0ea880c1484ea7f5584b886ab9d14b2f8c04c10d39dc5b954bc83a",
+    "tools/orbit/context-bridge-mcp.test.mjs": "2c472e47c7f0521aee404c915d2500102807f498c4641964200a7a2c4e17db43",
+    "tools/orbit/context-bridge-provider.test.mjs": "9843219095cb663442b95210828fb9fbe795fce3498b37ff4c55dc6d5081819c",
+    "tools/orbit/context-bridge-workers.test.mjs": "3788373c0767c42bba843b74aa922890c183b7a5c344ee3db4817fdb1e595ebd",
+    "tools/orbit/context-bridge.postgres.test.mjs": "41bd1aabbdbf606f80ca1d0a154d50fc02a947ada35553399966ae4bc902efb8",
+    "tools/orbit/context-compiler-provider.test.mjs": "303eecab51ed69490783cff47240afddeed8aff43987e1d716bc3bed3c837ac8",
+    "tools/orbit/context-compiler-workers.test.mjs": "121323df461c3df83df260a1886d9c0020f9501d67506bf46649848e898e8be4",
+    "tools/orbit/context-manifests.postgres.test.mjs": "da2f2bbf4229b9f80aae86f06fb71716c72275a468da3a8c94e933c648ccc4a2",
+    "tools/orbit/context-workers.test.mjs": "d4415c37332eec648ee9af3759cf8e0a39f7cdbe4f9b371dcec3ac16bcf9a3e4",
+    "tools/orbit/core-environment.test.mjs": "b20f8227f5fc70dce3fc640293c04a7291e4ce160c20d4a9fc74d47a016c50d2",
+    "tools/orbit/core-scaffold.test.mjs": "3ba2b1b32c0d39c73074a0868118b78896e8c8479b55845b5b099afca91ebf31",
+    "tools/orbit/credential-migration.postgres.test.mjs": "156b7588a259f2c22a71f18dba68eecd101f0bcca3c464aaf18bccc813409750",
+    "tools/orbit/demand-knowledge.postgres.test.mjs": "7d49550b08164063f2ee0bac8a22e86c6708860c24e8b86ad1e289974215015d",
+    "tools/orbit/desired-state.test.mjs": "c8d4732c725e45fc5f415fc5f43b919a4da4fd7cf6d92a430fdd2ae57121ddf1",
+    "tools/orbit/diff-analysis.test.mjs": "82e945086532381b79e93441cc33b9a6e761021472ae806cd82665912f7ea863",
+    "tools/orbit/discovery-editorial-access.test.mjs": "afb1c24cbe42cc285ac1ae8b1b59b3b21abffe823bf24252a7f8f864b1535def",
+    "tools/orbit/discovery-journal-workers.test.mjs": "83357abfa6c94d499263a40bdbc20b76eddc3b827de5b011400af409dd157aca",
+    "tools/orbit/discovery-journal.postgres.test.mjs": "0c4a59e2e1c05988b01f9d3c40cfbddc7b2397a975a0e05fd2e815783a63a3c2",
+    "tools/orbit/discovery-review-authority.postgres.test.mjs": "8aa2d1579bfdeacc616f53073f6a2ff1ca80d4b9e26e3cd28fd365881054533f",
+    "tools/orbit/dsr-dispatch.test.mjs": "344eeb430ea96e2dbcaf294996027b1966ac88e701c9e58595daa36f1f54ae11",
+    "tools/orbit/dsr-telemetry.test.mjs": "974ed50a5c2dc3fc333ca4c218b318b9a48a101eb7cda89c78c56a63880f881c",
+    "tools/orbit/evals.test.mjs": "f7e03e10422062ad109781c6e23cbf125d195cab6a9f7a5adf74764ba77abd05",
+    "tools/orbit/functional-catalog.test.mjs": "38135237fa4d864edbf309cf972961d682cab7a98c292c667d164e3792444e68",
+    "tools/orbit/generate.test.mjs": "1eb37f67302db7f0c8d2d9a19b244105c2047e86ccf48fd4323c61de0a4973a4",
+    "tools/orbit/integration-gate.test.mjs": "459d4b473e78b438133f578d70eb349765e0dbb5151bd895dc8472b096d4dd79",
+    "tools/orbit/isolated-checkout.test.mjs": "1e54799725feab9d8b64127ecfbf51fe05e2eea05a52656282d2b872221566ad",
+    "tools/orbit/isolated-provider.test.mjs": "5d87ae73a0264ae75bd0e9abcfbdada8b9c75413ce8708461f644d9b93710ff4",
+    "tools/orbit/isolated-workers.test.mjs": "a220a00e46c862cc3061c37c8b0786826670004a5f1bd1ed86eed44e4b38cdf2",
+    "tools/orbit/knowledge-bridge-workers.test.mjs": "007587977640057b9a2a35f15aaa05d840cf4d598521cf34df022ee078f03a13",
+    "tools/orbit/knowledge-lexical.test.mjs": "d4f32c1f87d376d78166ef963c5d96a7ed42920c0b6c906120f167937b0dc752",
+    "tools/orbit/knowledge-retrieval-workers.test.mjs": "dba582d8a08f1772718d615e6620cf1a062456328fbbe1210d4a7d70b6ad648f",
+    "tools/orbit/knowledge.test.mjs": "4b933b0dd9fc7b40adf6bdad18b92fcef490f901bfba5ce6e2414087f2ef5c0e",
+    "tools/orbit/local-embeddings.postgres.test.mjs": "47137b5407c8b178ed4e54286ad91338d9d1b9b5ffa3b6963f0fb66301e7606d",
+    "tools/orbit/observability.test.mjs": "8c9396164005c2953c2b472e2052f14a3d82446eef626c2b9c0fea97968e7e2e",
+    "tools/orbit/p10-retention.postgres.test.mjs": "07b6bdec56e86ef75c775c08525e16bdf846d1f5027e7555a1ae5117e677e38e",
+    "tools/orbit/p11-loss-recovery.postgres.test.mjs": "434273b01f886d611d4245ccc5c995918fa7c007f2e86f58cf8dfcd72f21c3bc",
+    "tools/orbit/plan.test.mjs": "b6d5c2baaf298bacc427b32f279f480c5b0a4634e984d8c2bce9a2a824dbb64c",
+    "tools/orbit/planning-map.test.mjs": "3be5909c9ae5a0f23d1e4cf1f69bbfadb95f187a1d125fa241d898d98cd44f50",
+    "tools/orbit/plugin-state.test.mjs": "725d9bdbde5e7e7d6cea453c78650af65589b6aa7d21ef65bff8217a93c0aa5c",
+    "tools/orbit/preflight.test.mjs": "a2f6baa98b11ce313883a2e4fba7fd969a11b708b131ed712fe2174014e6a414",
+    "tools/orbit/reconcile.test.mjs": "012ddf3a5ff392d8c11a6f3d5357e3205e4e219ac6194cc7ec5e9be961060af9",
+    "tools/orbit/registry-foundation.test.mjs": "61c474fa1d0c2e2f91533641f1c4e19c50a7f18ef4fc255131be0e3ec1b92a69",
+    "tools/orbit/regression.test.mjs": "a237aaa19d36e59fdb242e901065fad664feaf49782a6a838578d70c9467f81b",
+    "tools/orbit/reverse-inventory.test.mjs": "a6061f8781143c76223911d8aa6592595e50272a96d9c865c9858e84aa1cd478",
+    "tools/orbit/run-native.test.mjs": "975a34426633cd1625c7cfa6b825efbf6ae123646d9e5b36a212b2894f07304d",
+    "tools/orbit/runtime-example-config.test.mjs": "5a76d6dc33a410511c33c0a9040bccbfe1f4e2c0b8551b6c1a7bc958df20bc3d",
+    "tools/orbit/runtime-health.test.mjs": "c5788755e36bca2f3e3eac77ddd7c3b226ec68896960206ff61195862107e703",
+    "tools/orbit/shared.test.mjs": "dc80435589d65600cc82c6b23d13cadbbc79e6f3581dc9f64414b5cbb1eca997",
+    "tools/orbit/topology.test.mjs": "41e49523eebe96c2f116c203cccff079cd9db2dbb09b93f59cd876bdd2bb82a0",
+    "tools/orbit/validator-blocks.test.mjs": "acc35a1a19083f900bbb0f188107de1ba845e3aaaaf5c7c187dde4a1daf7cc95",
+    "tools/orbit/verify.test.mjs": "ec25ef00b7d0167ad3750d5f8a091492a16e7a1d866ed2b912552c67f3e316b1",
+    "tools/orbit/webhook-correlation.postgres.test.mjs": "2169f8bf402e5de029e9726e7696bfbd98987a49b86ff4e70f22229131982782",
+    "tools/orbit/workspace-coordinator.postgres.test.mjs": "5369cd115be6081a9e503f8e63eb5ae9c42654edb009ec4524634a5257f023a9",
+    "tools/orbit/workspace-identity.postgres.test.mjs": "b5a1c7a98ec35a564306da564a40c7dd0dfec6f6942556885f63a0eb5c1b5ac7",
+    "tools/orbit/workspace-workers.test.mjs": "0874c5ebcd49c8820e73d738e05c6373c1f4752a019c525d103c5a9d29adb5b6"
+  },
+  "candidate": {
+    "docs/acceleration/knowledge.md": "92bd4c20fbe93f9b8e0b368a18f986c8aa716d701c336323f41b8d954044a4e7",
+    "docs/acceleration/ucs.md": "cd3e4fb5be40782b0abd1de84fe328d8cfa42d2cd199aedfd942f4a34b811408",
+    "tools/orbit/architecture/component-metadata.mjs": "ec323aa07701295a20eaae24d4a8f59990850d37648846b2c391acc5ffb97ffd",
+    "tools/orbit/card-revisions.postgres.test.mjs": "6ca4310c818cfe676f14d65613ef2e422070a6b34e48bdfa1a2008147b89caf0",
+    "tools/orbit/cli.mjs": "3d3636295f5d2865f15886fe2479d688203b3bef1c41b938d83d456a4d2cc195",
+    "tools/orbit/pg16-fixture.mjs": "48992905a576ef519aaa1d32a66c2383c5110ae1a26e8265c8a158ad6acee7d3",
+    "tools/orbit/ucs-context.mjs": "43c3ef83a7943f3740432642e9f9d99352934a974b028b5cd390d059a8cb0fb6",
+    "tools/orbit/ucs-contract.mjs": "ec6d860ee7e51505d2938a3a68d8853227a7f2249373c759f1013ff2e55a8733",
+    "tools/orbit/ucs-examples.mjs": "de073c5e095135f09d53a3f4b1c1e1abf603481480e7fe51bb86d9a0624e7c3a",
+    "tools/orbit/ucs-fixture.mjs": "1e01bda3ad9c1e1b4e60f9d5d452e32d884be5b10c99c224ae0bb60e4a1f6176",
+    "tools/orbit/ucs-ledger.mjs": "eabcd353d8fe8ffd377f786406c7b68f361708c65fef6c9e34f5faaf50a0eabd",
+    "tools/orbit/ucs-ledger.sql": "0cdfbcc9972439a82f99aa14418302f6772876e6b82d1e411d98449039591a34",
+    "tools/orbit/ucs-projections.mjs": "32feed42aad53a27e8cbfeb5036a519d347a120802901b9c437fe4fa00fa3c0a",
+    "tools/orbit/ucs.mjs": "ec12b8f4ff494a36a4d77cb5b667bfcb0b4442efbe60dbe1661075e911dc0ba3",
+    "tools/orbit/ucs.postgres.test.mjs": "552585e6e27cce848e4c3f1661cd62d6fd08fe34d0da88fc964ddea83c90460c",
+    "tools/orbit/ucs.test.mjs": "a828ec8caaa9ff4968533d28cdb0851152ff70fcb5a09e0c23655154f59a5723",
+    "workspace/app/apps/web/public/architecture-registry.json": "cd8b4692b347d26553b8f976eced74965f343cc776f45f34c088c7f41a018fa2"
+  },
+  "input_fingerprint": "3965b96b2bd3ad7ed9c4e397a0d59fbdb970efa29cfb76b342c3b2bad6a3f084",
+  "receipts": {
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_CHECKPOINT.json": {
+      "status": "validado",
+      "commit": "27dbbc8b"
+    },
+    "Data Doc/GOAL_003_CONSOLIDADO/G05_CHECKPOINT.json": {
+      "status": "validado",
+      "commit": "80f89e58"
+    },
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json": {
+      "status": "validado",
+      "commit": "50ceeac2"
+    },
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json": {
+      "status": "validado",
+      "commit": "45b99671"
+    },
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json": {
+      "status": "validado",
+      "commit": "fca4a474"
+    },
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": {
+      "status": "parcial",
+      "commit": "7e6d774c"
+    },
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": {
+      "status": "validado",
+      "commit": "5ae4b6e1"
+    }
+  },
+  "impact": {
+    "paths": [
+      "tools/orbit/pg16-fixture.mjs",
+      "tools/orbit/ucs-context.mjs",
+      "tools/orbit/ucs-contract.mjs",
+      "tools/orbit/ucs-examples.mjs",
+      "tools/orbit/ucs-fixture.mjs",
+      "tools/orbit/ucs-ledger.mjs",
+      "tools/orbit/ucs-ledger.sql",
+      "tools/orbit/ucs-projections.mjs",
+      "tools/orbit/ucs.mjs",
+      "tools/orbit/ucs.postgres.test.mjs",
+      "tools/orbit/ucs.test.mjs",
+      "tools/orbit/architecture/component-metadata.mjs",
+      "tools/orbit/card-revisions.postgres.test.mjs",
+      "tools/orbit/cli.mjs",
+      "workspace/app/apps/web/public/architecture-registry.json"
+    ],
+    "impactDigest": "9e4b8089ba89d14f6c0cc8ef7fd3e82c66cd0b4a6f07fd86799944ba813037c5",
+    "knowledge": "observed",
+    "tests": [
+      "tools/orbit/architecture-observation.test.mjs",
+      "tools/orbit/architecture-value.test.mjs",
+      "tools/orbit/architecture/integrated-evidence.test.mjs",
+      "tools/orbit/architecture/runtime-ownership.test.mjs",
+      "tools/orbit/card-revision-ui.test.mjs",
+      "tools/orbit/card-revisions.postgres.test.mjs",
+      "tools/orbit/card-version-enqueue.test.mjs",
+      "tools/orbit/catalog.test.mjs",
+      "tools/orbit/context-bridge-adapter.test.mjs",
+      "tools/orbit/context-bridge-mcp-supervised.test.mjs",
+      "tools/orbit/context-bridge-mcp.test.mjs",
+      "tools/orbit/context-bridge-provider.test.mjs",
+      "tools/orbit/context-bridge-workers.test.mjs",
+      "tools/orbit/context-bridge.postgres.test.mjs",
+      "tools/orbit/context-compiler-provider.test.mjs",
+      "tools/orbit/context-compiler-workers.test.mjs",
+      "tools/orbit/context-manifests.postgres.test.mjs",
+      "tools/orbit/context-workers.test.mjs",
+      "tools/orbit/core-environment.test.mjs",
+      "tools/orbit/core-scaffold.test.mjs",
+      "tools/orbit/credential-migration.postgres.test.mjs",
+      "tools/orbit/demand-knowledge.postgres.test.mjs",
+      "tools/orbit/desired-state.test.mjs",
+      "tools/orbit/diff-analysis.test.mjs",
+      "tools/orbit/discovery-editorial-access.test.mjs",
+      "tools/orbit/discovery-journal-workers.test.mjs",
+      "tools/orbit/discovery-journal.postgres.test.mjs",
+      "tools/orbit/discovery-review-authority.postgres.test.mjs",
+      "tools/orbit/dsr-dispatch.test.mjs",
+      "tools/orbit/dsr-telemetry.test.mjs",
+      "tools/orbit/evals.test.mjs",
+      "tools/orbit/functional-catalog.test.mjs",
+      "tools/orbit/generate.test.mjs",
+      "tools/orbit/integration-gate.test.mjs",
+      "tools/orbit/isolated-checkout.test.mjs",
+      "tools/orbit/isolated-provider.test.mjs",
+      "tools/orbit/isolated-workers.test.mjs",
+      "tools/orbit/knowledge-bridge-workers.test.mjs",
+      "tools/orbit/knowledge-lexical.test.mjs",
+      "tools/orbit/knowledge-retrieval-workers.test.mjs",
+      "tools/orbit/knowledge.test.mjs",
+      "tools/orbit/local-embeddings.postgres.test.mjs",
+      "tools/orbit/observability.test.mjs",
+      "tools/orbit/p10-retention.postgres.test.mjs",
+      "tools/orbit/p11-loss-recovery.postgres.test.mjs",
+      "tools/orbit/plan.test.mjs",
+      "tools/orbit/planning-map.test.mjs",
+      "tools/orbit/plugin-state.test.mjs",
+      "tools/orbit/preflight.test.mjs",
+      "tools/orbit/reconcile.test.mjs",
+      "tools/orbit/registry-foundation.test.mjs",
+      "tools/orbit/regression.test.mjs",
+      "tools/orbit/reverse-inventory.test.mjs",
+      "tools/orbit/run-native.test.mjs",
+      "tools/orbit/runtime-example-config.test.mjs",
+      "tools/orbit/runtime-health.test.mjs",
+      "tools/orbit/shared.test.mjs",
+      "tools/orbit/topology.test.mjs",
+      "tools/orbit/ucs.postgres.test.mjs",
+      "tools/orbit/ucs.test.mjs",
+      "tools/orbit/validator-blocks.test.mjs",
+      "tools/orbit/verify.test.mjs",
+      "tools/orbit/webhook-correlation.postgres.test.mjs",
+      "tools/orbit/workspace-coordinator.postgres.test.mjs",
+      "tools/orbit/workspace-identity.postgres.test.mjs",
+      "tools/orbit/workspace-workers.test.mjs"
+    ],
+    "runtimes": [
+      "prod"
+    ],
+    "unknownFiles": [],
+    "checks": [
+      "plugin-compatibility",
+      "prod:web:typecheck",
+      "prod:web:unit:affected",
+      "orbit-tooling"
+    ]
+  },
+  "observation": {
+    "knowledge": "observed",
+    "node": "nice -n 15 timeout 60s",
+    "nodeVersion": "v22.22.1",
+    "estimatedAttribution": "As baterias TAP são medidas por invocação. RSS máximo dos filhos em KiB. Segundos do processo local. Uso real do provedor ausente.",
+    "selection": "O DA observou conhecimento. A análise remete ao impacto das fontes de engenharia. Os arquivos de relatório e despachos seguem o Principal.",
+    "replay": {
+      "ref": "refs/tags/orbit-ucs/<stream>/<revision>",
+      "schema": "orbit_ucs.registry",
+      "projections": [
+        "git",
+        "oke",
+        "atlas",
+        "portal"
+      ],
+      "comparison": "receipt vs observed hash, Git event and outbox"
+    },
+    "prior": "A proteção física e os contratos de revisão e gate permaneceram com seus proprietários anteriores. O teste nativo G04 passou novamente após a extração do cluster auxiliar."
+  },
+  "probes": {
+    "T15": {
+      "integration": [
+        {
+          "status": "pending",
+          "revision": 1,
+          "schema_version": "1",
+          "attempts": 0,
+          "commit": null,
+          "index": null,
+          "desired": "DIVERGENT",
+          "gaps": [
+            "git",
+            "oke",
+            "atlas",
+            "portal"
+          ],
+          "unconfirmed": []
+        },
+        {
+          "status": "failed",
+          "revision": 1,
+          "schema_version": "1",
+          "attempts": 1,
+          "commit": null,
+          "index": null,
+          "desired": "DIVERGENT",
+          "gaps": [
+            "git",
+            "oke",
+            "atlas",
+            "portal"
+          ],
+          "unconfirmed": []
+        },
+        {
+          "status": "failed",
+          "revision": 1,
+          "schema_version": "1",
+          "attempts": 2,
+          "commit": null,
+          "index": null,
+          "desired": "DIVERGENT",
+          "gaps": [
+            "oke",
+            "atlas",
+            "portal"
+          ],
+          "unconfirmed": [
+            "git"
+          ]
+        },
+        {
+          "status": "written",
+          "revision": 1,
+          "schema_version": "1",
+          "attempts": 2,
+          "commit": "305c18ca8d9bda6ac29aa09550c2418c6ed4b717",
+          "index": null,
+          "desired": "DIVERGENT",
+          "gaps": [
+            "oke",
+            "atlas",
+            "portal"
+          ],
+          "unconfirmed": []
+        },
+        {
+          "status": "failed",
+          "revision": 1,
+          "schema_version": "1",
+          "attempts": 3,
+          "commit": "305c18ca8d9bda6ac29aa09550c2418c6ed4b717",
+          "index": null,
+          "desired": "DIVERGENT",
+          "gaps": [
+            "oke",
+            "atlas",
+            "portal"
+          ],
+          "unconfirmed": []
+        },
+        {
+          "status": "indexed",
+          "revision": 1,
+          "schema_version": "1",
+          "attempts": 3,
+          "commit": "305c18ca8d9bda6ac29aa09550c2418c6ed4b717",
+          "index": "e9d5c27bc283f963d0d994d582ae76aad721097fd366f5d774fa36719bd0dd30",
+          "desired": "DIVERGENT",
+          "gaps": [
+            "atlas",
+            "portal"
+          ],
+          "unconfirmed": []
+        },
+        {
+          "status": "reconciled",
+          "revision": 1,
+          "schema_version": "1",
+          "attempts": 3,
+          "commit": "305c18ca8d9bda6ac29aa09550c2418c6ed4b717",
+          "index": "e9d5c27bc283f963d0d994d582ae76aad721097fd366f5d774fa36719bd0dd30",
+          "desired": "DESIRED_CHECKS_ALIGNED",
+          "gaps": [],
+          "unconfirmed": []
+        },
+        {
+          "status": "reconciled",
+          "revision": 1,
+          "schema_version": "1",
+          "attempts": 0,
+          "commit": "305c18ca8d9bda6ac29aa09550c2418c6ed4b717",
+          "index": "e9d5c27bc283f963d0d994d582ae76aad721097fd366f5d774fa36719bd0dd30",
+          "desired": "DESIRED_CHECKS_ALIGNED",
+          "gaps": [],
+          "unconfirmed": []
+        }
+      ],
+      "cli": {
+        "command": "nice -n 15 timeout 60s node --max-old-space-size=540 tools/orbit/cli.mjs ucs demo",
+        "receipt": {
+          "ok": true,
+          "operation": "ucs-isolated-recovery",
+          "steps": [
+            {
+              "status": "pending",
+              "schemaVersion": "1",
+              "revision": 1,
+              "attempts": 0,
+              "commit": null,
+              "lagSeconds": 0.004514,
+              "gaps": [
+                "git",
+                "oke",
+                "atlas",
+                "portal"
+              ],
+              "desired": "DIVERGENT",
+              "unconfirmed": []
+            },
+            {
+              "status": "written",
+              "schemaVersion": "1",
+              "revision": 1,
+              "attempts": 0,
+              "commit": "9e96439e9482db44c86d56f2fa61109e1a972ecb",
+              "lagSeconds": 0.042941,
+              "gaps": [
+                "oke",
+                "atlas",
+                "portal"
+              ],
+              "desired": "DIVERGENT",
+              "unconfirmed": []
+            },
+            {
+              "status": "failed",
+              "schemaVersion": "1",
+              "revision": 1,
+              "attempts": 1,
+              "commit": "9e96439e9482db44c86d56f2fa61109e1a972ecb",
+              "lagSeconds": 0.074966,
+              "gaps": [
+                "oke",
+                "atlas",
+                "portal"
+              ],
+              "desired": "DIVERGENT",
+              "unconfirmed": []
+            },
+            {
+              "status": "reconciled",
+              "schemaVersion": "1",
+              "revision": 1,
+              "attempts": 1,
+              "commit": "9e96439e9482db44c86d56f2fa61109e1a972ecb",
+              "lagSeconds": 0.146807,
+              "gaps": [],
+              "desired": "DESIRED_CHECKS_ALIGNED",
+              "unconfirmed": []
+            }
+          ],
+          "replayed": true,
+          "commits": 1,
+          "tags": 1,
+          "versions": 1,
+          "receipts": 4
+        },
+        "seconds": 1.308,
+        "maxRSS": 108816
+      },
+      "PG": "16 nativo em diretório privado com socket Unix. Somente fixtures. Duas corridas de interrupção, uma por processo filho real.",
+      "cases": [
+        "ok 2 - T15 SQL, Git and OKE survive rollback, lost acknowledgements, contention and repair",
+        "ok 3 - T15 expired grants, conflicting tags and bounded failures stop at review",
+        "ok 4 - T15 abrupt process loss after Git commit releases the SQL lock and preserves one revision"
+      ]
+    },
+    "T18": {
+      "consumers": [
+        {
+          "product": "prod",
+          "status": "ready",
+          "cardHash": "d29ca78965816489e86aa1ad3753554267a9759a704e37397fc2f628b46dc6bf",
+          "fingerprint": "e09b131caf5f5a00466a42694ebe0314ac8defe8f8d51b35da7337b0069b520e"
+        },
+        {
+          "product": "rumo",
+          "status": "ready",
+          "cardHash": "d29ca78965816489e86aa1ad3753554267a9759a704e37397fc2f628b46dc6bf",
+          "fingerprint": "d07bc6dbe2dfb77eeefb34ab0d956c001dc25d089f6ab6d05c3e121a7f4132eb"
+        }
+      ],
+      "delivery": {
+        "accounting": {
+          "maxBytes": 30000,
+          "deliveredBytes": 8695,
+          "fullBytes": 21584,
+          "tokens": 8695,
+          "method": "utf8-bytes-upper-bound/1",
+          "estimated": true
+        },
+        "incremental": 2293,
+        "checkpoint": 2,
+        "compiler": "blocked"
+      },
+      "cases": [
+        "ok 5 - T18 every registered schema round-trips through a versioned adapter and rejects unknown data",
+        "ok 6 - T18 one canonical envelope reaches two real product compilers and ten scoped consumer profiles",
+        "ok 7 - T18 incremental receipts pin the policy, close dependencies and retain mandatory material",
+        "ok 8 - T18 scope, trust and exact authority are rechecked before reuse or hydration",
+        "ok 9 - T18 pages reapply required items, deny stale cursors and adapt only independently reviewed OKE sources"
+      ],
+      "bytesReduced": 12889,
+      "relativeReduction": 0.59716,
+      "incrementalRatio": 0.89376,
+      "interpretation": "Entrada completa e saída JSON canônicas da fixture. O exemplo repete conteúdo e contém blocos fora do perfil. Método UTF-8 conservador. O recibo de provedor de 201 tokens é injetado para verificar prioridade da fonte."
+    }
+  },
+  "suites": {
+    "focused": {
+      "command": "nice -n 15 timeout 105s node --max-old-space-size=620 --test --test-concurrency=1 --test-reporter=tap tools/orbit/ucs.postgres.test.mjs tools/orbit/ucs.test.mjs tools/orbit/card-revisions.postgres.test.mjs",
+      "exit": 0,
+      "seconds": 6.155,
+      "maxRSS": 123488,
+      "summary": [
+        "ok 1 - card revisions migration and helpers preserve history in an isolated native PostgreSQL cluster",
+        "ok 2 - T15 SQL, Git and OKE survive rollback, lost acknowledgements, contention and repair",
+        "ok 3 - T15 expired grants, conflicting tags and bounded failures stop at review",
+        "ok 4 - T15 abrupt process loss after Git commit releases the SQL lock and preserves one revision",
+        "ok 5 - T18 every registered schema round-trips through a versioned adapter and rejects unknown data",
+        "ok 6 - T18 one canonical envelope reaches two real product compilers and ten scoped consumer profiles",
+        "ok 7 - T18 incremental receipts pin the policy, close dependencies and retain mandatory material",
+        "ok 8 - T18 scope, trust and exact authority are rechecked before reuse or hydration",
+        "ok 9 - T18 pages reapply required items, deny stale cursors and adapt only independently reviewed OKE sources",
+        "# tests 19",
+        "# pass 19",
+        "# fail 0",
+        "# skipped 0",
+        "# duration_ms 6033.76036"
+      ],
+      "tapSHA256": "0e8a8f4f44f06e9d1283230d054655a1e5490e279b3f74a3db3bfd890c24ddaa"
+    },
+    "selection": {
+      "command": "nice -n 16 timeout 370s node --max-old-space-size=710 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=tap tools/orbit/architecture-observation.test.mjs tools/orbit/architecture-value.test.mjs tools/orbit/architecture/integrated-evidence.test.mjs tools/orbit/architecture/runtime-ownership.test.mjs tools/orbit/card-revision-ui.test.mjs tools/orbit/card-version-enqueue.test.mjs tools/orbit/catalog.test.mjs tools/orbit/context-bridge-adapter.test.mjs tools/orbit/context-bridge-mcp-supervised.test.mjs tools/orbit/context-bridge-mcp.test.mjs tools/orbit/context-bridge-provider.test.mjs tools/orbit/context-bridge-workers.test.mjs tools/orbit/context-bridge.postgres.test.mjs tools/orbit/context-compiler-provider.test.mjs tools/orbit/context-compiler-workers.test.mjs tools/orbit/context-manifests.postgres.test.mjs tools/orbit/context-workers.test.mjs tools/orbit/core-environment.test.mjs tools/orbit/core-scaffold.test.mjs tools/orbit/credential-migration.postgres.test.mjs tools/orbit/demand-knowledge.postgres.test.mjs tools/orbit/desired-state.test.mjs tools/orbit/diff-analysis.test.mjs tools/orbit/discovery-editorial-access.test.mjs tools/orbit/discovery-journal-workers.test.mjs tools/orbit/discovery-journal.postgres.test.mjs tools/orbit/discovery-review-authority.postgres.test.mjs tools/orbit/dsr-dispatch.test.mjs tools/orbit/dsr-telemetry.test.mjs tools/orbit/evals.test.mjs tools/orbit/functional-catalog.test.mjs tools/orbit/generate.test.mjs tools/orbit/integration-gate.test.mjs tools/orbit/isolated-checkout.test.mjs tools/orbit/isolated-provider.test.mjs tools/orbit/isolated-workers.test.mjs tools/orbit/knowledge-bridge-workers.test.mjs tools/orbit/knowledge-lexical.test.mjs tools/orbit/knowledge-retrieval-workers.test.mjs tools/orbit/knowledge.test.mjs tools/orbit/local-embeddings.postgres.test.mjs tools/orbit/observability.test.mjs tools/orbit/p10-retention.postgres.test.mjs tools/orbit/p11-loss-recovery.postgres.test.mjs tools/orbit/plan.test.mjs tools/orbit/planning-map.test.mjs tools/orbit/plugin-state.test.mjs tools/orbit/preflight.test.mjs tools/orbit/reconcile.test.mjs tools/orbit/registry-foundation.test.mjs tools/orbit/regression.test.mjs tools/orbit/reverse-inventory.test.mjs tools/orbit/run-native.test.mjs tools/orbit/runtime-example-config.test.mjs tools/orbit/runtime-health.test.mjs tools/orbit/shared.test.mjs tools/orbit/topology.test.mjs tools/orbit/validator-blocks.test.mjs tools/orbit/verify.test.mjs tools/orbit/webhook-correlation.postgres.test.mjs tools/orbit/workspace-coordinator.postgres.test.mjs tools/orbit/workspace-identity.postgres.test.mjs tools/orbit/workspace-workers.test.mjs",
+      "seconds": 370.016,
+      "maxRSSKiB": 324660,
+      "exit": 124,
+      "summary": [],
+      "skips": [],
+      "completed": [
+        "tools/orbit/architecture-observation.test.mjs",
+        "tools/orbit/architecture-value.test.mjs",
+        "tools/orbit/architecture/integrated-evidence.test.mjs",
+        "tools/orbit/architecture/runtime-ownership.test.mjs",
+        "tools/orbit/card-revision-ui.test.mjs",
+        "tools/orbit/card-version-enqueue.test.mjs",
+        "tools/orbit/catalog.test.mjs",
+        "tools/orbit/context-bridge-adapter.test.mjs",
+        "tools/orbit/context-bridge-mcp-supervised.test.mjs",
+        "tools/orbit/context-bridge-mcp.test.mjs",
+        "tools/orbit/context-bridge-provider.test.mjs",
+        "tools/orbit/context-bridge-workers.test.mjs",
+        "tools/orbit/context-bridge.postgres.test.mjs",
+        "tools/orbit/context-compiler-provider.test.mjs",
+        "tools/orbit/context-compiler-workers.test.mjs",
+        "tools/orbit/context-manifests.postgres.test.mjs",
+        "tools/orbit/context-workers.test.mjs",
+        "tools/orbit/core-environment.test.mjs",
+        "tools/orbit/core-scaffold.test.mjs",
+        "tools/orbit/credential-migration.postgres.test.mjs",
+        "tools/orbit/demand-knowledge.postgres.test.mjs",
+        "tools/orbit/desired-state.test.mjs",
+        "tools/orbit/diff-analysis.test.mjs",
+        "tools/orbit/discovery-editorial-access.test.mjs",
+        "tools/orbit/discovery-journal-workers.test.mjs",
+        "tools/orbit/discovery-journal.postgres.test.mjs",
+        "tools/orbit/discovery-review-authority.postgres.test.mjs",
+        "tools/orbit/dsr-dispatch.test.mjs",
+        "tools/orbit/dsr-telemetry.test.mjs",
+        "tools/orbit/evals.test.mjs",
+        "tools/orbit/functional-catalog.test.mjs",
+        "tools/orbit/generate.test.mjs",
+        "tools/orbit/integration-gate.test.mjs",
+        "tools/orbit/isolated-checkout.test.mjs",
+        "tools/orbit/isolated-provider.test.mjs",
+        "tools/orbit/isolated-workers.test.mjs",
+        "tools/orbit/knowledge-bridge-workers.test.mjs",
+        "tools/orbit/knowledge-lexical.test.mjs"
+      ],
+      "completedTopLevel": 256,
+      "sha256Tap": "710c5cb6be9393c0e8d8341a31a2df7d2903d55b0345bbf7463b6295130f4090",
+      "firstUnconfirmed": "tools/orbit/knowledge-retrieval-workers.test.mjs",
+      "lastComplete": "ok 256 - pure engine does not mutate input and rejects malformed vectors, ids and limits",
+      "reason": "O prazo agregado encerrou o processo antes do sumário. Os casos com saída TAP completa foram preservados. A continuação começa no arquivo interrompido."
+    },
+    "continued": {
+      "command": "nice -n 16 timeout 530s node --max-old-space-size=710 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=tap tools/orbit/knowledge-retrieval-workers.test.mjs tools/orbit/knowledge.test.mjs tools/orbit/local-embeddings.postgres.test.mjs tools/orbit/observability.test.mjs tools/orbit/p10-retention.postgres.test.mjs tools/orbit/p11-loss-recovery.postgres.test.mjs tools/orbit/plan.test.mjs tools/orbit/planning-map.test.mjs tools/orbit/plugin-state.test.mjs tools/orbit/preflight.test.mjs tools/orbit/reconcile.test.mjs tools/orbit/registry-foundation.test.mjs tools/orbit/regression.test.mjs tools/orbit/reverse-inventory.test.mjs tools/orbit/run-native.test.mjs tools/orbit/runtime-example-config.test.mjs tools/orbit/runtime-health.test.mjs tools/orbit/shared.test.mjs tools/orbit/topology.test.mjs tools/orbit/validator-blocks.test.mjs tools/orbit/verify.test.mjs tools/orbit/webhook-correlation.postgres.test.mjs tools/orbit/workspace-coordinator.postgres.test.mjs tools/orbit/workspace-identity.postgres.test.mjs tools/orbit/workspace-workers.test.mjs",
+      "seconds": 81.602,
+      "maxRSSKiB": 299248,
+      "exit": 0,
+      "summary": [
+        "# tests 148",
+        "# pass 146",
+        "# fail 0",
+        "# cancelled 0",
+        "# skipped 2",
+        "# todo 0",
+        "# duration_ms 81478.771748"
+      ],
+      "skips": [
+        "ok 25 - Real local hybrid retrieval prioritizes lexical/graph and preserves model-scoped PostgreSQL cache and replay # SKIP Real local provider must be running",
+        "ok 119 - com diretório local fornecido, reaplicar apenas verifica o inventário # SKIP"
+      ],
+      "tapSHA256": "a43b8e649e55d2f44ebbe23403da81e8ae78fa1d01fd8cc26ebdc3845b090ab5"
+    }
+  },
+  "execution": {
+    "env": "ORBIT_TEST_PG16_BIN=<binários conferidos do PostgreSQL 16 local>, TSX_TSCONFIG_PATH ausente. NODE_ENV=test e ORBIT_TEST_RUNTIME=dev para a bateria ampliada.",
+    "completedFiles": [
+      "tools/orbit/architecture-observation.test.mjs",
+      "tools/orbit/architecture-value.test.mjs",
+      "tools/orbit/architecture/integrated-evidence.test.mjs",
+      "tools/orbit/architecture/runtime-ownership.test.mjs",
+      "tools/orbit/card-revision-ui.test.mjs",
+      "tools/orbit/card-revisions.postgres.test.mjs",
+      "tools/orbit/card-version-enqueue.test.mjs",
+      "tools/orbit/catalog.test.mjs",
+      "tools/orbit/context-bridge-adapter.test.mjs",
+      "tools/orbit/context-bridge-mcp-supervised.test.mjs",
+      "tools/orbit/context-bridge-mcp.test.mjs",
+      "tools/orbit/context-bridge-provider.test.mjs",
+      "tools/orbit/context-bridge-workers.test.mjs",
+      "tools/orbit/context-bridge.postgres.test.mjs",
+      "tools/orbit/context-compiler-provider.test.mjs",
+      "tools/orbit/context-compiler-workers.test.mjs",
+      "tools/orbit/context-manifests.postgres.test.mjs",
+      "tools/orbit/context-workers.test.mjs",
+      "tools/orbit/core-environment.test.mjs",
+      "tools/orbit/core-scaffold.test.mjs",
+      "tools/orbit/credential-migration.postgres.test.mjs",
+      "tools/orbit/demand-knowledge.postgres.test.mjs",
+      "tools/orbit/desired-state.test.mjs",
+      "tools/orbit/diff-analysis.test.mjs",
+      "tools/orbit/discovery-editorial-access.test.mjs",
+      "tools/orbit/discovery-journal-workers.test.mjs",
+      "tools/orbit/discovery-journal.postgres.test.mjs",
+      "tools/orbit/discovery-review-authority.postgres.test.mjs",
+      "tools/orbit/dsr-dispatch.test.mjs",
+      "tools/orbit/dsr-telemetry.test.mjs",
+      "tools/orbit/evals.test.mjs",
+      "tools/orbit/functional-catalog.test.mjs",
+      "tools/orbit/generate.test.mjs",
+      "tools/orbit/integration-gate.test.mjs",
+      "tools/orbit/isolated-checkout.test.mjs",
+      "tools/orbit/isolated-provider.test.mjs",
+      "tools/orbit/isolated-workers.test.mjs",
+      "tools/orbit/knowledge-bridge-workers.test.mjs",
+      "tools/orbit/knowledge-lexical.test.mjs",
+      "tools/orbit/knowledge-retrieval-workers.test.mjs",
+      "tools/orbit/knowledge.test.mjs",
+      "tools/orbit/local-embeddings.postgres.test.mjs",
+      "tools/orbit/observability.test.mjs",
+      "tools/orbit/p10-retention.postgres.test.mjs",
+      "tools/orbit/p11-loss-recovery.postgres.test.mjs",
+      "tools/orbit/plan.test.mjs",
+      "tools/orbit/planning-map.test.mjs",
+      "tools/orbit/plugin-state.test.mjs",
+      "tools/orbit/preflight.test.mjs",
+      "tools/orbit/reconcile.test.mjs",
+      "tools/orbit/registry-foundation.test.mjs",
+      "tools/orbit/regression.test.mjs",
+      "tools/orbit/reverse-inventory.test.mjs",
+      "tools/orbit/run-native.test.mjs",
+      "tools/orbit/runtime-example-config.test.mjs",
+      "tools/orbit/runtime-health.test.mjs",
+      "tools/orbit/shared.test.mjs",
+      "tools/orbit/topology.test.mjs",
+      "tools/orbit/ucs.postgres.test.mjs",
+      "tools/orbit/ucs.test.mjs",
+      "tools/orbit/validator-blocks.test.mjs",
+      "tools/orbit/verify.test.mjs",
+      "tools/orbit/webhook-correlation.postgres.test.mjs",
+      "tools/orbit/workspace-coordinator.postgres.test.mjs",
+      "tools/orbit/workspace-identity.postgres.test.mjs",
+      "tools/orbit/workspace-workers.test.mjs"
+    ],
+    "plannedFiles": 66,
+    "topLevelFinishedInInterruptedBatch": 256,
+    "interruptedSummary": "O arquivo seguinte recebeu nova execução serial desde o início. Nenhum TAP da interrupção entrou em total de baterias com resumo terminal.",
+    "initialChecks": [
+      "O ensaio inicial de schema detectou que o exemplo booleano recebia texto. A fábrica passou a tratar booleanos e a validar exemplos em todos os tipos.",
+      "A aspa de fim de linha na fixture de interrupção gerou erro de sintaxe. A sequência foi escapada e a suíte PostgreSQL passou com o worker interrompido de fato."
+    ],
+    "providers": "Hardware local para OKE lexical. Sem provedores reais, navegador ou modelos acionados pelas fixtures de G09. As validações ampliadas usam os executores de teste do monorepo.",
+    "pgVersionProof": "tools/orbit/pg16-fixture.mjs exige pg16-test-bin, inicia um cluster por cenário e valida caminho, socket Unix e papel. O esquema adicional foi instalado só na fixture."
+  },
+  "checks": [
+    {
+      "id": "prod:web:typecheck",
+      "cwd": "workspace/app",
+      "command": "nice -n 15 timeout 90s node --max-old-space-size=1090 node_modules/typescript/bin/tsc --noEmit --incremental false -p apps/web/tsconfig.json",
+      "reason": "Web source or a dependency changed.",
+      "exit": 0,
+      "seconds": 21.081,
+      "logHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "prod:web:unit:affected",
+      "cwd": "workspace/app",
+      "command": "nice -n 15 timeout 90s node --max-old-space-size=700 --import tsx --test --test-concurrency=1 apps/web/plugins/environment-management/architecture-graph.spec.ts",
+      "reason": "Web tests affected by dependencies or configuration.",
+      "env": {
+        "TSX_TSCONFIG_PATH": "apps/web/tsconfig.json"
+      },
+      "exit": 0,
+      "seconds": 0.529,
+      "result": [
+        "# tests 4",
+        "# pass 4",
+        "# fail 0",
+        "# skipped 0",
+        "# duration_ms 401.050682"
+      ],
+      "logHash": "cd601ebd19a954f3d3abe0c435b887d0ab50ae8ca98be56f1db1ece64af25b47"
+    },
+    {
+      "id": "projection",
+      "cwd": ".",
+      "command": "nice -n 15 timeout 90s node --max-old-space-size=700 tools/orbit/architecture/generate-diagrams.mjs --check-projection",
+      "exit": 0,
+      "seconds": 0.212,
+      "logHash": "078db5e37778adb5f7dfb9ccedba35c760b8fa2680b451811eb0bd16e8781096"
+    },
+    {
+      "id": "compatibility",
+      "cwd": ".",
+      "command": "nice -n 15 timeout 90s node --max-old-space-size=700 scripts/verify-plugin-compatibility.mjs",
+      "exit": 0,
+      "seconds": 0.801,
+      "logHash": "c429b1607631a866b18ce75fb817932f3fa78de3485b7d1dff592dd2394a55a2"
+    },
+    {
+      "id": "profiles",
+      "cwd": ".",
+      "command": "nice -n 15 timeout 90s node --max-old-space-size=700 tools/orbit/cli.mjs ucs profiles",
+      "exit": 0,
+      "seconds": 0.407,
+      "consumers": [
+        {
+          "consumer": "PCR",
+          "revision": 1,
+          "types": [],
+          "inputs": "scope + ids + relations",
+          "output": "pinned references",
+          "permission": "scope + actor + product + consumer + host authority",
+          "fallback": "block-required-or-defer"
+        },
+        {
+          "consumer": "CE",
+          "revision": 1,
+          "types": [
+            "card",
+            "execution",
+            "decision",
+            "conversation",
+            "result",
+            "memory"
+          ],
+          "inputs": "execution + rules + clock",
+          "output": "execution context",
+          "permission": "scope + actor + product + consumer + host authority",
+          "fallback": "block-required-or-defer"
+        },
+        {
+          "consumer": "CC",
+          "revision": 1,
+          "types": [
+            "card",
+            "decision",
+            "rule",
+            "evidence",
+            "contract",
+            "test",
+            "diff"
+          ],
+          "inputs": "required instructions + evidence + budget",
+          "output": "compiler input and receipt",
+          "permission": "scope + actor + product + consumer + host authority",
+          "fallback": "block-required-or-defer"
+        },
+        {
+          "consumer": "RAG",
+          "revision": 1,
+          "types": [
+            "card",
+            "decision",
+            "evidence",
+            "memory",
+            "contract",
+            "component",
+            "domain.inventory"
+          ],
+          "inputs": "scoped query + version + relevance",
+          "output": "cited fragments and confidence",
+          "permission": "scope + actor + product + consumer + host authority",
+          "fallback": "block-required-or-defer"
+        },
+        {
+          "consumer": "DA",
+          "revision": 1,
+          "types": [
+            "component",
+            "diff",
+            "contract"
+          ],
+          "inputs": "components + typed dependencies + diff",
+          "output": "graph input",
+          "permission": "scope + actor + product + consumer + host authority",
+          "fallback": "block-required-or-defer"
+        },
+        {
+          "consumer": "PCE",
+          "revision": 1,
+          "types": [
+            "rule",
+            "diff",
+            "contract",
+            "test",
+            "evidence"
+          ],
+          "inputs": "rules + impact + tests",
+          "output": "consistency evidence",
+          "permission": "scope + actor + product + consumer + host authority",
+          "fallback": "block-required-or-defer"
+        },
+        {
+          "consumer": "DSR",
+          "revision": 1,
+          "types": [
+            "rule",
+            "diff",
+            "contract",
+            "test",
+            "evidence"
+          ],
+          "inputs": "current and declared contracts + evidence",
+          "output": "reconciliation input",
+          "permission": "scope + actor + product + consumer + host authority",
+          "fallback": "block-required-or-defer"
+        },
+        {
+          "consumer": "ARP",
+          "revision": 1,
+          "types": [
+            "profile",
+            "contract",
+            "component"
+          ],
+          "inputs": "capabilities + profiles",
+          "output": "eligible candidate descriptions",
+          "permission": "scope + actor + product + consumer + host authority",
+          "fallback": "block-required-or-defer"
+        },
+        {
+          "consumer": "MPR",
+          "revision": 1,
+          "types": [
+            "model",
+            "profile"
+          ],
+          "inputs": "capacity + availability + budget",
+          "output": "routing inputs",
+          "permission": "scope + actor + product + consumer + host authority",
+          "fallback": "block-required-or-defer"
+        },
+        {
+          "consumer": "OKE",
+          "revision": 1,
+          "types": [
+            "artifact",
+            "decision",
+            "rule",
+            "evidence",
+            "tool",
+            "test",
+            "result",
+            "domain.inventory"
+          ],
+          "inputs": "reviewed events + artifacts + origin",
+          "output": "versioned knowledge material",
+          "permission": "scope + actor + product + consumer + host authority",
+          "fallback": "block-required-or-defer"
+        }
+      ],
+      "logHash": "cd853fce4cb1613e7315547f7e27183ee0f12b5d6b4e981e69686b9323387a9f"
+    },
+    {
+      "id": "registry",
+      "cwd": ".",
+      "command": "nice -n 15 timeout 90s node --max-old-space-size=700 tools/orbit/cli.mjs ucs registry",
+      "exit": 0,
+      "seconds": 0.387,
+      "registry": [
+        {
+          "type": "card",
+          "id": "urn:orbit:ucs:card:1",
+          "sha256": "f62c1de55f95ebd0875e82026b862f320f9432d49eb37a2495160e24880f699e",
+          "limit": 65536
+        },
+        {
+          "type": "execution",
+          "id": "urn:orbit:ucs:execution:1",
+          "sha256": "3b5644dbbc6c39b612762d8065b8544c770980ccec5e775b8fa03a9b51e266dd",
+          "limit": 65536
+        },
+        {
+          "type": "conversation",
+          "id": "urn:orbit:ucs:conversation:1",
+          "sha256": "edffa08938eea6f538bd6c9d7088238b4dedab218cc3c38d1f2573d98263f298",
+          "limit": 65536
+        },
+        {
+          "type": "tool",
+          "id": "urn:orbit:ucs:tool:1",
+          "sha256": "71dda0c48e74367895c683ae29a98cbb7f64142f57ce2e015b4b98d70b7d392e",
+          "limit": 65536
+        },
+        {
+          "type": "result",
+          "id": "urn:orbit:ucs:result:1",
+          "sha256": "2b95d754f071622fd894cb258302fbb3cb2fd82fc36be7d35ce5150ef7302958",
+          "limit": 65536
+        },
+        {
+          "type": "diff",
+          "id": "urn:orbit:ucs:diff:1",
+          "sha256": "d43c96b47f6f9a4e2582f45873656a61adfb515dbd87329aa816182e2353a972",
+          "limit": 65536
+        },
+        {
+          "type": "test",
+          "id": "urn:orbit:ucs:test:1",
+          "sha256": "7b3469966d879ba6568855d2446817a3a0485ce2d0388d4c518b593539b62188",
+          "limit": 65536
+        },
+        {
+          "type": "rule",
+          "id": "urn:orbit:ucs:rule:1",
+          "sha256": "905ebda714da75f24454ea143949a7293a0279b9ed63f7491cc8861bfb73e1df",
+          "limit": 65536
+        },
+        {
+          "type": "decision",
+          "id": "urn:orbit:ucs:decision:1",
+          "sha256": "7f5f0ebf8449f0183c4bbf0b87b27daaa0f162153a222a2abd8409aa1e492c07",
+          "limit": 65536
+        },
+        {
+          "type": "contract",
+          "id": "urn:orbit:ucs:contract:1",
+          "sha256": "94ba254bf21f4cc2901445432fdb393cedbe34a8d3c4bd04ce0d774db8423f8e",
+          "limit": 65536
+        },
+        {
+          "type": "component",
+          "id": "urn:orbit:ucs:component:1",
+          "sha256": "311fd84ab9a12d26d9ef7b94bf1e069c171e7a319204dd45449c03408a511030",
+          "limit": 65536
+        },
+        {
+          "type": "model",
+          "id": "urn:orbit:ucs:model:1",
+          "sha256": "1235033023ab3abc6079f1e6c0ce0993f88d9e35afca77ce3c0e1d90bcdc5015",
+          "limit": 65536
+        },
+        {
+          "type": "profile",
+          "id": "urn:orbit:ucs:profile:1",
+          "sha256": "4ee752276c866bed801eb4f482b31c229526a4a4acb8d3ef863c913b28ac1d13",
+          "limit": 65536
+        },
+        {
+          "type": "evidence",
+          "id": "urn:orbit:ucs:evidence:1",
+          "sha256": "b15b25c4c962ec76b0e11dc5afb9bb7d8959cd65412efb6bc08f34d707f7b469",
+          "limit": 65536
+        },
+        {
+          "type": "memory",
+          "id": "urn:orbit:ucs:memory:1",
+          "sha256": "b936b94a5134d38d9e17f621bda22d05eb198027e80c6b25abd5d8166e890034",
+          "limit": 65536
+        },
+        {
+          "type": "artifact",
+          "id": "urn:orbit:ucs:artifact:1",
+          "sha256": "992cd5b7eb9feebdb42b6fe6b1cf6fa1e947f66b23d7ec482bd67ae343452311",
+          "limit": 65536
+        },
+        {
+          "type": "domain.inventory",
+          "id": "urn:orbit:ucs:domain.inventory:1",
+          "sha256": "b8ea80bb01ab0364b8f01508e2200f8959ada9bf675e26c6ead51ce30dd33f1c",
+          "limit": 65536
+        }
+      ],
+      "logHash": "2d083a653b7d57eca48a20458e93e690086fcfc3790b006289ffaee1c0822e32"
+    },
+    {
+      "id": "core",
+      "cwd": ".",
+      "command": "nice -n 15 timeout 90s node --max-old-space-size=700 tools/orbit/cli.mjs core verify",
+      "exit": 0,
+      "seconds": 2.006,
+      "result": {
+        "ok": true,
+        "verificationStatus": "planned",
+        "blockers": []
+      },
+      "logHash": "c6301b2132f7cb880a48b938bb459080e6a6ee7b02f66e28467e27103dce0362"
+    }
+  ],
+  "documents": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_RELATORIO.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/COVERAGE_REPORT.md",
+    "docs/acceleration/knowledge.md",
+    "docs/acceleration/ucs.md"
+  ],
+  "limitations": [
+    "R10 histórico de P06 segue parcial. P07/R11 permanece com recibo próprio.",
+    "Cada host integra a política, pool privado, concessões de ACL, relógio e storage aprovados. A opção DEV não habilita serviço global.",
+    "Compiladores físicos em DEV, com identidades, fatos, ACL, estoque e recibos sintéticos. O ensaio usa sítios de falha explícitos e desligamento real do processo filho.",
+    "Tags locais de artefato existem só no laboratório. A publicação Git operacional e promoção de ambientes dependem de gates próprios.",
+    "Projeções privadas para atlas e portal. Interfaces vivas em G27, G28 e G29. Autoridade de conhecimento em G15. Provas externas de recuperação R10 permanecem com a conciliação histórica."
+  ]
+}

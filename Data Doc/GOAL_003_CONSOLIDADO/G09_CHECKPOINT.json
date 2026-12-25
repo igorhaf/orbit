@@ -1,0 +1,175 @@
+{
+  "goal": "G09",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "High",
+  "speed": "Standard",
+  "revision": "goal003-consolidado-1",
+  "contract_sha256": "a6b0d4acf84a38f04e194261c0e24a3b36e53345b34b1af4f5cf65238153d7b3",
+  "status": "validado",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "fca4a4749dcec6a0fe3bdc40ffc2ae24f4a4d09e",
+      "environment": "main · DEV local isolado"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G09_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G05_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "T15",
+      "status": "pass",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G09_EVIDENCE.json",
+      "reason": "Teste em PostgreSQL 16 privado, Git bare, OKE SQLite e projeções locais. Interrupção de processo e reexecução comprovaram uma revisão, commit, tag e recibo por destino."
+    },
+    {
+      "id": "T18",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G09_EVIDENCE.json",
+      "reason": "Dezessete tipos, dois compiladores físicos e dez perfis sobre fontes sintéticas. Reprovação por ACL, escopo, dependência, frescor, versão e orçamento e medição de bytes. Aprovação do adaptador OKE exigida por hash."
+    }
+  ],
+  "files": [
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_RELATORIO.md",
+    "Data Doc/PROGRESS.md",
+    "docs/acceleration/knowledge.md",
+    "docs/acceleration/ucs.md",
+    "tools/orbit/architecture/component-metadata.mjs",
+    "tools/orbit/card-revisions.postgres.test.mjs",
+    "tools/orbit/cli.mjs",
+    "tools/orbit/pg16-fixture.mjs",
+    "tools/orbit/ucs-context.mjs",
+    "tools/orbit/ucs-contract.mjs",
+    "tools/orbit/ucs-examples.mjs",
+    "tools/orbit/ucs-fixture.mjs",
+    "tools/orbit/ucs-ledger.mjs",
+    "tools/orbit/ucs-ledger.sql",
+    "tools/orbit/ucs-projections.mjs",
+    "tools/orbit/ucs.mjs",
+    "tools/orbit/ucs.postgres.test.mjs",
+    "tools/orbit/ucs.test.mjs",
+    "workspace/app/apps/web/public/architecture-registry.json"
+  ],
+  "blockers": [],
+  "next": "G10",
+  "branch_release": {
+    "branch": "feature/G09",
+    "base": "fca4a4749dcec6a0fe3bdc40ffc2ae24f4a4d09e",
+    "release": null,
+    "note": "Candidato DEV sobre main. Tags de fixture temporárias fora do monorepo. Escopo de promoção global reservado ao GRG."
+  },
+  "input_fingerprint": "3965b96b2bd3ad7ed9c4e397a0d59fbdb970efa29cfb76b342c3b2bad6a3f084",
+  "reused_from": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G05_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json"
+  ],
+  "verification": [
+    {
+      "title": "T15 · Acompanhar a recuperação no terminal",
+      "location": "nice -n 15 timeout 60s node --max-old-space-size=540 tools/orbit/cli.mjs ucs demo",
+      "mode": "cli",
+      "preconditions": [
+        "Na raiz do checkout DEV, Node 22 com dependências de desenvolvimento do Forge instaladas e Git disponível.",
+        "PostgreSQL 16 nativo com ORBIT_TEST_PG16_BIN apontado à instalação verificada, usuário sem privilégio de root, Git local e espaço para diretórios descartáveis. A fixture dá preferência exclusiva a socket Unix privado."
+      ],
+      "steps": [
+        "Executar o comando acima. Ler steps em ordem e comparar schemaVersion, revision, commit, gaps e desired.",
+        "Conferir a etapa de erro do índice após a escrita Git. Comparar o hash Git com o passo final.",
+        "Conferir os totais do replay e o estado final. O comando fecha o cluster de teste ao sair."
+      ],
+      "expected": "O status parte de pending, exibe a falha e chega a reconciled. Mesma revisão e mesmo commit, sem lacunas, uma tag e quatro recibos.",
+      "observed": "pending → written → failed → reconciled. Schema 1, replay confirmado, uma versão SQL, um commit, uma tag, quatro destinos. DSR DESIRED_CHECKS_ALIGNED.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G09_EVIDENCE.json",
+      "criteria": [
+        "T15"
+      ]
+    },
+    {
+      "title": "T15 · Interromper o worker e verificar idempotência e conciliação",
+      "location": "nice -n 15 timeout 105s node --max-old-space-size=620 --test --test-concurrency=1 --test-reporter=tap tools/orbit/ucs.postgres.test.mjs",
+      "mode": "fixture",
+      "preconditions": [
+        "Na raiz do checkout DEV, Node 22 com dependências de desenvolvimento do Forge instaladas e Git disponível.",
+        "PostgreSQL 16 nativo com ORBIT_TEST_PG16_BIN apontado à instalação verificada, usuário sem privilégio de root, Git local e espaço para diretórios descartáveis. A fixture dá preferência exclusiva a socket Unix privado."
+      ],
+      "steps": [
+        "Executar os três casos com PostgreSQL e repositório bare temporários. Conferir o processo filho que termina com código 73 imediatamente após gravar Git.",
+        "Conferir as linhas JSON de revisão, status e divergência. Comparar o caso de perda do índice com o de tag conflitante.",
+        "Verificar que o ensaio reconstrói os derivados autorizados e que o conflito conserva o alvo anterior."
+      ],
+      "expected": "Rollback integral, recuperação da referência sem duplicação, bloqueio de revisão concorrente, retries limitados e conflito encaminhado para revisão.",
+      "observed": "Os três cenários passaram. Seis reenvios da mesma demanda produziram um Card e uma revisão inicial. Uma alteração concorrente venceu. O processo sucessor recuperou o commit preexistente. O índice foi reconstruído. Quatro falhas consecutivas interromperam o replay.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G09_EVIDENCE.json",
+      "criteria": [
+        "T15"
+      ]
+    },
+    {
+      "title": "T18 · Conferir tipos, compatibilidade e perfis",
+      "location": "node tools/orbit/cli.mjs ucs registry",
+      "mode": "cli",
+      "preconditions": [
+        "Na raiz do checkout DEV, Node 22 com dependências de desenvolvimento do Forge instaladas e Git disponível."
+      ],
+      "steps": [
+        "Conferir os IDs de schema e a versão no campo schemaVersion. Para o envelope de Card conferir também a forma do payload.",
+        "Rodar node tools/orbit/cli.mjs ucs profiles e conferir as projeções de CC, OKE e RAG. Conferir o escopo mínimo nos demais perfis."
+      ],
+      "expected": "Todos os tipos têm versão, schema, limite e exemplo. Todo consumidor registrado tem perfil.",
+      "observed": "17 schemas distintos draft-07 e 10 perfis. Adaptadores exercitados por validação local.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G09_EVIDENCE.json",
+      "criteria": [
+        "T18"
+      ]
+    },
+    {
+      "title": "T18 · Comparar os compiladores de produto, pins, paginação e orçamento",
+      "location": "nice -n 15 timeout 105s node --max-old-space-size=620 --test --test-concurrency=1 --test-reporter=tap tools/orbit/ucs.test.mjs",
+      "mode": "fixture",
+      "preconditions": [
+        "Na raiz do checkout DEV, Node 22 com dependências de desenvolvimento do Forge instaladas e Git disponível."
+      ],
+      "steps": [
+        "Rodar a suíte de contexto e localizar as duas linhas com product, cardHash e fingerprint.",
+        "Conferir o mesmo Card sintético em dois produtos por seus compiladores reais, depois os casos de negação por escopo, data, revisão e permissão.",
+        "Conferir o recibo accounting e o teste de orçamento insuficiente. O contexto obrigatório deve bloquear se o orçamento não cobrir seu fechamento."
+      ],
+      "expected": "Envelope compatível e autorização separada por consumidor. Entrega incremental menor, evidência obrigatória íntegra e revisão desatualizada recusada.",
+      "observed": "Cinco cenários passaram. prod, rumo obtiveram ready sobre o mesmo SHA-256 de Card. 21584 bytes completos, 8695 entregues e 2293 incrementais. Compilação insuficiente bloqueada.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G09_EVIDENCE.json",
+      "criteria": [
+        "T18"
+      ]
+    }
+  ],
+  "usage": {
+    "type": "unavailable",
+    "source": "Sem recibo de créditos do provedor. Métricas dos processos DEV e dos dados sintéticos registradas no JSON."
+  }
+}

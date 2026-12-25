@@ -88328,3 +88328,7 @@ Gate de valor integrado ao IG e ao Registry. N04–N06 passaram em Git local. A 
 ## G08 · Refatoração incremental do Forge e isolamento de extensões
 
 Forge preservou 70 plugins e o hash do catálogo com 110 leituras a menos. Na fixture, a extensão acionou apenas a API do novo produto. O pipeline bloqueou a regra específica no host e manteve as exigências de revisão após o reparo. N07 passou na operação real. N08 e N09 passaram em cenários isolados. O aceite de GRG global depende de G12. [Relatório](GOAL_003_CONSOLIDADO/G08_RELATORIO.md) · [Provas](GOAL_003_CONSOLIDADO/G08_EVIDENCE.json) · [Roteiro](GOAL_003_CONSOLIDADO/G08_COMO_TESTAR.md)
+
+## G09 · UCS, schemas, outbox e consistência entre fontes
+
+T15 e T18 validados em DEV isolado. A recuperação manteve um Card, um commit e uma tag na revisão reenviada. 17 schemas, 10 consumidores e dois compiladores de produto. Na amostra, o contexto passou de 21584 para 8695 bytes. Incremental com recibo de 2293 bytes. T15 aprovado em laboratório SQL/Git/OKE. T18 aprovado em dois compiladores e dez perfis. O teste com provedor híbrido real e a topologia externa continuam sujeitos a seus requisitos. [Relatório](GOAL_003_CONSOLIDADO/G09_RELATORIO.md) · [Checkpoint](GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json) · [Roteiro](GOAL_003_CONSOLIDADO/G09_COMO_TESTAR.md) · [Evidência](GOAL_003_CONSOLIDADO/G09_EVIDENCE.json)

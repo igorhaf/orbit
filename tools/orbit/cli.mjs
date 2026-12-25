@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const [command = 'help', ...args] = process.argv.slice(2);
 const modules = {
+  ucs: () => import('./ucs.mjs'),
   topology: () => import('./topology.mjs'), 'reverse-inventory': () => import('./reverse-inventory.mjs'),
   catalog: () => import('./catalog.mjs'), impact: () => import('./catalog.mjs'),
   generate: () => import('./generate.mjs'), migrate: () => import('./generate.mjs'),
@@ -31,6 +32,7 @@ if (command === 'help' || command === '--help') {
   preflight --state --live-health             Check local HTTP, plugin lifecycle, catalog identity, migration ledger and database isolation
   dsr inspect [--files path,... [--base ref]] [--spec relative.json] [--runtime id] [--observe --actor-bootstrap|--actor-email email] [--live-plugins|--live-health]  Compare desired contracts with PSR
   dsr reconcile --spec relative.json [--runtime id] [--write] [--dispatch --actor-bootstrap]  Apply approved projections or dispatch bound Cards
+  ucs registry|profiles|demo           Inspect versioned schemas or demonstrate recovery in disposable DEV
   catalog [--runtime id]                 Discover real plugin definitions and contracts
   catalog --functional [--runtime id] [--routes delta.json] [--write|--verify]  Observe signed functional manifests and generate product-scoped knowledge
   catalog --dependencies [--runtime id] [--path file] [--details] [--architecture] [--cycles] [--verify-cycles] [--verify-boundaries] [--role-plan relative.json | --proposed-layer layer] [--actor-bootstrap|--actor-email email]  Inventory code, layers and declared dependencies

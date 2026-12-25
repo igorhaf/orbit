@@ -1,19 +1,19 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "G09",
-  "title": "UCS, schemas, outbox e consistência entre fontes",
-  "file": "goals/GOAL_003_09_ucs_schemas_outbox_e_consistencia_entre_fontes.md",
+  "goal": "G10",
+  "title": "Baseline, SEE e autoevolução isolada",
+  "file": "goals/GOAL_003_10_baseline_see_e_autoevolucao_isolada.md",
   "model": "GPT-6.2 Sol",
   "model_id": "gpt-6.2-sol",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "a6b0d4acf84a38f04e194261c0e24a3b36e53345b34b1af4f5cf65238153d7b3",
+  "contract_sha256": "e0582548fff6ad19b791b56b17cc4a7bf0613634c0d7da1a198a8c961a024f7c",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "77cb5485bfbcc0a9b918631526ab6e94b3aa21e9b9b25e7c9b5bcf00022a2e12",
+  "checkpoint_set_sha256": "ddb0a89533e74851720035c4d2a281850d9b510eadf21061dad420a44542b18e",
   "checkpoint_before": null,
-  "completed_goal": "G08",
+  "completed_goal": "G09",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
-  "ticket": "3713a411eea09ca55f1a5a4fbda80711062dadc92b94476512f749a166b1ad31"
+  "ticket": "c5f225ed3f13ed64a5e0ba5340f88f318b1bc11d033234281f06a0f943a2ed73"
 }

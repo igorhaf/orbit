@@ -2754,3 +2754,7 @@ Gate de valor integrado ao IG e ao Registry. N04–N06 passaram em Git local. A 
 ## G08 · Refatoração incremental do Forge e isolamento de extensões
 
 Forge preservou 70 plugins e o hash do catálogo com 110 leituras a menos. Na fixture, a extensão acionou apenas a API do novo produto. O pipeline bloqueou a regra específica no host e manteve as exigências de revisão após o reparo. Testes seriais e PostgreSQL 16 temporário. P06/R10 continua parcial. O próximo despacho é G09. [Relatório](GOAL_003_CONSOLIDADO/G08_RELATORIO.md) · [Provas](GOAL_003_CONSOLIDADO/G08_EVIDENCE.json) · [Roteiro](GOAL_003_CONSOLIDADO/G08_COMO_TESTAR.md)
+
+## G09 · UCS, schemas, outbox e consistência entre fontes
+
+T15 e T18 validados em DEV isolado. A recuperação manteve um Card, um commit e uma tag na revisão reenviada. 17 schemas, 10 consumidores e dois compiladores de produto. Na amostra, o contexto passou de 21584 para 8695 bytes. Incremental com recibo de 2293 bytes. P06/R10 parcial e P07/R11 validado. O roteiro e os recibos aguardam seleção manual da etapa seguinte. [Relatório](GOAL_003_CONSOLIDADO/G09_RELATORIO.md) · [Checkpoint](GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json) · [Roteiro](GOAL_003_CONSOLIDADO/G09_COMO_TESTAR.md) · [Evidência](GOAL_003_CONSOLIDADO/G09_EVIDENCE.json)
