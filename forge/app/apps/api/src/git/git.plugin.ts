@@ -88,6 +88,7 @@ const remoteName = (input: unknown) => {
 import type { GitStore, Repo, CardContext } from '../ports/git-store';
 import { PostgresGitStore } from '../infrastructure/git-store';
 import { readGitProjectConfig } from '../application/git-project';
+import {cardCommitMessage} from './versioning';
 export const GIT_STORE = Symbol('GIT_STORE');
 @Injectable()
 export class GitPlugin {
@@ -689,14 +690,18 @@ export class GitPlugin {
     if (files.length !== expected.length || files.some((file) => !expected.includes(file)))
       bad('O stage mudou desde a revisão. Confira os arquivos antes de commitar.', 409);
     const stat = await this.git(dir, ['diff', '--cached', '--shortstat']),
-      message = asRule(() => conventionalMessage(body.type, body.subject || card.title, files, stat));
-    const description = asRule(() => commitDescription(body.description, message.body));
+      message = asRule(() => conventionalMessage(body.type, body.subject || card.title, files, stat)),
+      description = asRule(() => commitDescription(body.description, message.body)),
+      baseline = (await this.git(dir, ['rev-parse', 'HEAD'])).trim(),
+      cardMessage = card.card_code ? cardCommitMessage({cardId,cardCode:card.card_code,title:card.title,revision:card.card_revision??1,executionId:typeof body.execution_id==='string'?body.execution_id:null,projectId:card.project_id,repositoryId:repo.id,componentIds:[],baseline},typeof body.subject==='string'&&body.subject.trim()?body.subject:card.title) : null,
+      commitSubject = cardMessage?.subject ?? message.subject,
+      commitBody = cardMessage ? `${description}\n\n${cardMessage.body}` : description;
     const sha = await this.integrateCommit(
         repo,
         dir,
         cardId,
         userId,
-        ['commit', '-m', message.subject, '-m', description],
+        ['commit', '-m', commitSubject, '-m', commitBody],
         files,
         body,
       ),
@@ -953,12 +958,14 @@ export class GitPlugin {
     const stat = await this.git(dir, ['diff', '--cached', '--shortstat']);
     const message = asRule(() => conventionalMessage(body.type, body.subject || card.title, files, stat));
     const description = asRule(() => commitDescription(body.description, message.body));
+    const baseline = (await this.git(dir, ['rev-parse', 'HEAD'])).trim();
+    const cardMessage = card.card_code ? cardCommitMessage({cardId,cardCode:card.card_code,title:card.title,revision:card.card_revision??1,executionId:typeof body.execution_id==='string'?body.execution_id:null,projectId:card.project_id,repositoryId:repo.id,componentIds:[],baseline},typeof body.subject==='string'&&body.subject.trim()?body.subject:card.title) : null;
     const sha = await this.integrateCommit(
       repo,
       dir,
       cardId,
       userId,
-      ['commit', '-m', message.subject, '-m', description],
+      ['commit', '-m', cardMessage?.subject??message.subject, '-m', cardMessage?`${description}\n\n${cardMessage.body}`:description],
       files,
       body,
     );

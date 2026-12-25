@@ -1,19 +1,24 @@
 {
   "revision": "goal003-consolidado-1",
-  "status": "aguardando_autorizacao",
-  "goal": "G05",
-  "title": "GVM: commits, tags, versões e manifests Git",
-  "file": "goals/GOAL_003_05_gvm_commits_tags_versoes_e_manifests_git.md",
+  "status": "em_execucao",
+  "goal": "G03",
+  "title": "Engenharia reversa determinística de todos os ambientes",
+  "file": "goals/GOAL_003_03_engenharia_reversa_deterministica_de_todos_os_ambientes.md",
   "model": "GPT-6 Luna",
   "model_id": "gpt-6-luna",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "61b329c6a648aa088722120345637b2a537b385b4d0c00cf31a82200dd8c5742",
+  "contract_sha256": "813a069148f5f5a67e7b4fb62390caa89ee6c1c12f4cd454737aed71b5ee566f",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "88edd5e4f74dd524315d869abec0a04e5f2f20d2331ce8f7e446ac53d71b7118",
-  "checkpoint_before": null,
-  "completed_goal": "G04",
+  "checkpoint_set_sha256": "c6fd6b994d660c77ac5054e2b0490e9922c3a915553f56308633faf8ff6ee348",
+  "checkpoint_before": "6fe6dd814b560f6314a97abc727cc5c8ad166d346d7dabf8987d2397ec49a51e",
+  "completed_goal": "G05",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
-  "ticket": "3813bb1db87395113635b2e13600e4236c6e4dddf9d61a7f5a99303095d76123"
+  "ticket": "9b459703e75e0d1163515dfbe9735173bd421a04cc1d00ffa7ace5df1c254bf6",
+  "approval": {
+    "source": "operador",
+    "verified_by_script": false,
+    "note": "Confirmação de seleção registrada; script não inspeciona runtime/modelo."
+  }
 }

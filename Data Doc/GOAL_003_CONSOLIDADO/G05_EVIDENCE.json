@@ -1,0 +1,110 @@
+{
+  "goal": "G05",
+  "revision": "goal003-consolidado-1",
+  "status": "validado",
+  "observedAt": "2026-12-25",
+  "model": {
+    "name": "GPT-6 Luna",
+    "id": "gpt-6-luna",
+    "effort": "High",
+    "speed": "Standard",
+    "source": "confirmação manual do operador; não detectada pelo executor"
+  },
+  "baseline": {
+    "branch": "main",
+    "commit": "27dbbc8b393f6bfc42521f7adf7aeea22793ce6e",
+    "featureBranch": "feature/G05",
+    "featureBase": "main/27dbbc8b393f6bfc42521f7adf7aeea22793ce6e"
+  },
+  "implementation": {
+    "sharedPackage": "@orbit/core-source",
+    "version": "1.19.337",
+    "integrity": "adf3cddeea76dc78bea7b9032ff86bb9d576e75351eafd62748cf055410c6317",
+    "projectedRuntimes": [
+      "dev",
+      "prod",
+      "gastro-oceanica",
+      "rumo"
+    ],
+    "behaviors": [
+      "Card commit subject and provenance trailers are based on available permanent identity and revision.",
+      "Formal SemVer namespaces create annotated tags with canonical non-self-referential manifests.",
+      "A pre-existing identical tag can resume receipt indexing; conflicting tag or receipt metadata is rejected.",
+      "Workspace delivery receipt receives the tag reference and manifest hash when its schema exists."
+    ]
+  },
+  "tests": [
+    {
+      "id": "GVM-CARD-COMMIT",
+      "status": "pass",
+      "type": "fixture",
+      "command": "TSX_TSCONFIG_PATH=workspace/app/apps/api/tsconfig.json node --import ./workspace/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 workspace/app/apps/api/src/git/versioning.spec.ts workspace/app/apps/api/src/git/draft.spec.ts workspace/app/apps/api/src/git/workflow.spec.ts",
+      "result": "7/7 passaram; commit real em repositório temporário contém número permanente e Card-Version.",
+      "evidence": "workspace/app/apps/api/src/git/draft.spec.ts; workspace/app/apps/api/src/git/versioning.spec.ts"
+    },
+    {
+      "id": "T12",
+      "status": "pass",
+      "type": "fixture",
+      "command": "mesmo comando focado acima",
+      "result": "Duas revisões do mesmo Card produziram commits/tags distintos; execução sem alteração não produziu commit extra; manifesto validou e tags permaneceram apontadas ao commit original.",
+      "evidence": "workspace/app/apps/api/src/git/versioning.spec.ts"
+    },
+    {
+      "id": "GVM-DELIVERY-INDEX-RETRY",
+      "status": "pass",
+      "type": "fixture",
+      "command": "mesmo comando focado acima",
+      "result": "A tag anotada permaneceu após falha sintética do recibo; retry recuperou a indexação; terceira repetição reutilizou o recibo sem duplicar/mover a tag.",
+      "evidence": "workspace/app/apps/api/src/git/versioning.spec.ts"
+    },
+    {
+      "id": "GVM-DELIVERY-BASELINE",
+      "status": "pass",
+      "type": "fixture",
+      "command": "TSX_TSCONFIG_PATH=workspace/app/apps/api/tsconfig.json node --import ./workspace/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-name-pattern='local executor reports success' workspace/app/apps/api/src/delivery/delivery.spec.ts",
+      "result": "1/1 passou isolado.",
+      "evidence": "workspace/app/apps/api/src/delivery/delivery.spec.ts"
+    },
+    {
+      "id": "GVM-TYPESCRIPT",
+      "status": "pass",
+      "type": "real",
+      "command": "TSX_TSCONFIG_PATH=workspace/app/apps/api/tsconfig.json node --import ./workspace/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 workspace/app/apps/api/src/git/versioning.spec.ts workspace/app/apps/api/src/git/draft.spec.ts workspace/app/apps/api/src/git/workflow.spec.ts && nice -n 15 timeout 95s node --max-old-space-size=1290 workspace/app/node_modules/typescript/bin/tsc -p workspace/app/apps/api/tsconfig.json --noEmit --incremental false --pretty false",
+      "result": "exit 0; 7/7 testes passaram; TypeScript sem erros; comando completo 29,36 s.",
+      "evidence": "saída da checagem final da execução G05"
+    },
+    {
+      "id": "GVM-SHARED-CHECK",
+      "status": "pass",
+      "type": "real",
+      "command": "node tools/orbit/cli.mjs shared check",
+      "result": "ok; nenhuma projeção, lock ou diagnóstico pendente.",
+      "evidence": "shared check após sync, fonte @orbit/core-source 1.19.337"
+    },
+    {
+      "id": "GVM-PG-RECEIPT-CONTRACT",
+      "status": "pass",
+      "type": "fixture",
+      "result": "Reuso do teste G04 em PostgreSQL 16 isolado para constraint/trigger de workspace_delivery_refs; G05 valida a chamada e seus parâmetros por fixture do serviço.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G04_EVIDENCE.json",
+      "reusedFrom": "G04"
+    }
+  ],
+  "knownGaps": [
+    "Não há relação autoritativa de paths a IDs de componente nem de Cards relacionados adicionais; o trailer permanece unclassified quando ausente.",
+    "T12 end-to-end com execuções operacionais e interfaces fica para G13.",
+    "GVM ainda não tem interface visual dedicada; sem efeito remoto ou promoção nesta etapa."
+  ],
+  "gitActions": {
+    "branch": "feature/G05",
+    "baseline": "27dbbc8b393f6bfc42521f7adf7aeea22793ce6e",
+    "releaseTagCreated": false,
+    "remoteChanged": false
+  },
+  "reusedEvidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json"
+  ]
+}

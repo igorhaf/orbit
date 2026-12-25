@@ -1,6 +1,6 @@
 {
   "name": "@orbit/core-source",
-  "version": "1.19.328",
+  "version": "1.19.337",
   "private": true,
   "description": "Canonical Orbit source distribution with reproducible isolated-runtime projections.",
   "files": [
@@ -1153,6 +1153,14 @@
       {
         "source": "src/git/rules.ts",
         "target": "apps/api/src/git/rules.ts"
+      },
+      {
+        "source": "src/git/versioning.spec.ts",
+        "target": "apps/api/src/git/versioning.spec.ts"
+      },
+      {
+        "source": "src/git/versioning.ts",
+        "target": "apps/api/src/git/versioning.ts"
       },
       {
         "source": "src/git/workflow.spec.ts",

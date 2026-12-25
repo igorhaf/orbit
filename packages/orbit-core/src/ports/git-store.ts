@@ -22,7 +22,7 @@ export type Target = PipelineTarget & {
   deployment_method: string;
   git_flow: string;
 };
-export type CardContext = { project_id: string; board_id: string; list_id: string; title: string };
+export type CardContext = { project_id: string; board_id: string; list_id: string; title: string; card_code?: string|null; card_revision?: number };
 
 export interface GitStore {
   project(project: string, owner: string): Promise<{ id: string; local_path: string } | null>;

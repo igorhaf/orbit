@@ -64,7 +64,7 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.328",
+      "version": "1.19.337",
       "files": [
         {
           "source": "src/dev-watch-core.mjs",
@@ -1206,6 +1206,14 @@
         {
           "source": "src/git/rules.ts",
           "target": "apps/api/src/git/rules.ts"
+        },
+        {
+          "source": "src/git/versioning.spec.ts",
+          "target": "apps/api/src/git/versioning.spec.ts"
+        },
+        {
+          "source": "src/git/versioning.ts",
+          "target": "apps/api/src/git/versioning.ts"
         },
         {
           "source": "src/git/workflow.spec.ts",

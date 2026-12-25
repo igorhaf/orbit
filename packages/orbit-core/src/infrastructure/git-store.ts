@@ -40,8 +40,22 @@ export class PostgresGitStore implements GitStore {
     );
   }
   cardContext(card: string) {
+    return this.cardContextWithIdentity(card);
+  }
+  private async cardContextWithIdentity(card: string) {
+    let identities=false;
+    try {
+      const table=await this.db.one<{present:boolean}>("SELECT to_regclass('public.workspace_identities') IS NOT NULL AS present");
+      identities=table?.present===true;
+    } catch {
+      // Older isolated runtimes and contract fixtures may not expose Workspace identity storage.
+    }
+    const identity=identities
+      ? 'LEFT JOIN workspace_identities ci ON ci.kind=\'CARD\' AND ci.entity_key=c.id::text'
+      : '';
+    const fields=identities?',ci.code AS card_code':'';
     return this.db.one<CardContext>(
-      'SELECT COALESCE(c.ai_project_id,b.ai_default_project_id) AS project_id,l.board_id,c.list_id,c.title FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id WHERE c.id=$1',
+      `SELECT COALESCE(c.ai_project_id,b.ai_default_project_id) AS project_id,l.board_id,c.list_id,c.title,c.card_revision${fields} FROM cards c JOIN lists l ON l.id=c.list_id JOIN boards b ON b.id=l.board_id ${identity} WHERE c.id=$1`,
       [card],
     );
   }

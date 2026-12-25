@@ -2735,3 +2735,7 @@ G01 e G02 fornecem as bases obrigatórias. G04 revisa o inventário parcial de G
 ### G04 · Identidade global
 
 Identidade global do Workspace implementada. T11 verificado em DEV com 40 inserções concorrentes, restauração e busca autorizada.
+
+## 2026-12-25 — G05 · GVM validado
+
+Commits de Cards com código permanente recebem subject `[CARD][número] - descrição` e trailers versionados; tags SemVer namespaced carregam manifesto canônico, anotação imutável e índice Workspace com recuperação idempotente. A fonte `@orbit/core-source` está em 1.19.337 e as quatro projeções passaram `shared check`. Testes focados: 7/7; TypeScript do API Workspace passou. Sem release ou alteração remota. Componentes/Cards relacionados ainda não têm catálogo autoritativo completo e T12 operacional segue para G13. Ver `GOAL_003_CONSOLIDADO/G05_RELATORIO.md`, `G05_EVIDENCE.json`, `G05_CHECKPOINT.json` e `G05_COMO_TESTAR.md`.

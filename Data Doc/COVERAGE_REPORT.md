@@ -88307,3 +88307,7 @@ G03 N01–N03 revalidated locally. Coverage: four runtimes and 18 targets. 84 fa
 ### G04 · Identidade global
 
 T11 passou em PostgreSQL 16 isolado e renderização React. Fluxos de release e telemetria operacionais seguem condicionados a recibos e gates próprios.
+
+## GOAL 003 consolidado — G05 GVM validado no escopo (25/12/2026)
+
+Commits de Cards versionados, trailers, tags SemVer anotadas, manifestos não autorreferenciais e retry idempotente de recibos passaram em fixtures Git temporárias. API Workspace compilada sem erros e projeções compartilhadas verificadas. Os 7 testes focados passaram; o contrato PostgreSQL do recibo foi reusado de G04 e a chamada da indexação foi exercitada com fixture. O aceite end-to-end T12 em execuções operacionais permanece para G13. IDs autoritativos de componentes e Cards relacionados seguem sem fonte completa. Consulte `GOAL_003_CONSOLIDADO/G05_RELATORIO.md` e `G05_EVIDENCE.json`.

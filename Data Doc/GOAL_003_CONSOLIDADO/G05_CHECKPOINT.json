@@ -1,0 +1,230 @@
+{
+  "goal": "G05",
+  "status": "validado",
+  "model": "GPT-6 Luna",
+  "model_id": "gpt-6-luna",
+  "effort": "High",
+  "speed": "Standard",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "27dbbc8b393f6bfc42521f7adf7aeea22793ce6e",
+      "environment": "main · baseline de G05"
+    },
+    {
+      "repository": "orbit",
+      "commit": "27dbbc8b393f6bfc42521f7adf7aeea22793ce6e",
+      "environment": "feature/G05 · candidato local"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G05_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G05_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "GVM-CARD-COMMIT",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G05_EVIDENCE.json"
+    },
+    {
+      "id": "T12",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G05_EVIDENCE.json",
+      "reason": "Duas revisões versionadas, tags anotadas, no-op e manifesto verificados em Git temporário."
+    },
+    {
+      "id": "GVM-DELIVERY-INDEX-RETRY",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G05_EVIDENCE.json"
+    },
+    {
+      "id": "GVM-DELIVERY-BASELINE",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G05_EVIDENCE.json"
+    },
+    {
+      "id": "GVM-TYPESCRIPT",
+      "status": "pass",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G05_EVIDENCE.json"
+    },
+    {
+      "id": "GVM-SHARED-CHECK",
+      "status": "pass",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G05_EVIDENCE.json"
+    },
+    {
+      "id": "GVM-PG-RECEIPT-CONTRACT",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G04_EVIDENCE.json",
+      "reason": "Contrato/trigger de recibos reusado; chamada da indexação validada com fixture do serviço."
+    }
+  ],
+  "files": [
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G05_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G05_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G05_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G05_RELATORIO.md",
+    "Data Doc/PROGRESS.md",
+    "forge/app/apps/api/src/delivery/git-service.ts",
+    "forge/app/apps/api/src/git/draft.spec.ts",
+    "forge/app/apps/api/src/git/git.plugin.ts",
+    "forge/app/apps/api/src/git/versioning.spec.ts",
+    "forge/app/apps/api/src/git/versioning.ts",
+    "forge/app/apps/api/src/infrastructure/git-store.ts",
+    "forge/app/apps/api/src/ports/git-store.ts",
+    "forge/app/orbit.shared-lock.json",
+    "orbit.workspace.json",
+    "packages/orbit-core/package.json",
+    "packages/orbit-core/src/delivery/git-service.ts",
+    "packages/orbit-core/src/git/draft.spec.ts",
+    "packages/orbit-core/src/git/git.plugin.ts",
+    "packages/orbit-core/src/git/versioning.spec.ts",
+    "packages/orbit-core/src/git/versioning.ts",
+    "packages/orbit-core/src/infrastructure/git-store.ts",
+    "packages/orbit-core/src/ports/git-store.ts",
+    "products/gastro-oceanica/app/apps/api/src/delivery/git-service.ts",
+    "products/gastro-oceanica/app/apps/api/src/git/draft.spec.ts",
+    "products/gastro-oceanica/app/apps/api/src/git/git.plugin.ts",
+    "products/gastro-oceanica/app/apps/api/src/git/versioning.spec.ts",
+    "products/gastro-oceanica/app/apps/api/src/git/versioning.ts",
+    "products/gastro-oceanica/app/apps/api/src/infrastructure/git-store.ts",
+    "products/gastro-oceanica/app/apps/api/src/ports/git-store.ts",
+    "products/gastro-oceanica/app/orbit.shared-lock.json",
+    "products/rumo/app/apps/api/src/delivery/git-service.ts",
+    "products/rumo/app/apps/api/src/git/draft.spec.ts",
+    "products/rumo/app/apps/api/src/git/git.plugin.ts",
+    "products/rumo/app/apps/api/src/git/versioning.spec.ts",
+    "products/rumo/app/apps/api/src/git/versioning.ts",
+    "products/rumo/app/apps/api/src/infrastructure/git-store.ts",
+    "products/rumo/app/apps/api/src/ports/git-store.ts",
+    "products/rumo/app/orbit.shared-lock.json",
+    "workspace/app/apps/api/src/delivery/git-service.ts",
+    "workspace/app/apps/api/src/git/draft.spec.ts",
+    "workspace/app/apps/api/src/git/git.plugin.ts",
+    "workspace/app/apps/api/src/git/versioning.spec.ts",
+    "workspace/app/apps/api/src/git/versioning.ts",
+    "workspace/app/apps/api/src/infrastructure/git-store.ts",
+    "workspace/app/apps/api/src/ports/git-store.ts",
+    "workspace/app/orbit.shared-lock.json"
+  ],
+  "blockers": [],
+  "next": "G06",
+  "branch_release": {
+    "branch": "feature/G05",
+    "base": "main/27dbbc8b393f6bfc42521f7adf7aeea22793ce6e",
+    "release": null,
+    "note": "Candidato local. Integração em main somente após dispatch finish; nenhuma release/tag real criada."
+  },
+  "revision": "goal003-consolidado-1",
+  "contract_sha256": "61b329c6a648aa088722120345637b2a537b385b4d0c00cf31a82200dd8c5742",
+  "input_fingerprint": "c017f4a9327b76a5a914779e447ecb567c3622964869fb5c6aa0e66efadc3feb",
+  "reused_from": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json"
+  ],
+  "verification": [
+    {
+      "title": "Commit de Card versionado e trailers",
+      "mode": "fixture",
+      "location": "workspace/app/apps/api/src/git/versioning.spec.ts e draft.spec.ts",
+      "preconditions": [
+        "Dependências instaladas em workspace/app.",
+        "Fixture Git usa diretório temporário privado e identidade sintética."
+      ],
+      "steps": [
+        "Executar a bateria focada registrada em G05_EVIDENCE.json.",
+        "Verificar o subject [CARD][09909] e Card-Version no commit temporário."
+      ],
+      "expected": "Código permanente e revisão aparecem no commit; no-op não cria commit adicional.",
+      "observed": "7/7 testes passaram; commit temporário contém código e Card-Version; T12 fixture confirma no-op.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G05_EVIDENCE.json",
+      "criteria": [
+        "T12"
+      ]
+    },
+    {
+      "title": "Tag formal, manifesto e recuperação de recibo",
+      "mode": "fixture",
+      "location": "workspace/app/apps/api/src/git/versioning.spec.ts",
+      "preconditions": [
+        "Git disponível localmente.",
+        "DB simulado só para a borda de indexação; nenhuma conexão externa."
+      ],
+      "steps": [
+        "Executar a bateria focada registrada em G05_EVIDENCE.json.",
+        "Conferir o objeto tag anotado e Manifest-SHA256.",
+        "A fixture falha uma inserção, repete a operação e valida recuperação idempotente."
+      ],
+      "expected": "Namespace SemVer, manifesto verificável e recibo único; tag divergente é rejeitada.",
+      "observed": "Tag anotada criada; retry recuperou recibo e repetição reutilizou o mesmo ID.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G05_EVIDENCE.json",
+      "criteria": [
+        "T12"
+      ]
+    },
+    {
+      "title": "Projeções e compilação API",
+      "mode": "cli",
+      "location": "Raiz do monorepo",
+      "preconditions": [
+        "Node e dependências já instalados em workspace/app."
+      ],
+      "steps": [
+        "Executar node tools/orbit/cli.mjs shared check.",
+        "Executar o comando tsc registrado em G05_EVIDENCE.json.",
+        "Executar git diff --check."
+      ],
+      "expected": "Projeções sem drift, TypeScript sem erros e diff sem whitespace inválido.",
+      "observed": "shared check ok; tsc exit 0; git diff --check sem saída.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G05_EVIDENCE.json",
+      "criteria": [
+        "T12"
+      ]
+    },
+    {
+      "title": "Conferência visual/operacional",
+      "mode": "document",
+      "location": "G05_COMO_TESTAR.md; não há tela GVM dedicada nesta etapa.",
+      "preconditions": [
+        "Sem efeitos remotos: usar somente fixture temporária documentada."
+      ],
+      "steps": [
+        "Executar o comando focado descrito no roteiro.",
+        "Conferir o objeto da tag, trailers, manifesto e recibo reproduzidos pela fixture."
+      ],
+      "expected": "Os resultados locais podem ser conferidos sem publicar ou criar refs no repositório do operador.",
+      "observed": "Fixture reproduz os comportamentos; UI autenticada não executada nem prevista no contrato G05.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G05_EVIDENCE.json",
+      "criteria": [
+        "T12"
+      ]
+    }
+  ],
+  "usage": {
+    "type": "unavailable",
+    "uncached": null,
+    "cached": null,
+    "output": null,
+    "credits": null,
+    "source": "Métricas de uso do modelo não expostas nesta sessão."
+  },
+  "escalation_approved": false,
+  "escalation_reason": ""
+}

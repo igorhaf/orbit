@@ -25,7 +25,7 @@ test('card commit draft selects only its dirty files and leaves other work untou
     let promptRuns:Array<{summary:string|null;file_changes:Array<{path:string;kind:string}>;suggested_commit_type:string|null;suggested_commit_name:string|null;suggested_commit_summary:string|null}>=[];
     const db={
       one:async(sql:string)=>{
-        if(sql.includes('SELECT COALESCE(c.ai_project_id'))return {project_id:projectId,board_id:boardId,list_id:listId,title:'Corrigir calendário'};
+        if(sql.includes('SELECT COALESCE(c.ai_project_id'))return {project_id:projectId,board_id:boardId,list_id:listId,title:'Corrigir calendário',card_code:'CARD-09909',card_revision:3};
         if(sql.includes('FROM ai_projects'))return {id:projectId,local_path:root};
         if(sql.includes('FROM git_repositories'))return repository;
         if(sql.includes('SELECT created_at FROM git_card_commits'))return null;
@@ -55,7 +55,8 @@ test('card commit draft selects only its dirty files and leaves other work untou
     assert.equal(draft.has_commit_suggestion,true);
     assert.deepEqual(draft.files.map(file=>[file.path,file.suggested]),[['src/a.ts',true],['src/b.ts',false]]);
     await plugin.commit(cardId,ownerId,{repository_id:repoId,type:draft.type,subject:draft.subject,description:draft.description,paths:draft.files.filter(file=>file.suggested).map(file=>file.path)});
-    assert.match(await git('log','-1','--format=%B'),/^refactor: Centraliza a lógica de abertura/);
+    assert.match(await git('log','-1','--format=%B'),/^\[CARD\]\[09909\] - Centraliza a lógica de abertura/);
+    assert.match(await git('log','-1','--format=%B'),/^Card-Version: 3$/m);
     assert.match(await git('status','--porcelain'),/src\/b\.ts/);
     assert.doesNotMatch(await git('show','--format=','--name-only','HEAD'),/src\/b\.ts/);
   }finally{await rm(root,{recursive:true,force:true})}

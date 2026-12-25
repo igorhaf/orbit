@@ -7,10 +7,13 @@ import {allowedBranch,branchName,gitPaths} from '../git/rules';
 import {CommandExecutorRegistry,CommandResult,DeliveryCredentialService,shellQuote} from './executors';
 import {StepServices} from './contracts';
 import {ManagedGitIntegration,remoteRevision} from '../git/integration-gate';
+import {createVersionManifest,formalTagName,formalVersionTagMessage} from '../git/versioning';
 
 type Repository={id:string;project_id:string;relative_path:string;branches:string[];local_path:string};
 type Remote={id:string;repository_id:string;name:string;url:string;credential_id:string|null;default_branch:string|null};
 const name=(input:unknown)=>{if(typeof input!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(input))throw new Error('Remote inválido.');return input};
+const tagName=(input:unknown)=>{if(typeof input!=='string'||input.length>120||!/^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(input)||input.includes('..')||input.includes('//')||input.endsWith('/')||input.endsWith('.')||input.endsWith('.lock'))throw new Error('Tag inválida.');return input};
+const uuid=(input:unknown):input is string=>typeof input==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(input);
 const str=(input:unknown,label:string)=>{if(typeof input!=='string'||!input.trim()||input.length>1000)throw new Error(`${label} inválido.`);return input.trim()};
 const trim=(result:CommandResult)=>{if(!result.success)throw new Error(result.stderr||`Git retornou ${result.exitCode}.`);return result.stdout.trim()};
 
@@ -50,8 +53,40 @@ export class DeliveryGitService {
     else if(type==='git.checkout'||type==='git.switch'){branch=allowed(config.branch);output=await checked([type==='git.checkout'?'checkout':'switch',branch]);}
     else if(type==='git.log'){branch=await current();output=await checked(['log','-n','20','--format=%H %s']);}
     else if(type==='git.tag'){
-      branch=await current();const tag=name(config.tag),integration=await gate();
-      output=integration?await integration.advance('tag',async()=>{const head=await checked(['rev-parse','HEAD']);return {base:head,head}},range=>checked(['tag',tag,range.head]),true):await checked(['tag',tag]);
+      branch=await current();const tag=tagName(config.tag),integration=await gate();
+      const formal=/\/(?:v)?(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(tag);
+      if(!formal)output=integration?await integration.advance('tag',async()=>{const head=await checked(['rev-parse','HEAD']);return {base:head,head}},range=>checked(['tag',tag,range.head]),true):await checked(['tag',tag]);
+      else{
+        const separator=tag.lastIndexOf('/'),component=tag.slice(0,separator),version=tag.slice(separator+1);
+        try{formalTagName(component,version)}catch(error){throw new Error((error as Error).message)}
+        const existing=(await checked(['tag','--list',tag])).split('\n').filter(Boolean);
+        const head=await checked(['rev-parse','HEAD']),files=(await checked(['show','--pretty=format:','--name-only',head])).split('\n').filter(Boolean).sort();
+        const cardId=uuid(services.cardId)?services.cardId:null,runCandidate=uuid(services.runId)?services.runId:null;
+        let cardRevision:number|null=null,runId:string|null=null,identityIndex=false;
+        try{identityIndex=(await this.db.one<{present:boolean}>("SELECT to_regclass('public.workspace_delivery_refs') IS NOT NULL AS present"))?.present===true}catch{identityIndex=false}
+        if(identityIndex&&cardId){
+          const run=runCandidate?await this.db.one<{card_revision:number}>('SELECT card_revision FROM card_runs WHERE id=$1 AND card_id=$2 UNION ALL SELECT card_revision FROM card_ai_runs WHERE id=$1 AND card_id=$2 LIMIT 1',[runCandidate,cardId]):null;
+          const card=run??await this.db.one<{card_revision:number}>('SELECT card_revision FROM cards WHERE id=$1',[cardId]);
+          if(!card||!Number.isSafeInteger(card.card_revision)||card.card_revision<1)throw new Error('Revisão do Card não disponível para indexação do manifesto.');
+          cardRevision=card.card_revision;runId=run?runCandidate:null;
+        }
+        const parents=(await checked(['rev-list','--parents','-n','1',head])).split(/\s+/).slice(1);
+        const manifest=createVersionManifest({schema:'orbit.gvm.version-manifest/1',component,version,repositoryId:repository.id,branch,commit:head,sourceCommit:parents.at(-1)??null,files,cardId,cardRevision,executionId:runId});
+        const message=`${formalVersionTagMessage(manifest)}\nManifest-JSON: ${JSON.stringify(manifest.payload)}`;
+        const create=()=>checked(['tag','--annotate',tag,'--message',message,head]);
+        if(existing.length){
+          const priorMessage=await checked(['for-each-ref','--format=%(contents)',`refs/tags/${tag}`]);
+          if(priorMessage!==message)throw new Error(`Tag imutável já vinculada a outro manifesto: ${tag}`);
+          output='Tag e manifesto já existem; retomando a indexação.';
+        }else output=integration?await integration.advance('tag',async()=>({base:head,head}),create,true):await create();
+        if(identityIndex&&cardId&&cardRevision!==null){
+          const indexed=await this.db.one<{id:string;manifest_sha256:string;result_sha:string}>('SELECT id::text AS id,manifest_sha256,result_sha FROM workspace_delivery_refs WHERE card_id=$1 AND repository_id=$2 AND tag_ref=$3 ORDER BY id DESC LIMIT 1',[cardId,repository.id,`refs/tags/${tag}`]);
+          if(indexed&&(indexed.manifest_sha256!==manifest.manifestSha256||indexed.result_sha!==head))throw new Error(`Tag indexada com recibo divergente: ${tag}`);
+          const receipt=indexed??await this.db.one<{id:string}>('INSERT INTO workspace_delivery_refs(card_id,revision,repository_id,run_id,relative_path,branch,source_sha,result_sha,tag_ref,manifest_sha256) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING id::text AS id',[cardId,cardRevision,repository.id,runId,repository.relative_path,branch,parents.at(-1)??null,head,`refs/tags/${tag}`,manifest.manifestSha256]);
+          if(!receipt?.id)throw new Error('O manifesto foi tagueado, mas o recibo de indexação não foi confirmado.');
+          output=`${output}\nDelivery-Receipt: ${receipt.id}`.trim();
+        }
+      }
     }
     else if(type==='git.merge'){
       branch=await current();const source=allowed(config.source);if(source===branch)throw new Error('Origem e destino do merge são iguais.');
