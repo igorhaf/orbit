@@ -1,19 +1,19 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "P06",
-  "title": "Revisar os grupos de identidade visual",
-  "file": "goals/GOAL_001_P06_retomada.md",
-  "model": "GPT-6.1 Terra",
-  "model_id": "gpt-6.1-terra",
+  "goal": "P14",
+  "title": "Verificar Rumo e OLX",
+  "file": "goals/GOAL_001_P14_retomada.md",
+  "model": "GPT-6 Luna",
+  "model_id": "gpt-6-luna",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "986270a18661907750d2722465c0dd1e8ffe803fdd85243bed3a388328ae11d3",
+  "contract_sha256": "df7cd121d69c981cc8a2ddea6174e363d1c27b28bc009177dcb184a488dc56bd",
   "manifest_sha256": "f57fa3eefa25202ae4fce3dfe92a486bfb4bf0010769069d1cbe98da88bfce45",
-  "checkpoint_set_sha256": "d3c37d5a4d1e10bec03b4672f7b210b90783eeb1279a12899ae213467ebc95d9",
+  "checkpoint_set_sha256": "86800a02412086c2dd120054254ca581028e6fe34e7a602ef0e63304a2227d21",
   "checkpoint_before": null,
-  "completed_goal": "G03",
+  "completed_goal": "P06",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
-  "ticket": "3ff283c3e370ab40e5474359874f99721b83c358677cdffb28849a8721c737b0"
+  "ticket": "c79905caebf029fc72d2e6458eb7db6ace4721d85507ecb20c4c62c63cca8c5b"
 }

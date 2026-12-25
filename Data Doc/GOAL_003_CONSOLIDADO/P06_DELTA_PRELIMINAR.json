@@ -1,0 +1,59 @@
+{
+  "baseline": "19a62d6667ae5e25bf84a3b01db804601b57ad84",
+  "source": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P06_RECONSTRUCAO.json",
+  "source_sha256": "67000a0fc45da38a5563bcc4e42723234e55ebe314a16d311dc79101ca77aadf",
+  "historic_correspondence": "indeterminate",
+  "groups": 29,
+  "candidates": 4,
+  "files": [
+    {
+      "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+      "historical_sha256": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98",
+      "head_sha256": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98",
+      "unchanged": true
+    },
+    {
+      "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+      "historical_sha256": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d",
+      "head_sha256": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d",
+      "unchanged": true
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+      "historical_sha256": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98",
+      "head_sha256": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98",
+      "unchanged": true
+    },
+    {
+      "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+      "historical_sha256": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d",
+      "head_sha256": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d",
+      "unchanged": true
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+      "historical_sha256": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98",
+      "head_sha256": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98",
+      "unchanged": true
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+      "historical_sha256": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d",
+      "head_sha256": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d",
+      "unchanged": true
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+      "historical_sha256": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98",
+      "head_sha256": "196a58e86ef51e010faf3dbadc246f84728696af3350fd51680e350ee446cb98",
+      "unchanged": true
+    },
+    {
+      "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+      "historical_sha256": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d",
+      "head_sha256": "c26ccc2d2737ba32c04880583784b0b85d2e0e3ca682a6db75c282414188244d",
+      "unchanged": true
+    }
+  ],
+  "node": "v22.22.1"
+}

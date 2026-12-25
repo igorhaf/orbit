@@ -88267,3 +88267,7 @@ R11 validado localmente em cinco consumidores. Caso seguro aprovado para índice
 ## GOAL 003 consolidado — G03 (25/12/2026)
 
 A reconstrução estática e candidata cobre 4 runtimes configurados, 18 alvos planejados, 3 escopos ACM, 15 refs Git locais, 3 worktrees, 148 nós e 286 relações. N02 foi repetido com snapshot SHA pinado: após registrar a mudança local da fonte do CLI, a repetição estável preservou fingerprint, reutilizou os 4 caches e revarreu zero runtimes. N03 usou fixture em memória para divergência de porta, órfão de registry e artefato sem proprietário; nenhuma alteração foi aplicada. Falta cobertura operacional autorizada para 84 campos. Valores permanecem desconhecidos e sem inferência ao vivo. Evidências e passos reproduzíveis em `GOAL_003_CONSOLIDADO/G03_EVIDENCE.json` e `G03_COMO_TESTAR.md`.
+
+## P06 consolidado — R10 parcial (25/12/2026)
+
+29 grupos reconstruídos, quatro candidatos rastreados e decisão individual documentada. Oito arquivos coincidem com hashes da reconstrução; cinco recibos conferem com índice arquivado. Hash histórico divergente, captura truncada e testes não vinculados por símbolo mantêm R10/§32 parciais. Ver `GOAL_003_CONSOLIDADO/P06_EVIDENCE.json` e `P06_GRUPOS_RASTREIO.json`.

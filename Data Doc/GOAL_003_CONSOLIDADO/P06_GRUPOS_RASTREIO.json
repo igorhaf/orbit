@@ -1,0 +1,3916 @@
+{
+  "baseline": "19a62d6667ae5e25bf84a3b01db804601b57ad84",
+  "source": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P06_RECONSTRUCAO.json",
+  "groups": [
+    {
+      "id": 1,
+      "symbol": "PublicWorkspaceBrandingController.current",
+      "historic_source": {
+        "symbol": "PublicWorkspaceBrandingController.current",
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          155
+        ],
+        "endLines": [
+          158
+        ],
+        "pathCount": 4
+      },
+      "historic_destination": {
+        "symbol": "PublicWorkspaceBrandingController.current",
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+        ],
+        "lines": [
+          18
+        ],
+        "endLines": [
+          21
+        ],
+        "pathCount": 4
+      },
+      "impact": [
+        "conditions",
+        "returns",
+        "calls",
+        "initializers",
+        "receiverAccess"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": true,
+      "current_occurrences": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 18
+        },
+        {
+          "path": "forge/app/apps/api/src/application/workspace-branding.ts",
+          "line": 15
+        },
+        {
+          "path": "forge/app/apps/api/src/application/workspace-branding.ts",
+          "line": 16
+        },
+        {
+          "path": "forge/app/apps/api/src/application/workspace-branding.ts",
+          "line": 18
+        },
+        {
+          "path": "forge/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "forge/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 7
+        },
+        {
+          "path": "forge/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 19
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 18
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/workspace-branding.ts",
+          "line": 15
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/workspace-branding.ts",
+          "line": 16
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/workspace-branding.ts",
+          "line": 18
+        },
+        {
+          "path": "workspace/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "workspace/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 7
+        },
+        {
+          "path": "workspace/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 19
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 18
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/workspace-branding.ts",
+          "line": 15
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/workspace-branding.ts",
+          "line": 16
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/workspace-branding.ts",
+          "line": 18
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 7
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 19
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 18
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/workspace-branding.ts",
+          "line": 15
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/workspace-branding.ts",
+          "line": 16
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/workspace-branding.ts",
+          "line": 18
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 7
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 19
+        }
+      ],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "controller:18 → use case publicForHost:42",
+        "assessment": "HTTPS, hostname e domínio verificado; binding histórico não demonstrado",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 2,
+      "symbol": "PublicWorkspaceBrandingController.constructor",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": []
+      },
+      "historic_destination": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+        ],
+        "lines": [
+          17
+        ]
+      },
+      "impact": [
+        "assignments"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "controller:17",
+        "assessment": "injeção atual do serviço; a origem histórica não foi individualmente vinculada",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 3,
+      "symbol": "WorkspaceBrandingController.read",
+      "historic_source": {
+        "symbol": "WorkspaceBrandingController.read",
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          147
+        ],
+        "endLines": [
+          147
+        ],
+        "pathCount": 4
+      },
+      "historic_destination": {
+        "symbol": "WorkspaceBrandingController.read",
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+        ],
+        "lines": [
+          10
+        ],
+        "endLines": [
+          10
+        ],
+        "pathCount": 4
+      },
+      "impact": [
+        "returns",
+        "calls",
+        "initializers",
+        "receiverAccess"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": true,
+      "current_occurrences": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 10
+        },
+        {
+          "path": "forge/app/apps/api/src/application/workspace-branding.ts",
+          "line": 6
+        },
+        {
+          "path": "forge/app/apps/api/src/application/workspace-branding.ts",
+          "line": 8
+        },
+        {
+          "path": "forge/app/apps/api/src/application/workspace-branding.ts",
+          "line": 15
+        },
+        {
+          "path": "forge/app/apps/api/src/application/workspace-branding.ts",
+          "line": 25
+        },
+        {
+          "path": "forge/app/apps/api/src/application/instance-branding.ts",
+          "line": 6
+        },
+        {
+          "path": "forge/app/apps/api/src/application/instance-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "forge/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 11
+        },
+        {
+          "path": "forge/app/apps/api/src/ports/instance-branding.ts",
+          "line": 4
+        },
+        {
+          "path": "forge/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 6
+        },
+        {
+          "path": "forge/app/apps/api/src/infrastructure/instance-branding-store.ts",
+          "line": 7
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 10
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/workspace-branding.ts",
+          "line": 6
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/workspace-branding.ts",
+          "line": 8
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/workspace-branding.ts",
+          "line": 15
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/workspace-branding.ts",
+          "line": 25
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/instance-branding.ts",
+          "line": 6
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/instance-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "workspace/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 11
+        },
+        {
+          "path": "workspace/app/apps/api/src/ports/instance-branding.ts",
+          "line": 4
+        },
+        {
+          "path": "workspace/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 6
+        },
+        {
+          "path": "workspace/app/apps/api/src/infrastructure/instance-branding-store.ts",
+          "line": 7
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 10
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/workspace-branding.ts",
+          "line": 6
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/workspace-branding.ts",
+          "line": 8
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/workspace-branding.ts",
+          "line": 15
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/workspace-branding.ts",
+          "line": 25
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/instance-branding.ts",
+          "line": 6
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/instance-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 11
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/ports/instance-branding.ts",
+          "line": 4
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 6
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/infrastructure/instance-branding-store.ts",
+          "line": 7
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 10
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/workspace-branding.ts",
+          "line": 6
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/workspace-branding.ts",
+          "line": 8
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/workspace-branding.ts",
+          "line": 15
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/workspace-branding.ts",
+          "line": 25
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/instance-branding.ts",
+          "line": 6
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/instance-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 11
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/ports/instance-branding.ts",
+          "line": 4
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 6
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/infrastructure/instance-branding-store.ts",
+          "line": 7
+        }
+      ],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "controller:10 → application:6",
+        "assessment": "ator/Grupo autorizado antes da leitura; binding histórico pendente",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 4,
+      "symbol": "WorkspaceBrandingController.constructor",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": []
+      },
+      "historic_destination": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+        ],
+        "lines": [
+          9
+        ]
+      },
+      "impact": [
+        "assignments"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "controller:9",
+        "assessment": "injeção atual; a relação com o construtor de origem requer prova",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 5,
+      "symbol": "WorkspaceBrandingController.update",
+      "historic_source": {
+        "symbol": "WorkspaceBrandingController.update",
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          148
+        ],
+        "endLines": [
+          148
+        ],
+        "pathCount": 4
+      },
+      "historic_destination": {
+        "symbol": "WorkspaceBrandingController.update",
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+        ],
+        "lines": [
+          11
+        ],
+        "endLines": [
+          11
+        ],
+        "pathCount": 4
+      },
+      "impact": [
+        "returns",
+        "calls",
+        "initializers",
+        "receiverAccess"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": true,
+      "current_occurrences": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 11
+        },
+        {
+          "path": "forge/app/apps/api/src/application/workspace-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "forge/app/apps/api/src/application/instance-branding.ts",
+          "line": 7
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 11
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/workspace-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/instance-branding.ts",
+          "line": 7
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 11
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/workspace-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/instance-branding.ts",
+          "line": 7
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 11
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/workspace-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/instance-branding.ts",
+          "line": 7
+        }
+      ],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "controller:11 → application:12",
+        "assessment": "autoriza, valida, persiste e audita; binding histórico pendente",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 6,
+      "symbol": "PublicWorkspaceBrandingController",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": []
+      },
+      "historic_destination": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+        ],
+        "lines": [
+          15
+        ]
+      },
+      "impact": [
+        "calls",
+        "initializers"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 2
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 16
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 2
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 16
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 2
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 16
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 2
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 16
+        }
+      ],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "controller:15–21",
+        "assessment": "rota pública e guard de conexão segura observados",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 7,
+      "symbol": "WorkspaceBrandingController.verify",
+      "historic_source": {
+        "symbol": "WorkspaceBrandingController.verify",
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          149
+        ],
+        "endLines": [
+          149
+        ],
+        "pathCount": 4
+      },
+      "historic_destination": {
+        "symbol": "WorkspaceBrandingController.verify",
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+        ],
+        "lines": [
+          12
+        ],
+        "endLines": [
+          12
+        ],
+        "pathCount": 4
+      },
+      "impact": [
+        "returns",
+        "calls",
+        "initializers",
+        "receiverAccess"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": true,
+      "current_occurrences": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 12
+        },
+        {
+          "path": "forge/app/apps/api/src/application/workspace-branding.ts",
+          "line": 23
+        },
+        {
+          "path": "forge/app/apps/api/src/application/workspace-branding.ts",
+          "line": 37
+        },
+        {
+          "path": "forge/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 13
+        },
+        {
+          "path": "forge/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 22
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 12
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/workspace-branding.ts",
+          "line": 23
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/workspace-branding.ts",
+          "line": 37
+        },
+        {
+          "path": "workspace/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 13
+        },
+        {
+          "path": "workspace/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 22
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 12
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/workspace-branding.ts",
+          "line": 23
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/workspace-branding.ts",
+          "line": 37
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 13
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 22
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 12
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/workspace-branding.ts",
+          "line": 23
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/workspace-branding.ts",
+          "line": 37
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 13
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 22
+        }
+      ],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "controller:12 → application:23",
+        "assessment": "autoriza, verifica TXT e compara domínio/token; binding histórico pendente",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 8,
+      "symbol": "WorkspaceBrandingController",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": []
+      },
+      "historic_destination": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+        ],
+        "lines": [
+          7
+        ]
+      },
+      "impact": [
+        "calls",
+        "initializers"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 2
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 8
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 2
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 8
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 2
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 8
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 2
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 8
+        }
+      ],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "controller:7–13",
+        "assessment": "rotas privadas e injeção observadas",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 9,
+      "symbol": "module.imports",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": []
+      },
+      "historic_destination": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+        ],
+        "lines": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "impact": [
+        "moduleBindings"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "controller:1–5",
+        "assessment": "imports atuais: Nest, Request, AccessRequest, BrandingInput, service; resolução histórica pendente",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 10,
+      "symbol": "PublicWorkspaceBrandingController.constructor",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          154
+        ]
+      },
+      "historic_destination": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+        ],
+        "lines": []
+      },
+      "impact": [
+        "assignments"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "controller:17",
+        "assessment": "construtor atual usa @Inject; não inferir equivalência pela assinatura",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 11,
+      "symbol": "WorkspaceBrandingController.constructor",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          146
+        ]
+      },
+      "historic_destination": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+        ],
+        "lines": []
+      },
+      "impact": [
+        "assignments"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "controller:9",
+        "assessment": "construtor atual usa @Inject; não inferir equivalência pela assinatura",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 12,
+      "symbol": "WorkspaceBrandingService.constructor",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          64
+        ]
+      },
+      "historic_destination": {
+        "paths": [],
+        "lines": []
+      },
+      "impact": [
+        "assignments"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "adapters/workspace-branding.ts:12",
+        "assessment": "adapter injeta Db e WorkspacesService e cria store/host",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 13,
+      "symbol": "WorkspaceBrandingService.adminView",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          72
+        ]
+      },
+      "historic_destination": {
+        "paths": [],
+        "lines": []
+      },
+      "impact": [
+        "conditions",
+        "returns",
+        "calls",
+        "receiverAccess"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "domain/workspace-branding.ts:57",
+        "assessment": "workspaceBrandingAdminView recebe row; equivalência histórica sem prova",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 14,
+      "symbol": "WorkspaceBrandingService.publicForHost",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          132
+        ]
+      },
+      "historic_destination": {
+        "paths": [],
+        "lines": []
+      },
+      "impact": [
+        "conditions",
+        "returns",
+        "calls",
+        "assignments",
+        "asyncControl",
+        "dynamicAccess",
+        "receiverAccess"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 20
+        },
+        {
+          "path": "forge/app/apps/api/src/application/workspace-branding.ts",
+          "line": 42
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 20
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/workspace-branding.ts",
+          "line": 42
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 20
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/workspace-branding.ts",
+          "line": 42
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 20
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/workspace-branding.ts",
+          "line": 42
+        }
+      ],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "application/workspace-branding.ts:42",
+        "assessment": "consulta verifiedHost após normalização; equivalência histórica sem prova",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 15,
+      "symbol": "WorkspaceBrandingService.read",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          66
+        ]
+      },
+      "historic_destination": {
+        "paths": [],
+        "lines": []
+      },
+      "impact": [
+        "conditions",
+        "returns",
+        "calls",
+        "assignments",
+        "asyncControl",
+        "receiverAccess"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 10
+        },
+        {
+          "path": "forge/app/apps/api/src/application/workspace-branding.ts",
+          "line": 6
+        },
+        {
+          "path": "forge/app/apps/api/src/application/workspace-branding.ts",
+          "line": 8
+        },
+        {
+          "path": "forge/app/apps/api/src/application/workspace-branding.ts",
+          "line": 15
+        },
+        {
+          "path": "forge/app/apps/api/src/application/workspace-branding.ts",
+          "line": 25
+        },
+        {
+          "path": "forge/app/apps/api/src/application/instance-branding.ts",
+          "line": 6
+        },
+        {
+          "path": "forge/app/apps/api/src/application/instance-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "forge/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 11
+        },
+        {
+          "path": "forge/app/apps/api/src/ports/instance-branding.ts",
+          "line": 4
+        },
+        {
+          "path": "forge/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 6
+        },
+        {
+          "path": "forge/app/apps/api/src/infrastructure/instance-branding-store.ts",
+          "line": 7
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 10
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/workspace-branding.ts",
+          "line": 6
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/workspace-branding.ts",
+          "line": 8
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/workspace-branding.ts",
+          "line": 15
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/workspace-branding.ts",
+          "line": 25
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/instance-branding.ts",
+          "line": 6
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/instance-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "workspace/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 11
+        },
+        {
+          "path": "workspace/app/apps/api/src/ports/instance-branding.ts",
+          "line": 4
+        },
+        {
+          "path": "workspace/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 6
+        },
+        {
+          "path": "workspace/app/apps/api/src/infrastructure/instance-branding-store.ts",
+          "line": 7
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 10
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/workspace-branding.ts",
+          "line": 6
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/workspace-branding.ts",
+          "line": 8
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/workspace-branding.ts",
+          "line": 15
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/workspace-branding.ts",
+          "line": 25
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/instance-branding.ts",
+          "line": 6
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/instance-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 11
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/ports/instance-branding.ts",
+          "line": 4
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 6
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/infrastructure/instance-branding-store.ts",
+          "line": 7
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 10
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/workspace-branding.ts",
+          "line": 6
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/workspace-branding.ts",
+          "line": 8
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/workspace-branding.ts",
+          "line": 15
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/workspace-branding.ts",
+          "line": 25
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/instance-branding.ts",
+          "line": 6
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/instance-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 11
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/ports/instance-branding.ts",
+          "line": 4
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 6
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/infrastructure/instance-branding-store.ts",
+          "line": 7
+        }
+      ],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "application/workspace-branding.ts:6",
+        "assessment": "autoriza antes de ler; equivalência histórica sem prova",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 16,
+      "symbol": "WorkspaceBrandingService.update",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          79
+        ]
+      },
+      "historic_destination": {
+        "paths": [],
+        "lines": []
+      },
+      "impact": [
+        "conditions",
+        "returns",
+        "errors",
+        "calls",
+        "assignments",
+        "asyncControl",
+        "dynamicAccess",
+        "receiverAccess"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 11
+        },
+        {
+          "path": "forge/app/apps/api/src/application/workspace-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "forge/app/apps/api/src/application/instance-branding.ts",
+          "line": 7
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 11
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/workspace-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/instance-branding.ts",
+          "line": 7
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 11
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/workspace-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/instance-branding.ts",
+          "line": 7
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 11
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/workspace-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/instance-branding.ts",
+          "line": 7
+        }
+      ],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "application/workspace-branding.ts:12",
+        "assessment": "autoriza, valida, salva e audita; equivalência histórica sem prova",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 17,
+      "symbol": "WorkspaceBrandingService.verify",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          112
+        ]
+      },
+      "historic_destination": {
+        "paths": [],
+        "lines": []
+      },
+      "impact": [
+        "conditions",
+        "returns",
+        "errors",
+        "calls",
+        "assignments",
+        "asyncControl",
+        "initializers",
+        "dynamicAccess",
+        "receiverAccess"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 12
+        },
+        {
+          "path": "forge/app/apps/api/src/application/workspace-branding.ts",
+          "line": 23
+        },
+        {
+          "path": "forge/app/apps/api/src/application/workspace-branding.ts",
+          "line": 37
+        },
+        {
+          "path": "forge/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 13
+        },
+        {
+          "path": "forge/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 22
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 12
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/workspace-branding.ts",
+          "line": 23
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/workspace-branding.ts",
+          "line": 37
+        },
+        {
+          "path": "workspace/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 13
+        },
+        {
+          "path": "workspace/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 22
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 12
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/workspace-branding.ts",
+          "line": 23
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/workspace-branding.ts",
+          "line": 37
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 13
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 22
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 12
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/workspace-branding.ts",
+          "line": 23
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/workspace-branding.ts",
+          "line": 37
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 13
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 22
+        }
+      ],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "application/workspace-branding.ts:23",
+        "assessment": "autoriza e verifica TXT com proteção contra alteração; equivalência histórica sem prova",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 18,
+      "symbol": "BrandingInput",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          23
+        ]
+      },
+      "historic_destination": {
+        "paths": [],
+        "lines": []
+      },
+      "impact": [],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 4
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 11
+        },
+        {
+          "path": "forge/app/apps/api/src/application/workspace-branding.ts",
+          "line": 2
+        },
+        {
+          "path": "forge/app/apps/api/src/application/workspace-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "forge/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 3
+        },
+        {
+          "path": "forge/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 42
+        },
+        {
+          "path": "forge/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 6
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 4
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 11
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/workspace-branding.ts",
+          "line": 2
+        },
+        {
+          "path": "workspace/app/apps/api/src/application/workspace-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "workspace/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 3
+        },
+        {
+          "path": "workspace/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 42
+        },
+        {
+          "path": "workspace/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 6
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 4
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 11
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/workspace-branding.ts",
+          "line": 2
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/application/workspace-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 3
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 42
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 6
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 4
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 11
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/workspace-branding.ts",
+          "line": 2
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/application/workspace-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 3
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 42
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 6
+        }
+      ],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "ports/workspace-branding.ts:6",
+        "assessment": "tipo BrandingInput importado no controller e use case",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 19,
+      "symbol": "BrandingRow",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          18
+        ]
+      },
+      "historic_destination": {
+        "paths": [],
+        "lines": []
+      },
+      "impact": [],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [
+        {
+          "path": "forge/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 3
+        },
+        {
+          "path": "forge/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 57
+        },
+        {
+          "path": "forge/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 1
+        },
+        {
+          "path": "forge/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 11
+        },
+        {
+          "path": "forge/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "forge/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 13
+        },
+        {
+          "path": "forge/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 15
+        },
+        {
+          "path": "forge/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 2
+        },
+        {
+          "path": "forge/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 6
+        },
+        {
+          "path": "forge/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 7
+        },
+        {
+          "path": "forge/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 9
+        },
+        {
+          "path": "forge/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 23
+        },
+        {
+          "path": "forge/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 31
+        },
+        {
+          "path": "workspace/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 3
+        },
+        {
+          "path": "workspace/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 57
+        },
+        {
+          "path": "workspace/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 1
+        },
+        {
+          "path": "workspace/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 11
+        },
+        {
+          "path": "workspace/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "workspace/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 13
+        },
+        {
+          "path": "workspace/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 15
+        },
+        {
+          "path": "workspace/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 2
+        },
+        {
+          "path": "workspace/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 6
+        },
+        {
+          "path": "workspace/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 7
+        },
+        {
+          "path": "workspace/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 9
+        },
+        {
+          "path": "workspace/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 23
+        },
+        {
+          "path": "workspace/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 31
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 3
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 57
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 1
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 11
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 13
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 15
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 2
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 6
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 7
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 9
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 23
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 31
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 3
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 57
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 1
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 11
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 12
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 13
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/ports/workspace-branding.ts",
+          "line": 15
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 2
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 6
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 7
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 9
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 23
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/infrastructure/workspace-branding-store.ts",
+          "line": 31
+        }
+      ],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "ports/workspace-branding.ts:1",
+        "assessment": "tipo BrandingRow usado em contratos de persistência",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 20,
+      "symbol": "PublicWorkspaceBrandingController",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          152
+        ]
+      },
+      "historic_destination": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+        ],
+        "lines": []
+      },
+      "impact": [
+        "calls",
+        "initializers"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 2
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 16
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 2
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 16
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 2
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 16
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 2
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 16
+        }
+      ],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "controller:15",
+        "assessment": "declaração atual pública e registrada no módulo",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 21,
+      "symbol": "WorkspaceBrandingController",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          144
+        ]
+      },
+      "historic_destination": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+        ],
+        "lines": []
+      },
+      "impact": [
+        "calls",
+        "initializers"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "framework-endpoint",
+          "changed": true,
+          "review": true
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 2
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 8
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 2
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 8
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 2
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 8
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 2
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 8
+        }
+      ],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "controller:7",
+        "assessment": "declaração atual privada e registrada no módulo",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 22,
+      "symbol": "WorkspaceBrandingService",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          62
+        ]
+      },
+      "historic_destination": {
+        "paths": [],
+        "lines": []
+      },
+      "impact": [
+        "calls",
+        "initializers"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 1
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 5
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 9
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 17
+        },
+        {
+          "path": "forge/app/apps/api/src/adapters/workspace-branding.ts",
+          "line": 11
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 1
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 5
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 9
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 17
+        },
+        {
+          "path": "workspace/app/apps/api/src/adapters/workspace-branding.ts",
+          "line": 11
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 1
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 5
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 9
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 17
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/adapters/workspace-branding.ts",
+          "line": 11
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 1
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 5
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 9
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 17
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/adapters/workspace-branding.ts",
+          "line": 11
+        }
+      ],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "adapters/workspace-branding.ts:11",
+        "assessment": "serviço estende use cases e é registrado no módulo",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 23,
+      "symbol": "color",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          31
+        ]
+      },
+      "historic_destination": {
+        "paths": [],
+        "lines": []
+      },
+      "impact": [
+        "conditions",
+        "returns",
+        "errors",
+        "calls",
+        "assignments",
+        "dynamicAccess",
+        "receiverAccess"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [
+        {
+          "path": "forge/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 11
+        },
+        {
+          "path": "forge/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 51
+        },
+        {
+          "path": "forge/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 52
+        },
+        {
+          "path": "workspace/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 11
+        },
+        {
+          "path": "workspace/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 51
+        },
+        {
+          "path": "workspace/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 52
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 11
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 51
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 52
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 11
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 51
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 52
+        }
+      ],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "domain/workspace-branding.ts:11",
+        "assessment": "valida cor e contraste 4,5:1; testes agregados não provam grupo histórico",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 24,
+      "symbol": "hostname",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          40
+        ]
+      },
+      "historic_destination": {
+        "paths": [],
+        "lines": []
+      },
+      "impact": [
+        "conditions",
+        "returns",
+        "errors",
+        "calls",
+        "assignments",
+        "receiverAccess"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 20
+        },
+        {
+          "path": "forge/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 20
+        },
+        {
+          "path": "forge/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 26
+        },
+        {
+          "path": "forge/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 35
+        },
+        {
+          "path": "forge/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 53
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 20
+        },
+        {
+          "path": "workspace/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 20
+        },
+        {
+          "path": "workspace/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 26
+        },
+        {
+          "path": "workspace/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 35
+        },
+        {
+          "path": "workspace/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 53
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 20
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 20
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 26
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 35
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 53
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "line": 20
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 20
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 26
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 35
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 53
+        }
+      ],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "domain/workspace-branding.ts:20",
+        "assessment": "valida hostname público para configuração",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 25,
+      "symbol": "relativeLuminance",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          25
+        ]
+      },
+      "historic_destination": {
+        "paths": [],
+        "lines": []
+      },
+      "impact": [
+        "conditions",
+        "returns",
+        "calls",
+        "assignments",
+        "dynamicAccess",
+        "receiverAccess"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [
+        {
+          "path": "forge/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 5
+        },
+        {
+          "path": "forge/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 14
+        },
+        {
+          "path": "workspace/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 5
+        },
+        {
+          "path": "workspace/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 14
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 5
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 14
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 5
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 14
+        }
+      ],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "domain/workspace-branding.ts:5",
+        "assessment": "cálculo de luminância chamado por color",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 26,
+      "symbol": "safeLogo",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          50
+        ]
+      },
+      "historic_destination": {
+        "paths": [],
+        "lines": []
+      },
+      "impact": [
+        "conditions",
+        "returns",
+        "errors",
+        "calls",
+        "assignments",
+        "receiverAccess"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [
+        {
+          "path": "forge/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 30
+        },
+        {
+          "path": "forge/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 50
+        },
+        {
+          "path": "workspace/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 30
+        },
+        {
+          "path": "workspace/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 50
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 30
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 50
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 30
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/domain/workspace-branding.ts",
+          "line": 50
+        }
+      ],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "domain/workspace-branding.ts:30",
+        "assessment": "valida HTTPS e recusa hosts reservados/IP",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 27,
+      "symbol": "module.exports",
+      "historic_source": {
+        "paths": [],
+        "lines": []
+      },
+      "historic_destination": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          1,
+          2,
+          3
+        ]
+      },
+      "impact": [
+        "moduleBindings"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "workspaces/workspace-branding.ts:1",
+        "assessment": "barrel atual reexporta service, controllers e plugin",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 28,
+      "symbol": "module.imports",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "historic_destination": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts"
+        ],
+        "lines": []
+      },
+      "impact": [
+        "moduleBindings"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.controller.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": null,
+          "changed": false,
+          "review": false
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "recorte original:1–5",
+        "assessment": "imports históricos estão na captura; resolução semântica original não comprovada",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    },
+    {
+      "id": 29,
+      "symbol": "workspaceBrandingPlugin",
+      "historic_source": {
+        "paths": [
+          "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "workspace/app/apps/api/src/workspaces/workspace-branding.ts"
+        ],
+        "lines": [
+          12
+        ]
+      },
+      "historic_destination": {
+        "paths": [],
+        "lines": []
+      },
+      "impact": [
+        "conditions",
+        "returns",
+        "assignments"
+      ],
+      "contracts": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "surface": "module-export",
+          "changed": true,
+          "review": true
+        }
+      ],
+      "historic_tests": {
+        "historical": "GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json — tooling 28, Forge 23 com 15 skips, web 10; agregados sem atribuição por símbolo",
+        "current": "não executado para este grupo"
+      },
+      "candidate": false,
+      "current_occurrences": [
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 3
+        },
+        {
+          "path": "forge/app/apps/api/src/workspaces/workspace-branding.definition.ts",
+          "line": 3
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 3
+        },
+        {
+          "path": "workspace/app/apps/api/src/workspaces/workspace-branding.definition.ts",
+          "line": 3
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 3
+        },
+        {
+          "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.definition.ts",
+          "line": 3
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.ts",
+          "line": 3
+        },
+        {
+          "path": "products/gastro-oceanica/app/apps/api/src/workspaces/workspace-branding.definition.ts",
+          "line": 3
+        }
+      ],
+      "decision": "revisao_individual_pendente",
+      "confidence": "reconstrucao_nao_identifica_evento_historico",
+      "test_gap": "Testes de runtime existentes não estabelecem correspondência por grupo histórico.",
+      "current_review": {
+        "location": "workspaces/workspace-branding.definition.ts:3",
+        "assessment": "plugin declara rota pública e política por método",
+        "decision": "manter revisão histórica pendente",
+        "confidence": "alta para leitura estática atual; baixa para identidade histórica",
+        "test": "P06_TESTES_RUNTIME.json: 9 casos por runtime em builds anteriores; vinculação por símbolo histórico não comprovada"
+      }
+    }
+  ]
+}

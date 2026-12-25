@@ -4045,6 +4045,22 @@
         ],
         "remaining": "§32 PARCIAL. R10 depende da captura histórica e da revisão individual. Sem promoção operacional ou prova de implantação.",
         "updatedAt": "2026-12-24T22:19:16+00:00"
+      },
+      {
+        "goal": "P06",
+        "revision": "goal003-consolidado-1",
+        "status": "PARCIAL",
+        "criteria": [
+          "R10"
+        ],
+        "scope": "29 grupos reconstruídos revisados individualmente, quatro candidatos com fluxos atuais rastreados. Identidade do evento histórico permanece indeterminada.",
+        "evidence": [
+          "Data Doc/GOAL_003_CONSOLIDADO/P06_EVIDENCE.json",
+          "Data Doc/GOAL_003_CONSOLIDADO/P06_GRUPOS_RASTREIO.json",
+          "Data Doc/GOAL_003_CONSOLIDADO/P06_RELATORIO.md"
+        ],
+        "remaining": "R10 e §32 parciais até conciliar a captura histórica e vínculos/testes por símbolo.",
+        "updatedAt": "2026-12-25T04:17:04.127653+00:00"
       }
     ]
   }

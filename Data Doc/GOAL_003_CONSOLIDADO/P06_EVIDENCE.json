@@ -1,0 +1,25 @@
+{
+  "goal": "P06",
+  "baseline": "19a62d6667ae5e25bf84a3b01db804601b57ad84",
+  "result": "parcial",
+  "groups": 29,
+  "candidates": 4,
+  "reconstruction_sha256": "67000a0fc45da38a5563bcc4e42723234e55ebe314a16d311dc79101ca77aadf",
+  "trace_sha256": "21f1846918b1640dc608753564003afd4983eaf95fe272d66c706a07ad6337a7",
+  "historical_hash_divergence": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P06_HASH_HISTORICO.json",
+  "test_evidence": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P06_TESTES_RUNTIME.json",
+  "validation": {
+    "reconstruction_groups_unique": 29,
+    "candidates": 4,
+    "historical_files_hash_unchanged": 8,
+    "archived_receipts_index_match": 5,
+    "test_source_and_compiled_match": 3,
+    "node": "v22.22.1",
+    "new_runtime_tests": "not run; earlier results describe prior compiled builds; transitive build inputs were not proven current"
+  },
+  "limitations": [
+    "Identidade exata dos grupos históricos indeterminada; hash da reconstrução diverge.",
+    "Vínculos de origem históricos e cobertura por símbolo não estão comprovados.",
+    "R10 permanece parcial; não prova implantação."
+  ]
+}

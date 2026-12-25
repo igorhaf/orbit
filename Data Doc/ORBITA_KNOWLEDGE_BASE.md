@@ -2588,3 +2588,7 @@ P07/R11. Para comparar um candidato, fixar a base e os caminhos. Conferir impact
 ### 6.4 GOAL 003 G03 — recorte reverso reproduzível
 
 `tools/orbit/cli.mjs reverse-inventory` consolida código no Git HEAD, contratos Workspace, plano histórico G02, PSR conhecido de fonte, registry de arquitetura e refs/worktrees locais. `--previous` e `--previous-sha256` verificam integridade e habilitam cache PSR por chaves de fonte/contrato/runtime; nunca cacheiam refs nem observações operacionais. A primeira comparação do G03 detectou alteração de hash do CLI; uma repetição seguinte foi determinística. Export operacional opcional é sanitizado, pinado e separado; ausência continua desconhecida. Consultar o snapshot de G03 para hashes, escopo e limites. Esse recorte não comprova montagem, release, deploy, integridade de banco ou estado ao vivo.
+
+### P06 consolidado — rastreio de identidade visual
+
+Os controllers de branding dos quatro runtimes injetam o serviço; operações administrativas passam ator e Grupo pela autorização, enquanto a rota pública consulta host em conexão segura. As observações são estáticas e não identificam por si sós o evento histórico truncado. Decisões individuais e lacunas em `GOAL_003_CONSOLIDADO/P06_GRUPOS_RASTREIO.json`; R10 segue parcial.
