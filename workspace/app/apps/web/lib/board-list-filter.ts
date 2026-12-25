@@ -22,6 +22,8 @@ export function filterBoardListCards(cards: readonly Card[], { query, fieldFilte
           : due === null);
     return fieldMatch && label && dueMatch
       && (card.title.toLowerCase().includes(normalizedQuery)
+        || card.card_code?.toLowerCase().includes(normalizedQuery)
+        || card.project_code?.toLowerCase().includes(normalizedQuery)
         || card.description?.toLowerCase().includes(normalizedQuery));
   });
 }

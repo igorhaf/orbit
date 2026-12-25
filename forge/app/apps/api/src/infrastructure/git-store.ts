@@ -1,5 +1,18 @@
+import {orbitContextRuntime} from '../runtime-identity';
 import type { Db } from '../db';
 import type { GitStore, Repo, Target, CardContext, Provider } from '../ports/git-store';
+// Existing Git endpoints enforce card/project access before reading the history.
+const repositoryIdentity = String(orbitContextRuntime)==='prod'
+  ? `(SELECT code FROM workspace_identities WHERE kind='REPO' AND entity_key=gc.repository_id::text) AS repository_code,
+     (SELECT json_agg(json_build_object('revision',w.revision,'branch',w.branch,
+       'source_sha',w.source_sha,'tag_ref',w.tag_ref,'release',rel.code,'execution',ex.code)
+       ORDER BY w.revision,w.id)
+      FROM workspace_delivery_refs w
+      LEFT JOIN workspace_identities rel ON rel.kind='REL' AND rel.entity_key=w.release_id::text
+      LEFT JOIN workspace_identities ex ON ex.kind='RUN' AND ex.entity_key=w.run_id::text
+      WHERE w.card_id=gc.card_id AND w.repository_id=gc.repository_id AND w.result_sha=gc.sha) AS delivery_refs,`
+  : '';
+
 export class PostgresGitStore implements GitStore {
   constructor(private readonly db: Db) {}
   project(project: string, owner: string) {
@@ -155,7 +168,7 @@ export class PostgresGitStore implements GitStore {
   }
   cardHistory(card: string) {
     return this.db.query<Record<string, unknown>>(
-      'SELECT gc.id,gc.repository_id,gc.sha,gc.branch,gc.title,gc.comments,gc.files,gc.merge,gc.url,gc.action,gc.target_sha,gc.created_at,r.name AS repository,(SELECT action FROM git_card_commits operation WHERE operation.card_id=gc.card_id AND operation.repository_id=gc.repository_id AND operation.target_sha=gc.sha ORDER BY operation.created_at DESC,operation.id DESC LIMIT 1) AS latest_action FROM git_card_commits gc JOIN git_repositories r ON r.id=gc.repository_id WHERE gc.card_id=$1 ORDER BY gc.created_at DESC LIMIT 100',
+      `SELECT ${repositoryIdentity}gc.id,gc.repository_id,gc.sha,gc.branch,gc.title,gc.comments,gc.files,gc.merge,gc.url,gc.action,gc.target_sha,gc.created_at,r.name AS repository,(SELECT action FROM git_card_commits operation WHERE operation.card_id=gc.card_id AND operation.repository_id=gc.repository_id AND operation.target_sha=gc.sha ORDER BY operation.created_at DESC,operation.id DESC LIMIT 1) AS latest_action FROM git_card_commits gc JOIN git_repositories r ON r.id=gc.repository_id WHERE gc.card_id=$1 ORDER BY gc.created_at DESC LIMIT 100`,
       [card],
     );
   }
@@ -197,7 +210,7 @@ export class PostgresGitStore implements GitStore {
   }
   cardCommits(card: string, offset: number, limit: number) {
     return this.db.query<Record<string, unknown>>(
-      'SELECT gc.id,gc.repository_id,gc.sha,gc.branch,gc.title,gc.comments,gc.files,gc.merge,gc.url,gc.action,gc.target_sha,gc.created_at,r.name AS repository,(SELECT action FROM git_card_commits operation WHERE operation.card_id=gc.card_id AND operation.repository_id=gc.repository_id AND operation.target_sha=gc.sha ORDER BY operation.created_at DESC,operation.id DESC LIMIT 1) AS latest_action FROM git_card_commits gc JOIN git_repositories r ON r.id=gc.repository_id WHERE gc.card_id=$1 ORDER BY gc.created_at DESC LIMIT $3 OFFSET $2',
+      `SELECT ${repositoryIdentity}gc.id,gc.repository_id,gc.sha,gc.branch,gc.title,gc.comments,gc.files,gc.merge,gc.url,gc.action,gc.target_sha,gc.created_at,r.name AS repository,(SELECT action FROM git_card_commits operation WHERE operation.card_id=gc.card_id AND operation.repository_id=gc.repository_id AND operation.target_sha=gc.sha ORDER BY operation.created_at DESC,operation.id DESC LIMIT 1) AS latest_action FROM git_card_commits gc JOIN git_repositories r ON r.id=gc.repository_id WHERE gc.card_id=$1 ORDER BY gc.created_at DESC LIMIT $3 OFFSET $2`,
       [card, offset, limit],
     );
   }

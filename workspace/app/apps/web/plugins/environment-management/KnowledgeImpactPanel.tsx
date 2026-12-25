@@ -43,7 +43,7 @@ const originLabels: Record<string, string> = {
   functional_catalog: 'Catálogo funcional revisado', source_reference: 'Referência explícita da fonte',
 };
 
-export function KnowledgeImpactPanel({ cardId }: { cardId: string }) {
+export function KnowledgeImpactPanel({ cardId, cardCode }: { cardId: string; cardCode?: string }) {
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [selected, setSelected] = useState('');
   const [busy, setBusy] = useState(false);
@@ -151,6 +151,7 @@ export function KnowledgeImpactPanel({ cardId }: { cardId: string }) {
     </div>
     {error && <p role="alert" className="text-xs text-[#ae2a19]">{error}</p>}
     {snapshot && <>
+      <p className="break-all text-xs">Card {cardCode||cardId}{review?.runId && ` · execução ${review.runId}`}</p>
       <p className="text-xs text-[#626f86]">{snapshot.sources.length} elementos disponíveis · {snapshot.graph?.edges.length ?? 0} relações{snapshot.functionalGraph?.status === 'current' ? ` · ${snapshot.functionalGraph.entities} entidades funcionais revisadas` : ''}</p>
       {layout && <div className="overflow-auto rounded-lg border border-[#dfe1e6] bg-[#f7f8fa] p-3">
         <div className="relative" style={{ width: layout.width, height: layout.height }}>

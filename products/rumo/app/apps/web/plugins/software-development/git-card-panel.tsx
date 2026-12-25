@@ -8,7 +8,8 @@ import { GitCardWorkflow } from '../../components/git-card-workflow';
 
 type Repository = { id:string; name:string; branches:string[] };
 type Target = { id:string; repository_id:string; name:string; provider:string; branches:string[]; stages:string[]; deployment_method:'provider'|'ssh'|'git'; git_flow:'pipeline_only'|'commit_push'|'pull_push' };
-type Commit = { action?:'commit'|'undo'|'redo'; target_sha?:string|null; latest_action?:'undo'|'redo'|null; id?:string; repository_id:string; sha:string; branch:string; title:string; comments:string; files:string[]; merge:boolean; url:string|null; repository:string; created_at:string };
+type DeliveryRef = {revision:number;branch:string;source_sha:string|null;tag_ref:string|null;release:string|null;execution:string|null};
+type Commit = { delivery_refs?:DeliveryRef[]|null;repository_code?:string; action?:'commit'|'undo'|'redo'; target_sha?:string|null; latest_action?:'undo'|'redo'|null; id?:string; repository_id:string; sha:string; branch:string; title:string; comments:string; files:string[]; merge:boolean; url:string|null; repository:string; created_at:string };
 type Run = { id:string; target_id:string; target_name:string; stage_key:string|null; branch:string; status:string; logs:string; error:string|null; created_at:string };
 type History = { can_write:boolean; default_repository_id?:string|null; commits:Commit[]; repositories:Repository[]; targets:Target[]; mappings:{target_id:string;stage_key:string}[]; runs:Run[] };
 type Page = { commits:Commit[]; has_more:boolean; branch?:string };
@@ -28,12 +29,17 @@ function CommitDetail({ cardId, commit }: { cardId:string; commit:Commit }) {
     finally { setLoading(false); }
   }
   return <article className="rounded-xl border border-[#dfe1e6] bg-white p-3 text-xs">
-    <div className="flex flex-wrap items-start gap-2"><code className="rounded bg-[#e9f2ff] px-1.5 py-0.5 text-[#0c66e4]">{commit.sha.slice(0,8)}</code><strong className="min-w-0 flex-1 break-words text-sm">{commit.title}</strong>{commit.merge && <span className="rounded bg-[#eeedfd] px-1.5 py-0.5">Merge</span>}</div>
-    <p className="mt-1 text-[#626f86]">{commit.repository} · {commit.branch} · {new Date(commit.created_at).toLocaleString('pt-BR')}</p>
+    <div className="flex flex-wrap items-start gap-2"><button type="button" title={commit.sha} aria-label="Copiar hash completo" onClick={()=>void navigator.clipboard.writeText(commit.sha)}><code className="rounded bg-[#e9f2ff] px-1.5 py-0.5 text-[#0c66e4]">{commit.sha.slice(0,8)}</code></button><strong className="min-w-0 flex-1 break-words text-sm">{commit.title}</strong>{commit.merge && <span className="rounded bg-[#eeedfd] px-1.5 py-0.5">Merge</span>}</div>
+    <p className="mt-1 text-[#626f86]">{commit.repository_code && <code title={commit.repository_id}>{commit.repository_code} · </code>}{commit.repository} · {commit.branch} · {new Date(commit.created_at).toLocaleString('pt-BR')}</p>
+    {commit.delivery_refs?.map((ref,i)=><div key={i} className="flex flex-wrap gap-2 break-all text-xs">
+      <span>V{String(ref.revision).padStart(3,'0')} · {ref.branch}</span>
+      {ref.source_sha && <button type="button" title={ref.source_sha} onClick={()=>void navigator.clipboard.writeText(ref.source_sha!)}>Origem {ref.source_sha.slice(0,8)}</button>}
+      {[ref.execution,ref.tag_ref,ref.release].map((value,j)=>value && <button key={j} type="button" title="Copiar referência" onClick={()=>void navigator.clipboard.writeText(value)}>{value}</button>)}
+    </div>)}
     {commit.comments && <p className="mt-2 whitespace-pre-wrap break-words">{commit.comments}</p>}
     {commit.files.length > 0 && <details className="mt-2"><summary className="cursor-pointer font-semibold">{commit.files.length} arquivo(s) modificado(s)</summary><ul className="mt-1 list-inside list-disc break-all">{commit.files.map(file => <li key={file}>{file}</li>)}</ul></details>}
     <button type="button" onClick={() => void toggleDiff()} className="mt-2 font-semibold text-[#0c66e4] hover:underline">Abrir diff</button>
-    {open && <Modal wide title={`Diff · ${commit.sha.slice(0,8)}`} onClose={() => setOpen(false)}><div className="space-y-3 p-4 sm:p-6"><p className="break-words text-sm text-[#626f86]">{commit.repository} · {commit.branch} · {commit.title}</p>{loading && <p role="status">Carregando diff…</p>}{error && <p role="alert" className="text-[#ae2a19]">{error}</p>}{diff && <><pre className="max-h-[70vh] overflow-auto rounded-lg bg-[#172b4d] p-4 font-mono text-xs leading-5 text-white">{diff.patch||'Este commit não alterou arquivos de texto.'}</pre>{diff.truncated && <p className="text-sm text-[#626f86]">Diff limitado aos primeiros 120 mil caracteres.</p>}</>}</div></Modal>}
+    {open && <Modal wide title={`Diff · ${commit.sha.slice(0,8)}`} onClose={() => setOpen(false)}><div className="space-y-3 p-4 sm:p-6"><p className="break-words text-sm text-[#626f86]">{commit.repository_code && <code title={commit.repository_id}>{commit.repository_code} · </code>}{commit.repository} · {commit.branch} · {commit.title}</p>{loading && <p role="status">Carregando diff…</p>}{error && <p role="alert" className="text-[#ae2a19]">{error}</p>}{diff && <><pre className="max-h-[70vh] overflow-auto rounded-lg bg-[#172b4d] p-4 font-mono text-xs leading-5 text-white">{diff.patch||'Este commit não alterou arquivos de texto.'}</pre>{diff.truncated && <p className="text-sm text-[#626f86]">Diff limitado aos primeiros 120 mil caracteres.</p>}</>}</div></Modal>}
   </article>;
 }
 

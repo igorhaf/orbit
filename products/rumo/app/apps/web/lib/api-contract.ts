@@ -32,7 +32,7 @@ export type CustomField = { id:string;board_id?:string;name:string;type:'text'|'
 export type CustomValue = { field_id:string;name?:string;type?:CustomField['type'];value:string|number|boolean };
 export type ChecklistGroup = { id:string;card_id:string;title:string;position:number;items:ChecklistItem[] };
 export type CardExtensions = { checklists:ChecklistGroup[];values:CustomValue[] };
-export type Card = {managed_record?:boolean;
+export type Card = {latest_commit?:string;execution_code?:string;card_code?:string;project_code?:string;managed_record?:boolean;
   change_impact?:{impact_revision:number;component_ids:string[];core_affected:boolean;core_version:string|null;plugin_ids:string[];plugin_versions:Record<string,string>;plugin_metadata:Record<string,{name:string;parentPlugin:string|null;compatibilityOnly?:boolean;productRuntime?:string|null}>;classification_source:'manual'|'ai'|'deterministic';rationale:string|null;confidence:number|null;provenance:Record<string,unknown>;review_required:boolean}|null;
   architecture_badges?:Array<{id:string;label:string;kind:'core'|'plugin'|'subplugin'}>;
   card_revision?:number;
@@ -140,7 +140,7 @@ export type ExternalResource = {id:string;plugin_id:string;connection_id:string|
 export type CardDetails = { comments: Comment[]; checklist: ChecklistItem[]; externalResources:ExternalResource[]; attachments:CardAttachment[] };
 export type WatchState = {card:boolean;list:boolean;board:boolean};
 export type Activity = { id: string; kind: string; body: string; created_at: string; card_id: string | null; card_url_token?: string | null; card_title: string | null; board_id: string | null; board_title: string | null; actor_name: string };
-export type HomeCard = { id: string; url_token?: string; title: string; description: string; due_date: string | null; overdue?: boolean; board_id: string; board_title: string; list_title: string; assigned_to_me: boolean; background: string };
+export type HomeCard = {card_code?:string;project_code?:string; id: string; url_token?: string; title: string; description: string; due_date: string | null; overdue?: boolean; board_id: string; board_title: string; list_title: string; assigned_to_me: boolean; background: string };
 export type HomeItem = { id: string; text: string; completed: boolean; due_date: string | null; overdue?: boolean; card_id: string; card_url_token?: string; card_title: string; board_id: string; board_title: string };
 export type RecentConversation = { id: string; body: string; created_at: string; card_id: string; card_url_token?: string; card_title: string; board_id: string; board_title: string; author_name: string };
 export type HomeData = { upNext: HomeCard[]; highlights: Activity[]; yourItems: HomeItem[]; recentBoards: Board[]; favorites: Board[]; recentConversations: RecentConversation[] };

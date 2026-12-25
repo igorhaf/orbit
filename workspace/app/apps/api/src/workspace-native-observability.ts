@@ -82,7 +82,12 @@ export async function workspaceNativeSnapshot(db:Db,filters:NativeObservabilityF
       ${budgetWindowCtes(true)},
       ${integrationTransportWindowCtes()},
       ${componentEvidenceCtes('workspace',observabilityScopeSql('workspace',7,8,9,true,true))},
-    recent AS (SELECT * FROM filtered ORDER BY observed_at DESC,id DESC LIMIT 100),
+    recent AS (
+      SELECT f.*,ci.code AS card_code,ri.code AS run_code
+      FROM (SELECT * FROM filtered ORDER BY observed_at DESC,id DESC LIMIT 100) f
+      LEFT JOIN workspace_identities ci ON ci.kind='CARD' AND ci.entity_key=f.card_id
+      LEFT JOIN workspace_identities ri ON ri.kind='RUN' AND ri.entity_key=f.run_id
+    ),
     bucketed AS (
       SELECT product,component,date_trunc(CASE WHEN $6::int<=24 THEN 'hour' ELSE 'day' END,observed_at) AS bucket,
         count(*)::int AS events,

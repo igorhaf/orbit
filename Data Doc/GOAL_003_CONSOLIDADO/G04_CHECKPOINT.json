@@ -1,0 +1,207 @@
+{
+  "goal": "G04",
+  "revision": "goal003-consolidado-1",
+  "contract_sha256": "398022d1b413cd7f4624b9d6ecb53b80f5104ba4e76b8b41de02592e9ecafc9f",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "Medium",
+  "speed": "Standard",
+  "status": "validado",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "a3b9014659162f17a608010289a2c9c2366ff2f4",
+      "environment": "feature/G04 · PostgreSQL DEV em socket privado"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G04_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_OPERACAO.md",
+    "tools/orbit/workspace-identity.postgres.test.mjs"
+  ],
+  "tests": [
+    {
+      "id": "T11",
+      "status": "pass",
+      "type": "fixture",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G04_EVIDENCE.json",
+      "reason": "Banco nativo temporário, backup e restauração, concorrência, busca com autorização e HTML React."
+    }
+  ],
+  "files": [
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_OPERACAO.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_RELATORIO.md",
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "Data Doc/PROGRESS.md",
+    "forge/app/apps/api/src/adapters/features.ts",
+    "forge/app/apps/api/src/infrastructure/git-store.ts",
+    "forge/app/apps/api/src/plugins/cards-board-cards.ts",
+    "forge/app/apps/api/src/plugins/cards-search.ts",
+    "forge/app/apps/web/app/search/page.tsx",
+    "forge/app/apps/web/components/card-revision-history.tsx",
+    "forge/app/apps/web/components/prompt-execution.tsx",
+    "forge/app/apps/web/lib/api-contract.ts",
+    "forge/app/apps/web/lib/board-list-filter.ts",
+    "forge/app/apps/web/plugins/software-development/git-card-panel.tsx",
+    "forge/app/orbit.shared-lock.json",
+    "orbit.workspace.json",
+    "packages/orbit-cards/package.json",
+    "packages/orbit-cards/src/cards-board-cards.ts",
+    "packages/orbit-cards/src/cards-search.ts",
+    "packages/orbit-core/package.json",
+    "packages/orbit-core/src/adapters/features.ts",
+    "packages/orbit-core/src/infrastructure/git-store.ts",
+    "packages/orbit-ui/app/search/page.tsx",
+    "packages/orbit-ui/package.json",
+    "packages/orbit-ui/src/components/card-revision-history.tsx",
+    "packages/orbit-ui/src/components/prompt-execution.tsx",
+    "packages/orbit-ui/src/lib/api-contract.ts",
+    "packages/orbit-ui/src/lib/board-list-filter.ts",
+    "packages/orbit-ui/src/plugins/software-development/git-card-panel.tsx",
+    "products/gastro-oceanica/app/apps/api/src/adapters/features.ts",
+    "products/gastro-oceanica/app/apps/api/src/infrastructure/git-store.ts",
+    "products/gastro-oceanica/app/apps/api/src/plugins/cards-board-cards.ts",
+    "products/gastro-oceanica/app/apps/api/src/plugins/cards-search.ts",
+    "products/gastro-oceanica/app/apps/web/app/search/page.tsx",
+    "products/gastro-oceanica/app/apps/web/components/card-revision-history.tsx",
+    "products/gastro-oceanica/app/apps/web/components/prompt-execution.tsx",
+    "products/gastro-oceanica/app/apps/web/lib/api-contract.ts",
+    "products/gastro-oceanica/app/apps/web/lib/board-list-filter.ts",
+    "products/gastro-oceanica/app/apps/web/plugins/software-development/git-card-panel.tsx",
+    "products/gastro-oceanica/app/orbit.shared-lock.json",
+    "products/rumo/app/apps/api/src/adapters/features.ts",
+    "products/rumo/app/apps/api/src/infrastructure/git-store.ts",
+    "products/rumo/app/apps/api/src/plugins/cards-board-cards.ts",
+    "products/rumo/app/apps/api/src/plugins/cards-search.ts",
+    "products/rumo/app/apps/web/app/search/page.tsx",
+    "products/rumo/app/apps/web/components/card-revision-history.tsx",
+    "products/rumo/app/apps/web/components/prompt-execution.tsx",
+    "products/rumo/app/apps/web/lib/api-contract.ts",
+    "products/rumo/app/apps/web/lib/board-list-filter.ts",
+    "products/rumo/app/apps/web/plugins/software-development/git-card-panel.tsx",
+    "products/rumo/app/orbit.shared-lock.json",
+    "tools/orbit/workspace-identity.postgres.test.mjs",
+    "workspace/app/apps/api/sql/migrations/347_workspace_identity.sql",
+    "workspace/app/apps/api/src/adapters/features.ts",
+    "workspace/app/apps/api/src/infrastructure/git-store.ts",
+    "workspace/app/apps/api/src/main.ts",
+    "workspace/app/apps/api/src/plugins/cards-board-cards.ts",
+    "workspace/app/apps/api/src/plugins/cards-search.ts",
+    "workspace/app/apps/api/src/workspace-native-observability.ts",
+    "workspace/app/apps/web/app/board/[id]/page.tsx",
+    "workspace/app/apps/web/app/search/page.tsx",
+    "workspace/app/apps/web/components/card-dialog.tsx",
+    "workspace/app/apps/web/components/card-revision-history.tsx",
+    "workspace/app/apps/web/components/orbit-shell-ui.tsx",
+    "workspace/app/apps/web/components/prompt-execution.tsx",
+    "workspace/app/apps/web/components/workspace-identity.tsx",
+    "workspace/app/apps/web/lib/api-contract.ts",
+    "workspace/app/apps/web/lib/board-list-filter.ts",
+    "workspace/app/apps/web/plugins/codex-ide/Sidebar.tsx",
+    "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx",
+    "workspace/app/apps/web/plugins/environment-management/KnowledgeImpactPanel.tsx",
+    "workspace/app/apps/web/plugins/software-development/git-card-panel.tsx",
+    "workspace/app/orbit.shared-lock.json"
+  ],
+  "blockers": [],
+  "next": "G05",
+  "branch_release": {
+    "branch": "feature/G04",
+    "base": "main/a3b9014659162f17a608010289a2c9c2366ff2f4",
+    "release": null,
+    "note": "Candidato local. Fechamento em main após finish."
+  },
+  "input_fingerprint": "41c02032d8beb844bb4c3541074b7ffab533d67ddd67bc62fd31d8849841ef32",
+  "reused_from": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_INVENTARIO.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_REVALIDATION.json"
+  ],
+  "verification": [
+    {
+      "mode": "fixture",
+      "title": "T11 · Concorrência, reserva, histórico e recuperação",
+      "location": "Raiz do monorepo",
+      "preconditions": [
+        "PostgreSQL 16 local com ferramentas de backup e Node com dependências do Workspace.",
+        "Ajustar ORBIT_TEST_PG16_BIN ao diretório real dos binários PG16."
+      ],
+      "steps": [
+        "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin nice -n 15 node --import ./workspace/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 tools/orbit/workspace-identity.postgres.test.mjs",
+        "Verificar os dois casos TAP e o relatório G04_EVIDENCE.json."
+      ],
+      "expected": "40 Cards distintos, numeração estável e acima das reservas após restauração.",
+      "observed": "2/2 passaram. Reserva 100000 preservada inclusive após exclusão. Próximo número 100001. Histórico aceita vários commits e rejeita vínculos inválidos.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G04_EVIDENCE.json",
+      "criteria": [
+        "T11"
+      ]
+    },
+    {
+      "mode": "fixture",
+      "title": "T11 · Quadro, detalhe e consultas",
+      "location": "Raiz do repositório e G04_OPERACAO.md",
+      "preconditions": [
+        "Mesmo cluster descartável criado pelo teste T11."
+      ],
+      "steps": [
+        "Executar o comando do primeiro cenário.",
+        "Conferir o segundo caso de integração e comparar o procedimento DEV do manual."
+      ],
+      "expected": "Número e projeto visíveis. Busca restrita. Hash completo para cópia quando existir.",
+      "observed": "Migrações, leitura da API, buscas com e sem acesso, histórico Git e renderização React passaram. Navegador autenticado não executado.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G04_EVIDENCE.json",
+      "criteria": [
+        "T11"
+      ]
+    },
+    {
+      "mode": "cli",
+      "title": "Compatibilidade dos contratos",
+      "location": "Raiz do repositório",
+      "preconditions": [
+        "Dependências instaladas em workspace/app."
+      ],
+      "steps": [
+        "node tools/orbit/cli.mjs shared check",
+        "nice -n 15 timeout 95s node --max-old-space-size=1290 workspace/app/node_modules/typescript/bin/tsc -p workspace/app/apps/api/tsconfig.json --noEmit --incremental false --pretty false",
+        "nice -n 15 timeout 95s node --max-old-space-size=1290 workspace/app/node_modules/typescript/bin/tsc -p workspace/app/apps/web/tsconfig.json --noEmit --incremental false --pretty false"
+      ],
+      "expected": "Projeções consistentes e compilação sem erro de tipos.",
+      "observed": "shared check íntegro, tsc API e web com saída 0.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G04_EVIDENCE.json",
+      "criteria": [
+        "T11"
+      ]
+    },
+    {
+      "mode": "ui",
+      "title": "Conferência opcional em DEV",
+      "location": "/board/<UUID-do-quadro>, /search e /architecture",
+      "preconditions": [
+        "Conta DEV autorizada no Workspace descartável migrado e recibo Git disponível para o cenário de commit."
+      ],
+      "steps": [
+        "Abrir o quadro e copiar o código a partir do detalhe do Card.",
+        "Pesquisar o código, abrir o Card e verificar a versão e os commits no histórico Git.",
+        "Conferir os passos de telemetria no manual G04_OPERACAO.md."
+      ],
+      "expected": "Referências disponíveis identificam o mesmo Card ao navegar. A cópia do commit contém o hash integral.",
+      "observed": "Navegador autenticado não executado. Evidência de interface por renderização do componente e consultas PostgreSQL.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G04_OPERACAO.md",
+      "criteria": [
+        "T11"
+      ]
+    }
+  ]
+}

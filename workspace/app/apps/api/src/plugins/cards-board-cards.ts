@@ -3,8 +3,13 @@ export type CardsBoardCardsHost={
 };
 
 /** Load the shared board card projection; feature enrichment remains in Orbit UI/layout adapters. */
-export function getBoardCardsWithCardsPlugin<T extends Record<string,unknown>=Record<string,unknown>>(host:CardsBoardCardsHost,boardId:string,userId:string):Promise<T[]>{
-  return host.query<T>(`SELECT slot.id,slot.list_id,slot.position,slot.kind,slot.target_board_id,slot.link_url,
+export function getBoardCardsWithCardsPlugin<T extends Record<string,unknown>=Record<string,unknown>>(host:CardsBoardCardsHost,boardId:string,userId:string,includeIdentity=false):Promise<T[]>{
+  return host.query<T>(`SELECT slot.id,
+      ${includeIdentity?`ci.code AS card_code,pi.code AS project_code,
+      (SELECT gc.sha FROM git_card_commits gc JOIN git_repositories gr ON gr.id=gc.repository_id
+       WHERE gc.card_id=c.id AND gr.owner_id=$2 AND gr.project_id=p.id
+       ORDER BY gc.created_at DESC,gc.id DESC LIMIT 1) AS latest_commit,
+      (SELECT wi.code FROM card_runs cr JOIN workspace_identities wi ON wi.kind='RUN' AND wi.entity_key=cr.id::text WHERE cr.card_id=c.id ORDER BY cr.created_at DESC,cr.id DESC LIMIT 1) AS execution_code,`:''}slot.list_id,slot.position,slot.kind,slot.target_board_id,slot.link_url,
       slot.mirror_source_id AS source_card_id,slot.mirror_expanded,c.kind AS source_kind,
       source_board.id AS source_board_id,source_board.title AS source_board_title,
       (SELECT title FROM boards WHERE id=slot.target_board_id) AS target_board_title,
@@ -45,6 +50,8 @@ export function getBoardCardsWithCardsPlugin<T extends Record<string,unknown>=Re
       FROM cards slot JOIN lists li ON li.id=slot.list_id
       JOIN cards c ON c.id=COALESCE(slot.mirror_source_id,slot.id)
       JOIN lists source_list ON source_list.id=c.list_id JOIN boards source_board ON source_board.id=source_list.board_id
+      ${includeIdentity?`LEFT JOIN workspace_identities ci ON ci.kind='CARD' AND ci.entity_key=c.id::text
+      LEFT JOIN workspace_identities pi ON pi.kind='PRJ' AND pi.entity_key=source_board.project_environment_id`:''}
       LEFT JOIN ai_projects p ON p.id=COALESCE(c.ai_project_id,(SELECT ai_default_project_id FROM boards WHERE id=source_board.id)) JOIN users u ON u.id=$2
       WHERE li.board_id=$1 AND li.archived_at IS NULL AND slot.archived_at IS NULL AND c.archived_at IS NULL
         AND NOT EXISTS(SELECT 1 FROM vault_items vaulted WHERE vaulted.card_id=c.id)

@@ -1,0 +1,9 @@
+# G04 · Identidade global e numeração dos Cards
+
+Base main `a3b9014659162f17a608010289a2c9c2366ff2f4`. Candidato local feature/G04. Referência do fechamento pelo comando `git log -1 --format=%H -- "Data Doc/GOAL_003_CONSOLIDADO/G04_CHECKPOINT.json"`. Sem tag ou promoção. Autoridade do despacho pelo operador.
+
+G03 revisado a partir do inventário, relatório e checkpoint. Quatro runtimes e 18 alvos, 84 fatos desconhecidos e divergências de checkout. A execução usou apenas o código local e banco efêmero. Preservadas as pendências de autoridade física e deployments. P07/R11 aproveitado. P06/R10 parcial.
+
+T11 passou em DEV descartável. A migração 347 alocou códigos para UUIDs existentes e novos. A interface do Workspace expõe referências no quadro, detalhe, busca e histórico Git. O console e a arquitetura usam as referências disponíveis. Os consumidores compartilhados recebem os campos opcionais via projeções de Core, Cards e UI. O registro de entrega preserva proveniência e o histórico de Git anterior continua legível. As provas de tag e release dependem de recibos sintéticos. A geração operacional dessas referências pertence a G05.
+
+Duas provas PostgreSQL 16 passaram em série. Concorrência de 40 criações, namespaces, integridade e imutabilidade, remoção com reserva, restauração de backup lógico via pg_dump/pg_restore com teto 100000 e próxima alocação 100001. Migrações completas do Workspace aplicadas duas vezes, pesquisa com e sem acesso, renderização React do código e do hash, leitura do histórico Git e release de fixture. Na construção do teste a leitura do recibo usou o objeto inteiro do driver. Corrigida para rows e reexecutada com sucesso. TypeScript web e API passaram, shared check íntegro. Não houve inspeção em navegador ou promoção. Antes de qualquer restauração operacional, conferir reservas externas e manter o escritor isolado até a conciliação. Ver [manual](G04_OPERACAO.md) e [evidência](G04_EVIDENCE.json).

@@ -60,7 +60,8 @@ function ExecutionTelemetry({cardId,runId,running}:{cardId:string;runId:string;r
     return()=>{active=false;if(timer!==undefined)window.clearInterval(timer);};
   },[open,cardId,runId,running]);
   const events=snapshot?.events.filter(event=>event.card_id===cardId&&event.run_id===runId).sort((a,b)=>b.observed_at.localeCompare(a.observed_at))||[];
-  return <div><details onToggle={event=>setOpen(event.currentTarget.open)}><summary>Eventos da execução</summary>{open&&<div aria-live="polite">
+  return <div><details onToggle={event=>setOpen(event.currentTarget.open)}><summary>Eventos da execução</summary>
+    <a className="break-all text-xs underline" href={path}>Card {cardId} · execução {runId}</a>{open&&<div aria-live="polite">
     {error?<p role="status">Observabilidade indisponível: {error}</p>:!snapshot?<p>Consultando OAM…</p>:<><p>{snapshot.status==='available'?'Telemetria disponível':snapshot.status==='partial'?'Telemetria parcial':'Telemetria indisponível'}</p>{events.length?<ul className="ci-trajectory-events">{events.map(event=><li key={event.id}>{event.product} · {event.component} · {event.phase} · {event.status} <time dateTime={event.observed_at}>{new Date(event.observed_at).toLocaleString('pt-BR')}</time></li>)}</ul>:<p>Sem eventos correlacionados neste período.</p>}</>}
   </div>}</details><a href={path}>Ver trajetória na observabilidade</a></div>;
 }

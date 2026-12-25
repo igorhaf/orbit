@@ -1,0 +1,47 @@
+{
+  "goal": "G04",
+  "base": "a3b9014659162f17a608010289a2c9c2366ff2f4",
+  "scope": "Workspace DEV privado, sem conexão externa",
+  "inputs": {
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_CHECKPOINT.json": "6fe6dd814b560f6314a97abc727cc5c8ad166d346d7dabf8987d2397ec49a51e",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_INVENTARIO.json": "b368e33f20ee286ed48daa8dbb5373c5ca68f6bc71e13c3a2dca318536fcc197",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_REVALIDATION.json": "3cfb807eb795d667333962a8bb34eea9b492393f1d8fa0edb1bfcdedd7cc26d7",
+    "goals/GOAL_003_04_identidade_global_e_numeracao_dos_cards.md": "398022d1b413cd7f4624b9d6ecb53b80f5104ba4e76b8b41de02592e9ecafc9f",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "orbit.workspace.json": "042a12a8f8a121e319455c90c41115bfea579e6581111b86b99ae0e669a1f16e",
+    "tools/orbit/workspace-identity.postgres.test.mjs": "b5a1c7a98ec35a564306da564a40c7dd0dfec6f6942556885f63a0eb5c1b5ac7",
+    "workspace/app/apps/api/sql/migrations/347_workspace_identity.sql": "eede5df3421683d78ae4eb6dbea63fbc7a32cca4e34575a696ac6eee57394746"
+  },
+  "commands": [
+    "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin nice -n 15 node --import ./workspace/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 tools/orbit/workspace-identity.postgres.test.mjs",
+    "node tools/orbit/cli.mjs shared check",
+    "nice -n 15 timeout 95s node --max-old-space-size=1290 workspace/app/node_modules/typescript/bin/tsc -p workspace/app/apps/api/tsconfig.json --noEmit --incremental false --pretty false",
+    "nice -n 15 timeout 95s node --max-old-space-size=1290 workspace/app/node_modules/typescript/bin/tsc -p workspace/app/apps/web/tsconfig.json --noEmit --incremental false --pretty false"
+  ],
+  "checks": {
+    "postgres16": {
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "duration_ms": 2506.052049,
+      "issued": 40,
+      "pool": 4,
+      "restore_floor": 100000,
+      "next": 100001,
+      "dev_homolog_official": "fixture",
+      "authorization": "pesquisa simples e avançada, membro e ator externo",
+      "git": "histórico e paginação, tag e release sintéticas, hashes completos, múltiplas referências e negativas",
+      "ui": "HTML React no servidor, modo compacto e detalhe, código de projeto e Card, V001 e hash abreviado com cópia integral"
+    },
+    "shared": "ok, zero atualizações ou diagnósticos",
+    "typescript": {
+      "api": 0,
+      "web": 0
+    }
+  },
+  "limits": [
+    "Telemetria integrada e browser autenticado sem execução ao vivo.",
+    "Origem operacional de G03 continua parcial.",
+    "Restore depende de recibo externo atualizado, mesmo namespace e escritor isolado."
+  ]
+}

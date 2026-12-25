@@ -1,4 +1,5 @@
 "use client";
+import {WorkspaceIdentity} from '@/components/workspace-identity';
 import {CardBadges} from '@/plugins/card-layouts/CardBadges';
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -329,7 +330,8 @@ export function CardDialog({
         <div className="pr-9">
           <div className="flex items-start gap-3">
             <CreditCard size={22} className="mt-1 shrink-0" />
-            <div className="min-w-0 flex-1"><CardBadges badges={cardPlugins.state.badges} architecture={card.architecture_badges}/>
+            <div className="min-w-0 flex-1"><WorkspaceIdentity card={card}/>
+            <CardBadges badges={cardPlugins.state.badges} architecture={card.architecture_badges}/>
               <input
                 data-autofocus
                 value={title}

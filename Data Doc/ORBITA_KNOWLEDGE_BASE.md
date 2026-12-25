@@ -2624,3 +2624,7 @@ G03 incremental inventory revalidated. Missing OAM/deployment is kept unknown. E
 ### P06 — revalidação
 
 29 grupos e quatro candidatos recontados. Oito arquivos conservam seus hashes. R10 permanece parcial devido à ausência de prova da correspondência histórica e dos vínculos por símbolo. Consulte GOAL_003_CONSOLIDADO/P06_REVALIDACAO.json.
+
+### G04 · Identidade global
+
+A migração 347 do Workspace mantém reservas persistentes por tipo. Antes de restaurar, isolar o escritor e conciliar o teto externo de cada série. Ver GOAL_003_CONSOLIDADO/G04_OPERACAO.md.

@@ -2731,3 +2731,7 @@ Janela de 24h respondeu com 100 eventos, sem observações identificadas para CO
 ### Dependências de G04
 
 G01 e G02 fornecem as bases obrigatórias. G04 revisa o inventário parcial de G03 e testa T11 em DEV isolado. Os recibos operacionais ausentes continuam pendentes em G03.
+
+### G04 · Identidade global
+
+Identidade global do Workspace implementada. T11 verificado em DEV com 40 inserções concorrentes, restauração e busca autorizada.

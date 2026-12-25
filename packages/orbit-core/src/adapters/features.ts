@@ -3,6 +3,7 @@ import {AccessService,type AccessRequest} from '../access/access';
 import {HttpException,Inject,Injectable,Optional} from '@nestjs/common';
 import type {Request} from 'express';
 import * as jwt from 'jsonwebtoken';
+import {orbitContextRuntime} from '../runtime-identity';
 import {Db} from '../db';
 import {OrbitEvents} from '../orbit-events';
 import {searchCards,searchCardsAdvanced,listSavedCardSearches,saveCardSearch,deleteSavedCardSearch} from '../plugins/cards-search';
@@ -18,7 +19,7 @@ const bad=featureBad;
 @Injectable()
 export class FeaturesService extends FeaturesUseCases<AccessService> {
   constructor(@Inject(Db) db:Db,@Optional() @Inject(OrbitEvents) events?:OrbitEvents,@Optional() @Inject(AccessService) access?:AccessService){
-    const searchHost={query:(sql:string,args?:unknown[])=>db.query(sql,args),one:(sql:string,args?:unknown[])=>db.one(sql,args),validateId:(id:string)=>featureId(id,bad),invalid:bad};
+    const searchHost={includeIdentity:String(orbitContextRuntime)==='prod',query:(sql:string,args?:unknown[])=>db.query(sql,args),one:(sql:string,args?:unknown[])=>db.one(sql,args),validateId:(id:string)=>featureId(id,bad),invalid:bad};
     super(new PostgresFeaturesStore(db,bad),{
       credentialConstants:user=>credentialConstants(db,user),
       search:(user,term)=>searchCards(searchHost,user,term),

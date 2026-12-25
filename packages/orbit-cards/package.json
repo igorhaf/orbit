@@ -1,6 +1,6 @@
 {
   "name": "@orbit/cards-source",
-  "version": "1.2.25",
+  "version": "1.2.28",
   "private": true,
   "description": "AI-independent base Cards plugin and Workspace card specialization.",
   "files": [
