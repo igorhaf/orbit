@@ -20,7 +20,7 @@ Passos:
 5. Executar node tools/orbit/architecture/generate-diagrams.mjs --check-projection.
 
 **Esperado:** Verificar identidade, fontes stale, receipts e projeção sem escrever.
-**Observado:** shared check e projeção passaram; catálogo dev falhou; 26 fontes stale/32 grupos; OAM disponível com zero receipts observados de 9 relações.
+**Observado:** Shared check e projeção dos 25 fluxos passaram. Catálogo dev falhou fingerprint; 26 KR stale/32 grupos e 1 indisponível. OAM recebeu 2 amostras sem prova assistida completa.
 **Estado:** blocked
 **Evidência:** P15_EVIDENCE.json · checks
 
@@ -36,7 +36,7 @@ Passos:
 2. Conferir 67 seções, subrequisitos, 22 passos, E2E e goalComplete.
 
 **Esperado:** Contagens ligadas à matriz atual; parciais e GOAL incompleto continuam explícitos.
-**Observado:** 62/67, cinco parciais, 104/104, 22/22, E2E true, goalComplete false.
+**Observado:** 22 deterministic steps, 104 subrequirements, 62/67 sections; five partial, assisted status partial, goalComplete false.
 **Estado:** pass
 **Evidência:** P15_EVIDENCE.json · goalCoverage
 

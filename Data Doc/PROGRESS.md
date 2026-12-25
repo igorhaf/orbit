@@ -2714,3 +2714,5 @@ Inventory repeat at current HEAD produced stable fingerprint, four cache hits, z
 ### P14 revalidado
 
 OAM respondeu sem evento de componente OLX; preflight Rumo permanece BLOCK/NOT_VERIFIED. Fixture de sessão passou 5/5 e 1 skip. Sem operação externa.
+
+### P15 revalidado\n\nChecks repetidos no HEAD atual. Catálogo dev e KR continuam pendentes; cobertura global continua parcial. Evidência em GOAL_003_CONSOLIDADO/P15_EVIDENCE.json.\n
