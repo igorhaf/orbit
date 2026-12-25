@@ -904,8 +904,7 @@
       "profile": "agents/engenharia.md",
       "dependencies": [
         "G01",
-        "G02",
-        "G03"
+        "G02"
       ],
       "requirements": [
         "7"
@@ -936,7 +935,9 @@
         "file": "goals/GOAL_003_05_gvm_commits_tags_versoes_e_manifests_git.md"
       },
       "track": "evolucao",
-      "review_dependencies": [],
+      "review_dependencies": [
+        "G03"
+      ],
       "handoff": "direct_verified_manual_resume"
     },
     {

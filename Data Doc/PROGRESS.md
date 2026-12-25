@@ -2727,3 +2727,7 @@ Cobertura atual não autoriza fechar GOAL 001. Cinco seções seguem parciais; G
 ### G03 — OAM read-only
 
 Janela de 24h respondeu com 100 eventos, sem observações identificadas para CONTROL/ACM/mount/deployment. Os fatos continuam unknown por falta de recibo autoritativo.
+
+### Dependências de G04
+
+G01 e G02 fornecem as bases obrigatórias. G04 revisa o inventário parcial de G03 e testa T11 em DEV isolado. Os recibos operacionais ausentes continuam pendentes em G03.

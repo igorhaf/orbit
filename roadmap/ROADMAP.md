@@ -32,7 +32,7 @@ P07 → G03 → P06 → P14 → P15 → P16 → G04 → G05 → G06 → G07 → 
 | G01 | Baseline, inventário e ferramentas de checkpoint | GPT-6 Luna / High | P01 | P16 |
 | G02 | Topologia DEV/HOMOLOG/PROD e repositórios | GPT-6.2 Sol / Medium | G01 | — |
 | G03 | Engenharia reversa determinística de todos os ambientes | GPT-6 Luna / High | G01, G02 | — |
-| G04 | Identidade global e numeração dos Cards | GPT-6.2 Sol / Medium | G01, G02, G03 | — |
+| G04 | Identidade global e numeração dos Cards | GPT-6.2 Sol / Medium | G01, G02 | G03 |
 | G05 | GVM: commits, tags, versões e manifests Git | GPT-6 Luna / High | G02, G04 | — |
 | G06 | Contratos compartilhados, conciliação e segurança base | GPT-6.2 Sol / Medium | G01, G02, G04, G03 | — |
 | G07 | Forge/Core: contratos de extensão e gate de valor | GPT-6.2 Sol / Medium | G03, G06 | — |

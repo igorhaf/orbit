@@ -2,8 +2,8 @@
 
 **Modelo de execução: GPT-6.2 Sol (gpt-6.2-sol) | Esforço: Medium | Standard.**
 **Justificativa:** Concorrência, migração de identidade e não reutilização de sequencial exigem raciocínio e testes, não apenas geração de campos.
-**Dependências fortes:** G01, G02, G03.
-**Dependências de revisão:** nenhuma.
+**Dependências fortes:** G01, G02.
+**Dependências de revisão:** G03.
 **Perfil ativo:** agents/engenharia.md — instruções do executor, sem spawn.
 **Escalonamento somente com bloqueio comprovado:** GPT-6.2 Sol / High. Salvar checkpoint, parar e pedir aprovação; ao retomar, permanecer neste mesmo Goal.
 **Referência econômica:** 11,25 créditos por unidade hipotética do roadmap, não projeção real.
@@ -18,7 +18,7 @@ Implementar identidade estável e contador PostgreSQL concorrente, visibilidade 
 
 ## Retomada consolidada
 
-Consultar o delta das dependências no despacho. Executar somente os critérios pendentes ou cuja evidência tenha perdido validade.
+Revisar o inventário e os bloqueios de G03 antes de executar T11. Usar as identidades verificadas do Workspace e um banco DEV descartável para concorrência e restauração. Registrar como desconhecidas as referências externas sem recibo. Qualquer operação que dependa de identidade física ou deployment sem prova continua bloqueada. Executar somente os critérios pendentes ou cuja evidência tenha perdido validade.
 
 ## Implementação e requisitos
 ## 7. Global Identity — identidade global
