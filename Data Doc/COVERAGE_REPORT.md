@@ -88311,3 +88311,8 @@ T11 passou em PostgreSQL 16 isolado e renderização React. Fluxos de release e 
 ## GOAL 003 consolidado — G05 GVM validado no escopo (25/12/2026)
 
 Commits de Cards versionados, trailers, tags SemVer anotadas, manifestos não autorreferenciais e retry idempotente de recibos passaram em fixtures Git temporárias. API Workspace compilada sem erros e projeções compartilhadas verificadas. Os 7 testes focados passaram; o contrato PostgreSQL do recibo foi reusado de G04 e a chamada da indexação foi exercitada com fixture. O aceite end-to-end T12 em execuções operacionais permanece para G13. IDs autoritativos de componentes e Cards relacionados seguem sem fonte completa. Consulte `GOAL_003_CONSOLIDADO/G05_RELATORIO.md` e `G05_EVIDENCE.json`.
+
+
+## GOAL 003 consolidado — G03 validado no escopo determinístico (25/12/2026)
+
+N01–N03 passaram no baseline `80f89e58`. O candidato local privado validou 18 targets e 3 mounts DEV; repetição preservou fingerprint, 4 caches PSR e zero rescans. OAM de 720h respondeu parcialmente e não trouxe recibos por target. Os 84 fatos operacionais seguem explicitamente desconhecidos, sem promoção. Isso não invalida o inventário reutilizável por Goals dependentes. Evidências em `GOAL_003_CONSOLIDADO/G03_EVIDENCE.json` e `G03_REVALIDATION.json`.

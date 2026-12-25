@@ -1,24 +1,19 @@
 {
   "revision": "goal003-consolidado-1",
-  "status": "em_execucao",
-  "goal": "G03",
-  "title": "Engenharia reversa determinística de todos os ambientes",
-  "file": "goals/GOAL_003_03_engenharia_reversa_deterministica_de_todos_os_ambientes.md",
-  "model": "GPT-6 Luna",
-  "model_id": "gpt-6-luna",
-  "effort": "High",
+  "status": "aguardando_autorizacao",
+  "goal": "G06",
+  "title": "Contratos compartilhados, conciliação e segurança base",
+  "file": "goals/GOAL_003_06_contratos_compartilhados_conciliacao_e_seguranca_base.md",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "Medium",
   "speed": "Standard",
-  "contract_sha256": "813a069148f5f5a67e7b4fb62390caa89ee6c1c12f4cd454737aed71b5ee566f",
+  "contract_sha256": "138c160d8237a7ec6988bc355e552e82f722590030197e7cf1bf382e4b619497",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "c6fd6b994d660c77ac5054e2b0490e9922c3a915553f56308633faf8ff6ee348",
-  "checkpoint_before": "6fe6dd814b560f6314a97abc727cc5c8ad166d346d7dabf8987d2397ec49a51e",
-  "completed_goal": "G05",
+  "checkpoint_set_sha256": "dc71febdc6270efccccf38a26fd6f700926e62d11726d75db03967f8423facba",
+  "checkpoint_before": null,
+  "completed_goal": "G03",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
-  "ticket": "9b459703e75e0d1163515dfbe9735173bd421a04cc1d00ffa7ace5df1c254bf6",
-  "approval": {
-    "source": "operador",
-    "verified_by_script": false,
-    "note": "Confirmação de seleção registrada; script não inspeciona runtime/modelo."
-  }
+  "ticket": "300e1df650401db66f6d1df4318d2617ff2b13493ef3c8b41716cb6bc5bc6adb"
 }

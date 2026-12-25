@@ -2739,3 +2739,6 @@ Identidade global do Workspace implementada. T11 verificado em DEV com 40 inser�
 ## 2026-12-25 — G05 · GVM validado
 
 Commits de Cards com código permanente recebem subject `[CARD][número] - descrição` e trailers versionados; tags SemVer namespaced carregam manifesto canônico, anotação imutável e índice Workspace com recuperação idempotente. A fonte `@orbit/core-source` está em 1.19.337 e as quatro projeções passaram `shared check`. Testes focados: 7/7; TypeScript do API Workspace passou. Sem release ou alteração remota. Componentes/Cards relacionados ainda não têm catálogo autoritativo completo e T12 operacional segue para G13. Ver `GOAL_003_CONSOLIDADO/G05_RELATORIO.md`, `G05_EVIDENCE.json`, `G05_CHECKPOINT.json` e `G05_COMO_TESTAR.md`.
+
+
+O inventário determinístico foi atualizado no baseline `80f89e58` e passou N01–N03. O candidato local privado foi verificado em 18 alvos e três mounts DEV; repeat manteve o fingerprint, reutilizou quatro caches e fez zero rescans. A leitura OAM de 720h foi parcial (Workspace Native indisponível, zero recibos por target); 84 fatos continuam `unknown` com owners e retry. Isso não autoriza estado operacional ou promoção, mas não bloqueia G06. P06/R10 permanece pendente. Consulte `GOAL_003_CONSOLIDADO/G03_RELATORIO.md`, `G03_INVENTARIO.json`, `G03_EVIDENCE.json` e `G03_CHECKPOINT.json`.

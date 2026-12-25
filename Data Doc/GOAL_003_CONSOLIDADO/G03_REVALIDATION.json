@@ -1,10 +1,13 @@
 {
-  "baseline": "7e6d774c3ce8b008434d88480f25d8da5622c3d5",
-  "checkedAt": "2026-12-25T12:28:05.843Z",
-  "windowHours": 24,
-  "status": "available",
+  "baseline": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+  "checkedAt": "2026-12-25T13:39:16.897Z",
+  "windowHours": 720,
+  "status": "partial",
   "sampleEvents": 100,
-  "componentObservations": 17,
+  "metricEvents": 814,
+  "componentObservations": 34,
+  "instrumentedConnections": 9,
+  "observedConnections": 3,
   "targetMatches": 0,
   "matchingMetadataFields": [
     "control",
@@ -12,12 +15,12 @@
     "mount",
     "deployment"
   ],
-  "connectionObservations": 7,
   "sources": {
     "forge": "available",
-    "workspaceNative": "available",
+    "workspaceNative": "unavailable",
     "rumoNative": "available",
     "gastroNative": "available"
   },
-  "interpretation": "OAM respondeu. Nenhuma observação da amostra filtrada continha metadados de CONTROL, ACM, mount ou deployment. Isto não prova ausência no sistema inteiro; apenas falta de evidência na janela/amostra."
+  "resourceHistoryComplete": false,
+  "interpretation": "A leitura OAM autenticada foi parcial: Forge, Rumo e Gastro Oceânica responderam; Workspace Native ficou indisponível. A janela de 720h continha 100 eventos, mas nenhum recibo estruturado com identidade de target para CONTROL, ACM, mount ou deployment. Telemetria agregada não comprova estado de ambiente. Os 84 fatos seguem unknown e não são usados como bloqueio do inventário determinístico; owners e retry estão em G03_INVENTARIO.json."
 }

@@ -2,48 +2,38 @@
 
 ## Resultado
 
-**Parcial.** O inventário local e o plano dry-run são reproduzíveis e reutilizáveis. Os campos sem observação operacional são explicitamente `unknown`; o pacote não consulta serviços nem promove candidatos. Para o mesmo snapshot e as mesmas fontes, a comparação estável manteve fingerprint, reaproveitou os quatro caches PSR e não revarreu runtimes. A fixture de divergência não alterou o catálogo.
+**Validado no escopo do inventário determinístico.** O snapshot, a comparação incremental e o plano dry-run estão atualizados no baseline `80f89e58e6a95f856bc7bc09d9a538c147f26b24`. N01–N03 passaram. A validação não declara estado operacional, deployment, mount em homolog/prod, nem autorização de promoção.
 
-Modelo autorizado: GPT-6 Luna (`gpt-6-luna`) · High · Standard. Ticket ativo: `46382e904c3ca665fcbc3e9816a52497ab36dcf7b371cc29fd98a4bac392d2d4`. A tentativa de `dispatch.py resume` informou que não havia despacho pendente de autorização porque o ticket já constava `em_execucao`; o mesmo G03 foi continuado sem abrir outro ticket.
+Modelo: GPT-6 Luna (`gpt-6-luna`) · High · Standard. O ticket G03 autorizado permanece o mesmo durante esta retomada.
 
-## Estado observado
+## Inventário e proveniência
 
-O corte foi `main`/`5ae4b6e1d68e487cf0b66f2af3544e72aa254e99`, executado no checkout candidato `feature/G03`. O inventário inclui quatro runtimes configurados (dev, prod, Gastro Oceânica e Rumo), 18 alvos G02, três escopos de validação ACM, 15 refs e três worktrees candidatos. O catálogo de arquitetura tem 148 nós, 286 relações e oito referências de diagramas; a projeção corresponde ao registro canônico. Os catálogos de runtime enumeram 70, 58, 58 e 62 plugins, respectivamente.
+O snapshot atual representa quatro runtimes registrados, 18 alvos planejados e três escopos ACM. A topologia local privada `../orbit-g02-g03` foi criada a partir do commit atual e verificada novamente sem escrita: 18 alvos, três mounts de desenvolvimento e linhagem conferida para os repositórios de Rumo e Gastro Oceânica. CONTROL permanece planejado, Core fica em validação, e promoção continua bloqueada. Nenhum runtime, serviço, banco ou ambiente externo foi iniciado.
 
-O primeiro repeat detectou a alteração indexada em `tools/orbit/cli.mjs` entre as leituras: o hash de `architecture/modules` mudou junto com a fonte do CLI. O repeat seguinte, sem novas mudanças de fonte, teve fingerprint igual, zero entradas diferentes, quatro caches reutilizados e nenhuma revarredura. Essa diferença é registrada como delta real, não como prova de falha de determinismo.
+A extração/candidato G02 antigo segue preservada em `../orbit-g02-candidate`, pinada no commit anterior. O worktree `../orbit-g02-dev` continua na branch `feature/G02`, commit `3ca8afea4030ec4913795654a84a06d48f465344`, com mudanças locais preexistentes; não o editei nem copiei seu conteúdo. O candidato G03 novo fornece uma proveniência local verificável sem reescrever o histórico G02.
 
-A ausência do export OAM/registry autorizado deixa 84 campos operacionais desconhecidos, agrupados em 21 alvos/serviços. As divergências de checkout/tree contra a extração G02 e os registros de conhecimento stale ficaram como propostas de revisão, sem escrita. O plano reporta zero ações autorizadas e zero mutações.
+## Observabilidade e fatos desconhecidos
+
+A leitura autorizada OAM de 720 horas retornou parcialmente: Forge, Rumo e Gastro Oceânica disponíveis; Workspace Native indisponível. A amostra trouxe 100 eventos e zero correspondências estruturadas com target para CONTROL, ACM, mounts ou deployments. Métricas agregadas não provam identidade/revisão implantada. Assim, 84 fatos em 21 grupos permanecem `unknown`, cada qual com owner, origem, escopo, corte e condição de nova coleta no JSON. Isso impede afirmação operacional e promoção, mas não invalida o inventário determinístico nem bloqueia as etapas que dependem dele.
 
 ## Testes e medições
 
-- `node --check` nos módulos e testes G03: passou.
-- `node --test --test-concurrency=1 tools/orbit/reverse-inventory.test.mjs`: 4/4 passaram em 6,13 s. Inclui delta/cache, relato de órfão/porta e fixture de artefato sem proprietário; valida que o catálogo fica byte a byte igual.
-- `node tools/orbit/cli.mjs reverse-inventory`: passou. Leitura fria em 6,79 s, pico 245.976 KiB, limite de heap 460 MB não excedido.
-- Repetição com snapshot e SHA-256: fingerprint e conteúdo estáveis após o delta da fonte do CLI; caches `dev`, `prod`, `gastro-oceanica`, `rumo` reutilizados, zero rescans.
-- `python3 -B scripts/roadmap.py validate`: passou estruturalmente (52 etapas, 111 critérios, dependências acíclicas, perfis, skills e paradas). Isso não substitui validação de produto.
-- Nenhum ambiente foi iniciado, nenhum serviço consultado, nenhum banco/segredo acessado, nenhum dado operacional inferido e nenhuma alteração de registry foi aplicada.
+- `node tools/orbit/cli.mjs reverse-inventory --directory ../orbit-g02-g03`: snapshot no baseline atual, fingerprint `e9b3922e48b9023c1da5e4bd10bcbe485a4ef8baa3d44f5398788f9d7e6a68e9`; 84 ausências explicitamente classificadas.
+- Repeat com snapshot e SHA-256: fingerprint idêntico, quatro caches PSR reutilizados e zero rescans.
+- `node --test --test-concurrency=1 tools/orbit/reverse-inventory.test.mjs`: 4/4 passaram (13,5 s); divergências/orphan geram dry-run não destrutivo.
+- Topology apply para novo destino privado: 28,3 s. Verificação read-only subsequente: 1,9 s; mesmo baseline, refs, árvores e linhagem.
+- `node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 720`: leitura parcial documentada, sem recibos por target.
+- `python3 -B scripts/roadmap.py validate`: 52 etapas, 111 critérios e estrutura válida.
+- Uso de tokens/provider não exposto; não estimado.
 
-O roteiro em `G03_COMO_TESTAR.md` reproduz a leitura, a repetição pinada e o teste de fixture. A interface da gestão de ambientes não foi declarada validada; o comando e o JSON são a verificação desta etapa. A comparação visual dos estados desejado/observado/implantado depende da UI/OAM atribuída a Goals posteriores (G27/G29).
+O roteiro `G03_COMO_TESTAR.md` contém os comandos reproduzíveis, seus limites e o estado observado. Não há tela de comparação homologada nesta etapa; a verificação operacional é CLI/JSON.
 
 ## Pendências preservadas
 
-1. Conectar fonte OAM/registro autorizada e recibos sanitizados de registry, mount e deployment para CONTROL, ACM e targets homolog/prod; fornecer corte e identidade compatíveis. Só então preencher os fatos desconhecidos por delta.
-2. Revisar as diferenças report-only entre árvore extraída, fontes atuais, refs locais e vínculo de checkout G02. Sem essa proveniência, não reconciliar nem aplicar alterações.
-3. Registros de arquitetura stale seguem sob revisão nos Goals responsáveis; a projeção gerada atual está alinhada e não foi tratada como evidência de deployment.
-4. P06/R10 continua parcial até prova da conciliação histórica dos 29 grupos e quatro candidatos. P07/R11 continua validado em `5ae4b6e1`.
+- 84 fatos de registry/mount/deployment/operação continuam desconhecidos até recibos autorizados, sanitizados e pinados; responsáveis e retries estão no inventário. Nenhum dado foi inventado.
+- P06/R10 permanece parcial por falta de prova de conciliação histórica. P07/R11 permanece validado.
+- Nenhuma migração, deploy, alteração de runtime ou promoção foi feita. G06 pode consumir o snapshot determinístico; leitura operacional deve continuar separada.
 
-Essas pendências impedem declarar conclusão operacional do G03. Não bloqueiam o registro do inventário, a execução de etapas independentes nem autorizam migração, deploy ou mudança de autoridade.
+## Alterações e Git
 
-## Alterações desta etapa
-
-Código: `tools/orbit/reverse-inventory.mjs`, `tools/orbit/inventory-observations.mjs`, `tools/orbit/reverse-inventory.test.mjs`, `tools/orbit/cli.mjs`; projeção canônica gerada: `workspace/app/apps/web/public/architecture-registry.json`. Documentação: `docs/acceleration/README.md`, `Data Doc/PROGRESS.md`, `Data Doc/COVERAGE_REPORT.md`, `Data Doc/ORBITA_KNOWLEDGE_BASE.md`, `Data Doc/GOAL_003_CONSOLIDADO/CONCILIACAO.md`. Evidências e snapshot: `G03_EVIDENCE.json`, `G03_INVENTARIO.json`.
-
-Checkout da entrega: branch candidata `feature/G03`, base `5ae4b6e1d68e487cf0b66f2af3544e72aa254e99`. O commit e a integração em `main` são registrados após `dispatch.py finish`, conforme Principal; não há release operacional.
-
-## Retomada no HEAD 1aab36cb6165737b0d18b525ec6e79c352ea60c5
-
-A leitura local registrou quatro runtimes, 18 alvos, 15 refs, três worktrees e 84 fatos ausentes. O segundo inventário preservou o fingerprint, reutilizou quatro caches e não rescaneou runtimes. `node --test --test-concurrency=1 tools/orbit/reverse-inventory.test.mjs` passou 4/4. As fontes de deployment/OAM de CONTROL, ACM e mounts homolog/prod seguem indisponíveis. A etapa continua parcial. Nenhuma conexão live ou promoção ocorreu. Evidência resumida em `G03_REVALIDATION.json`.
-
-## Verificação OAM adicional
-
-A consulta read-only da janela de 24 horas respondeu com 100 eventos e 17 observações de componente. Nenhuma amostra correspondia a metadados de CONTROL, ACM, mount ou deployment. Isso descreve somente a amostra da janela, não prova ausência no sistema inteiro. Os 84 fatos seguem unknown e G03 continua parcial.
+Atualizados `G03_INVENTARIO.json`, `G03_REVALIDATION.json`, `G03_EVIDENCE.json`, `G03_CHECKPOINT.json`, este relatório, o roteiro gerado pelo dispatch e registros de progresso/cobertura. Código existente do inventário/topologia não precisou de alteração. A branch candidata é `feature/G03`, sobre `80f89e58e6a95f856bc7bc09d9a538c147f26b24`; release nulo. O fechamento Git desta etapa será registrado após `dispatch.py finish`, conforme o Goal Principal.

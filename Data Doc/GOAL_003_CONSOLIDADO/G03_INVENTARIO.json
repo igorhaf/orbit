@@ -2,7 +2,7 @@
   "schema": "orbit.reverse-inventory/2",
   "toolVersion": "4aa5f9853d03bcadfb3c79242117a70ea8cb529cf614f4fd32f1db883f6fb007",
   "inputs": {
-    "orbit.workspace.json": "0aa079048bfbe8188b2fc720fac706a87f09e28061213887e6ba401dd3b82380",
+    "orbit.workspace.json": "bde683f1ebe4e49700145323f5619ee78ce9574e9154d592773bf51342ecb0d4",
     "environment-catalog.json": "46864821336e5772d61e02cf00c59d093bb75178083293c5d76a7cc2301e24b1",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_EVIDENCE.json": "c49d49b889e9fe4fb2fb9d36f83f5c467e4276a45ffd309609f52e57f3afef4a",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G03_EVIDENCE.json": "375ff0ca73114e0ccf18b66356d7f93f028d5afc01decabb7a9788c019e746ec",
@@ -12,61 +12,61 @@
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_EVIDENCE.json": "47cf37616bf8cec8941291bf017b5d1c262f56bd0b8d99dd7ba26a07594b0d8a",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json": "7383a69d0be808070cf9660c3c9e52bd6bd697d34a9f98ececda842d146ddf03",
     "toolchain": "4aa5f9853d03bcadfb3c79242117a70ea8cb529cf614f4fd32f1db883f6fb007",
-    "packages/orbit-core": "4deac9cc4fcbb82f86c043c9eff103e34f11bab272f73d05ea10609f18d577c0",
-    "packages/orbit-ui": "5c2584dbae8c92dc02852403bde0ef879c4248df364ea14633e27c12957f2322",
-    "packages/orbit-cards": "fdfe4e6e0cad50e89554e5597f719d77425d6384d20be3d1c343b42e88030351",
+    "packages/orbit-core": "4b7467e60add6244ab802a335b9f4440e2969bb900c56dbecf515e75274c8409",
+    "packages/orbit-ui": "a8955f3e7d8920baaccdc13285deffa0282345f141290164550978261e6b6f90",
+    "packages/orbit-cards": "300105d91e0ee10861bac3a3101f0bd6c19f1b558980c3ecab83f8911ff3da25",
     "packages/orbit-observability": "22d6e2e9e1b7d8d359709564f0c57a915ac7a1b93d111e8428723a3a943f3552",
     "packages/orbit-prompts": "30127c335f0c599d80cbc2a41b8ac0fbe945c609e847d1afee8109cc98fe6163",
     "forge/app/package.json": "2a979a9fe9d73579d5c27650a872d9bbeec4e667e079402b13fd515c414f3e47",
-    "forge/app/head-tree": "ff03b9e5f0900f2b2ed6b8b89ab926e44ffc415b",
+    "forge/app/head-tree": "a5b83a8392733561406412114ef22db5e9c7784b",
     "forge/app/contract": "a574e009ca4e35bc7787a4c88201a2eeba3fae62f82d3e90c935bc8cfdeda6b4",
-    "forge/app/sources": "cf2d75fd18fa298c418cb3280163d995c277b57df6ab852081719816d76ef502",
-    "forge/app/contracts": "e2c01ed852a83b00eba9093ce3bfededdb5f46b468e7e8ee57ae6da27dc956cd",
+    "forge/app/sources": "394052f170a352e36ccbd4990891fc6050c01f90d73fee415af4fad031338bc8",
+    "forge/app/contracts": "4c0af8e0dc18381ff241eed5d2608fe2c195e28669442a8b5cc2d2f3290892fe",
     "workspace/app/package.json": "2a979a9fe9d73579d5c27650a872d9bbeec4e667e079402b13fd515c414f3e47",
-    "workspace/app/head-tree": "fbddf376ac3da349cd1f978341d781975a5b11db",
+    "workspace/app/head-tree": "3e7281713bf0929f9e514011a2b3aee46abd1b85",
     "workspace/app/contract": "c78e7ba1b1b1b0637cd2fc75b6c8367d40a61960a0949f6a3412b994e77aed33",
-    "workspace/app/sources": "1a23455c8ca4d6b2843c06d6887036a507630bbde894fca1e0f9c86a0352023d",
-    "workspace/app/contracts": "3808a6b5a54bc65d72323702d7c9bb49089bdfb23bb26929a73511ada7585571",
+    "workspace/app/sources": "68a91765fd723a8f1eeebd8bfe64715ba7262b7140aa18db3d84aad3717317fa",
+    "workspace/app/contracts": "0c5db4371f99864164cca25952620c8b3ef1497a651a62b6c4833e779d3fe58c",
     "products/gastro-oceanica/app/package.json": "254a0e8ff08dfd09112aeec7160ed186386669f240ef787b1d0e5d52010d82b5",
-    "products/gastro-oceanica/app/head-tree": "ceb53045017110982ad41a3accdb298a415f6bd4",
+    "products/gastro-oceanica/app/head-tree": "ef94910db23172612e9fe483543e9b3830f066c4",
     "products/gastro-oceanica/app/contract": "1b1284c15ce4fc2b83d53fbc3bbe85d7c9a8b78768b4dcf4faef4986d90ee6ad",
-    "products/gastro-oceanica/app/sources": "6b8a5975679229454e5de003ddc9aa9f5818fc84c234ea2ffd0c93c19dfa58bc",
-    "products/gastro-oceanica/app/contracts": "b0049ca11eca8a5042c2ad6393fb0579370d442ea93b8c7617ceca4ace5bfa3e",
+    "products/gastro-oceanica/app/sources": "ae6189c66ecdc2ea3c01df410de1b5e43f8b4c058cdcae1a4b92da2bfd7139f7",
+    "products/gastro-oceanica/app/contracts": "6fd200389636cbe8e655cb7892eb43958509e1ee0a926614f764d3c8b2b396fb",
     "products/rumo/app/package.json": "b97fdf4b9bebf541ba998e17840a9a833ec43bfc86e84f9d413f05f497502877",
-    "products/rumo/app/head-tree": "1b9ff34e893d25d5e1a96d16cd2fde8134e05410",
+    "products/rumo/app/head-tree": "8957629882ce1aa375e8e5a96b9bb3af401fbad4",
     "products/rumo/app/contract": "cea997059a17df5f5136ba2e3b7f2ecbe2fb4c88e85d778401299f2425a89b16",
-    "products/rumo/app/sources": "53de666068e5d61f14fbab1cb64c58a267b2112abc0a855739b8e1f9c6d91162",
-    "products/rumo/app/contracts": "7d38da9ae3125487dd5a4036c334702fe32088d2f5056fc85dc68d94df170622",
+    "products/rumo/app/sources": "a5c251bd46f8c0e6368b5ff7fcff0fcb161b011c5be4d92d0de93c85413dfa29",
+    "products/rumo/app/contracts": "2d7e29ee4663c61d7482c0a1627c9951dbf066de6f73466fd2d924122ade20ff",
     "workspace/app/apps/web/public/architecture-registry.json": "55e64bd1cc7e628954f82a00037dcc8ca320bbd3358ab95dc27109ab6fb5439a",
     "tools/orbit/architecture/registry.mjs": "87961fd9ce846bd2df27e77851f2c2766ad10dc3aae4d0ac4af5dd5f8df19dee",
     "tools/orbit/architecture/component-metadata.mjs": "fa5f9991f7d22a12efdb628ca4a11b8eaea940b35f81e83c0c9619a7e0994a3f",
-    "architecture/canonical": "55e64bd1cc7e628954f82a00037dcc8ca320bbd3358ab95dc27109ab6fb5439a",
-    "knowledge/shared/architecture-registry-and-scaffold": "d4e67140a0eae07c8f53f3f271428660224423df11ce5deb045419214fe2a67a",
+    "architecture/canonical": "3da2ae539e2774bff64c6fc0002fe41cb1b0a72d9ff58ac8f355de4c9541bd1f",
+    "knowledge/shared/architecture-registry-and-scaffold": "e66a9c10cadfa9418641396568eed683df5d87e53ed2ee44837223ea58a0bcc6",
     "Data Doc/GOAL_001_PROJECT_STATE_OBSERVED.json": "d6c8aac68d0b977e9ec3c66240cefbb12342752466813677e301add2179aa017",
     "forge/app/apps/api/src/plugins/ai/codex-provider.ts": "24dc145e9141255f9090ba1dc415b63b4b257ee7807136fa4f387748316357a9",
-    "target/workspace-dev": "dc7faae4083609740f596914522eb1751d7b507d2541200e7dc98404b50c2010",
-    "target/workspace-homolog": "d25b838017453ca2a1dab0ee70e1d91572b77c4e55bb7eab858bcb3f95ff8faf",
-    "target/workspace": "b886ad638665e60bd08cd92b08db49429bb2f3203196dc872e7cdc4efc110be5",
-    "target/forge-dev": "c0b9f2a92b1032ab094eaad1e8a688a63513d90c75a78aa86adb9810020743bf",
-    "target/forge-homolog": "32efcf9bb9583ff32eac8f2997b631078df24769132ebb19bd87c14bf8414f7a",
-    "target/forge": "637219678f779ff65bc9dab8275d54f4c6b814f89377b1a84428589d6c43d967",
-    "target/core-dev": "bd56c6c5ec0d0948930b4e4f2c73b4dd5424998f07983da2d2ad55f6fa145de7",
-    "target/core-homolog": "5c9cc0c41744ee9c0996f725d479a629225ab1d123518f0adc6a6a4122c0f4d3",
-    "target/core": "0ac5bc03bbadc6c4be2a4d5aa2c7a357534d13303835fca46c4d96e52f5e2238",
+    "target/workspace-dev": "0996b5984e42a7ff70f9291ea114f81632d1d6d7030290a3a2e2117af8354835",
+    "target/workspace-homolog": "fbc051d4f512d858c71a0e9e641f28074768cecc3f41ae9907610e30ba7f1acc",
+    "target/workspace": "4b5c7abb9831d71d321a54514ff4c9920b3e82d1108d32d0d2d2450aad3f4215",
+    "target/forge-dev": "79397fb432f5e3286b08ffede149a8fe1936b4a105db1364dbc93c1413f70e97",
+    "target/forge-homolog": "55682a5c5e9a60e6f5e5f08ea154a7ef4e842393875e8552abaa3146705419bb",
+    "target/forge": "958f1b08e87e7021aeb5e2c248b508a3b49aaf6ca01a079fd15d458b0708eec2",
+    "target/core-dev": "787351f6e88bc31707505ed3f67a7d580a781426c7f9270063312d01adf419b7",
+    "target/core-homolog": "b3d58b19ac38e5ab8eb3f0bc535c9e88bfb5649bc6e06bf375404c1d32e53cd3",
+    "target/core": "7297d2b067aaad6561d6d870138ae9c918b468d8e84fe1538c6c9f7c15c05582",
     "target/control-dev": "bac18c93a0cb9a069621a73caa5791393bba9d1843cc4bec389dc3fb7fe76c86",
     "target/control-homolog": "2f099d8e03004111dfd01512056957e11b5bf48f5779ba0cddc9310c616ac373",
     "target/control": "813127ea2c5ecab16525334b23c57b85ae0bf03f22fd4ce34363c44d2f8478aa",
-    "target/rumo-dev": "f8c7ef5d999144f7b20273ff74e143c41256249258ba78e8a28c93085868910c",
-    "target/rumo-homolog": "222b53da5897187c954306cdeab84d049484226d30fca2d10b6bcfff2a5d4018",
-    "target/rumo": "98c1de524e969dcd6fa7413b594e654bde5fa401770e4365637bcd85cb62d2fe",
-    "target/gastro-oceanica-dev": "066b00f2b1bc76ea2d5208dd961a6cc588da277b2d7dbfe226be11424868c65a",
-    "target/gastro-oceanica-homolog": "fac51dd973924cf41c17b1c3f4c75e99aad298fc7e1aca901bf8be13476351c5",
-    "target/gastro-oceanica": "cff9f61dad61ae6374e4727cf7cef29299ec4fca93331b6f1a092647862543b0",
+    "target/rumo-dev": "6841296e337e485594e0871ef53173132f89d5f60f33caee21ea0ffe74b070ad",
+    "target/rumo-homolog": "18a0e93f692b2cbae6538aa6b65a21dd2df699a09e94a7d481fe5da9a07b462a",
+    "target/rumo": "dfa7e728fc816127a27389b5adb9f15326de8d88a3806ac90b83915f02cb74a4",
+    "target/gastro-oceanica-dev": "b68785678337aedfc9277b8c2bc6483399be516c546c5075d4fb62b525d9869c",
+    "target/gastro-oceanica-homolog": "49342fd67b1a0f0a594b8c340858d88857cb861dac8d0a3aebfda1fe3961de89",
+    "target/gastro-oceanica": "7d8710521e2635cfdd68315414d7ab9c6c4529189d5c8194d615c674dd70f53e",
     "target/acm-dev": "a16a8cbb44f07e908567cf5d19d554b193b55533983f0c617cbf4cc09e7637ef",
     "target/acm-homolog": "a16d8a55593b8b4395bcd9b9272a1c0525cd094f2550e782749cdf6d0d101739",
     "target/acm": "409d15b296fefc29585dad8beeace1f1b13a7bf280e3143f4805d72d78fda9b2",
-    "architecture/modules": "2a9d399b057b6aa3f0d047d72264d1f5c1a5fd30f6f0d2b5ee852b1686cb8bbd",
-    "components": "fc44435451f2854bbad8f8c720762a9f3a9183a7e039abd20b46d2da540b9581",
+    "architecture/modules": "95114a77225db87cf44a89425644c553020ee2f4f13ed1c76b3ea7d0c62d1c09",
+    "components": "6e9eb114f45d87009fcf8d5d3468ec1eba8c9e28297d54fdac5432c79e13087f",
     "registry/applications": "4279a3de548da2d4b33454debe5df52ff082fbe5d87805d97401d94fc1aeee77",
     "PSR/historical": "da1d7985132b1774bbfb197a96f5f4797347c1def9b85f37a22d6a570cfd22b4",
     "plan/targets": "bfd254dfba54ccd7dbc4b8246c4e0ccc7b562a19ac794ed9d807f9081e9826f8"
@@ -78,18 +78,18 @@
       "stage": "host-alias",
       "code": {
         "path": "forge/app",
-        "tree": "ff03b9e5f0900f2b2ed6b8b89ab926e44ffc415b",
+        "tree": "a5b83a8392733561406412114ef22db5e9c7784b",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:forge/app",
         "confidence": "tracked-tree",
-        "sourceRevision": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
-        "commit": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+        "sourceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "commit": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
         "treeObject": "HEAD:forge/app"
       },
       "manifest": "2a979a9fe9d73579d5c27650a872d9bbeec4e667e079402b13fd515c414f3e47",
-      "sources": "cf2d75fd18fa298c418cb3280163d995c277b57df6ab852081719816d76ef502",
-      "cacheKey": "cf140ce9b6f06ec2f2cda51ef70439f03691b1ff566df00fc2dc93c46d72c4b0",
+      "sources": "394052f170a352e36ccbd4990891fc6050c01f90d73fee415af4fad031338bc8",
+      "cacheKey": "542da855f7873d4c815f4a237261107425cc88ab847ceec1e1b2daff0aef3cd5",
       "known": {
         "scope": "psr/source-known",
         "core": {
@@ -100,17 +100,17 @@
         "packages": [
           {
             "id": "@orbit/core-source",
-            "version": "1.19.325",
+            "version": "1.19.337",
             "authority": "declared-and-projection-checked"
           },
           {
             "id": "@orbit/ui-source",
-            "version": "1.5.1",
+            "version": "1.5.4",
             "authority": "declared-and-projection-checked"
           },
           {
             "id": "@orbit/cards-source",
-            "version": "1.2.25",
+            "version": "1.2.28",
             "authority": "declared-and-projection-checked"
           },
           {
@@ -523,7 +523,7 @@
             "version": "1.1.0",
             "registered": true,
             "path": "forge/app/apps/api/src/git/git.plugin.ts",
-            "sha256": "596d68a27b5d4a7e59a32121a306e3534156e3a53736feb818b12dceea302b8a",
+            "sha256": "2400888142a7385e2f6be2f0b3502a7a4a266a36f51262025f8c5bb6b5f68558",
             "contractSha256": "b80d35490fcfb18cd8f976f91f2bfbf98fd93e45b4b399c6d7d2e093dd611bc7",
             "parent": null,
             "dependencies": []
@@ -929,10 +929,10 @@
           }
         ],
         "projection": {
-          "total": 1000,
-          "passed": 1000,
+          "total": 1002,
+          "passed": 1002,
           "divergent": 0,
-          "digest": "ddd39a1af110cfc019b9e7e51d86261fb66caa6724f2da91faf0f5214f5b7c71"
+          "digest": "0038ae4cf7ee378166f14963db46b08c1f67f77cbfca2b74638063541e78f514"
         },
         "drift": [],
         "findings": [
@@ -989,18 +989,18 @@
       "stage": "host-alias",
       "code": {
         "path": "workspace/app",
-        "tree": "fbddf376ac3da349cd1f978341d781975a5b11db",
+        "tree": "3e7281713bf0929f9e514011a2b3aee46abd1b85",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:workspace/app",
         "confidence": "tracked-tree",
-        "sourceRevision": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
-        "commit": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+        "sourceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "commit": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
         "treeObject": "HEAD:workspace/app"
       },
       "manifest": "2a979a9fe9d73579d5c27650a872d9bbeec4e667e079402b13fd515c414f3e47",
-      "sources": "1a23455c8ca4d6b2843c06d6887036a507630bbde894fca1e0f9c86a0352023d",
-      "cacheKey": "7db6f5ad3ada986d755aac1df175ca17158525c81c6aec1dc4afe0079d1be99c",
+      "sources": "68a91765fd723a8f1eeebd8bfe64715ba7262b7140aa18db3d84aad3717317fa",
+      "cacheKey": "1bb07dd19401d3084390aef735bb33e79328a03ca326f3665f66313095ef7cf6",
       "known": {
         "scope": "psr/source-known",
         "core": {
@@ -1011,17 +1011,17 @@
         "packages": [
           {
             "id": "@orbit/core-source",
-            "version": "1.19.325",
+            "version": "1.19.337",
             "authority": "declared-and-projection-checked"
           },
           {
             "id": "@orbit/ui-source",
-            "version": "1.5.1",
+            "version": "1.5.4",
             "authority": "declared-and-projection-checked"
           },
           {
             "id": "@orbit/cards-source",
-            "version": "1.2.25",
+            "version": "1.2.28",
             "authority": "declared-and-projection-checked"
           },
           {
@@ -1291,7 +1291,7 @@
             "version": "1.1.0",
             "registered": true,
             "path": "workspace/app/apps/api/src/git/git.plugin.ts",
-            "sha256": "596d68a27b5d4a7e59a32121a306e3534156e3a53736feb818b12dceea302b8a",
+            "sha256": "2400888142a7385e2f6be2f0b3502a7a4a266a36f51262025f8c5bb6b5f68558",
             "contractSha256": "b80d35490fcfb18cd8f976f91f2bfbf98fd93e45b4b399c6d7d2e093dd611bc7",
             "parent": null,
             "dependencies": []
@@ -1684,10 +1684,10 @@
           }
         ],
         "projection": {
-          "total": 966,
-          "passed": 966,
+          "total": 968,
+          "passed": 968,
           "divergent": 0,
-          "digest": "bf184ca1584f02cb8aa7a8356c7d46a458cff434e66375b5ad4a84e375c7c14c"
+          "digest": "37b7a9c6959480ea51308cea7b36f7fce22ff5159f090cc4d45fd16a7f520bc3"
         },
         "drift": [],
         "findings": [
@@ -1744,18 +1744,18 @@
       "stage": "host-alias",
       "code": {
         "path": "products/gastro-oceanica/app",
-        "tree": "ceb53045017110982ad41a3accdb298a415f6bd4",
+        "tree": "ef94910db23172612e9fe483543e9b3830f066c4",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:products/gastro-oceanica/app",
         "confidence": "tracked-tree",
-        "sourceRevision": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
-        "commit": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+        "sourceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "commit": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
         "treeObject": "HEAD:products/gastro-oceanica/app"
       },
       "manifest": "254a0e8ff08dfd09112aeec7160ed186386669f240ef787b1d0e5d52010d82b5",
-      "sources": "6b8a5975679229454e5de003ddc9aa9f5818fc84c234ea2ffd0c93c19dfa58bc",
-      "cacheKey": "b2ca6676b1ece483c1a9929242d058cc7e31747fe35691ecf235dbd225e35347",
+      "sources": "ae6189c66ecdc2ea3c01df410de1b5e43f8b4c058cdcae1a4b92da2bfd7139f7",
+      "cacheKey": "35d7856852a2fe43543f610b49b3d1d82314bca571211330824a38f9d4ea37a6",
       "known": {
         "scope": "psr/source-known",
         "core": {
@@ -1766,17 +1766,17 @@
         "packages": [
           {
             "id": "@orbit/core-source",
-            "version": "1.19.325",
+            "version": "1.19.337",
             "authority": "declared-and-projection-checked"
           },
           {
             "id": "@orbit/ui-source",
-            "version": "1.5.1",
+            "version": "1.5.4",
             "authority": "declared-and-projection-checked"
           },
           {
             "id": "@orbit/cards-source",
-            "version": "1.2.25",
+            "version": "1.2.28",
             "authority": "declared-and-projection-checked"
           },
           {
@@ -2123,7 +2123,7 @@
             "version": "1.1.0",
             "registered": true,
             "path": "products/gastro-oceanica/app/apps/api/src/git/git.plugin.ts",
-            "sha256": "596d68a27b5d4a7e59a32121a306e3534156e3a53736feb818b12dceea302b8a",
+            "sha256": "2400888142a7385e2f6be2f0b3502a7a4a266a36f51262025f8c5bb6b5f68558",
             "contractSha256": "b80d35490fcfb18cd8f976f91f2bfbf98fd93e45b4b399c6d7d2e093dd611bc7",
             "parent": null,
             "dependencies": []
@@ -2445,10 +2445,10 @@
           }
         ],
         "projection": {
-          "total": 948,
-          "passed": 948,
+          "total": 950,
+          "passed": 950,
           "divergent": 0,
-          "digest": "8dfbe8bcfdc9e98ea3a46d4fa7a4062de2cdf223903958cbbc60402119b0624e"
+          "digest": "a1542a6499f0dde58214dad4b437118651497153a60678821eb385a5084ea6ec"
         },
         "drift": [],
         "findings": [
@@ -2505,18 +2505,18 @@
       "stage": "host-alias",
       "code": {
         "path": "products/rumo/app",
-        "tree": "1b9ff34e893d25d5e1a96d16cd2fde8134e05410",
+        "tree": "8957629882ce1aa375e8e5a96b9bb3af401fbad4",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:products/rumo/app",
         "confidence": "tracked-tree",
-        "sourceRevision": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
-        "commit": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+        "sourceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "commit": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
         "treeObject": "HEAD:products/rumo/app"
       },
       "manifest": "b97fdf4b9bebf541ba998e17840a9a833ec43bfc86e84f9d413f05f497502877",
-      "sources": "53de666068e5d61f14fbab1cb64c58a267b2112abc0a855739b8e1f9c6d91162",
-      "cacheKey": "2d792fa05ca874e02053b6fbc0f16e2e944dd4ba2df61f31fb21be2abf699964",
+      "sources": "a5c251bd46f8c0e6368b5ff7fcff0fcb161b011c5be4d92d0de93c85413dfa29",
+      "cacheKey": "81cfb33bbc24821f63e6e88f30f542510ef7986c0f61cd23a3120f649cae1292",
       "known": {
         "scope": "psr/source-known",
         "core": {
@@ -2527,17 +2527,17 @@
         "packages": [
           {
             "id": "@orbit/core-source",
-            "version": "1.19.325",
+            "version": "1.19.337",
             "authority": "declared-and-projection-checked"
           },
           {
             "id": "@orbit/ui-source",
-            "version": "1.5.1",
+            "version": "1.5.4",
             "authority": "declared-and-projection-checked"
           },
           {
             "id": "@orbit/cards-source",
-            "version": "1.2.25",
+            "version": "1.2.28",
             "authority": "declared-and-projection-checked"
           },
           {
@@ -2795,7 +2795,7 @@
             "version": "1.1.0",
             "registered": true,
             "path": "products/rumo/app/apps/api/src/git/git.plugin.ts",
-            "sha256": "596d68a27b5d4a7e59a32121a306e3534156e3a53736feb818b12dceea302b8a",
+            "sha256": "2400888142a7385e2f6be2f0b3502a7a4a266a36f51262025f8c5bb6b5f68558",
             "contractSha256": "b80d35490fcfb18cd8f976f91f2bfbf98fd93e45b4b399c6d7d2e093dd611bc7",
             "parent": null,
             "dependencies": []
@@ -3254,10 +3254,10 @@
           }
         ],
         "projection": {
-          "total": 996,
-          "passed": 996,
+          "total": 998,
+          "passed": 998,
           "divergent": 0,
-          "digest": "c409a62006cc8d59e46fdd3534ef5551327c93ca02d645773ab7d12c0ff3eca0"
+          "digest": "96d8e1e97a79c5ca68846350da2d423fee887b003c8de7e4976da4dff46f366f"
         },
         "drift": [],
         "findings": [
@@ -3313,47 +3313,47 @@
     {
       "id": "@orbit/core-source",
       "path": "packages/orbit-core",
-      "version": "1.19.325",
+      "version": "1.19.337",
       "code": {
         "path": "packages/orbit-core",
-        "tree": "ee96bfac2b9a70e53ed929010f307be2e1b57e2a",
+        "tree": "452359bd67ce4722f68234c02afb84ca575411dd",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:packages/orbit-core",
         "confidence": "tracked-tree",
-        "sourceRevision": "f8efecef5a64fd6c1d29125a961f9e23b481779f"
+        "sourceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24"
       },
-      "sha256": "4deac9cc4fcbb82f86c043c9eff103e34f11bab272f73d05ea10609f18d577c0"
+      "sha256": "4b7467e60add6244ab802a335b9f4440e2969bb900c56dbecf515e75274c8409"
     },
     {
       "id": "@orbit/ui-source",
       "path": "packages/orbit-ui",
-      "version": "1.5.1",
+      "version": "1.5.4",
       "code": {
         "path": "packages/orbit-ui",
-        "tree": "0021ea6fca0237c295ce0e61926743972d1e8a98",
+        "tree": "ecb20c1cf3c0c167be00a8c85c0ac24348bea33b",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:packages/orbit-ui",
         "confidence": "tracked-tree",
-        "sourceRevision": "819b90f2cc8ceecbffccc024adfac67f634a7123"
+        "sourceRevision": "27dbbc8b393f6bfc42521f7adf7aeea22793ce6e"
       },
-      "sha256": "5c2584dbae8c92dc02852403bde0ef879c4248df364ea14633e27c12957f2322"
+      "sha256": "a8955f3e7d8920baaccdc13285deffa0282345f141290164550978261e6b6f90"
     },
     {
       "id": "@orbit/cards-source",
       "path": "packages/orbit-cards",
-      "version": "1.2.25",
+      "version": "1.2.28",
       "code": {
         "path": "packages/orbit-cards",
-        "tree": "0b2cf44bd5abd43acd44880eca72f3e1ffc37994",
+        "tree": "f2002de6471e9597ad16493ec21cd21199426c08",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:packages/orbit-cards",
         "confidence": "tracked-tree",
-        "sourceRevision": "ded17d517cd657ca6363ebf0a7b045757d89a8fc"
+        "sourceRevision": "27dbbc8b393f6bfc42521f7adf7aeea22793ce6e"
       },
-      "sha256": "fdfe4e6e0cad50e89554e5597f719d77425d6384d20be3d1c343b42e88030351"
+      "sha256": "300105d91e0ee10861bac3a3101f0bd6c19f1b558980c3ecab83f8911ff3da25"
     },
     {
       "id": "@orbit/observability-source",
@@ -3389,24 +3389,24 @@
   "components": {
     "core": {
       "path": "packages/orbit-core",
-      "tree": "ee96bfac2b9a70e53ed929010f307be2e1b57e2a",
+      "tree": "452359bd67ce4722f68234c02afb84ca575411dd",
       "state": "code-observed",
       "scope": "git-head-path",
       "source": "git:HEAD:packages/orbit-core",
       "confidence": "tracked-tree",
-      "sourceRevision": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
-      "version": "1.19.325",
+      "sourceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+      "version": "1.19.337",
       "deployment": "not-standalone"
     },
     "ui": {
       "path": "packages/orbit-ui",
-      "tree": "0021ea6fca0237c295ce0e61926743972d1e8a98",
+      "tree": "ecb20c1cf3c0c167be00a8c85c0ac24348bea33b",
       "state": "code-observed",
       "scope": "git-head-path",
       "source": "git:HEAD:packages/orbit-ui",
       "confidence": "tracked-tree",
-      "sourceRevision": "819b90f2cc8ceecbffccc024adfac67f634a7123",
-      "version": "1.5.1",
+      "sourceRevision": "27dbbc8b393f6bfc42521f7adf7aeea22793ce6e",
+      "version": "1.5.4",
       "deployment": "not-standalone"
     },
     "control": {
@@ -3451,13 +3451,13 @@
       "plannedPath": "workspace/app",
       "code": {
         "path": "workspace/app",
-        "tree": "fbddf376ac3da349cd1f978341d781975a5b11db",
+        "tree": "3e7281713bf0929f9e514011a2b3aee46abd1b85",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:workspace/app",
         "confidence": "tracked-tree",
-        "sourceRevision": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
-        "sha256": "7caa148ab63628cf049794c0e013312e21df603f788545a12b7a1aef76ea72df"
+        "sourceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "sha256": "3d9b5f7174f841d00c19dd5209012f4ac752ab3a9c6794eff1fdf1e90ae64d42"
       },
       "desired": {
         "state": "planned",
@@ -3469,17 +3469,17 @@
         "codeTree": null
       },
       "candidate": {
-        "revision": "3ca8afea4030ec4913795654a84a06d48f465344",
-        "tree": "15889aac8edd63ea0a2c1892dede2adf23e817bc",
+        "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "tree": "04d10b7b70caf638bfaf82b24ced915d4279b2c2",
         "localCheckout": {
           "path": "trees/workspace-dev",
-          "revision": "3ca8afea4030ec4913795654a84a06d48f465344",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "candidate-worktree-head"
         },
         "source": "orbit.git/refs/heads/workspace-dev",
         "state": "git-ref-observed",
         "confidence": "local-only",
-        "sha256": "7688d16b7d7fbf27940615f572126a84e641e8414522bc0b1e4cc7ac71165d96"
+        "sha256": "8b86a8f784e2ad5a4bb1b16b1e9eb7ceab64a0b14ceb2a741723adb3d3102a11"
       },
       "facts": {
         "registry": {
@@ -3487,10 +3487,10 @@
           "value": null,
           "owner": "Workspace / G11",
           "source": "Workspace Environment Registry ou CONTROL aprovado",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "workspace-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física e vínculo de registro atestados no ambiente",
           "confidence": "unknown"
         },
@@ -3499,10 +3499,10 @@
           "value": null,
           "owner": "Operações / G11",
           "source": "PSR e OAM, recibo de montagem",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "workspace-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física, repositório e revisão montada conferidos",
           "confidence": "unknown"
         },
@@ -3511,10 +3511,10 @@
           "value": null,
           "owner": "Release / G12",
           "source": "GRG e OAM, recibo da implantação",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "workspace-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "commit, versão, digest do artefato e vínculo de ambiente conferidos",
           "confidence": "unknown"
         },
@@ -3523,10 +3523,10 @@
           "value": null,
           "owner": "OAM / G29",
           "source": "PSR e OAM, telemetria autorizada",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "workspace-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "estado e horário observados no escopo da mesma identidade",
           "confidence": "unknown"
         }
@@ -3550,7 +3550,7 @@
       "promotionReady": false,
       "deploymentPolicy": "on-demand",
       "comparison": {
-        "localRefVsDesired": "same",
+        "localRefVsDesired": "different",
         "mountedVsRelease": "unknown"
       }
     },
@@ -3565,13 +3565,13 @@
       "plannedPath": "workspace/app",
       "code": {
         "path": "workspace/app",
-        "tree": "fbddf376ac3da349cd1f978341d781975a5b11db",
+        "tree": "3e7281713bf0929f9e514011a2b3aee46abd1b85",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:workspace/app",
         "confidence": "tracked-tree",
-        "sourceRevision": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
-        "sha256": "7caa148ab63628cf049794c0e013312e21df603f788545a12b7a1aef76ea72df"
+        "sourceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "sha256": "3d9b5f7174f841d00c19dd5209012f4ac752ab3a9c6794eff1fdf1e90ae64d42"
       },
       "desired": {
         "state": "planned",
@@ -3583,13 +3583,13 @@
         "codeTree": null
       },
       "candidate": {
-        "revision": "3ca8afea4030ec4913795654a84a06d48f465344",
-        "tree": "15889aac8edd63ea0a2c1892dede2adf23e817bc",
+        "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "tree": "04d10b7b70caf638bfaf82b24ced915d4279b2c2",
         "localCheckout": null,
         "source": "orbit.git/refs/heads/workspace-homolog",
         "state": "git-ref-observed",
         "confidence": "local-only",
-        "sha256": "f9b514c41f1c2b1326492f596a715c3669c7973804ef41fe295ea517b3544ab8"
+        "sha256": "b1441e7cef0704f64d84403449fd835331ecdd744cdde2d6b952e2519f73b04b"
       },
       "facts": {
         "registry": {
@@ -3597,10 +3597,10 @@
           "value": null,
           "owner": "Workspace / G11",
           "source": "Workspace Environment Registry ou CONTROL aprovado",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "workspace-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física e vínculo de registro atestados no ambiente",
           "confidence": "unknown"
         },
@@ -3609,10 +3609,10 @@
           "value": null,
           "owner": "Operações / G11",
           "source": "PSR e OAM, recibo de montagem",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "workspace-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física, repositório e revisão montada conferidos",
           "confidence": "unknown"
         },
@@ -3621,10 +3621,10 @@
           "value": null,
           "owner": "Release / G12",
           "source": "GRG e OAM, recibo da implantação",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "workspace-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "commit, versão, digest do artefato e vínculo de ambiente conferidos",
           "confidence": "unknown"
         },
@@ -3633,10 +3633,10 @@
           "value": null,
           "owner": "OAM / G29",
           "source": "PSR e OAM, telemetria autorizada",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "workspace-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "estado e horário observados no escopo da mesma identidade",
           "confidence": "unknown"
         }
@@ -3660,7 +3660,7 @@
       "promotionReady": false,
       "deploymentPolicy": "on-demand",
       "comparison": {
-        "localRefVsDesired": "same",
+        "localRefVsDesired": "different",
         "mountedVsRelease": "unknown"
       }
     },
@@ -3675,13 +3675,13 @@
       "plannedPath": "workspace/app",
       "code": {
         "path": "workspace/app",
-        "tree": "fbddf376ac3da349cd1f978341d781975a5b11db",
+        "tree": "3e7281713bf0929f9e514011a2b3aee46abd1b85",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:workspace/app",
         "confidence": "tracked-tree",
-        "sourceRevision": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
-        "sha256": "7caa148ab63628cf049794c0e013312e21df603f788545a12b7a1aef76ea72df"
+        "sourceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "sha256": "3d9b5f7174f841d00c19dd5209012f4ac752ab3a9c6794eff1fdf1e90ae64d42"
       },
       "desired": {
         "state": "planned",
@@ -3693,13 +3693,13 @@
         "codeTree": null
       },
       "candidate": {
-        "revision": "3ca8afea4030ec4913795654a84a06d48f465344",
-        "tree": "15889aac8edd63ea0a2c1892dede2adf23e817bc",
+        "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "tree": "04d10b7b70caf638bfaf82b24ced915d4279b2c2",
         "localCheckout": null,
         "source": "orbit.git/refs/heads/workspace",
         "state": "git-ref-observed",
         "confidence": "local-only",
-        "sha256": "086044ba07cf5f2aa41356e31b2fe83737f56a8189419fefd83fed641a3fb9e1"
+        "sha256": "f7ee4ce309d6fddf7100e3df3c40e1a927300d1c96ec6e12977c8da389f0431b"
       },
       "facts": {
         "registry": {
@@ -3707,10 +3707,10 @@
           "value": null,
           "owner": "Workspace / G11",
           "source": "Workspace Environment Registry ou CONTROL aprovado",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "workspace",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física e vínculo de registro atestados no ambiente",
           "confidence": "unknown"
         },
@@ -3719,10 +3719,10 @@
           "value": null,
           "owner": "Operações / G11",
           "source": "PSR e OAM, recibo de montagem",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "workspace",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física, repositório e revisão montada conferidos",
           "confidence": "unknown"
         },
@@ -3731,10 +3731,10 @@
           "value": null,
           "owner": "Release / G12",
           "source": "GRG e OAM, recibo da implantação",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "workspace",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "commit, versão, digest do artefato e vínculo de ambiente conferidos",
           "confidence": "unknown"
         },
@@ -3743,10 +3743,10 @@
           "value": null,
           "owner": "OAM / G29",
           "source": "PSR e OAM, telemetria autorizada",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "workspace",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "estado e horário observados no escopo da mesma identidade",
           "confidence": "unknown"
         }
@@ -3770,7 +3770,7 @@
       "promotionReady": false,
       "deploymentPolicy": "approved-only",
       "comparison": {
-        "localRefVsDesired": "same",
+        "localRefVsDesired": "different",
         "mountedVsRelease": "unknown"
       }
     },
@@ -3785,13 +3785,13 @@
       "plannedPath": "forge/app",
       "code": {
         "path": "forge/app",
-        "tree": "ff03b9e5f0900f2b2ed6b8b89ab926e44ffc415b",
+        "tree": "a5b83a8392733561406412114ef22db5e9c7784b",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:forge/app",
         "confidence": "tracked-tree",
-        "sourceRevision": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
-        "sha256": "6e77d7dec7de46cecfee18db6c59e5b64e2f2b480afa34d5f4ecae87860bb4a3"
+        "sourceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "sha256": "c78b6a1ecdf0ed49de2f7b58236b04408599d5b2af19597cdfb566e964d42f2a"
       },
       "desired": {
         "state": "planned",
@@ -3803,13 +3803,13 @@
         "codeTree": null
       },
       "candidate": {
-        "revision": "3ca8afea4030ec4913795654a84a06d48f465344",
-        "tree": "15889aac8edd63ea0a2c1892dede2adf23e817bc",
+        "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "tree": "04d10b7b70caf638bfaf82b24ced915d4279b2c2",
         "localCheckout": null,
         "source": "orbit.git/refs/heads/forge-dev",
         "state": "git-ref-observed",
         "confidence": "local-only",
-        "sha256": "668dc227f058ea8760167e5dcb78aefa25dfcc188e20619d87707c1ce2991cd3"
+        "sha256": "d994623b133f6618ccff177fd88ba41a6a47fd1728e2ee10283b05b3e9a7a9e2"
       },
       "facts": {
         "registry": {
@@ -3817,10 +3817,10 @@
           "value": null,
           "owner": "Workspace / G11",
           "source": "Workspace Environment Registry ou CONTROL aprovado",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "forge-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física e vínculo de registro atestados no ambiente",
           "confidence": "unknown"
         },
@@ -3829,10 +3829,10 @@
           "value": null,
           "owner": "Operações / G11",
           "source": "PSR e OAM, recibo de montagem",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "forge-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física, repositório e revisão montada conferidos",
           "confidence": "unknown"
         },
@@ -3841,10 +3841,10 @@
           "value": null,
           "owner": "Release / G12",
           "source": "GRG e OAM, recibo da implantação",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "forge-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "commit, versão, digest do artefato e vínculo de ambiente conferidos",
           "confidence": "unknown"
         },
@@ -3853,10 +3853,10 @@
           "value": null,
           "owner": "OAM / G29",
           "source": "PSR e OAM, telemetria autorizada",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "forge-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "estado e horário observados no escopo da mesma identidade",
           "confidence": "unknown"
         }
@@ -3880,7 +3880,7 @@
       "promotionReady": false,
       "deploymentPolicy": "on-demand",
       "comparison": {
-        "localRefVsDesired": "same",
+        "localRefVsDesired": "different",
         "mountedVsRelease": "unknown"
       }
     },
@@ -3895,13 +3895,13 @@
       "plannedPath": "forge/app",
       "code": {
         "path": "forge/app",
-        "tree": "ff03b9e5f0900f2b2ed6b8b89ab926e44ffc415b",
+        "tree": "a5b83a8392733561406412114ef22db5e9c7784b",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:forge/app",
         "confidence": "tracked-tree",
-        "sourceRevision": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
-        "sha256": "6e77d7dec7de46cecfee18db6c59e5b64e2f2b480afa34d5f4ecae87860bb4a3"
+        "sourceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "sha256": "c78b6a1ecdf0ed49de2f7b58236b04408599d5b2af19597cdfb566e964d42f2a"
       },
       "desired": {
         "state": "planned",
@@ -3913,13 +3913,13 @@
         "codeTree": null
       },
       "candidate": {
-        "revision": "3ca8afea4030ec4913795654a84a06d48f465344",
-        "tree": "15889aac8edd63ea0a2c1892dede2adf23e817bc",
+        "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "tree": "04d10b7b70caf638bfaf82b24ced915d4279b2c2",
         "localCheckout": null,
         "source": "orbit.git/refs/heads/forge-homolog",
         "state": "git-ref-observed",
         "confidence": "local-only",
-        "sha256": "ca646f4a4862faa9c289d70c4cec760ce75bf23b25622e897b1530fcbfc7d58f"
+        "sha256": "37220b0c8f612147ceabbb4f1ea5871d7b69c07766b87d5605d78229d16530fe"
       },
       "facts": {
         "registry": {
@@ -3927,10 +3927,10 @@
           "value": null,
           "owner": "Workspace / G11",
           "source": "Workspace Environment Registry ou CONTROL aprovado",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "forge-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física e vínculo de registro atestados no ambiente",
           "confidence": "unknown"
         },
@@ -3939,10 +3939,10 @@
           "value": null,
           "owner": "Operações / G11",
           "source": "PSR e OAM, recibo de montagem",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "forge-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física, repositório e revisão montada conferidos",
           "confidence": "unknown"
         },
@@ -3951,10 +3951,10 @@
           "value": null,
           "owner": "Release / G12",
           "source": "GRG e OAM, recibo da implantação",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "forge-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "commit, versão, digest do artefato e vínculo de ambiente conferidos",
           "confidence": "unknown"
         },
@@ -3963,10 +3963,10 @@
           "value": null,
           "owner": "OAM / G29",
           "source": "PSR e OAM, telemetria autorizada",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "forge-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "estado e horário observados no escopo da mesma identidade",
           "confidence": "unknown"
         }
@@ -3990,7 +3990,7 @@
       "promotionReady": false,
       "deploymentPolicy": "on-demand",
       "comparison": {
-        "localRefVsDesired": "same",
+        "localRefVsDesired": "different",
         "mountedVsRelease": "unknown"
       }
     },
@@ -4005,13 +4005,13 @@
       "plannedPath": "forge/app",
       "code": {
         "path": "forge/app",
-        "tree": "ff03b9e5f0900f2b2ed6b8b89ab926e44ffc415b",
+        "tree": "a5b83a8392733561406412114ef22db5e9c7784b",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:forge/app",
         "confidence": "tracked-tree",
-        "sourceRevision": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
-        "sha256": "6e77d7dec7de46cecfee18db6c59e5b64e2f2b480afa34d5f4ecae87860bb4a3"
+        "sourceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "sha256": "c78b6a1ecdf0ed49de2f7b58236b04408599d5b2af19597cdfb566e964d42f2a"
       },
       "desired": {
         "state": "planned",
@@ -4023,13 +4023,13 @@
         "codeTree": null
       },
       "candidate": {
-        "revision": "3ca8afea4030ec4913795654a84a06d48f465344",
-        "tree": "15889aac8edd63ea0a2c1892dede2adf23e817bc",
+        "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "tree": "04d10b7b70caf638bfaf82b24ced915d4279b2c2",
         "localCheckout": null,
         "source": "orbit.git/refs/heads/forge",
         "state": "git-ref-observed",
         "confidence": "local-only",
-        "sha256": "90d197e7f7e3487f1e66132b385f423e3577a2f6f323985f5bd27f0110489bc5"
+        "sha256": "84fffb60ced02f09c6248a79aebdfac0e7c8259a69da48a6c32997a526143c1c"
       },
       "facts": {
         "registry": {
@@ -4037,10 +4037,10 @@
           "value": null,
           "owner": "Workspace / G11",
           "source": "Workspace Environment Registry ou CONTROL aprovado",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "forge",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física e vínculo de registro atestados no ambiente",
           "confidence": "unknown"
         },
@@ -4049,10 +4049,10 @@
           "value": null,
           "owner": "Operações / G11",
           "source": "PSR e OAM, recibo de montagem",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "forge",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física, repositório e revisão montada conferidos",
           "confidence": "unknown"
         },
@@ -4061,10 +4061,10 @@
           "value": null,
           "owner": "Release / G12",
           "source": "GRG e OAM, recibo da implantação",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "forge",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "commit, versão, digest do artefato e vínculo de ambiente conferidos",
           "confidence": "unknown"
         },
@@ -4073,10 +4073,10 @@
           "value": null,
           "owner": "OAM / G29",
           "source": "PSR e OAM, telemetria autorizada",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "forge",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "estado e horário observados no escopo da mesma identidade",
           "confidence": "unknown"
         }
@@ -4100,7 +4100,7 @@
       "promotionReady": false,
       "deploymentPolicy": "approved-only",
       "comparison": {
-        "localRefVsDesired": "same",
+        "localRefVsDesired": "different",
         "mountedVsRelease": "unknown"
       }
     },
@@ -4115,13 +4115,13 @@
       "plannedPath": "packages/orbit-core",
       "code": {
         "path": "packages/orbit-core",
-        "tree": "ee96bfac2b9a70e53ed929010f307be2e1b57e2a",
+        "tree": "452359bd67ce4722f68234c02afb84ca575411dd",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:packages/orbit-core",
         "confidence": "tracked-tree",
-        "sourceRevision": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
-        "sha256": "4bbd02c76a33395a2c2d6e3af8f72e853f228969e45b3d13b5886768eeb3d197"
+        "sourceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "sha256": "5fb00839ed3e8cc072d8939738dddf5e659c68a43933bd9fa2ebd14ae1dee11c"
       },
       "desired": {
         "state": "planned",
@@ -4133,13 +4133,13 @@
         "codeTree": null
       },
       "candidate": {
-        "revision": "3ca8afea4030ec4913795654a84a06d48f465344",
-        "tree": "15889aac8edd63ea0a2c1892dede2adf23e817bc",
+        "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "tree": "04d10b7b70caf638bfaf82b24ced915d4279b2c2",
         "localCheckout": null,
         "source": "orbit.git/refs/heads/core-dev",
         "state": "git-ref-observed",
         "confidence": "local-only",
-        "sha256": "89358f34dd835b4e28b6a270cba9e906971f5360edf6a77d1661c585b75f34ed"
+        "sha256": "6002670c822335f391ec97770e6e0386d8140505a6fc1aca51823eeebbfe7724"
       },
       "facts": {
         "registry": {
@@ -4147,10 +4147,10 @@
           "value": null,
           "owner": "Workspace / G11",
           "source": "Workspace Environment Registry ou CONTROL aprovado",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "core-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física e vínculo de registro atestados no ambiente",
           "confidence": "unknown"
         },
@@ -4159,10 +4159,10 @@
           "value": null,
           "owner": "Operações / G11",
           "source": "PSR e OAM, recibo de montagem",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "core-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física, repositório e revisão montada conferidos",
           "confidence": "unknown"
         }
@@ -4182,7 +4182,7 @@
       "promotionReady": false,
       "deploymentPolicy": "validation-only",
       "comparison": {
-        "localRefVsDesired": "same",
+        "localRefVsDesired": "different",
         "mountedVsRelease": "unknown"
       },
       "validationHost": "dev"
@@ -4198,13 +4198,13 @@
       "plannedPath": "packages/orbit-core",
       "code": {
         "path": "packages/orbit-core",
-        "tree": "ee96bfac2b9a70e53ed929010f307be2e1b57e2a",
+        "tree": "452359bd67ce4722f68234c02afb84ca575411dd",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:packages/orbit-core",
         "confidence": "tracked-tree",
-        "sourceRevision": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
-        "sha256": "4bbd02c76a33395a2c2d6e3af8f72e853f228969e45b3d13b5886768eeb3d197"
+        "sourceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "sha256": "5fb00839ed3e8cc072d8939738dddf5e659c68a43933bd9fa2ebd14ae1dee11c"
       },
       "desired": {
         "state": "planned",
@@ -4216,13 +4216,13 @@
         "codeTree": null
       },
       "candidate": {
-        "revision": "3ca8afea4030ec4913795654a84a06d48f465344",
-        "tree": "15889aac8edd63ea0a2c1892dede2adf23e817bc",
+        "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "tree": "04d10b7b70caf638bfaf82b24ced915d4279b2c2",
         "localCheckout": null,
         "source": "orbit.git/refs/heads/core-homolog",
         "state": "git-ref-observed",
         "confidence": "local-only",
-        "sha256": "21a588e9abc77574dace8628979f6adbb4571b445fa020ad68b18c5251bdde0a"
+        "sha256": "4fc404795a7ad00e55563826e56ff41c6317df39679d1b144a37c91de5436656"
       },
       "facts": {
         "registry": {
@@ -4230,10 +4230,10 @@
           "value": null,
           "owner": "Workspace / G11",
           "source": "Workspace Environment Registry ou CONTROL aprovado",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "core-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física e vínculo de registro atestados no ambiente",
           "confidence": "unknown"
         },
@@ -4242,10 +4242,10 @@
           "value": null,
           "owner": "Operações / G11",
           "source": "PSR e OAM, recibo de montagem",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "core-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física, repositório e revisão montada conferidos",
           "confidence": "unknown"
         }
@@ -4265,7 +4265,7 @@
       "promotionReady": false,
       "deploymentPolicy": "validation-only",
       "comparison": {
-        "localRefVsDesired": "same",
+        "localRefVsDesired": "different",
         "mountedVsRelease": "unknown"
       },
       "validationHost": "dev"
@@ -4281,13 +4281,13 @@
       "plannedPath": "packages/orbit-core",
       "code": {
         "path": "packages/orbit-core",
-        "tree": "ee96bfac2b9a70e53ed929010f307be2e1b57e2a",
+        "tree": "452359bd67ce4722f68234c02afb84ca575411dd",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:packages/orbit-core",
         "confidence": "tracked-tree",
-        "sourceRevision": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
-        "sha256": "4bbd02c76a33395a2c2d6e3af8f72e853f228969e45b3d13b5886768eeb3d197"
+        "sourceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "sha256": "5fb00839ed3e8cc072d8939738dddf5e659c68a43933bd9fa2ebd14ae1dee11c"
       },
       "desired": {
         "state": "planned",
@@ -4299,13 +4299,13 @@
         "codeTree": null
       },
       "candidate": {
-        "revision": "3ca8afea4030ec4913795654a84a06d48f465344",
-        "tree": "15889aac8edd63ea0a2c1892dede2adf23e817bc",
+        "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "tree": "04d10b7b70caf638bfaf82b24ced915d4279b2c2",
         "localCheckout": null,
         "source": "orbit.git/refs/heads/core",
         "state": "git-ref-observed",
         "confidence": "local-only",
-        "sha256": "cfb65b79c1e005c07823d811d99ccde6713516d3fbc0b192460198b4e6fdfa0b"
+        "sha256": "92916d56b0d4deb0ad4ff857d886fbb67dd3b7df3b0847446fd514f9e0f14052"
       },
       "facts": {
         "registry": {
@@ -4313,10 +4313,10 @@
           "value": null,
           "owner": "Workspace / G11",
           "source": "Workspace Environment Registry ou CONTROL aprovado",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "core",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física e vínculo de registro atestados no ambiente",
           "confidence": "unknown"
         },
@@ -4325,10 +4325,10 @@
           "value": null,
           "owner": "Operações / G11",
           "source": "PSR e OAM, recibo de montagem",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "core",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física, repositório e revisão montada conferidos",
           "confidence": "unknown"
         }
@@ -4348,7 +4348,7 @@
       "promotionReady": false,
       "deploymentPolicy": "validation-only",
       "comparison": {
-        "localRefVsDesired": "same",
+        "localRefVsDesired": "different",
         "mountedVsRelease": "unknown"
       },
       "validationHost": "dev"
@@ -4379,10 +4379,10 @@
           "value": null,
           "owner": "Workspace / G11",
           "source": "Workspace Environment Registry ou CONTROL aprovado",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "control-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física e vínculo de registro atestados no ambiente",
           "confidence": "unknown"
         },
@@ -4391,10 +4391,10 @@
           "value": null,
           "owner": "Operações / G11",
           "source": "PSR e OAM, recibo de montagem",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "control-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física, repositório e revisão montada conferidos",
           "confidence": "unknown"
         },
@@ -4403,10 +4403,10 @@
           "value": null,
           "owner": "Release / G12",
           "source": "GRG e OAM, recibo da implantação",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "control-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "commit, versão, digest do artefato e vínculo de ambiente conferidos",
           "confidence": "unknown"
         },
@@ -4415,10 +4415,10 @@
           "value": null,
           "owner": "OAM / G29",
           "source": "PSR e OAM, telemetria autorizada",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "control-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "estado e horário observados no escopo da mesma identidade",
           "confidence": "unknown"
         },
@@ -4427,10 +4427,10 @@
           "value": null,
           "owner": "G11",
           "source": "orbit-control.git/refs/heads/control-dev",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "control-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "Disponibilizar identidade Git e ref local do candidato G02 ao operador.",
           "confidence": "unknown"
         }
@@ -4480,10 +4480,10 @@
           "value": null,
           "owner": "Workspace / G11",
           "source": "Workspace Environment Registry ou CONTROL aprovado",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "control-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física e vínculo de registro atestados no ambiente",
           "confidence": "unknown"
         },
@@ -4492,10 +4492,10 @@
           "value": null,
           "owner": "Operações / G11",
           "source": "PSR e OAM, recibo de montagem",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "control-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física, repositório e revisão montada conferidos",
           "confidence": "unknown"
         },
@@ -4504,10 +4504,10 @@
           "value": null,
           "owner": "Release / G12",
           "source": "GRG e OAM, recibo da implantação",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "control-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "commit, versão, digest do artefato e vínculo de ambiente conferidos",
           "confidence": "unknown"
         },
@@ -4516,10 +4516,10 @@
           "value": null,
           "owner": "OAM / G29",
           "source": "PSR e OAM, telemetria autorizada",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "control-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "estado e horário observados no escopo da mesma identidade",
           "confidence": "unknown"
         },
@@ -4528,10 +4528,10 @@
           "value": null,
           "owner": "G11",
           "source": "orbit-control.git/refs/heads/control-homolog",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "control-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "Disponibilizar identidade Git e ref local do candidato G02 ao operador.",
           "confidence": "unknown"
         }
@@ -4581,10 +4581,10 @@
           "value": null,
           "owner": "Workspace / G11",
           "source": "Workspace Environment Registry ou CONTROL aprovado",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "control",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física e vínculo de registro atestados no ambiente",
           "confidence": "unknown"
         },
@@ -4593,10 +4593,10 @@
           "value": null,
           "owner": "Operações / G11",
           "source": "PSR e OAM, recibo de montagem",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "control",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física, repositório e revisão montada conferidos",
           "confidence": "unknown"
         },
@@ -4605,10 +4605,10 @@
           "value": null,
           "owner": "Release / G12",
           "source": "GRG e OAM, recibo da implantação",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "control",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "commit, versão, digest do artefato e vínculo de ambiente conferidos",
           "confidence": "unknown"
         },
@@ -4617,10 +4617,10 @@
           "value": null,
           "owner": "OAM / G29",
           "source": "PSR e OAM, telemetria autorizada",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "control",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "estado e horário observados no escopo da mesma identidade",
           "confidence": "unknown"
         },
@@ -4629,10 +4629,10 @@
           "value": null,
           "owner": "G11",
           "source": "orbit-control.git/refs/heads/control",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "control",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "Disponibilizar identidade Git e ref local do candidato G02 ao operador.",
           "confidence": "unknown"
         }
@@ -4667,13 +4667,13 @@
       "plannedPath": ".",
       "code": {
         "path": "products/rumo",
-        "tree": "27be7f93f2671823124e8bdce71fa256a9e2db83",
+        "tree": "2c3668e04802ef2c0d4d064a274b5e8c889d135d",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:products/rumo",
         "confidence": "tracked-tree",
-        "sourceRevision": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
-        "sha256": "f559f3713cfd7acb01260cc6eb52b7a4259404163c88efd6689d828d60fef9c9"
+        "sourceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "sha256": "543db22159a9e2ef3997feead4accb4bd316c07068018ce9c3945e934d1c258f"
       },
       "desired": {
         "state": "planned",
@@ -4685,17 +4685,17 @@
         "codeTree": "ab01be845502a74124dda92bc0b721efabcf333d"
       },
       "candidate": {
-        "revision": "f05e9d4ecd3e85eb2fc6373335ed84e15bfa9c93",
-        "tree": "ab01be845502a74124dda92bc0b721efabcf333d",
+        "revision": "66011faa92b03b746d641b7cfedd814bb3b63e08",
+        "tree": "2c3668e04802ef2c0d4d064a274b5e8c889d135d",
         "localCheckout": {
           "path": "trees/rumo-dev",
-          "revision": "f05e9d4ecd3e85eb2fc6373335ed84e15bfa9c93",
+          "revision": "66011faa92b03b746d641b7cfedd814bb3b63e08",
           "scope": "candidate-worktree-head"
         },
         "source": "rumo.git/refs/heads/rumo-dev",
         "state": "git-ref-observed",
         "confidence": "local-only",
-        "sha256": "d2b908359c81aba2b72ef93257117a4b19bc6c72b9ac5e298804d1c41e4c8e2f"
+        "sha256": "20498ccfaf2e5d2942ced44aaf694fbd8091dbaf34cf83c90a648f1d7553998c"
       },
       "facts": {
         "registry": {
@@ -4703,10 +4703,10 @@
           "value": null,
           "owner": "Workspace / G11",
           "source": "Workspace Environment Registry ou CONTROL aprovado",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "rumo-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física e vínculo de registro atestados no ambiente",
           "confidence": "unknown"
         },
@@ -4715,10 +4715,10 @@
           "value": null,
           "owner": "Operações / G11",
           "source": "PSR e OAM, recibo de montagem",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "rumo-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física, repositório e revisão montada conferidos",
           "confidence": "unknown"
         },
@@ -4727,10 +4727,10 @@
           "value": null,
           "owner": "Release / G12",
           "source": "GRG e OAM, recibo da implantação",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "rumo-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "commit, versão, digest do artefato e vínculo de ambiente conferidos",
           "confidence": "unknown"
         },
@@ -4739,10 +4739,10 @@
           "value": null,
           "owner": "OAM / G29",
           "source": "PSR e OAM, telemetria autorizada",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "rumo-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "estado e horário observados no escopo da mesma identidade",
           "confidence": "unknown"
         }
@@ -4762,7 +4762,7 @@
       "promotionReady": false,
       "deploymentPolicy": "on-demand",
       "comparison": {
-        "localRefVsDesired": "same",
+        "localRefVsDesired": "different",
         "mountedVsRelease": "unknown"
       }
     },
@@ -4777,13 +4777,13 @@
       "plannedPath": ".",
       "code": {
         "path": "products/rumo",
-        "tree": "27be7f93f2671823124e8bdce71fa256a9e2db83",
+        "tree": "2c3668e04802ef2c0d4d064a274b5e8c889d135d",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:products/rumo",
         "confidence": "tracked-tree",
-        "sourceRevision": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
-        "sha256": "f559f3713cfd7acb01260cc6eb52b7a4259404163c88efd6689d828d60fef9c9"
+        "sourceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "sha256": "543db22159a9e2ef3997feead4accb4bd316c07068018ce9c3945e934d1c258f"
       },
       "desired": {
         "state": "planned",
@@ -4795,13 +4795,13 @@
         "codeTree": "ab01be845502a74124dda92bc0b721efabcf333d"
       },
       "candidate": {
-        "revision": "f05e9d4ecd3e85eb2fc6373335ed84e15bfa9c93",
-        "tree": "ab01be845502a74124dda92bc0b721efabcf333d",
+        "revision": "66011faa92b03b746d641b7cfedd814bb3b63e08",
+        "tree": "2c3668e04802ef2c0d4d064a274b5e8c889d135d",
         "localCheckout": null,
         "source": "rumo.git/refs/heads/rumo-homolog",
         "state": "git-ref-observed",
         "confidence": "local-only",
-        "sha256": "2cfa4fd226c54e48cc4c0e805456796e3063f054ea1e610b00e3f11025447c9f"
+        "sha256": "c9cc70cabb017ba332cb70152db50af81314026fb024fd9de680f19f851e1e0d"
       },
       "facts": {
         "registry": {
@@ -4809,10 +4809,10 @@
           "value": null,
           "owner": "Workspace / G11",
           "source": "Workspace Environment Registry ou CONTROL aprovado",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "rumo-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física e vínculo de registro atestados no ambiente",
           "confidence": "unknown"
         },
@@ -4821,10 +4821,10 @@
           "value": null,
           "owner": "Operações / G11",
           "source": "PSR e OAM, recibo de montagem",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "rumo-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física, repositório e revisão montada conferidos",
           "confidence": "unknown"
         },
@@ -4833,10 +4833,10 @@
           "value": null,
           "owner": "Release / G12",
           "source": "GRG e OAM, recibo da implantação",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "rumo-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "commit, versão, digest do artefato e vínculo de ambiente conferidos",
           "confidence": "unknown"
         },
@@ -4845,10 +4845,10 @@
           "value": null,
           "owner": "OAM / G29",
           "source": "PSR e OAM, telemetria autorizada",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "rumo-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "estado e horário observados no escopo da mesma identidade",
           "confidence": "unknown"
         }
@@ -4868,7 +4868,7 @@
       "promotionReady": false,
       "deploymentPolicy": "on-demand",
       "comparison": {
-        "localRefVsDesired": "same",
+        "localRefVsDesired": "different",
         "mountedVsRelease": "unknown"
       }
     },
@@ -4883,13 +4883,13 @@
       "plannedPath": ".",
       "code": {
         "path": "products/rumo",
-        "tree": "27be7f93f2671823124e8bdce71fa256a9e2db83",
+        "tree": "2c3668e04802ef2c0d4d064a274b5e8c889d135d",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:products/rumo",
         "confidence": "tracked-tree",
-        "sourceRevision": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
-        "sha256": "f559f3713cfd7acb01260cc6eb52b7a4259404163c88efd6689d828d60fef9c9"
+        "sourceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "sha256": "543db22159a9e2ef3997feead4accb4bd316c07068018ce9c3945e934d1c258f"
       },
       "desired": {
         "state": "planned",
@@ -4901,13 +4901,13 @@
         "codeTree": "ab01be845502a74124dda92bc0b721efabcf333d"
       },
       "candidate": {
-        "revision": "f05e9d4ecd3e85eb2fc6373335ed84e15bfa9c93",
-        "tree": "ab01be845502a74124dda92bc0b721efabcf333d",
+        "revision": "66011faa92b03b746d641b7cfedd814bb3b63e08",
+        "tree": "2c3668e04802ef2c0d4d064a274b5e8c889d135d",
         "localCheckout": null,
         "source": "rumo.git/refs/heads/rumo",
         "state": "git-ref-observed",
         "confidence": "local-only",
-        "sha256": "8f19fe70b92125eeb262c2dca694fe879809885987db1aee723ad64be6f2e3a6"
+        "sha256": "9bd4cd95b6c4444790502dddbbcaa76767c43c09b57ae6945c8fe0e327eb5314"
       },
       "facts": {
         "registry": {
@@ -4915,10 +4915,10 @@
           "value": null,
           "owner": "Workspace / G11",
           "source": "Workspace Environment Registry ou CONTROL aprovado",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "rumo",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física e vínculo de registro atestados no ambiente",
           "confidence": "unknown"
         },
@@ -4927,10 +4927,10 @@
           "value": null,
           "owner": "Operações / G11",
           "source": "PSR e OAM, recibo de montagem",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "rumo",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física, repositório e revisão montada conferidos",
           "confidence": "unknown"
         },
@@ -4939,10 +4939,10 @@
           "value": null,
           "owner": "Release / G12",
           "source": "GRG e OAM, recibo da implantação",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "rumo",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "commit, versão, digest do artefato e vínculo de ambiente conferidos",
           "confidence": "unknown"
         },
@@ -4951,10 +4951,10 @@
           "value": null,
           "owner": "OAM / G29",
           "source": "PSR e OAM, telemetria autorizada",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "rumo",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "estado e horário observados no escopo da mesma identidade",
           "confidence": "unknown"
         }
@@ -4974,7 +4974,7 @@
       "promotionReady": false,
       "deploymentPolicy": "approved-only",
       "comparison": {
-        "localRefVsDesired": "same",
+        "localRefVsDesired": "different",
         "mountedVsRelease": "unknown"
       }
     },
@@ -4989,13 +4989,13 @@
       "plannedPath": ".",
       "code": {
         "path": "products/gastro-oceanica",
-        "tree": "496b05f777b2950be23e23af9f778da310e6286d",
+        "tree": "420f144bec4846add54e17ebf5d92800aab5b559",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:products/gastro-oceanica",
         "confidence": "tracked-tree",
-        "sourceRevision": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
-        "sha256": "b6f99e0b813e4b52a24f692cc0dfaad049b5737afff10b4642c6ab702f34c6f0"
+        "sourceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "sha256": "5a9e7db1f73ad45fe7689dcd691e3635655ac53c0d44d9dd15c202ed45e03860"
       },
       "desired": {
         "state": "planned",
@@ -5007,17 +5007,17 @@
         "codeTree": "a2a5a16185df095f5d999a86678dec8ea15e6475"
       },
       "candidate": {
-        "revision": "96345087510cce4bd0a5bd5c72dd553bf3367ed1",
-        "tree": "a2a5a16185df095f5d999a86678dec8ea15e6475",
+        "revision": "6696598d032d54957f7a8cd6361b355b2306335c",
+        "tree": "420f144bec4846add54e17ebf5d92800aab5b559",
         "localCheckout": {
           "path": "trees/gastro-oceanica-dev",
-          "revision": "96345087510cce4bd0a5bd5c72dd553bf3367ed1",
+          "revision": "6696598d032d54957f7a8cd6361b355b2306335c",
           "scope": "candidate-worktree-head"
         },
         "source": "gastro-oceanica.git/refs/heads/gastro-oceanica-dev",
         "state": "git-ref-observed",
         "confidence": "local-only",
-        "sha256": "ca1ddc1bae768b084409bd1e43aa3da7f63f124061b4953f2f6d88cc0b4fb744"
+        "sha256": "85dba352848623c61f189084700b199d22279c36948b62f978ef307dd3ec0518"
       },
       "facts": {
         "registry": {
@@ -5025,10 +5025,10 @@
           "value": null,
           "owner": "Workspace / G11",
           "source": "Workspace Environment Registry ou CONTROL aprovado",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "gastro-oceanica-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física e vínculo de registro atestados no ambiente",
           "confidence": "unknown"
         },
@@ -5037,10 +5037,10 @@
           "value": null,
           "owner": "Operações / G11",
           "source": "PSR e OAM, recibo de montagem",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "gastro-oceanica-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física, repositório e revisão montada conferidos",
           "confidence": "unknown"
         },
@@ -5049,10 +5049,10 @@
           "value": null,
           "owner": "Release / G12",
           "source": "GRG e OAM, recibo da implantação",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "gastro-oceanica-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "commit, versão, digest do artefato e vínculo de ambiente conferidos",
           "confidence": "unknown"
         },
@@ -5061,10 +5061,10 @@
           "value": null,
           "owner": "OAM / G29",
           "source": "PSR e OAM, telemetria autorizada",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "gastro-oceanica-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "estado e horário observados no escopo da mesma identidade",
           "confidence": "unknown"
         }
@@ -5084,7 +5084,7 @@
       "promotionReady": false,
       "deploymentPolicy": "on-demand",
       "comparison": {
-        "localRefVsDesired": "same",
+        "localRefVsDesired": "different",
         "mountedVsRelease": "unknown"
       }
     },
@@ -5099,13 +5099,13 @@
       "plannedPath": ".",
       "code": {
         "path": "products/gastro-oceanica",
-        "tree": "496b05f777b2950be23e23af9f778da310e6286d",
+        "tree": "420f144bec4846add54e17ebf5d92800aab5b559",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:products/gastro-oceanica",
         "confidence": "tracked-tree",
-        "sourceRevision": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
-        "sha256": "b6f99e0b813e4b52a24f692cc0dfaad049b5737afff10b4642c6ab702f34c6f0"
+        "sourceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "sha256": "5a9e7db1f73ad45fe7689dcd691e3635655ac53c0d44d9dd15c202ed45e03860"
       },
       "desired": {
         "state": "planned",
@@ -5117,13 +5117,13 @@
         "codeTree": "a2a5a16185df095f5d999a86678dec8ea15e6475"
       },
       "candidate": {
-        "revision": "96345087510cce4bd0a5bd5c72dd553bf3367ed1",
-        "tree": "a2a5a16185df095f5d999a86678dec8ea15e6475",
+        "revision": "6696598d032d54957f7a8cd6361b355b2306335c",
+        "tree": "420f144bec4846add54e17ebf5d92800aab5b559",
         "localCheckout": null,
         "source": "gastro-oceanica.git/refs/heads/gastro-oceanica-homolog",
         "state": "git-ref-observed",
         "confidence": "local-only",
-        "sha256": "ac43a4f279d69f6d90c1f0122c035d5285ae7949828d9733d393f24dbf947f6d"
+        "sha256": "77b3bda59cd6ce186463ba808acc092c73be27266f7b75db7438a9f95f0a6d5e"
       },
       "facts": {
         "registry": {
@@ -5131,10 +5131,10 @@
           "value": null,
           "owner": "Workspace / G11",
           "source": "Workspace Environment Registry ou CONTROL aprovado",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "gastro-oceanica-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física e vínculo de registro atestados no ambiente",
           "confidence": "unknown"
         },
@@ -5143,10 +5143,10 @@
           "value": null,
           "owner": "Operações / G11",
           "source": "PSR e OAM, recibo de montagem",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "gastro-oceanica-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física, repositório e revisão montada conferidos",
           "confidence": "unknown"
         },
@@ -5155,10 +5155,10 @@
           "value": null,
           "owner": "Release / G12",
           "source": "GRG e OAM, recibo da implantação",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "gastro-oceanica-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "commit, versão, digest do artefato e vínculo de ambiente conferidos",
           "confidence": "unknown"
         },
@@ -5167,10 +5167,10 @@
           "value": null,
           "owner": "OAM / G29",
           "source": "PSR e OAM, telemetria autorizada",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "gastro-oceanica-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "estado e horário observados no escopo da mesma identidade",
           "confidence": "unknown"
         }
@@ -5190,7 +5190,7 @@
       "promotionReady": false,
       "deploymentPolicy": "on-demand",
       "comparison": {
-        "localRefVsDesired": "same",
+        "localRefVsDesired": "different",
         "mountedVsRelease": "unknown"
       }
     },
@@ -5205,13 +5205,13 @@
       "plannedPath": ".",
       "code": {
         "path": "products/gastro-oceanica",
-        "tree": "496b05f777b2950be23e23af9f778da310e6286d",
+        "tree": "420f144bec4846add54e17ebf5d92800aab5b559",
         "state": "code-observed",
         "scope": "git-head-path",
         "source": "git:HEAD:products/gastro-oceanica",
         "confidence": "tracked-tree",
-        "sourceRevision": "f8efecef5a64fd6c1d29125a961f9e23b481779f",
-        "sha256": "b6f99e0b813e4b52a24f692cc0dfaad049b5737afff10b4642c6ab702f34c6f0"
+        "sourceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "sha256": "5a9e7db1f73ad45fe7689dcd691e3635655ac53c0d44d9dd15c202ed45e03860"
       },
       "desired": {
         "state": "planned",
@@ -5223,13 +5223,13 @@
         "codeTree": "a2a5a16185df095f5d999a86678dec8ea15e6475"
       },
       "candidate": {
-        "revision": "96345087510cce4bd0a5bd5c72dd553bf3367ed1",
-        "tree": "a2a5a16185df095f5d999a86678dec8ea15e6475",
+        "revision": "6696598d032d54957f7a8cd6361b355b2306335c",
+        "tree": "420f144bec4846add54e17ebf5d92800aab5b559",
         "localCheckout": null,
         "source": "gastro-oceanica.git/refs/heads/gastro-oceanica",
         "state": "git-ref-observed",
         "confidence": "local-only",
-        "sha256": "a0fc587eded65354a22f7b5ee1e3dda12984f9250974161ea7cf325c914a100b"
+        "sha256": "4f9075f0189da8e0dc4fa6ce9f011241f669421408affba3c5a821d937035334"
       },
       "facts": {
         "registry": {
@@ -5237,10 +5237,10 @@
           "value": null,
           "owner": "Workspace / G11",
           "source": "Workspace Environment Registry ou CONTROL aprovado",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "gastro-oceanica",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física e vínculo de registro atestados no ambiente",
           "confidence": "unknown"
         },
@@ -5249,10 +5249,10 @@
           "value": null,
           "owner": "Operações / G11",
           "source": "PSR e OAM, recibo de montagem",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "gastro-oceanica",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física, repositório e revisão montada conferidos",
           "confidence": "unknown"
         },
@@ -5261,10 +5261,10 @@
           "value": null,
           "owner": "Release / G12",
           "source": "GRG e OAM, recibo da implantação",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "gastro-oceanica",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "commit, versão, digest do artefato e vínculo de ambiente conferidos",
           "confidence": "unknown"
         },
@@ -5273,10 +5273,10 @@
           "value": null,
           "owner": "OAM / G29",
           "source": "PSR e OAM, telemetria autorizada",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "gastro-oceanica",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "estado e horário observados no escopo da mesma identidade",
           "confidence": "unknown"
         }
@@ -5296,7 +5296,7 @@
       "promotionReady": false,
       "deploymentPolicy": "approved-only",
       "comparison": {
-        "localRefVsDesired": "same",
+        "localRefVsDesired": "different",
         "mountedVsRelease": "unknown"
       }
     },
@@ -5326,10 +5326,10 @@
           "value": null,
           "owner": "Workspace / G11",
           "source": "Workspace Environment Registry ou CONTROL aprovado",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "acm-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física e vínculo de registro atestados no ambiente",
           "confidence": "unknown"
         },
@@ -5338,10 +5338,10 @@
           "value": null,
           "owner": "Operações / G11",
           "source": "PSR e OAM, recibo de montagem",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "acm-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física, repositório e revisão montada conferidos",
           "confidence": "unknown"
         },
@@ -5350,10 +5350,10 @@
           "value": null,
           "owner": "Release / G12",
           "source": "GRG e OAM, recibo da implantação",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "acm-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "commit, versão, digest do artefato e vínculo de ambiente conferidos",
           "confidence": "unknown"
         },
@@ -5362,10 +5362,10 @@
           "value": null,
           "owner": "OAM / G29",
           "source": "PSR e OAM, telemetria autorizada",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "acm-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "estado e horário observados no escopo da mesma identidade",
           "confidence": "unknown"
         },
@@ -5374,10 +5374,10 @@
           "value": null,
           "owner": "CONTROL / G18",
           "source": "orbit-control/services/acm",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "acm-dev",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "Apresentar registro do serviço ACM e contrato versionado independente.",
           "confidence": "unknown"
         }
@@ -5427,10 +5427,10 @@
           "value": null,
           "owner": "Workspace / G11",
           "source": "Workspace Environment Registry ou CONTROL aprovado",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "acm-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física e vínculo de registro atestados no ambiente",
           "confidence": "unknown"
         },
@@ -5439,10 +5439,10 @@
           "value": null,
           "owner": "Operações / G11",
           "source": "PSR e OAM, recibo de montagem",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "acm-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física, repositório e revisão montada conferidos",
           "confidence": "unknown"
         },
@@ -5451,10 +5451,10 @@
           "value": null,
           "owner": "Release / G12",
           "source": "GRG e OAM, recibo da implantação",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "acm-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "commit, versão, digest do artefato e vínculo de ambiente conferidos",
           "confidence": "unknown"
         },
@@ -5463,10 +5463,10 @@
           "value": null,
           "owner": "OAM / G29",
           "source": "PSR e OAM, telemetria autorizada",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "acm-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "estado e horário observados no escopo da mesma identidade",
           "confidence": "unknown"
         },
@@ -5475,10 +5475,10 @@
           "value": null,
           "owner": "CONTROL / G18",
           "source": "orbit-control/services/acm",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "acm-homolog",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "Apresentar registro do serviço ACM e contrato versionado independente.",
           "confidence": "unknown"
         }
@@ -5528,10 +5528,10 @@
           "value": null,
           "owner": "Workspace / G11",
           "source": "Workspace Environment Registry ou CONTROL aprovado",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "acm",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física e vínculo de registro atestados no ambiente",
           "confidence": "unknown"
         },
@@ -5540,10 +5540,10 @@
           "value": null,
           "owner": "Operações / G11",
           "source": "PSR e OAM, recibo de montagem",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "acm",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "identidade física, repositório e revisão montada conferidos",
           "confidence": "unknown"
         },
@@ -5552,10 +5552,10 @@
           "value": null,
           "owner": "Release / G12",
           "source": "GRG e OAM, recibo da implantação",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "acm",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "commit, versão, digest do artefato e vínculo de ambiente conferidos",
           "confidence": "unknown"
         },
@@ -5564,10 +5564,10 @@
           "value": null,
           "owner": "OAM / G29",
           "source": "PSR e OAM, telemetria autorizada",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "acm",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "estado e horário observados no escopo da mesma identidade",
           "confidence": "unknown"
         },
@@ -5576,10 +5576,10 @@
           "value": null,
           "owner": "CONTROL / G18",
           "source": "orbit-control/services/acm",
-          "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+          "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
           "scope": "acm",
           "observedAt": null,
-          "checkedAt": "2026-12-24T22:23:34.000Z",
+          "checkedAt": "2026-12-25T13:38:56.000Z",
           "retry": "Apresentar registro do serviço ACM e contrato versionado independente.",
           "confidence": "unknown"
         }
@@ -5607,16 +5607,16 @@
   "architecture": {
     "source": "tools/orbit/architecture/registry.mjs",
     "schema": "orbit-architecture-registry/1",
-    "canonical": "55e64bd1cc7e628954f82a00037dcc8ca320bbd3358ab95dc27109ab6fb5439a",
+    "canonical": "3da2ae539e2774bff64c6fc0002fe41cb1b0a72d9ff58ac8f355de4c9541bd1f",
     "projection": "workspace/app/apps/web/public/architecture-registry.json",
     "projected": "55e64bd1cc7e628954f82a00037dcc8ca320bbd3358ab95dc27109ab6fb5439a",
-    "aligned": true,
+    "aligned": false,
     "nodes": [
       {
         "id": "core",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": null,
         "dependencies": [],
         "contracts": [
@@ -5649,7 +5649,7 @@
         "id": "ui",
         "module": "@orbit/ui-source",
         "path": "packages/orbit-ui/src",
-        "version": "1.5.1",
+        "version": "1.5.4",
         "owner": null,
         "dependencies": [],
         "contracts": [
@@ -5703,13 +5703,13 @@
           "workspace/app/apps/api/src/main.ts"
         ],
         "diagnostics": "implemented",
-        "sourceHash": "e64bdb7e4f601283ed9c5b2a5496b7343c9c1c81d7095a8dd38b776cb1bd5332"
+        "sourceHash": "8b02f571dd4a444ece432606ce7360dc8dc1bdaa4e5246216ac74d161a833ec8"
       },
       {
         "id": "scaffold",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/scaffold",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "core",
         "dependencies": [
           "knowledge_records"
@@ -5808,7 +5808,7 @@
         "id": "api_supervisor",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/dev-watch-core.mjs",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "infrastructure",
         "dependencies": [],
         "contracts": [
@@ -5849,7 +5849,7 @@
         "id": "plugin_sdk",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/plugins",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "core",
         "dependencies": [],
         "contracts": [
@@ -5891,7 +5891,7 @@
         "id": "cards",
         "module": "@orbit/cards-source",
         "path": "packages/orbit-cards/src/cards.plugin.ts",
-        "version": "1.2.25",
+        "version": "1.2.28",
         "owner": "plugins",
         "dependencies": [],
         "contracts": [
@@ -5928,7 +5928,7 @@
         "id": "workspace_cards",
         "module": "@orbit/cards-source",
         "path": "packages/orbit-cards/src/workspace-cards.plugin.ts",
-        "version": "1.2.25",
+        "version": "1.2.28",
         "owner": "cards",
         "dependencies": [],
         "contracts": [
@@ -5967,7 +5967,7 @@
         "id": "record_cards",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/plugins/record-cards/record-cards.plugin.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "cards",
         "dependencies": [],
         "contracts": [
@@ -5980,7 +5980,7 @@
         "id": "cvm",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/card-versions.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "cards",
         "dependencies": [],
         "contracts": [
@@ -6014,7 +6014,7 @@
         "id": "pce",
         "module": "@orbit/cards-source",
         "path": "packages/orbit-cards/src/card-dependency-graph.ts",
-        "version": "1.2.25",
+        "version": "1.2.28",
         "owner": "cli",
         "dependencies": [
           "card_dependencies",
@@ -6057,7 +6057,7 @@
         "id": "card_dependencies",
         "module": "@orbit/cards-source",
         "path": "packages/orbit-cards/src/cards-dependencies.ts",
-        "version": "1.2.25",
+        "version": "1.2.28",
         "owner": "cards",
         "dependencies": [],
         "contracts": [
@@ -6070,7 +6070,7 @@
         "id": "dependency_snapshot",
         "module": "@orbit/cards-source",
         "path": "packages/orbit-cards/src/cards-dependencies.ts",
-        "version": "1.2.25",
+        "version": "1.2.28",
         "owner": "card_dependencies",
         "dependencies": [
           "card_dependencies"
@@ -6085,7 +6085,7 @@
         "id": "card_succession",
         "module": "@orbit/cards-source",
         "path": "packages/orbit-cards/src/cards-succession.ts",
-        "version": "1.2.25",
+        "version": "1.2.28",
         "owner": "cvm",
         "dependencies": [],
         "contracts": [
@@ -6098,7 +6098,7 @@
         "id": "pcr",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/project-registry.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "ce",
         "dependencies": [],
         "contracts": [
@@ -6117,7 +6117,7 @@
         "id": "ce",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/context-builder.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "orchestrator",
         "dependencies": [],
         "contracts": [
@@ -6137,7 +6137,7 @@
         "id": "cc",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/context-compiler.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "ce",
         "dependencies": [
           "manifest"
@@ -6154,7 +6154,7 @@
         "id": "memory",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/application/operational-memory.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "ce",
         "dependencies": [
           "manifest",
@@ -6173,7 +6173,7 @@
         "id": "context_retention",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/context-retention.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "ce",
         "dependencies": [],
         "contracts": [
@@ -6188,7 +6188,7 @@
         "id": "discovery_journal",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/discovery-journal-host.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "ce",
         "dependencies": [
           "manifest",
@@ -6210,7 +6210,7 @@
         "id": "discovery_review",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "ce",
         "dependencies": [
           "discovery_journal"
@@ -6233,7 +6233,7 @@
         "id": "historical_manifest",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/sql/migrations/160_context_manifests.sql",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "memory",
         "dependencies": [],
         "contracts": [
@@ -6246,7 +6246,7 @@
         "id": "lexical",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/application/knowledge-retrieval.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "hybrid",
         "dependencies": [],
         "contracts": [
@@ -6264,7 +6264,7 @@
         "id": "semantic",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "hybrid",
         "dependencies": [
           "context_retention"
@@ -6289,7 +6289,7 @@
         "id": "hybrid",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/application/knowledge-retrieval.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "ce",
         "dependencies": [],
         "contracts": [
@@ -6305,7 +6305,7 @@
         "id": "versioned",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/knowledge-record-host.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "hybrid",
         "dependencies": [],
         "contracts": [
@@ -6324,7 +6324,7 @@
         "id": "graph",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/knowledge-graph.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "hybrid",
         "dependencies": [
           "context_graph"
@@ -6341,7 +6341,7 @@
         "id": "context_graph",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/knowledge-host.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "graph",
         "dependencies": [],
         "contracts": [
@@ -6357,7 +6357,7 @@
         "id": "knowledge_impact",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/knowledge-graph.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "context_graph",
         "dependencies": [],
         "contracts": [
@@ -6370,7 +6370,7 @@
         "id": "index",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/application/knowledge-retrieval.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "oke",
         "dependencies": [],
         "contracts": [
@@ -6383,7 +6383,7 @@
         "id": "manifest",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/context-manifest.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "ce",
         "dependencies": [],
         "contracts": [
@@ -6396,7 +6396,7 @@
         "id": "bridge",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/context-bridge.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "ce",
         "dependencies": [],
         "contracts": [
@@ -6414,7 +6414,7 @@
         "id": "mcp",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/codex-context-bridge.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "bridge",
         "dependencies": [],
         "contracts": [
@@ -6427,7 +6427,7 @@
         "id": "agent_registry",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/project-registry.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "orchestrator",
         "dependencies": [],
         "contracts": [
@@ -6440,7 +6440,7 @@
         "id": "arp",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/agent-resolution.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "orchestrator",
         "dependencies": [
           "knowledge_record_host"
@@ -6457,7 +6457,7 @@
         "id": "router",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/model-router.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "orchestrator",
         "dependencies": [],
         "contracts": [
@@ -6470,7 +6470,7 @@
         "id": "budget",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/token-budget.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "orchestrator",
         "dependencies": [],
         "contracts": [
@@ -6485,7 +6485,7 @@
         "id": "compactor",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/application/context-compactor.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "cc",
         "dependencies": [],
         "contracts": [
@@ -6501,7 +6501,7 @@
         "id": "orchestrator",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/execution.service.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "forge",
         "dependencies": [],
         "contracts": [
@@ -6573,7 +6573,7 @@
         "id": "delivery",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/application/delivery-run.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "forge",
         "dependencies": [],
         "contracts": [
@@ -6610,7 +6610,7 @@
         "id": "tools",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "orchestrator",
         "dependencies": [],
         "contracts": [
@@ -6672,7 +6672,7 @@
         "id": "gate",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/git/integration-gate.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "forge",
         "dependencies": [
           "pce",
@@ -6689,7 +6689,7 @@
         "id": "git",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/git/git.plugin.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "cli",
         "dependencies": [],
         "contracts": [
@@ -6698,7 +6698,7 @@
           "tools/orbit/integration-gate.mjs"
         ],
         "diagnostics": "implemented",
-        "sourceHash": "596d68a27b5d4a7e59a32121a306e3534156e3a53736feb818b12dceea302b8a"
+        "sourceHash": "2400888142a7385e2f6be2f0b3502a7a4a266a36f51262025f8c5bb6b5f68558"
       },
       {
         "id": "kr",
@@ -6731,7 +6731,7 @@
         "id": "knowledge_record_host",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/knowledge-record-host.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "ce",
         "dependencies": [
           "knowledge_records"
@@ -6819,7 +6819,7 @@
         "id": "google_calendar",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/calendar/google-calendar.plugin.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "plugins",
         "dependencies": [],
         "contracts": [
@@ -6832,7 +6832,7 @@
         "id": "google_authorization",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/google/credentials.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "plugins",
         "dependencies": [],
         "contracts": [
@@ -6845,7 +6845,7 @@
         "id": "microsoft_graph",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/calendar/microsoft-graph.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "plugins",
         "dependencies": [],
         "contracts": [
@@ -6858,7 +6858,7 @@
         "id": "dropbox",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/dropbox/dropbox.client.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "plugins",
         "dependencies": [],
         "contracts": [
@@ -6873,7 +6873,7 @@
         "id": "github",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/github/github.client.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "plugins",
         "dependencies": [],
         "contracts": [
@@ -6888,7 +6888,7 @@
         "id": "gmail",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/mail/connection-client.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "plugins",
         "dependencies": [],
         "contracts": [
@@ -6901,7 +6901,7 @@
         "id": "outlook_mail",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/mail/connection-client.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "plugins",
         "dependencies": [],
         "contracts": [
@@ -6914,7 +6914,7 @@
         "id": "webhooks",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/application/webhook-delivery.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "plugins",
         "dependencies": [],
         "contracts": [
@@ -6929,7 +6929,7 @@
         "id": "google_drive",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/google/drive-backup.plugin.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "plugins",
         "dependencies": [],
         "contracts": [
@@ -6942,7 +6942,7 @@
         "id": "github_actions",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/git/pipeline.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "git",
         "dependencies": [],
         "contracts": [
@@ -6955,7 +6955,7 @@
         "id": "gitlab_ci",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/git/pipeline.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "git",
         "dependencies": [],
         "contracts": [
@@ -6968,7 +6968,7 @@
         "id": "bamboo",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/git/pipeline.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "git",
         "dependencies": [],
         "contracts": [
@@ -6981,7 +6981,7 @@
         "id": "alexa_certificate",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/alexa-orbit/security.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "plugins",
         "dependencies": [],
         "contracts": [
@@ -7020,7 +7020,7 @@
         "id": "embedding_local",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/plugins/ai/embeddings.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "semantic",
         "dependencies": [],
         "contracts": [
@@ -7033,7 +7033,7 @@
         "id": "embedding_openai",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/plugins/ai/embeddings.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "semantic",
         "dependencies": [],
         "contracts": [
@@ -7046,7 +7046,7 @@
         "id": "forge_gateway",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/forge-run-service-client.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "forge",
         "dependencies": [],
         "contracts": [
@@ -7059,7 +7059,7 @@
         "id": "workspace_gateway",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/forge-run-service-client.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "workspace",
         "dependencies": [],
         "contracts": [
@@ -7072,7 +7072,7 @@
         "id": "cloudflare_ready",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/cloudflare-tunnel/cloudflared-adapter.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "plugins",
         "dependencies": [],
         "contracts": [
@@ -7087,7 +7087,7 @@
         "id": "workspace_remote_runs",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/workspace-run-repository.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "telemetry",
         "dependencies": [],
         "contracts": [
@@ -7107,7 +7107,7 @@
           "workspace/app/apps/api/src/workspace-native-observability.ts"
         ],
         "diagnostics": "partial",
-        "sourceHash": "e325be02e7818994032af9357676e22f695b0384fe667440d51de0a1129c2401"
+        "sourceHash": "45186f946755d003e813d97088e3a47a2d58825bf5c8c1d9564eeec445386505"
       },
       {
         "id": "rumo_native_runs",
@@ -7158,7 +7158,7 @@
         "id": "dashboard",
         "module": "@orbit/ui-source",
         "path": "packages/orbit-ui/src/components/product-operations-panel.tsx",
-        "version": "1.5.1",
+        "version": "1.5.4",
         "owner": "oam",
         "dependencies": [],
         "contracts": [
@@ -7200,7 +7200,7 @@
         "id": "trello",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/plugins/trello",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "plugins",
         "dependencies": [
           "cards",
@@ -7290,7 +7290,7 @@
           "workspace/app/apps/api/src/main.ts"
         ],
         "diagnostics": "implemented",
-        "sourceHash": "e64bdb7e4f601283ed9c5b2a5496b7343c9c1c81d7095a8dd38b776cb1bd5332"
+        "sourceHash": "8b02f571dd4a444ece432606ce7360dc8dc1bdaa4e5246216ac74d161a833ec8"
       },
       {
         "id": "use_cases",
@@ -7388,7 +7388,7 @@
         "id": "ports",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/plugins/contract.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "core",
         "dependencies": [],
         "contracts": [
@@ -7479,7 +7479,7 @@
         "id": "infrastructure",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/db.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "forge",
         "dependencies": [],
         "contracts": [
@@ -7523,7 +7523,7 @@
         "id": "manual",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/agent-resolution.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "arp",
         "dependencies": [],
         "contracts": [
@@ -7536,7 +7536,7 @@
         "id": "deterministic",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/agent-resolution-policy.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "arp",
         "dependencies": [],
         "contracts": [
@@ -7549,7 +7549,7 @@
         "id": "semantic_suggestion",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/plugins/ai/agent-suggestion.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "arp",
         "dependencies": [],
         "contracts": [
@@ -7562,7 +7562,7 @@
         "id": "prior_agent",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/execution.service.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "arp",
         "dependencies": [],
         "contracts": [
@@ -7575,7 +7575,7 @@
         "id": "default_agent",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/agent-resolution-policy.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "arp",
         "dependencies": [],
         "contracts": [
@@ -7588,7 +7588,7 @@
         "id": "agent_authorization",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/agent-resolution.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "arp",
         "dependencies": [],
         "contracts": [
@@ -7601,7 +7601,7 @@
         "id": "fallback",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/execution-recovery.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "arp",
         "dependencies": [],
         "contracts": [
@@ -7627,7 +7627,7 @@
         "id": "controlled_recovery",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/execution/execution-recovery.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "orchestrator",
         "dependencies": [],
         "contracts": [
@@ -7644,7 +7644,7 @@
         "id": "acceptance",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/card-versions.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "cvm",
         "dependencies": [],
         "contracts": [
@@ -7683,7 +7683,7 @@
         "id": "core_events",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/plugins/contract.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "plugin_sdk",
         "dependencies": [],
         "contracts": [
@@ -7739,7 +7739,7 @@
           "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx"
         ],
         "diagnostics": "partial",
-        "sourceHash": "f31707a68a2bfb9101052e8856b5fa4ab14a885928bc6d22b062ede7460318b4"
+        "sourceHash": "bd76a2bf0e9c0196af0a034e1369c27935f41056616787693ef4a8806fbfcac7"
       },
       {
         "id": "operational_view",
@@ -7760,7 +7760,7 @@
         "id": "vault",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/plugins/vault/vault.plugin.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "plugins",
         "dependencies": [],
         "contracts": [
@@ -7777,7 +7777,7 @@
         "id": "settings",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/plugins/settings.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "plugins",
         "dependencies": [],
         "contracts": [
@@ -7793,7 +7793,7 @@
         "id": "notifications",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/application/notification-delivery.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "plugins",
         "dependencies": [],
         "contracts": [
@@ -7822,7 +7822,7 @@
         "id": "rumo_calendar",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/calendar/calendar.service.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "rumo",
         "dependencies": [],
         "contracts": [
@@ -7835,7 +7835,7 @@
         "id": "rumo_notebooks",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/plugins/notebooks.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "rumo",
         "dependencies": [],
         "contracts": [
@@ -7848,7 +7848,7 @@
         "id": "rumo_planner",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/planner/planner.plugin.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "rumo",
         "dependencies": [],
         "contracts": [
@@ -7996,7 +7996,7 @@
         "id": "olx_https",
         "module": "@orbit/core-source",
         "path": "packages/orbit-core/src/plugins/external-project-spider/secure-web-request.ts",
-        "version": "1.19.325",
+        "version": "1.19.337",
         "owner": "olx_worker",
         "dependencies": [],
         "contracts": [
@@ -8126,6 +8126,7 @@
         "packages/orbit-core/src/plugins/integration-observation.ts",
         "packages/orbit-core/src/ports/webhook-delivery.ts",
         "packages/orbit-observability/src/integration-observation-collector.ts",
+        "packages/orbit-ui/src/lib/api-contract.ts",
         "tools/orbit/catalog.mjs",
         "tools/orbit/integration-gate.mjs",
         "tools/orbit/verify.mjs"
@@ -8166,11 +8167,38 @@
   },
   "issues": [
     {
+      "path": "workspace-dev.branch",
+      "reason": "candidate-ref-diverged",
+      "evidence": {
+        "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
+        "observed": "80f89e58e6a95f856bc7bc09d9a538c147f26b24"
+      },
+      "action": "report-only"
+    },
+    {
+      "path": "workspace-homolog.branch",
+      "reason": "candidate-ref-diverged",
+      "evidence": {
+        "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
+        "observed": "80f89e58e6a95f856bc7bc09d9a538c147f26b24"
+      },
+      "action": "report-only"
+    },
+    {
       "path": "workspace-homolog.localCheckout",
       "reason": "candidate-checkout-unobserved",
       "evidence": {
         "ref": "orbit.git/refs/heads/workspace-homolog",
         "scope": "local-git-only"
+      },
+      "action": "report-only"
+    },
+    {
+      "path": "workspace.branch",
+      "reason": "candidate-ref-diverged",
+      "evidence": {
+        "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
+        "observed": "80f89e58e6a95f856bc7bc09d9a538c147f26b24"
       },
       "action": "report-only"
     },
@@ -8184,11 +8212,29 @@
       "action": "report-only"
     },
     {
+      "path": "forge-dev.branch",
+      "reason": "candidate-ref-diverged",
+      "evidence": {
+        "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
+        "observed": "80f89e58e6a95f856bc7bc09d9a538c147f26b24"
+      },
+      "action": "report-only"
+    },
+    {
       "path": "forge-dev.localCheckout",
       "reason": "candidate-checkout-unobserved",
       "evidence": {
         "ref": "orbit.git/refs/heads/forge-dev",
         "scope": "local-git-only"
+      },
+      "action": "report-only"
+    },
+    {
+      "path": "forge-homolog.branch",
+      "reason": "candidate-ref-diverged",
+      "evidence": {
+        "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
+        "observed": "80f89e58e6a95f856bc7bc09d9a538c147f26b24"
       },
       "action": "report-only"
     },
@@ -8202,11 +8248,29 @@
       "action": "report-only"
     },
     {
+      "path": "forge.branch",
+      "reason": "candidate-ref-diverged",
+      "evidence": {
+        "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
+        "observed": "80f89e58e6a95f856bc7bc09d9a538c147f26b24"
+      },
+      "action": "report-only"
+    },
+    {
       "path": "forge.localCheckout",
       "reason": "candidate-checkout-unobserved",
       "evidence": {
         "ref": "orbit.git/refs/heads/forge",
         "scope": "local-git-only"
+      },
+      "action": "report-only"
+    },
+    {
+      "path": "core-dev.branch",
+      "reason": "candidate-ref-diverged",
+      "evidence": {
+        "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
+        "observed": "80f89e58e6a95f856bc7bc09d9a538c147f26b24"
       },
       "action": "report-only"
     },
@@ -8220,11 +8284,29 @@
       "action": "report-only"
     },
     {
+      "path": "core-homolog.branch",
+      "reason": "candidate-ref-diverged",
+      "evidence": {
+        "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
+        "observed": "80f89e58e6a95f856bc7bc09d9a538c147f26b24"
+      },
+      "action": "report-only"
+    },
+    {
       "path": "core-homolog.localCheckout",
       "reason": "candidate-checkout-unobserved",
       "evidence": {
         "ref": "orbit.git/refs/heads/core-homolog",
         "scope": "local-git-only"
+      },
+      "action": "report-only"
+    },
+    {
+      "path": "core.branch",
+      "reason": "candidate-ref-diverged",
+      "evidence": {
+        "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
+        "observed": "80f89e58e6a95f856bc7bc09d9a538c147f26b24"
       },
       "action": "report-only"
     },
@@ -8238,11 +8320,47 @@
       "action": "report-only"
     },
     {
+      "path": "rumo-dev.branch",
+      "reason": "candidate-ref-diverged",
+      "evidence": {
+        "planned": "f05e9d4ecd3e85eb2fc6373335ed84e15bfa9c93",
+        "observed": "66011faa92b03b746d641b7cfedd814bb3b63e08"
+      },
+      "action": "report-only"
+    },
+    {
+      "path": "rumo-dev.tree",
+      "reason": "split-tree-diverged",
+      "evidence": {
+        "extracted": "ab01be845502a74124dda92bc0b721efabcf333d",
+        "observed": "2c3668e04802ef2c0d4d064a274b5e8c889d135d"
+      },
+      "action": "report-only"
+    },
+    {
       "path": "rumo-dev.source",
       "reason": "extraction-source-changed",
       "evidence": {
         "extracted": "ab01be845502a74124dda92bc0b721efabcf333d",
-        "current": "27be7f93f2671823124e8bdce71fa256a9e2db83"
+        "current": "2c3668e04802ef2c0d4d064a274b5e8c889d135d"
+      },
+      "action": "report-only"
+    },
+    {
+      "path": "rumo-homolog.branch",
+      "reason": "candidate-ref-diverged",
+      "evidence": {
+        "planned": "f05e9d4ecd3e85eb2fc6373335ed84e15bfa9c93",
+        "observed": "66011faa92b03b746d641b7cfedd814bb3b63e08"
+      },
+      "action": "report-only"
+    },
+    {
+      "path": "rumo-homolog.tree",
+      "reason": "split-tree-diverged",
+      "evidence": {
+        "extracted": "ab01be845502a74124dda92bc0b721efabcf333d",
+        "observed": "2c3668e04802ef2c0d4d064a274b5e8c889d135d"
       },
       "action": "report-only"
     },
@@ -8260,7 +8378,25 @@
       "reason": "extraction-source-changed",
       "evidence": {
         "extracted": "ab01be845502a74124dda92bc0b721efabcf333d",
-        "current": "27be7f93f2671823124e8bdce71fa256a9e2db83"
+        "current": "2c3668e04802ef2c0d4d064a274b5e8c889d135d"
+      },
+      "action": "report-only"
+    },
+    {
+      "path": "rumo.branch",
+      "reason": "candidate-ref-diverged",
+      "evidence": {
+        "planned": "f05e9d4ecd3e85eb2fc6373335ed84e15bfa9c93",
+        "observed": "66011faa92b03b746d641b7cfedd814bb3b63e08"
+      },
+      "action": "report-only"
+    },
+    {
+      "path": "rumo.tree",
+      "reason": "split-tree-diverged",
+      "evidence": {
+        "extracted": "ab01be845502a74124dda92bc0b721efabcf333d",
+        "observed": "2c3668e04802ef2c0d4d064a274b5e8c889d135d"
       },
       "action": "report-only"
     },
@@ -8278,7 +8414,25 @@
       "reason": "extraction-source-changed",
       "evidence": {
         "extracted": "ab01be845502a74124dda92bc0b721efabcf333d",
-        "current": "27be7f93f2671823124e8bdce71fa256a9e2db83"
+        "current": "2c3668e04802ef2c0d4d064a274b5e8c889d135d"
+      },
+      "action": "report-only"
+    },
+    {
+      "path": "gastro-oceanica-dev.branch",
+      "reason": "candidate-ref-diverged",
+      "evidence": {
+        "planned": "96345087510cce4bd0a5bd5c72dd553bf3367ed1",
+        "observed": "6696598d032d54957f7a8cd6361b355b2306335c"
+      },
+      "action": "report-only"
+    },
+    {
+      "path": "gastro-oceanica-dev.tree",
+      "reason": "split-tree-diverged",
+      "evidence": {
+        "extracted": "a2a5a16185df095f5d999a86678dec8ea15e6475",
+        "observed": "420f144bec4846add54e17ebf5d92800aab5b559"
       },
       "action": "report-only"
     },
@@ -8287,7 +8441,25 @@
       "reason": "extraction-source-changed",
       "evidence": {
         "extracted": "a2a5a16185df095f5d999a86678dec8ea15e6475",
-        "current": "496b05f777b2950be23e23af9f778da310e6286d"
+        "current": "420f144bec4846add54e17ebf5d92800aab5b559"
+      },
+      "action": "report-only"
+    },
+    {
+      "path": "gastro-oceanica-homolog.branch",
+      "reason": "candidate-ref-diverged",
+      "evidence": {
+        "planned": "96345087510cce4bd0a5bd5c72dd553bf3367ed1",
+        "observed": "6696598d032d54957f7a8cd6361b355b2306335c"
+      },
+      "action": "report-only"
+    },
+    {
+      "path": "gastro-oceanica-homolog.tree",
+      "reason": "split-tree-diverged",
+      "evidence": {
+        "extracted": "a2a5a16185df095f5d999a86678dec8ea15e6475",
+        "observed": "420f144bec4846add54e17ebf5d92800aab5b559"
       },
       "action": "report-only"
     },
@@ -8305,7 +8477,25 @@
       "reason": "extraction-source-changed",
       "evidence": {
         "extracted": "a2a5a16185df095f5d999a86678dec8ea15e6475",
-        "current": "496b05f777b2950be23e23af9f778da310e6286d"
+        "current": "420f144bec4846add54e17ebf5d92800aab5b559"
+      },
+      "action": "report-only"
+    },
+    {
+      "path": "gastro-oceanica.branch",
+      "reason": "candidate-ref-diverged",
+      "evidence": {
+        "planned": "96345087510cce4bd0a5bd5c72dd553bf3367ed1",
+        "observed": "6696598d032d54957f7a8cd6361b355b2306335c"
+      },
+      "action": "report-only"
+    },
+    {
+      "path": "gastro-oceanica.tree",
+      "reason": "split-tree-diverged",
+      "evidence": {
+        "extracted": "a2a5a16185df095f5d999a86678dec8ea15e6475",
+        "observed": "420f144bec4846add54e17ebf5d92800aab5b559"
       },
       "action": "report-only"
     },
@@ -8323,9 +8513,18 @@
       "reason": "extraction-source-changed",
       "evidence": {
         "extracted": "a2a5a16185df095f5d999a86678dec8ea15e6475",
-        "current": "496b05f777b2950be23e23af9f778da310e6286d"
+        "current": "420f144bec4846add54e17ebf5d92800aab5b559"
       },
       "action": "report-only"
+    },
+    {
+      "path": "workspace/app/apps/web/public/architecture-registry.json",
+      "action": "regenerate-projection-after-review",
+      "reason": "architecture-version-drift",
+      "evidence": {
+        "from": "55e64bd1cc7e628954f82a00037dcc8ca320bbd3358ab95dc27109ab6fb5439a",
+        "to": "3da2ae539e2774bff64c6fc0002fe41cb1b0a72d9ff58ac8f355de4c9541bd1f"
+      }
     },
     {
       "path": "packages/orbit-core/scaffold/product-manifest.json",
@@ -8358,6 +8557,12 @@
       "evidence": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/94a012e658e768df2887bb6c06038fd438dd414f4baf5de1505ef77c54d397f8.json"
     },
     {
+      "path": "packages/orbit-ui/src/lib/api-contract.ts",
+      "action": "review-source",
+      "reason": "stale-knowledge",
+      "evidence": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/94a012e658e768df2887bb6c06038fd438dd414f4baf5de1505ef77c54d397f8.json"
+    },
+    {
       "path": "tools/orbit/catalog.mjs",
       "action": "review-source",
       "reason": "stale-knowledge",
@@ -8376,107 +8581,38 @@
       "evidence": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/94a012e658e768df2887bb6c06038fd438dd414f4baf5de1505ef77c54d397f8.json"
     }
   ],
-  "baseline": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+  "baseline": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
   "provenance": {
-    "revision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
-    "checkedAt": "2026-12-24T22:23:34.000Z",
+    "revision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+    "checkedAt": "2026-12-25T13:38:56.000Z",
     "timezone": "UTC",
     "clock": "git-commit-cut",
     "commitTimeIsNotLiveObservation": true
   },
-  "fingerprint": "46f75926c0e76e3886362f5550b52d560f91c218a5680804d74b0e668525ce37",
+  "fingerprint": "e9b3922e48b9023c1da5e4bd10bcbe485a4ef8baa3d44f5398788f9d7e6a68e9",
   "cache": {
-    "reused": [
+    "reused": [],
+    "rescanned": [
       "dev",
       "prod",
       "gastro-oceanica",
       "rumo"
-    ],
-    "rescanned": []
+    ]
   },
-  "delta": {
-    "orbit.workspace.json": "reused",
-    "environment-catalog.json": "reused",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_EVIDENCE.json": "reused",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G03_EVIDENCE.json": "reused",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P15_EVIDENCE.json": "reused",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G01_EVIDENCE.json": "reused",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_EVIDENCE.json": "reused",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_EVIDENCE.json": "reused",
-    "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json": "reused",
-    "toolchain": "reused",
-    "packages/orbit-core": "reused",
-    "packages/orbit-ui": "reused",
-    "packages/orbit-cards": "reused",
-    "packages/orbit-observability": "reused",
-    "packages/orbit-prompts": "reused",
-    "forge/app/package.json": "reused",
-    "forge/app/head-tree": "reused",
-    "forge/app/contract": "reused",
-    "forge/app/sources": "reused",
-    "forge/app/contracts": "reused",
-    "workspace/app/package.json": "reused",
-    "workspace/app/head-tree": "reused",
-    "workspace/app/contract": "reused",
-    "workspace/app/sources": "reused",
-    "workspace/app/contracts": "reused",
-    "products/gastro-oceanica/app/package.json": "reused",
-    "products/gastro-oceanica/app/head-tree": "reused",
-    "products/gastro-oceanica/app/contract": "reused",
-    "products/gastro-oceanica/app/sources": "reused",
-    "products/gastro-oceanica/app/contracts": "reused",
-    "products/rumo/app/package.json": "reused",
-    "products/rumo/app/head-tree": "reused",
-    "products/rumo/app/contract": "reused",
-    "products/rumo/app/sources": "reused",
-    "products/rumo/app/contracts": "reused",
-    "workspace/app/apps/web/public/architecture-registry.json": "reused",
-    "tools/orbit/architecture/registry.mjs": "reused",
-    "tools/orbit/architecture/component-metadata.mjs": "reused",
-    "architecture/canonical": "reused",
-    "knowledge/shared/architecture-registry-and-scaffold": "reused",
-    "Data Doc/GOAL_001_PROJECT_STATE_OBSERVED.json": "reused",
-    "forge/app/apps/api/src/plugins/ai/codex-provider.ts": "reused",
-    "target/workspace-dev": "reused",
-    "target/workspace-homolog": "reused",
-    "target/workspace": "reused",
-    "target/forge-dev": "reused",
-    "target/forge-homolog": "reused",
-    "target/forge": "reused",
-    "target/core-dev": "reused",
-    "target/core-homolog": "reused",
-    "target/core": "reused",
-    "target/control-dev": "reused",
-    "target/control-homolog": "reused",
-    "target/control": "reused",
-    "target/rumo-dev": "reused",
-    "target/rumo-homolog": "reused",
-    "target/rumo": "reused",
-    "target/gastro-oceanica-dev": "reused",
-    "target/gastro-oceanica-homolog": "reused",
-    "target/gastro-oceanica": "reused",
-    "target/acm-dev": "reused",
-    "target/acm-homolog": "reused",
-    "target/acm": "reused",
-    "architecture/modules": "reused",
-    "components": "reused",
-    "registry/applications": "reused",
-    "PSR/historical": "reused",
-    "plan/targets": "reused"
-  },
+  "delta": null,
   "environmentDiff": {
     "workspace": {
       "dev": {
         "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
-        "git": "3ca8afea4030ec4913795654a84a06d48f465344",
-        "checkout": "3ca8afea4030ec4913795654a84a06d48f465344",
+        "git": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+        "checkout": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
         "mounted": null,
         "deployed": null,
         "authority": false
       },
       "homolog": {
         "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
-        "git": "3ca8afea4030ec4913795654a84a06d48f465344",
+        "git": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
         "checkout": null,
         "mounted": null,
         "deployed": null,
@@ -8484,7 +8620,7 @@
       },
       "prod": {
         "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
-        "git": "3ca8afea4030ec4913795654a84a06d48f465344",
+        "git": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
         "checkout": null,
         "mounted": null,
         "deployed": null,
@@ -8494,7 +8630,7 @@
     "forge": {
       "dev": {
         "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
-        "git": "3ca8afea4030ec4913795654a84a06d48f465344",
+        "git": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
         "checkout": null,
         "mounted": null,
         "deployed": null,
@@ -8502,7 +8638,7 @@
       },
       "homolog": {
         "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
-        "git": "3ca8afea4030ec4913795654a84a06d48f465344",
+        "git": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
         "checkout": null,
         "mounted": null,
         "deployed": null,
@@ -8510,7 +8646,7 @@
       },
       "prod": {
         "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
-        "git": "3ca8afea4030ec4913795654a84a06d48f465344",
+        "git": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
         "checkout": null,
         "mounted": null,
         "deployed": null,
@@ -8520,7 +8656,7 @@
     "core": {
       "dev": {
         "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
-        "git": "3ca8afea4030ec4913795654a84a06d48f465344",
+        "git": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
         "checkout": null,
         "mounted": null,
         "deployed": null,
@@ -8528,7 +8664,7 @@
       },
       "homolog": {
         "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
-        "git": "3ca8afea4030ec4913795654a84a06d48f465344",
+        "git": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
         "checkout": null,
         "mounted": null,
         "deployed": null,
@@ -8536,7 +8672,7 @@
       },
       "prod": {
         "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
-        "git": "3ca8afea4030ec4913795654a84a06d48f465344",
+        "git": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
         "checkout": null,
         "mounted": null,
         "deployed": null,
@@ -8572,15 +8708,15 @@
     "rumo": {
       "dev": {
         "planned": "f05e9d4ecd3e85eb2fc6373335ed84e15bfa9c93",
-        "git": "f05e9d4ecd3e85eb2fc6373335ed84e15bfa9c93",
-        "checkout": "f05e9d4ecd3e85eb2fc6373335ed84e15bfa9c93",
+        "git": "66011faa92b03b746d641b7cfedd814bb3b63e08",
+        "checkout": "66011faa92b03b746d641b7cfedd814bb3b63e08",
         "mounted": null,
         "deployed": null,
         "authority": false
       },
       "homolog": {
         "planned": "f05e9d4ecd3e85eb2fc6373335ed84e15bfa9c93",
-        "git": "f05e9d4ecd3e85eb2fc6373335ed84e15bfa9c93",
+        "git": "66011faa92b03b746d641b7cfedd814bb3b63e08",
         "checkout": null,
         "mounted": null,
         "deployed": null,
@@ -8588,7 +8724,7 @@
       },
       "prod": {
         "planned": "f05e9d4ecd3e85eb2fc6373335ed84e15bfa9c93",
-        "git": "f05e9d4ecd3e85eb2fc6373335ed84e15bfa9c93",
+        "git": "66011faa92b03b746d641b7cfedd814bb3b63e08",
         "checkout": null,
         "mounted": null,
         "deployed": null,
@@ -8598,15 +8734,15 @@
     "gastro-oceanica": {
       "dev": {
         "planned": "96345087510cce4bd0a5bd5c72dd553bf3367ed1",
-        "git": "96345087510cce4bd0a5bd5c72dd553bf3367ed1",
-        "checkout": "96345087510cce4bd0a5bd5c72dd553bf3367ed1",
+        "git": "6696598d032d54957f7a8cd6361b355b2306335c",
+        "checkout": "6696598d032d54957f7a8cd6361b355b2306335c",
         "mounted": null,
         "deployed": null,
         "authority": false
       },
       "homolog": {
         "planned": "96345087510cce4bd0a5bd5c72dd553bf3367ed1",
-        "git": "96345087510cce4bd0a5bd5c72dd553bf3367ed1",
+        "git": "6696598d032d54957f7a8cd6361b355b2306335c",
         "checkout": null,
         "mounted": null,
         "deployed": null,
@@ -8614,7 +8750,7 @@
       },
       "prod": {
         "planned": "96345087510cce4bd0a5bd5c72dd553bf3367ed1",
-        "git": "96345087510cce4bd0a5bd5c72dd553bf3367ed1",
+        "git": "6696598d032d54957f7a8cd6361b355b2306335c",
         "checkout": null,
         "mounted": null,
         "deployed": null,
@@ -8758,8 +8894,8 @@
     "release": "requires-deployment-receipt",
     "live": "not-inspected",
     "git": "local-only",
-    "evidenceRevision": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
-    "cut": "2026-12-24T22:23:34.000Z",
+    "evidenceRevision": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+    "cut": "2026-12-25T13:38:56.000Z",
     "hash": "sha256",
     "timeZone": "UTC",
     "scopes": [
@@ -8781,6 +8917,26 @@
     "mode": "dry-run",
     "changes": [
       {
+        "path": "workspace-dev.branch",
+        "reason": "candidate-ref-diverged",
+        "evidence": {
+          "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
+          "observed": "80f89e58e6a95f856bc7bc09d9a538c147f26b24"
+        },
+        "action": "report-only",
+        "group": "G02/workspace/branch"
+      },
+      {
+        "path": "workspace-homolog.branch",
+        "reason": "candidate-ref-diverged",
+        "evidence": {
+          "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
+          "observed": "80f89e58e6a95f856bc7bc09d9a538c147f26b24"
+        },
+        "action": "report-only",
+        "group": "G02/workspace/branch"
+      },
+      {
         "path": "workspace-homolog.localCheckout",
         "reason": "candidate-checkout-unobserved",
         "evidence": {
@@ -8789,6 +8945,16 @@
         },
         "action": "report-only",
         "group": "G02/workspace/localCheckout"
+      },
+      {
+        "path": "workspace.branch",
+        "reason": "candidate-ref-diverged",
+        "evidence": {
+          "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
+          "observed": "80f89e58e6a95f856bc7bc09d9a538c147f26b24"
+        },
+        "action": "report-only",
+        "group": "G02/workspace/branch"
       },
       {
         "path": "workspace.localCheckout",
@@ -8801,6 +8967,16 @@
         "group": "G02/workspace/localCheckout"
       },
       {
+        "path": "forge-dev.branch",
+        "reason": "candidate-ref-diverged",
+        "evidence": {
+          "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
+          "observed": "80f89e58e6a95f856bc7bc09d9a538c147f26b24"
+        },
+        "action": "report-only",
+        "group": "G02/forge/branch"
+      },
+      {
         "path": "forge-dev.localCheckout",
         "reason": "candidate-checkout-unobserved",
         "evidence": {
@@ -8809,6 +8985,16 @@
         },
         "action": "report-only",
         "group": "G02/forge/localCheckout"
+      },
+      {
+        "path": "forge-homolog.branch",
+        "reason": "candidate-ref-diverged",
+        "evidence": {
+          "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
+          "observed": "80f89e58e6a95f856bc7bc09d9a538c147f26b24"
+        },
+        "action": "report-only",
+        "group": "G02/forge/branch"
       },
       {
         "path": "forge-homolog.localCheckout",
@@ -8821,6 +9007,16 @@
         "group": "G02/forge/localCheckout"
       },
       {
+        "path": "forge.branch",
+        "reason": "candidate-ref-diverged",
+        "evidence": {
+          "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
+          "observed": "80f89e58e6a95f856bc7bc09d9a538c147f26b24"
+        },
+        "action": "report-only",
+        "group": "G02/forge/branch"
+      },
+      {
         "path": "forge.localCheckout",
         "reason": "candidate-checkout-unobserved",
         "evidence": {
@@ -8829,6 +9025,16 @@
         },
         "action": "report-only",
         "group": "G02/forge/localCheckout"
+      },
+      {
+        "path": "core-dev.branch",
+        "reason": "candidate-ref-diverged",
+        "evidence": {
+          "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
+          "observed": "80f89e58e6a95f856bc7bc09d9a538c147f26b24"
+        },
+        "action": "report-only",
+        "group": "G02/core/branch"
       },
       {
         "path": "core-dev.localCheckout",
@@ -8841,6 +9047,16 @@
         "group": "G02/core/localCheckout"
       },
       {
+        "path": "core-homolog.branch",
+        "reason": "candidate-ref-diverged",
+        "evidence": {
+          "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
+          "observed": "80f89e58e6a95f856bc7bc09d9a538c147f26b24"
+        },
+        "action": "report-only",
+        "group": "G02/core/branch"
+      },
+      {
         "path": "core-homolog.localCheckout",
         "reason": "candidate-checkout-unobserved",
         "evidence": {
@@ -8849,6 +9065,16 @@
         },
         "action": "report-only",
         "group": "G02/core/localCheckout"
+      },
+      {
+        "path": "core.branch",
+        "reason": "candidate-ref-diverged",
+        "evidence": {
+          "planned": "3ca8afea4030ec4913795654a84a06d48f465344",
+          "observed": "80f89e58e6a95f856bc7bc09d9a538c147f26b24"
+        },
+        "action": "report-only",
+        "group": "G02/core/branch"
       },
       {
         "path": "core.localCheckout",
@@ -8861,14 +9087,54 @@
         "group": "G02/core/localCheckout"
       },
       {
+        "path": "rumo-dev.branch",
+        "reason": "candidate-ref-diverged",
+        "evidence": {
+          "planned": "f05e9d4ecd3e85eb2fc6373335ed84e15bfa9c93",
+          "observed": "66011faa92b03b746d641b7cfedd814bb3b63e08"
+        },
+        "action": "report-only",
+        "group": "G02/rumo/branch"
+      },
+      {
+        "path": "rumo-dev.tree",
+        "reason": "split-tree-diverged",
+        "evidence": {
+          "extracted": "ab01be845502a74124dda92bc0b721efabcf333d",
+          "observed": "2c3668e04802ef2c0d4d064a274b5e8c889d135d"
+        },
+        "action": "report-only",
+        "group": "G02/rumo/tree"
+      },
+      {
         "path": "rumo-dev.source",
         "reason": "extraction-source-changed",
         "evidence": {
           "extracted": "ab01be845502a74124dda92bc0b721efabcf333d",
-          "current": "27be7f93f2671823124e8bdce71fa256a9e2db83"
+          "current": "2c3668e04802ef2c0d4d064a274b5e8c889d135d"
         },
         "action": "report-only",
         "group": "G02/rumo/source"
+      },
+      {
+        "path": "rumo-homolog.branch",
+        "reason": "candidate-ref-diverged",
+        "evidence": {
+          "planned": "f05e9d4ecd3e85eb2fc6373335ed84e15bfa9c93",
+          "observed": "66011faa92b03b746d641b7cfedd814bb3b63e08"
+        },
+        "action": "report-only",
+        "group": "G02/rumo/branch"
+      },
+      {
+        "path": "rumo-homolog.tree",
+        "reason": "split-tree-diverged",
+        "evidence": {
+          "extracted": "ab01be845502a74124dda92bc0b721efabcf333d",
+          "observed": "2c3668e04802ef2c0d4d064a274b5e8c889d135d"
+        },
+        "action": "report-only",
+        "group": "G02/rumo/tree"
       },
       {
         "path": "rumo-homolog.localCheckout",
@@ -8885,10 +9151,30 @@
         "reason": "extraction-source-changed",
         "evidence": {
           "extracted": "ab01be845502a74124dda92bc0b721efabcf333d",
-          "current": "27be7f93f2671823124e8bdce71fa256a9e2db83"
+          "current": "2c3668e04802ef2c0d4d064a274b5e8c889d135d"
         },
         "action": "report-only",
         "group": "G02/rumo/source"
+      },
+      {
+        "path": "rumo.branch",
+        "reason": "candidate-ref-diverged",
+        "evidence": {
+          "planned": "f05e9d4ecd3e85eb2fc6373335ed84e15bfa9c93",
+          "observed": "66011faa92b03b746d641b7cfedd814bb3b63e08"
+        },
+        "action": "report-only",
+        "group": "G02/rumo/branch"
+      },
+      {
+        "path": "rumo.tree",
+        "reason": "split-tree-diverged",
+        "evidence": {
+          "extracted": "ab01be845502a74124dda92bc0b721efabcf333d",
+          "observed": "2c3668e04802ef2c0d4d064a274b5e8c889d135d"
+        },
+        "action": "report-only",
+        "group": "G02/rumo/tree"
       },
       {
         "path": "rumo.localCheckout",
@@ -8905,20 +9191,60 @@
         "reason": "extraction-source-changed",
         "evidence": {
           "extracted": "ab01be845502a74124dda92bc0b721efabcf333d",
-          "current": "27be7f93f2671823124e8bdce71fa256a9e2db83"
+          "current": "2c3668e04802ef2c0d4d064a274b5e8c889d135d"
         },
         "action": "report-only",
         "group": "G02/rumo/source"
+      },
+      {
+        "path": "gastro-oceanica-dev.branch",
+        "reason": "candidate-ref-diverged",
+        "evidence": {
+          "planned": "96345087510cce4bd0a5bd5c72dd553bf3367ed1",
+          "observed": "6696598d032d54957f7a8cd6361b355b2306335c"
+        },
+        "action": "report-only",
+        "group": "G02/gastro-oceanica/branch"
+      },
+      {
+        "path": "gastro-oceanica-dev.tree",
+        "reason": "split-tree-diverged",
+        "evidence": {
+          "extracted": "a2a5a16185df095f5d999a86678dec8ea15e6475",
+          "observed": "420f144bec4846add54e17ebf5d92800aab5b559"
+        },
+        "action": "report-only",
+        "group": "G02/gastro-oceanica/tree"
       },
       {
         "path": "gastro-oceanica-dev.source",
         "reason": "extraction-source-changed",
         "evidence": {
           "extracted": "a2a5a16185df095f5d999a86678dec8ea15e6475",
-          "current": "496b05f777b2950be23e23af9f778da310e6286d"
+          "current": "420f144bec4846add54e17ebf5d92800aab5b559"
         },
         "action": "report-only",
         "group": "G02/gastro-oceanica/source"
+      },
+      {
+        "path": "gastro-oceanica-homolog.branch",
+        "reason": "candidate-ref-diverged",
+        "evidence": {
+          "planned": "96345087510cce4bd0a5bd5c72dd553bf3367ed1",
+          "observed": "6696598d032d54957f7a8cd6361b355b2306335c"
+        },
+        "action": "report-only",
+        "group": "G02/gastro-oceanica/branch"
+      },
+      {
+        "path": "gastro-oceanica-homolog.tree",
+        "reason": "split-tree-diverged",
+        "evidence": {
+          "extracted": "a2a5a16185df095f5d999a86678dec8ea15e6475",
+          "observed": "420f144bec4846add54e17ebf5d92800aab5b559"
+        },
+        "action": "report-only",
+        "group": "G02/gastro-oceanica/tree"
       },
       {
         "path": "gastro-oceanica-homolog.localCheckout",
@@ -8935,10 +9261,30 @@
         "reason": "extraction-source-changed",
         "evidence": {
           "extracted": "a2a5a16185df095f5d999a86678dec8ea15e6475",
-          "current": "496b05f777b2950be23e23af9f778da310e6286d"
+          "current": "420f144bec4846add54e17ebf5d92800aab5b559"
         },
         "action": "report-only",
         "group": "G02/gastro-oceanica/source"
+      },
+      {
+        "path": "gastro-oceanica.branch",
+        "reason": "candidate-ref-diverged",
+        "evidence": {
+          "planned": "96345087510cce4bd0a5bd5c72dd553bf3367ed1",
+          "observed": "6696598d032d54957f7a8cd6361b355b2306335c"
+        },
+        "action": "report-only",
+        "group": "G02/gastro-oceanica/branch"
+      },
+      {
+        "path": "gastro-oceanica.tree",
+        "reason": "split-tree-diverged",
+        "evidence": {
+          "extracted": "a2a5a16185df095f5d999a86678dec8ea15e6475",
+          "observed": "420f144bec4846add54e17ebf5d92800aab5b559"
+        },
+        "action": "report-only",
+        "group": "G02/gastro-oceanica/tree"
       },
       {
         "path": "gastro-oceanica.localCheckout",
@@ -8955,10 +9301,20 @@
         "reason": "extraction-source-changed",
         "evidence": {
           "extracted": "a2a5a16185df095f5d999a86678dec8ea15e6475",
-          "current": "496b05f777b2950be23e23af9f778da310e6286d"
+          "current": "420f144bec4846add54e17ebf5d92800aab5b559"
         },
         "action": "report-only",
         "group": "G02/gastro-oceanica/source"
+      },
+      {
+        "path": "workspace/app/apps/web/public/architecture-registry.json",
+        "action": "regenerate-projection-after-review",
+        "reason": "architecture-version-drift",
+        "evidence": {
+          "from": "55e64bd1cc7e628954f82a00037dcc8ca320bbd3358ab95dc27109ab6fb5439a",
+          "to": "3da2ae539e2774bff64c6fc0002fe41cb1b0a72d9ff58ac8f355de4c9541bd1f"
+        },
+        "group": "workspace/app/apps/web/public/architecture-registry.json"
       },
       {
         "path": "packages/orbit-core/scaffold/product-manifest.json",
@@ -8996,6 +9352,13 @@
         "group": "OKE/architecture"
       },
       {
+        "path": "packages/orbit-ui/src/lib/api-contract.ts",
+        "action": "review-source",
+        "reason": "stale-knowledge",
+        "evidence": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/94a012e658e768df2887bb6c06038fd438dd414f4baf5de1505ef77c54d397f8.json",
+        "group": "OKE/architecture"
+      },
+      {
         "path": "tools/orbit/catalog.mjs",
         "action": "review-source",
         "reason": "stale-knowledge",
@@ -9020,6 +9383,20 @@
     "orphans": [],
     "exceptions": [
       {
+        "group": "G02/workspace/branch",
+        "count": 3,
+        "reasons": [
+          "candidate-ref-diverged"
+        ],
+        "evidence": [
+          "workspace-dev.branch",
+          "workspace-homolog.branch",
+          "workspace.branch"
+        ],
+        "owner": "Forge / G02",
+        "action": "review-before-change"
+      },
+      {
         "group": "G02/workspace/localCheckout",
         "count": 2,
         "reasons": [
@@ -9028,6 +9405,20 @@
         "evidence": [
           "workspace-homolog.localCheckout",
           "workspace.localCheckout"
+        ],
+        "owner": "Forge / G02",
+        "action": "review-before-change"
+      },
+      {
+        "group": "G02/forge/branch",
+        "count": 3,
+        "reasons": [
+          "candidate-ref-diverged"
+        ],
+        "evidence": [
+          "forge-dev.branch",
+          "forge-homolog.branch",
+          "forge.branch"
         ],
         "owner": "Forge / G02",
         "action": "review-before-change"
@@ -9047,6 +9438,20 @@
         "action": "review-before-change"
       },
       {
+        "group": "G02/core/branch",
+        "count": 3,
+        "reasons": [
+          "candidate-ref-diverged"
+        ],
+        "evidence": [
+          "core-dev.branch",
+          "core-homolog.branch",
+          "core.branch"
+        ],
+        "owner": "Forge / G02",
+        "action": "review-before-change"
+      },
+      {
         "group": "G02/core/localCheckout",
         "count": 3,
         "reasons": [
@@ -9056,6 +9461,34 @@
           "core-dev.localCheckout",
           "core-homolog.localCheckout",
           "core.localCheckout"
+        ],
+        "owner": "Forge / G02",
+        "action": "review-before-change"
+      },
+      {
+        "group": "G02/rumo/branch",
+        "count": 3,
+        "reasons": [
+          "candidate-ref-diverged"
+        ],
+        "evidence": [
+          "rumo-dev.branch",
+          "rumo-homolog.branch",
+          "rumo.branch"
+        ],
+        "owner": "Forge / G02",
+        "action": "review-before-change"
+      },
+      {
+        "group": "G02/rumo/tree",
+        "count": 3,
+        "reasons": [
+          "split-tree-diverged"
+        ],
+        "evidence": [
+          "rumo-dev.tree",
+          "rumo-homolog.tree",
+          "rumo.tree"
         ],
         "owner": "Forge / G02",
         "action": "review-before-change"
@@ -9088,6 +9521,34 @@
         "action": "review-before-change"
       },
       {
+        "group": "G02/gastro-oceanica/branch",
+        "count": 3,
+        "reasons": [
+          "candidate-ref-diverged"
+        ],
+        "evidence": [
+          "gastro-oceanica-dev.branch",
+          "gastro-oceanica-homolog.branch",
+          "gastro-oceanica.branch"
+        ],
+        "owner": "Forge / G02",
+        "action": "review-before-change"
+      },
+      {
+        "group": "G02/gastro-oceanica/tree",
+        "count": 3,
+        "reasons": [
+          "split-tree-diverged"
+        ],
+        "evidence": [
+          "gastro-oceanica-dev.tree",
+          "gastro-oceanica-homolog.tree",
+          "gastro-oceanica.tree"
+        ],
+        "owner": "Forge / G02",
+        "action": "review-before-change"
+      },
+      {
         "group": "G02/gastro-oceanica/source",
         "count": 3,
         "reasons": [
@@ -9115,8 +9576,20 @@
         "action": "review-before-change"
       },
       {
+        "group": "workspace/app/apps/web/public/architecture-registry.json",
+        "count": 1,
+        "reasons": [
+          "architecture-version-drift"
+        ],
+        "evidence": [
+          "workspace/app/apps/web/public/architecture-registry.json"
+        ],
+        "owner": "Workspace / G27",
+        "action": "review-before-change"
+      },
+      {
         "group": "OKE/architecture",
-        "count": 8,
+        "count": 9,
         "reasons": [
           "stale-knowledge"
         ],
@@ -9126,6 +9599,7 @@
           "packages/orbit-core/src/plugins/integration-observation.ts",
           "packages/orbit-core/src/ports/webhook-delivery.ts",
           "packages/orbit-observability/src/integration-observation-collector.ts",
+          "packages/orbit-ui/src/lib/api-contract.ts",
           "tools/orbit/catalog.mjs",
           "tools/orbit/integration-gate.mjs",
           "tools/orbit/verify.mjs"

@@ -1,90 +1,171 @@
 {
   "goal": "G03",
   "schema": "orbit.goal-evidence/1",
-  "result": "parcial",
-  "baseline": "5ae4b6e1d68e487cf0b66f2af3544e72aa254e99",
+  "result": "validado-com-fatos-operacionais-desconhecidos",
+  "baseline": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
   "inventory": {
     "path": "Data Doc/GOAL_003_CONSOLIDADO/G03_INVENTARIO.json",
-    "sha256": "b368e33f20ee286ed48daa8dbb5373c5ca68f6bc71e13c3a2dca318536fcc197",
-    "fingerprint": "46f75926c0e76e3886362f5550b52d560f91c218a5680804d74b0e668525ce37",
+    "sha256": "01e58253c9a366b5053558d3cd0a80f9a2f89eb978122d7cd5dbe4ae9c554082",
+    "fingerprint": "e9b3922e48b9023c1da5e4bd10bcbe485a4ef8baa3d44f5398788f9d7e6a68e9",
     "schema": "orbit.reverse-inventory/2",
     "steady_repeat": {
       "fingerprint_equal": true,
       "changed_inputs": 0,
-      "reused_runtimes": ["dev", "prod", "gastro-oceanica", "rumo"],
+      "reused_runtimes": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ],
       "rescanned_runtimes": []
     },
-    "first_delta": {
-      "input": "architecture/modules",
-      "state": "changed",
-      "cause": "tools/orbit/cli.mjs help was updated between the initial cold capture and its first comparison; the indexed CLI source hash changed. The next comparison had no delta."
-    },
     "coverage": {
-      "registered_runtimes": 4,
-      "planned_targets": 18,
-      "acm_scopes": 3,
-      "candidate_refs": 15,
-      "candidate_worktrees": 3,
-      "operational_exports": 0,
-      "unknown_fact_fields": 84,
-      "unknown_target_groups": 21,
-      "authorized_actions": 0
+      "registered": 4,
+      "planned": 18,
+      "acmScopes": 3,
+      "refs": 15,
+      "worktrees": 3,
+      "observations": 0,
+      "missingFacts": 84,
+      "authorizedActions": 0
     },
-    "architecture": {"nodes": 148, "relations": 286, "diagram_references": 8, "projection_aligned": true},
-    "plugins_by_runtime": {"dev": 70, "prod": 58, "gastro-oceanica": 58, "rumo": 62}
+    "architecture": {
+      "nodes": 148,
+      "relations": 286,
+      "diagram_references": 8,
+      "projection_aligned": true
+    },
+    "plugins_by_runtime": {
+      "dev": 70,
+      "prod": 58,
+      "gastro-oceanica": 58,
+      "rumo": 62
+    }
+  },
+  "topology": {
+    "mode": "verified-local",
+    "path": "../orbit-g02-g03",
+    "baseline": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+    "targets": 18,
+    "mountedDevTargets": 3,
+    "projectRepositories": [
+      "rumo",
+      "gastro-oceanica"
+    ],
+    "projectHistoryCount": 66,
+    "lineageHash": "bbf7ae59e6d3149f82078c37ed1a63cd0c78050867e5a58d7d80048eb3559669",
+    "promotion": "blocked",
+    "control": "planned-only",
+    "verification": "apply criou candidato privado novo e a segunda execução read-only reproduziu o mesmo baseline, refs, árvores, linhagem e mounts de DEV."
+  },
+  "oam": {
+    "baseline": "80f89e58e6a95f856bc7bc09d9a538c147f26b24",
+    "checkedAt": "2026-12-25T13:39:16.897Z",
+    "windowHours": 720,
+    "status": "partial",
+    "sampleEvents": 100,
+    "metricEvents": 814,
+    "componentObservations": 34,
+    "instrumentedConnections": 9,
+    "observedConnections": 3,
+    "targetMatches": 0,
+    "matchingMetadataFields": [
+      "control",
+      "acm",
+      "mount",
+      "deployment"
+    ],
+    "sources": {
+      "forge": "available",
+      "workspaceNative": "unavailable",
+      "rumoNative": "available",
+      "gastroNative": "available"
+    },
+    "resourceHistoryComplete": false,
+    "interpretation": "A leitura OAM autenticada foi parcial: Forge, Rumo e Gastro Oceânica responderam; Workspace Native ficou indisponível. A janela de 720h continha 100 eventos, mas nenhum recibo estruturado com identidade de target para CONTROL, ACM, mount ou deployment. Telemetria agregada não comprova estado de ambiente. Os 84 fatos seguem unknown e não são usados como bloqueio do inventário determinístico; owners e retry estão em G03_INVENTARIO.json."
   },
   "tests": [
     {
       "id": "N01",
       "status": "pass",
       "type": "real",
-      "command": "node tools/orbit/cli.mjs reverse-inventory",
-      "observed": "4 configured runtimes, 18 planned targets and 3 ACM scopes were represented. Missing deployment/mount/registry/operation evidence remains unknown with source, owner, scope, cut and retry condition; no operational authority was inferred."
+      "command": "node tools/orbit/cli.mjs reverse-inventory --directory ../orbit-g02-g03",
+      "observed": "4 runtimes registrados, 21 grupos de target (18 alvos e 3 escopos ACM), owners/retry para todos os campos ausentes, 0 ações autorizadas e promotionReady=false. Inventário atualizado no baseline 80f89e58."
     },
     {
       "id": "N02",
       "status": "pass",
       "type": "real",
-      "command": "node tools/orbit/cli.mjs reverse-inventory --previous <snapshot> --previous-sha256 <sha256>",
-      "observed": "The first comparison detected the intervening indexed CLI-source change. The next pinned comparison had an identical fingerprint, zero changed inputs, four reused PSR caches and zero rescans."
+      "command": "node tools/orbit/cli.mjs reverse-inventory --directory ../orbit-g02-g03 --previous /tmp/orbita-g03-current.json --previous-sha256 01e58253c9a366b5053558d3cd0a80f9a2f89eb978122d7cd5dbe4ae9c554082",
+      "observed": "Fingerprint e9b3922e48b9023c1da5e4bd10bcbe485a4ef8baa3d44f5398788f9d7e6a68e9 igual; 4 caches PSR reutilizados e zero rescans."
     },
     {
       "id": "N03",
       "status": "pass",
       "type": "fixture",
       "command": "node --test --test-concurrency=1 tools/orbit/reverse-inventory.test.mjs",
-      "observed": "4/4 passed. The orphan registry entry and port divergence produced report-only proposals; an unclaimed artifact produced a quarantine proposal. Plan applied nothing, destructiveActions was zero, history preservation was true, and registry bytes matched before/after."
+      "observed": "4/4 passaram; dry-run de divergência/orphan não alterou catálogo nem acionou ação destrutiva."
+    },
+    {
+      "id": "TOPOLOGY",
+      "status": "pass",
+      "type": "real",
+      "command": "node tools/orbit/cli.mjs topology --directory ../orbit-g02-g03 --apply; node tools/orbit/cli.mjs topology --directory ../orbit-g02-g03",
+      "observed": "Candidato privado validado em 80f89e58; 18 targets, 3 mounts DEV, histórico/árvores dos repositórios de produto conferidos. Segunda execução confirmou o estado sem escrita."
+    },
+    {
+      "id": "OAM",
+      "status": "pass",
+      "type": "real",
+      "command": "node tools/orbit/cli.mjs observability verify --actor-bootstrap --hours 720",
+      "observed": "Leitura parcial verificada: Forge/Rumo/Gastro disponíveis, Workspace Native indisponível, 100 eventos e 0 targetMatches. Não é evidência de deployment; fatos seguem unknown."
+    },
+    {
+      "id": "ROADMAP",
+      "status": "pass",
+      "type": "static",
+      "command": "python3 -B scripts/roadmap.py validate",
+      "observed": "52 etapas, 111 critérios; dependências acíclicas, skills, perfis e paradas válidos."
     }
   ],
   "measurements": {
-    "cold_cli_seconds": 6.79,
-    "cold_cli_maxrss_kib": 245976,
-    "node_test_suite_seconds": 6.13,
+    "cold_inventory_seconds": 6.1,
+    "steady_repeat_seconds": 1.1,
+    "topology_apply_seconds": 28.3,
+    "topology_verify_seconds": 1.9,
+    "fixture_suite_seconds": 13.5,
     "node": "v24.20.0",
-    "dispatch_resume": "Refused because the current ticket already had status em_execucao; the active G03 state was preserved and work continued under that same ticket."
+    "provider_usage": "unavailable"
   },
   "preserved": {
-    "P07": {"status": "validated", "revision": "5ae4b6e1", "criterion": "R11"},
-    "P06": {"status": "partial", "criterion": "R10", "reason": "historical reconciliation remains unproven"}
-  },
-  "blockers": [
-    {
-      "kind": "external",
-      "scope": "Operational registry, mount and release receipts for CONTROL, ACM and homolog/prod targets",
-      "condition": "Connect the authorized OAM/registry source and provide sanitized, pinned release/deployment observations; rerun only the affected target delta.",
-      "status": "unknown; no live source was queried or inferred"
+    "P07": {
+      "status": "validated",
+      "criterion": "R11"
     },
-    {
-      "kind": "local",
-      "scope": "G02 extracted source versus current source trees and candidate checkout linkage",
-      "condition": "Review the report-only tree/revision differences and supply the intended local candidate refs/worktree provenance before any reconciliation action.",
-      "status": "report-only differences; no checkout, registry, or service was modified"
+    "P06": {
+      "status": "partial",
+      "criterion": "R10",
+      "reason": "reconciliação histórica segue sem prova autoritativa."
+    },
+    "G02_worktree": {
+      "path": "/home/meada/projetos/orbit-g02-dev",
+      "branch": "feature/G02",
+      "head": "3ca8afea4030ec4913795654a84a06d48f465344",
+      "dirty": true,
+      "note": "worktree preservado sem edição; as alterações existentes não foram copiadas para o candidato G03."
     }
+  },
+  "limitations": [
+    "A fonte OAM de Workspace Native está indisponível nesta leitura; agregados OAM não identificam os 21 targets.",
+    "84 fatos de registry/mount/deployment/operação continuam unknown com owner, fonte, escopo, corte e retry registrados. Isso impede alegar estado operacional ou promoção, não a validação do inventário determinístico.",
+    "O candidato G02 antigo continua preservado e pinado em 3ca8afea; o novo candidato G03 usa baseline atual 80f89e58 e não altera a proveniência histórica de G02.",
+    "R10/P06 continua pendente."
   ],
   "references": {
     "goal_contract": "goals/GOAL_003_03_engenharia_reversa_deterministica_de_todos_os_ambientes.md",
-    "P07_checkpoint": "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
     "G02_evidence": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_EVIDENCE.json",
-    "G03_prior_evidence": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G03_EVIDENCE.json"
+    "G03_prior_evidence": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G03_EVIDENCE.json",
+    "inventory": "Data Doc/GOAL_003_CONSOLIDADO/G03_INVENTARIO.json",
+    "topology_candidate": "../orbit-g02-g03"
   }
 }
