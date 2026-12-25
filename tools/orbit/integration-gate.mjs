@@ -1,10 +1,11 @@
+import {assessValue,valueInventory,destination} from './architecture/value-gate.mjs';
 import { createHash, randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { impactDigest, impactReviewReasons } from './impact-evidence.mjs';
-import { analyzeImpact } from './catalog.mjs';
+import { inspectImpactGraph } from './catalog.mjs';
 import { execute as delivery } from './knowledge.mjs';
 import { preflight, projectState, withObservabilityReceipt } from './preflight.mjs';
 import { reconcileDesiredState } from './desired-state.mjs';
@@ -168,7 +169,7 @@ export function evaluateVerification(report, required, context, expectedImpact) 
 }
 
 function parse(args) {
-  if (!['inspect', 'authorize-index'].includes(args[0])) throw new Error('Use integration inspect or integration authorize-index.');
+  if (!['inspect', 'authorize-index','value'].includes(args[0])) throw new Error('Use integration value, inspect or authorize-index.');
   const index = args[0] === 'authorize-index';
   const options = {};
   for (let i = 1; i < args.length; i++) {
@@ -194,19 +195,33 @@ function parse(args) {
 
 export async function execute(command, args, context) {
   if (command !== 'integration') throw new Error('Unsupported integration command.');
-  return args[0] === 'authorize-index' ? authorizeIndex(parse(args), context) : inspectIntegration(parse(args), context);
+  const options = parse(args);
+  if (args[0] === 'value') {
+    if (options.write || options.promotion) throw new Error('Value inspection is read-only.');
+    const {root,config}=context;
+    const candidate=candidateSnapshot(root,options.files);
+    const graph=valueInventory();
+    const impact=inspectImpactGraph(root,config,options.files,{reference:candidate.head,onImport:graph.onImport});
+    const proposal=assessValue({root,config,candidate,impact,graph,milestone:options.milestone});
+    return {operation:'architecture-value-preview',decision:'proposal',impactDigest:impactDigest(impact),
+      ...proposal,authority:'read-only',promotionAuthority:false};
+  }
+  return args[0] === 'authorize-index' ? authorizeIndex(options, context) : inspectIntegration(options, context);
 }
 
 export async function inspectIntegration(options, context) {
   const { root, config } = context;
   const before = candidateSnapshot(root, options.files);
-  const impact = analyzeImpact(root, config, options.files, {reference:before.head});
+  const graph = before.files.some(file=>destination(file.path)) ? valueInventory() : null;
+  const impact = inspectImpactGraph(root, config, options.files, {reference:before.head,onImport:graph?.onImport});
   const required = options.promotion ? milestoneChecks(impact.checks, config.runtimes) : impact.checks;
   const allScopes = [...new Set(required.flatMap(check => verificationScopes(config, check)))];
   const initialIndex = options.index ? inspectStagedTree(root, before, allScopes) : null;
   const report = await delivery('delivery', ['report', '--milestone', options.milestone], context);
   const revision = impactDigest(impact);
   const { blockers, checks } = evaluateVerification(report, required, context, revision);
+  const architectureValue = assessValue({root,config,candidate:before,impact,graph,report,checks,milestone:options.milestone});
+  blockers.push(...architectureValue.blockers);
   const reviewReasons = impactReviewReasons(impact);
   if (reviewReasons.length) blockers.push({ code: 'impact-review-required', reasons: reviewReasons });
   if (initialIndex) blockers.push(...initialIndex.blockers);
@@ -278,7 +293,7 @@ export async function inspectIntegration(options, context) {
     index: options.index === true, stagedTree: finalIndex?.tree ?? null,
     review: { status: finalReview.status, current: finalReview.functionalReviewCurrent, fingerprint: finalReview.manifest.functionalReview?.fingerprint ?? null },
     impact: { impactDigest: revision, reviewReasons, files: impact.files, runtimes: impact.runtimes.map(runtime => runtime.id), conservative: impact.conservative, affectedFileCount: impact.impactedFiles.length, structural:impact.structural, projectedFiles:impact.projectedFiles, dependencyTrace:impact.dependencyTrace, testSelection:impact.testSelection, knowledgeImpact },
-    verification: checks, preflight: { status: state.status, summary: state.summary,
+    architectureValue, verification: checks, preflight: { status: state.status, summary: state.summary,
       warnings: state.findings.filter(finding => finding.status === 'WARN').map(finding => ({ code: finding.code, runtime: finding.runtime ?? null, count: finding.count ?? null })) },
     desiredState: desired, blockers,
     limitations: ['point-in-time decision', 'candidate scope does not authorize a full release', 'no Git or deployment mutation performed'],

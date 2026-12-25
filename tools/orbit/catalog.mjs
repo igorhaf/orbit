@@ -34,6 +34,11 @@ function parser(root) {
   }
   throw new Error('TypeScript parser unavailable. Run npm install in forge/app before building the catalog.');
 }
+// Resolve the same pinned compiler for declaration-level ownership hints.
+export function architectureParser(root) {
+  return parser(root);
+}
+
 function inside(root, path) {
   const result = relative(root, resolve(root, path));
   return result === '' || (!result.startsWith(`..${sep}`) && result !== '..' && !result.startsWith(sep));
@@ -649,6 +654,11 @@ function changedFiles(root, args) {
 }
 function check(id, cwd, command, reason, extra = {}) { return { id, cwd, command, reason, ...extra }; }
 export function analyzeImpact(root, config, inputFiles, {reference} = {}) {
+  return inspectImpactGraph(root, config, inputFiles, {reference});
+}
+
+// Optional streaming observation is deliberately excluded from the P07 receipt.
+export function inspectImpactGraph(root, config, inputFiles, {reference,onImport} = {}) {
   for (const path of inputFiles) if (!inside(root, path)) throw new Error(`Changed path escapes the repository: ${path}`);
   const files = unique(inputFiles.map(path => slash(relative(root, resolve(root, path))))).sort();
   const knownPaths = new Set(files);
@@ -663,7 +673,8 @@ export function analyzeImpact(root, config, inputFiles, {reference} = {}) {
     const tools=changed.filter(path=>path.startsWith('tools/orbit/'));
     if(!tools.length)return {tests:[],computedSites:[],scannedTooling:false};
     const reverse=new Map(),scan=importScanner(root,knownPaths);
-    for(const file of sources)for(const {to:target} of scan.inspect(file)){
+    for(const file of sources)for(const {to:target,specifier} of scan.inspect(file)){
+      onImport?.(slash(relative(root,file)),target&&slash(relative(root,target)),specifier);
       if(!target)continue;
       const key=slash(relative(root,target));if(!reverse.has(key))reverse.set(key,new Set());reverse.get(key).add(slash(relative(root,file)));
     }
@@ -700,12 +711,16 @@ export function analyzeImpact(root, config, inputFiles, {reference} = {}) {
   }
   sourceFiles.push(...unique(runtimeModuleDependencies.map(item=>resolve(root,item.source))).filter(path=>existsSync(path)&&statSync(path).isFile()&&inside(root,realpathSync(path))));
   for (const file of unique(sourceFiles)) {
-    for (const {to:target} of scanImports.inspect(file)) {
+    for (const {to:target,specifier} of scanImports.inspect(file)) {
+      onImport?.(slash(relative(root,file)),target&&slash(relative(root,target)),specifier);
       if (target) addEdge(slash(relative(root,target)),slash(relative(root,file)),'import');
     }
   }
   const moduleSites=configuredModuleReview(root,config,scanImports.computedSites(),knownPaths);
-  for(const site of moduleSites)for(const candidate of site.candidates)if(candidate.available||candidate.knownPath)addEdge(candidate.path,site.from,'configured-module');
+  for(const site of moduleSites)for(const candidate of site.candidates)if(candidate.available||candidate.knownPath){
+    onImport?.(site.from,candidate.path,candidate.path);
+    addEdge(candidate.path,site.from,'configured-module');
+  }
   const pluginCatalogs = new Map();
   for (const runtime of config.runtimes) {
     const catalog = catalogRuntime(root, runtime);
@@ -714,6 +729,7 @@ export function analyzeImpact(root, config, inputFiles, {reference} = {}) {
     for (const plugin of catalog.plugins) for (const dependency of Array.isArray(plugin.dependencies) ? plugin.dependencies : []) {
       const owner = byId.get(dependency);
       if (!owner) continue;
+      onImport?.(plugin.path,owner.path,dependency);
       addEdge(owner.path,plugin.path,'plugin-dependency');
     }
   }

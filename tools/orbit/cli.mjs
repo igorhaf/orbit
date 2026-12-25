@@ -72,6 +72,7 @@ if (command === 'help' || command === '--help') {
   plan --coverage <matrix.json> --classification <classification.json> [--scope main|sub] Group reviewed deterministic requirements
   check [--milestone] [--run] [--actor-bootstrap|--actor-email email]  Plan checks or run selected checks sequentially
   delivery init|check|evidence|report    Record a milestone and actual verification evidence
+  integration value --milestone id --files path,...  Preview Core and Forge value evidence and destination conflicts
   integration inspect --milestone id --files path,... [--promotion --spec relative.json] [--write]
                                           Decide whether current reviewed evidence authorizes the candidate
   integration authorize-index [--milestone id] [--promotion --spec relative.json]

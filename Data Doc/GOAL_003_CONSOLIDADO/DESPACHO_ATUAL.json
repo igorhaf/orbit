@@ -1,19 +1,19 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "G07",
-  "title": "Forge/Core: contratos de extensão e gate de valor",
-  "file": "goals/GOAL_003_07_forge_core_contratos_de_extensao_e_gate_de_valor.md",
+  "goal": "G08",
+  "title": "Refatoração incremental do Forge e isolamento de extensões",
+  "file": "goals/GOAL_003_08_refatoracao_incremental_do_forge_e_isolamento_de_extensoes.md",
   "model": "GPT-6.2 Sol",
   "model_id": "gpt-6.2-sol",
-  "effort": "Medium",
+  "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "a2978fdfd53488d21e9a0933e4714137f2262b7599cce0551358a2be5237bde0",
+  "contract_sha256": "dea3825335a861ef88b2085664220fa56bad07a5ae3b716f51c31f31ee34071d",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "f43df855017b53f8e2dcaf2c6a9a3cd89aa9092a81b819f7fe05b4753154332a",
+  "checkpoint_set_sha256": "51f701e58d72ce29e620f9a170331669668004e386aa3f67e877a1f5345e30de",
   "checkpoint_before": null,
-  "completed_goal": "G06",
+  "completed_goal": "G07",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
-  "ticket": "d05963878d5e223460ba3082be47d867238f230657071427cff494b6796fa939"
+  "ticket": "eb8fffe5100ba266418b2c541660674e8167c2cc18f4a3fe31815966d6e00b6d"
 }

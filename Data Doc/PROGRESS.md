@@ -2746,3 +2746,7 @@ O inventário determinístico foi atualizado no baseline `80f89e58` e passou N01
 ## G06 · Contratos e segurança base
 
 2338 aprovados, 48 ignorados, 0 falhas pendentes em 2386 casos da matriz serial. T35 passou nos quatro runtimes. A validação de Cards e a redação de credenciais em contexto, evidências e patches agora compartilham regras no Core. ACLs, recuperação, ferramentas, Git e painel foram exercitados localmente, incluindo PG16 descartável. R10 continua parcial. [Contratos e escopo](GOAL_003_CONSOLIDADO/G06_RELATORIO.md) · [Evidências](GOAL_003_CONSOLIDADO/G06_EVIDENCE.json) · [Roteiro](GOAL_003_CONSOLIDADO/G06_COMO_TESTAR.md).
+
+## G07 · Gate de valor e fronteiras de engenharia
+
+Gate de valor integrado ao IG e ao Registry. N04–N06 passaram em Git local. A bateria focada registrou 183 aprovações. A retomada serial complementar registrou 139 aprovações, 1 caso ignorado e duas falhas verificadas à parte. O orçamento interrompeu a primeira matriz ampliada. O plano Core voltou a reconhecer o scaffold candidato após refresh controlado. P06/R10 permanece parcial. [Relatório e ADR](GOAL_003_CONSOLIDADO/G07_RELATORIO.md) · [Evidência](GOAL_003_CONSOLIDADO/G07_EVIDENCE.json) · [Checkpoint](GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json) · [Roteiro](GOAL_003_CONSOLIDADO/G07_COMO_TESTAR.md).

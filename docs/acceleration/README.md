@@ -222,3 +222,16 @@ node --test --test-concurrency=1 tools/orbit/reverse-inventory.test.mjs
 ```
 
 O primeiro JSON é o baseline; na repetição, confira `fingerprint`, `cache`, `delta` e `coverage`. Uma divergência simulada deve produzir somente `plan.changes`/quarentena proposta, com `plan.applied=[]`, `destructiveActions=0` e fontes intactas. Resultados G03 versionados e limitações atuais estão em `Data Doc/GOAL_003_CONSOLIDADO/G03_RELATORIO.md` e `G03_EVIDENCE.json`.
+
+### Valor arquitetural no Integration Gate
+
+Na raiz DEV, antes de uma mudança em Core ou Forge, compare o candidato com HEAD. Use um caminho **alterado** e o identificador da entrega. Para um resultado reproduzível em checkout limpo, rode a suíte abaixo. Ela cria repositórios Git temporários e exercita o índice real.
+
+```bash
+node --test --test-concurrency=1 tools/orbit/architecture-value.test.mjs
+node tools/orbit/cli.mjs integration value --milestone exemplo --files packages/orbit-core/src/execution/context-delivery.ts
+```
+
+A segunda linha pressupõe delta no arquivo indicado. Substitua o exemplo pelos caminhos do candidato, separados por vírgulas e na mesma ordem do índice. A prévia retorna `decision=proposal` e aponta as provas pendentes. Use `changes` para conferir destino, camada, módulos consumidos, API e tamanho antes e depois. Consulte `consumers`, `tests`, `cycles` e `blockers`. Um nome coincidente pede comparação de contrato. A pesquisa lexical em HEAD só sugere alternativas. A decisão fica no [contrato e ADR G07](../../Data%20Doc/GOAL_003_CONSOLIDADO/G07_RELATORIO.md).
+
+Anexe o JSON indicado por `adr` ao requisito via `delivery evidence`. Inclua o ADR no candidato, prepare o índice antes da verificação e use os recibos de `check --files ... --run`, `delivery import-check` e `delivery review` da mesma entrega. A revisão funcional independente é registrada pelo operador no fluxo de entrega. O Gate recalcula `architectureValue` em `integration inspect` e `integration authorize-index`. O recibo fica vinculado à árvore, baseline, revisão e fontes dos testes. Conferir o campo de decisão global e o escopo de autorização. Mudanças privilegiadas seguem para a autoridade operacional. A prévia é somente leitura.

@@ -1,0 +1,1000 @@
+{
+  "goal": "G07",
+  "branch": "feature/G07",
+  "base": "50ceeac2fdbda8979563235faa231dddeb3e952b",
+  "scope": "DEV local e repositórios temporários",
+  "observed": "2026-12-25T15:52:33.113682+00:00",
+  "inputs": {
+    "goals/GOAL_003_07_forge_core_contratos_de_extensao_e_gate_de_valor.md": "a2978fdfd53488d21e9a0933e4714137f2262b7599cce0551358a2be5237bde0",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "orbit.workspace.json": "0e01eb7ef2b5b23c0efba47490ba3fcde9559bbe23325af0b738d7fc9b4bfcb5",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_CHECKPOINT.json": "28d7480c4af2917b02e694e618a980ff1b043b5dde5d4d0ac673e94c765b24ef",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json": "9d4562307d57b3089346ba9c7478a338b776f52549234fa95b037dbe20ec1de8",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_CHECKPOINT.json": "891908c8c188ffa91a8c59aae4f1a91a22f8740357fee60566ada0610a03808d",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_CHECKPOINT.json": "9ed785f9d5191a5a49b4cffb291d2708ca93690c450acefd2c0687729932b526",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
+    "tools/orbit/architecture/registry.mjs": "87961fd9ce846bd2df27e77851f2c2766ad10dc3aae4d0ac4af5dd5f8df19dee",
+    "tools/orbit/dependency-cycles.mjs": "e544bc13f10adaa14a1e7749665d83c81871189b607c15b83ee692fc25908a58",
+    "tools/orbit/diff-analysis.mjs": "d41882a59108460b050efaa35f99e605625190943c43806003e6fdf464ba83f0",
+    "tools/orbit/impact-evidence.mjs": "4a46a17e8fa923f8a635fcdc8c9f0757a34f5a60aa624295a84715fbd73f15f7",
+    "tools/orbit/knowledge.mjs": "0a763dddf077c0024b2864e22fed121f76f518705e94354bff3a486134d3e0f8",
+    "tools/orbit/verify.mjs": "1ca486b679555680f1d74fe387b62bf1d9a27545f27d78cbe36dcab43299a467",
+    "tools/orbit/verification-runtime.mjs": "cdc55c42f762db2b2d8fdec9078ea7eef7c6666d403f08fa52bb91427acea9e0",
+    "tools/orbit/regression.mjs": "9af12b4eb4dc5858772fee5dc369f794d73ab8c3a43cc448442a50347991b56d",
+    "tools/orbit/preflight.mjs": "b91258f9b2f473f188f771e734ca902dfb75d6f5de579407171aed2df6f19754",
+    "tools/orbit/desired-state.mjs": "f785b3254a3346e5a86442200d7443311fd70a13bb502e0a1d2d6b559347ee3c",
+    "packages/orbit-core/src/git/integration-gate.ts": "1c60307e758d2543873fd26c4f55ea5772bd593f78e867353c3aaa9cd0b58231",
+    "tools/orbit/architecture-observation.test.mjs": "e477f3d6fe2676939e3922496aca0ac564ea9cb37da72315f70fae2f07994a48",
+    "tools/orbit/architecture/integrated-evidence.test.mjs": "0705bcaa57c20cdf0e2bbd730afd76ab2b139131c562772949ed57be72fb6f96",
+    "tools/orbit/architecture/runtime-ownership.test.mjs": "c3cca7a1c1671da90141b74ade51ed46d77312769bd7ee636cc6b43de70c88a0",
+    "tools/orbit/card-revision-ui.test.mjs": "706a87cd11f3616b076bcd6dec73d9ad11b70bf3d5078f11bffd2cbbdd54f2c8",
+    "tools/orbit/card-revisions.postgres.test.mjs": "525a74ec95373cc5ef2f64296013000a10c9741be9a3a78cae8c32e89cc8b5c5",
+    "tools/orbit/card-version-enqueue.test.mjs": "a7d98606061b9c114d66bb2bcda05364fb80c479ab76d1edfffc98f94d799181",
+    "tools/orbit/catalog.test.mjs": "6ae311cd9d68f3db7157edf30b804d6b46ae90cd5b2e878b96b372a103d3aa74",
+    "tools/orbit/context-bridge-adapter.test.mjs": "05e3317c9d7b28f7f92ef1593926f546c4038e07d8b9a61f30632593c5881ed2",
+    "tools/orbit/context-bridge-mcp-supervised.test.mjs": "ad17aac01c0ea880c1484ea7f5584b886ab9d14b2f8c04c10d39dc5b954bc83a",
+    "tools/orbit/context-bridge-mcp.test.mjs": "2c472e47c7f0521aee404c915d2500102807f498c4641964200a7a2c4e17db43",
+    "tools/orbit/context-bridge-provider.test.mjs": "9843219095cb663442b95210828fb9fbe795fce3498b37ff4c55dc6d5081819c",
+    "tools/orbit/context-bridge-workers.test.mjs": "3788373c0767c42bba843b74aa922890c183b7a5c344ee3db4817fdb1e595ebd",
+    "tools/orbit/context-bridge.postgres.test.mjs": "41bd1aabbdbf606f80ca1d0a154d50fc02a947ada35553399966ae4bc902efb8",
+    "tools/orbit/context-compiler-provider.test.mjs": "303eecab51ed69490783cff47240afddeed8aff43987e1d716bc3bed3c837ac8",
+    "tools/orbit/context-compiler-workers.test.mjs": "121323df461c3df83df260a1886d9c0020f9501d67506bf46649848e898e8be4",
+    "tools/orbit/context-manifests.postgres.test.mjs": "da2f2bbf4229b9f80aae86f06fb71716c72275a468da3a8c94e933c648ccc4a2",
+    "tools/orbit/context-workers.test.mjs": "d4415c37332eec648ee9af3759cf8e0a39f7cdbe4f9b371dcec3ac16bcf9a3e4",
+    "tools/orbit/core-environment.test.mjs": "b20f8227f5fc70dce3fc640293c04a7291e4ce160c20d4a9fc74d47a016c50d2",
+    "tools/orbit/core-scaffold.test.mjs": "3ba2b1b32c0d39c73074a0868118b78896e8c8479b55845b5b099afca91ebf31",
+    "tools/orbit/credential-migration.postgres.test.mjs": "156b7588a259f2c22a71f18dba68eecd101f0bcca3c464aaf18bccc813409750",
+    "tools/orbit/demand-knowledge.postgres.test.mjs": "7d49550b08164063f2ee0bac8a22e86c6708860c24e8b86ad1e289974215015d",
+    "tools/orbit/desired-state.test.mjs": "c8d4732c725e45fc5f415fc5f43b919a4da4fd7cf6d92a430fdd2ae57121ddf1",
+    "tools/orbit/diff-analysis.test.mjs": "82e945086532381b79e93441cc33b9a6e761021472ae806cd82665912f7ea863",
+    "tools/orbit/discovery-editorial-access.test.mjs": "afb1c24cbe42cc285ac1ae8b1b59b3b21abffe823bf24252a7f8f864b1535def",
+    "tools/orbit/discovery-journal-workers.test.mjs": "83357abfa6c94d499263a40bdbc20b76eddc3b827de5b011400af409dd157aca",
+    "tools/orbit/discovery-journal.postgres.test.mjs": "0c4a59e2e1c05988b01f9d3c40cfbddc7b2397a975a0e05fd2e815783a63a3c2",
+    "tools/orbit/discovery-review-authority.postgres.test.mjs": "8aa2d1579bfdeacc616f53073f6a2ff1ca80d4b9e26e3cd28fd365881054533f",
+    "tools/orbit/dsr-dispatch.test.mjs": "344eeb430ea96e2dbcaf294996027b1966ac88e701c9e58595daa36f1f54ae11",
+    "tools/orbit/dsr-telemetry.test.mjs": "974ed50a5c2dc3fc333ca4c218b318b9a48a101eb7cda89c78c56a63880f881c",
+    "tools/orbit/evals.test.mjs": "f7e03e10422062ad109781c6e23cbf125d195cab6a9f7a5adf74764ba77abd05",
+    "tools/orbit/functional-catalog.test.mjs": "38135237fa4d864edbf309cf972961d682cab7a98c292c667d164e3792444e68",
+    "tools/orbit/generate.test.mjs": "1eb37f67302db7f0c8d2d9a19b244105c2047e86ccf48fd4323c61de0a4973a4",
+    "tools/orbit/integration-gate.test.mjs": "459d4b473e78b438133f578d70eb349765e0dbb5151bd895dc8472b096d4dd79",
+    "tools/orbit/isolated-checkout.test.mjs": "1e54799725feab9d8b64127ecfbf51fe05e2eea05a52656282d2b872221566ad",
+    "tools/orbit/isolated-provider.test.mjs": "5d87ae73a0264ae75bd0e9abcfbdada8b9c75413ce8708461f644d9b93710ff4",
+    "tools/orbit/isolated-workers.test.mjs": "a220a00e46c862cc3061c37c8b0786826670004a5f1bd1ed86eed44e4b38cdf2",
+    "tools/orbit/knowledge-bridge-workers.test.mjs": "007587977640057b9a2a35f15aaa05d840cf4d598521cf34df022ee078f03a13",
+    "tools/orbit/knowledge-lexical.test.mjs": "d4f32c1f87d376d78166ef963c5d96a7ed42920c0b6c906120f167937b0dc752",
+    "tools/orbit/knowledge-retrieval-workers.test.mjs": "dba582d8a08f1772718d615e6620cf1a062456328fbbe1210d4a7d70b6ad648f",
+    "tools/orbit/knowledge.test.mjs": "4b933b0dd9fc7b40adf6bdad18b92fcef490f901bfba5ce6e2414087f2ef5c0e",
+    "tools/orbit/local-embeddings.postgres.test.mjs": "47137b5407c8b178ed4e54286ad91338d9d1b9b5ffa3b6963f0fb66301e7606d",
+    "tools/orbit/observability.test.mjs": "8c9396164005c2953c2b472e2052f14a3d82446eef626c2b9c0fea97968e7e2e",
+    "tools/orbit/p10-retention.postgres.test.mjs": "07b6bdec56e86ef75c775c08525e16bdf846d1f5027e7555a1ae5117e677e38e",
+    "tools/orbit/p11-loss-recovery.postgres.test.mjs": "434273b01f886d611d4245ccc5c995918fa7c007f2e86f58cf8dfcd72f21c3bc",
+    "tools/orbit/plan.test.mjs": "b6d5c2baaf298bacc427b32f279f480c5b0a4634e984d8c2bce9a2a824dbb64c",
+    "tools/orbit/planning-map.test.mjs": "3be5909c9ae5a0f23d1e4cf1f69bbfadb95f187a1d125fa241d898d98cd44f50",
+    "tools/orbit/plugin-state.test.mjs": "725d9bdbde5e7e7d6cea453c78650af65589b6aa7d21ef65bff8217a93c0aa5c",
+    "tools/orbit/preflight.test.mjs": "a2f6baa98b11ce313883a2e4fba7fd969a11b708b131ed712fe2174014e6a414",
+    "tools/orbit/reconcile.test.mjs": "012ddf3a5ff392d8c11a6f3d5357e3205e4e219ac6194cc7ec5e9be961060af9",
+    "tools/orbit/registry-foundation.test.mjs": "61c474fa1d0c2e2f91533641f1c4e19c50a7f18ef4fc255131be0e3ec1b92a69",
+    "tools/orbit/regression.test.mjs": "a237aaa19d36e59fdb242e901065fad664feaf49782a6a838578d70c9467f81b",
+    "tools/orbit/reverse-inventory.test.mjs": "a6061f8781143c76223911d8aa6592595e50272a96d9c865c9858e84aa1cd478",
+    "tools/orbit/run-native.test.mjs": "975a34426633cd1625c7cfa6b825efbf6ae123646d9e5b36a212b2894f07304d",
+    "tools/orbit/runtime-example-config.test.mjs": "5a76d6dc33a410511c33c0a9040bccbfe1f4e2c0b8551b6c1a7bc958df20bc3d",
+    "tools/orbit/runtime-health.test.mjs": "c5788755e36bca2f3e3eac77ddd7c3b226ec68896960206ff61195862107e703",
+    "tools/orbit/shared.test.mjs": "dc80435589d65600cc82c6b23d13cadbbc79e6f3581dc9f64414b5cbb1eca997",
+    "tools/orbit/topology.test.mjs": "41e49523eebe96c2f116c203cccff079cd9db2dbb09b93f59cd876bdd2bb82a0",
+    "tools/orbit/validator-blocks.test.mjs": "acc35a1a19083f900bbb0f188107de1ba845e3aaaaf5c7c187dde4a1daf7cc95",
+    "tools/orbit/verify.test.mjs": "ec25ef00b7d0167ad3750d5f8a091492a16e7a1d866ed2b912552c67f3e316b1",
+    "tools/orbit/webhook-correlation.postgres.test.mjs": "2169f8bf402e5de029e9726e7696bfbd98987a49b86ff4e70f22229131982782",
+    "tools/orbit/workspace-coordinator.postgres.test.mjs": "5369cd115be6081a9e503f8e63eb5ae9c42654edb009ec4524634a5257f023a9",
+    "tools/orbit/workspace-identity.postgres.test.mjs": "b5a1c7a98ec35a564306da564a40c7dd0dfec6f6942556885f63a0eb5c1b5ac7",
+    "tools/orbit/workspace-workers.test.mjs": "0874c5ebcd49c8820e73d738e05c6373c1f4752a019c525d103c5a9d29adb5b6"
+  },
+  "candidate": {
+    "docs/acceleration/README.md": "c4ef8c3f1639085e4342dc08921bcbcaddd30d452d8255d7e19d13dce9a43b50",
+    "packages/orbit-core/scaffold/product-manifest.json": "0851bcde99e0254c308a005d21b3ef559ab3bbaefcfceb881dad7e3a45d81971",
+    "tools/orbit/architecture-value.test.mjs": "7fc20d5d6a87242b5bd81334c01d4092e84f561e3e3965590b0024d88e017893",
+    "tools/orbit/architecture/component-metadata.mjs": "ff43e9e5631a1ade84a8b451d5b05f528725da15767ff142bcd2942555ecbfb4",
+    "tools/orbit/architecture/value-gate.mjs": "de0b109a05a190722bfd67f7cbdc8adcb01558c2e8f9507aee0aeddffc150708",
+    "tools/orbit/catalog.mjs": "1562eb8eade931ea58d3f0fa769353d808de9cbaef2aa018583b5462fcef6e65",
+    "tools/orbit/cli.mjs": "d40e0c6b200dd4aa5f1d641bc07f3574eefe4a36549274fdd0c67f4887f9196e",
+    "tools/orbit/integration-gate.mjs": "64a5a298bfeb39f63a589ef3817bacc3d6a5406f49d8346814d6e6fe76777f95",
+    "tools/orbit/verification-runtime.mjs": "cdc55c42f762db2b2d8fdec9078ea7eef7c6666d403f08fa52bb91427acea9e0",
+    "workspace/app/apps/web/public/architecture-registry.json": "5f0abdfe04b65fef253fcbaa04a75653600843a338d023f087b9e7c5189f2bd3"
+  },
+  "files": [
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_RELATORIO.md",
+    "Data Doc/PROGRESS.md",
+    "docs/acceleration/README.md",
+    "packages/orbit-core/scaffold/product-manifest.json",
+    "tools/orbit/architecture-value.test.mjs",
+    "tools/orbit/architecture/component-metadata.mjs",
+    "tools/orbit/architecture/value-gate.mjs",
+    "tools/orbit/catalog.mjs",
+    "tools/orbit/cli.mjs",
+    "tools/orbit/integration-gate.mjs",
+    "tools/orbit/verification-runtime.mjs",
+    "workspace/app/apps/web/public/architecture-registry.json"
+  ],
+  "decisions": [
+    {
+      "component": "Integration Gate",
+      "node": "gate",
+      "role": "capability implemented by existing tooling",
+      "contract": "orbit.architecture-value/1",
+      "result": "orbit.architecture-value-result/1",
+      "operation": "integration value",
+      "candidateAuthority": "Integration Gate",
+      "automation": "CI regression discovers architecture-value.test.mjs",
+      "scope": "delta versus local HEAD",
+      "reversal": "Revert tooling, registry and verification scopes as one candidate. Regenerate projection and verify again."
+    }
+  ],
+  "focused": {
+    "command": "nice -n 15 timeout 110s node --max-old-space-size=768 --test --test-concurrency=1 --test-reporter=tap tools/orbit/architecture-value.test.mjs tools/orbit/catalog.test.mjs tools/orbit/diff-analysis.test.mjs tools/orbit/integration-gate.test.mjs tools/orbit/architecture-observation.test.mjs tools/orbit/verify.test.mjs tools/orbit/knowledge.test.mjs tools/orbit/architecture/integrated-evidence.test.mjs tools/orbit/architecture/runtime-ownership.test.mjs",
+    "exit": 0,
+    "seconds": 15.239,
+    "peakKiB": 183896,
+    "summary": [
+      "# tests 183",
+      "# pass 183",
+      "# fail 0",
+      "# cancelled 0",
+      "# skipped 0",
+      "# todo 0",
+      "# duration_ms 15119.268969"
+    ],
+    "cases": [
+      "ok 15 - N04 product responsibility and AI adapters are redirected out of Core and Forge",
+      "ok 16 - N05 reusable primitive requires current ADR, consumers, verified tests, budget and separate review",
+      "ok 17 - N06 actual cycle and changed public signature block with consumers and selected tests",
+      "ok 18 - IG inspects changed product literals before authorization and preserves the working tree",
+      "ok 19 - N06 self imports, missing ports and private implementations cannot hide behind review",
+      "ok 20 - N05 engineering automation maps to a local tool and the actual delivery report checks its ADR",
+      "ok 21 - N06 a new exported signature with consumers cannot be treated as a body-only proof",
+      "ok 22 - N06 Forge coordinates an extension via a contract and refuses private module imports",
+      "ok 23 - N05 same export name is a review lead and projection copies are not independent authors",
+      "ok 24 - N05 reviewed baseline discovery reports reusable names without claiming equivalence",
+      "ok 153 - a stale review, stale evidence, edited command or changed check policy cannot authorize integration",
+      "ok 155 - impact through verification and gate — safe change",
+      "ok 156 - impact through verification and gate — ambiguous import",
+      "ok 180 - focused milestones retain impacted unit tests and omit the full API suite"
+    ]
+  },
+  "additional": {
+    "command": "nice -n 16 timeout 230s node --max-old-space-size=720 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=tap tools/orbit/card-revision-ui.test.mjs tools/orbit/card-revisions.postgres.test.mjs tools/orbit/card-version-enqueue.test.mjs tools/orbit/context-bridge-adapter.test.mjs tools/orbit/context-bridge-mcp-supervised.test.mjs tools/orbit/context-bridge-mcp.test.mjs tools/orbit/context-bridge-provider.test.mjs tools/orbit/context-bridge-workers.test.mjs tools/orbit/context-bridge.postgres.test.mjs tools/orbit/context-compiler-provider.test.mjs tools/orbit/context-compiler-workers.test.mjs tools/orbit/context-manifests.postgres.test.mjs tools/orbit/context-workers.test.mjs tools/orbit/core-environment.test.mjs tools/orbit/core-scaffold.test.mjs tools/orbit/credential-migration.postgres.test.mjs tools/orbit/demand-knowledge.postgres.test.mjs tools/orbit/desired-state.test.mjs tools/orbit/discovery-editorial-access.test.mjs tools/orbit/discovery-journal-workers.test.mjs tools/orbit/discovery-journal.postgres.test.mjs tools/orbit/discovery-review-authority.postgres.test.mjs tools/orbit/dsr-dispatch.test.mjs tools/orbit/dsr-telemetry.test.mjs tools/orbit/evals.test.mjs tools/orbit/functional-catalog.test.mjs tools/orbit/generate.test.mjs tools/orbit/isolated-checkout.test.mjs tools/orbit/isolated-provider.test.mjs tools/orbit/isolated-workers.test.mjs tools/orbit/knowledge-bridge-workers.test.mjs tools/orbit/knowledge-lexical.test.mjs tools/orbit/knowledge-retrieval-workers.test.mjs tools/orbit/local-embeddings.postgres.test.mjs tools/orbit/observability.test.mjs tools/orbit/p10-retention.postgres.test.mjs tools/orbit/p11-loss-recovery.postgres.test.mjs tools/orbit/plan.test.mjs tools/orbit/planning-map.test.mjs tools/orbit/plugin-state.test.mjs tools/orbit/preflight.test.mjs tools/orbit/reconcile.test.mjs tools/orbit/registry-foundation.test.mjs tools/orbit/regression.test.mjs tools/orbit/reverse-inventory.test.mjs tools/orbit/run-native.test.mjs tools/orbit/runtime-example-config.test.mjs tools/orbit/runtime-health.test.mjs tools/orbit/shared.test.mjs tools/orbit/topology.test.mjs tools/orbit/validator-blocks.test.mjs tools/orbit/webhook-correlation.postgres.test.mjs tools/orbit/workspace-coordinator.postgres.test.mjs tools/orbit/workspace-identity.postgres.test.mjs tools/orbit/workspace-workers.test.mjs",
+    "seconds": 230.013,
+    "peakKiB": 324176,
+    "exit": 124,
+    "summary": [],
+    "failed": [
+      "not ok 27 - Core validation is a two-stage lane and is not registered as a product runtime",
+      "  error: |-"
+    ],
+    "ignored": [],
+    "interpretation": "O teto de 230 s encerrou a seleção adicional com contagem TAP incompleta. O executor observou o início da fixture isolada após os arquivos anteriores, em série. Total consolidado somente para etapas com sumário preservado."
+  },
+  "measurement": {
+    "impact": {
+      "command": "nice -n 15 timeout 50s node --max-old-space-size=650 tools/orbit/cli.mjs impact --files tools/orbit/architecture-value.test.mjs,tools/orbit/architecture/component-metadata.mjs,tools/orbit/architecture/value-gate.mjs,tools/orbit/catalog.mjs,tools/orbit/cli.mjs,tools/orbit/integration-gate.mjs,tools/orbit/verification-runtime.mjs",
+      "seconds": 3.017,
+      "peakKiB": 222280,
+      "exit": 0,
+      "receipt": {
+        "impactDigest": "540d2ebf8533a56ba2d29e8b97f9847e5837071bbafa646f6cee9139b67be74f",
+        "testSelection": {
+          "tooling": [
+            "tools/orbit/architecture-observation.test.mjs",
+            "tools/orbit/architecture-value.test.mjs",
+            "tools/orbit/architecture/integrated-evidence.test.mjs",
+            "tools/orbit/architecture/runtime-ownership.test.mjs",
+            "tools/orbit/card-revision-ui.test.mjs",
+            "tools/orbit/card-revisions.postgres.test.mjs",
+            "tools/orbit/card-version-enqueue.test.mjs",
+            "tools/orbit/catalog.test.mjs",
+            "tools/orbit/context-bridge-adapter.test.mjs",
+            "tools/orbit/context-bridge-mcp-supervised.test.mjs",
+            "tools/orbit/context-bridge-mcp.test.mjs",
+            "tools/orbit/context-bridge-provider.test.mjs",
+            "tools/orbit/context-bridge-workers.test.mjs",
+            "tools/orbit/context-bridge.postgres.test.mjs",
+            "tools/orbit/context-compiler-provider.test.mjs",
+            "tools/orbit/context-compiler-workers.test.mjs",
+            "tools/orbit/context-manifests.postgres.test.mjs",
+            "tools/orbit/context-workers.test.mjs",
+            "tools/orbit/core-environment.test.mjs",
+            "tools/orbit/core-scaffold.test.mjs",
+            "tools/orbit/credential-migration.postgres.test.mjs",
+            "tools/orbit/demand-knowledge.postgres.test.mjs",
+            "tools/orbit/desired-state.test.mjs",
+            "tools/orbit/diff-analysis.test.mjs",
+            "tools/orbit/discovery-editorial-access.test.mjs",
+            "tools/orbit/discovery-journal-workers.test.mjs",
+            "tools/orbit/discovery-journal.postgres.test.mjs",
+            "tools/orbit/discovery-review-authority.postgres.test.mjs",
+            "tools/orbit/dsr-dispatch.test.mjs",
+            "tools/orbit/dsr-telemetry.test.mjs",
+            "tools/orbit/evals.test.mjs",
+            "tools/orbit/functional-catalog.test.mjs",
+            "tools/orbit/generate.test.mjs",
+            "tools/orbit/integration-gate.test.mjs",
+            "tools/orbit/isolated-checkout.test.mjs",
+            "tools/orbit/isolated-provider.test.mjs",
+            "tools/orbit/isolated-workers.test.mjs",
+            "tools/orbit/knowledge-bridge-workers.test.mjs",
+            "tools/orbit/knowledge-lexical.test.mjs",
+            "tools/orbit/knowledge-retrieval-workers.test.mjs",
+            "tools/orbit/knowledge.test.mjs",
+            "tools/orbit/local-embeddings.postgres.test.mjs",
+            "tools/orbit/observability.test.mjs",
+            "tools/orbit/p10-retention.postgres.test.mjs",
+            "tools/orbit/p11-loss-recovery.postgres.test.mjs",
+            "tools/orbit/plan.test.mjs",
+            "tools/orbit/planning-map.test.mjs",
+            "tools/orbit/plugin-state.test.mjs",
+            "tools/orbit/preflight.test.mjs",
+            "tools/orbit/reconcile.test.mjs",
+            "tools/orbit/registry-foundation.test.mjs",
+            "tools/orbit/regression.test.mjs",
+            "tools/orbit/reverse-inventory.test.mjs",
+            "tools/orbit/run-native.test.mjs",
+            "tools/orbit/runtime-example-config.test.mjs",
+            "tools/orbit/runtime-health.test.mjs",
+            "tools/orbit/shared.test.mjs",
+            "tools/orbit/topology.test.mjs",
+            "tools/orbit/validator-blocks.test.mjs",
+            "tools/orbit/verify.test.mjs",
+            "tools/orbit/webhook-correlation.postgres.test.mjs",
+            "tools/orbit/workspace-coordinator.postgres.test.mjs",
+            "tools/orbit/workspace-identity.postgres.test.mjs",
+            "tools/orbit/workspace-workers.test.mjs"
+          ],
+          "unit": [],
+          "integration": [],
+          "browser": []
+        },
+        "files": [
+          "tools/orbit/architecture-value.test.mjs",
+          "tools/orbit/architecture/component-metadata.mjs",
+          "tools/orbit/architecture/value-gate.mjs",
+          "tools/orbit/catalog.mjs",
+          "tools/orbit/cli.mjs",
+          "tools/orbit/integration-gate.mjs",
+          "tools/orbit/verification-runtime.mjs"
+        ]
+      }
+    },
+    "value": {
+      "command": "nice -n 15 timeout 50s node --max-old-space-size=650 tools/orbit/cli.mjs integration value --milestone g07 --files tools/orbit/architecture-value.test.mjs,tools/orbit/architecture/component-metadata.mjs,tools/orbit/architecture/value-gate.mjs,tools/orbit/catalog.mjs,tools/orbit/cli.mjs,tools/orbit/integration-gate.mjs,tools/orbit/verification-runtime.mjs",
+      "seconds": 1.871,
+      "peakKiB": 222280,
+      "exit": 0,
+      "receipt": {
+        "impactDigest": "540d2ebf8533a56ba2d29e8b97f9847e5837071bbafa646f6cee9139b67be74f",
+        "status": "blocked",
+        "decision": "proposal",
+        "changes": [
+          {
+            "path": "tools/orbit/architecture-value.test.mjs",
+            "destination": "tool",
+            "similarExports": [],
+            "role": "test",
+            "baselineBytes": 0,
+            "bytes": 15825,
+            "deltaBytes": 15825,
+            "changedSymbols": 7,
+            "change": "added",
+            "dependencies": [
+              "tools/orbit/architecture/value-gate.mjs",
+              "tools/orbit/catalog.mjs",
+              "tools/orbit/impact-evidence.mjs",
+              "tools/orbit/integration-gate.mjs",
+              "tools/orbit/knowledge.mjs",
+              "tools/orbit/verify.mjs",
+              "node:assert/strict",
+              "node:child_process",
+              "node:crypto",
+              "node:fs",
+              "node:os",
+              "node:path",
+              "node:test"
+            ],
+            "publicChanges": [],
+            "reviewRequired": true
+          },
+          {
+            "path": "tools/orbit/architecture/component-metadata.mjs",
+            "destination": "tool",
+            "similarExports": [],
+            "role": "engineering",
+            "baselineBytes": 74031,
+            "bytes": 74115,
+            "deltaBytes": 84,
+            "changedSymbols": 1,
+            "change": "modified",
+            "dependencies": [],
+            "publicChanges": [
+              {
+                "name": "contractReferences",
+                "change": "modified",
+                "signatureChanged": false
+              }
+            ],
+            "reviewRequired": true
+          },
+          {
+            "path": "tools/orbit/architecture/value-gate.mjs",
+            "destination": "tool",
+            "similarExports": [],
+            "role": "engineering",
+            "baselineBytes": 0,
+            "bytes": 15144,
+            "deltaBytes": 15144,
+            "changedSymbols": 19,
+            "change": "added",
+            "dependencies": [
+              "tools/orbit/catalog.mjs",
+              "tools/orbit/dependency-cycles.mjs",
+              "tools/orbit/shared.mjs",
+              "node:child_process",
+              "node:crypto",
+              "node:fs"
+            ],
+            "publicChanges": [
+              {
+                "name": "assessValue",
+                "change": "added",
+                "signatureChanged": true
+              },
+              {
+                "name": "destination",
+                "change": "added",
+                "signatureChanged": true
+              },
+              {
+                "name": "valueInventory",
+                "change": "added",
+                "signatureChanged": true
+              }
+            ],
+            "reviewRequired": true
+          },
+          {
+            "path": "tools/orbit/catalog.mjs",
+            "destination": "tool",
+            "similarExports": [],
+            "role": "engineering",
+            "baselineBytes": 81508,
+            "bytes": 82220,
+            "deltaBytes": 712,
+            "changedSymbols": 3,
+            "change": "modified",
+            "dependencies": [
+              "tools/orbit/architecture-observation.mjs",
+              "tools/orbit/dependency-cycles.mjs",
+              "tools/orbit/diff-analysis.mjs",
+              "tools/orbit/domain-model.mjs",
+              "tools/orbit/functional-catalog.mjs",
+              "tools/orbit/impact-evidence.mjs",
+              "tools/orbit/knowledge-impact.mjs",
+              "tools/orbit/runtime-module-dependencies.mjs",
+              "tools/orbit/shared.mjs",
+              "node:child_process",
+              "node:crypto",
+              "node:fs",
+              "node:module",
+              "node:path"
+            ],
+            "publicChanges": [
+              {
+                "name": "analyzeImpact",
+                "change": "modified",
+                "signatureChanged": false
+              },
+              {
+                "name": "architectureParser",
+                "change": "added",
+                "signatureChanged": true
+              },
+              {
+                "name": "inspectImpactGraph",
+                "change": "added",
+                "signatureChanged": true
+              }
+            ],
+            "reviewRequired": true
+          },
+          {
+            "path": "tools/orbit/cli.mjs",
+            "destination": "tool",
+            "similarExports": [],
+            "role": "engineering",
+            "baselineBytes": 9564,
+            "bytes": 9681,
+            "deltaBytes": 117,
+            "changedSymbols": 1,
+            "change": "modified",
+            "dependencies": [
+              "tools/orbit/architecture-run.mjs",
+              "tools/orbit/catalog.mjs",
+              "tools/orbit/consistency.mjs",
+              "tools/orbit/core-environment.mjs",
+              "tools/orbit/desired-state.mjs",
+              "tools/orbit/evals.mjs",
+              "tools/orbit/generate.mjs",
+              "tools/orbit/integration-gate.mjs",
+              "tools/orbit/knowledge.mjs",
+              "tools/orbit/local-embeddings.mjs",
+              "tools/orbit/observability.mjs",
+              "tools/orbit/plan.mjs",
+              "tools/orbit/planning-map.mjs",
+              "tools/orbit/preflight.mjs",
+              "tools/orbit/reconcile.mjs",
+              "tools/orbit/regression.mjs",
+              "tools/orbit/reverse-inventory.mjs",
+              "tools/orbit/shared.mjs",
+              "tools/orbit/topology.mjs",
+              "tools/orbit/verify.mjs",
+              "tools/orbit/workflow.mjs",
+              "tools/orbit/workspace-config.mjs",
+              "node:path",
+              "node:url"
+            ],
+            "publicChanges": [],
+            "reviewRequired": true
+          },
+          {
+            "path": "tools/orbit/integration-gate.mjs",
+            "destination": "tool",
+            "similarExports": [],
+            "role": "engineering",
+            "baselineBytes": 19615,
+            "bytes": 20688,
+            "deltaBytes": 1073,
+            "changedSymbols": 4,
+            "change": "modified",
+            "dependencies": [
+              "tools/orbit/architecture/value-gate.mjs",
+              "tools/orbit/catalog.mjs",
+              "tools/orbit/consistency.mjs",
+              "tools/orbit/desired-state.mjs",
+              "tools/orbit/impact-evidence.mjs",
+              "tools/orbit/knowledge.mjs",
+              "tools/orbit/observability.mjs",
+              "tools/orbit/plugin-state.mjs",
+              "tools/orbit/preflight.mjs",
+              "tools/orbit/shared.mjs",
+              "tools/orbit/verify.mjs",
+              "node:child_process",
+              "node:crypto",
+              "node:fs",
+              "node:path",
+              "node:util"
+            ],
+            "publicChanges": [
+              {
+                "name": "execute",
+                "change": "modified",
+                "signatureChanged": false
+              },
+              {
+                "name": "inspectIntegration",
+                "change": "modified",
+                "signatureChanged": false
+              }
+            ],
+            "reviewRequired": true
+          },
+          {
+            "path": "tools/orbit/verification-runtime.mjs",
+            "destination": "tool",
+            "similarExports": [],
+            "role": "engineering",
+            "baselineBytes": 5352,
+            "bytes": 5449,
+            "deltaBytes": 97,
+            "changedSymbols": 1,
+            "change": "modified",
+            "dependencies": [
+              "tools/orbit/shared.mjs",
+              "node:child_process",
+              "node:crypto",
+              "node:fs",
+              "node:module",
+              "node:path"
+            ],
+            "publicChanges": [
+              {
+                "name": "verificationScopes",
+                "change": "modified",
+                "signatureChanged": false
+              }
+            ],
+            "reviewRequired": true
+          }
+        ],
+        "baseline": "50ceeac2fdbda8979563235faa231dddeb3e952b",
+        "subject": "8471de5699d60749697d2d0a3049fe035892b05949bd3da37bebb588324b60e0",
+        "tests": [
+          "tools/orbit/architecture-observation.test.mjs",
+          "tools/orbit/architecture-value.test.mjs",
+          "tools/orbit/architecture/integrated-evidence.test.mjs",
+          "tools/orbit/architecture/runtime-ownership.test.mjs",
+          "tools/orbit/card-revision-ui.test.mjs",
+          "tools/orbit/card-revisions.postgres.test.mjs",
+          "tools/orbit/card-version-enqueue.test.mjs",
+          "tools/orbit/catalog.test.mjs",
+          "tools/orbit/context-bridge-adapter.test.mjs",
+          "tools/orbit/context-bridge-mcp-supervised.test.mjs",
+          "tools/orbit/context-bridge-mcp.test.mjs",
+          "tools/orbit/context-bridge-provider.test.mjs",
+          "tools/orbit/context-bridge-workers.test.mjs",
+          "tools/orbit/context-bridge.postgres.test.mjs",
+          "tools/orbit/context-compiler-provider.test.mjs",
+          "tools/orbit/context-compiler-workers.test.mjs",
+          "tools/orbit/context-manifests.postgres.test.mjs",
+          "tools/orbit/context-workers.test.mjs",
+          "tools/orbit/core-environment.test.mjs",
+          "tools/orbit/core-scaffold.test.mjs",
+          "tools/orbit/credential-migration.postgres.test.mjs",
+          "tools/orbit/demand-knowledge.postgres.test.mjs",
+          "tools/orbit/desired-state.test.mjs",
+          "tools/orbit/diff-analysis.test.mjs",
+          "tools/orbit/discovery-editorial-access.test.mjs",
+          "tools/orbit/discovery-journal-workers.test.mjs",
+          "tools/orbit/discovery-journal.postgres.test.mjs",
+          "tools/orbit/discovery-review-authority.postgres.test.mjs",
+          "tools/orbit/dsr-dispatch.test.mjs",
+          "tools/orbit/dsr-telemetry.test.mjs",
+          "tools/orbit/evals.test.mjs",
+          "tools/orbit/functional-catalog.test.mjs",
+          "tools/orbit/generate.test.mjs",
+          "tools/orbit/integration-gate.test.mjs",
+          "tools/orbit/isolated-checkout.test.mjs",
+          "tools/orbit/isolated-provider.test.mjs",
+          "tools/orbit/isolated-workers.test.mjs",
+          "tools/orbit/knowledge-bridge-workers.test.mjs",
+          "tools/orbit/knowledge-lexical.test.mjs",
+          "tools/orbit/knowledge-retrieval-workers.test.mjs",
+          "tools/orbit/knowledge.test.mjs",
+          "tools/orbit/local-embeddings.postgres.test.mjs",
+          "tools/orbit/observability.test.mjs",
+          "tools/orbit/p10-retention.postgres.test.mjs",
+          "tools/orbit/p11-loss-recovery.postgres.test.mjs",
+          "tools/orbit/plan.test.mjs",
+          "tools/orbit/planning-map.test.mjs",
+          "tools/orbit/plugin-state.test.mjs",
+          "tools/orbit/preflight.test.mjs",
+          "tools/orbit/reconcile.test.mjs",
+          "tools/orbit/registry-foundation.test.mjs",
+          "tools/orbit/regression.test.mjs",
+          "tools/orbit/reverse-inventory.test.mjs",
+          "tools/orbit/run-native.test.mjs",
+          "tools/orbit/runtime-example-config.test.mjs",
+          "tools/orbit/runtime-health.test.mjs",
+          "tools/orbit/shared.test.mjs",
+          "tools/orbit/topology.test.mjs",
+          "tools/orbit/validator-blocks.test.mjs",
+          "tools/orbit/verify.test.mjs",
+          "tools/orbit/webhook-correlation.postgres.test.mjs",
+          "tools/orbit/workspace-coordinator.postgres.test.mjs",
+          "tools/orbit/workspace-identity.postgres.test.mjs",
+          "tools/orbit/workspace-workers.test.mjs"
+        ],
+        "authority": "read-only",
+        "blockers": [
+          {
+            "code": "reviewed-adr-required",
+            "path": "docs/architecture/value/g07.json"
+          },
+          {
+            "code": "tooling-tests-required"
+          },
+          {
+            "code": "compatibility-required"
+          }
+        ],
+        "cycles": [],
+        "affected": 7
+      }
+    }
+  },
+  "verification_commands": [
+    "nice -n 15 node --max-old-space-size=550 --test --test-concurrency=1 --test-reporter=spec tools/orbit/architecture-value.test.mjs",
+    "node tools/orbit/architecture/generate-diagrams.mjs --check-projection",
+    "node tools/orbit/cli.mjs core refresh-scaffold",
+    "node tools/orbit/cli.mjs core verify",
+    "git diff --check",
+    "node tools/orbit/architecture/generate-diagrams.mjs --check-projection"
+  ],
+  "acceptance": {
+    "N04": {
+      "expected": "O recibo bloqueia e orienta produto ou extensão.",
+      "observed": "A análise considerou import, identificador e literal alterado. A inspeção real da fixture bloqueou a mudança e preservou o checkout.",
+      "evidence": [
+        "ok 15 - N04 product responsibility and AI adapters are redirected out of Core and Forge"
+      ]
+    },
+    "N05": {
+      "expected": "Capacidade comprovada aceita no candidato. Lacunas, revisão vencida, privilégio e verba excedida bloqueiam.",
+      "observed": "A primitiva e a automação passaram no escopo da fixture. O índice fixou a árvore testada. A alteração posterior invalidou o ADR. A decisão concedeu zero autorização de release.",
+      "evidence": [
+        "ok 16 - N05 reusable primitive requires current ADR, consumers, verified tests, budget and separate review",
+        "ok 20 - N05 engineering automation maps to a local tool and the actual delivery report checks its ADR",
+        "ok 23 - N05 same export name is a review lead and projection copies are not independent authors",
+        "ok 24 - N05 reviewed baseline discovery reports reusable names without claiming equivalence"
+      ]
+    },
+    "N06": {
+      "expected": "Recusar ciclo, import privado e quebra de API. Informar testes e consumidores.",
+      "observed": "O analisador detectou mudança de assinatura pública, ciclo, autorreferência, dependência ausente e implementação privada. A importação por contrato manteve a fronteira.",
+      "evidence": [
+        "ok 17 - N06 actual cycle and changed public signature block with consumers and selected tests",
+        "ok 19 - N06 self imports, missing ports and private implementations cannot hide behind review",
+        "ok 21 - N06 a new exported signature with consumers cannot be treated as a body-only proof",
+        "ok 22 - N06 Forge coordinates an extension via a contract and refuses private module imports"
+      ]
+    }
+  },
+  "authority": {
+    "candidate": "Aceite de aptidão local em checkout temporário. Prévia real de tooling e scaffold bloqueada à espera de revisão funcional e provas formais de entrega.",
+    "identity": "Existing operator review attestation",
+    "promotion": false,
+    "deployment": false,
+    "production": false
+  },
+  "oke": {
+    "registryNode": "gate",
+    "contracts": [
+      "packages/orbit-core/src/git/integration-gate.ts",
+      "tools/orbit/integration-gate.mjs",
+      "tools/orbit/architecture/value-gate.mjs",
+      "tools/orbit/architecture-value.test.mjs"
+    ],
+    "projection": "aligned",
+    "views": 25,
+    "indexCommand": "nice -n 15 timeout 58s node --max-old-space-size=890 tools/orbit/cli.mjs knowledge index",
+    "index": {
+      "indexed": 7910,
+      "chunks": 27909,
+      "reused": 4243,
+      "updated": 3667,
+      "skipped": 2436
+    },
+    "query": "node tools/orbit/cli.mjs knowledge query --all --query \"architecture value gate\" --limit 3",
+    "hits": [
+      "Data Doc/ARCHITECTURE_DIAGRAMS.md",
+      "tools/orbit/architecture/component-metadata.mjs"
+    ],
+    "reviewCandidates": [
+      {
+        "path": "Data Doc/Knowledge Records/dev/runtime-integration-gate/70ed68490fc8b77fa5c14a3354355696f1a42d5032c8c648905621ffe4555511.json",
+        "status": "stale",
+        "hash": "9e0d3fd49d16d142e7dc7ab81145a2f33aa0bd15a326200466c44e47e1e50129",
+        "sources": [
+          "tools/orbit/integration-gate.mjs"
+        ],
+        "currentSources": {
+          "tools/orbit/integration-gate.mjs": "64a5a298bfeb39f63a589ef3817bacc3d6a5406f49d8346814d6e6fe76777f95"
+        },
+        "retry": "knowledge review-plan --all, delivery evidence, revisão humana e knowledge reconcile"
+      },
+      {
+        "path": "Data Doc/Knowledge Records/shared/architecture-operations/8e63f444f460f65f26a4896810c225312571b2c980e762dc381b448bb8eeec37.json",
+        "status": "stale",
+        "hash": "e70c1e6a1684c17cd8922a502de2a923b1dedbf401dfbb99022d872ac0c05a00",
+        "sources": [
+          "tools/orbit/architecture/component-metadata.mjs",
+          "tools/orbit/catalog.mjs",
+          "tools/orbit/cli.mjs"
+        ],
+        "currentSources": {
+          "tools/orbit/architecture/component-metadata.mjs": "ff43e9e5631a1ade84a8b451d5b05f528725da15767ff142bcd2942555ecbfb4",
+          "tools/orbit/catalog.mjs": "1562eb8eade931ea58d3f0fa769353d808de9cbaef2aa018583b5462fcef6e65",
+          "tools/orbit/cli.mjs": "d40e0c6b200dd4aa5f1d641bc07f3574eefe4a36549274fdd0c67f4887f9196e"
+        },
+        "retry": "knowledge review-plan --all, delivery evidence, revisão humana e knowledge reconcile"
+      },
+      {
+        "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/94a012e658e768df2887bb6c06038fd438dd414f4baf5de1505ef77c54d397f8.json",
+        "status": "stale",
+        "hash": "0ba4d0603d236662398a2f0f1fd2b09f5046171ebcf7b876f3cddea2b2222612",
+        "sources": [
+          "tools/orbit/architecture/component-metadata.mjs",
+          "tools/orbit/catalog.mjs",
+          "tools/orbit/integration-gate.mjs"
+        ],
+        "currentSources": {
+          "tools/orbit/architecture/component-metadata.mjs": "ff43e9e5631a1ade84a8b451d5b05f528725da15767ff142bcd2942555ecbfb4",
+          "tools/orbit/catalog.mjs": "1562eb8eade931ea58d3f0fa769353d808de9cbaef2aa018583b5462fcef6e65",
+          "tools/orbit/integration-gate.mjs": "64a5a298bfeb39f63a589ef3817bacc3d6a5406f49d8346814d6e6fe76777f95"
+        },
+        "retry": "knowledge review-plan --all, delivery evidence, revisão humana e knowledge reconcile"
+      },
+      {
+        "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/be662408522294f95034701feb257eb6feda6e604f62d002fb0945845414d942.json",
+        "status": "stale",
+        "hash": "ffde6edfc728ce2c42f18cf095e297ce7574f9bb95b295143f777b9efbb06e97",
+        "sources": [
+          "tools/orbit/cli.mjs"
+        ],
+        "currentSources": {
+          "tools/orbit/cli.mjs": "d40e0c6b200dd4aa5f1d641bc07f3574eefe4a36549274fdd0c67f4887f9196e"
+        },
+        "retry": "knowledge review-plan --all, delivery evidence, revisão humana e knowledge reconcile"
+      },
+      {
+        "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/bdb0a1801e086e7af555bc034014301a5b1c8ae09cb14e7bf3961460006622b0.json",
+        "status": "stale",
+        "hash": "7982d1a6faa73a25e2b8e057c64febbd1b7bab7341d296cdcb9d4f1feb8aee1b",
+        "sources": [
+          "tools/orbit/catalog.mjs",
+          "tools/orbit/cli.mjs"
+        ],
+        "currentSources": {
+          "tools/orbit/catalog.mjs": "1562eb8eade931ea58d3f0fa769353d808de9cbaef2aa018583b5462fcef6e65",
+          "tools/orbit/cli.mjs": "d40e0c6b200dd4aa5f1d641bc07f3574eefe4a36549274fdd0c67f4887f9196e"
+        },
+        "retry": "knowledge review-plan --all, delivery evidence, revisão humana e knowledge reconcile"
+      },
+      {
+        "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/4c32ffa964eab352d5838b8d217e5030f3467d2c4fb18514a914e9fcf9a612f5.json",
+        "status": "stale",
+        "hash": "a9d5e5299f849c9ff9c97b3126ea75ce726088f5bcfffde3da0b000fcb13466a",
+        "sources": [
+          "tools/orbit/catalog.mjs",
+          "tools/orbit/cli.mjs",
+          "tools/orbit/integration-gate.mjs"
+        ],
+        "currentSources": {
+          "tools/orbit/catalog.mjs": "1562eb8eade931ea58d3f0fa769353d808de9cbaef2aa018583b5462fcef6e65",
+          "tools/orbit/cli.mjs": "d40e0c6b200dd4aa5f1d641bc07f3574eefe4a36549274fdd0c67f4887f9196e",
+          "tools/orbit/integration-gate.mjs": "64a5a298bfeb39f63a589ef3817bacc3d6a5406f49d8346814d6e6fe76777f95"
+        },
+        "retry": "knowledge review-plan --all, delivery evidence, revisão humana e knowledge reconcile"
+      },
+      {
+        "path": "Data Doc/Knowledge Records/shared/project-consistency/922ac4062eef7ea9e09d6938639eb03395a7d7bfb4dd62ba796d4e54956ceba6.json",
+        "status": "stale",
+        "hash": "f4b17e2be9881a8a9bd33e87f44b77cef2f66076de338ba93fd3cf85a60e16bd",
+        "sources": [
+          "tools/orbit/integration-gate.mjs"
+        ],
+        "currentSources": {
+          "tools/orbit/integration-gate.mjs": "64a5a298bfeb39f63a589ef3817bacc3d6a5406f49d8346814d6e6fe76777f95"
+        },
+        "retry": "knowledge review-plan --all, delivery evidence, revisão humana e knowledge reconcile"
+      },
+      {
+        "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/fcc545d753a27d6d615df1de043ca8307d881449ec9c49d2bd83c1bf0a4ee5f5.json",
+        "status": "stale",
+        "hash": "55ab17b1a9de7ffd70b7880fea13286becb61fea3295c32d05123323c9c1e07a",
+        "sources": [
+          "tools/orbit/architecture/component-metadata.mjs"
+        ],
+        "currentSources": {
+          "tools/orbit/architecture/component-metadata.mjs": "ff43e9e5631a1ade84a8b451d5b05f528725da15767ff142bcd2942555ecbfb4"
+        },
+        "retry": "knowledge review-plan --all, delivery evidence, revisão humana e knowledge reconcile"
+      },
+      {
+        "path": "Data Doc/Knowledge Records/shared/structural-diff/b664936f75e6db76b9765c9f3bb18ae60212dbe4a899d551ac2eac2292d69d8f.json",
+        "status": "stale",
+        "hash": "deb119b3ee13598e8dbfc29135e47b797e31cad2f5a357123f0a5a489722b4a9",
+        "sources": [
+          "tools/orbit/catalog.mjs",
+          "tools/orbit/integration-gate.mjs"
+        ],
+        "currentSources": {
+          "tools/orbit/catalog.mjs": "1562eb8eade931ea58d3f0fa769353d808de9cbaef2aa018583b5462fcef6e65",
+          "tools/orbit/integration-gate.mjs": "64a5a298bfeb39f63a589ef3817bacc3d6a5406f49d8346814d6e6fe76777f95"
+        },
+        "retry": "knowledge review-plan --all, delivery evidence, revisão humana e knowledge reconcile"
+      }
+    ],
+    "reviewAuthority": "pending independent reconciliation"
+  },
+  "history": {
+    "P07_R11": "5ae4b6e1",
+    "P06_R10": "parcial",
+    "current_P07_tests": [
+      "catalog",
+      "integration-gate",
+      "verify",
+      "knowledge"
+    ],
+    "G03": "unknown operacional preservado",
+    "G06": "T35 validado localmente, sem concessão adicional"
+  },
+  "comparisons": {
+    "baseInputs": {
+      "tools/orbit/architecture/component-metadata.mjs": "fa5f9991f7d22a12efdb628ca4a11b8eaea940b35f81e83c0c9619a7e0994a3f",
+      "tools/orbit/catalog.mjs": "fb7d8dbc74056c6c6cfb549f04578f244dd3be1964ea4a3f745a02c4781dcfe4",
+      "tools/orbit/cli.mjs": "d2edfbb9af8786332263396f52fc7871cd774b1906877aaec407d18e185b6da6",
+      "tools/orbit/integration-gate.mjs": "618e96ad3b0a54c9c7dcc63212821210908ebe484abebeb97957acb4f148ab45",
+      "tools/orbit/verification-runtime.mjs": "812c67e959e968bfd9ba397d3d33f33283b767ba4e5dedccec2d529220b6e2ae"
+    },
+    "testImpactDigestEqual": true,
+    "observedTimingLimits": "Ordens, cache local e limites de processo afetam as amostras. RSS máximo acumulado dos filhos. Sem extrapolação de promoção."
+  },
+  "limitations": [
+    "O recibo de candidato é local. A fase de GRG consome a evidência e exige aprovação própria.",
+    "Classificação de domínio por conteúdo e caminhos é conservadora. Inferências ambíguas exigem revisão.",
+    "A prévia local sinaliza falta de ADR revisado e recibos formais. A entrega funcional aprovada no cenário N05 usa apenas o checkout sintético de teste.",
+    "R10 continua parcial. Nenhuma promoção operacional.",
+    "O teste de recuperação com embeddings reais foi ignorado porque o provedor local precisa estar em execução. A suíte completa de CI permanece sob o gate de regressão."
+  ],
+  "initialIssues": [
+    "Proposta inicial mudou a assinatura pública de analyzeImpact. O wrapper preserva assinatura e digest.",
+    "A autorização de índice após alteração do estágio invalidou a prova da fixture. A preparação agora antecede a verificação.",
+    "A prova funcional capturou ADR fora do snapshot. verificationScopes agora inclui a fonte de decisão.",
+    "O filtro de busca herdado não encontrava exports em pastas filhas. A seleção usa o prefixo e arquivo com wildcard e teste contra HEAD.",
+    "A bateria ampliada atingiu o limite serial de 230s durante a fixture isolated-checkout. O cluster temporário exclusivo foi encerrado pelo pg_ctl. As duas versões do scaffold divergiam da versão de Core/UI já canônica. Corrigido por refresh-scaffold com prévia, escrita local e verificação idempotente. A leitura do registry TS usa o loader tsx da API.",
+    "Dump da assinatura de parser foi classificado como mudança pública durante a prévia. Acesso por wrapper novo. Assinaturas anteriores preservadas, sem isenção de política."
+  ],
+  "continued": {
+    "command": "nice -n 16 timeout 365s node --max-old-space-size=720 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=tap tools/orbit/isolated-checkout.test.mjs tools/orbit/isolated-provider.test.mjs tools/orbit/isolated-workers.test.mjs tools/orbit/knowledge-bridge-workers.test.mjs tools/orbit/knowledge-lexical.test.mjs tools/orbit/knowledge-retrieval-workers.test.mjs tools/orbit/local-embeddings.postgres.test.mjs tools/orbit/observability.test.mjs tools/orbit/p10-retention.postgres.test.mjs tools/orbit/p11-loss-recovery.postgres.test.mjs tools/orbit/plan.test.mjs tools/orbit/planning-map.test.mjs tools/orbit/plugin-state.test.mjs tools/orbit/preflight.test.mjs tools/orbit/reconcile.test.mjs tools/orbit/registry-foundation.test.mjs tools/orbit/regression.test.mjs tools/orbit/reverse-inventory.test.mjs tools/orbit/run-native.test.mjs tools/orbit/runtime-example-config.test.mjs tools/orbit/runtime-health.test.mjs tools/orbit/shared.test.mjs tools/orbit/topology.test.mjs tools/orbit/validator-blocks.test.mjs tools/orbit/webhook-correlation.postgres.test.mjs tools/orbit/workspace-coordinator.postgres.test.mjs tools/orbit/workspace-identity.postgres.test.mjs tools/orbit/workspace-workers.test.mjs",
+    "seconds": 238.717,
+    "peakKiB": 296216,
+    "exit": 1,
+    "summary": [
+      "# tests 142",
+      "# pass 139",
+      "# fail 2",
+      "# cancelled 0",
+      "# skipped 1",
+      "# todo 0",
+      "# duration_ms 238584.214544"
+    ],
+    "failed": [
+      "not ok 55 - real DEV registry preserves deterministic protections with AI disabled",
+      "  error: |-",
+      "  error: |-",
+      "# Error: Baseline de origem divergente",
+      "not ok 23 - tools/orbit/topology.test.mjs",
+      "  error: 'test failed'"
+    ],
+    "ignored": [
+      "ok 14 - Real local hybrid retrieval prioritizes lexical/graph and preserves model-scoped PostgreSQL cache and replay # SKIP Real l"
+    ],
+    "isolatedEnvironment": "HOME temporário, PATH local, NODE_ENV=test, DATABASE_URL vazia, binários PG16 verificados e runtime DEV. Retirar TSX_TSCONFIG_PATH relativo ao rodar a fixture de registro.",
+    "accounting": "139 aprovados, 2 falhas originais discriminadas em followup e 1 skip externo. Conferir separadamente a correção do registro e a precondição de Git limpo da topologia."
+  },
+  "coverageByFile": {
+    "selected": 64,
+    "focused": 9,
+    "extra": 55,
+    "continued": 28,
+    "CI": "tools/orbit/regression.mjs seleciona ferramentas e consome a descoberta de testes",
+    "mode": "local-dev-serial"
+  },
+  "coreCandidate": {
+    "plan": "node tools/orbit/cli.mjs core verify",
+    "refresh": "node tools/orbit/cli.mjs core refresh-scaffold --write",
+    "manifest": "packages/orbit-core/scaffold/product-manifest.json",
+    "status": "candidate",
+    "delta": "Versões Core e UI alinhadas a partir das fontes atuais. Integridades e API física preservadas.",
+    "checks": [
+      "node --test --test-concurrency=1 tools/orbit/core-environment.test.mjs",
+      "node --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 tools/orbit/core-scaffold.test.mjs"
+    ],
+    "planObserved": "ok=true, verificationStatus=planned, zero bloqueios no plano",
+    "closureCheck": "node --test --test-concurrency=1 tools/orbit/topology.test.mjs"
+  },
+  "baselineReceipts": {
+    "G03": "55e89dc5",
+    "G06": "50ceeac2",
+    "P07": "5ae4b6e1",
+    "P06": "7e6d774c"
+  },
+  "matrixNotes": [
+    "Arquivos iniciais até o checkout isolado tiveram somente o resumo de falha após timeout. Suite de Core verificada separadamente pelo delta.",
+    "As fixtures de autoridade são identidades de laboratório.",
+    "Antes de qualquer lançamento, aplicar validação integral e revisão real."
+  ],
+  "followup": [
+    {
+      "command": "nice -n 15 node --max-old-space-size=480 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-reporter=spec --test-concurrency=1 tools/orbit/registry-foundation.test.mjs",
+      "exit": 0,
+      "reason": "A origem produziu um caminho inválido para o tsconfig do subprocesso criado em /tmp. Removida a variável global TSX_TSCONFIG_PATH do ambiente de teste. O contrato do registry real passou."
+    },
+    {
+      "command": "node --max-old-space-size=635 --test --test-concurrency=1 tools/orbit/topology.test.mjs",
+      "checkout": "50ceeac2fdbda8979563235faa231dddeb3e952b",
+      "exit": 0,
+      "reason": "A alteração do manifesto de scaffold ativa o guard de origem suja. A prova de baseline foi executada em cópia privada temporária do mesmo commit sem remotos. Conferir a topologia na árvore limpa após o fechamento."
+    },
+    {
+      "command": "node tools/orbit/cli.mjs core verify",
+      "ok": true,
+      "status": "planned",
+      "blockers": [],
+      "authority": "plan only"
+    },
+    {
+      "command": "node tools/orbit/architecture/generate-diagrams.mjs --check-projection",
+      "exit": 0,
+      "views": 25
+    },
+    {
+      "command": "node --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-name-pattern=\"product registry verifies\" tools/orbit/core-scaffold.test.mjs",
+      "exit": 0,
+      "pass": 1
+    }
+  ],
+  "scaffoldPreview": {
+    "command": "nice -n 15 timeout 50s node --max-old-space-size=770 tools/orbit/cli.mjs integration value --milestone g07-core-candidate --files packages/orbit-core/scaffold/product-manifest.json",
+    "exit": 0,
+    "seconds": 4.11,
+    "peakKiB": 281548,
+    "receipt": {
+      "operation": "architecture-value-preview",
+      "decision": "proposal",
+      "impactDigest": "7437f7fc1f5311734fa3f25094534833bb5c4699b568e6110e4a45879d24bace",
+      "schema": "orbit.architecture-value-result/1",
+      "baseline": "50ceeac2fdbda8979563235faa231dddeb3e952b",
+      "subject": "5577387210940d0e70bd98e79eb9fe628e5778870c3ac7432a9103b0d6d28fc4",
+      "changes": [
+        {
+          "path": "packages/orbit-core/scaffold/product-manifest.json",
+          "destination": "core",
+          "similarExports": [],
+          "role": "review",
+          "baselineBytes": 2113,
+          "bytes": 2113,
+          "deltaBytes": 0,
+          "changedSymbols": 0,
+          "change": "modified",
+          "dependencies": [],
+          "publicChanges": [],
+          "reviewRequired": true
+        }
+      ],
+      "cycles": [],
+      "consumers": [
+        "dev",
+        "prod",
+        "gastro-oceanica",
+        "rumo"
+      ],
+      "existingCandidates": [],
+      "candidateCount": 0,
+      "affected": 4049,
+      "review": 0,
+      "status": "blocked",
+      "blockers": [
+        {
+          "code": "reviewed-adr-required",
+          "path": "docs/architecture/value/g07-core-candidate.json"
+        },
+        {
+          "code": "affected-tests-required",
+          "runtime": "dev"
+        },
+        {
+          "code": "affected-tests-required",
+          "runtime": "prod"
+        },
+        {
+          "code": "affected-tests-required",
+          "runtime": "gastro-oceanica"
+        },
+        {
+          "code": "affected-tests-required",
+          "runtime": "rumo"
+        },
+        {
+          "code": "compatibility-required"
+        }
+      ],
+      "adr": "docs/architecture/value/g07-core-candidate.json",
+      "authority": "read-only",
+      "promotionAuthority": false
+    },
+    "testCount": 790
+  }
+}
