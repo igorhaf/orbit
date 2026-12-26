@@ -19,18 +19,18 @@ const equal=(a,b)=>fingerprint(a)===fingerprint(b);
 const sorted=values=>[...new Set(values)].sort();
 const byId=rows=>Object.fromEntries(rows.map(item=>[item.id,item]));
 const sources=['diff-analysis','impact-evidence','knowledge-impact','integration-gate','verify','catalog'];
-const json=path=>JSON.parse(readFileSync(path,'utf8'));
 // The host pins both sides of the recovered handoff. A checkout cannot
 // replace a receipt together with its self-declared analyzer revision.
 export const historicalInputs=Object.freeze({
-  "P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+  "P06_CHECKPOINT.json": "87f246fa0af06abc2dbcec37942a4f6ca5076e8e97dab6d41b85da8e268516cc",
+  "P06_VERIFICACAO.json": "5ac762083f9af8ec57304e4b0234237e9771a21ea27b25bc3062691ff09d5f0d",
   "P06_EVIDENCE.json": "28d500bbfad10d176446e372118215fcb6b792436dabe1d5ceae7a82e5a0bddf",
   "P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
   "P07_EVIDENCE.json": "7383a69d0be808070cf9660c3c9e52bd6bd697d34a9f98ececda842d146ddf03"
 });
 
 // The versioned P07 checkpoint is a revision reference, not an exemption from
-// checking the exact candidate. R10 remains open for the historical subset.
+// checking the exact candidate. P07 preserves the original partial decision.
 const archivedInputs=Object.freeze({
   "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_CHECKPOINT.json": "891908c8c188ffa91a8c59aae4f1a91a22f8740357fee60566ada0610a03808d",
   "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_EVIDENCE.json": "04b210dfd02f18653e3eddde209a5db3084b5fc228bf4c457c25e81b23a49849",
@@ -38,18 +38,41 @@ const archivedInputs=Object.freeze({
   "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_EVIDENCE.json": "47cf37616bf8cec8941291bf017b5d1c262f56bd0b8d99dd7ba26a07594b0d8a",
   "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P06_CHECKPOINT.json": "7ff31779795749a21bd7fd77cb59d7b2c6b8b0f0d97eab2ef8d45a6f7a49e090"
 });
-export function analyzerPolicy(){
-  const dir=join(host,'Data Doc/GOAL_003_CONSOLIDADO');
-  for(const [file,expected] of Object.entries(historicalInputs))
-    requireState(stamp(join(dir,file))===expected,'historical-receipt-drift:'+file);
+// Read once and parse the exact verified bytes. This check is not a grant.
+// The gate always uses the host directory, never a candidate-supplied path.
+export function verifyHistoricalReview(read){
+  const dir='Data Doc/GOAL_003_CONSOLIDADO/';
+  const receipts={};
+  for(const [file,expected] of Object.entries(historicalInputs)){
+    const bytes=read(dir+file);
+    requireState(hash(bytes)===expected,'historical-receipt-drift:'+file);
+    receipts[file]=JSON.parse(bytes);
+  }
   for(const [name,expected] of Object.entries(archivedInputs))
-    requireState(stamp(join(host,name))===expected,'archive-receipt-drift:'+name.split('/').at(-1));
-  const checkpoint=json(join(dir,'P07_CHECKPOINT.json'));
-  const history=json(join(dir,'P07_EVIDENCE.json'));
-  const analyzer=stamp(join(import.meta.dirname,'diff-analysis.mjs'));
-  requireState(checkpoint.status==='validado' && checkpoint.tests.some(row=>row.id==='R11' && row.status==='pass') &&
-    analyzer===history.P06.analyzerSha256,'P07-analysis-revision-unverified');
-  return {analyzer,R10:history.P06.R10,previousInputs:fingerprint([archivedInputs,historicalInputs]),checkpoint:stamp(join(dir,'P07_CHECKPOINT.json')),
+    requireState(hash(read(name))===expected,'archive-receipt-drift:'+name.split('/').at(-1));
+  const checkpoint=receipts['P06_CHECKPOINT.json'],proof=receipts['P06_VERIFICACAO.json'];
+  const history=receipts['P07_EVIDENCE.json'].P06;
+  // Only evidence inputs participate. Dispatcher and documentation tooling may evolve.
+  for(const [file,expected] of Object.entries(proof.inputs)){
+    if(!file.startsWith('Data Doc/') && !file.startsWith('scripts/p06-'))continue;
+    requireState(hash(read(file))===expected,'historical-input-drift:'+file);
+  }
+  requireState(checkpoint.goal==='P06' && checkpoint.status==='validado' &&
+    checkpoint.input_fingerprint===historicalInputs['P06_VERIFICACAO.json'] &&
+    checkpoint.tests.some(row=>row.id==='R10' && row.status==='pass') &&
+    proof.previousCheckpoint==='3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6' &&
+    proof.referenceHash===history.historicalReferenceHash && digest(proof.referenceHash),
+    'P06-reconciliation-unverified');
+  const next=receipts['P07_CHECKPOINT.json'];
+  requireState(next.status==='validado' && next.tests.some(row=>row.id==='R11' && row.status==='pass'),
+    'P07-analysis-revision-unverified');
+  return {R10:'resolved',referenceHash:proof.referenceHash,analyzer:history.analyzerSha256};
+}
+
+export function analyzerPolicy(){
+  const review=verifyHistoricalReview(file=>readFileSync(join(host,file)));
+  requireState(stamp(join(import.meta.dirname,'diff-analysis.mjs'))===review.analyzer,'P07-analysis-revision-unverified');
+  return {...review,previousInputs:fingerprint([archivedInputs,historicalInputs]),checkpoint:historicalInputs['P07_CHECKPOINT.json'],
     validators:Object.fromEntries(sources.map(id=>[id,stamp(join(import.meta.dirname,id+'.mjs'))]))};
 }
 

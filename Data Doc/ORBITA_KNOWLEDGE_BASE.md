@@ -1,5 +1,7 @@
 # Órbita — Base de conhecimento técnico (Goal 01)
 
+> **P16 · 26/12/2026 · GOAL 001 concluído em DEV.** A matriz passou de 62 para 67 seções validadas. O verificador confirmou também os 104 subrequisitos e os 22 passos determinísticos. O ramo assistido permanece parcial. G33, G34 e G35 seguem abertos. Os registros de cortes anteriores permanecem como histórico. [Relatório](<GOAL_003_CONSOLIDADO/P16_RELATORIO.md>) · [Matriz](<GOAL_001_COVERAGE_MATRIX.json>) · [Recibo](<GOAL_003_CONSOLIDADO/P16_EVIDENCE.json>) · [Roteiro](<GOAL_003_CONSOLIDADO/P16_COMO_TESTAR.md>)
+
 > **GOAL 004 vigente: concluído quanto aos critérios obrigatórios.** As entradas GOAL 004 com status “parcial” abaixo são snapshots históricos supersedidos pela auditoria final de 2026-12-16; a autenticação OLX real/CAPTCHA/2FA é opcional e requer ação manual do titular.
 
 **Objetivo:** registro rastreável do estado do repositório e dos comportamentos que podem ser sustentados por evidências no código.
@@ -2664,3 +2666,19 @@ O recibo GOAL_001_DIFF_MODULE_TARGET_EVIDENCE identifica o recorte de identidade
 ## P15 em 26/12/2026 — revalidação após P06
 
 OAM distingue leitura disponível, relação instrumentada e evento observado. Uma janela curta vazia exige consultar as janelas permitidas separadamente. A prova local das nove relações usa o PostgreSQL descartável de tools/orbit/oam-connections.postgres.test.mjs. O caso híbrido exige compilação pronta. Ver [relatório](GOAL_003_CONSOLIDADO/P15_RELATORIO.md) e [roteiro](GOAL_003_CONSOLIDADO/P15_COMO_TESTAR.md).
+
+## P16 · 26/12/2026 · Fechamento do GOAL 001 em DEV
+
+O reconciliador ainda exigia o hash do checkpoint parcial de P06. A leitura falhava com `historical-receipt-drift:P06_CHECKPOINT.json` mesmo depois de R10. O host agora verifica os bytes dos recibos, a referência histórica comum, o checkpoint anterior, as fontes de reprodução e a revisão do analisador. P07 mantém a decisão da época. Seis adulterações independentes foram recusadas. Nenhum recibo histórico concede permissão para publicar.
+
+A prova dinâmica inclui importação literal tardia, candidatos declarados, leituras dinâmicas, receptores vinculados, nomes computados e ordem de inicialização. Os cinco consumidores receberam o mesmo resumo por cenário. A alteração segura passou e o import calculado exigiu revisão. O ensaio de promoção usa um candidato de laboratório próprio. A aceitação de um caso seguro não generaliza equivalência semântica para programas arbitrários.
+
+OAM registrou 3, 32, 773 e 3.539 eventos nas janelas sobrepostas de 1, 24, 168 e 720 horas. A amostra de até 100 eventos é distinta da contagem de métricas. Em 168 e 720 horas foram 40 e 99 operações registradas por relação, respectivamente. A taxa em cada linha do recibo é o total dividido pelas horas da janela. Não somar janelas ou interpretar passagens por relações como demandas únicas. Não houve tráfego observado em `lexical>ce` e `hybrid>cc`. As nove relações têm prova funcional em PostgreSQL de P15.
+
+Os históricos dos quatro produtos indicaram disponibilidade de cache do banco e I/O de processo. Cada linha preserva amostras, intervalos conhecidos e bytes. O total global não pode ser atribuído a uma tarefa individual. Os recibos de gateway mantiveram o identificador original depois de mutação e duplicação da entrada. As duas classes de migração sem identificador ou bytes mantiveram valores nulos.
+
+No banco descartável, o coletor e o amostrador usaram os tipos do esquema migrado em sete tabelas temporárias. Aos 31 dias a linha expirou e aos 30 permaneceu. Os registros de controle de 90 dias em 29 tabelas temporárias permaneceram intactos. São 13 fontes sem prazo declarado, três de contexto, quatro de descoberta, quatro de histórico de cartões, quatro de autorização e uma de identidade. O teste mede o alcance dessas rotinas. Não define prazo para dados de domínio, nem substitui auditoria de outras rotinas de descarte.
+
+O inventário atual tem 148 nós, 286 relações e 25 visões. As contagens anteriores pertencem às respectivas revisões. O inventário de promoção verifica outro conjunto de 222 componentes. O estado de promoção permanece bloqueado.
+
+Base main em `6bac3089c481823078d737760b3244bd246fdafb`. P06 em `c6a43b38`, P15 em `6bac3089` e P16 anterior em `1d9bf904`. Para localizar a revisão de fechamento, execute `git log -1 --oneline -- "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json"`.

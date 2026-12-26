@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createVersionManifest,fingerprint} from './generation-baseline.mjs';
 import {laboratoryAuthority} from './evolution-laboratory.mjs';
-import {analyzerPolicy,dependencyPlan,globalEvidence,validationPolicy,globalProjection,verifyTransition} from './global-reconciliation.mjs';
+import {verifyHistoricalReview,analyzerPolicy,dependencyPlan,globalEvidence,validationPolicy,globalProjection,verifyTransition} from './global-reconciliation.mjs';
 import {renderGlobalDashboard} from './reconciliation-observation.mjs';
 import {loadWorkspaceConfig} from './workspace-config.mjs';
 import {topology} from './topology.mjs';
@@ -35,7 +35,21 @@ test('T39 T41 | one product, complete graph, execute precisely the uncached vali
   assert.equal(records.length,matrix.length);
   for(const row of records)if(row.id!=='product')assert.equal(row.proof,prior[row.id].proof);
   globalEvidence(run(matrix,cache(records)),cache(records),()=>assert.fail('unexpected recheck'));
-  assert.equal(analyzerPolicy().R10,'parcial');
+});
+
+test('R10 | bind the reconciled checkpoint to the original event without rewriting P07',()=>{
+  const read=file=>readFileSync(new URL('../../'+file,import.meta.url));
+  const dir='Data Doc/GOAL_003_CONSOLIDADO/';
+  const prior=JSON.parse(read(dir+'P07_EVIDENCE.json')).P06;
+  assert.equal(prior.R10,'parcial');
+  const policy=analyzerPolicy();
+  assert.equal(policy.R10,'resolved');
+  assert.equal(policy.referenceHash,prior.historicalReferenceHash);
+  for(const suffix of ['P06_CHECKPOINT.json','P06_VERIFICACAO.json','P06_REPRODUCAO.json',
+    'P06_CONCILIACAO.md','P06_FONTES/diff-analysis.mjs.txt','P07_EVIDENCE.json']){
+    assert.throws(()=>verifyHistoricalReview(file=>file===dir+suffix?Buffer.from('{}'):read(file)),
+      /historical-(receipt|input)-drift/);
+  }
 });
 
 test('T42 T43 | transitively invalidate contracts, migrations, configuration and the acceptance rule, including cycles',()=>{

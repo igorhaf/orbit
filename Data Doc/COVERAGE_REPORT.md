@@ -1,5 +1,7 @@
 # Relatório de cobertura — Goal 01
 
+> **P16 · 26/12/2026 · GOAL 001 concluído em DEV.** A matriz passou de 62 para 67 seções validadas. O verificador confirmou também os 104 subrequisitos e os 22 passos determinísticos. O ramo assistido permanece parcial. G33, G34 e G35 seguem abertos. Os registros de cortes anteriores permanecem como histórico. [Relatório](<GOAL_003_CONSOLIDADO/P16_RELATORIO.md>) · [Matriz](<GOAL_001_COVERAGE_MATRIX.json>) · [Recibo](<GOAL_003_CONSOLIDADO/P16_EVIDENCE.json>) · [Roteiro](<GOAL_003_CONSOLIDADO/P16_COMO_TESTAR.md>)
+
 > Atualização GOAL - 001 em 2026-12-17: DSR passou de planejado a **parcial** por comparação determinística de uma especificação explícita com o PSR de fontes (`tools/orbit/desired-state.mjs`). Sem especificação independente, o recibo real registrou `DECLARATION_SELF_CHECK` para os campos de `orbit.workspace.json`, zero discrepâncias e `liveState:NOT_VERIFIED`; cinco testes focais passaram, incluindo ordem por dependência e detecção de ciclo. A intenção dos Cards, estado operacional e ciclo de convergência permanecem fora desta cobertura. O inventário de baseline abaixo é histórico e suas contagens não representam a árvore atual.
 
 > Atualização OAM: Workspace, Rumo e Gastro passaram a fornecer eventos de revisão de dependências e das duas pontas da sucessão, por consulta somente leitura; Forge já tinha essa fonte. SQL temporário com rollback comprovou o contrato nos três bancos e o gateway vivo manteve 4/4 fontes disponíveis. Não houve eventos reais dessas classes na janela observada; a trajetória funcional permanece não validada.
@@ -88432,3 +88434,27 @@ R10 foi atendido no recorte de identidade visual. Os testes cobrem rotas, injeç
 ## P15 em 26/12/2026 — revalidação após P06
 
 As quatro fontes de eventos, métricas e conexões estão disponíveis. Em 1 h e 24 h houve 3 e 32 eventos e nenhuma conexão observada. Em 168 h e 720 h houve 7 de 9 relações com recibos, incluindo o Workspace. As nove passaram em PostgreSQL isolado. A matriz mantém 62/67 seções e 104/104 subrequisitos validados. Os 22 passos foram revalidados sem misturar execuções. As relações lexical>ce e hybrid>cc não tiveram tráfego observado. Permanecem sem comprovação integral a atribuição assíncrona e a retenção das demais fontes. PSR NOT_VERIFIED por 14 diferenças de responsabilidade entre produtos. Sem promoção. Ver [relatório](GOAL_003_CONSOLIDADO/P15_RELATORIO.md) e [roteiro](GOAL_003_CONSOLIDADO/P15_COMO_TESTAR.md).
+
+## P16 · 26/12/2026 · Fechamento do GOAL 001 em DEV
+
+R23 conciliou as fontes e R24 encerrou o escopo aplicável. As cinco mudanças de estado foram §§1, 32, 42, 56 e 57. As oito decisões anteriores do quadro permanecem válidas nos limites registrados. Os recibos do fluxo integrado correspondem à execução determinística `0880cec8-2c18-4327-8d2d-e839ce05856c`.
+
+| Seção | Requisito | Decisão no escopo DEV |
+|---|---|---|
+| §1 | Missão integral | P15 vinculou 22 passos da mesma execução determinística. A revisão de efeitos (§32) e a telemetria (§42) completam o recorte de desenvolvimento. A variante assistida permanece parcial. |
+| §4 | Arquitetura em camadas | Conferidos o registro de responsabilidades e a projeção dos 25 fluxos em P15. Contratos e cópias do corte mantêm seus responsáveis. |
+| §9 | PCE | O mapa causal registra dependências e consumidores por revisão. O vínculo de impacto atual foi revisto em R11. |
+| §20 | Token Budget Manager | Recibos do orçamento separam estimativa, consumo acumulado e medições do ciclo autorizado. A revisão de P15 cobriu as regras de reserva. |
+| §21 | Context Compactor | A evidência do compilador distingue conteúdo obrigatório, limites e origem. A entrega local manteve a política de compactação no escopo da matriz. |
+| §32 | Diff Analyzer | R10 conciliou 29 grupos e quatro candidatos. R11 vincula o analisador aos consumidores. Sete testes cobrem carregamento dinâmico, inicialização, receptores, efeitos e recusa de ambiguidade. O laboratório promoveu o mesmo artefato para homologação e réplica. |
+| §42 | Telemetry Engine | Quatro fontes com histórico de recursos, cache e I/O. Taxas por origem e relação observada, sete de nove relações com tráfego, nove verificadas isoladamente. Correlação assíncrona, expiração em sete tabelas e preservação em 29 verificadas em PostgreSQL privado. |
+| §43 | Métricas por componente | OAM separa eventos observados, vínculos declarados e ausência de recibos. I/O de processo não é custo por tarefa. Permanecem desconhecidas as medições ausentes. |
+| §46 | Prompt Engine | Políticas de turno e contexto verificadas por P15. A dispensa cobre o uso externo do provedor. O MCP histórico mantém somente o alcance do seu recibo. |
+| §48 | Práticas transversais | Manifestos, autorização, orçamento e revisão do contexto têm evidência local e histórica. Sem nova execução assistida com provedor. |
+| §49 | Produtos e plugins | Quatro catálogos, cinco pacotes compartilhados, 70 regras e 32 chaves verificadas em P15. OLX e Pluggy reais dispensados pelo operador, sem homologação externa. |
+| §56 | Definition of Done | Os 13 itens do quadro de aceite foram revistos com as dispensas vigentes. Não restam requisitos locais pendentes na matriz do GOAL 001. A promoção operacional depende de validações próprias do GOAL 003. |
+| §57 | Saída final | Síntese final de oito linhas no relatório de consolidação, com resultado, escopo, medições, limites, roteiro e referências Git. |
+
+Sem inspeção visual manual na trilha P. Uso real de provedores e provas dependentes do operador dispensados até segunda ordem. Ramo assistido parcial. PSR NOT_VERIFIED, 14 divergências de responsabilidade em P15. Sem autorização de promoção.
+
+Base main em `6bac3089c481823078d737760b3244bd246fdafb`. P06 em `c6a43b38`, P15 em `6bac3089` e P16 anterior em `1d9bf904`. Para localizar a revisão de fechamento, execute `git log -1 --oneline -- "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json"`.

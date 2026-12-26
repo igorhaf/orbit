@@ -1,5 +1,7 @@
 # Progresso — Goal 01
 
+> **P16 · 26/12/2026 · GOAL 001 concluído em DEV.** A matriz passou de 62 para 67 seções validadas. O verificador confirmou também os 104 subrequisitos e os 22 passos determinísticos. O ramo assistido permanece parcial. G33, G34 e G35 seguem abertos. Os registros de cortes anteriores permanecem como histórico. [Relatório](<GOAL_003_CONSOLIDADO/P16_RELATORIO.md>) · [Matriz](<GOAL_001_COVERAGE_MATRIX.json>) · [Recibo](<GOAL_003_CONSOLIDADO/P16_EVIDENCE.json>) · [Roteiro](<GOAL_003_CONSOLIDADO/P16_COMO_TESTAR.md>)
+
 > **GOAL 004 vigente: concluído quanto aos critérios obrigatórios.** As entradas GOAL 004 com status “parcial” abaixo são snapshots históricos supersedidos pela auditoria final de 2026-12-16; a autenticação OLX real/CAPTCHA/2FA é opcional e requer ação manual do titular.
 
 **Última atualização:** 2026-12-15, America/Recife
@@ -2858,3 +2860,18 @@ P06 validado sobre main 8b593577. O hash da observação histórica foi reproduz
 ## P15 em 26/12/2026 — revalidação após P06
 
 P15 validou R21 e R22 no escopo local. Saúde do Workspace alinhada com 190/190 migrações. P16 reavalia R24. Sem alteração do produto ou promoção. Ver [relatório](GOAL_003_CONSOLIDADO/P15_RELATORIO.md) e [roteiro](GOAL_003_CONSOLIDADO/P15_COMO_TESTAR.md).
+
+## P16 · 26/12/2026 · Fechamento do GOAL 001 em DEV
+
+1. O GOAL 001 está concluído para os requisitos aplicáveis em DEV.
+2. A matriz confirma 67 seções, 104 subrequisitos e 22 passos da mesma execução determinística.
+3. R10 e R11 foram conciliados. O analisador recusou a importação ambígua.
+4. O laboratório confirmou o artefato em homologação e réplica e recusou o destino real.
+5. Quatro fontes responderam. Sete relações tiveram tráfego e as nove passaram em banco privado.
+6. As sete tabelas operacionais respeitaram os 30 dias. As 29 sentinelas foram preservadas.
+7. Ramo assistido parcial, provedores dispensados e promoção bloqueada. G33 a G35 seguem parciais.
+8. Base main em 6bac3089. Consulte GOAL_003_CONSOLIDADO/P16_COMO_TESTAR.md e o histórico do checkpoint.
+
+O ensaio isolado levou 18,73 s e usou até 316.284 KiB de RSS. A execução serial das sete suítes complementares levou 153,77 s e usou até 502.312 KiB de RSS. A revisão não reiniciou serviços nem alterou bancos dos produtos.
+
+Base main em `6bac3089c481823078d737760b3244bd246fdafb`. P06 em `c6a43b38`, P15 em `6bac3089` e P16 anterior em `1d9bf904`. Para localizar a revisão de fechamento, execute `git log -1 --oneline -- "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json"`.

@@ -1,37 +1,37 @@
 {
   "goal": "P16",
-  "model": "GPT-6.2 Sol",
-  "model_id": "gpt-6.2-sol",
+  "model": "GPT-6.3 Astra",
+  "model_id": "gpt-6.3-astra",
   "effort": "High",
   "speed": "Standard",
   "contract_sha256": "1345e41b529740c1e0495cc7816506df1527c4e5c9a9ac213fdcafe305cea3b0",
-  "escalation_approved": true,
-  "escalation_reason": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
-  "status": "parcial",
   "revision": "goal003-consolidado-1",
+  "escalation_approved": true,
+  "escalation_reason": "Operador manteve GPT-6.3 Astra High Standard na retomada de P16.",
+  "status": "validado",
   "baseline": [
     {
       "repository": "orbit",
-      "commit": "4f6748f1dc5f27b042c6be0a425510b700c3e352",
-      "environment": "feature/P16-corte-kr, auditoria local em série"
+      "commit": "6bac3089c481823078d737760b3244bd246fdafb",
+      "environment": "main, DEV em leitura e laboratório local isolado"
     }
   ],
   "report": "Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md",
   "evidence": [
     "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P06_REVALIDACAO.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md",
     "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json"
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_VERIFICACAO.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_GATEWAYS_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P09_RESOURCE_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P10_INVENTARIO_CANDIDATOS.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_EVIDENCE.json",
+    "tools/orbit/global-reconciliation.mjs",
+    "tools/orbit/global-reconciliation.test.mjs",
+    "tools/orbit/p16-telemetry.postgres.test.mjs",
+    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md"
   ],
   "tests": [
     {
@@ -39,148 +39,168 @@
       "status": "pass",
       "type": "real",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
-      "reason": "R23 passou. A matriz tem 62 de 67 seções aceitas, 104 de 104 subrequisitos validados e 22 passos determinísticos correlacionados na mesma execução. A avaliação assistida continua parcial. A revisão dos 13 critérios da Definition of Done confirmou oito aceitos e cinco parciais. O OKE tem 32 chaves atuais e 0 vencidas. 27 entregas e 53 grupos de revisão resolvidos. A leitura DSR em modo de proposta registrou zero divergências nas 27 chaves. Os quatro catálogos mantêm 70 regras vigentes. A prova automática recalculada manteve o mesmo resumo no corte atualizado."
+      "reason": "Diferenças de insumos, 13 critérios de aceite, matriz, roteiro e histórico consolidados."
     },
     {
       "id": "R24",
-      "status": "blocked",
-      "type": "static",
+      "status": "pass",
+      "type": "real",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
-      "reason": "R24 continua bloqueado. Faltam evidências de origem e efeitos dinâmicos em §32 e atribuição, retenção e correlação operacional em §42. O resultado mantém §§1, 56 e 57 em aberto. P06/R10 exige dados históricos suficientes para confirmar a identidade dos agrupamentos. P15/R21 depende do retorno do Workspace nativo, da amostra de conexões e da conciliação operacional. Rever P16/R24 após o novo corte das fontes responsáveis."
+      "reason": "GOAL 001 encerrado no escopo DEV aplicável. R23 e R24 validados. A decisão não encerra o GOAL 003. 67/67, 104/104, 22/22 com vínculos atuais e síntese em oito linhas."
     }
   ],
   "files": [
-    "Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md",
     "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md",
     "Data Doc/GOAL_003_CONSOLIDADO/P16_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
     "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
     "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
-    "Data Doc/PROGRESS.md",
-    "Data Doc/COVERAGE_REPORT.md",
     "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
-    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json"
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/PROGRESS.md",
+    "tools/orbit/global-reconciliation.mjs",
+    "tools/orbit/global-reconciliation.test.mjs",
+    "tools/orbit/p16-telemetry.postgres.test.mjs"
   ],
-  "blockers": [
-    {
-      "cause": "§32 · P07/R11 e as seis entradas confrontadas com os consumidores e o Gate de G34 cobrem o contrato vigente. Mantidos os testes ambíguos e a revisão de impacto. A identidade da captura P06/R10 exige o conjunto histórico integral ou uma fonte comprovadamente equivalente. Revisão de 29 grupos e quatro candidatos com oito destinos reconstruídos não recupera a origem. Manter avaliação de efeitos complexos e resolução dinâmica conforme o risco demonstrado.",
-      "scope": "P06/R10, §§32, 1, 56 e 57. Independe da disponibilidade do OAM.",
-      "resume_condition": "No recorte P06, obter a captura original ou fonte equivalente com origem comprovada e reconciliar vínculos, efeitos, testes e destinos por símbolo. Confirmar R10 e revisar a matriz.",
-      "kind": "dependency",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json · sectionGate e archivalProof"
-    },
-    {
-      "cause": "O Workspace respondeu HTTP 200 na web e na API. A origem nativa do OAM permaneceu indisponível. Em 1 h e 24 h foram amostrados 0 e 20 eventos respectivamente, com 0 de 9 conexões instrumentadas observadas nas duas janelas. O inventário local mostrou 185 de 190 migrações aplicadas. Faltam 343 a 347. 300 testes de contrato e uma prova PostgreSQL 16 em laboratório passaram no corte de P15. O adaptador real falhou por ausência da tabela de identidades até o esquema 346. Após a migração 347, recuperou o cartão e a execução anteriores e respeitou o escopo vazio.",
-      "scope": "P15/R21 e homologação de §42. Impacta R24 e §§1, 56 e 57.",
-      "resume_condition": "Conferir o histórico de migrações no ambiente autorizado. Após a regularização por operação própria do ambiente, consultar a saúde local e repetir a leitura assinada de OAM com cobertura por origem e conexão na janela aplicável. Correlacionar eventos reais autorizados, atribuição e retenção. Recalcular §§42, 1, 56 e 57 em P16.",
-      "kind": "local",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · observability e runtime"
-    }
-  ],
+  "blockers": [],
   "next": "G01",
-  "input_fingerprint": "82c1303f8a08bd6553997b64d4372f10ab7d3128dddd4bca11d64e1242cf76ff",
+  "input_fingerprint": "137d45aeeb0def19420bffbbd4fed1228ddcb7340dd6466857aa54d3ce370655",
   "reused_from": [
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P06_REVALIDACAO.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json"
+    "P16 anterior em 1d9bf904704bee6e8e99c85a502db9e40c0ea91c",
+    "P15 em 6bac3089c481823078d737760b3244bd246fdafb com 162 entradas íntegras.",
+    "P06 c6a43b38 e P07 5ae4b6e1. Escopo de P08 a P11 e G34 conforme comparison."
   ],
   "verification": [
     {
-      "title": "Recontar a matriz sem combinar ciclos",
+      "title": "Cobertura final e vínculo da execução",
       "mode": "cli",
       "location": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
       "preconditions": [
-        "Raiz do checkout com os recibos locais e a matriz do GOAL 001."
+        "Na raiz do monorepo, Node 24.20.0 e dependências locais disponíveis. Execute em série.",
+        "Acesso local de leitura para verificar os vínculos."
       ],
       "steps": [
-        "Executar o verificador com o parâmetro de vínculos ao vivo e comparar a saída JSON com coverage e os dois hashes de execução em P16_EVIDENCE.json.",
-        "Confrontar as identidades das três execuções e as associações entre os 22 passos, sete vínculos e 24 eventos.",
-        "Verificar os 67 IDs, 104 subrequisitos, 22 passos e as seções 52 a 57. Manter o resultado assistido na sua própria execução."
+        "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
+        "Comparar a saída com coverage no recibo de P16."
       ],
-      "expected": "Ter uma única execução determinística correlacionada e identificar resultados assistidos separadamente.",
-      "observed": "R23 passou. A matriz tem 62 de 67 seções aceitas, 104 de 104 subrequisitos validados e 22 passos determinísticos correlacionados na mesma execução. A avaliação assistida continua parcial. A revisão dos 13 critérios da Definition of Done confirmou oito aceitos e cinco parciais.",
+      "expected": "67 seções, 104 subrequisitos e 22 passos validados com liveBindingsVerified e goalComplete verdadeiros.",
+      "observed": "67/67, 104/104 e 22/22. Vínculos verificados. Ramo assistido PARCIAL.",
       "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
-      "criteria": [
-        "R23"
-      ]
-    },
-    {
-      "title": "Conferir a atualização de conhecimento dos cinco escopos",
-      "mode": "cli",
-      "location": "node tools/orbit/cli.mjs knowledge review-plan --all --limit 100",
-      "preconditions": [
-        "Na raiz com a revisão de P15 aplicada, usar o Node do checkout. Consulta de fontes locais, sem escrita de registros."
-      ],
-      "steps": [
-        "Conferir o resumo e a contagem por escopo em r21Delta. Comparar as 27 referências com a cadeia anterior de cada chave.",
-        "Conferir a identidade do recibo realocado de P08 pelo SHA-256 em r21Delta.bindings e o campo de divergências aferido por P15 na proposta DSR.",
-        "Usar a janela de OAM de P15 para verificar que o aceite do conhecimento tem condição de encerramento independente da saúde do ambiente."
-      ],
-      "expected": "Todos os registros atuais para o corte e continuidade da cadeia por produto. R21 depende da evidência operacional específica.",
-      "observed": "O OKE tem 32 chaves atuais e 0 vencidas. 27 entregas e 53 grupos de revisão resolvidos. A leitura DSR em modo de proposta registrou zero divergências nas 27 chaves. Os quatro catálogos mantêm 70 regras vigentes. 27 revisões por responsável. 671 fontes distintas e 2.120 referências conferidas.",
-      "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json · r21Delta",
-      "criteria": [
-        "R23"
-      ]
-    },
-    {
-      "title": "Ler as condições de encerramento",
-      "mode": "document",
-      "location": "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
-      "preconditions": [
-        "Estado de P15 e recibos de P06 e P07 atuais."
-      ],
-      "steps": [
-        "Conferir as 13 linhas de §56 em acceptanceReview e os cinco campos remaining parciais na matriz.",
-        "Comparar os hashes de P15 e a lista de entradas de P16. Conferir P06/R10 e as decisões separadas de P07/R11, P14/R20 e P15/R22.",
-        "Confrontar as janelas do OAM com a diferença do esquema local e o escopo do teste isolado. Rever a atribuição e a retenção em §42.",
-        "Confirmar a dispensa vigente e a conclusão condicionada de §§56 e 57. Verificar goalComplete no JSON do comando principal."
-      ],
-      "expected": "Declarar o fechamento integral apenas quando cada dependência estiver comprovada.",
-      "observed": "R24 continua bloqueado. Faltam evidências de origem e efeitos dinâmicos em §32 e atribuição, retenção e correlação operacional em §42. O resultado mantém §§1, 56 e 57 em aberto. P06/R10 exige dados históricos suficientes para confirmar a identidade dos agrupamentos. P15/R21 depende do retorno do Workspace nativo, da amostra de conexões e da conciliação operacional. Rever P16/R24 após o novo corte das fontes responsáveis.",
-      "status": "blocked",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
-      "criteria": [
-        "R24"
-      ]
-    },
-    {
-      "title": "Provas de homologação dispensadas",
-      "mode": "document",
-      "location": "Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md",
-      "preconditions": [
-        "Escopo manual e de provedores dispensado no checkout."
-      ],
-      "steps": [
-        "Consultar os recibos de P03, P14 e P15. Distinguir prova local, integração observada e prova externa.",
-        "Preservar atualizações reais apenas com confirmação de versão e ambiente pelos respectivos responsáveis."
-      ],
-      "expected": "Manter o estado histórico e o estado real separados.",
-      "observed": "O recibo PostgreSQL comprova a dependência de esquema em DEV. A causa exata do erro interno no ambiente em uso segue sem recibo direto. A leitura externa ou pessoal e o uso de provedores reais seguem dispensados por decisão do operador. Essa dispensa preserva as provas locais, a ausência de medição e o limite de promoção. P14 passou em R20 no laboratório DEV. O adaptador do produto respondeu na verificação atual. Uso externo continua dispensado.",
-      "status": "not_run",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
       "criteria": [
         "R23",
         "R24"
-      ]
+      ],
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json"
+    },
+    {
+      "title": "Conciliação e revisão do comportamento",
+      "mode": "cli",
+      "location": "node --test --test-concurrency=1 tools/orbit/global-reconciliation.test.mjs",
+      "preconditions": [
+        "Na raiz do monorepo, Node 24.20.0 e dependências locais disponíveis. Execute em série."
+      ],
+      "steps": [
+        "node --test --test-concurrency=1 tools/orbit/global-reconciliation.test.mjs",
+        "node --test --test-concurrency=1 --test-name-pattern='literal lazy imports|declared runtime module candidates|impact through verification and gate|dynamic reads, bound receivers|runtime initialization order|import and reexport dependency order' tools/orbit/catalog.test.mjs tools/orbit/diff-analysis.test.mjs tools/orbit/integration-gate.test.mjs",
+        "node tools/orbit/cli.mjs evolution inventory"
+      ],
+      "expected": "Recusar alterações de prova e importação ambígua. Conferir separadamente grant.",
+      "observed": "14 testes passaram. R10 resolvido, ambiguidade bloqueada e inventário sem concessão.",
+      "status": "pass",
+      "criteria": [
+        "R23",
+        "R24"
+      ],
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json"
+    },
+    {
+      "title": "Correlação e retenção em banco privado",
+      "mode": "fixture",
+      "location": "node --test --test-concurrency=1 tools/orbit/p16-telemetry.postgres.test.mjs",
+      "preconditions": [
+        "Na raiz do monorepo, Node 24.20.0 e dependências locais disponíveis. Execute em série.",
+        "Use usuário sem privilégios e ORBIT_TEST_PG16_BIN apontando para os binários do PostgreSQL 16. Somente banco criado pela fixture."
+      ],
+      "steps": [
+        "node --test --test-concurrency=1 tools/orbit/p16-telemetry.postgres.test.mjs",
+        "Conferir p15Windows e telemetry no recibo. Comparar bytes desconhecidos com os intervalos de I/O conhecidos."
+      ],
+      "expected": "Preservar a fronteira de 30 dias, dados de domínio e vínculo de origem.",
+      "observed": "Um teste passou. Sete tabelas com expiração, 29 sentinelas preservadas. Sete relações observadas e nove verificadas no laboratório de P15.",
+      "status": "pass",
+      "criteria": [
+        "R23",
+        "R24"
+      ],
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json"
+    },
+    {
+      "title": "Promoção em laboratório",
+      "mode": "fixture",
+      "location": "node tools/orbit/cli.mjs evolution demo",
+      "preconditions": [
+        "Na raiz do monorepo, Node 24.20.0 e dependências locais disponíveis. Execute em série.",
+        "Use usuário sem privilégios e ORBIT_TEST_PG16_BIN apontando para os binários do PostgreSQL 16. Somente banco criado pela fixture."
+      ],
+      "steps": [
+        "node tools/orbit/cli.mjs evolution demo",
+        "Comparar candidate, homolog e replica na mesma execução. Conferir refused e next.verified."
+      ],
+      "expected": "Mesmo artefato nos dois destinos privados, saúde confirmada e recusa de destino real.",
+      "observed": "Nove verificações, dois recibos de destino, sete recusas e nenhuma autorização operacional.",
+      "status": "pass",
+      "criteria": [
+        "R23",
+        "R24"
+      ],
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json"
+    },
+    {
+      "title": "Síntese e referências",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md",
+      "preconditions": [
+        "Checkout com histórico Git."
+      ],
+      "steps": [
+        "Ler os 13 itens de §56 e as oito linhas de §57 no relatório de P16.",
+        "git log -1 --oneline -- \"Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json\""
+      ],
+      "expected": "Vincular decisões e revisões sem alterar os recibos de origem.",
+      "observed": "Base 6bac3089, P06 c6a43b38 e P16 anterior 1d9bf904. Treze decisões registradas.",
+      "status": "pass",
+      "criteria": [
+        "R23",
+        "R24"
+      ],
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json"
+    },
+    {
+      "title": "Dispensa do operador",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md",
+      "preconditions": [
+        "Dispensa vigente e restrições da trilha P."
+      ],
+      "steps": [
+        "Consultar os limites de R24 no relatório. Preservar a distinção entre o laboratório e a operação externa."
+      ],
+      "expected": "Sem ação externa ou inspeção visual pessoal.",
+      "observed": "Provedores reais e intervenção pessoal dispensados. Sem promoção operacional.",
+      "status": "not_run",
+      "criteria": [
+        "R23",
+        "R24"
+      ],
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json"
     }
   ],
   "branch_release": {
-    "branch": "feature/P16-corte-kr",
-    "base": "4f6748f1dc5f27b042c6be0a425510b700c3e352",
+    "branch": "main",
+    "base": "6bac3089c481823078d737760b3244bd246fdafb",
     "release": null,
-    "note": "Commit que introduz a revalidação de P16. Git log por checkpoint no relatório. Sem alteração de produto ou implantação."
+    "note": "Sem promoção. Localizar o commit pelo histórico do checkpoint de P16."
   }
 }

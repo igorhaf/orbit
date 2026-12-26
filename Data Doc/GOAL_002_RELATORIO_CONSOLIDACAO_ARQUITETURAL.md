@@ -1,5 +1,7 @@
 # GOAL - 001 — Consolidação arquitetural do Órbita
 
+> **P16 · 26/12/2026 · GOAL 001 concluído em DEV.** A matriz passou de 62 para 67 seções validadas. O verificador confirmou também os 104 subrequisitos e os 22 passos determinísticos. O ramo assistido permanece parcial. G33, G34 e G35 seguem abertos. Os registros de cortes anteriores permanecem como histórico. [Relatório](<GOAL_003_CONSOLIDADO/P16_RELATORIO.md>) · [Matriz](<GOAL_001_COVERAGE_MATRIX.json>) · [Recibo](<GOAL_003_CONSOLIDADO/P16_EVIDENCE.json>) · [Roteiro](<GOAL_003_CONSOLIDADO/P16_COMO_TESTAR.md>)
+
 > O nome deste arquivo segue literalmente o §54 do Goal anexado (`GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md`), embora o título do documento seja GOAL - 001. Este relatório registra somente fatos verificados; as imagens anexadas descrevem a arquitetura desejada, não comprovam implementação.
 
 **Estado consolidado em 18/12/2026.** O inventário inicial e os checkpoints abaixo preservam a evolução histórica. Consulte [Matriz de cobertura](<GOAL_001_COVERAGE_MATRIX.json>), [Dicionário arquitetural](<ARCHITECTURE_DICTIONARY.md>) e [Diagramas atualizados](<ARCHITECTURE_DIAGRAMS.md>) para os estados e evidências atuais. O Goal mantém critérios essenciais parciais.
@@ -2255,3 +2257,52 @@ O quadro original de 24/12 no relatório principal delimita 13 itens. A revisão
 Reprodução em DEV por CLI e análise documental. O recibo PostgreSQL comprova a dependência de esquema em DEV. A causa exata do erro interno no ambiente em uso segue sem recibo direto. A leitura externa ou pessoal e o uso de provedores reais seguem dispensados por decisão do operador. Essa dispensa preserva as provas locais, a ausência de medição e o limite de promoção.
 
 A etapa está em `feature/P16-corte-kr`, com recibos em [P16](<GOAL_003_CONSOLIDADO/P16_EVIDENCE.json>). Localize a revisão desta decisão pelo histórico do checkpoint. O corte técnico de G33 a G35 permanece identificado pelos commits originais até a revisão do impacto por seus responsáveis.
+
+## P16 · 26/12/2026 · Fechamento do GOAL 001 em DEV
+
+GOAL 001 encerrado no escopo DEV aplicável. R23 e R24 validados. A decisão não encerra o GOAL 003. Sem inspeção visual manual na trilha P. Uso real de provedores e provas dependentes do operador dispensados até segunda ordem. Ramo assistido parcial. PSR NOT_VERIFIED, 14 divergências de responsabilidade em P15. Sem autorização de promoção.
+
+Base main em `6bac3089c481823078d737760b3244bd246fdafb`. P06 em `c6a43b38`, P15 em `6bac3089` e P16 anterior em `1d9bf904`. Para localizar a revisão de fechamento, execute `git log -1 --oneline -- "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json"`.
+
+### §§53–55 · Documentação e homologação
+
+[Relatório](<GOAL_003_CONSOLIDADO/P16_RELATORIO.md>) · [Matriz](<GOAL_001_COVERAGE_MATRIX.json>) · [Recibo](<GOAL_003_CONSOLIDADO/P16_EVIDENCE.json>) · [Roteiro](<GOAL_003_CONSOLIDADO/P16_COMO_TESTAR.md>)
+
+Na raiz, use Node 24.20.0, dependências instaladas e o ambiente local autorizado para leitura. Para os ensaios isolados, configure `ORBIT_TEST_PG16_BIN` com o diretório dos binários PostgreSQL 16 e use usuário sem privilégios de administrador. Execute um comando por vez.
+
+1. Execute `node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings`. Confira `liveBindingsVerified`, `singleEndToEndProven` e `goalComplete` verdadeiros. O estado assistido é PARCIAL.
+2. Execute `node --test --test-concurrency=1 tools/orbit/global-reconciliation.test.mjs` e `node --test --test-concurrency=1 --test-name-pattern='literal lazy imports|declared runtime module candidates|impact through verification and gate|dynamic reads, bound receivers|runtime initialization order|import and reexport dependency order' tools/orbit/catalog.test.mjs tools/orbit/diff-analysis.test.mjs tools/orbit/integration-gate.test.mjs`. Confira sete testes de cada grupo e a recusa da ambiguidade.
+3. Execute `node --test --test-concurrency=1 tools/orbit/p16-telemetry.postgres.test.mjs`. Confira um teste aprovado com descarte apenas em tabelas de laboratório.
+4. Consulte `P16_EVIDENCE.json` em `p15Windows` e `rehearsal`. Se precisar renovar a prova, execute `node tools/orbit/cli.mjs evolution demo` e compare versão, commit e artefato entre os dois destinos na mesma execução. Cada ensaio cria novos identificadores.
+5. Execute `node tools/orbit/cli.mjs evolution inventory` em leitura. Neste corte, R10 consta como resolvido e a concessão global permanece falsa. Não promover nem inspecionar a interface manualmente.
+
+### §56 · Decisão por requisito
+
+Os 13 itens do quadro de §54.12 foram comparados com a matriz e os recibos atuais. As dispensas abrangem somente a execução externa ou pessoal. O histórico de cada seção permanece acessível no Git.
+
+| Seção | Requisito | Decisão no escopo DEV |
+|---|---|---|
+| §1 | Missão integral | P15 vinculou 22 passos da mesma execução determinística. A revisão de efeitos (§32) e a telemetria (§42) completam o recorte de desenvolvimento. A variante assistida permanece parcial. |
+| §4 | Arquitetura em camadas | Conferidos o registro de responsabilidades e a projeção dos 25 fluxos em P15. Contratos e cópias do corte mantêm seus responsáveis. |
+| §9 | PCE | O mapa causal registra dependências e consumidores por revisão. O vínculo de impacto atual foi revisto em R11. |
+| §20 | Token Budget Manager | Recibos do orçamento separam estimativa, consumo acumulado e medições do ciclo autorizado. A revisão de P15 cobriu as regras de reserva. |
+| §21 | Context Compactor | A evidência do compilador distingue conteúdo obrigatório, limites e origem. A entrega local manteve a política de compactação no escopo da matriz. |
+| §32 | Diff Analyzer | R10 conciliou 29 grupos e quatro candidatos. R11 vincula o analisador aos consumidores. Sete testes cobrem carregamento dinâmico, inicialização, receptores, efeitos e recusa de ambiguidade. O laboratório promoveu o mesmo artefato para homologação e réplica. |
+| §42 | Telemetry Engine | Quatro fontes com histórico de recursos, cache e I/O. Taxas por origem e relação observada, sete de nove relações com tráfego, nove verificadas isoladamente. Correlação assíncrona, expiração em sete tabelas e preservação em 29 verificadas em PostgreSQL privado. |
+| §43 | Métricas por componente | OAM separa eventos observados, vínculos declarados e ausência de recibos. I/O de processo não é custo por tarefa. Permanecem desconhecidas as medições ausentes. |
+| §46 | Prompt Engine | Políticas de turno e contexto verificadas por P15. A dispensa cobre o uso externo do provedor. O MCP histórico mantém somente o alcance do seu recibo. |
+| §48 | Práticas transversais | Manifestos, autorização, orçamento e revisão do contexto têm evidência local e histórica. Sem nova execução assistida com provedor. |
+| §49 | Produtos e plugins | Quatro catálogos, cinco pacotes compartilhados, 70 regras e 32 chaves verificadas em P15. OLX e Pluggy reais dispensados pelo operador, sem homologação externa. |
+| §56 | Definition of Done | Os 13 itens do quadro de aceite foram revistos com as dispensas vigentes. Não restam requisitos locais pendentes na matriz do GOAL 001. A promoção operacional depende de validações próprias do GOAL 003. |
+| §57 | Saída final | Síntese final de oito linhas no relatório de consolidação, com resultado, escopo, medições, limites, roteiro e referências Git. |
+
+### §57 · Síntese
+
+1. O GOAL 001 está concluído para os requisitos aplicáveis em DEV.
+2. A matriz confirma 67 seções, 104 subrequisitos e 22 passos da mesma execução determinística.
+3. R10 e R11 foram conciliados. O analisador recusou a importação ambígua.
+4. O laboratório confirmou o artefato em homologação e réplica e recusou o destino real.
+5. Quatro fontes responderam. Sete relações tiveram tráfego e as nove passaram em banco privado.
+6. As sete tabelas operacionais respeitaram os 30 dias. As 29 sentinelas foram preservadas.
+7. Ramo assistido parcial, provedores dispensados e promoção bloqueada. G33 a G35 seguem parciais.
+8. Base main em 6bac3089. Consulte GOAL_003_CONSOLIDADO/P16_COMO_TESTAR.md e o histórico do checkpoint.
