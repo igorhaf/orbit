@@ -88374,3 +88374,8 @@ T27 e T36 passaram em DEV. O handoff conservou um único efeito externo de ensai
 ## G17 · Continuidade de agentes e ARP
 
 T20 e T21 passaram em DEV. A mudança de modelo preservou uma única instância e os recibos anteriores. O ARP conservou a atribuição principal e aplicou a política ao colaborador. A prova de memória confirmou revogação em PostgreSQL descartável. [Relatório](GOAL_003_CONSOLIDADO/G17_RELATORIO.md) · [Checkpoint](GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json).
+
+
+## G18 · ACM e PDP parciais
+
+T28 passou em laboratório e a BIOS exibiu metadados filtrados. T22 permanece bloqueado para a conexão real autorizada. [Relatório](GOAL_003_CONSOLIDADO/G18_RELATORIO.md) · [Checkpoint](GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json).

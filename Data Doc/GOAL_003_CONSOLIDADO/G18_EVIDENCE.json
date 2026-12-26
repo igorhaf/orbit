@@ -1,0 +1,118 @@
+{
+  "goal": "G18",
+  "baseline": "c2db5ca3e730c1efe5eceea58fd68f14f0b88f15",
+  "inputs": {
+    "tools/orbit/acm.mjs": "a3827b043ea07b7977390f940ad92b8d8d1ef0db8b606c4cfb7a67904731ce11",
+    "tools/orbit/acm-adapters.mjs": "0868840adf87b61fef4c0cc9597256c9c427fde49a1401efeb44cd0e95670725",
+    "tools/orbit/acm-credentials.mjs": "f1baa919650f22583b162aa21a7792c74b539e3d335dc03eff94f11a0c238720",
+    "tools/orbit/acm-store.mjs": "92a6ba28fd2a573b878e563e2e90cbafd665513f9b7dedb35443818a880414e3",
+    "tools/orbit/acm.test.mjs": "3ddcefd533ad2abfbdf01dafbb335b5fe91e2790bf8328bfb91b9a437e87e4d6",
+    "Data Doc/GOAL_003_CONSOLIDADO/G11_CHECKPOINT.json": "d186bc85399083b9b6bfcdc36a3be816126471cd167575ce6a7da826791414c1",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json": "639d1fc34dd7b51cb27cd67f54381510d368d2268914dc3020c56520898f82bc",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json": "21753bdabe0a9accb31aa281fad957555503cc5fc8f8c136ad1c6ed398e242bb",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_CHECKPOINT.json": "c70db8d0fa8b42e01021ad231b608adff116efbbe091f404336d078657a8519b",
+    "goals/GOAL_003_18_acm_conectores_codex_claude_e_pdp.md": "59368d4829c414a06f0a1e895728f0561ffc6e21626926c4d43f6189fd159130",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "GOAL_003_PRINCIPAL.md": "fd6ac19c676c4971bc57d3cc77be55bf7b2a3ffc705223934b48ee81725aa436",
+    "AGENTS.md": "535c2cfced3d87a42f6ad45cb932809de876f0f1befc01e1951a8392039f1bcd",
+    "tools/orbit/control/candidate.json": "eceaeda6825dd88ace30f45600f8e2ce7ce66fae6ffbfc206102df2a2f26328d"
+  },
+  "input_fingerprint": "5d9db280aff319a7982333580a6281b43498eb016fd61e61fdc19ac54f7cdf54",
+  "impact": "b2c22b720657b7e1f5db1e8c191599c2411fa903780ed5f6e05781c02b5c1e8c",
+  "checks": [
+    {
+      "command": "node --test --test-concurrency=1 tools/orbit/acm.test.mjs",
+      "passed": 4,
+      "measurement": "wall=0.84 rss_kb=97308",
+      "stdout_sha256": "24208d6278cdea464d7f3fa8e7bdd0c1ecd6c63ac71b075322581f7612f223fe",
+      "diagnostics": [
+        {
+          "deniedBeforeVault": true,
+          "onlyProvider": "openai",
+          "usage": {
+            "inputTokens": 12,
+            "outputTokens": 4,
+            "cachedInputTokens": 3
+          },
+          "rateLimitMs": 2000,
+          "timeout": true,
+          "canceled": true,
+          "revoked": true,
+          "rotated": true,
+          "biosRedacted": true
+        },
+        {
+          "adapters": [
+            "codex-cli",
+            "claude-code",
+            "anthropic-api"
+          ],
+          "synthetic": true,
+          "privateEventsExcluded": true,
+          "cliModelAccess": "unknown",
+          "nativeCheckpoint": "unsupported"
+        }
+      ]
+    },
+    {
+      "command": "node tools/orbit/control-candidate.mjs test",
+      "passed": 9,
+      "measurement": "wall=5.33 rss_kb=102652",
+      "stdout_sha256": "1025d87fbb38161ecdcfb17585898f5a7cb15483bec35bc36cb51b0edf4d9f7a"
+    },
+    {
+      "command": "codex --version",
+      "result": "codex-cli 0.180.0",
+      "scope": "Versão do binário, sem login ou inferência"
+    }
+  ],
+  "verification": [
+    {
+      "mode": "cli",
+      "title": "T22 · Conferir conectores, saúde e apresentação do CONTROL",
+      "location": "node --test --test-concurrency=1 tools/orbit/acm.test.mjs",
+      "preconditions": [
+        "Checkout DEV com Node 22, Git e acesso a loopback. Executar em série. O ensaio usa processos, SQLite e credenciais sintéticas descartáveis."
+      ],
+      "steps": [
+        "Executar na raiz do monorepo. Conferir os quatro casos no TAP, as capacidades declaradas e a separação entre APIs e CLI.",
+        "Conferir biosRedacted e a autenticação filtrada da BIOS de laboratório exercitada no teste.",
+        "Em homologação autorizada, provisionar uma conexão de teste por método oficial. Usar o probe de metadados e verificar acesso, validade, cancelamento e classificação de falhas antes de registrar evidência real."
+      ],
+      "expected": "Conexão real autorizada e adapters locais com saúde, cancelamento, autenticação e metadados comprovados.",
+      "observed": "Protocolos, saúde sintética, cancelamento, storage, cofre e saída da BIOS passaram. O Codex instalado reportou 0.180.0 em --version. A autenticação real e Claude Code instalado não foram verificados.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json",
+      "criteria": [
+        "T22"
+      ]
+    },
+    {
+      "mode": "cli",
+      "title": "T28 · Recusar transferência e faturamento não autorizados",
+      "location": "node --test --test-concurrency=1 tools/orbit/acm.test.mjs",
+      "preconditions": [
+        "Checkout DEV com Node 22, Git e acesso a loopback. Executar em série. O ensaio usa processos, SQLite e credenciais sintéticas descartáveis."
+      ],
+      "steps": [
+        "Conferir deniedBeforeVault e onlyProvider. Os casos recusam conta paga, troca de fornecedor, faturamento divergente, finalidade e escopo.",
+        "Conferir rateLimitMs, timeout, canceled, revoked, rotated e biosRedacted. A segunda instância do ACM deve observar a geração revogada."
+      ],
+      "expected": "Nenhum acesso ao cofre ou tráfego ocorre para pedidos recusados. Revogação e escopo impedem reaproveitar outra conta.",
+      "observed": "Os pedidos fora da política foram bloqueados antes do cofre e do transporte. As provas confirmaram circuito por limite, timeout, cancelamento, revogação, rotação e redação de metadados.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json",
+      "criteria": [
+        "T28"
+      ]
+    }
+  ],
+  "limits": [
+    "T22 precisa de conexão isolada expressamente autorizada para verificar autenticação, acesso, integração e cancelamento com provedor real. Nenhuma conta ativa ou segredo foi lido nesta etapa.",
+    "O candidato usa os contratos do ACM e a saída observacional existente da BIOS. A montagem do executor CLI de produção, a administração visual de conexões e a ativação no CONTROL PROD continuam pendentes.",
+    "Codex App Server permanece sob o contrato existente. O módulo novo usa Codex CLI e Claude Code por port verificado. A existência de documentação oficial não atesta modelos ou modalidades disponíveis em uma conta.",
+    "P06/R10 permanece parcial. O erro assistido de P03 não foi convertido em prova operacional."
+  ]
+}
