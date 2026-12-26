@@ -1,5 +1,7 @@
 # Relatório de cobertura — Goal 01
 
+> **G34 validado em DEV.** Os 30 critérios críticos conferem com os responsáveis e a matriz de G33. O único bloqueio formal de G34 era a pendência de R10, R21 e R24 na regressão. Os três têm aceite no corte de 96b28297. [Revisão](<GOAL_003_CONSOLIDADO/G34_RELATORIO.md>) · [Recibo](<GOAL_003_CONSOLIDADO/G34_EVIDENCE.json>) · [Roteiro](<GOAL_003_CONSOLIDADO/G34_COMO_TESTAR.md>)
+
 > **G33 validado em 26/12/2026.** Os 49 responsáveis sustentam 110 critérios e G33 verificou T37. A matriz registra 111 de 111 aceites no escopo de desenvolvimento. G34 e G35 permanecem parciais. O encerramento do GOAL 003 e a promoção dependem de decisões próprias. [Relatório](<GOAL_003_CONSOLIDADO/G33_RELATORIO.md>) · [Evidências](<GOAL_003_CONSOLIDADO/G33_EVIDENCE.json>) · [Roteiro](<GOAL_003_CONSOLIDADO/G33_COMO_TESTAR.md>)
 
 > **P16 · 26/12/2026 · GOAL 001 concluído em DEV.** A matriz passou de 62 para 67 seções validadas. O verificador confirmou também os 104 subrequisitos e os 22 passos determinísticos. O ramo assistido permanece parcial. G33, G34 e G35 seguem abertos. Os registros de cortes anteriores permanecem como histórico. [Relatório](<GOAL_003_CONSOLIDADO/P16_RELATORIO.md>) · [Matriz](<GOAL_001_COVERAGE_MATRIX.json>) · [Recibo](<GOAL_003_CONSOLIDADO/P16_EVIDENCE.json>) · [Roteiro](<GOAL_003_CONSOLIDADO/P16_COMO_TESTAR.md>)
@@ -88470,3 +88472,9 @@ R10, R21 e R24 tinham bloqueios na revisão anterior. Os recibos de P06, P15 e P
 As provas usam dados sintéticos e infraestrutura de laboratório. A dispensa do operador abrange provedores reais e intervenções pessoais, registradas como `not_run`. A variante assistida integral continua parcial. O inventário de P16 ainda recusa a promoção real por falta de observação do supervisor e da versão estável, transição de controle pendente, estabilidade do ACM e dependência da Alexa em IA sem registro na Gastro Oceânica. P15 registrou 14 divergências de responsabilidade no PSR.
 
 Base main em `6e91046f`. A revisão parcial de G33 em `b18e1ca5` preserva o inventário anterior, os comandos, as falhas iniciais e as respectivas correções. P06 em `c6a43b38`, P07 em `5ae4b6e1`, P15 em `6bac3089` e P16 em `6e91046f`. Localize o fechamento com `git log -1 --oneline -- "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json"`.
+
+## G34 · 26/12/2026 · Revisão de 96b28297
+
+A revisão cruzou os 30 itens de G34 com os 111 aceites de G33 e manteve a distinção entre medições por processo e por execução. Cinco testes do Gate e três do verificador de instalação passaram. As evidências operacionais preservam a distinção entre laboratório e produto.
+
+O resultado não autoriza promoção. Persistem quatro impedimentos no inventário de DEV. O ramo assistido permanece parcial. A dispensa do operador abrange provedores reais e intervenção pessoal. [Revisão](<GOAL_003_CONSOLIDADO/G34_RELATORIO.md>) · [Recibo](<GOAL_003_CONSOLIDADO/G34_EVIDENCE.json>) · [Roteiro](<GOAL_003_CONSOLIDADO/G34_COMO_TESTAR.md>)

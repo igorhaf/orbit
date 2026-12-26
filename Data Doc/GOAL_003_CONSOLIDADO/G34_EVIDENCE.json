@@ -1,35 +1,46 @@
 {
   "goal": "G34",
-  "result": "parcial",
-  "baseline": "b18e1ca5725da4f8368b9327af75352132c4e385",
-  "branch": "feature/G34-revisao-kr",
-  "candidate_fixture": "d7ada6fbfd9d7ff4404941af845195c9883da879",
-  "policy": "Despacho manual de G34 em GPT-6.3 Astra, Medium, Standard. Seleção atestada pela retomada do operador.",
+  "result": "validado",
+  "baseline": "96b2829720675cfa8da8abc898336b85f1c80969",
+  "branch": "main",
+  "revision": "goal003-consolidado-1",
+  "dispatch": {
+    "model": "GPT-6.3 Astra",
+    "model_id": "gpt-6.3-astra",
+    "effort": "High",
+    "speed": "Standard",
+    "ticket": "9413253dbc00d0924bbf192408c46a5c252af6bc705553e2e13d9080344cf6e2",
+    "approval": {
+      "source": "operador",
+      "verified_by_script": false,
+      "note": "Confirmação de seleção registrada; script não inspeciona runtime/modelo."
+    },
+    "contract_sha256": "96a799ed668cd87d2d0e628a642108b3ffaed6059fc1d2ab7bb7e6f9c3cc66c2"
+  },
+  "scope": "Revisão crítica de G33 em DEV. Sem execução de G35.",
   "waiver": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
-  "scope": "O operador dispensou provas com provedor e intervenção pessoal até segunda ordem. O host local veda navegador. Cobertura focal em HTTP, API e fixtures, sem intervenção em instâncias.",
-  "assessment": "delta da revisão transversal DEV de alto risco. Escopo registrado por ID, sem fechamento programático do consolidado.",
+  "limits": "O resultado não autoriza promoção. Persistem quatro impedimentos no inventário de DEV. O ramo assistido permanece parcial. A dispensa do operador abrange provedores reais e intervenção pessoal.",
   "inputs": {
-    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json": "a0dc3d577a561dc5ef4f10fc2ef2b549a52cd9045c7d0f4862b66f372f64c237",
-    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json": "e72202be42bea069444af8f4894d494a506a7df2c1aa883fedefe2961eab2f55",
-    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_CHECKPOINT.json": "891908c8c188ffa91a8c59aae4f1a91a22f8740357fee60566ada0610a03808d",
-    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_CHECKPOINT.json": "9ed785f9d5191a5a49b4cffb291d2708ca93690c450acefd2c0687729932b526",
-    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_CHECKPOINT.json": "d1bffe2cdb073920e1aa55e4c48e530b4499d4cd115fd1fa6e32f505b7722410",
-    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P10_CHECKPOINT.json": "bf705b2850250f4e0c5d178d9a9a604d49312eeede34b563d666d02a026a7f2d",
-    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_CHECKPOINT.json": "51940f4e840b17058d530a4c2d305eca68c25244e1657cf74a8c3dd6f83390df",
-    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_CHECKPOINT.json": "c70db8d0fa8b42e01021ad231b608adff116efbbe091f404336d078657a8519b",
     "AGENTS.md": "3ee6ba1d4cd86035c81a71d5c71870461f49eefb372997e6736bab9cccc2afdb",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G34_CHECKPOINT.json": "52e1830ac2774918d5dc75e97043a38dc31f32214a94057c9888332c1e685225",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G34_EVIDENCE.json": "555e81600ffc0ed3358bacbb416119aed7aa56f61b5a75cd24b1a6c5f6420132",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G34_RELATORIO.md": "1d5f916fe4b4625ed81b92582a72db7af9ecd07faf7b80335c02a09444f7bdf6",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_ATUAL_EVIDENCE.json": "b783ef21caad854fa9db5306df46baae425eeaf95277916381fc9949029e938f",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json": "a0dc3d577a561dc5ef4f10fc2ef2b549a52cd9045c7d0f4862b66f372f64c237",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json": "e72202be42bea069444af8f4894d494a506a7df2c1aa883fedefe2961eab2f55",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_EVIDENCE.json": "ee68efa25074972df8e79ce5fb1c432442e0905402d95412520bf58c04562c33",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_MAINTENANCE_EVIDENCE.json": "c756403b6242fe250b6fc8974b20e03764cf34f5a7024cf372fbddfa7ebec16b",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_CHECKPOINT.json": "891908c8c188ffa91a8c59aae4f1a91a22f8740357fee60566ada0610a03808d",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_EVIDENCE.json": "04b210dfd02f18653e3eddde209a5db3084b5fc228bf4c457c25e81b23a49849",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_CHECKPOINT.json": "9ed785f9d5191a5a49b4cffb291d2708ca93690c450acefd2c0687729932b526",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_EVIDENCE.json": "47cf37616bf8cec8941291bf017b5d1c262f56bd0b8d99dd7ba26a07594b0d8a",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_CHECKPOINT.json": "d1bffe2cdb073920e1aa55e4c48e530b4499d4cd115fd1fa6e32f505b7722410",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_EVIDENCE.json": "a3e56318f71cd34c480504ea7a3a4d992678f9a96e594da1268cfefe58bc5925",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P10_CHECKPOINT.json": "bf705b2850250f4e0c5d178d9a9a604d49312eeede34b563d666d02a026a7f2d",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_CHECKPOINT.json": "51940f4e840b17058d530a4c2d305eca68c25244e1657cf74a8c3dd6f83390df",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_EVIDENCE.json": "8b0e292f8680d0e4f40376411875718e036a8e983f3a1489525e4306d50084fa",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_RELATORIO.md": "58309c3cc72823eb54044144baaeb080f2123be78772a3eb480a7794a3468e4c",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_CHECKPOINT.json": "c70db8d0fa8b42e01021ad231b608adff116efbbe091f404336d078657a8519b",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_EVIDENCE.json": "8e1b28dc2fe6b3d234352679a0d1e0d5bfb9ec0646f0eada205e27f62157583d",
     "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json": "9d4562307d57b3089346ba9c7478a338b776f52549234fa95b037dbe20ec1de8",
     "Data Doc/GOAL_003_CONSOLIDADO/G06_EVIDENCE.json": "d2fed05409b15066fe611bafc8ffa78ae19ed22a7ae613fca32a79046e47980d",
@@ -57,21 +68,37 @@
     "Data Doc/GOAL_003_CONSOLIDADO/G30_EVIDENCE.json": "846eefb334950b571bc8b0ed2d007e946450d81aa9553ee722323fc4f3fc9a07",
     "Data Doc/GOAL_003_CONSOLIDADO/G32_CHECKPOINT.json": "2b7986e70dc7a1ecffaa7b9982d210f4850407e0b723e4d81ac2b31e8a8fd0e5",
     "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json": "d5b570944a586980a9a10dd7279fb2215e013b499e87e29864a763ad0b986998",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": "19c73160f80fe637ac6f113239d08fa8da84bf77d1e3e78880e84bce345feea4",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json": "bb1aa3f2506989f3bf3ee4d52c7198f27e365f19c8cf2a2fc2a89bc200077d31",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md": "f28bb33fbebe5174f9fa551506fb37ec5205ecb0877921c30c89e51f859b459e",
-    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_ATLAS.png": "9e23c224a73d3d24458c2a0b7b3a1703832951d5a420705be456c91a0fc31d8c",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_BIBLIOTECA.png": "27f760f3ae6415c49270919b71dc32e309436087da951c6b3855bbf487f1f549",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": "310a3645fea1810615dfd1eacc4e618f1bc9bdc322d5d7e1cbe1b49a8997cdf4",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_DESIGNER.png": "8e2f9c97c9f2cf5082879fafdd2d85a48a298ba16da4cf16ffddae4b68f657b4",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json": "9b5822b6fe3103e9caaf8f904e6d842a94a2349eecb29186a5131bea8257af34",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_GRG.png": "417d9be9c36d7b74f989c39244fd017bec101713cfe94b36fab05d67b2b07751",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_JORNADA.png": "796e433452c60c48925873b3ce3121b3b412b2ee880ccd443788a3be34a1d28e",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md": "715561ead6a2d1e0f824bedd55248ec9aa4212ad122ca60e0a81441a2e0555c6",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_VALIDACAO.png": "b3ab3ef69255cb636bb89fbad6c224898d7fcc000142cbca229eb9e76deebb5f",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_WCX.png": "320d9087bed03e84722dc29f27fdca502a78bed4be7e73b5f716fdf8dd708f7f",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "87f246fa0af06abc2dbcec37942a4f6ca5076e8e97dab6d41b85da8e268516cc",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_REPRODUCAO.json": "6f1f7faa035b9348f808576b93f8e494f5ee67992fc3bf174536a7dcaa4aaade",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_VERIFICACAO.json": "5ac762083f9af8ec57304e4b0234237e9771a21ea27b25bc3062691ff09d5f0d",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json": "7383a69d0be808070cf9660c3c9e52bd6bd697d34a9f98ececda842d146ddf03",
     "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json": "9b65164692663d284ff8acd996b4fedd740ccdf58cdd00566a656ccb31f4b6d2",
     "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json": "31c24977c119eabde9d06a84ce52abd9b5867d163f604ddbe1d6fa8a5baaa4ad",
-    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json": "867d9de874f718257ea573adb5b7f0c2ee5ce02b08c2713844a431ab187d898c",
-    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json": "8e42548a14b08a2316b00e10071e72593abe63b6efabf174add5f81e1bb93bbf",
-    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json": "c87e48e3ab1f2377c164239f8368ea7f5a14a7583c5b716ad1968bcd7edc5c81",
-    "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json": "33e0b9b9fc4fe9d47009d99841eb44ea210eaf0ee20efc4a70b6a4cafbf6e6fb",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json": "bf179f9ecdd5fa0c1dba1bdfad7b3463a6850ad40eb98242276bfa8d4434521d",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json": "3ccda21bfab44082b9ca4af2ba22ba296f417f321b97a7595d5ae62a3e120c29",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json": "3d7d52578d1fee5cb9d0321c4d32242e851347fe530cf452dfc26d69bdffa43f",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json": "9deed252440ccba0fafffd3d9ebed05d5e66014f9c3b8bf7a843f57c3a83b18e",
+    "Data Doc/Knowledge Records/dev/functional-catalog/e5a66f5de847945afb4af7402989df6d0249447d6c29b52c37a91bbdb1a1f30a.json": "4ad494be3082916b54d32abe32aff99e4120c87bb345d0b3be9957336c816c5f",
+    "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/8d3acc93f356d7c88d99f1bb98542fbeace0b57390db0879a0fb3fd3634bf76f.json": "7e99eec3f2ef01c87ea5934ddb2aad433c11d7050029d6de751a5da1ff35b442",
+    "Data Doc/Knowledge Records/prod/functional-catalog/5f096ed83620676a2708f95539134f14a4d4ff0c559f69923e4a38573b382f64.json": "3a913929e94964c6e2205c9362cd81df79771fcf436dd2bb8e00fc12cf54df97",
+    "GOAL_003_PRINCIPAL.md": "b5eb9da9f660f92dac34a54bc92ccbc93435f193486c5b35e7fbd04b49bd82d4",
+    "forge/app/apps/api/src/delivery/controller.ts": "0c4f27e4c21edd3d7ccacb3c4db41c64c818387320597dd4a079c067c4dc1c9c",
     "forge/app/apps/api/src/git/git.integration.spec.ts": "589ce847051796b26dccbf63b12a29bd48264b23218967dacc1e00dc7bf4fd66",
+    "forge/app/apps/api/src/git/git.plugin.ts": "2400888142a7385e2f6be2f0b3502a7a4a266a36f51262025f8c5bb6b5f68558",
     "forge/app/apps/api/src/git/versioning.spec.ts": "b0a78b5b1dbf5464523c9757d5048ec8552acc08931b0193e2dee4888bb82af6",
     "forge/app/apps/api/src/git/versioning.ts": "ffc971e3ff56b72289467a442c5c826de28a375da7d7158f56ac876b2fd535be",
+    "forge/app/apps/api/src/main.ts": "4c1061082329b127fc681015716cc6a842008e119b8be611e337e339a86bccf3",
     "forge/app/orbit.shared-lock.json": "cbda8db33cca9e0e16eca3c22fa0e485162969b07daa1f9631f63c41a6a948c0",
     "forge/app/package-lock.json": "4e98e6a738029c8f44fc67ca9ccae7f28a28f893027feefe148afaf2a6399674",
     "goals/GOAL_003_34_astra_revisao_transversal_critica_e_correcao_de_lacunas.md": "96a799ed668cd87d2d0e628a642108b3ffaed6059fc1d2ab7bb7e6f9c3cc66c2",
@@ -81,9 +108,11 @@
     "packages/orbit-core/src/git/git.integration.spec.ts": "589ce847051796b26dccbf63b12a29bd48264b23218967dacc1e00dc7bf4fd66",
     "packages/orbit-core/src/git/versioning.spec.ts": "b0a78b5b1dbf5464523c9757d5048ec8552acc08931b0193e2dee4888bb82af6",
     "packages/orbit-core/src/git/versioning.ts": "ffc971e3ff56b72289467a442c5c826de28a375da7d7158f56ac876b2fd535be",
+    "products/gastro-oceanica/app/apps/api/src/alexa-orbit/alexa-orbit.plugin.ts": "229d2ff495c044c15f11cd361647b5810a9cb58d3e5e21f7f90292cdf4a07d4a",
     "products/gastro-oceanica/app/apps/api/src/git/git.integration.spec.ts": "589ce847051796b26dccbf63b12a29bd48264b23218967dacc1e00dc7bf4fd66",
     "products/gastro-oceanica/app/apps/api/src/git/versioning.spec.ts": "b0a78b5b1dbf5464523c9757d5048ec8552acc08931b0193e2dee4888bb82af6",
     "products/gastro-oceanica/app/apps/api/src/git/versioning.ts": "ffc971e3ff56b72289467a442c5c826de28a375da7d7158f56ac876b2fd535be",
+    "products/gastro-oceanica/app/apps/api/src/main.ts": "ab8cc428985c4409459ab4b4ba9a612f4a58d046d9467bc3610a1f8796f27280",
     "products/gastro-oceanica/app/orbit.shared-lock.json": "eb847b99b1896f463fbcd71b96b9c94c45b51a6161c295e61f088218e4fe3b4b",
     "products/gastro-oceanica/app/package-lock.json": "18f4eeba14575f096ba59cfe53b3bef199040923a5bfe1c1db5aa75093943101",
     "products/rumo/app/apps/api/src/git/git.integration.spec.ts": "589ce847051796b26dccbf63b12a29bd48264b23218967dacc1e00dc7bf4fd66",
@@ -93,70 +122,97 @@
     "products/rumo/app/package-lock.json": "58a1c634d7499b7c70458a87c6deffc4c785561146a6f1ba3e3d18526c76fa10",
     "roadmap/MATRIZ_ACEITE.md": "49fb38c394e4521620681db814cb7224788446f8a316bf0e78466513b28899c1",
     "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "scripts/goal003_closure.py": "5dab4622483bdfe749f7e656271fccdfa5398e94d53eb8cd2002223f393f2b40",
     "scripts/regression_matrix.py": "22d5e77e45d2697b30343316ea61c821988dcec0cea5a2146251a6183b4f3407",
+    "scripts/test_regression_matrix.py": "24a50b37e56794e7c4caa6862f0f1004a31e8671e2de87ba61055ed0501b4a67",
+    "tools/orbit/agent-library-ui.test.mjs": "0c14ac9c1db6cb95e163f652b65f20128dc16e3f2972718d02dc1d2b1f2bb245",
+    "tools/orbit/agent-library.test.mjs": "cefb38371aad3f5bff629d3748988ecca98969be8805430fa279d267e76565cc",
+    "tools/orbit/architecture-console.test.mjs": "d5a711477b497cffa7d579012b6a8b7e56564bd1682b8c576fc4aa49de809cfd",
     "tools/orbit/architecture-value.test.mjs": "06b2c5024420f425f1f70e46b04f1aaa0b10ea0a91a28b2c8807105e06679739",
+    "tools/orbit/architecture/value-gate.mjs": "73d6c29c60123eec70fcfbc1bdfe7a9b5ee48778a2878e18dba3cf3bec5b8b73",
+    "tools/orbit/card-authoring-ui.test.mjs": "150c6ade089acc3ec30ebbf1307fafa03c7f496523b11b0e570e1adff172d0b3",
     "tools/orbit/catalog.mjs": "f719c1ba6b935d299c0497d68df35642d7cd058e51c223392778da85f550e88f",
     "tools/orbit/catalog.test.mjs": "073c3bed4df1ac5029bff7a90bfee58fdd95c15123777a987f31b588a48be575",
+    "tools/orbit/check-regression-lock.mjs": "5071ca3514c130a5686359d3aedc77d5d21fb41777c203a064ee31b329cff305",
+    "tools/orbit/check-regression-lock.test.mjs": "dda0823489bf7a733547b913a9c3a83efaeadb19953443da3f6f98b94c3ad180",
+    "tools/orbit/consistency.mjs": "6c30715af3341aae99e08ee7774ac439402cb16d36a4c508225a633bce20206d",
     "tools/orbit/credential-migration.postgres.test.mjs": "156b7588a259f2c22a71f18dba68eecd101f0bcca3c464aaf18bccc813409750",
+    "tools/orbit/desired-state.mjs": "55c2cee3d643fb25cc5b0692a2d52522663e88c5a00915059d4ad17d14d04efc",
+    "tools/orbit/diff-analysis.mjs": "d41882a59108460b050efaa35f99e605625190943c43806003e6fdf464ba83f0",
+    "tools/orbit/feature-goal.test.mjs": "5f0a89e2c5f0db215129aff2d7184327a989fbd5607aabdb733a2bd7d6248b49",
     "tools/orbit/feature-release.test.mjs": "9d8ba11c02c530eeb38ea0344f5a1bbbaca0bc0056f25bc2a38da27a467508ef",
+    "tools/orbit/global-reconciliation.mjs": "525aa65000b0a2fdf7dc5a4ec035160bb20f453850d0ec3802e5840a0a45364c",
+    "tools/orbit/global-reconciliation.test.mjs": "2833420196927c0c4ecb6afbebd010e03e9b6c6f5b0f3b14adf121dc8fb45ee5",
+    "tools/orbit/impact-evidence.mjs": "30e93ff2cb012823ca3916762927ed33ad60128c344d72967e608d8d400393a4",
     "tools/orbit/integration-gate.mjs": "cd8f0bfcb7b8b3c34238cf86586e505dbff2e7228621303083da26102f7c37a9",
     "tools/orbit/integration-gate.test.mjs": "459d4b473e78b438133f578d70eb349765e0dbb5151bd895dc8472b096d4dd79",
+    "tools/orbit/knowledge-impact.mjs": "56928831ebefc5d64bade0ea58acbc42f3f391044f863944d4e5d147436df2f4",
+    "tools/orbit/oam-connections.postgres.test.mjs": "8386d50a8883473bc1c23bd281e3e2a41c4d0a600cc182c622cab40e45ae82e9",
     "tools/orbit/p10-retention.postgres.test.mjs": "07b6bdec56e86ef75c775c08525e16bdf846d1f5027e7555a1ae5117e677e38e",
     "tools/orbit/p11-loss-recovery.postgres.test.mjs": "434273b01f886d611d4245ccc5c995918fa7c007f2e86f58cf8dfcd72f21c3bc",
+    "tools/orbit/p16-telemetry.postgres.test.mjs": "68e9934fd067650e8a8e635bd0378cec74e72e37b919b8f614d58a1b60e64579",
+    "tools/orbit/pg16-test-bin.mjs": "873aed3440580e7e8ad7f37d4ad3d8026171a994a70abb808823bea5830cc5b6",
+    "tools/orbit/reconciliation-observation.mjs": "42a280e5e513fe622c30a1037a91c4824f7e5a1d12e9bbdc76889c4fc497d3fc",
     "tools/orbit/regression.mjs": "73a84298601a9ee6e99c55d7d51e0fd4dbfc50eaa260f5588f1bd1aec0c086cd",
     "tools/orbit/regression.test.mjs": "a237aaa19d36e59fdb242e901065fad664feaf49782a6a838578d70c9467f81b",
+    "tools/orbit/verification-runtime.mjs": "27f4a168eb1cf70de70e99a1a1306a3a4826fceea1fc148d54a7d1157282f937",
+    "tools/orbit/verify.mjs": "0946999a745791c03e46cc9806b07293a08370e8868d53062d2ec806be2c7893",
+    "tools/orbit/workspace-oam-identity.postgres.test.mjs": "2f01a6eb818bb30d5e92c7ea9cbba5e3250e15e0a472d02f006da5bc6ead7c2a",
     "workspace/app/apps/api/src/git/git.integration.spec.ts": "589ce847051796b26dccbf63b12a29bd48264b23218967dacc1e00dc7bf4fd66",
     "workspace/app/apps/api/src/git/versioning.spec.ts": "b0a78b5b1dbf5464523c9757d5048ec8552acc08931b0193e2dee4888bb82af6",
     "workspace/app/apps/api/src/git/versioning.ts": "ffc971e3ff56b72289467a442c5c826de28a375da7d7158f56ac876b2fd535be",
-    "workspace/app/orbit.shared-lock.json": "1e8b7db8f2fc42b8ac97af9a8eae6b4c58a730a16827f1f51888c688012ec5f1",
-    "workspace/app/package-lock.json": "4e98e6a738029c8f44fc67ca9ccae7f28a28f893027feefe148afaf2a6399674",
-    "scripts/test_regression_matrix.py": "24a50b37e56794e7c4caa6862f0f1004a31e8671e2de87ba61055ed0501b4a67",
-    "tools/orbit/workspace-oam-identity.postgres.test.mjs": "2f01a6eb818bb30d5e92c7ea9cbba5e3250e15e0a472d02f006da5bc6ead7c2a",
-    "tools/orbit/knowledge-impact.mjs": "56928831ebefc5d64bade0ea58acbc42f3f391044f863944d4e5d147436df2f4",
-    "tools/orbit/architecture-console.test.mjs": "7fedf71371fc12445d19b2b96107b9522dbeba2218e2fb846beac6c3f3684e91",
+    "workspace/app/apps/api/src/main.ts": "8b02f571dd4a444ece432606ce7360dc8dc1bdaa4e5246216ac74d161a833ec8",
     "workspace/app/apps/web/public/architecture-registry.json": "fa7ee602a4e2da61e4540b283e488cddc521648b315eab52c4b7e0ca6338c4e6",
-    "scripts/goal003_closure.py": "5dab4622483bdfe749f7e656271fccdfa5398e94d53eb8cd2002223f393f2b40",
-    "Data Doc/Knowledge Records/dev/functional-catalog/e5a66f5de847945afb4af7402989df6d0249447d6c29b52c37a91bbdb1a1f30a.json": "4ad494be3082916b54d32abe32aff99e4120c87bb345d0b3be9957336c816c5f",
-    "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/8d3acc93f356d7c88d99f1bb98542fbeace0b57390db0879a0fb3fd3634bf76f.json": "7e99eec3f2ef01c87ea5934ddb2aad433c11d7050029d6de751a5da1ff35b442",
-    "Data Doc/Knowledge Records/prod/functional-catalog/5f096ed83620676a2708f95539134f14a4d4ff0c559f69923e4a38573b382f64.json": "3a913929e94964c6e2205c9362cd81df79771fcf436dd2bb8e00fc12cf54df97",
-    "forge/app/apps/api/src/delivery/controller.ts": "0c4f27e4c21edd3d7ccacb3c4db41c64c818387320597dd4a079c067c4dc1c9c",
-    "forge/app/apps/api/src/git/git.plugin.ts": "2400888142a7385e2f6be2f0b3502a7a4a266a36f51262025f8c5bb6b5f68558",
-    "forge/app/apps/api/src/main.ts": "4c1061082329b127fc681015716cc6a842008e119b8be611e337e339a86bccf3",
-    "workspace/app/apps/api/src/main.ts": "8b02f571dd4a444ece432606ce7360dc8dc1bdaa4e5246216ac74d161a833ec8"
+    "workspace/app/orbit.shared-lock.json": "1e8b7db8f2fc42b8ac97af9a8eae6b4c58a730a16827f1f51888c688012ec5f1",
+    "workspace/app/package-lock.json": "4e98e6a738029c8f44fc67ca9ccae7f28a28f893027feefe148afaf2a6399674"
   },
   "priorChanges": {
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": [
-      "cc1f7a009817bf6747305575132f5d1b9883568f8df02487283c8a69a72ee90c",
-      "19c73160f80fe637ac6f113239d08fa8da84bf77d1e3e78880e84bce345feea4"
-    ],
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json": [
-      "914dbb6815e1210a62fb4048e90b0979da898f95c6cb00a1a9573e545c88bdfe",
-      "bb1aa3f2506989f3bf3ee4d52c7198f27e365f19c8cf2a2fc2a89bc200077d31"
-    ],
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md": [
-      "4be558ac7e5ccd1944efe4a837fb9734d47f2207d66f52acbe203ab9623c8bb1",
-      "f28bb33fbebe5174f9fa551506fb37ec5205ecb0877921c30c89e51f859b459e"
-    ],
-    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json": [
-      "0b67d466a3dd2e11c28cac6269d0f17362f0f709677e01545828cbac111ca328",
-      "867d9de874f718257ea573adb5b7f0c2ee5ce02b08c2713844a431ab187d898c"
-    ],
-    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json": [
-      "603f29363da9935abd534fac179a77cbd416cef49da6c37c5616f73ed3a80ca6",
-      "8e42548a14b08a2316b00e10071e72593abe63b6efabf174add5f81e1bb93bbf"
-    ],
-    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json": [
-      "abeb566549d03c85518f3ddac6291a938634429da20323d544e485fb07c3119b",
-      "c87e48e3ab1f2377c164239f8368ea7f5a14a7583c5b716ad1968bcd7edc5c81"
-    ],
-    "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json": [
-      "ca983d3f0fdb13f840f981daf494996385562c02c3ebb935df922a8702d72256",
-      "33e0b9b9fc4fe9d47009d99841eb44ea210eaf0ee20efc4a70b6a4cafbf6e6fb"
-    ],
-    "scripts/regression_matrix.py": [
-      "f52a3a5f744e7140a88e70a52d792e5dc6e6b1728dd793a66b26860aac72f769",
-      "22d5e77e45d2697b30343316ea61c821988dcec0cea5a2146251a6183b4f3407"
-    ]
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": {
+      "previous": "19c73160f80fe637ac6f113239d08fa8da84bf77d1e3e78880e84bce345feea4",
+      "current": "310a3645fea1810615dfd1eacc4e618f1bc9bdc322d5d7e1cbe1b49a8997cdf4"
+    },
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json": {
+      "previous": "bb1aa3f2506989f3bf3ee4d52c7198f27e365f19c8cf2a2fc2a89bc200077d31",
+      "current": "9b5822b6fe3103e9caaf8f904e6d842a94a2349eecb29186a5131bea8257af34"
+    },
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md": {
+      "previous": "f28bb33fbebe5174f9fa551506fb37ec5205ecb0877921c30c89e51f859b459e",
+      "current": "715561ead6a2d1e0f824bedd55248ec9aa4212ad122ca60e0a81441a2e0555c6"
+    },
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": {
+      "previous": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+      "current": "87f246fa0af06abc2dbcec37942a4f6ca5076e8e97dab6d41b85da8e268516cc"
+    },
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json": {
+      "previous": "867d9de874f718257ea573adb5b7f0c2ee5ce02b08c2713844a431ab187d898c",
+      "current": "bf179f9ecdd5fa0c1dba1bdfad7b3463a6850ad40eb98242276bfa8d4434521d"
+    },
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json": {
+      "previous": "8e42548a14b08a2316b00e10071e72593abe63b6efabf174add5f81e1bb93bbf",
+      "current": "3ccda21bfab44082b9ca4af2ba22ba296f417f321b97a7595d5ae62a3e120c29"
+    },
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json": {
+      "previous": "c87e48e3ab1f2377c164239f8368ea7f5a14a7583c5b716ad1968bcd7edc5c81",
+      "current": "3d7d52578d1fee5cb9d0321c4d32242e851347fe530cf452dfc26d69bdffa43f"
+    },
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json": {
+      "previous": "33e0b9b9fc4fe9d47009d99841eb44ea210eaf0ee20efc4a70b6a4cafbf6e6fb",
+      "current": "9deed252440ccba0fafffd3d9ebed05d5e66014f9c3b8bf7a843f57c3a83b18e"
+    },
+    "tools/orbit/architecture-console.test.mjs": {
+      "previous": "7fedf71371fc12445d19b2b96107b9522dbeba2218e2fb846beac6c3f3684e91",
+      "current": "d5a711477b497cffa7d579012b6a8b7e56564bd1682b8c576fc4aa49de809cfd"
+    }
+  },
+  "historicalCommit": "7c2c421b5b08bbb32144545ba2fcee48f2ed2991",
+  "previous": {
+    "commit": "7c2c421b5b08bbb32144545ba2fcee48f2ed2991",
+    "checkpoint": "d97bd42bdef54213397c34b25d043741597d96aebd03d490519dfb2177ec68c5",
+    "evidence": "2249a452deec0f918f142c03bf42a2410f6cb6d79d0b179be197d94635a43d02",
+    "report": "a3d7d43413e4ae95ce396c5574dc491e271949118eec2a33fdef70afb9cc2329",
+    "entries": 114,
+    "unique": 113,
+    "matched": 105
   },
   "historicalReceipt": {
     "baseline": "518473bc11643a85a1e9bbf6e93067cfc0470c92",
@@ -351,128 +407,8 @@
         ],
         "result": "O run P03 não comprova seleção determinística, ACL da biblioteca ou limites de transferência."
       }
-    }
-  },
-  "historicalCommit": "701dd67105162b36645f56182d6e04baae5150f3",
-  "impact": {
-    "command": "node tools/orbit/cli.mjs impact --files packages/orbit-core/src/git/versioning.ts,packages/orbit-core/src/git/versioning.spec.ts,packages/orbit-core/src/git/git.integration.spec.ts,tools/orbit/regression.mjs,tools/orbit/catalog.mjs,tools/orbit/catalog.test.mjs --json",
-    "impactDigest": "b135b405e28fb1d860cbed01f89bb80c0dd2353ed3e851a57aa91ebc6353c6b1",
-    "selected": [
-      "packages/orbit-core/src/git/git.integration.spec.ts",
-      "packages/orbit-core/src/git/versioning.spec.ts",
-      "packages/orbit-core/src/git/versioning.ts",
-      "tools/orbit/catalog.mjs",
-      "tools/orbit/catalog.test.mjs",
-      "tools/orbit/regression.mjs"
-    ],
-    "api": [
-      "forge/app/apps/api/src/git/draft.spec.ts",
-      "forge/app/apps/api/src/git/path.spec.ts",
-      "forge/app/apps/api/src/git/versioning.spec.ts",
-      "forge/app/apps/api/src/git/workflow.spec.ts",
-      "forge/app/apps/api/src/plugins/environment-management/environment-management.plugin.spec.ts",
-      "workspace/app/apps/api/src/git/draft.spec.ts",
-      "workspace/app/apps/api/src/git/path.spec.ts",
-      "workspace/app/apps/api/src/git/versioning.spec.ts",
-      "workspace/app/apps/api/src/git/workflow.spec.ts",
-      "products/gastro-oceanica/app/apps/api/src/git/draft.spec.ts",
-      "products/gastro-oceanica/app/apps/api/src/git/path.spec.ts",
-      "products/gastro-oceanica/app/apps/api/src/git/versioning.spec.ts",
-      "products/gastro-oceanica/app/apps/api/src/git/workflow.spec.ts",
-      "products/rumo/app/apps/api/src/git/draft.spec.ts",
-      "products/rumo/app/apps/api/src/git/path.spec.ts",
-      "products/rumo/app/apps/api/src/git/versioning.spec.ts",
-      "products/rumo/app/apps/api/src/git/workflow.spec.ts"
-    ],
-    "integrated": [
-      "forge/app/apps/api/src/delivery/delivery.integration.spec.ts",
-      "forge/app/apps/api/src/git/git.integration.spec.ts",
-      "workspace/app/apps/api/src/delivery/delivery.integration.spec.ts",
-      "workspace/app/apps/api/src/git/git.integration.spec.ts",
-      "products/gastro-oceanica/app/apps/api/src/delivery/delivery.integration.spec.ts",
-      "products/gastro-oceanica/app/apps/api/src/git/git.integration.spec.ts",
-      "products/rumo/app/apps/api/src/delivery/delivery.integration.spec.ts",
-      "products/rumo/app/apps/api/src/git/git.integration.spec.ts"
-    ],
-    "checks": [
-      "plugin-compatibility",
-      "dev:api:typecheck",
-      "dev:unit:affected",
-      "prod:api:typecheck",
-      "prod:unit:affected",
-      "gastro-oceanica:api:typecheck",
-      "gastro-oceanica:unit:affected",
-      "rumo:api:typecheck",
-      "rumo:unit:affected",
-      "orbit-tooling"
-    ],
-    "tooling": [
-      "tools/orbit/agent-continuity.test.mjs",
-      "tools/orbit/agent-library-ui.test.mjs",
-      "tools/orbit/agent-library.test.mjs",
-      "tools/orbit/architecture-console.test.mjs",
-      "tools/orbit/architecture-value.test.mjs",
-      "tools/orbit/card-authoring.test.mjs",
-      "tools/orbit/card-board.test.mjs",
-      "tools/orbit/card-perspectives.test.mjs",
-      "tools/orbit/cards-json.test.mjs",
-      "tools/orbit/catalog.test.mjs",
-      "tools/orbit/core-environment.test.mjs",
-      "tools/orbit/desired-state.test.mjs",
-      "tools/orbit/epr-links.test.mjs",
-      "tools/orbit/evolution.test.mjs",
-      "tools/orbit/execution-checkpoint.test.mjs",
-      "tools/orbit/feature-goal.test.mjs",
-      "tools/orbit/feature-release.test.mjs",
-      "tools/orbit/generate.test.mjs",
-      "tools/orbit/global-reconciliation.test.mjs",
-      "tools/orbit/historical-context.test.mjs",
-      "tools/orbit/integration-gate.test.mjs",
-      "tools/orbit/knowledge-portal.test.mjs",
-      "tools/orbit/knowledge.test.mjs",
-      "tools/orbit/mpr-continuity.test.mjs",
-      "tools/orbit/oke.test.mjs",
-      "tools/orbit/plan.test.mjs",
-      "tools/orbit/preflight.test.mjs",
-      "tools/orbit/project-atlas.test.mjs",
-      "tools/orbit/reconcile.test.mjs",
-      "tools/orbit/regression.test.mjs",
-      "tools/orbit/reverse-inventory.test.mjs",
-      "tools/orbit/topology.test.mjs",
-      "tools/orbit/ucs.postgres.test.mjs",
-      "tools/orbit/verify.test.mjs",
-      "tools/orbit/version-comparison.test.mjs"
-    ],
-    "knowledge": {
-      "selected": 0,
-      "current": 0,
-      "stale": 10,
-      "missing": 0,
-      "requiresReview": 10
     },
-    "profile": [
-      "dev",
-      "prod",
-      "gastro-oceanica",
-      "rumo"
-    ],
-    "output": 0,
-    "focused": {
-      "command": "node --test --test-concurrency=1 --test-name-pattern='^N04 |^N06 |^N09 |^the actual staged blobs|^the integration decision|^a stale review|^clean checkout ignores only Next' tools/orbit/architecture-value.test.mjs tools/orbit/integration-gate.test.mjs tools/orbit/catalog.test.mjs",
-      "assertions": [
-        "✔ N04 product responsibility and AI adapters are redirected out of Core and Forge (247.111437ms)",
-        "✔ N06 actual cycle and changed public signature block with consumers and selected tests (46.586377ms)",
-        "✔ N06 self imports, missing ports and private implementations cannot hide behind review (42.940092ms)",
-        "✔ N06 a new exported signature with consumers cannot be treated as a body-only proof (36.834837ms)",
-        "✔ N06 Forge coordinates an extension via a contract and refuses private module imports (50.762015ms)",
-        "✔ N09 the same placement decision blocks impact, PCE, DSR, validation and integration until repair (286.008438ms)",
-        "✔ clean checkout ignores only Next route declarations in generated web entrypoints (199.530896ms)",
-        "✔ the integration decision accepts only a current reviewed receipt matching the exact impact plan (2.60339ms)",
-        "✔ a stale review, stale evidence, edited command or changed check policy cannot authorize integration (0.376768ms)",
-        "✔ the actual staged blobs must match tested content and all verification sources (73.087648ms)"
-      ],
-      "exit": 0
-    }
+    "note": "Corte anterior preservado. A cobertura atual de R22 está em correlation.coverage. As verificações desta retomada estão em tests."
   },
   "passedByOwner": {
     "T05": [
@@ -576,7 +512,7 @@
       "ids": [
         "T37"
       ],
-      "observation": "A regressão isolada registrou oito bancos migrados, API, integração, lint, tipagem, web e os quatro builds. A reversão do override do Bridge resolveu as sete negativas inesperadas. Asserções do prefixo de Card e dos produtos sem identidade passaram em quatro séries de 5/5. A nova passagem de Core aceita somente as declarações de rotas e parâmetros do Next geradas no arquivo de ambiente."
+      "observation": "G33 preserva os oito preparos de esquema, quatro builds, testes de API, interface, Core e as correções focadas. G34 conferiu 732 pacotes por instalação e recusou o Forge local divergente. O Gate foi testado com dependências do Forge isolado."
     },
     {
       "title": "Transferência de contexto e leitura de Card",
@@ -596,7 +532,7 @@
         "N06",
         "N09"
       ],
-      "observation": "A seleção do candidato avaliou quatro ambientes e dez comandos. A mesma revisão exige correção da fronteira nos consumidores. O lote crítico impediu ciclo, módulo indevido, alteração incompatível, recibo vencido e troca de conteúdo no índice. G08 e G07 sustentam a revalidação entre o planejamento e o Gate."
+      "observation": "O plano histórico de seis arquivos tem dez verificações. Os testes de G07 e G08 cobrem a recusa de ciclos, destino inadequado e contrato incompatível. As decisões dos cinco consumidores foram conferidas em Git isolado."
     },
     {
       "title": "Card, entrega e conciliação",
@@ -641,7 +577,7 @@
         "R19",
         "R22"
       ],
-      "observation": "A revalidação consultou o recibo real existente em P03, evitou nova execução e preservou a causa indeterminada de R04. O delta de R11 foi testado com a política e o Gate atuais. Reuso limitado às justificativas e entradas referenciadas na matriz."
+      "observation": "R04 e R05 mantêm os limites de origem. R07, R09 e R11 preservam revisão explícita de ambiguidades. R13, R16, R17 e R19 têm provas separadas de atribuição e falha. R22 conserva o vínculo da execução."
     }
   ],
   "checks": {
@@ -649,7 +585,7 @@
       "id": "T37",
       "status": "pass",
       "type": "fixture",
-      "reason": "A regressão isolada registrou oito bancos migrados, API, integração, lint, tipagem, web e os quatro builds. A reversão do override do Bridge resolveu as sete negativas inesperadas. Asserções do prefixo de Card e dos produtos sem identidade passaram em quatro séries de 5/5. A nova passagem de Core aceita somente as declarações de rotas e parâmetros do Next geradas no arquivo de ambiente.",
+      "reason": "G33 preserva os oito preparos de esquema, quatro builds, testes de API, interface, Core e as correções focadas. G34 conferiu 732 pacotes por instalação e recusou o Forge local divergente. O Gate foi testado com dependências do Forge isolado.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
       "owners": [
         "G33"
@@ -659,7 +595,7 @@
       "id": "T35",
       "status": "pass",
       "type": "real",
-      "reason": "G06 e G33 cobrem o isolamento SQL e a recusa de ferramentas fora da permissão. G30 e G32 revalidaram versão, histórico e autorização por Card. G24 e o delta de integração comprovaram recusa de ciclos, fronteiras e revisões vencidas. A falha em um requisito obrigatório preservou a execução incompleta e o progresso dos demais Cards.",
+      "reason": "Os recibos de G06, G30 e G32 sustentam os limites por Card e por ator. G33 confirmou a revogação no monitor e a correlação entre tentativa, revisão e contexto. As sete capturas são de fixtures sintéticas.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
       "owners": [
         "G06"
@@ -711,7 +647,7 @@
       "id": "N04",
       "status": "pass",
       "type": "fixture",
-      "reason": "A seleção do candidato avaliou quatro ambientes e dez comandos. A mesma revisão exige correção da fronteira nos consumidores. O lote crítico impediu ciclo, módulo indevido, alteração incompatível, recibo vencido e troca de conteúdo no índice. G08 e G07 sustentam a revalidação entre o planejamento e o Gate.",
+      "reason": "A análise considerou import, identificador e literal alterado. A inspeção real da fixture bloqueou a mudança e preservou o checkout.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
       "owners": [
         "G07"
@@ -721,7 +657,7 @@
       "id": "N06",
       "status": "pass",
       "type": "fixture",
-      "reason": "A seleção do candidato avaliou quatro ambientes e dez comandos. A mesma revisão exige correção da fronteira nos consumidores. O lote crítico impediu ciclo, módulo indevido, alteração incompatível, recibo vencido e troca de conteúdo no índice. G08 e G07 sustentam a revalidação entre o planejamento e o Gate.",
+      "reason": "O analisador detectou mudança de assinatura pública, ciclo, autorreferência, dependência ausente e implementação privada. A importação por contrato manteve a fronteira.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
       "owners": [
         "G07"
@@ -731,7 +667,7 @@
       "id": "N09",
       "status": "pass",
       "type": "fixture",
-      "reason": "A seleção do candidato avaliou quatro ambientes e dez comandos. A mesma revisão exige correção da fronteira nos consumidores. O lote crítico impediu ciclo, módulo indevido, alteração incompatível, recibo vencido e troca de conteúdo no índice. G08 e G07 sustentam a revalidação entre o planejamento e o Gate.",
+      "reason": "O Git temporário manteve o índice sem autorização de integração. O mesmo digest vinculou as cinco verificações. A correção removeu a objeção de propriedade e conservou a exigência de ADR.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
       "owners": [
         "G08"
@@ -751,7 +687,7 @@
       "id": "T36",
       "status": "pass",
       "type": "fixture",
-      "reason": "Os recibos G12, G16 e G25 vinculam a composição aos consumidores, dois repositórios alterados, um preservado, tags e manifesto. A jornada DEV recuperada em versão limpa cobriu aprovação e revogação. O contador de inferência é da decisão síncrona do Gate (G12). A decisão rejeita versão ou aprovação divergentes e a simulação acompanhou o mesmo candidato até a próxima baseline.",
+      "reason": "G16 mantém a prova do ciclo. P16 confirmou o mesmo artefato em dois destinos privados e a próxima baseline. G33 confirmou 21 eventos na execução do monitor. Execuções diferentes permanecem separadas.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
       "owners": [
         "G16"
@@ -761,7 +697,7 @@
       "id": "T40",
       "status": "pass",
       "type": "fixture",
-      "reason": "Os recibos G12, G16 e G25 vinculam a composição aos consumidores, dois repositórios alterados, um preservado, tags e manifesto. A jornada DEV recuperada em versão limpa cobriu aprovação e revogação. O contador de inferência é da decisão síncrona do Gate (G12). A decisão rejeita versão ou aprovação divergentes e a simulação acompanhou o mesmo candidato até a próxima baseline.",
+      "reason": "Duas decisões de laboratório em G33. Cada uma revalidou cinco componentes e reutilizou dois. Zero chamadas e tokens observados somente na janela síncrona monitorada.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
       "owners": [
         "G12"
@@ -771,7 +707,7 @@
       "id": "T44",
       "status": "pass",
       "type": "fixture",
-      "reason": "Os recibos G12, G16 e G25 vinculam a composição aos consumidores, dois repositórios alterados, um preservado, tags e manifesto. A jornada DEV recuperada em versão limpa cobriu aprovação e revogação. O contador de inferência é da decisão síncrona do Gate (G12). A decisão rejeita versão ou aprovação divergentes e a simulação acompanhou o mesmo candidato até a próxima baseline.",
+      "reason": "P16 registrou sete recusas. G34 confirmou a rejeição de prova de outra revisão, de import dinâmico incerto e do destino real no inventário. Nenhuma concessão operacional.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
       "owners": [
         "G12"
@@ -873,7 +809,7 @@
       "id": "R07",
       "status": "pass",
       "type": "fixture",
-      "reason": "87/87. P07 cobre PCE, DSR, Validation Engine, OKE e Integration Gate na mesma revisão. O teste atual rejeitou divergências e preservou revisão para ambiguidade, escapes e incerteza de namespace.",
+      "reason": "Ambiguidades, escape, fonte sensível e configuração herdada permanecem em revisão; nenhuma execução de módulos.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
       "owners": [
         "P04"
@@ -883,7 +819,7 @@
       "id": "R09",
       "status": "pass",
       "type": "fixture",
-      "reason": "87/87. P07 cobre PCE, DSR, Validation Engine, OKE e Integration Gate na mesma revisão. O teste atual rejeitou divergências e preservou revisão para ambiguidade, escapes e incerteza de namespace.",
+      "reason": "Motivos de namespace dinâmico, escape e limite explícitos; ciclo+limite contado uma vez, validador Forge local aceita payloads do analisador; sem promoção automática de equivalência.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
       "owners": [
         "P05"
@@ -893,7 +829,7 @@
       "id": "R11",
       "status": "pass",
       "type": "fixture",
-      "reason": "87/87. P07 cobre PCE, DSR, Validation Engine, OKE e Integration Gate na mesma revisão. O teste atual rejeitou divergências e preservou revisão para ambiguidade, escapes e incerteza de namespace.",
+      "reason": "Os cinco consumidores conferem no mesmo digest em cada um dos dois ensaios do Gate. A alteração segura passou. A importação calculada exigiu revisão. Nenhum caso liberou promoção.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
       "owners": [
         "P07"
@@ -903,7 +839,7 @@
       "id": "R13",
       "status": "pass",
       "type": "fixture",
-      "reason": "Fixtures de sobreposição, timeout, agregação e deduplicação aprovadas.",
+      "reason": "P08 e P15 cobrem sobreposição e deduplicação. P16 confirmou o identificador de origem e a ausência explícita de bytes desconhecidos. Métricas de processo não foram atribuídas ao Card.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
       "owners": [
         "P08"
@@ -913,7 +849,7 @@
       "id": "R16",
       "status": "pass",
       "type": "fixture",
-      "reason": "Expiração em sete tabelas e deduplicação do coletor real por fixtures separadas em PostgreSQL isolado.",
+      "reason": "P16 renovou a fronteira de 30 dias em sete tabelas operacionais e preservou 29 sentinelas. Duplicação testada em PostgreSQL privado.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
       "owners": [
         "P10"
@@ -943,668 +879,28 @@
       "id": "R22",
       "status": "pass",
       "type": "static",
-      "reason": "22 deterministic steps, 104 subrequirements, 62/67 sections; five partial, assisted status partial, goalComplete false.",
+      "reason": "P15 e P16 mantêm a mesma execução determinística de 22 passos. Vínculos atuais, 67 seções e 104 subrequisitos aceitos em DEV. O ramo assistido permanece parcial.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
       "owners": [
         "P15"
       ]
     }
   },
-  "reviewed": [
-    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json",
-    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json",
-    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_CHECKPOINT.json",
-    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_CHECKPOINT.json",
-    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_CHECKPOINT.json",
-    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P10_CHECKPOINT.json",
-    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_CHECKPOINT.json",
-    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_CHECKPOINT.json",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_EVIDENCE.json",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_EVIDENCE.json",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_EVIDENCE.json",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_EVIDENCE.json",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_EVIDENCE.json",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G06_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G07_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G09_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G12_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G16_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G20_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G20_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G24_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G25_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G25_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G26_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G26_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G30_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G30_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G32_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md",
-    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json"
-  ],
-  "delta": {
-    "G06": {
-      "orbit.workspace.json": {
-        "recorded": "0e01eb7ef2b5b23c0efba47490ba3fcde9559bbe23325af0b738d7fc9b4bfcb5",
-        "current": "43b3db1ed802c8bc361f751b445e45cb088021c632ab25df306de155b751b4dd"
-      },
-      "packages/orbit-core/package.json": {
-        "recorded": "4ed02896989830ba753de3553fe4e307be6684b7efa5e3c220a9f45bbc3277a3",
-        "current": "3291a67e6a93385b57413ea24bb265887559358c6e482cc1f8dc3c44e67cda86"
-      },
-      "workspace/app/apps/web/public/architecture-registry.json": {
-        "recorded": "55e64bd1cc7e628954f82a00037dcc8ca320bbd3358ab95dc27109ab6fb5439a",
-        "current": "fa7ee602a4e2da61e4540b283e488cddc521648b315eab52c4b7e0ca6338c4e6"
-      }
-    },
-    "G07": {
-      "orbit.workspace.json": {
-        "recorded": "0e01eb7ef2b5b23c0efba47490ba3fcde9559bbe23325af0b738d7fc9b4bfcb5",
-        "current": "43b3db1ed802c8bc361f751b445e45cb088021c632ab25df306de155b751b4dd"
-      },
-      "tools/orbit/card-revisions.postgres.test.mjs": {
-        "recorded": "525a74ec95373cc5ef2f64296013000a10c9741be9a3a78cae8c32e89cc8b5c5",
-        "current": "6ca4310c818cfe676f14d65613ef2e422070a6b34e48bdfa1a2008147b89caf0"
-      },
-      "tools/orbit/catalog.test.mjs": {
-        "recorded": "6ae311cd9d68f3db7157edf30b804d6b46ae90cd5b2e878b96b372a103d3aa74",
-        "current": "073c3bed4df1ac5029bff7a90bfee58fdd95c15123777a987f31b588a48be575"
-      },
-      "tools/orbit/desired-state.mjs": {
-        "recorded": "f785b3254a3346e5a86442200d7443311fd70a13bb502e0a1d2d6b559347ee3c",
-        "current": "55c2cee3d643fb25cc5b0692a2d52522663e88c5a00915059d4ad17d14d04efc"
-      },
-      "tools/orbit/impact-evidence.mjs": {
-        "recorded": "4a46a17e8fa923f8a635fcdc8c9f0757a34f5a60aa624295a84715fbd73f15f7",
-        "current": "30e93ff2cb012823ca3916762927ed33ad60128c344d72967e608d8d400393a4"
-      },
-      "tools/orbit/regression.mjs": {
-        "recorded": "9af12b4eb4dc5858772fee5dc369f794d73ab8c3a43cc448442a50347991b56d",
-        "current": "73a84298601a9ee6e99c55d7d51e0fd4dbfc50eaa260f5588f1bd1aec0c086cd"
-      },
-      "tools/orbit/verification-runtime.mjs": {
-        "recorded": "cdc55c42f762db2b2d8fdec9078ea7eef7c6666d403f08fa52bb91427acea9e0",
-        "current": "27f4a168eb1cf70de70e99a1a1306a3a4826fceea1fc148d54a7d1157282f937"
-      },
-      "tools/orbit/verify.mjs": {
-        "recorded": "1ca486b679555680f1d74fe387b62bf1d9a27545f27d78cbe36dcab43299a467",
-        "current": "0946999a745791c03e46cc9806b07293a08370e8868d53062d2ec806be2c7893"
-      }
-    },
-    "G08": {
-      "AGENTS.md": {
-        "recorded": "535c2cfced3d87a42f6ad45cb932809de876f0f1befc01e1951a8392039f1bcd",
-        "current": "3ee6ba1d4cd86035c81a71d5c71870461f49eefb372997e6736bab9cccc2afdb"
-      },
-      "GOAL_003_PRINCIPAL.md": {
-        "recorded": "fd6ac19c676c4971bc57d3cc77be55bf7b2a3ffc705223934b48ee81725aa436",
-        "current": "78e9ea9d0acc232fff1a158b0a6550d9872bd50d2fc84572ceb49ab1cf1d7d89"
-      },
-      "orbit.workspace.json": {
-        "recorded": "0e01eb7ef2b5b23c0efba47490ba3fcde9559bbe23325af0b738d7fc9b4bfcb5",
-        "current": "43b3db1ed802c8bc361f751b445e45cb088021c632ab25df306de155b751b4dd"
-      }
-    },
-    "G09": {
-      "AGENTS.md": {
-        "recorded": "535c2cfced3d87a42f6ad45cb932809de876f0f1befc01e1951a8392039f1bcd",
-        "current": "3ee6ba1d4cd86035c81a71d5c71870461f49eefb372997e6736bab9cccc2afdb"
-      },
-      "GOAL_003_PRINCIPAL.md": {
-        "recorded": "fd6ac19c676c4971bc57d3cc77be55bf7b2a3ffc705223934b48ee81725aa436",
-        "current": "78e9ea9d0acc232fff1a158b0a6550d9872bd50d2fc84572ceb49ab1cf1d7d89"
-      },
-      "REGRAS_DO_PACOTE.md": {
-        "recorded": "5112ff3073dd522c5ba6a48c06f5ec304d510dd38f1f389604a32288dbb1ed68",
-        "current": "289c5cb69d6ed6906c3c10dceebf95943f2f25540eb35deec1c8b05565b4ebba"
-      },
-      "orbit.workspace.json": {
-        "recorded": "0e01eb7ef2b5b23c0efba47490ba3fcde9559bbe23325af0b738d7fc9b4bfcb5",
-        "current": "43b3db1ed802c8bc361f751b445e45cb088021c632ab25df306de155b751b4dd"
-      },
-      "tools/orbit/catalog.test.mjs": {
-        "recorded": "8dc801bff0f92fd0b7fde14f7f6860ee0872c51c9f451a2e6a83abacaf1fe6b8",
-        "current": "073c3bed4df1ac5029bff7a90bfee58fdd95c15123777a987f31b588a48be575"
-      }
-    },
-    "G12": {
-      "AGENTS.md": {
-        "recorded": "535c2cfced3d87a42f6ad45cb932809de876f0f1befc01e1951a8392039f1bcd",
-        "current": "3ee6ba1d4cd86035c81a71d5c71870461f49eefb372997e6736bab9cccc2afdb"
-      },
-      "GOAL_003_PRINCIPAL.md": {
-        "recorded": "fd6ac19c676c4971bc57d3cc77be55bf7b2a3ffc705223934b48ee81725aa436",
-        "current": "78e9ea9d0acc232fff1a158b0a6550d9872bd50d2fc84572ceb49ab1cf1d7d89"
-      },
-      "REGRAS_DO_PACOTE.md": {
-        "recorded": "5112ff3073dd522c5ba6a48c06f5ec304d510dd38f1f389604a32288dbb1ed68",
-        "current": "289c5cb69d6ed6906c3c10dceebf95943f2f25540eb35deec1c8b05565b4ebba"
-      },
-      "tools/orbit/catalog.mjs": {
-        "recorded": "7a1d516ff39887a22cb56c0b224cb44531e15d885c9f1c3f6196bfd38cd7a3eb",
-        "current": "f719c1ba6b935d299c0497d68df35642d7cd058e51c223392778da85f550e88f"
-      },
-      "tools/orbit/catalog.test.mjs": {
-        "recorded": "8dc801bff0f92fd0b7fde14f7f6860ee0872c51c9f451a2e6a83abacaf1fe6b8",
-        "current": "073c3bed4df1ac5029bff7a90bfee58fdd95c15123777a987f31b588a48be575"
-      },
-      "tools/orbit/evolution.test.mjs": {
-        "recorded": "b1cafa63a10ddea1b21a160dbc22325dbb4d4c8ab92a59dabe41900716d90188",
-        "current": "fafe58c543eb0b2f7c0d87c1e81ae8f2ea7574b83db92f15153332e019993196"
-      },
-      "tools/orbit/ucs.test.mjs": {
-        "recorded": "a828ec8caaa9ff4968533d28cdb0851152ff70fcb5a09e0c23655154f59a5723",
-        "current": "87c3784c29237838cd43520be0fc0127c1fe99c1ffefe820e2248bcc8b9009d3"
-      }
-    },
-    "G16": {
-      "AGENTS.md": {
-        "recorded": "535c2cfced3d87a42f6ad45cb932809de876f0f1befc01e1951a8392039f1bcd",
-        "current": "3ee6ba1d4cd86035c81a71d5c71870461f49eefb372997e6736bab9cccc2afdb"
-      },
-      "GOAL_003_PRINCIPAL.md": {
-        "recorded": "fd6ac19c676c4971bc57d3cc77be55bf7b2a3ffc705223934b48ee81725aa436",
-        "current": "78e9ea9d0acc232fff1a158b0a6550d9872bd50d2fc84572ceb49ab1cf1d7d89"
-      },
-      "tools/orbit/evolution-laboratory.mjs": {
-        "recorded": "bca0717042a0ed6c08530ba2df1a8e3d306c5dbb311f3d91a8b75d66efd5c06b",
-        "current": "a9d8c4a4838dd59a9a7ded3e6d260e01d6e997fdf122aedd212fdca9fe068e7a"
-      }
-    },
-    "G18": {
-      "AGENTS.md": {
-        "recorded": "535c2cfced3d87a42f6ad45cb932809de876f0f1befc01e1951a8392039f1bcd",
-        "current": "3ee6ba1d4cd86035c81a71d5c71870461f49eefb372997e6736bab9cccc2afdb"
-      },
-      "GOAL_003_PRINCIPAL.md": {
-        "recorded": "fd6ac19c676c4971bc57d3cc77be55bf7b2a3ffc705223934b48ee81725aa436",
-        "current": "78e9ea9d0acc232fff1a158b0a6550d9872bd50d2fc84572ceb49ab1cf1d7d89"
-      },
-      "tools/orbit/acm-adapters.mjs": {
-        "recorded": "0868840adf87b61fef4c0cc9597256c9c427fde49a1401efeb44cd0e95670725",
-        "current": "55c5c25de6f8c08ae770fa0587b56d2c01ad7df57d645ace27346eb9408411ff"
-      },
-      "tools/orbit/acm-credentials.mjs": {
-        "recorded": "f1baa919650f22583b162aa21a7792c74b539e3d335dc03eff94f11a0c238720",
-        "current": "5c0c72fe2a644e50e4712dba0589c554b602c9c13b915233dd351abe310f17f1"
-      },
-      "tools/orbit/acm.mjs": {
-        "recorded": "a3827b043ea07b7977390f940ad92b8d8d1ef0db8b606c4cfb7a67904731ce11",
-        "current": "f0cb551ce01be6f64aedce85923cf57b452f8e556cea4d13c3ea4c126db0820e"
-      },
-      "tools/orbit/acm.test.mjs": {
-        "recorded": "3ddcefd533ad2abfbdf01dafbb335b5fe91e2790bf8328bfb91b9a437e87e4d6",
-        "current": "c4f779f52cf500aa0923f83e176403f20b9b42e61cbe9352930e1bd84e6ba7ae"
-      },
-      "tools/orbit/control/candidate.json": {
-        "recorded": "eceaeda6825dd88ace30f45600f8e2ce7ce66fae6ffbfc206102df2a2f26328d",
-        "current": "719ef4c5531aa193ced78f0130dc60c43a30b7f61d95e02bacf817dcbc86d08c"
-      }
-    },
-    "G20": {
-      "tools/orbit/dmr.mjs": {
-        "recorded": "a5f2eb60153ec93df80b8777b7a8e9fd9098af90d2913db8ab79ec5f452d5394",
-        "current": "96ba18d855f4f51ac7fe921e057fb8b584f5d31501492613cc7043e5d64fe73d"
-      },
-      "tools/orbit/mpr-policy.mjs": {
-        "recorded": "54332606ec7a0ae31a8b6d9465557bca8fef5811bea5db2242217367307a8384",
-        "current": "eb402392c96ee1b5ba45b7cc78b420816c9f203355d06dca5b0e374055f63076"
-      },
-      "tools/orbit/mpr.mjs": {
-        "recorded": "dadaef938c6e0654f47c7c0d926c387ad33dbc8ca3c669a440deaa322523e486",
-        "current": "44db71ed7da4115e41844660f91e46eca627a15a2b71e3c4317c92ccb3b1a59c"
-      }
-    },
-    "G24": {
-      "tools/orbit/feature-goal.mjs": {
-        "recorded": "e348b831e86ab39c8e95e41f0e9ff84dfb580d949e6d2f0e66915a0432f8fcca",
-        "current": "41c506dbf142e835de325be2d172a0894196a313a9a94648d9e7267532deec77"
-      },
-      "tools/orbit/feature-laboratory.mjs": {
-        "recorded": "10b649c81cb1ba43533270e2f02a28938db030f55b24faa1711c679d463f2afd",
-        "current": "d483403f769450b8407e466ccbb7a4646299a8f938de26804f391dde28f4c1eb"
-      },
-      "tools/orbit/feature-workspace.mjs": {
-        "recorded": "f36e80905d29087e6712538201f857a7a5b78bf72a62a809124927b1250ef425",
-        "current": "f5e11c719021c7024e93c5fa0351a96226c104607cdae381c50960fabb68d731"
-      }
-    },
-    "G25": {
-      "packages/orbit-core/src/git/versioning.ts": {
-        "recorded": "ac96b359336e3d23c402cdddecdfa4dd1cef2fa28a5ab16a4c601fa57e6c22b3",
-        "current": "ffc971e3ff56b72289467a442c5c826de28a375da7d7158f56ac876b2fd535be"
-      },
-      "tools/orbit/evolution-laboratory.mjs": {
-        "recorded": "bca0717042a0ed6c08530ba2df1a8e3d306c5dbb311f3d91a8b75d66efd5c06b",
-        "current": "a9d8c4a4838dd59a9a7ded3e6d260e01d6e997fdf122aedd212fdca9fe068e7a"
-      },
-      "tools/orbit/feature-goal.mjs": {
-        "recorded": "e348b831e86ab39c8e95e41f0e9ff84dfb580d949e6d2f0e66915a0432f8fcca",
-        "current": "41c506dbf142e835de325be2d172a0894196a313a9a94648d9e7267532deec77"
-      },
-      "tools/orbit/feature-laboratory.mjs": {
-        "recorded": "10b649c81cb1ba43533270e2f02a28938db030f55b24faa1711c679d463f2afd",
-        "current": "d483403f769450b8407e466ccbb7a4646299a8f938de26804f391dde28f4c1eb"
-      },
-      "tools/orbit/feature-release-laboratory.mjs": {
-        "recorded": "8314c11cd8c2d84b5e55482e8d151a4cdefe42965cc8487021a4057a4abbcf0c",
-        "current": "c4af80e77e530d929c4f4210b026c462036a3d083bd39f6145857d193b2f85d0"
-      },
-      "tools/orbit/feature-release.mjs": {
-        "recorded": "4ba844378b4a348e59881685757e96ec50d08d45785d29bd1042d41c6c3ed79e",
-        "current": "e3a3e55449ed86491b5e79ae15a594836f0a7b880cbf6b218f1e57d4e1132793"
-      },
-      "tools/orbit/feature-workspace.mjs": {
-        "recorded": "6aff6e4783c6da294627a5518e348fd3509a70cf1da3049b9eca41670308c0f5",
-        "current": "f5e11c719021c7024e93c5fa0351a96226c104607cdae381c50960fabb68d731"
-      }
-    },
-    "G26": {
-      "tools/orbit/agent-library-laboratory.mjs": {
-        "recorded": "c852e835bc7bc32ef3266c690c8947f833c6b341935e07345864fd0825012aef",
-        "current": "45f9667e3ab7795649ddfd3190942718754965e8e3c79f8cf8a0bf45ba9bd114"
-      },
-      "tools/orbit/agent-library-workspace.mjs": {
-        "recorded": "b521761ade4cb2a569ec3393830c7f8de9494f8b12e9ddd3a2ba5fed6e64dff7",
-        "current": "1bf17de181ef7f5b2404e8685376503db1def461d8ce7c6c80461d92f62f3c22"
-      },
-      "tools/orbit/agent-library.mjs": {
-        "recorded": "9b00df39af6f4a9b7255ce5d7102f8451230569bd640204a3f8128e8f168b641",
-        "current": "badcf27b2d1f37c1cb0e90024a028999f7fa69b12bed2328f4feeff600d117a9"
-      },
-      "tools/orbit/feature-goal.mjs": {
-        "recorded": "e348b831e86ab39c8e95e41f0e9ff84dfb580d949e6d2f0e66915a0432f8fcca",
-        "current": "41c506dbf142e835de325be2d172a0894196a313a9a94648d9e7267532deec77"
-      },
-      "tools/orbit/feature-laboratory.mjs": {
-        "recorded": "47034a06f47db4d963bba3828f0e37ca82a9e3f99c6ddaaf4c26baaf407d4626",
-        "current": "d483403f769450b8407e466ccbb7a4646299a8f938de26804f391dde28f4c1eb"
-      },
-      "tools/orbit/feature-workspace.mjs": {
-        "recorded": "640900da02eed10c69c7bc9401bb9ae8bbea670ee3b5a707efeb78ba3dd55450",
-        "current": "f5e11c719021c7024e93c5fa0351a96226c104607cdae381c50960fabb68d731"
-      }
-    },
-    "G30": {
-      "tools/orbit/card-perspectives.mjs": {
-        "recorded": "bd13cb3ad400f89aca9992f88acab6b01ab86ce9d94c572f998a24338d86dcfd",
-        "current": "819c9fad0c8eabe9cb0c8ab551a51bf751368857bde193fb8bd19a3c7782015e"
-      },
-      "tools/orbit/card-workspace.mjs": {
-        "recorded": "28394f2d9523b54f221efe1c14e47ffda35f4dc8d9f4bed041ebb86c8d356051",
-        "current": "41d7edcd5de98f0fd6999568c04c574442f0c730d5c366b4d5a96e8fb9472b4d"
-      },
-      "tools/orbit/feature-laboratory.mjs": {
-        "recorded": "69e7d8874520211f5429265b010932129249d5355873a069245a913d68b99c79",
-        "current": "d483403f769450b8407e466ccbb7a4646299a8f938de26804f391dde28f4c1eb"
-      },
-      "tools/orbit/feature-workspace.mjs": {
-        "recorded": "423cc15bfbb651180d0b2f17df4c2798d5d5fad18c9652ea192297454066c2a1",
-        "current": "f5e11c719021c7024e93c5fa0351a96226c104607cdae381c50960fabb68d731"
-      }
-    },
-    "G32": {},
-    "P02": {},
-    "P03": {},
-    "P04": {},
-    "P05": {},
-    "P07": {
-      "orbit.workspace.json": {
-        "recorded": "0aa079048bfbe8188b2fc720fac706a87f09e28061213887e6ba401dd3b82380",
-        "current": "43b3db1ed802c8bc361f751b445e45cb088021c632ab25df306de155b751b4dd"
-      },
-      "roadmap/manifest.json": {
-        "recorded": "f57fa3eefa25202ae4fce3dfe92a486bfb4bf0010769069d1cbe98da88bfce45",
-        "current": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7"
-      },
-      "tools/orbit/catalog.mjs": {
-        "recorded": "fb7d8dbc74056c6c6cfb549f04578f244dd3be1964ea4a3f745a02c4781dcfe4",
-        "current": "f719c1ba6b935d299c0497d68df35642d7cd058e51c223392778da85f550e88f"
-      },
-      "tools/orbit/catalog.test.mjs": {
-        "recorded": "6ae311cd9d68f3db7157edf30b804d6b46ae90cd5b2e878b96b372a103d3aa74",
-        "current": "073c3bed4df1ac5029bff7a90bfee58fdd95c15123777a987f31b588a48be575"
-      },
-      "tools/orbit/cli.mjs": {
-        "recorded": "57c9d811c74ff4ed38274144c1239dad87b21a44141de53c4a665e5ec6c8ff26",
-        "current": "4680621de2a454f904d8d396f14919e449840c5c8e41af9bf8e6adec8644b62f"
-      },
-      "tools/orbit/desired-state.mjs": {
-        "recorded": "f785b3254a3346e5a86442200d7443311fd70a13bb502e0a1d2d6b559347ee3c",
-        "current": "55c2cee3d643fb25cc5b0692a2d52522663e88c5a00915059d4ad17d14d04efc"
-      },
-      "tools/orbit/impact-evidence.mjs": {
-        "recorded": "4a46a17e8fa923f8a635fcdc8c9f0757a34f5a60aa624295a84715fbd73f15f7",
-        "current": "30e93ff2cb012823ca3916762927ed33ad60128c344d72967e608d8d400393a4"
-      },
-      "tools/orbit/integration-gate.mjs": {
-        "recorded": "618e96ad3b0a54c9c7dcc63212821210908ebe484abebeb97957acb4f148ab45",
-        "current": "cd8f0bfcb7b8b3c34238cf86586e505dbff2e7228621303083da26102f7c37a9"
-      },
-      "tools/orbit/knowledge-impact.mjs": {
-        "recorded": "ad2fca853163205c538ab1549c39c613570799f6766d754641bb32df70ff716c",
-        "current": "56928831ebefc5d64bade0ea58acbc42f3f391044f863944d4e5d147436df2f4"
-      },
-      "tools/orbit/reverse-inventory.mjs": {
-        "recorded": "ec993625fc3651c445bd40d4134b09e2600408e2755798bac7f8348e433ba540",
-        "current": "47aa4dc298bdd4bfedda889507680a6157676d1aa3d1dfd0f2d87f5815f6daa5"
-      },
-      "tools/orbit/verification-runtime.mjs": {
-        "recorded": "812c67e959e968bfd9ba397d3d33f33283b767ba4e5dedccec2d529220b6e2ae",
-        "current": "27f4a168eb1cf70de70e99a1a1306a3a4826fceea1fc148d54a7d1157282f937"
-      },
-      "tools/orbit/verify.mjs": {
-        "recorded": "1ca486b679555680f1d74fe387b62bf1d9a27545f27d78cbe36dcab43299a467",
-        "current": "0946999a745791c03e46cc9806b07293a08370e8868d53062d2ec806be2c7893"
-      }
-    },
-    "P08": {},
-    "P10": {},
-    "P11": {},
-    "P13": {},
-    "P15": {}
-  },
-  "screened": {
-    "file": "tools/orbit/*.test.mjs",
-    "execution_sha256": "2abb58176885f7836e344693b28e689980a881918e412a35c33c2ce545f83405",
-    "lines": [
-      "  ✔ N12 · cycle, duplicates, project boundaries, ACL and stale clients (184.526329ms)",
-      "  ✔ N12 · recheck before effect and require drained runner before intervention (1010.295288ms)",
-      "  ✔ N14 · required criterion fails, resume at B, immutable receipt (511.799577ms)",
-      "  ✔ N16 · two worktrees, one reused component and unrelated changes (2299.024043ms)",
-      "  ✔ N17 · candidate, composition, local tags and replay (2263.83956ms)",
-      "  ✔ T11 both manifest-aware pipelines use the actual approved isolated checkout (15461.770121ms)",
-      "  ✔ T13 T14 T17: Suinda source and same-ID forged scope fail library capture and comparison (2.678866ms)",
-      "  ✔ T14 read API verifies resource scope and excludes physical paths and source bodies (80.359797ms)",
-      "  ✔ T9/T15 prompt preserves completed output while final selected sources changed (1000.804066ms)",
-      "  ✔ U11 · histórico EVR e contexto vinculados à versão, invalidação da jornada (257.887328ms)",
-      "  ✔ U14 · autorização no acesso e escrita, limites de quadro e de projeto (22.439437ms)",
-      "✔ N04 product responsibility and AI adapters are redirected out of Core and Forge (1108.513597ms)",
-      "✔ N06 Forge coordinates an extension via a contract and refuses private module imports (63.466156ms)",
-      "✔ N06 a new exported signature with consumers cannot be treated as a body-only proof (49.228493ms)",
-      "✔ N06 actual cycle and changed public signature block with consumers and selected tests (51.589104ms)",
-      "✔ N06 self imports, missing ports and private implementations cannot hide behind review (50.856984ms)",
-      "✔ N09 the same placement decision blocks impact, PCE, DSR, validation and integration until repair (318.039814ms)",
-      "✔ N10–N14 · HTTP selection, review, stale form, execution and history (2113.5348ms)",
-      "✔ N10–N14 • feature journey on PostgreSQL (2851.847835ms)",
-      "✔ N17 · branch and release projection in the authenticated Workspace DEV (3997.443978ms)",
-      "✔ N19/N20 · versioned administration, ACL, manual chips, pinned decisions and missing roles (823.552124ms)",
-      "✔ N19–N22 · library, proposal and Goal (1152.281029ms)",
-      "✔ N21 · eligibility gaps, stale confirmation, limited scope and role history (847.492407ms)",
-      "✔ T11 Workspace migrations, board projection and scoped searches (3831.836919ms)",
-      "✔ T11 isolated Workspace numbering, recovery and history (1695.828659ms)",
-      "✔ T14 renders expandable changed ancestors and comparison controls (452.098902ms)",
-      "✔ T14 · Workspace DEV compara CVM, Cards JSON, EVR e recibos autorizados (3503.935649ms)",
-      "✔ T14 · candidato DEV confirmado por repositório e recibo exato (3035.3975ms)",
-      "✔ T14 · paginação sincronizada e filtro além do resumo (5.180593ms)",
-      "✔ T14 · sincronizar ancestral, reordenação, caminho e filtragem (6.63727ms)",
-      "✔ T15 SQL, Git and OKE survive rollback, lost acknowledgements, contention and repair (1261.899734ms)",
-      "✔ T15 abrupt process loss after Git commit releases the SQL lock and preserves one revision (1135.167681ms)",
-      "✔ T15 expired grants, conflicting tags and bounded failures stop at review (758.646551ms)",
-      "✔ T22/T28 signed CONTROL forms manage only preapproved laboratory bindings (91.475782ms)",
-      "✔ T23/T26/T28 - exact provider fences, manual overrides and disabled policy never widen permissions (10.388323ms)",
-      "✔ T23/T27 - metadata-only replay never sends twice on a torn write or two workers (20.966391ms)",
-      "✔ T23/T27 - temporary failure uses a verified intra-provider alternative first (25.590301ms)",
-      "✔ T23/T28 - no provider, disabled AI, deterministic verification and scoped cache (9.518644ms)",
-      "✔ T25/T26/T28 - effort, capability, manual, hierarchy and account gates precede ranking (20.738505ms)",
-      "✔ T25/T28 - price revision and live rights are rechecked after reservation before the vault (23.778706ms)",
-      "✔ T26/T28 - selector explanation, no access, unknown price and audited delivery in operator console (24.158915ms)",
-      "✔ T27 - a real transport deadline aborts the simulated port, with no late text or second dispatch (107.066288ms)",
-      "✔ T27 - host policy recheck prevents raw sessions, missing evidence and configuration swaps (19.363373ms)",
-      "✔ T27 - reserve retries separately, reject invalid replies, correct locally and escalate only on evidence (79.446715ms)",
-      "✔ T27 checkpoints limit and transient failure across reentry without duplicating an effect (686.357444ms)",
-      "✔ T27/T28 - durable G16 handoff G17 continuity, one confirmed effect and fresh authorized context (889.427617ms)",
-      "✔ T27/T28 - provider fallback needs fresh evidence, G16 reconciliation and a renewed transfer grant (32.2411ms)",
-      "✔ T27/T28 - unapproved account or provider transfer, quota and hard cooldown (24.490762ms)",
-      "✔ T28 - denied purpose, ACL, stale project, unknown price and local-only trust fail before dispatch (8.936007ms)",
-      "✔ T28 API access and fallback are constrained before credential read or network dispatch (229.59355ms)",
-      "✔ T39 T44 | discover new components and fail closed on absent inputs, incompatibility, incomplete scope and proof drift (30.799923ms)",
-      "✔ T44 T46 | verify exact approval, provenance, current state and identical bytes at the consuming boundary (119.392051ms)",
-      "✔ U02 U03 U06 U11 U14 · escala, aceite e revalidação por Card (907.572683ms)",
-      "✔ U03 U04 U05 · limitações explícitas, perda de autorização e invalidação do negócio (1723.980977ms)",
-      "✔ U04 U05 U12 · autoria local e execução aprovada (1539.944476ms)",
-      "✔ a stale review, stale evidence, edited command or changed check policy cannot authorize integration (0.627199ms)",
-      "✔ credential migration over isolated HTTP and PostgreSQL: refusal, retry and encrypted recovery (2872.065118ms)"
-    ],
-    "fixture_rechecks": {
-      "tooling": {
-        "name": "tooling.out",
-        "hash": "2abb58176885f7836e344693b28e689980a881918e412a35c33c2ce545f83405",
-        "bytes": 78358,
-        "counts": {
-          "tests": 569,
-          "pass": 558,
-          "fail": 10,
-          "cancelled": 0,
-          "skipped": 1,
-          "todo": 0
-        }
-      },
-      "evolution-retry": {
-        "name": "evolution-retry.out",
-        "hash": "cb97c7eb3101d5556bd361b6043f8c8fd9fd147f05f52567ebe8efe23855ab0a",
-        "bytes": 7487,
-        "counts": {
-          "tests": 1,
-          "pass": 1,
-          "fail": 0,
-          "cancelled": 0,
-          "skipped": 0,
-          "todo": 0
-        }
-      },
-      "knowledge-retry": {
-        "name": "knowledge-retry.out",
-        "hash": "81c3bc7ec19294eda1892077f22fc72603fa0683cf84466fb02ab0ee4ffb4591",
-        "bytes": 1449,
-        "counts": {
-          "tests": 12,
-          "pass": 12,
-          "fail": 0,
-          "cancelled": 0,
-          "skipped": 0,
-          "todo": 0
-        }
-      },
-      "topology-retry": {
-        "name": "topology-retry.out",
-        "hash": "d04d43f53aa96f90556d1309511a467afc06cd6ace85375013602a99a758d530",
-        "bytes": 2245,
-        "counts": {
-          "tests": 7,
-          "pass": 6,
-          "fail": 1,
-          "cancelled": 0,
-          "skipped": 0,
-          "todo": 0
-        }
-      },
-      "topology-only": {
-        "name": "topology-only.out",
-        "hash": "aa7ae678420a93e914edbaf42a8f0745e0d71adf6d41395c21598fe5ef032753",
-        "bytes": 687,
-        "counts": {
-          "tests": 7,
-          "pass": 6,
-          "fail": 0,
-          "cancelled": 0,
-          "skipped": 1,
-          "todo": 0
-        }
-      },
-      "retry-bridge": {
-        "name": "retry-bridge.out",
-        "hash": "ddc1b3c443bedc8c85ef58e1cccdffb0db1228ea42adb576e3718da064f66c45",
-        "bytes": 1127,
-        "counts": {
-          "tests": 10,
-          "pass": 10,
-          "fail": 0,
-          "cancelled": 0,
-          "skipped": 0,
-          "todo": 0
-        }
-      },
-      "bridge-clean": {
-        "name": "bridge-clean.out",
-        "hash": "0b6c7d2f429dee730025024992989fb50a40687d4866f5a9307fb1a945b1a8b3",
-        "bytes": 1126,
-        "counts": {
-          "tests": 10,
-          "pass": 10,
-          "fail": 0,
-          "cancelled": 0,
-          "skipped": 0,
-          "todo": 0
-        }
-      },
-      "dev-recheck-git": {
-        "name": "dev-recheck-git.out",
-        "hash": "c631629fc7ef7d3fa1beb00aa249f1dbfbedd4521e7a3b535e8325e5ecfdf746",
-        "bytes": 593,
-        "counts": {
-          "tests": 5,
-          "pass": 5,
-          "fail": 0,
-          "cancelled": 0,
-          "skipped": 0,
-          "todo": 0
-        }
-      },
-      "prod-recheck-git": {
-        "name": "prod-recheck-git.out",
-        "hash": "b7b7167671935bfd3c1fcfa8cd7c3c1cf8d79a182de761c40420d106fb03d284",
-        "bytes": 593,
-        "counts": {
-          "tests": 5,
-          "pass": 5,
-          "fail": 0,
-          "cancelled": 0,
-          "skipped": 0,
-          "todo": 0
-        }
-      },
-      "gastro-oceanica-recheck-git": {
-        "name": "gastro-oceanica-recheck-git.out",
-        "hash": "c09901014d2978c65ad39639cb2474914b77ec79fde97e7add4c67566aae422b",
-        "bytes": 593,
-        "counts": {
-          "tests": 5,
-          "pass": 5,
-          "fail": 0,
-          "cancelled": 0,
-          "skipped": 0,
-          "todo": 0
-        }
-      },
-      "rumo-recheck-git": {
-        "name": "rumo-recheck-git.out",
-        "hash": "ad0e10f35de44be7cfb1ac71f08055df51bf9c4e08cf0a68a36d9136b11c150b",
-        "bytes": 593,
-        "counts": {
-          "tests": 5,
-          "pass": 5,
-          "fail": 0,
-          "cancelled": 0,
-          "skipped": 0,
-          "todo": 0
-        }
-      }
-    },
-    "runtime_rechecks": {
-      "sourceBefore": "25a4ba3919166665f8175c6489013f1586a8c49955ae76488b8ccde34dd7928b",
-      "sourceAfter": "25a4ba3919166665f8175c6489013f1586a8c49955ae76488b8ccde34dd7928b",
-      "sourcesStable": true,
-      "ok": true,
-      "steps": [
-        {
-          "id": "core",
-          "status": "passed",
-          "exitCode": 0,
-          "elapsedMs": 139683,
-          "timedOut": false,
-          "counts": [
-            {
-              "tests": 9,
-              "pass": 9,
-              "fail": 0,
-              "cancelled": 0,
-              "skipped": 0
-            },
-            {
-              "tests": 612,
-              "pass": 608,
-              "fail": 0,
-              "cancelled": 0,
-              "skipped": 4
-            }
-          ],
-          "outputHash": "6b3aec87fe6328d57f19d1a4e1cb26f2679591c347396b10ff7f48a2690342ee"
-        }
-      ]
-    },
-    "first": {
-      "pass": 3032,
-      "tests": 3071,
-      "fail": 10,
-      "cancelled": 0,
-      "todo": 0,
-      "skipped": 29
-    }
-  },
-  "exceptions": {
-    "operator": "O operador dispensou provas com provedor e intervenção pessoal até segunda ordem. O host local veda navegador. Cobertura focal em HTTP, API e fixtures, sem intervenção em instâncias.",
-    "provider": "R05 conservado como recibo histórico. Não houve nova inferência.",
-    "review": "R22 mantém 22 passos correlacionados, com a assistência parcial. OKE tem 32 chaves vigentes. R21 continua pendente na telemetria nativa.",
-    "knowledge": {
-      "selected": 0,
-      "current": 10,
-      "stale": 0,
-      "missing": 0,
-      "requiresReview": 3
-    },
-    "policy": "Uma fonte vencida não concede aprovação. A validação do Gate mantém o impacto do candidato sujeito à revisão dos donos."
-  },
   "verification": [
     {
-      "title": "Reconciliar os 30 itens com os responsáveis",
+      "title": "Confrontar a regressão e os 30 riscos",
       "mode": "cli",
       "location": "python3 -B scripts/regression_matrix.py --check",
       "preconditions": [
-        "Checkout local do candidato. Não acionar instância ou provedor."
+        "Raiz da revisão publicada de G34 e Python 3."
       ],
       "steps": [
-        "Na raiz do commit de publicação de G34, executar o comando e conferir 108 aceites em 111 critérios. Comparar os 30 IDs de checks com G33 e as listas de passedByOwner com inventory.criteria. T37 é de G33.",
-        "Conferir inputs, priorChanges, delta e os hashes de G33.",
-        "Localizar o dono em checks e abrir o cenário do ID no recibo indicado. Em R05, conferir somente o resumo autorizado do run P03.",
-        "Conferir o status parcial de P06, P15, P16 e G33. P14 possui aceite local e saldo de sessão real desconhecido."
+        "python3 -B scripts/regression_matrix.py --check",
+        "Comparar checks de G34 e inventory.criteria de G33. T37 pertence ao próprio G33.",
+        "Conferir P06_VERIFICACAO, os cinco consumidores de R11, a cobertura de P16 e os limites do ramo assistido."
       ],
-      "expected": "Cada item tem prova por dono, entrada e limite de uso.",
-      "observed": "30 critérios conciliados com os responsáveis de G33. Dos 101 arquivos anteriores, 93 preservaram os hashes e oito mudaram. G33 segue parcial em R10, R21 e R24.",
-      "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "expected": "111 aceites em G33 e correspondência dos 30 itens críticos.",
+      "observed": "49 responsáveis, 293 entradas de G33, 111 aceites e 30 critérios críticos conferidos.",
       "criteria": [
         "T05",
         "T15",
@@ -1636,238 +932,357 @@
         "R17",
         "R19",
         "R22"
-      ]
-    },
-    {
-      "title": "Validar o filtro dos arquivos gerados e a barreira entre produtos",
-      "mode": "fixture",
-      "location": "node --test --test-concurrency=1 --test-name-pattern='^N04 |^N06 |^N09 |^the actual staged blobs|^the integration decision|^a stale review|^clean checkout ignores only Next' tools/orbit/architecture-value.test.mjs tools/orbit/integration-gate.test.mjs tools/orbit/catalog.test.mjs",
-      "preconditions": [
-        "Ambiente DEV com as dependências do Forge pelo lock de G33, uma CPU, clone descartável do delta e Git sem alterações não versionadas nas fontes de produto."
       ],
-      "steps": [
-        "Na raiz, executar o comando em série.",
-        "Confirmar que um import ausente no aplicativo continua bloqueando a validação mesmo quando aponta para a pasta .next.",
-        "Contrastar ciclo real, modificação de contrato, componente específico no Core, edição externa e revisão vencida.",
-        "Na base b18e1ca5, repetir impact.command e comparar os dez checks e o digest com reviewUpdate.impact. Conferir os quatro hashes em dependencySources."
-      ],
-      "expected": "O Gate recusa entradas sem autorização e exige uma nova revisão quando a decisão diverge.",
-      "observed": "O lote anterior passou nos dez casos. Os cinco testes do Gate passaram nesta revisão. As dez referências estão atuais. Conferimos quatro fontes de três registros com dependência indireta.",
       "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-      "criteria": [
-        "R11",
-        "N04",
-        "N06",
-        "N09",
-        "T44"
-      ]
-    },
-    {
-      "title": "Verificar ensaios de falha e entrega sem duplicar",
-      "mode": "document",
-      "location": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
-      "preconditions": [
-        "Recibos locais da regressão e das repetições vinculadas a G33."
-      ],
-      "steps": [
-        "Para Gates, conferir history e os checkpoints G12, G16 e G25. Comparar os dois repos afetados, o terceiro preservado, a aprovação e o manifesto.",
-        "Conferir G09 para a interrupção no meio da gravação, o retorno e a revalidação de permissões.",
-        "Revisar no resultado G33 os oito passos de inicialização, os deltas do Bridge, da integração Git, de topologia e de Core e os quatro builds.",
-        "Em DEV isolado por runtime, a CLI de G33 permite repetir apenas as provas cujo hash mudou."
-      ],
-      "expected": "O histórico conserva falhas e permite revalidação do corte sem duplicar resultado.",
-      "observed": "Recibos anteriores de Git, API e Core preservados. Conferidos Node 24.20.0, npm 11.19.0, PostgreSQL 16.2 e os locks dos quatro produtos. A fixture privada de G33 manteve o escopo do Card após a migração 347.",
-      "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-      "criteria": [
-        "T05",
-        "T15",
-        "T27",
-        "T28",
-        "T35",
-        "T36",
-        "T37",
-        "T40",
-        "T44",
-        "U11",
-        "U14",
-        "N04",
-        "N06",
-        "N09",
-        "N12",
-        "N14",
-        "N16",
-        "N17",
-        "N19",
-        "N21",
-        "R04",
-        "R05",
-        "R07",
-        "R09",
-        "R11",
-        "R13",
-        "R16",
-        "R17",
-        "R19",
-        "R22"
-      ]
-    },
-    {
-      "title": "Limite do aceite",
-      "mode": "document",
-      "location": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md",
-      "preconditions": [
-        "Dispensas do operador ativas e navegador vedado no host."
-      ],
-      "steps": [
-        "Consultar dependências e limites e conferir os roteiros visuais dos respectivos proprietários em ambiente autorizado.",
-        "Correlacionar o hash de homologação antes de qualquer decisão operacional."
-      ],
-      "expected": "Homologação de provedor, navegador e promoção formal exigem seus próprios controles.",
-      "observed": "O operador dispensou provas com provedor e intervenção pessoal até segunda ordem. O host local veda navegador. Cobertura focal em HTTP, API e fixtures, sem intervenção em instâncias.",
-      "status": "not_run",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-      "criteria": [
-        "T05",
-        "T15",
-        "T27",
-        "T28",
-        "T35",
-        "T36",
-        "T37",
-        "T40",
-        "T44",
-        "U11",
-        "U14",
-        "N04",
-        "N06",
-        "N09",
-        "N12",
-        "N14",
-        "N16",
-        "N17",
-        "N19",
-        "N21",
-        "R04",
-        "R05",
-        "R07",
-        "R09",
-        "R11",
-        "R13",
-        "R16",
-        "R17",
-        "R19",
-        "R22"
-      ]
-    },
-    {
-      "title": "Recusar prova de outra revisão",
-      "mode": "cli",
-      "location": "env PATH=\"$HOME/.nvm/versions/node/v24.20.0/bin:$PATH\" ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 17 node --max-old-space-size=384 --test --test-concurrency=1 --test-reporter=spec tools/orbit/integration-gate.test.mjs",
-      "preconditions": [
-        "Linux DEV, CPU 0 disponível e Node 24.20.0 via NVM. Trocar o diretório dos binários PostgreSQL 16 se necessário."
-      ],
-      "steps": [
-        "Executar o comando na raiz do repositório com as dependências locais.",
-        "Conferir o total de casos e zero falhas ou saltos com reviewUpdate.tests."
-      ],
-      "expected": "Cinco consumidores compartilham o digest em cada cenário. A revisão anterior e o conteúdo divergente são recusados.",
-      "observed": "O Gate recusou a prova de outra base com a mesma árvore, a alteração do conteúdo preparado e a importação ambígua. Cinco testes passaram.",
-      "status": "pass",
-      "criteria": [
-        "R11",
-        "N04",
-        "N06",
-        "N09",
-        "T05",
-        "T40"
-      ],
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json"
     },
     {
-      "title": "Conferir acesso ao console com dados sintéticos",
+      "title": "Validar o lock das instalações DEV",
       "mode": "cli",
-      "location": "env PATH=\"$HOME/.nvm/versions/node/v24.20.0/bin:$PATH\" ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 17 node --test --test-concurrency=1 --test-name-pattern='^T34 ·' tools/orbit/architecture-console.test.mjs",
+      "location": "node tools/orbit/check-regression-lock.mjs forge/app \"$FORGE_ISOLADO\"",
       "preconditions": [
-        "Linux DEV, CPU 0 disponível e Node 24.20.0 via NVM. Trocar o diretório dos binários PostgreSQL 16 se necessário."
+        "Node 24.20.0 e npm 11.19.0 nativo. FORGE_ISOLADO deve apontar para a raiz forge/app da cópia DEV descartável instalada pelo lock. Não reinstalar no host ativo."
       ],
       "steps": [
-        "Executar o comando na raiz do repositório com as dependências locais.",
-        "Conferir o total de casos e zero falhas ou saltos com reviewUpdate.tests."
+        "node --test --test-concurrency=1 tools/orbit/check-regression-lock.test.mjs",
+        "node tools/orbit/check-regression-lock.mjs forge/app \"$FORGE_ISOLADO\"",
+        "Para workspace/app, products/rumo/app e products/gastro-oceanica/app, usar o mesmo comando substituindo o primeiro caminho pela origem e o segundo pela cópia a verificar.",
+        "Como diagnóstico local, executar node tools/orbit/check-regression-lock.mjs forge/app forge/app. Uma divergência deve retornar 1."
       ],
-      "expected": "A leitura autorizada omite anotações privadas e rejeita operações fora do escopo.",
-      "observed": "Um teste passou, incluindo expiração, rejeição de eventos adulterados e recusa da exportação.",
-      "status": "pass",
+      "expected": "Aceitar a instalação correspondente. Recusar link inesperado, versão divergente ou pacote necessário ausente.",
+      "observed": "Três testes passaram. Cada instalação selecionada teve 732 correspondências, 105 opcionais ausentes e dois vínculos internos. O Forge da árvore de trabalho foi recusado por seis caminhos inesperados e duas ausências.",
       "criteria": [
-        "T35",
-        "U11",
-        "U14"
+        "T37",
+        "T44"
       ],
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json"
+    },
+    {
+      "title": "Conferir o impacto e a revisão do candidato",
+      "mode": "fixture",
+      "location": "node --test --test-concurrency=1 tools/orbit/integration-gate.test.mjs",
+      "preconditions": [
+        "DEV isolado, Git temporário, Node 24 e dependências do Forge conferidas. Consulte a reprodução no relatório."
+      ],
+      "steps": [
+        "node --test --test-concurrency=1 tools/orbit/integration-gate.test.mjs",
+        "Comparar pce, dsr, validation, oke e gate em cada cenário de tests.gate.scenarios.",
+        "Conferir o caso de outra base com árvore idêntica, o conteúdo do índice alterado e a recusa de importação calculada.",
+        "node scripts/verify-plugin-compatibility.mjs"
+      ],
+      "expected": "Aceitar a prova atual, recusar troca de revisão e preservar a barreira de promoção.",
+      "observed": "Cinco testes passaram. Caso seguro aprovado e importação ambígua bloqueada. Ambos com promotionReady falso. Compatibilidade confirmada nos quatro runtimes.",
+      "criteria": [
+        "N04",
+        "N06",
+        "N09",
+        "R07",
+        "R09",
+        "R11",
+        "T05",
+        "T40",
+        "T44"
+      ],
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json"
+    },
+    {
+      "title": "Verificar recuperação, identidade e sigilo",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
+      "preconditions": [
+        "Disponibilidade dos recibos locais e das capturas de G33."
+      ],
+      "steps": [
+        "Conferir o vínculo de G33_VALIDACAO.png com T37.current.wcx. Comparar revisão, execução, contexto e resultados.",
+        "Conferir G09, G12 e G25 para repetição, composição multi-repositório e recusa de alteração após aprovação.",
+        "Conferir os recibos de P03, P11 e P13 em historicalReceipt. Distinguir autorização, observação e consumo desconhecido.",
+        "Verificar as decisões e recusas de transferência e seleção de G16, G18, G20 e G26."
+      ],
+      "expected": "Sem duplicação, avanço após falha parcial, mistura de atores ou autorização por cache.",
+      "observed": "As provas aplicáveis permanecem válidas. O teste de WCX registrou seis decisões de autoria e três validações. O monitor recuperou 21 eventos. As fontes sem medição permanecem explícitas.",
+      "criteria": [
+        "T05",
+        "T15",
+        "T27",
+        "T28",
+        "T35",
+        "T36",
+        "T37",
+        "T40",
+        "T44",
+        "U11",
+        "U14",
+        "N04",
+        "N06",
+        "N09",
+        "N12",
+        "N14",
+        "N16",
+        "N17",
+        "N19",
+        "N21",
+        "R04",
+        "R05",
+        "R07",
+        "R09",
+        "R11",
+        "R13",
+        "R16",
+        "R17",
+        "R19",
+        "R22"
+      ],
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json"
+    },
+    {
+      "title": "Conferir as condições operacionais",
+      "mode": "cli",
+      "location": "node tools/orbit/cli.mjs evolution inventory",
+      "preconditions": [
+        "Checkout local, consulta em leitura."
+      ],
+      "steps": [
+        "node tools/orbit/cli.mjs evolution inventory",
+        "Conferir grant, policy.R10, blockers e a dependência de gastro-oceanica/alexa-orbit."
+      ],
+      "expected": "Recusar concessão enquanto faltar autoridade ou compatibilidade.",
+      "observed": "R10 resolvido. Quatro bloqueios presentes e grant falso em 222 componentes.",
+      "criteria": [
+        "T05",
+        "T44",
+        "N06"
+      ],
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json"
+    },
+    {
+      "title": "Limites externos",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md",
+      "preconditions": [
+        "Dispensa vigente do operador."
+      ],
+      "steps": [
+        "Consultar os limites da revisão. Preservar os fluxos de aprovação operacional."
+      ],
+      "expected": "Registrar o que depende de provedor real e ação pessoal.",
+      "observed": "O resultado não autoriza promoção. Persistem quatro impedimentos no inventário de DEV. O ramo assistido permanece parcial. A dispensa do operador abrange provedores reais e intervenção pessoal.",
+      "criteria": [
+        "R05",
+        "R19",
+        "R22",
+        "T05",
+        "T28"
+      ],
+      "status": "not_run",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json"
     }
   ],
   "release": null,
-  "blockers": [
-    {
-      "cause": "G33 parcial em R10, R21 e R24. A conclusão formal de G34 depende da validação integral de G33.",
-      "scope": "Validação formal de G34 após as 30 verificações locais.",
-      "resume_condition": "Rever a nova prova de G33 após conciliar R10, R21 e R24 pelos critérios aplicáveis e conferir o contrato de G34 vigente.",
-      "kind": "dependency",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json"
-    }
-  ],
-  "reviewUpdate": {
-    "command": "python3 -B scripts/regression_matrix.py --check",
-    "base": "b18e1ca5725da4f8368b9327af75352132c4e385",
-    "previous": "d32d58677fd2e7e61ebd1a0ec7d0378a3132e997",
-    "previousEvidence": "c3d35788c2604326d0a03a941a5f2df82f5a93ef80dc6822c6839c6454acd9b2",
-    "changed": {
-      "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": [
-        "cc1f7a009817bf6747305575132f5d1b9883568f8df02487283c8a69a72ee90c",
-        "19c73160f80fe637ac6f113239d08fa8da84bf77d1e3e78880e84bce345feea4"
+  "blockers": [],
+  "matrix": {
+    "consistent": true,
+    "status": "validado",
+    "owners": 49,
+    "criteria": 111,
+    "passed": 111,
+    "blocked": [],
+    "trackedInputs": 293
+  },
+  "tests": {
+    "gate": {
+      "passed": 5,
+      "failed": 0,
+      "sha256": "398aef119faf78034be0605f1cb25a8c73d12018cb23d20447fcbddd3dcbd472",
+      "cases": [
+        "the integration decision accepts only a current reviewed receipt matching the exact impact plan (1.832142ms)",
+        "a stale review, stale evidence, edited command or changed check policy cannot authorize integration (0.584013ms)",
+        "the actual staged blobs must match tested content and all verification sources (74.711144ms)",
+        "impact through verification and gate — safe change (2164.243114ms)",
+        "impact through verification and gate — ambiguous import (381.805148ms)"
       ],
-      "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json": [
-        "914dbb6815e1210a62fb4048e90b0979da898f95c6cb00a1a9573e545c88bdfe",
-        "bb1aa3f2506989f3bf3ee4d52c7198f27e365f19c8cf2a2fc2a89bc200077d31"
-      ],
-      "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md": [
-        "4be558ac7e5ccd1944efe4a837fb9734d47f2207d66f52acbe203ab9623c8bb1",
-        "f28bb33fbebe5174f9fa551506fb37ec5205ecb0877921c30c89e51f859b459e"
-      ],
-      "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json": [
-        "0b67d466a3dd2e11c28cac6269d0f17362f0f709677e01545828cbac111ca328",
-        "867d9de874f718257ea573adb5b7f0c2ee5ce02b08c2713844a431ab187d898c"
-      ],
-      "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json": [
-        "603f29363da9935abd534fac179a77cbd416cef49da6c37c5616f73ed3a80ca6",
-        "8e42548a14b08a2316b00e10071e72593abe63b6efabf174add5f81e1bb93bbf"
-      ],
-      "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json": [
-        "abeb566549d03c85518f3ddac6291a938634429da20323d544e485fb07c3119b",
-        "c87e48e3ab1f2377c164239f8368ea7f5a14a7583c5b716ad1968bcd7edc5c81"
-      ],
-      "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json": [
-        "ca983d3f0fdb13f840f981daf494996385562c02c3ebb935df922a8702d72256",
-        "33e0b9b9fc4fe9d47009d99841eb44ea210eaf0ee20efc4a70b6a4cafbf6e6fb"
-      ],
-      "scripts/regression_matrix.py": [
-        "f52a3a5f744e7140a88e70a52d792e5dc6e6b1728dd793a66b26860aac72f769",
-        "22d5e77e45d2697b30343316ea61c821988dcec0cea5a2146251a6183b4f3407"
+      "elapsedSeconds": 2.76,
+      "maxRssKiB": 127688,
+      "scenarios": [
+        {
+          "scenario": "safe",
+          "base": "f4d51942086b743641767ddeb9bb881cf93c9ea3",
+          "consumers": {
+            "pce": "c73822df98c034b90b34dfb0507231090541f0e861e3cbf5114b865db59daf78",
+            "dsr": "c73822df98c034b90b34dfb0507231090541f0e861e3cbf5114b865db59daf78",
+            "validation": "c73822df98c034b90b34dfb0507231090541f0e861e3cbf5114b865db59daf78",
+            "oke": "c73822df98c034b90b34dfb0507231090541f0e861e3cbf5114b865db59daf78",
+            "gate": "c73822df98c034b90b34dfb0507231090541f0e861e3cbf5114b865db59daf78"
+          },
+          "impactDigest": "c73822df98c034b90b34dfb0507231090541f0e861e3cbf5114b865db59daf78",
+          "decision": "approved",
+          "checks": [
+            "plugin-compatibility",
+            "orbit-tooling"
+          ],
+          "blockers": [],
+          "promotionReady": false
+        },
+        {
+          "scenario": "ambiguous",
+          "base": "6c6b76a673a7051781652a4a0fe9d1921ef37738",
+          "consumers": {
+            "pce": "72b561be2fe90a19e00ae23f95b3692ef788de184d43e03667cf70473d28323e",
+            "dsr": "72b561be2fe90a19e00ae23f95b3692ef788de184d43e03667cf70473d28323e",
+            "validation": "72b561be2fe90a19e00ae23f95b3692ef788de184d43e03667cf70473d28323e",
+            "oke": "72b561be2fe90a19e00ae23f95b3692ef788de184d43e03667cf70473d28323e",
+            "gate": "72b561be2fe90a19e00ae23f95b3692ef788de184d43e03667cf70473d28323e"
+          },
+          "impactDigest": "72b561be2fe90a19e00ae23f95b3692ef788de184d43e03667cf70473d28323e",
+          "decision": "blocked",
+          "checks": [
+            "plugin-compatibility",
+            "orbit-tooling"
+          ],
+          "blockers": [
+            {
+              "code": "impact-review-required",
+              "reasons": [
+                "computed-module-review"
+              ]
+            }
+          ],
+          "promotionReady": false
+        }
       ]
     },
-    "matched": 93,
-    "observed": "30 critérios conciliados com os responsáveis de G33. Dos 101 arquivos anteriores, 93 preservaram os hashes e oito mudaram. G33 segue parcial em R10, R21 e R24.",
-    "review": "O Gate recusou a prova de outra base com a mesma árvore, a alteração do conteúdo preparado e a importação ambígua. As três dependências indiretas de conhecimento têm quatro fontes vigentes. Os hashes conferem com as revisões de P15 e com a árvore do candidato.",
-    "decision": "partial",
-    "waiver": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+    "lock": {
+      "passed": 3,
+      "failed": 0,
+      "sha256": "8b37c9d7660a3b30873fdeddec27ab17e2674ea4f6268196bda8b92cd553e1f0",
+      "cases": [
+        "accept the approved workspace link and an absent optional package (3.97965ms)",
+        "refuse a changed installation even when the npm record still agrees (2.587652ms)",
+        "detect workspace, lock and installation metadata drift separately (1.050406ms)"
+      ]
+    },
+    "compatibility": "Contratos alinhados em 4 runtimes; verificações funcionais de produto em 4."
+  },
+  "locks": {
+    "forge": {
+      "ok": true,
+      "lock": "4e98e6a738029c8f44fc67ca9ccae7f28a28f893027feefe148afaf2a6399674",
+      "matched": 732,
+      "optionalAbsent": 105,
+      "workspaceLinks": 2,
+      "issues": []
+    },
+    "workspace": {
+      "ok": true,
+      "lock": "4e98e6a738029c8f44fc67ca9ccae7f28a28f893027feefe148afaf2a6399674",
+      "matched": 732,
+      "optionalAbsent": 105,
+      "workspaceLinks": 2,
+      "issues": []
+    },
+    "gastro-oceanica": {
+      "ok": true,
+      "lock": "18f4eeba14575f096ba59cfe53b3bef199040923a5bfe1c1db5aa75093943101",
+      "matched": 732,
+      "optionalAbsent": 105,
+      "workspaceLinks": 2,
+      "issues": []
+    },
+    "rumo": {
+      "ok": true,
+      "lock": "58a1c634d7499b7c70458a87c6deffc4c785561146a6f1ba3e3d18526c76fa10",
+      "matched": 732,
+      "optionalAbsent": 105,
+      "workspaceLinks": 2,
+      "issues": []
+    },
+    "live-forge": {
+      "ok": false,
+      "lock": "4e98e6a738029c8f44fc67ca9ccae7f28a28f893027feefe148afaf2a6399674",
+      "matched": 724,
+      "optionalAbsent": 105,
+      "workspaceLinks": 2,
+      "issues": [
+        {
+          "entry": "node_modules/@eslint/js",
+          "reason": "unexpected-path"
+        },
+        {
+          "entry": "node_modules/concurrently",
+          "reason": "unexpected-path"
+        },
+        {
+          "entry": "node_modules/eslint",
+          "reason": "unexpected-path"
+        },
+        {
+          "entry": "node_modules/eslint-config-next",
+          "reason": "unexpected-path"
+        },
+        {
+          "entry": "node_modules/eslint-config-next/node_modules/globals",
+          "reason": "missing-package"
+        },
+        {
+          "entry": "node_modules/selenium-webdriver",
+          "reason": "unexpected-path"
+        },
+        {
+          "entry": "node_modules/selenium-webdriver/node_modules/ws",
+          "reason": "missing-package"
+        },
+        {
+          "entry": "node_modules/typescript-eslint",
+          "reason": "unexpected-path"
+        }
+      ]
+    }
+  },
+  "tools": {
+    "node": "v24.20.0",
+    "nativeNpm": "11.19.0",
+    "pg": "postgres (PostgreSQL) 16.2 (Ubuntu 16.2-1ubuntu4)"
+  },
+  "reviewUpdate": {
+    "base": "96b2829720675cfa8da8abc898336b85f1c80969",
+    "verifiedAt": "2026-12-26T17:28:56.436605+00:00",
+    "decision": "validado",
+    "dependencySources": {
+      "forge/app/apps/api/src/delivery/controller.ts": "0c4f27e4c21edd3d7ccacb3c4db41c64c818387320597dd4a079c067c4dc1c9c",
+      "forge/app/apps/api/src/git/git.plugin.ts": "2400888142a7385e2f6be2f0b3502a7a4a266a36f51262025f8c5bb6b5f68558",
+      "forge/app/apps/api/src/main.ts": "4c1061082329b127fc681015716cc6a842008e119b8be611e337e339a86bccf3",
+      "workspace/app/apps/api/src/main.ts": "8b02f571dd4a444ece432606ce7360dc8dc1bdaa4e5246216ac74d161a833ec8"
+    },
     "impact": {
-      "base": "b18e1ca5725da4f8368b9327af75352132c4e385",
-      "digest": "8b66975865991af92746c53019519786a1a55e68e6d88a34516a76cc242e8ac4",
+      "digest": "fac4fd763d653a094147218153235f932d0436053b081988fe840c7eee1dc4fe",
+      "pce": "fac4fd763d653a094147218153235f932d0436053b081988fe840c7eee1dc4fe",
+      "files": [
+        "packages/orbit-core/src/git/git.integration.spec.ts",
+        "packages/orbit-core/src/git/versioning.spec.ts",
+        "packages/orbit-core/src/git/versioning.ts",
+        "tools/orbit/catalog.mjs",
+        "tools/orbit/catalog.test.mjs",
+        "tools/orbit/regression.mjs"
+      ],
+      "checks": [
+        "plugin-compatibility",
+        "dev:api:typecheck",
+        "dev:unit:affected",
+        "prod:api:typecheck",
+        "prod:unit:affected",
+        "gastro-oceanica:api:typecheck",
+        "gastro-oceanica:unit:affected",
+        "rumo:api:typecheck",
+        "rumo:unit:affected",
+        "orbit-tooling"
+      ],
       "knowledge": {
         "schemaVersion": 1,
         "status": "observed",
-        "impactDigest": "8b66975865991af92746c53019519786a1a55e68e6d88a34516a76cc242e8ac4",
+        "impactDigest": "fac4fd763d653a094147218153235f932d0436053b081988fe840c7eee1dc4fe",
         "summary": {
           "selected": 0,
           "current": 10,
@@ -2052,62 +1467,294 @@
             ]
           }
         ]
-      },
+      }
+    },
+    "tooling": {
+      "files": [
+        "tools/orbit/check-regression-lock.mjs",
+        "tools/orbit/check-regression-lock.test.mjs"
+      ],
+      "impactDigest": "06592b388636d0764ca0ba7643ce7b6d1bd5f3412d8d81867cbc8a43239534f5",
       "checks": [
-        "plugin-compatibility",
-        "dev:api:typecheck",
-        "dev:unit:affected",
-        "prod:api:typecheck",
-        "prod:unit:affected",
-        "gastro-oceanica:api:typecheck",
-        "gastro-oceanica:unit:affected",
-        "rumo:api:typecheck",
-        "rumo:unit:affected",
-        "orbit-tooling"
+        {
+          "id": "plugin-compatibility",
+          "cwd": ".",
+          "command": [
+            "node",
+            "scripts/verify-plugin-compatibility.mjs"
+          ],
+          "reason": "Common plugin contracts must remain compatible across runtimes."
+        },
+        {
+          "id": "orbit-tooling",
+          "cwd": ".",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tools/orbit/check-regression-lock.test.mjs"
+          ],
+          "reason": "Development tooling changed.",
+          "env": {
+            "ORBIT_TEST_RUNTIME": "dev"
+          }
+        }
       ],
-      "profiles": [
-        "dev",
-        "prod",
-        "gastro-oceanica",
-        "rumo"
+      "unknownFiles": []
+    },
+    "preview": {
+      "operation": "architecture-value-preview",
+      "decision": "proposal",
+      "impactDigest": "06592b388636d0764ca0ba7643ce7b6d1bd5f3412d8d81867cbc8a43239534f5",
+      "schema": "orbit.architecture-value-result/1",
+      "baseline": "96b2829720675cfa8da8abc898336b85f1c80969",
+      "subject": "2b6840c2c159ce87136fe40e2e871b179684024ac1277897d27b99161f0af8a6",
+      "changes": [
+        {
+          "path": "tools/orbit/check-regression-lock.mjs",
+          "destination": "tool",
+          "similarExports": [],
+          "role": "engineering",
+          "baselineBytes": 0,
+          "bytes": 3318,
+          "deltaBytes": 3318,
+          "changedSymbols": 4,
+          "change": "added",
+          "dependencies": [
+            "node:crypto",
+            "node:fs",
+            "node:path",
+            "node:url"
+          ],
+          "publicChanges": [
+            {
+              "name": "checkInstallation",
+              "change": "added",
+              "signatureChanged": true
+            }
+          ],
+          "reviewRequired": true
+        },
+        {
+          "path": "tools/orbit/check-regression-lock.test.mjs",
+          "destination": "tool",
+          "similarExports": [],
+          "role": "test",
+          "baselineBytes": 0,
+          "bytes": 2714,
+          "deltaBytes": 2714,
+          "changedSymbols": 3,
+          "change": "added",
+          "dependencies": [
+            "tools/orbit/check-regression-lock.mjs",
+            "node:assert/strict",
+            "node:fs",
+            "node:os",
+            "node:path",
+            "node:test"
+          ],
+          "publicChanges": [],
+          "reviewRequired": true
+        }
       ],
-      "functional": 2
+      "cycles": [],
+      "consumers": [],
+      "tests": [
+        "tools/orbit/check-regression-lock.test.mjs"
+      ],
+      "existingCandidates": [],
+      "candidateCount": 0,
+      "affected": 2,
+      "review": 7,
+      "status": "blocked",
+      "blockers": [
+        {
+          "code": "reviewed-adr-required",
+          "path": "docs/architecture/value/g34-review.json"
+        },
+        {
+          "code": "tooling-tests-required"
+        },
+        {
+          "code": "compatibility-required"
+        }
+      ],
+      "adr": "docs/architecture/value/g34-review.json",
+      "authority": "read-only",
+      "promotionAuthority": false
     },
-    "dependencySources": {
-      "forge/app/apps/api/src/delivery/controller.ts": "0c4f27e4c21edd3d7ccacb3c4db41c64c818387320597dd4a079c067c4dc1c9c",
-      "forge/app/apps/api/src/git/git.plugin.ts": "2400888142a7385e2f6be2f0b3502a7a4a266a36f51262025f8c5bb6b5f68558",
-      "forge/app/apps/api/src/main.ts": "4c1061082329b127fc681015716cc6a842008e119b8be611e337e339a86bccf3",
-      "workspace/app/apps/api/src/main.ts": "8b02f571dd4a444ece432606ce7360dc8dc1bdaa4e5246216ac74d161a833ec8"
+    "scope": "A prévia exclusiva de tooling é consultiva. Testes e compatibilidade registrados à parte. Sem ADR aprovado, revisão independente ou concessão de promoção."
+  },
+  "inventory": {
+    "count": 222,
+    "readOnly": true,
+    "decision": "blocked",
+    "grant": false,
+    "revision": "96b2829720675cfa8da8abc898336b85f1c80969",
+    "blockers": [
+      "stable-release-and-supervisor-unobserved",
+      "control-handover-required",
+      "acm-not-stable",
+      "unregistered-dependency:gastro-oceanica/alexa-orbit->gastro-oceanica/ai"
+    ],
+    "inventoryHash": "a14834635718d689772c22f99c00899482f1bc544a91bbf05c42c8ef78c59e82",
+    "policy": {
+      "R10": "resolved",
+      "referenceHash": "249af1f24ad9136e29bfe63a998937b369888cf0892ae633fc04c86d9f05e90b",
+      "analyzer": "d41882a59108460b050efaa35f99e605625190943c43806003e6fdf464ba83f0",
+      "previousInputs": "72d0413868f065dee19ef3e87490fde672fb23d2d29eb18aa8cebba0765f2121",
+      "checkpoint": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
+      "validators": {
+        "diff-analysis": "d41882a59108460b050efaa35f99e605625190943c43806003e6fdf464ba83f0",
+        "impact-evidence": "30e93ff2cb012823ca3916762927ed33ad60128c344d72967e608d8d400393a4",
+        "knowledge-impact": "56928831ebefc5d64bade0ea58acbc42f3f391044f863944d4e5d147436df2f4",
+        "integration-gate": "cd8f0bfcb7b8b3c34238cf86586e505dbff2e7228621303083da26102f7c37a9",
+        "verify": "0946999a745791c03e46cc9806b07293a08370e8868d53062d2ec806be2c7893",
+        "catalog": "f719c1ba6b935d299c0497d68df35642d7cd058e51c223392778da85f550e88f"
+      }
+    }
+  },
+  "correlation": {
+    "coverage": {
+      "schemaVersion": 1,
+      "proof": {
+        "reviewRunId": "d87240dd-31ca-46c8-90bc-41cd89180ee8",
+        "deterministicRunId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+        "linkedEvents": 7,
+        "workspaceEvents": 24,
+        "assistedRunId": "5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+        "assistedStatus": "PARCIAL",
+        "liveBindingsVerified": true
+      },
+      "coverageMatrixValid": true,
+      "sections": 67,
+      "sectionStatus": {
+        "VALIDADO": 67,
+        "IMPLEMENTADO": 0,
+        "PARCIAL": 0,
+        "NÃO IMPLEMENTADO": 0,
+        "BLOQUEADO": 0,
+        "LEGADO": 0,
+        "NÃO APLICÁVEL": 0
+      },
+      "subRequirements": 104,
+      "subRequirementStatus": {
+        "VALIDADO": 104,
+        "IMPLEMENTADO": 0,
+        "PARCIAL": 0,
+        "NÃO IMPLEMENTADO": 0,
+        "BLOQUEADO": 0,
+        "LEGADO": 0,
+        "NÃO APLICÁVEL": 0
+      },
+      "integratedSteps": 22,
+      "integratedStatus": {
+        "VALIDADO": 22,
+        "IMPLEMENTADO": 0,
+        "PARCIAL": 0,
+        "NÃO IMPLEMENTADO": 0,
+        "BLOQUEADO": 0,
+        "LEGADO": 0,
+        "NÃO APLICÁVEL": 0
+      },
+      "singleEndToEndProven": true,
+      "goalComplete": true
     },
-    "tools": {
-      "native": true,
-      "node": "v24.20.0",
-      "npm": "11.19.0",
-      "pg16": "16.2",
-      "runtimes": [
-        "dev",
-        "prod",
-        "gastro-oceanica",
-        "rumo"
+    "wcx": {
+      "revision": 2,
+      "execution": "4961fd21-ecb1-4b96-9db0-24b902640f6f",
+      "context": "5ba83279127af5f5d3b8983fb470d415d0ca3080f81827ccb46f2b2fc3dcd739",
+      "validations": [
+        {
+          "criterion": "c1",
+          "kind": "implementation",
+          "result": "pass",
+          "evidence": "9de0b948f869faf302bf11fe7a44d42954546b5af75f0572426bd6cc44ee48b0"
+        },
+        {
+          "criterion": "c1",
+          "kind": "functional",
+          "result": "pass",
+          "evidence": "3de0bd9301074086d278f67cd35a02a091420735458b985da6f38e87a817faa1"
+        },
+        {
+          "criterion": "c1",
+          "kind": "compatibility",
+          "result": "pass",
+          "evidence": "36a674baabe33ae12b47e2a2d4a5c0c9f9f5ebefc199c5571d6fc67a859eb747"
+        }
+      ],
+      "authorship": 6,
+      "externalCalls": 0
+    },
+    "monitor": {
+      "project": "project",
+      "run": "2a60dd7f-1bda-417a-9082-194c244503dd",
+      "events": 21,
+      "phases": [
+        "registered",
+        "baseline",
+        "leased",
+        "preparing",
+        "context-resolved",
+        "routed",
+        "queued",
+        "running",
+        "qualified",
+        "validating",
+        "reconciling",
+        "restored",
+        "restored",
+        "restored",
+        "recovered",
+        "homolog",
+        "replica",
+        "projected",
+        "aligned",
+        "next-context",
+        "completed"
+      ],
+      "health": "registrado",
+      "head": "fa0ab99c79d78851a19729e9774b8978c72c6ecb994169ca85f02ebf7d7cabdb",
+      "live": 8,
+      "gate": [
+        {
+          "stage": "homolog",
+          "durationMs": 4276,
+          "cpu": 1268682,
+          "requests": 0,
+          "tokens": 0,
+          "revalidated": 5,
+          "reused": 2,
+          "reference": "679e3f204aeb436e27cdffb40eaadf48de56b6fc53be4ad4044770208ae988bf",
+          "matrix": "be9e0489bb00b97eb31a4b88ca9ec867906e428b2d1b0b30abefb75a913d4e42"
+        },
+        {
+          "stage": "replica",
+          "durationMs": 5615,
+          "cpu": 1589560,
+          "requests": 0,
+          "tokens": 0,
+          "revalidated": 5,
+          "reused": 2,
+          "reference": "679e3f204aeb436e27cdffb40eaadf48de56b6fc53be4ad4044770208ae988bf",
+          "matrix": "be9e0489bb00b97eb31a4b88ca9ec867906e428b2d1b0b30abefb75a913d4e42"
+        }
       ]
     },
-    "tests": [
+    "rehearsal": [
       {
-        "command": "env PATH=\"$HOME/.nvm/versions/node/v24.20.0/bin:$PATH\" ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 17 node --max-old-space-size=384 --test --test-concurrency=1 --test-reporter=spec tools/orbit/integration-gate.test.mjs",
-        "passed": 5,
-        "failed": 0,
-        "skipped": 0,
-        "durationMs": 2933.184439
+        "target": "homolog",
+        "revision": "2f26f25966d5ce77c50a6f75a6dc80393377eef7",
+        "artifact": "bbb7e49184b218f7cfbd68a3f726fbb966ede2ba16e1fae6204e18b968e33265",
+        "receipt": "ecb5b6c99c3585d15c447e133f646dabeb19a73c8f5e2aae75c307b94612c433"
       },
       {
-        "command": "env PATH=\"$HOME/.nvm/versions/node/v24.20.0/bin:$PATH\" ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 17 node --test --test-concurrency=1 --test-name-pattern='^T34 ·' tools/orbit/architecture-console.test.mjs",
-        "passed": 1,
-        "failed": 0,
-        "skipped": 0,
-        "durationMs": 2998.516586
+        "target": "replica",
+        "revision": "2f26f25966d5ce77c50a6f75a6dc80393377eef7",
+        "artifact": "bbb7e49184b218f7cfbd68a3f726fbb966ede2ba16e1fae6204e18b968e33265",
+        "receipt": "0511a0b9a64e0ad187ed5a4c92b84597d377f9923a5c8fc8ae87a05e02d0f230"
       }
-    ],
-    "historical": "impact, screened e candidate_fixture preservam o ensaio anterior. O impacto da revisão atual está em reviewUpdate.impact.",
-    "projection": "A comparação de G06 usava a projeção anterior à revisão 62ccc871. O arquivo atual coincide com G33. O console rejeitou exportação, coleta, sequência adulterada e metadados privados."
+    ]
   }
 }

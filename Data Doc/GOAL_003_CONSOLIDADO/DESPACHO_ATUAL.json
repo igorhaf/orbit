@@ -1,20 +1,20 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "G34",
-  "title": "Astra: revisão transversal crítica e correção de lacunas",
-  "file": "goals/GOAL_003_34_astra_revisao_transversal_critica_e_correcao_de_lacunas.md",
+  "goal": "G35",
+  "title": "Consolidação final, relatórios GOAL 004 e handoff",
+  "file": "goals/GOAL_003_35_consolidacao_final_relatorios_goal_004_e_handoff.md",
   "model": "GPT-6.3 Astra",
   "model_id": "gpt-6.3-astra",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "96a799ed668cd87d2d0e628a642108b3ffaed6059fc1d2ab7bb7e6f9c3cc66c2",
+  "contract_sha256": "9fa5b1b46e9349480ca7d99eb9b18b76b7a5c1a606ee99015c9147a2b3d90849",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "811713fcd347f15e9c21f43c70e84927d80336853ab6656cd4700914fbdb78c2",
-  "checkpoint_before": "d97bd42bdef54213397c34b25d043741597d96aebd03d490519dfb2177ec68c5",
-  "completed_goal": "G33",
+  "checkpoint_set_sha256": "a1e98a77158f8cb435fb7d444965e3170f5411413ed6f295c37fc5abffe475f2",
+  "checkpoint_before": "a9fe0280af628f825cc2e20f64b16f05a0c0da10901d502e7164b00205afb1d7",
+  "completed_goal": "G34",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
   "astra_high": true,
-  "ticket": "9413253dbc00d0924bbf192408c46a5c252af6bc705553e2e13d9080344cf6e2"
+  "ticket": "21d00f77ea3fb7bdf20589c921cf3857a7dfd2a746f16e647a2b1de1d0a1261e"
 }
