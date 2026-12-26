@@ -2785,3 +2785,8 @@ O histórico autenticado de cartões tem comparação lado a lado de revisões. 
 ## G15 · Contexto opcional e HCE parcial
 
 O laboratório verificou ativação tardia, backfill idempotente, invalidação seletiva, replay e restauração de conteúdo de Card. T02 integral e a montagem no produto continuam pendentes. [Relatório](GOAL_003_CONSOLIDADO/G15_RELATORIO.md) · [Checkpoint](GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json) · [Roteiro](GOAL_003_CONSOLIDADO/G15_COMO_TESTAR.md).
+
+
+## G15 · Revalidação
+
+T02 passou com API Gastro e PostgreSQL 16 isolados. As provas de ativação, restauração e invalidação foram complementadas pela recuperação do manifesto por EVR e tag UCS. [Relatório](GOAL_003_CONSOLIDADO/G15_RELATORIO.md) · [Checkpoint](GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json).

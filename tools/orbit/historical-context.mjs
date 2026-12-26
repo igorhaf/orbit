@@ -6,6 +6,7 @@ const key=/^[a-z0-9][a-z0-9_-]{0,79}$/;
 const same=(a,b)=>canonical(a)===canonical(b);
 
 export function contextCapabilities({pool,scope,definitions=[],authorize}){
+  scope=Object.freeze(structuredClone(scope));
   const registry=new Map();
   for(const input of definitions){
     const rule=structuredClone(input);
@@ -70,7 +71,7 @@ export function contextCapabilities({pool,scope,definitions=[],authorize}){
     return {candidates,next};
   }
 
-  return {
+  const adapter={
     setActive,
     async status(id){
       requireAccess('inspect',{id});
@@ -128,6 +129,46 @@ export function contextCapabilities({pool,scope,definitions=[],authorize}){
       return deliverFromLedger(pool,pins,{...host,authorize:(body,consumer)=>allowed.has(body.hash)&&
         check('current',body)&&host.authorize(body,consumer)},projections);
     },
+    async findExecutions({cards,cardId,executionId,from,to}){
+      if((from!==undefined&&!Number.isFinite(Date.parse(from)))||
+        (to!==undefined&&!Number.isFinite(Date.parse(to)))||
+        (from!==undefined&&to!==undefined&&Date.parse(from)>=Date.parse(to)))
+        throw new Error('Invalid historical interval');
+      requireAccess('resolve-execution',{cardId,executionId,from,to});
+      const results=[];
+      for(const body of await cards.history(cardId)){
+        validateEnvelope(body);
+        if(body.type!=='cards.evr'||body.payload.card.id!==cardId||
+          (executionId!==undefined&&body.payload.executionId!==executionId)||
+          (from!==undefined&&Date.parse(body.observedAt)<Date.parse(from))||
+          (to!==undefined&&Date.parse(body.observedAt)>=Date.parse(to))||
+          !await permitted(body,'historical-execution'))continue;
+        results.push({id:body.payload.executionId,attempt:body.payload.attempt,card:body.payload.card,
+          observedAt:body.observedAt,receiptHash:body.hash});
+      }
+      return results;
+    },
+    async historicalForExecution({cards,receiptHash,projections}){
+      requireAccess('resolve-execution',{receiptHash});
+      const {body}=await cards.read(receiptHash);
+      validateEnvelope(body);
+      if(body.type!=='cards.evr'||body.hash!==receiptHash||!same(body.scope,scope)||
+        !await permitted(body,'historical-execution'))throw new Error('Execution receipt unavailable');
+      const replay=await adapter.historical(body.payload.contextHash,projections);
+      return {...replay,execution:{id:body.payload.executionId,attempt:body.payload.attempt,
+        card:body.payload.card,receiptHash}};
+    },
+    async historicalForGit({cards,selector,commit,metadataTag,projections}){
+      const byCommit=typeof commit==='string'&&/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(commit);
+      const byTag=typeof metadataTag==='string'&&/^refs\/tags\/orbit-ucs\/[a-f0-9]{64}\/[1-9]\d*$/.test(metadataTag);
+      if(byCommit===byTag||(byCommit&&metadataTag!==undefined)||(byTag&&commit!==undefined))
+        throw new Error('Expected one exact Git reference');
+      requireAccess('resolve-git',{selector,commit,metadataTag});
+      const matches=cards.rebuild(selector).filter(row=>row.type==='cards.evr'&&
+        (byCommit?row.commit===commit:row.tag===metadataTag));
+      if(matches.length!==1)throw new Error('Git execution unavailable or ambiguous');
+      return adapter.historicalForExecution({cards,receiptHash:matches[0].receipt,projections});
+    },
     async historical(manifestHash,projections){
       if(!sha.test(manifestHash))throw new Error('Invalid historical receipt');
       requireAccess('replay',{manifestHash});
@@ -157,6 +198,7 @@ export function contextCapabilities({pool,scope,definitions=[],authorize}){
       return {mode:'historical',manifest,manifestHash,projection};
     }
   };
+  return adapter;
 }
 
 /** Plan a content restoration using same-scope verified snapshots from Cards JSON.

@@ -48,19 +48,20 @@
   "verification": [
     {
       "mode": "cli",
-      "title": "T02 · Operação com contexto desligado",
-      "location": "node --test --test-concurrency=1 tools/orbit/historical-context.test.mjs",
+      "title": "T02 · Iniciar Gastro com contexto desligado",
+      "location": "node --test tools/orbit/context-disabled-product.test.mjs",
       "preconditions": [
         "Checkout DEV, Git, Node 22 e dependências locais do Forge.",
         "Definir ORBIT_TEST_PG16_BIN para o diretório contendo initdb, pg_ctl e postgres do PostgreSQL 16 de ensaio. O teste cria banco e Git privados e descartáveis."
       ],
       "steps": [
-        "Executar o comando a partir da raiz.",
-        "Conferir no primeiro teste o INSERT no inventário, a ausência das tabelas da capacidade e o Git vazio antes da ativação."
+        "Executar com PostgreSQL 16 nativo de ensaio. O teste inicia a API em loopback com banco isolado e conta ROOT sintética.",
+        "Conferir health 200, login 201, Grupos 200 e recusa de IA 409. As chaves contextSchema e projectionPaths devem ser false.",
+        "Para verificar operações de domínio e composição da navegação sem IA, executar os três testes Gastro listados na evidência a partir de products/gastro-oceanica/app/apps/api com ORBIT_TEST_PG_BINDIR."
       ],
-      "expected": "Operação com contexto desligado",
-      "observed": "O PostgreSQL aceitou a operação e o Git ficou sem projeção. A execução integral de um produto sem IA permanece pendente.",
-      "status": "blocked",
+      "expected": "Gastro atende operações autenticadas e consultas ao PostgreSQL sem capacidade, schema ou artefatos de contexto.",
+      "observed": "A API real respondeu a saúde, login e Grupos, recusou IA e manteve ausentes o schema UCS e as projeções. Dez casos de política, navegação e domínio passaram.",
+      "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G15_EVIDENCE.json",
       "criteria": [
         "T02"
@@ -119,7 +120,7 @@
         "No primeiro teste, conferir selectiveInvalidations, historical, current, independentPreserved e revocation no diagnóstico."
       ],
       "expected": "Invalidar dependências e recuperar manifesto histórico",
-      "observed": "Duas derivações invalidadas. Registro independente preservado. O valor vigente passou a 6 e o manifesto histórico recuperou 5. Desativação e revogação bloquearam replay.",
+      "observed": "Duas derivações invalidadas. Registro independente preservado. O valor vigente passou a 6 e o manifesto histórico recuperou 5. Desativação e revogação bloquearam replay. A busca pelo Card, execução e intervalo localizou o EVR, e sua tag permitiu reconstruir a composição original.",
       "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G15_EVIDENCE.json",
       "criteria": [
@@ -132,5 +133,83 @@
     "O adaptador está disponível para composição pelo host. Faltam montagem operacional, status visual, interface de restauração, consulta por Card, execução ou referências de release e aplicação da retenção nos destinos. A restauração de conteúdo foi provada em fixture com grafo e controle monotônico.",
     "A recuperação histórica parte do hash do manifesto efetivamente entregue. O adaptador não opera rollback de código ou release. As rotas atuais precisam adotar as guardas de leitura/publicação e o port de edição deve gravar o recibo e a revisão juntos.",
     "P06/R10 segue parcial. A prova de P03 com provedor real permanece pendente. Nenhum provedor foi acionado nesta etapa."
-  ]
+  ],
+  "previous_evidence": {
+    "commit": "c9b52a39d83b14f052c7a24f70cbced92eb575c4",
+    "sha256": "03c9e25b7ddee072a69b5f6636a5ae305fb9da99516b578b270b783ec87aec1b"
+  },
+  "retry": {
+    "base": "c9b52a39d83b14f052c7a24f70cbced92eb575c4",
+    "input_fingerprint": "bdc13692608e6903c119dbf6f623084c8cd7f84ffb3cb668c382bb9ce33849b8",
+    "inputs": {
+      "tools/orbit/historical-context.mjs": "52f6ecffe717fcb89a9dcbab10a4ab95763c4172fdcf5914b5338eee3cce4b79",
+      "tools/orbit/historical-context.test.mjs": "8834fa268f57db982339fa9f2741f9fd4bedb09c2b73ac1f8a83afa64148c7ab",
+      "tools/orbit/context-disabled-product.test.mjs": "ea568582a4561f052a0fbc174e8d4a77973c3f440e4d303bc16b717ae38bb5ea",
+      "tools/orbit/historical-context.sql": "1610456c62a24a0942b3f195e639667f4df89ceb943e9b4fa40539049131f605",
+      "tools/orbit/ucs-ledger.mjs": "e58cc0dc55114d27f77e709375bbe4cab0bd30de330d25eeef1150d567446700",
+      "docs/acceleration/ucs.md": "ab1efa9c0600ae55ea23b1b970fe583d5755235728adf3c52f6af3a3614498d5"
+    },
+    "checks": [
+      {
+        "command": "node --test tools/orbit/context-disabled-product.test.mjs",
+        "passed": 1,
+        "failed": 0,
+        "measurement": "wall=7.18 rss_kb=200172",
+        "log_sha256": "423c7c2c3783617c493fd19f0d98353d5f2b9a7ff69951e13324e3e945ca34b1",
+        "diagnostics": [
+          {
+            "health": 200,
+            "login": 201,
+            "groups": 200,
+            "ai": 409,
+            "contextSchema": false,
+            "projectionPaths": false,
+            "isolatedPostgres": true
+          }
+        ]
+      },
+      {
+        "command": "tsx --test --test-concurrency=1 src/gastro-ai-policy.spec.ts src/gastro-clinic.postgres.spec.ts src/gastro-clinic-sidebar.spec.ts",
+        "passed": 10,
+        "failed": 0,
+        "measurement": "wall=7.85 rss_kb=178128",
+        "log_sha256": "74b7fe14bc7ee3fccad1639bb50d5c8756f878ceeb0838f29f37f03e1d1b18eb",
+        "diagnostics": []
+      },
+      {
+        "command": "node --test --test-concurrency=1 tools/orbit/{historical-context,ucs.postgres}.test.mjs",
+        "passed": 5,
+        "failed": 0,
+        "measurement": "wall=8.25 rss_kb=121880",
+        "log_sha256": "5006ea5ea840737ad79cb45de10ce72a385ce1dd08e0c23c2154da476ab5c1ca",
+        "diagnostics": [
+          {
+            "mode": "historical",
+            "selectiveInvalidations": 2,
+            "independentPreserved": true,
+            "dryRunWrites": 0,
+            "replayedBackfill": true,
+            "current": 6,
+            "historical": 5,
+            "revocation": true,
+            "sourcePreserved": true,
+            "recoveredByExecution": true,
+            "tags": "6"
+          },
+          {
+            "revision": 3,
+            "from": 1,
+            "retained": 3,
+            "cas": true
+          }
+        ]
+      }
+    ],
+    "limits": [
+      "A composição de Gastro foi verificada por API, PostgreSQL e testes de política/navegação. A interação em navegador não foi executada.",
+      "A administração e o histórico visual de Cards no Workspace pertencem à integração de interface G30. As operações de ativação, status, replay e restauração de conteúdo de G15 têm prova pelo adaptador em DEV. Os hosts devem ligar suas autorizações, seus ports transacionais e a política de retenção a essa interface. A conciliação dos destinos OKE/KR é vinculada a G23.",
+      "O adaptador compara links Git exatos. O host resolve o commit de release aprovado através do fluxo Git vigente. Nenhuma implantação real foi acionada.",
+      "P06/R10 segue parcial. P03 com provedor real segue pendente."
+    ]
+  }
 }

@@ -1,23 +1,24 @@
 # G15 — Como testar ou checar
-Estado declarado: parcial
+Estado declarado: validado
 Relatório: Data Doc/GOAL_003_CONSOLIDADO/G15_RELATORIO.md
 Não confundir instruções de teste com execução observada. Usar apenas ambiente/escopo autorizado.
 
-## 1. T02 · Operação com contexto desligado
+## 1. T02 · Iniciar Gastro com contexto desligado
 - Modo: cli
-- Local/comando/rota: node --test --test-concurrency=1 tools/orbit/historical-context.test.mjs
+- Local/comando/rota: node --test tools/orbit/context-disabled-product.test.mjs
 - Critérios: T02
 - Pré-condições:
   - Checkout DEV, Git, Node 22 e dependências locais do Forge.
   - Definir ORBIT_TEST_PG16_BIN para o diretório contendo initdb, pg_ctl e postgres do PostgreSQL 16 de ensaio. O teste cria banco e Git privados e descartáveis.
 
 Passos:
-1. Executar o comando a partir da raiz.
-2. Conferir no primeiro teste o INSERT no inventário, a ausência das tabelas da capacidade e o Git vazio antes da ativação.
+1. Executar com PostgreSQL 16 nativo de ensaio. O teste inicia a API em loopback com banco isolado e conta ROOT sintética.
+2. Conferir health 200, login 201, Grupos 200 e recusa de IA 409. As chaves contextSchema e projectionPaths devem ser false.
+3. Para verificar operações de domínio e composição da navegação sem IA, executar os três testes Gastro listados na evidência a partir de products/gastro-oceanica/app/apps/api com ORBIT_TEST_PG_BINDIR.
 
-**Esperado:** Operação com contexto desligado
-**Observado:** O PostgreSQL aceitou a operação e o Git ficou sem projeção. A execução integral de um produto sem IA permanece pendente.
-**Estado:** blocked
+**Esperado:** Gastro atende operações autenticadas e consultas ao PostgreSQL sem capacidade, schema ou artefatos de contexto.
+**Observado:** A API real respondeu a saúde, login e Grupos, recusou IA e manteve ausentes o schema UCS e as projeções. Dez casos de política, navegação e domínio passaram.
+**Estado:** pass
 **Evidência:** Data Doc/GOAL_003_CONSOLIDADO/G15_EVIDENCE.json
 
 ## 2. T13 · Restaurar conteúdo com histórico e impacto
@@ -67,10 +68,6 @@ Passos:
 2. No primeiro teste, conferir selectiveInvalidations, historical, current, independentPreserved e revocation no diagnóstico.
 
 **Esperado:** Invalidar dependências e recuperar manifesto histórico
-**Observado:** Duas derivações invalidadas. Registro independente preservado. O valor vigente passou a 6 e o manifesto histórico recuperou 5. Desativação e revogação bloquearam replay.
+**Observado:** Duas derivações invalidadas. Registro independente preservado. O valor vigente passou a 6 e o manifesto histórico recuperou 5. Desativação e revogação bloquearam replay. A busca pelo Card, execução e intervalo localizou o EVR, e sua tag permitiu reconstruir a composição original.
 **Estado:** pass
 **Evidência:** Data Doc/GOAL_003_CONSOLIDADO/G15_EVIDENCE.json
-
-## Bloqueios / como retomar
-- O T02 exige prova em um produto completo com a capacidade desativada. O laboratório provou apenas PostgreSQL operacional e zero projeções antes do opt-in. — escopo T02; retomar quando demonstrar um produto completo sem contexto em DEV isolado. Evidência: Data Doc/GOAL_003_CONSOLIDADO/G15_EVIDENCE.json
-- O adaptador está disponível para composição pelo host. Faltam montagem operacional, status visual, interface de restauração, consulta por Card, execução ou referências de release e aplicação da retenção nos destinos. A restauração de conteúdo foi provada em fixture com grafo e controle monotônico. — escopo Montagem e interface; retomar quando host autorizado expõe a capacidade e confirma o fluxo com dados de ensaio. Evidência: Data Doc/GOAL_003_CONSOLIDADO/G15_EVIDENCE.json

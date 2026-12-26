@@ -4,13 +4,16 @@ import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {install} from './ucs-fixture.mjs';
-import {contextScope as scope,exampleMetadata} from './ucs-examples.mjs';
+import {contextScope,exampleMetadata} from './ucs-examples.mjs';
 import {contextCapabilities} from './historical-context.mjs';
 import {drainOne} from './ucs-ledger.mjs';
 import {digest,envelope} from './ucs-contract.mjs';
 
+const scope={...contextScope,projectId:'00000000-0000-4000-8000-000000000002',
+  repositoryId:'00000000-0000-4000-8000-000000000003'};
+
 test('T02/T17/T19 opt in late, invalidate exact dependencies and replay pinned Git content', {timeout:90000}, async t=>{
-  const {pool,git,projections}=await install(t);
+  const {pool,dir,git,projections}=await install(t);
   await pool.query('CREATE TABLE inventory(id text PRIMARY KEY,qty int,private_note text)');
   await pool.query("INSERT INTO inventory VALUES ('part',5,'private marker')");
   assert.equal(git('rev-list','--all','--count'),'0');
@@ -42,9 +45,9 @@ test('T02/T17/T19 opt in late, invalidate exact dependencies and replay pinned G
   assert.equal(preview.receipts[0].hash,first.hash);
   assert.equal((await adapters.backfill('inventory',selected,read,options)).receipts[0].replayed,true);
   const pin={id:first.id,version:first.version,hash:first.hash};
-  const decision=envelope(exampleMetadata({id:'stock-decision',dependencies:[pin]}),'decision',
+  const decision=envelope(exampleMetadata({id:'stock-decision',scope,dependencies:[pin]}),'decision',
     {question:'Availability?',resolution:'Stock is sufficient.'});
-  const unaffected=envelope(exampleMetadata({id:'independent'}),'decision',{question:'Other?',resolution:'Independent.'});
+  const unaffected=envelope(exampleMetadata({id:'independent',scope}),'decision',{question:'Other?',resolution:'Independent.'});
   const {recordChange}=await import('./ucs-ledger.mjs');
   for(const item of [decision,unaffected])await recordChange(pool,{eventId:item.id,item,expectedVersion:0,authorize:()=>true});
   const drain=async()=>{
@@ -69,6 +72,31 @@ test('T02/T17/T19 opt in late, invalidate exact dependencies and replay pinned G
   assert.match(JSON.stringify(current.projection),/"quantity":6/);
   const historical=await adapters.historical(delivery.manifestHash,projections);
   assert.deepEqual(historical.projection,delivery.projection);
+  const {cardsJson,cardsJsonDDL}=await import('./cards-json.mjs');
+  await pool.query(cardsJsonDDL);
+  const card={id:'00000000-0000-4000-8000-000000000001',version:1};
+  await pool.query('INSERT INTO cards(id,title,description) VALUES($1,$2,$3)',[card.id,'Fixture','Fixture']);
+  const cards=cardsJson({pool,scope,root:dir,enabled:true,authorize:()=>true});
+  const metadata=exampleMetadata();
+  const {body:snapshot}=await cards.snapshot({card,metadata});
+  const baseline=git('rev-list','--all','--max-count=1');
+  const executionId='00000000-0000-4000-8000-000000000004';
+  const {body:evr}=await cards.execution({card,executionId,attempt:1,baseline,
+    tree:git('rev-parse',baseline+'^{tree}'),status:'completed',snapshotHash:snapshot.hash,
+    contextHash:delivery.manifestHash,detail:{context:delivery.manifest},ndjson:'',metadata});
+  const [found]=await adapters.findExecutions({cards,cardId:card.id,executionId,
+    from:'2025-01-01T00:00:00.000Z',to:'2028-01-01T00:00:00.000Z'});
+  assert.equal(found.receiptHash,evr.hash);
+  assert.deepEqual(await adapters.findExecutions({cards,cardId:card.id,to:'2025-01-01T00:00:00.000Z'}),[]);
+  const byExecution=await adapters.historicalForExecution({cards,receiptHash:found.receiptHash,projections});
+  assert.equal(byExecution.execution.id,executionId);
+  assert.deepEqual(byExecution.projection,delivery.projection);
+  await drain();
+  git('update-ref','refs/heads/fixture',baseline);
+  const selector={metadataRepository:dir,ref:'refs/heads/fixture',cardId:card.id};
+  const tag=cards.rebuild(selector).find(row=>row.receipt===evr.hash).tag;
+  const byGit=await adapters.historicalForGit({cards,selector,metadataTag:tag,projections});
+  assert.deepEqual(byGit.projection,delivery.projection);
   denied=true;
   await assert.rejects(adapters.historical(delivery.manifestHash,projections),/revoked/);
   denied=false;
@@ -76,7 +104,7 @@ test('T02/T17/T19 opt in late, invalidate exact dependencies and replay pinned G
   await assert.rejects(adapters.historical(delivery.manifestHash,projections),/revoked/);
   assert.deepEqual((await pool.query('SELECT qty,private_note FROM inventory')).rows,[{qty:6,private_note:'private marker'}]);
   t.diagnostic(JSON.stringify({mode:historical.mode,selectiveInvalidations:2,independentPreserved:true,dryRunWrites:0,
-    replayedBackfill:true,current:6,historical:5,revocation:true,sourcePreserved:true,tags:git('rev-list','--all','--count')}));
+    replayedBackfill:true,current:6,historical:5,revocation:true,sourcePreserved:true,recoveredByExecution:true,tags:git('rev-list','--all','--count')}));
 });
 
 test('T13 restores old Card content as a new revision and keeps its impact preview', {timeout:90000}, async t=>{
