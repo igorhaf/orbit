@@ -77,12 +77,13 @@
         "Checkout DEV com Node 22, Git e acesso a loopback. Executar em série. O ensaio usa processos, SQLite e credenciais sintéticas descartáveis."
       ],
       "steps": [
-        "Executar na raiz do monorepo. Conferir os quatro casos no TAP, as capacidades declaradas e a separação entre APIs e CLI.",
+        "Executar na raiz do monorepo. Conferir os cinco casos no TAP, as capacidades declaradas e a separação entre APIs e CLI.",
         "Conferir biosRedacted e a autenticação filtrada da BIOS de laboratório exercitada no teste.",
-        "Em homologação autorizada, provisionar uma conexão de teste por método oficial. Usar o probe de metadados e verificar acesso, validade, cancelamento e classificação de falhas antes de registrar evidência real."
+        "Em homologação autorizada, provisionar uma conexão de teste por método oficial. Usar o probe de metadados e verificar acesso, validade, cancelamento e classificação de falhas antes de registrar evidência real.",
+        "Com o grant privado provisionado conforme o manual e autorização do operador, executar node tools/orbit/acm-verify.mjs --grant /caminho/privado/t22-grant.json e conferir accountAccess. Esse comando mede autenticação e acesso ao modelo."
       ],
       "expected": "Conexão real autorizada e adapters locais com saúde, cancelamento, autenticação e metadados comprovados.",
-      "observed": "Protocolos, saúde sintética, cancelamento, storage, cofre e saída da BIOS passaram. O Codex instalado reportou 0.180.0 em --version. A autenticação real e Claude Code instalado não foram verificados.",
+      "observed": "Protocolos, saúde sintética, cancelamento, storage, cofre e saída da BIOS passaram. O Codex instalado reportou 0.180.0 em --version. A autenticação real e Claude Code instalado não foram verificados. O novo comando foi exercitado com transporte simulado e comprovou um único GET, recusa de grant vencido e recibo sem credencial.",
       "status": "blocked",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json",
       "criteria": [
@@ -114,5 +115,24 @@
     "O candidato usa os contratos do ACM e a saída observacional existente da BIOS. A montagem do executor CLI de produção, a administração visual de conexões e a ativação no CONTROL PROD continuam pendentes.",
     "Codex App Server permanece sob o contrato existente. O módulo novo usa Codex CLI e Claude Code por port verificado. A existência de documentação oficial não atesta modelos ou modalidades disponíveis em uma conta.",
     "P06/R10 permanece parcial. O erro assistido de P03 não foi convertido em prova operacional."
-  ]
+  ],
+  "retry": {
+    "base": "5faee9da6c881f2b024da82038bb4b5d9ab336f5",
+    "prior_evidence_sha256": "6e6a850025f286828f72911eb7655027b469555e08d772f713011ce29a78205e",
+    "inputs": {
+      "tools/orbit/acm-verify.mjs": "2fce77d2aea61d4dbbfadf9eca81a08659606c006f7548eecf68c78d3e939ffc",
+      "tools/orbit/acm-credentials.mjs": "5c0c72fe2a644e50e4712dba0589c554b602c9c13b915233dd351abe310f17f1",
+      "tools/orbit/acm.test.mjs": "aaf3754f59c41991e46076cd0e4b6551ebcfa2907752ba7212871aecc78f422e"
+    },
+    "input_fingerprint": "09fccd6a00fe778f801a155e12e2c33a0e141a4687a8d2b2e769f75094f81199",
+    "checks": [
+      {
+        "command": "node --test --test-concurrency=1 tools/orbit/acm.test.mjs",
+        "passed": 5,
+        "failed": 0,
+        "measurement": "wall=1.27 rss_kb=97484",
+        "stdout_sha256": "f8c974db330ddf481ce23ec9c79c5ac53f763ae67d35e5892b9d31931e5d61b8"
+      }
+    ]
+  }
 }

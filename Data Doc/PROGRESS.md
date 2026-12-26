@@ -2805,3 +2805,8 @@ T20 e T21 passaram em DEV. A mudança de modelo preservou uma única instância 
 ## G18 · ACM e PDP parciais
 
 T28 passou em laboratório e a BIOS exibiu metadados filtrados. T22 permanece bloqueado para a conexão real autorizada. [Relatório](GOAL_003_CONSOLIDADO/G18_RELATORIO.md) · [Checkpoint](GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json).
+
+
+## G18 · Preparação da prova real
+
+O comando de verificação T22 limita o transporte à leitura de metadados e gera recibo sanitizado. Cinco testes passaram em laboratório. [Roteiro](GOAL_003_CONSOLIDADO/G18_COMO_TESTAR.md).

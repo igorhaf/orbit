@@ -209,3 +209,31 @@ test('connection generations persist and revocation fences stale managers',async
   assert.throws(()=>second.configure(operator,{...cfg('openai-api'),expectedVersion:1}),/stale-connection/);
   assert.throws(()=>second.start(operator,req('openai','usage'),()=>{}),/revoked/);
 });
+
+test('T22 verification entry point uses only a scoped GET and emits sanitized evidence',async t=>{
+  const {verifyConnection}=await import('./acm-verify.mjs');
+  const directory=await mkdtemp(join(tmpdir(),'orbit-acm-probe-'));
+  t.after(()=>rm(directory,{recursive:true,force:true}));
+  const file=join(directory,'grant.json');
+  const grant={provider:'openai',model:'synthetic-model',reference:'test-account',credentialDirectory:directory,
+    releaseOfAuthorization:'b'.repeat(64),workspaceId:'group',actorId:'actor',
+    expiresAt:new Date(Date.now()+60000).toISOString()};
+  await writeFile(join(directory,'test-account'),secret,{mode:0o400});
+  await writeFile(file,JSON.stringify(grant),{mode:0o600});
+  let calls=0;
+  const transport=async(url,input)=>{
+    calls++;
+    assert.equal(url,'https://api.openai.com/v1/models/synthetic-model');
+    assert.equal(input.method,'GET');
+    assert.equal(input.redirect,'error');
+    assert.equal(input.headers.authorization,'Bearer '+secret);
+    return Response.json({id:'synthetic-model',irrelevant:secret});
+  };
+  const result=await verifyConnection(file,{transport});
+  assert.equal(calls,1);
+  assert.equal(result.accountAccess,'observed');
+  assert.doesNotMatch(JSON.stringify(result),/fixture-only-marker|test-account|credentialDirectory|actor/);
+  await writeFile(file,JSON.stringify({...grant,expiresAt:'2025-01-01T00:00:00Z'}));
+  await assert.rejects(verifyConnection(file,{transport}),/invalid-verification-grant/);
+  assert.equal(calls,1);
+});

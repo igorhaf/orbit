@@ -12,3 +12,8 @@ O T28 passou em laboratório. O teste confirmou as recusas antes do cofre ou tra
 - P06/R10 permanece parcial. O erro assistido de P03 não foi convertido em prova operacional.
 
 [Checkpoint](G18_CHECKPOINT.json) · [Roteiro](G18_COMO_TESTAR.md) · [Evidências](G18_EVIDENCE.json).
+
+
+## Preparação da prova autenticada
+
+O comando `node tools/orbit/acm-verify.mjs --grant /caminho/privado/t22-grant.json` consulta somente os metadados do modelo em uma conta de teste com autorização prévia. A checagem de escopo, a recusa de configuração vencida e a redação do recibo passaram com transporte simulado. T22 permanece bloqueado enquanto a conexão isolada e a autorização estiverem pendentes.

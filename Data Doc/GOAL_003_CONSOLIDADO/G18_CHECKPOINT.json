@@ -10,7 +10,7 @@
   "baseline": [
     {
       "repository": "orbit",
-      "commit": "c2db5ca3e730c1efe5eceea58fd68f14f0b88f15",
+      "commit": "5faee9da6c881f2b024da82038bb4b5d9ab336f5",
       "environment": "DEV isolado"
     }
   ],
@@ -29,7 +29,7 @@
       "id": "T22",
       "status": "blocked",
       "type": "fixture",
-      "reason": "Protocolos, saúde sintética, cancelamento, storage, cofre e saída da BIOS passaram. O Codex instalado reportou 0.180.0 em --version. A autenticação real e Claude Code instalado não foram verificados.",
+      "reason": "Protocolos, saúde sintética, cancelamento, storage, cofre e saída da BIOS passaram. O Codex instalado reportou 0.180.0 em --version. A autenticação real e Claude Code instalado não foram verificados. O novo comando foi exercitado com transporte simulado e comprovou um único GET, recusa de grant vencido e recibo sem credencial.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json"
     },
     {
@@ -41,19 +41,20 @@
     }
   ],
   "files": [
-    "tools/orbit/acm.mjs",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_RELATORIO.md",
+    "Data Doc/PROGRESS.md",
+    "docs/acceleration/control.md",
     "tools/orbit/acm-adapters.mjs",
     "tools/orbit/acm-credentials.mjs",
     "tools/orbit/acm-store.mjs",
-    "tools/orbit/acm.test.mjs",
-    "docs/acceleration/control.md",
-    "Data Doc/PROGRESS.md",
-    "Data Doc/COVERAGE_REPORT.md",
-    "Data Doc/GOAL_003_CONSOLIDADO/G18_RELATORIO.md",
-    "Data Doc/GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G18_COMO_TESTAR.md",
-    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json"
+    "tools/orbit/acm-verify.mjs",
+    "tools/orbit/acm.mjs",
+    "tools/orbit/acm.test.mjs"
   ],
   "blockers": [
     {
@@ -72,7 +73,7 @@
     }
   ],
   "next": "G19",
-  "input_fingerprint": "5d9db280aff319a7982333580a6281b43498eb016fd61e61fdc19ac54f7cdf54",
+  "input_fingerprint": "09fccd6a00fe778f801a155e12e2c33a0e141a4687a8d2b2e769f75094f81199",
   "reused_from": [
     "Data Doc/GOAL_003_CONSOLIDADO/G11_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
@@ -90,12 +91,13 @@
         "Checkout DEV com Node 22, Git e acesso a loopback. Executar em série. O ensaio usa processos, SQLite e credenciais sintéticas descartáveis."
       ],
       "steps": [
-        "Executar na raiz do monorepo. Conferir os quatro casos no TAP, as capacidades declaradas e a separação entre APIs e CLI.",
+        "Executar na raiz do monorepo. Conferir os cinco casos no TAP, as capacidades declaradas e a separação entre APIs e CLI.",
         "Conferir biosRedacted e a autenticação filtrada da BIOS de laboratório exercitada no teste.",
-        "Em homologação autorizada, provisionar uma conexão de teste por método oficial. Usar o probe de metadados e verificar acesso, validade, cancelamento e classificação de falhas antes de registrar evidência real."
+        "Em homologação autorizada, provisionar uma conexão de teste por método oficial. Usar o probe de metadados e verificar acesso, validade, cancelamento e classificação de falhas antes de registrar evidência real.",
+        "Com o grant privado provisionado conforme o manual e autorização do operador, executar node tools/orbit/acm-verify.mjs --grant /caminho/privado/t22-grant.json e conferir accountAccess. Esse comando mede autenticação e acesso ao modelo."
       ],
       "expected": "Conexão real autorizada e adapters locais com saúde, cancelamento, autenticação e metadados comprovados.",
-      "observed": "Protocolos, saúde sintética, cancelamento, storage, cofre e saída da BIOS passaram. O Codex instalado reportou 0.180.0 em --version. A autenticação real e Claude Code instalado não foram verificados.",
+      "observed": "Protocolos, saúde sintética, cancelamento, storage, cofre e saída da BIOS passaram. O Codex instalado reportou 0.180.0 em --version. A autenticação real e Claude Code instalado não foram verificados. O novo comando foi exercitado com transporte simulado e comprovou um único GET, recusa de grant vencido e recibo sem credencial.",
       "status": "blocked",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json",
       "criteria": [
@@ -123,8 +125,8 @@
     }
   ],
   "branch_release": {
-    "branch": "feature/G18",
-    "base": "c2db5ca3e730c1efe5eceea58fd68f14f0b88f15",
+    "branch": "feature/G18-prova",
+    "base": "5faee9da6c881f2b024da82038bb4b5d9ab336f5",
     "release": null,
     "note": "Candidato DEV. O commit do checkpoint identifica a publicação."
   }

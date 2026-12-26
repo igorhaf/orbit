@@ -19,7 +19,10 @@ export function serviceCredentialVault({directory,bindings,authorize}){
   return {
     async resolve(request){
       const entry=table.get(request.reference);
-      if(request.mode!=='prod'||!entry||request.signal.aborted||entry.provider!==request.provider||
+      const isolatedProbe=request.mode==='isolated-probe'&&request.operation==='probe'&&
+        entry?.testOnly===true&&entry.billing==='usage'&&entry.scope?.runtimeId==='acm-test';
+      const production=request.mode==='prod'&&entry?.testOnly!==true;
+      if((!production&&!isolatedProbe)||!entry||request.signal.aborted||entry.provider!==request.provider||
         entry.billing!==request.billing||entry.version!==request.version||
         !['runtimeId','productId','projectId','workspaceId','actorId'].every(key=>entry.scope[key]&&entry.scope[key]===request.scope[key])||
         authorize(request)!==true)throw new ProviderFault('denied');
