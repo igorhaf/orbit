@@ -88466,3 +88466,9 @@ Até segunda ordem o operador dispensou a homologação em provedores reais e as
 T31, T33, T34 e T48 passaram no host DEV isolado. O registro arquitetural alimentou quinze recortes e manteve as visões anteriores. O painel revelou o escopo da medição síncrona e a ausência de fatos para os demais modelos e endpoints. O teste acompanhou a execução em curso, recuperou o trecho posterior ao cursor original, verificou a sequência e percorreu os dois recibos de conciliação do GRG.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G29_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G29_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G29_EVIDENCE.json)
+
+## G30 · WCX · Card canônico e perspectivas
+
+U01, U08, U10, U11 e U14 passaram. A matriz executou 36 testes em série, em uma CPU, com PostgreSQL 16 privado e leitura HTTP local. Foram conferidos o legado, o conflito de edição, o diff de Git, os recibos de contexto e a revogação de acesso.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G30_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G30_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G30_EVIDENCE.json)

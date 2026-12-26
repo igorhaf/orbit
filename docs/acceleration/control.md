@@ -148,3 +148,7 @@ O host de ensaio monta o Portal de Conhecimento em /workspace/conhecimento. As p
 ## G29 · OAM · Monitor, console de execuções, GRG e diagramas
 
 O host autenticado de ensaio expõe o Monitor de execuções em /workspace/arquitetura/monitor. Utilize um único ensaio por vez e os controles de reprodução para rever recibos. A página de leitura autoriza mapa, console e ações separadamente. O Workspace continua lendo fatos, enquanto a autoridade de execução pertence ao host. Consulte G29 para os limites do ensaio, da observação e da exportação.
+
+## G30 · WCX · Card canônico e perspectivas
+
+O host de ensaio usa os gatilhos de revisão Base e o store de facetas da projeção do Forge, conferido contra a fonte em packages/orbit-core. Para verificar o delta use os comandos e os hashes do G30. Em alterações das facetas, incluir a jornada e a preservação de Cards JSON. Roteiro em Data Doc/GOAL_003_CONSOLIDADO/G30_COMO_TESTAR.md.

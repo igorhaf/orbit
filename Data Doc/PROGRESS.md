@@ -2892,3 +2892,9 @@ Até segunda ordem o operador dispensou a homologação em provedores reais e as
 O monitor do Workspace em DEV passou a exibir recibos da jornada privada de um Card. A captura correlacionou 21 eventos e mostrou a versão e as provas da reconciliação com cinco revalidações e dois reaproveitamentos por decisão. O console tem reprodução somente leitura, retomada de leitura por cursor, mapas e exportação por sessão.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G29_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G29_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G29_EVIDENCE.json)
+
+## G30 · WCX · Card canônico e perspectivas
+
+O Workspace DEV oferece criação rápida e edição por quatro perspectivas do mesmo Card. A aprovação acompanha a versão da demanda, as facetas, as dependências e a política do quadro. Uma alteração técnica invalida a evidência vigente da jornada.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G30_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G30_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G30_EVIDENCE.json)

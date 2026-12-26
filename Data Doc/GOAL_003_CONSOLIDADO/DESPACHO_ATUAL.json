@@ -1,20 +1,18 @@
 {
   "revision": "goal003-consolidado-1",
-  "status": "aguardando_autorizacao",
-  "goal": "G30",
-  "title": "WCX: Card canônico, auditoria de campos e perspectivas",
-  "file": "goals/GOAL_003_30_wcx_card_canonico_auditoria_de_campos_e_perspectivas.md",
-  "model": "GPT-6.2 Sol",
-  "model_id": "gpt-6.2-sol",
-  "effort": "High",
-  "speed": "Standard",
-  "contract_sha256": "204122a5138f665e13b7550affb2f20eb9c7a7327285c47d76bf3fee1957aaf0",
-  "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "3b54d755fcc0b82ad490a577602932bc86a427b156365a0ad0683ffaec966591",
-  "checkpoint_before": null,
-  "completed_goal": "G29",
-  "resume_instruction": "Operador autorizou continuidade em Sol High Standard. Validar o ticket e usar resume --confirmation continuo. Para desfazer, executar mode manual.",
-  "escalated": false,
-  "continuous": true,
-  "ticket": "de8e69f234a52d1cffacc0761a515312be7e66cbebe0a2a98753b74d8422b82a"
+  "status": "bloqueado_sem_elegivel",
+  "goal": null,
+  "completed_goal": "G30",
+  "pending": {
+    "P06": "parcial",
+    "P14": "parcial",
+    "P15": "parcial",
+    "P16": "parcial",
+    "G14": "parcial",
+    "G31": "nao_iniciado",
+    "G32": "nao_iniciado",
+    "G33": "parcial",
+    "G34": "parcial",
+    "G35": "parcial"
+  }
 }

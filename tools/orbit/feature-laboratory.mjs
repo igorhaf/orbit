@@ -70,7 +70,8 @@ export async function featureLaboratory(t,{actor='reviewer'}={}){
     const value={board:current.list_id===listId?boardId:null,project:current.ai_project_id,repository:repositoryId,acl,area:roles[name],
       feature:group[name],meaning,related:digest('rules'),validity:digest('evidence-policy'),decisions:[digest('decision')],
       paths:['src/'+roles[name]+'.mjs'],context:digest(['approved-context',meaning]),criteria:[{key:'c1',required:true,ref:digest([name,meaning])}]};
-    return {...value,...state.metadata.get(card.id)};
+    const facts=state.cardFacts?await state.cardFacts(db,card.id):{};
+    return {...value,...state.metadata.get(card.id),...facts};
   };
   async function processAttempt({identity,run,dispatch,grant}){
     let snapshot=await runner.read(identity.executionId);
@@ -123,6 +124,7 @@ export async function featureLaboratory(t,{actor='reviewer'}={}){
     return result;
   }
   const config={pool,actor,scope,
+    ensureReady:(db,id)=>state.ensureReady?.(db,id),
     authorize:({operation,context})=>state.allow&&(!context.card||!state.deny.has(context.card))&&
       (state.writable||['preview','history','read-card','list'].includes(operation)),
     loadCard:readCard,resolveScope:context=>state.agents?state.agents.scope(context,keyAgents):keyAgents,

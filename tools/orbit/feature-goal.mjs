@@ -9,7 +9,7 @@ const gitObject=value=>typeof value==='string'&&/^[0-9a-f]{40}(?:[0-9a-f]{24})?$
 const newest=state=>Object.values(state.runs).find(run=>run.state==='active');
 const effectKinds=['implementation','functional','compatibility'];
 
-export function featureJourneys({pool,scope,actor,authorize,loadCard,resolveScope,resolveContext,verify,clock=Date.now}){
+export function featureJourneys({pool,scope,actor,authorize,loadCard,resolveScope,resolveContext,verify,ensureReady,clock=Date.now}){
   scope=structuredClone(scope);
   check(scope.environment==='dev'&&['projectId','runtimeId','workspaceId','repositoryId','boardId','acl'].every(k=>
     typeof scope[k]==='string'&&scope[k].length)&&pin(scope.acl)&&idPattern.test(actor)&&
@@ -116,6 +116,7 @@ export function featureJourneys({pool,scope,actor,authorize,loadCard,resolveScop
     check(Array.isArray(input.approvals)&&equal([...input.approvals].sort(),view.reviews.slice().sort())&&
       input.group===true&&input.scopeAccepted===true,'outstanding-context-review');
     approve('bind-selection',view.selection);
+    if(ensureReady)for(const card of view.selection.members)await ensureReady(db,card);
     for(const request of view.requests)if(request.mode==='human')approve('semantic-review',request);
     const id=previous?.row.id??randomUUID(),version=view.version+1;
     if(!previous)await db.query('INSERT INTO orbit_ucs.feature_goal VALUES($1,$2,$3)',[encoded,view.selection.feature,id]);
@@ -151,6 +152,7 @@ export function featureJourneys({pool,scope,actor,authorize,loadCard,resolveScop
     return serial('dispatch',input.feature,async db=>{
       const {current}=await admitted(db,input,'dispatch');
       const {manifest,latest,version}=current;
+      if(ensureReady)await ensureReady(db,input.card);
       const active=newest(latest);
       if(active){
         check(active.card===input.card&&active.actor===actor&&input.resume===active.executionId,'sequential-execution');

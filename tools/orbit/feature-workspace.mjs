@@ -77,7 +77,7 @@ async function detail(service,view,token){
 }
 
 // The ephemeral host binds a single authenticated reviewer to its own DEV database.
-export async function featurePreview({mountRelease,mountAgents,mountAtlas,mountPortal,mountMonitor}={}){
+export async function featurePreview({mountRelease,mountAgents,mountAtlas,mountPortal,mountMonitor,mountCards}={}){
   const cleanup=[];
   const close=async()=>{for(const fn of cleanup.splice(0).reverse())await fn();};
   try{
@@ -88,6 +88,7 @@ export async function featurePreview({mountRelease,mountAgents,mountAtlas,mountP
     const atlas=mountAtlas?await mountAtlas({after:fn=>cleanup.push(fn)},lab):null;
     const portal=mountPortal?await mountPortal({after:fn=>cleanup.push(fn)},lab,atlas):null;
     const monitor=mountMonitor?await mountMonitor({after:fn=>cleanup.push(fn)},lab,atlas):null;
+    const cardHost=mountCards?await mountCards(lab):null;
     const random=()=>randomBytes(32).toString('hex');
     const access=random(),token=random();
     let cookie;
@@ -101,7 +102,7 @@ export async function featurePreview({mountRelease,mountAgents,mountAtlas,mountP
       try{
         if(!origin||req.headers.host!==new URL(origin).host)return reply(403);
         if(!['GET','POST'].includes(req.method))return reply(405);
-        if(!['/workspace',featurePath].includes(req.url)&&(!agents||req.url!==agents.path)&&(!atlas||req.url!==atlas.path)&&(!portal||req.url!==portal.path)&&(!monitor||req.url!==monitor.path))return reply(404);
+        if(!['/workspace',featurePath].includes(req.url)&&(!agents||req.url!==agents.path)&&(!atlas||req.url!==atlas.path)&&(!portal||req.url!==portal.path)&&(!monitor||req.url!==monitor.path)&&(!cardHost||req.url!==cardHost.path))return reply(404);
         const post=req.method==='POST';
         let body='';
         if(post){
@@ -121,6 +122,7 @@ export async function featurePreview({mountRelease,mountAgents,mountAtlas,mountP
           return;
         }
         if(!cookie||req.headers.cookie!==cookie||post&&form.get('token')!==token)return reply(403);
+        if(cardHost&&req.url===cardHost.path)return reply(200,layout(await cardHost.render({form,post,token})));
         if(monitor&&req.url===monitor.path){
           const result=await monitor.render({form,post,token});
           if(result.stream){
@@ -180,7 +182,7 @@ export async function featurePreview({mountRelease,mountAgents,mountAtlas,mountP
                 'Aguardando homologação')+'</p></section>';
           }
         }
-        const link=(monitor?'<a href="'+monitor.path+'">Execuções</a>':'')+(portal?'<a href="'+portal.path+'">Conhecimento</a>':'')+(atlas?'<a href="'+atlas.path+'">Atlas do projeto</a>':'')+(agents?await agents.chips(input):'');
+        const link=(cardHost?'<a href="'+cardHost.path+'">Cards</a>':'')+(monitor?'<a href="'+monitor.path+'">Execuções</a>':'')+(portal?'<a href="'+portal.path+'">Conhecimento</a>':'')+(atlas?'<a href="'+atlas.path+'">Atlas do projeto</a>':'')+(agents?await agents.chips(input):'');
         return reply(200,layout(link+selectionForm(cards,input,token)+details));
       }catch(error){
         if(/forbidden|inaccessible|unauthorized/.test(error.message))return reply(403);
@@ -192,7 +194,7 @@ export async function featurePreview({mountRelease,mountAgents,mountAtlas,mountP
     await once(server,'listening');
     cleanup.push(()=>new Promise(resolve=>server.close(resolve)));
     origin='http://127.0.0.1:'+server.address().port;
-    return {origin,access,lab,close,agents,atlas,portal,monitor};
+    return {origin,access,lab,close,agents,atlas,portal,monitor,cardHost};
   }catch(error){await close();throw error;}
 }
 
