@@ -1,19 +1,20 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "G20",
-  "title": "MPR, APE, TBM e roteamento multifornecedor",
-  "file": "goals/GOAL_003_20_mpr_ape_tbm_e_roteamento_multifornecedor.md",
+  "goal": "G21",
+  "title": "EPR: dados de desempenho e atribuição de custo",
+  "file": "goals/GOAL_003_21_epr_dados_de_desempenho_e_atribuicao_de_custo.md",
   "model": "GPT-6.2 Sol",
   "model_id": "gpt-6.2-sol",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "c8455e4e63bf054fe283719e9781670c6fd02b38f07c8eb5704d8ec60f8a0e2a",
+  "contract_sha256": "fe4948b93f397f108414f62a7c7fa03d0a012d59d0c05f5172b24903f80a79bc",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "4e0d0da60584bc5f93025740c316298e5af4accde2955ec8939f5724b2450542",
+  "checkpoint_set_sha256": "021b193dab680321e77f2e03957264a358e98d5d4125c5d53a93ccf7eacb7768",
   "checkpoint_before": null,
-  "completed_goal": "G19",
-  "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
+  "completed_goal": "G20",
+  "resume_instruction": "Operador autorizou continuidade em Sol High Standard. Validar o ticket e usar resume --confirmation continuo. Para desfazer, executar mode manual.",
   "escalated": false,
-  "ticket": "ec079ce754c5efc4d967e85fa7dbf2ae8729ac949637c14aaa4141ba0dfdc059"
+  "continuous": true,
+  "ticket": "b2630095f8c5d313a49d131971d146a7c6eec5b9a27c9c213d88d0d515dce6ae"
 }

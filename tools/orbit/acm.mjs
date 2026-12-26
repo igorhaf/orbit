@@ -110,7 +110,8 @@ export function connectivityManager({mode,adapters,vault,authorize,clock=Date.no
     if(inFlight.has(row.id))deny('connection-busy');
     const controller=new AbortController(),started=clock();
     let deadline=false;
-    const timeout=setTimeout(()=>{deadline=true;controller.abort();},timeoutMs);
+    const deadlineMs=request.timeoutMs==null?timeoutMs:Math.min(request.timeoutMs,timeoutMs);
+    const timeout=setTimeout(()=>{deadline=true;controller.abort();},deadlineMs);
     const token={controller,principal,operation};
     inFlight.set(row.id,token);
     const signal=controller.signal;
@@ -231,7 +232,9 @@ export function connectivityManager({mode,adapters,vault,authorize,clock=Date.no
         input.maxOutputTokens<1||input.maxOutputTokens>16384)deny('invalid-request');
       const request={connectionId:input.connectionId,scope:scopeOf(input.scope),provider:input.provider,
         billing:input.billing,model:input.model,purpose:input.purpose,dataClass:input.dataClass,text:input.text,
-        effort:input.effort,maxOutputTokens:input.maxOutputTokens,paid:input.paid,allowNativeOutputLimit:input.allowNativeOutputLimit};
+        timeoutMs:input.timeoutMs,effort:input.effort,maxOutputTokens:input.maxOutputTokens,paid:input.paid,allowNativeOutputLimit:input.allowNativeOutputLimit};
+      if(request.timeoutMs!=null&&(!Number.isSafeInteger(request.timeoutMs)||request.timeoutMs<10))
+        deny('invalid-request');
       admitted(principal,row,request);
       return run(principal,row,'execute',request,onText);
     },

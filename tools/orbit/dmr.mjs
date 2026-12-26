@@ -142,6 +142,8 @@ export function modelRegistry({manager,db,authorize,clock=Date.now,ttlMs=3600000
   }
 
   function inspect(ctx,request){
+    if(request.scope!=null&&hash(ctx.state.scope)!==hash(Object.fromEntries(
+      Object.keys(ctx.state.scope).map(key=>[key,request.scope[key]??null]))))throw new ProviderFault('scope-denied');
     const {catalog,error,stale}=status(ctx);
     if(request.model!=null)requireFact(modelId(request.model));
     const {provider,connectionVersion,transport,billing,profile}=ctx.state;
@@ -194,9 +196,10 @@ export function modelRegistry({manager,db,authorize,clock=Date.now,ttlMs=3600000
     },
     // Re-evaluate the live binding immediately before dispatch. A catalog
     // decision is a receipt, never a bearer token or permission to execute.
-    async execute(principal,id,model,request,onText){
+    async execute(principal,id,model,request,onText,onDecision){
       const decision=registry.decide(principal,id,model,request);
       if(!decision.selected)return {decision,execution:null};
+      if(onDecision)requireFact(onDecision(structuredClone(decision))===true);
       const {provider,billing,connectionVersion}=decision.snapshot;
       const live=context(principal,id,'execute');
       if(live.state.connectionVersion!==connectionVersion)throw new ProviderFault('stale-connection');

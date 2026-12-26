@@ -78,3 +78,27 @@ O host autorizado fornece a `modelRegistry` um ACM, uma conexão SQLite privada,
 - `publish` importa uma revisão autorizada de perfil ou de preços. Use documento oficial ou contrato aprovado e registre uma referência opaca, origem, vigência e vencimento quando disponível. Use horários UTC em ms e uma única moeda por tabela. Os exemplos do laboratório são fictícios. O catálogo guarda desconhecidos como nulos. Um snapshot exato exige fonte explícita. Uma mudança de geração exige nova avaliação.
 - `decide` registra a decisão. `execute` reavalia a versão da conexão antes de entregar o pedido ao ACM e fixa a tarifa anterior ao envio. `history` consulta uma geração autorizada e a identificação da decisão. `settle` recebe uso medido, cobrança observada e quota separadamente. Informar apenas medidores disjuntos, com unidade e nome exatos. A estimativa é informativa até aplicação do orçamento pelo consumidor. Preço, janela ou capacidades obrigatórios ausentes impedem seleção.
 - O [relatório](../../Data%20Doc/GOAL_003_CONSOLIDADO/G19_RELATORIO.md) registra as origens consultadas e o limite da validação local.
+
+## Decisões MPR, APE e TBM em DEV
+
+Na raiz do monorepo rode `node tools/orbit/mpr-console.mjs --selector 50`. A saída indica preferência, origem, tetos, reservas, custo ou quota e motivo por oferta. A aplicação do console usa o MPR, o catálogo e o ACM em modo de laboratório, incluindo inferências de preparação exclusivamente sintéticas. O console calcula uma prévia. A integração do teste G16/G17 registra o envio e a passagem. Nunca informe dados, sessões ou credenciais ao laboratório.
+
+| Comando adicional após o nome do arquivo | Conferência |
+| --- | --- |
+| `--selector 1`, `--selector 50`, `--selector 100` | basic, strong e expert no catálogo do ensaio |
+| `--mode codex`, `--mode claude` | O recibo exclui as outras identidades de provedor. |
+| `--mode preferred --choice strong --selector 100` | A preferência prioriza strong quando os limites permitirem. |
+| `--mode manual --choice paid --scenario unknown-price` | A API fica sem seleção e exibe custo desconhecido. |
+| `--mode manual --choice strong --scenario effort` | O console indica esforço indisponível. |
+| `--mode off`, `--scenario quota`, `--scenario no-access`, `--scenario budget` | A rota permanece vazia e o trabalho determinístico pode prosseguir. |
+| `--json` | A saída contém o plano estruturado simulado com motivos, pesos e fontes. |
+
+### Contrato do executor
+
+O host chama `providerRouter` com escopo assinado pelo servidor, principal autenticado, `modelRegistry`, SQLite particular da autoridade, `settings`, autorização e leitor de contexto síncronos. O contrato separa a identidade da instância do agente e a conexão por tentativa. A configuração do host deve confirmar projeto, quadro, tarefa, geração, modelo, evidências, limites verificados do perfil nativo, quota, ACL, ambiente e vigência. Defina `sharedLimits` por ambiente e projeto com períodos estáveis do host junto ao orçamento obrigatório por execução. Use o mesmo livro para todos os trabalhadores sob a mesma autoridade. A fronteira de produção requer um armazenamento coordenado para todos os emissores que compartilham essas reservas.
+
+O compilador autorizado fornece blocos com texto e hash, obrigatoriedade, prioridade, indicação de diferença e identidade. O host homologa a margem por modelo. O serviço pode rejeitar qualquer passagem entre contas. O adaptador G16/G17 em `tools/orbit/mpr-checkpoint.mjs` recebe o coordenador autorizado, controle de agentes, escopo e verificação independente do pacote de retomada. Configure o provedor de autorização para validar principal, finalidade e ACL em cada operação. Use o fluxo G16 até a resolução de contexto e indique o titular do preparo quando houver concessão ativa. A primeira confirmação de efeito depende do livro independente do executor. Em caso de divergência, reconciliar comprovantes antes de liberar uma nova tentativa.
+
+- `preview(task)` monta os candidatos de uma tarefa ainda sem despacho. `run(task)` tenta prova local, revisa o cache e conduz a execução mediante reserva de orçamento e concessão do checkpoint. O host valida o texto, as evidências e o critério de saída. A fase posterior de G16 mantém sua validação e conciliação obrigatórias.
+- `explain(task)` verifica escopo e integridade do histórico. `renderPlan` e `renderTrail` produzem uma visão de operador a partir dos recibos. Nova conta, nova política ou revisão exige reautorização. O cache contém somente referências. O reaproveitamento exige verificar a atualidade da referência, ACL e prova de validação.
+- Para repetir o teste de queda use `node --test --test-concurrency=1 tools/orbit/mpr-continuity.test.mjs` com ORBIT_TEST_PG16_BIN apontando para PostgreSQL 16 isolado. O teste usa um socket privado, um diretório temporário e nenhum endereço de banco operacional. O host da fixture observa um limite temporário, confirma o efeito, reinicia o roteador e transfere um bloco. O console reconstitui tentativas e hashes. Revise as evidências em [G20](../../Data%20Doc/GOAL_003_CONSOLIDADO/G20_RELATORIO.md).

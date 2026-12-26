@@ -160,15 +160,18 @@ export function apiProviderAdapter(provider,{transport,simulated=false}={}){
 // CLI profiles are provisioned by the authorized host. The port enforces the
 // isolated process, official session store and executable identity. It returns
 // private streams, never environment data, account IDs or full transcripts.
-export function cliProviderAdapter(provider,{runProfile,version,simulated=false}={}){
+export function cliProviderAdapter(provider,{runProfile,version,simulated=false,verifiedEfforts=[]}={}){
   if(!['codex','claude'].includes(provider)||typeof runProfile!=='function'||
     typeof version!=='string'||!/^\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?$/.test(version))
     throw new Error('Verified CLI profile and version required');
   const codex=provider==='codex';
+  const enabled=new Set(verifiedEfforts);
+  if(!Array.isArray(verifiedEfforts)||verifiedEfforts.some(value=>!['low','medium','high','xhigh','max'].includes(value)))
+    throw Error('Invalid verified effort list');
   return {
     provider,simulated,transport:codex?'codex-cli':'claude-code',auth:'cli-session',billing:'subscription',
     version,capabilities:{text:'supported',streaming:'supported',cancel:'transport-only',outputLimit:'native-unverified',checkpoint:'unsupported',
-      tools:'unsupported',effort:'unsupported',cache:'unknown'},
+      tools:'unsupported',effort:enabled.size?'account-dependent':'unsupported',cache:'unknown'},
     async catalogPage({profile,signal,cursor}){
       // The verified port reads an initialized App Server or authorized client
       // observations. Never turn a metadata request into a CLI prompt.
@@ -185,11 +188,15 @@ export function cliProviderAdapter(provider,{runProfile,version,simulated=false}
       return {accountAccess:'unknown'};
     },
     async start({request,profile,signal,onText}){
-      if(request.effort)throw new ProviderFault('unsupported');
+      if(request.effort&&!enabled.has(request.effort))throw new ProviderFault('unsupported');
       const args=codex?['exec','--json','--ephemeral','--skip-git-repo-check',
         '-c','approval_policy="never"','-c','mcp_servers={}','--sandbox','read-only','--model',request.model,'-']:
         ['--print','--output-format','stream-json','--verbose','--no-session-persistence',
           '--strict-mcp-config','--mcp-config','{"mcpServers":{}}','--tools','','--model',request.model];
+      if(request.effort){
+        const config=codex?['-c','model_reasoning_effort='+JSON.stringify(request.effort)]:['--effort',request.effort];
+        args.splice(args.length-1,0,...config);
+      }
       const result=await runProfile({profile,provider,operation:'start',signal,args,input:request.text});
       if(result.billing!=='subscription')throw new ProviderFault('billing-unverified');
       let completed=false,output=false,usage=usageOf(null,null);

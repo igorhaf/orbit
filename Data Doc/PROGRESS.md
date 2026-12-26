@@ -2832,3 +2832,9 @@ Operador dispensou testes em provedores reais e provas que exigem sua intervenç
 A conexão ACM passou a alimentar um catálogo por conta e geração. A BIOS do CONTROL em DEV mostra disponibilidade, motivo de recusa, origem, vigência e tarifa. A reentrada de um alias exige reavaliação do acesso e dos preços. O recibo de cada decisão conserva o perfil e o preço. O candidato local do CONTROL está em `71f7d1e`.
 
 O operador dispensou acesso real a provedores e provas manuais. Homologação permanece pendente. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G19_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G19_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G19_EVIDENCE.json)
+
+## G20 · MPR, política e orçamento de inferência
+
+O roteador usa seleção de 1 a 100, limites por execução e escopo, preço vigente do DMR e autorização ACM. A mudança de conexão confirma efeitos e preserva o agente e a instância com G16/G17. O console DEV reproduz a decisão e as recusas em laboratório determinístico.
+
+O operador reativou o modo contínuo no checkout. Permanecem dispensados os testes externos com provedores e provas manuais que dependem de sua intervenção. Perfis e tarifas usados nas provas são sintéticos. Pendem montagem e homologação do host aprovado. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G20_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G20_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G20_EVIDENCE.json)

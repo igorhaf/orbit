@@ -1,0 +1,196 @@
+{
+  "goal": "G20",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "High",
+  "speed": "Standard",
+  "contract_sha256": "c8455e4e63bf054fe283719e9781670c6fd02b38f07c8eb5704d8ec60f8a0e2a",
+  "status": "validado",
+  "revision": "goal003-consolidado-1",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "466dfe33063012756fce007cb661697e1b93048c",
+      "environment": "feature/G20, DEV isolado com portas ACM sintéticas"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G20_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G19_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "T23",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Perfis exclusivos Codex e Claude e seleção automática funcionaram com um envio por vez. Há quatro opções sintéticas. Reuso local verificou o escopo e a evidência. Trabalho sem rota permaneceu em espera.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G20_EVIDENCE.json"
+    },
+    {
+      "id": "T25",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Esforço ausente, capacidade insuficiente, perfil sem autorização e valor API obrigatório desconhecido excluíram a ligação. Quota de assinatura foi separada da moeda.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G20_EVIDENCE.json"
+    },
+    {
+      "id": "T26",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "O seletor 1, 50 e 100 escolheu basic, strong e expert nesta ordem. A política de tarefa preservou teto e mínimos herdados. Reservas compartilhadas e tentativas impediram um novo gasto.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G20_EVIDENCE.json"
+    },
+    {
+      "id": "T27",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "O ensaio de timeout descartou texto tardio. O circuito recusou repetição. No ensaio de retomada PostgreSQL, uma instância nova conciliou o recibo já confirmado e preservou duas tentativas distintas sem repetir o efeito.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G20_EVIDENCE.json"
+    },
+    {
+      "id": "T28",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "A API paga, a conta alternativa e o contexto fora da ACL foram recusados antes da saída. A retomada autorizada utilizou um bloco obrigatório, a mesma instância e a mesma definição do agente.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G20_EVIDENCE.json"
+    }
+  ],
+  "files": [
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_RELATORIO.md",
+    "Data Doc/PROGRESS.md",
+    "docs/acceleration/control.md",
+    "tools/orbit/acm-adapters.mjs",
+    "tools/orbit/acm.mjs",
+    "tools/orbit/dmr.mjs",
+    "tools/orbit/mpr-checkpoint.mjs",
+    "tools/orbit/mpr-console.mjs",
+    "tools/orbit/mpr-continuity.test.mjs",
+    "tools/orbit/mpr-laboratory.mjs",
+    "tools/orbit/mpr-ledger.mjs",
+    "tools/orbit/mpr-policy.mjs",
+    "tools/orbit/mpr.mjs",
+    "tools/orbit/mpr.test.mjs"
+  ],
+  "blockers": [],
+  "next": "G21",
+  "input_fingerprint": "bd563d4b3fe3e2fff1f9b248e04483c3aeb915368e7800bcf59d001dcbccd450",
+  "reused_from": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G19_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json"
+  ],
+  "verification": [
+    {
+      "title": "Console · Preferência, disponibilidade e seleção manual",
+      "mode": "cli",
+      "location": "node tools/orbit/mpr-console.mjs --selector 50",
+      "preconditions": [
+        "No checkout DEV, usar Node 22.22.1 com dependências locais do Forge e SQLite. Dados do console são sintéticos."
+      ],
+      "steps": [
+        "Na raiz do monorepo, executar o comando. Trocar 50 por 1 e 100 e conferir a linha escolhida.",
+        "Repetir com --mode codex e --mode claude. Conferir os motivos de exclusão das demais rotas. Repetir com --mode off e --scenario no-access.",
+        "Conferir --mode preferred --choice strong --selector 100 e depois --mode manual --choice strong --scenario effort.",
+        "Conferir --mode manual --choice paid --scenario unknown-price e --scenario quota. Adicionar --json para inspecionar a fórmula e os motivos por candidato."
+      ],
+      "expected": "Variar o peso econômico dentro dos gates. Recusar um esforço ou custo obrigatório ausente e preservar a preferência autorizada.",
+      "observed": "Doze combinações da CLI foram processadas. Perfis exclusivos Codex e Claude e seleção automática funcionaram com um envio por vez. Há quatro opções sintéticas. Reuso local verificou o escopo e a evidência. Trabalho sem rota permaneceu em espera. O seletor 1, 50 e 100 escolheu basic, strong e expert nesta ordem. A política de tarefa preservou teto e mínimos herdados. Reservas compartilhadas e tentativas impediram um novo gasto. Esforço ausente, capacidade insuficiente, perfil sem autorização e valor API obrigatório desconhecido excluíram a ligação. Quota de assinatura foi separada da moeda.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G20_EVIDENCE.json",
+      "criteria": [
+        "T23",
+        "T25",
+        "T26",
+        "T28"
+      ]
+    },
+    {
+      "title": "Regressão de conectividade, tarifa e orçamento",
+      "mode": "fixture",
+      "location": "taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/acm.test.mjs tools/orbit/dmr.test.mjs tools/orbit/mpr.test.mjs",
+      "preconditions": [
+        "Usar Node 22 com SQLite, diretório temporário gravável, acesso a loopback e Git em DEV. O comando limita os arquivos a uma execução por vez."
+      ],
+      "steps": [
+        "Rodar o comando na raiz. Conferir as 35 aprovações. Verificar a sequência de política, decisão e conta antes de transporte.",
+        "Confirmar recebimento de dois IDs locais diferentes no cooldown, correção local antes de ampliação, bloqueios de janela, pagamento, retry e integridade após falha.",
+        "Conferir que no cenário de queda sem confirmação a nova construção do host aguarda conciliação. Em G19 o laboratório reutiliza formulários de operador temporários."
+      ],
+      "expected": "O fluxo preserva teto de contexto, validação e retry mesmo em 100. Dados inelegíveis ficam fora do conector. O laboratório testa somente perfis locais.",
+      "observed": "35 casos aprovados. A API paga, a conta alternativa e o contexto fora da ACL foram recusados antes da saída. A retomada autorizada utilizou um bloco obrigatório, a mesma instância e a mesma definição do agente. O operador dispensou acessos reais aos provedores e provas que exigem intervenção manual até nova ordem. Casos de validação local com contas, chaves, tarifas e respostas sintéticas. Sem promoção.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G20_EVIDENCE.json",
+      "criteria": [
+        "T23",
+        "T25",
+        "T26",
+        "T27",
+        "T28"
+      ]
+    },
+    {
+      "title": "Retomar após falha com G16 e G17",
+      "mode": "cli",
+      "location": "taskset undefined",
+      "preconditions": [
+        "Definir ORBIT_TEST_PG16_BIN para uma distribuição nativa PostgreSQL 16 isolada com postgres, pg_ctl e initdb. Rodar como usuário sem privilégios com diretório temporário privado."
+      ],
+      "steps": [
+        "Na raiz, rodar o comando. O teste inicializa e encerra um cluster descartável acessível por socket privado.",
+        "Conferir a falha simulada de limite na segunda conexão, a interrupção após a confirmação do efeito e o pacote de continuação entregue à terceira.",
+        "No diagnóstico conferir attempts=2, handoff=1, samePrincipal=true, sameInstance=true, authorizedBlocks=1, replayed=0. Confirmar ausência do bloco opcional no segundo envio."
+      ],
+      "expected": "Conciliar os efeitos do checkpoint antes de transferir e reautorizar o pacote sob a mesma identidade.",
+      "observed": "Caso integrado passou em PostgreSQL 16.2. O ensaio de timeout descartou texto tardio. O circuito recusou repetição. No ensaio de retomada PostgreSQL, uma instância nova conciliou o recibo já confirmado e preservou duas tentativas distintas sem repetir o efeito. O operador dispensou acessos reais aos provedores e provas que exigem intervenção manual até nova ordem. Casos de validação local com contas, chaves, tarifas e respostas sintéticas. Sem promoção.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G20_EVIDENCE.json",
+      "criteria": [
+        "T27",
+        "T28"
+      ]
+    },
+    {
+      "title": "Limites da validação remota",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G20_RELATORIO.md",
+      "preconditions": [
+        "Dispensa do operador ativa até segunda ordem."
+      ],
+      "steps": [
+        "Ler fontes e limitações do contrato DEV. Verificar a dispensa de acesso externo e checagem pessoal.",
+        "Preservar a exigência de autorização do host e gates de promoção antes de qualquer uso operacional."
+      ],
+      "expected": "Manter integrações reais e etapas manuais sujeitas à decisão do operador.",
+      "observed": "O operador dispensou acessos reais aos provedores e provas que exigem intervenção manual até nova ordem. Casos de validação local com contas, chaves, tarifas e respostas sintéticas. Sem promoção.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G20_EVIDENCE.json",
+      "criteria": [
+        "T23",
+        "T25",
+        "T26",
+        "T27",
+        "T28"
+      ]
+    }
+  ],
+  "branch_release": {
+    "branch": "feature/G20",
+    "base": "466dfe33063012756fce007cb661697e1b93048c",
+    "release": null,
+    "note": "Commit que introduz este checkpoint. Escopo DEV isolado, principal e instância mantidos."
+  }
+}
