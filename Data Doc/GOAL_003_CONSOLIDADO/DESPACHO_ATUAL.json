@@ -1,20 +1,19 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "G19",
-  "title": "DMR: catálogo, preços e descoberta de modelos",
-  "file": "goals/GOAL_003_19_dmr_catalogo_precos_e_descoberta_de_modelos.md",
+  "goal": "G20",
+  "title": "MPR, APE, TBM e roteamento multifornecedor",
+  "file": "goals/GOAL_003_20_mpr_ape_tbm_e_roteamento_multifornecedor.md",
   "model": "GPT-6.2 Sol",
   "model_id": "gpt-6.2-sol",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "73f4640c6f9772fad2faf83b3d5e84831e25949f90a76c75500a66f5075e998c",
+  "contract_sha256": "c8455e4e63bf054fe283719e9781670c6fd02b38f07c8eb5704d8ec60f8a0e2a",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "6a5fee905224ab5a9c8d72bbb5898cbca0b6105ec4040b31939d8b7f61fd875d",
+  "checkpoint_set_sha256": "4e0d0da60584bc5f93025740c316298e5af4accde2955ec8939f5724b2450542",
   "checkpoint_before": null,
-  "completed_goal": "G18",
-  "resume_instruction": "Operador autorizou continuidade em Sol High Standard. Validar o ticket e usar resume --confirmation continuo. Para desfazer, executar mode manual.",
+  "completed_goal": "G19",
+  "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
-  "continuous": true,
-  "ticket": "7027f03cba96efa697296567962dcde4900622cc17a3516d9b64b7f1de2ca0f7"
+  "ticket": "ec079ce754c5efc4d967e85fa7dbf2ae8729ac949637c14aaa4141ba0dfdc059"
 }

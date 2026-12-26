@@ -209,10 +209,10 @@ index 0000000..d5a6b4a
 +}
 diff --git a/bios.mjs b/bios.mjs
 new file mode 100644
-index 0000000..05a842c
+index 0000000..95752e3
 --- /dev/null
 +++ b/bios.mjs
-@@ -0,0 +1,116 @@
+@@ -0,0 +1,138 @@
 +import {randomUUID} from 'node:crypto';
 +import {sensitive} from './catalog.mjs';
 +
@@ -279,6 +279,28 @@ index 0000000..05a842c
 +    (row.drift?'<p role="alert">Estado divergente. Verifique a geração conhecida antes de recuperar.</p>':'')+
 +    operations(row,issue)+'</article>';
 +}
++function modelCatalog(catalog){
++  if(!catalog)return '';
++  if(!catalog.length)return '<p>Catálogo sem sincronização válida.</p>';
++  const reasons={unsupported:'Configuração indisponível','window-unknown':'Janela desconhecida',eligible:'Elegível',detected:'Detectado, aguarda confirmação',retired:'Retirado',
++    stale:'Catálogo desatualizado','access-unconfirmed':'Acesso a confirmar','effort-unavailable':'Esforço indisponível',
++    'capability-unavailable':'Capacidade indisponível','policy-denied':'Política recusada','unknown-cost':'Custo desconhecido',
++    'paid-denied':'Custo sem autorização','context-limit':'Limite de contexto','output-limit':'Limite de saída'};
++  const date=value=>new Date(value).toISOString();
++  return '<h4>Catálogo de modelos</h4>'+catalog.map(model=>{
++    const price=model.price;
++    const lines=price?price.lines.map(rate=>escape(rate.name)+' · '+escape(price.currency)+' '+escape(rate.amount)+
++      ' / '+escape(rate.per)+' '+escape(rate.unit)).join('<br>'):'Custo desconhecido';
++    return '<details><summary>'+escape(model.alias)+' · '+escape(reasons[model.reason]??model.reason)+
++      (model.stale?' · Desatualizado':'')+'</summary><p>'+escape(model.id)+' · '+escape(model.lifecycle)+
++      ' · '+escape(model.snapshot??'Versão exata desconhecida')+'</p><p>'+escape(model.source)+
++      ' · sincronizado em '+date(model.syncedAt)+'</p><p>Esforços · '+escape(model.efforts?.join(', ')||'sem confirmação')+
++      '</p><p>Janela · '+escape(model.window??'desconhecida')+' · '+escape(model.contract??'sem revisão')+'</p>'+
++      (model.effortSupport?'':'<p>Esforço indisponível para seleção.</p>')+
++      '<p>'+lines+'</p>'+(price?'<p>Tarifa v'+escape(price.revision)+' · '+escape(price.source)+' · '+escape(price.reference)+
++        ' · vigente desde '+date(price.effectiveAt)+'</p>':'')+'</details>';
++  }).join('');
++}
 +function connectionPanel(profiles,issue){
 +  if(profiles===null)return '<p role="alert">Consulta ao ACM indisponível.</p>';
 +  const actions={register:'Cadastrar',connect:'Conectar',check:'Verificar',reconnect:'Reconectar',revoke:'Revogar'};
@@ -297,7 +319,7 @@ index 0000000..05a842c
 +      escape(item.observedAt||'sem observação')+(item.retryAfterMs===null?'':' · aguarde '+escape(item.retryAfterMs)+' ms')+'</li>').join('');
 +    return '<article><h3>'+escape(row.id)+' · '+escape(row.transport)+'</h3><p>'+
 +      escape(states[row.health]??'Indisponível')+' · versão '+escape(row.version)+'</p>'+
-+      (models?'<ul>'+models+'</ul>':'')+'<div class="controls">'+forms+'</div></article>';
++      (models?'<ul>'+models+'</ul>':'')+modelCatalog(row.catalog)+'<div class="controls">'+forms+'</div></article>';
 +  }).join('');
 +}
 +

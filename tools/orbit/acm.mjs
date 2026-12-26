@@ -1,3 +1,4 @@
+import {discoverModels} from './dmr-sources.mjs';
 import {ProviderFault,modelId} from './acm-adapters.mjs';
 
 const id=/^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,95}$/;
@@ -80,7 +81,7 @@ export function connectivityManager({mode,adapters,vault,authorize,clock=Date.no
       transport:row.adapter.transport},previous);
     rows.set(id,row);
   }
-  function admitted(principal,row,request){
+  function admitted(principal,row,request,operation='execute'){
     const live=get(row.id);
     if(live?.revoked)deny('connection-revoked');
     if(!live||row.version!==live.version)deny('stale-connection');
@@ -92,7 +93,7 @@ export function connectivityManager({mode,adapters,vault,authorize,clock=Date.no
     if(request.effort&&!row.efforts.includes(request.effort))deny('unsupported');
     if(row.adapter.billing==='usage'&&request.paid!==true)deny('paid-denied');
     if(row.adapter.capabilities.outputLimit!=='supported'&&request.allowNativeOutputLimit!==true)deny('unsupported');
-    mutable('execute',principal,row,{request:{model:request.model,purpose:request.purpose,
+    mutable(operation,principal,row,{request:{model:request.model,purpose:request.purpose,effort:request.effort,
       dataClass:request.dataClass,paid:request.paid===true,maxOutputTokens:request.maxOutputTokens,
       allowNativeOutputLimit:request.allowNativeOutputLimit===true}});
   }
@@ -116,7 +117,7 @@ export function connectivityManager({mode,adapters,vault,authorize,clock=Date.no
     const abort=new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(new ProviderFault(deadline?'timeout':'canceled')),{once:true}));
     async function invoke(){
       const binding={reference:row.reference,scope:{...row.scope},provider:row.adapter.provider,
-        billing:row.adapter.billing,version:row.version,mode,signal};
+        billing:row.adapter.billing,version:row.version,mode,operation,signal};
       // The port must bind the secret/profile to this exact scope and billing.
       const credential=await vault.resolve(binding);
       if(signal.aborted)deny('canceled');
@@ -126,6 +127,11 @@ export function connectivityManager({mode,adapters,vault,authorize,clock=Date.no
       if(row.adapter.auth==='api-key'&&(typeof secrets.secret!=='string'||!secrets.secret||
         secrets.secret.length>8192||/[\u0000-\u0020\u007f]/.test(secrets.secret)))deny('authentication-required');
       if(row.adapter.auth!=='api-key'&&!secrets.profile)deny('authentication-required');
+      if(operation==='catalog'){
+        if(get(row.id)?.version!==row.version)deny('stale-connection');
+        mutable('catalog',principal,row);
+        return discoverModels(row.adapter.provider,cursor=>row.adapter.catalogPage({...secrets,signal,cursor}),signal);
+      }
       if(operation==='probe'){
         if(get(row.id)?.version!==row.version)deny('stale-connection');
         mutable('probe',principal,row,{model:request.model});
@@ -142,6 +148,10 @@ export function connectivityManager({mode,adapters,vault,authorize,clock=Date.no
     try{
       const result=await Promise.race([invoke(),abort]);
       if(get(row.id)?.version!==row.version)deny('stale-connection');
+      if(operation==='catalog'){
+        mutable('catalog',principal,row);
+        return result;
+      }
       note(row,request.model,'operational',operation==='probe'&&result.accountAccess!=='observed'?'unknown':'observed',
         null,clock()-started);
       const usage=result?.usage;
@@ -154,7 +164,7 @@ export function connectivityManager({mode,adapters,vault,authorize,clock=Date.no
       const delay=error instanceof ProviderFault&&Number.isSafeInteger(error.retryAfterMs)&&error.retryAfterMs>=0?
         Math.min(error.retryAfterMs,3600000):null;
       row.openUntil=clock()+rate(code,delay);
-      if(!row.revoked)note(row,request.model,code,code==='not-authorized'?'denied':'unknown',delay,clock()-started);
+      if(!row.revoked&&operation!=='catalog')note(row,request.model,code,code==='not-authorized'?'denied':'unknown',delay,clock()-started);
       throw new ProviderFault(code,{retryAfterMs:delay});
     }finally{
       clearTimeout(timeout);
@@ -188,6 +198,23 @@ export function connectivityManager({mode,adapters,vault,authorize,clock=Date.no
     profile(principal,connectionId){
       const row=lookup(connectionId);
       authorized('inspect',principal,row);
+      return view(row);
+    },
+    catalog(principal,connectionId,expectedVersion){
+      const row=lookup(connectionId);
+      mutable('catalog',principal,row);
+      if(row.version!==expectedVersion)deny('stale-connection');
+      if(row.revoked)deny('connection-revoked');
+      if(row.openUntil>clock())deny('circuit-open');
+      if(!row.adapter.catalogPage)deny('unsupported');
+      return run(principal,row,'catalog',{},()=>{});
+    },
+    evaluate(principal,connectionId,expectedVersion,request){
+      if(!Number.isSafeInteger(request?.maxOutputTokens)||request.maxOutputTokens<1||request.maxOutputTokens>16384)
+        deny('invalid-request');
+      const row=lookup(connectionId);
+      if(row.version!==expectedVersion)deny('stale-connection');
+      admitted(principal,row,request,'evaluate');
       return view(row);
     },
     probe(principal,connectionId,model){

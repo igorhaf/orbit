@@ -6,11 +6,11 @@
   "stable": "control",
   "authority": false,
   "owner": "G12",
-  "sha256": "4d5b1d52e48ecd1f591c51f2e8c68569db3a948ad745fb0c25ef3754d9bf5d67",
+  "sha256": "fcd0908351596e96bf11f93b3b098159c5bfeaf434c96039e72729be3885fec4",
   "files": {
     "README.md": "e839d4ea89cb67dacd78673df69c5b79bea3cad1c55d4620c80f6759c4399886",
     "api.mjs": "ec1b5cc1a73729261adfac015ee6a666e7d1bb9c751addd2708fe059348783c1",
-    "bios.mjs": "23242864efcfe5f1c5ab19396fb7c4d130c982f41fe90a987c14879ac075d754",
+    "bios.mjs": "4490be2e9db0b75d9f17538a5169904125980608ebd19c2ff9159ef0a9ffec18",
     "bootstrap.mjs": "24d626aa6dda19ac77b8927d9851aca3483464222a78c5371cab276f30806b92",
     "catalog.mjs": "6826756d340dabbdeb144f01270e736f0091a9ddef9329acd1cee0244e0ed4e1",
     "control.test.mjs": "70785b8886d9a65f9953c1277e4c0a57847c36e38b6fd17bb380c91af899ff94",

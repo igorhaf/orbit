@@ -111,6 +111,16 @@ export function apiProviderAdapter(provider,{transport,simulated=false}={}){
     version:provider==='openai'?'responses/v1':'messages/2023-06-01',
     capabilities:{text:'supported',streaming:'supported',cancel:'transport-only',outputLimit:'supported',checkpoint:'unsupported',
       tools:'unsupported',effort:provider==='openai'?'account-dependent':'unsupported',cache:'unknown'},
+    async catalogPage({secret,signal,cursor}){
+      const query=provider==='anthropic'?'?limit=100'+(cursor?'&after_id='+encodeURIComponent(cursor):''):'';
+      const response=await check(await send('/models'+query,{method:'GET'},secret,signal));
+      let body='';
+      await boundedLines(response.body,signal,line=>{
+        body+=line+'\n';
+        if(body.length>1048576)throw new ProviderFault('response-limit');
+      });
+      return parse(body);
+    },
     async probe({model,secret,signal}){
       const res=await check(await send('/models/'+encodeURIComponent(model),{method:'GET'},secret,signal));
       const state={text:''};
@@ -159,6 +169,14 @@ export function cliProviderAdapter(provider,{runProfile,version,simulated=false}
     provider,simulated,transport:codex?'codex-cli':'claude-code',auth:'cli-session',billing:'subscription',
     version,capabilities:{text:'supported',streaming:'supported',cancel:'transport-only',outputLimit:'native-unverified',checkpoint:'unsupported',
       tools:'unsupported',effort:'unsupported',cache:'unknown'},
+    async catalogPage({profile,signal,cursor}){
+      // The verified port reads an initialized App Server or authorized client
+      // observations. Never turn a metadata request into a CLI prompt.
+      const request=codex?{method:'model/list',params:{cursor,limit:100,includeHidden:false}}:{cursor};
+      const result=await runProfile({profile,provider,operation:'catalog',signal,request});
+      if(result.billing!=='subscription')throw new ProviderFault('billing-unverified');
+      return result.page;
+    },
     async probe({profile,signal}){
       const result=await runProfile({profile,provider,operation:'probe',signal,args:codex?['login','status']:['auth','status']});
       if(await result.exitCode!==0)throw new ProviderFault(result.status==='not-authenticated'?'authentication-required':'unavailable');

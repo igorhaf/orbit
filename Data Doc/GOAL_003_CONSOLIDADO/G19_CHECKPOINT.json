@@ -1,0 +1,162 @@
+{
+  "goal": "G19",
+  "model": "GPT-6 Luna",
+  "model_id": "gpt-6-luna",
+  "effort": "High",
+  "speed": "Standard",
+  "contract_sha256": "73f4640c6f9772fad2faf83b3d5e84831e25949f90a76c75500a66f5075e998c",
+  "status": "validado",
+  "revision": "goal003-consolidado-1",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "a81a91bc5d0eb8b331fc9330c8b20991f6e98230",
+      "environment": "feature/G19, DEV isolado"
+    },
+    {
+      "repository": "orbit-control",
+      "commit": "58ee0f1ba305128fa28409d587b75538aea787a6",
+      "environment": "control-dev em branch filha feature/G19"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G19_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G19_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "T24",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "O catálogo detectou modelos, exigiu acesso observado e política, aplicou a nova tarifa só na vigência e reteve o histórico. A retirada, a expiração e a falha parcial impediram seleção. O painel assinado passou por fixture-1, synthetic-new, fixture-3, retirada e revogação.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G19_EVIDENCE.json"
+    },
+    {
+      "id": "T25",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "O esforço sem confirmação, a ferramenta indisponível, a finalidade recusada e a falta de permissão de gasto impediram a seleção. O preço desconhecido ficou nulo. Uma tarifa explícita de valor zero permaneceu distinta. A assinatura preservou a quota sem converter consumo em moeda.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G19_EVIDENCE.json"
+    }
+  ],
+  "files": [
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G19_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G19_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G19_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G19_RELATORIO.md",
+    "Data Doc/PROGRESS.md",
+    "docs/acceleration/control.md",
+    "tools/orbit/acm-adapters.mjs",
+    "tools/orbit/acm-control.mjs",
+    "tools/orbit/acm-laboratory.mjs",
+    "tools/orbit/acm.mjs",
+    "tools/orbit/control/candidate.json",
+    "tools/orbit/control/orbit-control.patch",
+    "tools/orbit/dmr-economics.mjs",
+    "tools/orbit/dmr-sources.mjs",
+    "tools/orbit/dmr.mjs",
+    "tools/orbit/dmr.test.mjs"
+  ],
+  "blockers": [],
+  "next": "G20",
+  "input_fingerprint": "d2896ca9c2517d6b4a5f40efbc6551e22881250644b135b67669f3dda88881e5",
+  "reused_from": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json"
+  ],
+  "verification": [
+    {
+      "title": "T24 · Descoberta, vigência e histórico",
+      "mode": "cli",
+      "location": "taskset -c 0 nice -n 15 node --max-old-space-size=240 --test --test-concurrency=1 --test-reporter=spec tools/orbit/dmr.test.mjs tools/orbit/acm.test.mjs",
+      "preconditions": [
+        "Usar o checkout DEV com Node 22.22.1, SQLite nativo, Git, acesso a diretório temporário privado e loopback livre."
+      ],
+      "steps": [
+        "Executar o comando na raiz do repositório. A suíte cria e remove os ambientes sintéticos.",
+        "Confirmar os 18 casos e a linha de diagnóstico das tarifas. Conferir a estimativa anterior de USD 1,10, valor observado em fixture de USD 1,20 e retirada.",
+        "Conferir a reabertura SQLite, o vencimento, a falha em uma página posterior e a troca de preço durante a execução."
+      ],
+      "expected": "Manter a última revisão confiável, custo e perfil originais. Somente a configuração elegível chega ao transporte simulado.",
+      "observed": "O catálogo detectou modelos, exigiu acesso observado e política, aplicou a nova tarifa só na vigência e reteve o histórico. A retirada, a expiração e a falha parcial impediram seleção. O painel assinado passou por fixture-1, synthetic-new, fixture-3, retirada e revogação. O operador dispensou chamadas a provedores reais e provas que exigem sua intervenção até segunda ordem. Validação local com fontes sintéticas. Homologação de transporte, preços e acesso reais continua fora desta prova.",
+      "status": "pass",
+      "criteria": [
+        "T24"
+      ],
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G19_EVIDENCE.json"
+    },
+    {
+      "title": "T25 · Confirmar impedimentos e custo desconhecido",
+      "mode": "fixture",
+      "location": "node --test --test-concurrency=1 --test-name-pattern=T25 tools/orbit/dmr.test.mjs",
+      "preconditions": [
+        "Usar o mesmo DEV e as tarifas sintéticas do teste."
+      ],
+      "steps": [
+        "Executar o filtro T25. Conferir que selected fica nulo nos casos de esforço, capacidade, autorização e preço obrigatório desconhecido.",
+        "Comparar os registros de estimativa, cálculo por uso medido, cobrança observada e quota. Conferir uma única submissão no teste de troca de preço."
+      ],
+      "expected": "Decisões recusadas explicam o motivo. A tarifa aplicada ao uso medido permanece ligada à revisão tomada antes do envio.",
+      "observed": "O esforço sem confirmação, a ferramenta indisponível, a finalidade recusada e a falta de permissão de gasto impediram a seleção. O preço desconhecido ficou nulo. Uma tarifa explícita de valor zero permaneceu distinta. A assinatura preservou a quota sem converter consumo em moeda. O operador dispensou chamadas a provedores reais e provas que exigem sua intervenção até segunda ordem. Validação local com fontes sintéticas. Homologação de transporte, preços e acesso reais continua fora desta prova.",
+      "status": "pass",
+      "criteria": [
+        "T25"
+      ],
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G19_EVIDENCE.json"
+    },
+    {
+      "title": "CONTROL em laboratório · Catálogo de modelos",
+      "mode": "ui",
+      "location": "node tools/orbit/acm-laboratory.mjs",
+      "preconditions": [
+        "Em DEV isolado e autorizado, usar somente a conexão sintética laboratorio. A checagem manual é opcional."
+      ],
+      "steps": [
+        "Na raiz, executar o comando. Abrir o endereço de loopback impresso, com o papel operator e o acesso temporário privado do laboratório.",
+        "Em Conexões ACM, cadastrar laboratorio. Expandir o catálogo e verificar fonte, data, custo e fixture-1.",
+        "Conectar para detectar synthetic-new. Conferir preço desconhecido e o aviso de esforço indisponível. Verificar para ver a retirada do modelo antigo e a tarifa fixture-3.",
+        "Revogar a conexão e conferir que o catálogo desaparece. Encerrar o laboratório com Ctrl+C."
+      ],
+      "expected": "O operador vê o modelo elegível, a vigência do preço versionado e as razões de inelegibilidade.",
+      "observed": "A suíte automatizada enviou os formulários assinados e conferiu o HTML por HTTP local. Inspeção visual dispensada pelo operador.",
+      "status": "not_run",
+      "criteria": [
+        "T24",
+        "T25"
+      ],
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G19_EVIDENCE.json"
+    },
+    {
+      "title": "Alcance da validação de provedores",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G19_RELATORIO.md",
+      "preconditions": [
+        "Aplicar a dispensa do operador durante a execução de G19."
+      ],
+      "steps": [
+        "Ler a seção de fontes e limites.",
+        "Conferir que testes remotos não foram usados para autorizar uma conta, custo ou ativação."
+      ],
+      "expected": "Preservar o registro de dispensa sem inferência paga nem leitura de perfis do operador.",
+      "observed": "O operador dispensou chamadas a provedores reais e provas que exigem sua intervenção até segunda ordem. Validação local com fontes sintéticas. Homologação de transporte, preços e acesso reais continua fora desta prova.",
+      "status": "not_run",
+      "criteria": [
+        "T24",
+        "T25"
+      ],
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G19_EVIDENCE.json"
+    }
+  ],
+  "branch_release": {
+    "branch": "feature/G19",
+    "base": "a81a91bc5d0eb8b331fc9330c8b20991f6e98230",
+    "release": null,
+    "note": "Candidato DEV do CONTROL 71f7d1e02998b75e5f51f67af0d3d903c2010317. O fechamento do monorepo é o commit que introduz o checkpoint."
+  }
+}

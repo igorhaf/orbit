@@ -2826,3 +2826,9 @@ A suíte passou nos oito casos do ACM. Os ensaios iniciais de recuperação e re
 ### Dispensa do operador
 
 Operador dispensou testes em provedores reais e provas que exigem sua intervenção até segunda ordem. Inferência e cancelamento remoto dispensados. Ativação PROD sujeita à homologação. O T22 cobre o escopo aplicável com autenticação local já comprovada, telemetria sanitizada e interação HTTP no candidato. A prova remota está registrada como not_run. Os arquivos do fechamento anterior estão preservados no commit 452c2ed1823b9ae12cba0d1953c1a3ee16c68242. A fila contínua local usa Sol High e admite retorno ao modo manual por dispatch.py mode manual.
+
+## G19 · Catálogo dinâmico de modelos e tarifas
+
+A conexão ACM passou a alimentar um catálogo por conta e geração. A BIOS do CONTROL em DEV mostra disponibilidade, motivo de recusa, origem, vigência e tarifa. A reentrada de um alias exige reavaliação do acesso e dos preços. O recibo de cada decisão conserva o perfil e o preço. O candidato local do CONTROL está em `71f7d1e`.
+
+O operador dispensou acesso real a provedores e provas manuais. Homologação permanece pendente. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G19_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G19_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G19_EVIDENCE.json)

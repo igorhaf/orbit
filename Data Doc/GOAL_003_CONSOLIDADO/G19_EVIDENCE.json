@@ -1,0 +1,203 @@
+{
+  "goal": "G19",
+  "baseline": "a81a91bc5d0eb8b331fc9330c8b20991f6e98230",
+  "inputs": {
+    "AGENTS.md": "3ee6ba1d4cd86035c81a71d5c71870461f49eefb372997e6736bab9cccc2afdb",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json": "d4d2aa8d38f3c5124ce443a0aba6142fe64479c348cb3a0d295b29601197a8bd",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
+    "GOAL_003_PRINCIPAL.md": "78e9ea9d0acc232fff1a158b0a6550d9872bd50d2fc84572ceb49ab1cf1d7d89",
+    "REGRAS_DO_PACOTE.md": "289c5cb69d6ed6906c3c10dceebf95943f2f25540eb35deec1c8b05565b4ebba",
+    "agents/automacao.md": "eff9a178c4b50352b5fc8ac60f922355ec062c636d4b09d5308c43178c61ca15",
+    "goals/GOAL_003_19_dmr_catalogo_precos_e_descoberta_de_modelos.md": "73f4640c6f9772fad2faf83b3d5e84831e25949f90a76c75500a66f5075e998c",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "skills/orbita-baseline/SKILL.md": "4c27e561bcdca938e052e589811572df536289af16697313f5e7d4fac32465e2",
+    "skills/orbita-routing/SKILL.md": "3f58eee6fbbec95e19a88270e15df6df1b52af40dee73317af3472fef61496cd",
+    "tools/orbit/acm-adapters.mjs": "d5b7dc831c2246fae56e88858f6cd4ef63fb926d383a2c428507ab8ea2846505",
+    "tools/orbit/acm-control.mjs": "e34cbc343b043de30891aab836d413272872990f7a241ef443833e387d161022",
+    "tools/orbit/acm-laboratory.mjs": "fa78ad97128c4355672ea751937ff09513a4ec7c4cd7d17d409bc0d645d0eb7f",
+    "tools/orbit/acm.mjs": "c2d8d9125207ab982224f69cb4035b56d8e17460906cdb43dc53b0d189fcf04c",
+    "tools/orbit/control/candidate.json": "719ef4c5531aa193ced78f0130dc60c43a30b7f61d95e02bacf817dcbc86d08c",
+    "tools/orbit/control/orbit-control.patch": "fcd0908351596e96bf11f93b3b098159c5bfeaf434c96039e72729be3885fec4",
+    "tools/orbit/dmr-economics.mjs": "63b88b389fb48bd94e701c1591beafa161ca61a7b0d4323a62cbc86091617d35",
+    "tools/orbit/dmr-sources.mjs": "61ab858597f9b887c42162623e56ce837ae5b38e6c3dccf792abbc107ad615e8",
+    "tools/orbit/dmr.mjs": "4b2ce13771429c6d011c608cf871cd3c259da16234fabfe52ac0619c975cc18a",
+    "tools/orbit/dmr.test.mjs": "f37859031060f9cfa84f11b7b37ba0fda12c1c731e0766c3bcffae29a06a2f46"
+  },
+  "control": {
+    "candidate": "71f7d1e02998b75e5f51f67af0d3d903c2010317",
+    "parent": "58ee0f1ba305128fa28409d587b75538aea787a6",
+    "stage": "dev",
+    "authority": false,
+    "sha256": "4490be2e9db0b75d9f17538a5169904125980608ebd19c2ff9159ef0a9ffec18"
+  },
+  "impact": {
+    "command": "taskset -c 0 nice -n 15 node --max-old-space-size=480 tools/orbit/cli.mjs impact --files tools/orbit/acm.mjs,tools/orbit/acm-adapters.mjs,tools/orbit/acm-control.mjs,tools/orbit/acm-laboratory.mjs,tools/orbit/dmr.mjs,tools/orbit/dmr-sources.mjs,tools/orbit/dmr-economics.mjs,tools/orbit/dmr.test.mjs,tools/orbit/control/candidate.json,tools/orbit/control/orbit-control.patch --json",
+    "digest": "6793d57b796b8ca7f17507dac09bd12c5ffc50d6be51840595fd66bcf8afa3c9",
+    "selected": "tools/orbit/dmr.test.mjs",
+    "additional": [
+      "tools/orbit/acm.test.mjs",
+      "tools/orbit/control-integration.test.mjs",
+      "control.test.mjs"
+    ]
+  },
+  "node": "v22.22.1",
+  "runs": [
+    {
+      "command": "taskset -c 0 nice -n 15 node --max-old-space-size=240 --test --test-concurrency=1 --test-reporter=spec tools/orbit/dmr.test.mjs tools/orbit/acm.test.mjs",
+      "pass": 18,
+      "fail": 0,
+      "durationMs": 8035.690043,
+      "local": true,
+      "summary": [
+        "✔ T28 API access and fallback are constrained before credential read or network dispatch (1217.39469ms)",
+        "✔ T22 local Anthropic HTTP and CLI protocol lanes expose only supported capabilities (1813.44798ms)",
+        "✔ credential files are read only for the bound account, environment, and generation (42.013587ms)",
+        "✔ connection generations persist and revocation fences stale managers (17.995803ms)",
+        "✔ T22 verification entry point uses only a scoped GET and emits sanitized evidence (60.818208ms)",
+        "✔ T22 provision uses an existing private test key and preserves prior grant files (50.533066ms)",
+        "✔ T22/T28 signed CONTROL forms manage only preapproved laboratory bindings (571.857467ms)",
+        "✔ T22 operator rehearsal entry point serves the assembled panel and cleans up (190.230772ms)",
+        "✔ T24 - discovery, ACM access, effective tariffs, removal and immutable history (362.81732ms)",
+        "ℹ {\"prior\":{\"kind\":\"estimate\",\"amount\":1.1,\"currency\":\"USD\"},\"observed\":{\"kind\":\"observed\",\"amount\":1.2,\"currency\":\"USD\",\"receipt\":\"invoice\"},\"withdrawn\":\"retired\"}",
+        "✔ T25 - unsupported effort, capability, policy and unknown price (32.856843ms)",
+        "✔ T24 - failed or partial updates retain last good data and TTL fails closed (107.334206ms)",
+        "✔ T24 - Anthropic pagination, invalid fragments and lifecycle (28.31332ms)",
+        "✔ T24/T25 - client metadata, unknown subscription access and independent quota (44.954935ms)",
+        "✔ T24 - CONTROL signed operator view shows effective prices, access and removal (1522.521477ms)",
+        "ℹ loopback operator: fixture-1 → synthetic-new → fixture-3, retired → revoked",
+        "✔ T24 - persistent ledger, manual audit, expiration and authorization before provider read (66.796169ms)",
+        "✔ T25 - cost of measured cache, tools and batch differs from an estimate or missing evidence (55.08099ms)",
+        "✔ T24/T25 - execution captures the authorized decision before a mid-stream price change (44.425001ms)",
+        "✔ T24 - reappearing mutable identifiers require new access, capability and tariff evidence (51.331169ms)"
+      ]
+    },
+    {
+      "command": "taskset -c 0 nice -n 15 node --max-old-space-size=240 --test --test-concurrency=1 --test-reporter=spec tools/orbit/dmr.test.mjs tools/orbit/acm.test.mjs tools/orbit/control-integration.test.mjs",
+      "pass": 20,
+      "fail": 0,
+      "durationMs": 24367.681737,
+      "reuse": "Os três casos de integração Workspace dependem do recibo de CONTROL que permaneceu idêntico. Este ciclo antecede a inclusão do teste de reaparecimento. A regressão ACM e o DMR já estão contabilizados no comando anterior."
+    },
+    {
+      "command": "taskset -c 0,1 nice -n 10 node tools/orbit/control-candidate.mjs test",
+      "pass": 9,
+      "fail": 0,
+      "durationMs": 26663.468731,
+      "scope": "CONTROL em diretório temporário, processos de teste descartáveis"
+    },
+    {
+      "command": "codex app-server generate-json-schema --out <diretório temporário>",
+      "client": "0.180.0",
+      "source": "schema local sem sessão de provedor",
+      "fields": [
+        "data",
+        "nextCursor",
+        "model",
+        "hidden",
+        "supportedReasoningEfforts"
+      ]
+    },
+    {
+      "command": "git diff --check",
+      "exit": 0
+    }
+  ],
+  "checks": {
+    "T24": "O catálogo detectou modelos, exigiu acesso observado e política, aplicou a nova tarifa só na vigência e reteve o histórico. A retirada, a expiração e a falha parcial impediram seleção. O painel assinado passou por fixture-1, synthetic-new, fixture-3, retirada e revogação.",
+    "T25": "O esforço sem confirmação, a ferramenta indisponível, a finalidade recusada e a falta de permissão de gasto impediram a seleção. O preço desconhecido ficou nulo. Uma tarifa explícita de valor zero permaneceu distinta. A assinatura preservou a quota sem converter consumo em moeda."
+  },
+  "limits": {
+    "remote": "not_run",
+    "manual": "not_run",
+    "production": false,
+    "reason": "O operador dispensou chamadas a provedores reais e provas que exigem sua intervenção até segunda ordem. Validação local com fontes sintéticas. Homologação de transporte, preços e acesso reais continua fora desta prova."
+  },
+  "corrections": [
+    "O POST de laboratório passou com o Content-Type exigido pelo formulário assinado.",
+    "O teste de retirada e retorno detectou geração incluída na impressão de um modelo já retirado. Após excluir o campo interno do hash, sincronização idêntica devolveu zero mudanças."
+  ],
+  "verification": [
+    {
+      "title": "T24 · Descoberta, vigência e histórico",
+      "mode": "cli",
+      "location": "taskset -c 0 nice -n 15 node --max-old-space-size=240 --test --test-concurrency=1 --test-reporter=spec tools/orbit/dmr.test.mjs tools/orbit/acm.test.mjs",
+      "preconditions": [
+        "Usar o checkout DEV com Node 22.22.1, SQLite nativo, Git, acesso a diretório temporário privado e loopback livre."
+      ],
+      "steps": [
+        "Executar o comando na raiz do repositório. A suíte cria e remove os ambientes sintéticos.",
+        "Confirmar os 18 casos e a linha de diagnóstico das tarifas. Conferir a estimativa anterior de USD 1,10, valor observado em fixture de USD 1,20 e retirada.",
+        "Conferir a reabertura SQLite, o vencimento, a falha em uma página posterior e a troca de preço durante a execução."
+      ],
+      "expected": "Manter a última revisão confiável, custo e perfil originais. Somente a configuração elegível chega ao transporte simulado.",
+      "observed": "O catálogo detectou modelos, exigiu acesso observado e política, aplicou a nova tarifa só na vigência e reteve o histórico. A retirada, a expiração e a falha parcial impediram seleção. O painel assinado passou por fixture-1, synthetic-new, fixture-3, retirada e revogação. O operador dispensou chamadas a provedores reais e provas que exigem sua intervenção até segunda ordem. Validação local com fontes sintéticas. Homologação de transporte, preços e acesso reais continua fora desta prova.",
+      "status": "pass",
+      "criteria": [
+        "T24"
+      ],
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G19_EVIDENCE.json"
+    },
+    {
+      "title": "T25 · Confirmar impedimentos e custo desconhecido",
+      "mode": "fixture",
+      "location": "node --test --test-concurrency=1 --test-name-pattern=T25 tools/orbit/dmr.test.mjs",
+      "preconditions": [
+        "Usar o mesmo DEV e as tarifas sintéticas do teste."
+      ],
+      "steps": [
+        "Executar o filtro T25. Conferir que selected fica nulo nos casos de esforço, capacidade, autorização e preço obrigatório desconhecido.",
+        "Comparar os registros de estimativa, cálculo por uso medido, cobrança observada e quota. Conferir uma única submissão no teste de troca de preço."
+      ],
+      "expected": "Decisões recusadas explicam o motivo. A tarifa aplicada ao uso medido permanece ligada à revisão tomada antes do envio.",
+      "observed": "O esforço sem confirmação, a ferramenta indisponível, a finalidade recusada e a falta de permissão de gasto impediram a seleção. O preço desconhecido ficou nulo. Uma tarifa explícita de valor zero permaneceu distinta. A assinatura preservou a quota sem converter consumo em moeda. O operador dispensou chamadas a provedores reais e provas que exigem sua intervenção até segunda ordem. Validação local com fontes sintéticas. Homologação de transporte, preços e acesso reais continua fora desta prova.",
+      "status": "pass",
+      "criteria": [
+        "T25"
+      ],
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G19_EVIDENCE.json"
+    },
+    {
+      "title": "CONTROL em laboratório · Catálogo de modelos",
+      "mode": "ui",
+      "location": "node tools/orbit/acm-laboratory.mjs",
+      "preconditions": [
+        "Em DEV isolado e autorizado, usar somente a conexão sintética laboratorio. A checagem manual é opcional."
+      ],
+      "steps": [
+        "Na raiz, executar o comando. Abrir o endereço de loopback impresso, com o papel operator e o acesso temporário privado do laboratório.",
+        "Em Conexões ACM, cadastrar laboratorio. Expandir o catálogo e verificar fonte, data, custo e fixture-1.",
+        "Conectar para detectar synthetic-new. Conferir preço desconhecido e o aviso de esforço indisponível. Verificar para ver a retirada do modelo antigo e a tarifa fixture-3.",
+        "Revogar a conexão e conferir que o catálogo desaparece. Encerrar o laboratório com Ctrl+C."
+      ],
+      "expected": "O operador vê o modelo elegível, a vigência do preço versionado e as razões de inelegibilidade.",
+      "observed": "A suíte automatizada enviou os formulários assinados e conferiu o HTML por HTTP local. Inspeção visual dispensada pelo operador.",
+      "status": "not_run",
+      "criteria": [
+        "T24",
+        "T25"
+      ],
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G19_EVIDENCE.json"
+    },
+    {
+      "title": "Alcance da validação de provedores",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G19_RELATORIO.md",
+      "preconditions": [
+        "Aplicar a dispensa do operador durante a execução de G19."
+      ],
+      "steps": [
+        "Ler a seção de fontes e limites.",
+        "Conferir que testes remotos não foram usados para autorizar uma conta, custo ou ativação."
+      ],
+      "expected": "Preservar o registro de dispensa sem inferência paga nem leitura de perfis do operador.",
+      "observed": "O operador dispensou chamadas a provedores reais e provas que exigem sua intervenção até segunda ordem. Validação local com fontes sintéticas. Homologação de transporte, preços e acesso reais continua fora desta prova.",
+      "status": "not_run",
+      "criteria": [
+        "T24",
+        "T25"
+      ],
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G19_EVIDENCE.json"
+    }
+  ]
+}
