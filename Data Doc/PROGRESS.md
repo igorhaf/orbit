@@ -2886,3 +2886,9 @@ Até segunda ordem o operador dispensou a homologação em provedores reais e as
 O painel Conhecimento reúne a autorização do OKE, o registro de arquitetura, os perfis de engenharia, documentos controlados por Git e os vínculos de execução dos Cards. Há busca, filtros, comparação por seção, versões por ambiente e anotações humanas separadas. A mudança de regra atualizou quatro documentos e conservou os demais.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G28_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G28_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G28_EVIDENCE.json)
+
+## G29 · OAM · Monitor, console de execuções, GRG e diagramas
+
+O monitor do Workspace em DEV passou a exibir recibos da jornada privada de um Card. A captura correlacionou 21 eventos e mostrou a versão e as provas da reconciliação com cinco revalidações e dois reaproveitamentos por decisão. O console tem reprodução somente leitura, retomada de leitura por cursor, mapas e exportação por sessão.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G29_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G29_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G29_EVIDENCE.json)

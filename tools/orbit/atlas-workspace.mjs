@@ -28,7 +28,7 @@ const pair=(label,value)=>'<dt>'+label+'</dt><dd>'+escape(value||'desconhecido')
 const list=values=>values?.join(' · ');
 const pageSize=10;
 
-function diagram(paths,index,edges,zoom){
+export function diagram(paths,index,edges,zoom){
   if(!paths.length)return '';
   const layout=architectureGraph(paths);
   const lines=layout.edges.map(line=>{
@@ -132,7 +132,7 @@ function pagination(name,offset,total){
     (offset+1)+'–'+Math.min(offset+pageSize,total)+' de '+total+
     (offset+pageSize<total?command(name,offset+pageSize,'Próxima'):'')+'</nav>';
 }
-export function atlasPanel(reader,initial){
+export function atlasPanel(reader,initial,observe=null){
   const render=async({form,token})=>{
     const val=name=>form.getAll(name).at(-1)??'';
     const number=name=>Math.max(0,Math.min(50000,parseInt(val(name),10)||0));
@@ -141,7 +141,8 @@ export function atlasPanel(reader,initial){
     const view=reader.get((revert?val('against'):val('snapshot'))||initial);
     const against=revert?val('snapshot'):val('against');
     const focus=val('open')||val('old')||(!changed&&val('selected'))||'ecosystem';
-    const index=new Map(view.nodes.map(row=>[row.id,row]));
+    const readings=observe?.(view);
+    const index=new Map(view.nodes.map(row=>[row.id,readings?.has(row.id)?{...row,...readings.get(row.id)}:row]));
     const open=id=>command('open',id,index.get(id).label);
     const reset=form.has('clear')||changed||revert||form.has('open');
     const filters=Object.fromEntries(filterNames.map(name=>[name,reset?'':val(name)]));
@@ -172,6 +173,8 @@ export function atlasPanel(reader,initial){
       '<small>'+escape([stages[view.stage],view.source.mode,view.recorded,view.source.commit,...view.source.labels].join(' · '))+'</small>'+
       '<small>'+escape(view.nodes.length+' elementos · '+view.edges.length+' relações · '+view.views.length+' mapas')+'</small>')+
       '<nav>'+path.map(row=>open(row.id)).join(' / ')+'</nav>'+
+      (readings?'<section><a href="/workspace/arquitetura/monitor">Monitor de execuções</a><p>'+
+        escape(readings.get(node.id)?.signal??'Sem leitura vinculada a esta versão')+'</p></section>':'')+
       tab(node.label,'<p>'+escape(node.fullName??node.label)+' · '+escape(node.kind)+' · '+escape(node.divergence)+'</p>'+
         '<p>'+escape(node.description)+'</p><p>'+escape(node.layer+' · '+node.runtime)+'</p>'+
         '<div class="row">'+(node.children.length?command('toggle',focus,compact?'Expandir':'Recolher'):'')+

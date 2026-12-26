@@ -88460,3 +88460,9 @@ Até segunda ordem o operador dispensou a homologação em provedores reais e as
 T32 aprovado em DEV local. O ensaio de Card percorreu a revisão, checkpoint, EVR, EPR e OKE até o contrato atualizado no OKP. O navegador comparou as duas revisões, abriu JSON e registrou anotação com autoria. Consultas históricas e exportações exigiram permissão atual.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G28_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G28_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G28_EVIDENCE.json)
+
+## G29 · OAM · Monitor, console de execuções, GRG e diagramas
+
+T31, T33, T34 e T48 passaram no host DEV isolado. O registro arquitetural alimentou quinze recortes e manteve as visões anteriores. O painel revelou o escopo da medição síncrona e a ausência de fatos para os demais modelos e endpoints. O teste acompanhou a execução em curso, recuperou o trecho posterior ao cursor original, verificou a sequência e percorreu os dois recibos de conciliação do GRG.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G29_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G29_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G29_EVIDENCE.json)

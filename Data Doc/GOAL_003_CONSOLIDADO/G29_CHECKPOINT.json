@@ -1,0 +1,203 @@
+{
+  "goal": "G29",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "High",
+  "speed": "Standard",
+  "contract_sha256": "b9c8cf7461747d3be34791c5c6957c97ab4b1b9dc4d0053ab292f3e98e845979",
+  "escalation_approved": true,
+  "escalation_reason": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "status": "validado",
+  "revision": "goal003-consolidado-1",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "e104769b044805e1e08d27a0048867a95fc7a23f",
+      "environment": "feature/G29, DEV isolado com portas ACM sintéticas"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G29_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G29_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G22_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G27_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G28_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G25_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G26_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "T31",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Atlas preservado em duas revisões, DEV, HOMOLOG e PROD declarados. O Registry mantém os 25 mapas e a perspectiva por componente. Quinze diagramas do monitor, drill-down, console e downloads com versão na fonte.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G29_EVIDENCE.json"
+    },
+    {
+      "id": "T33",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Coleta de uma execução real do laboratório G12/G16. Revisão de Card, manifesto, entrega de contexto, avaliação G21, ferramenta, recibos, duração, hash de entrada e saída, restaurações, replay e comparação por fase.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G29_EVIDENCE.json"
+    },
+    {
+      "id": "T34",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Amostra ausente, dado futuro ou atrasado, erro de emissão, cursor estrangeiro, revogação de visibilidade e limites da sessão. Sem inferência fictícia de custo, tokens ou resultado.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G29_EVIDENCE.json"
+    },
+    {
+      "id": "T48",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Duas matrizes reais da sessão local, sete componentes por destino com ação e motivo. Gate e tokens da janela efetiva, contagem de chamadas observadas, CPU e prova por componente.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G29_EVIDENCE.json"
+    }
+  ],
+  "files": [
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G29_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G29_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G29_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G29_RELATORIO.md",
+    "Data Doc/PROGRESS.md",
+    "docs/acceleration/control.md",
+    "tools/orbit/architecture-console.mjs",
+    "tools/orbit/architecture-console.test.mjs",
+    "tools/orbit/atlas-workspace.mjs",
+    "tools/orbit/console-diagrams.mjs",
+    "tools/orbit/evolution-laboratory.mjs",
+    "tools/orbit/feature-workspace.mjs",
+    "tools/orbit/monitor-workspace.mjs"
+  ],
+  "blockers": [],
+  "next": "G30",
+  "input_fingerprint": "adededa644c5813a2959b1d0a36b45ed941e73e185f3020b3bd51ced76512eeb",
+  "reused_from": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G22_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G27_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G28_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G25_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G26_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_CHECKPOINT.json"
+  ],
+  "verification": [
+    {
+      "title": "Registro, fluxo sequencial e matriz de compatibilidade",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/architecture-console.test.mjs tools/orbit/architecture-observation.test.mjs tools/orbit/global-reconciliation.test.mjs tools/orbit/project-atlas.test.mjs tools/orbit/knowledge-portal.test.mjs",
+      "preconditions": [
+        "Checkout limpo com PostgreSQL privado de ensaio, Node, Git, binários de navegador e dependências locais dos produtos. Executar somente em laboratório DEV."
+      ],
+      "steps": [
+        "Executar a matriz em série com uma CPU. Conferir o diagnóstico do ensaio na suíte do console e as asserções de fase, etapa registrada e recuperação.",
+        "Confrontar os eventos pontuais e as leituras dos dois gates com os eventos globais. Verificar que as séries acumuladas preservam os contadores, a matriz e o gasto do processo.",
+        "Conferir o registro de componentes, o replay por intervalo, a comparação do histórico e as duas composições congeladas de G27.",
+        "Conferir o estado de leitura desautorizada, prova adulterada, hora futura, atraso e interrupção. Conferir exportação e navegação pelo navegador privado a 360 px."
+      ],
+      "expected": "Correlacionar cada sequência com um ID de execução, um escopo, uma saída confirmada e o evento anterior. Manter dados ausentes e histórico visíveis.",
+      "observed": "Aprovados 37 testes. O console ouviu 21 recibos. Foram medidos cinco revalidados e dois reutilizados em cada uma das duas observações do GRG. O primeiro cursor acompanhou 8 eventos. Aprovações de ACL, atraso, exportação e comparação passaram.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G29_EVIDENCE.json",
+      "criteria": [
+        "T31",
+        "T33",
+        "T34",
+        "T48"
+      ]
+    },
+    {
+      "title": "Roteiro operacional no Workspace de demonstração",
+      "mode": "cli",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node tools/orbit/monitor-workspace.mjs",
+      "preconditions": [
+        "DEV isolado com dependências de ensaio. O comando abre uma única jornada de validação do laboratório com um supervisor local."
+      ],
+      "steps": [
+        "Na raiz executar o comando e abrir /workspace no endereço efêmero do terminal. Usar o código de uso local e clicar Execuções.",
+        "Acompanhar o cursor e o atraso no pipeline. Abrir o mapa 15 e selecionar uma fase na sequência observada. Conferir a hash do commit e o estado de cada componente.",
+        "Usar Reprodução, Anterior e Seguinte. Examinar a causa das recuperações. Pesquisar uma ferramenta e abrir o recibo com os hashes e a versão usada.",
+        "Clicar no recorte 13 e conferir o Gate global. Abrir as decisões de homologação e réplica DEV. Verificar baseline, tag e provas de 5 ações de revalidação e 2 de reuso. Consultar as janelas de medição e retornar ao Atlas.",
+        "Selecionar um componente sem observação e confirmar que não recebe sucesso operacional. Aguardar um minuto após o último evento e atualizar. Checar a indicação de atraso.",
+        "Exportar Markdown e JSON, inspecionar as referências e a prova do arquivo. Para ver comparação de ambientes e duas referências Git, executar o roteiro de G27 no host DEV. Encerrar a sessão após concluir o ensaio."
+      ],
+      "expected": "Observar execução e efeitos privados com manifesto íntegro, sem promoção nem nova execução pelo histórico.",
+      "observed": "O navegador automatizado percorreu o console e o Atlas, e o coletor recebeu as verificações da execução. A checagem pessoal está dispensada.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G29_EVIDENCE.json",
+      "criteria": [
+        "T31",
+        "T33",
+        "T34",
+        "T48"
+      ]
+    },
+    {
+      "title": "Contingência do monitor e retirada de acesso",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-name-pattern='T34 ·' --test-concurrency=1 --test-reporter=spec tools/orbit/architecture-console.test.mjs",
+      "preconditions": [
+        "Máquina de desenvolvimento, Node e dependências locais. Cenário de falha injetada em memória, sem reiniciar serviço."
+      ],
+      "steps": [
+        "Executar o caso T34 e conferir origem, falha do coletor, saúde, relógio, visibilidade e lacuna de dados.",
+        "Conferir que o cursor de outra cadeia exige sincronização completa. Alterar a identidade, negar exportação e avançar a janela de retenção."
+      ],
+      "expected": "Separar lacuna de entrega, fluxo sem observação, última leitura antiga e contador medido.",
+      "observed": "O fechamento falhou de forma segura para origem e papéis divergentes. Cobertos atraso e horário futuro. O resumo preservou custo, tokens e economia como desconhecidos quando sem medição.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G29_EVIDENCE.json",
+      "criteria": [
+        "T34",
+        "T48"
+      ]
+    },
+    {
+      "title": "Limites da validação remota",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G29_RELATORIO.md",
+      "preconditions": [
+        "Dispensa do operador ativa até segunda ordem."
+      ],
+      "steps": [
+        "Ler fontes e limitações do contrato DEV. Verificar a dispensa de acesso externo e checagem pessoal.",
+        "Preservar a exigência de autorização do host e gates de promoção antes de qualquer uso operacional."
+      ],
+      "expected": "Manter integrações reais e etapas manuais sujeitas à decisão do operador.",
+      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G29_EVIDENCE.json",
+      "criteria": [
+        "T31",
+        "T33",
+        "T34",
+        "T48"
+      ]
+    }
+  ],
+  "branch_release": {
+    "branch": "feature/G29",
+    "base": "e104769b044805e1e08d27a0048867a95fc7a23f",
+    "release": null,
+    "note": "Commit que introduz este checkpoint. Escopo DEV isolado, principal e instância mantidos."
+  }
+}

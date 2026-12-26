@@ -77,7 +77,7 @@ async function detail(service,view,token){
 }
 
 // The ephemeral host binds a single authenticated reviewer to its own DEV database.
-export async function featurePreview({mountRelease,mountAgents,mountAtlas,mountPortal}={}){
+export async function featurePreview({mountRelease,mountAgents,mountAtlas,mountPortal,mountMonitor}={}){
   const cleanup=[];
   const close=async()=>{for(const fn of cleanup.splice(0).reverse())await fn();};
   try{
@@ -87,6 +87,7 @@ export async function featurePreview({mountRelease,mountAgents,mountAtlas,mountP
     const agents=mountAgents?await mountAgents(lab):null;
     const atlas=mountAtlas?await mountAtlas({after:fn=>cleanup.push(fn)},lab):null;
     const portal=mountPortal?await mountPortal({after:fn=>cleanup.push(fn)},lab,atlas):null;
+    const monitor=mountMonitor?await mountMonitor({after:fn=>cleanup.push(fn)},lab,atlas):null;
     const random=()=>randomBytes(32).toString('hex');
     const access=random(),token=random();
     let cookie;
@@ -100,7 +101,7 @@ export async function featurePreview({mountRelease,mountAgents,mountAtlas,mountP
       try{
         if(!origin||req.headers.host!==new URL(origin).host)return reply(403);
         if(!['GET','POST'].includes(req.method))return reply(405);
-        if(!['/workspace',featurePath].includes(req.url)&&(!agents||req.url!==agents.path)&&(!atlas||req.url!==atlas.path)&&(!portal||req.url!==portal.path))return reply(404);
+        if(!['/workspace',featurePath].includes(req.url)&&(!agents||req.url!==agents.path)&&(!atlas||req.url!==atlas.path)&&(!portal||req.url!==portal.path)&&(!monitor||req.url!==monitor.path))return reply(404);
         const post=req.method==='POST';
         let body='';
         if(post){
@@ -120,6 +121,20 @@ export async function featurePreview({mountRelease,mountAgents,mountAtlas,mountP
           return;
         }
         if(!cookie||req.headers.cookie!==cookie||post&&form.get('token')!==token)return reply(403);
+        if(monitor&&req.url===monitor.path){
+          const result=await monitor.render({form,post,token});
+          if(result.stream){
+            res.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',
+              'X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'"});
+            return res.end(JSON.stringify(result.stream));
+          }
+          if(result.download){
+            res.writeHead(200,{'Content-Type':result.type+'; charset=utf-8','Cache-Control':'no-store',
+              'X-Content-Type-Options':'nosniff','Content-Disposition':'attachment; filename="monitor.'+result.extension+'"'});
+            return res.end(result.download);
+          }
+          return reply(200,result.page);
+        }
         if(portal&&req.url===portal.path){
           const result=await portal.render({form,post,token});
           if(!result.download)return reply(200,result.page);
@@ -165,7 +180,7 @@ export async function featurePreview({mountRelease,mountAgents,mountAtlas,mountP
                 'Aguardando homologação')+'</p></section>';
           }
         }
-        const link=(portal?'<a href="'+portal.path+'">Conhecimento</a>':'')+(atlas?'<a href="'+atlas.path+'">Atlas do projeto</a>':'')+(agents?await agents.chips(input):'');
+        const link=(monitor?'<a href="'+monitor.path+'">Execuções</a>':'')+(portal?'<a href="'+portal.path+'">Conhecimento</a>':'')+(atlas?'<a href="'+atlas.path+'">Atlas do projeto</a>':'')+(agents?await agents.chips(input):'');
         return reply(200,layout(link+selectionForm(cards,input,token)+details));
       }catch(error){
         if(/forbidden|inaccessible|unauthorized/.test(error.message))return reply(403);
@@ -177,7 +192,7 @@ export async function featurePreview({mountRelease,mountAgents,mountAtlas,mountP
     await once(server,'listening');
     cleanup.push(()=>new Promise(resolve=>server.close(resolve)));
     origin='http://127.0.0.1:'+server.address().port;
-    return {origin,access,lab,close,agents,atlas,portal};
+    return {origin,access,lab,close,agents,atlas,portal,monitor};
   }catch(error){await close();throw error;}
 }
 

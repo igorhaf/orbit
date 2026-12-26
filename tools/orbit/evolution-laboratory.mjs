@@ -154,14 +154,18 @@ async function driftScenario(dev,repo){
   return {conflicts:report.conflicts,lease:occupied.conflicts,preserved};
 }
 
-async function run(home,fixture){
+async function run(home,fixture,monitor){
   const repo=join(home,'mirror');
   mkdirSync(repo,{mode:0o700});
   const plan=topology();
   const initial=await seedEngineeringFixture(repo,loadWorkspaceConfig(orbit));
   const stable=sourceComposition(repo);
   const request=workspaceDemand(repo);
+  const record=monitor?.start({execution:request.demand.executionId,card:request.demand.cardId,
+    revision:request.demand.revision,project:contextScope.projectId,workspace:contextScope.workspaceId,
+    scope:fingerprint(contextScope),code:initial})??(()=>{});
   const workspace=await registerDemand(fixture,request);
+  record('registered',workspace.document,{count:workspace.revision});
   persist(join(home,'request.json'),request,{immutable:true});
   const adapter=await isolatedAdapter(fixture.pool,home);
   const authority=laboratoryAuthority();
@@ -182,6 +186,7 @@ async function run(home,fixture){
   const observed=await observeRelease(home,repo,adapter,origin,stable,seed);
   const baseline=origin.resolveProof();
   requireState(baseline.status==='resolved' && baseline.baseline===initial,'unverified-seed');
+  record('baseline',baseline.manifest,{count:observed.length});
   const dev=await startDevelopment(home,repo,plan,origin,authority);
   const conflicts=await driftScenario(dev,repo);
   const work=checkoutAt(repo,join(home,'development'),baseline.baseline);
@@ -202,8 +207,10 @@ async function run(home,fixture){
     baseline:baseline.baseline,worktree:fingerprint(work),contract,objective:trusted.revisionHash,
     criteria:['T36'],policy:fingerprint(host.aclVersion),agent:'fixture-author',budget:1});
   stage=await checkpoint.lease(executionId,stage.sequence,'laboratory',300000);
+  record('leased',contract,{count:stage.sequence});
   const advance=async(phase,receipt,metadata={})=>{
     stage=await checkpoint.transition(executionId,stage.sequence,'laboratory',phase,{receipt,...metadata});
+    record(phase,receipt,{count:stage.sequence,attempt:stage.attempt});
   };
   await advance('preparing',baseline.manifest);
   const delivery=await deliverFromLedger(fixture.pool,[cardPin],host,fixture.projections);
@@ -214,6 +221,7 @@ async function run(home,fixture){
   const result=await qualifyDevelopment(work,request,(gate,context)=>
     trusted.revisionHash===context.revisionHash && gate.candidate.head===baseline.baseline && trusted.demand.cardId===workspace.cardId);
   const candidate=checkoutAt(repo,join(home,'candidate'),result.commit);
+  record('qualified',fingerprint(result.checks),{commit:result.commit,count:result.checks.length});
   const artifact=buildFixture(candidate,result.version);
   const draft=composeCandidate({root:candidate,origin:baseline,result,artifact,settings:adapter.settings,
     compatibility:'expand',demand:trusted.demand});
@@ -270,6 +278,7 @@ async function run(home,fixture){
     requireState(error && rollback.type==='rolled-back' && rollback.attempt===phase && rollback.reason===phase &&
       manager.current('homolog').commit===initial && (await adapter.health('homolog',seed)).ok,
       'expected-compensation:'+phase+':'+(error?.stack??'unexpected-success'));
+    record('restored',rollback.digest,{cause:phase});
     failures.push({phase,reason:error.code??error.message,restored:rollback.restored,data:rollback.data,healthy:rollback.health.ok});
   }
   const prior=manager.current('homolog');
@@ -283,8 +292,10 @@ async function run(home,fixture){
   const interrupted=await manager.recover('homolog');
   requireState(interrupted.restored===initial && interrupted.health.ok &&
     (await manager.recover('homolog')).action==='nothing-pending','interruption-replay');
+  record('recovered',fingerprint({attempt:interrupted.attempt,restored:interrupted.restored,healthy:interrupted.health.ok}));
   const homolog=await manager.deploy(ticket('qualified'));
-  reconciliation.record(manifest,'homolog',[homolog],baseline.manifest);
+  const homologGate=reconciliation.record(manifest,'homolog',[homolog],baseline.manifest);
+  record('homolog',homolog.digest,{gate:homologGate,count:homologGate.components.length});
   await reject('replay',ticket('qualified'),'attempt-already-recorded');
   // The operator cannot substitute a new digest between health and activation.
   const driftPath=join(home,'artifacts',manifest.payload.artifact+'.json');
@@ -307,9 +318,11 @@ async function run(home,fixture){
   const verified=await observeRelease(home,repo,adapter,followup,manifest.payload.composition,nextRelease);
   const next=resolveBaseline(plan,[origin.receipt,followup.receipt],followup.policy);
   requireState(next.status==='resolved' && next.baseline===result.commit,'new-origin-not-verified');
-  reconciliation.record(manifest,'replica',[replica],next.manifest);
+  const replicaGate=reconciliation.record(manifest,'replica',[replica],next.manifest);
+  record('replica',replica.digest,{gate:replicaGate,count:replicaGate.components.length});
   const history=journal(home).events;
   const evidence=await consolidate(fixture,workspace,manifest,replica,history);
+  record('projected',evidence.document,{count:evidence.components.length});
   const drift=await syncDevelopment({...dev.options,baseline:next,resolveProof:followup.resolveProof});
   requireState(!drift.eligible && drift.conflicts.some(item=>item.status==='dirty'),'work-in-progress-lost');
   // A separate idle cohort can consume the same proof. The leased DEV group
@@ -323,6 +336,7 @@ async function run(home,fixture){
   const successor=await syncDevelopment({...idleOptions,apply:true,authorize:plan=>
     verifyProof(grant.approval,authority.approver,plan) && verifyProof(grant.control,authority.supervisor,plan)});
   requireState(head(successor.root)===result.commit && head(dev.prepared.root)===initial,'successor-drift');
+  record('aligned',next.manifest,{count:drift.conflicts.length});
   const pending={revision:next.baseline,conflicts:drift.conflicts,origin:dev.prepared.subject};
   persist(join(home,'reconciliation.json'),pending,{immutable:true});
   const nextDemand=workspaceDemand(successor.root);
@@ -333,6 +347,7 @@ async function run(home,fixture){
     previous:delivery.manifest.entries.map(entry=>({...entry,policy:delivery.manifest.policy}))},fixture.projections);
   const reused=nextContext.manifest.entries.filter(entry=>entry.reason==='already-delivered').length;
   requireState(reused===1,'approved-context-not-reused');
+  record('next-context',nextContext.manifestHash,{count:reused});
   verifiedEvidence.add(fingerprint({kind:'effective-state',receipt:next.manifest,candidate:candidateEvidence}));
   await advance('completed',next.manifest);
   return {ok:true,operation:'isolated-generation-rehearsal',environment:'laboratory',operationalAuthority:false,
@@ -350,12 +365,12 @@ async function run(home,fixture){
     next:{revision:next.baseline,manifest:next.manifest,verified,idle:successor.action,previous:head(dev.prepared.root),pending,eligible:drift.eligible,observations:drift.observations}};
 }
 
-export async function rehearse(){
+export async function rehearse({monitor=null}={}){
   const home=mkdtempSync(join(tmpdir(),'orbit-see-'));
   const cleanup=[];
   try{
     const fixture=await install({after:callback=>cleanup.unshift(callback)});
-    return await run(home,fixture);
+    return await run(home,fixture,monitor);
   }finally{
     try{for(const close of cleanup)await close();}
     finally{rmSync(home,{recursive:true,force:true});}

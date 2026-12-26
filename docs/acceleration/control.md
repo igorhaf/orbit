@@ -144,3 +144,7 @@ Acesse o Atlas do projeto a partir do quadro de jornadas no host DEV de ensaio. 
 ## G28 · OKP · Portal de conhecimento versionado
 
 O host de ensaio monta o Portal de Conhecimento em /workspace/conhecimento. As páginas são projeções por hash de artefato, versão de fonte e vínculos. Consulte o histórico do documento e o recibo da execução para atribuir mudanças de regra. O material humano tem revisão, autor e escopo próprios. O roteiro de G28 explica como reproduzir busca, comparação e exportação.
+
+## G29 · OAM · Monitor, console de execuções, GRG e diagramas
+
+O host autenticado de ensaio expõe o Monitor de execuções em /workspace/arquitetura/monitor. Utilize um único ensaio por vez e os controles de reprodução para rever recibos. A página de leitura autoriza mapa, console e ações separadamente. O Workspace continua lendo fatos, enquanto a autoridade de execução pertence ao host. Consulte G29 para os limites do ensaio, da observação e da exportação.
