@@ -2880,3 +2880,9 @@ Até segunda ordem o operador dispensou a homologação em provedores reais e as
 O Atlas reúne os mapas do Goal 001, a topologia e as versões dos componentes com o histórico dos Cards e as evidências da jornada DEV. A rota autenticada permite explorar relações e comparar capturas por data e ambiente.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G27_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G27_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G27_EVIDENCE.json)
+
+## G28 · OKP · Portal de conhecimento versionado
+
+O painel Conhecimento reúne a autorização do OKE, o registro de arquitetura, os perfis de engenharia, documentos controlados por Git e os vínculos de execução dos Cards. Há busca, filtros, comparação por seção, versões por ambiente e anotações humanas separadas. A mudança de regra atualizou quatro documentos e conservou os demais.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G28_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G28_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G28_EVIDENCE.json)

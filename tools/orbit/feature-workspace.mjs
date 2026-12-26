@@ -77,7 +77,7 @@ async function detail(service,view,token){
 }
 
 // The ephemeral host binds a single authenticated reviewer to its own DEV database.
-export async function featurePreview({mountRelease,mountAgents,mountAtlas}={}){
+export async function featurePreview({mountRelease,mountAgents,mountAtlas,mountPortal}={}){
   const cleanup=[];
   const close=async()=>{for(const fn of cleanup.splice(0).reverse())await fn();};
   try{
@@ -86,6 +86,7 @@ export async function featurePreview({mountRelease,mountAgents,mountAtlas}={}){
     const release=mountRelease?await mountRelease({after:fn=>cleanup.push(fn)},lab):null;
     const agents=mountAgents?await mountAgents(lab):null;
     const atlas=mountAtlas?await mountAtlas({after:fn=>cleanup.push(fn)},lab):null;
+    const portal=mountPortal?await mountPortal({after:fn=>cleanup.push(fn)},lab,atlas):null;
     const random=()=>randomBytes(32).toString('hex');
     const access=random(),token=random();
     let cookie;
@@ -99,7 +100,7 @@ export async function featurePreview({mountRelease,mountAgents,mountAtlas}={}){
       try{
         if(!origin||req.headers.host!==new URL(origin).host)return reply(403);
         if(!['GET','POST'].includes(req.method))return reply(405);
-        if(!['/workspace',featurePath].includes(req.url)&&(!agents||req.url!==agents.path)&&(!atlas||req.url!==atlas.path))return reply(404);
+        if(!['/workspace',featurePath].includes(req.url)&&(!agents||req.url!==agents.path)&&(!atlas||req.url!==atlas.path)&&(!portal||req.url!==portal.path))return reply(404);
         const post=req.method==='POST';
         let body='';
         if(post){
@@ -119,6 +120,13 @@ export async function featurePreview({mountRelease,mountAgents,mountAtlas}={}){
           return;
         }
         if(!cookie||req.headers.cookie!==cookie||post&&form.get('token')!==token)return reply(403);
+        if(portal&&req.url===portal.path){
+          const result=await portal.render({form,post,token});
+          if(!result.download)return reply(200,result.page);
+          res.writeHead(200,{'Content-Type':result.type+'; charset=utf-8','Cache-Control':'no-store',
+            'X-Content-Type-Options':'nosniff','Content-Disposition':'attachment; filename="orbita.'+result.extension+'"'});
+          return res.end(result.download);
+        }
         if(atlas&&req.url===atlas.path){
           return reply(200,await atlas.render({form,post,token}));
         }
@@ -157,7 +165,7 @@ export async function featurePreview({mountRelease,mountAgents,mountAtlas}={}){
                 'Aguardando homologação')+'</p></section>';
           }
         }
-        const link=(atlas?'<a href="'+atlas.path+'">Atlas do projeto</a>':'')+(agents?await agents.chips(input):'');
+        const link=(portal?'<a href="'+portal.path+'">Conhecimento</a>':'')+(atlas?'<a href="'+atlas.path+'">Atlas do projeto</a>':'')+(agents?await agents.chips(input):'');
         return reply(200,layout(link+selectionForm(cards,input,token)+details));
       }catch(error){
         if(/forbidden|inaccessible|unauthorized/.test(error.message))return reply(403);
@@ -169,7 +177,7 @@ export async function featurePreview({mountRelease,mountAgents,mountAtlas}={}){
     await once(server,'listening');
     cleanup.push(()=>new Promise(resolve=>server.close(resolve)));
     origin='http://127.0.0.1:'+server.address().port;
-    return {origin,access,lab,close,agents,atlas};
+    return {origin,access,lab,close,agents,atlas,portal};
   }catch(error){await close();throw error;}
 }
 

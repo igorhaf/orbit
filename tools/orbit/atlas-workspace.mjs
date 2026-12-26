@@ -66,7 +66,7 @@ function details(node){
         escape(JSON.stringify(node[name],null,2))+'</pre></details>').join('');
 }
 
-const styles=`
+export const styles=`
 *{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:clamp(12px,3vw,38px);background:#f3f6fa;color:#19354b;font:15px/1.45 system-ui;overflow-wrap:anywhere}
 header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header{justify-content:space-between}
 h1,h2,h3{line-height:1.16;margin:.6em 0}a,small,dt{color:#286466}button,select,input{font:inherit;max-width:100%;border:1px solid #afc6c9;border-radius:7px;padding:7px;background:white;color:#183c52}

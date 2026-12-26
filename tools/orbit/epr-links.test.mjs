@@ -19,6 +19,7 @@ import {laboratoryWork} from './epr-laboratory.mjs';
 import {performanceRegistry} from './epr.mjs';
 
 import {cardCause} from './oke-sources.mjs';
+import {knowledgePortal,portalAnnotations} from './knowledge-portal.mjs';
 import {knowledgeLaboratory} from './oke-laboratory.mjs';
 
 test('T29/T32 - link actual Card revision, EVR, confirmed checkpoint and pinned agent on private DEV PostgreSQL', {timeout:60000},async t=>{
@@ -73,6 +74,12 @@ test('T29/T32 - link actual Card revision, EVR, confirmed checkpoint and pinned 
   offline.commit(2);
   const baseFacts=await offline.registry.publish(offline.notification('contract','checkout'));
   await offline.flush();
+  const portal=knowledgePortal({engine:offline.registry,host:offline.host,
+    annotations:await portalAnnotations(pool),allow:()=>true});
+  const prior=await portal.capture({targets:['guide']});
+  const original=await portal.read(prior,'oke-guide');
+  await portal.annotate({version:prior,id:'oke-guide',base:original.document.signature,
+    expected:0,body:'Conferir com o solicitante da jornada.'});
   writeFileSync(join(root,'api.json'),JSON.stringify({minimum:4,extra:'out-of-scope'}));
   git('add','api.json');
   git('commit','-qm','Update contract minimum');
@@ -114,5 +121,17 @@ test('T29/T32 - link actual Card revision, EVR, confirmed checkpoint and pinned 
   assert.ok((await offline.registry.inspect('checkout')).origin.pins.some(pin=>pin.hash===evr.body.hash));
   assert.equal(delivered.items.at(-1).statements[0],'minimum = 4');
   assert.doesNotMatch(JSON.stringify(delivered),/private-marker|fixture-session|worktree|private-note/);
+  const updated=await portal.capture({targets:['guide'],cause});
+  const differences=await portal.compare(prior,updated,'oke-guide');
+  assert.equal(differences.delta.length,4);
+  const revised=await portal.read(updated,'oke-guide');
+  assert.equal(revised.notes[0].body,'Conferir com o solicitante da jornada.');
+  assert.equal(revised.document.status,'conflitante');
+  assert.equal(revised.document.sections[0].body,'minimum = 4');
+  const contract=await portal.read(updated,'oke-checkout');
+  assert.equal(contract.document.source.cause,digest(cause));
+  assert.ok(contract.document.sections.some(block=>block.body.includes(job.taskId)&&block.body.includes(job.executionId)));
+  assert.equal((await portal.read(prior,'oke-guide')).document.status,'desatualizado');
+  await assert.rejects(portal.capture({targets:['guide'],cause:{...cause,tree:baseline}}),/unrelated-card/);
   t.diagnostic('Card v1 → EVR → checkpoint → EPR → OKE → portal, four authorized facts');
 });

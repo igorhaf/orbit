@@ -1,20 +1,20 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "G28",
-  "title": "OKP: portal de conhecimento e documentação viva",
-  "file": "goals/GOAL_003_28_okp_portal_de_conhecimento_e_documentacao_viva.md",
+  "goal": "G29",
+  "title": "OAM: telemetria, console, GRG e diagramas",
+  "file": "goals/GOAL_003_29_oam_telemetria_console_grg_e_diagramas.md",
   "model": "GPT-6.2 Sol",
   "model_id": "gpt-6.2-sol",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "efe033381e58809c4c37b6f9722a7f493a231d34a252882080f9bc75c36ac9a8",
+  "contract_sha256": "b9c8cf7461747d3be34791c5c6957c97ab4b1b9dc4d0053ab292f3e98e845979",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "7dca9aedc6a7c41526a71797f292ded55ec2d8d2cd0a601b33ead0c0bc74a524",
+  "checkpoint_set_sha256": "1a491a540cfc35e1c3e52153b47f68b04285fb635b51c15150182ad093d52618",
   "checkpoint_before": null,
-  "completed_goal": "G27",
+  "completed_goal": "G28",
   "resume_instruction": "Operador autorizou continuidade em Sol High Standard. Validar o ticket e usar resume --confirmation continuo. Para desfazer, executar mode manual.",
   "escalated": false,
   "continuous": true,
-  "ticket": "65e17ada77f2e70aef35314e1914dfeeeeb8dd9be417346fd99133b890ee0efc"
+  "ticket": "d80772ead6a7b48b698b5fb71e9dd448e5b4d0fa507b851bd067e0b2f5f6b5f1"
 }

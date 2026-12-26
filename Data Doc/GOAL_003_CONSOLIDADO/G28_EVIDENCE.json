@@ -1,0 +1,247 @@
+{
+  "goal": "G28",
+  "baseline": "00ab31df149fedd2b4b4db472f56f79e7a0264fa",
+  "branch": "feature/G28",
+  "inputs": {
+    "AGENTS.md": "3ee6ba1d4cd86035c81a71d5c71870461f49eefb372997e6736bab9cccc2afdb",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json": "c26544e502cd923a97fef83aff7f8dade5886d1139c7281bcff3eb6627cb4c80",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json": "a0dc3d577a561dc5ef4f10fc2ef2b549a52cd9045c7d0f4862b66f372f64c237",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json": "e72202be42bea069444af8f4894d494a506a7df2c1aa883fedefe2961eab2f55",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_CHECKPOINT.json": "1f5d096fc7998df6e2822668655b1bc5635cfb400f63e32200bc5a6dc7a2e910",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_EVIDENCE.json": "99bb34032149bebc5ef1304465f20d9cb982912f2931e2782382bd956cc7883c",
+    "Data Doc/GOAL_003_CONSOLIDADO/G27_CHECKPOINT.json": "5a25ee54675c407398347f66c7e7e5c7001e86b9870caf2a150d3b3abdc57f47",
+    "Data Doc/GOAL_003_CONSOLIDADO/G27_EVIDENCE.json": "649d8158cc245ec8d2d1ce0506c3aed9d69fdb8be01d5d5e387c80a080288a61",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
+    "GOAL_003_PRINCIPAL.md": "78e9ea9d0acc232fff1a158b0a6550d9872bd50d2fc84572ceb49ab1cf1d7d89",
+    "REGRAS_DO_PACOTE.md": "289c5cb69d6ed6906c3c10dceebf95943f2f25540eb35deec1c8b05565b4ebba",
+    "docs/architecture/ENVIRONMENT-INVENTORY-GATEWAY.md": "19cce5da23c262143ac80f9ef6594931b646eb3513fbde8d3d312e78234bec69",
+    "docs/architecture/WORKSPACE-FORGE-GATEWAY.md": "687aefc2fedf6cc5debd1ef44f828497153fdd91e282c58d42e45eb143e956c7",
+    "docs/product-experience.md": "c600e707474de17525e0cc11653354c5541e17c173f79e141167f4d8f3487d9c",
+    "docs/products/workspace/app/docs/delivery-release-and-rollback.md": "924a1c35b71bb4192372e088f27cbc0b5f8481564140f69cb9b4c33f970e6f62",
+    "docs/reports/migrations/DATABASE_MIGRATION_REPORT.md": "11d3df563a9d204d183ccaf0fbcae84e5b6bbc1a3ee1d3c89cc4dc17d4630e22",
+    "goals/GOAL_003_28_okp_portal_de_conhecimento_e_documentacao_viva.md": "efe033381e58809c4c37b6f9722a7f493a231d34a252882080f9bc75c36ac9a8",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "skills/orbita-context/SKILL.md": "3a0e5b1408145763c32429bd53ad2e77c8845a799dc9e5ff5e167379291348dc",
+    "skills/orbita-ux/SKILL.md": "f8931c09d1eea38a06ed53eb58dc9b54c3e401a37d3c3e193c722fc3a37ab021",
+    "tools/orbit/agent-library-laboratory.mjs": "c852e835bc7bc32ef3266c690c8947f833c6b341935e07345864fd0825012aef",
+    "tools/orbit/agent-library-ui.test.mjs": "666c0d6bfd90fd0770a32580454be14deb7645ac9cfa844fa6acbb13d6e9598e",
+    "tools/orbit/agent-library.mjs": "9b00df39af6f4a9b7255ce5d7102f8451230569bd640204a3f8128e8f168b641",
+    "tools/orbit/architecture/registry.mjs": "87961fd9ce846bd2df27e77851f2c2766ad10dc3aae4d0ac4af5dd5f8df19dee",
+    "tools/orbit/atlas-evidence.mjs": "17feea15c629943557e6aa03201cdf7d30f8f4dadd5e46cb318144dff8e91caf",
+    "tools/orbit/atlas-workspace.mjs": "e4e73f53ecd31bbefbd73e5f078d25201b807da6fd746b652c5994355736dd60",
+    "tools/orbit/epr-links.test.mjs": "c9c3643f4fc175bd66935520aa6cbb407ed0869a0cec6b840c5f2918e93dde2c",
+    "tools/orbit/feature-laboratory.mjs": "1642c17cc5078ea2223f928c4b48c6ea08099108f2bf51c6ba1e42e41b8ee5c0",
+    "tools/orbit/feature-plan.mjs": "733c6784c4819b8f910ab1c80181fdfa2829346c24c3b2e4a24ab3aa93c52df1",
+    "tools/orbit/feature-workspace.mjs": "a16d9a1410f34ceaddfb0ad1fe45de161130ac67403e43b6e364d59336e8a856",
+    "tools/orbit/knowledge-portal.mjs": "92e02a1038b6eb45db7f842c34cc2eaa328c4be11a997384fbba6a160f353287",
+    "tools/orbit/knowledge-portal.test.mjs": "26ee30be7eb12cc15efed1f0a69e4cbdcea8bd96d52cedc9cdb939879f937ab7",
+    "tools/orbit/oke-laboratory.mjs": "cb6b0324a4687d6fc58c61cb8d7584156411c0eeb0944d46d23ffa39f089502b",
+    "tools/orbit/oke-sources.mjs": "c5b86ac5ebc8ed15be675c2078e2957a6e5184bf3573556ace69c9dac7113364",
+    "tools/orbit/oke.mjs": "7e55d44c1acff8de452d39932066cfbab4a1dc6a5bd45f76ab60a2f6de581a3d",
+    "tools/orbit/oke.sql": "958ec377330a83d0494b9c105aab33c7e1c204151381b910d213aa2960723b9c",
+    "tools/orbit/portal-workspace.mjs": "8f0bbdda61bd3376e1dbde4d8b5707dec5001da214dbb37cec9f4854fb2d4149",
+    "tools/orbit/project-atlas.mjs": "ffab87ffbd135e19878c436c3c7f466b0445c1bf176202d5129f9933ea6fcb71",
+    "tools/orbit/project-atlas.test.mjs": "45ac5dfdc534d86b460c723c08a966cd7e04967d8bbfa7f30f23969414531c88",
+    "tools/orbit/ucs-contract.mjs": "da4c1125a78235e349af09de9fbd77e0abd5fd420725e4287d380d6b0960fd94",
+    "tools/orbit/ucs-fixture.mjs": "1e01bda3ad9c1e1b4e60f9d5d452e32d884be5b10c99c224ae0bb60e4a1f6176",
+    "workspace/app/apps/web/public/architecture-registry.json": "1fca8c1162bb509738a2fac884c9ef5ae63080a546f0f8440ca13dcf2a52922e"
+  },
+  "dependencies": {
+    "G23": {
+      "tools/orbit/agent-continuity.mjs": "same",
+      "tools/orbit/cards-json.mjs": "same",
+      "tools/orbit/epr-links.test.mjs": "updated",
+      "tools/orbit/epr.mjs": "same",
+      "tools/orbit/execution-checkpoint.mjs": "same",
+      "tools/orbit/historical-context.mjs": "same",
+      "tools/orbit/historical-context.sql": "same",
+      "tools/orbit/impact-evidence.mjs": "same",
+      "tools/orbit/knowledge-reconciliation.mjs": "same",
+      "tools/orbit/ocl.mjs": "same",
+      "tools/orbit/oke-laboratory.mjs": "same",
+      "tools/orbit/oke-sources.mjs": "same",
+      "tools/orbit/oke.mjs": "same",
+      "tools/orbit/oke.sql": "same",
+      "tools/orbit/oke.test.mjs": "same",
+      "tools/orbit/ucs-contract.mjs": "same",
+      "tools/orbit/ucs-ledger.mjs": "same",
+      "tools/orbit/ucs-ledger.sql": "same",
+      "tools/orbit/ucs-projections.mjs": "same"
+    },
+    "G27": {
+      "tools/orbit/agent-library-ui.test.mjs": "same",
+      "tools/orbit/architecture-observation.mjs": "same",
+      "tools/orbit/architecture-observation.test.mjs": "same",
+      "tools/orbit/architecture/component-metadata.mjs": "same",
+      "tools/orbit/architecture/registry.mjs": "same",
+      "tools/orbit/atlas-evidence.mjs": "same",
+      "tools/orbit/atlas-workspace.mjs": "updated",
+      "tools/orbit/feature-board.test.mjs": "same",
+      "tools/orbit/feature-goal.mjs": "same",
+      "tools/orbit/feature-laboratory.mjs": "updated",
+      "tools/orbit/feature-plan.mjs": "same",
+      "tools/orbit/feature-release-laboratory.mjs": "same",
+      "tools/orbit/feature-release.mjs": "same",
+      "tools/orbit/feature-workspace.mjs": "updated",
+      "tools/orbit/generation-baseline.mjs": "same",
+      "tools/orbit/project-atlas.mjs": "same",
+      "tools/orbit/project-atlas.test.mjs": "same",
+      "tools/orbit/topology.mjs": "same"
+    }
+  },
+  "authorization": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "provider_access": {
+    "remote": "not_run",
+    "manual": "not_run",
+    "limited_to": "fixture",
+    "reason": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção."
+  },
+  "runs": [
+    {
+      "command": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/knowledge-portal.test.mjs",
+      "pass": 6,
+      "durationMs": 10262.176043,
+      "summary": [
+        "  ✔ Reusa seções e altera unicamente o conjunto invalidado pelos vínculos OKE (5508.870693ms)",
+        "  ✔ Árvore de projeto, fontes de políticas, critérios, versão do ambiente e tags (1404.469879ms)",
+        "  ✔ Versões editoriais imutáveis e sem dupla gravação em concorrência (12207.389469ms)",
+        "  ✔ Exporta com vínculos verificáveis e reautoriza cada edição, lado e operação (4023.608953ms)",
+        "  ✔ Workspace por teclado, comparação, autoria, JSON, download e consulta a 360 px (30195.498676ms)",
+        "✔ T32 · Portal, OKE e registro de arquitetura sem IA remota (84388.566574ms)",
+        "ℹ {\"pages\":951,\"built\":4,\"updated\":3,\"reused\":947,\"linked\":4}",
+        "ℹ tests 6",
+        "ℹ suites 0",
+        "ℹ pass 6",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 86229.366037"
+      ]
+    },
+    {
+      "command": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/knowledge-portal.test.mjs tools/orbit/epr-links.test.mjs tools/orbit/agent-library-ui.test.mjs tools/orbit/project-atlas.test.mjs",
+      "pass": 10,
+      "durationMs": 28013.5075,
+      "summary": [
+        "✔ N20 N22 · authenticated Workspace, role chips, focus, preview, acceptance and history (3084.277508ms)",
+        "✔ T29/T32 - link actual Card revision, EVR, confirmed checkpoint and pinned agent on private DEV PostgreSQL (7871.624289ms)",
+        "✔ T31 · OPA, histórico, versões e destinos (26951.713548ms)",
+        "Execução conjunta. O host, a execução do Card e as oito verificações T31 passaram. Uma consulta editorial de G28 selecionou uma fonte OKE restrita a DEV ao testar outro ambiente. O teste passou a usar a página de rollback disponível nas duas composições para conferir o isolamento das anotações. A suíte completa do portal é registrada em execução serial separada."
+      ],
+      "failedFirstRun": "missing-document em edição de produção sem o assunto DEV",
+      "unchanged": [
+        "T29/T32",
+        "N20/N22",
+        "T31"
+      ]
+    }
+  ],
+  "checks": {
+    "T32": "Fluxo Card revisão 1 → evidência e checkpoint confirmados → OKE por fontes aprovadas → projeção localizada, preservação da anotação e comparação por seção no portal. Busca, exportação, histórico autorizado e Chromium confirmados em DEV."
+  },
+  "verification": [
+    {
+      "title": "Projeção localizada e navegação autenticada",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/knowledge-portal.test.mjs",
+      "preconditions": [
+        "Raiz do monorepo, Chromium, Git, Node 22, dependências locais de Workspace e Forge e PostgreSQL 16 descartável."
+      ],
+      "steps": [
+        "Executar serialmente. Conferir a relação entre OKE e Atlas, a regra 2 → 5, os vínculos e as medidas de reuso.",
+        "Verificar a competição entre anotações, isolamento e exportação permitida. Revogar acesso e verificar histórico, comparação e download.",
+        "Conferir em Chromium a seleção de edição, busca, modo móvel, foco de teclado, comparação, links de fonte, autoria e download."
+      ],
+      "expected": "Projeção localizada, duas leituras versionadas, estados por fonte, exportação por escopo e regressões do host preservadas.",
+      "observed": "A revisão do contrato afetou quatro páginas e três blocos distintos. Os testes também cobriram a sobrevivência da anotação, as referências e as permissões.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G28_EVIDENCE.json",
+      "criteria": [
+        "T32"
+      ]
+    },
+    {
+      "title": "Card autorizado e contrato de origem",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/epr-links.test.mjs",
+      "preconditions": [
+        "PostgreSQL local de ensaio com o caminho de execução e as revisões de G13, G16, G21 e G23 habilitadas."
+      ],
+      "steps": [
+        "Executar a suíte e conferir o registro do Card v1, a verificação de identidade e o resultado do checkpoint.",
+        "Conferir o contrato de mínimo 2 antes do Card. Anotar o guia, aplicar a revisão para 4 e comparar as páginas de contrato e guia.",
+        "Verificar o vínculo entre Card, hash, revisão, execução, evidência, validação e árvore. Rejeitar a troca da árvore causal."
+      ],
+      "expected": "Preservar o texto manual e ligar o diff da regra à revisão que o causou.",
+      "observed": "T29/T32 passou. A versão anterior ficou desatualizada. A anotação continuou legível com conflito sinalizado e a nova condição mostrou 4.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G28_EVIDENCE.json",
+      "criteria": [
+        "T32"
+      ]
+    },
+    {
+      "title": "Percurso visual opcional",
+      "mode": "cli",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node tools/orbit/portal-workspace.mjs",
+      "preconditions": [
+        "Checkout DEV com host de ensaio e dependências instaladas. Abra somente a origem local anunciada pelo comando."
+      ],
+      "steps": [
+        "Acessar /workspace pelo endereço temporário e usar o código da sessão. Abrir Conhecimento no quadro de jornadas.",
+        "Consultar guia de confirmação. Em Comparar com, escolher a captura anterior de mesmo commit e clicar Consultar. Conferir os valores 2 e 5 destacados e quatro mudanças.",
+        "Abrir o mapa do contrato, inspecionar origens, JSON e anotar um esclarecimento. Conferir autor, revisão e hora. Baixar Markdown e JSON e revisar hashes e metadados.",
+        "Buscar rollback, abrir o roteiro de entrega, consultar Ferramentas autorizadas nos agentes e seguir um Card até a execução. Alternar HOMOLOG e PROD para examinar composição Git.",
+        "Limpar filtros para voltar à árvore. No terminal usar Ctrl+C para encerrar o laboratório temporário."
+      ],
+      "expected": "Navegar por área e camada, ver revisão humana e consultar versões autorizadas sem IA.",
+      "observed": "O navegador automatizado percorreu a jornada principal. Revisão humana opcional dispensada.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G28_EVIDENCE.json",
+      "criteria": [
+        "T32"
+      ]
+    },
+    {
+      "title": "Compatibilidade no mesmo menu",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/knowledge-portal.test.mjs tools/orbit/epr-links.test.mjs tools/orbit/agent-library-ui.test.mjs tools/orbit/project-atlas.test.mjs",
+      "preconditions": [
+        "Host autenticado local, Chromium, OKE e adaptadores de Atlas e da biblioteca. Conferir o resultado individual de cada arquivo."
+      ],
+      "steps": [
+        "Rodar a matriz serial de regressão e conferir N20/N22 de perfis, T29/T32 de vínculo causal e T31 do Atlas.",
+        "Conferir o isolamento da sessão DEV no guia de entrega também disponível nos outros ambientes."
+      ],
+      "expected": "Preservar os fluxos e conservar a nota exclusivamente no escopo autorizado.",
+      "observed": "Dez aprovações das três suítes na matriz. O caso de escopo de T32 foi ajustado para a página comum e revalidado na suíte específica.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G28_EVIDENCE.json",
+      "criteria": [
+        "T32"
+      ]
+    },
+    {
+      "title": "Limites da validação remota",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G28_RELATORIO.md",
+      "preconditions": [
+        "Dispensa do operador ativa até segunda ordem."
+      ],
+      "steps": [
+        "Ler fontes e limitações do contrato DEV. Verificar a dispensa de acesso externo e checagem pessoal.",
+        "Preservar a exigência de autorização do host e gates de promoção antes de qualquer uso operacional."
+      ],
+      "expected": "Manter integrações reais e etapas manuais sujeitas à decisão do operador.",
+      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G28_EVIDENCE.json",
+      "criteria": [
+        "T32"
+      ]
+    }
+  ],
+  "release": null
+}

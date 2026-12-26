@@ -14,7 +14,8 @@ import {git as gitAt} from './generation-baseline.mjs';
 const cardsDDL=readFileSync(new URL('../../workspace/app/apps/api/sql/migrations/314_card_dependencies.sql',import.meta.url),'utf8');
 const proof=label=>digest(['fixture-version-1',label]);
 export async function featureLaboratory(t,{actor='reviewer'}={}){
-  const {pool}=await install(t);
+  const fixture=await install(t);
+  const {pool}=fixture;
   await pool.query("CREATE TABLE users(id uuid PRIMARY KEY)");
   for(const ddl of [cardsJsonDDL,executionCheckpointDDL,agentContinuityDDL,cardsDDL,featureGoalDDL])await pool.query(ddl);
   const projectId=randomUUID(),boardId=randomUUID(),listId=randomUUID(),repositoryId=randomUUID();
@@ -165,5 +166,5 @@ export async function featureLaboratory(t,{actor='reviewer'}={}){
     const card=preview.order.find(id=>preview.runs[id]?.state!=='verified');
     return service.execute({feature:selection.feature,version:state.version,expected:state.rev,card});
   };
-  return {service,listCards,listId,actor,pool,continuity,scope,ids,selection,state,host:config,approval:request,approve,next,link,label,titles,runner,record};
+  return {service,listCards,listId,actor,pool,fixture,continuity,scope,ids,selection,state,host:config,approval:request,approve,next,link,label,titles,runner,record};
 }

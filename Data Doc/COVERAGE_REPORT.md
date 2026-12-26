@@ -88454,3 +88454,9 @@ Até segunda ordem o operador dispensou a homologação em provedores reais e as
 T31 passou em laboratório DEV. A matriz original manteve 148 nós, 286 relações e 25 mapas. A composição DEV de referência reuniu 932 nós, 2.206 relações e 30 mapas. Os testes verificaram o vínculo entre quatro Cards e execuções, a candidata Git, a comparação entre ambientes e a separação de versões. O leitor distingue uma observação vencida de uma implantação ativa.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G27_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G27_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G27_EVIDENCE.json)
+
+## G28 · OKP · Portal de conhecimento versionado
+
+T32 aprovado em DEV local. O ensaio de Card percorreu a revisão, checkpoint, EVR, EPR e OKE até o contrato atualizado no OKP. O navegador comparou as duas revisões, abriu JSON e registrou anotação com autoria. Consultas históricas e exportações exigiram permissão atual.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G28_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G28_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G28_EVIDENCE.json)

@@ -140,3 +140,7 @@ Para testar a biblioteca em DEV, configure ORBIT_TEST_PG16_BIN e rode `node tool
 ## G27 · OPA e Architecture Registry
 
 Acesse o Atlas do projeto a partir do quadro de jornadas no host DEV de ensaio. Compare os registros por componente, arquivo, commit e data. O hash do checkout identifica a fonte. O destino de implantação exige recibo verificado e atual para indicar versão instalada. Consulte o roteiro de G27 para reproduzir o fluxo.
+
+## G28 · OKP · Portal de conhecimento versionado
+
+O host de ensaio monta o Portal de Conhecimento em /workspace/conhecimento. As páginas são projeções por hash de artefato, versão de fonte e vínculos. Consulte o histórico do documento e o recibo da execução para atribuir mudanças de regra. O material humano tem revisão, autor e escopo próprios. O roteiro de G28 explica como reproduzir busca, comparação e exportação.
