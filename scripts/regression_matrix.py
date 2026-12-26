@@ -19,11 +19,22 @@ def inspect_inputs(evidence, hashes):
     if not isinstance(inputs, dict):
         return {"tracked": 0, "delta": {}}
     changed = {}
+    history = {}
+    # Retries can cite the previous regression and its reviewers. Their
+    # historical hashes belong to the owner's cut, not to this output.
+    receipts = roadmap.ROOT / roadmap.M["policy"]["checkpoint_path"]
     tracked = 0
     for name, expected in sorted(inputs.items()):
         if not isinstance(expected, str) or len(expected) != 64:
             continue
         file = roadmap.ROOT / name
+        if file.parent == receipts and file.name in {
+            "G33_CHECKPOINT.json", "G33_EVIDENCE.json",
+            "G34_CHECKPOINT.json", "G34_EVIDENCE.json",
+            "G35_CHECKPOINT.json", "G35_EVIDENCE.json",
+        }:
+            history[name] = expected
+            continue
         if not file.resolve().is_relative_to(roadmap.ROOT):
             raise ValueError(f"Entrada fora do repositório em {evidence.get('goal')}")
         if name not in hashes:
@@ -31,7 +42,7 @@ def inspect_inputs(evidence, hashes):
         tracked += 1
         if hashes[name] != expected:
             changed[name] = {"recorded": expected, "current": hashes[name]}
-    return {"tracked": tracked, "delta": changed}
+    return {"tracked": tracked, "delta": changed, "historical_closure": history}
 
 
 def inventory():

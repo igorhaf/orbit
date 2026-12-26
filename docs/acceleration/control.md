@@ -175,3 +175,8 @@ Para revalidar G33, reproduza a matriz com `python3 -B scripts/regression_matrix
 O manifesto conserva G34 parcial enquanto G33 aguarda R10, R20, R21 e R24. Os 30 critérios próprios têm prova no escopo declarado.
 
 Na revisão de G34, confirmar o plano de impacto do candidato e os checks que o consomem antes de repetir suítes. Rever a distribuição e as negações com o comando focal do roteiro G34. Levar as fontes vencidas à reconciliação em P15. A elegibilidade depende dos critérios de cada etapa. Relatório de revisão em Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md.
+
+
+## G33 · Conciliação dos recibos P14, P15 e P16
+
+P14/R20 agora tem leitura dos metadados locais, sete testes sem saltos e escopo DEV. A conta atual da OLX permanece desconhecida e a prova externa foi dispensada. P15 corrigiu os quatro catálogos e os 25 fluxos, com 15 casos da projeção e 32 casos de topologia e catálogo. R21 continua aberto pelos 27 registros de conhecimento e pela falta de telemetria correlacionada do Workspace. P16 preserva a decisão parcial após nova prova da execução determinística. R10 permanece pendente. A revisão integrada tem 108/111 aceites no escopo de cada prova. R10, R21 e R24 pendentes. O checkpoint de regressão continua parcial. Ver `Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json` e o roteiro complementar do G33.

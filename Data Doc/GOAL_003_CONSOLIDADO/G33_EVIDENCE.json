@@ -126,12 +126,12 @@
     "Data Doc/GOAL_003_CONSOLIDADO/P06_REVALIDACAO.json": "dbff0e1a8a45c3a89cc499774438e7fb55202efc669e8a05972cd49e3cea21c8",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json": "7383a69d0be808070cf9660c3c9e52bd6bd697d34a9f98ececda842d146ddf03",
-    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json": "3a6ec2a80a206c07dc07ef6c123d33de348a81d9adf1073d7b529f12098d7fdf",
-    "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json": "5c6553abef635d6db120f1d3c203fd0904aab6d185f98642efe3264f587dfa3c",
-    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json": "3a207fc6497c04cddf47068dde4f1bd0137bfc56382c5bea933684a28d0a315d",
-    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json": "bdde1ed2035011bff1485dc2cf475b20b996e1c096aedfd88fcef80619aaf06d",
-    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json": "3755b3d8d9a9f639d56df6e0511d256023e53e01c9593281c6cc5ebdef3615fa",
-    "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json": "6ab6a06e3a4f3b7df41a24ec228d1d17ffc420143b06718fbd2ab1f287ca8a62",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json": "9b65164692663d284ff8acd996b4fedd740ccdf58cdd00566a656ccb31f4b6d2",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json": "31c24977c119eabde9d06a84ce52abd9b5867d163f604ddbe1d6fa8a5baaa4ad",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json": "0b67d466a3dd2e11c28cac6269d0f17362f0f709677e01545828cbac111ca328",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json": "603f29363da9935abd534fac179a77cbd416cef49da6c37c5616f73ed3a80ca6",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json": "abeb566549d03c85518f3ddac6291a938634429da20323d544e485fb07c3119b",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json": "ca983d3f0fdb13f840f981daf494996385562c02c3ebb935df922a8702d72256",
     "GOAL_003_PRINCIPAL.md": "78e9ea9d0acc232fff1a158b0a6550d9872bd50d2fc84572ceb49ab1cf1d7d89",
     "REGRAS_DO_PACOTE.md": "289c5cb69d6ed6906c3c10dceebf95943f2f25540eb35deec1c8b05565b4ebba",
     "forge/app/apps/api/package.json": "3c8a10e4c6515af37ebc50449b59811a0584e31db4b9262faf21f858bba13ad3",
@@ -167,7 +167,7 @@
     "products/rumo/app/package.json": "b97fdf4b9bebf541ba998e17840a9a833ec43bfc86e84f9d413f05f497502877",
     "roadmap/MATRIZ_ACEITE.md": "49fb38c394e4521620681db814cb7224788446f8a316bf0e78466513b28899c1",
     "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-    "scripts/regression_matrix.py": "7e572feb60e17e47cfa8d65f2909fc0d7d53de9032b2f9196c19941453ba0c3a",
+    "scripts/regression_matrix.py": "f52a3a5f744e7140a88e70a52d792e5dc6e6b1728dd793a66b26860aac72f769",
     "scripts/roadmap.py": "b7ef312d5aa7261969215226a38dc79e77170584221fe597106f5a2932a60a0e",
     "tools/orbit/catalog.mjs": "f719c1ba6b935d299c0497d68df35642d7cd058e51c223392778da85f550e88f",
     "tools/orbit/catalog.test.mjs": "073c3bed4df1ac5029bff7a90bfee58fdd95c15123777a987f31b588a48be575",
@@ -175,12 +175,16 @@
     "tools/orbit/core-environment.mjs": "005fda3ef080af2e81f9fd5e6d4eeb12859a1627933320b2dff4eb86c7d66856",
     "tools/orbit/regression.mjs": "73a84298601a9ee6e99c55d7d51e0fd4dbfc50eaa260f5588f1bd1aec0c086cd",
     "tools/orbit/regression.test.mjs": "a237aaa19d36e59fdb242e901065fad664feaf49782a6a838578d70c9467f81b",
+    "tools/orbit/rumo-olx-oam.postgres.test.mjs": "d2386ed29843879bf482e1d32cee610b8ac6ba1bc92c71d7bb1537ff379a863f",
     "tools/orbit/verification-runtime.mjs": "27f4a168eb1cf70de70e99a1a1306a3a4826fceea1fc148d54a7d1157282f937",
     "workspace/app/apps/api/package.json": "9f0bab95622bb54f7f2e436cad645e983f6d0b0ea09f744dc401823e54eb1fe5",
     "workspace/app/apps/api/src/git/git.integration.spec.ts": "589ce847051796b26dccbf63b12a29bd48264b23218967dacc1e00dc7bf4fd66",
     "workspace/app/apps/api/src/git/versioning.spec.ts": "b0a78b5b1dbf5464523c9757d5048ec8552acc08931b0193e2dee4888bb82af6",
     "workspace/app/apps/api/src/git/versioning.ts": "ffc971e3ff56b72289467a442c5c826de28a375da7d7158f56ac876b2fd535be",
     "workspace/app/apps/web/package.json": "7cd3511a05046b40ec5034d36a2c1ec4cf0e4b464362794a281e4151c4aa5971",
+    "workspace/app/apps/web/plugins/environment-management/architecture-graph.spec.ts": "6a8ed1277d5a2a3cb483895e7b74797569ac3b2ac6f0e49ea8ea19bab894540a",
+    "workspace/app/apps/web/plugins/environment-management/architecture-observability-metrics.spec.ts": "738daad85d0a6ceb39143d1ff04c8a1d0d350ecc74c3fd2394216347e988d6c0",
+    "workspace/app/apps/web/public/architecture-registry.json": "fa7ee602a4e2da61e4540b283e488cddc521648b315eab52c4b7e0ca6338c4e6",
     "workspace/app/orbit.shared-lock.json": "1e8b7db8f2fc42b8ac97af9a8eae6b4c58a730a16827f1f51888c688012ec5f1",
     "workspace/app/package-lock.json": "4e98e6a738029c8f44fc67ca9ccae7f28a28f893027feefe148afaf2a6399674",
     "workspace/app/package.json": "2a979a9fe9d73579d5c27650a872d9bbeec4e667e079402b13fd515c414f3e47"
@@ -639,15 +643,15 @@
       ],
       "R20": [
         {
-          "evidence": "P14_EVIDENCE.json · oamCurrent, rumoHealthCurrent",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
           "owner": "P14",
-          "status": "blocked",
-          "type": "real"
+          "status": "pass",
+          "type": "fixture"
         }
       ],
       "R21": [
         {
-          "evidence": "P15_EVIDENCE.json · shared, functionalCatalog, knowledgeReview, oam, diagrams",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
           "owner": "P15",
           "status": "blocked",
           "type": "real"
@@ -655,7 +659,7 @@
       ],
       "R22": [
         {
-          "evidence": "P15_EVIDENCE.json · coverage",
+          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
           "owner": "P15",
           "status": "pass",
           "type": "static"
@@ -1293,6 +1297,7 @@
         },
         "evidence": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_EVIDENCE.json",
         "evidence_sha256": "c49d49b889e9fe4fb2fb9d36f83f5c467e4276a45ffd309609f52e57f3afef4a",
+        "historical_closure": {},
         "receipt": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json",
         "sha256": "f316c0158564c5f01d5237731dd411f9e8eac15e44e671022b6f77d3ee275d24",
         "status": "validado",
@@ -1328,6 +1333,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G04_EVIDENCE.json",
         "evidence_sha256": "418152dbfe7ea0987408caee6c579d4ec6bebce857bc6de48af57d34dc6c71be",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G04_CHECKPOINT.json",
         "sha256": "b68a302f35c43a3689e4872d5ec08c7ba5d828edc82023534feda54ee23e4159",
         "status": "validado",
@@ -1353,12 +1359,13 @@
             "recorded": "4ed02896989830ba753de3553fe4e307be6684b7efa5e3c220a9f45bbc3277a3"
           },
           "workspace/app/apps/web/public/architecture-registry.json": {
-            "current": "1fca8c1162bb509738a2fac884c9ef5ae63080a546f0f8440ca13dcf2a52922e",
+            "current": "fa7ee602a4e2da61e4540b283e488cddc521648b315eab52c4b7e0ca6338c4e6",
             "recorded": "55e64bd1cc7e628954f82a00037dcc8ca320bbd3358ab95dc27109ab6fb5439a"
           }
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G06_EVIDENCE.json",
         "evidence_sha256": "d2fed05409b15066fe611bafc8ffa78ae19ed22a7ae613fca32a79046e47980d",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json",
         "sha256": "9d4562307d57b3089346ba9c7478a338b776f52549234fa95b037dbe20ec1de8",
         "status": "validado",
@@ -1401,6 +1408,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G07_EVIDENCE.json",
         "evidence_sha256": "92ea419c27fe4f1460befa65324172383b4afe58dd5b69cdf7a6a9619ca2c70e",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
         "sha256": "a400fb55d50e12bc940d3922c0fc11819af3695a83816e4f6bd724f30b633885",
         "status": "validado",
@@ -1423,6 +1431,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json",
         "evidence_sha256": "a32fd46a251be6e74443cd9ec1d371384b59e3c18fb8b9a7ff55890bd57ffd9e",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json",
         "sha256": "aa41b150cc021b83e8a85edb86baa0bbfb26e2bb27848b09c0dfce1b03e6fcf4",
         "status": "validado",
@@ -1453,6 +1462,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G09_EVIDENCE.json",
         "evidence_sha256": "e89c07469288f9a8afaf883116286f6479e9754693a4b1c4f5a1d78ce8dd67cd",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json",
         "sha256": "c006a164b9f533e1573adaa798a2986043e38b01ad37a631c07c9368c6428921",
         "status": "validado",
@@ -1503,6 +1513,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G10_EVIDENCE.json",
         "evidence_sha256": "a9b69d4b6e2541b7e02a5679368efdf346bd286d735a9ca9afd9abbbff65c113",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G10_CHECKPOINT.json",
         "sha256": "0560dc398d09090c5ae785e4b9c51a2aa509b23343edbc54ac0057de979f608a",
         "status": "validado",
@@ -1537,6 +1548,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G11_EVIDENCE.json",
         "evidence_sha256": "21e4ed5da7b574536992a0b297239f5b616aa96307585609ab0f2fe16cf6ccbe",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G11_CHECKPOINT.json",
         "sha256": "d186bc85399083b9b6bfcdc36a3be816126471cd167575ce6a7da826791414c1",
         "status": "validado",
@@ -1575,6 +1587,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
         "evidence_sha256": "7cee59e48e6c039f24bc40c764c2a7a2fc60c19076d616b5fa4a0aa6dc6e8f13",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G12_CHECKPOINT.json",
         "sha256": "4a0aa537546fddf6977000a6bdc294a9acceac920278d36258f0906a80e4acc2",
         "status": "validado",
@@ -1601,6 +1614,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G13_EVIDENCE.json",
         "evidence_sha256": "c6859e5b14e0bf004406123912cfd8a00dbff54da210bb8a3960101ad7a660a7",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json",
         "sha256": "6cf70f90f8d65250431d327c5e99c581e4ba16413a1c7d2552f325f9d3399ba0",
         "status": "validado",
@@ -1631,6 +1645,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json",
         "evidence_sha256": "67c149b2764c792bd5eda960908ce32b0a4fd4e0fe5c7cc9e7934d9403455d59",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G14_CHECKPOINT.json",
         "sha256": "cad579e908b447be5d2fec236e86e3f273cb580e0765a50564da19de1bad3284",
         "status": "validado",
@@ -1661,6 +1676,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G15_EVIDENCE.json",
         "evidence_sha256": "4c3c1da4ab9ad0b8254a3dbb4c8523f1092494f2f2bfbea486a5ef2b6dc898a4",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json",
         "sha256": "50250792e301f2de2c2466e31232bd4164850ab44f6d374024e4cfc39bc7a113",
         "status": "validado",
@@ -1683,6 +1699,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G16_EVIDENCE.json",
         "evidence_sha256": "ae13232ca274ad13e6b6037bedb005367d866018e4c8cc40b2fcee8dc4967843",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
         "sha256": "639d1fc34dd7b51cb27cd67f54381510d368d2268914dc3020c56520898f82bc",
         "status": "validado",
@@ -1701,6 +1718,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G17_EVIDENCE.json",
         "evidence_sha256": "e4552a737f4065fb217865c5787999147723ad176db1c3c51f6dbddc2d9b7c81",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json",
         "sha256": "21753bdabe0a9accb31aa281fad957555503cc5fc8f8c136ad1c6ed398e242bb",
         "status": "validado",
@@ -1739,6 +1757,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json",
         "evidence_sha256": "8795042a671a6f700f69c50f69485468e41f2e7e9a6a3c3a7656fea027991b09",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json",
         "sha256": "d4d2aa8d38f3c5124ce443a0aba6142fe64479c348cb3a0d295b29601197a8bd",
         "status": "validado",
@@ -1761,6 +1780,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G19_EVIDENCE.json",
         "evidence_sha256": "4a6e819653e4a2330b05d5cd0fcf7a2960d0fdb976176be122333ad40d6d50ed",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G19_CHECKPOINT.json",
         "sha256": "021a078873bc592b551d427bf99f1a8339b5e4f8e690884f4ef2dc04d5df1ee9",
         "status": "validado",
@@ -1783,6 +1803,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G20_EVIDENCE.json",
         "evidence_sha256": "2c3d06cac141360afc74b7dbb11a043677b93b88e34cd39f9d39e5bc7f589d94",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G20_CHECKPOINT.json",
         "sha256": "84c55a4326861bfa5e25e36d8d1f83ed35a1f4d358e8c7734201fcf81f64b005",
         "status": "validado",
@@ -1813,6 +1834,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G21_EVIDENCE.json",
         "evidence_sha256": "5f2494be856daea00519771c4b0d3ba17fc4faabcfe92c6a9cf3531d99ee9e09",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G21_CHECKPOINT.json",
         "sha256": "e63ff3a23089c945d40061b4010efc33c6ab4f81af92df7e12b39a0ab62c432d",
         "status": "validado",
@@ -1822,6 +1844,7 @@
         "delta": {},
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G22_EVIDENCE.json",
         "evidence_sha256": "547a77e537d3c816ad4ec313e980b5fad48372ba2ef1907044479a1bc2dce7d9",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G22_CHECKPOINT.json",
         "sha256": "bb1e4091f6c890d90d18d8290b06a4a8ce525e35cda44bc2054ba1d45e267809",
         "status": "validado",
@@ -1836,6 +1859,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G23_EVIDENCE.json",
         "evidence_sha256": "99bb34032149bebc5ef1304465f20d9cb982912f2931e2782382bd956cc7883c",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G23_CHECKPOINT.json",
         "sha256": "1f5d096fc7998df6e2822668655b1bc5635cfb400f63e32200bc5a6dc7a2e910",
         "status": "validado",
@@ -1858,6 +1882,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json",
         "evidence_sha256": "327311a0c6625df848664e9c42ba63f4cf93a9e7991eb265f212e4d1a9086963",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G24_CHECKPOINT.json",
         "sha256": "4467ec22b25463c790c1458c6bad6c067f2093cfb855c4b73d625931f36ceb95",
         "status": "validado",
@@ -1896,6 +1921,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G25_EVIDENCE.json",
         "evidence_sha256": "3594f5082240b65ab3cb8b95baca3380d9b4a31fde5fa68f6f5cedd33c6a6c7f",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G25_CHECKPOINT.json",
         "sha256": "5a4705daa481f38707d2191f42fc0bf53e0080fcd47ec0932b8807889a5251a0",
         "status": "validado",
@@ -1930,6 +1956,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G26_EVIDENCE.json",
         "evidence_sha256": "0297561858c90a608f7fcda370577a5e39144c4c72d4c72edc554dca584801e5",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G26_CHECKPOINT.json",
         "sha256": "eb23f94dc01ea8b1ce9fe13d3f793dceb47bf35d8eeef3ef63952ea333dc6bfd",
         "status": "validado",
@@ -1964,10 +1991,15 @@
           "tools/orbit/feature-workspace.mjs": {
             "current": "f5e11c719021c7024e93c5fa0351a96226c104607cdae381c50960fabb68d731",
             "recorded": "c2089375b08704c6cf5f58c8361ab2ec0de7f1cbaa35844b72af28f56d81060f"
+          },
+          "workspace/app/apps/web/public/architecture-registry.json": {
+            "current": "fa7ee602a4e2da61e4540b283e488cddc521648b315eab52c4b7e0ca6338c4e6",
+            "recorded": "1fca8c1162bb509738a2fac884c9ef5ae63080a546f0f8440ca13dcf2a52922e"
           }
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G27_EVIDENCE.json",
         "evidence_sha256": "649d8158cc245ec8d2d1ce0506c3aed9d69fdb8be01d5d5e387c80a080288a61",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G27_CHECKPOINT.json",
         "sha256": "5a25ee54675c407398347f66c7e7e5c7001e86b9870caf2a150d3b3abdc57f47",
         "status": "validado",
@@ -1994,10 +2026,15 @@
           "tools/orbit/feature-workspace.mjs": {
             "current": "f5e11c719021c7024e93c5fa0351a96226c104607cdae381c50960fabb68d731",
             "recorded": "a16d9a1410f34ceaddfb0ad1fe45de161130ac67403e43b6e364d59336e8a856"
+          },
+          "workspace/app/apps/web/public/architecture-registry.json": {
+            "current": "fa7ee602a4e2da61e4540b283e488cddc521648b315eab52c4b7e0ca6338c4e6",
+            "recorded": "1fca8c1162bb509738a2fac884c9ef5ae63080a546f0f8440ca13dcf2a52922e"
           }
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G28_EVIDENCE.json",
         "evidence_sha256": "f67a0432a04db31d2d2614043e1e6d45e7297cd6a75f7bc99b96a05a07a3e046",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G28_CHECKPOINT.json",
         "sha256": "06b92b37edb8f16930fd405d1d14968f43d31136667959fa96894f627b46692c",
         "status": "validado",
@@ -2012,10 +2049,15 @@
           "tools/orbit/feature-workspace.mjs": {
             "current": "f5e11c719021c7024e93c5fa0351a96226c104607cdae381c50960fabb68d731",
             "recorded": "3cc1dd727f9ec368e748f1aa2e191d5620cd71795dff97a35ba4bb802b89a988"
+          },
+          "workspace/app/apps/web/public/architecture-registry.json": {
+            "current": "fa7ee602a4e2da61e4540b283e488cddc521648b315eab52c4b7e0ca6338c4e6",
+            "recorded": "1fca8c1162bb509738a2fac884c9ef5ae63080a546f0f8440ca13dcf2a52922e"
           }
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G29_EVIDENCE.json",
         "evidence_sha256": "cd4780bb198805a3d2ec2ee50b77ecb282178ff144d2a8806d1aceba5dd7120d",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G29_CHECKPOINT.json",
         "sha256": "c4ebbb079bb22c78695a3add8c7ae8cd27bcedd4628989c4d49e1702dea86361",
         "status": "validado",
@@ -2042,6 +2084,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G30_EVIDENCE.json",
         "evidence_sha256": "846eefb334950b571bc8b0ed2d007e946450d81aa9553ee722323fc4f3fc9a07",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G30_CHECKPOINT.json",
         "sha256": "62916a284aa10d849745adaddcdc540aa7d8146fd979ab4308fd584690244890",
         "status": "validado",
@@ -2072,6 +2115,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G31_EVIDENCE.json",
         "evidence_sha256": "0aed2b37fbbe9c251307b0ea476eb422979c7f60a5bd77231680b0095981b885",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G31_CHECKPOINT.json",
         "sha256": "6d22d4a5506f1f025d4974a16633f67b8b34ddb59e93a1da5c35dea736c63bfb",
         "status": "validado",
@@ -2081,6 +2125,7 @@
         "delta": {},
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json",
         "evidence_sha256": "d5b570944a586980a9a10dd7279fb2215e013b499e87e29864a763ad0b986998",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/G32_CHECKPOINT.json",
         "sha256": "2b7986e70dc7a1ecffaa7b9982d210f4850407e0b723e4d81ac2b31e8a8fd0e5",
         "status": "validado",
@@ -2189,6 +2234,7 @@
         },
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
         "evidence_sha256": "7383a69d0be808070cf9660c3c9e52bd6bd697d34a9f98ececda842d146ddf03",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
         "sha256": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
         "status": "validado",
@@ -2247,29 +2293,41 @@
       "P14": {
         "delta": {},
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
-        "evidence_sha256": "5c6553abef635d6db120f1d3c203fd0904aab6d185f98642efe3264f587dfa3c",
+        "evidence_sha256": "31c24977c119eabde9d06a84ce52abd9b5867d163f604ddbe1d6fa8a5baaa4ad",
+        "historical_closure": {},
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
-        "sha256": "3a6ec2a80a206c07dc07ef6c123d33de348a81d9adf1073d7b529f12098d7fdf",
-        "status": "parcial",
-        "tracked": 0
+        "sha256": "9b65164692663d284ff8acd996b4fedd740ccdf58cdd00566a656ccb31f4b6d2",
+        "status": "validado",
+        "tracked": 18
       },
       "P15": {
         "delta": {},
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
-        "evidence_sha256": "bdde1ed2035011bff1485dc2cf475b20b996e1c096aedfd88fcef80619aaf06d",
+        "evidence_sha256": "603f29363da9935abd534fac179a77cbd416cef49da6c37c5616f73ed3a80ca6",
+        "historical_closure": {
+          "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": "d4b05d2ccdee39d7dc9f1ba313bbc61a40418a396861166402739ac2a80e9933",
+          "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json": "10447f3fd7f930a83849a237f23c2200f6b6fbdadce1b54b8bd090a1dfc50004",
+          "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json": "860710c9986a44773a9589ae4105a0553b31522e95b4b230024cddb61de9438f"
+        },
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json",
-        "sha256": "3a207fc6497c04cddf47068dde4f1bd0137bfc56382c5bea933684a28d0a315d",
+        "sha256": "0b67d466a3dd2e11c28cac6269d0f17362f0f709677e01545828cbac111ca328",
         "status": "parcial",
-        "tracked": 0
+        "tracked": 102
       },
       "P16": {
         "delta": {},
         "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
-        "evidence_sha256": "6ab6a06e3a4f3b7df41a24ec228d1d17ffc420143b06718fbd2ab1f287ca8a62",
+        "evidence_sha256": "ca983d3f0fdb13f840f981daf494996385562c02c3ebb935df922a8702d72256",
+        "historical_closure": {
+          "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": "d4b05d2ccdee39d7dc9f1ba313bbc61a40418a396861166402739ac2a80e9933",
+          "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json": "10447f3fd7f930a83849a237f23c2200f6b6fbdadce1b54b8bd090a1dfc50004",
+          "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json": "860710c9986a44773a9589ae4105a0553b31522e95b4b230024cddb61de9438f",
+          "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json": "e0c01f00a8ece9605fdc2cfbcd26d7c675259fd66fea239fbbf1fc3abae57592"
+        },
         "receipt": "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json",
-        "sha256": "3755b3d8d9a9f639d56df6e0511d256023e53e01c9593281c6cc5ebdef3615fa",
+        "sha256": "abeb566549d03c85518f3ddac6291a938634429da20323d544e485fb07c3119b",
         "status": "parcial",
-        "tracked": 0
+        "tracked": 15
       }
     }
   },
@@ -3586,15 +3644,14 @@
     ]
   },
   "countsByOwner": {
-    "pass": 107,
-    "blocked": 4
+    "passCount": 108,
+    "blocked": 3
   },
   "criteriaIndex": {
     "count": 111,
-    "passed": 107,
+    "passed": 108,
     "blocked": [
       "R10",
-      "R20",
       "R21",
       "R24"
     ],
@@ -3609,27 +3666,6 @@
     "matrix": "inventory.criteria"
   },
   "checks": {
-    "B01": {
-      "id": "B01",
-      "status": "pass",
-      "type": "fixture",
-      "reason": "Checkpoint de B00. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.B01"
-    },
-    "B02": {
-      "id": "B02",
-      "status": "pass",
-      "type": "fixture",
-      "reason": "Checkpoint de B00. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.B02"
-    },
-    "B03": {
-      "id": "B03",
-      "status": "pass",
-      "type": "fixture",
-      "reason": "Checkpoint de B00. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.B03"
-    },
     "N01": {
       "id": "N01",
       "status": "pass",
@@ -3783,174 +3819,6 @@
       "type": "fixture",
       "reason": "Checkpoint de G26, G31, G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N22"
-    },
-    "R01": {
-      "id": "R01",
-      "status": "pass",
-      "type": "real",
-      "reason": "Checkpoint de P01. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R01"
-    },
-    "R02": {
-      "id": "R02",
-      "status": "pass",
-      "type": "fixture",
-      "reason": "Checkpoint de P01. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R02"
-    },
-    "R03": {
-      "id": "R03",
-      "status": "pass",
-      "type": "fixture",
-      "reason": "Checkpoint de P02. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R03"
-    },
-    "R04": {
-      "id": "R04",
-      "status": "pass",
-      "type": "fixture",
-      "reason": "Checkpoint de P02. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R04"
-    },
-    "R05": {
-      "id": "R05",
-      "status": "pass",
-      "type": "real",
-      "reason": "Checkpoint de P03. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R05"
-    },
-    "R06": {
-      "id": "R06",
-      "status": "pass",
-      "type": "fixture",
-      "reason": "Checkpoint de P04. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R06"
-    },
-    "R07": {
-      "id": "R07",
-      "status": "pass",
-      "type": "fixture",
-      "reason": "Checkpoint de P04. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R07"
-    },
-    "R08": {
-      "id": "R08",
-      "status": "pass",
-      "type": "fixture",
-      "reason": "Checkpoint de P05. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R08"
-    },
-    "R09": {
-      "id": "R09",
-      "status": "pass",
-      "type": "fixture",
-      "reason": "Checkpoint de P05. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R09"
-    },
-    "R10": {
-      "id": "R10",
-      "status": "blocked",
-      "type": "static",
-      "reason": "A prova de origem está truncada, com hash histórico divergente. A conferência de oito arquivos não recupera a fonte perdida.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R10"
-    },
-    "R11": {
-      "id": "R11",
-      "status": "pass",
-      "type": "fixture",
-      "reason": "Checkpoint de P07. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R11"
-    },
-    "R12": {
-      "id": "R12",
-      "status": "pass",
-      "type": "fixture",
-      "reason": "Checkpoint de P08. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R12"
-    },
-    "R13": {
-      "id": "R13",
-      "status": "pass",
-      "type": "fixture",
-      "reason": "Checkpoint de P08. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R13"
-    },
-    "R14": {
-      "id": "R14",
-      "status": "pass",
-      "type": "fixture",
-      "reason": "Checkpoint de P09. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R14"
-    },
-    "R15": {
-      "id": "R15",
-      "status": "pass",
-      "type": "static",
-      "reason": "Checkpoint de P10. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R15"
-    },
-    "R16": {
-      "id": "R16",
-      "status": "pass",
-      "type": "fixture",
-      "reason": "Checkpoint de P10. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R16"
-    },
-    "R17": {
-      "id": "R17",
-      "status": "pass",
-      "type": "fixture",
-      "reason": "Checkpoint de P11. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R17"
-    },
-    "R18": {
-      "id": "R18",
-      "status": "pass",
-      "type": "real",
-      "reason": "Checkpoint de P12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R18"
-    },
-    "R19": {
-      "id": "R19",
-      "status": "pass",
-      "type": "fixture",
-      "reason": "Checkpoint de P13. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R19"
-    },
-    "R20": {
-      "id": "R20",
-      "status": "blocked",
-      "type": "real",
-      "reason": "Expiração em fixture disponível. Leitura atual da sessão externa e correlação de eventos dispensadas e sem recibo operacional.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R20"
-    },
-    "R21": {
-      "id": "R21",
-      "status": "blocked",
-      "type": "real",
-      "reason": "O levantamento em P15 indicou catálogo divergente e fontes vencidas, inclusive uma indisponível. O plano de impacto deste delta marcou sete fontes desatualizadas.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R21"
-    },
-    "R22": {
-      "id": "R22",
-      "status": "pass",
-      "type": "static",
-      "reason": "Checkpoint de P15. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R22"
-    },
-    "R23": {
-      "id": "R23",
-      "status": "pass",
-      "type": "real",
-      "reason": "Checkpoint de P16. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R23"
-    },
-    "R24": {
-      "id": "R24",
-      "status": "blocked",
-      "type": "static",
-      "reason": "Síntese de encerramento do GOAL 001 depende dos itens parciais da retomada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R24"
     },
     "T01": {
       "id": "T01",
@@ -4204,6 +4072,13 @@
       "reason": "Checkpoint de G16. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T36"
     },
+    "T37": {
+      "id": "T37",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Migrações, unitários de API e web, integração, typecheck, lint e build dos quatro ambientes locais. Execução no socket PostgreSQL privado. Teste de navegador dispensado. Sem publicação ou homologação operacional. Ver resultados iniciais e repetições por delta.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json"
+    },
     "T38": {
       "id": "T38",
       "status": "pass",
@@ -4379,12 +4254,194 @@
       "reason": "Checkpoint de G30, G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U14"
     },
-    "T37": {
-      "id": "T37",
+    "R01": {
+      "id": "R01",
+      "status": "pass",
+      "type": "real",
+      "reason": "Checkpoint de P01. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R01"
+    },
+    "R02": {
+      "id": "R02",
       "status": "pass",
       "type": "fixture",
-      "reason": "Migrações, unitários de API e web, integração, typecheck, lint e build dos quatro ambientes locais. Execução no socket PostgreSQL privado. Teste de navegador dispensado. Sem publicação ou homologação operacional. Ver resultados iniciais e repetições por delta.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json"
+      "reason": "Checkpoint de P01. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R02"
+    },
+    "R03": {
+      "id": "R03",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P02. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R03"
+    },
+    "R04": {
+      "id": "R04",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P02. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R04"
+    },
+    "R05": {
+      "id": "R05",
+      "status": "pass",
+      "type": "real",
+      "reason": "Checkpoint de P03. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R05"
+    },
+    "R06": {
+      "id": "R06",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P04. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R06"
+    },
+    "R07": {
+      "id": "R07",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P04. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R07"
+    },
+    "R08": {
+      "id": "R08",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P05. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R08"
+    },
+    "R09": {
+      "id": "R09",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P05. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R09"
+    },
+    "R10": {
+      "id": "R10",
+      "status": "blocked",
+      "type": "static",
+      "reason": "A prova de origem está truncada, com hash histórico divergente. A conferência de oito arquivos não recupera a fonte perdida.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R10"
+    },
+    "R11": {
+      "id": "R11",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P07. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R11"
+    },
+    "R12": {
+      "id": "R12",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P08. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R12"
+    },
+    "R13": {
+      "id": "R13",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P08. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R13"
+    },
+    "R14": {
+      "id": "R14",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P09. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R14"
+    },
+    "R15": {
+      "id": "R15",
+      "status": "pass",
+      "type": "static",
+      "reason": "Checkpoint de P10. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R15"
+    },
+    "R16": {
+      "id": "R16",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P10. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R16"
+    },
+    "R17": {
+      "id": "R17",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P11. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R17"
+    },
+    "R18": {
+      "id": "R18",
+      "status": "pass",
+      "type": "real",
+      "reason": "Checkpoint de P12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R18"
+    },
+    "R19": {
+      "id": "R19",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P13. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R19"
+    },
+    "R20": {
+      "id": "R20",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "P14 · R20 foi verificado em DEV com sete testes locais, sem falhas ou saltos. O aviso de expiração passou com transporte simulado. A leitura nativa do Rumo respondeu sem evento de sessão na amostra. A saúde da conta continua desconhecida e o runtime aparece divergente no preflight. A decisão do operador dispensou conta real na OLX e comprovação interativa até segunda ordem. Válido para a leitura e as verificações locais em DEV. Qualquer atestado de sessão vigente ou implantação operacional fica fora deste aceite.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R20"
+    },
+    "R21": {
+      "id": "R21",
+      "status": "blocked",
+      "type": "real",
+      "reason": "P15 · Shared íntegro. Identidade do catálogo e projeção reparadas. Quatro catálogos válidos e nenhuma regra vencida. A projeção de oito diagramas está sincronizada dentro de 25 fluxos e 148 componentes. Passaram 15 testes de grafo e métricas do Workspace e 32 de catálogo, evidência e topologia. A suíte HTTP anterior de Atlas e Portal foi aproveitada após conferência de revisão. Prova de navegador dispensada por decisão do operador e vedada no host. Os 27 registros com delta cobrem 53 grupos únicos. O inventário local classificou 52 fontes com hash diferente e uma realocada para o arquivo do V4. A cópia de P08 confere byte a byte. O registro vigente consulta o caminho antigo. Cada nova revisão exige entrega, fontes, verificação e revisão funcional por proprietário. A projeção atualizada alterou uma entrada que agora também exige revisão. OAM em leitura de uma hora com três eventos amostrados, três métricos, zero conexões observadas em nove instrumentadas e Workspace nativo indisponível. O preflight de leitura do Workspace registrou BLOCK, divergent e NOT_VERIFIED. Saída de escopo local é a obtenção de recibo na origem operacional saudável. Sem iniciar serviços ou gerar tráfego de produto.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R21"
+    },
+    "R22": {
+      "id": "R22",
+      "status": "pass",
+      "type": "static",
+      "reason": "P15 · Cobertura atual de 62/67 seções e 104 subrequisitos. Os 22 passos determinísticos passaram no mesmo ciclo comprovado pelas chaves originais, com 7 vínculos e 24 eventos no Workspace. O ramo assistido segue parcial. A matriz mantém parciais §§1, 32, 42, 56 e 57. A seção 52 está validada. A prova de cobertura conserva as lacunas do produto.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R22"
+    },
+    "R23": {
+      "id": "R23",
+      "status": "pass",
+      "type": "real",
+      "reason": "P16 · R23 passou na conciliação de 67 seções, 104 subrequisitos e 22 etapas determinísticas com vínculos atuais. O GOAL 001 tem 62 seções validadas e cinco parciais. R24 conserva §§1, 32, 42, 56 e 57 em aberto e goalComplete=false.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R23"
+    },
+    "R24": {
+      "id": "R24",
+      "status": "blocked",
+      "type": "static",
+      "reason": "P16 · §56 · R24 parcial. A Definition of Done exige a revisão dos itens essenciais §§1, 32 e 42 e a aceitação de P15, que depende da revisão de P06. §57 · A saída preserva o caráter intermediário. O fechamento exige validar §56 e recalcular a matriz sob os critérios originais.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R24"
+    },
+    "B01": {
+      "id": "B01",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de B00. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.B01"
+    },
+    "B02": {
+      "id": "B02",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de B00. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.B02"
+    },
+    "B03": {
+      "id": "B03",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de B00. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.B03"
     }
   },
   "verification": [
@@ -4649,17 +4706,16 @@
         "Acesso de leitura ao consolidado."
       ],
       "steps": [
-        "Ler a revalidação P06 e comparar os hashes da reconstrução. Conferir R11 no checkpoint P07 e nos testes de impacto.",
-        "Localizar os motivos de P14, P15 e P16 por identificador e dono na matriz.",
-        "Conferir a justificativa e a condição de retomada de cada pendência sem executar operação externa."
+        "Ler os hashes e a divergência de P06. Conferir R11 em P07.",
+        "Conferir o inventário por owner e a revalidação do catálogo e projeção no P15.",
+        "Confirmar a decisão R24 em P16 e preservar o limite da prova determinística."
       ],
       "expected": "Avançar apenas os deltas cobertos e manter as pendências identificadas.",
-      "observed": "R10 preservado. R11 localizado no P07. R20, R21 e R24 dependem dos respectivos proprietários.",
+      "observed": "A revisão integrada tem 108/111 aceites no escopo de cada prova. R10, R21 e R24 pendentes. O checkpoint de regressão continua parcial.",
       "status": "blocked",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
       "criteria": [
         "R10",
-        "R20",
         "R21",
         "R24"
       ]
@@ -4793,6 +4849,30 @@
         "B02",
         "B03"
       ]
+    },
+    {
+      "title": "Confirmar o delta da retomada sem chamadas a fornecedor",
+      "mode": "cli",
+      "location": "python3 -B scripts/regression_matrix.py",
+      "preconditions": [
+        "Raiz do checkout de referência, com histórico e recibos locais preservados."
+      ],
+      "steps": [
+        "Comparar as fontes de P14, P15 e P16. Usar o recibo G33 na revisão em que o checkpoint foi fechado.",
+        "Revisar os passos de R20 e separar o aceite das fixtures da situação atual da conta.",
+        "Confirmar 107 IDs aceitos entre os demais proprietários e acrescentar T37 pelo executor."
+      ],
+      "expected": "Atualizar apenas a camada de retomada, mantendo em aberto os IDs sem prova integral.",
+      "observed": "P14/R20 agora tem leitura dos metadados locais, sete testes sem saltos e escopo DEV. A conta atual da OLX permanece desconhecida e a prova externa foi dispensada. P15 corrigiu os quatro catálogos e os 25 fluxos, com 15 casos da projeção e 32 casos de topologia e catálogo. R21 continua aberto pelos 27 registros de conhecimento e pela falta de telemetria correlacionada do Workspace. P16 preserva a decisão parcial após nova prova da execução determinística. R10 permanece pendente. A revisão integrada tem 108/111 aceites no escopo de cada prova. R10, R21 e R24 pendentes. O checkpoint de regressão continua parcial.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
+      "criteria": [
+        "R20",
+        "R21",
+        "R22",
+        "R23",
+        "R24"
+      ]
     }
   ],
   "blockers": [
@@ -4804,18 +4884,11 @@
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json"
     },
     {
-      "cause": "Expiração em fixture disponível. Leitura atual da sessão externa e correlação de eventos dispensadas e sem recibo operacional.",
-      "scope": "R20",
-      "resume_condition": "Revisar a aplicabilidade em P14. A autorização atual dispensa sessão de provedor.",
-      "kind": "external",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json"
-    },
-    {
-      "cause": "O levantamento em P15 indicou catálogo divergente e fontes vencidas, inclusive uma indisponível. O plano de impacto deste delta marcou sete fontes desatualizadas.",
+      "cause": "Catálogo e projeção recuperados. P15 mantém 27 recibos com revisão de conhecimento pendente e origem OAM do Workspace indisponível.",
       "scope": "R21",
-      "resume_condition": "Reconciliar catálogo, registros e fontes nos respectivos escopos em P15.",
+      "resume_condition": "Revisar os grupos por owner e validar o corte local aprovado em P15.",
       "kind": "local",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json"
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json"
     },
     {
       "cause": "Síntese de encerramento do GOAL 001 depende dos itens parciais da retomada.",
@@ -4824,5 +4897,292 @@
       "kind": "dependency",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json"
     }
-  ]
+  ],
+  "reviewDelta": {
+    "metadata": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+    "waiver": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+    "base": "172d1da1cbd2e0564386a92900e469e3711a3c89",
+    "priorEvidence": "10447f3fd7f930a83849a237f23c2200f6b6fbdadce1b54b8bd090a1dfc50004",
+    "priorCheckpoint": "d4b05d2ccdee39d7dc9f1ba313bbc61a40418a396861166402739ac2a80e9933",
+    "receiptDelta": [
+      "P14",
+      "P15",
+      "P16"
+    ],
+    "changedCriteria": [
+      "R20",
+      "R21",
+      "R22"
+    ],
+    "summary": "P14/R20 agora tem leitura dos metadados locais, sete testes sem saltos e escopo DEV. A conta atual da OLX permanece desconhecida e a prova externa foi dispensada. P15 corrigiu os quatro catálogos e os 25 fluxos, com 15 casos da projeção e 32 casos de topologia e catálogo. R21 continua aberto pelos 27 registros de conhecimento e pela falta de telemetria correlacionada do Workspace. P16 preserva a decisão parcial após nova prova da execução determinística. R10 permanece pendente. A revisão integrada tem 108/111 aceites no escopo de cada prova. R10, R21 e R24 pendentes. O checkpoint de regressão continua parcial.",
+    "observations": {
+      "verifiedAt": "2026-12-26T09:44:02.629Z",
+      "hours": 1,
+      "ok": false,
+      "status": "partial",
+      "sampleEvents": 3,
+      "metricEvents": 3,
+      "instrumentedConnections": 9,
+      "observedConnections": 0,
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "unavailable",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      },
+      "metricSourceStatus": {
+        "forge": "available",
+        "workspaceNative": "unavailable",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      },
+      "connectionSourceStatus": {
+        "forge": "available",
+        "workspaceNative": "unavailable",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      }
+    },
+    "ruleCoverage": [
+      {
+        "runtime": "dev",
+        "fingerprint": "daa73cec8588ecc6a6fc30f869f2a7b805b2f17ca4ccfb1da7e29105002ce68d",
+        "capturedAt": "2026-12-26T09:41:27.019Z",
+        "plugins": 63,
+        "ruleEvidenceChanged": false,
+        "reviewedRules": 24,
+        "staleRules": 0,
+        "chunks": 198,
+        "overviewBytes": 59917,
+        "sourceHashesVerified": 155
+      },
+      {
+        "runtime": "prod",
+        "fingerprint": "420b76e8dca32837f42239a6cbc8b11925233ed88d4d9670ca51353a03b9101a",
+        "capturedAt": "2026-12-26T09:41:27.073Z",
+        "plugins": 36,
+        "ruleEvidenceChanged": false,
+        "reviewedRules": 23,
+        "staleRules": 0,
+        "chunks": 142,
+        "overviewBytes": 43886,
+        "sourceHashesVerified": 130
+      },
+      {
+        "runtime": "gastro-oceanica",
+        "fingerprint": "ca73806bfbb79de21c9278fab9b910ed1b2a77719edc08981972a463e555dc4c",
+        "capturedAt": "2026-12-26T09:39:34.341Z",
+        "plugins": 31,
+        "ruleEvidenceChanged": false,
+        "reviewedRules": 8,
+        "staleRules": 0,
+        "chunks": 119,
+        "overviewBytes": 37770,
+        "sourceHashesVerified": 61
+      },
+      {
+        "runtime": "rumo",
+        "fingerprint": "a96384be9687c0ea1672736a9680b0004dc0fefe604023aef27f35ae5a6d3419",
+        "capturedAt": "2026-12-26T09:41:27.185Z",
+        "plugins": 37,
+        "ruleEvidenceChanged": false,
+        "reviewedRules": 15,
+        "staleRules": 0,
+        "chunks": 128,
+        "overviewBytes": 33852,
+        "sourceHashesVerified": 87
+      }
+    ],
+    "focused": {
+      "registryUI": {
+        "command": "bash -c 'cd workspace/app && node --import tsx --test --test-concurrency=1 apps/web/plugins/environment-management/architecture-graph.spec.ts apps/web/plugins/environment-management/architecture-observability-metrics.spec.ts'",
+        "pass": 15,
+        "fail": 0,
+        "skip": 0,
+        "output_sha256": "b02bea056da9d7eca3b09765955b770b66c91ec1848df4ad2047eef22c8f2938"
+      },
+      "cli": {
+        "command": "node --test --test-concurrency=1 tools/orbit/functional-catalog.test.mjs tools/orbit/architecture/integrated-evidence.test.mjs tools/orbit/architecture/runtime-ownership.test.mjs",
+        "pass": 32,
+        "fail": 0,
+        "skipped": 0,
+        "output_sha256": "be677ead88f06d71d6f18cd20eb74479a2e54c7f9bfddd5029256fd108465397"
+      },
+      "knowledgeRetry": {
+        "name": "knowledge-retry.out",
+        "hash": "81c3bc7ec19294eda1892077f22fc72603fa0683cf84466fb02ab0ee4ffb4591",
+        "bytes": 1449,
+        "counts": {
+          "tests": 12,
+          "pass": 12,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      }
+    },
+    "historicalDependencies": {
+      "AGENTS.md": "3ee6ba1d4cd86035c81a71d5c71870461f49eefb372997e6736bab9cccc2afdb",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/B00_CHECKPOINT.json": "4fb1bf6a67a33ff78a35a4c2813c47ed668190dbb0b902589a8bf9306d38e43b",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G01_CHECKPOINT.json": "10847c57597e13198d0b82eebbe36ff9b0e93d3b3793a29888e24aa7fe9024dc",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G01_EVIDENCE.json": "1b9c11f41fee436af25b4f274c91ffca411eea80a2b417e2563d8c1f9f08567b",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json": "f316c0158564c5f01d5237731dd411f9e8eac15e44e671022b6f77d3ee275d24",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_EVIDENCE.json": "c49d49b889e9fe4fb2fb9d36f83f5c467e4276a45ffd309609f52e57f3afef4a",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json": "c26544e502cd923a97fef83aff7f8dade5886d1139c7281bcff3eb6627cb4c80",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json": "a0dc3d577a561dc5ef4f10fc2ef2b549a52cd9045c7d0f4862b66f372f64c237",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json": "e72202be42bea069444af8f4894d494a506a7df2c1aa883fedefe2961eab2f55",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_EVIDENCE.json": "ee68efa25074972df8e79ce5fb1c432442e0905402d95412520bf58c04562c33",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_CHECKPOINT.json": "891908c8c188ffa91a8c59aae4f1a91a22f8740357fee60566ada0610a03808d",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_EVIDENCE.json": "04b210dfd02f18653e3eddde209a5db3084b5fc228bf4c457c25e81b23a49849",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_CHECKPOINT.json": "9ed785f9d5191a5a49b4cffb291d2708ca93690c450acefd2c0687729932b526",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_EVIDENCE.json": "47cf37616bf8cec8941291bf017b5d1c262f56bd0b8d99dd7ba26a07594b0d8a",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_CHECKPOINT.json": "d1bffe2cdb073920e1aa55e4c48e530b4499d4cd115fd1fa6e32f505b7722410",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_EVIDENCE.json": "a3e56318f71cd34c480504ea7a3a4d992678f9a96e594da1268cfefe58bc5925",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P09_CHECKPOINT.json": "7825830908df43af9f990a62124c5260f967aa434dc1fb0d98159b9dfdd2a8b1",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P10_CHECKPOINT.json": "bf705b2850250f4e0c5d178d9a9a604d49312eeede34b563d666d02a026a7f2d",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_CHECKPOINT.json": "51940f4e840b17058d530a4c2d305eca68c25244e1657cf74a8c3dd6f83390df",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_EVIDENCE.json": "8b0e292f8680d0e4f40376411875718e036a8e983f3a1489525e4306d50084fa",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P12_CHECKPOINT.json": "24760f065d2f0630e9c318d4bc64a7bec6ca8f7d2379624e38ae33b36a7d1f49",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P12_EVIDENCE.json": "2e9254114ff6e5f77658fbdbdf3f6502a086688df1ceffee15694dd5f25140b4",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_CHECKPOINT.json": "c70db8d0fa8b42e01021ad231b608adff116efbbe091f404336d078657a8519b",
+      "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_EVIDENCE.json": "8e1b28dc2fe6b3d234352679a0d1e0d5bfb9ec0646f0eada205e27f62157583d",
+      "Data Doc/GOAL_003_CONSOLIDADO/G03_CHECKPOINT.json": "28d7480c4af2917b02e694e618a980ff1b043b5dde5d4d0ac673e94c765b24ef",
+      "Data Doc/GOAL_003_CONSOLIDADO/G03_EVIDENCE.json": "43fb652e6009872d37b9116e87d4c49aeaeb8d933b94f0ff5b2a0c858c4182d2",
+      "Data Doc/GOAL_003_CONSOLIDADO/G04_CHECKPOINT.json": "b68a302f35c43a3689e4872d5ec08c7ba5d828edc82023534feda54ee23e4159",
+      "Data Doc/GOAL_003_CONSOLIDADO/G04_EVIDENCE.json": "418152dbfe7ea0987408caee6c579d4ec6bebce857bc6de48af57d34dc6c71be",
+      "Data Doc/GOAL_003_CONSOLIDADO/G05_CHECKPOINT.json": "7ab30522f22c2f0f944fe15ab308379cc1922442d98704748ab766c44b7c4c9f",
+      "Data Doc/GOAL_003_CONSOLIDADO/G05_EVIDENCE.json": "e69fd859160338546b235a6c43ee07bdce8af71e331552fe1fdb751edb6e27e1",
+      "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json": "9d4562307d57b3089346ba9c7478a338b776f52549234fa95b037dbe20ec1de8",
+      "Data Doc/GOAL_003_CONSOLIDADO/G06_EVIDENCE.json": "d2fed05409b15066fe611bafc8ffa78ae19ed22a7ae613fca32a79046e47980d",
+      "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json": "a400fb55d50e12bc940d3922c0fc11819af3695a83816e4f6bd724f30b633885",
+      "Data Doc/GOAL_003_CONSOLIDADO/G07_EVIDENCE.json": "92ea419c27fe4f1460befa65324172383b4afe58dd5b69cdf7a6a9619ca2c70e",
+      "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json": "aa41b150cc021b83e8a85edb86baa0bbfb26e2bb27848b09c0dfce1b03e6fcf4",
+      "Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json": "a32fd46a251be6e74443cd9ec1d371384b59e3c18fb8b9a7ff55890bd57ffd9e",
+      "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json": "c006a164b9f533e1573adaa798a2986043e38b01ad37a631c07c9368c6428921",
+      "Data Doc/GOAL_003_CONSOLIDADO/G09_EVIDENCE.json": "e89c07469288f9a8afaf883116286f6479e9754693a4b1c4f5a1d78ce8dd67cd",
+      "Data Doc/GOAL_003_CONSOLIDADO/G10_CHECKPOINT.json": "0560dc398d09090c5ae785e4b9c51a2aa509b23343edbc54ac0057de979f608a",
+      "Data Doc/GOAL_003_CONSOLIDADO/G10_EVIDENCE.json": "a9b69d4b6e2541b7e02a5679368efdf346bd286d735a9ca9afd9abbbff65c113",
+      "Data Doc/GOAL_003_CONSOLIDADO/G11_CHECKPOINT.json": "d186bc85399083b9b6bfcdc36a3be816126471cd167575ce6a7da826791414c1",
+      "Data Doc/GOAL_003_CONSOLIDADO/G11_EVIDENCE.json": "21e4ed5da7b574536992a0b297239f5b616aa96307585609ab0f2fe16cf6ccbe",
+      "Data Doc/GOAL_003_CONSOLIDADO/G12_CHECKPOINT.json": "4a0aa537546fddf6977000a6bdc294a9acceac920278d36258f0906a80e4acc2",
+      "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json": "7cee59e48e6c039f24bc40c764c2a7a2fc60c19076d616b5fa4a0aa6dc6e8f13",
+      "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json": "6cf70f90f8d65250431d327c5e99c581e4ba16413a1c7d2552f325f9d3399ba0",
+      "Data Doc/GOAL_003_CONSOLIDADO/G13_EVIDENCE.json": "c6859e5b14e0bf004406123912cfd8a00dbff54da210bb8a3960101ad7a660a7",
+      "Data Doc/GOAL_003_CONSOLIDADO/G14_CHECKPOINT.json": "cad579e908b447be5d2fec236e86e3f273cb580e0765a50564da19de1bad3284",
+      "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json": "67c149b2764c792bd5eda960908ce32b0a4fd4e0fe5c7cc9e7934d9403455d59",
+      "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json": "50250792e301f2de2c2466e31232bd4164850ab44f6d374024e4cfc39bc7a113",
+      "Data Doc/GOAL_003_CONSOLIDADO/G15_EVIDENCE.json": "4c3c1da4ab9ad0b8254a3dbb4c8523f1092494f2f2bfbea486a5ef2b6dc898a4",
+      "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json": "639d1fc34dd7b51cb27cd67f54381510d368d2268914dc3020c56520898f82bc",
+      "Data Doc/GOAL_003_CONSOLIDADO/G16_EVIDENCE.json": "ae13232ca274ad13e6b6037bedb005367d866018e4c8cc40b2fcee8dc4967843",
+      "Data Doc/GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json": "21753bdabe0a9accb31aa281fad957555503cc5fc8f8c136ad1c6ed398e242bb",
+      "Data Doc/GOAL_003_CONSOLIDADO/G17_EVIDENCE.json": "e4552a737f4065fb217865c5787999147723ad176db1c3c51f6dbddc2d9b7c81",
+      "Data Doc/GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json": "d4d2aa8d38f3c5124ce443a0aba6142fe64479c348cb3a0d295b29601197a8bd",
+      "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json": "8795042a671a6f700f69c50f69485468e41f2e7e9a6a3c3a7656fea027991b09",
+      "Data Doc/GOAL_003_CONSOLIDADO/G19_CHECKPOINT.json": "021a078873bc592b551d427bf99f1a8339b5e4f8e690884f4ef2dc04d5df1ee9",
+      "Data Doc/GOAL_003_CONSOLIDADO/G19_EVIDENCE.json": "4a6e819653e4a2330b05d5cd0fcf7a2960d0fdb976176be122333ad40d6d50ed",
+      "Data Doc/GOAL_003_CONSOLIDADO/G20_CHECKPOINT.json": "84c55a4326861bfa5e25e36d8d1f83ed35a1f4d358e8c7734201fcf81f64b005",
+      "Data Doc/GOAL_003_CONSOLIDADO/G20_EVIDENCE.json": "2c3d06cac141360afc74b7dbb11a043677b93b88e34cd39f9d39e5bc7f589d94",
+      "Data Doc/GOAL_003_CONSOLIDADO/G21_CHECKPOINT.json": "e63ff3a23089c945d40061b4010efc33c6ab4f81af92df7e12b39a0ab62c432d",
+      "Data Doc/GOAL_003_CONSOLIDADO/G21_EVIDENCE.json": "5f2494be856daea00519771c4b0d3ba17fc4faabcfe92c6a9cf3531d99ee9e09",
+      "Data Doc/GOAL_003_CONSOLIDADO/G22_CHECKPOINT.json": "bb1e4091f6c890d90d18d8290b06a4a8ce525e35cda44bc2054ba1d45e267809",
+      "Data Doc/GOAL_003_CONSOLIDADO/G22_EVIDENCE.json": "547a77e537d3c816ad4ec313e980b5fad48372ba2ef1907044479a1bc2dce7d9",
+      "Data Doc/GOAL_003_CONSOLIDADO/G23_CHECKPOINT.json": "1f5d096fc7998df6e2822668655b1bc5635cfb400f63e32200bc5a6dc7a2e910",
+      "Data Doc/GOAL_003_CONSOLIDADO/G23_EVIDENCE.json": "99bb34032149bebc5ef1304465f20d9cb982912f2931e2782382bd956cc7883c",
+      "Data Doc/GOAL_003_CONSOLIDADO/G24_CHECKPOINT.json": "4467ec22b25463c790c1458c6bad6c067f2093cfb855c4b73d625931f36ceb95",
+      "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json": "327311a0c6625df848664e9c42ba63f4cf93a9e7991eb265f212e4d1a9086963",
+      "Data Doc/GOAL_003_CONSOLIDADO/G25_CHECKPOINT.json": "5a4705daa481f38707d2191f42fc0bf53e0080fcd47ec0932b8807889a5251a0",
+      "Data Doc/GOAL_003_CONSOLIDADO/G25_EVIDENCE.json": "3594f5082240b65ab3cb8b95baca3380d9b4a31fde5fa68f6f5cedd33c6a6c7f",
+      "Data Doc/GOAL_003_CONSOLIDADO/G26_CHECKPOINT.json": "eb23f94dc01ea8b1ce9fe13d3f793dceb47bf35d8eeef3ef63952ea333dc6bfd",
+      "Data Doc/GOAL_003_CONSOLIDADO/G26_EVIDENCE.json": "0297561858c90a608f7fcda370577a5e39144c4c72d4c72edc554dca584801e5",
+      "Data Doc/GOAL_003_CONSOLIDADO/G27_CHECKPOINT.json": "5a25ee54675c407398347f66c7e7e5c7001e86b9870caf2a150d3b3abdc57f47",
+      "Data Doc/GOAL_003_CONSOLIDADO/G27_EVIDENCE.json": "649d8158cc245ec8d2d1ce0506c3aed9d69fdb8be01d5d5e387c80a080288a61",
+      "Data Doc/GOAL_003_CONSOLIDADO/G28_CHECKPOINT.json": "06b92b37edb8f16930fd405d1d14968f43d31136667959fa96894f627b46692c",
+      "Data Doc/GOAL_003_CONSOLIDADO/G28_EVIDENCE.json": "f67a0432a04db31d2d2614043e1e6d45e7297cd6a75f7bc99b96a05a07a3e046",
+      "Data Doc/GOAL_003_CONSOLIDADO/G29_CHECKPOINT.json": "c4ebbb079bb22c78695a3add8c7ae8cd27bcedd4628989c4d49e1702dea86361",
+      "Data Doc/GOAL_003_CONSOLIDADO/G29_EVIDENCE.json": "cd4780bb198805a3d2ec2ee50b77ecb282178ff144d2a8806d1aceba5dd7120d",
+      "Data Doc/GOAL_003_CONSOLIDADO/G30_CHECKPOINT.json": "62916a284aa10d849745adaddcdc540aa7d8146fd979ab4308fd584690244890",
+      "Data Doc/GOAL_003_CONSOLIDADO/G30_EVIDENCE.json": "846eefb334950b571bc8b0ed2d007e946450d81aa9553ee722323fc4f3fc9a07",
+      "Data Doc/GOAL_003_CONSOLIDADO/G31_CHECKPOINT.json": "6d22d4a5506f1f025d4974a16633f67b8b34ddb59e93a1da5c35dea736c63bfb",
+      "Data Doc/GOAL_003_CONSOLIDADO/G31_EVIDENCE.json": "0aed2b37fbbe9c251307b0ea476eb422979c7f60a5bd77231680b0095981b885",
+      "Data Doc/GOAL_003_CONSOLIDADO/G32_CHECKPOINT.json": "2b7986e70dc7a1ecffaa7b9982d210f4850407e0b723e4d81ac2b31e8a8fd0e5",
+      "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json": "d5b570944a586980a9a10dd7279fb2215e013b499e87e29864a763ad0b986998",
+      "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+      "Data Doc/GOAL_003_CONSOLIDADO/P06_EVIDENCE.json": "28d500bbfad10d176446e372118215fcb6b792436dabe1d5ceae7a82e5a0bddf",
+      "Data Doc/GOAL_003_CONSOLIDADO/P06_REVALIDACAO.json": "dbff0e1a8a45c3a89cc499774438e7fb55202efc669e8a05972cd49e3cea21c8",
+      "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
+      "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json": "7383a69d0be808070cf9660c3c9e52bd6bd697d34a9f98ececda842d146ddf03",
+      "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json": "3a6ec2a80a206c07dc07ef6c123d33de348a81d9adf1073d7b529f12098d7fdf",
+      "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json": "5c6553abef635d6db120f1d3c203fd0904aab6d185f98642efe3264f587dfa3c",
+      "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json": "3a207fc6497c04cddf47068dde4f1bd0137bfc56382c5bea933684a28d0a315d",
+      "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json": "bdde1ed2035011bff1485dc2cf475b20b996e1c096aedfd88fcef80619aaf06d",
+      "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json": "3755b3d8d9a9f639d56df6e0511d256023e53e01c9593281c6cc5ebdef3615fa",
+      "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json": "6ab6a06e3a4f3b7df41a24ec228d1d17ffc420143b06718fbd2ab1f287ca8a62",
+      "GOAL_003_PRINCIPAL.md": "78e9ea9d0acc232fff1a158b0a6550d9872bd50d2fc84572ceb49ab1cf1d7d89",
+      "REGRAS_DO_PACOTE.md": "289c5cb69d6ed6906c3c10dceebf95943f2f25540eb35deec1c8b05565b4ebba",
+      "forge/app/apps/api/package.json": "3c8a10e4c6515af37ebc50449b59811a0584e31db4b9262faf21f858bba13ad3",
+      "forge/app/apps/api/src/git/git.integration.spec.ts": "589ce847051796b26dccbf63b12a29bd48264b23218967dacc1e00dc7bf4fd66",
+      "forge/app/apps/api/src/git/versioning.spec.ts": "b0a78b5b1dbf5464523c9757d5048ec8552acc08931b0193e2dee4888bb82af6",
+      "forge/app/apps/api/src/git/versioning.ts": "ffc971e3ff56b72289467a442c5c826de28a375da7d7158f56ac876b2fd535be",
+      "forge/app/apps/web/package.json": "21be74a764be0e7851705a487fcdce9153bd67950a0fc593a468dba79141b565",
+      "forge/app/orbit.shared-lock.json": "cbda8db33cca9e0e16eca3c22fa0e485162969b07daa1f9631f63c41a6a948c0",
+      "forge/app/package-lock.json": "4e98e6a738029c8f44fc67ca9ccae7f28a28f893027feefe148afaf2a6399674",
+      "forge/app/package.json": "2a979a9fe9d73579d5c27650a872d9bbeec4e667e079402b13fd515c414f3e47",
+      "goals/GOAL_003_33_regressao_integrada_automacoes_e_evidencias_finais.md": "089d7b8ea6116bb7c8e00cb1892b0f89d6a4b515ae398d9cdccfa0041654b62b",
+      "orbit.workspace.json": "43b3db1ed802c8bc361f751b445e45cb088021c632ab25df306de155b751b4dd",
+      "packages/orbit-core/package.json": "3291a67e6a93385b57413ea24bb265887559358c6e482cc1f8dc3c44e67cda86",
+      "packages/orbit-core/scaffold/product-manifest.json": "e9342fe7754e2f37ed6dc5098ac8fa66c95d943ffbb78b0102a87f621cd45351",
+      "packages/orbit-core/src/git/git.integration.spec.ts": "589ce847051796b26dccbf63b12a29bd48264b23218967dacc1e00dc7bf4fd66",
+      "packages/orbit-core/src/git/versioning.spec.ts": "b0a78b5b1dbf5464523c9757d5048ec8552acc08931b0193e2dee4888bb82af6",
+      "packages/orbit-core/src/git/versioning.ts": "ffc971e3ff56b72289467a442c5c826de28a375da7d7158f56ac876b2fd535be",
+      "products/gastro-oceanica/app/apps/api/package.json": "ee57dde750c05cb377af58adb845edcf0d0c715396e89f889ace82167bfb1718",
+      "products/gastro-oceanica/app/apps/api/src/git/git.integration.spec.ts": "589ce847051796b26dccbf63b12a29bd48264b23218967dacc1e00dc7bf4fd66",
+      "products/gastro-oceanica/app/apps/api/src/git/versioning.spec.ts": "b0a78b5b1dbf5464523c9757d5048ec8552acc08931b0193e2dee4888bb82af6",
+      "products/gastro-oceanica/app/apps/api/src/git/versioning.ts": "ffc971e3ff56b72289467a442c5c826de28a375da7d7158f56ac876b2fd535be",
+      "products/gastro-oceanica/app/apps/web/package.json": "21be74a764be0e7851705a487fcdce9153bd67950a0fc593a468dba79141b565",
+      "products/gastro-oceanica/app/orbit.shared-lock.json": "eb847b99b1896f463fbcd71b96b9c94c45b51a6161c295e61f088218e4fe3b4b",
+      "products/gastro-oceanica/app/package-lock.json": "18f4eeba14575f096ba59cfe53b3bef199040923a5bfe1c1db5aa75093943101",
+      "products/gastro-oceanica/app/package.json": "254a0e8ff08dfd09112aeec7160ed186386669f240ef787b1d0e5d52010d82b5",
+      "products/rumo/app/apps/api/package.json": "a2bafc52473107c4c29adb384df5a77988994c90abe75092df689263cd764a4e",
+      "products/rumo/app/apps/api/src/git/git.integration.spec.ts": "589ce847051796b26dccbf63b12a29bd48264b23218967dacc1e00dc7bf4fd66",
+      "products/rumo/app/apps/api/src/git/versioning.spec.ts": "b0a78b5b1dbf5464523c9757d5048ec8552acc08931b0193e2dee4888bb82af6",
+      "products/rumo/app/apps/api/src/git/versioning.ts": "ffc971e3ff56b72289467a442c5c826de28a375da7d7158f56ac876b2fd535be",
+      "products/rumo/app/apps/web/package.json": "21be74a764be0e7851705a487fcdce9153bd67950a0fc593a468dba79141b565",
+      "products/rumo/app/orbit.shared-lock.json": "a3c472d42c02ade3c7eecfa6a728db5175cf9e9a00af51d50b04d8c1c5625815",
+      "products/rumo/app/package-lock.json": "58a1c634d7499b7c70458a87c6deffc4c785561146a6f1ba3e3d18526c76fa10",
+      "products/rumo/app/package.json": "b97fdf4b9bebf541ba998e17840a9a833ec43bfc86e84f9d413f05f497502877",
+      "roadmap/MATRIZ_ACEITE.md": "49fb38c394e4521620681db814cb7224788446f8a316bf0e78466513b28899c1",
+      "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+      "scripts/regression_matrix.py": "7e572feb60e17e47cfa8d65f2909fc0d7d53de9032b2f9196c19941453ba0c3a",
+      "scripts/roadmap.py": "b7ef312d5aa7261969215226a38dc79e77170584221fe597106f5a2932a60a0e",
+      "tools/orbit/catalog.mjs": "f719c1ba6b935d299c0497d68df35642d7cd058e51c223392778da85f550e88f",
+      "tools/orbit/catalog.test.mjs": "073c3bed4df1ac5029bff7a90bfee58fdd95c15123777a987f31b588a48be575",
+      "tools/orbit/cli.mjs": "4680621de2a454f904d8d396f14919e449840c5c8e41af9bf8e6adec8644b62f",
+      "tools/orbit/core-environment.mjs": "005fda3ef080af2e81f9fd5e6d4eeb12859a1627933320b2dff4eb86c7d66856",
+      "tools/orbit/regression.mjs": "73a84298601a9ee6e99c55d7d51e0fd4dbfc50eaa260f5588f1bd1aec0c086cd",
+      "tools/orbit/regression.test.mjs": "a237aaa19d36e59fdb242e901065fad664feaf49782a6a838578d70c9467f81b",
+      "tools/orbit/verification-runtime.mjs": "27f4a168eb1cf70de70e99a1a1306a3a4826fceea1fc148d54a7d1157282f937",
+      "workspace/app/apps/api/package.json": "9f0bab95622bb54f7f2e436cad645e983f6d0b0ea09f744dc401823e54eb1fe5",
+      "workspace/app/apps/api/src/git/git.integration.spec.ts": "589ce847051796b26dccbf63b12a29bd48264b23218967dacc1e00dc7bf4fd66",
+      "workspace/app/apps/api/src/git/versioning.spec.ts": "b0a78b5b1dbf5464523c9757d5048ec8552acc08931b0193e2dee4888bb82af6",
+      "workspace/app/apps/api/src/git/versioning.ts": "ffc971e3ff56b72289467a442c5c826de28a375da7d7158f56ac876b2fd535be",
+      "workspace/app/apps/web/package.json": "7cd3511a05046b40ec5034d36a2c1ec4cf0e4b464362794a281e4151c4aa5971",
+      "workspace/app/orbit.shared-lock.json": "1e8b7db8f2fc42b8ac97af9a8eae6b4c58a730a16827f1f51888c688012ec5f1",
+      "workspace/app/package-lock.json": "4e98e6a738029c8f44fc67ca9ccae7f28a28f893027feefe148afaf2a6399674",
+      "workspace/app/package.json": "2a979a9fe9d73579d5c27650a872d9bbeec4e667e079402b13fd515c414f3e47"
+    },
+    "archivedReceiptBaseline": "69f8de9a72beb3980f42eb51ea4305dafa233b4d",
+    "previousCounts": {
+      "count": 111,
+      "passed": 107,
+      "blocked": [
+        "R10",
+        "R20",
+        "R21",
+        "R24"
+      ],
+      "basis": "Aceites dos proprietários e T37 integrado em DEV. A verificação cruzada de G34 e o fechamento G35 são independentes."
+    },
+    "references": "historical_closure preserva as referências arquivadas de P15/P16 aos agregadores G33–G35. O inventário identifica a revisão dos responsáveis e evita que o recibo dependa do próprio hash de saída."
+  }
 }

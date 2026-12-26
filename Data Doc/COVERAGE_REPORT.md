@@ -88393,3 +88393,8 @@ Cobertura atual de 62/67 seções e 104 subrequisitos. Os 22 passos determiníst
 ## P16 · Recontagem após P14/R20 e conciliação de P15
 
 P16 em 62ccc871 · R23 passou na conciliação de 67 seções, 104 subrequisitos e 22 etapas determinísticas com vínculos atuais. O GOAL 001 tem 62 seções validadas e cinco parciais. R24 conserva §§1, 32, 42, 56 e 57 em aberto e goalComplete=false. Aceites locais de P14 passaram em sete ensaios. Catálogo e projeção corrigidos em P15. A conciliação do conhecimento e a janela operacional do Workspace seguem em aberto. O recibo anterior não sustenta uma aprovação integral. Consulte `Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md` e `P16_COMO_TESTAR.md`.
+
+
+## G33 · Conciliação dos recibos P14, P15 e P16
+
+P14/R20 agora tem leitura dos metadados locais, sete testes sem saltos e escopo DEV. A conta atual da OLX permanece desconhecida e a prova externa foi dispensada. P15 corrigiu os quatro catálogos e os 25 fluxos, com 15 casos da projeção e 32 casos de topologia e catálogo. R21 continua aberto pelos 27 registros de conhecimento e pela falta de telemetria correlacionada do Workspace. P16 preserva a decisão parcial após nova prova da execução determinística. R10 permanece pendente. A revisão integrada tem 108/111 aceites no escopo de cada prova. R10, R21 e R24 pendentes. O checkpoint de regressão continua parcial. Ver `Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json` e o roteiro complementar do G33.

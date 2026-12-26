@@ -1,6 +1,20 @@
+# G33 · Conciliação dos recibos P14, P15 e P16
+
+**Parcial.** P14/R20 agora tem leitura dos metadados locais, sete testes sem saltos e escopo DEV. A conta atual da OLX permanece desconhecida e a prova externa foi dispensada. P15 corrigiu os quatro catálogos e os 25 fluxos, com 15 casos da projeção e 32 casos de topologia e catálogo. R21 continua aberto pelos 27 registros de conhecimento e pela falta de telemetria correlacionada do Workspace. P16 preserva a decisão parcial após nova prova da execução determinística. R10 permanece pendente. A revisão integrada tem 108/111 aceites no escopo de cada prova. R10, R21 e R24 pendentes. O checkpoint de regressão continua parcial.
+
+Na base `172d1da1cbd2e0564386a92900e469e3711a3c89`, a matriz de 49 responsáveis mudou em três checkpoints e suas três evidências. Os demais hashes da regressão, inclusive fontes compartilhadas, executor e lockfiles, conferiram. P15 cobre o delta da projeção do Workspace. A prova focal do PostgreSQL do Rumo está em P14. O P16 verificou o ciclo integrado com bindings vigentes. A leitura nativa do Workspace e o vencimento por registro em KR permanecem em P15. A autoridade de P06 continua vinculada à fonte histórica.
+
+A liberação dos produtos continua sujeita aos gates. Para reproduzir, usar `python3 -B scripts/regression_matrix.py` e consultar reviewDelta e inventory em `G33_EVIDENCE.json`. Os 107 critérios de origem, o contrato T37 em DEV e as três pendências pertencem ao mesmo fechamento por delta. A dispensa do operador limita os aceites com provedores e comprovações externas. Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua. Repetição integral da matriz e ambientes evitada após a comparação das entradas.
+
+O campo historical_closure identifica os recibos históricos citados pelos proprietários P15 e P16 antes do corte de G33. O inventário analisa os demais insumos no corte e reproduz a matriz após o fechamento. A correção no script separa esses recibos para evitar depender do próprio hash de saída.
+
+## Histórico de G33
+
+A prova abaixo é a da primeira rodada, com os contadores e bloqueios daquele corte. A seção inicial acima é a vigente.
+
 # G33 · Regressão integrada por delta
 
-**Parcial.** G33 parcial. Quatro ambientes DEV descartáveis passaram nas oito inicializações de banco, typecheck, lint e build. A regressão inicial encontrou falhas no Bridge e na numeração de Cards com prefixo. O delta também cobriu o comportamento dos produtos sem identidades do Workspace.
+**Corte anterior da primeira regressão, preservado no histórico.** G33 parcial. Quatro ambientes DEV descartáveis passaram nas oito inicializações de banco, typecheck, lint e build. A regressão inicial encontrou falhas no Bridge e na numeração de Cards com prefixo. O delta também cobriu o comportamento dos produtos sem identidades do Workspace.
 
 A matriz cobre 111 IDs, com 107 aceites no escopo registrado e quatro bloqueios de origem. R10, R20, R21 e R24 dependem de P06, P14, P15 e P16. As execuções de provedores e telas dispensadas ficam discriminadas no relatório.
 

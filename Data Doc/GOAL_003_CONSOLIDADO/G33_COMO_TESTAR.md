@@ -59,17 +59,17 @@ Passos:
 ## 4. Conferir conciliação e condições de retomada
 - Modo: document
 - Local/comando/rota: Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md
-- Critérios: R10, R20, R21, R24
+- Critérios: R10, R21, R24
 - Pré-condições:
   - Acesso de leitura ao consolidado.
 
 Passos:
-1. Ler a revalidação P06 e comparar os hashes da reconstrução. Conferir R11 no checkpoint P07 e nos testes de impacto.
-2. Localizar os motivos de P14, P15 e P16 por identificador e dono na matriz.
-3. Conferir a justificativa e a condição de retomada de cada pendência sem executar operação externa.
+1. Ler os hashes e a divergência de P06. Conferir R11 em P07.
+2. Conferir o inventário por owner e a revalidação do catálogo e projeção no P15.
+3. Confirmar a decisão R24 em P16 e preservar o limite da prova determinística.
 
 **Esperado:** Avançar apenas os deltas cobertos e manter as pendências identificadas.
-**Observado:** R10 preservado. R11 localizado no P07. R20, R21 e R24 dependem dos respectivos proprietários.
+**Observado:** A revisão integrada tem 108/111 aceites no escopo de cada prova. R10, R21 e R24 pendentes. O checkpoint de regressão continua parcial.
 **Estado:** blocked
 **Evidência:** Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json
 
@@ -90,8 +90,24 @@ Passos:
 **Estado:** not_run
 **Evidência:** Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json
 
+## 6. Confirmar o delta da retomada sem chamadas a fornecedor
+- Modo: cli
+- Local/comando/rota: python3 -B scripts/regression_matrix.py
+- Critérios: R20, R21, R22, R23, R24
+- Pré-condições:
+  - Raiz do checkout de referência, com histórico e recibos locais preservados.
+
+Passos:
+1. Comparar as fontes de P14, P15 e P16. Usar o recibo G33 na revisão em que o checkpoint foi fechado.
+2. Revisar os passos de R20 e separar o aceite das fixtures da situação atual da conta.
+3. Confirmar 107 IDs aceitos entre os demais proprietários e acrescentar T37 pelo executor.
+
+**Esperado:** Atualizar apenas a camada de retomada, mantendo em aberto os IDs sem prova integral.
+**Observado:** P14/R20 agora tem leitura dos metadados locais, sete testes sem saltos e escopo DEV. A conta atual da OLX permanece desconhecida e a prova externa foi dispensada. P15 corrigiu os quatro catálogos e os 25 fluxos, com 15 casos da projeção e 32 casos de topologia e catálogo. R21 continua aberto pelos 27 registros de conhecimento e pela falta de telemetria correlacionada do Workspace. P16 preserva a decisão parcial após nova prova da execução determinística. R10 permanece pendente. A revisão integrada tem 108/111 aceites no escopo de cada prova. R10, R21 e R24 pendentes. O checkpoint de regressão continua parcial.
+**Estado:** pass
+**Evidência:** Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json
+
 ## Bloqueios / como retomar
 - A prova de origem está truncada, com hash histórico divergente. A conferência de oito arquivos não recupera a fonte perdida. — escopo R10; retomar quando Conciliar o recorte original e o inventário de 29 grupos e quatro candidatos, separando mudanças posteriores.. Evidência: Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json
-- Expiração em fixture disponível. Leitura atual da sessão externa e correlação de eventos dispensadas e sem recibo operacional. — escopo R20; retomar quando Revisar a aplicabilidade em P14. A autorização atual dispensa sessão de provedor.. Evidência: Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json
-- O levantamento em P15 indicou catálogo divergente e fontes vencidas, inclusive uma indisponível. O plano de impacto deste delta marcou sete fontes desatualizadas. — escopo R21; retomar quando Reconciliar catálogo, registros e fontes nos respectivos escopos em P15.. Evidência: Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json
+- Catálogo e projeção recuperados. P15 mantém 27 recibos com revisão de conhecimento pendente e origem OAM do Workspace indisponível. — escopo R21; retomar quando Revisar os grupos por owner e validar o corte local aprovado em P15.. Evidência: Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json
 - Síntese de encerramento do GOAL 001 depende dos itens parciais da retomada. — escopo R24; retomar quando Atualizar P16 após as provas aplicáveis e a decisão de P06.. Evidência: Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json

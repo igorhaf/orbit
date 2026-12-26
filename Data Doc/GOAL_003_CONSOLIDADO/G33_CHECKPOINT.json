@@ -12,8 +12,8 @@
   "baseline": [
     {
       "repository": "orbit",
-      "commit": "69f8de9a72beb3980f42eb51ea4305dafa233b4d",
-      "environment": "feature/G33, laboratório serial isolado"
+      "commit": "172d1da1cbd2e0564386a92900e469e3711a3c89",
+      "environment": "feature/G33, conciliação do delta documental de DEV após P16"
     }
   ],
   "report": "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md",
@@ -837,37 +837,37 @@
     },
     {
       "id": "R20",
-      "status": "blocked",
-      "type": "real",
-      "reason": "Expiração em fixture disponível. Leitura atual da sessão externa e correlação de eventos dispensadas e sem recibo operacional.",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "P14 · R20 foi verificado em DEV com sete testes locais, sem falhas ou saltos. O aviso de expiração passou com transporte simulado. A leitura nativa do Rumo respondeu sem evento de sessão na amostra. A saúde da conta continua desconhecida e o runtime aparece divergente no preflight. A decisão do operador dispensou conta real na OLX e comprovação interativa até segunda ordem. Válido para a leitura e as verificações locais em DEV. Qualquer atestado de sessão vigente ou implantação operacional fica fora deste aceite.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R20"
     },
     {
       "id": "R21",
       "status": "blocked",
       "type": "real",
-      "reason": "O levantamento em P15 indicou catálogo divergente e fontes vencidas, inclusive uma indisponível. O plano de impacto deste delta marcou sete fontes desatualizadas.",
+      "reason": "P15 · Shared íntegro. Identidade do catálogo e projeção reparadas. Quatro catálogos válidos e nenhuma regra vencida. A projeção de oito diagramas está sincronizada dentro de 25 fluxos e 148 componentes. Passaram 15 testes de grafo e métricas do Workspace e 32 de catálogo, evidência e topologia. A suíte HTTP anterior de Atlas e Portal foi aproveitada após conferência de revisão. Prova de navegador dispensada por decisão do operador e vedada no host. Os 27 registros com delta cobrem 53 grupos únicos. O inventário local classificou 52 fontes com hash diferente e uma realocada para o arquivo do V4. A cópia de P08 confere byte a byte. O registro vigente consulta o caminho antigo. Cada nova revisão exige entrega, fontes, verificação e revisão funcional por proprietário. A projeção atualizada alterou uma entrada que agora também exige revisão. OAM em leitura de uma hora com três eventos amostrados, três métricos, zero conexões observadas em nove instrumentadas e Workspace nativo indisponível. O preflight de leitura do Workspace registrou BLOCK, divergent e NOT_VERIFIED. Saída de escopo local é a obtenção de recibo na origem operacional saudável. Sem iniciar serviços ou gerar tráfego de produto.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R21"
     },
     {
       "id": "R22",
       "status": "pass",
       "type": "static",
-      "reason": "Checkpoint de P15. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "reason": "P15 · Cobertura atual de 62/67 seções e 104 subrequisitos. Os 22 passos determinísticos passaram no mesmo ciclo comprovado pelas chaves originais, com 7 vínculos e 24 eventos no Workspace. O ramo assistido segue parcial. A matriz mantém parciais §§1, 32, 42, 56 e 57. A seção 52 está validada. A prova de cobertura conserva as lacunas do produto.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R22"
     },
     {
       "id": "R23",
       "status": "pass",
       "type": "real",
-      "reason": "Checkpoint de P16. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "reason": "P16 · R23 passou na conciliação de 67 seções, 104 subrequisitos e 22 etapas determinísticas com vínculos atuais. O GOAL 001 tem 62 seções validadas e cinco parciais. R24 conserva §§1, 32, 42, 56 e 57 em aberto e goalComplete=false.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R23"
     },
     {
       "id": "R24",
       "status": "blocked",
       "type": "static",
-      "reason": "Síntese de encerramento do GOAL 001 depende dos itens parciais da retomada.",
+      "reason": "P16 · §56 · R24 parcial. A Definition of Done exige a revisão dos itens essenciais §§1, 32 e 42 e a aceitação de P15, que depende da revisão de P06. §57 · A saída preserva o caráter intermediário. O fechamento exige validar §56 e recalcular a matriz sob os critérios originais.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R24"
     },
     {
@@ -893,40 +893,15 @@
     }
   ],
   "files": [
-    "Data Doc/COVERAGE_REPORT.md",
-    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
     "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_COMO_TESTAR.md",
     "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
     "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/COVERAGE_REPORT.md",
     "Data Doc/PROGRESS.md",
     "docs/acceleration/control.md",
-    "forge/app/apps/api/src/git/git.integration.spec.ts",
-    "forge/app/apps/api/src/git/versioning.spec.ts",
-    "forge/app/apps/api/src/git/versioning.ts",
-    "forge/app/orbit.shared-lock.json",
-    "orbit.workspace.json",
-    "packages/orbit-core/package.json",
-    "packages/orbit-core/scaffold/product-manifest.json",
-    "packages/orbit-core/src/git/git.integration.spec.ts",
-    "packages/orbit-core/src/git/versioning.spec.ts",
-    "packages/orbit-core/src/git/versioning.ts",
-    "products/gastro-oceanica/app/apps/api/src/git/git.integration.spec.ts",
-    "products/gastro-oceanica/app/apps/api/src/git/versioning.spec.ts",
-    "products/gastro-oceanica/app/apps/api/src/git/versioning.ts",
-    "products/gastro-oceanica/app/orbit.shared-lock.json",
-    "products/rumo/app/apps/api/src/git/git.integration.spec.ts",
-    "products/rumo/app/apps/api/src/git/versioning.spec.ts",
-    "products/rumo/app/apps/api/src/git/versioning.ts",
-    "products/rumo/app/orbit.shared-lock.json",
-    "scripts/regression_matrix.py",
-    "tools/orbit/catalog.mjs",
-    "tools/orbit/catalog.test.mjs",
-    "tools/orbit/regression.mjs",
-    "workspace/app/apps/api/src/git/git.integration.spec.ts",
-    "workspace/app/apps/api/src/git/versioning.spec.ts",
-    "workspace/app/apps/api/src/git/versioning.ts",
-    "workspace/app/orbit.shared-lock.json"
+    "scripts/regression_matrix.py"
   ],
   "blockers": [
     {
@@ -937,18 +912,11 @@
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json"
     },
     {
-      "cause": "Expiração em fixture disponível. Leitura atual da sessão externa e correlação de eventos dispensadas e sem recibo operacional.",
-      "scope": "R20",
-      "resume_condition": "Revisar a aplicabilidade em P14. A autorização atual dispensa sessão de provedor.",
-      "kind": "external",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json"
-    },
-    {
-      "cause": "O levantamento em P15 indicou catálogo divergente e fontes vencidas, inclusive uma indisponível. O plano de impacto deste delta marcou sete fontes desatualizadas.",
+      "cause": "Catálogo e projeção recuperados. P15 mantém 27 recibos com revisão de conhecimento pendente e origem OAM do Workspace indisponível.",
       "scope": "R21",
-      "resume_condition": "Reconciliar catálogo, registros e fontes nos respectivos escopos em P15.",
+      "resume_condition": "Revisar os grupos por owner e validar o corte local aprovado em P15.",
       "kind": "local",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json"
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json"
     },
     {
       "cause": "Síntese de encerramento do GOAL 001 depende dos itens parciais da retomada.",
@@ -959,7 +927,7 @@
     }
   ],
   "next": "G34",
-  "input_fingerprint": "92eeac08d5e0c52fad40d58f992bf56f4f6f052510b0ece5b3dc4e4720564034",
+  "input_fingerprint": "2fd389375e3b3078001eb5b9d9459ad69064c4d6c4ce3443909575c7df8aa188",
   "reused_from": [
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/B00_CHECKPOINT.json",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json",
@@ -1317,17 +1285,16 @@
         "Acesso de leitura ao consolidado."
       ],
       "steps": [
-        "Ler a revalidação P06 e comparar os hashes da reconstrução. Conferir R11 no checkpoint P07 e nos testes de impacto.",
-        "Localizar os motivos de P14, P15 e P16 por identificador e dono na matriz.",
-        "Conferir a justificativa e a condição de retomada de cada pendência sem executar operação externa."
+        "Ler os hashes e a divergência de P06. Conferir R11 em P07.",
+        "Conferir o inventário por owner e a revalidação do catálogo e projeção no P15.",
+        "Confirmar a decisão R24 em P16 e preservar o limite da prova determinística."
       ],
       "expected": "Avançar apenas os deltas cobertos e manter as pendências identificadas.",
-      "observed": "R10 preservado. R11 localizado no P07. R20, R21 e R24 dependem dos respectivos proprietários.",
+      "observed": "A revisão integrada tem 108/111 aceites no escopo de cada prova. R10, R21 e R24 pendentes. O checkpoint de regressão continua parcial.",
       "status": "blocked",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
       "criteria": [
         "R10",
-        "R20",
         "R21",
         "R24"
       ]
@@ -1461,12 +1428,36 @@
         "B02",
         "B03"
       ]
+    },
+    {
+      "title": "Confirmar o delta da retomada sem chamadas a fornecedor",
+      "mode": "cli",
+      "location": "python3 -B scripts/regression_matrix.py",
+      "preconditions": [
+        "Raiz do checkout de referência, com histórico e recibos locais preservados."
+      ],
+      "steps": [
+        "Comparar as fontes de P14, P15 e P16. Usar o recibo G33 na revisão em que o checkpoint foi fechado.",
+        "Revisar os passos de R20 e separar o aceite das fixtures da situação atual da conta.",
+        "Confirmar 107 IDs aceitos entre os demais proprietários e acrescentar T37 pelo executor."
+      ],
+      "expected": "Atualizar apenas a camada de retomada, mantendo em aberto os IDs sem prova integral.",
+      "observed": "P14/R20 agora tem leitura dos metadados locais, sete testes sem saltos e escopo DEV. A conta atual da OLX permanece desconhecida e a prova externa foi dispensada. P15 corrigiu os quatro catálogos e os 25 fluxos, com 15 casos da projeção e 32 casos de topologia e catálogo. R21 continua aberto pelos 27 registros de conhecimento e pela falta de telemetria correlacionada do Workspace. P16 preserva a decisão parcial após nova prova da execução determinística. R10 permanece pendente. A revisão integrada tem 108/111 aceites no escopo de cada prova. R10, R21 e R24 pendentes. O checkpoint de regressão continua parcial.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
+      "criteria": [
+        "R20",
+        "R21",
+        "R22",
+        "R23",
+        "R24"
+      ]
     }
   ],
   "branch_release": {
     "branch": "feature/G33",
-    "base": "69f8de9a72beb3980f42eb51ea4305dafa233b4d",
+    "base": "172d1da1cbd2e0564386a92900e469e3711a3c89",
     "release": null,
-    "note": "Commit que introduz este checkpoint. Escopo DEV isolado, principal e instância mantidos."
+    "note": "Delta de conciliação dos proprietários da matriz. Execução pesada preservada no próprio corte anterior."
   }
 }
