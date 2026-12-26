@@ -1,6 +1,6 @@
 {
   "goal": "P15",
-  "baseline": "ac80499f1f1c0f1fd1fe8554df985867e4204427",
+  "baseline": "f5d87d21c12da4e21eb391e2af4b34ee610aba7f",
   "policy": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
   "waiver": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
   "status": "parcial",
@@ -22,9 +22,6 @@
     "Data Doc/Functional Catalog/rumo/catalog.json": "70dd47ed5c47be308312d4e7b396814b2be79115938d7e016000360f0f58c0f9",
     "Data Doc/Functional Catalog/rumo/overview.md": "3314e561189cc00d4ee3a486376a13b18fb4f35e78ae2891673f8d010c99108c",
     "Data Doc/Functional Catalog/rumo/rules.json": "7f555f02e25fe337a079e29fc96f003b1d59c4531532de7dc94434f55facd551",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": "d4b05d2ccdee39d7dc9f1ba313bbc61a40418a396861166402739ac2a80e9933",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json": "10447f3fd7f930a83849a237f23c2200f6b6fbdadce1b54b8bd090a1dfc50004",
-    "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json": "860710c9986a44773a9589ae4105a0553b31522e95b4b230024cddb61de9438f",
     "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
     "Data Doc/GOAL_003_CONSOLIDADO/P06_REVALIDACAO.json": "dbff0e1a8a45c3a89cc499774438e7fb55202efc669e8a05972cd49e3cea21c8",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
@@ -109,18 +106,60 @@
     "workspace/app/apps/web/plugins/codex-ide/Sidebar.tsx": "4432f96cbb52d8633c99f7c1d1bb7f210d980f34974fee84d4490406b8b8b72c",
     "workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx": "bd76a2bf0e9c0196af0a034e1369c27935f41056616787693ef4a8806fbfcac7",
     "workspace/app/apps/web/plugins/environment-management/KnowledgeImpactPanel.tsx": "61f1f188077248cd9974a42aaedacff1bd92b6bb3e73f6d29c49f8db57f75552",
-    "workspace/app/apps/web/public/architecture-registry.json": "fa7ee602a4e2da61e4540b283e488cddc521648b315eab52c4b7e0ca6338c4e6"
+    "workspace/app/apps/web/public/architecture-registry.json": "fa7ee602a4e2da61e4540b283e488cddc521648b315eab52c4b7e0ca6338c4e6",
+    "tools/orbit/workspace-oam-identity.postgres.test.mjs": "2f01a6eb818bb30d5e92c7ea9cbba5e3250e15e0a472d02f006da5bc6ead7c2a",
+    "tools/orbit/pg16-fixture.mjs": "48992905a576ef519aaa1d32a66c2383c5110ae1a26e8265c8a158ad6acee7d3",
+    "tools/orbit/pg16-test-bin.mjs": "873aed3440580e7e8ad7f37d4ad3d8026171a994a70abb808823bea5830cc5b6",
+    "tools/orbit/preflight.mjs": "b91258f9b2f473f188f771e734ca902dfb75d6f5de579407171aed2df6f19754",
+    "tools/orbit/knowledge-reconciliation.mjs": "ba6bf02d89fb7d8b8871212e60d41c77b6a85038ff1122f19ad4b1112d05c2d6",
+    "packages/orbit-core/src/execution/knowledge-record-contract.js": "4ee457cde4dda637fd176eb749289cb859d503d59e4b09e84cdd2f8e611114a5",
+    "workspace/app/apps/api/sql/migrations/343_webhook_operation_correlation.sql": "397032e6ab32589d3e6921178cd9caf06f4479042513cc2f27573bf83e5a5bc7",
+    "workspace/app/apps/api/sql/migrations/344_gateway_run_correlation.sql": "c71633e9f9350ecf0853670bb577d78ef9359b852331c12d0343f0d4d8926fa0",
+    "workspace/app/apps/api/sql/migrations/345_credential_migration_recovery.sql": "c63fdd386c4442c1faf08dde138e005213849c1df85900ef020671a57de0e72b",
+    "workspace/app/apps/api/sql/migrations/346_credential_migration_transport.sql": "8803cc839f9e3e961412275317bf2e78e17c3ef0a2f1e5ba4654865fde428a08",
+    "workspace/app/apps/api/sql/migrations/347_workspace_identity.sql": "eede5df3421683d78ae4eb6dbea63fbc7a32cca4e34575a696ac6eee57394746",
+    "Data Doc/Knowledge Records/dev/forge-codex-mcp-execution/883d802272c25cb339441f1a2e384202599cd2020cc86ea1eda0188e9b4b02ca.json": "b157f98e122dabe8a5140d22cc138f688ba7aacb7669a6eeb64e451c8bebb768",
+    "Data Doc/Knowledge Records/dev/functional-catalog/e5a66f5de847945afb4af7402989df6d0249447d6c29b52c37a91bbdb1a1f30a.json": "4ad494be3082916b54d32abe32aff99e4120c87bb345d0b3be9957336c816c5f",
+    "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/8d3acc93f356d7c88d99f1bb98542fbeace0b57390db0879a0fb3fd3634bf76f.json": "7e99eec3f2ef01c87ea5934ddb2aad433c11d7050029d6de751a5da1ff35b442",
+    "Data Doc/Knowledge Records/dev/runtime-integration-gate/2c98fea5c1b47014e3f27ac006bf949ea853a60a12216aa9f2fc1d59d7b1c62f.json": "da8795e66169468a3b4ebfcf59c857b1aead59a9638df68b0103cf4b2348df37",
+    "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/3f09f688c153e1691db259ed87a8133fb35185fc40d88c35779ce60fd9fa685d.json": "be666618283f5bb947f727c3ab12775bbc4b1785d63984951786800557de09dc",
+    "Data Doc/Knowledge Records/prod/budget-window-observability/13293dc3b4a8d494064159f2eff0586f2449a22e6960a775093c301d24d462e7.json": "f05d0edc882d33850b1d4f05c64e22e328df6a7ac11ccd44724cbc8ea61dddac",
+    "Data Doc/Knowledge Records/prod/functional-catalog/5f096ed83620676a2708f95539134f14a4d4ff0c559f69923e4a38573b382f64.json": "3a913929e94964c6e2205c9362cd81df79771fcf436dd2bb8e00fc12cf54df97",
+    "Data Doc/Knowledge Records/prod/workspace-deterministic-execution/fabaa7237642c1568cf507cc92bdfdec95f9d2a2c27ebba58d1762c4e330885a.json": "969844c807f7d0a780bd78452e6dfd463c643275f575c7683581c3ab1b594914",
+    "Data Doc/Knowledge Records/prod/workspace-engineering-console/9abb92b87644a676b670a680f073568fe30149ec038fb3892674c7607d713459.json": "da26b5c71f7c4fc6ad319301d1b04f76424ca7de7ce60684c563f6dd662c4176",
+    "Data Doc/Knowledge Records/rumo/card-prompt-policy/b2dab282afc80e49e1bea7c3fe2d3cca947ea3310167bb4030f179f9bd8f809d.json": "4b0e4ef3aa7bb1c1329a6d8cf3d46f88e5401173a696d4c62fafb8d53f8e8d5b",
+    "Data Doc/Knowledge Records/rumo/functional-catalog/5e8eba091cb5f00a73f5c7dab69e0bfe537c3ba5d8956c421e68814c60c078d7.json": "cdcda89233269b113bd5c22096f2d69594176ee27f7c085406ecb47cb10c2216",
+    "Data Doc/Knowledge Records/shared/architecture-operations/faaa72257ee5e34c985a6662dc3ea4d41aa90488f874f901268138c49b614523.json": "94a45506dabef5e89397e811ac48bd36e6513d5d39bdf5e82ee135a7e24598da",
+    "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/665551f00245da670eb6d8c2c58640d9146d6f72d250cd3bdb0efa1550b4694c.json": "677a0919d90448a7d0e0694191f12916a1fbfb51121c7d6f2441adaa79d8527c",
+    "Data Doc/Knowledge Records/shared/async-operation-correlation/2b3ddd3eda3e7a7bb35031f3716843ddb8d80939bca853d587569e93a65f5351.json": "9ef9700d08609c3167754e4935b0ef26ec13b9c876bc4198012072f1ad84c78e",
+    "Data Doc/Knowledge Records/shared/context-governance/d905f97033ea56c510b3793b0e04ec578281bfb2d2737150bb5c3f6df24d8900.json": "b62cc597c405f551b8220e1035192d1ec866d62c3b8b71edd2e0930d6166d986",
+    "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/88c177a81de4ccdfe03b7989fe4c40a6db3d6a08c79624a6a054cffecdf1585b.json": "04b9547072e0546237beeab3b4c70b4562f0006665e1a35b70f76c80d392af28",
+    "Data Doc/Knowledge Records/shared/deterministic-efficiency/a30019f7d5a1db87585af7af3ad2289ebe743fd775fe29d2c6e02ab5faaef575.json": "0b24ee2d208575ad1351a849446b8cac0151adaa4a67976fbc179c3763647890",
+    "Data Doc/Knowledge Records/shared/integrated-execution-read/2d6e13834a406b837fd5eafc6d10c4659589c42c5278f6017ed592a2a5dee404.json": "b934d72c43372213cda9a6c29d53073dcd83d08d1d00a846f8f79b15aa159695",
+    "Data Doc/Knowledge Records/shared/integrated-run-result/1b4af965a75538ef742d2ecf42597ee3f3904a911bd0326af2e5e40b138348d2.json": "a74b3b86f3bebd01931d0d5ea0e57559605dab5e042a7232b3e2f292d863890d",
+    "Data Doc/Knowledge Records/shared/knowledge-reconciliation/20cafcfbaf8fd8c0c426e37a0d3f25cf7cfd375f6e87d8b506ecb318c0a955b4.json": "bda9c2458fbbed4791397b2b8487648c9f4ccd2b111cb261c10483713f708001",
+    "Data Doc/Knowledge Records/shared/live-model-evals/06633964146f0bdd9169b9ead47fa4cab609a0b0b27eda7b83977226eabcb234.json": "8c7329d7830ff874dc4959443b29c74910b0ef0f88ed369c6999fb5a83208321",
+    "Data Doc/Knowledge Records/shared/operational-memory/9cb24ea8eb7d7f3208c7ba4784d029eb4f143d636459b099bb64452879052974.json": "4505189f460a22dd3cd061204459ecb8305d763dfe58232a51fc984ddc27c1f4",
+    "Data Doc/Knowledge Records/shared/plugin-lifecycle-discovery/d9a67c51d38e5e9c3306e0f26b81a905c42ee9c0fe4423439b109ad05e0870f1.json": "448f7999472a329734f4e377908495c84041c9100b8738b78e94eee8640401ed",
+    "Data Doc/Knowledge Records/shared/project-consistency/883c55dc680fcda2e61a76fdfbe7580939acd16592d8593ff82d1431621ba0c9.json": "cc7a13497f8c0a81dfa2a1cb3029d2ba8c22b29db1d1354e4836011159ef8945",
+    "Data Doc/Knowledge Records/shared/scaffold-inventory/41af09859e2b8364350e2ed002c5f744ae077634a4dde08510fd592c46de0eed.json": "a9725e1fb9c7b88ac6ef1da55ad09b65fc239c284b2b8d535918fdb23314fb95",
+    "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/15369fb4038f1034d0afe751f6f9c0708187c755302a8eadda002becabec1a42.json": "d73cec27bd0d32c9813cc9386174f2d400800bce76921025f9fd638759b3a7c3",
+    "Data Doc/Knowledge Records/shared/structural-diff/d4ae1f60a0da9e0cd8b83af02281713e80e98f99eaaf60edf99d38df7b039111.json": "9f91928f2007892ec45204cad7b91f4a5d445982954e8276c3268453c4d647d8"
   },
   "previous": {
-    "fingerprint": "bdde1ed2035011bff1485dc2cf475b20b996e1c096aedfd88fcef80619aaf06d",
+    "fingerprint": "e719c9bdfc0dffe631208376d0159987a26a610cd5ebdc575d2ac1a3338887f8",
     "baseline": [
       {
         "repository": "orbit",
-        "commit": "532a2fa77e18a88b718b859e8b594c1eba1a042f",
-        "environment": "main"
+        "commit": "ac80499f1f1c0f1fd1fe8554df985867e4204427",
+        "environment": "feature/P15, laboratório serial isolado"
       }
     ],
-    "priorCheckpointHash": "3a207fc6497c04cddf47068dde4f1bd0137bfc56382c5bea933684a28d0a315d"
+    "priorCheckpointHash": "0b67d466a3dd2e11c28cac6269d0f17362f0f709677e01545828cbac111ca328",
+    "evidenceHash": "603f29363da9935abd534fac179a77cbd416cef49da6c37c5616f73ed3a80ca6",
+    "reportHash": "79dd62803ecfd3cf0c576f20c5001cbb933218cb1a95bc37fb2c687599ac19bd",
+    "commit": "62ccc871b0c8890b31c78dd6b94a6bd490757ec0",
+    "gitSource": "git show f5d87d21c12da4e21eb391e2af4b34ee610aba7f:Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json"
   },
   "operator_limits": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
   "read_only": true,
@@ -130,134 +169,63 @@
     "node tools/orbit/cli.mjs knowledge review-plan --all --limit 100",
     "node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap",
     "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
-    "node tools/orbit/architecture/generate-diagrams.mjs --check-projection"
+    "node tools/orbit/architecture/generate-diagrams.mjs --check-projection",
+    "node tools/orbit/cli.mjs preflight --runtime prod --state --live-health --format json",
+    "node tools/orbit/cli.mjs observability verify --hours 24 --actor-bootstrap",
+    "ORBIT_TEST_PG16_BIN=\"$PG16_BIN\" nice -n 14 taskset -c 0 node --test --test-concurrency=1 tools/orbit/workspace-oam-identity.postgres.test.mjs"
   ],
   "receipts": {
-    "0": {
+    "shared": {
       "command": "node tools/orbit/cli.mjs shared check",
       "exit": 0,
-      "time": 0.406,
-      "digest": "68576f27e20f1db9289679f9f4b5c368fb2e34223718598c30ef08d164932aa9",
-      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "digest": "68576f27e20f1db9289679f9f4b5c368fb2e34223718598c30ef08d164932aa9"
     },
-    "1": {
-      "command": "node tools/orbit/cli.mjs catalog --functional --verify",
-      "exit": 1,
-      "time": 0.069,
-      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stderrDigest": "709f8e4cabd3db6eddfcb875eb5dca6ed82b1e46fd03fe9e61a2527fa95c5674"
+    "catalog": {
+      "checks": [
+        "b299e9f2ba6dacf189e430e9cad5b1e8bb829d25fb45168bacb707f91cf15592",
+        "8e8f1b03b67e04d772a8846dea218bc1b42b0f3c1166cb8593e0c5701a10f658",
+        "807aef3d598d55aa328aaf6d8147345142dee6601b22adb03025b9dac5f8f091",
+        "697fc72681f4d456ff7fb2b586448d5020f36d063313a54883eafba5880a082f"
+      ],
+      "exit": 0,
+      "source": "knowledge.owners[].check.catalog",
+      "separateByRuntime": true
     },
-    "2": {
+    "knowledgePlan": {
       "command": "node tools/orbit/cli.mjs knowledge review-plan --all --limit 100",
       "exit": 0,
-      "time": 1.346,
-      "digest": "7046266a6ef49f33104b007ff393b503e77ad8ddec0b5f7becb7653ba07e112a",
-      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "digest": "1a69ce693f49ea939ba56500270e58439a342be546038f8baaa56d9040863bb2"
     },
-    "3": {
+    "oam1": {
       "command": "node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap",
       "exit": 1,
-      "time": 1.337,
-      "digest": "682c92ce4d11669109132bcab23b36a7023b0e6ce8f44f24f8c77abb03e438cb",
-      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "digest": "abcd1e5efae230e4c174d994b142a200fca303491bc21314541d647601920e42"
     },
-    "4": {
+    "oam24": {
+      "command": "node tools/orbit/cli.mjs observability verify --hours 24 --actor-bootstrap",
+      "exit": 1,
+      "digest": "65ba08fce4901b852c84a2f1c6e12b03ea86f00274cfee335a6fd9f5a3a6a0b9"
+    },
+    "bindings": {
       "command": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
       "exit": 0,
-      "time": 0.629,
-      "digest": "7cdbcb3d4576b58ffc7264d59f13b687205a3728cfde58073459b5bf39beb033",
-      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "digest": "7cdbcb3d4576b58ffc7264d59f13b687205a3728cfde58073459b5bf39beb033"
     },
-    "5": {
-      "command": "node tools/orbit/architecture/generate-diagrams.mjs --check-projection",
-      "exit": 1,
-      "time": 0.098,
-      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stderrDigest": "ae2af2a92ed8ed64e2d8669d5c34ae99793501d1e7dcffd2ede954a511a0c0b3"
-    },
-    "dry": {
-      "command": "node tools/orbit/cli.mjs catalog --functional",
-      "exit": 0,
-      "time": 0.924,
-      "digest": "c267ae551e018c9576bf462552ffe5d742312ed0a1b4e880f853b7978e8204c2",
-      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "sync": {
-      "command": "node tools/orbit/cli.mjs catalog --functional --write",
-      "exit": 0,
-      "time": 0.595,
-      "digest": "5d262ad631043d6e4032b4b8381b86bdb7388a5248963e23506104575eccf4da",
-      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "post1": {
-      "command": "node tools/orbit/cli.mjs catalog --functional --verify",
-      "exit": 1,
-      "time": 0.262,
-      "digest": "f7d8902066a791314d1896f2f054d04a3d397e02fbefa64ee33ad7e823516255",
-      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "post2": {
-      "command": "node tools/orbit/cli.mjs knowledge review-plan --all --limit 100",
-      "exit": 0,
-      "time": 1.462,
-      "digest": "87acd1a39c18c17f1ec1430b5d89539a3c0e1a49bee6a294bc4bcf6835df65cc",
-      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "rewrite": {
-      "command": "node tools/orbit/cli.mjs catalog --functional --write",
-      "exit": 0,
-      "time": 0.599,
-      "digest": "61d9309b26bff83fee1af6df98f7eabd1217c5bda67605ad8057b438bc214c95",
-      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "after0": {
-      "command": "node tools/orbit/cli.mjs shared check",
-      "exit": 0,
-      "time": 0.411,
-      "digest": "68576f27e20f1db9289679f9f4b5c368fb2e34223718598c30ef08d164932aa9",
-      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "after1": {
-      "command": "node tools/orbit/cli.mjs catalog --functional --verify",
-      "exit": 0,
-      "time": 0.237,
-      "digest": "b45651055efcc4dc9f44d6f90b275b27a6de7acb4325a0e1a2336494c021c1e1",
-      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "after2": {
-      "command": "node tools/orbit/cli.mjs knowledge review-plan --all --limit 100",
-      "exit": 0,
-      "time": 1.406,
-      "digest": "59b45ae23f9a6add108a238f667d2e7d6d560ef99be0b0b5196c4acaba29d5d0",
-      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "after3": {
-      "command": "node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap",
-      "exit": 1,
-      "time": 1.503,
-      "digest": "da98e1d7671712136cae3ac02200dc37ba0364d180bd8dcbc02e5d042f986e4f",
-      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "after4": {
-      "command": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
-      "exit": 0,
-      "time": 0.808,
-      "digest": "7cdbcb3d4576b58ffc7264d59f13b687205a3728cfde58073459b5bf39beb033",
-      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "post5": {
+    "projection": {
       "command": "node tools/orbit/architecture/generate-diagrams.mjs --check-projection",
       "exit": 0,
-      "time": 0.106,
-      "digest": "078db5e37778adb5f7dfb9ccedba35c760b8fa2680b451811eb0bd16e8781096",
-      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "digest": "078db5e37778adb5f7dfb9ccedba35c760b8fa2680b451811eb0bd16e8781096"
     },
     "workspaceRead": {
-      "command": "node tools/orbit/cli.mjs preflight --runtime prod --state --live-health",
+      "command": "node tools/orbit/cli.mjs preflight --runtime prod --state --live-health --format json",
       "exit": 1,
-      "time": 8.15,
-      "digest": "f198f2c1f5983e105fa5de6a5f8cb3a259888ed86b9c8da5bf729a0b3ab5c0ce",
-      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "digest": "c62f9a8183bbd03fe4a165eb62bebbb21d5507e3d72b7e5756f8ef088575cfe1"
+    },
+    "previousVersion": "62ccc871b0c8890b31c78dd6b94a6bd490757ec0",
+    "dsr": {
+      "command": "node tools/orbit/cli.mjs dsr inspect --spec <proposta-local-27-chaves>",
+      "exit": 0,
+      "digest": "471d609b73c04df9699bd5c7e432818c71c95552c9538976f6c5d7c9579dea54"
     }
   },
   "catalog": {
@@ -771,18 +739,6 @@
         "sourceHashesVerified": 155
       },
       {
-        "runtime": "prod",
-        "fingerprint": "420b76e8dca32837f42239a6cbc8b11925233ed88d4d9670ca51353a03b9101a",
-        "capturedAt": "2026-12-26T09:41:27.073Z",
-        "plugins": 36,
-        "ruleEvidenceChanged": false,
-        "reviewedRules": 23,
-        "staleRules": 0,
-        "chunks": 142,
-        "overviewBytes": 43886,
-        "sourceHashesVerified": 130
-      },
-      {
         "runtime": "gastro-oceanica",
         "fingerprint": "ca73806bfbb79de21c9278fab9b910ed1b2a77719edc08981972a463e555dc4c",
         "capturedAt": "2026-12-26T09:39:34.341Z",
@@ -793,6 +749,18 @@
         "chunks": 119,
         "overviewBytes": 37770,
         "sourceHashesVerified": 61
+      },
+      {
+        "runtime": "prod",
+        "fingerprint": "420b76e8dca32837f42239a6cbc8b11925233ed88d4d9670ca51353a03b9101a",
+        "capturedAt": "2026-12-26T09:41:27.073Z",
+        "plugins": 36,
+        "ruleEvidenceChanged": false,
+        "reviewedRules": 23,
+        "staleRules": 0,
+        "chunks": 142,
+        "overviewBytes": 43886,
+        "sourceHashesVerified": 130
       },
       {
         "runtime": "rumo",
@@ -856,24 +824,25 @@
       }
     ],
     "changed": 78,
-    "limit": "Somente metadados de versão do pacote e da composição no ownership dos nós foram alterados. Mesmo grafo, caminhos e ligações."
+    "limit": "Somente metadados de versão do pacote e da composição no ownership dos nós foram alterados. Mesmo grafo, caminhos e ligações.",
+    "reuseReason": "Mesmas fontes, inventário, grafo e métricas da suíte anterior. A igualdade dos 25 fluxos projetados foi recalculada."
   },
   "knowledge": {
     "prior": {
-      "current": 6,
-      "stale": 26,
-      "sourceReferences": 149,
-      "uniqueReviewGroups": 44,
-      "avoidedRepeatedSourceReviews": 105,
-      "unavailableGroups": 1
-    },
-    "current": {
       "current": 5,
       "stale": 27,
       "sourceReferences": 158,
       "uniqueReviewGroups": 53,
       "avoidedRepeatedSourceReviews": 105,
       "unavailableGroups": 1
+    },
+    "current": {
+      "current": 32,
+      "stale": 0,
+      "sourceReferences": 0,
+      "uniqueReviewGroups": 0,
+      "avoidedRepeatedSourceReviews": 0,
+      "unavailableGroups": 0
     },
     "plan": [
       {
@@ -1516,9 +1485,6 @@
       {
         "owner": "dev",
         "reference": "dev/forge-codex-mcp-execution",
-        "revision": 57,
-        "path": "Data Doc/Knowledge Records/dev/forge-codex-mcp-execution/a95cb7047d68db3e4515423cfabed891e62908e76b2853da7f5158631ee9025b.json",
-        "record_sha256": "c2fcb38175c4ae64d89eb5f387435b99fcb122c6f95a6023ef3de4a1e309a340",
         "groups": [
           "2bd820caaea0aaab618925caabb3e0cbab3deb7e6d33b83a51d5c127a69f1e46",
           "394a4d32fa05ff70666efed35abc2ec58e7331d561930af8277327af5ee446e9",
@@ -1529,14 +1495,47 @@
           "d504dc194dedc2fd3b07b5725f144b474f1db745f78c2c04e737207cec127682",
           "dd8a2177fbffd898246708a9b59f8e3cd1fcf0f9722f36532e5dd84f9da21fd8"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/dev/forge-codex-mcp-execution/a95cb7047d68db3e4515423cfabed891e62908e76b2853da7f5158631ee9025b.json",
+          "revision": 57,
+          "sha256": "c2fcb38175c4ae64d89eb5f387435b99fcb122c6f95a6023ef3de4a1e309a340",
+          "digest": "a95cb7047d68db3e4515423cfabed891e62908e76b2853da7f5158631ee9025b"
+        },
+        "path": "Data Doc/Knowledge Records/dev/forge-codex-mcp-execution/883d802272c25cb339441f1a2e384202599cd2020cc86ea1eda0188e9b4b02ca.json",
+        "revision": 58,
+        "record_sha256": "b157f98e122dabe8a5140d22cc138f688ba7aacb7669a6eeb64e451c8bebb768",
+        "digest": "883d802272c25cb339441f1a2e384202599cd2020cc86ea1eda0188e9b4b02ca",
+        "milestone": "g003-p15-kr-f5d87d21-00-dev-forge-codex-mcp-execution",
+        "review": "Comparei os limites de execução no Forge com a entrega do compilador aos adaptadores simulados e o transporte MCP local. O manifesto de aplicação ignorado no Git é redundante com a política versionada do escopo e ficou fora desta revisão. Atestado restrito à fixture e à fonte.",
+        "check": {
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tools/orbit/context-bridge-mcp.test.mjs",
+            "tools/orbit/context-compiler-provider.test.mjs"
+          ],
+          "cwd": ".",
+          "status": "passed",
+          "elapsedMs": 2899,
+          "sha256": "e2ec891706954857827c6d6879c91064d74ca22c5fd03531f081efe0929dabfb",
+          "tap": {
+            "pass": 2,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 31,
+        "context": 56,
+        "removed": [
+          "forge/app/apps/api/.orbit/orbit.yaml"
+        ],
+        "added": []
       },
       {
         "owner": "dev",
         "reference": "dev/functional-catalog",
-        "revision": 122,
-        "path": "Data Doc/Knowledge Records/dev/functional-catalog/0be0539ea7ce86318175129a8afce3634f911d6775cb9e9f771514ef41b1f780.json",
-        "record_sha256": "080acee42be868ecdfeb90254c27243f5e79b6f7b0b92e52acc78d7c0d4506b7",
         "groups": [
           "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
           "2f3b5e28ae25c03769ce587bdd74a7ef041ee63fba6955787021a7404f6f6a25",
@@ -1547,14 +1546,53 @@
           "d32046f5210a6c2190d8e67880892298f219816a76d77c03b8198ed998774847",
           "dd8a2177fbffd898246708a9b59f8e3cd1fcf0f9722f36532e5dd84f9da21fd8"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/dev/functional-catalog/0be0539ea7ce86318175129a8afce3634f911d6775cb9e9f771514ef41b1f780.json",
+          "revision": 122,
+          "sha256": "080acee42be868ecdfeb90254c27243f5e79b6f7b0b92e52acc78d7c0d4506b7",
+          "digest": "0be0539ea7ce86318175129a8afce3634f911d6775cb9e9f771514ef41b1f780"
+        },
+        "path": "Data Doc/Knowledge Records/dev/functional-catalog/e5a66f5de847945afb4af7402989df6d0249447d6c29b52c37a91bbdb1a1f30a.json",
+        "revision": 123,
+        "record_sha256": "4ad494be3082916b54d32abe32aff99e4120c87bb345d0b3be9957336c816c5f",
+        "digest": "e5a66f5de847945afb4af7402989df6d0249447d6c29b52c37a91bbdb1a1f30a",
+        "milestone": "g003-p15-kr-f5d87d21-01-dev-functional-catalog",
+        "review": "Conferi no inventário de Forge a identidade do produto, os hashes das âncoras e o conjunto de 24 regras funcionais. A captura está limitada à versão conferida pelo verificador do catálogo.",
+        "check": {
+          "command": [
+            "node",
+            "tools/orbit/cli.mjs",
+            "catalog",
+            "--functional",
+            "--verify",
+            "--runtime",
+            "dev"
+          ],
+          "cwd": ".",
+          "status": "passed",
+          "elapsedMs": 280,
+          "sha256": "b299e9f2ba6dacf189e430e9cad5b1e8bb829d25fb45168bacb707f91cf15592",
+          "catalog": {
+            "runtime": "dev",
+            "fingerprint": "daa73cec8588ecc6a6fc30f869f2a7b805b2f17ca4ccfb1da7e29105002ce68d",
+            "capturedAt": "2026-12-26T09:41:27.019Z",
+            "plugins": 63,
+            "ruleEvidenceChanged": false,
+            "reviewedRules": 24,
+            "staleRules": 0,
+            "chunks": 198,
+            "overviewBytes": 59917,
+            "sourceHashesVerified": 155
+          }
+        },
+        "sources": 99,
+        "context": 1,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "dev",
         "reference": "dev/prompt-engine-reconciliation",
-        "revision": 74,
-        "path": "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/cdb57b05c50fd5ac7f60d26d44024c2f833d3282934923b07f0e50ef791c2ba4.json",
-        "record_sha256": "88580c29aff3526a5c94ec2a5410436b6a710c1e5b715fc4b83922d0e5a18514",
         "groups": [
           "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
           "62ed5eb43c51fc69e0b9dcf6a4ff5de75458558d45672ab637b12dbc9c9309ce",
@@ -1563,40 +1601,143 @@
           "86e34c6d00c67cad194d1386b2d39194018d32b1143e9473c39a4479f1e45dc6",
           "99b10c3d711f66e3ad20efde3162e25fe681e42e92f8fbc0650d4c2a40dde221"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/cdb57b05c50fd5ac7f60d26d44024c2f833d3282934923b07f0e50ef791c2ba4.json",
+          "revision": 74,
+          "sha256": "88580c29aff3526a5c94ec2a5410436b6a710c1e5b715fc4b83922d0e5a18514",
+          "digest": "cdb57b05c50fd5ac7f60d26d44024c2f833d3282934923b07f0e50ef791c2ba4"
+        },
+        "path": "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/8d3acc93f356d7c88d99f1bb98542fbeace0b57390db0879a0fb3fd3634bf76f.json",
+        "revision": 75,
+        "record_sha256": "7e99eec3f2ef01c87ea5934ddb2aad433c11d7050029d6de751a5da1ff35b442",
+        "digest": "8d3acc93f356d7c88d99f1bb98542fbeace0b57390db0879a0fb3fd3634bf76f",
+        "milestone": "g003-p15-kr-f5d87d21-02-dev-prompt-engine-reconciliation",
+        "review": "Revisei a fronteira entre material recuperado, instrução do cartão e retomada. Conferi a origem ordenada e os campos de política revalidados na suíte do adaptador Forge.",
+        "check": {
+          "command": [
+            "env",
+            "TSX_TSCONFIG_PATH=apps/api/tsconfig.json",
+            "node",
+            "--import",
+            "tsx",
+            "--test",
+            "--test-concurrency=1",
+            "apps/api/src/plugins/prompts/card-prompt-context.spec.ts"
+          ],
+          "cwd": "forge/app",
+          "status": "passed",
+          "elapsedMs": 1377,
+          "sha256": "2b9585b26928b357988c34054fb4b1c7957204c7739f1eeb2e86c64c5012f518",
+          "tap": {
+            "pass": 4,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 56,
+        "context": 44,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "dev",
         "reference": "dev/runtime-integration-gate",
-        "revision": 28,
-        "path": "Data Doc/Knowledge Records/dev/runtime-integration-gate/70ed68490fc8b77fa5c14a3354355696f1a42d5032c8c648905621ffe4555511.json",
-        "record_sha256": "9e0d3fd49d16d142e7dc7ab81145a2f33aa0bd15a326200466c44e47e1e50129",
         "groups": [
           "0168da5d4d917660e97e1ba23e21c7f303b43eadb76b9d37f2355f59338bc049",
           "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
           "79eddc8a3d6cf99aaf46feed3d33363ec6d3adae0e2d45e938acd73bbb64a5c6",
           "d4192a54dfe7a7f5a72a8924ec73301b6686a814da1553bc3e76615d4bb9284d"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/dev/runtime-integration-gate/70ed68490fc8b77fa5c14a3354355696f1a42d5032c8c648905621ffe4555511.json",
+          "revision": 28,
+          "sha256": "9e0d3fd49d16d142e7dc7ab81145a2f33aa0bd15a326200466c44e47e1e50129",
+          "digest": "70ed68490fc8b77fa5c14a3354355696f1a42d5032c8c648905621ffe4555511"
+        },
+        "path": "Data Doc/Knowledge Records/dev/runtime-integration-gate/2c98fea5c1b47014e3f27ac006bf949ea853a60a12216aa9f2fc1d59d7b1c62f.json",
+        "revision": 29,
+        "record_sha256": "da8795e66169468a3b4ebfcf59c857b1aead59a9638df68b0103cf4b2348df37",
+        "digest": "2c98fea5c1b47014e3f27ac006bf949ea853a60a12216aa9f2fc1d59d7b1c62f",
+        "milestone": "g003-p15-kr-f5d87d21-03-dev-runtime-integration-gate",
+        "review": "Revisei a autorização no índice preparado, os recibos e o vínculo com as fontes verificadas. A decisão é sobre o corte Git observado.",
+        "check": {
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tools/orbit/integration-gate.test.mjs"
+          ],
+          "cwd": ".",
+          "status": "passed",
+          "elapsedMs": 3576,
+          "sha256": "8816765e39ad945dcd94d2610637fc16b30b7d233346452a482d0e1cd40ad4e6",
+          "tap": {
+            "pass": 5,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 11,
+        "context": 29,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "gastro-oceanica",
         "reference": "gastro-oceanica/functional-catalog",
-        "revision": 121,
-        "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/6db486189d3027a550ef2fa192b8c28ba756eb0567f60d0c150a8873256062ef.json",
-        "record_sha256": "e29755cbafd2750c3862597ba6fb018b06f4915ec241766622ea2e1f9a3da81b",
         "groups": [
           "2555d32e7c428be77d1dc8ea2a075592383b0298b9b8213a0790a257d47a8cdd",
           "86541bc7073258d5ff8e3cf9288c30217d17061e91f5cf2b21f6ca982f6e0975"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/6db486189d3027a550ef2fa192b8c28ba756eb0567f60d0c150a8873256062ef.json",
+          "revision": 121,
+          "sha256": "e29755cbafd2750c3862597ba6fb018b06f4915ec241766622ea2e1f9a3da81b",
+          "digest": "6db486189d3027a550ef2fa192b8c28ba756eb0567f60d0c150a8873256062ef"
+        },
+        "path": "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/3f09f688c153e1691db259ed87a8133fb35185fc40d88c35779ce60fd9fa685d.json",
+        "revision": 122,
+        "record_sha256": "be666618283f5bb947f727c3ab12775bbc4b1785d63984951786800557de09dc",
+        "digest": "3f09f688c153e1691db259ed87a8133fb35185fc40d88c35779ce60fd9fa685d",
+        "milestone": "g003-p15-kr-f5d87d21-04-gastro-oceanica-functional-catalog",
+        "review": "Conferi no inventário de Gastro Oceânica a identidade do produto, os hashes das âncoras e o conjunto de 8 regras funcionais. A captura está limitada à versão conferida pelo verificador do catálogo.",
+        "check": {
+          "command": [
+            "node",
+            "tools/orbit/cli.mjs",
+            "catalog",
+            "--functional",
+            "--verify",
+            "--runtime",
+            "gastro-oceanica"
+          ],
+          "cwd": ".",
+          "status": "passed",
+          "elapsedMs": 250,
+          "sha256": "8e8f1b03b67e04d772a8846dea218bc1b42b0f3c1166cb8593e0c5701a10f658",
+          "catalog": {
+            "runtime": "gastro-oceanica",
+            "fingerprint": "ca73806bfbb79de21c9278fab9b910ed1b2a77719edc08981972a463e555dc4c",
+            "capturedAt": "2026-12-26T09:39:34.341Z",
+            "plugins": 31,
+            "ruleEvidenceChanged": false,
+            "reviewedRules": 8,
+            "staleRules": 0,
+            "chunks": 119,
+            "overviewBytes": 37770,
+            "sourceHashesVerified": 61
+          }
+        },
+        "sources": 39,
+        "context": 5,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "prod",
         "reference": "prod/budget-window-observability",
-        "revision": 52,
-        "path": "Data Doc/Knowledge Records/prod/budget-window-observability/16c883132cce60649bc4a8ed3337fecd55031e47fee04f41d996fae85637226c.json",
-        "record_sha256": "68d09fb7e7cec6408bd7be368ff582cb8fdb0512d7ced1a597028d1d1ce591de",
         "groups": [
           "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
           "23fab781b20546d079e9b2c1ac9386cf28552e3bc8f0f92475a9244dc19004c2",
@@ -1605,14 +1746,48 @@
           "8a460e0bd5229597206a7638dcbb34cec9a0cad1b2c29d96d963783f4a51ba68",
           "9fafc6f10a5e47f2eb65825694f19e20e122d86a75ffb22c9718b841d38e98ec"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/prod/budget-window-observability/16c883132cce60649bc4a8ed3337fecd55031e47fee04f41d996fae85637226c.json",
+          "revision": 52,
+          "sha256": "68d09fb7e7cec6408bd7be368ff582cb8fdb0512d7ced1a597028d1d1ce591de",
+          "digest": "16c883132cce60649bc4a8ed3337fecd55031e47fee04f41d996fae85637226c"
+        },
+        "path": "Data Doc/Knowledge Records/prod/budget-window-observability/13293dc3b4a8d494064159f2eff0586f2449a22e6960a775093c301d24d462e7.json",
+        "revision": 53,
+        "record_sha256": "f05d0edc882d33850b1d4f05c64e22e328df6a7ac11ccd44724cbc8ea61dddac",
+        "digest": "13293dc3b4a8d494064159f2eff0586f2449a22e6960a775093c301d24d462e7",
+        "milestone": "g003-p15-kr-f5d87d21-05-prod-budget-window-observability",
+        "review": "Conferi limites globais, reserva de assistência e contabilização por revisão. A presença de eventos e a janela de custo dependem dos dados autorizados disponíveis.",
+        "check": {
+          "command": [
+            "env",
+            "TSX_TSCONFIG_PATH=apps/api/tsconfig.json",
+            "node",
+            "--import",
+            "tsx",
+            "--test",
+            "--test-concurrency=1",
+            "apps/api/src/execution/token-budget.spec.ts"
+          ],
+          "cwd": "workspace/app",
+          "status": "passed",
+          "elapsedMs": 724,
+          "sha256": "e30630fd590966b7d71bcfe34ec46c85a35d31a965a80e85d25fe2a69520212a",
+          "tap": {
+            "pass": 8,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 24,
+        "context": 52,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "prod",
         "reference": "prod/functional-catalog",
-        "revision": 127,
-        "path": "Data Doc/Knowledge Records/prod/functional-catalog/18be7361aff2426123a88aba09dd5b4e10167f1ccb040704bf2270aa26d6bad9.json",
-        "record_sha256": "ba9774c7e8ecf41cbf350b31089f5ae14aa98121deccb5e59c07b5b7f1c6c1f6",
         "groups": [
           "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
           "1695d9d5d3d8560c4188b9af4c7cdd0bbcc1fad8883e17bc0f12e6271efb5520",
@@ -1627,14 +1802,53 @@
           "dd8a2177fbffd898246708a9b59f8e3cd1fcf0f9722f36532e5dd84f9da21fd8",
           "ed4e58617279309cce9229f520d6774e132a550489d8059ea704d2ce8c6bd050"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/prod/functional-catalog/18be7361aff2426123a88aba09dd5b4e10167f1ccb040704bf2270aa26d6bad9.json",
+          "revision": 127,
+          "sha256": "ba9774c7e8ecf41cbf350b31089f5ae14aa98121deccb5e59c07b5b7f1c6c1f6",
+          "digest": "18be7361aff2426123a88aba09dd5b4e10167f1ccb040704bf2270aa26d6bad9"
+        },
+        "path": "Data Doc/Knowledge Records/prod/functional-catalog/5f096ed83620676a2708f95539134f14a4d4ff0c559f69923e4a38573b382f64.json",
+        "revision": 128,
+        "record_sha256": "3a913929e94964c6e2205c9362cd81df79771fcf436dd2bb8e00fc12cf54df97",
+        "digest": "5f096ed83620676a2708f95539134f14a4d4ff0c559f69923e4a38573b382f64",
+        "milestone": "g003-p15-kr-f5d87d21-06-prod-functional-catalog",
+        "review": "Conferi no inventário de Workspace a identidade do produto, os hashes das âncoras e o conjunto de 23 regras funcionais. A captura está limitada à versão conferida pelo verificador do catálogo.",
+        "check": {
+          "command": [
+            "node",
+            "tools/orbit/cli.mjs",
+            "catalog",
+            "--functional",
+            "--verify",
+            "--runtime",
+            "prod"
+          ],
+          "cwd": ".",
+          "status": "passed",
+          "elapsedMs": 264,
+          "sha256": "807aef3d598d55aa328aaf6d8147345142dee6601b22adb03025b9dac5f8f091",
+          "catalog": {
+            "runtime": "prod",
+            "fingerprint": "420b76e8dca32837f42239a6cbc8b11925233ed88d4d9670ca51353a03b9101a",
+            "capturedAt": "2026-12-26T09:41:27.073Z",
+            "plugins": 36,
+            "ruleEvidenceChanged": false,
+            "reviewedRules": 23,
+            "staleRules": 0,
+            "chunks": 142,
+            "overviewBytes": 43886,
+            "sourceHashesVerified": 130
+          }
+        },
+        "sources": 85,
+        "context": 5,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "prod",
         "reference": "prod/workspace-deterministic-execution",
-        "revision": 53,
-        "path": "Data Doc/Knowledge Records/prod/workspace-deterministic-execution/a1c8714be86df42b3bddc552b8b14cb64cadc02196004cc4f5535d74e907e8ea.json",
-        "record_sha256": "be1692a5adc92a70b9c2c6833b11dfb3ffe85ac51e0ee691a60f366c9d5fec1d",
         "groups": [
           "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
           "23fab781b20546d079e9b2c1ac9386cf28552e3bc8f0f92475a9244dc19004c2",
@@ -1643,40 +1857,138 @@
           "86e34c6d00c67cad194d1386b2d39194018d32b1143e9473c39a4479f1e45dc6",
           "d504dc194dedc2fd3b07b5725f144b474f1db745f78c2c04e737207cec127682"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/prod/workspace-deterministic-execution/a1c8714be86df42b3bddc552b8b14cb64cadc02196004cc4f5535d74e907e8ea.json",
+          "revision": 53,
+          "sha256": "be1692a5adc92a70b9c2c6833b11dfb3ffe85ac51e0ee691a60f366c9d5fec1d",
+          "digest": "a1c8714be86df42b3bddc552b8b14cb64cadc02196004cc4f5535d74e907e8ea"
+        },
+        "path": "Data Doc/Knowledge Records/prod/workspace-deterministic-execution/fabaa7237642c1568cf507cc92bdfdec95f9d2a2c27ebba58d1762c4e330885a.json",
+        "revision": 54,
+        "record_sha256": "969844c807f7d0a780bd78452e6dfd463c643275f575c7683581c3ab1b594914",
+        "digest": "fabaa7237642c1568cf507cc92bdfdec95f9d2a2c27ebba58d1762c4e330885a",
+        "milestone": "g003-p15-kr-f5d87d21-07-prod-workspace-deterministic-execution",
+        "review": "Conferi a composição do gateway entre Workspace e Forge, a proteção contra replay de nonce e a recusa de autorização. Mantive o escopo determinístico do recibo original.",
+        "check": {
+          "command": [
+            "env",
+            "TSX_TSCONFIG_PATH=apps/api/tsconfig.json",
+            "node",
+            "--import",
+            "tsx",
+            "--test",
+            "--test-concurrency=1",
+            "apps/api/src/plugins/codex-ide/forge-run-gateway.spec.ts"
+          ],
+          "cwd": "workspace/app",
+          "status": "passed",
+          "elapsedMs": 888,
+          "sha256": "daf2ab28272f9bed22d17a31103fa2dfd4083230d42f4c20def29726e3d8dfa1",
+          "tap": {
+            "pass": 3,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 28,
+        "context": 51,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "prod",
         "reference": "prod/workspace-engineering-console",
-        "revision": 61,
-        "path": "Data Doc/Knowledge Records/prod/workspace-engineering-console/2476fcaf681082540af2fe930856057594aecc4e0bb0d5c24502270f8e650b3a.json",
-        "record_sha256": "60e5d4c70749e57e9700b2ca61d7e3caf1ba1ccb384fe3722264a12ec1c98a54",
         "groups": [
           "86e34c6d00c67cad194d1386b2d39194018d32b1143e9473c39a4479f1e45dc6",
           "896b7ca702d874009be3a2e75a05291111f85b9a0e999ee737360159817e5e25",
           "d9919c4389d8ee46ce28850e121ccf7a83030df4069587d54ec522cd8073daea"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/prod/workspace-engineering-console/2476fcaf681082540af2fe930856057594aecc4e0bb0d5c24502270f8e650b3a.json",
+          "revision": 61,
+          "sha256": "60e5d4c70749e57e9700b2ca61d7e3caf1ba1ccb384fe3722264a12ec1c98a54",
+          "digest": "2476fcaf681082540af2fe930856057594aecc4e0bb0d5c24502270f8e650b3a"
+        },
+        "path": "Data Doc/Knowledge Records/prod/workspace-engineering-console/9abb92b87644a676b670a680f073568fe30149ec038fb3892674c7607d713459.json",
+        "revision": 62,
+        "record_sha256": "da26b5c71f7c4fc6ad319301d1b04f76424ca7de7ce60684c563f6dd662c4176",
+        "digest": "9abb92b87644a676b670a680f073568fe30149ec038fb3892674c7607d713459",
+        "milestone": "g003-p15-kr-f5d87d21-08-prod-workspace-engineering-console",
+        "review": "Revisei o painel de impacto de conhecimento, os limites de escopo e as observações de disponibilidade. A suíte distingue conexão instrumentada, observação e informação ausente.",
+        "check": {
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tools/orbit/observability.test.mjs"
+          ],
+          "cwd": ".",
+          "status": "passed",
+          "elapsedMs": 374,
+          "sha256": "b4f436b0696d997a3ace49dac67fe6cfa8a6df55f5bb9a04da4e1d99b627a520",
+          "tap": {
+            "pass": 5,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 38,
+        "context": 61,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "rumo",
         "reference": "rumo/card-prompt-policy",
-        "revision": 51,
-        "path": "Data Doc/Knowledge Records/rumo/card-prompt-policy/5b9a7ec043c7f0d166e1a5691036fd28a4528f444975041b3d192b5138a5f729.json",
-        "record_sha256": "47e18e313168810e5748c55eba65910c18ce48ad60f0632a3a119315d1bd8fcf",
         "groups": [
           "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
           "1833a277fd38e4ec42dc4d01db0a01138bcbf9263cc00183a5412772fbe8e5ae",
           "79eddc8a3d6cf99aaf46feed3d33363ec6d3adae0e2d45e938acd73bbb64a5c6"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/rumo/card-prompt-policy/5b9a7ec043c7f0d166e1a5691036fd28a4528f444975041b3d192b5138a5f729.json",
+          "revision": 51,
+          "sha256": "47e18e313168810e5748c55eba65910c18ce48ad60f0632a3a119315d1bd8fcf",
+          "digest": "5b9a7ec043c7f0d166e1a5691036fd28a4528f444975041b3d192b5138a5f729"
+        },
+        "path": "Data Doc/Knowledge Records/rumo/card-prompt-policy/b2dab282afc80e49e1bea7c3fe2d3cca947ea3310167bb4030f179f9bd8f809d.json",
+        "revision": 52,
+        "record_sha256": "4b0e4ef3aa7bb1c1329a6d8cf3d46f88e5401173a696d4c62fafb8d53f8e8d5b",
+        "digest": "b2dab282afc80e49e1bea7c3fe2d3cca947ea3310167bb4030f179f9bd8f809d",
+        "milestone": "g003-p15-kr-f5d87d21-09-rumo-card-prompt-policy",
+        "review": "Conferi o limite de tokens por turno, a política cumulativa e o contexto do domínio assistivo do produto.",
+        "check": {
+          "command": [
+            "env",
+            "TSX_TSCONFIG_PATH=apps/api/tsconfig.json",
+            "node",
+            "--import",
+            "tsx",
+            "--test",
+            "--test-concurrency=1",
+            "apps/api/src/plugins/prompts/card-prompt-policy.spec.ts"
+          ],
+          "cwd": "products/rumo/app",
+          "status": "passed",
+          "elapsedMs": 838,
+          "sha256": "d70b8f191ac188d44aa669857c4242872e6d50bcc22f2853ca27968616a05e1b",
+          "tap": {
+            "pass": 1,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 30,
+        "context": 51,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "rumo",
         "reference": "rumo/functional-catalog",
-        "revision": 124,
-        "path": "Data Doc/Knowledge Records/rumo/functional-catalog/cf9c243ac4482ef8649ffa3b910b5608956641be2475ee797fb97c362ed62c65.json",
-        "record_sha256": "ecb2c370cba7e8a66a320da16a2f3c6bd6e71cb9c166e2d95d426bf3374ba52f",
         "groups": [
           "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
           "1833a277fd38e4ec42dc4d01db0a01138bcbf9263cc00183a5412772fbe8e5ae",
@@ -1686,14 +1998,53 @@
           "dd3e1342bd4c718f023ab8f264c786792f4cc45f3e89739d120e665f9d32b294",
           "fab8c6dcb277ef115397e5bbc6b1a702ed9080d8cb9762b8ca49a859fe802e4a"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/rumo/functional-catalog/cf9c243ac4482ef8649ffa3b910b5608956641be2475ee797fb97c362ed62c65.json",
+          "revision": 124,
+          "sha256": "ecb2c370cba7e8a66a320da16a2f3c6bd6e71cb9c166e2d95d426bf3374ba52f",
+          "digest": "cf9c243ac4482ef8649ffa3b910b5608956641be2475ee797fb97c362ed62c65"
+        },
+        "path": "Data Doc/Knowledge Records/rumo/functional-catalog/5e8eba091cb5f00a73f5c7dab69e0bfe537c3ba5d8956c421e68814c60c078d7.json",
+        "revision": 125,
+        "record_sha256": "cdcda89233269b113bd5c22096f2d69594176ee27f7c085406ecb47cb10c2216",
+        "digest": "5e8eba091cb5f00a73f5c7dab69e0bfe537c3ba5d8956c421e68814c60c078d7",
+        "milestone": "g003-p15-kr-f5d87d21-10-rumo-functional-catalog",
+        "review": "Conferi no inventário de Rumo a identidade do produto, os hashes das âncoras e o conjunto de 15 regras funcionais. A captura está limitada à versão conferida pelo verificador do catálogo.",
+        "check": {
+          "command": [
+            "node",
+            "tools/orbit/cli.mjs",
+            "catalog",
+            "--functional",
+            "--verify",
+            "--runtime",
+            "rumo"
+          ],
+          "cwd": ".",
+          "status": "passed",
+          "elapsedMs": 259,
+          "sha256": "697fc72681f4d456ff7fb2b586448d5020f36d063313a54883eafba5880a082f",
+          "catalog": {
+            "runtime": "rumo",
+            "fingerprint": "a96384be9687c0ea1672736a9680b0004dc0fefe604023aef27f35ae5a6d3419",
+            "capturedAt": "2026-12-26T09:41:27.185Z",
+            "plugins": 37,
+            "ruleEvidenceChanged": false,
+            "reviewedRules": 15,
+            "staleRules": 0,
+            "chunks": 128,
+            "overviewBytes": 33852,
+            "sourceHashesVerified": 87
+          }
+        },
+        "sources": 62,
+        "context": 5,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "shared",
         "reference": "shared/architecture-operations",
-        "revision": 127,
-        "path": "Data Doc/Knowledge Records/shared/architecture-operations/8e63f444f460f65f26a4896810c225312571b2c980e762dc381b448bb8eeec37.json",
-        "record_sha256": "e70c1e6a1684c17cd8922a502de2a923b1dedbf401dfbb99022d872ac0c05a00",
         "groups": [
           "073de36b4281fce5f9bc7789534bab8ea31003d4736198d1eefdf54d4f3fc5ec",
           "23a428b4f531f404f3a1a03f78663406e9fbfe24fff648a4423f3433cd9e5ffa",
@@ -1706,14 +2057,44 @@
           "c6b803e4ad4679e4496b9296cfe2459df1fd0b3a4425301fb17214d98405c3d6",
           "ffad70d29008b612a7b77c8562fe2809beea521b61015eef4ae969a472e5905b"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/shared/architecture-operations/8e63f444f460f65f26a4896810c225312571b2c980e762dc381b448bb8eeec37.json",
+          "revision": 127,
+          "sha256": "e70c1e6a1684c17cd8922a502de2a923b1dedbf401dfbb99022d872ac0c05a00",
+          "digest": "8e63f444f460f65f26a4896810c225312571b2c980e762dc381b448bb8eeec37"
+        },
+        "path": "Data Doc/Knowledge Records/shared/architecture-operations/faaa72257ee5e34c985a6662dc3ea4d41aa90488f874f901268138c49b614523.json",
+        "revision": 128,
+        "record_sha256": "94a45506dabef5e89397e811ac48bd36e6513d5d39bdf5e82ee135a7e24598da",
+        "digest": "faaa72257ee5e34c985a6662dc3ea4d41aa90488f874f901268138c49b614523",
+        "milestone": "g003-p15-kr-f5d87d21-11-shared-architecture-operations",
+        "review": "Revisei métricas declaradas e os campos de telemetria de análise, observação e recuperação. Separação entre disponibilidade, contagem e autorização operacional verificada no resumo.",
+        "check": {
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tools/orbit/architecture-observation.test.mjs"
+          ],
+          "cwd": ".",
+          "status": "passed",
+          "elapsedMs": 410,
+          "sha256": "905f48eec83c9676c3bab1c620fa42bed4f2797c8a937036b1e034826eea417a",
+          "tap": {
+            "pass": 14,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 99,
+        "context": 1,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "shared",
         "reference": "shared/architecture-registry-and-scaffold",
-        "revision": 134,
-        "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/94a012e658e768df2887bb6c06038fd438dd414f4baf5de1505ef77c54d397f8.json",
-        "record_sha256": "0ba4d0603d236662398a2f0f1fd2b09f5046171ebcf7b876f3cddea2b2222612",
         "groups": [
           "0168da5d4d917660e97e1ba23e21c7f303b43eadb76b9d37f2355f59338bc049",
           "073de36b4281fce5f9bc7789534bab8ea31003d4736198d1eefdf54d4f3fc5ec",
@@ -1727,25 +2108,89 @@
           "c6b803e4ad4679e4496b9296cfe2459df1fd0b3a4425301fb17214d98405c3d6",
           "fb7109d0e06c4fcd2ba323b6a2ef622a638fe2d3412771bb99ad297b34151557"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/94a012e658e768df2887bb6c06038fd438dd414f4baf5de1505ef77c54d397f8.json",
+          "revision": 134,
+          "sha256": "0ba4d0603d236662398a2f0f1fd2b09f5046171ebcf7b876f3cddea2b2222612",
+          "digest": "94a012e658e768df2887bb6c06038fd438dd414f4baf5de1505ef77c54d397f8"
+        },
+        "path": "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/665551f00245da670eb6d8c2c58640d9146d6f72d250cd3bdb0efa1550b4694c.json",
+        "revision": 135,
+        "record_sha256": "677a0919d90448a7d0e0694191f12916a1fbfb51121c7d6f2441adaa79d8527c",
+        "digest": "665551f00245da670eb6d8c2c58640d9146d6f72d250cd3bdb0efa1550b4694c",
+        "milestone": "g003-p15-kr-f5d87d21-12-shared-architecture-registry-and-scaffold",
+        "review": "Revisei o total e os limites da projeção atual. Conferi a vinculação das cópias por runtime e as revisões de linhagem. A aprovação de um produto exige verificação separada do scaffold.",
+        "check": {
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tools/orbit/architecture/runtime-ownership.test.mjs"
+          ],
+          "cwd": ".",
+          "status": "passed",
+          "elapsedMs": 344,
+          "sha256": "2d73cb3bcd232ed77b6218f04388a6f1ef3e8f3bf597d3c7f3725bb0708002ef",
+          "tap": {
+            "pass": 2,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 99,
+        "context": 1,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "shared",
         "reference": "shared/async-operation-correlation",
-        "revision": 4,
-        "path": "Data Doc/Knowledge Records/shared/async-operation-correlation/c0f13aabe4b6e3eb18a568d381b44f284ddbb94961bcab9834d35696461799c4.json",
-        "record_sha256": "d9434e375ca17de7aacc888881b0d5e8b966eb0bef3ac7530c87ea2080c28705",
         "groups": [
           "25b56782becdc9d56ef6f307c4f695529dcc04f7c795d34e3c286f0683033fc6"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/shared/async-operation-correlation/c0f13aabe4b6e3eb18a568d381b44f284ddbb94961bcab9834d35696461799c4.json",
+          "revision": 4,
+          "sha256": "d9434e375ca17de7aacc888881b0d5e8b966eb0bef3ac7530c87ea2080c28705",
+          "digest": "c0f13aabe4b6e3eb18a568d381b44f284ddbb94961bcab9834d35696461799c4"
+        },
+        "path": "Data Doc/Knowledge Records/shared/async-operation-correlation/2b3ddd3eda3e7a7bb35031f3716843ddb8d80939bca853d587569e93a65f5351.json",
+        "revision": 5,
+        "record_sha256": "9ef9700d08609c3167754e4935b0ef26ec13b9c876bc4198012072f1ad84c78e",
+        "digest": "2b3ddd3eda3e7a7bb35031f3716843ddb8d80939bca853d587569e93a65f5351",
+        "milestone": "g003-p15-kr-f5d87d21-13-shared-async-operation-correlation",
+        "review": "Revisei as migrações 343 e 344 e o fluxo da entrega ao coletor. Validei a identidade da cópia de P08 e o ensaio PostgreSQL isolado. A correlação de execução mantém a identidade própria de cada requisição.",
+        "check": {
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tools/orbit/webhook-correlation.postgres.test.mjs"
+          ],
+          "cwd": ".",
+          "status": "passed",
+          "elapsedMs": 4199,
+          "sha256": "66c42baa685b8f4ce3c8a7ab3bf20ddebbad6ec5c072357f1f449f0e50a9014c",
+          "tap": {
+            "pass": 1,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 15,
+        "context": 0,
+        "removed": [
+          "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json"
+        ],
+        "added": [
+          "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_EVIDENCE.json"
+        ]
       },
       {
         "owner": "shared",
         "reference": "shared/context-governance",
-        "revision": 58,
-        "path": "Data Doc/Knowledge Records/shared/context-governance/d8eb590df069a36539b4e2b57aa4ba4d1fbf1b3b7fbdeea375839d22345faf19.json",
-        "record_sha256": "c28628c9d7a7184fcfa5a3a11a06f698907ec7f53f37373b638adb50d665bfc2",
         "groups": [
           "23a428b4f531f404f3a1a03f78663406e9fbfe24fff648a4423f3433cd9e5ffa",
           "561d709e0f83e07adb868b69d277aff177e182ed6a5c402668f4e8d6130d4ece",
@@ -1756,26 +2201,90 @@
           "c0fcf46e1fcbe2084c1a799db72d7d9ee00bb8325db06a5aadee3d570fd71e10",
           "dd8a2177fbffd898246708a9b59f8e3cd1fcf0f9722f36532e5dd84f9da21fd8"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/shared/context-governance/d8eb590df069a36539b4e2b57aa4ba4d1fbf1b3b7fbdeea375839d22345faf19.json",
+          "revision": 58,
+          "sha256": "c28628c9d7a7184fcfa5a3a11a06f698907ec7f53f37373b638adb50d665bfc2",
+          "digest": "d8eb590df069a36539b4e2b57aa4ba4d1fbf1b3b7fbdeea375839d22345faf19"
+        },
+        "path": "Data Doc/Knowledge Records/shared/context-governance/d905f97033ea56c510b3793b0e04ec578281bfb2d2737150bb5c3f6df24d8900.json",
+        "revision": 59,
+        "record_sha256": "b62cc597c405f551b8220e1035192d1ec866d62c3b8b71edd2e0930d6166d986",
+        "digest": "d905f97033ea56c510b3793b0e04ec578281bfb2d2737150bb5c3f6df24d8900",
+        "milestone": "g003-p15-kr-f5d87d21-14-shared-context-governance",
+        "review": "Revisei o orçamento, os limites por origem, a deduplicação por versão e a retenção de conflitos do compilador. Preservados requisitos de escopo por ator e de autorização na leitura.",
+        "check": {
+          "command": [
+            "env",
+            "TSX_TSCONFIG_PATH=apps/api/tsconfig.json",
+            "node",
+            "--import",
+            "tsx",
+            "--test",
+            "--test-concurrency=1",
+            "apps/api/src/execution/context-compiler.spec.ts"
+          ],
+          "cwd": "workspace/app",
+          "status": "passed",
+          "elapsedMs": 968,
+          "sha256": "b833f3cef2e8d873440579d6bd6735a32bb456d11b75bcf8016f32670d7274c6",
+          "tap": {
+            "pass": 27,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 68,
+        "context": 32,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "shared",
         "reference": "shared/deterministic-coverage-planning",
-        "revision": 92,
-        "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/be662408522294f95034701feb257eb6feda6e604f62d002fb0945845414d942.json",
-        "record_sha256": "ffde6edfc728ce2c42f18cf095e297ce7574f9bb95b295143f777b9efbb06e97",
         "groups": [
           "d4192a54dfe7a7f5a72a8924ec73301b6686a814da1553bc3e76615d4bb9284d",
           "ffad70d29008b612a7b77c8562fe2809beea521b61015eef4ae969a472e5905b"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/be662408522294f95034701feb257eb6feda6e604f62d002fb0945845414d942.json",
+          "revision": 92,
+          "sha256": "ffde6edfc728ce2c42f18cf095e297ce7574f9bb95b295143f777b9efbb06e97",
+          "digest": "be662408522294f95034701feb257eb6feda6e604f62d002fb0945845414d942"
+        },
+        "path": "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/88c177a81de4ccdfe03b7989fe4c40a6db3d6a08c79624a6a054cffecdf1585b.json",
+        "revision": 93,
+        "record_sha256": "04b9547072e0546237beeab3b4c70b4562f0006665e1a35b70f76c80d392af28",
+        "digest": "88c177a81de4ccdfe03b7989fe4c40a6db3d6a08c79624a6a054cffecdf1585b",
+        "milestone": "g003-p15-kr-f5d87d21-15-shared-deterministic-coverage-planning",
+        "review": "Conferi o vínculo entre seleção, escopo de produto e contagem de casos executados na regressão. O plano mantém a identidade de cada requisito e o resultado observado por estágio.",
+        "check": {
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tools/orbit/regression.test.mjs"
+          ],
+          "cwd": ".",
+          "status": "passed",
+          "elapsedMs": 374,
+          "sha256": "a5701933bc7998b4e49d4cfdbd9cc27b9e6135169bd6c4dfe6e6011506c563ec",
+          "tap": {
+            "pass": 6,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 6,
+        "context": 93,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "shared",
         "reference": "shared/deterministic-efficiency",
-        "revision": 155,
-        "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/bdb0a1801e086e7af555bc034014301a5b1c8ae09cb14e7bf3961460006622b0.json",
-        "record_sha256": "7982d1a6faa73a25e2b8e057c64febbd1b7bab7341d296cdcb9d4f1feb8aee1b",
         "groups": [
           "073de36b4281fce5f9bc7789534bab8ea31003d4736198d1eefdf54d4f3fc5ec",
           "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
@@ -1789,14 +2298,44 @@
           "d4192a54dfe7a7f5a72a8924ec73301b6686a814da1553bc3e76615d4bb9284d",
           "ffad70d29008b612a7b77c8562fe2809beea521b61015eef4ae969a472e5905b"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/bdb0a1801e086e7af555bc034014301a5b1c8ae09cb14e7bf3961460006622b0.json",
+          "revision": 155,
+          "sha256": "7982d1a6faa73a25e2b8e057c64febbd1b7bab7341d296cdcb9d4f1feb8aee1b",
+          "digest": "bdb0a1801e086e7af555bc034014301a5b1c8ae09cb14e7bf3961460006622b0"
+        },
+        "path": "Data Doc/Knowledge Records/shared/deterministic-efficiency/a30019f7d5a1db87585af7af3ad2289ebe743fd775fe29d2c6e02ab5faaef575.json",
+        "revision": 156,
+        "record_sha256": "0b24ee2d208575ad1351a849446b8cac0151adaa4a67976fbc179c3763647890",
+        "digest": "a30019f7d5a1db87585af7af3ad2289ebe743fd775fe29d2c6e02ab5faaef575",
+        "milestone": "g003-p15-kr-f5d87d21-16-shared-deterministic-efficiency",
+        "review": "Verifiquei normalização, leitura por chunks, ordem determinística e empates. Retirei os prefixos de revisões aninhadas e a atribuição de economia sem medição no corte da entrega.",
+        "check": {
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tools/orbit/knowledge-lexical.test.mjs"
+          ],
+          "cwd": ".",
+          "status": "passed",
+          "elapsedMs": 354,
+          "sha256": "b2166cda515628546c035bd87eafe35774bec4392c6e98c7d03d15c1165bed0f",
+          "tap": {
+            "pass": 8,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 81,
+        "context": 19,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "shared",
         "reference": "shared/integrated-execution-read",
-        "revision": 49,
-        "path": "Data Doc/Knowledge Records/shared/integrated-execution-read/1f1bb72a8d5121375f3109d6297a413557a3c340537785d0ef18d8aca1071a9e.json",
-        "record_sha256": "c16b49dbb375a72b515327f3b55ea1099ffd9f2758eed3d5a8f8192925c2ce03",
         "groups": [
           "2bd820caaea0aaab618925caabb3e0cbab3deb7e6d33b83a51d5c127a69f1e46",
           "394a4d32fa05ff70666efed35abc2ec58e7331d561930af8277327af5ee446e9",
@@ -1805,25 +2344,89 @@
           "9c5653c212206d8a171c28a521ed1eda8e91bff080e1ad39d613ef836d013eb4",
           "b9cebdf5e9e40fe64e4db1ad7d3e543b48d6158ea267570c06a341accc6f1400"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/shared/integrated-execution-read/1f1bb72a8d5121375f3109d6297a413557a3c340537785d0ef18d8aca1071a9e.json",
+          "revision": 49,
+          "sha256": "c16b49dbb375a72b515327f3b55ea1099ffd9f2758eed3d5a8f8192925c2ce03",
+          "digest": "1f1bb72a8d5121375f3109d6297a413557a3c340537785d0ef18d8aca1071a9e"
+        },
+        "path": "Data Doc/Knowledge Records/shared/integrated-execution-read/2d6e13834a406b837fd5eafc6d10c4659589c42c5278f6017ed592a2a5dee404.json",
+        "revision": 50,
+        "record_sha256": "b934d72c43372213cda9a6c29d53073dcd83d08d1d00a846f8f79b15aa159695",
+        "digest": "2d6e13834a406b837fd5eafc6d10c4659589c42c5278f6017ed592a2a5dee404",
+        "milestone": "g003-p15-kr-f5d87d21-17-shared-integrated-execution-read",
+        "review": "Revisei a fronteira de intenção estruturada, a associação do handle ao host e os limites de leitura e transporte. A autorização do executor é específica da ação.",
+        "check": {
+          "command": [
+            "env",
+            "TSX_TSCONFIG_PATH=apps/api/tsconfig.json",
+            "node",
+            "--import",
+            "tsx",
+            "--test",
+            "--test-concurrency=1",
+            "apps/api/src/execution/context-bridge-adapter.spec.ts"
+          ],
+          "cwd": "workspace/app",
+          "status": "passed",
+          "elapsedMs": 730,
+          "sha256": "09ab9f97d76160edcd5eb5a8cd30e0f377bc37886df768c8649884921a9634a5",
+          "tap": {
+            "pass": 10,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 45,
+        "context": 53,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "shared",
         "reference": "shared/integrated-run-result",
-        "revision": 38,
-        "path": "Data Doc/Knowledge Records/shared/integrated-run-result/bc1772aa0fbdca4662c162ca68b1ce4cf7d627cd93a359e740824da2e17241af.json",
-        "record_sha256": "e9f7ae8db34d33b232a1636e71a9ccc9bcb81f1bd09a835352c16dadc32df865",
         "groups": [
           "86e34c6d00c67cad194d1386b2d39194018d32b1143e9473c39a4479f1e45dc6"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/shared/integrated-run-result/bc1772aa0fbdca4662c162ca68b1ce4cf7d627cd93a359e740824da2e17241af.json",
+          "revision": 38,
+          "sha256": "e9f7ae8db34d33b232a1636e71a9ccc9bcb81f1bd09a835352c16dadc32df865",
+          "digest": "bc1772aa0fbdca4662c162ca68b1ce4cf7d627cd93a359e740824da2e17241af"
+        },
+        "path": "Data Doc/Knowledge Records/shared/integrated-run-result/1b4af965a75538ef742d2ecf42597ee3f3904a911bd0326af2e5e40b138348d2.json",
+        "revision": 39,
+        "record_sha256": "a74b3b86f3bebd01931d0d5ea0e57559605dab5e042a7232b3e2f292d863890d",
+        "digest": "1b4af965a75538ef742d2ecf42597ee3f3904a911bd0326af2e5e40b138348d2",
+        "milestone": "g003-p15-kr-f5d87d21-18-shared-integrated-run-result",
+        "review": "Conferi a identidade da execução determinística em P15, com 22 passos e sete eventos vinculados. Separei a execução assistida da revisão e da execução de plugin.",
+        "check": {
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tools/orbit/architecture/integrated-evidence.test.mjs"
+          ],
+          "cwd": ".",
+          "status": "passed",
+          "elapsedMs": 435,
+          "sha256": "eacc534ce3f0c88ec55db98a37b784114913cd050e8ef71eaa8bca913b5dad63",
+          "tap": {
+            "pass": 25,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 22,
+        "context": 1,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "shared",
         "reference": "shared/knowledge-reconciliation",
-        "revision": 97,
-        "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/4c32ffa964eab352d5838b8d217e5030f3467d2c4fb18514a914e9fcf9a612f5.json",
-        "record_sha256": "a9d5e5299f849c9ff9c97b3126ea75ce726088f5bcfffde3da0b000fcb13466a",
         "groups": [
           "0168da5d4d917660e97e1ba23e21c7f303b43eadb76b9d37f2355f59338bc049",
           "073de36b4281fce5f9bc7789534bab8ea31003d4736198d1eefdf54d4f3fc5ec",
@@ -1841,26 +2444,86 @@
           "d4192a54dfe7a7f5a72a8924ec73301b6686a814da1553bc3e76615d4bb9284d",
           "ffad70d29008b612a7b77c8562fe2809beea521b61015eef4ae969a472e5905b"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/4c32ffa964eab352d5838b8d217e5030f3467d2c4fb18514a914e9fcf9a612f5.json",
+          "revision": 97,
+          "sha256": "a9d5e5299f849c9ff9c97b3126ea75ce726088f5bcfffde3da0b000fcb13466a",
+          "digest": "4c32ffa964eab352d5838b8d217e5030f3467d2c4fb18514a914e9fcf9a612f5"
+        },
+        "path": "Data Doc/Knowledge Records/shared/knowledge-reconciliation/20cafcfbaf8fd8c0c426e37a0d3f25cf7cfd375f6e87d8b506ecb318c0a955b4.json",
+        "revision": 98,
+        "record_sha256": "bda9c2458fbbed4791397b2b8487648c9f4ccd2b111cb261c10483713f708001",
+        "digest": "20cafcfbaf8fd8c0c426e37a0d3f25cf7cfd375f6e87d8b506ecb318c0a955b4",
+        "milestone": "g003-p15-kr-f5d87d21-19-shared-knowledge-reconciliation",
+        "review": "Conferi o vínculo entre entrega, inventário, prova por fonte, revisão, identidade de runtime e histórico encadeado. Ensaios de escrita usam repositórios descartáveis e a revisão atual usa os arquivos elegíveis do proprietário.",
+        "check": {
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tools/orbit/knowledge.test.mjs"
+          ],
+          "cwd": ".",
+          "status": "passed",
+          "elapsedMs": 2859,
+          "sha256": "740fdb1e4ae4722735759b94141e925c677cf38d6a69ed8a6bbefb8a442a89e6",
+          "tap": {
+            "pass": 23,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 83,
+        "context": 17,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "shared",
         "reference": "shared/live-model-evals",
-        "revision": 38,
-        "path": "Data Doc/Knowledge Records/shared/live-model-evals/e83ab945e07123e0d5e7a4b8ef562e581474a19e181422cfb305e5a47167f948.json",
-        "record_sha256": "ac8fe8382c3d72aa89a6827db187dd1f00a5779999d3890cceff639bc8d5a0ee",
         "groups": [
           "394a4d32fa05ff70666efed35abc2ec58e7331d561930af8277327af5ee446e9",
           "86e34c6d00c67cad194d1386b2d39194018d32b1143e9473c39a4479f1e45dc6"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/shared/live-model-evals/e83ab945e07123e0d5e7a4b8ef562e581474a19e181422cfb305e5a47167f948.json",
+          "revision": 38,
+          "sha256": "ac8fe8382c3d72aa89a6827db187dd1f00a5779999d3890cceff639bc8d5a0ee",
+          "digest": "e83ab945e07123e0d5e7a4b8ef562e581474a19e181422cfb305e5a47167f948"
+        },
+        "path": "Data Doc/Knowledge Records/shared/live-model-evals/06633964146f0bdd9169b9ead47fa4cab609a0b0b27eda7b83977226eabcb234.json",
+        "revision": 39,
+        "record_sha256": "8c7329d7830ff874dc4959443b29c74910b0ef0f88ed369c6999fb5a83208321",
+        "digest": "06633964146f0bdd9169b9ead47fa4cab609a0b0b27eda7b83977226eabcb234",
+        "milestone": "g003-p15-kr-f5d87d21-20-shared-live-model-evals",
+        "review": "Conferi a distinção de chamadas reais históricas e série de fixtures, os vínculos de suíte, os limites de comparação e as recusas por origem divergente. Nenhuma chamada a modelo real nesta revisão.",
+        "check": {
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tools/orbit/evals.test.mjs"
+          ],
+          "cwd": ".",
+          "status": "passed",
+          "elapsedMs": 340,
+          "sha256": "dd36da26858948ed377f8a04b9df95e3a83408a23c0b36cf5e96cb523535f11d",
+          "tap": {
+            "pass": 3,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 14,
+        "context": 40,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "shared",
         "reference": "shared/operational-memory",
-        "revision": 58,
-        "path": "Data Doc/Knowledge Records/shared/operational-memory/9b3794c62d9771ec41782c895585739f22e395ba0b387d1d00df3b6488b71c6c.json",
-        "record_sha256": "06e8b89f795bbaf22663fa3ee543e76c0f94af162af81b3f6c1b7edbbf964602",
         "groups": [
           "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
           "394a4d32fa05ff70666efed35abc2ec58e7331d561930af8277327af5ee446e9",
@@ -1869,52 +2532,205 @@
           "9c95e1299b44196c1d2e68d906a7072ffa470ed9584fce1d62de5a088946eb49",
           "9fafc6f10a5e47f2eb65825694f19e20e122d86a75ffb22c9718b841d38e98ec"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/shared/operational-memory/9b3794c62d9771ec41782c895585739f22e395ba0b387d1d00df3b6488b71c6c.json",
+          "revision": 58,
+          "sha256": "06e8b89f795bbaf22663fa3ee543e76c0f94af162af81b3f6c1b7edbbf964602",
+          "digest": "9b3794c62d9771ec41782c895585739f22e395ba0b387d1d00df3b6488b71c6c"
+        },
+        "path": "Data Doc/Knowledge Records/shared/operational-memory/9cb24ea8eb7d7f3208c7ba4784d029eb4f143d636459b099bb64452879052974.json",
+        "revision": 59,
+        "record_sha256": "4505189f460a22dd3cd061204459ecb8305d763dfe58232a51fc984ddc27c1f4",
+        "digest": "9cb24ea8eb7d7f3208c7ba4784d029eb4f143d636459b099bb64452879052974",
+        "milestone": "g003-p15-kr-f5d87d21-21-shared-operational-memory",
+        "review": "Conferi escopo por principal, revisão anterior verificada, limite de referências e reprodução pelo corte histórico. Mantive as condições de uso na revisão da composição do host.",
+        "check": {
+          "command": [
+            "env",
+            "TSX_TSCONFIG_PATH=apps/api/tsconfig.json",
+            "node",
+            "--import",
+            "tsx",
+            "--test",
+            "--test-concurrency=1",
+            "apps/api/src/execution/operational-memory.spec.ts"
+          ],
+          "cwd": "workspace/app",
+          "status": "passed",
+          "elapsedMs": 724,
+          "sha256": "c5e473d8d4114f73fd2084f9b2c453a3d5207b138b112c7e5841d14b404e7842",
+          "tap": {
+            "pass": 3,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 22,
+        "context": 58,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "shared",
         "reference": "shared/plugin-lifecycle-discovery",
-        "revision": 39,
-        "path": "Data Doc/Knowledge Records/shared/plugin-lifecycle-discovery/fd3f8aef5a89cb5b7564eb75304f16e6ebd4fbd61564a602a70146f61284c13c.json",
-        "record_sha256": "af816211e4a9ed2a36080f0757c666d0e4ba7730895f590605ea93763162edc6",
         "groups": [
           "394a4d32fa05ff70666efed35abc2ec58e7331d561930af8277327af5ee446e9",
           "86e34c6d00c67cad194d1386b2d39194018d32b1143e9473c39a4479f1e45dc6"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/shared/plugin-lifecycle-discovery/fd3f8aef5a89cb5b7564eb75304f16e6ebd4fbd61564a602a70146f61284c13c.json",
+          "revision": 39,
+          "sha256": "af816211e4a9ed2a36080f0757c666d0e4ba7730895f590605ea93763162edc6",
+          "digest": "fd3f8aef5a89cb5b7564eb75304f16e6ebd4fbd61564a602a70146f61284c13c"
+        },
+        "path": "Data Doc/Knowledge Records/shared/plugin-lifecycle-discovery/d9a67c51d38e5e9c3306e0f26b81a905c42ee9c0fe4423439b109ad05e0870f1.json",
+        "revision": 40,
+        "record_sha256": "448f7999472a329734f4e377908495c84041c9100b8738b78e94eee8640401ed",
+        "digest": "d9a67c51d38e5e9c3306e0f26b81a905c42ee9c0fe4423439b109ad05e0870f1",
+        "milestone": "g003-p15-kr-f5d87d21-22-shared-plugin-lifecycle-discovery",
+        "review": "Revisei o inventário por produto e a diferença entre instalação observada, visibilidade, configuração e permissão. A decisão de exibir uma ação exige verificação do host.",
+        "check": {
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tools/orbit/plugin-state.test.mjs",
+            "tools/orbit/registry-foundation.test.mjs"
+          ],
+          "cwd": ".",
+          "status": "passed",
+          "elapsedMs": 1449,
+          "sha256": "0266fe9bfc80b44e4a87c48a84a294c792997cb3019584ab2da2923d3501c911",
+          "tap": {
+            "pass": 5,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 29,
+        "context": 44,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "shared",
         "reference": "shared/project-consistency",
-        "revision": 8,
-        "path": "Data Doc/Knowledge Records/shared/project-consistency/922ac4062eef7ea9e09d6938639eb03395a7d7bfb4dd62ba796d4e54956ceba6.json",
-        "record_sha256": "f4b17e2be9881a8a9bd33e87f44b77cef2f66076de338ba93fd3cf85a60e16bd",
         "groups": [
           "0168da5d4d917660e97e1ba23e21c7f303b43eadb76b9d37f2355f59338bc049",
           "2e42b0d3040f2b0cc604c84747eac77d58b33cf42f570d623cfb37f100ddd67c",
           "2fd15b57167becb3e2b4026dc44bded5310750948875e0522c1213facf90b51f"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/shared/project-consistency/922ac4062eef7ea9e09d6938639eb03395a7d7bfb4dd62ba796d4e54956ceba6.json",
+          "revision": 8,
+          "sha256": "f4b17e2be9881a8a9bd33e87f44b77cef2f66076de338ba93fd3cf85a60e16bd",
+          "digest": "922ac4062eef7ea9e09d6938639eb03395a7d7bfb4dd62ba796d4e54956ceba6"
+        },
+        "path": "Data Doc/Knowledge Records/shared/project-consistency/883c55dc680fcda2e61a76fdfbe7580939acd16592d8593ff82d1431621ba0c9.json",
+        "revision": 9,
+        "record_sha256": "cc7a13497f8c0a81dfa2a1cb3029d2ba8c22b29db1d1354e4836011159ef8945",
+        "digest": "883c55dc680fcda2e61a76fdfbe7580939acd16592d8593ff82d1431621ba0c9",
+        "milestone": "g003-p15-kr-f5d87d21-23-shared-project-consistency",
+        "review": "Conferi as regras de consistência do projeto e os cenários de mudança concorrente, vínculo de fonte, dependência explícita e projeção local isolada. O histórico de autorização fica restrito ao candidato testado.",
+        "check": {
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tools/orbit/desired-state.test.mjs"
+          ],
+          "cwd": ".",
+          "status": "passed",
+          "elapsedMs": 439,
+          "sha256": "4f875bdb32ce651ec39605f5393e63a2f2de081287cc9cff744e2d08c1bffb34",
+          "tap": {
+            "pass": 15,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 5,
+        "context": 10,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "shared",
         "reference": "shared/scaffold-inventory",
-        "revision": 94,
-        "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/0dd7af4ff3d88f2c1dad066f5d1285643982854edc9c850c625e611c888e9844.json",
-        "record_sha256": "9fb2d8c8f3a2b93cc89b59354e8e7ddba1cf5e528250fe8ed7fd82dc898e2293",
         "groups": [
           "2bd820caaea0aaab618925caabb3e0cbab3deb7e6d33b83a51d5c127a69f1e46",
           "c6b803e4ad4679e4496b9296cfe2459df1fd0b3a4425301fb17214d98405c3d6",
           "fb7109d0e06c4fcd2ba323b6a2ef622a638fe2d3412771bb99ad297b34151557"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/0dd7af4ff3d88f2c1dad066f5d1285643982854edc9c850c625e611c888e9844.json",
+          "revision": 94,
+          "sha256": "9fb2d8c8f3a2b93cc89b59354e8e7ddba1cf5e528250fe8ed7fd82dc898e2293",
+          "digest": "0dd7af4ff3d88f2c1dad066f5d1285643982854edc9c850c625e611c888e9844"
+        },
+        "path": "Data Doc/Knowledge Records/shared/scaffold-inventory/41af09859e2b8364350e2ed002c5f744ae077634a4dde08510fd592c46de0eed.json",
+        "revision": 95,
+        "record_sha256": "a9725e1fb9c7b88ac6ef1da55ad09b65fc239c284b2b8d535918fdb23314fb95",
+        "digest": "41af09859e2b8364350e2ed002c5f744ae077634a4dde08510fd592c46de0eed",
+        "milestone": "g003-p15-kr-f5d87d21-24-shared-scaffold-inventory",
+        "review": "Revisei o manifesto físico, o vínculo de versão e commit, a composição da aplicação gerada e os critérios de substituição do recibo. Aceite limitado ao scaffold em ambiente isolado.",
+        "check": {
+          "command": [
+            "node",
+            "--import",
+            "tsx",
+            "--test",
+            "../../tools/orbit/core-scaffold.test.mjs"
+          ],
+          "cwd": "forge/app",
+          "status": "passed",
+          "elapsedMs": 4246,
+          "sha256": "be48c03ae36254638071cfc769bf4cab5b2971e27a9f98d92ddf12e251f5131e",
+          "tap": {
+            "pass": 9,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          },
+          "superseded": [
+            {
+              "status": "failed",
+              "evidenceHash": "d63b4e646177ac56fdb12c531128bfbc56fa35bcad038174c7f1ee13fb286e42",
+              "command": [
+                "node",
+                "--test",
+                "--test-concurrency=1",
+                "tools/orbit/core-scaffold.test.mjs"
+              ],
+              "cwd": ".",
+              "cause": "Loader TS ausente"
+            },
+            {
+              "status": "failed",
+              "evidenceHash": "cd0909d4953f0cf7cb536083fefdb08f0d0b3a2328d0eec1aac315ec233e2615",
+              "command": [
+                "node",
+                "--import",
+                "tsx",
+                "--test",
+                "../../tools/orbit/core-scaffold.test.mjs"
+              ],
+              "cwd": ".",
+              "cause": "Caminho relativo à raiz incorreto."
+            }
+          ]
+        },
+        "sources": 32,
+        "context": 68,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "shared",
         "reference": "shared/semantic-retrieval-and-dsr-telemetry",
-        "revision": 119,
-        "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/fcc545d753a27d6d615df1de043ca8307d881449ec9c49d2bd83c1bf0a4ee5f5.json",
-        "record_sha256": "55ab17b1a9de7ffd70b7880fea13286becb61fea3295c32d05123323c9c1e07a",
         "groups": [
           "128b02167903494c02622c806d0fcc7b0a18745bface6b66912b1b505e675b86",
           "2fd15b57167becb3e2b4026dc44bded5310750948875e0522c1213facf90b51f",
@@ -1926,20 +2742,88 @@
           "9fafc6f10a5e47f2eb65825694f19e20e122d86a75ffb22c9718b841d38e98ec",
           "fb7109d0e06c4fcd2ba323b6a2ef622a638fe2d3412771bb99ad297b34151557"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/fcc545d753a27d6d615df1de043ca8307d881449ec9c49d2bd83c1bf0a4ee5f5.json",
+          "revision": 119,
+          "sha256": "55ab17b1a9de7ffd70b7880fea13286becb61fea3295c32d05123323c9c1e07a",
+          "digest": "fcc545d753a27d6d615df1de043ca8307d881449ec9c49d2bd83c1bf0a4ee5f5"
+        },
+        "path": "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/15369fb4038f1034d0afe751f6f9c0708187c755302a8eadda002becabec1a42.json",
+        "revision": 120,
+        "record_sha256": "d73cec27bd0d32c9813cc9386174f2d400800bce76921025f9fd638759b3a7c3",
+        "digest": "15369fb4038f1034d0afe751f6f9c0708187c755302a8eadda002becabec1a42",
+        "milestone": "g003-p15-kr-f5d87d21-25-shared-semantic-retrieval-and-dsr-telemetry",
+        "review": "Conferi busca por runtime, fontes aprovadas e versão, permissão revogada, limites de consulta e IDs do vínculo. Preservei a distinção entre capacidade de ranking semântico e medição do provedor.",
+        "check": {
+          "command": [
+            "env",
+            "TSX_TSCONFIG_PATH=apps/api/tsconfig.json",
+            "node",
+            "--import",
+            "tsx",
+            "--test",
+            "--test-concurrency=1",
+            "apps/api/src/execution/context-bridge-knowledge.spec.ts",
+            "apps/api/src/execution/knowledge-retrieval.spec.ts"
+          ],
+          "cwd": "workspace/app",
+          "status": "passed",
+          "elapsedMs": 2145,
+          "sha256": "0f049319acd51083d5e7b91e02052f8656b2237e96d26288bb5698f2a64ffb90",
+          "tap": {
+            "pass": 50,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 60,
+        "context": 40,
+        "removed": [],
+        "added": []
       },
       {
         "owner": "shared",
         "reference": "shared/structural-diff",
-        "revision": 102,
-        "path": "Data Doc/Knowledge Records/shared/structural-diff/b664936f75e6db76b9765c9f3bb18ae60212dbe4a899d551ac2eac2292d69d8f.json",
-        "record_sha256": "deb119b3ee13598e8dbfc29135e47b797e31cad2f5a357123f0a5a489722b4a9",
         "groups": [
           "0168da5d4d917660e97e1ba23e21c7f303b43eadb76b9d37f2355f59338bc049",
           "073de36b4281fce5f9bc7789534bab8ea31003d4736198d1eefdf54d4f3fc5ec",
           "25b261e3ddfc532cf44f8992257a9ac8539729aae3ef923ce6482088acaae796"
         ],
-        "ownerAction": "Conferir afirmações e referências no contrato vigente do proprietário. Usar o fluxo de entrega e revisão funcional antes de publicar nova versão KR."
+        "previous": {
+          "path": "Data Doc/Knowledge Records/shared/structural-diff/b664936f75e6db76b9765c9f3bb18ae60212dbe4a899d551ac2eac2292d69d8f.json",
+          "revision": 102,
+          "sha256": "deb119b3ee13598e8dbfc29135e47b797e31cad2f5a357123f0a5a489722b4a9",
+          "digest": "b664936f75e6db76b9765c9f3bb18ae60212dbe4a899d551ac2eac2292d69d8f"
+        },
+        "path": "Data Doc/Knowledge Records/shared/structural-diff/d4ae1f60a0da9e0cd8b83af02281713e80e98f99eaaf60edf99d38df7b039111.json",
+        "revision": 103,
+        "record_sha256": "9f91928f2007892ec45204cad7b91f4a5d445982954e8276c3268453c4d647d8",
+        "digest": "d4ae1f60a0da9e0cd8b83af02281713e80e98f99eaaf60edf99d38df7b039111",
+        "milestone": "g003-p15-kr-f5d87d21-26-shared-structural-diff",
+        "review": "Revisei os limites de equivalência, as mudanças de assinatura e a resolução de destinos ambíguos. A classificação de P06 continua dependente da captura histórica.",
+        "check": {
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tools/orbit/diff-analysis.test.mjs"
+          ],
+          "cwd": ".",
+          "status": "passed",
+          "elapsedMs": 6542,
+          "sha256": "714f34894c655e499e0a237ddc4868db711786ccd8f4e8d9db8d72819c07ce6a",
+          "tap": {
+            "pass": 71,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          }
+        },
+        "sources": 13,
+        "context": 87,
+        "removed": [],
+        "added": []
       }
     ],
     "archivedEvidence": {
@@ -1947,17 +2831,137 @@
       "sha256": "a3e56318f71cd34c480504ea7a3a4d992678f9a96e594da1268cfefe58bc5925",
       "expected": "a3e56318f71cd34c480504ea7a3a4d992678f9a96e594da1268cfefe58bc5925",
       "legacy": "Data Doc/GOAL_003_MODULAR_V4/P08_EVIDENCE.json",
-      "reusedAsCurrent": false
+      "reusedAsCurrent": true,
+      "reference": "Data Doc/Knowledge Records/shared/async-operation-correlation/2b3ddd3eda3e7a7bb35031f3716843ddb8d80939bca853d587569e93a65f5351.json",
+      "limit": "Revisão corrente aponta para a cópia arquivada de P08. O recibo comprova somente o corte histórico. Recebimento atual e escopo por cartão foram testados em bancos descartáveis distintos."
     },
-    "decision": "Os 27 registros com delta cobrem 53 grupos únicos. O inventário local classificou 52 fontes com hash diferente e uma realocada para o arquivo do V4. A cópia de P08 confere byte a byte. O registro vigente consulta o caminho antigo. Cada nova revisão exige entrega, fontes, verificação e revisão funcional por proprietário. A projeção atualizada alterou uma entrada que agora também exige revisão."
+    "decision": "KR em dia nos cinco escopos. Das 32 chaves, 27 receberam revisão funcional e cinco já estavam vigentes. O plano oficial passou de 27 pendências em 53 grupos para zero. Os quatro catálogos mantêm 70 regras atuais. O total de testes desta retomada inclui 300 casos de contrato e uma prova do adaptador do Workspace em PostgreSQL 16 descartável. As fontes e o contexto da revisão anterior foram conferidos por entrega. Os grupos listados em plan pertencem à entrada anterior. As decisões e as provas de cada responsável constam em owners.",
+    "baselineReceipt": {
+      "hash": "b0cc889ba17be1ae8309c003ae4c6132a95a38f3f27d678f862255745cf3997c",
+      "counts": {
+        "current": 8162,
+        "changed": 0,
+        "unavailable": 0
+      },
+      "authority": "source-evidence-only",
+      "commit": "f5d87d21c12da4e21eb391e2af4b34ee610aba7f",
+      "scope": "all-explicit"
+    },
+    "reconciliation": {
+      "commit": "f5d87d21c12da4e21eb391e2af4b34ee610aba7f",
+      "authority": "Codex P15 · revisão técnica local. Cada escopo mantém seu produto e chave.",
+      "previousOwnerCount": 27,
+      "ownerDeliveries": 27,
+      "verifiedReferences": 2120,
+      "passed": 300,
+      "catalogChecks": 4,
+      "supersededAttempts": 2,
+      "historyRetained": true,
+      "planBefore": {
+        "current": 5,
+        "stale": 27,
+        "sourceReferences": 158,
+        "uniqueReviewGroups": 53,
+        "avoidedRepeatedSourceReviews": 105,
+        "unavailableGroups": 1
+      },
+      "planAfter": {
+        "schemaVersion": 1,
+        "operation": "knowledge-review-plan",
+        "readOnly": true,
+        "summary": {
+          "current": 32,
+          "stale": 0,
+          "sourceReferences": 0,
+          "uniqueReviewGroups": 0,
+          "avoidedRepeatedSourceReviews": 0,
+          "unavailableGroups": 0
+        },
+        "groups": [],
+        "records": [],
+        "groupsTruncated": false,
+        "recordsTruncated": false,
+        "limitations": [
+          "groups identify equivalent source changes; each affected knowledge record still requires review",
+          "missing or unavailable sources do not authorize reconciliation"
+        ],
+        "scope": "all",
+        "observations": {
+          "sourceChecks": 2190,
+          "uniqueSourceObservations": 689,
+          "reusedSourceObservations": 1501,
+          "scopeRejected": 0
+        }
+      },
+      "deliverySteps": [
+        "knowledge index e snapshot --all antes da escrita. O inventário atual delimita o corte. O comparativo histórico usa o hash e o digest da revisão anterior.",
+        "Conferir entrega por escopo e contrato. delivery init, evidence por referência e check com fontes explícitas. Comandos e hashes por chave.",
+        "Conferir cada afirmação no contrato vigente e nos cenários executados. delivery review com parecer técnico identificado. knowledge reconcile em prévia e em escrita pela mesma entrega.",
+        "Conferir digest anterior, revisão, fontes, contexto, entrega e novo arquivo. Recontar pela consulta somente leitura."
+      ],
+      "exclusions": [
+        "O arquivo de configuração .orbit do host dev ignorado pelo Git é local. A revisão do executor se limita ao contrato e ao teste de adaptadores. A versão antiga preserva a dependência histórica."
+      ],
+      "reviewLimits": "Os contratos atuais substituem as notas acumuladas para consulta corrente. O histórico preserva as afirmações de versões anteriores, inclusive métricas e avaliações com provedores.",
+      "passedWithIsolatedWorkspace": 301,
+      "dispositions": {
+        "sourceInventory": "As entradas de plan preservam hashes anteriores e a titularidade de cada grupo. As revisões compararam o corte anterior ao novo arquivo com delivery obrigatório no mesmo runtime. Os 27 registros de entrada continuam na cadeia anterior.",
+        "supersededAttempts": "A suíte de scaffold fez duas tentativas parciais de invocação. A execução oficial do Forge com TSX na raiz do app passou nos nove testes. A nova prova substitui as duas tentativas no relatório da mesma entrega.",
+        "archivedP08": "Uma prova vigente foi adicionada à revisão de correlação. As demais referências de P08 mantêm a origem anterior e os controles de transporte."
+      }
+    },
+    "dsr": {
+      "result": {
+        "schemaVersion": 1,
+        "operation": "desired-state-reconciliation",
+        "state": "DESIRED_CHECKS_ALIGNED",
+        "written": false,
+        "authority": "proposal",
+        "readOnly": true,
+        "psrStatus": "NOT_VERIFIED",
+        "requested": 27,
+        "discrepancies": [],
+        "impactDigest": null
+      },
+      "targetList": [
+        "dev/forge-codex-mcp-execution",
+        "dev/functional-catalog",
+        "dev/prompt-engine-reconciliation",
+        "dev/runtime-integration-gate",
+        "gastro-oceanica/functional-catalog",
+        "prod/budget-window-observability",
+        "prod/functional-catalog",
+        "prod/workspace-deterministic-execution",
+        "prod/workspace-engineering-console",
+        "rumo/card-prompt-policy",
+        "rumo/functional-catalog",
+        "shared/architecture-operations",
+        "shared/architecture-registry-and-scaffold",
+        "shared/async-operation-correlation",
+        "shared/context-governance",
+        "shared/deterministic-coverage-planning",
+        "shared/deterministic-efficiency",
+        "shared/integrated-execution-read",
+        "shared/integrated-run-result",
+        "shared/knowledge-reconciliation",
+        "shared/live-model-evals",
+        "shared/operational-memory",
+        "shared/plugin-lifecycle-discovery",
+        "shared/project-consistency",
+        "shared/scaffold-inventory",
+        "shared/semantic-retrieval-and-dsr-telemetry",
+        "shared/structural-diff"
+      ],
+      "method": "Gerar uma proposta temporária a partir de desiredFromWorkspace. Para knowledgeRecords usar runtime e key de cada chave revisada. Executar dsr inspect --spec com a proposta em leitura. Conferir readOnly, written e discrepancies. A fonte estática tem escopo próprio e saúde operacional separada."
+    }
   },
   "observability": {
-    "verifiedAt": "2026-12-26T09:44:02.629Z",
+    "verifiedAt": "2026-12-26T12:49:53.561Z",
     "hours": 1,
     "ok": false,
     "status": "partial",
-    "sampleEvents": 3,
-    "metricEvents": 3,
+    "sampleEvents": 0,
+    "metricEvents": 0,
     "instrumentedConnections": 9,
     "observedConnections": 0,
     "sourceStatus": {
@@ -1977,7 +2981,74 @@
       "workspaceNative": "unavailable",
       "rumoNative": "available",
       "gastroNative": "available"
-    }
+    },
+    "sourceReadObservations": {
+      "forge": {
+        "elapsedMs": 959,
+        "status": "received"
+      },
+      "workspace": {
+        "elapsedMs": 31,
+        "status": "unavailable"
+      },
+      "rumo": {
+        "elapsedMs": 82,
+        "status": "received"
+      },
+      "gastro-oceanica": {
+        "elapsedMs": 75,
+        "status": "received"
+      }
+    },
+    "additionalWindow": {
+      "verifiedAt": "2026-12-26T12:53:15.066Z",
+      "hours": 24,
+      "ok": false,
+      "status": "partial",
+      "sampleEvents": 20,
+      "metricEvents": 20,
+      "instrumentedConnections": 9,
+      "observedConnections": 0,
+      "sourceStatus": {
+        "forge": "available",
+        "workspaceNative": "unavailable",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      },
+      "metricSourceStatus": {
+        "forge": "available",
+        "workspaceNative": "unavailable",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      },
+      "connectionSourceStatus": {
+        "forge": "available",
+        "workspaceNative": "unavailable",
+        "rumoNative": "available",
+        "gastroNative": "available"
+      },
+      "sourceReadObservations": {
+        "forge": {
+          "elapsedMs": 970,
+          "status": "received"
+        },
+        "workspace": {
+          "elapsedMs": 34,
+          "status": "unavailable"
+        },
+        "rumo": {
+          "elapsedMs": 80,
+          "status": "received"
+        },
+        "gastro-oceanica": {
+          "elapsedMs": 77,
+          "status": "received"
+        }
+      }
+    },
+    "diagnosis": "OAM parcial. Workspace nativo indisponível em 1 h e 24 h. A janela de 24 h amostrou 20 eventos e registrou zero de nove conexões instrumentadas. A API e a web responderam HTTP 200. A inspeção local identificou 185 de 190 migrações aplicadas. Faltam 343 a 347. A consulta depende da relação criada pela 347. A reprodução isolada delimitou a falha de esquema.",
+    "scope": "Sem promoção, sem provedores reais e sem ação no banco da instância. O aceite operacional depende de leitura nativa do Workspace e cobertura correlacionada na janela aplicável.",
+    "verifiedSubset": "Consultas locais assinadas nas janelas admitidas, sem corpos, emails, nomes de instâncias ou segredos."
   },
   "runtime": {
     "operation": "project-state",
@@ -1992,6 +3063,53 @@
         "prod"
       ],
       "authority": "local-http-authenticated-catalog-lifecycle-read-only-db"
+    },
+    "http": {
+      "status": "available",
+      "api": {
+        "status": "available",
+        "httpStatus": 200,
+        "durationMs": 12,
+        "observedAt": "2026-12-26T12:50:36.837Z"
+      },
+      "web": {
+        "status": "available",
+        "httpStatus": 200,
+        "durationMs": 376,
+        "observedAt": "2026-12-26T12:50:36.838Z"
+      }
+    },
+    "catalogIdentity": "verified",
+    "coreStatus": "aligned",
+    "migrations": {
+      "status": "divergent",
+      "expectedCount": 190,
+      "appliedCount": 185,
+      "missing": [
+        "343_webhook_operation_correlation.sql",
+        "344_gateway_run_correlation.sql",
+        "345_credential_migration_recovery.sql",
+        "346_credential_migration_transport.sql",
+        "347_workspace_identity.sql"
+      ],
+      "mismatches": [],
+      "acceptedReplacements": [
+        "226_board_project_environment.sql"
+      ],
+      "extraApplied": []
+    },
+    "test": {
+      "criterion": "R21",
+      "command": "ORBIT_TEST_PG16_BIN=\"$PG16_BIN\" nice -n 14 taskset -c 0 node --test --test-concurrency=1 tools/orbit/workspace-oam-identity.postgres.test.mjs",
+      "source": "tools/orbit/workspace-oam-identity.postgres.test.mjs",
+      "sha256": "2f01a6eb818bb30d5e92c7ea9cbba5e3250e15e0a472d02f006da5bc6ead7c2a",
+      "type": "isolated-live-postgres16",
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "initial": "42P01 on workspace_identities at 342 and 346",
+      "after": "Após 347 a leitura nativa recuperou o evento legado com código de cartão e de execução. Escopo vazio produziu zero eventos.",
+      "scope": "Soquete privado, apenas loopback de processo sem TCP. Sem escrita em banco de produto. O erro foi reproduzido no laboratório. A resposta agregada do ambiente omite a exceção interna."
     }
   },
   "coverage": {
@@ -2041,9 +3159,9 @@
   },
   "reviewOwners": {
     "P03": "P03: recibo existente consultado nos limites da sessão autorizada. As ferramentas de descrição e recuperação emitiram respostas. O consumo final pelo modelo segue desconhecido.",
-    "P06": "P06/R10: a reconstrução recontou 29 agrupamentos e quatro candidatos, mas a origem histórica está truncada e o hash diverge. Preservado como parcial.",
+    "P06": "P06/R10: a reconstrução recontou 29 agrupamentos e quatro candidatos, mas a origem histórica está truncada e o hash diverge. A origem continua parcial em R10. Preservada a identidade das oito entradas da revalidação anterior.",
     "P07": "P07/R11: o delta e os cinco consumidores referenciam o mesmo contrato. A seleção foi confrontada com o recibo de integração G34 e a revisão isolada do Gate.",
-    "P14": "R20 foi verificado em DEV com sete testes locais, sem falhas ou saltos. O aviso de expiração passou com transporte simulado. A leitura nativa do Rumo respondeu sem evento de sessão na amostra. A saúde da conta continua desconhecida e o runtime aparece divergente no preflight. A decisão do operador dispensou conta real na OLX e comprovação interativa até segunda ordem. Válido para a leitura e as verificações locais em DEV. Qualquer atestado de sessão vigente ou implantação operacional fica fora deste aceite."
+    "P14": "P14 passou em R20 no laboratório DEV. O adaptador do produto respondeu na verificação atual. Uso externo continua dispensado."
   },
   "focused": {
     "registryUI": {
@@ -2072,7 +3190,8 @@
         "skipped": 0,
         "todo": 0
       }
-    }
+    },
+    "applicability": "As provas anteriores do console e do registro se aplicam pelos mesmos hashes de fontes e configuração. Conferência adicional do plano de revisão pela CLI oficial."
   },
   "tests": [
     {
@@ -2080,7 +3199,7 @@
       "status": "blocked",
       "type": "real",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
-      "reason": "Shared íntegro. Identidade do catálogo e projeção reparadas. Quatro catálogos válidos e nenhuma regra vencida. A projeção de oito diagramas está sincronizada dentro de 25 fluxos e 148 componentes. Passaram 15 testes de grafo e métricas do Workspace e 32 de catálogo, evidência e topologia. A suíte HTTP anterior de Atlas e Portal foi aproveitada após conferência de revisão. Prova de navegador dispensada por decisão do operador e vedada no host. Os 27 registros com delta cobrem 53 grupos únicos. O inventário local classificou 52 fontes com hash diferente e uma realocada para o arquivo do V4. A cópia de P08 confere byte a byte. O registro vigente consulta o caminho antigo. Cada nova revisão exige entrega, fontes, verificação e revisão funcional por proprietário. A projeção atualizada alterou uma entrada que agora também exige revisão. OAM em leitura de uma hora com três eventos amostrados, três métricos, zero conexões observadas em nove instrumentadas e Workspace nativo indisponível. O preflight de leitura do Workspace registrou BLOCK, divergent e NOT_VERIFIED. Saída de escopo local é a obtenção de recibo na origem operacional saudável. Sem iniciar serviços ou gerar tráfego de produto."
+      "reason": "KR em dia nos cinco escopos. Das 32 chaves, 27 receberam revisão funcional e cinco já estavam vigentes. O plano oficial passou de 27 pendências em 53 grupos para zero. Os quatro catálogos mantêm 70 regras atuais. O total de testes desta retomada inclui 300 casos de contrato e uma prova do adaptador do Workspace em PostgreSQL 16 descartável. OAM parcial. Workspace nativo indisponível em 1 h e 24 h. A janela de 24 h amostrou 20 eventos e registrou zero de nove conexões instrumentadas. A API e a web responderam HTTP 200. A inspeção local identificou 185 de 190 migrações aplicadas. Faltam 343 a 347. A consulta depende da relação criada pela 347. A reprodução isolada delimitou a falha de esquema. R21 permanece bloqueado pela leitura operacional. R22 passou por conferência dos vínculos da execução original. A base histórica e a revisão assistida seguem parciais."
     },
     {
       "id": "R22",
@@ -2104,7 +3223,7 @@
         "Executar node tools/orbit/architecture/generate-diagrams.mjs --check-projection. Conferir os oito fluxos attached_ entre os 25 grafos e repetir os ensaios de dados se a origem mudar."
       ],
       "expected": "Igualdade de fonte e manifesto em quatro produtos. As regras permanecem ligadas às declarações verificadas.",
-      "observed": "A geração autenticada e a revisão de 43 referências sanaram a divergência. 70 regras vigentes e 25 fluxos na projeção.",
+      "observed": "KR em dia nos cinco escopos. Das 32 chaves, 27 receberam revisão funcional e cinco já estavam vigentes. O plano oficial passou de 27 pendências em 53 grupos para zero. Os quatro catálogos mantêm 70 regras atuais. Shared conferido no corte vigente. Projeção sincronizada nos 25 fluxos.",
       "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
       "criteria": [
@@ -2112,24 +3231,62 @@
       ]
     },
     {
-      "title": "Verificar KR e telemetria read-only",
+      "title": "Conferir revisões encadeadas e seus testes por domínio",
       "mode": "cli",
       "location": "node tools/orbit/cli.mjs knowledge review-plan --all --limit 100",
       "preconditions": [
         "Raiz do monorepo, dependências locais no lock vigente, sem navegador. Escopo de leitura e testes DEV. Não alterar sessão do usuário ou iniciar serviço."
       ],
       "steps": [
-        "Conferir as entradas do plano de revisão por responsável no recibo. Comparar o hash do recibo P08 com o caminho de arquivo.",
-        "Executar node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap e confirmar a origem dos eventos e a cobertura observada.",
-        "Ler o preflight sem publicar e observar se há divergências. Registrar zero recepção como amostra insuficiente."
+        "Consultar o resumo por runtime e comparar as 27 revisões de knowledge.owners com os registros citados. Conferir o digest anterior e o hash SHA-256 de cada fonte.",
+        "Comparar o SHA-256 do recibo arquivado em knowledge.archivedEvidence com a referência de P08. Validar as chaves dos produtos sem expor o conteúdo recuperado.",
+        "Para repetir cada prova local, usar check.command como vetor de argumentos na pasta check.cwd da chave. Para scaffold usar o carregador TSX do Forge conforme o recibo ativo."
       ],
-      "expected": "Registros funcionais e técnicos atuais, OAM com telemetria correlacionada por origem.",
-      "observed": "27 registros stale, 53 grupos de fonte, um realocado com hash preservado. Fonte Workspace indisponível no OAM. Zero de nove conexões observadas.",
-      "status": "blocked",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+      "expected": "32 registros atuais. Histórico encadeado por chave, com prova de fonte, contrato e escopo.",
+      "observed": "KR em dia nos cinco escopos. Das 32 chaves, 27 receberam revisão funcional e cinco já estavam vigentes. O plano oficial passou de 27 pendências em 53 grupos para zero. Os quatro catálogos mantêm 70 regras atuais. O total de testes desta retomada inclui 300 casos de contrato e uma prova do adaptador do Workspace em PostgreSQL 16 descartável.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · knowledge.owners e knowledge.reconciliation",
       "criteria": [
         "R21"
       ]
+    },
+    {
+      "title": "Reproduzir a dependência da identidade do Workspace no adaptador nativo",
+      "mode": "cli",
+      "location": "ORBIT_TEST_PG16_BIN=\"$PG16_BIN\" nice -n 14 taskset -c 0 node --test --test-concurrency=1 tools/orbit/workspace-oam-identity.postgres.test.mjs",
+      "criteria": [
+        "R21"
+      ],
+      "preconditions": [
+        "Na raiz, defina PG16_BIN para o diretório dos binários PostgreSQL 16. Use usuário local comum, dependências nativas do produto e um diretório temporário privado."
+      ],
+      "steps": [
+        "Conferir a versão com \"$PG16_BIN/postgres\" --version e executar o comando indicado.",
+        "O teste inicializa o banco descartável, carrega o esquema, consulta os cortes 342 e 346, cria um cartão sintético e uma execução e aplica a migração de identidade antes de validar os filtros."
+      ],
+      "expected": "Nos dois primeiros cortes, SQLSTATE 42P01 na relação de identidades. No terceiro, um evento com os dois códigos e nenhum evento no escopo vazio.",
+      "observed": "Um teste PostgreSQL 16 passou sem saltos. O fixture confirmou o preenchimento retroativo dos dois códigos e a filtragem por escopo. O resultado descreve o adaptador no ambiente isolado.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · runtime.test"
+    },
+    {
+      "title": "Inspecionar a fonte operacional do Workspace",
+      "mode": "cli",
+      "location": "node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap",
+      "criteria": [
+        "R21"
+      ],
+      "preconditions": [
+        "Sessão local autorizada para monitoramento nos serviços nativos. Leitura apenas."
+      ],
+      "steps": [
+        "Rodar node tools/orbit/cli.mjs preflight --runtime prod --state --live-health --format json. Conferir apenas o retorno HTTP, o catálogo e os nomes de migração em falta.",
+        "Executar a leitura de uma hora, depois node tools/orbit/cli.mjs observability verify --hours 24 --actor-bootstrap. Comparar sourceStatus, observedConnections, instrumentedConnections e a hora. Preservar a ausência observada."
+      ],
+      "expected": "Origem nativa disponível com métricas e correlação de conexões na janela autorizada.",
+      "observed": "OAM parcial. Workspace nativo indisponível em 1 h e 24 h. A janela de 24 h amostrou 20 eventos e registrou zero de nove conexões instrumentadas. A API e a web responderam HTTP 200. A inspeção local identificou 185 de 190 migrações aplicadas. Faltam 343 a 347. A consulta depende da relação criada pela 347. A reprodução isolada delimitou a falha de esquema.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · observability e runtime"
     },
     {
       "title": "Conferir evidência integrada e separação dos ramos",
@@ -2193,22 +3350,59 @@
   ],
   "blockers": [
     {
-      "cause": "Os 27 registros com delta cobrem 53 grupos únicos. O inventário local classificou 52 fontes com hash diferente e uma realocada para o arquivo do V4. A cópia de P08 confere byte a byte. O registro vigente consulta o caminho antigo. Cada nova revisão exige entrega, fontes, verificação e revisão funcional por proprietário. A projeção atualizada alterou uma entrada que agora também exige revisão.",
-      "scope": "R21 · referências do conhecimento versionado nos quatro produtos e no escopo compartilhado.",
-      "resume_condition": "Comparar as afirmações por proprietário no inventário. Registrar entregas, evidências de origem e revisões funcionais vigentes. Publicar revisões próprias pelo comando knowledge reconcile para os escopos legítimos e repetir o plano de revisão.",
-      "kind": "local",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · knowledge.owners e knowledge.plan"
-    },
-    {
-      "cause": "OAM em leitura de uma hora com três eventos amostrados, três métricos, zero conexões observadas em nove instrumentadas e Workspace nativo indisponível. O preflight de leitura do Workspace registrou BLOCK, divergent e NOT_VERIFIED. Saída de escopo local é a obtenção de recibo na origem operacional saudável. Sem iniciar serviços ou gerar tráfego de produto.",
-      "scope": "R21 · cobertura operacional de OAM.",
-      "resume_condition": "Reavaliar quando a fonte nativa do Workspace responder e houver dados correlacionáveis na janela aplicável ou quando mudar o escopo dessa leitura local. A dispensa de provedor segue ativa.",
+      "cause": "OAM parcial. Workspace nativo indisponível em 1 h e 24 h. A janela de 24 h amostrou 20 eventos e registrou zero de nove conexões instrumentadas. A API e a web responderam HTTP 200. A inspeção local identificou 185 de 190 migrações aplicadas. Faltam 343 a 347. A consulta depende da relação criada pela 347. A reprodução isolada delimitou a falha de esquema.",
+      "scope": "R21 · leitura do Workspace no OAM e correlação de eventos nas nove conexões.",
+      "resume_condition": "Conferir o histórico de migrações no ambiente autorizado. Após a regularização por operação própria do ambiente, consultar a saúde local e repetir a leitura assinada de OAM com cobertura por origem e conexão na janela aplicável.",
       "kind": "external",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · observability e runtime"
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · runtime e observability"
     }
   ],
   "owner": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
   "contract": "goals/GOAL_001_P15_retomada.md",
   "operationalPromotion": false,
-  "report": "Data Doc/GOAL_003_CONSOLIDADO/P15_RELATORIO.md"
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/P15_RELATORIO.md",
+  "dispatch": {
+    "goal": "P15",
+    "revision": "goal003-consolidado-1",
+    "contract_sha256": "3ab28747d1774039b3e56e7ff67095e55ca34bd7006d8942dfbca5d2caa78dc9",
+    "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "ticket": "f5dfb9aa29c55933b52705c08457db6cfa02820d90b6444224e9a0506ac18068",
+    "model": "GPT-6.2 Sol",
+    "model_id": "gpt-6.2-sol",
+    "effort": "High",
+    "speed": "Standard",
+    "approval": {
+      "source": "continuo",
+      "verified_by_script": false,
+      "note": "Confirmação de seleção registrada; script não inspeciona runtime/modelo."
+    }
+  },
+  "localEffects": "Entregas locais, evidências e revisões KR pelo CLI oficial, recibos de P15 e prova em PostgreSQL temporário. Consultas ao Workspace com autorização de leitura e sem mutação.",
+  "reuseCut": {
+    "head": "f5d87d21c12da4e21eb391e2af4b34ee610aba7f",
+    "at": "2026-12-26T13:06:58.210Z",
+    "unmodified": 102,
+    "priorInputs": {
+      "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": "d4b05d2ccdee39d7dc9f1ba313bbc61a40418a396861166402739ac2a80e9933",
+      "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json": "10447f3fd7f930a83849a237f23c2200f6b6fbdadce1b54b8bd090a1dfc50004",
+      "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json": "860710c9986a44773a9589ae4105a0553b31522e95b4b230024cddb61de9438f"
+    },
+    "inputDigest": "603f29363da9935abd534fac179a77cbd416cef49da6c37c5616f73ed3a80ca6",
+    "basis": "Comparação integral das entradas originais. Os três recibos de G33 e G34 são da regressão posterior. Mantidos na referência Git do corte anterior. Projeção, shared, vínculos vivos da cobertura e fontes funcionais conferidos no corte vigente.",
+    "remainingOwnerDelta": [
+      "P16",
+      "G33",
+      "G34",
+      "G35"
+    ],
+    "pendingSections": [
+      1,
+      32,
+      42,
+      56,
+      57
+    ]
+  },
+  "reviewedAt": "2026-12-26T13:06:58.210Z",
+  "read_only_scope": "Apenas as observações do ambiente real foram de leitura. Para escritas de desenvolvimento e do laboratório ver localEffects."
 }

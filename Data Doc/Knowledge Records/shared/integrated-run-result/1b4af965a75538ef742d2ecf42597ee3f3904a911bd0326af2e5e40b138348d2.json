@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "integrated-run-result",
+  "revision": 39,
+  "previousDigest": "bc1772aa0fbdca4662c162ca68b1ce4cf7d627cd93a359e740824da2e17241af",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-26T12:49:30.882Z",
+  "contentHash": "52328e4f49771c4ffad31bf4a187a7c2a688a29104031216fb92e9e58f7167a1",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g003-p15-kr-f5d87d21-18-shared-integrated-run-result",
+    "mode": "implementation",
+    "reviewFingerprint": "265947af60794c2458d953d71f36253d443391e8ab7836ee8484a5ce2f04b5ac",
+    "reviewedAt": "2026-12-26T12:48:35.837Z",
+    "reviewerHash": "c49d98c35ec1befadcc978fb36fd352032f309aefef3b6ebc75940ff025f96d8",
+    "reviewNoteHash": "29ece71a23bc6daec6c4e9e4b66c2a0414b51670ab450d0b9e9855a3909e222f",
+    "requirementsHash": "b14144d9af46e3036451a4ee1f92cc76b2f078f2f0dd335c302ca1e6aff3a52d",
+    "acceptanceHash": "9276104e4614cfdbccad9d12149150ad1ac09759c1e4ca89b2f46efb67cd0ee9",
+    "limitationsHash": "7b3b1306bd255a13e49d39a04d0119401e671d0b7392c9cce231154ac4415fc3",
+    "checks": [
+      {
+        "id": "e5d3fb6e-46cf-4722-ade7-6fbf0b16d849",
+        "evidenceHash": "eacc534ce3f0c88ec55db98a37b784114913cd050e8ef71eaa8bca913b5dad63",
+        "executedAt": "2026-12-26T12:47:02.425Z",
+        "sourceFingerprint": "e02612039551be80ca33286c28c5543bb9cdcb1cb1cbdbb1949de4d8b82ffdf5",
+        "status": "passed"
+      }
+    ],
+    "commit": "f5d87d21c12da4e21eb391e2af4b34ee610aba7f",
+    "dirtySources": false
+  },
+  "baseline": {
+    "path": ".orbit/local/knowledge/g003-p15-kr-f5d87d21.json",
+    "hash": "b0cc889ba17be1ae8309c003ae4c6132a95a38f3f27d678f862255745cf3997c",
+    "runtime": "all-explicit",
+    "commit": "f5d87d21c12da4e21eb391e2af4b34ee610aba7f",
+    "capturedAt": "2026-12-26T12:40:28.646Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-cards/src/adapters/card-links.ts",
+      "hash": "a946f9cfd1c8880cf6a0218dc5c6fca2f702dac6c4433dca1e82dd938fda9291",
+      "previousHash": "a946f9cfd1c8880cf6a0218dc5c6fca2f702dac6c4433dca1e82dd938fda9291",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-cards/src/api/card-links.controller.ts",
+      "hash": "e895f96d4711a45fd7412325065422a9a9128b91a39c3884b8cff68c8c4973c2",
+      "previousHash": "e895f96d4711a45fd7412325065422a9a9128b91a39c3884b8cff68c8c4973c2",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-cards/src/application/card-links.ts",
+      "hash": "c788c16543d87f01654f27b9367f383a16409b1d970c89c7e069c42863310717",
+      "previousHash": "c788c16543d87f01654f27b9367f383a16409b1d970c89c7e069c42863310717",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-cards/src/cards-dependencies.ts",
+      "hash": "2c9886e331ae6654c51094bfbd3bdda9c8d0f433b70cce9409d9789828184e8e",
+      "previousHash": "2c9886e331ae6654c51094bfbd3bdda9c8d0f433b70cce9409d9789828184e8e",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-cards/src/domain/card-links.ts",
+      "hash": "8593c3b4b1fbf7f19d219abf9062ab2a86b90921b85a6c9829ebc2f6205e93e9",
+      "previousHash": "8593c3b4b1fbf7f19d219abf9062ab2a86b90921b85a6c9829ebc2f6205e93e9",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-cards/src/infrastructure/card-links.ts",
+      "hash": "dddcffa24c9ee06b0b7a35eed2bc332e965f1debd59b227f191ef5a7d57036ff",
+      "previousHash": "dddcffa24c9ee06b0b7a35eed2bc332e965f1debd59b227f191ef5a7d57036ff",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-cards/src/ports/card-links.ts",
+      "hash": "34e978b97c57efa378451887b4e7977dd0b6da18ca5804bbcfb4c586ed409ce3",
+      "previousHash": "34e978b97c57efa378451887b4e7977dd0b6da18ca5804bbcfb4c586ed409ce3",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/application/card-layouts.ts",
+      "hash": "6749592abb68dc2444d81c7abe14c09f590c3255d3025f7447fcb2d4915044cb",
+      "previousHash": "6749592abb68dc2444d81c7abe14c09f590c3255d3025f7447fcb2d4915044cb",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
+      "previousHash": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/file-scope.ts",
+      "hash": "6a6d4fcf6a90dd7bf8abdde373e248a88a43e8a8fad060f34be2ae21ab3d3aa0",
+      "previousHash": "6a6d4fcf6a90dd7bf8abdde373e248a88a43e8a8fad060f34be2ae21ab3d3aa0",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "hash": "1e9ae69592b548ea895688b7b473175ec7dad8077c5dcbf52f727c21068a62bc",
+      "previousHash": "1e9ae69592b548ea895688b7b473175ec7dad8077c5dcbf52f727c21068a62bc",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/model-router.ts",
+      "hash": "c7810b4ab649384fa075f48f82ae28b9b980a77a8417d9556480699c525311f9",
+      "previousHash": "c7810b4ab649384fa075f48f82ae28b9b980a77a8417d9556480699c525311f9",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/provider-process.ts",
+      "hash": "7af2d481bf1384b842c2bb4b260c4d70925ef2fcf4e90e7635034fbff676780d",
+      "previousHash": "7af2d481bf1384b842c2bb4b260c4d70925ef2fcf4e90e7635034fbff676780d",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/infrastructure/interactive-process-resources.ts",
+      "hash": "d867e555f64e30cf139876f6e634650d9f9000008a528533b70ef984d6594ee8",
+      "previousHash": "d867e555f64e30cf139876f6e634650d9f9000008a528533b70ef984d6594ee8",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/ports/card-layouts.ts",
+      "hash": "a23da8f6f4f6bc966eaec8c6da28c895e3dbc0d32ded4a60373975dedf5be41f",
+      "previousHash": "a23da8f6f4f6bc966eaec8c6da28c895e3dbc0d32ded4a60373975dedf5be41f",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/ports/provider-process-observation.ts",
+      "hash": "e3a6ecec6c604f8b5d34ce362c6beba328cfd247a78f079d6daacd1f96070ed4",
+      "previousHash": "e3a6ecec6c604f8b5d34ce362c6beba328cfd247a78f079d6daacd1f96070ed4",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/sql/migrations/336_provider_process_observations.sql",
+      "hash": "360b53cbba9fd32159054c08f38bee37b37576369270683bc02575cf849a6028",
+      "previousHash": "360b53cbba9fd32159054c08f38bee37b37576369270683bc02575cf849a6028",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/sql/migrations/337_interactive_provider_resources.sql",
+      "hash": "13816ffe30e24ec052bef256070e231913109fa0aad7148a8bda18392ee9647b",
+      "previousHash": "13816ffe30e24ec052bef256070e231913109fa0aad7148a8bda18392ee9647b",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-budget.ts",
+      "hash": "b03134b8efcd7339efbdf38109a533bfda9f9aa7547dbe4840f64f4f7ac0f504",
+      "previousHash": "b03134b8efcd7339efbdf38109a533bfda9f9aa7547dbe4840f64f4f7ac0f504",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture-run.mjs",
+      "hash": "104bb5f709c434eb030ace02f645b2137fb1f6177db68da26155457b5c5c91fe",
+      "previousHash": "104bb5f709c434eb030ace02f645b2137fb1f6177db68da26155457b5c5c91fe",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/integrated-evidence.mjs",
+      "hash": "e682c3537776b86ace27fcca9a36feefe96d4e6ca16585d54361ede65c64bea9",
+      "previousHash": "e682c3537776b86ace27fcca9a36feefe96d4e6ca16585d54361ede65c64bea9",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture/integrated-evidence.test.mjs",
+      "hash": "0705bcaa57c20cdf0e2bbd730afd76ab2b139131c562772949ed57be72fb6f96",
+      "previousHash": "0705bcaa57c20cdf0e2bbd730afd76ab2b139131c562772949ed57be72fb6f96",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_ASSISTED_REVIEW_EVIDENCE.json",
+      "hash": "60b933cd2e8c0c0208e42bdfb115ea43c0e3321fe4cfe7029b86476c7dbc3f41"
+    }
+  ],
+  "statements": [
+    "A execução integrada determinística de referência liga 22 passos no mesmo run. A participação do Forge inclui a execução por plugin, a análise e a revisão identificadas separadamente. Cada evento solicitado precisa de um vínculo distinto.",
+    "O registro da execução assistida mantém identidade e avaliação próprias. Tempos e evidências históricos valem para a versão capturada."
+  ],
+  "digest": "1b4af965a75538ef742d2ecf42597ee3f3904a911bd0326af2e5e40b138348d2"
+}

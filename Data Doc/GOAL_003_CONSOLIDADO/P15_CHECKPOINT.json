@@ -12,8 +12,8 @@
   "baseline": [
     {
       "repository": "orbit",
-      "commit": "ac80499f1f1c0f1fd1fe8554df985867e4204427",
-      "environment": "feature/P15, laboratório serial isolado"
+      "commit": "f5d87d21c12da4e21eb391e2af4b34ee610aba7f",
+      "environment": "feature/P15-revisao-kr, laboratório serial e leitura local autorizada"
     }
   ],
   "report": "Data Doc/GOAL_003_CONSOLIDADO/P15_RELATORIO.md",
@@ -37,7 +37,7 @@
       "status": "blocked",
       "type": "real",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
-      "reason": "Shared íntegro. Identidade do catálogo e projeção reparadas. Quatro catálogos válidos e nenhuma regra vencida. A projeção de oito diagramas está sincronizada dentro de 25 fluxos e 148 componentes. Passaram 15 testes de grafo e métricas do Workspace e 32 de catálogo, evidência e topologia. A suíte HTTP anterior de Atlas e Portal foi aproveitada após conferência de revisão. Prova de navegador dispensada por decisão do operador e vedada no host. Os 27 registros com delta cobrem 53 grupos únicos. O inventário local classificou 52 fontes com hash diferente e uma realocada para o arquivo do V4. A cópia de P08 confere byte a byte. O registro vigente consulta o caminho antigo. Cada nova revisão exige entrega, fontes, verificação e revisão funcional por proprietário. A projeção atualizada alterou uma entrada que agora também exige revisão. OAM em leitura de uma hora com três eventos amostrados, três métricos, zero conexões observadas em nove instrumentadas e Workspace nativo indisponível. O preflight de leitura do Workspace registrou BLOCK, divergent e NOT_VERIFIED. Saída de escopo local é a obtenção de recibo na origem operacional saudável. Sem iniciar serviços ou gerar tráfego de produto."
+      "reason": "KR em dia nos cinco escopos. Das 32 chaves, 27 receberam revisão funcional e cinco já estavam vigentes. O plano oficial passou de 27 pendências em 53 grupos para zero. Os quatro catálogos mantêm 70 regras atuais. O total de testes desta retomada inclui 300 casos de contrato e uma prova do adaptador do Workspace em PostgreSQL 16 descartável. OAM parcial. Workspace nativo indisponível em 1 h e 24 h. A janela de 24 h amostrou 20 eventos e registrou zero de nove conexões instrumentadas. A API e a web responderam HTTP 200. A inspeção local identificou 185 de 190 migrações aplicadas. Faltam 343 a 347. A consulta depende da relação criada pela 347. A reprodução isolada delimitou a falha de esquema. R21 permanece bloqueado pela leitura operacional. R22 passou por conferência dos vínculos da execução original. A base histórica e a revisão assistida seguem parciais."
     },
     {
       "id": "R22",
@@ -49,45 +49,54 @@
   ],
   "files": [
     "Data Doc/COVERAGE_REPORT.md",
-    "Data Doc/Functional Catalog/dev/catalog.json",
-    "Data Doc/Functional Catalog/dev/overview.md",
-    "Data Doc/Functional Catalog/dev/rules.json",
-    "Data Doc/Functional Catalog/gastro-oceanica/catalog.json",
-    "Data Doc/Functional Catalog/gastro-oceanica/overview.md",
-    "Data Doc/Functional Catalog/prod/catalog.json",
-    "Data Doc/Functional Catalog/prod/overview.md",
-    "Data Doc/Functional Catalog/prod/rules.json",
-    "Data Doc/Functional Catalog/rumo/catalog.json",
-    "Data Doc/Functional Catalog/rumo/overview.md",
-    "Data Doc/Functional Catalog/rumo/rules.json",
     "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
     "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P15_COMO_TESTAR.md",
     "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P15_RELATORIO.md",
+    "Data Doc/Knowledge Records/dev/forge-codex-mcp-execution/883d802272c25cb339441f1a2e384202599cd2020cc86ea1eda0188e9b4b02ca.json",
+    "Data Doc/Knowledge Records/dev/functional-catalog/e5a66f5de847945afb4af7402989df6d0249447d6c29b52c37a91bbdb1a1f30a.json",
+    "Data Doc/Knowledge Records/dev/prompt-engine-reconciliation/8d3acc93f356d7c88d99f1bb98542fbeace0b57390db0879a0fb3fd3634bf76f.json",
+    "Data Doc/Knowledge Records/dev/runtime-integration-gate/2c98fea5c1b47014e3f27ac006bf949ea853a60a12216aa9f2fc1d59d7b1c62f.json",
+    "Data Doc/Knowledge Records/gastro-oceanica/functional-catalog/3f09f688c153e1691db259ed87a8133fb35185fc40d88c35779ce60fd9fa685d.json",
+    "Data Doc/Knowledge Records/prod/budget-window-observability/13293dc3b4a8d494064159f2eff0586f2449a22e6960a775093c301d24d462e7.json",
+    "Data Doc/Knowledge Records/prod/functional-catalog/5f096ed83620676a2708f95539134f14a4d4ff0c559f69923e4a38573b382f64.json",
+    "Data Doc/Knowledge Records/prod/workspace-deterministic-execution/fabaa7237642c1568cf507cc92bdfdec95f9d2a2c27ebba58d1762c4e330885a.json",
+    "Data Doc/Knowledge Records/prod/workspace-engineering-console/9abb92b87644a676b670a680f073568fe30149ec038fb3892674c7607d713459.json",
+    "Data Doc/Knowledge Records/rumo/card-prompt-policy/b2dab282afc80e49e1bea7c3fe2d3cca947ea3310167bb4030f179f9bd8f809d.json",
+    "Data Doc/Knowledge Records/rumo/functional-catalog/5e8eba091cb5f00a73f5c7dab69e0bfe537c3ba5d8956c421e68814c60c078d7.json",
+    "Data Doc/Knowledge Records/shared/architecture-operations/faaa72257ee5e34c985a6662dc3ea4d41aa90488f874f901268138c49b614523.json",
+    "Data Doc/Knowledge Records/shared/architecture-registry-and-scaffold/665551f00245da670eb6d8c2c58640d9146d6f72d250cd3bdb0efa1550b4694c.json",
+    "Data Doc/Knowledge Records/shared/async-operation-correlation/2b3ddd3eda3e7a7bb35031f3716843ddb8d80939bca853d587569e93a65f5351.json",
+    "Data Doc/Knowledge Records/shared/context-governance/d905f97033ea56c510b3793b0e04ec578281bfb2d2737150bb5c3f6df24d8900.json",
+    "Data Doc/Knowledge Records/shared/deterministic-coverage-planning/88c177a81de4ccdfe03b7989fe4c40a6db3d6a08c79624a6a054cffecdf1585b.json",
+    "Data Doc/Knowledge Records/shared/deterministic-efficiency/a30019f7d5a1db87585af7af3ad2289ebe743fd775fe29d2c6e02ab5faaef575.json",
+    "Data Doc/Knowledge Records/shared/integrated-execution-read/2d6e13834a406b837fd5eafc6d10c4659589c42c5278f6017ed592a2a5dee404.json",
+    "Data Doc/Knowledge Records/shared/integrated-run-result/1b4af965a75538ef742d2ecf42597ee3f3904a911bd0326af2e5e40b138348d2.json",
+    "Data Doc/Knowledge Records/shared/knowledge-reconciliation/20cafcfbaf8fd8c0c426e37a0d3f25cf7cfd375f6e87d8b506ecb318c0a955b4.json",
+    "Data Doc/Knowledge Records/shared/live-model-evals/06633964146f0bdd9169b9ead47fa4cab609a0b0b27eda7b83977226eabcb234.json",
+    "Data Doc/Knowledge Records/shared/operational-memory/9cb24ea8eb7d7f3208c7ba4784d029eb4f143d636459b099bb64452879052974.json",
+    "Data Doc/Knowledge Records/shared/plugin-lifecycle-discovery/d9a67c51d38e5e9c3306e0f26b81a905c42ee9c0fe4423439b109ad05e0870f1.json",
+    "Data Doc/Knowledge Records/shared/project-consistency/883c55dc680fcda2e61a76fdfbe7580939acd16592d8593ff82d1431621ba0c9.json",
+    "Data Doc/Knowledge Records/shared/scaffold-inventory/41af09859e2b8364350e2ed002c5f744ae077634a4dde08510fd592c46de0eed.json",
+    "Data Doc/Knowledge Records/shared/semantic-retrieval-and-dsr-telemetry/15369fb4038f1034d0afe751f6f9c0708187c755302a8eadda002becabec1a42.json",
+    "Data Doc/Knowledge Records/shared/structural-diff/d4ae1f60a0da9e0cd8b83af02281713e80e98f99eaaf60edf99d38df7b039111.json",
     "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
     "Data Doc/PROGRESS.md",
-    "workspace/app/apps/web/public/architecture-registry.json"
+    "tools/orbit/workspace-oam-identity.postgres.test.mjs"
   ],
   "blockers": [
     {
-      "cause": "Os 27 registros com delta cobrem 53 grupos únicos. O inventário local classificou 52 fontes com hash diferente e uma realocada para o arquivo do V4. A cópia de P08 confere byte a byte. O registro vigente consulta o caminho antigo. Cada nova revisão exige entrega, fontes, verificação e revisão funcional por proprietário. A projeção atualizada alterou uma entrada que agora também exige revisão.",
-      "scope": "R21 · referências do conhecimento versionado nos quatro produtos e no escopo compartilhado.",
-      "resume_condition": "Comparar as afirmações por proprietário no inventário. Registrar entregas, evidências de origem e revisões funcionais vigentes. Publicar revisões próprias pelo comando knowledge reconcile para os escopos legítimos e repetir o plano de revisão.",
-      "kind": "local",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · knowledge.owners e knowledge.plan"
-    },
-    {
-      "cause": "OAM em leitura de uma hora com três eventos amostrados, três métricos, zero conexões observadas em nove instrumentadas e Workspace nativo indisponível. O preflight de leitura do Workspace registrou BLOCK, divergent e NOT_VERIFIED. Saída de escopo local é a obtenção de recibo na origem operacional saudável. Sem iniciar serviços ou gerar tráfego de produto.",
-      "scope": "R21 · cobertura operacional de OAM.",
-      "resume_condition": "Reavaliar quando a fonte nativa do Workspace responder e houver dados correlacionáveis na janela aplicável ou quando mudar o escopo dessa leitura local. A dispensa de provedor segue ativa.",
+      "cause": "OAM parcial. Workspace nativo indisponível em 1 h e 24 h. A janela de 24 h amostrou 20 eventos e registrou zero de nove conexões instrumentadas. A API e a web responderam HTTP 200. A inspeção local identificou 185 de 190 migrações aplicadas. Faltam 343 a 347. A consulta depende da relação criada pela 347. A reprodução isolada delimitou a falha de esquema.",
+      "scope": "R21 · leitura do Workspace no OAM e correlação de eventos nas nove conexões.",
+      "resume_condition": "Conferir o histórico de migrações no ambiente autorizado. Após a regularização por operação própria do ambiente, consultar a saúde local e repetir a leitura assinada de OAM com cobertura por origem e conexão na janela aplicável.",
       "kind": "external",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · observability e runtime"
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · runtime e observability"
     }
   ],
   "next": "P16",
-  "input_fingerprint": "e719c9bdfc0dffe631208376d0159987a26a610cd5ebdc575d2ac1a3338887f8",
+  "input_fingerprint": "5562bb002fbd8904b86e956e9b9c5eaf6b5d8775c08efd9d8e9d728ffe6d827c",
   "reused_from": [
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
@@ -115,7 +124,7 @@
         "Executar node tools/orbit/architecture/generate-diagrams.mjs --check-projection. Conferir os oito fluxos attached_ entre os 25 grafos e repetir os ensaios de dados se a origem mudar."
       ],
       "expected": "Igualdade de fonte e manifesto em quatro produtos. As regras permanecem ligadas às declarações verificadas.",
-      "observed": "A geração autenticada e a revisão de 43 referências sanaram a divergência. 70 regras vigentes e 25 fluxos na projeção.",
+      "observed": "KR em dia nos cinco escopos. Das 32 chaves, 27 receberam revisão funcional e cinco já estavam vigentes. O plano oficial passou de 27 pendências em 53 grupos para zero. Os quatro catálogos mantêm 70 regras atuais. Shared conferido no corte vigente. Projeção sincronizada nos 25 fluxos.",
       "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
       "criteria": [
@@ -123,24 +132,62 @@
       ]
     },
     {
-      "title": "Verificar KR e telemetria read-only",
+      "title": "Conferir revisões encadeadas e seus testes por domínio",
       "mode": "cli",
       "location": "node tools/orbit/cli.mjs knowledge review-plan --all --limit 100",
       "preconditions": [
         "Raiz do monorepo, dependências locais no lock vigente, sem navegador. Escopo de leitura e testes DEV. Não alterar sessão do usuário ou iniciar serviço."
       ],
       "steps": [
-        "Conferir as entradas do plano de revisão por responsável no recibo. Comparar o hash do recibo P08 com o caminho de arquivo.",
-        "Executar node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap e confirmar a origem dos eventos e a cobertura observada.",
-        "Ler o preflight sem publicar e observar se há divergências. Registrar zero recepção como amostra insuficiente."
+        "Consultar o resumo por runtime e comparar as 27 revisões de knowledge.owners com os registros citados. Conferir o digest anterior e o hash SHA-256 de cada fonte.",
+        "Comparar o SHA-256 do recibo arquivado em knowledge.archivedEvidence com a referência de P08. Validar as chaves dos produtos sem expor o conteúdo recuperado.",
+        "Para repetir cada prova local, usar check.command como vetor de argumentos na pasta check.cwd da chave. Para scaffold usar o carregador TSX do Forge conforme o recibo ativo."
       ],
-      "expected": "Registros funcionais e técnicos atuais, OAM com telemetria correlacionada por origem.",
-      "observed": "27 registros stale, 53 grupos de fonte, um realocado com hash preservado. Fonte Workspace indisponível no OAM. Zero de nove conexões observadas.",
-      "status": "blocked",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+      "expected": "32 registros atuais. Histórico encadeado por chave, com prova de fonte, contrato e escopo.",
+      "observed": "KR em dia nos cinco escopos. Das 32 chaves, 27 receberam revisão funcional e cinco já estavam vigentes. O plano oficial passou de 27 pendências em 53 grupos para zero. Os quatro catálogos mantêm 70 regras atuais. O total de testes desta retomada inclui 300 casos de contrato e uma prova do adaptador do Workspace em PostgreSQL 16 descartável.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · knowledge.owners e knowledge.reconciliation",
       "criteria": [
         "R21"
       ]
+    },
+    {
+      "title": "Reproduzir a dependência da identidade do Workspace no adaptador nativo",
+      "mode": "cli",
+      "location": "ORBIT_TEST_PG16_BIN=\"$PG16_BIN\" nice -n 14 taskset -c 0 node --test --test-concurrency=1 tools/orbit/workspace-oam-identity.postgres.test.mjs",
+      "criteria": [
+        "R21"
+      ],
+      "preconditions": [
+        "Na raiz, defina PG16_BIN para o diretório dos binários PostgreSQL 16. Use usuário local comum, dependências nativas do produto e um diretório temporário privado."
+      ],
+      "steps": [
+        "Conferir a versão com \"$PG16_BIN/postgres\" --version e executar o comando indicado.",
+        "O teste inicializa o banco descartável, carrega o esquema, consulta os cortes 342 e 346, cria um cartão sintético e uma execução e aplica a migração de identidade antes de validar os filtros."
+      ],
+      "expected": "Nos dois primeiros cortes, SQLSTATE 42P01 na relação de identidades. No terceiro, um evento com os dois códigos e nenhum evento no escopo vazio.",
+      "observed": "Um teste PostgreSQL 16 passou sem saltos. O fixture confirmou o preenchimento retroativo dos dois códigos e a filtragem por escopo. O resultado descreve o adaptador no ambiente isolado.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · runtime.test"
+    },
+    {
+      "title": "Inspecionar a fonte operacional do Workspace",
+      "mode": "cli",
+      "location": "node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap",
+      "criteria": [
+        "R21"
+      ],
+      "preconditions": [
+        "Sessão local autorizada para monitoramento nos serviços nativos. Leitura apenas."
+      ],
+      "steps": [
+        "Rodar node tools/orbit/cli.mjs preflight --runtime prod --state --live-health --format json. Conferir apenas o retorno HTTP, o catálogo e os nomes de migração em falta.",
+        "Executar a leitura de uma hora, depois node tools/orbit/cli.mjs observability verify --hours 24 --actor-bootstrap. Comparar sourceStatus, observedConnections, instrumentedConnections e a hora. Preservar a ausência observada."
+      ],
+      "expected": "Origem nativa disponível com métricas e correlação de conexões na janela autorizada.",
+      "observed": "OAM parcial. Workspace nativo indisponível em 1 h e 24 h. A janela de 24 h amostrou 20 eventos e registrou zero de nove conexões instrumentadas. A API e a web responderam HTTP 200. A inspeção local identificou 185 de 190 migrações aplicadas. Faltam 343 a 347. A consulta depende da relação criada pela 347. A reprodução isolada delimitou a falha de esquema.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · observability e runtime"
     },
     {
       "title": "Conferir evidência integrada e separação dos ramos",
@@ -203,9 +250,9 @@
     }
   ],
   "branch_release": {
-    "branch": "feature/P15",
-    "base": "ac80499f1f1c0f1fd1fe8554df985867e4204427",
+    "branch": "feature/P15-revisao-kr",
+    "base": "f5d87d21c12da4e21eb391e2af4b34ee610aba7f",
     "release": null,
-    "note": "Commit que introduz este checkpoint. Escopo DEV isolado, principal e instância mantidos."
+    "note": "Commit que introduz esta revisão de P15. Entregas técnicas locais e PostgreSQL privado. Referência posterior em git log -1 --format=%H -- \"Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json\"."
   }
 }

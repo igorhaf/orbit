@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "dev",
+  "key": "runtime-integration-gate",
+  "revision": 29,
+  "previousDigest": "70ed68490fc8b77fa5c14a3354355696f1a42d5032c8c648905621ffe4555511",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-26T12:49:26.315Z",
+  "contentHash": "9440f3d4889bd3219d562b1e241f9baa4d7819959b300f1f88894047a0cbd5ee",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g003-p15-kr-f5d87d21-03-dev-runtime-integration-gate",
+    "mode": "implementation",
+    "reviewFingerprint": "c5c5b172e83106c418e8d162ea60de14d7fdbb07ea356450c52aefc9f9621353",
+    "reviewedAt": "2026-12-26T12:48:32.969Z",
+    "reviewerHash": "c49d98c35ec1befadcc978fb36fd352032f309aefef3b6ebc75940ff025f96d8",
+    "reviewNoteHash": "e26b5f451fcba191455efbef620323b57e375a6e8fc64d6ba5b71bc223c756b0",
+    "requirementsHash": "cf1ebec81cd0a76abd0c53204dcd3f839d156072d1779ea31b61a76dad25e85e",
+    "acceptanceHash": "27dc53342b00472b75035a25e3672106fb7dfb936cbcdc4aace8b95620d64006",
+    "limitationsHash": "7b3b1306bd255a13e49d39a04d0119401e671d0b7392c9cce231154ac4415fc3",
+    "checks": [
+      {
+        "id": "22c72263-66de-4a4e-8f91-5eee859cb800",
+        "evidenceHash": "8816765e39ad945dcd94d2610637fc16b30b7d233346452a482d0e1cd40ad4e6",
+        "executedAt": "2026-12-26T12:45:49.867Z",
+        "sourceFingerprint": "78ebd743f1459efbe8be7625baeed31590c86568787870067a3dc9681031831e",
+        "status": "passed"
+      }
+    ],
+    "commit": "f5d87d21c12da4e21eb391e2af4b34ee610aba7f",
+    "dirtySources": false
+  },
+  "baseline": {
+    "path": ".orbit/local/knowledge/g003-p15-kr-f5d87d21.json",
+    "hash": "b0cc889ba17be1ae8309c003ae4c6132a95a38f3f27d678f862255745cf3997c",
+    "runtime": "all-explicit",
+    "commit": "f5d87d21c12da4e21eb391e2af4b34ee610aba7f",
+    "capturedAt": "2026-12-26T12:40:28.646Z"
+  },
+  "sources": [
+    {
+      "path": "forge/app/apps/api/src/architecture-observability.ts",
+      "hash": "bccaa55df73277a1bcc57875452c013d1582d86f16a21fa56cc6e423beec672c",
+      "previousHash": "bccaa55df73277a1bcc57875452c013d1582d86f16a21fa56cc6e423beec672c",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/git/integration-gate.ts",
+      "hash": "1c60307e758d2543873fd26c4f55ea5772bd593f78e867353c3aaa9cd0b58231",
+      "previousHash": "1c60307e758d2543873fd26c4f55ea5772bd593f78e867353c3aaa9cd0b58231",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/contract.ts",
+      "hash": "72aceaef6792dd363c11a3410948408113dce67f7e1c52315638509f401bb679",
+      "previousHash": "72aceaef6792dd363c11a3410948408113dce67f7e1c52315638509f401bb679",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/domain/component-evidence.ts",
+      "hash": "33393f5c374133d942d364ae25b4640e8ab7d51cff37a8966abed9dc8de06376",
+      "previousHash": "33393f5c374133d942d364ae25b4640e8ab7d51cff37a8966abed9dc8de06376",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/domain/observability.ts",
+      "hash": "bc3c1f3e513bd96440d6e16aa9ddd8c55ee71b084de1b6c4a994b138ce781663",
+      "previousHash": "bc3c1f3e513bd96440d6e16aa9ddd8c55ee71b084de1b6c4a994b138ce781663",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+      "hash": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+      "previousHash": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/infrastructure/process-resources.ts",
+      "hash": "6133d76e7208f794dda02adb5527d917df55015b09463ed1c6efbf64ba4e64b8",
+      "previousHash": "6133d76e7208f794dda02adb5527d917df55015b09463ed1c6efbf64ba4e64b8",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/ports/observability.ts",
+      "hash": "bee003dfc64d5082e39f388dd3feda6f208c2d11b2c17bc45c4f86059b36b803",
+      "previousHash": "bee003dfc64d5082e39f388dd3feda6f208c2d11b2c17bc45c4f86059b36b803",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/runtime-resource-history.ts",
+      "hash": "1d4a803ad328d194bec97a3161dc8e37c2650a505791d3b64d9b34ccc8a57a86",
+      "previousHash": "1d4a803ad328d194bec97a3161dc8e37c2650a505791d3b64d9b34ccc8a57a86",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/integration-gate.mjs",
+      "hash": "cd8f0bfcb7b8b3c34238cf86586e505dbff2e7228621303083da26102f7c37a9",
+      "previousHash": "cd8f0bfcb7b8b3c34238cf86586e505dbff2e7228621303083da26102f7c37a9",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/regression.mjs",
+      "hash": "73a84298601a9ee6e99c55d7d51e0fd4dbfc50eaa260f5588f1bd1aec0c086cd",
+      "previousHash": "73a84298601a9ee6e99c55d7d51e0fd4dbfc50eaa260f5588f1bd1aec0c086cd",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_ADDITIONAL_PROVIDER_OBSERVATIONS_ACTIVATION.json",
+      "hash": "07631ac197b733fdcf6e9c6814140b6b792f318161dcd21d7873ec7ab745e513"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ASSISTANCE_BUDGET_EVIDENCE.json",
+      "hash": "0705d6881459ff24010f8ffcb1188feef2e1a34ebb83fc928069d40cf3627c53"
+    },
+    {
+      "path": "Data Doc/GOAL_001_BROWSER_RESOURCE_OBSERVATIONS_ACTIVATION.json",
+      "hash": "b87ecc47988a867834ade04e7ed1f6b59d2f7c35fdbc13306e2d99642e237fb2"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CARD_VALIDATION_EVIDENCE.json",
+      "hash": "e3222337755c1be33e4f20b786fee33fb7d9bd058f3e30d76a83d6ae296437db"
+    },
+    {
+      "path": "Data Doc/GOAL_001_COMPONENT_EVIDENCE.json",
+      "hash": "bf75ffd81afa2a77f83ff633cd794207b71c86370d9a9cfb4224cc3f1fd17b96"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json",
+      "hash": "ab30b9fd14de5c6a80ffd0c0cbe115c871e48ef92dc826fd221292876e4fa98c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_OPERATION_OBSERVATIONS_EVIDENCE.json",
+      "hash": "ca9cfaad8823de4409a9a12d2fb6a03d9be0c7fdcef02cb05522f5dd220dbc94"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
+      "hash": "06c0da4138da9292a3c68425429f693fe8160b8f1cdd09db6711e2bbc8bec53e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_COVERAGE_EVIDENCE.json",
+      "hash": "925add671431bb264a38f1332e1acd12ffd66ed2e5cbccb8c27da0d1bc596bbd"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_PROVIDER_COVERAGE_ACTIVATION.json",
+      "hash": "9a30e534906802904e01aec1354e3e9aab6b73f2e8d4a6f894dd575516dc9889"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_TRANSPORT_OBSERVABILITY_EVIDENCE.json",
+      "hash": "03e191f5703f13b7a03e7cf800dd344001971984c86acf087193a5be930a7743"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTERACTIVE_PLANNING_BUDGET_EVIDENCE.json",
+      "hash": "328725daadc4e11c00a4a8d82c064e007e4a58eeb07e3ff1b60150597e7a7f75"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTERACTIVE_PROVIDER_RESOURCE_ACTIVATION.json",
+      "hash": "23ddd201cac1c6722bac8a61e1ff5b13da6fb387edddbf8016fe940b3b15639f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+      "hash": "13a4438c99a13641e4361bfd847d9e2a4d4a4732f8cff7208964b83fc0a22797"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OLX_SESSION_OBSERVATIONS_ACTIVATION.json",
+      "hash": "276ee32b7fead18231725860e84d78b2c36d51c882bdd6aeed3bc4a6b2dede0c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json",
+      "hash": "fad6045a364f82e97e6440ae30bfdb0a46f32b58966b2fac1ea7d0a39ee5ad93"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_OPERATIONS_ACTIVATION.json",
+      "hash": "616e0f357e62d18cbf49e8b603ceb415ca01a24df609dcab374f384f7f6fb88d"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROVIDER_PROCESS_RESOURCE_ACTIVATION.json",
+      "hash": "b95258a2e5aa8a9e60ddf27873629847e9ba4619d544b5a3a44fa596875d32ef"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    },
+    {
+      "path": "Data Doc/GOAL_001_REGISTERED_COLLABORATION_EVIDENCE.json",
+      "hash": "2bfb40ea57409e048dc52d889f6a39998debd8813494b34279ab9ec87d1c457a"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RETRIEVAL_CACHE_OBSERVATION_EVIDENCE.json",
+      "hash": "00bff67d4b4235e3826134089ee506d65fc401108dd482675b47c4040d197db5"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_INTEGRATION_GATE_EVIDENCE.json",
+      "hash": "57ceb717cf4af6cfc13e785cc73a9af00d1431b980bce01c88818ca02da0dde9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json",
+      "hash": "c048c447b06b2a70c397f3065ab6f55658893c1ca73a50fd4bb58ab1a2728395"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
+      "hash": "5f5869b1aee152f1b3a28ec0e2f43db081335dad74441e46c3950b7907534b9f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_GATEWAY_OBSERVATIONS_ACTIVATION.json",
+      "hash": "03bed89ec999af80d5fe69d456a0ed256fbaac62fe6d14b296ef1c3984ebaba6"
+    },
+    {
+      "path": "Data Doc/GOAL_001_TELEMETRY_LAYERS_ACTIVATION.json",
+      "hash": "e2aa08af287697dcbd94d770e7da6d0d929d81d8924eacb00d08b199e3934e32"
+    },
+    {
+      "path": "Data Doc/GOAL_001_TELEMETRY_THREAD_CPU_EVIDENCE.json",
+      "hash": "d8126eb18bc8963457924240bcdaaf99d9b424c0ef0fa1fc153d1ae566b7577f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_VALIDATION_ENGINE_EVIDENCE.json",
+      "hash": "524379a680ae0c2118cfd4e9cb266c8a38f991088f20d462e0a3d84bd60c3713"
+    }
+  ],
+  "statements": [
+    "A integração compara o conteúdo preparado com os blobs verificados e exige revisão atual da entrega. Alterações na política, nos comandos, nos recibos ou nas fontes invalidam a decisão anterior.",
+    "Os resultados de regressão permanecem vinculados ao produto, ao comando e ao candidato examinados. Uma publicação posterior exige sua própria conferência."
+  ],
+  "digest": "2c98fea5c1b47014e3f27ac006bf949ea853a60a12216aa9f2fc1d59d7b1c62f"
+}

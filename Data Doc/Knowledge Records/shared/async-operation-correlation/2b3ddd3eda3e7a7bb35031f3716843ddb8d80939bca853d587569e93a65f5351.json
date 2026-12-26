@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "async-operation-correlation",
+  "revision": 5,
+  "previousDigest": "c0f13aabe4b6e3eb18a568d381b44f284ddbb94961bcab9834d35696461799c4",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-26T12:49:29.271Z",
+  "contentHash": "3d8c0cbd8ab4250d5a3f873ccb6580373f22376fbb746152db2c2515ec71c25b",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g003-p15-kr-f5d87d21-13-shared-async-operation-correlation",
+    "mode": "implementation",
+    "reviewFingerprint": "b3406464c2d1ee79811e3b330669cd33fba1b94150e8a9d50aa53848f84218f8",
+    "reviewedAt": "2026-12-26T12:43:29.389Z",
+    "reviewerHash": "c49d98c35ec1befadcc978fb36fd352032f309aefef3b6ebc75940ff025f96d8",
+    "reviewNoteHash": "3f7e4692fb11d73896b499fc6d02608f37dd6e9c3c814cb07a3a5d16e2e0694a",
+    "requirementsHash": "57b9d32d820201b404aa6e25745ba186627b7d0986c5d710257469991294c54c",
+    "acceptanceHash": "ff5ae698c437acbabc4f557c12dc222ea2c5cdcab9e239d5c195a8963eb052ba",
+    "limitationsHash": "7b3b1306bd255a13e49d39a04d0119401e671d0b7392c9cce231154ac4415fc3",
+    "checks": [
+      {
+        "id": "48bffa45-843b-4837-913b-60770f733642",
+        "evidenceHash": "66c42baa685b8f4ce3c8a7ab3bf20ddebbad6ec5c072357f1f449f0e50a9014c",
+        "executedAt": "2026-12-26T12:43:26.170Z",
+        "sourceFingerprint": "3a69898cd64a9d17cd6f7efec20f0ac868197c43984a2028b7d56b84f5fb38b0",
+        "status": "passed"
+      }
+    ],
+    "commit": "f5d87d21c12da4e21eb391e2af4b34ee610aba7f",
+    "dirtySources": false
+  },
+  "baseline": {
+    "path": ".orbit/local/knowledge/g003-p15-kr-f5d87d21.json",
+    "hash": "b0cc889ba17be1ae8309c003ae4c6132a95a38f3f27d678f862255745cf3997c",
+    "runtime": "all-explicit",
+    "commit": "f5d87d21c12da4e21eb391e2af4b34ee610aba7f",
+    "capturedAt": "2026-12-26T12:40:28.646Z"
+  },
+  "sources": [
+    {
+      "path": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_EVIDENCE.json",
+      "hash": "a3e56318f71cd34c480504ea7a3a4d992678f9a96e594da1268cfefe58bc5925",
+      "previousHash": "a3e56318f71cd34c480504ea7a3a4d992678f9a96e594da1268cfefe58bc5925",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/adapters/webhook-https.ts",
+      "hash": "aa9dd0fe56cc115dd6661847438deabf8fa087f5b696add348c6f8c68a1d3a5b",
+      "previousHash": "aa9dd0fe56cc115dd6661847438deabf8fa087f5b696add348c6f8c68a1d3a5b",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/application/webhook-delivery.ts",
+      "hash": "7f2a342890030b45f02251a8ae6b48a60b014a371e83869e087d21519f57f115",
+      "previousHash": "7f2a342890030b45f02251a8ae6b48a60b014a371e83869e087d21519f57f115",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/execution.service.ts",
+      "hash": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
+      "previousHash": "22ce3aaea213da08f751aa8d7305d0772062eaf9bdd7eb8c1ce16cedea9cfdfa",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/forge-run-service-client.ts",
+      "hash": "95ba9d964d427739ec6a172a10536f5ba17c8b68c48ab4697ecf73fc393688bf",
+      "previousHash": "95ba9d964d427739ec6a172a10536f5ba17c8b68c48ab4697ecf73fc393688bf",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/host-adapters.ts",
+      "hash": "96250fa5117a90fa79af855a967fa49e83d4f0ab537187b232dd97c69f47454e",
+      "previousHash": "96250fa5117a90fa79af855a967fa49e83d4f0ab537187b232dd97c69f47454e",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/host-operations.ts",
+      "hash": "785552de991e8a82061ae0bfbab01b8296f98de7da6b0e04760895d47a1e126a",
+      "previousHash": "785552de991e8a82061ae0bfbab01b8296f98de7da6b0e04760895d47a1e126a",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/infrastructure/webhook-store.ts",
+      "hash": "5d0e215857879ddf1b55c8ff395c817fab5531116bf074a6bfb4972d776a7f20",
+      "previousHash": "5d0e215857879ddf1b55c8ff395c817fab5531116bf074a6bfb4972d776a7f20",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/integration-observation.ts",
+      "hash": "cec5963e4acb8b3a37d55800d97024d55090c6681c3c4d8773c7f7f06004ca88",
+      "previousHash": "cec5963e4acb8b3a37d55800d97024d55090c6681c3c4d8773c7f7f06004ca88",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/ports/webhook-delivery.ts",
+      "hash": "55a1cd3f2864a69b067590352fdc895e4d240b42bbbc084bb4bd9ce2979c755e",
+      "previousHash": "55a1cd3f2864a69b067590352fdc895e4d240b42bbbc084bb4bd9ce2979c755e",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/sql/migrations/343_webhook_operation_correlation.sql",
+      "hash": "397032e6ab32589d3e6921178cd9caf06f4479042513cc2f27573bf83e5a5bc7",
+      "previousHash": "397032e6ab32589d3e6921178cd9caf06f4479042513cc2f27573bf83e5a5bc7",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/sql/migrations/344_gateway_run_correlation.sql",
+      "hash": "c71633e9f9350ecf0853670bb577d78ef9359b852331c12d0343f0d4d8926fa0",
+      "previousHash": "c71633e9f9350ecf0853670bb577d78ef9359b852331c12d0343f0d4d8926fa0",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+      "hash": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+      "previousHash": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/integration-observation-collector.ts",
+      "hash": "10026adbb4c84a55d48a3447534afe9aa5f5f65410cd44aca32088cc2635d1c3",
+      "previousHash": "10026adbb4c84a55d48a3447534afe9aa5f5f65410cd44aca32088cc2635d1c3",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/webhook-correlation.postgres.test.mjs",
+      "hash": "2169f8bf402e5de029e9726e7696bfbd98987a49b86ff4e70f22229131982782",
+      "previousHash": "2169f8bf402e5de029e9726e7696bfbd98987a49b86ff4e70f22229131982782",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [],
+  "statements": [
+    "O webhook usa o identificador da entrega e a tentativa atual. A migração 343 vincula a operação ao transporte e a prova PostgreSQL isolada rejeita confirmação antiga e duplicação de recibo.",
+    "A migração 344 registra gateway_run_id para correlacionar uma execução com várias chamadas HTTP distintas. O recibo de P08 preserva o resultado histórico de callback, painel e timeout no arquivo do V4."
+  ],
+  "digest": "2b3ddd3eda3e7a7bb35031f3716843ddb8d80939bca853d587569e93a65f5351"
+}

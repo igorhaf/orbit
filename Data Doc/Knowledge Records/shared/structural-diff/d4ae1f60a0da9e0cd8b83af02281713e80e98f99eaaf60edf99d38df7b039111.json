@@ -1,0 +1,489 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "shared",
+  "key": "structural-diff",
+  "revision": 103,
+  "previousDigest": "b664936f75e6db76b9765c9f3bb18ae60212dbe4a899d551ac2eac2292d69d8f",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-26T12:49:33.104Z",
+  "contentHash": "0d8fd343bc195df039085b02fb299d3e47596fdc89ea10afe2879654bc7d96e4",
+  "category": "engineering",
+  "delivery": {
+    "milestone": "g003-p15-kr-f5d87d21-26-shared-structural-diff",
+    "mode": "implementation",
+    "reviewFingerprint": "d724345b029bc5387db8623b7e9d344813157c7ee59ca58c7fd56bb62ca6ccb6",
+    "reviewedAt": "2026-12-26T12:48:37.174Z",
+    "reviewerHash": "c49d98c35ec1befadcc978fb36fd352032f309aefef3b6ebc75940ff025f96d8",
+    "reviewNoteHash": "11e8df20e2e8883e614a6214bac7c4831948409b34fb7b847815fcf167888f47",
+    "requirementsHash": "d34a6db64948ddecf32cb8e14c2b6bab3c80295755d1efb07a85503acbcb4321",
+    "acceptanceHash": "fbc00fe6c66c0cd83b4535d845118e99f21268a553953f3e8b8e22f6195702e1",
+    "limitationsHash": "7b3b1306bd255a13e49d39a04d0119401e671d0b7392c9cce231154ac4415fc3",
+    "checks": [
+      {
+        "id": "9d4655bc-89a8-4701-9093-ff974d38f67b",
+        "evidenceHash": "714f34894c655e499e0a237ddc4868db711786ccd8f4e8d9db8d72819c07ce6a",
+        "executedAt": "2026-12-26T12:48:19.301Z",
+        "sourceFingerprint": "87ebae2e7fa1b39cc4e1698f48a5a73187dead306f83028d6147d3a314fd6987",
+        "status": "passed"
+      }
+    ],
+    "commit": "f5d87d21c12da4e21eb391e2af4b34ee610aba7f",
+    "dirtySources": false
+  },
+  "baseline": {
+    "path": ".orbit/local/knowledge/g003-p15-kr-f5d87d21.json",
+    "hash": "b0cc889ba17be1ae8309c003ae4c6132a95a38f3f27d678f862255745cf3997c",
+    "runtime": "all-explicit",
+    "commit": "f5d87d21c12da4e21eb391e2af4b34ee610aba7f",
+    "capturedAt": "2026-12-26T12:40:28.646Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-contract.ts",
+      "hash": "1e9ae69592b548ea895688b7b473175ec7dad8077c5dcbf52f727c21068a62bc",
+      "previousHash": "1e9ae69592b548ea895688b7b473175ec7dad8077c5dcbf52f727c21068a62bc",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/local-tool-executor.ts",
+      "hash": "3ddd9057c73a7234b020abb8a3d52da3b718f2db4e14e98351f4577b79f30b97",
+      "previousHash": "3ddd9057c73a7234b020abb8a3d52da3b718f2db4e14e98351f4577b79f30b97",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/architecture-observation.mjs",
+      "hash": "a9448128548dfe462193e469adfe83433843916c4f65e65a8db4b7471b21eb42",
+      "previousHash": "a9448128548dfe462193e469adfe83433843916c4f65e65a8db4b7471b21eb42",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/catalog.mjs",
+      "hash": "f719c1ba6b935d299c0497d68df35642d7cd058e51c223392778da85f550e88f",
+      "previousHash": "f719c1ba6b935d299c0497d68df35642d7cd058e51c223392778da85f550e88f",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/consistency.mjs",
+      "hash": "6c30715af3341aae99e08ee7774ac439402cb16d36a4c508225a633bce20206d",
+      "previousHash": "6c30715af3341aae99e08ee7774ac439402cb16d36a4c508225a633bce20206d",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/dependency-cycles.mjs",
+      "hash": "e544bc13f10adaa14a1e7749665d83c81871189b607c15b83ee692fc25908a58",
+      "previousHash": "e544bc13f10adaa14a1e7749665d83c81871189b607c15b83ee692fc25908a58",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/diff-analysis.mjs",
+      "hash": "d41882a59108460b050efaa35f99e605625190943c43806003e6fdf464ba83f0",
+      "previousHash": "d41882a59108460b050efaa35f99e605625190943c43806003e6fdf464ba83f0",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/diff-module-targets.mjs",
+      "hash": "0d2b629f03e0d9df238a239bb25bb165dc2ddbbc7949147871ed7e414cceb5df",
+      "previousHash": "0d2b629f03e0d9df238a239bb25bb165dc2ddbbc7949147871ed7e414cceb5df",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/functional-catalog.mjs",
+      "hash": "5199a4db639b3e0eb8c25a8473bea1ea338dfb2d14796e264ddad5fa1a5692da",
+      "previousHash": "5199a4db639b3e0eb8c25a8473bea1ea338dfb2d14796e264ddad5fa1a5692da",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/functional-catalog.test.mjs",
+      "hash": "38135237fa4d864edbf309cf972961d682cab7a98c292c667d164e3792444e68",
+      "previousHash": "38135237fa4d864edbf309cf972961d682cab7a98c292c667d164e3792444e68",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/integration-gate.mjs",
+      "hash": "cd8f0bfcb7b8b3c34238cf86586e505dbff2e7228621303083da26102f7c37a9",
+      "previousHash": "cd8f0bfcb7b8b3c34238cf86586e505dbff2e7228621303083da26102f7c37a9",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/predicate-diff.mjs",
+      "hash": "aa62fcf07e353d821e110950a35eab706e5f056c10a83c935ef39b6a0356e383",
+      "previousHash": "aa62fcf07e353d821e110950a35eab706e5f056c10a83c935ef39b6a0356e383",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "tools/orbit/verify.mjs",
+      "hash": "0946999a745791c03e46cc9806b07293a08370e8868d53062d2ec806be2c7893",
+      "previousHash": "0946999a745791c03e46cc9806b07293a08370e8868d53062d2ec806be2c7893",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/GOAL_001_CARD_VALIDATION_EVIDENCE.json",
+      "hash": "e3222337755c1be33e4f20b786fee33fb7d9bd058f3e30d76a83d6ae296437db"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CMS_MAIL_LAYERS_ACTIVATION.json",
+      "hash": "76009f506b9202ef20d8afeb2f5aec2c479a12509166278a33cc988c9715580a"
+    },
+    {
+      "path": "Data Doc/GOAL_001_COMMAND_RESOURCE_EVIDENCE.json",
+      "hash": "660657c3d36be82e7d2a052654bd6097b210fa9ec7fd122c17898c2358373f89"
+    },
+    {
+      "path": "Data Doc/GOAL_001_COMPONENT_EVIDENCE.json",
+      "hash": "bf75ffd81afa2a77f83ff633cd794207b71c86370d9a9cfb4224cc3f1fd17b96"
+    },
+    {
+      "path": "Data Doc/GOAL_001_COMPUTED_DEPENDENCY_EVIDENCE.json",
+      "hash": "644ac3a85017857b687e1ba2cb244bc28ec04f01bf9f2943515e06473bbfc201"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONFIGURATION_BRANDING_PROMPT_ACTIVATION.json",
+      "hash": "75c81dcc282e77fe85c13defc4c4d35c51b1d694bda9a576fb4c319bfd710266"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONFIGURED_MODULE_DEPENDENCY_EVIDENCE.json",
+      "hash": "5984c2c51438f0af4ef7c5036e2aa9a41a90a3d2cc182aec4cc29e6551a3934f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_COMPACTOR_EVIDENCE.json",
+      "hash": "ab30b9fd14de5c6a80ffd0c0cbe115c871e48ef92dc826fd221292876e4fa98c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_HOST_BOUNDARIES_EVIDENCE.json",
+      "hash": "7fc925789d4d62314dbff0109e96b83e5778f3910ea1e9aa62036f39451a3972"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CONTEXT_RUNTIME_REPAIR_EVIDENCE.json",
+      "hash": "06c0da4138da9292a3c68425429f693fe8160b8f1cdd09db6711e2bbc8bec53e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_CURRENT_ARCHITECTURE_EVIDENCE.json",
+      "hash": "b5c9c5e805dcdce700b08ca476001764ea74b9fadb4e4adc37f01a5e7cdafd27"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DETERMINISTIC_MODEL_SCOPE_EVIDENCE.json",
+      "hash": "7d5acd7f67d7cb1c8363deb1f656790f92f2b27062a45c28ced694ce08c3ff8b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DIFF_BARRELS_ACTIVATION.json",
+      "hash": "d0891c5da0033d47f916f252fe28accbd00bb8f924898963878004d732d455b3"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DIFF_DEFAULT_ORIGIN_ACTIVATION.json",
+      "hash": "0bdc0eae1aa542c6a1b101bc506044226ddbbccad67ea1e483a8596ddf138fdc"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DIFF_INITIALIZATION_ACTIVATION.json",
+      "hash": "5ce6ad1e582d459de358eb23b57f55464f75e0619abc7126f47c20edeb7c5607"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DIFF_MODULE_TARGET_ACTIVATION.json",
+      "hash": "b10ba160791df1eea8d1eb5d848fbbc6409473c6849af111cc900c9420eeb71d"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DIFF_MULTI_NAMESPACE_ACTIVATION.json",
+      "hash": "1b48cc3c77b1afc2d4813e6e551dfb3bc2f14be21e681fd13973aff194c3482f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DIFF_NAMESPACE_ACTIVATION.json",
+      "hash": "7a4e72df37d132c9477ed5d53aa545053c9ddb58a645604463a0af356e650fad"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DIFF_REEXPORT_OAM_ACTIVATION.json",
+      "hash": "8676b7b92e00cd4565a3b60d334e0827f304b4268735f79f377e0ad44f27389e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DIFF_RELOCATION_ACTIVATION.json",
+      "hash": "c68d36111fba67597d27f255c0778bb4299e428931aa5524c56cbdb57ebcddae"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DIFF_SIGNATURE_BINDING_ACTIVATION.json",
+      "hash": "a4419b79e3056a2dc4d5009a1ba724f6a96339991a57dc3da863f017ef31c20d"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DISCOVERY_LAYER_RECONCILIATION_EVIDENCE.json",
+      "hash": "374d4abaa9c64925d72c1c92af4c2b9881403b15b73f656f9b0ce8470abc9684"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DISPATCH_EVIDENCE.json",
+      "hash": "cbf19eb3d8cf8e5e9911b702a765da780168236936c668a0883d3b9276844e1e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_DOMAIN_POLICY_SEPARATION_EVIDENCE.json",
+      "hash": "bf762861a68636c981e1f50936edb4ef9b02fed61840639837b037661e90c811"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ENVIRONMENT_OPERATIONS_LAYERS_ACTIVATION.json",
+      "hash": "f1ce802550316e8fd1783d95cab47af57401395df10f2fdd2b35dedac015d52d"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EXECUTION_PORTS_RECONCILIATION_EVIDENCE.json",
+      "hash": "9caf1a76dc4b08d6efc5a7d50cdad511b9e07303a0b17d1574a19a9c7ce5a430"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EXECUTION_RESOURCE_SECURITY_ACTIVATION.json",
+      "hash": "9ba2670d2e25353e62222fcdd8762c0a751092c902bc383d628cf4ef142c513b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_EXTERNAL_INTEGRATION_NOTIFICATION_LAYERS_ACTIVATION.json",
+      "hash": "c0499844482579ec335501ba16e3a01f67c16f5fbf266a7ec72ee7aee99305d4"
+    },
+    {
+      "path": "Data Doc/GOAL_001_FEATURE_SERVICE_LAYERS_ACTIVATION.json",
+      "hash": "097a4f96c72c89d15a4d3229fe6c3091e7d1d4cd1c56598c440ce1d609e1352e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_FORGE_EDITORIAL_LAYERS_ACTIVATION.json",
+      "hash": "fcf30ab346cfe4fe5baa93ab65ecc2aef2c0fdd2670883426ccd98ed4895bd7f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_FORGE_SPIDER_ACTIVATION.json",
+      "hash": "886b2c87d780f18274e467284305d73c9e5625f2ab339f8b38f1cc46c1d77024"
+    },
+    {
+      "path": "Data Doc/GOAL_001_FUNCTIONAL_RULE_IMPACT_ACTIVATION.json",
+      "hash": "efd2393eb0a7481b6ccf205a5979f0f2f5fada944ced98e477fb08d5b4cbea35"
+    },
+    {
+      "path": "Data Doc/GOAL_001_GASTRO_AGENDA_UNITS_ACTIVATION.json",
+      "hash": "25a984b51c39f5b56374a5db715003aafd945686adabc6fad4c02d515538297b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_GASTRO_CLINIC_ACTIVATION.json",
+      "hash": "6263d87a46fba6591b332cffa5ab2acd474411aec9ea137ddaf633d1cf03c277"
+    },
+    {
+      "path": "Data Doc/GOAL_001_GASTRO_FINANCE_ACTIVATION.json",
+      "hash": "d9ccf1b988d75ab8f61361550a8f99acbb01929ede3e442c414eadec0451b7df"
+    },
+    {
+      "path": "Data Doc/GOAL_001_GASTRO_INVENTORY_ACTIVATION.json",
+      "hash": "274436af937b309b56f09dd53490907a58b7b9ff88d11ff7a370d23710cd1434"
+    },
+    {
+      "path": "Data Doc/GOAL_001_GASTRO_REPORTS_ACTIVATION.json",
+      "hash": "7e4eff3488d43f0cee285d7afd24d202f556db88cce2e16d545c5d28fe8a60bb"
+    },
+    {
+      "path": "Data Doc/GOAL_001_GIT_STORE_ACTIVATION.json",
+      "hash": "63ad2e56103ad7fd1588b30f7288f157b7b0edfc048f33043a00c55592fa7da9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_HOST_AND_REVISION_BOUNDARIES_EVIDENCE.json",
+      "hash": "fe3a97c3ebe62a12142a9d89401cca14db0953e4b72fff6434745ddc79dd4bca"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_LOSS_JOURNAL_EVIDENCE.json",
+      "hash": "41413278e6221d2c472156b0ad2872a9e3810af7f166293eda43f9079933132f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_INTEGRATION_TRANSPORT_OBSERVABILITY_EVIDENCE.json",
+      "hash": "03e191f5703f13b7a03e7cf800dd344001971984c86acf087193a5be930a7743"
+    },
+    {
+      "path": "Data Doc/GOAL_001_KNOWLEDGE_ACCESS_ACTIVATION.json",
+      "hash": "41007ca677bbc2b8453d29a37917688d0ff7b7f337db5c4dd16fc5e6eecd5687"
+    },
+    {
+      "path": "Data Doc/GOAL_001_KNOWLEDGE_PORTS_EVIDENCE.json",
+      "hash": "ceca7a6cecb57774c94f132d8af137cefb8639bfe7ec52641170163ea6bbaead"
+    },
+    {
+      "path": "Data Doc/GOAL_001_KNOWLEDGE_REVIEW_PLANNER_EVIDENCE.json",
+      "hash": "0836caa114deee7212dbe34f0ac4c80232eafe74f41fd20ddc18f8ce89b5eba2"
+    },
+    {
+      "path": "Data Doc/GOAL_001_LOCAL_TOOL_EVIDENCE.json",
+      "hash": "13a4438c99a13641e4361bfd847d9e2a4d4a4732f8cff7208964b83fc0a22797"
+    },
+    {
+      "path": "Data Doc/GOAL_001_MARKETPLACE_CHAT_LAYERS_ACTIVATION.json",
+      "hash": "dc4ea87191b59aa92e179a9ed6324305ce488d04df03389f9331d5a6457ee756"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OLX_WORKER_LAYERS_ACTIVATION.json",
+      "hash": "b1513c1f0429afdf8297aa984484216b7761e761519daca64c71aed6e8d917b5"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OPERATIONAL_AGENT_LAYERS_ACTIVATION.json",
+      "hash": "a002e1c0d8a18c33143f7732f0192f1fe31a21beee26fc2a94d16b17b54bcfdc"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_EVIDENCE.json",
+      "hash": "d5f971288c7092dbe197e90e62976a7cb460d1cfc9c7f32cc4d7784bab41616e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_OPERATIONAL_KNOWLEDGE_GATE_RECEIPT.json",
+      "hash": "168186aeb49e321f3b459c43dc9e6e6c84b0cb8c58bcd03dc17e1232d2f1f9ee"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PCR_BOUNDARY_EVIDENCE.json",
+      "hash": "a65218f2f0271d605d2f64c953129429c7cd94ab4745d613fd5e5f93a57c67c3"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLANNER_LAYERS_ACTIVATION.json",
+      "hash": "5f2ba840d241fdb9c94016dd3faaf6fb85073ca119293da5a3c39f8294f2a3c6"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLANNING_MAP_ACTIVATION.json",
+      "hash": "6ba83b57d3caed13b6f80d63738c71dc6396837e741cfcd73e7d784e0a08663c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_STATE_EVIDENCE.json",
+      "hash": "fad6045a364f82e97e6440ae30bfdb0a46f32b58966b2fac1ea7d0a39ee5ad93"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PLUGIN_LIFECYCLE_VECTOR_LABEL_LAYERS_ACTIVATION.json",
+      "hash": "ca0135d8b9aa4406b98f277bf5314bf4452845e5b26f4517ad5e79ae0207c1a8"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PRODUCT_CONNECTOR_RECONCILIATION_EVIDENCE.json",
+      "hash": "1cc2bf8e4251c2ee3479809b20f0c08d960a47c6ab99c9b167ab42e59ce2f46e"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_CARD_LAYER_ACTIVATION.json",
+      "hash": "6eb7b13df78fe7e733e481517e065db9604ab28be113fa05b6a1953a15306e89"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_CONFIGURATION_EVIDENCE.json",
+      "hash": "eebd532a08983dd91e4b25900e47e43ef7de5afd1d382b9c4f61812f03cce239"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_CONTEXT_ADMISSION_EVIDENCE.json",
+      "hash": "9842237d5b7e246cf9d3826467264e54e32048cc5f16acbbe5e683521714e68b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_QUEUE_EVIDENCE.json",
+      "hash": "50ee6c4ab57092a8d2297c9b0b293ac82f5701e9e7e5b06b22fa74300b52bdba"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_RUN_STORAGE_EVIDENCE.json",
+      "hash": "77148a6497183de680bc2cb384780b3e3e360a017281ad709f9c1f751a08d3e1"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROMPT_SESSION_LAYERS_ACTIVATION.json",
+      "hash": "e81e3fed549fc7ca2c972736bc9e46630c335ae4697f6813be770360b7760b33"
+    },
+    {
+      "path": "Data Doc/GOAL_001_PROVIDER_PROCESS_RESOURCE_ACTIVATION.json",
+      "hash": "b95258a2e5aa8a9e60ddf27873629847e9ba4619d544b5a3a44fa596875d32ef"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECORD_CARDS_LAYERS_ACTIVATION.json",
+      "hash": "1efd966bd857c8ee48d42634d8c75e51831954fcf33ea23ecedc05c138a95956"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECORD_STORE_ACTIVATION.json",
+      "hash": "57d448b10d0f1dd07485e1e325c2a33775a499c5040621f065cabd65de809afd"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RECOVERY_EVIDENCE.json",
+      "hash": "a0d2bee8cb910e917138197413e3144f704c32c8845b53956a01039edbd95b51"
+    },
+    {
+      "path": "Data Doc/GOAL_001_REGISTRY_LAYER_RECONCILIATION_EVIDENCE.json",
+      "hash": "bdbccc8c2d795e4627d5a9df7eceafdd406409ec5729c0b27e263a97782133cb"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUMO_ASSISTANT_ACTIVATION.json",
+      "hash": "49dcbff3bbd4b2fca7c73d5613fc255c8fbe8dc9a935cd2e9dbff7a0c80f2fdc"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUMO_FINANCE_ACTIVATION.json",
+      "hash": "4b68fe8b6bffb41a65ccbb68c75f26d79a38d84f37534c255aef871878a8d9d8"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUMO_NUTRITION_ACTIVATION.json",
+      "hash": "479295ea9e486826d7d5c70db1a98d716151e2afb41eae5597f3cc1e2cd8c62c"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUMO_OLX_CATALOG_ACTIVATION.json",
+      "hash": "bf7499bda6bc12b88767954b7ef6875798709d42a0bb7084e6ab3e79657002f9"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_HISTORY_EVIDENCE.json",
+      "hash": "c048c447b06b2a70c397f3065ab6f55658893c1ca73a50fd4bb58ab1a2728395"
+    },
+    {
+      "path": "Data Doc/GOAL_001_RUNTIME_RESOURCE_TELEMETRY_EVIDENCE.json",
+      "hash": "5f5869b1aee152f1b3a28ec0e2f43db081335dad74441e46c3950b7907534b9f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_CONSISTENCY_BEHAVIOR_EVIDENCE.json",
+      "hash": "08887d861bbac041e4d4e46d0a12700f7b8d5f78306f15e0fdbc12b1b37c8225"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SEMANTIC_DIFF_EVIDENCE.json",
+      "hash": "80905dc4c72ee90e21d0a5e584eb4dd6df379abfa445be144bc5a1367dcfa20b"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SETTINGS_BRANDING_LAYERS_ACTIVATION.json",
+      "hash": "74106d16f61f62130dabbb91d36f230ddb9ec2dd1169c0497711481f0571777d"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SHARED_SERVICE_LAYERS_ACTIVATION.json",
+      "hash": "625ddb9afcac2fb916515c6052660786670b6a93a4c512c58c9d6fa4c1d9401f"
+    },
+    {
+      "path": "Data Doc/GOAL_001_SOCIAL_CARD_EXTENSIONS_LAYERS_ACTIVATION.json",
+      "hash": "5e363e42b8dcb9c9d5f5414dab8bd7aa6ecce073e109720cb44f87056d2078de"
+    },
+    {
+      "path": "Data Doc/GOAL_001_STAGE_BUDGET_SHARED_EVIDENCE.json",
+      "hash": "55511a9874024d056c5b046edb1b9dadc2501b17ee6ae85016109463f7cc5120"
+    },
+    {
+      "path": "Data Doc/GOAL_001_STRUCTURAL_DIFF_EVIDENCE.json",
+      "hash": "e33264f54632f726f3b0b2c599a645d06515230885a23fa036cd2040d5ac5ea8"
+    },
+    {
+      "path": "Data Doc/GOAL_001_TELEMETRY_LAYERS_ACTIVATION.json",
+      "hash": "e2aa08af287697dcbd94d770e7da6d0d929d81d8924eacb00d08b199e3934e32"
+    },
+    {
+      "path": "Data Doc/GOAL_001_TUNNEL_DELIVERY_LAYERS_ACTIVATION.json",
+      "hash": "3fe7d870aab723f0177df257a962432f3f75b4f4eb2ab0b818ae69137f2fc9f7"
+    },
+    {
+      "path": "Data Doc/GOAL_001_UI_LAYER_BOUNDARY_EVIDENCE.json",
+      "hash": "5c1cb8930d83573eb41627c357ef8480b520f31d693a017cf61e5216d42d3640"
+    },
+    {
+      "path": "Data Doc/GOAL_001_VALIDATION_ENGINE_EVIDENCE.json",
+      "hash": "524379a680ae0c2118cfd4e9cb266c8a38f991088f20d462e0a3d84bd60c3713"
+    },
+    {
+      "path": "Data Doc/GOAL_001_WHATSAPP_LAYERS_ACTIVATION.json",
+      "hash": "7b81548ab4bc47c9a5f276db0c6a1efbabc7bfd3abd31a854872fa844a4bcf16"
+    },
+    {
+      "path": "Data Doc/GOAL_001_WORKER_GUARD_ACTIVATION.json",
+      "hash": "93c5c09b303939227471595a2249876f9b8e581aec1c84a1115f7fa098fb9068"
+    },
+    {
+      "path": "Data Doc/GOAL_001_WORKSPACE_GROUP_AI_LAYERS_ACTIVATION.json",
+      "hash": "291ab05d7922e4ca9458919a522a74a38a212b0cdf42ecac2f64f48d55ad791d"
+    }
+  ],
+  "statements": [
+    "A análise estrutural cruza assinaturas, efeitos, consumidores e caminhos alterados. Comparações finitas e casos de switch só recebem prova nos domínios cobertos. Efeitos colaterais, domínios distintos ou partições excessivas exigem revisão adicional.",
+    "Um símbolo realocado permanece candidato até conferir o contrato e os vínculos. Destinos ambíguos ficam sem associação automática. Os grupos reconstruídos de P06 permanecem dependentes da origem histórica."
+  ],
+  "digest": "d4ae1f60a0da9e0cd8b83af02281713e80e98f99eaaf60edf99d38df7b039111"
+}

@@ -16,11 +16,11 @@ Passos:
 3. Executar node tools/orbit/architecture/generate-diagrams.mjs --check-projection. Conferir os oito fluxos attached_ entre os 25 grafos e repetir os ensaios de dados se a origem mudar.
 
 **Esperado:** Igualdade de fonte e manifesto em quatro produtos. As regras permanecem ligadas às declarações verificadas.
-**Observado:** A geração autenticada e a revisão de 43 referências sanaram a divergência. 70 regras vigentes e 25 fluxos na projeção.
+**Observado:** KR em dia nos cinco escopos. Das 32 chaves, 27 receberam revisão funcional e cinco já estavam vigentes. O plano oficial passou de 27 pendências em 53 grupos para zero. Os quatro catálogos mantêm 70 regras atuais. Shared conferido no corte vigente. Projeção sincronizada nos 25 fluxos.
 **Estado:** pass
 **Evidência:** Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json
 
-## 2. Verificar KR e telemetria read-only
+## 2. Conferir revisões encadeadas e seus testes por domínio
 - Modo: cli
 - Local/comando/rota: node tools/orbit/cli.mjs knowledge review-plan --all --limit 100
 - Critérios: R21
@@ -28,16 +28,48 @@ Passos:
   - Raiz do monorepo, dependências locais no lock vigente, sem navegador. Escopo de leitura e testes DEV. Não alterar sessão do usuário ou iniciar serviço.
 
 Passos:
-1. Conferir as entradas do plano de revisão por responsável no recibo. Comparar o hash do recibo P08 com o caminho de arquivo.
-2. Executar node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap e confirmar a origem dos eventos e a cobertura observada.
-3. Ler o preflight sem publicar e observar se há divergências. Registrar zero recepção como amostra insuficiente.
+1. Consultar o resumo por runtime e comparar as 27 revisões de knowledge.owners com os registros citados. Conferir o digest anterior e o hash SHA-256 de cada fonte.
+2. Comparar o SHA-256 do recibo arquivado em knowledge.archivedEvidence com a referência de P08. Validar as chaves dos produtos sem expor o conteúdo recuperado.
+3. Para repetir cada prova local, usar check.command como vetor de argumentos na pasta check.cwd da chave. Para scaffold usar o carregador TSX do Forge conforme o recibo ativo.
 
-**Esperado:** Registros funcionais e técnicos atuais, OAM com telemetria correlacionada por origem.
-**Observado:** 27 registros stale, 53 grupos de fonte, um realocado com hash preservado. Fonte Workspace indisponível no OAM. Zero de nove conexões observadas.
+**Esperado:** 32 registros atuais. Histórico encadeado por chave, com prova de fonte, contrato e escopo.
+**Observado:** KR em dia nos cinco escopos. Das 32 chaves, 27 receberam revisão funcional e cinco já estavam vigentes. O plano oficial passou de 27 pendências em 53 grupos para zero. Os quatro catálogos mantêm 70 regras atuais. O total de testes desta retomada inclui 300 casos de contrato e uma prova do adaptador do Workspace em PostgreSQL 16 descartável.
+**Estado:** pass
+**Evidência:** Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · knowledge.owners e knowledge.reconciliation
+
+## 3. Reproduzir a dependência da identidade do Workspace no adaptador nativo
+- Modo: cli
+- Local/comando/rota: ORBIT_TEST_PG16_BIN="$PG16_BIN" nice -n 14 taskset -c 0 node --test --test-concurrency=1 tools/orbit/workspace-oam-identity.postgres.test.mjs
+- Critérios: R21
+- Pré-condições:
+  - Na raiz, defina PG16_BIN para o diretório dos binários PostgreSQL 16. Use usuário local comum, dependências nativas do produto e um diretório temporário privado.
+
+Passos:
+1. Conferir a versão com "$PG16_BIN/postgres" --version e executar o comando indicado.
+2. O teste inicializa o banco descartável, carrega o esquema, consulta os cortes 342 e 346, cria um cartão sintético e uma execução e aplica a migração de identidade antes de validar os filtros.
+
+**Esperado:** Nos dois primeiros cortes, SQLSTATE 42P01 na relação de identidades. No terceiro, um evento com os dois códigos e nenhum evento no escopo vazio.
+**Observado:** Um teste PostgreSQL 16 passou sem saltos. O fixture confirmou o preenchimento retroativo dos dois códigos e a filtragem por escopo. O resultado descreve o adaptador no ambiente isolado.
+**Estado:** pass
+**Evidência:** Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · runtime.test
+
+## 4. Inspecionar a fonte operacional do Workspace
+- Modo: cli
+- Local/comando/rota: node tools/orbit/cli.mjs observability verify --hours 1 --actor-bootstrap
+- Critérios: R21
+- Pré-condições:
+  - Sessão local autorizada para monitoramento nos serviços nativos. Leitura apenas.
+
+Passos:
+1. Rodar node tools/orbit/cli.mjs preflight --runtime prod --state --live-health --format json. Conferir apenas o retorno HTTP, o catálogo e os nomes de migração em falta.
+2. Executar a leitura de uma hora, depois node tools/orbit/cli.mjs observability verify --hours 24 --actor-bootstrap. Comparar sourceStatus, observedConnections, instrumentedConnections e a hora. Preservar a ausência observada.
+
+**Esperado:** Origem nativa disponível com métricas e correlação de conexões na janela autorizada.
+**Observado:** OAM parcial. Workspace nativo indisponível em 1 h e 24 h. A janela de 24 h amostrou 20 eventos e registrou zero de nove conexões instrumentadas. A API e a web responderam HTTP 200. A inspeção local identificou 185 de 190 migrações aplicadas. Faltam 343 a 347. A consulta depende da relação criada pela 347. A reprodução isolada delimitou a falha de esquema.
 **Estado:** blocked
-**Evidência:** Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json
+**Evidência:** Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · observability e runtime
 
-## 3. Conferir evidência integrada e separação dos ramos
+## 5. Conferir evidência integrada e separação dos ramos
 - Modo: cli
 - Local/comando/rota: node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings
 - Critérios: R22
@@ -54,7 +86,7 @@ Passos:
 **Estado:** pass
 **Evidência:** Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json
 
-## 4. Conferir mapa, dashboard e arquitetura
+## 6. Conferir mapa, dashboard e arquitetura
 - Modo: fixture
 - Local/comando/rota: bash -c 'cd workspace/app && node --import tsx --test --test-concurrency=1 apps/web/plugins/environment-management/architecture-graph.spec.ts apps/web/plugins/environment-management/architecture-observability-metrics.spec.ts'
 - Critérios: R21
@@ -70,7 +102,7 @@ Passos:
 **Estado:** pass
 **Evidência:** Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json
 
-## 5. Dispensa e limite do escopo
+## 7. Dispensa e limite do escopo
 - Modo: document
 - Local/comando/rota: Data Doc/GOAL_003_CONSOLIDADO/P15_RELATORIO.md
 - Critérios: R21, R22
@@ -87,5 +119,4 @@ Passos:
 **Evidência:** Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json
 
 ## Bloqueios / como retomar
-- Os 27 registros com delta cobrem 53 grupos únicos. O inventário local classificou 52 fontes com hash diferente e uma realocada para o arquivo do V4. A cópia de P08 confere byte a byte. O registro vigente consulta o caminho antigo. Cada nova revisão exige entrega, fontes, verificação e revisão funcional por proprietário. A projeção atualizada alterou uma entrada que agora também exige revisão. — escopo R21 · referências do conhecimento versionado nos quatro produtos e no escopo compartilhado.; retomar quando Comparar as afirmações por proprietário no inventário. Registrar entregas, evidências de origem e revisões funcionais vigentes. Publicar revisões próprias pelo comando knowledge reconcile para os escopos legítimos e repetir o plano de revisão.. Evidência: Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · knowledge.owners e knowledge.plan
-- OAM em leitura de uma hora com três eventos amostrados, três métricos, zero conexões observadas em nove instrumentadas e Workspace nativo indisponível. O preflight de leitura do Workspace registrou BLOCK, divergent e NOT_VERIFIED. Saída de escopo local é a obtenção de recibo na origem operacional saudável. Sem iniciar serviços ou gerar tráfego de produto. — escopo R21 · cobertura operacional de OAM.; retomar quando Reavaliar quando a fonte nativa do Workspace responder e houver dados correlacionáveis na janela aplicável ou quando mudar o escopo dessa leitura local. A dispensa de provedor segue ativa.. Evidência: Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · observability e runtime
+- OAM parcial. Workspace nativo indisponível em 1 h e 24 h. A janela de 24 h amostrou 20 eventos e registrou zero de nove conexões instrumentadas. A API e a web responderam HTTP 200. A inspeção local identificou 185 de 190 migrações aplicadas. Faltam 343 a 347. A consulta depende da relação criada pela 347. A reprodução isolada delimitou a falha de esquema. — escopo R21 · leitura do Workspace no OAM e correlação de eventos nas nove conexões.; retomar quando Conferir o histórico de migrações no ambiente autorizado. Após a regularização por operação própria do ambiente, consultar a saúde local e repetir a leitura assinada de OAM com cobertura por origem e conexão na janela aplicável.. Evidência: Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json · runtime e observability

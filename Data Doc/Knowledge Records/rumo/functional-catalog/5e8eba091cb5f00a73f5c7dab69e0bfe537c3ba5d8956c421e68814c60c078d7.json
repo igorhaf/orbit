@@ -1,0 +1,503 @@
+{
+  "schemaVersion": 1,
+  "kind": "orbit-knowledge-reconciliation",
+  "runtime": "rumo",
+  "key": "functional-catalog",
+  "revision": 125,
+  "previousDigest": "cf9c243ac4482ef8649ffa3b910b5608956641be2475ee797fb97c362ed62c65",
+  "authority": "delivery-review-receipt",
+  "capturedAt": "2026-12-26T12:49:28.300Z",
+  "contentHash": "ed5ad22e6f017f7ed7d0382409a6578397e65f967fcd13aeceb116d71c5c4385",
+  "category": "functional",
+  "delivery": {
+    "milestone": "g003-p15-kr-f5d87d21-10-rumo-functional-catalog",
+    "mode": "implementation",
+    "reviewFingerprint": "82b96a06a382bc430ca4738a56779e9e35990a9f3bd175e5c422c01b32b781d7",
+    "reviewedAt": "2026-12-26T12:48:34.192Z",
+    "reviewerHash": "c49d98c35ec1befadcc978fb36fd352032f309aefef3b6ebc75940ff025f96d8",
+    "reviewNoteHash": "4bd9878e6447095a68a8c9221f5fea2ea158ff8dcff6cd9545a7e9ebfc1da3ac",
+    "requirementsHash": "1f7c5c8d1edd99824f7eecaf2bd63aca345fd2dde7049fb948ebeba87a874050",
+    "acceptanceHash": "001223125d9c33409ac4c0dec79c1500bc2803c5a27185878b1559b5cf141507",
+    "limitationsHash": "7b3b1306bd255a13e49d39a04d0119401e671d0b7392c9cce231154ac4415fc3",
+    "checks": [
+      {
+        "id": "b2ba2fcb-ae67-4d35-a755-cc2cce9e260d",
+        "evidenceHash": "697fc72681f4d456ff7fb2b586448d5020f36d063313a54883eafba5880a082f",
+        "executedAt": "2026-12-26T12:45:01.674Z",
+        "sourceFingerprint": "68b802656324f06ec97631b63fa8710b116fde04b78943ac2e79aaed1f21b437",
+        "status": "passed"
+      }
+    ],
+    "commit": "f5d87d21c12da4e21eb391e2af4b34ee610aba7f",
+    "dirtySources": false
+  },
+  "baseline": {
+    "path": ".orbit/local/knowledge/g003-p15-kr-f5d87d21.json",
+    "hash": "b0cc889ba17be1ae8309c003ae4c6132a95a38f3f27d678f862255745cf3997c",
+    "runtime": "all-explicit",
+    "commit": "f5d87d21c12da4e21eb391e2af4b34ee610aba7f",
+    "capturedAt": "2026-12-26T12:40:28.646Z"
+  },
+  "sources": [
+    {
+      "path": "packages/orbit-cards/src/cards-update.ts",
+      "hash": "690c7229f092103cc512db78002da65560c51915c892199de482a60957d50907",
+      "previousHash": "690c7229f092103cc512db78002da65560c51915c892199de482a60957d50907",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-cards/src/cards.plugin.ts",
+      "hash": "61f0bf9f9cbe88e65df12a1e2ccfba698cef68f3b8d0352227e28a7e741ac660",
+      "previousHash": "61f0bf9f9cbe88e65df12a1e2ccfba698cef68f3b8d0352227e28a7e741ac660",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/sql/migrations/327_ai_activity_budget_receipt.sql",
+      "hash": "6ad0e5f285f777582b96ff4ddb2b4786a6571fecb4ae2707db1f8743a5177b8f",
+      "previousHash": "6ad0e5f285f777582b96ff4ddb2b4786a6571fecb4ae2707db1f8743a5177b8f",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/sql/migrations/330_trello_sync.sql",
+      "hash": "4e98207126feab10d036c39f758acbf13572aa9dcf2deab5156d3b04b46efad4",
+      "previousHash": "4e98207126feab10d036c39f758acbf13572aa9dcf2deab5156d3b04b46efad4",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/application/knowledge-retrieval.ts",
+      "hash": "c4547090a895b2ffaf071f85b9eb8962683d9e7833bdfd1b45812ef8de306d8e",
+      "previousHash": "c4547090a895b2ffaf071f85b9eb8962683d9e7833bdfd1b45812ef8de306d8e",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/application/knowledge-vector-ranking.ts",
+      "hash": "516140b054bbc6fdb72bdd0609b5d3917ef0b19b31b7001b3cdd55fac5e5166a",
+      "previousHash": "516140b054bbc6fdb72bdd0609b5d3917ef0b19b31b7001b3cdd55fac5e5166a",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/domain/embedding-models.ts",
+      "hash": "44af25479c3a2f88a732cfdf53175c8999228edcae6e87d5767f4c4c99b95ac3",
+      "previousHash": "44af25479c3a2f88a732cfdf53175c8999228edcae6e87d5767f4c4c99b95ac3",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/discovery-review-access-host.ts",
+      "hash": "bc19eca407f45bc897f61271e3403510bf3a15a427c4abe92e79208daff8def5",
+      "previousHash": "bc19eca407f45bc897f61271e3403510bf3a15a427c4abe92e79208daff8def5",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/discovery-review-repository.ts",
+      "hash": "f2b9b72902c3bcf59dfbc55163c7d532a267c8b75b0ca99d187559b16610f82e",
+      "previousHash": "f2b9b72902c3bcf59dfbc55163c7d532a267c8b75b0ca99d187559b16610f82e",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/discovery-review-runtime.ts",
+      "hash": "f586e2d80839f5c611704286b5bba7ae6a69b6ce296de40e7cd3640323737594",
+      "previousHash": "f586e2d80839f5c611704286b5bba7ae6a69b6ce296de40e7cd3640323737594",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-host.ts",
+      "hash": "4a97f57bdf935d69c746384f9aa4a37024a52161675f93d01c96526dd9434412",
+      "previousHash": "4a97f57bdf935d69c746384f9aa4a37024a52161675f93d01c96526dd9434412",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/execution/knowledge-record-contract.js",
+      "hash": "4ee457cde4dda637fd176eb749289cb859d503d59e4b09e84cdd2f8e611114a5",
+      "previousHash": "4ee457cde4dda637fd176eb749289cb859d503d59e4b09e84cdd2f8e611114a5",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/monitoring.ts",
+      "hash": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376",
+      "previousHash": "b09d07849f2c9b54ae81f43259a02092de522a30c3fc186e0da8762cfbd94376",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/orbit-architecture-prompt.ts",
+      "hash": "8ad7f4cca94bad52c335ec3a6ec4205315c019e186da5fce2a1677ff278e3b8c",
+      "previousHash": "8ad7f4cca94bad52c335ec3a6ec4205315c019e186da5fce2a1677ff278e3b8c",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/activity-repository.ts",
+      "hash": "de75385c14bd0b1f30f2cb7ae950ce7796d2ead010a4f177461229b85dcfc14a",
+      "previousHash": "de75385c14bd0b1f30f2cb7ae950ce7796d2ead010a4f177461229b85dcfc14a",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/agent-suggestion.ts",
+      "hash": "c6f91210692b1af7d32eca6a56c6de75a39e46774432e0220c953415afbf5b8a",
+      "previousHash": "c6f91210692b1af7d32eca6a56c6de75a39e46774432e0220c953415afbf5b8a",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/ai/codex-provider.ts",
+      "hash": "24dc145e9141255f9090ba1dc415b63b4b257ee7807136fa4f387748316357a9",
+      "previousHash": "24dc145e9141255f9090ba1dc415b63b4b257ee7807136fa4f387748316357a9",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-core/src/plugins/trello/trello-sync.service.ts",
+      "hash": "3322321572a2075f63493b89fc69c596b0c9042935616245495e958bc654f3ad",
+      "previousHash": "3322321572a2075f63493b89fc69c596b0c9042935616245495e958bc654f3ad",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/infrastructure/observability-queries.ts",
+      "hash": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+      "previousHash": "44f25fa27d67809031f171a58a961e8676ce9e7dd8c9244621e0c2ba8812517f",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-observability/src/integration-observation-collector.ts",
+      "hash": "10026adbb4c84a55d48a3447534afe9aa5f5f65410cd44aca32088cc2635d1c3",
+      "previousHash": "10026adbb4c84a55d48a3447534afe9aa5f5f65410cd44aca32088cc2635d1c3",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-execution.ts",
+      "hash": "cbf7b250edad82e0cf42b3a7a6c31ed9fb08118cbb8cc48d5ff7e80f304b0125",
+      "previousHash": "cbf7b250edad82e0cf42b3a7a6c31ed9fb08118cbb8cc48d5ff7e80f304b0125",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-run-repository.ts",
+      "hash": "c3a176509590b6d89afea3554b14dd9ed5894467d1912f17531d42072d14c674",
+      "previousHash": "c3a176509590b6d89afea3554b14dd9ed5894467d1912f17531d42072d14c674",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-prompts/src/card-prompt-store.ts",
+      "hash": "efbc2e8b63ee262f603ed197d33abd01d73ed098850e7efdea9e4f0d287fd771",
+      "previousHash": "efbc2e8b63ee262f603ed197d33abd01d73ed098850e7efdea9e4f0d287fd771",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "packages/orbit-ui/src/components/product-operations-panel.tsx",
+      "hash": "ceb976a7262256b62aa01fc38599bbba13541e969bb8a67f50b03798bcbf2b11",
+      "previousHash": "ceb976a7262256b62aa01fc38599bbba13541e969bb8a67f50b03798bcbf2b11",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/alexa-orbit/alexa-orbit.plugin.ts",
+      "hash": "229d2ff495c044c15f11cd361647b5810a9cb58d3e5e21f7f90292cdf4a07d4a",
+      "previousHash": "229d2ff495c044c15f11cd361647b5810a9cb58d3e5e21f7f90292cdf4a07d4a",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/application/rumo-assistant.ts",
+      "hash": "fc7001b2d45becbe32dc3271587f622a5925983a5c84e428cce63c53f7eb04c0",
+      "previousHash": "fc7001b2d45becbe32dc3271587f622a5925983a5c84e428cce63c53f7eb04c0",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/application/rumo-nutrition.ts",
+      "hash": "1dc35d75f1fc389a31217f95ef66f44303751f37b60a910868f4cd0f9ef4675f",
+      "previousHash": "1dc35d75f1fc389a31217f95ef66f44303751f37b60a910868f4cd0f9ef4675f",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/application/rumo-olx-catalog.ts",
+      "hash": "5cc0a5ce175b13a537e531923e8690bb10893328beb4c90a651cb151745717ed",
+      "previousHash": "5cc0a5ce175b13a537e531923e8690bb10893328beb4c90a651cb151745717ed",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/domain/rumo-assistant.ts",
+      "hash": "d46c5cb3c234e2ea295f5ca061668b0e9ff9da615780aeb06552617fd5f8c88c",
+      "previousHash": "d46c5cb3c234e2ea295f5ca061668b0e9ff9da615780aeb06552617fd5f8c88c",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/domain/rumo-olx-catalog.ts",
+      "hash": "f6d3033f227f92493b1172a0a08d848a6d07dd8531239091749e7a857f57b9a2",
+      "previousHash": "f6d3033f227f92493b1172a0a08d848a6d07dd8531239091749e7a857f57b9a2",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/execution/registries.ts",
+      "hash": "4cf5dae59460da88a392723a154f704d83c06d49c3ae0dc9e42aa57d814ec47d",
+      "previousHash": "4cf5dae59460da88a392723a154f704d83c06d49c3ae0dc9e42aa57d814ec47d",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/infrastructure/rumo-assistant.ts",
+      "hash": "0fde2dbf4f1b2197a9c3597ef75f2acf6c98d7c2a49458cda2a0dcab3185ec0a",
+      "previousHash": "0fde2dbf4f1b2197a9c3597ef75f2acf6c98d7c2a49458cda2a0dcab3185ec0a",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/infrastructure/rumo-finance.ts",
+      "hash": "e02e00ee6f0d4ea8c3d7c35d52c3efc027a4e42700c54d3ff0aa3044a617f24f",
+      "previousHash": "e02e00ee6f0d4ea8c3d7c35d52c3efc027a4e42700c54d3ff0aa3044a617f24f",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/infrastructure/rumo-nutrition.ts",
+      "hash": "8d52d6a5186e44f9a869c024ab046bd61c4cc264d89f724f6730fc681c1338e6",
+      "previousHash": "8d52d6a5186e44f9a869c024ab046bd61c4cc264d89f724f6730fc681c1338e6",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/infrastructure/rumo-olx-catalog.ts",
+      "hash": "9cb7928fe20f985d6b2d32e4f66bd73a0091a71d4ee4c4b0a4c97b415efac126",
+      "previousHash": "9cb7928fe20f985d6b2d32e4f66bd73a0091a71d4ee4c4b0a4c97b415efac126",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/ai/ai.plugin.ts",
+      "hash": "fc5beaa484fabb7ad94b8ba1b5bdd31c89a5295e7fd7389b9a798cefa5acd328",
+      "previousHash": "fc5beaa484fabb7ad94b8ba1b5bdd31c89a5295e7fd7389b9a798cefa5acd328",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/board-views/board-view.plugins.ts",
+      "hash": "fd3e278547ab76c9ca08762cff5a34559cd617f3d90d48ceb00d79e02109139e",
+      "previousHash": "fd3e278547ab76c9ca08762cff5a34559cd617f3d90d48ceb00d79e02109139e",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/cards.plugin.ts",
+      "hash": "61f0bf9f9cbe88e65df12a1e2ccfba698cef68f3b8d0352227e28a7e741ac660",
+      "previousHash": "61f0bf9f9cbe88e65df12a1e2ccfba698cef68f3b8d0352227e28a7e741ac660",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/external-project-spider/definition.ts",
+      "hash": "a6634d65e0675187f6ddc5efa829b5c32ac3cfb10bfd2a098b0c33bb5f478185",
+      "previousHash": "a6634d65e0675187f6ddc5efa829b5c32ac3cfb10bfd2a098b0c33bb5f478185",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/labels/labels.plugin.ts",
+      "hash": "f6a936067f1c8ec7f31ca134c4d3126a4011e38afef9073dfd4b5725b2e93236",
+      "previousHash": "f6a936067f1c8ec7f31ca134c4d3126a4011e38afef9073dfd4b5725b2e93236",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts",
+      "hash": "ec91ec5dcb283c3814d6d63cc1b754cf835112226ef36f73fada579d26f8128a",
+      "previousHash": "ec91ec5dcb283c3814d6d63cc1b754cf835112226ef36f73fada579d26f8128a",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/notebooks.ts",
+      "hash": "728eea82c6d791773d4a556cca643ecc3814077b5211809b3dd5c6a54bae3d8d",
+      "previousHash": "728eea82c6d791773d4a556cca643ecc3814077b5211809b3dd5c6a54bae3d8d",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/process-board/process-board.plugin.ts",
+      "hash": "62888ebc28efd33b9d717b7af674df091dd50eeb8b83c1e95f004d73e4b0521c",
+      "previousHash": "62888ebc28efd33b9d717b7af674df091dd50eeb8b83c1e95f004d73e4b0521c",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/project-boards/project-boards.plugin.ts",
+      "hash": "59ccf51f1c66920afeab2b2de7c7148ade012106030c780b2e2e1c61c91d8bd3",
+      "previousHash": "59ccf51f1c66920afeab2b2de7c7148ade012106030c780b2e2e1c61c91d8bd3",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/prompts/prompts.plugin.ts",
+      "hash": "e3807546f2ad39d4418d8c75cf999fc26f7194df8f50fa0db74ecc6e6f8663f4",
+      "previousHash": "e3807546f2ad39d4418d8c75cf999fc26f7194df8f50fa0db74ecc6e6f8663f4",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/record-cards/record-cards.plugin.ts",
+      "hash": "da7c3400c7b5675c9c7fca42bcd6f02f0e3f52e4d4d5836466b53ac5143b725b",
+      "previousHash": "da7c3400c7b5675c9c7fca42bcd6f02f0e3f52e4d4d5836466b53ac5143b725b",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/records/audit.ts",
+      "hash": "74b12049c9971fddbc18d23148f14d14929b7846d3c385eae381d7e8e3b33fd5",
+      "previousHash": "74b12049c9971fddbc18d23148f14d14929b7846d3c385eae381d7e8e3b33fd5",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/records/catalog.ts",
+      "hash": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+      "previousHash": "15fc487582682a1214ea1454e01268506cb7fb9b86766cb5c4c7dca9f035737e",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-assistant.plugin.ts",
+      "hash": "ec44f059b96ea7363a111d21b4d26bf7db1cd4bf7d57fad7ff8ae75f1331cb02",
+      "previousHash": "ec44f059b96ea7363a111d21b4d26bf7db1cd4bf7d57fad7ff8ae75f1331cb02",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-cards.ts",
+      "hash": "d449e7d1a3913e2e0250553f58aaae0cf14ce4e2306838604aaffa364c2b1d3b",
+      "previousHash": "d449e7d1a3913e2e0250553f58aaae0cf14ce4e2306838604aaffa364c2b1d3b",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-finance.ts",
+      "hash": "ca3d70422ecc38cf274fe2094cad34898086d7aa04c12565bf06b0d5e1654b5b",
+      "previousHash": "ca3d70422ecc38cf274fe2094cad34898086d7aa04c12565bf06b0d5e1654b5b",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-nutrition.plugin.ts",
+      "hash": "00806f06e0164395b0ccd2f7a54adc1f8cf5df01f3aabfbe8a0369761aabadae",
+      "previousHash": "00806f06e0164395b0ccd2f7a54adc1f8cf5df01f3aabfbe8a0369761aabadae",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/ai-assistance.ts",
+      "hash": "901501a2c2863531bb0cb6b71284d7cfb76106995585084c80c91f511bbb7aaa",
+      "previousHash": "901501a2c2863531bb0cb6b71284d7cfb76106995585084c80c91f511bbb7aaa",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-resource-observation.ts",
+      "hash": "3e3dd8735aaab5fa5bfe0bebed047b48daed50ceb0067392340087a6041a49f7",
+      "previousHash": "3e3dd8735aaab5fa5bfe0bebed047b48daed50ceb0067392340087a6041a49f7",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts",
+      "hash": "e192f790d38cf3cc644bfa71acfcf05a3b4b6308aac5a60535538785ac8b4412",
+      "previousHash": "e192f790d38cf3cc644bfa71acfcf05a3b4b6308aac5a60535538785ac8b4412",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts",
+      "hash": "5be44342b659bfcf07620d482c0847c007f03b61dd4efd90bba3943a2835e23d",
+      "previousHash": "5be44342b659bfcf07620d482c0847c007f03b61dd4efd90bba3943a2835e23d",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.plugin.ts",
+      "hash": "e58edbb93bb613e2638af774330239d8e4e43466eca96b27597e224eddde00b3",
+      "previousHash": "e58edbb93bb613e2638af774330239d8e4e43466eca96b27597e224eddde00b3",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/rumo-settings.ts",
+      "hash": "ec7241cfd181983a46989e6d3307dd5f5a2418d249ff0d747b76666d75c8099e",
+      "previousHash": "ec7241cfd181983a46989e6d3307dd5f5a2418d249ff0d747b76666d75c8099e",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/settings.ts",
+      "hash": "ae1e0e54f5301d8a166d8f2ffd584ac519de20613b65b4507f8634d3080d0b54",
+      "previousHash": "ae1e0e54f5301d8a166d8f2ffd584ac519de20613b65b4507f8634d3080d0b54",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/plugins/vault/vault.plugin.ts",
+      "hash": "64929e20c66016a29afc752a4a58c26341b6a7bfa1f32cccb5c000110fc58013",
+      "previousHash": "64929e20c66016a29afc752a4a58c26341b6a7bfa1f32cccb5c000110fc58013",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/workspaces/workspace-branding.definition.ts",
+      "hash": "0c690c986ed416036f4234e013cf9081a967389ac86948530d5b1b6db0e28ea7",
+      "previousHash": "0c690c986ed416036f4234e013cf9081a967389ac86948530d5b1b6db0e28ea7",
+      "change": "unchanged",
+      "contract": false
+    },
+    {
+      "path": "products/rumo/app/apps/api/src/workspaces/workspaces.definition.ts",
+      "hash": "349d9f07c0967f1c3e569f1a522a82916b38ec585064987e6984b6db904ab659",
+      "previousHash": "349d9f07c0967f1c3e569f1a522a82916b38ec585064987e6984b6db904ab659",
+      "change": "unchanged",
+      "contract": false
+    }
+  ],
+  "context": [
+    {
+      "path": "Data Doc/Functional Catalog/rumo/catalog.json",
+      "hash": "70dd47ed5c47be308312d4e7b396814b2be79115938d7e016000360f0f58c0f9"
+    },
+    {
+      "path": "Data Doc/Functional Catalog/rumo/overview.md",
+      "hash": "3314e561189cc00d4ee3a486376a13b18fb4f35e78ae2891673f8d010c99108c"
+    },
+    {
+      "path": "Data Doc/Functional Catalog/rumo/rules.json",
+      "hash": "7f555f02e25fe337a079e29fc96f003b1d59c4531532de7dc94434f55facd551"
+    },
+    {
+      "path": "Data Doc/GOAL_001_ROUTE_POLICY_RUMO.json",
+      "hash": "e281e8035b950f53b7cad1a0f64051f25302091d21eb23d872f7b7922f9291bc"
+    },
+    {
+      "path": "Data Doc/GOAL_001_TRELLO_ROUTE_DELTA.json",
+      "hash": "6c390133c2d2199a1f055968d30571d0d44f66e32343c14c9e7e9eeadeb095e2"
+    }
+  ],
+  "statements": [
+    "O catálogo funcional de Rumo contém 37 plugins inventariados e 15 regras revisadas. A verificação local de P15 confronta as regras com os hashes do código de origem e com a projeção documental. A ativação de um plugin em um ambiente exige confirmação do respectivo produto."
+  ],
+  "digest": "5e8eba091cb5f00a73f5c7dab69e0bfe537c3ba5d8956c421e68814c60c078d7"
+}
