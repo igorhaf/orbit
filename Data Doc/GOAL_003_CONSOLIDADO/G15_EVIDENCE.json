@@ -1,0 +1,136 @@
+{
+  "goal": "G15",
+  "baseline": "9d3254e6924eb43ecbde0c247f083010686d8cbc",
+  "inputs": {
+    "tools/orbit/historical-context.mjs": "40e30dbfa2910f0c11c2606cdd4e339c69e10df1915247a0a43c89f7da392e92",
+    "tools/orbit/historical-context.sql": "1610456c62a24a0942b3f195e639667f4df89ceb943e9b4fa40539049131f605",
+    "tools/orbit/historical-context.test.mjs": "d0caf2e697c2953f330addb86a552b288b1a260cf65074f57fc27d0d749aad91",
+    "tools/orbit/ucs-ledger.mjs": "e58cc0dc55114d27f77e709375bbe4cab0bd30de330d25eeef1150d567446700",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json": "9d4562307d57b3089346ba9c7478a338b776f52549234fa95b037dbe20ec1de8",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json": "c006a164b9f533e1573adaa798a2986043e38b01ad37a631c07c9368c6428921",
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json": "6cf70f90f8d65250431d327c5e99c581e4ba16413a1c7d2552f325f9d3399ba0",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
+    "goals/GOAL_003_15_contexto_opcional_hce_e_ciclo_de_autoridade_do_conhecimento.md": "1783281abaf70a45cacb986ad2e611b8a031432a83ec1126ed97930b0691280d",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "GOAL_003_PRINCIPAL.md": "fd6ac19c676c4971bc57d3cc77be55bf7b2a3ffc705223934b48ee81725aa436",
+    "AGENTS.md": "535c2cfced3d87a42f6ad45cb932809de876f0f1befc01e1951a8392039f1bcd"
+  },
+  "input_fingerprint": "4c81bad926a8cbffdc5e85da6a7377b329aea4ff47d3391cce1d9943dbb57f35",
+  "impact": "58759b906cd574fc5fab23ae0c9f86f371e07e94329edcc2addce7177d684a23",
+  "check": {
+    "command": "node --test --test-concurrency=1 tools/orbit/{historical-context,ucs.postgres}.test.mjs",
+    "passed": 5,
+    "failed": 0,
+    "measurement": "wall=6.77 rss_kb=120584",
+    "sha256": "4686a3eeba9dc9299c98d88aa292ac981f0e1c0c8a0a2c0542947753b9289031",
+    "diagnostics": [
+      {
+        "mode": "historical",
+        "selectiveInvalidations": 2,
+        "independentPreserved": true,
+        "dryRunWrites": 0,
+        "replayedBackfill": true,
+        "current": 6,
+        "historical": 5,
+        "revocation": true,
+        "sourcePreserved": true,
+        "tags": "4"
+      },
+      {
+        "revision": 3,
+        "from": 1,
+        "retained": 3,
+        "cas": true
+      }
+    ]
+  },
+  "verification": [
+    {
+      "mode": "cli",
+      "title": "T02 · Operação com contexto desligado",
+      "location": "node --test --test-concurrency=1 tools/orbit/historical-context.test.mjs",
+      "preconditions": [
+        "Checkout DEV, Git, Node 22 e dependências locais do Forge.",
+        "Definir ORBIT_TEST_PG16_BIN para o diretório contendo initdb, pg_ctl e postgres do PostgreSQL 16 de ensaio. O teste cria banco e Git privados e descartáveis."
+      ],
+      "steps": [
+        "Executar o comando a partir da raiz.",
+        "Conferir no primeiro teste o INSERT no inventário, a ausência das tabelas da capacidade e o Git vazio antes da ativação."
+      ],
+      "expected": "Operação com contexto desligado",
+      "observed": "O PostgreSQL aceitou a operação e o Git ficou sem projeção. A execução integral de um produto sem IA permanece pendente.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G15_EVIDENCE.json",
+      "criteria": [
+        "T02"
+      ]
+    },
+    {
+      "mode": "cli",
+      "title": "T13 · Restaurar conteúdo com histórico e impacto",
+      "location": "node --test --test-concurrency=1 tools/orbit/historical-context.test.mjs",
+      "preconditions": [
+        "Checkout DEV, Git, Node 22 e dependências locais do Forge.",
+        "Definir ORBIT_TEST_PG16_BIN para o diretório contendo initdb, pg_ctl e postgres do PostgreSQL 16 de ensaio. O teste cria banco e Git privados e descartáveis."
+      ],
+      "steps": [
+        "Executar o comando a partir da raiz.",
+        "No segundo teste, conferir a prévia de dependência contextual, o novo número da revisão e a recusa por revisão concorrente."
+      ],
+      "expected": "Restaurar conteúdo com histórico e impacto",
+      "observed": "Restaurou o título da revisão 1 na revisão 3. As três revisões foram preservadas. O grafo marcou atualização de contexto dependente e a repetição obsoleta foi recusada.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G15_EVIDENCE.json",
+      "criteria": [
+        "T13"
+      ]
+    },
+    {
+      "mode": "cli",
+      "title": "T17 · Ativar posteriormente e repetir o backfill",
+      "location": "node --test --test-concurrency=1 tools/orbit/historical-context.test.mjs",
+      "preconditions": [
+        "Checkout DEV, Git, Node 22 e dependências locais do Forge.",
+        "Definir ORBIT_TEST_PG16_BIN para o diretório contendo initdb, pg_ctl e postgres do PostgreSQL 16 de ensaio. O teste cria banco e Git privados e descartáveis."
+      ],
+      "steps": [
+        "Executar o comando a partir da raiz.",
+        "No primeiro teste, comparar o digest da prévia ao recibo, confirmar replay e verificar a recusa de uma entidade fora da seleção."
+      ],
+      "expected": "Ativar posteriormente e repetir o backfill",
+      "observed": "Dry-run sem escrita. Projeção autorizada com replay idempotente. Campo privado e dados operacionais permaneceram no PostgreSQL.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G15_EVIDENCE.json",
+      "criteria": [
+        "T17"
+      ]
+    },
+    {
+      "mode": "cli",
+      "title": "T19 · Invalidar dependências e recuperar manifesto histórico",
+      "location": "node --test --test-concurrency=1 tools/orbit/historical-context.test.mjs",
+      "preconditions": [
+        "Checkout DEV, Git, Node 22 e dependências locais do Forge.",
+        "Definir ORBIT_TEST_PG16_BIN para o diretório contendo initdb, pg_ctl e postgres do PostgreSQL 16 de ensaio. O teste cria banco e Git privados e descartáveis."
+      ],
+      "steps": [
+        "Executar o comando a partir da raiz.",
+        "No primeiro teste, conferir selectiveInvalidations, historical, current, independentPreserved e revocation no diagnóstico."
+      ],
+      "expected": "Invalidar dependências e recuperar manifesto histórico",
+      "observed": "Duas derivações invalidadas. Registro independente preservado. O valor vigente passou a 6 e o manifesto histórico recuperou 5. Desativação e revogação bloquearam replay.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G15_EVIDENCE.json",
+      "criteria": [
+        "T19"
+      ]
+    }
+  ],
+  "limits": [
+    "O T02 exige prova em um produto completo com a capacidade desativada. O laboratório provou apenas PostgreSQL operacional e zero projeções antes do opt-in.",
+    "O adaptador está disponível para composição pelo host. Faltam montagem operacional, status visual, interface de restauração, consulta por Card, execução ou referências de release e aplicação da retenção nos destinos. A restauração de conteúdo foi provada em fixture com grafo e controle monotônico.",
+    "A recuperação histórica parte do hash do manifesto efetivamente entregue. O adaptador não opera rollback de código ou release. As rotas atuais precisam adotar as guardas de leitura/publicação e o port de edição deve gravar o recibo e a revisão juntos.",
+    "P06/R10 segue parcial. A prova de P03 com provedor real permanece pendente. Nenhum provedor foi acionado nesta etapa."
+  ]
+}

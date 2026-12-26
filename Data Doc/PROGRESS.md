@@ -2780,3 +2780,8 @@ T12 e T16 passaram em DEV isolado pela Orbit CLI. A fixture usou o PostgreSQL de
 ## G14 · Comparador de JSON parcial
 
 O histórico autenticado de cartões tem comparação lado a lado de revisões. Passaram os testes locais de árvore e renderização React. A validação visual interativa segue pendente por restrição de navegador no host. A conexão com EVR e demais fontes depende da integração do host. P06/R10 segue parcial. [Relatório](GOAL_003_CONSOLIDADO/G14_RELATORIO.md) · [Checkpoint](GOAL_003_CONSOLIDADO/G14_CHECKPOINT.json) · [Roteiro](GOAL_003_CONSOLIDADO/G14_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G14_EVIDENCE.json)
+
+
+## G15 · Contexto opcional e HCE parcial
+
+O laboratório verificou ativação tardia, backfill idempotente, invalidação seletiva, replay e restauração de conteúdo de Card. T02 integral e a montagem no produto continuam pendentes. [Relatório](GOAL_003_CONSOLIDADO/G15_RELATORIO.md) · [Checkpoint](GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json) · [Roteiro](GOAL_003_CONSOLIDADO/G15_COMO_TESTAR.md).

@@ -165,7 +165,7 @@ export async function drainOne(pool,projections,authorize) {
     validateEnvelope(event.body);
     if(event.body.approval!=='approved')return update(client,event,'operational',0);
     const current=Date.now();
-    if(!event.body.visibility.consumers.includes('OKE') || authorize(event.body,'project')!==true || current<Date.parse(event.body.observedAt) ||
+    if(!event.body.visibility.consumers.includes('OKE') || await authorize(event.body,'project')!==true || current<Date.parse(event.body.observedAt) ||
         current>=Date.parse(event.body.expiresAt))return update(client,event,'manual',event.attempts,'AUTHORITY');
     const prior={...event};
     await client.query('SAVEPOINT projection');
