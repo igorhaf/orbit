@@ -1,0 +1,125 @@
+{
+  "goal": "G16",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "Medium",
+  "speed": "Standard",
+  "revision": "goal003-consolidado-1",
+  "contract_sha256": "5ee53b6d9e678ff21de62322f40a0cfb3b35b34fa72d056ab5304fc3c661674b",
+  "status": "validado",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "ffb636183e652152f84e8d892791f047019cc4e9",
+      "environment": "DEV isolado"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G16_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "T27",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "O registro externo preservou uma única linha. O executor original teve o circuito aberto. Dois handoffs foram aceitos por receptores verificados; a tentativa 3 esgotou o orçamento e pediu intervenção.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G16_EVIDENCE.json"
+    },
+    {
+      "id": "T36",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "O ensaio concluiu com as três classes de evidência, confirmação da baseline sucessora e uma referência reutilizada na demanda seguinte. O outbox confirmou o registro no UCS e as projeções Atlas, Portal e OKE.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G16_EVIDENCE.json"
+    }
+  ],
+  "files": [
+    "tools/orbit/execution-checkpoint.mjs",
+    "tools/orbit/execution-checkpoint.sql",
+    "tools/orbit/execution-checkpoint.test.mjs",
+    "tools/orbit/evolution-laboratory.mjs",
+    "tools/orbit/evolution.test.mjs",
+    "tools/orbit/execution-tree-diff.mjs",
+    "tools/orbit/diff-analysis.mjs",
+    "tools/orbit/cards-json.mjs",
+    "docs/acceleration/ucs.md",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_RELATORIO.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json"
+  ],
+  "blockers": [],
+  "next": "G17",
+  "input_fingerprint": "2b9dda278d1ea568e122f86c0c68e788893190d6c5f82bf8e0a78abd98e12612",
+  "reused_from": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json"
+  ],
+  "verification": [
+    {
+      "mode": "cli",
+      "title": "T27 · Recuperar uma execução interrompida",
+      "location": "node --test tools/orbit/execution-checkpoint.test.mjs",
+      "preconditions": [
+        "Checkout DEV autorizado, Git, Node 22 e dependências locais do Forge.",
+        "Definir ORBIT_TEST_PG16_BIN para o diretório com initdb, pg_ctl e postgres da versão 16. Executar os testes em série. O ensaio inicia banco e Git temporários."
+      ],
+      "steps": [
+        "Acompanhar o limite inicial e a falha transitória no teste de handoff. Conferir as recusas de transferência e de retomada sem verificação.",
+        "Conferir effects=1, attempt=3, budget=0 e phase=intervention no diagnóstico. A resposta perdida foi recuperada da origem e o efeito confirmado foi reutilizado."
+      ],
+      "expected": "O processo receptor consulta o efeito incerto e confirma o recibo sem duplicação. O orçamento limita transferências.",
+      "observed": "O registro externo preservou uma única linha. O executor original teve o circuito aberto. Dois handoffs foram aceitos por receptores verificados; a tentativa 3 esgotou o orçamento e pediu intervenção.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G16_EVIDENCE.json",
+      "criteria": [
+        "T27"
+      ]
+    },
+    {
+      "mode": "cli",
+      "title": "T36 · Conferir Card, candidato e próxima baseline",
+      "location": "node --test tools/orbit/evolution.test.mjs",
+      "preconditions": [
+        "Checkout DEV autorizado, Git, Node 22 e dependências locais do Forge.",
+        "Definir ORBIT_TEST_PG16_BIN para o diretório com initdb, pg_ctl e postgres da versão 16. Executar os testes em série. O ensaio inicia banco e Git temporários."
+      ],
+      "steps": [
+        "Localizar o caso de ciclo DEV e a linha de diagnóstico com execution e tests=T36. Conferir os estados no bloco receipts.",
+        "Comparar a evidência das três classes, o candidato, o digest do artefato, a réplica e a baseline posterior.",
+        "Conferir nextCard e reusedContext no diagnóstico. A execução seguinte usa a mesma referência autorizada."
+      ],
+      "expected": "A execução só fecha com as provas do candidato e observação da próxima baseline. A demanda seguinte reaproveita evidência autorizada.",
+      "observed": "O ensaio concluiu com as três classes de evidência, confirmação da baseline sucessora e uma referência reutilizada na demanda seguinte. O outbox confirmou o registro no UCS e as projeções Atlas, Portal e OKE.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G16_EVIDENCE.json",
+      "criteria": [
+        "T36"
+      ]
+    }
+  ],
+  "branch_release": {
+    "branch": "feature/G16",
+    "base": "ffb636183e652152f84e8d892791f047019cc4e9",
+    "release": null,
+    "note": "Candidato DEV. O commit que contém este checkpoint identifica a publicação."
+  }
+}

@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import {canonical,digest,envelope,validateEnvelope} from './ucs-contract.mjs';
 import {git as runGit,hash,cardCommitMessage} from './generation-baseline.mjs';
 import {recordChange} from './ucs-ledger.mjs';
-import {executionTreeDiff} from './diff-analysis.mjs';
+import {executionTreeDiff} from './execution-tree-diff.mjs';
 
 export const cardsJsonDDL=readFileSync(new URL('./cards-json.sql',import.meta.url),'utf8');
 const sha=/^[0-9a-f]{64}$/;

@@ -143,6 +143,11 @@ test('T03 T04 T06 | actual DEV cycle and stable supervisor recovery', {
   const report=await execute('evolution',['demo'],{root:process.cwd()});
   const {candidate,baseline,development,workspace,conflicts,failures,recovery,history,homolog,replica,evidence,next}=report;
   assert.equal(report.environment,'laboratory');
+  assert.equal(report.execution.phase,'completed');
+  assert.equal(report.execution.acceptance.length,3);
+  assert.equal(report.execution.reusedContext,1);
+  assert.notEqual(report.execution.nextCard,workspace.cardId);
+  assert.equal(report.execution.receipts.completed,next.manifest);
   assert.equal(report.operationalAuthority,false);
   assert.equal(report.promotionAuthorized,false);
   assert.equal(workspace.status,'reconciled');
@@ -206,7 +211,7 @@ test('T03 T04 T06 | actual DEV cycle and stable supervisor recovery', {
   assert.equal(history.at(-2).type,'healthy');
   assert.equal(history.at(-2).digest,replica.digest);
   assert.equal(report.evidence.inputs.reconciliation.at(-1),history.at(-1).digest);
-  t.diagnostic(JSON.stringify({tests:['T05','T40','T43','T44','T45','T46','T47','T48'],
+  t.diagnostic(JSON.stringify({execution:report.execution,tests:['T36','T05','T40','T43','T44','T45','T46','T47','T48'],
     candidate:candidate.commit,manifest:candidate.manifest,
     baseline:baseline.manifest,baselineAfter:next.manifest,clean:next.idle,development:next.previous,
     eligible:next.eligible,homolog:homolog.artifact,replica:replica.artifact,refused:report.refused,

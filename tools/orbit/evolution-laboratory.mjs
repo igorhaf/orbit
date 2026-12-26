@@ -7,15 +7,16 @@ import {registry} from './architecture/registry.mjs';
 import {topology} from './topology.mjs';
 import {loadWorkspaceConfig} from './workspace-config.mjs';
 import {install} from './ucs-fixture.mjs';
-import {exampleMetadata} from './ucs-examples.mjs';
+import {contextScope,exampleMetadata} from './ucs-examples.mjs';
 import {fromCardRevision,envelope} from './ucs-contract.mjs';
-import {recordChange,drainOne,reconcileEvent} from './ucs-ledger.mjs';
+import {recordChange,drainOne,reconcileEvent,deliverFromLedger} from './ucs-ledger.mjs';
 import {seedEngineeringFixture,qualifyDevelopment,workspaceDemand,isolateDependencies} from './evolution-engineering.mjs';
 import {git,head,requireState,hash,fingerprint,sourceComposition,resolveBaseline,createVersionManifest,verifyProof} from './generation-baseline.mjs';
 import {persist,syncDevelopment,journal,checkoutAt,readState} from './generation-store.mjs';
 import {laboratoryGate} from './reconciliation-laboratory.mjs';
 import {composeCandidate,publishCandidate,admission,transitionManager} from './generation-release.mjs';
 import {buildFixture,checkArtifact,isolatedAdapter} from './evolution-runtime.mjs';
+import {executionCheckpoints,executionCheckpointDDL} from './execution-checkpoint.mjs';
 
 const orbit=resolve(import.meta.dirname,'../..');
 
@@ -186,6 +187,30 @@ async function run(home,fixture){
   const work=checkoutAt(repo,join(home,'development'),baseline.baseline);
   const tools=isolateDependencies(work,loadWorkspaceConfig(work));
   const trusted=readState(join(home,'request.json'));
+  await fixture.pool.query(executionCheckpointDDL);
+  const {executionId}=trusted.demand;
+  const verifiedEvidence=new Set();
+  const checkpoint=executionCheckpoints({pool:fixture.pool,scope:contextScope,
+    authorize:({context})=>context.executionId===executionId,
+    verifyEvidence:entry=>verifiedEvidence.has(fingerprint(entry))});
+  const contract=fingerprint({revisionHash:trusted.revisionHash,protocol:'EBC/1'});
+  const cardPin={id:workspace.cardId,version:workspace.revision,hash:workspace.document};
+  const host={scope:contextScope,consumer:'CC',actorId:'reviewer',product:'prod',
+    aclVersion:'generation-laboratory/1',required:[cardPin.id],maxBytes:32000,
+    authorize:body=>body.hash===cardPin.hash};
+  let stage=await checkpoint.register({executionId,cardId:workspace.cardId,revision:workspace.revision,
+    baseline:baseline.baseline,worktree:fingerprint(work),contract,objective:trusted.revisionHash,
+    criteria:['T36'],policy:fingerprint(host.aclVersion),agent:'fixture-author',budget:1});
+  stage=await checkpoint.lease(executionId,stage.sequence,'laboratory',300000);
+  const advance=async(phase,receipt,metadata={})=>{
+    stage=await checkpoint.transition(executionId,stage.sequence,'laboratory',phase,{receipt,...metadata});
+  };
+  await advance('preparing',baseline.manifest);
+  const delivery=await deliverFromLedger(fixture.pool,[cardPin],host,fixture.projections);
+  await advance('context-resolved',delivery.manifestHash);
+  await advance('routed',fingerprint({adapter:'local-validation'}));
+  await advance('queued',workspace.key);
+  await advance('running',trusted.revisionHash);
   const result=await qualifyDevelopment(work,request,(gate,context)=>
     trusted.revisionHash===context.revisionHash && gate.candidate.head===baseline.baseline && trusted.demand.cardId===workspace.cardId);
   const candidate=checkoutAt(repo,join(home,'candidate'),result.commit);
@@ -200,6 +225,17 @@ async function run(home,fixture){
     request,service:exercise,artifact,home});
   const approved=reconciliation.reconcile(draft);
   const manifest=createVersionManifest({...draft.payload,reconciliation:approved});
+  const candidateEvidence={artifact:draft.payload.artifact,composition:draft.payload.composition.hash,
+    code:result.commit,diff:hash(git(candidate,'diff','--binary',baseline.baseline,result.commit))};
+  await advance('validating',fingerprint(result.checks),{candidate:candidateEvidence});
+  requireState(result.gate.decision==='approved' && result.checks.length>0 && exercise.every(probe=>probe.ok) &&
+    approved.body.payload.matrix.length>0,'candidate-evidence-incomplete');
+  const receipts={implementation:fingerprint(result.gate),functional:fingerprint(exercise),
+    compatibility:approved.body.manifestSha256};
+  const entries=Object.entries(receipts).map(([kind,evidence])=>({criterion:'T36',kind,...candidateEvidence,contract,
+    evidence,test:fingerprint({kind,checks:result.checks}),result:'pass'}));
+  for(const entry of entries)verifiedEvidence.add(fingerprint(entry));
+  await advance('reconciling',manifest.manifestSha256,{entries});
   publishCandidate(repo,home,manifest,artifact);
   const service=exercise;
   requireState(service.every(host=>host.ok),'invalid-candidate-readiness');
@@ -289,8 +325,21 @@ async function run(home,fixture){
   requireState(head(successor.root)===result.commit && head(dev.prepared.root)===initial,'successor-drift');
   const pending={revision:next.baseline,conflicts:drift.conflicts,origin:dev.prepared.subject};
   persist(join(home,'reconciliation.json'),pending,{immutable:true});
+  const nextDemand=workspaceDemand(successor.root);
+  const following=await registerDemand(fixture,nextDemand);
+  const followingPin={id:following.cardId,version:following.revision,hash:following.document};
+  const nextContext=await deliverFromLedger(fixture.pool,[cardPin,followingPin],{...host,
+    required:[cardPin.id,followingPin.id],authorize:body=>[cardPin.hash,followingPin.hash].includes(body.hash),
+    previous:delivery.manifest.entries.map(entry=>({...entry,policy:delivery.manifest.policy}))},fixture.projections);
+  const reused=nextContext.manifest.entries.filter(entry=>entry.reason==='already-delivered').length;
+  requireState(reused===1,'approved-context-not-reused');
+  verifiedEvidence.add(fingerprint({kind:'effective-state',receipt:next.manifest,candidate:candidateEvidence}));
+  await advance('completed',next.manifest);
   return {ok:true,operation:'isolated-generation-rehearsal',environment:'laboratory',operationalAuthority:false,
-    promotionAuthorized:false,workspace,baseline,observed,development:{targets:dev.preview.observations,action:dev.prepared.action,
+    promotionAuthorized:false,workspace,baseline,observed,
+    execution:{phase:stage.phase,sequence:stage.sequence,attempt:stage.attempt,receipts:stage.receipts,
+      acceptance:stage.acceptance,reusedContext:reused,delivery:delivery.manifestHash,
+      nextCard:following.cardId,nextContext:nextContext.manifestHash},development:{targets:dev.preview.observations,action:dev.prepared.action,
       origin:dev.prepared.subject,replay:true,tools},conflicts,
     candidate:{commit:result.commit,tree:result.tree,version:result.version,files:result.files,tag:manifest.payload.tag,
       artifact:manifest.payload.artifact,manifest:manifest.manifestSha256,checks:result.checks,context:result.context,service,

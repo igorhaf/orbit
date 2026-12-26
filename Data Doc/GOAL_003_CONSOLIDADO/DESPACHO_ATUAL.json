@@ -1,19 +1,19 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "G16",
-  "title": "ESM, handoff e conclusão baseada em evidências",
-  "file": "goals/GOAL_003_16_esm_handoff_e_conclusao_baseada_em_evidencias.md",
+  "goal": "G17",
+  "title": "Agentes, instâncias, memória e ARP",
+  "file": "goals/GOAL_003_17_agentes_instancias_memoria_e_arp.md",
   "model": "GPT-6.2 Sol",
   "model_id": "gpt-6.2-sol",
   "effort": "Medium",
   "speed": "Standard",
-  "contract_sha256": "5ee53b6d9e678ff21de62322f40a0cfb3b35b34fa72d056ab5304fc3c661674b",
+  "contract_sha256": "7303f94b24c1c4c2ce121ed42602ff319a628fbfc3aa1345b10cb473be37cc1b",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "3da79d98932e226e80abe10948aa0b0e641948f58f3968b5c151870856b2b17b",
+  "checkpoint_set_sha256": "8cbd8240de847816e5c768d220781c9dbec55052b08bc475874c133328cecfa3",
   "checkpoint_before": null,
-  "completed_goal": "G15",
+  "completed_goal": "G16",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
-  "ticket": "3843e7eb9e0df51eb54da099f6af4188977e58fb38cdb2009027e97fef76f414"
+  "ticket": "e18e7fd968bb50bb96579e827d6e761296d49ed4a1d98555310b973d4566c471"
 }

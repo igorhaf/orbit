@@ -1,0 +1,340 @@
+{
+  "goal": "G16",
+  "baseline": "ffb636183e652152f84e8d892791f047019cc4e9",
+  "inputs": {
+    "tools/orbit/execution-checkpoint.mjs": "a336ebfad00ee4f8008ccf3c8facb2d8458f7b679ecc485ab85c2a556c53f055",
+    "tools/orbit/execution-checkpoint.sql": "4c5d964e506bb52070ee6a8aa25bf01c356019a481037de34f976f678784293e",
+    "tools/orbit/execution-checkpoint.test.mjs": "6cfde21900a7515ccc86cc621b91893c5f4cc82edadc6509b147a3f85462de35",
+    "tools/orbit/evolution-laboratory.mjs": "bca0717042a0ed6c08530ba2df1a8e3d306c5dbb311f3d91a8b75d66efd5c06b",
+    "tools/orbit/evolution.test.mjs": "fafe58c543eb0b2f7c0d87c1e81ae8f2ea7574b83db92f15153332e019993196",
+    "tools/orbit/execution-tree-diff.mjs": "fe44286bf16d84edc4f16999bf52ce164632c179c452c71836c00317df38b39e",
+    "tools/orbit/diff-analysis.mjs": "d41882a59108460b050efaa35f99e605625190943c43806003e6fdf464ba83f0",
+    "tools/orbit/cards-json.mjs": "00a8edc58e1270d7de213225b5d25414031b0761dde34da9c4e63ff8e4d4d116",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json": "9d4562307d57b3089346ba9c7478a338b776f52549234fa95b037dbe20ec1de8",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json": "a400fb55d50e12bc940d3922c0fc11819af3695a83816e4f6bd724f30b633885",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json": "c006a164b9f533e1573adaa798a2986043e38b01ad37a631c07c9368c6428921",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_CHECKPOINT.json": "4a0aa537546fddf6977000a6bdc294a9acceac920278d36258f0906a80e4acc2",
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json": "6cf70f90f8d65250431d327c5e99c581e4ba16413a1c7d2552f325f9d3399ba0",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json": "50250792e301f2de2c2466e31232bd4164850ab44f6d374024e4cfc39bc7a113",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
+    "goals/GOAL_003_16_esm_handoff_e_conclusao_baseada_em_evidencias.md": "5ee53b6d9e678ff21de62322f40a0cfb3b35b34fa72d056ab5304fc3c661674b",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "GOAL_003_PRINCIPAL.md": "fd6ac19c676c4971bc57d3cc77be55bf7b2a3ffc705223934b48ee81725aa436",
+    "AGENTS.md": "535c2cfced3d87a42f6ad45cb932809de876f0f1befc01e1951a8392039f1bcd"
+  },
+  "input_fingerprint": "2b9dda278d1ea568e122f86c0c68e788893190d6c5f82bf8e0a78abd98e12612",
+  "impact": "b2ac2d6b10b10a752dfe064c93084438e63be79c66745a2a5f00fadbdfd2a698",
+  "checks": [
+    {
+      "command": "node --test --test-concurrency=1 tools/orbit/{execution-checkpoint,evolution}.test.mjs",
+      "passed": 8,
+      "failed": 0,
+      "measurement": "wall=52.66 rss_kb=379644",
+      "stdout_sha256": "8260b724e9bf4cf7f0adea298e8b33144b1530a2e7df2654f8ed12606c52a035"
+    },
+    {
+      "command": "node --test tools/orbit/cards-json.test.mjs",
+      "result": "pass",
+      "stdout_sha256": "ee4c86a1bdd264b431b214b77213e1f3f755bf41b7e1de2315a993f563e37516",
+      "scope": "caso 1 do ensaio anterior com a extração final do comparador de árvore"
+    }
+  ],
+  "handoff": {
+    "effects": 1,
+    "phase": "intervention",
+    "attempt": 3,
+    "budget": 0,
+    "reloaded": true,
+    "events": 16
+  },
+  "cycle": {
+    "execution": {
+      "phase": "completed",
+      "sequence": 10,
+      "attempt": 1,
+      "receipts": {
+        "queued": "322defcce3088aec6de11d717e1deae93a3396dedacb0bb3140df899845c1f79",
+        "routed": "eeb6df6e3a3e2206d2a31421eeaffb60523d822536ac84f6185ef8de7df23f57",
+        "running": "a72ba94b8f6c92cb30ebd6e1a10f9e2265d7e5872fd91643a2a7e7c630ec33db",
+        "preparing": "514b5024630c196c3184f542c7e16060ab26642593b7643632a16fdba301b08a",
+        "validating": "2f6e3373f3d8ac40a8651042b1e1f8703e41ed2668567db723a6ff4a967a8ed9",
+        "reconciling": "6e80173a18a674476bed764b1926f9a0385f715a1ddae855662b84deeeb256fe",
+        "context-resolved": "e35134807716346f9b4b4de94af5f2c4b26e3bf31f202929976a07eeb90fa12f",
+        "completed": "9d37af32c99b2d2b571160c091124d9f9f74c533f76929ffbbbf5e957d3e1fb2"
+      },
+      "acceptance": [
+        {
+          "code": "43e7d66907f66449472169167040a6fa5b40fd11",
+          "diff": "b19f70c1a0fd6dec3af75e3d6840ae9cd52b79ab7a1ad462d06d566a6538075c",
+          "kind": "implementation",
+          "test": "4f08cdeb7a6da6ef8491e96acbdd2b64805da98df3a681c8d027c4011ef1969c",
+          "result": "pass",
+          "artifact": "1e8b9fc73bfe0507778e3bcaef6a72b32698b183f4fc3d65c875ba1161bcbc7d",
+          "contract": "5e4111afd086578ff292b779157e08f8a5d25236029421938dbbaed406a37934",
+          "evidence": "1d75ac2af1f603e9488d3e922b55836805dfb40b1249ef890bb4da13205468ec",
+          "criterion": "T36",
+          "composition": "a5b030d6ab14e5e687968ccedc83d5a224c2aef194f17954be86bbd5dfd4607b"
+        },
+        {
+          "code": "43e7d66907f66449472169167040a6fa5b40fd11",
+          "diff": "b19f70c1a0fd6dec3af75e3d6840ae9cd52b79ab7a1ad462d06d566a6538075c",
+          "kind": "functional",
+          "test": "27d5cc844ae37a12c1ca1fd52967cc3965388da357cd6ca36f064fa24e01bfb6",
+          "result": "pass",
+          "artifact": "1e8b9fc73bfe0507778e3bcaef6a72b32698b183f4fc3d65c875ba1161bcbc7d",
+          "contract": "5e4111afd086578ff292b779157e08f8a5d25236029421938dbbaed406a37934",
+          "evidence": "2349855f1ec0a78bae829d683f47e71fb8c702eb65b4f21b33c88117a3591229",
+          "criterion": "T36",
+          "composition": "a5b030d6ab14e5e687968ccedc83d5a224c2aef194f17954be86bbd5dfd4607b"
+        },
+        {
+          "code": "43e7d66907f66449472169167040a6fa5b40fd11",
+          "diff": "b19f70c1a0fd6dec3af75e3d6840ae9cd52b79ab7a1ad462d06d566a6538075c",
+          "kind": "compatibility",
+          "test": "e97ba8290a6688b65f8aee3b63f7ffd7cffa6e5afb3a6249393e2b62625f9040",
+          "result": "pass",
+          "artifact": "1e8b9fc73bfe0507778e3bcaef6a72b32698b183f4fc3d65c875ba1161bcbc7d",
+          "contract": "5e4111afd086578ff292b779157e08f8a5d25236029421938dbbaed406a37934",
+          "evidence": "454ba97761373295e6878fabb64a557323ae8bf975b7f5c3e8a59414bef8420e",
+          "criterion": "T36",
+          "composition": "a5b030d6ab14e5e687968ccedc83d5a224c2aef194f17954be86bbd5dfd4607b"
+        }
+      ],
+      "reusedContext": 1,
+      "delivery": "e35134807716346f9b4b4de94af5f2c4b26e3bf31f202929976a07eeb90fa12f",
+      "nextCard": "85f3f689-2b3e-4242-a0ae-01f1da9473d1",
+      "nextContext": "e3b987d3a8b9a37096bb445eaee09c7b0d1888d7f02e34acfd8c98c1223f2c6b"
+    },
+    "tests": [
+      "T36",
+      "T05",
+      "T40",
+      "T43",
+      "T44",
+      "T45",
+      "T46",
+      "T47",
+      "T48"
+    ],
+    "candidate": "43e7d66907f66449472169167040a6fa5b40fd11",
+    "manifest": "6e80173a18a674476bed764b1926f9a0385f715a1ddae855662b84deeeb256fe",
+    "baseline": "514b5024630c196c3184f542c7e16060ab26642593b7643632a16fdba301b08a",
+    "baselineAfter": "9d37af32c99b2d2b571160c091124d9f9f74c533f76929ffbbbf5e957d3e1fb2",
+    "clean": "successor-prepared",
+    "development": "d4a3ca6612f0b5af75c588514c2a726db58570e2",
+    "eligible": false,
+    "homolog": "1e8b9fc73bfe0507778e3bcaef6a72b32698b183f4fc3d65c875ba1161bcbc7d",
+    "replica": "1e8b9fc73bfe0507778e3bcaef6a72b32698b183f4fc3d65c875ba1161bcbc7d",
+    "refused": [
+      {
+        "label": "real-target",
+        "reason": "global-gate-required"
+      },
+      {
+        "label": "self-approval",
+        "reason": "independent-approval-required"
+      },
+      {
+        "label": "skip-homolog",
+        "reason": "homolog-required"
+      },
+      {
+        "label": "edited-manifest",
+        "reason": "candidate-drift"
+      },
+      {
+        "label": "pending-recovery",
+        "reason": "recovery-required"
+      },
+      {
+        "label": "replay",
+        "reason": "attempt-already-recorded"
+      },
+      {
+        "label": "altered-after-homolog",
+        "reason": "candidate-drift"
+      }
+    ],
+    "components": [
+      {
+        "id": "acm",
+        "commit": "d4a3ca6612f0b5af75c588514c2a726db58570e2",
+        "version": "1.0.0",
+        "artifact": "33904f3ab69942520e59a81e448374189fb484c9c16722043606dd974c644898",
+        "action": "reuse",
+        "invalidatedBy": [],
+        "proof": "861bba8dd50a9bdd9fd9b2ed8dd2e873deed59830ea9f72dccda034836cb9991"
+      },
+      {
+        "id": "control",
+        "commit": "d4a3ca6612f0b5af75c588514c2a726db58570e2",
+        "version": "1.0.0",
+        "artifact": "33904f3ab69942520e59a81e448374189fb484c9c16722043606dd974c644898",
+        "action": "reuse",
+        "invalidatedBy": [],
+        "proof": "45a4fa6c46ff2ed629f2ca490ecbb6b52a63b8713305a2b3ffbd5c70fe2bcd1f"
+      },
+      {
+        "id": "core",
+        "commit": "43e7d66907f66449472169167040a6fa5b40fd11",
+        "version": "1.0.1",
+        "artifact": "ffbf30d12b25b52c67b9dbb9b6b4e41215ca0b2938aa6094fbfcc01b147773fa",
+        "action": "revalidate",
+        "invalidatedBy": [
+          "core"
+        ],
+        "proof": "78f5aa75d7cc83aec6ce497da80c90a6dafaa14f8c018f63b6dbad1e63db5cb1"
+      },
+      {
+        "id": "forge",
+        "commit": "43e7d66907f66449472169167040a6fa5b40fd11",
+        "version": "1.0.1",
+        "artifact": "3cf27674c1b26972e4fb58be935adc8786493c7376f617c614254e172ede2fec",
+        "action": "revalidate",
+        "invalidatedBy": [
+          "core",
+          "forge"
+        ],
+        "proof": "bfab27f1a2ddadd0eb9fc8e7281dbbe24576b329eba3217ded68c895deb90594"
+      },
+      {
+        "id": "gastro-oceanica",
+        "commit": "43e7d66907f66449472169167040a6fa5b40fd11",
+        "version": "1.0.1",
+        "artifact": "cb78b87a2e175e91241b43d2a1c613090f1bd0b761e87f4b9937ac51796ebf9d",
+        "action": "revalidate",
+        "invalidatedBy": [
+          "core",
+          "gastro-oceanica"
+        ],
+        "proof": "4ea6f10aa3a35d304d7309c3230e6bd74c402732bde3b640b1c31927a64acd8f"
+      },
+      {
+        "id": "rumo",
+        "commit": "43e7d66907f66449472169167040a6fa5b40fd11",
+        "version": "1.0.1",
+        "artifact": "26ec9345f1d234ddb31dcae46cbf814daea1c1304fabb58789536769ce1def8e",
+        "action": "revalidate",
+        "invalidatedBy": [
+          "core",
+          "rumo"
+        ],
+        "proof": "9e4c6c09d78ccf272e0a346593438f967a939a9cb289d8413df67056ba708c74"
+      },
+      {
+        "id": "workspace",
+        "commit": "43e7d66907f66449472169167040a6fa5b40fd11",
+        "version": "1.0.1",
+        "artifact": "29a0ce844ca07270856820af42b2fa4bf0db0123caeeabda561a7a8c1a02c3cd",
+        "action": "revalidate",
+        "invalidatedBy": [
+          "core",
+          "workspace"
+        ],
+        "proof": "07da0d9400e943a2aa7c2d631d18519cf13cfbbe35d74bb59b3e09e1eb08f788"
+      }
+    ],
+    "transitions": [
+      {
+        "digest": "8e0fb92241781cb3e438544682bdb7fd2ec3cb79207b5c60e2e6360c3960f5fc",
+        "referenceHash": "454ba97761373295e6878fabb64a557323ae8bf975b7f5c3e8a59414bef8420e",
+        "matrixHash": "8ae8959ce119caa6ad4241ff3fd043e03d5d5ce6da193f5e09845a3e570c8962",
+        "stage": "homolog",
+        "gate": "approved",
+        "measured": {
+          "cpuMicros": 1508117,
+          "calls": 0,
+          "tokens": 0,
+          "source": "node-http-and-undici-during-sync-grg"
+        },
+        "nodes": [
+          "gate",
+          "git",
+          "control",
+          "forge",
+          "oam",
+          "delivery"
+        ],
+        "at": 1798249888647,
+        "baseline": "514b5024630c196c3184f542c7e16060ab26642593b7643632a16fdba301b08a"
+      },
+      {
+        "digest": "cffdd143cfa61460230b5ce18825cd28785398f315a3e2b83db933e07486dcc5",
+        "referenceHash": "454ba97761373295e6878fabb64a557323ae8bf975b7f5c3e8a59414bef8420e",
+        "matrixHash": "8ae8959ce119caa6ad4241ff3fd043e03d5d5ce6da193f5e09845a3e570c8962",
+        "stage": "replica",
+        "gate": "approved",
+        "measured": {
+          "cpuMicros": 1901397,
+          "calls": 0,
+          "tokens": 0,
+          "source": "node-http-and-undici-during-sync-grg"
+        },
+        "nodes": [
+          "gate",
+          "git",
+          "control",
+          "forge",
+          "oam",
+          "delivery"
+        ],
+        "at": 1798249890555,
+        "baseline": "9d37af32c99b2d2b571160c091124d9f9f74c533f76929ffbbbf5e957d3e1fb2"
+      }
+    ],
+    "evidence": [
+      "8e0fb92241781cb3e438544682bdb7fd2ec3cb79207b5c60e2e6360c3960f5fc",
+      "cffdd143cfa61460230b5ce18825cd28785398f315a3e2b83db933e07486dcc5"
+    ]
+  },
+  "verification": [
+    {
+      "mode": "cli",
+      "title": "T27 · Recuperar uma execução interrompida",
+      "location": "node --test tools/orbit/execution-checkpoint.test.mjs",
+      "preconditions": [
+        "Checkout DEV autorizado, Git, Node 22 e dependências locais do Forge.",
+        "Definir ORBIT_TEST_PG16_BIN para o diretório com initdb, pg_ctl e postgres da versão 16. Executar os testes em série. O ensaio inicia banco e Git temporários."
+      ],
+      "steps": [
+        "Acompanhar o limite inicial e a falha transitória no teste de handoff. Conferir as recusas de transferência e de retomada sem verificação.",
+        "Conferir effects=1, attempt=3, budget=0 e phase=intervention no diagnóstico. A resposta perdida foi recuperada da origem e o efeito confirmado foi reutilizado."
+      ],
+      "expected": "O processo receptor consulta o efeito incerto e confirma o recibo sem duplicação. O orçamento limita transferências.",
+      "observed": "O registro externo preservou uma única linha. O executor original teve o circuito aberto. Dois handoffs foram aceitos por receptores verificados; a tentativa 3 esgotou o orçamento e pediu intervenção.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G16_EVIDENCE.json",
+      "criteria": [
+        "T27"
+      ]
+    },
+    {
+      "mode": "cli",
+      "title": "T36 · Conferir Card, candidato e próxima baseline",
+      "location": "node --test tools/orbit/evolution.test.mjs",
+      "preconditions": [
+        "Checkout DEV autorizado, Git, Node 22 e dependências locais do Forge.",
+        "Definir ORBIT_TEST_PG16_BIN para o diretório com initdb, pg_ctl e postgres da versão 16. Executar os testes em série. O ensaio inicia banco e Git temporários."
+      ],
+      "steps": [
+        "Localizar o caso de ciclo DEV e a linha de diagnóstico com execution e tests=T36. Conferir os estados no bloco receipts.",
+        "Comparar a evidência das três classes, o candidato, o digest do artefato, a réplica e a baseline posterior.",
+        "Conferir nextCard e reusedContext no diagnóstico. A execução seguinte usa a mesma referência autorizada."
+      ],
+      "expected": "A execução só fecha com as provas do candidato e observação da próxima baseline. A demanda seguinte reaproveita evidência autorizada.",
+      "observed": "O ensaio concluiu com as três classes de evidência, confirmação da baseline sucessora e uma referência reutilizada na demanda seguinte. O outbox confirmou o registro no UCS e as projeções Atlas, Portal e OKE.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G16_EVIDENCE.json",
+      "criteria": [
+        "T36"
+      ]
+    }
+  ],
+  "limits": [
+    "T27 usa conectores simulados e confirma um efeito em PostgreSQL descartável. A montagem multifornecedor real pertence a G20.",
+    "T36 usa build, Git, PostgreSQL, validação e health checks reais em ambientes descartáveis. A emissão no console operacional e o painel permanente pertencem a G29.",
+    "O checkpoint acrescenta recibos ao fluxo de engenharia. A fila e a coordenação física atuais continuam sendo os responsáveis pela execução e pela exclusão entre processos.",
+    "P06/R10 permanece parcial. P07/R11 volta a conferir pelos mesmos bytes do Diff Analyzer de P07. G13 mantém seu comparador de árvore em módulo próprio."
+  ]
+}

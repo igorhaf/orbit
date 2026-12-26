@@ -2790,3 +2790,8 @@ O laboratório verificou ativação tardia, backfill idempotente, invalidação 
 ## G15 · Revalidação
 
 T02 passou com API Gastro e PostgreSQL 16 isolados. As provas de ativação, restauração e invalidação foram complementadas pela recuperação do manifesto por EVR e tag UCS. [Relatório](GOAL_003_CONSOLIDADO/G15_RELATORIO.md) · [Checkpoint](GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json).
+
+
+## G16 · Handoff e aceite por evidências
+
+T27 e T36 passaram em DEV. O handoff conservou um único efeito externo de ensaio. A conclusão vinculou as três classes de prova ao candidato e confirmou a baseline sucessora. A demanda seguinte reutilizou uma referência autorizada. [Relatório](GOAL_003_CONSOLIDADO/G16_RELATORIO.md) · [Checkpoint](GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json).
