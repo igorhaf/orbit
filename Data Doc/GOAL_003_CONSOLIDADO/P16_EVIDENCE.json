@@ -1,40 +1,79 @@
 {
   "goal": "P16",
   "result": "parcial",
-  "baseline": "4940292f86ea598b143b391bdba978b4d6ed9057",
-  "matrix": {
-    "sections": 67,
-    "validated": 62,
-    "partial": 5,
-    "partialIds": [
-      "1",
-      "32",
-      "42",
-      "56",
-      "57"
-    ],
-    "subRequirements": 104,
-    "validatedSubRequirements": 104,
-    "integratedSteps": 22,
-    "validatedIntegratedSteps": 22
+  "baseline": "62ccc871b0c8890b31c78dd6b94a6bd490757ec0",
+  "previous": {
+    "checkpoint_sha256": "3755b3d8d9a9f639d56df6e0511d256023e53e01c9593281c6cc5ebdef3615fa",
+    "evidence_sha256": "6ab6a06e3a4f3b7df41a24ec228d1d17ffc420143b06718fbd2ab1f287ca8a62",
+    "baseline": [
+      {
+        "repository": "orbit",
+        "commit": "7bb79b54a2dc64a1986cb5f0a5ae957958260c80",
+        "environment": "main"
+      }
+    ]
   },
-  "stepStatus": {
-    "P06": "parcial/R10",
-    "P07": "validado/R11",
-    "P14": "parcial/R20",
-    "P15": "parcial/R21-R22"
+  "inputs": {
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json": "e72202be42bea069444af8f4894d494a506a7df2c1aa883fedefe2961eab2f55",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json": "9b65164692663d284ff8acd996b4fedd740ccdf58cdd00566a656ccb31f4b6d2",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json": "0b67d466a3dd2e11c28cac6269d0f17362f0f709677e01545828cbac111ca328",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": "d4b05d2ccdee39d7dc9f1ba313bbc61a40418a396861166402739ac2a80e9933",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json": "860710c9986a44773a9589ae4105a0553b31522e95b4b230024cddb61de9438f",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_REVALIDACAO.json": "dbff0e1a8a45c3a89cc499774438e7fb55202efc669e8a05972cd49e3cea21c8",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json": "7383a69d0be808070cf9660c3c9e52bd6bd697d34a9f98ececda842d146ddf03",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json": "31c24977c119eabde9d06a84ce52abd9b5867d163f604ddbe1d6fa8a5baaa4ad",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json": "603f29363da9935abd534fac179a77cbd416cef49da6c37c5616f73ed3a80ca6",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json": "10447f3fd7f930a83849a237f23c2200f6b6fbdadce1b54b8bd090a1dfc50004",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json": "e0c01f00a8ece9605fdc2cfbcd26d7c675259fd66fea239fbbf1fc3abae57592",
+    "goals/GOAL_001_P16_retomada.md": "1345e41b529740c1e0495cc7816506df1527c4e5c9a9ac213fdcafe305cea3b0",
+    "AGENTS.md": "3ee6ba1d4cd86035c81a71d5c71870461f49eefb372997e6736bab9cccc2afdb",
+    "GOAL_003_PRINCIPAL.md": "78e9ea9d0acc232fff1a158b0a6550d9872bd50d2fc84572ceb49ab1cf1d7d89",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "tools/orbit/architecture/check-goal-coverage.mjs": "2ec37562bf08dd87a75d5739b0541431e73914ead0c9dd84ef81636d7ad85d59",
+    "roadmap/MATRIZ_ACEITE.md": "49fb38c394e4521620681db814cb7224788446f8a316bf0e78466513b28899c1"
   },
-  "decision": "GOAL 001 não pode ser declarado fechado; §§1/32/42 permanecem parciais, então §56/57 seguem sem decisão final.",
-  "resumeConditions": [
-    "Prove §1 mission-wide integrated flow under current evidence and applicable gates.",
-    "Resolve §32 semantic/dynamic Diff Analyzer effects, historical R10 correspondence and remaining runtime/promotion evidence.",
-    "Resolve §42 operational telemetry gaps, provider/session proof and listed resource/retention uncertainties."
-  ],
-  "evidence": "Current GOAL_001_COVERAGE_MATRIX.json and P06/P07/P14/P15 consolidated checkpoints; archived P16 evidence confirms prior partial state.",
-  "history": "P15 duplicate identical consolidated entry from same resumed turn removed; one authoritative P15 entry retained. No historical receipts were modified.",
-  "currentBaseline": "7bb79b54a2dc64a1986cb5f0a5ae957958260c80",
-  "coverageCurrent": {
-    "goalComplete": false,
+  "dispatch": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "operatorWaiver": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+  "limits": "A dispensa de acesso ao provedor e comprovação pessoal vale até segunda ordem. A sessão atual da OLX segue desconhecida. A leitura do OAM continua sendo uma prova local distinta. A divergência do Workspace permanece observada.",
+  "contract": "goals/GOAL_001_P16_retomada.md",
+  "inputChangesSinceP15": {},
+  "inputCount": 105,
+  "reviewed": {
+    "P03": "validado",
+    "P06": "parcial",
+    "P07": "validado",
+    "P14": "validado",
+    "P15": "parcial",
+    "G33": "parcial",
+    "G34": "parcial"
+  },
+  "archivalProof": {
+    "P03": "P03: recibo existente consultado nos limites da sessão autorizada. As ferramentas de descrição e recuperação emitiram respostas. O consumo final pelo modelo segue desconhecido.",
+    "P06": "P06/R10: a reconstrução recontou 29 agrupamentos e quatro candidatos, mas a origem histórica está truncada e o hash diverge. Preservado como parcial.",
+    "P07": "P07/R11: o delta e os cinco consumidores referenciam o mesmo contrato. A seleção foi confrontada com o recibo de integração G34 e a revisão isolada do Gate.",
+    "P14": "R20 foi verificado em DEV com sete testes locais, sem falhas ou saltos. O aviso de expiração passou com transporte simulado. A leitura nativa do Rumo respondeu sem evento de sessão na amostra. A saúde da conta continua desconhecida e o runtime aparece divergente no preflight. A decisão do operador dispensou conta real na OLX e comprovação interativa até segunda ordem. Válido para a leitura e as verificações locais em DEV. Qualquer atestado de sessão vigente ou implantação operacional fica fora deste aceite."
+  },
+  "sectionGate": {
+    "1": "§1 · A jornada determinística de uma única execução foi conferida. A missão global ainda depende do fechamento auditável dos requisitos essenciais de análise e telemetria.",
+    "32": "§32 · P07/R11 e as seis entradas confrontadas com os consumidores e o Gate de G34 cobrem o contrato vigente. Mantidos os testes ambíguos e a revisão de impacto. A identidade da captura P06/R10 exige o conjunto histórico integral ou uma fonte comprovadamente equivalente. Revisão de 29 grupos e quatro candidatos com oito destinos reconstruídos não recupera a origem. Manter avaliação de efeitos complexos e resolução dinâmica conforme o risco demonstrado.",
+    "42": "§42 · Leitura local e fixtures da sessão em P14/R20 aceitas no escopo autorizado. Sessão real desconhecida. Permanecem atribuição a operações assíncronas, cobertura de retenção das demais fontes e correlação de telemetria no escopo observável. Três eventos amostrados em 1 h. OAM com origem nativa do Workspace indisponível e 0/9 conexões observadas. GPU e recursos de hardware fora da medição continuam desconhecidos. Não inferir custo ou atividade a partir da janela. Sem exigência de login interativo ou operação externa enquanto vigorar a dispensa.",
+    "56": "§56 · R24 parcial. A Definition of Done exige a revisão dos itens essenciais §§1, 32 e 42 e a aceitação de P15, que depende da revisão de P06.",
+    "57": "§57 · A saída preserva o caráter intermediário. O fechamento exige validar §56 e recalcular a matriz sob os critérios originais."
+  },
+  "coverage": {
+    "schemaVersion": 1,
+    "proof": {
+      "reviewRunId": "d87240dd-31ca-46c8-90bc-41cd89180ee8",
+      "deterministicRunId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+      "linkedEvents": 7,
+      "workspaceEvents": 24,
+      "assistedRunId": "5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+      "assistedStatus": "PARCIAL",
+      "liveBindingsVerified": true
+    },
+    "coverageMatrixValid": true,
     "sections": 67,
     "sectionStatus": {
       "VALIDADO": 62,
@@ -65,13 +104,112 @@
       "LEGADO": 0,
       "NÃO APLICÁVEL": 0
     },
-    "singleEndToEndProven": true
+    "singleEndToEndProven": true,
+    "goalComplete": false
   },
-  "partialSections": [
-    "§1",
-    "§32",
-    "§42",
-    "§56",
-    "§57"
-  ]
+  "scope": "P16 decide o encerramento do GOAL 001 diante das evidências e dependências.",
+  "decision": "R23 passou na conciliação de 67 seções, 104 subrequisitos e 22 etapas determinísticas com vínculos atuais. O GOAL 001 tem 62 seções validadas e cinco parciais. R24 conserva §§1, 32, 42, 56 e 57 em aberto e goalComplete=false.",
+  "observedAt": "2026-12-26T09:44:02.629Z",
+  "tests": [
+    {
+      "id": "R23",
+      "status": "pass",
+      "type": "real",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
+      "reason": "R23 passou na conciliação de 67 seções, 104 subrequisitos e 22 etapas determinísticas com vínculos atuais. O GOAL 001 tem 62 seções validadas e cinco parciais. R24 conserva §§1, 32, 42, 56 e 57 em aberto e goalComplete=false."
+    },
+    {
+      "id": "R24",
+      "status": "blocked",
+      "type": "static",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
+      "reason": "§56 · R24 parcial. A Definition of Done exige a revisão dos itens essenciais §§1, 32 e 42 e a aceitação de P15, que depende da revisão de P06. §57 · A saída preserva o caráter intermediário. O fechamento exige validar §56 e recalcular a matriz sob os critérios originais."
+    }
+  ],
+  "blockers": [
+    {
+      "cause": "Faltam a identidade histórica de R10 e a aceitação dos requisitos essenciais de §§1, 32 e 42.",
+      "scope": "Encerramento GOAL 001 e respectiva saída final; não impede Goals independentes do GOAL 003.",
+      "resume_condition": "Comprovar a origem histórica e o delta de análise com o dono P06. Recalcular §§1,32,42,56,57 com os novos vínculos e revalidar a mesma execução.",
+      "kind": "dependency",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json · sectionGate e Programa P06."
+    },
+    {
+      "cause": "P15 ainda aberto em R21 por fontes de conhecimento e cobertura operacional. Catálogo e projeção voltaram a passar.",
+      "scope": "P15/R21 e aceite formal de R24.",
+      "resume_condition": "Conferir o plano de 27 registros, as referências dos respectivos owners e a fonte local do Workspace. Revalidar P15 e este delta e aplicar a regra do manifesto.",
+      "kind": "local",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json"
+    }
+  ],
+  "verification": [
+    {
+      "title": "Recontar a matriz sem combinar ciclos",
+      "mode": "cli",
+      "location": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
+      "preconditions": [
+        "Raiz do checkout com os recibos locais e a matriz do GOAL 001."
+      ],
+      "steps": [
+        "Executar a verificação com bindings. Conferir a prova determinística e a prova assistida em campos próprios.",
+        "Conferir que P14 está validado localmente, P15 está parcial, R11 e R22 aceitos. R10 continua com hash histórico divergente.",
+        "Comparar 22 passos, 104 subrequisitos e as contagens das 67 seções."
+      ],
+      "expected": "Ter uma única execução determinística correlacionada e identificar resultados assistidos separadamente.",
+      "observed": "R23 passou na conciliação de 67 seções, 104 subrequisitos e 22 etapas determinísticas com vínculos atuais. O GOAL 001 tem 62 seções validadas e cinco parciais. R24 conserva §§1, 32, 42, 56 e 57 em aberto e goalComplete=false. A revisão usou o recibo de P15 após conferência de 105 entradas por SHA-256.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
+      "criteria": [
+        "R23"
+      ]
+    },
+    {
+      "title": "Ler as condições de encerramento",
+      "mode": "document",
+      "location": "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+      "preconditions": [
+        "Estado de P15 e recibos de P06 e P07 atuais."
+      ],
+      "steps": [
+        "Localizar §§1,32,42,52,56,57 e verificar as causas descritas com a propriedade de cada prova.",
+        "Conferir o estado de R10, a exigência da revisão de P15 e o cálculo goalComplete.",
+        "Conferir as ações de retomada para separar a recuperação de origem e o registro de execução assistida."
+      ],
+      "expected": "Declarar o fechamento integral apenas quando cada dependência estiver comprovada.",
+      "observed": "§56 · R24 parcial. A Definition of Done exige a revisão dos itens essenciais §§1, 32 e 42 e a aceitação de P15, que depende da revisão de P06. §57 · A saída preserva o caráter intermediário. O fechamento exige validar §56 e recalcular a matriz sob os critérios originais.",
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
+      "criteria": [
+        "R24"
+      ]
+    },
+    {
+      "title": "Provas de homologação dispensadas",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md",
+      "preconditions": [
+        "Escopo manual e de provedores dispensado no checkout."
+      ],
+      "steps": [
+        "Consultar os recibos de P03, P14 e P15. Distinguir prova local, integração observada e prova externa.",
+        "Preservar atualizações reais apenas com confirmação de versão e ambiente pelos respectivos responsáveis."
+      ],
+      "expected": "Manter o estado histórico e o estado real separados.",
+      "observed": "A dispensa de acesso ao provedor e comprovação pessoal vale até segunda ordem. A sessão atual da OLX segue desconhecida. A leitura do OAM continua sendo uma prova local distinta. A divergência do Workspace permanece observada.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
+      "criteria": [
+        "R23",
+        "R24"
+      ]
+    }
+  ],
+  "afterMatrixUpdate": {
+    "command": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
+    "exit": 0,
+    "time": 0.76,
+    "digest": "7cdbcb3d4576b58ffc7264d59f13b687205a3728cfde58073459b5bf39beb033",
+    "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "comparison": "Resultado estrutural e vínculos idênticos antes e depois da atualização da matriz, inclusive IDs de run."
 }

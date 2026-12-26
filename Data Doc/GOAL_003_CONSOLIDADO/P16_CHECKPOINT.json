@@ -1,25 +1,37 @@
 {
   "goal": "P16",
-  "status": "parcial",
-  "model": "GPT-6 Luna",
-  "model_id": "gpt-6-luna",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
   "effort": "High",
   "speed": "Standard",
+  "contract_sha256": "1345e41b529740c1e0495cc7816506df1527c4e5c9a9ac213fdcafe305cea3b0",
+  "escalation_approved": true,
+  "escalation_reason": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "status": "parcial",
+  "revision": "goal003-consolidado-1",
   "baseline": [
     {
       "repository": "orbit",
-      "commit": "7bb79b54a2dc64a1986cb5f0a5ae957958260c80",
-      "environment": "main"
+      "commit": "62ccc871b0c8890b31c78dd6b94a6bd490757ec0",
+      "environment": "feature/P16, laboratório serial isolado"
     }
   ],
   "report": "Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md",
   "evidence": [
     "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
-    "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json"
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_REVALIDACAO.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json"
   ],
   "tests": [
     {
@@ -27,14 +39,14 @@
       "status": "pass",
       "type": "real",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
-      "reason": "Coverage atual 62/67 seções, 104/104 subrequisitos, 22/22 passos determinísticos; parciais mantidos."
+      "reason": "R23 passou na conciliação de 67 seções, 104 subrequisitos e 22 etapas determinísticas com vínculos atuais. O GOAL 001 tem 62 seções validadas e cinco parciais. R24 conserva §§1, 32, 42, 56 e 57 em aberto e goalComplete=false."
     },
     {
       "id": "R24",
       "status": "blocked",
       "type": "static",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
-      "reason": "goalComplete=false; §§1,32,42,56,57 parciais, saída GOAL 001 não pode ser final."
+      "reason": "§56 · R24 parcial. A Definition of Done exige a revisão dos itens essenciais §§1, 32 e 42 e a aceitação de P15, que depende da revisão de P06. §57 · A saída preserva o caráter intermediário. O fechamento exige validar §56 e recalcular a matriz sob os critérios originais."
     }
   ],
   "files": [
@@ -46,52 +58,57 @@
     "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
     "Data Doc/PROGRESS.md",
     "Data Doc/COVERAGE_REPORT.md",
-    "Data Doc/ORBITA_KNOWLEDGE_BASE.md"
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json"
   ],
   "blockers": [
     {
-      "cause": "§§1, 32 e 42 ainda não têm evidência integral; §56/§57 dependem desses critérios.",
+      "cause": "Faltam a identidade histórica de R10 e a aceitação dos requisitos essenciais de §§1, 32 e 42.",
       "scope": "Encerramento GOAL 001 e respectiva saída final; não impede Goals independentes do GOAL 003.",
-      "resume_condition": "Resolver os requisitos pelos Goals autorizados, revalidar a matriz real e recalcular §56/§57.",
+      "resume_condition": "Comprovar a origem histórica e o delta de análise com o dono P06. Recalcular §§1,32,42,56,57 com os novos vínculos e revalidar a mesma execução.",
       "kind": "dependency",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json"
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json · sectionGate e Programa P06."
     },
     {
-      "cause": "Catálogo funcional dev, fontes KR stale e telemetria sem receipts seguem pendentes conforme P15.",
-      "scope": "R21 e governança/evidência integrada.",
-      "resume_condition": "Reconciliar cada fonte pelo owner e obter telemetria correlacionada atual.",
+      "cause": "P15 ainda aberto em R21 por fontes de conhecimento e cobertura operacional. Catálogo e projeção voltaram a passar.",
+      "scope": "P15/R21 e aceite formal de R24.",
+      "resume_condition": "Conferir o plano de 27 registros, as referências dos respectivos owners e a fonte local do Workspace. Revalidar P15 e este delta e aplicar a regra do manifesto.",
       "kind": "local",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json"
     }
   ],
   "next": "G01",
-  "branch_release": null,
-  "usage": {
-    "type": "unavailable",
-    "source": "Medição de uso do provider indisponível."
-  },
-  "revision": "goal003-consolidado-1",
-  "contract_sha256": "1345e41b529740c1e0495cc7816506df1527c4e5c9a9ac213fdcafe305cea3b0",
-  "input_fingerprint": "69dadd12c0233088770a4bcef25cc1432c897e74a90fa8c6d743262f0af0bee4",
+  "input_fingerprint": "f6ce319a9b7ed17d32938ba2061a999cd583461e5d372c9d4ebb507565099f61",
   "reused_from": [
-    "P06/P07/P14/P15 consolidados e matriz vigente; sem repetir auditorias de produto."
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_REVALIDACAO.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json"
   ],
   "verification": [
     {
-      "title": "R23 — conferir matriz, checkpoints e síntese",
+      "title": "Recontar a matriz sem combinar ciclos",
       "mode": "cli",
-      "location": "Raiz do monorepo; GOAL_001_COVERAGE_MATRIX.json e checkpoints consolidados",
+      "location": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
       "preconditions": [
-        "Python 3",
-        "Matriz atualizada e arquivos P06/P07/P14/P15 presentes"
+        "Raiz do checkout com os recibos locais e a matriz do GOAL 001."
       ],
       "steps": [
-        "Executar python3 tools/orbit/architecture/check-goal-coverage.mjs --live-bindings.",
-        "Conferir 67 requisitos e estados, 104 subrequisitos e 22 passos na saída e matriz.",
-        "Conferir entradas P06/P07/P14/P15 e P16 em consolidadoRetomadas sem alterar recibos arquivados."
+        "Executar a verificação com bindings. Conferir a prova determinística e a prova assistida em campos próprios.",
+        "Conferir que P14 está validado localmente, P15 está parcial, R11 e R22 aceitos. R10 continua com hash histórico divergente.",
+        "Comparar 22 passos, 104 subrequisitos e as contagens das 67 seções."
       ],
-      "expected": "Consolidar os estados reais e manter parciais e vínculos de evidência.",
-      "observed": "62/67 validados, cinco parciais, 104/104 subrequisitos e 22/22 passos; entrada P15 única; P07 validado; P06/P14/P15 parciais.",
+      "expected": "Ter uma única execução determinística correlacionada e identificar resultados assistidos separadamente.",
+      "observed": "R23 passou na conciliação de 67 seções, 104 subrequisitos e 22 etapas determinísticas com vínculos atuais. O GOAL 001 tem 62 seções validadas e cinco parciais. R24 conserva §§1, 32, 42, 56 e 57 em aberto e goalComplete=false. A revisão usou o recibo de P15 após conferência de 105 entradas por SHA-256.",
       "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
       "criteria": [
@@ -99,24 +116,50 @@
       ]
     },
     {
-      "title": "R24 — decisão de encerramento e síntese",
+      "title": "Ler as condições de encerramento",
       "mode": "document",
-      "location": "Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md",
+      "location": "Data Doc/GOAL_001_COVERAGE_MATRIX.json",
       "preconditions": [
-        "Conferir estados das seções 1, 32, 42, 56 e 57 na matriz atual"
+        "Estado de P15 e recibos de P06 e P07 atuais."
       ],
       "steps": [
-        "Verificar estado PARCIAL de §§1, 32 e 42.",
-        "Verificar que §56 e §57 continuam parciais e que relatório não declara fechamento.",
-        "Contar a síntese executiva e conferir condições de retomada."
+        "Localizar §§1,32,42,52,56,57 e verificar as causas descritas com a propriedade de cada prova.",
+        "Conferir o estado de R10, a exigência da revisão de P15 e o cálculo goalComplete.",
+        "Conferir as ações de retomada para separar a recuperação de origem e o registro de execução assistida."
       ],
-      "expected": "Não encerrar GOAL 001 enquanto critérios essenciais estiverem parciais.",
-      "observed": "GOAL 001 explicitamente ativo/parcial; §§1, 32, 42, 56 e 57 parciais.",
+      "expected": "Declarar o fechamento integral apenas quando cada dependência estiver comprovada.",
+      "observed": "§56 · R24 parcial. A Definition of Done exige a revisão dos itens essenciais §§1, 32 e 42 e a aceitação de P15, que depende da revisão de P06. §57 · A saída preserva o caráter intermediário. O fechamento exige validar §56 e recalcular a matriz sob os critérios originais.",
       "status": "blocked",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
       "criteria": [
         "R24"
       ]
+    },
+    {
+      "title": "Provas de homologação dispensadas",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md",
+      "preconditions": [
+        "Escopo manual e de provedores dispensado no checkout."
+      ],
+      "steps": [
+        "Consultar os recibos de P03, P14 e P15. Distinguir prova local, integração observada e prova externa.",
+        "Preservar atualizações reais apenas com confirmação de versão e ambiente pelos respectivos responsáveis."
+      ],
+      "expected": "Manter o estado histórico e o estado real separados.",
+      "observed": "A dispensa de acesso ao provedor e comprovação pessoal vale até segunda ordem. A sessão atual da OLX segue desconhecida. A leitura do OAM continua sendo uma prova local distinta. A divergência do Workspace permanece observada.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
+      "criteria": [
+        "R23",
+        "R24"
+      ]
     }
-  ]
+  ],
+  "branch_release": {
+    "branch": "feature/P16",
+    "base": "62ccc871b0c8890b31c78dd6b94a6bd490757ec0",
+    "release": null,
+    "note": "Commit que introduz este checkpoint. Escopo DEV isolado, principal e instância mantidos."
+  }
 }

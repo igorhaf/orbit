@@ -2638,3 +2638,8 @@ R20 foi verificado em DEV com sete testes locais, sem falhas ou saltos. O aviso 
 ## P15 · Revalidação por delta do catálogo e das projeções
 
 O comando node tools/orbit/cli.mjs catalog --functional --verify confere os quatro produtos. As rotas e as regras exigem nova captura apenas quando o contrato, referências ou versões forem alterados. Para a projeção, conferir node tools/orbit/architecture/generate-diagrams.mjs --check-projection. Os recibos do OAM medem a janela, e uma origem silenciosa não pode ser presumida saudável. [Relatório](GOAL_003_CONSOLIDADO/P15_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/P15_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/P15_EVIDENCE.json)
+
+
+## P16 · Recontagem após P14/R20 e conciliação de P15
+
+P16 em 62ccc871 · R23 passou na conciliação de 67 seções, 104 subrequisitos e 22 etapas determinísticas com vínculos atuais. O GOAL 001 tem 62 seções validadas e cinco parciais. R24 conserva §§1, 32, 42, 56 e 57 em aberto e goalComplete=false. Aceites locais de P14 passaram em sete ensaios. Catálogo e projeção corrigidos em P15. A conciliação do conhecimento e a janela operacional do Workspace seguem em aberto. O recibo anterior não sustenta uma aprovação integral. Consulte `Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md` e `P16_COMO_TESTAR.md`.

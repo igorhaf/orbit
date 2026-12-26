@@ -20,9 +20,10 @@
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/GOAL_001_DSR_EXECUTION_EVIDENCE.json",
-        "Data Doc/GOAL_001_OAM_SOURCE_LATENCY_ACTIVATION.json"
+        "Data Doc/GOAL_001_OAM_SOURCE_LATENCY_ACTIVATION.json",
+        "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json"
       ],
-      "remaining": "Fechar os requisitos parciais e o fluxo integrado sem confundir entrega de componentes com homologação integral.",
+      "remaining": "§1 · A jornada determinística de uma única execução foi conferida. A missão global ainda depende do fechamento auditável dos requisitos essenciais de análise e telemetria.",
       "components": []
     },
     {
@@ -1110,9 +1111,12 @@
         "Data Doc/GOAL_001_LOSS_RETENTION_ACTIVATION.json",
         "Data Doc/GOAL_001_LOSS_RETENTION_KR_RECEIPT.json",
         "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
-        "Data Doc/GOAL_003_CONSOLIDADO/P07_RELATORIO.md"
+        "Data Doc/GOAL_003_CONSOLIDADO/P07_RELATORIO.md",
+        "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json",
+        "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+        "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json"
       ],
-      "remaining": "Revisar efeitos complexos, resolução efetiva de módulos (incluindo pacotes, escapes, acessos dinâmicos e namespaces acima do limite, caminhos ambíguos ou acima dos limites, configuração, ordem e efeitos reais de inicialização, chamadas dinâmicas e receptores), comportamento e contratos em tempo de execução, e promoção integral. O recorte real de identidade visual conserva 29 grupos de revisão, quatro candidatos a relocação, sem equivalência automática; amostras de outros escopos são independentes. R10 permanece pendente pela divergência entre a reconstrução e a captura histórica. A revisão de R11 cobre a integração determinística local.",
+      "remaining": "§32 · P07/R11 e as seis entradas confrontadas com os consumidores e o Gate de G34 cobrem o contrato vigente. Mantidos os testes ambíguos e a revisão de impacto. A identidade da captura P06/R10 exige o conjunto histórico integral ou uma fonte comprovadamente equivalente. Revisão de 29 grupos e quatro candidatos com oito destinos reconstruídos não recupera a origem. Manter avaliação de efeitos complexos e resolução dinâmica conforme o risco demonstrado.",
       "components": [
         "diff"
       ]
@@ -1451,9 +1455,11 @@
         "Data Doc/GOAL_001_ASSISTED_BINDINGS_ACTIVATION.json",
         "Data Doc/GOAL_001_ASSISTED_BINDINGS_KR_RECEIPT.json",
         "Data Doc/GOAL_001_ASSISTED_REVIEW_EVIDENCE.json",
-        "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P09_RESOURCE_EVIDENCE.json"
+        "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P09_RESOURCE_EVIDENCE.json",
+        "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
+        "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json"
       ],
-      "remaining": "Operações externas reais (incluindo OLX com autenticação manual) e transporte administrativo de migração de credenciais ainda sem prova operacional integral. Os gateways e Cloudflared foram validados por fixtures; embeddings locais têm recibos reais nos três produtos habilitados. Permanecem atribuição a operações assíncronas, GPU e recursos de hardware remoto não expostos, mantidos como desconhecidos, retenção das demais fontes fora das sete tabelas e do diário SQLite e limitações de perda simultânea disco/banco. Intervalos sobrepostos não são atribuíveis individualmente.",
+      "remaining": "§42 · Leitura local e fixtures da sessão em P14/R20 aceitas no escopo autorizado. Sessão real desconhecida. Permanecem atribuição a operações assíncronas, cobertura de retenção das demais fontes e correlação de telemetria no escopo observável. Três eventos amostrados em 1 h. OAM com origem nativa do Workspace indisponível e 0/9 conexões observadas. GPU e recursos de hardware fora da medição continuam desconhecidos. Não inferir custo ou atividade a partir da janela. Sem exigência de login interativo ou operação externa enquanto vigorar a dispensa.",
       "components": [
         "telemetry",
         "metrics",
@@ -1887,9 +1893,10 @@
         "Data Doc/GOAL_001_ARCHITECTURE_REGISTRY_EVIDENCE.json",
         "Data Doc/GOAL_001_MEMORY_ENGINE_EVIDENCE.json",
         "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P15_EVIDENCE.json",
-        "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P16_EVIDENCE.json"
+        "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P16_EVIDENCE.json",
+        "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json"
       ],
-      "remaining": "P16 confirmou que §§1, 32 e 42 continuam parciais; GOAL 001 permanece ativo/parcial.",
+      "remaining": "§56 · R24 parcial. A Definition of Done exige a revisão dos itens essenciais §§1, 32 e 42 e a aceitação de P15, que depende da revisão de P06.",
       "components": []
     },
     {
@@ -1899,9 +1906,10 @@
       "scope": "Sínteses intermediárias concisas com estado e pendências.",
       "evidence": [
         "Data Doc/GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md",
-        "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P16_EVIDENCE.json"
+        "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P16_EVIDENCE.json",
+        "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json"
       ],
-      "remaining": "Síntese de P16 é intermediária; saída final depende de critérios essenciais de §56.",
+      "remaining": "§57 · A saída preserva o caráter intermediário. O fechamento exige validar §56 e recalcular a matriz sob os critérios originais.",
       "components": []
     }
   ],
@@ -4101,13 +4109,13 @@
           "R23",
           "R24"
         ],
-        "scope": "Matriz consolidada e reavaliada; §56 e §57 permanecem parciais por §§1, 32 e 42.",
+        "scope": "R23 passou na conciliação de 67 seções, 104 subrequisitos e 22 etapas determinísticas com vínculos atuais. O GOAL 001 tem 62 seções validadas e cinco parciais. R24 conserva §§1, 32, 42, 56 e 57 em aberto e goalComplete=false. Aceites locais de P14 passaram em sete ensaios. Catálogo e projeção corrigidos em P15. A conciliação do conhecimento e a janela operacional do Workspace seguem em aberto. O recibo anterior não sustenta uma aprovação integral.",
         "evidence": [
           "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
           "Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md"
         ],
-        "remaining": "Provar §§1, 32 e 42 pelos Goals/evidências autorizados; depois recalcular §56 e decidir §57.",
-        "updatedAt": "2026-12-25T04:41:47.468055+00:00"
+        "remaining": "P06/R10, P15/R21 e os requisitos essenciais ainda em condição parcial, com §§56 e 57 dependentes de nova leitura da matriz.",
+        "updatedAt": "2026-12-26T09:44:02.629Z"
       }
     ]
   }

@@ -2186,3 +2186,16 @@ Cobertura recalculada pelo comando real `node tools/orbit/architecture/check-goa
 ## Revisão P16 do GOAL 003 consolidado — 25/12/2026
 
 A matriz vigente contém 67 requisitos: 62 validados e cinco parciais (§§1, 32, 42, 56 e 57), 104/104 subrequisitos validados e 22/22 passos integrados reportados. §§1, 32 e 42 continuam sem prova integral; §56 não satisfaz o DoD e §57 não pode ser emitido como encerramento. P06/R10, P14/R20 e P15/R21 preservam os bloqueios e as condições de retomada. P07/R11 continua validado. Esta revisão não encerra GOAL 001 nem GOAL 003. Evidências por etapa estão em `Data Doc/GOAL_003_CONSOLIDADO/`.
+
+
+## P16 · Recontagem após P14/R20 e conciliação de P15
+
+P16 em 62ccc871 · R23 passou na conciliação de 67 seções, 104 subrequisitos e 22 etapas determinísticas com vínculos atuais. O GOAL 001 tem 62 seções validadas e cinco parciais. R24 conserva §§1, 32, 42, 56 e 57 em aberto e goalComplete=false. Aceites locais de P14 passaram em sete ensaios. Catálogo e projeção corrigidos em P15. A conciliação do conhecimento e a janela operacional do Workspace seguem em aberto. O recibo anterior não sustenta uma aprovação integral. §1 · A jornada determinística de uma única execução foi conferida. A missão global ainda depende do fechamento auditável dos requisitos essenciais de análise e telemetria.
+
+§32 · P07/R11 e as seis entradas confrontadas com os consumidores e o Gate de G34 cobrem o contrato vigente. Mantidos os testes ambíguos e a revisão de impacto. A identidade da captura P06/R10 exige o conjunto histórico integral ou uma fonte comprovadamente equivalente. Revisão de 29 grupos e quatro candidatos com oito destinos reconstruídos não recupera a origem. Manter avaliação de efeitos complexos e resolução dinâmica conforme o risco demonstrado.
+
+§42 · Leitura local e fixtures da sessão em P14/R20 aceitas no escopo autorizado. Sessão real desconhecida. Permanecem atribuição a operações assíncronas, cobertura de retenção das demais fontes e correlação de telemetria no escopo observável. Três eventos amostrados em 1 h. OAM com origem nativa do Workspace indisponível e 0/9 conexões observadas. GPU e recursos de hardware fora da medição continuam desconhecidos. Não inferir custo ou atividade a partir da janela. Sem exigência de login interativo ou operação externa enquanto vigorar a dispensa.
+
+§56 · R24 parcial. A Definition of Done exige a revisão dos itens essenciais §§1, 32 e 42 e a aceitação de P15, que depende da revisão de P06.
+
+§57 · A saída preserva o caráter intermediário. O fechamento exige validar §56 e recalcular a matriz sob os critérios originais. Consulte `Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md` e `P16_COMO_TESTAR.md`.
