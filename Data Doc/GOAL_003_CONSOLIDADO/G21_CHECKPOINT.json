@@ -1,0 +1,158 @@
+{
+  "goal": "G21",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "High",
+  "speed": "Standard",
+  "contract_sha256": "fe4948b93f397f108414f62a7c7fa03d0a012d59d0c05f5172b24903f80a79bc",
+  "escalation_approved": true,
+  "escalation_reason": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "status": "validado",
+  "revision": "goal003-consolidado-1",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "a6fae21644622f826fde44a873c9bd609b2b1717",
+      "environment": "feature/G21, DEV isolado com portas ACM sintéticas"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G21_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G21_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G19_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "T29",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "EPR com evidência por Card, atribuição por tentativa, amostra mínima e ajuste limitado. O ciclo integral com interface segue para G22.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G21_EVIDENCE.json"
+    }
+  ],
+  "files": [
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G21_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G21_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G21_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G21_RELATORIO.md",
+    "Data Doc/PROGRESS.md",
+    "docs/acceleration/control.md",
+    "tools/orbit/dmr.mjs",
+    "tools/orbit/epr-console.mjs",
+    "tools/orbit/epr-facts.mjs",
+    "tools/orbit/epr-laboratory.mjs",
+    "tools/orbit/epr-links.mjs",
+    "tools/orbit/epr-links.test.mjs",
+    "tools/orbit/epr-summary.mjs",
+    "tools/orbit/epr.mjs",
+    "tools/orbit/epr.test.mjs",
+    "tools/orbit/mpr-policy.mjs",
+    "tools/orbit/mpr.mjs"
+  ],
+  "blockers": [],
+  "next": "G22",
+  "input_fingerprint": "f72ebd876f7d363fee7f2c7e5f8e0396b3adcf2b60b125fe9261562ff21dd849",
+  "reused_from": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G19_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_CHECKPOINT.json"
+  ],
+  "verification": [
+    {
+      "title": "Atribuição e confiança no console DEV",
+      "mode": "cli",
+      "location": "taskset -c 0 nice -n 12 node tools/orbit/epr-console.mjs",
+      "preconditions": [
+        "Node 22 e dependências locais disponíveis na raiz do monorepo."
+      ],
+      "steps": [
+        "Executar o comando com layer. Substituir o último argumento por card, agent, project ou execution para ver os recortes.",
+        "Conferir unidade, fontes e cobertura. Ler a coorte, o intervalo de confiança, as exclusões e o contador de chamadas."
+      ],
+      "expected": "Atribuir consumos uma vez e considerar somente evidência comparável. Mostrar desconhecido no aceite ausente.",
+      "observed": "Nove execuções sintéticas, uma liquidação e oito cobranças desconhecidas. Amostra de oito, seis aprovações e um caso excluído. IC de 40,9% a 92,9%. Zero envios adicionais.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G21_EVIDENCE.json",
+      "criteria": [
+        "T29"
+      ]
+    },
+    {
+      "title": "Integridade e mudança controlada dos pesos",
+      "mode": "fixture",
+      "location": "taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/epr.test.mjs tools/orbit/dmr.test.mjs tools/orbit/mpr.test.mjs",
+      "preconditions": [
+        "Node 22 com SQLite e recursos DEV locais."
+      ],
+      "steps": [
+        "Executar em série e conferir o total. Observar os casos de falha, liquidação, coorte com repetição e retirada.",
+        "Conferir a alteração máxima de nove pontos percentuais no caso com política específica."
+      ],
+      "expected": "Manter cada escopo, reservar recibos e abster-se de aprender com menos de oito Cards.",
+      "observed": "32 testes passaram. Uma mudança de risco, esforço, versão ou janela retirou a amostra do cálculo.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G21_EVIDENCE.json",
+      "criteria": [
+        "T29"
+      ]
+    },
+    {
+      "title": "Vínculo do Card, revisão e retomada",
+      "mode": "cli",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/epr-links.test.mjs tools/orbit/mpr-continuity.test.mjs",
+      "preconditions": [
+        "PostgreSQL 16 local isolado e usuário comum. Ajustar ORBIT_TEST_PG16_BIN para o diretório de binários da instalação DEV."
+      ],
+      "steps": [
+        "Executar os dois arquivos em sequência. Conferir a recusa da execução sem EVR e do escopo divergente.",
+        "Conferir a trilha com o hash do agente, a retomada após falha e a unidade de efeito confirmado."
+      ],
+      "expected": "Ler só a revisão vinculada, sem exposição de descrição e sem duplicar o efeito.",
+      "observed": "Dois testes passaram com clusters temporários por socket privado. O recibo de Card e o hash do agente coincidiram.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G21_EVIDENCE.json",
+      "criteria": [
+        "T29"
+      ]
+    },
+    {
+      "title": "Limites da validação remota",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G21_RELATORIO.md",
+      "preconditions": [
+        "Dispensa do operador ativa até segunda ordem."
+      ],
+      "steps": [
+        "Ler fontes e limitações do contrato DEV. Verificar a dispensa de acesso externo e checagem pessoal.",
+        "Preservar a exigência de autorização do host e gates de promoção antes de qualquer uso operacional."
+      ],
+      "expected": "Manter integrações reais e etapas manuais sujeitas à decisão do operador.",
+      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G21_EVIDENCE.json",
+      "criteria": [
+        "T29"
+      ]
+    }
+  ],
+  "branch_release": {
+    "branch": "feature/G21",
+    "base": "a6fae21644622f826fde44a873c9bd609b2b1717",
+    "release": null,
+    "note": "Commit que introduz este checkpoint. Escopo DEV isolado, principal e instância mantidos."
+  }
+}

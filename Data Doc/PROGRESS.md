@@ -2838,3 +2838,9 @@ O operador dispensou acesso real a provedores e provas manuais. Homologação pe
 O roteador usa seleção de 1 a 100, limites por execução e escopo, preço vigente do DMR e autorização ACM. A mudança de conexão confirma efeitos e preserva o agente e a instância com G16/G17. O console DEV reproduz a decisão e as recusas em laboratório determinístico.
 
 O operador reativou o modo contínuo no checkout. Permanecem dispensados os testes externos com provedores e provas manuais que dependem de sua intervenção. Perfis e tarifas usados nas provas são sintéticos. Pendem montagem e homologação do host aprovado. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G20_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G20_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G20_EVIDENCE.json)
+
+## G21 · EPR, desempenho e atribuição de custo
+
+O EPR lê o diário MPR e o histórico de preço DMR. O host valida a revisão do Card, o EVR, o agente e as evidências independentes. O relatório por execução, Card, agente, camada ou projeto distingue estimativa, cálculo, valor observado e quota. A seleção adaptativa tem autorização própria e começa desativada.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G21_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G21_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G21_EVIDENCE.json)

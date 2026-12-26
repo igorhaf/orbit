@@ -158,7 +158,7 @@ export function reserveFor(entry,request,policy){
 
 function metrics(row,stats){
   const n=stats.attempts;
-  const confidence=n/(n+8);
+  const confidence=n/(n+8)*(stats.confidenceScale??1);
   const success=n?stats.successes/n:null;
   const quality=confidence*(success??0)+(1-confidence)*row.fit;
   const risk=row.risk/100;

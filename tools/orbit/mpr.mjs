@@ -96,7 +96,7 @@ function publicRow(slot){
 }
 
 export function providerRouter({scope,principal,registry,db,authorize,settings,readContext,clock=Date.now,
-  sharedLimits={},checkpoint,validate,repair,resolveLocal,verifyCache}){
+  sharedLimits={},checkpoint,performance,validate,repair,resolveLocal,verifyCache}){
   scope=structuredClone(scope);
   sharedLimits=structuredClone(sharedLimits);
   const ledger=routingLedger(db,scope,sharedLimits,clock);
@@ -165,10 +165,13 @@ export function providerRouter({scope,principal,registry,db,authorize,settings,r
     Object.assign(row,reserve,{inputTokens:request.inputTokens,maxOutputTokens:request.maxOutputTokens,
       tokens:request.inputTokens+request.maxOutputTokens,contextHash:packet.hash,omitted:packet.omitted,
       evidenceHashes:packet.refs.map(ref=>ref.hash),profileHash:factsOf(entry),review:entry.review?.revision??null,
-      catalog:current.revision,rates:entry.table?.revision??null,currency:entry.table?.currency??null,
+      catalog:current.revision,generation:entry.generation,adapter:entry.profile.origin,rates:entry.table?.revision??null,currency:entry.table?.currency??null,
       estimate:entry.estimate.amount,reviewedSnapshot:entry.snapshot,cohort:bindingHash,
-      stats:ledger.stats(bindingHash),expires:Math.min(entry.validUntil,Date.parse(entry.profile.expiresAt),slot.expires,
+      stats:null,expires:Math.min(entry.validUntil,Date.parse(entry.profile.expiresAt),slot.expires,
         entry.table?.expires??Infinity,entry.review?.expires??Infinity)});
+    // Operational hosts can supply G21 evidence. A missing grant or cold
+    // cohort never falls back to raw completion counts in that mode.
+    row.stats=performance?performance.statistics(job,policy.hash,row):ledger.stats(bindingHash);
     row.reason=hardLimits(row,spent,policy);
     if(row.reason)return {row};
     if(row.expires<=clock()+row.timeoutMs)return reject('expiry-before-deadline');
@@ -256,7 +259,7 @@ export function providerRouter({scope,principal,registry,db,authorize,settings,r
       accounting:known?'measured':'reserved',dispatch:event.hash,openUntil:fields.openUntil??null,exceeded};
     const final=ledger.conclude(key,events,event,row,data);
     events.push(final);
-    if(fields.verified&&permit('learn',job,{receipt:final.hash,cohort:row.cohort}))
+    if(!performance&&fields.verified&&permit('learn',job,{receipt:final.hash,cohort:row.cohort}))
       ledger.learn(row.cohort,final.hash,fields.code==='accepted',elapsedMs,data.attempt>1);
     return final;
   }
@@ -361,7 +364,7 @@ export function providerRouter({scope,principal,registry,db,authorize,settings,r
     if(end?.kind==='complete')return {status:'already-validated',receipt:end.hash};
     if(end?.kind==='pause')return {status:'paused',receipt:end.hash,reason:end.data.reason};
     if(!end){
-      note(ctx,'begin',{identity,policy:policy.hash});
+      note(ctx,'begin',{identity,policy:policy.hash,jobHash:digest(job)});
       const local=await deterministic(ctx,'initial');
       if(local)return local;
     }

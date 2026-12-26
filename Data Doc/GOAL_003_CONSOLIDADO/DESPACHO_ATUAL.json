@@ -1,20 +1,20 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "G21",
-  "title": "EPR: dados de desempenho e atribuição de custo",
-  "file": "goals/GOAL_003_21_epr_dados_de_desempenho_e_atribuicao_de_custo.md",
+  "goal": "G22",
+  "title": "OCL e interface de IA adaptativa",
+  "file": "goals/GOAL_003_22_ocl_e_interface_de_ia_adaptativa.md",
   "model": "GPT-6.2 Sol",
   "model_id": "gpt-6.2-sol",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "fe4948b93f397f108414f62a7c7fa03d0a012d59d0c05f5172b24903f80a79bc",
+  "contract_sha256": "019deeccfb8a444a50450f434d65cf6c181311f05cc3cae90846e9a98ea5afb8",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "021b193dab680321e77f2e03957264a358e98d5d4125c5d53a93ccf7eacb7768",
+  "checkpoint_set_sha256": "cad6d6e3de480d1c3ae28d8eb4a99b5afffd8003126fffc2f1426670bde91974",
   "checkpoint_before": null,
-  "completed_goal": "G20",
+  "completed_goal": "G21",
   "resume_instruction": "Operador autorizou continuidade em Sol High Standard. Validar o ticket e usar resume --confirmation continuo. Para desfazer, executar mode manual.",
   "escalated": false,
   "continuous": true,
-  "ticket": "b2630095f8c5d313a49d131971d146a7c6eec5b9a27c9c213d88d0d515dce6ae"
+  "ticket": "609eb4775407f65607b0f048590fa36415a81c9b52e5dac0b4fd6e9c44be269f"
 }

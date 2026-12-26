@@ -88412,3 +88412,9 @@ O operador dispensou acesso real a provedores e provas manuais. Homologação pe
 T23, T25, T26, T27 e T28 cobertos em DEV. Passaram 17 casos novos do roteador e 18 regressões do DMR e ACM em série. O cenário integrado adicional em PostgreSQL 16 descartável confirmou um único efeito antes da troca e zero reenvios ao retomar. O console exerceu 12 perfis sintéticos.
 
 O operador reativou o modo contínuo no checkout. Permanecem dispensados os testes externos com provedores e provas manuais que dependem de sua intervenção. Perfis e tarifas usados nas provas são sintéticos. Pendem montagem e homologação do host aprovado. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G20_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G20_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G20_EVIDENCE.json)
+
+## G21 · EPR, desempenho e atribuição de custo
+
+T29 coberto em DEV no escopo EPR. Passaram 32 testes em série e dois testes com PostgreSQL 16 temporário. O console reproduziu nove execuções com oito Cards comparáveis e seis verificações positivas. G22 recebe o ensaio integral do ciclo adaptativo e a interface.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G21_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G21_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G21_EVIDENCE.json)

@@ -179,6 +179,7 @@ export function modelRegistry({manager,db,authorize,clock=Date.now,ttlMs=3600000
     return {connection:ctx.id,connectionVersion,revision:catalog?.revision??null,stale,error,models};
   }
   const registry={
+    authorityMode:manager.authorityMode,
     sync,publish,
     list(principal,id,request){return inspect(context(principal,id,'read'),request);},
     decide(principal,id,model,request){
@@ -186,7 +187,7 @@ export function modelRegistry({manager,db,authorize,clock=Date.now,ttlMs=3600000
       const view=inspect(ctx,{...request,model});
       const snapshot=view.models.find(row=>row.id===model);
       requireFact(snapshot&&(request.effort==null||modelId(request.effort))&&modelId(request.purpose)&&modelId(request.dataClass));
-      const decision={id:randomUUID(),revision:view.revision,snapshot,
+      const decision={id:randomUUID(),revision:view.revision,catalogRevision:view.revision,snapshot,
         at:clock(),principal:hash(principal),scopeHash:ctx.key,
         inputTokens:request.inputTokens,maxOutputTokens:request.maxOutputTokens,
         dataClass:request.dataClass,purpose:request.purpose,paid:request.paid===true,
