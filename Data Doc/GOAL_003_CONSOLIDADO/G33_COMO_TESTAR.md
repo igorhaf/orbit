@@ -3,26 +3,95 @@ Estado declarado: parcial
 Relatório: Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md
 Não confundir instruções de teste com execução observada. Usar apenas ambiente/escopo autorizado.
 
-## 1. Matriz integrada e condições do runner
+## 1. Reconstituir a matriz de proprietários
 - Modo: cli
-- Local/comando/rota: Raiz do monorepo
-- Critérios: N01, N02, N03, N04, N05, N06, N07, N08, N09, N10, N11, N12, N13, N14, N15, N16, N17, N18, N19, N20, N21, N22, T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T26, T27, T28, T29, T30, T31, T32, T33, T34, T35, T36, T37, T38, T39, T40, T41, T42, T43, T44, T45, T46, T47, T48, U01, U02, U03, U04, U05, U06, U07, U08, U09, U10, U11, U12, U13, U14, R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, B01, B02, B03
+- Local/comando/rota: python3 -B scripts/regression_matrix.py
+- Critérios: N01, N02, N03, N04, N05, N06, N07, N08, N09, N10, N11, N12, N13, N14, N15, N16, N17, N18, N19, N20, N21, N22, T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T26, T27, T28, T29, T30, T31, T32, T33, T34, T35, T36, T38, T39, T40, T41, T42, T43, T44, T45, T46, T47, T48, U01, U02, U03, U04, U05, U06, U07, U08, U09, U10, U11, U12, U13, U14, R01, R02, R03, R04, R05, R06, R07, R08, R09, R11, R12, R13, R14, R15, R16, R17, R18, R19, R22, R23, B01, B02, B03
 - Pré-condições:
-  - Node v22.22.1
-  - Comandos de planejamento não iniciam runtime
+  - Raiz do checkout de referência, com histórico e recibos locais preservados.
 
 Passos:
-1. Executar python3 -B scripts/bootstrap.py check.
-2. Executar python3 -B scripts/roadmap.py validate.
-3. Executar node tools/orbit/cli.mjs regression sem --run.
-4. Confirmar npm ausente, PostgreSQL 18.7 e ORBIT_TEST_PG16_BIN ausente.
-5. Consultar G33_CHECKPOINT.json para estado individual dos 111 IDs.
+1. Conferir as 49 fontes e os 111 IDs contra o manifesto.
+2. Comparar os hashes em sources com o checkpoint dono e conferir delta e evidence.
+3. Separar provas de origem, repetições por alteração e resultados novos.
 
-**Esperado:** Verificar estrutura e planejar matriz; não declarar execução de testes dependentes do runtime ausente.
-**Observado:** 141 arquivos íntegros, 52 Goals/111 critérios; plano serial; npm e PG16 ausentes. R11/R23 reusados; restante bloqueado/não reexecutado.
+**Esperado:** Cada ID tem um responsável anterior ou uma prova do executor.
+**Observado:** A matriz contém 111 critérios. T37 pertence ao executor. Os estados parciais de retomada seguem explícitos.
+**Estado:** pass
+**Evidência:** Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json
+
+## 2. Validar o executor e os quatro runtimes
+- Modo: fixture
+- Local/comando/rota: node tools/orbit/cli.mjs regression --run --runtime dev
+- Critérios: T01, T02, T11, T12, T37
+- Pré-condições:
+  - Checkout DEV descartável em Linux. Node e npm nativos disponíveis em caminho absoluto, PostgreSQL 16 isolado. Instalar as dependências pelo lock de cada app. Usar o diretório do Node antes de /usr/bin e /bin e uma CPU disponível. Sem banco de produto.
+
+Passos:
+1. Apontar ORBIT_TEST_PG16_BIN e ORBIT_TEST_PG_NATIVE_BIN para o diretório físico com initdb, pg_ctl e postgres. Rodar a CLI em série com dev, prod, gastro-oceanica e rumo.
+2. Confirmar no recibo efemeridade, estabilidade e as migrações em cada suíte. O seletor prod neste roteiro indica um clone local do Workspace.
+3. Reproduzir o ajuste de Card no teste de integração Git com o schema limpo. Verificar o título com prefixo e o caminho sem tabela de identidade. No Forge, verificar o fallback do Bridge no arquivo context-bridge-host.spec.ts.
+4. Executar npm run build em cada app no clone, em sequência. Verificar os recibos em runtimes e focused.
+
+**Esperado:** Cada produto compila e as falhas iniciais recebem uma nova verificação focada com o mesmo contrato funcional.
+**Observado:** Quatro builds passaram. O primeiro lote registrou 3.032 aprovações, 29 saltos e 10 falhas. Os deltas do contexto e Git passaram em DEV.
+**Estado:** pass
+**Evidência:** Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json
+
+## 3. Validar Core, ferramentas e fluxo da demanda
+- Modo: fixture
+- Local/comando/rota: node tools/orbit/cli.mjs regression --run --only core
+- Critérios: N01, N02, N03, N04, N05, N06, N07, N08, N09, N10, N11, N12, N13, N14, N15, N16, N17, N18, N19, N20, N21, N22, T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T26, T27, T28, T29, T30, T31, T32, T33, T34, T35, T36, T38, T39, T40, T41, T42, T43, T44, T45, T46, T47, T48, U01, U02, U03, U04, U05, U06, U07, U08, U09, U10, U11, U12, U13, U14
+- Pré-condições:
+  - Checkout DEV descartável em Linux. Node e npm nativos disponíveis em caminho absoluto, PostgreSQL 16 isolado. Instalar as dependências pelo lock de cada app. Usar o diretório do Node antes de /usr/bin e /bin e uma CPU disponível. Sem banco de produto.
+
+Passos:
+1. Materializar o candidato com Git limpo em packages e products. Rodar shared check e a faixa Core.
+2. Executar o comando tooling registrado em commands, a partir da raiz, com ORBIT_TEST_PG16_BIN e uma CPU. Manter o filtro das quatro jornadas visuais desautorizadas neste host.
+3. Verificar o Card revisado, Goal e candidatos de release pelos testes de autoria, feature-goal, feature-release, evolução e versionamento. Consultar os recibos do Gate e do OKE.
+4. Ler os deltas de topologia e a série do Atlas e Portal em focused.
+
+**Esperado:** A regressão local preserva as dependências, o commit e as revisões. O Core valida as projeções e o conjunto isolado.
+**Observado:** Core passou após tratar os imports gerados do Next. As negativas de topologia exigiram baseline limpa. Jornada por HTTP e fixtures no corte identificado.
+**Estado:** pass
+**Evidência:** Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json
+
+## 4. Conferir conciliação e condições de retomada
+- Modo: document
+- Local/comando/rota: Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md
+- Critérios: R10, R20, R21, R24
+- Pré-condições:
+  - Acesso de leitura ao consolidado.
+
+Passos:
+1. Ler a revalidação P06 e comparar os hashes da reconstrução. Conferir R11 no checkpoint P07 e nos testes de impacto.
+2. Localizar os motivos de P14, P15 e P16 por identificador e dono na matriz.
+3. Conferir a justificativa e a condição de retomada de cada pendência sem executar operação externa.
+
+**Esperado:** Avançar apenas os deltas cobertos e manter as pendências identificadas.
+**Observado:** R10 preservado. R11 localizado no P07. R20, R21 e R24 dependem dos respectivos proprietários.
 **Estado:** blocked
-**Evidência:** G33_EVIDENCE.json · commands/runtime/tests
+**Evidência:** Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json
+
+## 5. Limites de validação visual e externa
+- Modo: document
+- Local/comando/rota: Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md
+- Critérios: N01, N02, N03, N04, N05, N06, N07, N08, N09, N10, N11, N12, N13, N14, N15, N16, N17, N18, N19, N20, N21, N22, T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T26, T27, T28, T29, T30, T31, T32, T33, T34, T35, T36, T37, T38, T39, T40, T41, T42, T43, T44, T45, T46, T47, T48, U01, U02, U03, U04, U05, U06, U07, U08, U09, U10, U11, U12, U13, U14, R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, B01, B02, B03
+- Pré-condições:
+  - Dispensa do operador vigente e navegador vedado no host.
+
+Passos:
+1. Conferir a dispensa no relatório e as provas por HTTP dos proprietários.
+2. Consultar os roteiros G26, G31 e G32 em host DEV autorizado para verificar seleção, tags, revisão, histórico e criação por teclado.
+3. Em laboratório separado com autorização para navegador, verificar o console, planejamento, Portal e Atlas pelo percurso descrito nos roteiros de G27 a G29.
+
+**Esperado:** Distinguir aceites locais, provas de origem e decisões de promoção.
+**Observado:** Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. Validação de navegador fora deste ensaio.
+**Estado:** not_run
+**Evidência:** Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json
 
 ## Bloqueios / como retomar
-- npm executável ausente e o shim pnpm anterior entrou em recursão. — escopo Suites completas por runtime.; retomar quando Disponibilizar npm compatível ou wrapper funcional verificado e executar runtimes em série.. Evidência: G33_EVIDENCE.json · runtime e commands
-- PostgreSQL 16 ausente; somente PostgreSQL 18.7 identificado. — escopo Tooling/regressão integral com banco.; retomar quando Disponibilizar PG16 nativo e configurar ORBIT_TEST_PG16_BIN.. Evidência: G33_EVIDENCE.json · runtime
+- A prova de origem está truncada, com hash histórico divergente. A conferência de oito arquivos não recupera a fonte perdida. — escopo R10; retomar quando Conciliar o recorte original e o inventário de 29 grupos e quatro candidatos, separando mudanças posteriores.. Evidência: Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json
+- Expiração em fixture disponível. Leitura atual da sessão externa e correlação de eventos dispensadas e sem recibo operacional. — escopo R20; retomar quando Revisar a aplicabilidade em P14. A autorização atual dispensa sessão de provedor.. Evidência: Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json
+- O levantamento em P15 indicou catálogo divergente e fontes vencidas, inclusive uma indisponível. O plano de impacto deste delta marcou sete fontes desatualizadas. — escopo R21; retomar quando Reconciliar catálogo, registros e fontes nos respectivos escopos em P15.. Evidência: Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json
+- Síntese de encerramento do GOAL 001 depende dos itens parciais da retomada. — escopo R24; retomar quando Atualizar P16 após as provas aplicáveis e a decisão de P06.. Evidência: Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json

@@ -50,7 +50,23 @@ test('Git plugin versions without deploy, uses configured branches and tracks a 
     await assert.rejects(()=>plugin.commit(card,owner,{repository_id:repo.id,type:'feat',paths:['.']}),/Caminho de arquivo inválido/);
     await writeFile(join(root,'feature.txt'),'feature content\n');
     const committed=await plugin.commit(card,owner,{repository_id:repo.id,type:'feat',subject:'Build feature',paths:['feature.txt']}) as {sha:string;title:string;comments:string;files:string[]};
-    assert.match(committed.title,/^feat: Build feature$/);assert.ok(committed.comments.split('\n').length<=2);assert.deepEqual(committed.files,['feature.txt']);
+    const identities=await db.one<{present:boolean}>("SELECT to_regclass('workspace_identities') IS NOT NULL AS present");
+    assert.ok(identities);
+    if(identities.present){
+      const identity=await db.one<{code:string}>("SELECT code FROM workspace_identities WHERE kind='CARD' AND entity_key=$1",[card]);
+      assert.ok(identity);
+      const code=/^([A-Z0-9]+-)?CARD-([0-9]{5,})$/.exec(identity.code);
+      assert.ok(code);
+      const number=(code[1]??'')+code[2];
+      assert.equal(committed.title,`[CARD][${number}] - Build feature`);
+      assert.ok(committed.comments.split('\n').includes('Card: '+number));
+      assert.ok(committed.comments.split('\n').includes('Card-Id: '+card));
+    }else{
+      assert.equal(committed.title,'feat: Build feature');
+    }
+    const [description]=committed.comments.split('\n\n');
+    assert.ok(description.split('\n').length<=2);
+    assert.deepEqual(committed.files,['feature.txt']);
     await plugin.gitOperation(card,owner,{repository_id:repo.id,operation:'push'});
     await plugin.gitOperation(card,owner,{repository_id:repo.id,operation:'pull'});
     const history=await plugin.cardHistory(card,reader);assert.equal(history.commits.length,1);assert.equal(history.repositories.length,1);assert.equal(history.targets.length,0);assert.equal(history.can_write,false);

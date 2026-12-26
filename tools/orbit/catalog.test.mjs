@@ -279,6 +279,24 @@ test('metadata cache invalidates both runtime source and imported shared metadat
   assert.equal(sourceChange.plugins[0].version,'1.2.0');
 });
 
+test('clean checkout ignores only Next route declarations in generated web entrypoints', t=>{
+  const {root,write,runtime}=fixture(t),dev=runtime();
+  const web=dev.app+'/apps/web';
+  write(web+'/next-env.d.ts', [
+    "import './.next-native-dev/dev/types/routes.d.ts';",
+    "import './.next-dev/dev/types/root-params.d.ts';",
+    "import './.next/types/routes.d.ts';",
+    "import './.next/types/missing.d.ts';"
+  ].join('\n'));
+  write(web+'/app.ts',"import './.next/types/routes.d.ts';");
+  const result=dependencyInventory(root,{runtimes:[dev]},{details:true,verifyBoundaries:true});
+  assert.equal(result.importGate,'failed');
+  assert.deepEqual(result.unresolvedLocal.map(item=>[item.from,item.specifier]).sort(),[
+    [web+'/app.ts','./.next/types/routes.d.ts'],
+    [web+'/next-env.d.ts','./.next/types/missing.d.ts']
+  ]);
+});
+
 test('impact ignores generated .next variants and returns tooling fast path without creating application catalogs', t => {
   const {root,write,runtime}=fixture(t), dev=runtime();
   write('forge/app/apps/api/src/core.ts','export const x=1;');

@@ -870,6 +870,10 @@ export function dependencyInventory(root,config,{runtime,path,details=false,proj
     ...(config.sharedPackages||[]).map(item=>({directory:resolve(root,item.path),owner:item.id||item.path})),
   ];
   if(!runtime)scopes.push({directory:resolve(root,'tools/orbit'),owner:'Orbit CLI'},{directory:resolve(root,'scripts'),owner:'scripts'});
+  // Next rewrites these declaration imports on dev/build. A clean clone has no
+  // generated routes and the inventory already excludes .next* output trees.
+  const nextDeclarations=new Set(selected.map(item=>resolve(root,item.app,'apps/web/next-env.d.ts')));
+  const generatedRouteTypes=/^\.\/\.next(?:-[\w-]+)?\/(?:dev\/)?types\/(?:routes|root-params)\.d\.ts$/;
   const nodes=new Map(),edges=[],unresolved=[],external=new Map(),boundaries=[],pluginCatalogsOmitted=[];
   const projections=new Map(),canonicalForTarget=new Map(),observedImports=new Map();
   const scan=importScanner(root,undefined,architecture?true:path?resolve(root,path):false);
@@ -909,6 +913,7 @@ export function dependencyInventory(root,config,{runtime,path,details=false,proj
     const file=slash(relative(root,absolute));
     addNode(file,ownerOf(file));
     for(const {specifier,to} of scan.inspect(absolute)){
+      if(nextDeclarations.has(absolute)&&generatedRouteTypes.test(specifier))continue;
       if(to){
         if(within(to)){
           const target=slash(relative(root,to));

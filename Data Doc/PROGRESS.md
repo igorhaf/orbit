@@ -2793,3 +2793,7 @@ Até segunda ordem o operador dispensou a homologação em provedores reais e as
 O laboratório DEV do Workspace oferece refinamento intencional no Card. A pessoa revisa o diff, escolhe os campos, edita e confirma a versão que seguirá para o Forge de teste.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G32_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G32_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G32_EVIDENCE.json)
+
+## G33 · Regressão integrada por delta
+
+G33 parcial. Quatro ambientes DEV descartáveis passaram nas oito inicializações de banco, typecheck, lint e build. A regressão inicial encontrou falhas no Bridge e na numeração de Cards com prefixo. O delta também cobriu o comportamento dos produtos sem identidades do Workspace. [Relatório](GOAL_003_CONSOLIDADO/G33_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G33_COMO_TESTAR.md) · [Matriz e recibos](GOAL_003_CONSOLIDADO/G33_EVIDENCE.json)

@@ -100,7 +100,15 @@ export async function execute(_command,args,{root,config}){
   env.ORBIT_TEST_PG_BINDIR=process.env.ORBIT_TEST_PG_BINDIR||pg16TestBin();
   env.ORBIT_CONFIG_BACKUP_PATHS='';
   for(const file of [env.DOTENV_CONFIG_PATH,env.ORBIT_WEB_ENV_FILE])writeFileSync(file,'',{mode:0o600});
-  for(const prefix of ['ORBIT_CONTEXT_BRIDGE_','ORBIT_CARD_CONTEXT_BRIDGE_'])for(const suffix of ['ENABLED','KNOWLEDGE_ENABLED','CODEX_ENABLED','HISTORY_ENABLED'])env[prefix+suffix]='0';
+  // Unit and Core fixtures exercise the legacy fallback with their own flags.
+  // Explicit undefined also removes inherited card overrides from the child.
+  const bridgeFlags=['ENABLED','KNOWLEDGE_ENABLED','CODEX_ENABLED','HISTORY_ENABLED'];
+  const bridgeOverrides={};
+  for(const suffix of bridgeFlags){
+    env['ORBIT_CONTEXT_BRIDGE_'+suffix]='0';
+    env['ORBIT_CARD_CONTEXT_BRIDGE_'+suffix]='0';
+    bridgeOverrides['ORBIT_CARD_CONTEXT_BRIDGE_'+suffix]=undefined;
+  }
   let pgBin,started=false;const steps=[];
   const record=(id,status,reason)=>{steps.push({id,status,reason});};
   const step=async(id,command,cwd,overrides={},timeout=480_000)=>{
@@ -134,9 +142,6 @@ export async function execute(_command,args,{root,config}){
       }catch(error){record('tooling','blocked',error.message);}
     }
     if(plan.groups.includes('core')){
-      // Core fixtures configure the legacy bridge flags themselves. Remove the
-      // more specific overrides so the tested fallback path is reachable.
-      const bridgeOverrides=Object.fromEntries(['ENABLED','KNOWLEDGE_ENABLED','CODEX_ENABLED','HISTORY_ENABLED'].map(suffix=>['ORBIT_CARD_CONTEXT_BRIDGE_'+suffix,undefined]));
       await step('core',[process.execPath,'tools/orbit/cli.mjs','core','verify','--run'],root,bridgeOverrides,900_000);
     }
     if(plan.groups.includes('web'))for(const runtime of plan.runtimes)await webUnit(runtime);
@@ -158,7 +163,11 @@ export async function execute(_command,args,{root,config}){
             const url=`postgresql://orbit_fixture@localhost/${database}?host=${encodeURIComponent(socket)}&port=${port}`;
             const testEnv={ORBIT_TEST_RUNTIME:runtime.id,DATABASE_URL:url,ORBIT_TEST_DB_ADMIN_URL:url,ORBIT_REGRESSION_DATA_DIRECTORY:realpathSync(data)};
             if(!await step(`${runtime.id}-${suite}-migrations`,[process.execPath,'--import','tsx','-e',bootstrap],api,testEnv,150_000)){record(`${runtime.id}-${suite}`,'blocked','Disposable schema initialization failed.');continue;}
-            await step(`${runtime.id}-${suite}`,suite==='unit'?[npm,'test']:[npm,'run','test:integration'],api,testEnv);
+            if(suite==='unit'){
+              await step(`${runtime.id}-unit`,[npm,'test'],api,{...testEnv,...bridgeOverrides});
+            }else{
+              await step(`${runtime.id}-integration`,[npm,'run','test:integration'],api,testEnv);
+            }
             if(suite==='unit'&&runtime.id==='dev'&&existsSync(join(api,'src/architecture-observability.spec.ts')))await step('forge-oam',[process.execPath,'--import','tsx','--test','--test-concurrency=1','src/architecture-observability.spec.ts'],api,testEnv);
             if(suite==='unit')await apiSupplemental(runtime,testEnv);
           }

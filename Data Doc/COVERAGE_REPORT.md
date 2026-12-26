@@ -88367,3 +88367,7 @@ Até segunda ordem o operador dispensou a homologação em provedores reais e as
 Passaram 36 testes em 32,04 s com PostgreSQL isolado, HTTP autenticado, revisão concorrente, revogação, histórico e execução da demanda aceita. A autoria usou regras locais, com zero chamadas externas. A inspeção visual em navegador está dispensada pelo operador.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G32_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G32_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G32_EVIDENCE.json)
+
+## G33 · Regressão integrada por delta
+
+A matriz cobre 111 IDs, com 107 aceites no escopo registrado e quatro bloqueios de origem. R10, R20, R21 e R24 dependem de P06, P14, P15 e P16. As execuções de provedores e telas dispensadas ficam discriminadas no relatório. [Relatório](GOAL_003_CONSOLIDADO/G33_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G33_COMO_TESTAR.md) · [Matriz e recibos](GOAL_003_CONSOLIDADO/G33_EVIDENCE.json)

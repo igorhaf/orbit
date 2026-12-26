@@ -1,858 +1,1353 @@
 {
   "goal": "G33",
-  "status": "parcial",
-  "model": "GPT-6 Luna",
-  "model_id": "gpt-6-luna",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
   "effort": "High",
   "speed": "Standard",
+  "contract_sha256": "089d7b8ea6116bb7c8e00cb1892b0f89d6a4b515ae398d9cdccfa0041654b62b",
+  "escalation_approved": true,
+  "escalation_reason": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "status": "parcial",
+  "revision": "goal003-consolidado-1",
   "baseline": [
     {
       "repository": "orbit",
-      "commit": "a805756ffb23b76b8524cd6878a95aa27e8f7614",
-      "environment": "main"
+      "commit": "69f8de9a72beb3980f42eb51ea4305dafa233b4d",
+      "environment": "feature/G33, laboratório serial isolado"
     }
   ],
   "report": "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md",
   "evidence": [
     "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G33_CHECKPOINT.json"
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/B00_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P09_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P10_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P12_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G01_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G05_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G10_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G11_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G14_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G19_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G21_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G22_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G25_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G26_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G27_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G28_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G29_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G30_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G31_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G32_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G01_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G05_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G10_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G11_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G19_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G21_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G22_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G25_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G26_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G27_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G28_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G29_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G30_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G31_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P12_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json"
   ],
   "tests": [
     {
       "id": "N01",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "real",
+      "reason": "Checkpoint de G03. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N01"
     },
     {
       "id": "N02",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "real",
+      "reason": "Checkpoint de G03. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N02"
     },
     {
       "id": "N03",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G03. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N03"
     },
     {
       "id": "N04",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G07. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N04"
     },
     {
       "id": "N05",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G07. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N05"
     },
     {
       "id": "N06",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G07. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N06"
     },
     {
       "id": "N07",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "real",
+      "reason": "Checkpoint de G08. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N07"
     },
     {
       "id": "N08",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G08. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N08"
     },
     {
       "id": "N09",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G08. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N09"
     },
     {
       "id": "N10",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G24. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N10"
     },
     {
       "id": "N11",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G24. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N11"
     },
     {
       "id": "N12",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G24. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N12"
     },
     {
       "id": "N13",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G24. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N13"
     },
     {
       "id": "N14",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G24. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N14"
     },
     {
       "id": "N15",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G25. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N15"
     },
     {
       "id": "N16",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G25. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N16"
     },
     {
       "id": "N17",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G25. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N17"
     },
     {
       "id": "N18",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G25. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N18"
     },
     {
       "id": "N19",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G26. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N19"
     },
     {
       "id": "N20",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G26. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N20"
     },
     {
       "id": "N21",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G26. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N21"
     },
     {
       "id": "N22",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G26, G31, G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N22"
     },
     {
       "id": "T01",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "real",
+      "reason": "Checkpoint de G01. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T01"
     },
     {
       "id": "T02",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "real",
+      "reason": "Checkpoint de G15. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T02"
     },
     {
       "id": "T03",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G10. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T03"
     },
     {
       "id": "T04",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G10. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T04"
     },
     {
       "id": "T05",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T05"
     },
     {
       "id": "T06",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G10. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T06"
     },
     {
       "id": "T07",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G11. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T07"
     },
     {
       "id": "T08",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G11. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T08"
     },
     {
       "id": "T09",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G11. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T09"
     },
     {
       "id": "T10",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "real",
+      "reason": "Checkpoint de G02. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T10"
     },
     {
       "id": "T11",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G04. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T11"
     },
     {
       "id": "T12",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G05, G13. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T12"
     },
     {
       "id": "T13",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G15. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T13"
     },
     {
       "id": "T14",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G14. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T14"
     },
     {
       "id": "T15",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "real",
+      "reason": "Checkpoint de G09. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T15"
     },
     {
       "id": "T16",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G13. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T16"
     },
     {
       "id": "T17",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G15. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T17"
     },
     {
       "id": "T18",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G09. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T18"
     },
     {
       "id": "T19",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G15. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T19"
     },
     {
       "id": "T20",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G17. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T20"
     },
     {
       "id": "T21",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G17. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T21"
     },
     {
       "id": "T22",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G18. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T22"
     },
     {
       "id": "T23",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G20. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T23"
     },
     {
       "id": "T24",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G19. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T24"
     },
     {
       "id": "T25",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G19, G20. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T25"
     },
     {
       "id": "T26",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G20. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T26"
     },
     {
       "id": "T27",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G16, G20. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T27"
     },
     {
       "id": "T28",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G18, G20. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T28"
     },
     {
       "id": "T29",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G21, G22. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T29"
     },
     {
       "id": "T30",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G22. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T30"
     },
     {
       "id": "T31",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G27, G29. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T31"
     },
     {
       "id": "T32",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G23, G28. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T32"
     },
     {
       "id": "T33",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G29. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T33"
     },
     {
       "id": "T34",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G29. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T34"
     },
     {
       "id": "T35",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "real",
+      "reason": "Checkpoint de G06. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T35"
     },
     {
       "id": "T36",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G16. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T36"
     },
     {
       "id": "T37",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Migrações, unitários de API e web, integração, typecheck, lint e build dos quatro ambientes locais. Execução no socket PostgreSQL privado. Teste de navegador dispensado. Sem publicação ou homologação operacional. Ver resultados iniciais e repetições por delta.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json"
     },
     {
       "id": "T38",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "real",
+      "reason": "Checkpoint de G01. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T38"
     },
     {
       "id": "T39",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T39"
     },
     {
       "id": "T40",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T40"
     },
     {
       "id": "T41",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T41"
     },
     {
       "id": "T42",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T42"
     },
     {
       "id": "T43",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T43"
     },
     {
       "id": "T44",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T44"
     },
     {
       "id": "T45",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T45"
     },
     {
       "id": "T46",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T46"
     },
     {
       "id": "T47",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T47"
     },
     {
       "id": "T48",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G12, G29. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T48"
     },
     {
       "id": "U01",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G30, G31. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U01"
     },
     {
       "id": "U02",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U02"
     },
     {
       "id": "U03",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U03"
     },
     {
       "id": "U04",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U04"
     },
     {
       "id": "U05",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U05"
     },
     {
       "id": "U06",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U06"
     },
     {
       "id": "U07",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G31, G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U07"
     },
     {
       "id": "U08",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G30, G31. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U08"
     },
     {
       "id": "U09",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G31. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U09"
     },
     {
       "id": "U10",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G30, G31. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U10"
     },
     {
       "id": "U11",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G30, G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U11"
     },
     {
       "id": "U12",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U12"
     },
     {
       "id": "U13",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G31. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U13"
     },
     {
       "id": "U14",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de G30, G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U14"
     },
     {
       "id": "R01",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "real",
+      "reason": "Checkpoint de P01. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R01"
     },
     {
       "id": "R02",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P01. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R02"
     },
     {
       "id": "R03",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P02. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R03"
     },
     {
       "id": "R04",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P02. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R04"
     },
     {
       "id": "R05",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "real",
+      "reason": "Checkpoint de P03. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R05"
     },
     {
       "id": "R06",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P04. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R06"
     },
     {
       "id": "R07",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P04. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R07"
     },
     {
       "id": "R08",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P05. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R08"
     },
     {
       "id": "R09",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P05. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R09"
     },
     {
       "id": "R10",
       "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "type": "static",
+      "reason": "A prova de origem está truncada, com hash histórico divergente. A conferência de oito arquivos não recupera a fonte perdida.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R10"
     },
     {
       "id": "R11",
       "status": "pass",
-      "type": "real",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
-      "reason": "P07/R11 validado no corte vigente."
+      "type": "fixture",
+      "reason": "Checkpoint de P07. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R11"
     },
     {
       "id": "R12",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P08. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R12"
     },
     {
       "id": "R13",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P08. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R13"
     },
     {
       "id": "R14",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P09. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R14"
     },
     {
       "id": "R15",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "static",
+      "reason": "Checkpoint de P10. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R15"
     },
     {
       "id": "R16",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P10. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R16"
     },
     {
       "id": "R17",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P11. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R17"
     },
     {
       "id": "R18",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "real",
+      "reason": "Checkpoint de P12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R18"
     },
     {
       "id": "R19",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de P13. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R19"
     },
     {
       "id": "R20",
       "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "type": "real",
+      "reason": "Expiração em fixture disponível. Leitura atual da sessão externa e correlação de eventos dispensadas e sem recibo operacional.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R20"
     },
     {
       "id": "R21",
       "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "type": "real",
+      "reason": "O levantamento em P15 indicou catálogo divergente e fontes vencidas, inclusive uma indisponível. O plano de impacto deste delta marcou sete fontes desatualizadas.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R21"
     },
     {
       "id": "R22",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "static",
+      "reason": "Checkpoint de P15. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R22"
     },
     {
       "id": "R23",
       "status": "pass",
       "type": "real",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json",
-      "reason": "P16 consolidou e decidiu manter GOAL 001 parcial."
+      "reason": "Checkpoint de P16. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R23"
     },
     {
       "id": "R24",
       "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "type": "static",
+      "reason": "Síntese de encerramento do GOAL 001 depende dos itens parciais da retomada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R24"
     },
     {
       "id": "B01",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de B00. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.B01"
     },
     {
       "id": "B02",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de B00. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.B02"
     },
     {
       "id": "B03",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_MODULAR_V4/G33_EVIDENCE.json",
-      "reason": "Não reexecutado nesta retomada; matriz G33 depende do runner/ambiente ausente."
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Checkpoint de B00. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.B03"
     }
   ],
   "files": [
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
     "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/G33_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md",
     "Data Doc/PROGRESS.md",
-    "Data Doc/COVERAGE_REPORT.md",
-    "Data Doc/ORBITA_KNOWLEDGE_BASE.md"
+    "docs/acceleration/control.md",
+    "forge/app/apps/api/src/git/git.integration.spec.ts",
+    "forge/app/apps/api/src/git/versioning.spec.ts",
+    "forge/app/apps/api/src/git/versioning.ts",
+    "forge/app/orbit.shared-lock.json",
+    "orbit.workspace.json",
+    "packages/orbit-core/package.json",
+    "packages/orbit-core/scaffold/product-manifest.json",
+    "packages/orbit-core/src/git/git.integration.spec.ts",
+    "packages/orbit-core/src/git/versioning.spec.ts",
+    "packages/orbit-core/src/git/versioning.ts",
+    "products/gastro-oceanica/app/apps/api/src/git/git.integration.spec.ts",
+    "products/gastro-oceanica/app/apps/api/src/git/versioning.spec.ts",
+    "products/gastro-oceanica/app/apps/api/src/git/versioning.ts",
+    "products/gastro-oceanica/app/orbit.shared-lock.json",
+    "products/rumo/app/apps/api/src/git/git.integration.spec.ts",
+    "products/rumo/app/apps/api/src/git/versioning.spec.ts",
+    "products/rumo/app/apps/api/src/git/versioning.ts",
+    "products/rumo/app/orbit.shared-lock.json",
+    "scripts/regression_matrix.py",
+    "tools/orbit/catalog.mjs",
+    "tools/orbit/catalog.test.mjs",
+    "tools/orbit/regression.mjs",
+    "workspace/app/apps/api/src/git/git.integration.spec.ts",
+    "workspace/app/apps/api/src/git/versioning.spec.ts",
+    "workspace/app/apps/api/src/git/versioning.ts",
+    "workspace/app/orbit.shared-lock.json"
   ],
   "blockers": [
     {
-      "cause": "npm executável ausente e o shim pnpm anterior entrou em recursão.",
-      "scope": "Suites completas por runtime.",
-      "resume_condition": "Disponibilizar npm compatível ou wrapper funcional verificado e executar runtimes em série.",
-      "kind": "local",
-      "evidence": "G33_EVIDENCE.json · runtime e commands"
+      "cause": "A prova de origem está truncada, com hash histórico divergente. A conferência de oito arquivos não recupera a fonte perdida.",
+      "scope": "R10",
+      "resume_condition": "Conciliar o recorte original e o inventário de 29 grupos e quatro candidatos, separando mudanças posteriores.",
+      "kind": "external",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json"
     },
     {
-      "cause": "PostgreSQL 16 ausente; somente PostgreSQL 18.7 identificado.",
-      "scope": "Tooling/regressão integral com banco.",
-      "resume_condition": "Disponibilizar PG16 nativo e configurar ORBIT_TEST_PG16_BIN.",
+      "cause": "Expiração em fixture disponível. Leitura atual da sessão externa e correlação de eventos dispensadas e sem recibo operacional.",
+      "scope": "R20",
+      "resume_condition": "Revisar a aplicabilidade em P14. A autorização atual dispensa sessão de provedor.",
+      "kind": "external",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json"
+    },
+    {
+      "cause": "O levantamento em P15 indicou catálogo divergente e fontes vencidas, inclusive uma indisponível. O plano de impacto deste delta marcou sete fontes desatualizadas.",
+      "scope": "R21",
+      "resume_condition": "Reconciliar catálogo, registros e fontes nos respectivos escopos em P15.",
       "kind": "local",
-      "evidence": "G33_EVIDENCE.json · runtime"
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json"
+    },
+    {
+      "cause": "Síntese de encerramento do GOAL 001 depende dos itens parciais da retomada.",
+      "scope": "R24",
+      "resume_condition": "Atualizar P16 após as provas aplicáveis e a decisão de P06.",
+      "kind": "dependency",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json"
     }
   ],
   "next": "G34",
-  "branch_release": null,
-  "usage": {
-    "type": "unavailable",
-    "source": "Medição do provider não disponível."
-  },
-  "revision": "goal003-consolidado-1",
-  "contract_sha256": "089d7b8ea6116bb7c8e00cb1892b0f89d6a4b515ae398d9cdccfa0041654b62b",
-  "input_fingerprint": "bad0ea58b462745815d5ca5115e32c61a2c9a3d75ed07639acd2c467a8c77588",
+  "input_fingerprint": "92eeac08d5e0c52fad40d58f992bf56f4f6f052510b0ece5b3dc4e4720564034",
   "reused_from": [
-    "Checkpoint G33 arquivado e recibo pinado; P07/R11 e P16/R23 atuais."
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/B00_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P09_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P10_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P12_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G01_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G05_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G10_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G11_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G14_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G19_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G21_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G22_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G25_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G26_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G27_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G28_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G29_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G30_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G31_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G32_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G01_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G05_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G10_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G11_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G19_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G21_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G22_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G25_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G26_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G27_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G28_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G29_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G30_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G31_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P12_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json"
   ],
   "verification": [
     {
-      "title": "Matriz integrada e condições do runner",
+      "title": "Reconstituir a matriz de proprietários",
       "mode": "cli",
-      "location": "Raiz do monorepo",
+      "location": "python3 -B scripts/regression_matrix.py",
       "preconditions": [
-        "Node v22.22.1",
-        "Comandos de planejamento não iniciam runtime"
+        "Raiz do checkout de referência, com histórico e recibos locais preservados."
       ],
       "steps": [
-        "Executar python3 -B scripts/bootstrap.py check.",
-        "Executar python3 -B scripts/roadmap.py validate.",
-        "Executar node tools/orbit/cli.mjs regression sem --run.",
-        "Confirmar npm ausente, PostgreSQL 18.7 e ORBIT_TEST_PG16_BIN ausente.",
-        "Consultar G33_CHECKPOINT.json para estado individual dos 111 IDs."
+        "Conferir as 49 fontes e os 111 IDs contra o manifesto.",
+        "Comparar os hashes em sources com o checkpoint dono e conferir delta e evidence.",
+        "Separar provas de origem, repetições por alteração e resultados novos."
       ],
-      "expected": "Verificar estrutura e planejar matriz; não declarar execução de testes dependentes do runtime ausente.",
-      "observed": "141 arquivos íntegros, 52 Goals/111 critérios; plano serial; npm e PG16 ausentes. R11/R23 reusados; restante bloqueado/não reexecutado.",
+      "expected": "Cada ID tem um responsável anterior ou uma prova do executor.",
+      "observed": "A matriz contém 111 critérios. T37 pertence ao executor. Os estados parciais de retomada seguem explícitos.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
+      "criteria": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14",
+        "N15",
+        "N16",
+        "N17",
+        "N18",
+        "N19",
+        "N20",
+        "N21",
+        "N22",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30",
+        "T31",
+        "T32",
+        "T33",
+        "T34",
+        "T35",
+        "T36",
+        "T38",
+        "T39",
+        "T40",
+        "T41",
+        "T42",
+        "T43",
+        "T44",
+        "T45",
+        "T46",
+        "T47",
+        "T48",
+        "U01",
+        "U02",
+        "U03",
+        "U04",
+        "U05",
+        "U06",
+        "U07",
+        "U08",
+        "U09",
+        "U10",
+        "U11",
+        "U12",
+        "U13",
+        "U14",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R22",
+        "R23",
+        "B01",
+        "B02",
+        "B03"
+      ]
+    },
+    {
+      "title": "Validar o executor e os quatro runtimes",
+      "mode": "fixture",
+      "location": "node tools/orbit/cli.mjs regression --run --runtime dev",
+      "preconditions": [
+        "Checkout DEV descartável em Linux. Node e npm nativos disponíveis em caminho absoluto, PostgreSQL 16 isolado. Instalar as dependências pelo lock de cada app. Usar o diretório do Node antes de /usr/bin e /bin e uma CPU disponível. Sem banco de produto."
+      ],
+      "steps": [
+        "Apontar ORBIT_TEST_PG16_BIN e ORBIT_TEST_PG_NATIVE_BIN para o diretório físico com initdb, pg_ctl e postgres. Rodar a CLI em série com dev, prod, gastro-oceanica e rumo.",
+        "Confirmar no recibo efemeridade, estabilidade e as migrações em cada suíte. O seletor prod neste roteiro indica um clone local do Workspace.",
+        "Reproduzir o ajuste de Card no teste de integração Git com o schema limpo. Verificar o título com prefixo e o caminho sem tabela de identidade. No Forge, verificar o fallback do Bridge no arquivo context-bridge-host.spec.ts.",
+        "Executar npm run build em cada app no clone, em sequência. Verificar os recibos em runtimes e focused."
+      ],
+      "expected": "Cada produto compila e as falhas iniciais recebem uma nova verificação focada com o mesmo contrato funcional.",
+      "observed": "Quatro builds passaram. O primeiro lote registrou 3.032 aprovações, 29 saltos e 10 falhas. Os deltas do contexto e Git passaram em DEV.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
+      "criteria": [
+        "T01",
+        "T02",
+        "T11",
+        "T12",
+        "T37"
+      ]
+    },
+    {
+      "title": "Validar Core, ferramentas e fluxo da demanda",
+      "mode": "fixture",
+      "location": "node tools/orbit/cli.mjs regression --run --only core",
+      "preconditions": [
+        "Checkout DEV descartável em Linux. Node e npm nativos disponíveis em caminho absoluto, PostgreSQL 16 isolado. Instalar as dependências pelo lock de cada app. Usar o diretório do Node antes de /usr/bin e /bin e uma CPU disponível. Sem banco de produto."
+      ],
+      "steps": [
+        "Materializar o candidato com Git limpo em packages e products. Rodar shared check e a faixa Core.",
+        "Executar o comando tooling registrado em commands, a partir da raiz, com ORBIT_TEST_PG16_BIN e uma CPU. Manter o filtro das quatro jornadas visuais desautorizadas neste host.",
+        "Verificar o Card revisado, Goal e candidatos de release pelos testes de autoria, feature-goal, feature-release, evolução e versionamento. Consultar os recibos do Gate e do OKE.",
+        "Ler os deltas de topologia e a série do Atlas e Portal em focused."
+      ],
+      "expected": "A regressão local preserva as dependências, o commit e as revisões. O Core valida as projeções e o conjunto isolado.",
+      "observed": "Core passou após tratar os imports gerados do Next. As negativas de topologia exigiram baseline limpa. Jornada por HTTP e fixtures no corte identificado.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
+      "criteria": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N14",
+        "N15",
+        "N16",
+        "N17",
+        "N18",
+        "N19",
+        "N20",
+        "N21",
+        "N22",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30",
+        "T31",
+        "T32",
+        "T33",
+        "T34",
+        "T35",
+        "T36",
+        "T38",
+        "T39",
+        "T40",
+        "T41",
+        "T42",
+        "T43",
+        "T44",
+        "T45",
+        "T46",
+        "T47",
+        "T48",
+        "U01",
+        "U02",
+        "U03",
+        "U04",
+        "U05",
+        "U06",
+        "U07",
+        "U08",
+        "U09",
+        "U10",
+        "U11",
+        "U12",
+        "U13",
+        "U14"
+      ]
+    },
+    {
+      "title": "Conferir conciliação e condições de retomada",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md",
+      "preconditions": [
+        "Acesso de leitura ao consolidado."
+      ],
+      "steps": [
+        "Ler a revalidação P06 e comparar os hashes da reconstrução. Conferir R11 no checkpoint P07 e nos testes de impacto.",
+        "Localizar os motivos de P14, P15 e P16 por identificador e dono na matriz.",
+        "Conferir a justificativa e a condição de retomada de cada pendência sem executar operação externa."
+      ],
+      "expected": "Avançar apenas os deltas cobertos e manter as pendências identificadas.",
+      "observed": "R10 preservado. R11 localizado no P07. R20, R21 e R24 dependem dos respectivos proprietários.",
       "status": "blocked",
-      "evidence": "G33_EVIDENCE.json · commands/runtime/tests",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
+      "criteria": [
+        "R10",
+        "R20",
+        "R21",
+        "R24"
+      ]
+    },
+    {
+      "title": "Limites de validação visual e externa",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md",
+      "preconditions": [
+        "Dispensa do operador vigente e navegador vedado no host."
+      ],
+      "steps": [
+        "Conferir a dispensa no relatório e as provas por HTTP dos proprietários.",
+        "Consultar os roteiros G26, G31 e G32 em host DEV autorizado para verificar seleção, tags, revisão, histórico e criação por teclado.",
+        "Em laboratório separado com autorização para navegador, verificar o console, planejamento, Portal e Atlas pelo percurso descrito nos roteiros de G27 a G29."
+      ],
+      "expected": "Distinguir aceites locais, provas de origem e decisões de promoção.",
+      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. Validação de navegador fora deste ensaio.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
       "criteria": [
         "N01",
         "N02",
@@ -967,5 +1462,11 @@
         "B03"
       ]
     }
-  ]
+  ],
+  "branch_release": {
+    "branch": "feature/G33",
+    "base": "69f8de9a72beb3980f42eb51ea4305dafa233b4d",
+    "release": null,
+    "note": "Commit que introduz este checkpoint. Escopo DEV isolado, principal e instância mantidos."
+  }
 }

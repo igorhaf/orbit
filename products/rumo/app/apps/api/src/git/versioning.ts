@@ -22,7 +22,7 @@ const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 
 function publicNumber(code:string){
   const value=clean(code,'Código do Card',100);
-  const number=value.replace(/(?:^|-)CARD-/,'');
+  const number=value.replace(/^([A-Z0-9]+-)?CARD-/,'$1');
   if(!/^(?:[A-Z0-9]+-)?[0-9]{5,}$/.test(number))throw new Error('Código público do Card inválido.');
   return number;
 }

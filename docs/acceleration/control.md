@@ -164,3 +164,7 @@ Usar a matriz WCX do G31 para mudanças de ordem, miniaturas, permissões, aceit
 ## G32 · WCX e autoria revisada por campo
 
 Para reproduzir a autoria, use o roteiro de G32 em Data Doc/GOAL_003_CONSOLIDADO. O ensaio isolado requer PostgreSQL 16 e executa em série. Revalide as entradas do G32_EVIDENCE.json ao alterar os contratos de Cards, autoria ou execução.
+
+## G33 · Regressão integrada por delta
+
+Para revalidar G33, reproduza a matriz com `python3 -B scripts/regression_matrix.py`. Use npm nativo, PostgreSQL 16 e checkouts DEV descartáveis com projeções versionadas, um runtime por vez. `node tools/orbit/cli.mjs regression --run --runtime dev` gera o recibo unitário e integrado do Forge. O gate de catálogo aceita somente as declarações de rotas e parâmetros de Next geradas em apps/web/next-env.d.ts. A suíte de API unitária remove os overrides de Card para respeitar o fallback do Bridge. A integração conserva os bloqueios de host. Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.

@@ -4,8 +4,8 @@
   "packages": [
     {
       "id": "@orbit/core-source",
-      "version": "1.19.341",
-      "integrity": "4365655fe6bf2a4f2026ce2d8563990ae36b24ba8f7ae2ed62a235d64a04eb49",
+      "version": "1.19.344",
+      "integrity": "6266db8c4d7fd2d778450c129b093aaa512649591f6269ac85a041960a315db7",
       "files": {
         "apps/api/dev-watch-core.mjs": "a008ece5c68b377c3beac5f044a2141d9d558f088725e24df1ec56f2638529e1",
         "apps/api/sql/migrations/318_private_service_nonces.sql": "99e6d7c29c919b12a6bcee85bfec36dda5592ae2b9c3c3e555150758496fc167",
@@ -265,7 +265,7 @@
         "apps/api/src/execution/workspace-run-repository.ts": "191e5d0e3444d57d76c9a8521909d192db3a060f558440f2db74951f4676f246",
         "apps/api/src/execution/workspace-supervisor.py": "f1f15f39c7aa1ad68bb8624dd9f27f2a0195d3ed188b7a23aa8471a76d1b7644",
         "apps/api/src/git/draft.spec.ts": "a7dc37c24fdcccee253113fdd65cf0e5d9a8f99921f9da7e1bcb015cc56069d4",
-        "apps/api/src/git/git.integration.spec.ts": "e84848be323d73ff2b706246369496141b22f693393342140b023a524a906984",
+        "apps/api/src/git/git.integration.spec.ts": "589ce847051796b26dccbf63b12a29bd48264b23218967dacc1e00dc7bf4fd66",
         "apps/api/src/git/git.plugin.ts": "2400888142a7385e2f6be2f0b3502a7a4a266a36f51262025f8c5bb6b5f68558",
         "apps/api/src/git/integration-gate.ts": "1c60307e758d2543873fd26c4f55ea5772bd593f78e867353c3aaa9cd0b58231",
         "apps/api/src/execution/workspace-root.ts": "9e7d03176ba9ef5fd3f3d4186c9bd2d7cad78089b68b4a82e7df9a6c8466db6b",
@@ -278,8 +278,8 @@
         "apps/api/src/git/review.ts": "4299c383ac9af046584222ffc0021209189d669f4c17c62ef31930cfcfa5c1dc",
         "apps/api/src/git/rules.spec.ts": "ee5d5ff00d61eba40d9f3bf4423c368a77921792d564349232e60eb27967a39e",
         "apps/api/src/git/rules.ts": "778878dcb28a5cc4dce82d6a61ee99d3e59a44245a5ec87dad512b80f4d70851",
-        "apps/api/src/git/versioning.spec.ts": "afe7c5a38cb823cd5e795f3247faa9c9a8afe18a1ae35aa28fdf4769569b1426",
-        "apps/api/src/git/versioning.ts": "ac96b359336e3d23c402cdddecdfa4dd1cef2fa28a5ab16a4c601fa57e6c22b3",
+        "apps/api/src/git/versioning.spec.ts": "b0a78b5b1dbf5464523c9757d5048ec8552acc08931b0193e2dee4888bb82af6",
+        "apps/api/src/git/versioning.ts": "ffc971e3ff56b72289467a442c5c826de28a375da7d7158f56ac876b2fd535be",
         "apps/api/src/git/workflow.spec.ts": "6941a1aac3f795d77500fb4387d4b41faed96541cd43be04cb18553564d3e590",
         "apps/api/src/github/github.client.ts": "1df0c64b59a4c46938e5332a98702c6801f48af2192cedbaf4bd037439da4f2f",
         "apps/api/src/github/github.plugin.ts": "ae8406894b5aca4b67a6a02222577c172c3e166ca8c5b00928489afc85e25639",

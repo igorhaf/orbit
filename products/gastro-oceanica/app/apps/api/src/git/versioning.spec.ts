@@ -15,6 +15,9 @@ const git=(cwd:string,...args:string[])=>execFileSync('git',['-C',cwd,...args],{
 test('GVM composes stable Card commit subject and provenance trailers',()=>{
   const result=cardCommitMessage({cardId,cardCode:'CARD-09909',title:'Corrigir agenda',revision:3,executionId:'dddddddd-dddd-4ddd-8ddd-dddddddddddd',projectId,repositoryId,componentIds:['workspace','workspace'],baseline:'a'.repeat(40)});
   assert.equal(result.subject,'[CARD][09909] - Corrigir agenda');
+  const isolated=cardCommitMessage({cardId,cardCode:'DEV12AB-CARD-100001',title:'Entrega',revision:1,projectId,repositoryId,baseline:'a'.repeat(40)});
+  assert.equal(isolated.subject,'[CARD][DEV12AB-100001] - Entrega');
+  assert.match(isolated.body,/^Card: DEV12AB-100001$/m);
   assert.match(result.body,/^Card: 09909$/m);
   assert.match(result.body,/^Card-Version: 3$/m);
   assert.match(result.body,/^Execution: dddddddd-dddd-4ddd-8ddd-dddddddddddd$/m);
