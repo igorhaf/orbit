@@ -1,0 +1,181 @@
+{
+  "goal": "G27",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "High",
+  "speed": "Standard",
+  "contract_sha256": "14e14d7664fc9479506ae2b607f13ac28035c30709fb89cac252563204a98c2d",
+  "escalation_approved": true,
+  "escalation_reason": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "status": "validado",
+  "revision": "goal003-consolidado-1",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "a04ff16577a85bb6f276eaa1d7fbdd801565cdaf",
+      "environment": "feature/G27, DEV isolado com portas ACM sintéticas"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G27_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G27_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G25_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G26_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "T31",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Navegação autenticada, registro recursivo, mapas originais, projeções de commit por origem e de destino por recibo, inspeção de I/O, histórico por Card, provas e diferenças entre versões verificadas em DEV. Chromium e contratos locais aprovados.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G27_EVIDENCE.json"
+    }
+  ],
+  "files": [
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G27_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G27_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G27_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G27_RELATORIO.md",
+    "Data Doc/PROGRESS.md",
+    "docs/acceleration/control.md",
+    "tools/orbit/atlas-evidence.mjs",
+    "tools/orbit/atlas-workspace.mjs",
+    "tools/orbit/feature-workspace.mjs",
+    "tools/orbit/project-atlas.mjs",
+    "tools/orbit/project-atlas.test.mjs"
+  ],
+  "blockers": [],
+  "next": "G28",
+  "input_fingerprint": "2f410ebd9790d44dc7f345bcc7b5190b19dcd3622a38b604eea4ff3ac43d4df6",
+  "reused_from": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G25_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G26_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json"
+  ],
+  "verification": [
+    {
+      "title": "Registro e navegação do Atlas",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/project-atlas.test.mjs",
+      "preconditions": [
+        "Na raiz, Node 22, dependências de Forge e Workspace, Chromium local, Git e PostgreSQL 16 de ensaio."
+      ],
+      "steps": [
+        "Executar o comando em DEV. Conferir que os mapas existentes são preservados e consultar um componente com commit, versão e contrato.",
+        "Comparar antes e depois dos Cards, seguir a execução até a evidência, abrir os arquivos da candidata e conferir a matriz Forge e Core.",
+        "Comparar ambientes, testar recibos vencidos e acesso revogado. Conferir zoom, recolhimento, filtros e largura móvel."
+      ],
+      "expected": "Exibir origem e implantação verificáveis, diferenças históricas e escopo autorizado por sessão.",
+      "observed": "Oito testes passaram. Os 148 elementos, 286 relações e 25 mapas originais permaneceram navegáveis. Quatro Cards foram rastreados e nenhum ambiente recebeu promoção.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G27_EVIDENCE.json",
+      "criteria": [
+        "T31"
+      ]
+    },
+    {
+      "title": "Percurso visual opcional do Atlas",
+      "mode": "cli",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node tools/orbit/atlas-workspace.mjs",
+      "preconditions": [
+        "Na raiz do checkout DEV isolado, disponibilizar PostgreSQL de testes e dependências locais. O código de acesso pertence à sessão temporária."
+      ],
+      "steps": [
+        "Executar o comando, abrir /workspace no endereço de loopback anunciado e entrar com o código efêmero.",
+        "No quadro de jornadas, clicar em Atlas do projeto. Escolher Jornada e versões e clicar em Aplicar. Usar o zoom e abrir Jornada de funcionalidade.",
+        "Abrir Goal, Card, execução e EVR, inspecionar entradas e saídas. Recolher e expandir. Abrir evidências e conferir os recibos.",
+        "Comparar a última composição DEV com a anterior da mesma revisão. Selecionar a tag de ensaio e abrir o componente alterado. Conferir commit completo, arquivos e revisão.",
+        "Escolher HOMOLOG e PROD. Abrir o mapa de ambientes e conferir os destinos e as versões sem recibo. Encerrar com Ctrl+C."
+      ],
+      "expected": "Mostrar o hash do componente, origem e diferenças. A implantação continua desconhecida enquanto faltar recibo vigente.",
+      "observed": "Chromium executou a navegação principal, login, tag, comparação e 360 px. A revisão pessoal está dispensada.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G27_EVIDENCE.json",
+      "criteria": [
+        "T31"
+      ]
+    },
+    {
+      "title": "Regressão do host e da observação",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/feature-board.test.mjs tools/orbit/agent-library-ui.test.mjs tools/orbit/architecture-observation.test.mjs",
+      "preconditions": [
+        "Dependências do Workspace e PostgreSQL DEV isolado disponíveis."
+      ],
+      "steps": [
+        "Conferir o resultado da biblioteca e das observações. O ensaio do quadro com TypeScript tem comando próprio no passo seguinte."
+      ],
+      "expected": "Preservar a sessão local e as validações do OAM.",
+      "observed": "15 aprovações. A carga do quadro exigiu o carregador de TypeScript registrado em G24.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G27_EVIDENCE.json",
+      "criteria": [
+        "T31"
+      ]
+    },
+    {
+      "title": "Quadros antes e depois da migração de identificadores",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --import ./workspace/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 --test-reporter=spec tools/orbit/feature-board.test.mjs",
+      "preconditions": [
+        "Checkout DEV, PostgreSQL particular e carregador TSX do Workspace."
+      ],
+      "steps": [
+        "Executar o comando com o carregador e verificar quadro, busca simples e busca avançada antes e depois da migração."
+      ],
+      "expected": "Conservar os vínculos e o isolamento de visitante.",
+      "observed": "N10 passou com as migrações 342 e 347. O visitante viu zero Cards.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G27_EVIDENCE.json",
+      "criteria": [
+        "T31"
+      ]
+    },
+    {
+      "title": "Limites da validação remota",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G27_RELATORIO.md",
+      "preconditions": [
+        "Dispensa do operador ativa até segunda ordem."
+      ],
+      "steps": [
+        "Ler fontes e limitações do contrato DEV. Verificar a dispensa de acesso externo e checagem pessoal.",
+        "Preservar a exigência de autorização do host e gates de promoção antes de qualquer uso operacional."
+      ],
+      "expected": "Manter integrações reais e etapas manuais sujeitas à decisão do operador.",
+      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G27_EVIDENCE.json",
+      "criteria": [
+        "T31"
+      ]
+    }
+  ],
+  "branch_release": {
+    "branch": "feature/G27",
+    "base": "a04ff16577a85bb6f276eaa1d7fbdd801565cdaf",
+    "release": null,
+    "note": "Commit que introduz este checkpoint. Escopo DEV isolado, principal e instância mantidos."
+  }
+}

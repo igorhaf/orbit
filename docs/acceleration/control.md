@@ -136,3 +136,7 @@ Para abrir a entrega de quatro Cards no Workspace DEV, defina ORBIT_TEST_PG16_BI
 ## G26 · Biblioteca e administração de agentes de desenvolvimento
 
 Para testar a biblioteca em DEV, configure ORBIT_TEST_PG16_BIN e rode `node tools/orbit/agent-library-workspace.mjs`. Acesse /workspace pelo endereço de loopback e informe o código da sessão. Em Jornadas do quadro abra Agentes de desenvolvimento. Pesquise uma capacidade, use Auto selecionar agentes, confira a proposta e escolha os papéis. Confirme as versões. Quando o DSA estiver elegível, compare a prévia com o título original. A aceitação salva evidência. Volte à jornada para revisar o escopo e as etapas. Ctrl+C encerra e limpa o banco da demonstração.
+
+## G27 · OPA e Architecture Registry
+
+Acesse o Atlas do projeto a partir do quadro de jornadas no host DEV de ensaio. Compare os registros por componente, arquivo, commit e data. O hash do checkout identifica a fonte. O destino de implantação exige recibo verificado e atual para indicar versão instalada. Consulte o roteiro de G27 para reproduzir o fluxo.

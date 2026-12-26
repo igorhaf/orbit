@@ -1,20 +1,20 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "G27",
-  "title": "OPA e Architecture Registry: atlas dinâmico",
-  "file": "goals/GOAL_003_27_opa_e_architecture_registry_atlas_dinamico.md",
+  "goal": "G28",
+  "title": "OKP: portal de conhecimento e documentação viva",
+  "file": "goals/GOAL_003_28_okp_portal_de_conhecimento_e_documentacao_viva.md",
   "model": "GPT-6.2 Sol",
   "model_id": "gpt-6.2-sol",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "14e14d7664fc9479506ae2b607f13ac28035c30709fb89cac252563204a98c2d",
+  "contract_sha256": "efe033381e58809c4c37b6f9722a7f493a231d34a252882080f9bc75c36ac9a8",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "328cd09de08e95bc1880f4e9e1ac7816b13b0dc2c832e18a1c8dd6c40dea0cfe",
+  "checkpoint_set_sha256": "7dca9aedc6a7c41526a71797f292ded55ec2d8d2cd0a601b33ead0c0bc74a524",
   "checkpoint_before": null,
-  "completed_goal": "G26",
+  "completed_goal": "G27",
   "resume_instruction": "Operador autorizou continuidade em Sol High Standard. Validar o ticket e usar resume --confirmation continuo. Para desfazer, executar mode manual.",
   "escalated": false,
   "continuous": true,
-  "ticket": "567164bd0b08d1febc4fc659c21a761aac1740a010452b330950340e35771007"
+  "ticket": "65e17ada77f2e70aef35314e1914dfeeeeb8dd9be417346fd99133b890ee0efc"
 }

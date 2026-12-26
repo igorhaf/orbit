@@ -77,7 +77,7 @@ async function detail(service,view,token){
 }
 
 // The ephemeral host binds a single authenticated reviewer to its own DEV database.
-export async function featurePreview({mountRelease,mountAgents}={}){
+export async function featurePreview({mountRelease,mountAgents,mountAtlas}={}){
   const cleanup=[];
   const close=async()=>{for(const fn of cleanup.splice(0).reverse())await fn();};
   try{
@@ -85,6 +85,7 @@ export async function featurePreview({mountRelease,mountAgents}={}){
     const {selection,service}=lab;
     const release=mountRelease?await mountRelease({after:fn=>cleanup.push(fn)},lab):null;
     const agents=mountAgents?await mountAgents(lab):null;
+    const atlas=mountAtlas?await mountAtlas({after:fn=>cleanup.push(fn)},lab):null;
     const random=()=>randomBytes(32).toString('hex');
     const access=random(),token=random();
     let cookie;
@@ -98,7 +99,7 @@ export async function featurePreview({mountRelease,mountAgents}={}){
       try{
         if(!origin||req.headers.host!==new URL(origin).host)return reply(403);
         if(!['GET','POST'].includes(req.method))return reply(405);
-        if(!['/workspace',featurePath].includes(req.url)&&(!agents||req.url!==agents.path))return reply(404);
+        if(!['/workspace',featurePath].includes(req.url)&&(!agents||req.url!==agents.path)&&(!atlas||req.url!==atlas.path))return reply(404);
         const post=req.method==='POST';
         let body='';
         if(post){
@@ -118,6 +119,9 @@ export async function featurePreview({mountRelease,mountAgents}={}){
           return;
         }
         if(!cookie||req.headers.cookie!==cookie||post&&form.get('token')!==token)return reply(403);
+        if(atlas&&req.url===atlas.path){
+          return reply(200,await atlas.render({form,post,token}));
+        }
         if(agents&&req.url===agents.path){
           const page=await agents.render({form,post,token});
           return reply(200,layout(page));
@@ -153,7 +157,7 @@ export async function featurePreview({mountRelease,mountAgents}={}){
                 'Aguardando homologação')+'</p></section>';
           }
         }
-        const link=agents?await agents.chips(input):'';
+        const link=(atlas?'<a href="'+atlas.path+'">Atlas do projeto</a>':'')+(agents?await agents.chips(input):'');
         return reply(200,layout(link+selectionForm(cards,input,token)+details));
       }catch(error){
         if(/forbidden|inaccessible|unauthorized/.test(error.message))return reply(403);
@@ -165,7 +169,7 @@ export async function featurePreview({mountRelease,mountAgents}={}){
     await once(server,'listening');
     cleanup.push(()=>new Promise(resolve=>server.close(resolve)));
     origin='http://127.0.0.1:'+server.address().port;
-    return {origin,access,lab,close,agents};
+    return {origin,access,lab,close,agents,atlas};
   }catch(error){await close();throw error;}
 }
 

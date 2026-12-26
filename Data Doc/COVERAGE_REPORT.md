@@ -88448,3 +88448,9 @@ Até segunda ordem o operador dispensou a homologação em provedores reais e as
 N19 a N22 passaram no Workspace DEV isolado. A prova cobriu oito perfis existentes, registro, edição concorrente, ativação, pausa, autorização e versões por Card. A prévia manual e automática exigiu confirmação e preservou o modelo. A navegação em Chromium cobriu foco, teclado, links e histórico a 360 px. Foram 28 testes aprovados em quatro execuções sequenciais. O navegador registrou zero chamadas externas.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G26_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G26_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G26_EVIDENCE.json)
+
+## G27 · OPA e Architecture Registry
+
+T31 passou em laboratório DEV. A matriz original manteve 148 nós, 286 relações e 25 mapas. A composição DEV de referência reuniu 932 nós, 2.206 relações e 30 mapas. Os testes verificaram o vínculo entre quatro Cards e execuções, a candidata Git, a comparação entre ambientes e a separação de versões. O leitor distingue uma observação vencida de uma implantação ativa.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G27_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G27_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G27_EVIDENCE.json)
