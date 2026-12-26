@@ -1,5 +1,7 @@
 # Órbita — Base de conhecimento técnico (Goal 01)
 
+> **26/12/2026 · G35.** O dicionário técnico conecta 148 nós, 286 relações, 25 fluxos do registro e 15 visões do monitor. O Atlas complementa os contratos. A leitura de DEV segue sem autorização de promoção. Os registros abaixo mantêm as decisões da época. [Resumo](GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md) · [Relatório técnico](GOAL_004_CONSOLIDADO_RELATORIO_TECNICO.md) · [Evidências](GOAL_003_CONSOLIDADO/G35_EVIDENCE.json)
+
 > **P16 · 26/12/2026 · GOAL 001 concluído em DEV.** A matriz passou de 62 para 67 seções validadas. O verificador confirmou também os 104 subrequisitos e os 22 passos determinísticos. O ramo assistido permanece parcial. G33, G34 e G35 seguem abertos. Os registros de cortes anteriores permanecem como histórico. [Relatório](<GOAL_003_CONSOLIDADO/P16_RELATORIO.md>) · [Matriz](<GOAL_001_COVERAGE_MATRIX.json>) · [Recibo](<GOAL_003_CONSOLIDADO/P16_EVIDENCE.json>) · [Roteiro](<GOAL_003_CONSOLIDADO/P16_COMO_TESTAR.md>)
 
 > **GOAL 004 vigente: concluído quanto aos critérios obrigatórios.** As entradas GOAL 004 com status “parcial” abaixo são snapshots históricos supersedidos pela auditoria final de 2026-12-16; a autenticação OLX real/CAPTCHA/2FA é opcional e requer ação manual do titular.

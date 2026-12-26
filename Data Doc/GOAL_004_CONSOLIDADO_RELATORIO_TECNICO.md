@@ -1,23 +1,26 @@
 # GOAL 004 consolidado | Parecer técnico de integração do GOAL 003
 
-## Decisão na entrada de G35
+**26/12/2026 · G35 · validado em DEV.** Das 52 etapas, 51 foram validadas e uma reutilizada com validação. Os 111 critérios aplicáveis passaram. A autorização de promoção continua bloqueada. A decisão vale para o corte de código de G34 e os documentos e verificadores de G35. O inventário liga cada etapa à sua prova e conserva a decisão do titular à época.
 
-**O pacote está parcial. O gate de promoção está fechado.** 108 critérios aceitos em 111 na matriz G33 (97,3%). Estado geral de 46 em 52 etapas, 88,5% por contagem. A validação da etapa G35 exige a cadeia integral e o cumprimento de R24. P06 em R10, P15 em R21 e P16 em R24 permanecem parciais, com reflexo nos despachos G33, G34 e G35. A publicação em Git conserva o relatório intermediário. O roteiro soma 425,625 créditos de referência. A parcela das etapas aceitas vale 372,5 créditos e equivale a 87,5% do peso do plano. Essas referências descrevem a composição de esforço do planejamento. Custo, tokens faturados e prazo de trabalho restante estão sem medição confiável.
+[Resumo para compartilhar](GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md) · [Índice estruturado](GOAL_003_CONSOLIDADO/G35_REQUIREMENTS_EVIDENCE.json) · [Delta de G35](GOAL_003_CONSOLIDADO/G35_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G35_COMO_TESTAR.md) · [Aceite esperado por ID](../roadmap/MATRIZ_ACEITE.md)
 
-Base do corte G35 `7c2c421b5b08bbb32144545ba2fcee48f2ed2991`. As referências apontam ao código de cada entrega, ao recibo consolidado e ao hash utilizado. O commit que contém esta edição é recuperável por `git log -1 --format=%H -- "Data Doc/GOAL_003_CONSOLIDADO/G35_CHECKPOINT.json"`. Cópias anteriores permanecem no histórico, incluindo o registro `1aab36cb6165737b0d18b525ec6e79c352ea60c5`. A decisão adota os limites e dispensas de cada caso. A base de observação da retomada P01 é `24b08076219908f3bdfa3a705bb838aa6cc5b319`. G03 tem seu próprio inventário em `80f89e58e6a95f856bc7bc09d9a538c147f26b24`. O registro de política permite reconciliar o acervo antes de considerar reexecução e exige manter o critério de aceitação de cada etapa.
+## Origem, alterações e publicação
 
-A entrada de G35 tem base main e origin/main coincidentes. O despacho local é a única alteração de ticket. Os dois relatórios correspondem ao corte desta revisão. O controle permaneceu no HEAD inicial observado em worktree separada. Tags que apontam para a base nesta cópia Git: 0. O consolidado anterior dizia haver 44 etapas sem início porque consultava apenas um subconjunto. O manifesto traz referências de 14 etapas do acervo, verificadas pelo contrato de reuso. O ledger integra as evidências novas e as retomadas, cobrindo todas as etapas.
+A referência do GOAL 001 é `ded17d517cd657ca6363ebf0a7b045757d89a8fc`. O recibo B00 registrou `main` em `24b08076219908f3bdfa3a705bb838aa6cc5b319` com 88 caminhos já modificados. As árvores abaixo identificam objetos versionados. Para mudanças locais anteriores à consolidação vale o inventário original. Na entrada de G35, o monorepo estava limpo em `main` e `origin/main` em `7e17f916e2a7975cee0e80b55236409c9d9fb95f`. A worktree adjacente `orbit-g02-dev` seguia em `feature/G02`, `3ca8afea4030ec4913795654a84a06d48f465344`. Ela foi preservada. Os componentes abaixo permanecem nesse monorepo. G35 altera apenas a documentação e as ferramentas do fechamento.
 
-## Composição e diferenças desde o GOAL 001
+| Componente | Árvore em B00 | Árvore em G34 |
+|---|---|---|
+| forge/app | 436f904e0d97654ae25a9615f15c27d537a28b94 | 05329b81c330107790a5421ea37dd885541fdc13 |
+| workspace/app | 8fcc8ffd66607e337c32f76baec1d4ffa3aa82d5 | 0f5aaead00f29eff193c430b5a9c4c0cbd89fca3 |
+| products/gastro-oceanica/app | 20a83685775a60fe7876485ae5ad9be67340a250 | 4b647d9a55582885c22f5b89d2306ee29832cd4d |
+| products/rumo/app | c8ec7481a3533feef0d0650ad567f86376160cdf | dfa85e60d8ade8b867f5d9fd5954bd4904161358 |
+| packages/orbit-cards | 0b2cf44bd5abd43acd44880eca72f3e1ffc37994 | f2002de6471e9597ad16493ec21cd21199426c08 |
+| packages/orbit-core | a2788c45da28883b7e810bb3b620eb5118f1ad39 | c53353d259d54cb10b440eea3a52a9e0447ab8f1 |
+| packages/orbit-observability | fade7209c8f282fc6e5b7ee746690cfd6ac5978d | 520c54b1d91aa66f5d249d7ad6584d29fd5feb3a |
+| packages/orbit-prompts | 4253af9c543c58d769e3a4c47a586cd2786c686d | 4253af9c543c58d769e3a4c47a586cd2786c686d |
+| packages/orbit-ui | 0021ea6fca0237c295ce0e61926743972d1e8a98 | e462ff2e8a504d5a29d1f4d3a3fb68d30e7e0f50 |
 
-A fonte das partes comuns vive nos pacotes versionados. O Forge executa a engenharia. O Workspace concentra demanda, governança e saúde operacional. O Core é uma faixa de compatibilidade independente, sem runtime de produto ou banco. Um plugin de domínio declara dependências, versão de contrato, ACL e ações próprias. Cada consumidor possui uma cópia física e conferida por lock. As aprovações registradas para um candidato só servem para a revisão coberta por seu manifesto.
-
-- Entregas preservadas: identidade de usuário, Grupo e Card, isolamento por produto, catálogo e API de plugin, garantia do gate e jornada anterior têm prova na retomada P01 a P16. O caminho de cada recibo acompanha a matriz da regressão.
-- Contratos consolidados: o corte conecta o governo da execução à versão do Card, ao executor e ao commit. A camada de telemetria decorre de observações autorizadas, compondo um registro específico por produto. As fases de qualidade conduzem à revisão da próxima execução. Há automações determinísticas de branch, release, diagnóstico, registro e reuso.
-- Falhas corrigidas no delta atual: numeração de Card no Git preservando namespace, compatibilidade na ausência de tabela de identidade e herança de política do Bridge na execução de unidade. O Gate de importação aceita somente referências de tipo de rota geradas na entrada Next de cada runtime. O scanner continua cobrindo referências ausentes reais.
-- P15 atualizou o catálogo funcional e os dois documentos de cada produto quando impactados. As 70 regras estão válidas. A revisão de 43 referências manteve o texto das fontes. O registro de arquitetura deriva de dados versionados. Uma modificação na fonte requer projeção e verificação. O tipo de UI e a compatibilidade visual acompanham os registros do proprietário. O corte de regressão antecede a correção de metadados da projeção por P15. Os testes de projeção de P15 cobrem o delta. A integração com dados reais de fornecedor e os comportamentos operacionais externos estão nas dispensas deste corte.
-
-### Fontes comuns
+O check das cinco fontes comuns retornou `written=false`. Versões conferidas no corte de G35.
 
 - @orbit/core-source 1.19.344 · `packages/orbit-core` · árvore `c53353d259d5`.
 - @orbit/ui-source 1.5.8 · `packages/orbit-ui` · árvore `e462ff2e8a50`.
@@ -25,47 +28,18 @@ A fonte das partes comuns vive nos pacotes versionados. O Forge executa a engenh
 - @orbit/observability-source 1.0.73 · `packages/orbit-observability` · árvore `520c54b1d91a`.
 - @orbit/prompts-source 1.0.59 · `packages/orbit-prompts` · árvore `4253af9c543c`.
 
-| Runtime e caminho | Hash da árvore no corte | Segundos por build G33 |
-|---|---|---:|
-| `forge/app` | `05329b81c330` | 260 |
-| `workspace/app` | `0f5aaead00f2` | 212 |
-| `products/gastro-oceanica/app` | `4b647d9a5558` | 201 |
-| `products/rumo/app` | `dfa85e60d8ad` | 212 |
+Entre B00 e G34 houve alterações em 1.177 arquivos versionados, incluindo documentação e acervo. Para obter o delta por módulo, use `git diff --name-status 24b08076 7e17f916 -- packages forge workspace products tools scripts`. Consulte `goals[].files` no índice para cada declaração de etapa, incluindo arquivos inspecionados. Use `git log --first-parent --oneline 24b08076..7e17f916` para a sequência de integração. O commit do relatório é obtido com `git log -1 --format=%H -- "Data Doc/GOAL_003_CONSOLIDADO/G35_CHECKPOINT.json"`. Confirme sua presença com `git branch -r --contains <commit>` após a publicação em main. O próprio recibo não incorpora seu hash Git. G35 não cria tag, branch de ambiente ou release.
 
-São tempos do laboratório, em série e com afinidade por um núcleo. Os produtos não dependem de pacotes baixados no runtime por esse roteiro. As dependências de compilação foram instaladas por npm ci offline sobre os locks. O inventário G03 separa 21 alvos de composição de quatro ambientes de produto localizados. `GOAL_003_CONSOLIDADO/G03_INVENTARIO.json` registra o corte de inventário, os diretórios de código e os estados que continuaram desconhecidos. O catálogo de plugins, a classificação de escopo e os hashes das projeções determinam o que se pode gerar. A prova de build foi guardada com o candidato da regressão. A verificação de serviço segue um gate independente do catálogo de fonte.
+## O que mudou desde o GOAL 001
 
-**Worktrees observadas por leitura, na entrada**
-
-- `orbit` · `7c2c421b5b08bbb32144545ba2fcee48f2ed2991` · `refs/heads/main`.
-- `orbit-g02-dev` · `3ca8afea4030ec4913795654a84a06d48f465344` · `refs/heads/feature/G02`.
-
-A origem ativa do monorepo é main. A branch lógica da jornada é uma identidade de testes nos repos selecionados. Branch sem versão de base ou projeto correspondente é recusada. O modelo preserva uma árvore de CONTROL em seu checkout existente. A operação Git de controle, a migração de componente e a promoção não integram a rotina de fechamento de checkpoint. O inventário situa os quatro limites de produto e as áreas comuns pela revisão do merge. Nenhuma publicação de tag ou release operacional foi feita por esta consolidação.
-
-### Diferencial por componente
-
-O campo `goals[].files` de [Matriz com hashes e arquivos](GOAL_003_CONSOLIDADO/G35_REQUIREMENTS_EVIDENCE.json) agrupa os arquivos declarados pelos owners. Para identificar inclusões, mudanças, renomeações e remoções, usar `git diff --name-status 24b08076219908f3bdfa3a705bb838aa6cc5b319 7c2c421b5b08bbb32144545ba2fcee48f2ed2991 -- packages forge workspace products tools scripts`. Para rastrear a sequência e conciliar nomes alterados, consultar `git log --first-parent --oneline 24b08076219908f3bdfa3a705bb838aa6cc5b319..7c2c421b5b08bbb32144545ba2fcee48f2ed2991` e o log do caminho. A revisão registrada no recibo também aponta ao relatório por etapa. Um arquivo referenciado para teste não equivale a uma autoria comprovada.
-
-## GOAL 001 e condições de retomada
-
-O GOAL 001 cobre 62 das 67 seções e seus 104 subrequisitos. O cenário determinístico integrou os 22 passos em uma única execução. A seção 52 passou, o ramo assistido continua parcial. A matriz preserva as seções 1, 32, 42, 56 e 57 com resultado parcial. O despacho inicial da matriz consolidada inclui evidências de 14 etapas reaproveitadas dos recibos históricos, com validação de identidade por contrato e SHA-256.
-
-- §1 · Missão integral · PARCIAL
-- §32 · Diff Analyzer · PARCIAL
-- §42 · Telemetry Engine · PARCIAL
-- §52 · Fluxo integrado obrigatório · VALIDADO
-- §53 · Documentação obrigatória · VALIDADO
-- §54 · Relatório principal · VALIDADO
-- §55 · Artefatos estruturados · VALIDADO
-- §56 · Definition of Done · PARCIAL
-- §57 · Saída final · PARCIAL
-
-O monitor da cobertura conecta os recibos atuais ao controle determinístico do próprio run. Nos anexos, R22 aceita a conferência de vínculos, com §52 validada e §42 parcial. As sete relações de execução e a janela com 24 eventos no Workspace estão separadas da prova assistida em P15. O P03 preservou o recibo de emissão em duas leituras autorizadas. Entrega de referência, consumo de ferramenta e execução do modelo são observações distintas. O status de P14 se limita ao contrato remoto dispensado e ao delta local. P14 recebeu aceite DEV com a verificação autorizada e sete provas locais. A origem do Rumo respondeu sem registros de sessão OLX na janela observada. A situação atual da conta foi classificada como desconhecida. Login real, mensagens e operações sobre contas pessoais ficam fora dos testes executados.
-
-- **P06 · R10 · Integridade de origem.** A cópia histórica de identidade visual diverge da referência fixada. A sequência preservada permite rever 29 grupos, quatro candidatos e oito arquivos. Recuperar a origem integral com revisão e hash verificáveis e reconciliar bindings, testes e mudanças posteriores por símbolo. Preservar o acervo arquivado. [P06 · passos](GOAL_003_CONSOLIDADO/P06_COMO_TESTAR.md)
-- **P15 · R21 · Conhecimento e telemetria.** P15 revisou 27 registros e confirmou 32 chaves vigentes nos cinco escopos. Os quatro catálogos têm 70 regras atuais. A fonte nativa do Workspace ficou indisponível e a observação cobriu 0 de 9 conexões. Conferir as migrações 343 a 347 no ambiente autorizado. Após a recuperação, repetir a leitura de telemetria e conferir atribuição, correlação e retenção. [P15 · passos](GOAL_003_CONSOLIDADO/P15_COMO_TESTAR.md)
-- **P16 · R24 · Fechamento cumulativo.** A matriz restringe o aceite global das seções 1, 32, 42 e das duas seções finais. Conciliar os recibos aplicáveis e seus limites. Recalcular os gates de 56 e 57 com o verificador de bindings e preservar a separação do ramo assistido. [P16 · passos](GOAL_003_CONSOLIDADO/P16_COMO_TESTAR.md)
-
-O recibo R23 verifica a documentação e a matriz de decisão, conservando as duas seções finais parciais. O fechamento de R24 exige reavaliação dos bloqueadores e dos vínculos da mesma execução. O relatório original GOAL 004 de Cards segue no histórico de origem. O relatório arquitetural do GOAL 002 conserva o corte de P16. A comprovação de até 15 linhas encontra-se no fechamento desta etapa.
+| Escopo | Decisão e prova |
+|---|---|
+| Base preservada | Grupo, revisão do Card, isolamento de produto, composição por plugin e autorização por ator continuam vigentes. A matriz histórica de 62/67 progrediu para 67 seções, 104 subrequisitos e 22 passos determinísticos. [Síntese](GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md) e [matriz](GOAL_001_COVERAGE_MATRIX.json). |
+| Recuperação | P06 distinguiu 29 grupos com 24 nomes e quatro candidatos de relocação pela referência original comum a P07. P16 revalidou cinco consumidores em cada cenário, aceitou o caso seguro e bloqueou o import ambíguo. O reconciliador deixou de exigir o hash obsoleto do checkpoint parcial sem perder a verificação histórica. [P06](GOAL_003_CONSOLIDADO/P06_RELATORIO.md) e [P16](GOAL_003_CONSOLIDADO/P16_RELATORIO.md). |
+| Integração e refatoração | N01–N09 cobrem inventário por engenharia reversa, classificação de domínio, ciclos, compatibilidade e comparação funcional. G03 distingue 21 alvos de composição dos quatro ambientes de produto localizados. G07 recusa domínio no Core e G08 preserva a interface. Forge reconcilia o catálogo antes da validação da faixa Core sem plugins de domínio. |
+| Fluxos novos | N10–N18 unem Cards a Goal, dependências, aprovação, branch e candidato. N19–N22 cobrem administração com e sem permissão, tags, seleção local e autoria por papel. G25 exercitou dois repositórios alterados e preservou o terceiro. P16 vinculou versão, tag, commit e artefato em homologação e réplica privadas, com quatro consumidores e sete negativas. |
+| Correções | G33 preservou namespace da numeração, compatibilidade sem tabela de identidade e política do Bridge. O verificador de imports admite as referências de rota geradas pelo Next na entrada de cada runtime e continua recusando ausências reais. G34 passou a comparar a resolução física com os manifestos e locks. |
+| Migrações | 343 correlaciona operações de webhook, 344 as do gateway, 345 recupera migração de credencial, 346 transporta a credencial e 347 fixa a identidade no Workspace. A manutenção local separada usou DEV. P15 observou 190/190 migrações e HTTP 200. Os ensaios de transporte usaram dados sintéticos. G35 não executou DDL. |
 
 ## Arquitetura e contratos de manutenção
 
@@ -80,14 +54,14 @@ O recibo R23 verifica a documentação e a matriz de decisão, conservando as du
 
 O manifesto está em [roadmap/manifest.json](../roadmap/manifest.json), o checkpoint em [checkpoint.schema.json](../roadmap/checkpoint.schema.json). O índice por dono descreve o conjunto de entradas de origem por hash. O produto grava a autoridade de negócio em banco isolado. Uma execução aplicada guarda revisão, identidade, lease e recibos estruturados. O host mantém referências Git e armazenamento de artefatos por identidade e revisão. Uma fonte de índice continua sujeita à autorização da regra e ao hash da origem. Na retenção em lotes, o checkpoint identifica o último lote confirmado. Em falha dupla, recibo ausente deixa resultado desconhecido. Consultar [P10](Backup%20de%20Documentos/GOAL_003/V4/recibos/P10_RELATORIO.md) e [P11](Backup%20de%20Documentos/GOAL_003/V4/recibos/P11_RELATORIO.md).
 
-Recortes dos objetos de observação do checkpoint e do ledger:
+Recortes dos objetos de observação do checkpoint e do índice.
 
 ```json
-{"goal":"G35","status":"parcial","next":null}
+{"goal":"G35","status":"validado","next":null}
 ```
 
 ```json
-{"progress":{"acceptedSteps":46,"steps":52,"matrixAccepted":108,"matrixTotal":111,"pending":["R10","R21","R24"]}}
+{"progress":{"acceptedSteps":52,"steps":52,"matrixAccepted":111,"matrixTotal":111,"pending":[]}}
 ```
 
 Para alterar contratos, selecionar o dono canônico e registrar a compatibilidade que o produto precisa preservar. A evolução de banco usa migrations ordenadas e compatíveis com o schema anterior. Aplicar em banco descartável e verificar o número da versão, os dados sintéticos e a reentrada. O reset automatizado fica restrito ao ambiente criado pelo teste. Para serviço, promover pelo pipeline autorizado em cada ambiente, medir a saúde contra o mesmo candidato e manter referência de recuperação. Em rollback revalidar a composição e os dados antes de encerrar o incidente. A reconciliação em G09 preservou a versão dos efeitos e a decisão de retry. Em G33 as oito bases receberam a aplicação real do schema em isolamento.
@@ -102,26 +76,21 @@ Em G29 são observadas as associações aplicáveis por execução. Tokens e pre
 
 As vinculações de sessão usam usuário, escopo de produto, Grupo e autorização vigente. Um formulário cuja revisão venceu deve ser recusado antes de escrever. Metadados de ferramenta mantêm versão, tipo, origem e resultado. O produto sem capacidade de IA mantém apenas as primitivas funcionais genéricas. Na consulta de conteúdo contextual, a negociação é explícita, a política limita a fonte e a operação conserva apenas o necessário. Em Forge as operações de Git são autorizadas pela política plana, revisão aprovada e estado do índice. Os fluxos de simulação compartilham a identidade de auditoria, com barreiras de escrita e isolamento de produto. O relatório de versão aponta o comando autorizado para recuperar um fluxo por delta.
 
-## Regressão
+O [catálogo de G19](GOAL_003_CONSOLIDADO/G19_RELATORIO.md) fornece ofertas versionadas. Na política [MPR](../tools/orbit/mpr-policy.mjs), w representa o seletor normalizado. Para o mesmo escopo e classe, n resultados verificados têm peso n/(n+8) frente à adequação prévia. Abaixo de oito há incerteza explícita. A utilidade pondera qualidade por w e economia por 1−w e desconta 0,04 × latência e 0,06 × risco. O desempate considera entrada, nível e chave estável. Não se equiparam unidades diferentes sem referência. Mudança de tarifa, conta, permissão ou geração exige nova verificação. Quota de assinatura mede chamadas. Não há tarifa real inferida. O compilador exige todo o bloco obrigatório antes de incluir deltas opcionais. ACL, revisão, fonte, política e identidade limitam o reuso.
 
-Na primeira rodada integrada, os quatro produtos registraram 3.032 aprovações, 10 falhas e 29 saltos em 3.071 casos. Os sete casos de autorização do Bridge passaram na repetição do arquivo, com 10/10. As três falhas do Git expuseram o caso do prefixo de Card e dois produtos sem a tabela opcional de identidades. As quatro repetições de Git passaram em 20 casos. Os quatro builds, oito inicializações de schema em banco privado, verificações de tipo e lint passaram. Na faixa Core, o verificador foi corrigido para reconhecer as declarações geradas pelo Next sem dispensar o restante dos imports. Esse gate passou no clone limpo. Os deltas permanecem separados dos totais da primeira execução.
+Em P15, 32 registros de conhecimento e 70 regras de quatro catálogos foram conferidos. Sete das nove relações tiveram tráfego. As nove passaram isoladas. P16 contou 3, 32, 773 e 3.539 eventos nas janelas sobrepostas de 1, 24, 168 e 720 horas. Não some as janelas. A prova de retenção em sete tabelas usou o limite de 30 dias e preservou 29 sentinelas de domínio. Treze tabelas sem retenção própria e volumes desconhecidos requerem interpretação por origem. O [recibo de P16](GOAL_003_CONSOLIDADO/P16_EVIDENCE.json) delimita a amostra.
 
-Na revisão transversal, 30/30 critérios próprios tinham vínculo de prova e dez verificações focais passaram novamente no corte anterior. A segunda revisão confrontou 91 entradas inalteradas e seis recibos atualizados. A dependência de G33 mantém a decisão formal parcial.
+## Testes, regressão e limites
 
-O registro dos 108 aceites da matriz original de G33 classifica 93 como fixtures, 13 como provas reais e dois como inspeções estáticas. A decisão de aceite das etapas considera também o todo dos critérios da mesma etapa e as dependências fortes ou de revisão. A retomada da sessão é reprodutível por ticket e o programa continua parcial. Os tempos de build estão publicados em segundos de parede do candidato por host descartável. O nome prod designa o produto Workspace em comandos de seleção do teste. Todos os comandos de escrita de teste trabalharam em cópias e bancos DEV. Os ensaios usaram HTTP, projeções, arquivos, fixtures sintéticas e Git local, com roteiro de testes visuais nos recibos. O host não permite inspeção visual de navegador. A simulação de promoção é restrita a DEV.
+A matriz ao fim deste arquivo lista B01–B03, R01–R24, N01–N22, T01–T48 e U01–U14 com modalidade, resultado e responsável. Para reproduzir um caso, encontre o ID em [G33](GOAL_003_CONSOLIDADO/G33_EVIDENCE.json), em `inventory.criteria`. Abra o relatório do titular no inventário e consulte `verification` no checkpoint indicado por `goals[].checkpoint`. Para os caminhos antigos de V4 use `Backup de Documentos/GOAL_003/V4/recibos/` dentro de Data Doc. As referências literais dos recibos originais permanecem históricas. Provas de contrato simuladas, checagens estáticas e execução real têm alcances distintos.
 
-### Critérios do agregador
-
-- T01 · pass · G01 mediu as APIs antes e depois, 171 casos web e oito verificações de tipos. G33 cobre os quatro produtos, contratos do Core e repetições das falhas de autorização e Git. P15 prova as mudanças de grafo por 15 testes de representação.
-- T36 · pass · A sequência integrada de G16 passou no laboratório. A revisão complementar de G34 verificou a resolução das dependências e o mesmo artefato, a falha por autorização e a nova baseline. As reposições das provas integradas ocorreram em clone isolado.
-- T37 · pass · Quatro builds com oito inicializações de schema passaram. As sete falhas do Forge e três de integração Git ficaram nos recibos iniciais. A prova por delta foi verificada pelos quatro ambientes e pelo Core. Browser dispensado no host.
-- T38 · pass · Inventário, dois blocos Markdown e a matriz de arquitetura reproduzidos em série sobre a mesma entrada. Cada comando retorna o delta e preserva os hashes de origem.
-- R23 · pass · O relatório traz as seções da matriz, entregas, Git, dependências e o roteiro de verificação para a entrega seguinte. Os pendentes de §§56 e 57 estão destacados.
-- R24 · blocked · P06 em R10, P15 em R21 e P16 em R24 permanecem parciais, com reflexo nos despachos G33, G34 e G35. A publicação em Git conserva o relatório intermediário.
+- **T01 e T37.** G33 consolidou 49 titulares e 293 entradas. O laboratório usou PostgreSQL 16.2, Git isolado, API, Chromium, tipagem, lint, oito preparos de esquema e quatro builds. As falhas iniciais de autorização, Git e ferramentas foram tratadas por delta, com nova prova em cópia limpa. Uma opção de teste ficou fora por exigir ativação. Consulte [regressão](GOAL_003_CONSOLIDADO/G33_RELATORIO.md) e [revisão crítica](GOAL_003_CONSOLIDADO/G34_RELATORIO.md). As repetições não somam novos casos.
+- **T36 e correlação.** G33 vinculou seis decisões de autoria à revisão 2, uma tentativa e três validações com o mesmo contexto. Uma dependência vencida bloqueou a primeira aprovação. O monitor recuperou 21 eventos, inclusive três restaurações. Em outra execução, cinco componentes foram revalidados e dois reutilizados por destino, com zero chamadas adicionais na janela síncrona. A evidência histórica de P03 associa consultas e eventos, sem comprovar leitura pelo modelo. Preservar os IDs separados. Não inferir custo ou economia global.
+- **T38, R23 e R24.** O gerador confere a matriz e os 30 critérios críticos, deriva as vistas do Atlas em DEV e reproduz os relatórios e o índice. Os estados de P16 e G34 foram revalidados por hash. Os arquivos GOAL 004 anteriores estão preservados. O ramo assistido continua parcial. Provedores reais e provas com intervenção do operador ficaram dispensados por decisão expressa e constam como `not_run`.
 
 ## Roteiro de verificação funcional e visual
 
-A prova neste host está limitada a testes em CLI, HTTP e de projeção com dados autorizados. O ensaio manual requer máquina permitida para essa atividade. No laboratório DEV usar as dependências do lock e PostgreSQL 16 em socket local, `ORBIT_TEST_PG16_BIN` definido e porta efêmera. Iniciar uma fixture por vez, testar com dados sintéticos e encerrar o processo local ao concluir. A execução deste roteiro está sujeita aos limites do proprietário. Até segunda ordem, verificações com provedores reais, usuários, intervenção manual e prova externa foram dispensadas. Não houve execução de navegador, publicação em produção ou alteração operacional em produto. O resultado de ambiente efêmero permanece atribuído ao seu próprio corte.
+Em DEV isolado use Node 24.20.0, npm 11.19.0, dependências pelo lock e PostgreSQL 16 local com `ORBIT_TEST_PG16_BIN` apontando para seu diretório de binários. Inicie uma demonstração por vez, abra a URL local terminada em `/workspace` e use somente o código efêmero exibido no terminal. Feche com Ctrl+C. Os ensaios de navegador automatizados pertencem à trilha G. A trilha P manteve a restrição de inspeção manual.
 
 | Experiência | Rota ou entrada e ação | Esperado, observado e recibo |
 |---|---|---|
@@ -131,11 +100,21 @@ A prova neste host está limitada a testes em CLI, HTTP e de projeção com dado
 | Versão e composição | No roteiro da jornada, conferir entrega em dois repositórios e o terceiro preservado. Tentar fechar com aprovação antiga apenas na fixture. | O recibo cobre duas cargas, duas tags e quatro revisões. A negação e o novo manifesto são reproduzíveis em [G25 · passos](GOAL_003_CONSOLIDADO/G25_COMO_TESTAR.md). |
 | Arquitetura e conhecimento | Abrir Arquitetura no Workspace autorizado e conferir o fluxo de contexto e suas dependências. No Atlas e Portal selecionar a fonte e comparar a prova do corte da tela com a seleção autorizada. | A projeção e os contratos passaram nos ensaios registrados em [G27 · passos](GOAL_003_CONSOLIDADO/G27_COMO_TESTAR.md), [G28 · passos](GOAL_003_CONSOLIDADO/G28_COMO_TESTAR.md) e [P15 · passos](GOAL_003_CONSOLIDADO/P15_COMO_TESTAR.md). O dashboard informa o que está medido e o que não foi observado. |
 | Fontes e produtos | Conferir a composição projetada nos quatro catálogos funcionais, consultar a placa de disponibilidade do produto e simular um consumidor incompatível no ensaio privado. | Cada runtime deve conservar seus plugins físicos, regras e projeções. Incompatibilidade bloqueia o Gate. Conferir [G07 · passos](GOAL_003_CONSOLIDADO/G07_COMO_TESTAR.md), [G12 · passos](GOAL_003_CONSOLIDADO/G12_COMO_TESTAR.md) e [G34 · passos](GOAL_003_CONSOLIDADO/G34_COMO_TESTAR.md). |
-| Saúde e custos | Conferir o delta no mapa de dependências, o contador de consumo e a correlação de check pelo roteiro de observabilidade. | Associações do OAM exibem a janela observada, sem assumir a cobertura total de um catálogo. Conferir [P14 · passos](GOAL_003_CONSOLIDADO/P14_COMO_TESTAR.md), [P15 · passos](GOAL_003_CONSOLIDADO/P15_COMO_TESTAR.md) e [G29 · passos](GOAL_003_CONSOLIDADO/G29_COMO_TESTAR.md). |
+
+Em `/workspace/quadros/jornadas/agentes` filtre a equipe por tag. Em `/workspace/quadros/cards` confira a prévia e a revisão. Em `/workspace/quadros/jornadas` confira a dependência e os critérios. Para as demais telas, inicie separadamente `node tools/orbit/atlas-workspace.mjs`, `node tools/orbit/monitor-workspace.mjs` ou `node tools/orbit/portal-workspace.mjs`. No Atlas, selecione o nó e confira a origem em `/workspace/arquitetura/atlas`. No Monitor, revise fluxo, recuperação e revogação em `/workspace/arquitetura/monitor`. No Portal, procure um registro autorizado em `/workspace/conhecimento` e confira proveniência e versão em [G28](GOAL_003_CONSOLIDADO/G28_RELATORIO.md).
+
+Capturas de Chromium em G33 para comparação visual com o ambiente efêmero
+- [BIBLIOTECA](GOAL_003_CONSOLIDADO/G33_BIBLIOTECA.png)
+- [DESIGNER](GOAL_003_CONSOLIDADO/G33_DESIGNER.png)
+- [JORNADA](GOAL_003_CONSOLIDADO/G33_JORNADA.png)
+- [WCX](GOAL_003_CONSOLIDADO/G33_WCX.png)
+- [VALIDACAO](GOAL_003_CONSOLIDADO/G33_VALIDACAO.png)
+- [ATLAS](GOAL_003_CONSOLIDADO/G33_ATLAS.png)
+- [GRG](GOAL_003_CONSOLIDADO/G33_GRG.png)
 
 ## Operação dos scripts e CI
 
-Na raiz, em checkout Git completo com a árvore de entrega, usar Python 3 e Node locais. Scripts de consulta são somente leitura salvo a opção explícita de gravação. Se houver delta inesperado, conferir recibos, origem e gates do componente novo. Restaurar a origem confirmada em clone novo antes de atribuir um erro à arquitetura. As suites anteriores foram selecionadas pela evidência e por hash. Flags do usuário para provedores permanecem ativas.
+Na raiz, em checkout Git completo com a árvore de entrega, usar Python 3 e Node locais. Scripts de consulta são somente leitura salvo a opção explícita de gravação. Se houver delta inesperado, conferir recibos, origem e gates do componente novo. Restaurar a origem confirmada em clone novo antes de atribuir um erro à arquitetura. As suítes anteriores foram selecionadas pela evidência e por hash. Flags do usuário para provedores permanecem ativas.
 
 | Checagem | Comando | Resultado no corte |
 |---|---|---|
@@ -145,12 +124,434 @@ Na raiz, em checkout Git completo com a árvore de entrega, usar Python 3 e Node
 | Inventário offline | `python3 -B scripts/regression_matrix.py` | A seleção determinística de 49 responsáveis reproduz a composição do recibo G33. T37 é o teste do próprio executor. |
 | R23 e ledger | `python3 -B scripts/goal003_closure.py --check` | A detecção padrão é dry-run. --write grava somente o ledger e as seções de inventário entre demarcadores dos dois relatórios. --check retorna código 1 em divergência. Os insumos de G35 fazem parte da decisão agregada e ficam fora do próprio hash de fontes. |
 | Projeção | `node tools/orbit/architecture/generate-diagrams.mjs --check-projection` | Fonte e grafo web conferem nas 25 vistas de arquitetura. |
-| Cobertura | `node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings` | Prova única determinística, IDs separados do ramo assistido e cinco seções parciais. |
-| Locks de fonte | `node tools/orbit/cli.mjs shared check` | Cinco fontes compartilhadas verificadas sem novos locks no P15. |
-| Matriz por produto | `node tools/orbit/cli.mjs regression --run --runtime dev` | Executar só em DEV isolado com Node e npm oficiais e PG local, substituindo dev pelo ID autorizado para uma nova prova. Recibos em G33. |
+| Cobertura | `node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings` | Prova única determinística, IDs separados do ramo assistido e 67 seções validadas. |
+| Fontes | `node tools/orbit/cli.mjs shared check` | Cinco pacotes, sem escrita. |
+| Conciliação | `node tools/orbit/cli.mjs evolution inventory` | 222 componentes, leitura DEV, autorização negada. |
+| Relatórios | `python3 -B scripts/goal003_handoff.py --check` | Recalcula textos, tabelas, árvores, diagramas, links e índice em memória. Falha se houver diferença. |
 
-Réplica em CI requer histórico Git e caminhos dos recibos consolidados. O comando de escrita gera os dados e os blocos dos relatórios em bytes estáveis sobre os mesmos arquivos de origem e a mesma versão do script. Para um corte novo, preservar o texto revisado e os marcadores, atualizar as provas por proprietário, regenerar o inventário, comparar os limites do recibo e executar novamente o validador de cobertura e o dispatcher. Em uma cópia temporária, recuperar o escopo documental por versão Git se necessário. As páginas técnicas anteriores continuam no histórico do Git e permanecem fora do código entregue.
-[Resumo executivo](GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md) · [Matriz com hashes e arquivos](GOAL_003_CONSOLIDADO/G35_REQUIREMENTS_EVIDENCE.json) · [Roteiro G35](GOAL_003_CONSOLIDADO/G35_COMO_TESTAR.md) · [Artefato G33](GOAL_003_CONSOLIDADO/G33_EVIDENCE.json)
+Use o último comando em CI com histórico Git completo. O modo `--write` restaura somente os três arquivos gerados. Em nova versão, preserve a prova anterior, reveja os modelos de texto em `scripts/goal003_reports` e confira o diff antes de publicar. Se a fonte divergir, volte ao recibo do titular e revalide o delta em isolamento. Para separar tempo, memória e economia, registre segundos e RSS por processo com `/usr/bin/time -f '%e %M'`, compare o mesmo corpus e valide a qualidade antes de atribuir ganho. No corte atual, projeção, cobertura, fontes e inventário levaram 0,09 / 0,29 / 0,42 / 3,76 segundos em série, com pico de 412.264 KiB no inventário.
+
+## O que impede a promoção
+
+1. G12 precisa observar a release estável e o supervisor pela mesma identidade. A passagem de controle requer um recibo autorizado de transição, sem reativar o produto Control descontinuado. Os diagramas retratam também destinos planejados.
+2. ACM ainda precisa comprovar estabilidade. Mantenha as contas e ações externas bloqueadas até a revisão das políticas de acesso.
+3. O catálogo acusa `gastro-oceanica/alexa-orbit → gastro-oceanica/ai` sem registro. Revisar o manifesto da extensão inativa no Forge, preservar Gastro sem IA e verificar o conjunto em Forge e depois em Core. Reconciliar as 14 divergências de responsabilidade de P15 antes de confiar no PSR global.
+4. O Forge local foi recusado pela verificação física de dependências. Há seis links inesperados e duas ausências. Usar um checkout limpo pelo lock, repetir a checagem de G34 e medir a saúde do candidato. O laboratório passou com 732 pacotes e dois links internos por instalação, 105 opcionais ausentes. A prévia consultiva da ferramenta segue sem ADR revisado e provas anexadas. A documentação não aprova a integração ou a promoção.
+5. A próxima autorização precisa abranger os destinos e o candidato. Verificar a composição novamente e preservar o artefato anterior e o backup compatível. Se houver falha, interromper a propagação, recuperar o artefato com recibo e revalidar schema, saúde e referências. Nunca atribuir novos códigos aos Cards para simular rollback. Nenhum dado de DEV segue para produção.
+
+## Dicionário, hierarquia e diagramas
+
+O [registro canônico](../workspace/app/apps/web/public/architecture-registry.json) contém 148 nós e 286 relações. Cruze o ID abaixo com responsabilidade, entrada, saída e evidência no fim deste arquivo. Consulte `contracts` para a interface física, `fundamentalRules` para regras e `projectedTo` para projeções. Um traço indica informação ausente ou sem aplicação. A autoridade do código é o módulo fonte. Cada runtime guarda dados em seu banco autorizado. Git responde por versões, o catálogo Forge por contratos de plugin e o host por leases, permissões e execução. Projeções e caches não concedem acesso. O estado de cada nó e o alcance dos testes são independentes. As setas mostram a ordem lógica do mapa, sem presumir tráfego ou implantação.
+
+| ID | Nome | Sigla | Pai | Filhos | Módulo | Versão | Runtime | Fonte | Dependências | Estado |
+|---|---|---|---|---|---|---|---|---|---|---|
+| core | Orbit Core | — | — | scaffold, validation, plugin_sdk, ports | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src | — | implemented |
+| ui | Orbit UI | UI | — | presentation | @orbit/ui-source | 1.5.8 | — | packages/orbit-ui/src | — | implemented |
+| cli | Orbit CLI | CLI | — | evals, projection, psr, pce, dsr, mdd, diff, git, oke | Orbit CLI | 1.0.0 | — | tools/orbit/cli.mjs | — | implemented |
+| forge | Forge | — | dev | orchestrator, delivery, gate, telemetry, adapters, infrastructure, forge_gateway | dev/api | 1.0.0 | dev | forge/app/apps/api/src/main.ts | — | implemented |
+| workspace | Workspace | — | prod | control, oam, api_layer, use_cases, workspace_gateway | prod/api | 1.0.0 | prod | workspace/app/apps/api/src/main.ts | — | implemented |
+| scaffold | Core Scaffold | — | core | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/scaffold | knowledge_records | implemented |
+| validation | Core Validation | — | core | — | Orbit CLI | 1.0.0 | — | tools/orbit/core-environment.mjs | diff | implemented |
+| evals | Evals de agentes, modelos e contexto | — | cli | — | Orbit CLI | 1.0.0 | — | tools/orbit/evals.mjs | — | partial |
+| control | Controle administrativo (Workspace) | — | workspace | products | prod/api | 1.0.0 | prod | workspace/app/apps/api/src/plugins/environment-management | — | implemented |
+| products | Product Registry | — | control | — | prod/api | 1.0.0 | prod | workspace/app/apps/api/src/plugins/environment-management | — | implemented |
+| projection | Source Projection | — | cli | — | Orbit CLI | 1.0.0 | — | tools/orbit/shared.mjs | — | implemented |
+| api_supervisor | Supervisor de APIs de desenvolvimento | — | infrastructure | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/dev-watch-core.mjs | — | implemented |
+| dev | DEV | — | — | forge | dev/api | 1.0.0 | dev | forge/app | — | implemented |
+| prod | PROD | — | — | workspace | prod/api | 1.0.0 | prod | workspace/app | — | implemented |
+| plugin_sdk | Plugin SDK / Registry | — | core | core_events | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/plugins | — | implemented |
+| plugins | Plugins | — | — | cards, prompt_engine, trello, vault, settings, notifications, spider, google_calendar, google_authorization, microsoft_graph, dropbox, github, gmail, outlook_mail, webhooks, google_drive, alexa_certificate, meta_whatsapp, cloudflare_ready | Pacotes Órbita | manifesto v1 | — | packages | — | implemented |
+| cards | Cards Base | — | plugins | workspace_cards, task_cards, market_cards, record_cards, cvm, card_dependencies | @orbit/cards-source | 1.2.28 | — | packages/orbit-cards/src/cards.plugin.ts | — | implemented |
+| workspace_cards | Workspace Cards | — | cards | — | @orbit/cards-source | 1.2.28 | — | packages/orbit-cards/src/workspace-cards.plugin.ts | — | implemented |
+| task_cards | Rumo Tasks Cards | — | cards | — | rumo/api | 1.0.0 | rumo | products/rumo/app/apps/api/src/plugins/rumo-task-cards.ts | — | implemented |
+| market_cards | Rumo Marketplace Cards | — | cards | — | rumo/api | 1.0.0 | rumo | products/rumo/app/apps/api/src/plugins/rumo-marketplace-cards.ts | — | implemented |
+| record_cards | Record Cards | — | cards | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/plugins/record-cards/record-cards.plugin.ts | — | implemented |
+| cvm | Card Version Manager | CVM | cards | card_succession, acceptance | @orbit/core-source | 1.19.344 | dev | packages/orbit-core/src/card-versions.ts | — | partial |
+| psr | Project State Registry | PSR | cli | — | Orbit CLI | 1.0.0 | — | tools/orbit/preflight.mjs | — | implemented |
+| pce | Project Consistency Engine | PCE | cli | — | @orbit/cards-source | 1.2.28 | — | packages/orbit-cards/src/card-dependency-graph.ts | card_dependencies, diff, knowledge_records, manifest | partial |
+| dsr | Desired State Reconciler | DSR | cli | — | Orbit CLI | 1.0.0 | — | tools/orbit/desired-state.mjs | psr, pce, projection | implemented |
+| card_dependencies | Cards Dependency Store | — | cards | dependency_snapshot | @orbit/cards-source | 1.2.28 | — | packages/orbit-cards/src/cards-dependencies.ts | — | partial |
+| dependency_snapshot | Snapshot transitivo de dependências | — | card_dependencies | — | @orbit/cards-source | 1.2.28 | — | packages/orbit-cards/src/cards-dependencies.ts | card_dependencies | implemented |
+| card_succession | Sucessão de demandas | — | cvm | — | @orbit/cards-source | 1.2.28 | — | packages/orbit-cards/src/cards-succession.ts | — | partial |
+| pcr | Project Context Registry | PCR | ce | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/project-registry.ts | — | partial |
+| ce | Context Engine | CE | orchestrator | pcr, cc, memory, context_retention, discovery_journal, discovery_review, hybrid, manifest, bridge, knowledge_record_host | @orbit/core-source | 1.19.344 | dev | packages/orbit-core/src/execution/context-builder.ts | — | partial |
+| cc | Context Compiler | CC | ce | compactor | @orbit/core-source | 1.19.344 | dev | packages/orbit-core/src/execution/context-compiler.ts | manifest | implemented |
+| memory | Memory Engine | ME | ce | historical_manifest | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/application/operational-memory.ts | manifest, context_retention | implemented |
+| context_retention | Knowledge Retention | — | ce | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/context-retention.ts | — | implemented |
+| discovery_journal | Discovery Journal | — | ce | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/discovery-journal-host.ts | manifest, context_retention | implemented |
+| discovery_review | Discovery Review | — | ce | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/discovery-review-runtime.ts | discovery_journal | implemented |
+| historical_manifest | Manifestos de revisões anteriores | — | memory | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/sql/migrations/160_context_manifests.sql | — | implemented |
+| lexical | Lexical Retrieval | — | hybrid | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/application/knowledge-retrieval.ts | — | implemented |
+| semantic | Semantic Retrieval | — | hybrid | embedding_local, embedding_openai | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/plugins/ai/knowledge-retrieval.ts | context_retention | implemented |
+| hybrid | Hybrid RAG | RAG | ce | lexical, semantic, versioned, graph | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/application/knowledge-retrieval.ts | — | implemented |
+| versioned | Versioned RAG | — | hybrid | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/knowledge-record-host.ts | — | implemented |
+| graph | GraphRAG | GraphRAG | hybrid | context_graph | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/knowledge-graph.ts | context_graph | implemented |
+| context_graph | Context Graph | — | graph | knowledge_impact | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/knowledge-host.ts | — | implemented |
+| knowledge_impact | Impacto de fontes de conhecimento | — | context_graph | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/knowledge-graph.ts | — | implemented |
+| index | Indexing Engine | — | oke | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/application/knowledge-retrieval.ts | — | partial |
+| manifest | Context Manifest | — | ce | — | @orbit/core-source | 1.19.344 | dev | packages/orbit-core/src/execution/context-manifest.ts | — | implemented |
+| bridge | Context Bridge | — | ce | mcp | @orbit/core-source | 1.19.344 | dev | packages/orbit-core/src/execution/context-bridge.ts | — | implemented |
+| mcp | MCP Adapter | MCP | bridge | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/codex-context-bridge.ts | — | partial |
+| agent_registry | Agent Registry | — | orchestrator | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/project-registry.ts | — | partial |
+| arp | Agent Resolution Pipeline | ARP | orchestrator | manual, deterministic, semantic_suggestion, prior_agent, default_agent, agent_authorization, fallback | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/agent-resolution.ts | knowledge_record_host | partial |
+| router | Model Router | MR | orchestrator | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/model-router.ts | — | partial |
+| budget | Token Budget Manager | TBM | orchestrator | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/token-budget.ts | — | implemented |
+| compactor | Context Compactor | CP | cc | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/application/context-compactor.ts | — | implemented |
+| orchestrator | Execution Orchestrator | — | forge | ce, agent_registry, arp, router, budget, registered_collaboration, codex, tools, controlled_recovery | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/execution.service.ts | — | partial |
+| prompt_engine | Prompt Engine | — | plugins | operational_agents | dev/api | 1.0.0 | dev | forge/app/apps/api/src/plugins/ai/prompt-sessions.ts | — | partial |
+| registered_collaboration | Colaboração registrada | — | orchestrator | — | @orbit/prompts-source | 1.0.59 | — | packages/orbit-prompts/src/card-prompt-collaboration.ts | agent_registry, budget, router, manifest, codex | implemented |
+| delivery | Delivery Pipeline | — | forge | independent_validation, tests_evidence | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/application/delivery-run.ts | — | partial |
+| codex | Codex Bridge | CB | orchestrator | — | dev/api | 1.0.0 | dev | forge/app/apps/api/src/plugins/codex-ide | — | implemented |
+| tools | Local Tool Executor | LTE | orchestrator | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/local-tool-executor.ts | — | implemented |
+| mdd | Model-Driven Development | MDD | cli | — | Orbit CLI | 1.0.0 | — | tools/orbit/domain-model.mjs | plugin_sdk, tools | implemented |
+| diff | Diff Analyzer | DA | cli | — | Orbit CLI | 1.0.0 | — | tools/orbit/diff-analysis.mjs | knowledge_records | partial |
+| gate | Integration Gate | IG | forge | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/git/integration-gate.ts | pce, knowledge_records | partial |
+| git | Git / Releases | — | cli | github_actions, gitlab_ci, bamboo | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/git/git.plugin.ts | — | implemented |
+| kr | Knowledge Reconciliation | KR | oke | knowledge_records | Orbit CLI | 1.0.0 | — | tools/orbit/knowledge-reconciliation.mjs | — | partial |
+| knowledge_records | Registros versionados de conhecimento | — | kr | — | Orbit CLI | 1.0.0 | — | tools/orbit/knowledge-reconciliation.mjs | — | implemented |
+| knowledge_record_host | Recuperação de registros no contexto | — | ce | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/knowledge-record-host.ts | knowledge_records | implemented |
+| oke | Orbita Knowledge Engine | OKE | cli | index, kr, architecture, knowledge_bank | Orbit CLI | 1.0.0 | — | tools/orbit/knowledge.mjs | — | partial |
+| architecture | Architecture Registry | — | oke | — | Orbit CLI | 1.0.0 | — | tools/orbit/architecture/registry.mjs | knowledge_records | partial |
+| telemetry | Telemetry Engine | — | forge | workspace_remote_runs, workspace_native_runs, rumo_native_runs, gastro_native_runs, monitored_components, metrics, integration_collector | dev/api | 1.0.0 | dev | forge/app/apps/api/src/architecture-observability.ts | — | partial |
+| integration_collector | Coletor de integrações | — | telemetry | — | @orbit/observability-source | 1.0.73 | — | packages/orbit-observability/src/integration-observation-collector.ts | — | implemented |
+| google_calendar | Google Calendar | — | plugins | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/calendar/google-calendar.plugin.ts | — | implemented |
+| google_authorization | Autorização Google | — | plugins | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/google/credentials.ts | — | implemented |
+| microsoft_graph | Microsoft Graph | — | plugins | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/calendar/microsoft-graph.ts | — | implemented |
+| dropbox | Dropbox | — | plugins | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/dropbox/dropbox.client.ts | — | implemented |
+| github | GitHub | — | plugins | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/github/github.client.ts | — | implemented |
+| gmail | Gmail | — | plugins | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/mail/connection-client.ts | — | implemented |
+| outlook_mail | Outlook Mail | — | plugins | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/mail/connection-client.ts | — | implemented |
+| webhooks | Webhooks | — | plugins | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/application/webhook-delivery.ts | — | implemented |
+| google_drive | Google Drive | — | plugins | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/google/drive-backup.plugin.ts | — | implemented |
+| github_actions | GitHub Actions | — | git | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/git/pipeline.ts | — | implemented |
+| gitlab_ci | GitLab CI | — | git | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/git/pipeline.ts | — | implemented |
+| bamboo | Bamboo | — | git | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/git/pipeline.ts | — | implemented |
+| alexa_certificate | Certificados Alexa | — | plugins | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/alexa-orbit/security.ts | — | implemented |
+| meta_whatsapp | Meta WhatsApp | — | plugins | — | @orbit/prompts-source | 1.0.59 | rumo | packages/orbit-prompts/src/plugins/meta-whatsapp-assistant/meta-whatsapp-assistant.plugin.ts | — | implemented |
+| usda_fooddata | USDA FoodData Central | — | rumo_nutrition | — | rumo/api | 1.0.0 | rumo | products/rumo/app/apps/api/src/infrastructure/rumo-nutrition.ts | — | implemented |
+| embedding_local | Embeddings locais | — | semantic | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/plugins/ai/embeddings.ts | — | implemented |
+| embedding_openai | Embeddings OpenAI | — | semantic | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/plugins/ai/embeddings.ts | — | implemented |
+| forge_gateway | Gateway de execução Forge | — | forge | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/forge-run-service-client.ts | — | implemented |
+| workspace_gateway | Gateway de execução Workspace | — | workspace | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/forge-run-service-client.ts | — | implemented |
+| cloudflare_ready | Disponibilidade Cloudflared | — | plugins | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/cloudflare-tunnel/cloudflared-adapter.ts | — | implemented |
+| workspace_remote_runs | Execuções remotas do Workspace | — | telemetry | — | @orbit/core-source | 1.19.344 | dev | packages/orbit-core/src/execution/workspace-run-repository.ts | — | partial |
+| workspace_native_runs | Execuções locais do Workspace | — | telemetry | — | prod/api | 1.0.0 | prod | workspace/app/apps/api/src/workspace-native-observability.ts | — | partial |
+| rumo_native_runs | Execuções locais do Rumo | — | telemetry | — | @orbit/observability-source | 1.0.73 | rumo | packages/orbit-observability/src/product-native-observability.ts | — | partial |
+| gastro_native_runs | Execuções locais do Gastro | — | telemetry | — | @orbit/observability-source | 1.0.73 | gastro-oceanica | packages/orbit-observability/src/product-native-observability.ts | — | partial |
+| oam | Orbita Architecture Monitor | OAM | workspace | dashboard, structural_view, operational_view | prod/web | 1.0.0 | prod | workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx | architecture, telemetry | partial |
+| dashboard | Dashboard | — | oam | — | @orbit/ui-source | 1.5.8 | — | packages/orbit-ui/src/components/product-operations-panel.tsx | — | implemented |
+| gastro | Gastro Oceânica | — | — | domain | gastro-oceanica/api | 1.0.0 | gastro-oceanica | products/gastro-oceanica/app | — | implemented |
+| rumo | Rumo | — | — | rumo_calendar, rumo_notebooks, rumo_planner, rumo_tasks, rumo_marketplace, rumo_nutrition, rumo_finance | rumo/api | 1.0.0 | rumo | products/rumo/app | — | implemented |
+| trello | Trello | — | plugins | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/plugins/trello | cards, external | implemented |
+| olx | Rumo OLX | — | rumo_marketplace | olx_controller, olx_ledger, olx_worker, olx_chat, olx_oauth, olx_official | rumo/api | 1.0.0 | rumo | products/rumo/app/apps/api/src/plugins/rumo-olx | — | partial |
+| postgres | PostgreSQL | — | — | — | dev/api | 1.0.0 | dev | forge/app/apps/api/sql/migrations | — | implemented |
+| external | Serviços externos | — | — | — | dev/api | 1.0.0 | dev | forge/app/apps/api/src/plugins | — | implemented |
+| presentation | Apresentação Next.js / React | — | ui | — | prod/web | 1.0.0 | prod | workspace/app/apps/web/app | — | partial |
+| api_layer | API NestJS | — | workspace | — | prod/api | 1.0.0 | prod | workspace/app/apps/api/src/main.ts | — | implemented |
+| use_cases | Aplicação / casos de uso | — | workspace | — | prod/api | 1.0.0 | prod | workspace/app/apps/api/src | — | partial |
+| domain | Domínio / regras de negócio | — | gastro | — | gastro-oceanica/api | 1.0.0 | gastro-oceanica | products/gastro-oceanica/app/apps/api/src | — | partial |
+| ports | Portas e contratos públicos | — | core | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/plugins/contract.ts | — | partial |
+| adapters | Adaptadores | — | forge | — | dev/api | 1.0.0 | dev | forge/app/apps/api/src | — | partial |
+| infrastructure | Infraestrutura | — | forge | api_supervisor | @orbit/core-source | 1.19.344 | dev | packages/orbit-core/src/db.ts | — | partial |
+| manual | Seleção manual | — | arp | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/agent-resolution.ts | — | partial |
+| deterministic | Regras determinísticas | — | arp | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/agent-resolution-policy.ts | — | partial |
+| semantic_suggestion | Sugestão semântica | — | arp | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/plugins/ai/agent-suggestion.ts | — | partial |
+| prior_agent | Agente da versão anterior | — | arp | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/execution.service.ts | — | partial |
+| default_agent | Padrão da plataforma / quadro | — | arp | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/agent-resolution-policy.ts | — | partial |
+| agent_authorization | Agente cadastrado e autorizado | — | arp | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/agent-resolution.ts | — | partial |
+| fallback | Fallback ou intervenção | — | arp | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/execution-recovery.ts | — | partial |
+| independent_validation | Validação independente | — | delivery | — | Orbit CLI | 1.0.0 | — | tools/orbit/verify.mjs | — | partial |
+| controlled_recovery | Recuperação controlada | — | orchestrator | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/execution/execution-recovery.ts | — | implemented |
+| acceptance | Card e critérios de aceite | — | cvm | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/card-versions.ts | — | partial |
+| tests_evidence | Testes e evidências | — | delivery | — | Orbit CLI | 1.0.0 | — | tools/orbit/verify.mjs | — | implemented |
+| knowledge_bank | Banco de conhecimento OKE | — | oke | — | Orbit CLI | 1.0.0 | — | tools/orbit/knowledge-bank.mjs | — | implemented |
+| core_events | Contratos de eventos do Core | — | plugin_sdk | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/plugins/contract.ts | — | partial |
+| monitored_components | Componentes monitorados | — | telemetry | — | dev/api | 1.0.0 | dev | forge/app/apps/api/src | — | partial |
+| metrics | Agregação de métricas | — | telemetry | — | dev/api | 1.0.0 | dev | forge/app/apps/api/src/architecture-observability.ts | telemetry | partial |
+| structural_view | Visão estrutural | — | oam | — | prod/web | 1.0.0 | prod | workspace/app/apps/web/plugins/environment-management/ArchitectureRegistryPanel.tsx | architecture | partial |
+| operational_view | Visão operacional | — | oam | — | prod/web | 1.0.0 | prod | workspace/app/apps/web/plugins/environment-management/ArchitectureMapPage.tsx | telemetry | partial |
+| vault | Vault | — | plugins | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/plugins/vault/vault.plugin.ts | — | implemented |
+| settings | Settings | — | plugins | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/plugins/settings.ts | — | implemented |
+| notifications | Notifications | — | plugins | — | @orbit/core-source | 1.19.344 | — | packages/orbit-core/src/application/notification-delivery.ts | — | implemented |
+| spider | External Project Spider | — | plugins | — | dev/api | 1.0.0 | dev | forge/app/apps/api/src/plugins/external-project-spider | — | partial |
+| rumo_calendar | Calendário Rumo | — | rumo | — | @orbit/core-source | 1.19.344 | rumo | packages/orbit-core/src/calendar/calendar.service.ts | — | implemented |
+| rumo_notebooks | Cadernos Rumo | — | rumo | — | @orbit/core-source | 1.19.344 | rumo | packages/orbit-core/src/plugins/notebooks.ts | — | implemented |
+| rumo_planner | Planejador Rumo | — | rumo | — | @orbit/core-source | 1.19.344 | rumo | packages/orbit-core/src/planner/planner.plugin.ts | — | partial |
+| rumo_tasks | Tasks Rumo | — | rumo | — | rumo/api | 1.0.0 | rumo | products/rumo/app/apps/api/src/plugins/rumo-task-cards.ts | — | implemented |
+| rumo_marketplace | Marketplace Rumo | — | rumo | olx | rumo/api | 1.0.0 | rumo | products/rumo/app/apps/api/src/plugins/rumo-marketplace-cards.ts | — | implemented |
+| operational_agents | Agentes operacionais | — | prompt_engine | — | @orbit/prompts-source | 1.0.59 | — | packages/orbit-prompts/src/operational-agents.ts | — | implemented |
+| rumo_nutrition | Agente nutricional | — | rumo | usda_fooddata | rumo/api | 1.0.0 | rumo | products/rumo/app/apps/api/src/plugins/rumo-nutrition.ts | — | partial |
+| rumo_finance | Pluggy / finanças | — | rumo | — | rumo/api | 1.0.0 | rumo | products/rumo/app/apps/api/src/plugins/pluggy-client.ts | — | partial |
+| olx_controller | Rumo OLX Controller | — | olx | — | rumo/api | 1.0.0 | rumo | products/rumo/app/apps/api/src/plugins/rumo-olx/rumo-olx.controller.ts | — | partial |
+| olx_ledger | Operation Ledger | — | olx | olx_snapshot | rumo/api | 1.0.0 | rumo | products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts | — | partial |
+| olx_worker | OLX Worker | — | olx | olx_browser, olx_https | rumo/api | 1.0.0 | rumo | products/rumo/app/apps/api/src/plugins/rumo-olx/worker.ts | — | partial |
+| olx_browser | Browser Adapter | — | olx_worker | olx_session | rumo/api | 1.0.0 | rumo | products/rumo/app/apps/api/src/plugins/rumo-olx/browser-adapter.ts | — | partial |
+| olx_session | Sessão cifrada | — | olx_browser | — | rumo/api | 1.0.0 | rumo | products/rumo/app/apps/api/src/plugins/rumo-olx/browser-session.ts | — | partial |
+| olx_https | Spider HTTPS | — | olx_worker | — | @orbit/core-source | 1.19.344 | dev | packages/orbit-core/src/plugins/external-project-spider/secure-web-request.ts | — | partial |
+| olx_snapshot | Snapshot externo | — | olx_ledger | — | rumo/api | 1.0.0 | rumo | products/rumo/app/apps/api/src/plugins/rumo-olx/operation-ledger.ts | — | partial |
+| olx_chat | Chat Service | — | olx | olx_webhook | rumo/api | 1.0.0 | rumo | products/rumo/app/apps/api/src/plugins/rumo-olx/chat-service.ts | — | partial |
+| olx_oauth | OAuth OLX | — | olx | — | rumo/api | 1.0.0 | rumo | products/rumo/app/apps/api/src/plugins/rumo-olx/api-connection.ts | — | partial |
+| olx_webhook | Webhook OLX | — | olx_chat | — | rumo/api | 1.0.0 | rumo | products/rumo/app/apps/api/src/plugins/rumo-olx/chat-service.ts | — | partial |
+| olx_official | API oficial OLX | — | olx | — | rumo/api | 1.0.0 | rumo | products/rumo/app/apps/api/src/plugins/rumo-olx/olx-client.ts | — | partial |
+
+### Complementos do Atlas no commit de G34
+
+| ID | Contrato | Pai | Entradas | Saídas | Fonte | Camada |
+|---|---|---|---|---|---|---|
+| journey | Contrato G24 · Jornada de funcionalidade | workspace_cards | Vínculos de escopo, versões e permissões | Projeção versionada e evidências | tools/orbit/feature-goal.mjs, Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json | implementado |
+| feature_approval | Contrato G24 · Escopo e contrato por origem | journey | Vínculos de escopo, versões e permissões | Projeção versionada e evidências | tools/orbit/feature-plan.mjs, Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json | validado |
+| candidate | Contrato G25 · Manifesto de entrega | git | Vínculos de escopo, versões e permissões | Projeção versionada e evidências | tools/orbit/feature-release.mjs, Data Doc/GOAL_003_CONSOLIDADO/G25_EVIDENCE.json | implementado |
+| global_gate | Contrato G12 · Conciliação global de releases | gate | Vínculos de escopo, versões e permissões | Projeção versionada e evidências | tools/orbit/global-reconciliation.mjs | implementado |
+| catalog_dev | Contrato G26 · Biblioteca de engenharia | agent_registry | Vínculos de escopo, versões e permissões | Projeção versionada e evidências | tools/orbit/agent-library.mjs, Data Doc/GOAL_003_CONSOLIDADO/G26_EVIDENCE.json | implementado |
+| evr | Contrato G13 · Recibo de execução do Card | versioned | Vínculos de escopo, versões e permissões | Projeção versionada e evidências | tools/orbit/cards-json.mjs | validado |
+| continuity | Contrato G17 · Identidade por tentativa | arp | Vínculos de escopo, versões e permissões | Projeção versionada e evidências | tools/orbit/agent-continuity.mjs | validado |
+| reconciliation | Contrato G23 · Revisão de conhecimento | oke | Vínculos de escopo, versões e permissões | Projeção versionada e evidências | tools/orbit/knowledge-reconciliation.mjs, Data Doc/GOAL_003_CONSOLIDADO/G23_EVIDENCE.json | validado |
+| atlas | Contrato G27 · Atlas dinâmico do projeto | architecture | Vínculos de escopo, versões e permissões | Projeção versionada e evidências | tools/orbit/project-atlas.mjs | implementado |
+
+#### oam-1 · Produtos e fundação
+
+```mermaid
+flowchart LR
+  n_core["Orbit Core (core)"]
+  n_ui["Orbit UI (ui)"]
+  n_workspace["Workspace (workspace)"]
+  n_forge["Forge (forge)"]
+  n_control["Controle administrativo (Workspace) (control)"]
+  n_products["Product Registry (products)"]
+  n_plugin_sdk["Plugin SDK / Registry (plugin_sdk)"]
+  n_plugins["Plugins (plugins)"]
+  n_core --> n_ui --> n_workspace --> n_forge --> n_control --> n_products
+  n_core --> n_plugin_sdk --> n_plugins
+```
+
+#### oam-2 · Bases, ambientes e reversão
+
+```mermaid
+flowchart LR
+  n_git["Git / Releases (git)"]
+  n_candidate["Manifesto de entrega (candidate)"]
+  n_global_gate["Conciliação global de releases (global_gate)"]
+  n_gate["Integration Gate (gate)"]
+  n_controlled_recovery["Recuperação controlada (controlled_recovery)"]
+  n_dev["DEV (dev)"]
+  n_forge["Forge (forge)"]
+  n_control["Controle administrativo (Workspace) (control)"]
+  n_prod["PROD (prod)"]
+  n_workspace["Workspace (workspace)"]
+  n_git --> n_candidate --> n_global_gate --> n_gate --> n_controlled_recovery
+  n_dev --> n_forge --> n_control --> n_prod --> n_workspace
+```
+
+#### oam-3 · Evolução da plataforma
+
+```mermaid
+flowchart LR
+  n_workspace_cards["Workspace Cards (workspace_cards)"]
+  n_journey["Jornada de funcionalidade (journey)"]
+  n_forge["Forge (forge)"]
+  n_git["Git / Releases (git)"]
+  n_validation["Core Validation (validation)"]
+  n_core["Orbit Core (core)"]
+  n_global_gate["Conciliação global de releases (global_gate)"]
+  n_control["Controle administrativo (Workspace) (control)"]
+  n_workspace["Workspace (workspace)"]
+  n_workspace_cards --> n_journey --> n_forge --> n_git --> n_validation --> n_core
+  n_global_gate --> n_control --> n_workspace
+```
+
+#### oam-4 · Supervisão e inspeção
+
+```mermaid
+flowchart LR
+  n_control["Controle administrativo (Workspace) (control)"]
+  n_api_supervisor["Supervisor de APIs de desenvolvimento (api_supervisor)"]
+  n_workspace["Workspace (workspace)"]
+  n_forge["Forge (forge)"]
+  n_core_events["Contratos de eventos do Core (core_events)"]
+  n_monitored_components["Componentes monitorados (monitored_components)"]
+  n_control --> n_api_supervisor --> n_workspace --> n_forge
+  n_control --> n_core_events --> n_monitored_components
+```
+
+#### oam-5 · Cards, versões e autoria
+
+```mermaid
+flowchart LR
+  n_workspace_cards["Workspace Cards (workspace_cards)"]
+  n_cvm["Card Version Manager (cvm)"]
+  n_pcr["Project Context Registry (pcr)"]
+  n_git["Git / Releases (git)"]
+  n_journey["Jornada de funcionalidade (journey)"]
+  n_evr["Recibo de execução do Card (evr)"]
+  n_card_succession["Sucessão de demandas (card_succession)"]
+  n_workspace_cards --> n_cvm --> n_pcr --> n_git --> n_journey --> n_evr
+  n_workspace_cards --> n_card_succession
+```
+
+#### oam-6 · Dados operacionais e projeções
+
+```mermaid
+flowchart LR
+  n_postgres["PostgreSQL (postgres)"]
+  n_core_events["Contratos de eventos do Core (core_events)"]
+  n_projection["Source Projection (projection)"]
+  n_record_cards["Record Cards (record_cards)"]
+  n_memory["Memory Engine (memory)"]
+  n_postgres --> n_core_events --> n_projection
+  n_record_cards --> n_postgres --> n_memory
+```
+
+#### oam-7 · Contexto e invalidação
+
+```mermaid
+flowchart LR
+  n_pcr["Project Context Registry (pcr)"]
+  n_ce["Context Engine (ce)"]
+  n_cc["Context Compiler (cc)"]
+  n_memory["Memory Engine (memory)"]
+  n_context_retention["Knowledge Retention (context_retention)"]
+  n_lexical["Lexical Retrieval (lexical)"]
+  n_hybrid["Hybrid RAG (hybrid)"]
+  n_versioned["Versioned RAG (versioned)"]
+  n_context_graph["Context Graph (context_graph)"]
+  n_graph["GraphRAG (graph)"]
+  n_knowledge_impact["Impacto de fontes de conhecimento (knowledge_impact)"]
+  n_index["Indexing Engine (index)"]
+  n_pcr --> n_ce --> n_cc --> n_memory --> n_context_retention
+  n_lexical --> n_hybrid --> n_versioned --> n_context_graph
+  n_graph --> n_knowledge_impact --> n_index
+```
+
+#### oam-8 · Agentes e cooperação
+
+```mermaid
+flowchart LR
+  n_agent_registry["Agent Registry (agent_registry)"]
+  n_catalog_dev["Biblioteca de engenharia (catalog_dev)"]
+  n_arp["Agent Resolution Pipeline (arp)"]
+  n_agent_authorization["Agente cadastrado e autorizado (agent_authorization)"]
+  n_orchestrator["Execution Orchestrator (orchestrator)"]
+  n_continuity["Identidade por tentativa (continuity)"]
+  n_registered_collaboration["Colaboração registrada (registered_collaboration)"]
+  n_delivery["Delivery Pipeline (delivery)"]
+  n_agent_registry --> n_catalog_dev --> n_arp --> n_agent_authorization --> n_orchestrator
+  n_continuity --> n_registered_collaboration --> n_delivery
+```
+
+#### oam-9 · Integrações de IA
+
+```mermaid
+flowchart LR
+  n_forge["Forge (forge)"]
+  n_router["Model Router (router)"]
+  n_delivery["Delivery Pipeline (delivery)"]
+  n_codex["Codex Bridge (codex)"]
+  n_tools["Local Tool Executor (tools)"]
+  n_mcp["MCP Adapter (mcp)"]
+  n_projection["Source Projection (projection)"]
+  n_integration_collector["Coletor de integrações (integration_collector)"]
+  n_forge --> n_router --> n_delivery --> n_codex
+  n_router --> n_tools --> n_mcp
+  n_projection --> n_integration_collector
+```
+
+#### oam-10 · Modelo e orçamento
+
+```mermaid
+flowchart LR
+  n_router["Model Router (router)"]
+  n_budget["Token Budget Manager (budget)"]
+  n_compactor["Context Compactor (compactor)"]
+  n_fallback["Fallback ou intervenção (fallback)"]
+  n_agent_authorization["Agente cadastrado e autorizado (agent_authorization)"]
+  n_independent_validation["Validação independente (independent_validation)"]
+  n_router --> n_budget --> n_compactor --> n_fallback
+  n_agent_authorization --> n_independent_validation
+```
+
+#### oam-11 · Avaliação e aprendizagem
+
+```mermaid
+flowchart LR
+  n_evr["Recibo de execução do Card (evr)"]
+  n_evals["Evals de agentes, modelos e contexto (evals)"]
+  n_acceptance["Card e critérios de aceite (acceptance)"]
+  n_tests_evidence["Testes e evidências (tests_evidence)"]
+  n_discovery_journal["Discovery Journal (discovery_journal)"]
+  n_discovery_review["Discovery Review (discovery_review)"]
+  n_knowledge_bank["Banco de conhecimento OKE (knowledge_bank)"]
+  n_evr --> n_evals --> n_acceptance --> n_tests_evidence
+  n_discovery_journal --> n_discovery_review --> n_knowledge_bank
+```
+
+#### oam-12 · Conhecimento e portal
+
+```mermaid
+flowchart LR
+  n_knowledge_records["Registros versionados de conhecimento (knowledge_records)"]
+  n_oke["Orbita Knowledge Engine (oke)"]
+  n_reconciliation["Revisão de conhecimento (reconciliation)"]
+  n_atlas["Atlas dinâmico do projeto (atlas)"]
+  n_manifest["Context Manifest (manifest)"]
+  n_index["Indexing Engine (index)"]
+  n_knowledge_records --> n_oke --> n_reconciliation --> n_atlas
+  n_manifest --> n_index --> n_oke
+```
+
+#### oam-13 · Execução e validação
+
+```mermaid
+flowchart LR
+  n_orchestrator["Execution Orchestrator (orchestrator)"]
+  n_forge["Forge (forge)"]
+  n_validation["Core Validation (validation)"]
+  n_gate["Integration Gate (gate)"]
+  n_global_gate["Conciliação global de releases (global_gate)"]
+  n_independent_validation["Validação independente (independent_validation)"]
+  n_acceptance["Card e critérios de aceite (acceptance)"]
+  n_controlled_recovery["Recuperação controlada (controlled_recovery)"]
+  n_orchestrator --> n_forge --> n_validation --> n_gate --> n_global_gate
+  n_independent_validation --> n_acceptance --> n_controlled_recovery
+```
+
+#### oam-14 · Monitor de arquitetura
+
+```mermaid
+flowchart LR
+  n_core_events["Contratos de eventos do Core (core_events)"]
+  n_monitored_components["Componentes monitorados (monitored_components)"]
+  n_telemetry["Telemetry Engine (telemetry)"]
+  n_metrics["Agregação de métricas (metrics)"]
+  n_oam["Orbita Architecture Monitor (oam)"]
+  n_dashboard["Dashboard (dashboard)"]
+  n_structural_view["Visão estrutural (structural_view)"]
+  n_operational_view["Visão operacional (operational_view)"]
+  n_core_events --> n_monitored_components --> n_telemetry --> n_metrics --> n_oam --> n_dashboard
+  n_structural_view --> n_operational_view --> n_oam
+```
+
+#### oam-15 · Card até a próxima execução
+
+```mermaid
+flowchart LR
+  n_workspace_cards["Workspace Cards (workspace_cards)"]
+  n_ce["Context Engine (ce)"]
+  n_cc["Context Compiler (cc)"]
+  n_orchestrator["Execution Orchestrator (orchestrator)"]
+  n_forge["Forge (forge)"]
+  n_gate["Integration Gate (gate)"]
+  n_git["Git / Releases (git)"]
+  n_candidate["Manifesto de entrega (candidate)"]
+  n_global_gate["Conciliação global de releases (global_gate)"]
+  n_control["Controle administrativo (Workspace) (control)"]
+  n_projection["Source Projection (projection)"]
+  n_knowledge_records["Registros versionados de conhecimento (knowledge_records)"]
+  n_oke["Orbita Knowledge Engine (oke)"]
+  n_workspace_cards --> n_ce --> n_cc --> n_orchestrator --> n_forge --> n_gate --> n_git
+  n_candidate --> n_global_gate --> n_control --> n_projection
+  n_knowledge_records --> n_oke --> n_cc
+```
+
 ## Inventário determinístico por etapa
 
 Os nomes de etapas apontam para os relatórios dos responsáveis. O hash é o commit que registrou o recibo. No acervo histórico, pode corresponder à consolidação.
@@ -163,7 +564,7 @@ Os nomes de etapas apontam para os relatórios dos responsáveis. O hash é o co
 | P03 | [Validar o caminho assistido após P02](Backup%20de%20Documentos/GOAL_003/V4/recibos/P03_RELATORIO.md) | validado | `9975e6c872` |
 | P04 | [Resolver módulos no Diff Analyzer](Backup%20de%20Documentos/GOAL_003/V4/recibos/P04_RELATORIO.md) | validado | `9975e6c872` |
 | P05 | [Analisar efeitos e contratos](Backup%20de%20Documentos/GOAL_003/V4/recibos/P05_RELATORIO.md) | validado | `9975e6c872` |
-| P06 | [Revisar os grupos de identidade visual](GOAL_003_CONSOLIDADO/P06_RELATORIO.md) | parcial | `7e6d774c3c` |
+| P06 | [Revisar os grupos de identidade visual](GOAL_003_CONSOLIDADO/P06_RELATORIO.md) | validado | `c6a43b384b` |
 | P07 | [Integrar o resultado do Diff Analyzer](GOAL_003_CONSOLIDADO/P07_RELATORIO.md) | validado | `5ae4b6e1d6` |
 | P08 | [Correlacionar operações assíncronas](Backup%20de%20Documentos/GOAL_003/V4/recibos/P08_RELATORIO.md) | validado | `9975e6c872` |
 | P09 | [Medir recursos externos e GPU](Backup%20de%20Documentos/GOAL_003/V4/recibos/P09_RELATORIO.md) | validado | `9975e6c872` |
@@ -172,8 +573,8 @@ Os nomes de etapas apontam para os relatórios dos responsáveis. O hash é o co
 | P12 | [Verificar gateways e Cloudflared](Backup%20de%20Documentos/GOAL_003/V4/recibos/P12_RELATORIO.md) | validado | `9975e6c872` |
 | P13 | [Verificar o transporte de migração de credenciais](Backup%20de%20Documentos/GOAL_003/V4/recibos/P13_RELATORIO.md) | validado | `9975e6c872` |
 | P14 | [Verificar Rumo e OLX](GOAL_003_CONSOLIDADO/P14_RELATORIO.md) | validado | `ac80499f1f` |
-| P15 | [Revalidar arquitetura e produtos](GOAL_003_CONSOLIDADO/P15_RELATORIO.md) | parcial | `4f6748f1dc` |
-| P16 | [Consolidar e decidir o encerramento](GOAL_003_CONSOLIDADO/P16_RELATORIO.md) | parcial | `1d9bf90470` |
+| P15 | [Revalidar arquitetura e produtos](GOAL_003_CONSOLIDADO/P15_RELATORIO.md) | validado | `6bac3089c4` |
+| P16 | [Consolidar e decidir o encerramento](GOAL_003_CONSOLIDADO/P16_RELATORIO.md) | validado | `6e91046f59` |
 | G01 | [Baseline, inventário e ferramentas de checkpoint](Backup%20de%20Documentos/GOAL_003/V4/recibos/G01_RELATORIO.md) | validado | `9975e6c872` |
 | G02 | [Topologia DEV/HOMOLOG/PROD e repositórios](Backup%20de%20Documentos/GOAL_003/V4/recibos/G02_RELATORIO.md) | validado | `9975e6c872` |
 | G03 | [Engenharia reversa determinística de todos os ambientes](GOAL_003_CONSOLIDADO/G03_RELATORIO.md) | validado | `55e89dc51e` |
@@ -206,9 +607,9 @@ Os nomes de etapas apontam para os relatórios dos responsáveis. O hash é o co
 | G30 | [WCX: Card canônico, auditoria de campos e perspectivas](GOAL_003_CONSOLIDADO/G30_RELATORIO.md) | validado | `ef3eff8f15` |
 | G31 | [WCX: redesign de thumbnails, Kanban, detalhe e acessibilidade](GOAL_003_CONSOLIDADO/G31_RELATORIO.md) | validado | `8d93ad35b6` |
 | G32 | [WCX: BAA, TSA, QAA e autoria assistida](GOAL_003_CONSOLIDADO/G32_RELATORIO.md) | validado | `69f8de9a72` |
-| G33 | [Regressão integrada, automações e evidências finais](GOAL_003_CONSOLIDADO/G33_RELATORIO.md) | parcial | `b18e1ca572` |
-| G34 | [Astra: revisão transversal crítica e correção de lacunas](GOAL_003_CONSOLIDADO/G34_RELATORIO.md) | parcial | `7c2c421b5b` |
-| G35 | [Consolidação final, relatórios GOAL 004 e handoff](GOAL_003_CONSOLIDADO/G35_RELATORIO.md) | parcial | este corte |
+| G33 | [Regressão integrada, automações e evidências finais](GOAL_003_CONSOLIDADO/G33_RELATORIO.md) | validado | `96b2829720` |
+| G34 | [Astra: revisão transversal crítica e correção de lacunas](GOAL_003_CONSOLIDADO/G34_RELATORIO.md) | validado | `7e17f916e2` |
+| G35 | [Consolidação final, relatórios GOAL 004 e handoff](GOAL_003_CONSOLIDADO/G35_RELATORIO.md) | validado | este corte |
 
 ### Matriz de aceite por ID
 
@@ -250,8 +651,8 @@ Escopo do titular e da regressão G33. Os limites deste aceite, os deltas e as p
 | R07 | pass | fixture | Checkpoint de P04. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada. |
 | R08 | pass | fixture | Checkpoint de P05. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada. |
 | R09 | pass | fixture | Checkpoint de P05. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada. |
-| R10 | blocked | static | A prova de origem está truncada, com hash histórico divergente. A conferência de oito arquivos não recupera a fonte perdida. |
-| R11 | pass | fixture | Checkpoint de P07. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada. |
+| R10 | pass | static | A referência histórica comum a P06 e P07 foi reproduzida. Os 29 grupos têm identificadores distintos, com 24 nomes de símbolo e quatro candidatos de relocação. Consulte P06_CONCILIACAO.md, P06_REPRODUCAO.json e P06_VERIFICACAO.json. |
+| R11 | pass | fixture | P07 mantém a observação histórica. Os dois ensaios de P16 confirmam cinco consumidores no mesmo digest por cenário, caso seguro aprovado e importação ambígua bloqueada. |
 | R12 | pass | fixture | Checkpoint de P08. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada. |
 | R13 | pass | fixture | Checkpoint de P08. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada. |
 | R14 | pass | fixture | Checkpoint de P09. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada. |
@@ -261,10 +662,10 @@ Escopo do titular e da regressão G33. Os limites deste aceite, os deltas e as p
 | R18 | pass | real | Checkpoint de P12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada. |
 | R19 | pass | fixture | Checkpoint de P13. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada. |
 | R20 | pass | fixture | P14 · R20 foi verificado em DEV com sete testes locais, sem falhas ou saltos. O aviso de expiração passou com transporte simulado. A leitura nativa do Rumo respondeu sem evento de sessão na amostra. A saúde da conta continua desconhecida e o runtime aparece divergente no preflight. A decisão do operador dispensou conta real na OLX e comprovação interativa até segunda ordem. Válido para a leitura e as verificações locais em DEV. Qualquer atestado de sessão vigente ou implantação operacional fica fora deste aceite. |
-| R21 | blocked | real | P15 · KR em dia nos cinco escopos. Das 32 chaves, 27 receberam revisão funcional e cinco já estavam vigentes. O plano oficial passou de 27 pendências em 53 grupos para zero. Os quatro catálogos mantêm 70 regras atuais. O total de testes desta retomada inclui 300 casos de contrato e uma prova do adaptador do Workspace em PostgreSQL 16 descartável. OAM parcial. Workspace nativo indisponível em 1 h e 24 h. A janela de 24 h amostrou 20 eventos e registrou zero de nove conexões instrumentadas. A API e a web responderam HTTP 200. A inspeção local identificou 185 de 190 migrações aplicadas. Faltam 343 a 347. A consulta depende da relação criada pela 347. A reprodução isolada delimitou a falha de esquema. R21 permanece bloqueado pela leitura operacional. R22 passou por conferência dos vínculos da execução original. A base histórica e a revisão assistida seguem parciais. |
-| R22 | pass | static | P15 · Cobertura atual de 62/67 seções e 104 subrequisitos. Os 22 passos determinísticos passaram no mesmo ciclo comprovado pelas chaves originais, com 7 vínculos e 24 eventos no Workspace. O ramo assistido segue parcial. A matriz mantém parciais §§1, 32, 42, 56 e 57. A seção 52 está validada. A prova de cobertura conserva as lacunas do produto. |
-| R23 | pass | real | P16 · R23 passou. A matriz tem 62 de 67 seções aceitas, 104 de 104 subrequisitos validados e 22 passos determinísticos correlacionados na mesma execução. A avaliação assistida continua parcial. A revisão dos 13 critérios da Definition of Done confirmou oito aceitos e cinco parciais. O OKE tem 32 chaves atuais e 0 vencidas. 27 entregas e 53 grupos de revisão resolvidos. A leitura DSR em modo de proposta registrou zero divergências nas 27 chaves. Os quatro catálogos mantêm 70 regras vigentes. A prova automática recalculada manteve o mesmo resumo no corte atualizado. |
-| R24 | blocked | static | P16 · R24 continua bloqueado. Faltam evidências de origem e efeitos dinâmicos em §32 e atribuição, retenção e correlação operacional em §42. O resultado mantém §§1, 56 e 57 em aberto. P06/R10 exige dados históricos suficientes para confirmar a identidade dos agrupamentos. P15/R21 depende do retorno do Workspace nativo, da amostra de conexões e da conciliação operacional. Rever P16/R24 após o novo corte das fontes responsáveis. |
+| R21 | pass | real | P15 tem 162 entradas íntegras. Cinco pacotes, quatro catálogos com 70 regras, 32 registros atuais e oito diagramas nas 25 visões. Leitura das quatro fontes e verificação isolada das nove relações. PSR global segue sem aprovação. |
+| R22 | pass | static | P15 e P16 preservam a execução determinística de 22 passos, com vínculos verificados. Ramo assistido parcial. |
+| R23 | pass | real | P16 conciliou os 13 itens do quadro de aceite, o relatório e a matriz com 67 seções e 104 subrequisitos validados. |
+| R24 | pass | real | P16 encerrou o GOAL 001 em DEV com os vínculos atuais e uma síntese de oito linhas. Provedores reais dispensados, sem promoção. |
 | T01 | pass | real | Checkpoint de G01. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada. |
 | T02 | pass | real | Checkpoint de G15. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada. |
 | T03 | pass | fixture | Checkpoint de G10. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada. |
@@ -301,7 +702,7 @@ Escopo do titular e da regressão G33. Os limites deste aceite, os deltas e as p
 | T34 | pass | fixture | Checkpoint de G29. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada. |
 | T35 | pass | real | Checkpoint de G06. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada. |
 | T36 | pass | fixture | Checkpoint de G16. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada. |
-| T37 | pass | fixture | Migrações, unitários de API e web, integração, typecheck, lint e build dos quatro ambientes locais. Execução no socket PostgreSQL privado. Teste de navegador dispensado. Sem publicação ou homologação operacional. Ver resultados iniciais e repetições por delta. |
+| T37 | pass | fixture | Migrações, testes, integração, typecheck, lint, build e Core nos recibos de G33 com correções focadas. Árvores preservadas. E2E em Chromium local, PostgreSQL e Git de laboratório. As restrições externas continuam vigentes. |
 | T38 | pass | real | Checkpoint de G01. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada. |
 | T39 | pass | fixture | Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada. |
 | T40 | pass | fixture | Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada. |

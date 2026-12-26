@@ -1,0 +1,44 @@
+# Orbita | GOAL 004 consolidado · Resumo executivo do GOAL 003
+
+**26 de dezembro de 2026 · G35 · desenvolvimento concluído.** As 52 etapas do programa foram aceitas no escopo DEV. A matriz tem 111 critérios aprovados. A revisão crítica confrontou 30 deles com os registros de origem. O sistema ainda recusa a promoção operacional. Este documento serve para decidir os próximos passos e permite retomar o trabalho sem recarregar os prompts de execução.
+
+## Ponto de partida e entrega
+
+A fotografia do GOAL 001 em `ded17d51` indicava 62 de 67 seções validadas. Na preparação B00, o monorepo estava em `main`, revisão `24b08076`, com 88 caminhos previamente modificados. O histórico foi preservado. Na entrada de G35, a árvore estava limpa em `7e17f916`, publicada em `origin/main`. O fechamento acrescenta o inventário, os relatórios e as verificações de reprodução. Nenhuma tag ou release operacional foi criada. A outra árvore de trabalho, em `feature/G02`, permaneceu intacta.
+
+| Frente | Antes | Decisão final em DEV | Evidência e revisão |
+|---|---|---|---|
+| Reconstrução histórica | R10 em aberto | 29 grupos reconciliados, inclusive nomes repetidos | P06 `c6a43b38` e P07 `5ae4b6e1` |
+| Catálogo e telemetria | Fontes e relações por confirmar | Cinco pacotes e 70 regras em quatro catálogos conferidos. Sete relações com tráfego e nove verificadas em laboratório | P15 `6bac3089` |
+| GOAL 001 | Cinco seções pendentes | 67 seções, 104 subrequisitos e 22 passos determinísticos validados. Assistência parcial | P16 `6e91046f` |
+| Regressão | 108 critérios aceitos no relatório intermediário | 111 aceites, com testes de navegador e integração local | G33 `96b28297` |
+| Revisão de risco | Divergência entre lock e instalação | Dependências verificadas em instalação isolada. Forge local recusado | G34 `7e17f916` |
+| Encerramento | 46 etapas no corte anterior | 51 validadas e uma reutilizada com validação | G35, revisão deste documento |
+
+## Como as partes funcionam juntas
+
+No Workspace, o Grupo reúne pessoas e recursos. Cada quadro identifica o projeto de ambiente. O Card mantém identidade, revisão e histórico entre lista, quadro e detalhe. A equipe escolhe agentes por tags ou recebe uma proposta local. O designer propõe estrutura e os autores sugerem alterações por campo. A aprovação humana preserva o texto original e identifica o que foi aceito. A jornada combina Cards relacionados e revê dependências antes da execução. Um aceite vencido impede aplicar uma mudança com base numa revisão antiga.
+
+O Workspace registra a demanda e mostra a saúde do ambiente. O Forge executa as alterações e verifica os contratos, o catálogo e a compatibilidade dos plugins. Em seguida, a faixa Core verifica a base limpa e as extensões. A entrega identifica o commit de cada componente afetado. Nos ensaios, dois repositórios receberam mudanças e o terceiro manteve a referência. A homologação e a réplica privadas usaram o mesmo artefato. Alteração do candidato, repetição indevida e tentativa de atingir destino real foram recusadas.
+
+O monitor permite acompanhar uma execução e retomar a leitura pelo último evento confirmado. O Atlas organiza a origem de componentes e relações. O Portal permite conferir conhecimento por versão e permissão. O contexto é revalidado antes de reutilizar uma prova. A seleção do modelo leva em conta autorização, capacidade, custo, quota, risco e histórico verificado. Sem tarifa conhecida, o sistema preserva a incerteza. Nenhuma conexão real com provedores foi exigida nesta rodada.
+
+## Como ver o resultado
+
+Em uma cópia DEV isolada com Node 24, dependências verificadas e PostgreSQL 16 local, execute `node tools/orbit/agent-library-workspace.mjs` na raiz. Abra a URL local exibida, use o código temporário do terminal e entre em **Quadros → Jornadas → Agentes**. Filtre uma tag e confira o responsável e os revisores. Encerre com Ctrl+C. Para testar a edição separadamente, execute `node tools/orbit/card-workspace.mjs` e abra **Quadros → Cards**. Confira a prévia por campo e o histórico. O [roteiro completo](GOAL_003_CONSOLIDADO/G35_COMO_TESTAR.md) e o parecer técnico indicam os demais caminhos. As [capturas de G33](GOAL_003_CONSOLIDADO/G33_RELATORIO.md) permitem conferir as telas sem iniciar um serviço.
+
+## O que foi medido
+
+A regressão reuniu provas de 49 responsáveis e verificou diretamente o critério de integração. Houve oito preparos de esquema, quatro builds, verificações de tipos, API, Git e testes em Chromium. Falhas de autorização, identidade de Card e resolução de dependências foram reproduzidas e tratadas por escopo. A instalação original do Forge continua divergente. A verificação passou no Forge isolado, Workspace, Rumo e Gastro Oceânica.
+
+O navegador registrou seis decisões de autoria, uma tentativa e três validações com a mesma revisão. Em outro ensaio o monitor recuperou 21 eventos, com três restaurações. Na conciliação privada, cinco componentes foram revalidados e dois reutilizados por destino, sem chamadas adicionais na janela medida. Esses números pertencem a execuções distintas. Não há medição global de economia financeira ou de tokens faturados. Os tempos locais de G35 variaram entre 0,09 e 3,76 segundos nos quatro comandos de arquitetura e inventário.
+
+## Condições para uma futura publicação
+
+A consulta de 222 componentes de DEV negou a promoção por quatro motivos. Faltam a observação da versão estável e do supervisor, o recibo de passagem de controle, a estabilidade do gestor de conexões e a conciliação de uma dependência de extensão inativa em Gastro Oceânica. O responsável pelo catálogo deve corrigir a declaração preservando o produto sem IA. A equipe de integração precisa reconciliar 14 divergências de responsabilidade, verificar a instalação do Forge pelo lock e repetir os controles de composição antes de solicitar promoção. O produto Control descontinuado permanece inativo.
+
+As provas com fornecedores reais e as verificações que dependem do operador foram dispensadas até nova decisão. Permanecem sem validação operacional. Dados de desenvolvimento ficam isolados. O encerramento do programa não autoriza implantação, migração de credenciais ou publicação de dados.
+
+## O que compartilhar com o ChatGPT
+
+Comece por `Data Doc/GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md`, versão G35 de 26/12/2026. Para manutenção, acrescente o [parecer técnico](GOAL_004_CONSOLIDADO_RELATORIO_TECNICO.md) da mesma revisão. Para auditoria, inclua o [índice de requisitos](GOAL_003_CONSOLIDADO/G35_REQUIREMENTS_EVIDENCE.json) e o [relatório de G35](GOAL_003_CONSOLIDADO/G35_RELATORIO.md), que lista os documentos atualizados e os limites das provas. O inventário a seguir localiza os recibos históricos e os atuais. Preserve cada data de corte ao comparar decisões.

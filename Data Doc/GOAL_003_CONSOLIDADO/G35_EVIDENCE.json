@@ -1,30 +1,81 @@
 {
   "goal": "G35",
-  "status": "parcial",
-  "approval": "not_ready",
-  "checkpointDecision": "G35 não encerra o GOAL 003 enquanto houver reprovação ou falta de prova no escopo aplicável.",
-  "waiver": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
-  "policy": "G35 foi executado com seleção manual de GPT-6 Luna, High, Standard. A correção documental com GPT-6.3 Astra preserva a decisão parcial.",
-  "base": "7c2c421b5b08bbb32144545ba2fcee48f2ed2991",
-  "contract": "goals/GOAL_003_35_consolidacao_final_relatorios_goal_004_e_handoff.md",
-  "scope": "O nome prod designa o produto Workspace em comandos de seleção do teste. Todos os comandos de escrita de teste trabalharam em cópias e bancos DEV. Os ensaios usaram HTTP, projeções, arquivos, fixtures sintéticas e Git local, com roteiro de testes visuais nos recibos. O host não permite inspeção visual de navegador. A simulação de promoção é restrita a DEV.",
   "revision": "goal003-consolidado-1",
+  "status": "validado",
+  "result": "validado",
+  "scope": "DEV",
+  "baseline": "7e17f916e2a7975cee0e80b55236409c9d9fb95f",
+  "dispatch": {
+    "model": "GPT-6.3 Astra",
+    "model_id": "gpt-6.3-astra",
+    "effort": "High",
+    "speed": "Standard",
+    "ticket": "21d00f77ea3fb7bdf20589c921cf3857a7dfd2a746f16e647a2b1de1d0a1261e",
+    "approval": {
+      "source": "operador",
+      "verified_by_script": false,
+      "note": "Confirmação de seleção registrada; script não inspeciona runtime/modelo."
+    },
+    "contract_sha256": "9fa5b1b46e9349480ca7d99eb9b18b76b7a5c1a606ee99015c9147a2b3d90849"
+  },
+  "waiver": "Dispensa do operador até segunda ordem para provedores reais e provas com intervenção pessoal. Ramo assistido parcial. Sem promoção, publicação de release ou transferência de dados.",
   "history": {
-    "previous": "1aab36cb6165737b0d18b525ec6e79c352ea60c5",
+    "previous": "8b59357713f82d4355abb4410fb7407356e9ca56",
     "preserved": {
       "Data Doc/GOAL_004_REPORT.md": "57b28130d78488c933c1ee07be33de054759d177e58fcf56aa7a11abe8a69695",
       "Data Doc/GOAL_004_V4_RESUMO_EXECUTIVO.md": "c9f5987c1aeb572f126112fd03bc31d1fd62009d8df5a7a5bb87acabd21c76bc",
       "Data Doc/GOAL_004_V4_RELATORIO_TECNICO.md": "456bb6f667a62458c5888bacccd931ae6d3c5f91b1ac2cbf06827653739d66d8"
     },
     "previousReceipts": {
-      "Data Doc/GOAL_003_CONSOLIDADO/G35_CHECKPOINT.json": "93e9a11012c279efefc107ee273e386db5f5d128035a5eeedca1a3b09b711e84",
-      "Data Doc/GOAL_003_CONSOLIDADO/G35_RELATORIO.md": "776cbb702c858e11250bd71dce668fd62fb348c3c76c71cf098d71215a23becc",
-      "Data Doc/GOAL_003_CONSOLIDADO/G35_REQUIREMENTS_EVIDENCE.json": "674a1efd3e77160e0d07121b8e83caf735cf3e1140e8e5158b7eb1b594b3b6a9",
-      "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json": "d8f87e41aa64fed4b4ee2f56094566d07c04ae7471eb898306e932b8cad2d882",
-      "Data Doc/GOAL_003_CONSOLIDADO/G35_COMO_TESTAR.md": "eab335e78e04571000beac1c749abd78dfde202cccb6dbe92d5514e5df42572b"
+      "Data Doc/GOAL_003_CONSOLIDADO/G35_CHECKPOINT.json": "a9fe0280af628f825cc2e20f64b16f05a0c0da10901d502e7164b00205afb1d7",
+      "Data Doc/GOAL_003_CONSOLIDADO/G35_COMO_TESTAR.md": "1582e11cbc130de2a93cc155628cd8004a0b3cd4e4da09adea57c879b5542a0e",
+      "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json": "3086cde19cf71bc296badfdbf118107cc27b9f8c9de9e602a7ff94c287116d29",
+      "Data Doc/GOAL_003_CONSOLIDADO/G35_RELATORIO.md": "fcd062f76d9a276416c1fa8e44e7f7e11a23a3439b19b6677e7edb6470b1909c",
+      "Data Doc/GOAL_003_CONSOLIDADO/G35_REQUIREMENTS_EVIDENCE.json": "152ccea165da6f18f3993f7000bcf07a0632228c93de2f02ec0c61f399b09747"
+    },
+    "priorInputs": 73,
+    "unchanged": 64,
+    "changes": {
+      "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": {
+        "previous": "19c73160f80fe637ac6f113239d08fa8da84bf77d1e3e78880e84bce345feea4",
+        "current": "310a3645fea1810615dfd1eacc4e618f1bc9bdc322d5d7e1cbe1b49a8997cdf4"
+      },
+      "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json": {
+        "previous": "bb1aa3f2506989f3bf3ee4d52c7198f27e365f19c8cf2a2fc2a89bc200077d31",
+        "current": "9b5822b6fe3103e9caaf8f904e6d842a94a2349eecb29186a5131bea8257af34"
+      },
+      "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json": {
+        "previous": "d97bd42bdef54213397c34b25d043741597d96aebd03d490519dfb2177ec68c5",
+        "current": "0b70fea888024d2d7404376d64ac65dcc44102acced31d9b9833ab417bba2240"
+      },
+      "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json": {
+        "previous": "2249a452deec0f918f142c03bf42a2410f6cb6d79d0b179be197d94635a43d02",
+        "current": "927375cb0f45ccb44a84cb810111abe9635aa89188e0ec1114a84eb36dbf1e2f"
+      },
+      "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": {
+        "previous": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+        "current": "87f246fa0af06abc2dbcec37942a4f6ca5076e8e97dab6d41b85da8e268516cc"
+      },
+      "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json": {
+        "previous": "867d9de874f718257ea573adb5b7f0c2ee5ce02b08c2713844a431ab187d898c",
+        "current": "bf179f9ecdd5fa0c1dba1bdfad7b3463a6850ad40eb98242276bfa8d4434521d"
+      },
+      "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json": {
+        "previous": "8e42548a14b08a2316b00e10071e72593abe63b6efabf174add5f81e1bb93bbf",
+        "current": "3ccda21bfab44082b9ca4af2ba22ba296f417f321b97a7595d5ae62a3e120c29"
+      },
+      "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json": {
+        "previous": "c87e48e3ab1f2377c164239f8368ea7f5a14a7583c5b716ad1968bcd7edc5c81",
+        "current": "3d7d52578d1fee5cb9d0321c4d32242e851347fe530cf452dfc26d69bdffa43f"
+      },
+      "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json": {
+        "previous": "33e0b9b9fc4fe9d47009d99841eb44ea210eaf0ee20efc4a70b6a4cafbf6e6fb",
+        "current": "9deed252440ccba0fafffd3d9ebed05d5e66014f9c3b8bf7a843f57c3a83b18e"
+      }
     }
   },
   "inputs": {
+    "AGENTS.md": "3ee6ba1d4cd86035c81a71d5c71870461f49eefb372997e6736bab9cccc2afdb",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/B00_CHECKPOINT.json": "4fb1bf6a67a33ff78a35a4c2813c47ed668190dbb0b902589a8bf9306d38e43b",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G01_CHECKPOINT.json": "10847c57597e13198d0b82eebbe36ff9b0e93d3b3793a29888e24aa7fe9024dc",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json": "f316c0158564c5f01d5237731dd411f9e8eac15e44e671022b6f77d3ee275d24",
@@ -78,1505 +129,159 @@
     "Data Doc/GOAL_003_CONSOLIDADO/G31_EVIDENCE.json": "0aed2b37fbbe9c251307b0ea476eb422979c7f60a5bd77231680b0095981b885",
     "Data Doc/GOAL_003_CONSOLIDADO/G32_CHECKPOINT.json": "2b7986e70dc7a1ecffaa7b9982d210f4850407e0b723e4d81ac2b31e8a8fd0e5",
     "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json": "d5b570944a586980a9a10dd7279fb2215e013b499e87e29864a763ad0b986998",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": "19c73160f80fe637ac6f113239d08fa8da84bf77d1e3e78880e84bce345feea4",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json": "bb1aa3f2506989f3bf3ee4d52c7198f27e365f19c8cf2a2fc2a89bc200077d31",
-    "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json": "d97bd42bdef54213397c34b25d043741597d96aebd03d490519dfb2177ec68c5",
-    "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json": "2249a452deec0f918f142c03bf42a2410f6cb6d79d0b179be197d94635a43d02",
-    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": "310a3645fea1810615dfd1eacc4e618f1bc9bdc322d5d7e1cbe1b49a8997cdf4",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json": "9b5822b6fe3103e9caaf8f904e6d842a94a2349eecb29186a5131bea8257af34",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json": "0b70fea888024d2d7404376d64ac65dcc44102acced31d9b9833ab417bba2240",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json": "927375cb0f45ccb44a84cb810111abe9635aa89188e0ec1114a84eb36dbf1e2f",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "87f246fa0af06abc2dbcec37942a4f6ca5076e8e97dab6d41b85da8e268516cc",
     "Data Doc/GOAL_003_CONSOLIDADO/P06_EVIDENCE.json": "28d500bbfad10d176446e372118215fcb6b792436dabe1d5ceae7a82e5a0bddf",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json": "7383a69d0be808070cf9660c3c9e52bd6bd697d34a9f98ececda842d146ddf03",
     "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json": "9b65164692663d284ff8acd996b4fedd740ccdf58cdd00566a656ccb31f4b6d2",
     "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json": "31c24977c119eabde9d06a84ce52abd9b5867d163f604ddbe1d6fa8a5baaa4ad",
-    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json": "867d9de874f718257ea573adb5b7f0c2ee5ce02b08c2713844a431ab187d898c",
-    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json": "8e42548a14b08a2316b00e10071e72593abe63b6efabf174add5f81e1bb93bbf",
-    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json": "c87e48e3ab1f2377c164239f8368ea7f5a14a7583c5b716ad1968bcd7edc5c81",
-    "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json": "33e0b9b9fc4fe9d47009d99841eb44ea210eaf0ee20efc4a70b6a4cafbf6e6fb",
-    "Data Doc/GOAL_003_CONSOLIDADO/G35_REQUIREMENTS_EVIDENCE.json": "152ccea165da6f18f3993f7000bcf07a0632228c93de2f02ec0c61f399b09747",
-    "Data Doc/GOAL_004_CONSOLIDADO_RELATORIO_TECNICO.md": "4ad3cf732c4399d4812e4978749a55b22b15e3a11396d29546d6f683bca63c79",
-    "Data Doc/GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md": "46a0405ea8317e59b1ca0100a527ae4314c04897b07bbbde249486dfdb56c8b7",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json": "bf179f9ecdd5fa0c1dba1bdfad7b3463a6850ad40eb98242276bfa8d4434521d",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json": "3ccda21bfab44082b9ca4af2ba22ba296f417f321b97a7595d5ae62a3e120c29",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json": "3d7d52578d1fee5cb9d0321c4d32242e851347fe530cf452dfc26d69bdffa43f",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json": "9deed252440ccba0fafffd3d9ebed05d5e66014f9c3b8bf7a843f57c3a83b18e",
+    "Data Doc/GOAL_004_REPORT.md": "57b28130d78488c933c1ee07be33de054759d177e58fcf56aa7a11abe8a69695",
+    "Data Doc/GOAL_004_V4_RELATORIO_TECNICO.md": "456bb6f667a62458c5888bacccd931ae6d3c5f91b1ac2cbf06827653739d66d8",
+    "Data Doc/GOAL_004_V4_RESUMO_EXECUTIVO.md": "c9f5987c1aeb572f126112fd03bc31d1fd62009d8df5a7a5bb87acabd21c76bc",
+    "GOAL_003_PRINCIPAL.md": "b5eb9da9f660f92dac34a54bc92ccbc93435f193486c5b35e7fbd04b49bd82d4",
+    "goals/GOAL_003_35_consolidacao_final_relatorios_goal_004_e_handoff.md": "9fa5b1b46e9349480ca7d99eb9b18b76b7a5c1a606ee99015c9147a2b3d90849",
+    "roadmap/MATRIZ_ACEITE.md": "49fb38c394e4521620681db814cb7224788446f8a316bf0e78466513b28899c1",
+    "roadmap/checkpoint.schema.json": "b8b69406a3ec8fcbf46fbe45192047975952ee578de9acc85e267df4e2f55afd",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
     "scripts/goal003_closure.py": "5dab4622483bdfe749f7e656271fccdfa5398e94d53eb8cd2002223f393f2b40",
-    "Data Doc/GOAL_003_CONSOLIDADO/G35_RELATORIO.md": "fcd062f76d9a276416c1fa8e44e7f7e11a23a3439b19b6677e7edb6470b1909c",
-    "Data Doc/GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json": "e641cd297d6562003738dfe03bfd85b6d9f202564dc8c7edfe449831c3b02af9"
+    "scripts/goal003_handoff.py": "1b9df2fabce5b1e1d0ca51f85db3f47b9481454d71cdc5fcfbf2509cb61861a9",
+    "scripts/goal003_reports/atlas.mjs": "d328f8b99167923d478a3447567ebeef22205de24b885f0beec483c9ab8aade7",
+    "scripts/goal003_reports/executivo.md.in": "9958ead0ca03f5e818c420d80fc8ff2ef03fa14a58cc757ed303c8813c91af15",
+    "scripts/goal003_reports/tecnico.md.in": "b7b89caa1e247b815c097c94a9fc927dfc77f59d6f4f8dd3e418bbe88ff5747f",
+    "scripts/regression_matrix.py": "22d5e77e45d2697b30343316ea61c821988dcec0cea5a2146251a6183b4f3407",
+    "scripts/test_goal003_handoff.py": "20e4bfbd0b431cc0baf2959db719974882fded41d9f65d71a9bc83fe0d1801fb",
+    "tools/orbit/console-diagrams.mjs": "94afe1c46ee9be0263622d1781fffacfa3c640018cdf72d9662e7b78be5e8b50",
+    "tools/orbit/project-atlas.mjs": "ffab87ffbd135e19878c436c3c7f466b0445c1bf176202d5129f9933ea6fcb71",
+    "workspace/app/apps/web/public/architecture-registry.json": "fa7ee602a4e2da61e4540b283e488cddc521648b315eab52c4b7e0ca6338c4e6"
   },
-  "ledger": "Data Doc/GOAL_003_CONSOLIDADO/G35_REQUIREMENTS_EVIDENCE.json",
-  "priority": [
+  "outputs": {
+    "Data Doc/GOAL_003_CONSOLIDADO/G35_REQUIREMENTS_EVIDENCE.json": "fbf9aca0ef164494e7b8dc51594fe433601eb41b39d22fd121cbd3429e2a7f1e",
+    "Data Doc/GOAL_004_CONSOLIDADO_RELATORIO_TECNICO.md": "b7f9c4f571245e87de2a642415457f6134730feeaf2f0a9c99ed97247425db6f",
+    "Data Doc/GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md": "3072c2367b833273fb4f144688db762348f04d92ed824bac67f49a174c67e2c5"
+  },
+  "progress": {
+    "acceptedSteps": 52,
+    "steps": 52,
+    "percent": 100.0,
+    "acceptedCredits": 425.625,
+    "totalCredits": 425.625,
+    "creditPercent": 100.0,
+    "matrixAccepted": 111,
+    "matrixTotal": 111,
+    "pending": []
+  },
+  "totals": {
+    "reutilizado_validado": 1,
+    "validado": 51
+  },
+  "tests": [
     {
-      "id": "P06",
-      "ref": "G35_REQUIREMENTS_EVIDENCE.json",
-      "ownerCut": [
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P06_EVIDENCE.json",
-          "id": "R10",
-          "reason": "29 grupos e quatro candidatos, oito arquivos inalterados; hash histórico divergente e bindings por símbolo sem comprovação.",
-          "status": "blocked",
-          "type": "static"
-        }
-      ],
-      "checkpoint": "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json"
+      "id": "T01",
+      "reason": "G01 preserva o comparativo inicial. G33 verificou a regressão nos quatro produtos. G34 confirmou as dependências em instalações pelo lock e recusou a instalação divergente do Forge local.",
+      "type": "real",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json"
     },
     {
-      "id": "P15",
-      "ref": "G35_REQUIREMENTS_EVIDENCE.json",
-      "ownerCut": [
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
-          "id": "R21",
-          "reason": "KR em dia nos cinco escopos. Das 32 chaves, 27 receberam revisão funcional e cinco já estavam vigentes. O plano oficial passou de 27 pendências em 53 grupos para zero. Os quatro catálogos mantêm 70 regras atuais. O total de testes desta retomada inclui 300 casos de contrato e uma prova do adaptador do Workspace em PostgreSQL 16 descartável. OAM parcial. Workspace nativo indisponível em 1 h e 24 h. A janela de 24 h amostrou 20 eventos e registrou zero de nove conexões instrumentadas. A API e a web responderam HTTP 200. A inspeção local identificou 185 de 190 migrações aplicadas. Faltam 343 a 347. A consulta depende da relação criada pela 347. A reprodução isolada delimitou a falha de esquema. R21 permanece bloqueado pela leitura operacional. R22 passou por conferência dos vínculos da execução original. A base histórica e a revisão assistida seguem parciais.",
-          "status": "blocked",
-          "type": "real"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
-          "id": "R22",
-          "reason": "Cobertura atual de 62/67 seções e 104 subrequisitos. Os 22 passos determinísticos passaram no mesmo ciclo comprovado pelas chaves originais, com 7 vínculos e 24 eventos no Workspace. O ramo assistido segue parcial. A matriz mantém parciais §§1, 32, 42, 56 e 57. A seção 52 está validada. A prova de cobertura conserva as lacunas do produto.",
-          "status": "pass",
-          "type": "static"
-        }
-      ],
-      "checkpoint": "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json"
+      "id": "T36",
+      "reason": "G16, G25 e P16 comprovam a cadeia de entrega privada. G33 correlacionou a revisão 2 com seis decisões, uma tentativa e três validações. As execuções de monitor e de entrega têm IDs próprios.",
+      "type": "fixture",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json"
     },
     {
-      "id": "P16",
-      "ref": "G35_REQUIREMENTS_EVIDENCE.json",
-      "ownerCut": [
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
-          "id": "R23",
-          "reason": "R23 passou. A matriz tem 62 de 67 seções aceitas, 104 de 104 subrequisitos validados e 22 passos determinísticos correlacionados na mesma execução. A avaliação assistida continua parcial. A revisão dos 13 critérios da Definition of Done confirmou oito aceitos e cinco parciais. O OKE tem 32 chaves atuais e 0 vencidas. 27 entregas e 53 grupos de revisão resolvidos. A leitura DSR em modo de proposta registrou zero divergências nas 27 chaves. Os quatro catálogos mantêm 70 regras vigentes. A prova automática recalculada manteve o mesmo resumo no corte atualizado.",
-          "status": "pass",
-          "type": "real"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json",
-          "id": "R24",
-          "reason": "R24 continua bloqueado. Faltam evidências de origem e efeitos dinâmicos em §32 e atribuição, retenção e correlação operacional em §42. O resultado mantém §§1, 56 e 57 em aberto. P06/R10 exige dados históricos suficientes para confirmar a identidade dos agrupamentos. P15/R21 depende do retorno do Workspace nativo, da amostra de conexões e da conciliação operacional. Rever P16/R24 após o novo corte das fontes responsáveis.",
-          "status": "blocked",
-          "type": "static"
-        }
-      ],
-      "checkpoint": "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json"
+      "id": "T37",
+      "reason": "G33 registrou oito preparos de esquema, quatro builds e testes de API, Git, Core e Chromium. G34 revisou 30 critérios. Os hashes das 293 entradas de G33 e 144 de G34 conferem.",
+      "type": "fixture",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json"
     },
     {
-      "id": "G33",
-      "ref": "G35_REQUIREMENTS_EVIDENCE.json",
-      "ownerCut": [
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N01",
-          "id": "N01",
-          "reason": "Checkpoint de G03. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "real"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N02",
-          "id": "N02",
-          "reason": "Checkpoint de G03. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "real"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N03",
-          "id": "N03",
-          "reason": "Checkpoint de G03. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N04",
-          "id": "N04",
-          "reason": "Checkpoint de G07. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N05",
-          "id": "N05",
-          "reason": "Checkpoint de G07. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N06",
-          "id": "N06",
-          "reason": "Checkpoint de G07. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N07",
-          "id": "N07",
-          "reason": "Checkpoint de G08. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "real"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N08",
-          "id": "N08",
-          "reason": "Checkpoint de G08. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N09",
-          "id": "N09",
-          "reason": "Checkpoint de G08. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N10",
-          "id": "N10",
-          "reason": "Checkpoint de G24. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N11",
-          "id": "N11",
-          "reason": "Checkpoint de G24. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N12",
-          "id": "N12",
-          "reason": "Checkpoint de G24. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N13",
-          "id": "N13",
-          "reason": "Checkpoint de G24. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N14",
-          "id": "N14",
-          "reason": "Checkpoint de G24. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N15",
-          "id": "N15",
-          "reason": "Checkpoint de G25. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N16",
-          "id": "N16",
-          "reason": "Checkpoint de G25. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N17",
-          "id": "N17",
-          "reason": "Checkpoint de G25. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N18",
-          "id": "N18",
-          "reason": "Checkpoint de G25. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N19",
-          "id": "N19",
-          "reason": "Checkpoint de G26. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N20",
-          "id": "N20",
-          "reason": "Checkpoint de G26. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N21",
-          "id": "N21",
-          "reason": "Checkpoint de G26. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.N22",
-          "id": "N22",
-          "reason": "Checkpoint de G26, G31, G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T01",
-          "id": "T01",
-          "reason": "Checkpoint de G01. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "real"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T02",
-          "id": "T02",
-          "reason": "Checkpoint de G15. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "real"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T03",
-          "id": "T03",
-          "reason": "Checkpoint de G10. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T04",
-          "id": "T04",
-          "reason": "Checkpoint de G10. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T05",
-          "id": "T05",
-          "reason": "Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T06",
-          "id": "T06",
-          "reason": "Checkpoint de G10. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T07",
-          "id": "T07",
-          "reason": "Checkpoint de G11. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T08",
-          "id": "T08",
-          "reason": "Checkpoint de G11. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T09",
-          "id": "T09",
-          "reason": "Checkpoint de G11. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T10",
-          "id": "T10",
-          "reason": "Checkpoint de G02. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "real"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T11",
-          "id": "T11",
-          "reason": "Checkpoint de G04. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T12",
-          "id": "T12",
-          "reason": "Checkpoint de G05, G13. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T13",
-          "id": "T13",
-          "reason": "Checkpoint de G15. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T14",
-          "id": "T14",
-          "reason": "Checkpoint de G14. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T15",
-          "id": "T15",
-          "reason": "Checkpoint de G09. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "real"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T16",
-          "id": "T16",
-          "reason": "Checkpoint de G13. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T17",
-          "id": "T17",
-          "reason": "Checkpoint de G15. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T18",
-          "id": "T18",
-          "reason": "Checkpoint de G09. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T19",
-          "id": "T19",
-          "reason": "Checkpoint de G15. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T20",
-          "id": "T20",
-          "reason": "Checkpoint de G17. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T21",
-          "id": "T21",
-          "reason": "Checkpoint de G17. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T22",
-          "id": "T22",
-          "reason": "Checkpoint de G18. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T23",
-          "id": "T23",
-          "reason": "Checkpoint de G20. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T24",
-          "id": "T24",
-          "reason": "Checkpoint de G19. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T25",
-          "id": "T25",
-          "reason": "Checkpoint de G19, G20. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T26",
-          "id": "T26",
-          "reason": "Checkpoint de G20. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T27",
-          "id": "T27",
-          "reason": "Checkpoint de G16, G20. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T28",
-          "id": "T28",
-          "reason": "Checkpoint de G18, G20. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T29",
-          "id": "T29",
-          "reason": "Checkpoint de G21, G22. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T30",
-          "id": "T30",
-          "reason": "Checkpoint de G22. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T31",
-          "id": "T31",
-          "reason": "Checkpoint de G27, G29. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T32",
-          "id": "T32",
-          "reason": "Checkpoint de G23, G28. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T33",
-          "id": "T33",
-          "reason": "Checkpoint de G29. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T34",
-          "id": "T34",
-          "reason": "Checkpoint de G29. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T35",
-          "id": "T35",
-          "reason": "Checkpoint de G06. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "real"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T36",
-          "id": "T36",
-          "reason": "Checkpoint de G16. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
-          "id": "T37",
-          "reason": "Migrações, unitários de API e web, integração, typecheck, lint e build dos quatro ambientes locais. Execução no socket PostgreSQL privado. Teste de navegador dispensado. Sem publicação ou homologação operacional. Ver resultados iniciais e repetições por delta.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T38",
-          "id": "T38",
-          "reason": "Checkpoint de G01. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "real"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T39",
-          "id": "T39",
-          "reason": "Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T40",
-          "id": "T40",
-          "reason": "Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T41",
-          "id": "T41",
-          "reason": "Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T42",
-          "id": "T42",
-          "reason": "Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T43",
-          "id": "T43",
-          "reason": "Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T44",
-          "id": "T44",
-          "reason": "Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T45",
-          "id": "T45",
-          "reason": "Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T46",
-          "id": "T46",
-          "reason": "Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T47",
-          "id": "T47",
-          "reason": "Checkpoint de G12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.T48",
-          "id": "T48",
-          "reason": "Checkpoint de G12, G29. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U01",
-          "id": "U01",
-          "reason": "Checkpoint de G30, G31. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U02",
-          "id": "U02",
-          "reason": "Checkpoint de G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U03",
-          "id": "U03",
-          "reason": "Checkpoint de G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U04",
-          "id": "U04",
-          "reason": "Checkpoint de G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U05",
-          "id": "U05",
-          "reason": "Checkpoint de G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U06",
-          "id": "U06",
-          "reason": "Checkpoint de G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U07",
-          "id": "U07",
-          "reason": "Checkpoint de G31, G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U08",
-          "id": "U08",
-          "reason": "Checkpoint de G30, G31. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U09",
-          "id": "U09",
-          "reason": "Checkpoint de G31. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U10",
-          "id": "U10",
-          "reason": "Checkpoint de G30, G31. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U11",
-          "id": "U11",
-          "reason": "Checkpoint de G30, G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U12",
-          "id": "U12",
-          "reason": "Checkpoint de G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U13",
-          "id": "U13",
-          "reason": "Checkpoint de G31. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.U14",
-          "id": "U14",
-          "reason": "Checkpoint de G30, G32. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R01",
-          "id": "R01",
-          "reason": "Checkpoint de P01. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "real"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R02",
-          "id": "R02",
-          "reason": "Checkpoint de P01. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R03",
-          "id": "R03",
-          "reason": "Checkpoint de P02. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R04",
-          "id": "R04",
-          "reason": "Checkpoint de P02. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R05",
-          "id": "R05",
-          "reason": "Checkpoint de P03. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "real"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R06",
-          "id": "R06",
-          "reason": "Checkpoint de P04. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R07",
-          "id": "R07",
-          "reason": "Checkpoint de P04. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R08",
-          "id": "R08",
-          "reason": "Checkpoint de P05. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R09",
-          "id": "R09",
-          "reason": "Checkpoint de P05. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R10",
-          "id": "R10",
-          "reason": "A prova de origem está truncada, com hash histórico divergente. A conferência de oito arquivos não recupera a fonte perdida.",
-          "status": "blocked",
-          "type": "static"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R11",
-          "id": "R11",
-          "reason": "Checkpoint de P07. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R12",
-          "id": "R12",
-          "reason": "Checkpoint de P08. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R13",
-          "id": "R13",
-          "reason": "Checkpoint de P08. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R14",
-          "id": "R14",
-          "reason": "Checkpoint de P09. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R15",
-          "id": "R15",
-          "reason": "Checkpoint de P10. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "static"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R16",
-          "id": "R16",
-          "reason": "Checkpoint de P10. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R17",
-          "id": "R17",
-          "reason": "Checkpoint de P11. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R18",
-          "id": "R18",
-          "reason": "Checkpoint de P12. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "real"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R19",
-          "id": "R19",
-          "reason": "Checkpoint de P13. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R20",
-          "id": "R20",
-          "reason": "P14 · R20 foi verificado em DEV com sete testes locais, sem falhas ou saltos. O aviso de expiração passou com transporte simulado. A leitura nativa do Rumo respondeu sem evento de sessão na amostra. A saúde da conta continua desconhecida e o runtime aparece divergente no preflight. A decisão do operador dispensou conta real na OLX e comprovação interativa até segunda ordem. Válido para a leitura e as verificações locais em DEV. Qualquer atestado de sessão vigente ou implantação operacional fica fora deste aceite.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R21",
-          "id": "R21",
-          "reason": "P15 · KR em dia nos cinco escopos. Das 32 chaves, 27 receberam revisão funcional e cinco já estavam vigentes. O plano oficial passou de 27 pendências em 53 grupos para zero. Os quatro catálogos mantêm 70 regras atuais. O total de testes desta retomada inclui 300 casos de contrato e uma prova do adaptador do Workspace em PostgreSQL 16 descartável. OAM parcial. Workspace nativo indisponível em 1 h e 24 h. A janela de 24 h amostrou 20 eventos e registrou zero de nove conexões instrumentadas. A API e a web responderam HTTP 200. A inspeção local identificou 185 de 190 migrações aplicadas. Faltam 343 a 347. A consulta depende da relação criada pela 347. A reprodução isolada delimitou a falha de esquema. R21 permanece bloqueado pela leitura operacional. R22 passou por conferência dos vínculos da execução original. A base histórica e a revisão assistida seguem parciais.",
-          "status": "blocked",
-          "type": "real"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R22",
-          "id": "R22",
-          "reason": "P15 · Cobertura atual de 62/67 seções e 104 subrequisitos. Os 22 passos determinísticos passaram no mesmo ciclo comprovado pelas chaves originais, com 7 vínculos e 24 eventos no Workspace. O ramo assistido segue parcial. A matriz mantém parciais §§1, 32, 42, 56 e 57. A seção 52 está validada. A prova de cobertura conserva as lacunas do produto.",
-          "status": "pass",
-          "type": "static"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R23",
-          "id": "R23",
-          "reason": "P16 · R23 passou. A matriz tem 62 de 67 seções aceitas, 104 de 104 subrequisitos validados e 22 passos determinísticos correlacionados na mesma execução. A avaliação assistida continua parcial. A revisão dos 13 critérios da Definition of Done confirmou oito aceitos e cinco parciais. O OKE tem 32 chaves atuais e 0 vencidas. 27 entregas e 53 grupos de revisão resolvidos. A leitura DSR em modo de proposta registrou zero divergências nas 27 chaves. Os quatro catálogos mantêm 70 regras vigentes. A prova automática recalculada manteve o mesmo resumo no corte atualizado.",
-          "status": "pass",
-          "type": "real"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.R24",
-          "id": "R24",
-          "reason": "P16 · R24 continua bloqueado. Faltam evidências de origem e efeitos dinâmicos em §32 e atribuição, retenção e correlação operacional em §42. O resultado mantém §§1, 56 e 57 em aberto. P06/R10 exige dados históricos suficientes para confirmar a identidade dos agrupamentos. P15/R21 depende do retorno do Workspace nativo, da amostra de conexões e da conciliação operacional. Rever P16/R24 após o novo corte das fontes responsáveis.",
-          "status": "blocked",
-          "type": "static"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.B01",
-          "id": "B01",
-          "reason": "Checkpoint de B00. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.B02",
-          "id": "B02",
-          "reason": "Checkpoint de B00. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json · inventory.criteria.B03",
-          "id": "B03",
-          "reason": "Checkpoint de B00. Aceite no escopo do proprietário. Conferir a coluna delta e a rodada integrada.",
-          "status": "pass",
-          "type": "fixture"
-        }
-      ],
-      "checkpoint": "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json"
+      "id": "T38",
+      "reason": "Índice e dois relatórios reproduzidos byte a byte. 15 visões do monitor, 25 fluxos do registro, cinco pacotes e 111 critérios conferidos sem inferência.",
+      "type": "real",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json"
     },
     {
-      "id": "G34",
-      "ref": "G35_REQUIREMENTS_EVIDENCE.json",
-      "ownerCut": [
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "T05",
-          "reason": "Os recibos G12, G16 e G25 vinculam a composição aos consumidores, dois repositórios alterados, um preservado, tags e manifesto. A jornada DEV recuperada em versão limpa cobriu aprovação e revogação. O contador de inferência é da decisão síncrona do Gate (G12). A decisão rejeita versão ou aprovação divergentes e a simulação acompanhou o mesmo candidato até a próxima baseline.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "T15",
-          "reason": "G09 e tooling confirmaram replay do PostgreSQL, Git e OKE após rollback, tags divergentes, perda de confirmação e morte de processo após commit. Uma revisão e uma tag sobreviveram à repetição. R19 é uma recuperação independente, com journal de migração, bloqueio de concorrência e revalidação de hashes após 503.",
-          "status": "pass",
-          "type": "real"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "T27",
-          "reason": "G16, G18, G20 e G26 contribuíram com retomada com efeito único, restrições de contexto e recusa anterior ao envio. O lote atual confirmou a recusa a outro fornecedor, a outra conta e ao agente inelegível. A escolha por regra e a revisão de acesso preservaram a versão e o limite.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "T28",
-          "reason": "G16, G18, G20 e G26 contribuíram com retomada com efeito único, restrições de contexto e recusa anterior ao envio. O lote atual confirmou a recusa a outro fornecedor, a outra conta e ao agente inelegível. A escolha por regra e a revisão de acesso preservaram a versão e o limite.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "T35",
-          "reason": "G06 e G33 cobrem o isolamento SQL e a recusa de ferramentas fora da permissão. G30 e G32 revalidaram versão, histórico e autorização por Card. G24 e o delta de integração comprovaram recusa de ciclos, fronteiras e revisões vencidas. A falha em um requisito obrigatório preservou a execução incompleta e o progresso dos demais Cards.",
-          "status": "pass",
-          "type": "real"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "T36",
-          "reason": "Os recibos G12, G16 e G25 vinculam a composição aos consumidores, dois repositórios alterados, um preservado, tags e manifesto. A jornada DEV recuperada em versão limpa cobriu aprovação e revogação. O contador de inferência é da decisão síncrona do Gate (G12). A decisão rejeita versão ou aprovação divergentes e a simulação acompanhou o mesmo candidato até a próxima baseline.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "T37",
-          "reason": "A regressão isolada registrou oito bancos migrados, API, integração, lint, tipagem, web e os quatro builds. A reversão do override do Bridge resolveu as sete negativas inesperadas. Asserções do prefixo de Card e dos produtos sem identidade passaram em quatro séries de 5/5. A nova passagem de Core aceita somente as declarações de rotas e parâmetros do Next geradas no arquivo de ambiente.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "T40",
-          "reason": "Os recibos G12, G16 e G25 vinculam a composição aos consumidores, dois repositórios alterados, um preservado, tags e manifesto. A jornada DEV recuperada em versão limpa cobriu aprovação e revogação. O contador de inferência é da decisão síncrona do Gate (G12). A decisão rejeita versão ou aprovação divergentes e a simulação acompanhou o mesmo candidato até a próxima baseline.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "T44",
-          "reason": "Os recibos G12, G16 e G25 vinculam a composição aos consumidores, dois repositórios alterados, um preservado, tags e manifesto. A jornada DEV recuperada em versão limpa cobriu aprovação e revogação. O contador de inferência é da decisão síncrona do Gate (G12). A decisão rejeita versão ou aprovação divergentes e a simulação acompanhou o mesmo candidato até a próxima baseline.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "U11",
-          "reason": "G06 e G33 cobrem o isolamento SQL e a recusa de ferramentas fora da permissão. G30 e G32 revalidaram versão, histórico e autorização por Card. G24 e o delta de integração comprovaram recusa de ciclos, fronteiras e revisões vencidas. A falha em um requisito obrigatório preservou a execução incompleta e o progresso dos demais Cards.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "U14",
-          "reason": "G06 e G33 cobrem o isolamento SQL e a recusa de ferramentas fora da permissão. G30 e G32 revalidaram versão, histórico e autorização por Card. G24 e o delta de integração comprovaram recusa de ciclos, fronteiras e revisões vencidas. A falha em um requisito obrigatório preservou a execução incompleta e o progresso dos demais Cards.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "N04",
-          "reason": "A seleção do candidato avaliou quatro ambientes e dez comandos. A mesma revisão exige correção da fronteira nos consumidores. O lote crítico impediu ciclo, módulo indevido, alteração incompatível, recibo vencido e troca de conteúdo no índice. G08 e G07 sustentam a revalidação entre o planejamento e o Gate.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "N06",
-          "reason": "A seleção do candidato avaliou quatro ambientes e dez comandos. A mesma revisão exige correção da fronteira nos consumidores. O lote crítico impediu ciclo, módulo indevido, alteração incompatível, recibo vencido e troca de conteúdo no índice. G08 e G07 sustentam a revalidação entre o planejamento e o Gate.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "N09",
-          "reason": "A seleção do candidato avaliou quatro ambientes e dez comandos. A mesma revisão exige correção da fronteira nos consumidores. O lote crítico impediu ciclo, módulo indevido, alteração incompatível, recibo vencido e troca de conteúdo no índice. G08 e G07 sustentam a revalidação entre o planejamento e o Gate.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "N12",
-          "reason": "G06 e G33 cobrem o isolamento SQL e a recusa de ferramentas fora da permissão. G30 e G32 revalidaram versão, histórico e autorização por Card. G24 e o delta de integração comprovaram recusa de ciclos, fronteiras e revisões vencidas. A falha em um requisito obrigatório preservou a execução incompleta e o progresso dos demais Cards.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "N14",
-          "reason": "G06 e G33 cobrem o isolamento SQL e a recusa de ferramentas fora da permissão. G30 e G32 revalidaram versão, histórico e autorização por Card. G24 e o delta de integração comprovaram recusa de ciclos, fronteiras e revisões vencidas. A falha em um requisito obrigatório preservou a execução incompleta e o progresso dos demais Cards.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "N16",
-          "reason": "Os recibos G12, G16 e G25 vinculam a composição aos consumidores, dois repositórios alterados, um preservado, tags e manifesto. A jornada DEV recuperada em versão limpa cobriu aprovação e revogação. O contador de inferência é da decisão síncrona do Gate (G12). A decisão rejeita versão ou aprovação divergentes e a simulação acompanhou o mesmo candidato até a próxima baseline.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "N17",
-          "reason": "Os recibos G12, G16 e G25 vinculam a composição aos consumidores, dois repositórios alterados, um preservado, tags e manifesto. A jornada DEV recuperada em versão limpa cobriu aprovação e revogação. O contador de inferência é da decisão síncrona do Gate (G12). A decisão rejeita versão ou aprovação divergentes e a simulação acompanhou o mesmo candidato até a próxima baseline.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "N19",
-          "reason": "G16, G18, G20 e G26 contribuíram com retomada com efeito único, restrições de contexto e recusa anterior ao envio. O lote atual confirmou a recusa a outro fornecedor, a outra conta e ao agente inelegível. A escolha por regra e a revisão de acesso preservaram a versão e o limite.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "N21",
-          "reason": "G16, G18, G20 e G26 contribuíram com retomada com efeito único, restrições de contexto e recusa anterior ao envio. O lote atual confirmou a recusa a outro fornecedor, a outra conta e ao agente inelegível. A escolha por regra e a revisão de acesso preservaram a versão e o limite.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "R04",
-          "reason": "33 fixtures passaram; contrato, escopo, rejeições e limites conferidos; causa histórica indeterminada.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "R05",
-          "reason": "O Workspace autorizou e emitiu context.describe (1.381 bytes) e knowledge.search (3.685 bytes) no mesmo run. A busca levou 3.932 ms. Agente, modelo, orçamento, consumo agregado, escopo e cinco eventos OAM correlacionados. Entrega ao modelo sem confirmação e consumo por ferramenta desconhecido.",
-          "status": "pass",
-          "type": "real"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "R07",
-          "reason": "87/87. P07 cobre PCE, DSR, Validation Engine, OKE e Integration Gate na mesma revisão. O teste atual rejeitou divergências e preservou revisão para ambiguidade, escapes e incerteza de namespace.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "R09",
-          "reason": "87/87. P07 cobre PCE, DSR, Validation Engine, OKE e Integration Gate na mesma revisão. O teste atual rejeitou divergências e preservou revisão para ambiguidade, escapes e incerteza de namespace.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "R11",
-          "reason": "87/87. P07 cobre PCE, DSR, Validation Engine, OKE e Integration Gate na mesma revisão. O teste atual rejeitou divergências e preservou revisão para ambiguidade, escapes e incerteza de namespace.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "R13",
-          "reason": "Fixtures de sobreposição, timeout, agregação e deduplicação aprovadas.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "R16",
-          "reason": "Expiração em sete tabelas e deduplicação do coletor real por fixtures separadas em PostgreSQL isolado.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "R17",
-          "reason": "1 PASS, 0 falhas. 2.048 entradas, fila de 1.024, 768 persistidas, 256 sem confirmação e 1.024 descartadas. Cinco relatórios únicos, três inválidos. Sem checkpoint durável, total desconhecido.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "R19",
-          "reason": "R19 passou com HTTP e PostgreSQL isolados. Interrupção entre COMMIT e primeiro rename e falha HTTP 503 recuperadas com quatro cadernos. OAM correlacionou 20 pares de recibos sanitizados.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-          "id": "R22",
-          "reason": "22 deterministic steps, 104 subrequirements, 62/67 sections; five partial, assisted status partial, goalComplete false.",
-          "status": "pass",
-          "type": "static"
-        }
-      ],
-      "checkpoint": "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json"
+      "id": "R23",
+      "reason": "P16 validou 67 seções, 104 subrequisitos e 22 passos determinísticos. As entradas de cobertura coincidem com G33. GOAL 002 e o histórico anterior do GOAL 004 foram preservados.",
+      "type": "static",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json"
     },
     {
-      "id": "G35",
-      "ref": "G35_REQUIREMENTS_EVIDENCE.json",
-      "ownerCut": [
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
-          "id": "T01",
-          "reason": "G01 mediu as APIs antes e depois, 171 casos web e oito verificações de tipos. G33 cobre os quatro produtos, contratos do Core e repetições das falhas de autorização e Git. P15 prova as mudanças de grafo por 15 testes de representação.",
-          "status": "pass",
-          "type": "real"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
-          "id": "T36",
-          "reason": "A sequência integrada de G16 passou no laboratório. A revisão complementar de G34 verificou a resolução das dependências e o mesmo artefato, a falha por autorização e a nova baseline. As reposições das provas integradas ocorreram em clone isolado.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
-          "id": "T37",
-          "reason": "Quatro builds com oito inicializações de schema passaram. As sete falhas do Forge e três de integração Git ficaram nos recibos iniciais. A prova por delta foi verificada pelos quatro ambientes e pelo Core. Browser dispensado no host.",
-          "status": "pass",
-          "type": "fixture"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
-          "id": "T38",
-          "reason": "Inventário, dois blocos Markdown e a matriz de arquitetura reproduzidos em série sobre a mesma entrada. Cada comando retorna o delta e preserva os hashes de origem.",
-          "status": "pass",
-          "type": "real"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
-          "id": "R23",
-          "reason": "O relatório traz as seções da matriz, entregas, Git, dependências e o roteiro de verificação para a entrega seguinte. Os pendentes de §§56 e 57 estão destacados.",
-          "status": "pass",
-          "type": "static"
-        },
-        {
-          "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
-          "id": "R24",
-          "reason": "P06 em R10, P15 em R21 e P16 em R24 permanecem parciais, com reflexo nos despachos G33, G34 e G35. A publicação em Git conserva o relatório intermediário.",
-          "status": "blocked",
-          "type": "static"
-        }
-      ],
-      "checkpoint": "Data Doc/GOAL_003_CONSOLIDADO/G35_CHECKPOINT.json"
+      "id": "R24",
+      "reason": "GOAL 001 encerrado por P16 no escopo DEV. G35 consolida 52 etapas, 111 aceites e quatro impedimentos operacionais de promoção em 222 componentes.",
+      "type": "static",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json"
     }
   ],
-  "throughput": {
-    "acceptedCredits": 372.5,
-    "acceptedSteps": 46,
-    "creditPercent": 87.5,
-    "matrixAccepted": 108,
-    "matrixTotal": 111,
-    "pending": [
-      "R10",
-      "R21",
-      "R24"
-    ],
-    "percent": 88.5,
-    "steps": 52,
-    "totalCredits": 425.625
-  },
-  "statusByGoal": {
-    "parcial": 6,
-    "reutilizado_validado": 1,
-    "validado": 45
-  },
-  "callout": "46/52 etapas validadas ou reaproveitadas (88,5%). Com os créditos de referência, 372,5 de 425,625 (87,5%). A revisão G33 traz 108/111 critérios aceitos nos limites documentados (97,3%). P06 em R10, P15 em R21 e P16 em R24 permanecem parciais, com reflexo nos despachos G33, G34 e G35. A publicação em Git conserva o relatório intermediário.",
-  "matrixOwnerStatus": {
-    "count": 111,
-    "passed": 108,
-    "blocked": [
-      "R10",
-      "R21",
-      "R24"
-    ],
-    "basis": "Aceites dos proprietários e T37 integrado em DEV. A verificação cruzada de G34 e o fechamento G35 são independentes."
-  },
-  "bits": {
-    "rollForward": "Recibos retomados vigentes até G34, delta de fechamento posterior do agregador fora da fonte do mesmo hash.",
-    "matrixEstimate": "Matriz agregada por critério. R10 permanece parcial pela identidade histórica, R21 por owners do acervo e telemetria, R24 pela decisão formal de P16.",
-    "localPolicy": "DEV isolado, sem operação externa. A leitura autorizada conserva o limite do recibo. Sem promoção de produto."
-  },
-  "audit": {
-    "runner": "python3 -B scripts/goal003_closure.py",
-    "checks": [
-      "python3 -B scripts/roadmap.py validate",
-      "python3 -B scripts/bootstrap.py check",
-      "python3 -B scripts/test_roadmap.py",
-      "python3 -B scripts/test_dispatch.py",
-      "python3 -B scripts/regression_matrix.py",
-      "python3 -B scripts/goal003_closure.py --check",
-      "git diff --check"
-    ],
-    "tests": {
-      "roadmap": 15,
-      "dispatch": 14,
-      "failed": 0
-    },
-    "passes": 2,
-    "markers": {
-      "start": "## Inventário determinístico por etapa",
-      "end": "<!-- end:goal003:ledger -->"
-    },
-    "digest": {
-      "Data Doc/GOAL_003_CONSOLIDADO/G35_REQUIREMENTS_EVIDENCE.json": "152ccea165da6f18f3993f7000bcf07a0632228c93de2f02ec0c61f399b09747",
-      "Data Doc/GOAL_004_CONSOLIDADO_RELATORIO_TECNICO.md": "4ad3cf732c4399d4812e4978749a55b22b15e3a11396d29546d6f683bca63c79",
-      "Data Doc/GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md": "46a0405ea8317e59b1ca0100a527ae4314c04897b07bbbde249486dfdb56c8b7"
-    },
-    "links_checked": 163,
-    "ledgerInputs": 108,
-    "matrix_replayed": true,
-    "paidCalls": 0,
-    "browserTests": "not_run",
-    "manualInspection": "not_run",
-    "accessExternal": "not_run",
-    "historicalChecksAt": "d32d58677fd2e7e61ebd1a0ec7d0378a3132e997",
-    "correctionChecks": [
-      "python3 -B scripts/regression_matrix.py --check",
-      "python3 -B scripts/goal003_closure.py --check",
-      "python3 -B scripts/roadmap.py validate",
-      "python3 -B scripts/bootstrap.py check"
-    ]
-  },
-  "cut": {
-    "program": "7c2c421b5b08bbb32144545ba2fcee48f2ed2991",
-    "initial": "24b08076219908f3bdfa3a705bb838aa6cc5b319",
-    "control": "71f7d1e02998b75e5f51f67af0d3d903c2010317",
-    "worktrees": [
-      {
-        "root": "orbit",
-        "head": "7c2c421b5b08bbb32144545ba2fcee48f2ed2991",
-        "branch": "refs/heads/main"
-      },
-      {
-        "root": "orbit-g02-dev",
-        "head": "3ca8afea4030ec4913795654a84a06d48f465344",
-        "branch": "refs/heads/feature/G02"
-      }
-    ],
-    "baseTags": [],
-    "apps": [
-      {
-        "path": "forge/app",
-        "tree": "05329b81c330107790a5421ea37dd885541fdc13",
-        "buildSeconds": 260,
-        "checks": [
-          "dev-unit-migrations",
-          "dev-unit",
-          "forge-oam",
-          "dev-api-supplemental",
-          "dev-integration-migrations",
-          "dev-integration",
-          "dev-web-unit",
-          "dev-api-typecheck",
-          "dev-web-typecheck",
-          "dev-lint"
-        ]
-      },
-      {
-        "path": "workspace/app",
-        "tree": "0f5aaead00f29eff193c430b5a9c4c0cbd89fca3",
-        "buildSeconds": 212,
-        "checks": [
-          "prod-unit-migrations",
-          "prod-unit",
-          "prod-api-supplemental",
-          "prod-integration-migrations",
-          "prod-integration",
-          "prod-web-unit",
-          "prod-api-typecheck",
-          "prod-web-typecheck",
-          "prod-lint"
-        ]
-      },
-      {
-        "path": "products/gastro-oceanica/app",
-        "tree": "4b647d9a55582885c22f5b89d2306ee29832cd4d",
-        "buildSeconds": 201,
-        "checks": [
-          "gastro-oceanica-unit-migrations",
-          "gastro-oceanica-unit",
-          "gastro-oceanica-api-supplemental",
-          "gastro-oceanica-integration-migrations",
-          "gastro-oceanica-integration",
-          "gastro-oceanica-web-unit",
-          "gastro-oceanica-api-typecheck",
-          "gastro-oceanica-web-typecheck",
-          "gastro-oceanica-lint"
-        ]
-      },
-      {
-        "path": "products/rumo/app",
-        "tree": "dfa85e60d8ade8b867f5d9fd5954bd4904161358",
-        "buildSeconds": 212,
-        "checks": [
-          "rumo-unit-migrations",
-          "rumo-unit",
-          "rumo-api-supplemental",
-          "rumo-integration-migrations",
-          "rumo-integration",
-          "rumo-web-unit",
-          "rumo-api-typecheck",
-          "rumo-web-typecheck",
-          "rumo-lint"
-        ]
-      }
-    ],
-    "packages": [
-      {
-        "id": "@orbit/core-source",
-        "version": "1.19.344",
-        "path": "packages/orbit-core",
-        "rev": "c53353d259d54cb10b440eea3a52a9e0447ab8f1"
-      },
-      {
-        "id": "@orbit/ui-source",
-        "version": "1.5.8",
-        "path": "packages/orbit-ui",
-        "rev": "e462ff2e8a504d5a29d1f4d3a3fb68d30e7e0f50"
-      },
-      {
-        "id": "@orbit/cards-source",
-        "version": "1.2.28",
-        "path": "packages/orbit-cards",
-        "rev": "f2002de6471e9597ad16493ec21cd21199426c08"
-      },
-      {
-        "id": "@orbit/observability-source",
-        "version": "1.0.73",
-        "path": "packages/orbit-observability",
-        "rev": "520c54b1d91aa66f5d249d7ad6584d29fd5feb3a"
-      },
-      {
-        "id": "@orbit/prompts-source",
-        "version": "1.0.59",
-        "path": "packages/orbit-prompts",
-        "rev": "4253af9c543c58d769e3a4c47a586cd2786c686d"
-      }
-    ],
-    "deployment": null,
-    "release": null,
-    "rollback": "Candidato documental. Reversão de código por revisão Git autorizada, promoção por gerenciador do runtime com aprovação e versão."
-  },
-  "claims": {
-    "progress": "O programa consolidado contém 52 etapas. Há 45 validadas diretamente, uma reutilizada após validação, seis parciais e zero etapas sem início. O despacho está em modo manual, sem próxima etapa elegível. A matriz tem 111 IDs, com 108 aceitos pela regressão em seus respectivos escopos, incluindo aceites de laboratório. Três exigem nova prova ou decisão de fechamento. O roteiro soma 425,625 créditos de referência. A parcela das etapas aceitas vale 372,5 créditos e equivale a 87,5% do peso do plano. Essas referências descrevem a composição de esforço do planejamento. Custo, tokens faturados e prazo de trabalho restante estão sem medição confiável.",
-    "functional": "P14 recebeu aceite DEV com a verificação autorizada e sete provas locais. A origem do Rumo respondeu sem registros de sessão OLX na janela observada. A situação atual da conta foi classificada como desconhecida. Login real, mensagens e operações sobre contas pessoais ficam fora dos testes executados.",
-    "blockers": [
-      [
-        "P06",
-        "R10",
-        "Integridade de origem",
-        "A cópia histórica de identidade visual diverge da referência fixada. A sequência preservada permite rever 29 grupos, quatro candidatos e oito arquivos.",
-        "Recuperar a origem integral com revisão e hash verificáveis e reconciliar bindings, testes e mudanças posteriores por símbolo. Preservar o acervo arquivado."
-      ],
-      [
-        "P15",
-        "R21",
-        "Conhecimento e telemetria",
-        "P15 revisou 27 registros e confirmou 32 chaves vigentes nos cinco escopos. Os quatro catálogos têm 70 regras atuais. A fonte nativa do Workspace ficou indisponível e a observação cobriu 0 de 9 conexões.",
-        "Conferir as migrações 343 a 347 no ambiente autorizado. Após a recuperação, repetir a leitura de telemetria e conferir atribuição, correlação e retenção."
-      ],
-      [
-        "P16",
-        "R24",
-        "Fechamento cumulativo",
-        "A matriz restringe o aceite global das seções 1, 32, 42 e das duas seções finais.",
-        "Conciliar os recibos aplicáveis e seus limites. Recalcular os gates de 56 e 57 com o verificador de bindings e preservar a separação do ramo assistido."
-      ]
-    ],
-    "architecture": {
-      "projection": "workspace/app/apps/web/public/architecture-registry.json",
-      "sha256": "fa7ee602a4e2da61e4540b283e488cddc521648b315eab52c4b7e0ca6338c4e6",
-      "nodes": 148,
-      "views": 25,
-      "input": "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json"
-    },
-    "operational": "Uso real de provedor e prova pessoal dispensados até segunda ordem. O recibo histórico real de P03/R05 foi conservado no escopo de emissão autorizada. Os testes de fallback, agentes e orçamento usaram conectores locais determinísticos. Não houve promoção em HOMOLOG ou PROD. A publicação em main entrega este corte para revisão.",
-    "scope": "O nome prod designa o produto Workspace em comandos de seleção do teste. Todos os comandos de escrita de teste trabalharam em cópias e bancos DEV. Os ensaios usaram HTTP, projeções, arquivos, fixtures sintéticas e Git local, com roteiro de testes visuais nos recibos. O host não permite inspeção visual de navegador. A simulação de promoção é restrita a DEV.",
-    "counts": {
-      "real": 13,
-      "fixture": 93,
-      "static": 2
-    },
-    "rawCounts": {
-      "pass": 3032,
-      "tests": 3071,
-      "fail": 10,
-      "cancelled": 0,
-      "todo": 0,
-      "skipped": 29
-    },
-    "knownLimits": "O próprio aceite G35 permanece parcial por R24 e pela cadeia G33 e G34. Nenhum dono validado foi convertido em pendente por recontagem. O caminho crítico está em R10, R21 e R24.",
-    "oldCoverage": {
-      "schemaVersion": 1,
-      "proof": {
-        "reviewRunId": "d87240dd-31ca-46c8-90bc-41cd89180ee8",
-        "deterministicRunId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
-        "linkedEvents": 7,
-        "workspaceEvents": 24,
-        "assistedRunId": "5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
-        "assistedStatus": "PARCIAL",
-        "liveBindingsVerified": true
-      },
-      "coverageMatrixValid": true,
-      "sections": 67,
-      "sectionStatus": {
-        "VALIDADO": 62,
-        "IMPLEMENTADO": 0,
-        "PARCIAL": 5,
-        "NÃO IMPLEMENTADO": 0,
-        "BLOQUEADO": 0,
-        "LEGADO": 0,
-        "NÃO APLICÁVEL": 0
-      },
-      "subRequirements": 104,
-      "subRequirementStatus": {
-        "VALIDADO": 104,
-        "IMPLEMENTADO": 0,
-        "PARCIAL": 0,
-        "NÃO IMPLEMENTADO": 0,
-        "BLOQUEADO": 0,
-        "LEGADO": 0,
-        "NÃO APLICÁVEL": 0
-      },
-      "integratedSteps": 22,
-      "integratedStatus": {
-        "VALIDADO": 22,
-        "IMPLEMENTADO": 0,
-        "PARCIAL": 0,
-        "NÃO IMPLEMENTADO": 0,
-        "BLOQUEADO": 0,
-        "LEGADO": 0,
-        "NÃO APLICÁVEL": 0
-      },
-      "singleEndToEndProven": true,
-      "goalComplete": false
-    }
-  },
-  "tests": {
-    "T01": {
-      "id": "T01",
-      "reason": "G01 mediu as APIs antes e depois, 171 casos web e oito verificações de tipos. G33 cobre os quatro produtos, contratos do Core e repetições das falhas de autorização e Git. P15 prova as mudanças de grafo por 15 testes de representação.",
-      "type": "real",
-      "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json"
-    },
-    "T36": {
-      "id": "T36",
-      "reason": "A sequência integrada de G16 passou no laboratório. A revisão complementar de G34 verificou a resolução das dependências e o mesmo artefato, a falha por autorização e a nova baseline. As reposições das provas integradas ocorreram em clone isolado.",
-      "type": "fixture",
-      "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json"
-    },
-    "T37": {
-      "id": "T37",
-      "reason": "Quatro builds com oito inicializações de schema passaram. As sete falhas do Forge e três de integração Git ficaram nos recibos iniciais. A prova por delta foi verificada pelos quatro ambientes e pelo Core. Browser dispensado no host.",
-      "type": "fixture",
-      "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json"
-    },
-    "T38": {
-      "id": "T38",
-      "reason": "Inventário, dois blocos Markdown e a matriz de arquitetura reproduzidos em série sobre a mesma entrada. Cada comando retorna o delta e preserva os hashes de origem.",
-      "type": "real",
-      "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json"
-    },
-    "R23": {
-      "id": "R23",
-      "reason": "O relatório traz as seções da matriz, entregas, Git, dependências e o roteiro de verificação para a entrega seguinte. Os pendentes de §§56 e 57 estão destacados.",
-      "type": "static",
-      "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json"
-    },
-    "R24": {
-      "id": "R24",
-      "reason": "P06 em R10, P15 em R21 e P16 em R24 permanecem parciais, com reflexo nos despachos G33, G34 e G35. A publicação em Git conserva o relatório intermediário.",
-      "type": "static",
-      "status": "blocked",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json"
-    }
-  },
   "verification": [
     {
-      "title": "Confrontar inventário e regressões",
-      "mode": "document",
-      "location": "python3 -B scripts/goal003_closure.py --check",
+      "title": "Reproduzir o encerramento",
+      "mode": "cli",
+      "location": "python3 -B scripts/goal003_handoff.py --check",
       "preconditions": [
-        "Git local na raiz, Python 3 com dependências do pacote e acesso de leitura às evidências versionadas."
+        "Na raiz do monorepo com histórico completo, Python 3, Node 24 e dependências verificadas. Para demonstrações use DEV isolado e PostgreSQL 16 local."
       ],
       "steps": [
-        "Conferir T01 no aceite consolidado, a baseline de G01 e a origem arquivada. Identificar as falhas originais em G33, as repetições e seus deltas.",
-        "Conferir a fonte em G01 e G33 no inventário consolidado. Comparar os hashes e os limites e observar as dispensas externas."
+        "Executar o comando na raiz e conferir progress e delta.",
+        "Rodar python3 -B scripts/test_goal003_handoff.py para testar referências, recusas e integridade.",
+        "Em cópia descartável, usar --write e repetir --check. Conferir o inventário nos dois relatórios."
       ],
-      "expected": "Cobertura comprovada no escopo aplicável com rastreabilidade de cada bloqueio e resultado.",
-      "observed": "G01 mediu as APIs antes e depois, 171 casos web e oito verificações de tipos. G33 cobre os quatro produtos, contratos do Core e repetições das falhas de autorização e Git. P15 prova as mudanças de grafo por 15 testes de representação.",
+      "expected": "52 etapas aceitas, 111 critérios, delta vazio e erro para uma entrada inválida.",
+      "observed": "Índice e dois relatórios reproduzidos byte a byte. 15 visões do monitor, 25 fluxos do registro, cinco pacotes e 111 critérios conferidos sem inferência. GOAL 001 encerrado por P16 no escopo DEV. G35 consolida 52 etapas, 111 aceites e quatro impedimentos operacionais de promoção em 222 componentes.",
       "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
       "criteria": [
-        "T01"
+        "T38",
+        "R24"
       ]
     },
     {
-      "title": "Rastrear o Card até a próxima baseline",
-      "mode": "document",
-      "location": "python3 -B scripts/goal003_closure.py --check",
+      "title": "Conferir regressão e instalação",
+      "mode": "cli",
+      "location": "python3 -B scripts/regression_matrix.py --check",
       "preconditions": [
-        "Git local na raiz, Python 3 com dependências do pacote e acesso de leitura às evidências versionadas."
+        "Na raiz do monorepo com histórico completo, Python 3, Node 24 e dependências verificadas. Para demonstrações use DEV isolado e PostgreSQL 16 local."
       ],
       "steps": [
-        "Consultar Goal de feature, EVRs, aprovação, manifesto e refs em G25. Seguir rollout, conhecimento e reuso do baseline no ensaio de G16. Conferir a prova de recuperação de G09.",
-        "Conferir a fonte em G09, G12, G16, G24 e G25 no inventário consolidado. Comparar os hashes e os limites e observar as dispensas externas."
+        "Conferir os responsáveis e as repetições em G33_RELATORIO.md.",
+        "Revisar as diferenças do Forge local e o ensaio isolado em G34_RELATORIO.md."
       ],
-      "expected": "Cobertura comprovada no escopo aplicável com rastreabilidade de cada bloqueio e resultado.",
-      "observed": "A sequência integrada de G16 passou no laboratório. A revisão complementar de G34 verificou a resolução das dependências e o mesmo artefato, a falha por autorização e a nova baseline. As reposições das provas integradas ocorreram em clone isolado.",
+      "expected": "111 critérios aceitos no escopo de desenvolvimento. A instalação divergente continua recusada.",
+      "observed": "G01 preserva o comparativo inicial. G33 verificou a regressão nos quatro produtos. G34 confirmou as dependências em instalações pelo lock e recusou a instalação divergente do Forge local. G33 registrou oito preparos de esquema, quatro builds e testes de API, Git, Core e Chromium. G34 revisou 30 critérios. Os hashes das 293 entradas de G33 e 144 de G34 conferem.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
+      "criteria": [
+        "T01",
+        "T37"
+      ]
+    },
+    {
+      "title": "Rever a jornada em DEV",
+      "mode": "ui",
+      "location": "node tools/orbit/agent-library-workspace.mjs",
+      "preconditions": [
+        "Na raiz do monorepo com histórico completo, Python 3, Node 24 e dependências verificadas. Para demonstrações use DEV isolado e PostgreSQL 16 local."
+      ],
+      "steps": [
+        "Abrir a URL /workspace exibida com o código temporário local. Em Quadros → Jornadas → Agentes filtrar por tag e verificar responsável e revisores. Encerrar com Ctrl+C.",
+        "Executar node tools/orbit/card-workspace.mjs separadamente. Em Quadros → Cards conferir a prévia por campo e a revisão. Comparar com G33_WCX.png e G33_VALIDACAO.png.",
+        "Conferir os recibos G33 e P16 sem reunir execuções diferentes."
+      ],
+      "expected": "Seleção e autoria visíveis. Dependência vencida bloqueia o aceite. A prova automática de G33 sustenta o resultado.",
+      "observed": "G16, G25 e P16 comprovam a cadeia de entrega privada. G33 correlacionou a revisão 2 com seis decisões, uma tentativa e três validações. As execuções de monitor e de entrega têm IDs próprios.",
       "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
       "criteria": [
@@ -1584,56 +289,17 @@
       ]
     },
     {
-      "title": "Conferir a matriz de migração e build por runtime",
-      "mode": "document",
-      "location": "python3 -B scripts/goal003_closure.py --check",
-      "preconditions": [
-        "Git local na raiz, Python 3 com dependências do pacote e acesso de leitura às evidências versionadas."
-      ],
-      "steps": [
-        "Ler os quatro recibos em runtimes.receipts e os quatro builds em runtimes.records. Conferir os cinco casos Git por runtime, a suíte Bridge e coreRecheck em G33.",
-        "Conferir a fonte em G33 e G34 no inventário consolidado. Comparar os hashes e os limites e observar as dispensas externas."
-      ],
-      "expected": "Cobertura comprovada no escopo aplicável com rastreabilidade de cada bloqueio e resultado.",
-      "observed": "Quatro builds com oito inicializações de schema passaram. As sete falhas do Forge e três de integração Git ficaram nos recibos iniciais. A prova por delta foi verificada pelos quatro ambientes e pelo Core. Browser dispensado no host.",
-      "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
-      "criteria": [
-        "T37"
-      ]
-    },
-    {
-      "title": "Reproduzir sem rede ou inferência",
+      "title": "Verificar o encerramento anterior",
       "mode": "cli",
-      "location": "python3 -B scripts/goal003_closure.py --check",
+      "location": "node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings",
       "preconditions": [
-        "Git local na raiz, Python 3 com dependências do pacote e acesso de leitura às evidências versionadas."
+        "Na raiz do monorepo com histórico completo, Python 3, Node 24 e dependências verificadas. Para demonstrações use DEV isolado e PostgreSQL 16 local."
       ],
       "steps": [
-        "Executar o verificador em modo de leitura. Comparar totais e os blocos demarcados dos dois relatórios. Repetir e comparar os bytes.",
-        "Conferir a fonte em G01 e G35 no inventário consolidado. Comparar os hashes e os limites e observar as dispensas externas."
+        "Conferir goalComplete e liveBindingsVerified. Comparar com P16 e com o relatório GOAL 002."
       ],
-      "expected": "Cobertura comprovada no escopo aplicável com rastreabilidade de cada bloqueio e resultado.",
-      "observed": "Inventário, dois blocos Markdown e a matriz de arquitetura reproduzidos em série sobre a mesma entrada. Cada comando retorna o delta e preserva os hashes de origem.",
-      "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
-      "criteria": [
-        "T38"
-      ]
-    },
-    {
-      "title": "Comparar §§53 a 57 e a retomada",
-      "mode": "document",
-      "location": "python3 -B scripts/goal003_closure.py --check",
-      "preconditions": [
-        "Git local na raiz, Python 3 com dependências do pacote e acesso de leitura às evidências versionadas."
-      ],
-      "steps": [
-        "Confrontar a matriz de GOAL 001 e os cinco critérios de retomada em P16. Distinguir §§53 a 55 de §§56 e 57. Conferir o histórico Git versionado, as origens e o roteiro.",
-        "Conferir a fonte em P16 e G33 no inventário consolidado. Comparar os hashes e os limites e observar as dispensas externas."
-      ],
-      "expected": "Cobertura comprovada no escopo aplicável com rastreabilidade de cada bloqueio e resultado.",
-      "observed": "O relatório traz as seções da matriz, entregas, Git, dependências e o roteiro de verificação para a entrega seguinte. Os pendentes de §§56 e 57 estão destacados.",
+      "expected": "Todas as seções aplicáveis validadas. A prova assistida fica separada.",
+      "observed": "P16 validou 67 seções, 104 subrequisitos e 22 passos determinísticos. As entradas de cobertura coincidem com G33. GOAL 002 e o histórico anterior do GOAL 004 foram preservados.",
       "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
       "criteria": [
@@ -1641,107 +307,186 @@
       ]
     },
     {
-      "title": "Verificar o critério de encerramento",
-      "mode": "cli",
-      "location": "python3 -B scripts/roadmap.py validate",
-      "preconditions": [
-        "Git local na raiz, Python 3 com dependências do pacote e acesso de leitura às evidências versionadas."
-      ],
-      "steps": [
-        "Verificar P06, P15 e P16, os critérios parciais e o fechamento G33–G35. Conferir sintaxe do manifesto e a checagem de despacho. A contagem por si só não fecha o programa.",
-        "Conferir a fonte em P16 no inventário consolidado. Comparar os hashes e os limites e observar as dispensas externas."
-      ],
-      "expected": "Cobertura comprovada no escopo aplicável com rastreabilidade de cada bloqueio e resultado.",
-      "observed": "P06 em R10, P15 em R21 e P16 em R24 permanecem parciais, com reflexo nos despachos G33, G34 e G35. A publicação em Git conserva o relatório intermediário.",
-      "status": "blocked",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
-      "criteria": [
-        "R24"
-      ]
-    },
-    {
-      "title": "Limite das provas e ambientes",
+      "title": "Manter os limites operacionais",
       "mode": "document",
       "location": "Data Doc/GOAL_003_CONSOLIDADO/G35_RELATORIO.md",
       "preconditions": [
-        "Git local na raiz, Python 3 com dependências do pacote e acesso de leitura às evidências versionadas."
+        "Na raiz do monorepo com histórico completo, Python 3, Node 24 e dependências verificadas. Para demonstrações use DEV isolado e PostgreSQL 16 local."
       ],
       "steps": [
-        "Ler o escopo e os roteiros por titular em DEV e os recibos de dispensa do fornecedor.",
-        "Confirmar que o roteiro visual ficou disponível sem abrir navegador neste host."
+        "Consultar os impedimentos antes de qualquer proposta de promoção. Não iniciar conexão de provedor."
       ],
-      "expected": "Separar o bloqueio de dependência dos limites de aceite externos.",
-      "observed": "Até segunda ordem, verificações com provedores reais, usuários, intervenção manual e prova externa foram dispensadas. Não houve execução de navegador, publicação em produção ou alteração operacional em produto. O resultado de ambiente efêmero permanece atribuído ao seu próprio corte.",
+      "expected": "Provas externas dispensadas registradas separadamente.",
+      "observed": "Dispensa do operador até segunda ordem para provedores reais e provas com intervenção pessoal. Ramo assistido parcial. Sem promoção, publicação de release ou transferência de dados.",
       "status": "not_run",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
       "criteria": [
-        "T01",
         "T36",
-        "T37",
-        "R24"
+        "T37"
       ]
     }
   ],
-  "blockers": [
+  "blockers": [],
+  "branch_release": {
+    "branch": "main",
+    "base": "7e17f916e2a7975cee0e80b55236409c9d9fb95f",
+    "release": null,
+    "note": "Sem tag ou promoção. O commit do fechamento é localizável pelo histórico deste checkpoint."
+  },
+  "audit": {
+    "package": 141,
+    "regressionInputs": 293,
+    "criticalInputs": 144,
+    "criticalReviewed": 30,
+    "referencesVerified": 695,
+    "genericInventoryWarnings": [
+      {
+        "path": "Data",
+        "sha256": null,
+        "bytes": null,
+        "status": "missing"
+      },
+      {
+        "path": "Data Doc/Backup",
+        "sha256": null,
+        "bytes": null,
+        "status": "missing"
+      },
+      {
+        "path": "external:page.tsx",
+        "sha256": null,
+        "bytes": null,
+        "status": "outside-repository"
+      }
+    ],
+    "resolution": "G35_RELATORIO.md · verificação pelo caminho integral em scripts/goal003_handoff.py",
+    "screenshots": {
+      "Data Doc/GOAL_003_CONSOLIDADO/G33_ATLAS.png": "9e23c224a73d3d24458c2a0b7b3a1703832951d5a420705be456c91a0fc31d8c",
+      "Data Doc/GOAL_003_CONSOLIDADO/G33_BIBLIOTECA.png": "27f760f3ae6415c49270919b71dc32e309436087da951c6b3855bbf487f1f549",
+      "Data Doc/GOAL_003_CONSOLIDADO/G33_DESIGNER.png": "8e2f9c97c9f2cf5082879fafdd2d85a48a298ba16da4cf16ffddae4b68f657b4",
+      "Data Doc/GOAL_003_CONSOLIDADO/G33_GRG.png": "417d9be9c36d7b74f989c39244fd017bec101713cfe94b36fab05d67b2b07751",
+      "Data Doc/GOAL_003_CONSOLIDADO/G33_JORNADA.png": "796e433452c60c48925873b3ce3121b3b412b2ee880ccd443788a3be34a1d28e",
+      "Data Doc/GOAL_003_CONSOLIDADO/G33_VALIDACAO.png": "b3ab3ef69255cb636bb89fbad6c224898d7fcc000142cbca229eb9e76deebb5f",
+      "Data Doc/GOAL_003_CONSOLIDADO/G33_WCX.png": "320d9087bed03e84722dc29f27fdca502a78bed4be7e73b5f716fdf8dd708f7f"
+    },
+    "generatorTests": 5,
+    "secondWriteDelta": []
+  },
+  "coverage": {
+    "schemaVersion": 1,
+    "proof": {
+      "reviewRunId": "d87240dd-31ca-46c8-90bc-41cd89180ee8",
+      "deterministicRunId": "0880cec8-2c18-4327-8d2d-e839ce05856c",
+      "linkedEvents": 7,
+      "workspaceEvents": 24,
+      "assistedRunId": "5cb185b3-4e17-4648-bd9b-ae4f77651ba6",
+      "assistedStatus": "PARCIAL",
+      "liveBindingsVerified": true
+    },
+    "coverageMatrixValid": true,
+    "sections": 67,
+    "sectionStatus": {
+      "VALIDADO": 67,
+      "IMPLEMENTADO": 0,
+      "PARCIAL": 0,
+      "NÃO IMPLEMENTADO": 0,
+      "BLOQUEADO": 0,
+      "LEGADO": 0,
+      "NÃO APLICÁVEL": 0
+    },
+    "subRequirements": 104,
+    "subRequirementStatus": {
+      "VALIDADO": 104,
+      "IMPLEMENTADO": 0,
+      "PARCIAL": 0,
+      "NÃO IMPLEMENTADO": 0,
+      "BLOQUEADO": 0,
+      "LEGADO": 0,
+      "NÃO APLICÁVEL": 0
+    },
+    "integratedSteps": 22,
+    "integratedStatus": {
+      "VALIDADO": 22,
+      "IMPLEMENTADO": 0,
+      "PARCIAL": 0,
+      "NÃO IMPLEMENTADO": 0,
+      "BLOQUEADO": 0,
+      "LEGADO": 0,
+      "NÃO APLICÁVEL": 0
+    },
+    "singleEndToEndProven": true,
+    "goalComplete": true
+  },
+  "shared": [
     {
-      "kind": "dependency",
-      "cause": "P06 em R10, P15 em R21 e P16 em R24 permanecem parciais, com reflexo nos despachos G33, G34 e G35. A publicação em Git conserva o relatório intermediário.",
-      "scope": "Validação formal de G35 e saída integral de GOAL 001, R24.",
-      "resume_condition": "Revisar o delta indicado em P06, P15 e P16. Recalcular as dependências de G33, G34 e G35 a partir dos recibos de sua competência, com gates em DEV e histórico preservados.",
-      "evidence": "G35_EVIDENCE.json · gates e G33_EVIDENCE.json · criteriaIndex"
+      "id": "@orbit/core-source",
+      "version": "1.19.344",
+      "integrity": "6266db8c4d7fd2d778450c129b093aaa512649591f6269ac85a041960a315db7"
+    },
+    {
+      "id": "@orbit/ui-source",
+      "version": "1.5.8",
+      "integrity": "48dd1cc2868d2cd1a8d7d618a79dc1792c9fc0e488481340f6b21a2b17dea3f6"
+    },
+    {
+      "id": "@orbit/cards-source",
+      "version": "1.2.28",
+      "integrity": "350f5067a999001bba526ba481b446628338bb5ad8b92f5a0af73a7e310fc726"
+    },
+    {
+      "id": "@orbit/observability-source",
+      "version": "1.0.73",
+      "integrity": "b1df8f3a1987d54fe2ae91e9082ae018d422a8ae6a1b628befac1a43933f135c"
+    },
+    {
+      "id": "@orbit/prompts-source",
+      "version": "1.0.59",
+      "integrity": "1c8d6f71ff1388b5ea9cbcf1f12030f009aaa5c99b45192c085ac70dc3aae3e0"
     }
   ],
-  "git": {
-    "closure": "git log -1 --format=%H -- \"Data Doc/GOAL_003_CONSOLIDADO/G35_CHECKPOINT.json\"",
-    "published": "86a40634",
-    "baseline": "7c2c421b5b08bbb32144545ba2fcee48f2ed2991",
-    "previous": "1aab36cb6165737b0d18b525ec6e79c352ea60c5",
-    "changed": [
-      "Data Doc/GOAL_003_CONSOLIDADO/G35_CHECKPOINT.json",
-      "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
-      "Data Doc/GOAL_003_CONSOLIDADO/G35_REQUIREMENTS_EVIDENCE.json",
-      "Data Doc/GOAL_003_CONSOLIDADO/G35_RELATORIO.md",
-      "Data Doc/GOAL_003_CONSOLIDADO/G35_COMO_TESTAR.md",
-      "Data Doc/GOAL_004_CONSOLIDADO_RELATORIO_TECNICO.md",
-      "Data Doc/GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md",
-      "Data Doc/PROGRESS.md",
-      "Data Doc/COVERAGE_REPORT.md",
-      "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
-      "scripts/goal003_closure.py",
-      "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json"
-    ]
-  },
+  "projection": "Architecture Registry: projeção sincronizada, 25 fluxos.",
+  "monitorViews": 15,
   "metrics": {
-    "type": "unavailable",
-    "source": "Provider não disponibilizou medição de tokens/custo."
-  },
-  "result": "parcial",
-  "summary": "46/52 etapas, 108/111 critérios. R10, R21 e R24 permanecem pendentes. Os relatórios consolidados foram gerados e verificados pelo ledger determinístico.",
-  "correction": {
-    "previous": "86a40634",
-    "initialPublication": "0d093c85",
-    "ticket": "aa1d69109c5a7678440d78ace04fcbd1f41c07819cc94e0ea7d4f20c3353ece5",
-    "previousCheckpointSha256": "87eecc87f3564bd0958e9f2cb3705ecc6a3d9654d20da360dc92cf9b4729a225",
-    "reason": "O campo commit recebeu o SHA-256 do checkpoint anterior. O inventário foi recalculado com a revisão Git de entrada. O recibo identifica os arquivos finais após a geração.",
-    "scope": "Correção documental do mesmo fechamento, sem novo aceite operacional.",
-    "historicalSearch": {
-      "source": "Data Doc/GOAL_001_DIFF_MODULE_TARGET_EVIDENCE.json",
-      "tools": [
-        "diff-module-targets.mjs",
-        "diff-analysis.mjs",
-        "architecture-observation.mjs"
-      ],
-      "blobBytes": [
-        1000,
-        150000
-      ],
-      "objectsByStore": {
-        "orbit": 12144,
-        "orbit-g02-g03": 10263
-      },
-      "matches": 0,
-      "limit": "As duas bases podem conter objetos em comum. A referência da análise semântica depende dos arquivos, do impacto, da estrutura e dos contadores.",
-      "sha256": "e641cd297d6562003738dfe03bfd85b6d9f202564dc8c7edfe449831c3b02af9"
+    "projection": {
+      "seconds": 0.09,
+      "maxRssKiB": 76412,
+      "exitCode": 0
+    },
+    "coverage": {
+      "seconds": 0.29,
+      "maxRssKiB": 102220,
+      "exitCode": 0
+    },
+    "shared": {
+      "seconds": 0.42,
+      "maxRssKiB": 88436,
+      "exitCode": 0
+    },
+    "inventory": {
+      "seconds": 3.76,
+      "maxRssKiB": 412264,
+      "exitCode": 0
     }
-  }
+  },
+  "inventory": {
+    "grant": false,
+    "readOnly": true,
+    "environment": "dev",
+    "inventoryHash": "a14834635718d689772c22f99c00899482f1bc544a91bbf05c42c8ef78c59e82",
+    "revision": "7e17f916e2a7975cee0e80b55236409c9d9fb95f",
+    "blockers": [
+      "stable-release-and-supervisor-unobserved",
+      "control-handover-required",
+      "acm-not-stable",
+      "unregistered-dependency:gastro-oceanica/alexa-orbit->gastro-oceanica/ai"
+    ],
+    "decision": "blocked",
+    "count": 222
+  },
+  "limits": [
+    "PSR NOT_VERIFIED",
+    "Forge local recusado por G34",
+    "Assistido parcial",
+    "Sem autorização de promoção"
+  ]
 }

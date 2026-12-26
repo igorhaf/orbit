@@ -1,119 +1,84 @@
 # G35 — Como testar ou checar
-Estado declarado: parcial
+Estado declarado: validado
 Relatório: Data Doc/GOAL_003_CONSOLIDADO/G35_RELATORIO.md
 Não confundir instruções de teste com execução observada. Usar apenas ambiente/escopo autorizado.
 
-## 1. Confrontar inventário e regressões
-- Modo: document
-- Local/comando/rota: python3 -B scripts/goal003_closure.py --check
-- Critérios: T01
+## 1. Reproduzir o encerramento
+- Modo: cli
+- Local/comando/rota: python3 -B scripts/goal003_handoff.py --check
+- Critérios: T38, R24
 - Pré-condições:
-  - Git local na raiz, Python 3 com dependências do pacote e acesso de leitura às evidências versionadas.
+  - Na raiz do monorepo com histórico completo, Python 3, Node 24 e dependências verificadas. Para demonstrações use DEV isolado e PostgreSQL 16 local.
 
 Passos:
-1. Conferir T01 no aceite consolidado, a baseline de G01 e a origem arquivada. Identificar as falhas originais em G33, as repetições e seus deltas.
-2. Conferir a fonte em G01 e G33 no inventário consolidado. Comparar os hashes e os limites e observar as dispensas externas.
+1. Executar o comando na raiz e conferir progress e delta.
+2. Rodar python3 -B scripts/test_goal003_handoff.py para testar referências, recusas e integridade.
+3. Em cópia descartável, usar --write e repetir --check. Conferir o inventário nos dois relatórios.
 
-**Esperado:** Cobertura comprovada no escopo aplicável com rastreabilidade de cada bloqueio e resultado.
-**Observado:** G01 mediu as APIs antes e depois, 171 casos web e oito verificações de tipos. G33 cobre os quatro produtos, contratos do Core e repetições das falhas de autorização e Git. P15 prova as mudanças de grafo por 15 testes de representação.
+**Esperado:** 52 etapas aceitas, 111 critérios, delta vazio e erro para uma entrada inválida.
+**Observado:** Índice e dois relatórios reproduzidos byte a byte. 15 visões do monitor, 25 fluxos do registro, cinco pacotes e 111 critérios conferidos sem inferência. GOAL 001 encerrado por P16 no escopo DEV. G35 consolida 52 etapas, 111 aceites e quatro impedimentos operacionais de promoção em 222 componentes.
 **Estado:** pass
 **Evidência:** Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json
 
-## 2. Rastrear o Card até a próxima baseline
-- Modo: document
-- Local/comando/rota: python3 -B scripts/goal003_closure.py --check
+## 2. Conferir regressão e instalação
+- Modo: cli
+- Local/comando/rota: python3 -B scripts/regression_matrix.py --check
+- Critérios: T01, T37
+- Pré-condições:
+  - Na raiz do monorepo com histórico completo, Python 3, Node 24 e dependências verificadas. Para demonstrações use DEV isolado e PostgreSQL 16 local.
+
+Passos:
+1. Conferir os responsáveis e as repetições em G33_RELATORIO.md.
+2. Revisar as diferenças do Forge local e o ensaio isolado em G34_RELATORIO.md.
+
+**Esperado:** 111 critérios aceitos no escopo de desenvolvimento. A instalação divergente continua recusada.
+**Observado:** G01 preserva o comparativo inicial. G33 verificou a regressão nos quatro produtos. G34 confirmou as dependências em instalações pelo lock e recusou a instalação divergente do Forge local. G33 registrou oito preparos de esquema, quatro builds e testes de API, Git, Core e Chromium. G34 revisou 30 critérios. Os hashes das 293 entradas de G33 e 144 de G34 conferem.
+**Estado:** pass
+**Evidência:** Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json
+
+## 3. Rever a jornada em DEV
+- Modo: ui
+- Local/comando/rota: node tools/orbit/agent-library-workspace.mjs
 - Critérios: T36
 - Pré-condições:
-  - Git local na raiz, Python 3 com dependências do pacote e acesso de leitura às evidências versionadas.
+  - Na raiz do monorepo com histórico completo, Python 3, Node 24 e dependências verificadas. Para demonstrações use DEV isolado e PostgreSQL 16 local.
 
 Passos:
-1. Consultar Goal de feature, EVRs, aprovação, manifesto e refs em G25. Seguir rollout, conhecimento e reuso do baseline no ensaio de G16. Conferir a prova de recuperação de G09.
-2. Conferir a fonte em G09, G12, G16, G24 e G25 no inventário consolidado. Comparar os hashes e os limites e observar as dispensas externas.
+1. Abrir a URL /workspace exibida com o código temporário local. Em Quadros → Jornadas → Agentes filtrar por tag e verificar responsável e revisores. Encerrar com Ctrl+C.
+2. Executar node tools/orbit/card-workspace.mjs separadamente. Em Quadros → Cards conferir a prévia por campo e a revisão. Comparar com G33_WCX.png e G33_VALIDACAO.png.
+3. Conferir os recibos G33 e P16 sem reunir execuções diferentes.
 
-**Esperado:** Cobertura comprovada no escopo aplicável com rastreabilidade de cada bloqueio e resultado.
-**Observado:** A sequência integrada de G16 passou no laboratório. A revisão complementar de G34 verificou a resolução das dependências e o mesmo artefato, a falha por autorização e a nova baseline. As reposições das provas integradas ocorreram em clone isolado.
+**Esperado:** Seleção e autoria visíveis. Dependência vencida bloqueia o aceite. A prova automática de G33 sustenta o resultado.
+**Observado:** G16, G25 e P16 comprovam a cadeia de entrega privada. G33 correlacionou a revisão 2 com seis decisões, uma tentativa e três validações. As execuções de monitor e de entrega têm IDs próprios.
 **Estado:** pass
 **Evidência:** Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json
 
-## 3. Conferir a matriz de migração e build por runtime
-- Modo: document
-- Local/comando/rota: python3 -B scripts/goal003_closure.py --check
-- Critérios: T37
-- Pré-condições:
-  - Git local na raiz, Python 3 com dependências do pacote e acesso de leitura às evidências versionadas.
-
-Passos:
-1. Ler os quatro recibos em runtimes.receipts e os quatro builds em runtimes.records. Conferir os cinco casos Git por runtime, a suíte Bridge e coreRecheck em G33.
-2. Conferir a fonte em G33 e G34 no inventário consolidado. Comparar os hashes e os limites e observar as dispensas externas.
-
-**Esperado:** Cobertura comprovada no escopo aplicável com rastreabilidade de cada bloqueio e resultado.
-**Observado:** Quatro builds com oito inicializações de schema passaram. As sete falhas do Forge e três de integração Git ficaram nos recibos iniciais. A prova por delta foi verificada pelos quatro ambientes e pelo Core. Browser dispensado no host.
-**Estado:** pass
-**Evidência:** Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json
-
-## 4. Reproduzir sem rede ou inferência
+## 4. Verificar o encerramento anterior
 - Modo: cli
-- Local/comando/rota: python3 -B scripts/goal003_closure.py --check
-- Critérios: T38
-- Pré-condições:
-  - Git local na raiz, Python 3 com dependências do pacote e acesso de leitura às evidências versionadas.
-
-Passos:
-1. Executar o verificador em modo de leitura. Comparar totais e os blocos demarcados dos dois relatórios. Repetir e comparar os bytes.
-2. Conferir a fonte em G01 e G35 no inventário consolidado. Comparar os hashes e os limites e observar as dispensas externas.
-
-**Esperado:** Cobertura comprovada no escopo aplicável com rastreabilidade de cada bloqueio e resultado.
-**Observado:** Inventário, dois blocos Markdown e a matriz de arquitetura reproduzidos em série sobre a mesma entrada. Cada comando retorna o delta e preserva os hashes de origem.
-**Estado:** pass
-**Evidência:** Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json
-
-## 5. Comparar §§53 a 57 e a retomada
-- Modo: document
-- Local/comando/rota: python3 -B scripts/goal003_closure.py --check
+- Local/comando/rota: node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings
 - Critérios: R23
 - Pré-condições:
-  - Git local na raiz, Python 3 com dependências do pacote e acesso de leitura às evidências versionadas.
+  - Na raiz do monorepo com histórico completo, Python 3, Node 24 e dependências verificadas. Para demonstrações use DEV isolado e PostgreSQL 16 local.
 
 Passos:
-1. Confrontar a matriz de GOAL 001 e os cinco critérios de retomada em P16. Distinguir §§53 a 55 de §§56 e 57. Conferir o histórico Git versionado, as origens e o roteiro.
-2. Conferir a fonte em P16 e G33 no inventário consolidado. Comparar os hashes e os limites e observar as dispensas externas.
+1. Conferir goalComplete e liveBindingsVerified. Comparar com P16 e com o relatório GOAL 002.
 
-**Esperado:** Cobertura comprovada no escopo aplicável com rastreabilidade de cada bloqueio e resultado.
-**Observado:** O relatório traz as seções da matriz, entregas, Git, dependências e o roteiro de verificação para a entrega seguinte. Os pendentes de §§56 e 57 estão destacados.
+**Esperado:** Todas as seções aplicáveis validadas. A prova assistida fica separada.
+**Observado:** P16 validou 67 seções, 104 subrequisitos e 22 passos determinísticos. As entradas de cobertura coincidem com G33. GOAL 002 e o histórico anterior do GOAL 004 foram preservados.
 **Estado:** pass
 **Evidência:** Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json
 
-## 6. Verificar o critério de encerramento
-- Modo: cli
-- Local/comando/rota: python3 -B scripts/roadmap.py validate
-- Critérios: R24
-- Pré-condições:
-  - Git local na raiz, Python 3 com dependências do pacote e acesso de leitura às evidências versionadas.
-
-Passos:
-1. Verificar P06, P15 e P16, os critérios parciais e o fechamento G33–G35. Conferir sintaxe do manifesto e a checagem de despacho. A contagem por si só não fecha o programa.
-2. Conferir a fonte em P16 no inventário consolidado. Comparar os hashes e os limites e observar as dispensas externas.
-
-**Esperado:** Cobertura comprovada no escopo aplicável com rastreabilidade de cada bloqueio e resultado.
-**Observado:** P06 em R10, P15 em R21 e P16 em R24 permanecem parciais, com reflexo nos despachos G33, G34 e G35. A publicação em Git conserva o relatório intermediário.
-**Estado:** blocked
-**Evidência:** Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json
-
-## 7. Limite das provas e ambientes
+## 5. Manter os limites operacionais
 - Modo: document
 - Local/comando/rota: Data Doc/GOAL_003_CONSOLIDADO/G35_RELATORIO.md
-- Critérios: T01, T36, T37, R24
+- Critérios: T36, T37
 - Pré-condições:
-  - Git local na raiz, Python 3 com dependências do pacote e acesso de leitura às evidências versionadas.
+  - Na raiz do monorepo com histórico completo, Python 3, Node 24 e dependências verificadas. Para demonstrações use DEV isolado e PostgreSQL 16 local.
 
 Passos:
-1. Ler o escopo e os roteiros por titular em DEV e os recibos de dispensa do fornecedor.
-2. Confirmar que o roteiro visual ficou disponível sem abrir navegador neste host.
+1. Consultar os impedimentos antes de qualquer proposta de promoção. Não iniciar conexão de provedor.
 
-**Esperado:** Separar o bloqueio de dependência dos limites de aceite externos.
-**Observado:** Até segunda ordem, verificações com provedores reais, usuários, intervenção manual e prova externa foram dispensadas. Não houve execução de navegador, publicação em produção ou alteração operacional em produto. O resultado de ambiente efêmero permanece atribuído ao seu próprio corte.
+**Esperado:** Provas externas dispensadas registradas separadamente.
+**Observado:** Dispensa do operador até segunda ordem para provedores reais e provas com intervenção pessoal. Ramo assistido parcial. Sem promoção, publicação de release ou transferência de dados.
 **Estado:** not_run
 **Evidência:** Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json
-
-## Bloqueios / como retomar
-- P06 em R10, P15 em R21 e P16 em R24 permanecem parciais, com reflexo nos despachos G33, G34 e G35. A publicação em Git conserva o relatório intermediário. — escopo Validação formal de G35 e saída integral de GOAL 001, R24.; retomar quando Revisar o delta indicado em P06, P15 e P16. Recalcular as dependências de G33, G34 e G35 a partir dos recibos de sua competência, com gates em DEV e histórico preservados.. Evidência: G35_EVIDENCE.json · gates e G33_EVIDENCE.json · criteriaIndex

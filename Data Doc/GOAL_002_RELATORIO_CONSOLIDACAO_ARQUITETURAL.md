@@ -1,5 +1,7 @@
 # GOAL - 001 — Consolidação arquitetural do Órbita
 
+> **26/12/2026 · G35.** A regressão confirmou o fechamento de P16 em DEV com 67 seções, 104 subrequisitos e 22 passos determinísticos. G33, G34 e G35 estão aceitos. A assistência permanece parcial. Os registros abaixo mantêm as decisões da época. [Resumo](GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md) · [Relatório técnico](GOAL_004_CONSOLIDADO_RELATORIO_TECNICO.md) · [Evidências](GOAL_003_CONSOLIDADO/G35_EVIDENCE.json)
+
 > **P16 · 26/12/2026 · GOAL 001 concluído em DEV.** A matriz passou de 62 para 67 seções validadas. O verificador confirmou também os 104 subrequisitos e os 22 passos determinísticos. O ramo assistido permanece parcial. G33, G34 e G35 seguem abertos. Os registros de cortes anteriores permanecem como histórico. [Relatório](<GOAL_003_CONSOLIDADO/P16_RELATORIO.md>) · [Matriz](<GOAL_001_COVERAGE_MATRIX.json>) · [Recibo](<GOAL_003_CONSOLIDADO/P16_EVIDENCE.json>) · [Roteiro](<GOAL_003_CONSOLIDADO/P16_COMO_TESTAR.md>)
 
 > O nome deste arquivo segue literalmente o §54 do Goal anexado (`GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md`), embora o título do documento seja GOAL - 001. Este relatório registra somente fatos verificados; as imagens anexadas descrevem a arquitetura desejada, não comprovam implementação.

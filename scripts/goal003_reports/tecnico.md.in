@@ -1,0 +1,136 @@
+# GOAL 004 consolidado | Parecer técnico de integração do GOAL 003
+
+**26/12/2026 · G35 · validado em DEV.** Das 52 etapas, 51 foram validadas e uma reutilizada com validação. Os 111 critérios aplicáveis passaram. A autorização de promoção continua bloqueada. A decisão vale para o corte de código de G34 e os documentos e verificadores de G35. O inventário liga cada etapa à sua prova e conserva a decisão do titular à época.
+
+[Resumo para compartilhar](GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md) · [Índice estruturado](GOAL_003_CONSOLIDADO/G35_REQUIREMENTS_EVIDENCE.json) · [Delta de G35](GOAL_003_CONSOLIDADO/G35_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G35_COMO_TESTAR.md) · [Aceite esperado por ID](../roadmap/MATRIZ_ACEITE.md)
+
+## Origem, alterações e publicação
+
+A referência do GOAL 001 é `ded17d517cd657ca6363ebf0a7b045757d89a8fc`. O recibo B00 registrou `main` em `24b08076219908f3bdfa3a705bb838aa6cc5b319` com 88 caminhos já modificados. As árvores abaixo identificam objetos versionados. Para mudanças locais anteriores à consolidação vale o inventário original. Na entrada de G35, o monorepo estava limpo em `main` e `origin/main` em `7e17f916e2a7975cee0e80b55236409c9d9fb95f`. A worktree adjacente `orbit-g02-dev` seguia em `feature/G02`, `3ca8afea4030ec4913795654a84a06d48f465344`. Ela foi preservada. Os componentes abaixo permanecem nesse monorepo. G35 altera apenas a documentação e as ferramentas do fechamento.
+
+{{trees}}
+
+O check das cinco fontes comuns retornou `written=false`. Versões conferidas no corte de G35.
+
+- @orbit/core-source 1.19.344 · `packages/orbit-core` · árvore `c53353d259d5`.
+- @orbit/ui-source 1.5.8 · `packages/orbit-ui` · árvore `e462ff2e8a50`.
+- @orbit/cards-source 1.2.28 · `packages/orbit-cards` · árvore `f2002de6471e`.
+- @orbit/observability-source 1.0.73 · `packages/orbit-observability` · árvore `520c54b1d91a`.
+- @orbit/prompts-source 1.0.59 · `packages/orbit-prompts` · árvore `4253af9c543c`.
+
+Entre B00 e G34 houve alterações em 1.177 arquivos versionados, incluindo documentação e acervo. Para obter o delta por módulo, use `git diff --name-status 24b08076 7e17f916 -- packages forge workspace products tools scripts`. Consulte `goals[].files` no índice para cada declaração de etapa, incluindo arquivos inspecionados. Use `git log --first-parent --oneline 24b08076..7e17f916` para a sequência de integração. O commit do relatório é obtido com `git log -1 --format=%H -- "Data Doc/GOAL_003_CONSOLIDADO/G35_CHECKPOINT.json"`. Confirme sua presença com `git branch -r --contains <commit>` após a publicação em main. O próprio recibo não incorpora seu hash Git. G35 não cria tag, branch de ambiente ou release.
+
+## O que mudou desde o GOAL 001
+
+| Escopo | Decisão e prova |
+|---|---|
+| Base preservada | Grupo, revisão do Card, isolamento de produto, composição por plugin e autorização por ator continuam vigentes. A matriz histórica de 62/67 progrediu para 67 seções, 104 subrequisitos e 22 passos determinísticos. [Síntese](GOAL_002_RELATORIO_CONSOLIDACAO_ARQUITETURAL.md) e [matriz](GOAL_001_COVERAGE_MATRIX.json). |
+| Recuperação | P06 distinguiu 29 grupos com 24 nomes e quatro candidatos de relocação pela referência original comum a P07. P16 revalidou cinco consumidores em cada cenário, aceitou o caso seguro e bloqueou o import ambíguo. O reconciliador deixou de exigir o hash obsoleto do checkpoint parcial sem perder a verificação histórica. [P06](GOAL_003_CONSOLIDADO/P06_RELATORIO.md) e [P16](GOAL_003_CONSOLIDADO/P16_RELATORIO.md). |
+| Integração e refatoração | N01–N09 cobrem inventário por engenharia reversa, classificação de domínio, ciclos, compatibilidade e comparação funcional. G03 distingue 21 alvos de composição dos quatro ambientes de produto localizados. G07 recusa domínio no Core e G08 preserva a interface. Forge reconcilia o catálogo antes da validação da faixa Core sem plugins de domínio. |
+| Fluxos novos | N10–N18 unem Cards a Goal, dependências, aprovação, branch e candidato. N19–N22 cobrem administração com e sem permissão, tags, seleção local e autoria por papel. G25 exercitou dois repositórios alterados e preservou o terceiro. P16 vinculou versão, tag, commit e artefato em homologação e réplica privadas, com quatro consumidores e sete negativas. |
+| Correções | G33 preservou namespace da numeração, compatibilidade sem tabela de identidade e política do Bridge. O verificador de imports admite as referências de rota geradas pelo Next na entrada de cada runtime e continua recusando ausências reais. G34 passou a comparar a resolução física com os manifestos e locks. |
+| Migrações | 343 correlaciona operações de webhook, 344 as do gateway, 345 recupera migração de credencial, 346 transporta a credencial e 347 fixa a identidade no Workspace. A manutenção local separada usou DEV. P15 observou 190/190 migrações e HTTP 200. Os ensaios de transporte usaram dados sintéticos. G35 não executou DDL. |
+
+## Arquitetura e contratos de manutenção
+
+1. **Card e autorização.** Entidade organizacional, projeto de ambiente, quadro e revisão delimitam o escopo. A revisão de uma demanda registra origem e conteúdo. As projeções de lista, Kanban e detalhe consomem a mesma identidade. A conversão em proposta, a revalidação após edição e o histórico precisam concordar sobre titular e versão. [G04](GOAL_003_CONSOLIDADO/G04_RELATORIO.md), [G30](GOAL_003_CONSOLIDADO/G30_RELATORIO.md), [G31](GOAL_003_CONSOLIDADO/G31_RELATORIO.md) e [G32](GOAL_003_CONSOLIDADO/G32_RELATORIO.md).
+2. **Jornada.** O Goal reúne Cards e as dependências, rejeita ciclo, isola acesso, controla critérios e registra falhas. A biblioteca de agentes mantém versões, histórico e aprovação de seleção. A interface apresenta proposta local por campo. Confirmar critérios de negócio precede a proposta técnica. A resolução de referências exige ACL vigente sob o mesmo contexto editorial. [G23](GOAL_003_CONSOLIDADO/G23_RELATORIO.md), [G24](GOAL_003_CONSOLIDADO/G24_RELATORIO.md), [G26](GOAL_003_CONSOLIDADO/G26_RELATORIO.md).
+3. **Fila, memória e execução.** A concessão do host vincula checkout, revisão e capacidade. Workspace oferece a demanda e Forge é o executor. Uma quebra de identidade ou perda de lease exige recusa. Revisões de acesso e de contexto invalidam a entrega indevida. PostgreSQL, outbox, Git e índice se conciliam por versão e recibo. O consumidor volta a autorizar cada leitura. A tentativa de reexecução preserva efeito comprovado. [G06](GOAL_003_CONSOLIDADO/G06_RELATORIO.md), [G09](GOAL_003_CONSOLIDADO/G09_RELATORIO.md), [G16](GOAL_003_CONSOLIDADO/G16_RELATORIO.md).
+4. **Desenvolvimento e compatibilidade.** A seleção mede o efeito sobre contratos, cobertura, regras e projeções. Um import ambíguo exige revisão. O check deve observar o mesmo candidato em cada consumidor. O gate cruza fontes testadas, staging, identidade e ticket de integração. Forge reconcilia a composição dos plugins. A faixa Core decide em seguida a compatibilidade canônica sem plugins de domínio. Uma regra específica deve ser proposta ao plugin que responde por aquele produto. [G07](GOAL_003_CONSOLIDADO/G07_RELATORIO.md), [G08](GOAL_003_CONSOLIDADO/G08_RELATORIO.md), [G12](GOAL_003_CONSOLIDADO/G12_RELATORIO.md) e [G34](GOAL_003_CONSOLIDADO/G34_RELATORIO.md).
+5. **Release e próxima baseline.** A jornada produz branch versionada nos repositórios com mudança, preserva as referências de repositórios intactos e compõe um candidato único. A execução seguinte usa evidência de publicação e recibos de identidade técnica. O manifesto, os objetos Git e os consumidores relevantes fixam o corte. A validação recusa aprovação vencida e substituição do artefato. A prova de laboratório do ensaio DEV foi conservada. [G12](GOAL_003_CONSOLIDADO/G12_RELATORIO.md), [G16](GOAL_003_CONSOLIDADO/G16_RELATORIO.md) e [G25](GOAL_003_CONSOLIDADO/G25_RELATORIO.md).
+6. **Aprendizado.** A base de conhecimento distingue fonte, versão, recibo da entrega e decisão de revisão. A autorização depende do corte do ator e do produto. KRs vencidos ficam fora das leituras normais. Uma demanda posterior usa a próxima baseline elegível. Atlas e Portal registram proveniência. O OAM correlaciona eventos, custos e medições permitidas. A telemetria de fallback é local e o modelo de impacto expõe lacunas de evidência. [G27](GOAL_003_CONSOLIDADO/G27_RELATORIO.md), [G28](GOAL_003_CONSOLIDADO/G28_RELATORIO.md) e [G29](GOAL_003_CONSOLIDADO/G29_RELATORIO.md).
+
+### Esquemas, persistência e recuperação
+
+O manifesto está em [roadmap/manifest.json](../roadmap/manifest.json), o checkpoint em [checkpoint.schema.json](../roadmap/checkpoint.schema.json). O índice por dono descreve o conjunto de entradas de origem por hash. O produto grava a autoridade de negócio em banco isolado. Uma execução aplicada guarda revisão, identidade, lease e recibos estruturados. O host mantém referências Git e armazenamento de artefatos por identidade e revisão. Uma fonte de índice continua sujeita à autorização da regra e ao hash da origem. Na retenção em lotes, o checkpoint identifica o último lote confirmado. Em falha dupla, recibo ausente deixa resultado desconhecido. Consultar [P10](Backup%20de%20Documentos/GOAL_003/V4/recibos/P10_RELATORIO.md) e [P11](Backup%20de%20Documentos/GOAL_003/V4/recibos/P11_RELATORIO.md).
+
+Recortes dos objetos de observação do checkpoint e do índice.
+
+```json
+{"goal":"G35","status":"validado","next":null}
+```
+
+```json
+{"progress":{"acceptedSteps":52,"steps":52,"matrixAccepted":111,"matrixTotal":111,"pending":[]}}
+```
+
+Para alterar contratos, selecionar o dono canônico e registrar a compatibilidade que o produto precisa preservar. A evolução de banco usa migrations ordenadas e compatíveis com o schema anterior. Aplicar em banco descartável e verificar o número da versão, os dados sintéticos e a reentrada. O reset automatizado fica restrito ao ambiente criado pelo teste. Para serviço, promover pelo pipeline autorizado em cada ambiente, medir a saúde contra o mesmo candidato e manter referência de recuperação. Em rollback revalidar a composição e os dados antes de encerrar o incidente. A reconciliação em G09 preservou a versão dos efeitos e a decisão de retry. Em G33 as oito bases receberam a aplicação real do schema em isolamento.
+
+### Políticas, agentes e desempenho
+
+G20 seleciona a capacidade por autorização, orçamento e política. A qualidade combina o seletor normalizado `(valor − 1) / 99` com parâmetros e evidências locais. A reserva antecede chamada. A quota disponível por conta reduz candidaturas. A volta após erro transitório exige tentativa idempotente e reavaliação de consentimento. Uma autorização anterior não concede acesso a outro provedor. A continuidade preserva aquilo que foi concluído, com recibo e política atuais. A qualificação dos agentes é por versão e papel. A biblioteca usa o histórico de execução autorizado e rejeita associação não permitida. Custos de reserva, consumo observado, deduções e projeção permanecem separados. Consultar [G18](GOAL_003_CONSOLIDADO/G18_RELATORIO.md), [G20](GOAL_003_CONSOLIDADO/G20_RELATORIO.md) e [G26](GOAL_003_CONSOLIDADO/G26_RELATORIO.md).
+
+Em G29 são observadas as associações aplicáveis por execução. Tokens e preços do catálogo são as referências válidas no escopo do contrato e do recibo. Para aferir economia, executar o mesmo corpus, política de acesso e versão de fonte em ambiente autorizado. Comparar a taxa de acerto, o custo medido, o volume de chamadas e a qualidade da prova. As medidas sintéticas ficam identificadas por classe. Uma nova referência de preço implica revalidação de cota.
+
+### Segurança, isolamento e limitações
+
+As vinculações de sessão usam usuário, escopo de produto, Grupo e autorização vigente. Um formulário cuja revisão venceu deve ser recusado antes de escrever. Metadados de ferramenta mantêm versão, tipo, origem e resultado. O produto sem capacidade de IA mantém apenas as primitivas funcionais genéricas. Na consulta de conteúdo contextual, a negociação é explícita, a política limita a fonte e a operação conserva apenas o necessário. Em Forge as operações de Git são autorizadas pela política plana, revisão aprovada e estado do índice. Os fluxos de simulação compartilham a identidade de auditoria, com barreiras de escrita e isolamento de produto. O relatório de versão aponta o comando autorizado para recuperar um fluxo por delta.
+
+O [catálogo de G19](GOAL_003_CONSOLIDADO/G19_RELATORIO.md) fornece ofertas versionadas. Na política [MPR](../tools/orbit/mpr-policy.mjs), w representa o seletor normalizado. Para o mesmo escopo e classe, n resultados verificados têm peso n/(n+8) frente à adequação prévia. Abaixo de oito há incerteza explícita. A utilidade pondera qualidade por w e economia por 1−w e desconta 0,04 × latência e 0,06 × risco. O desempate considera entrada, nível e chave estável. Não se equiparam unidades diferentes sem referência. Mudança de tarifa, conta, permissão ou geração exige nova verificação. Quota de assinatura mede chamadas. Não há tarifa real inferida. O compilador exige todo o bloco obrigatório antes de incluir deltas opcionais. ACL, revisão, fonte, política e identidade limitam o reuso.
+
+Em P15, 32 registros de conhecimento e 70 regras de quatro catálogos foram conferidos. Sete das nove relações tiveram tráfego. As nove passaram isoladas. P16 contou 3, 32, 773 e 3.539 eventos nas janelas sobrepostas de 1, 24, 168 e 720 horas. Não some as janelas. A prova de retenção em sete tabelas usou o limite de 30 dias e preservou 29 sentinelas de domínio. Treze tabelas sem retenção própria e volumes desconhecidos requerem interpretação por origem. O [recibo de P16](GOAL_003_CONSOLIDADO/P16_EVIDENCE.json) delimita a amostra.
+
+## Testes, regressão e limites
+
+A matriz ao fim deste arquivo lista B01–B03, R01–R24, N01–N22, T01–T48 e U01–U14 com modalidade, resultado e responsável. Para reproduzir um caso, encontre o ID em [G33](GOAL_003_CONSOLIDADO/G33_EVIDENCE.json), em `inventory.criteria`. Abra o relatório do titular no inventário e consulte `verification` no checkpoint indicado por `goals[].checkpoint`. Para os caminhos antigos de V4 use `Backup de Documentos/GOAL_003/V4/recibos/` dentro de Data Doc. As referências literais dos recibos originais permanecem históricas. Provas de contrato simuladas, checagens estáticas e execução real têm alcances distintos.
+
+- **T01 e T37.** G33 consolidou 49 titulares e 293 entradas. O laboratório usou PostgreSQL 16.2, Git isolado, API, Chromium, tipagem, lint, oito preparos de esquema e quatro builds. As falhas iniciais de autorização, Git e ferramentas foram tratadas por delta, com nova prova em cópia limpa. Uma opção de teste ficou fora por exigir ativação. Consulte [regressão](GOAL_003_CONSOLIDADO/G33_RELATORIO.md) e [revisão crítica](GOAL_003_CONSOLIDADO/G34_RELATORIO.md). As repetições não somam novos casos.
+- **T36 e correlação.** G33 vinculou seis decisões de autoria à revisão 2, uma tentativa e três validações com o mesmo contexto. Uma dependência vencida bloqueou a primeira aprovação. O monitor recuperou 21 eventos, inclusive três restaurações. Em outra execução, cinco componentes foram revalidados e dois reutilizados por destino, com zero chamadas adicionais na janela síncrona. A evidência histórica de P03 associa consultas e eventos, sem comprovar leitura pelo modelo. Preservar os IDs separados. Não inferir custo ou economia global.
+- **T38, R23 e R24.** O gerador confere a matriz e os 30 critérios críticos, deriva as vistas do Atlas em DEV e reproduz os relatórios e o índice. Os estados de P16 e G34 foram revalidados por hash. Os arquivos GOAL 004 anteriores estão preservados. O ramo assistido continua parcial. Provedores reais e provas com intervenção do operador ficaram dispensados por decisão expressa e constam como `not_run`.
+
+## Roteiro de verificação funcional e visual
+
+Em DEV isolado use Node 24.20.0, npm 11.19.0, dependências pelo lock e PostgreSQL 16 local com `ORBIT_TEST_PG16_BIN` apontando para seu diretório de binários. Inicie uma demonstração por vez, abra a URL local terminada em `/workspace` e use somente o código efêmero exibido no terminal. Feche com Ctrl+C. Os ensaios de navegador automatizados pertencem à trilha G. A trilha P manteve a restrição de inspeção manual.
+
+| Experiência | Rota ou entrada e ação | Esperado, observado e recibo |
+|---|---|---|
+| Card, filas e histórico | `node tools/orbit/card-workspace.mjs` imprime a URL da cópia DEV e o código efêmero. Em Workspace → Quadros → Cards, criar e mover, reabrir em duas sessões, salvar a revisão e testar o formulário antigo. | A lista e o quadro devem ter a mesma identidade. Atualização vencida é recusada. Os ensaios passaram via HTTP em [G31 · passos](GOAL_003_CONSOLIDADO/G31_COMO_TESTAR.md). |
+| Autoria | Na experiência de Cards, abrir a ação de refinar, confirmar um requisito de negócio e sugerir casos de teste. Revisar e aceitar campos, reler o histórico. | A prévia é editável. A confirmação é por campo, com identificação do ator e do fornecedor local. Em [G32 · passos](GOAL_003_CONSOLIDADO/G32_COMO_TESTAR.md), 36 casos do fluxo autenticado e de regressão passaram. |
+| Jornada e agentes | `node tools/orbit/feature-workspace.mjs` e `node tools/orbit/agent-library-workspace.mjs` no DEV, separadamente. Usar tags manuais e automáticas, vincular dois Cards, simular falta de autorização e alterar uma revisão. | Respeitar a ACL na proposta e invalidar o aceite quando a revisão exige. Respostas DEV e motivos em [G24 · passos](GOAL_003_CONSOLIDADO/G24_COMO_TESTAR.md), [G25 · passos](GOAL_003_CONSOLIDADO/G25_COMO_TESTAR.md) e [G26 · passos](GOAL_003_CONSOLIDADO/G26_COMO_TESTAR.md). |
+| Versão e composição | No roteiro da jornada, conferir entrega em dois repositórios e o terceiro preservado. Tentar fechar com aprovação antiga apenas na fixture. | O recibo cobre duas cargas, duas tags e quatro revisões. A negação e o novo manifesto são reproduzíveis em [G25 · passos](GOAL_003_CONSOLIDADO/G25_COMO_TESTAR.md). |
+| Arquitetura e conhecimento | Abrir Arquitetura no Workspace autorizado e conferir o fluxo de contexto e suas dependências. No Atlas e Portal selecionar a fonte e comparar a prova do corte da tela com a seleção autorizada. | A projeção e os contratos passaram nos ensaios registrados em [G27 · passos](GOAL_003_CONSOLIDADO/G27_COMO_TESTAR.md), [G28 · passos](GOAL_003_CONSOLIDADO/G28_COMO_TESTAR.md) e [P15 · passos](GOAL_003_CONSOLIDADO/P15_COMO_TESTAR.md). O dashboard informa o que está medido e o que não foi observado. |
+| Fontes e produtos | Conferir a composição projetada nos quatro catálogos funcionais, consultar a placa de disponibilidade do produto e simular um consumidor incompatível no ensaio privado. | Cada runtime deve conservar seus plugins físicos, regras e projeções. Incompatibilidade bloqueia o Gate. Conferir [G07 · passos](GOAL_003_CONSOLIDADO/G07_COMO_TESTAR.md), [G12 · passos](GOAL_003_CONSOLIDADO/G12_COMO_TESTAR.md) e [G34 · passos](GOAL_003_CONSOLIDADO/G34_COMO_TESTAR.md). |
+
+Em `/workspace/quadros/jornadas/agentes` filtre a equipe por tag. Em `/workspace/quadros/cards` confira a prévia e a revisão. Em `/workspace/quadros/jornadas` confira a dependência e os critérios. Para as demais telas, inicie separadamente `node tools/orbit/atlas-workspace.mjs`, `node tools/orbit/monitor-workspace.mjs` ou `node tools/orbit/portal-workspace.mjs`. No Atlas, selecione o nó e confira a origem em `/workspace/arquitetura/atlas`. No Monitor, revise fluxo, recuperação e revogação em `/workspace/arquitetura/monitor`. No Portal, procure um registro autorizado em `/workspace/conhecimento` e confira proveniência e versão em [G28](GOAL_003_CONSOLIDADO/G28_RELATORIO.md).
+
+Capturas de Chromium em G33 para comparação visual com o ambiente efêmero
+- [BIBLIOTECA](GOAL_003_CONSOLIDADO/G33_BIBLIOTECA.png)
+- [DESIGNER](GOAL_003_CONSOLIDADO/G33_DESIGNER.png)
+- [JORNADA](GOAL_003_CONSOLIDADO/G33_JORNADA.png)
+- [WCX](GOAL_003_CONSOLIDADO/G33_WCX.png)
+- [VALIDACAO](GOAL_003_CONSOLIDADO/G33_VALIDACAO.png)
+- [ATLAS](GOAL_003_CONSOLIDADO/G33_ATLAS.png)
+- [GRG](GOAL_003_CONSOLIDADO/G33_GRG.png)
+
+## Operação dos scripts e CI
+
+Na raiz, em checkout Git completo com a árvore de entrega, usar Python 3 e Node locais. Scripts de consulta são somente leitura salvo a opção explícita de gravação. Se houver delta inesperado, conferir recibos, origem e gates do componente novo. Restaurar a origem confirmada em clone novo antes de atribuir um erro à arquitetura. As suítes anteriores foram selecionadas pela evidência e por hash. Flags do usuário para provedores permanecem ativas.
+
+| Checagem | Comando | Resultado no corte |
+|---|---|---|
+| Manifesto | `python3 -B scripts/roadmap.py validate` | Valida a estrutura de 52 etapas e 111 IDs. |
+| Pacote | `python3 -B scripts/bootstrap.py check` | Arquivos e contratos íntegros no pacote atual. |
+| Roteiro e tickets | `python3 -B scripts/test_roadmap.py` e `python3 -B scripts/test_dispatch.py` | Conferem finalidade das dependências e limites de execução em laboratório. |
+| Inventário offline | `python3 -B scripts/regression_matrix.py` | A seleção determinística de 49 responsáveis reproduz a composição do recibo G33. T37 é o teste do próprio executor. |
+| R23 e ledger | `python3 -B scripts/goal003_closure.py --check` | A detecção padrão é dry-run. --write grava somente o ledger e as seções de inventário entre demarcadores dos dois relatórios. --check retorna código 1 em divergência. Os insumos de G35 fazem parte da decisão agregada e ficam fora do próprio hash de fontes. |
+| Projeção | `node tools/orbit/architecture/generate-diagrams.mjs --check-projection` | Fonte e grafo web conferem nas 25 vistas de arquitetura. |
+| Cobertura | `node tools/orbit/architecture/check-goal-coverage.mjs --live-bindings` | Prova única determinística, IDs separados do ramo assistido e 67 seções validadas. |
+| Fontes | `node tools/orbit/cli.mjs shared check` | Cinco pacotes, sem escrita. |
+| Conciliação | `node tools/orbit/cli.mjs evolution inventory` | 222 componentes, leitura DEV, autorização negada. |
+| Relatórios | `python3 -B scripts/goal003_handoff.py --check` | Recalcula textos, tabelas, árvores, diagramas, links e índice em memória. Falha se houver diferença. |
+
+Use o último comando em CI com histórico Git completo. O modo `--write` restaura somente os três arquivos gerados. Em nova versão, preserve a prova anterior, reveja os modelos de texto em `scripts/goal003_reports` e confira o diff antes de publicar. Se a fonte divergir, volte ao recibo do titular e revalide o delta em isolamento. Para separar tempo, memória e economia, registre segundos e RSS por processo com `/usr/bin/time -f '%e %M'`, compare o mesmo corpus e valide a qualidade antes de atribuir ganho. No corte atual, projeção, cobertura, fontes e inventário levaram 0,09 / 0,29 / 0,42 / 3,76 segundos em série, com pico de 412.264 KiB no inventário.
+
+## O que impede a promoção
+
+1. G12 precisa observar a release estável e o supervisor pela mesma identidade. A passagem de controle requer um recibo autorizado de transição, sem reativar o produto Control descontinuado. Os diagramas retratam também destinos planejados.
+2. ACM ainda precisa comprovar estabilidade. Mantenha as contas e ações externas bloqueadas até a revisão das políticas de acesso.
+3. O catálogo acusa `gastro-oceanica/alexa-orbit → gastro-oceanica/ai` sem registro. Revisar o manifesto da extensão inativa no Forge, preservar Gastro sem IA e verificar o conjunto em Forge e depois em Core. Reconciliar as 14 divergências de responsabilidade de P15 antes de confiar no PSR global.
+4. O Forge local foi recusado pela verificação física de dependências. Há seis links inesperados e duas ausências. Usar um checkout limpo pelo lock, repetir a checagem de G34 e medir a saúde do candidato. O laboratório passou com 732 pacotes e dois links internos por instalação, 105 opcionais ausentes. A prévia consultiva da ferramenta segue sem ADR revisado e provas anexadas. A documentação não aprova a integração ou a promoção.
+5. A próxima autorização precisa abranger os destinos e o candidato. Verificar a composição novamente e preservar o artefato anterior e o backup compatível. Se houver falha, interromper a propagação, recuperar o artefato com recibo e revalidar schema, saúde e referências. Nunca atribuir novos códigos aos Cards para simular rollback. Nenhum dado de DEV segue para produção.
+
+## Dicionário, hierarquia e diagramas
+
+O [registro canônico](../workspace/app/apps/web/public/architecture-registry.json) contém 148 nós e 286 relações. Cruze o ID abaixo com responsabilidade, entrada, saída e evidência no fim deste arquivo. Consulte `contracts` para a interface física, `fundamentalRules` para regras e `projectedTo` para projeções. Um traço indica informação ausente ou sem aplicação. A autoridade do código é o módulo fonte. Cada runtime guarda dados em seu banco autorizado. Git responde por versões, o catálogo Forge por contratos de plugin e o host por leases, permissões e execução. Projeções e caches não concedem acesso. O estado de cada nó e o alcance dos testes são independentes. As setas mostram a ordem lógica do mapa, sem presumir tráfego ou implantação.
+
+{{atlas}}
