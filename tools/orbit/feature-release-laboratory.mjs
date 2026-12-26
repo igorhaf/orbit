@@ -71,6 +71,7 @@ export async function releaseLaboratory(t,lab,changed=['api','web']){
       return env.approve&&receipt===digest([kind,subject]);
     }};
   const release=featureReleases(host);
+  lab.host.receiptForAttempt=release.receiptForAttempt;
   const initial=await lab.approve();
   const work=id=>join(home,initial.goal,'v1',id);
   const repo=id=>inventory.find(row=>row.id===id);
@@ -89,8 +90,8 @@ export async function releaseLaboratory(t,lab,changed=['api','web']){
   return {lab,release,initial,host,home,inventory,env,work,repo,modify,complete,simulationRequest};
 }
 
-export async function releasePreview(){
-  return featurePreview({mountRelease:async (t,lab)=>{
+export async function releasePreview({mountCards}={}){
+  return featurePreview({mountCards,mountRelease:async (t,lab)=>{
     const {release,initial,complete,modify,simulationRequest}=await releaseLaboratory(t,lab);
     const plan=await release.prepare();
     await complete();

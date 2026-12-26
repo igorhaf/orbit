@@ -1,0 +1,131 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {comparisonRows} from './version-comparison.mjs';
+import {cardPreview,cardPath} from './card-workspace.mjs';
+
+import {releaseLaboratory} from './feature-release-laboratory.mjs';
+import {featureLaboratory} from './feature-laboratory.mjs';
+import {installCardPerspectives} from './card-perspectives.mjs';
+
+test('T14 · sincronizar ancestral, reordenação, caminho e filtragem',()=>{
+  const left={org:{list:[{id:'a',x:1},{id:'b',x:2}],obsolete:0,kind:null},same:'persistente'};
+  const right={org:{list:[{id:'b',x:3},{id:'a',x:1}],kind:1,extra:true},same:'persistente'};
+  const tree=opts=>comparisonRows(left,right,opts);
+  const collapsed=tree();
+  assert.equal(collapsed.visible.length,3);
+  assert.equal(collapsed.changes,6);
+  assert.equal(collapsed.visible[1].node.changes,6);
+  const open=tree({open:['1']});
+  assert.ok(open.visible.some(row=>row.node.kind==='type-changed'));
+  assert.equal(tree({open:[]}).visible.length,3);
+  const filtered=tree({only:true,query:'list'});
+  assert.equal(filtered.visible.some(row=>row.node.label==='same'),false);
+  assert.equal(filtered.visible.filter(row=>row.node.kind==='moved').length,2);
+  assert.equal(filtered.visible.find(row=>row.node.kind==='modified').node.pointer,'/org/list/0/x');
+  const first=tree({direction:'next'}),last=tree({direction:'prev',focus:String(first.focus)});
+  assert.equal(first.visible.find(row=>row.index===first.focus).node.kind,'added');
+  assert.equal(last.visible.find(row=>row.index===last.focus).node.kind,'removed');
+  assert.equal(tree({query:'nomatch',direction:'prev'}).total,0);
+  assert.equal(comparisonRows([1,null],[2],{only:true}).changes,2);
+});
+
+test('T14 · paginação sincronizada e filtro além do resumo',()=>{
+  const left=Array.from({length:190},(_,index)=>index),right=left.slice();
+  right[189]='texto'.repeat(500)+'FIM VISÍVEL';
+  const result=comparisonRows(left,right,{direction:'next'});
+  assert.equal(result.page,2);
+  assert.equal(result.visible.at(-1).index,result.focus);
+  assert.equal(comparisonRows(left,right,{query:'fim visível'}).found,1);
+  assert.equal(comparisonRows(left,right,{only:true}).total,2);
+  assert.equal(comparisonRows({'a/b~':1},{'a/b~':2}).visible[1].node.pointer,'/a~1b~0');
+});
+
+test('T14 · Workspace DEV compara CVM, Cards JSON, EVR e recibos autorizados',async t=>{
+  const {origin,access,lab,cardHost,close}=await cardPreview();
+  t.after(close);
+  const api=cardHost.service;
+  const {C,A}=lab.ids;
+  const login=await fetch(origin+'/workspace',{method:'POST',redirect:'manual',headers:{origin},body:new URLSearchParams({code:access})});
+  const cookie=login.headers.get('set-cookie').split(';')[0];
+  const route=origin+cardPath;
+  const index=await (await fetch(route,{headers:{cookie}})).text();
+  const token=index.match(/name="token" value="([^"]+)"/)[1];
+  const submit=async(fields={},expected=200)=>{
+    const body=new URLSearchParams({token,op:'compare',view:'audit',id:C,...fields});
+    const response=await fetch(route,{method:'POST',headers:{origin,cookie},body});
+    const page=await response.text();
+    assert.equal(response.status,expected,page.slice(-200));
+    return page;
+  };
+  const stamp=(await api.read(C)).stamp;
+  const description='Linha inicial\n'+'exemplo '.repeat(120)+'\ncontexto antigo\nFim';
+  const v2=await api.edit(C,stamp,'base',{description});
+  await assert.rejects(lab.approve(),/card-not-ready/);
+  await lab.pool.query('UPDATE card_dependencies SET captured_revision=2 WHERE depends_on_card_id=$1',[C]);
+  await lab.next(await lab.approve());
+  const card=await api.read(C);
+  const proof=card.execution.current;
+  const later=await api.edit(C,v2,'base',{description:description.replace('antigo','novo <script>')});
+  await api.edit(C,later,'management',{objective:'Revisar a página'});
+  const history=await submit({op:'open'});
+  assert.match(history,/Comparar versões/);
+  const pair=await submit({left:'1',right:'3'});
+  assert.match(pair,/v1 ·/);
+  assert.match(pair,/v3 ·/);
+  assert.match(pair,/Versões alinhadas/);
+  assert.doesNotMatch(pair,new RegExp(proof.contextHash));
+  const run=await submit({action:'run',execution:proof.executionId});
+  for(const ref of [lab.scope.repositoryId,proof.commit,proof.receipt,proof.snapshotHash,proof.contextHash,proof.knowledge,proof.authority]){
+    assert.match(run,new RegExp(ref));
+  }
+  assert.match(run,/evidence-C.txt/);
+  assert.match(run,/Alterações da execução/);
+  assert.match(run,new RegExp(proof.changes[0].after));
+  const diff=await submit({left:'2',right:'3',action:'filter',query:'contexto novo',only:'yes'});
+  assert.match(diff,/Texto alterado por linhas/);
+  assert.match(diff,/contexto antigo/);
+  assert.match(diff,/contexto novo &lt;script&gt;/);
+  assert.doesNotMatch(diff,/<script>|ndjson|privateDetail/);
+  assert.match(await submit({left:'2',right:'3',action:'raw'}),/JSON bruto|Árvore/);
+  assert.match(await submit({action:'next'}),/aria-current="true"/);
+  assert.match(await submit({family:'management'}),/Revisar a página/);
+  assert.equal((await api.compare(C,{left:'3',right:'1'})).before.revision,3);
+  await submit({id:A,action:'run',execution:proof.executionId},409);
+  await submit({left:'400'},409);
+  await submit({family:'audit'},409);
+  const auth=lab.host.authorize;
+  lab.host.authorize=req=>req.operation!=='read-version-description'&&auth(req);
+  const restricted=await submit({left:'2',right:'3',action:'raw'});
+  assert.doesNotMatch(restricted,/contexto antigo|contexto novo|exemplo |"description"/);
+  lab.host.authorize=auth;
+  lab.state.revoked.add(proof.executionId);
+  await submit({},403);
+  lab.state.revoked.clear();
+  lab.state.deny.add(C);
+  const denied=await submit({action:'raw'},403);
+  assert.doesNotMatch(denied,/contexto antigo|contexto novo/);
+});
+
+test('T14 · candidato DEV confirmado por repositório e recibo exato',async t=>{
+  const lab=await featureLaboratory(t);
+  const service=await installCardPerspectives(lab);
+  const {release,complete,modify}=await releaseLaboratory(t,lab,['api']);
+  await release.prepare();
+  await complete();
+  const id=lab.ids.C;
+  assert.equal((await service.compare(id)).proofs[0].release,null);
+  modify('api');
+  const item=await release.commit('api');
+  const record=await release.seal();
+  const {proofs:[proof]}=await service.compare(id);
+  assert.equal(proof.release.tag,record.tag);
+  const {comparisonPanel}=await import('./version-comparison.mjs');
+  const page=comparisonPanel(await service.compare(id),new URLSearchParams(),String,()=>'');
+  assert.ok(page.includes(record.tag)&&page.includes(item.commit));
+  assert.equal(proof.release.published,false);
+  assert.equal(proof.release.manifest,record.id);
+  assert.equal(proof.release.commits[0].commit,item.commit);
+  assert.equal(await release.receiptForAttempt({card:id,executionId:proof.executionId,receipt:'0'.repeat(64)}),null);
+  lab.state.deny.add(lab.ids.A);
+  assert.equal((await service.compare(id)).proofs[0].release,undefined);
+});

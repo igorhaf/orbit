@@ -9,6 +9,7 @@ const forge=createRequire(new URL('../../forge/app/package.json',import.meta.url
 const {require:load}=forge('tsx/cjs/api');
 const store=new URL('../../forge/app/apps/api/src/plugins/card-facet-store.ts',import.meta.url);
 const {readCardFacets,writeCardFacetInTransaction}=load(fileURLToPath(store),import.meta.url);
+const {redactContext}=load(fileURLToPath(new URL('../../packages/orbit-core/src/adapters/execution-secret-redaction.ts',import.meta.url)),import.meta.url);
 const requireThat=(ok,reason)=>{if(!ok)throw Error(reason);};
 const text=value=>typeof value==='string'&&value.trim().length>0;
 const shared=['objective','expected_result','acceptance_criteria'];
@@ -180,7 +181,7 @@ export async function installCardPerspectives(lab,policy={}){
     });
   }
 
-  async function versions(db,id){
+  async function versions(db,id,includeContent=false){
     const {rows}=await db.query(`SELECT 'base' AS facet,revision,created_at,content_hash,snapshot AS content,
       content_hash=encode(sha256(convert_to(snapshot::text,'UTF8')),'hex') AS intact,'base' AS origin FROM card_revisions WHERE card_id=$1
       UNION ALL SELECT facet,revision,created_at,content_hash,content,
@@ -194,7 +195,7 @@ export async function installCardPerspectives(lab,policy={}){
       const allowed=facet==='base'?['title','description']:fields[facet];
       const diff=changed(prior??{},content).filter(key=>allowed.includes(key))
         .map(key=>({key,from:prior?.[key]??null,to:content[key]??null}));
-      return {facet,revision:Number(revision),at:created_at.toISOString(),hash:content_hash,origin,diff,
+      return {facet,...(includeContent?{content}:{}),revision:Number(revision),at:created_at.toISOString(),hash:content_hash,origin,diff,
         decision:content.wcx_review??null};
     });
   }
@@ -233,5 +234,48 @@ export async function installCardPerspectives(lab,policy={}){
         audit:{history,snapshots,attempts,release:null}};
     });
   }
-  return {create,edit,read,list:lab.listCards};
+  async function compare(id,{family='base',left,right,execution}={}){
+    requireThat(family==='base'||Object.hasOwn(fields,family),'invalid-version-family');
+    const operation='compare-card';
+    requireThat(permit(id,operation),'card-forbidden');
+    return transaction(id,false,async db=>{
+      const {base}=await current(db,id);
+      const rows=(await versions(db,id,true)).filter(item=>item.facet===family);
+      requireThat(rows.length>0,'no-card-version');
+      const attempts=family==='base'?(await trace(lab,id,base.card_revision)).attempts:[];
+      const run=execution?attempts.find(item=>item.executionId===execution):null;
+      requireThat(!execution||run,'unknown-attempt');
+      const version=key=>{
+        const item=rows.find(row=>String(row.revision)===String(key));
+        requireThat(item,'unknown-card-version');
+        const keys=family==='base'?['title','description','kind','start_date','due_date','recurrence']:fields[family];
+        const content={};
+        for(const field of keys){
+          if(!Object.hasOwn(item.content,field)||!permit(id,'read-version-'+field))continue;
+          const value=item.content[field];
+          const clean=entry=>typeof entry==='string'?redactContext(entry):entry;
+          if(value===null||['number','boolean','string'].includes(typeof value))content[field]=clean(value);
+          else if(Array.isArray(value)&&value.every(text))content[field]=value.map(clean);
+        }
+        return {revision:item.revision,at:item.at,hash:item.hash,content};
+      };
+      const end=run?.revision??right??rows.at(-1).revision;
+      const start=run?Math.max(1,end-1):left??rows.at(-2)?.revision??end;
+      const before=version(start),after=version(end);
+      const proofs=attempts.filter(row=>run?row===run:[before.revision,after.revision].includes(row.revision));
+      for(const row of proofs){
+        if(host.receiptForAttempt&&permit(id,'read-card-release')&&lab.selection.members.every(member=>permit(member))){
+          row.release=await host.receiptForAttempt({card:id,executionId:row.executionId,receipt:row.receipt});
+        }
+        const {body}=await lab.record.read(row.snapshotHash);
+        requireThat(body.payload.sourceHash===rows.find(item=>item.revision===row.revision)?.hash,'snapshot-drift');
+      }
+      requireThat(permit(id,operation)&&proofs.every(row=>!lab.state.revoked.has(row.executionId)),'forbidden-comparison');
+      if(proofs.some(row=>row.release))requireThat(permit(id,'read-card-release')&&
+        lab.selection.members.every(member=>permit(member)),'forbidden-comparison');
+      return {id,family,repository:scope.repositoryId,before,after,proofs,
+        choices:rows.map(({revision,at})=>({revision,at})),runs:attempts.map(({executionId,revision,attempt})=>({executionId,revision,attempt}))};
+    });
+  }
+  return {create,edit,read,compare,list:lab.listCards};
 }

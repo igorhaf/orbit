@@ -1,30 +1,41 @@
 {
   "goal": "G14",
-  "model": "GPT-6.1 Terra",
-  "model_id": "gpt-6.1-terra",
-  "effort": "Medium",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "High",
   "speed": "Standard",
-  "revision": "goal003-consolidado-1",
   "contract_sha256": "92a68498611a2d820e302de9fc059218770cd9bd9a3df9fbb8c39be011051912",
-  "status": "parcial",
+  "escalation_approved": true,
+  "escalation_reason": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "status": "validado",
+  "revision": "goal003-consolidado-1",
   "baseline": [
     {
       "repository": "orbit",
-      "commit": "e777f67d5bd05379c98defd70bbbd54a68221e0d",
-      "environment": "main e origin/main em DEV"
+      "commit": "ef3eff8f15c55a1cf95593b3be106ff52c1c9f7d",
+      "environment": "feature/G14, DEV isolado com portas ACM sintéticas"
     }
   ],
   "report": "Data Doc/GOAL_003_CONSOLIDADO/G14_RELATORIO.md",
   "evidence": [
     "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json"
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G25_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G30_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json"
   ],
   "tests": [
     {
       "id": "T14",
-      "status": "blocked",
-      "type": "not_run",
-      "reason": "Quatro casos do algoritmo e um teste de renderização passaram. Interação e contraste no navegador aguardam ambiente autorizado.",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Comparação das revisões 1 e 3, tentativa da v2 com EVR, manifestação de conhecimento e contexto, Git, composição por candidato DEV, árvore sincronizada por linha, ponteiros, navegação, filtros, JSON e autorização HTTP. 21 testes passaram.",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json"
     }
   ],
@@ -36,72 +47,102 @@
     "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json",
     "Data Doc/GOAL_003_CONSOLIDADO/G14_RELATORIO.md",
     "Data Doc/PROGRESS.md",
-    "docs/acceleration/ucs.md",
-    "forge/app/apps/web/components/card-revision-history.tsx",
-    "forge/app/apps/web/components/json-tree-comparison.tsx",
-    "forge/app/apps/web/lib/json-tree-diff.spec.ts",
-    "forge/app/apps/web/lib/json-tree-diff.ts",
-    "forge/app/orbit.shared-lock.json",
-    "orbit.workspace.json",
-    "packages/orbit-ui/package.json",
-    "packages/orbit-ui/src/components/card-revision-history.tsx",
-    "packages/orbit-ui/src/components/json-tree-comparison.tsx",
-    "packages/orbit-ui/src/lib/json-tree-diff.spec.ts",
-    "packages/orbit-ui/src/lib/json-tree-diff.ts",
-    "products/gastro-oceanica/app/apps/web/components/card-revision-history.tsx",
-    "products/gastro-oceanica/app/apps/web/components/json-tree-comparison.tsx",
-    "products/gastro-oceanica/app/apps/web/lib/json-tree-diff.spec.ts",
-    "products/gastro-oceanica/app/apps/web/lib/json-tree-diff.ts",
-    "products/gastro-oceanica/app/orbit.shared-lock.json",
-    "products/rumo/app/apps/web/components/card-revision-history.tsx",
-    "products/rumo/app/apps/web/components/json-tree-comparison.tsx",
-    "products/rumo/app/apps/web/lib/json-tree-diff.spec.ts",
-    "products/rumo/app/apps/web/lib/json-tree-diff.ts",
-    "products/rumo/app/orbit.shared-lock.json",
-    "tools/orbit/json-tree-comparison.test.mjs",
-    "workspace/app/apps/web/components/card-revision-history.tsx",
-    "workspace/app/apps/web/components/json-tree-comparison.tsx",
-    "workspace/app/apps/web/lib/json-tree-diff.spec.ts",
-    "workspace/app/apps/web/lib/json-tree-diff.ts",
-    "workspace/app/orbit.shared-lock.json"
+    "docs/acceleration/control.md",
+    "tools/orbit/card-perspectives.mjs",
+    "tools/orbit/card-workspace.mjs",
+    "tools/orbit/feature-release-laboratory.mjs",
+    "tools/orbit/feature-release.mjs",
+    "tools/orbit/version-comparison.mjs",
+    "tools/orbit/version-comparison.test.mjs"
   ],
-  "blockers": [
-    {
-      "cause": "Navegador interativo desautorizado neste host após travamento. A renderização SSR não prova interação, sincronização de rolagem, responsividade ou contraste. Executar T14 em ambiente autorizado.",
-      "scope": "T14 interativo",
-      "resume_condition": "Ambiente de navegador autorizado e execução visual registrada",
-      "kind": "authorization",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json"
-    },
-    {
-      "cause": "A API de revisões consulta CVM com autorização do quadro e nega cartões do cofre. G13 fornece adaptador experimental fora do host, ainda sem integração operacional com Workspace. As ligações de EVR, commit, tag, repositório, HCE e PCE dependem da montagem e das integrações previstas em G16/G18. Não declarar integrações operacionais.",
-      "scope": "Integração de histórico de execução",
-      "resume_condition": "Host e integrações G16/G18 disponíveis e autorizados",
-      "kind": "dependency",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json"
-    }
-  ],
+  "blockers": [],
   "next": "G15",
-  "input_fingerprint": "acdd0132bdb2f9cd33dde1e12db7ff82783fad92f1e977e362384d81c3f31722",
+  "input_fingerprint": "72cac967823d19c8dd3cf3e5f65adc6f4ba14daef6f824649812ef4db2a367bc",
   "reused_from": [
-    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json"
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G25_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G30_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json"
   ],
   "verification": [
     {
-      "mode": "cli",
-      "title": "T14 · Exercitar o algoritmo e a renderização do comparador",
-      "location": "node --import ./forge/app/node_modules/tsx/dist/loader.mjs --test packages/orbit-ui/src/lib/json-tree-diff.spec.ts",
+      "title": "T14 · seleção, filtro, acesso e tentativa",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/version-comparison.test.mjs tools/orbit/card-perspectives.test.mjs tools/orbit/feature-release.test.mjs tools/orbit/json-tree-comparison.test.mjs",
       "preconditions": [
-        "Na raiz do monorepo DEV, usar Node e dependências locais instaladas. Rodar os comandos em série."
+        "DEV local isolado com dependências do Workspace e Forge, Git temporário, PostgreSQL 16 privado e uma CPU."
       ],
       "steps": [
-        "Executar o comando para conferir inclusão, remoção, null, tipos, listas, reordenação, chaves distintas e texto.",
-        "Executar node --test tools/orbit/json-tree-comparison.test.mjs e conferir a renderização React dos controles e do ancestral recolhido.",
-        "Para inspeção visual futura em navegador autorizado, abrir um cartão em Workspace, expandir Histórico de alterações, escolher duas revisões e usar Comparar versões. Conferir expansão sincronizada, filtros, pesquisa, anterior/próxima e JSON bruto em larguras móvel e desktop."
+        "Conferir a linha T14 do componente React e os quatro casos do comparador no resumo da matriz. Ler o resultado dos testes de histórico e release.",
+        "Revisar criação, edição, seleção das versões 1 e 3 e a execução da versão 2. Conferir o filtro do texto longo, as colunas de arquivos e a revogação.",
+        "Observar o ensaio de composição do candidato. Localizar a conferência da tag, do commit e da rejeição de recibo modificado."
       ],
-      "expected": "Controles sincronizados e diferenças acessíveis, com ancestral alterado identificado mesmo recolhido.",
-      "observed": "Quatro casos do algoritmo e um teste de renderização passaram. Interação e contraste no navegador aguardam ambiente autorizado.",
-      "status": "blocked",
+      "expected": "Manter alinhamento das duas versões, vínculos exatos e contexto autorizado, com isolamento desde a consulta.",
+      "observed": "21 testes aprovados em série. A página v1 e v3 excluiu a evidência de v2. A execução da v2 apontou para os hashes e arquivos conferidos. Revogação e tentativa de outro Card foram recusadas. A comparação reconheceu um candidato DEV e o recibo adulterado perdeu o vínculo.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json",
+      "criteria": [
+        "T14"
+      ]
+    },
+    {
+      "title": "T14 · checagem visual facultativa",
+      "mode": "cli",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node tools/orbit/card-workspace.mjs",
+      "preconditions": [
+        "Somente em ambiente DEV com autorização para navegador, Git e PostgreSQL privados. O código temporário vale na sessão de ensaio."
+      ],
+      "steps": [
+        "Abrir /workspace no endereço informado, autenticar e escolher Cards. Selecionar uma demanda, salvar duas alterações e escolher Histórico e Comparar versões.",
+        "Selecionar 1 e 3. Usar Próxima e Anterior. Recolher um ramo e procurar um valor completo. Alternar entre árvore, diferenças e JSON bruto. Conferir rolagem comum, números e datas.",
+        "Conferir a tentativa da versão executada e relacionar os recibos com os hashes do histórico. Examinar as linhas de texto alteradas e os arquivos em colunas. Encerrar o ensaio com Ctrl+C."
+      ],
+      "expected": "Enxergar campos alinhados com os respectivos caminhos, versões e origem. Conferir contraste e leitura no celular e no desktop.",
+      "observed": "Inspeção visual dispensada. As operações de servidor e o HTML retornado foram verificados localmente.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json",
+      "criteria": [
+        "T14"
+      ]
+    },
+    {
+      "title": "Prova externa e escopo",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G14_RELATORIO.md",
+      "preconditions": [
+        "Dispensa explícita do operador."
+      ],
+      "steps": [
+        "Ler o limite do ensaio, a política de comparação e a referência ao registro parcial anterior."
+      ],
+      "expected": "Preservar a origem dos registros e a autorização remota.",
+      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json",
+      "criteria": [
+        "T14"
+      ]
+    },
+    {
+      "title": "Limites da validação remota",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G14_RELATORIO.md",
+      "preconditions": [
+        "Dispensa do operador ativa até segunda ordem."
+      ],
+      "steps": [
+        "Ler fontes e limitações do contrato DEV. Verificar a dispensa de acesso externo e checagem pessoal.",
+        "Preservar a exigência de autorização do host e gates de promoção antes de qualquer uso operacional."
+      ],
+      "expected": "Manter integrações reais e etapas manuais sujeitas à decisão do operador.",
+      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+      "status": "not_run",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json",
       "criteria": [
         "T14"
@@ -109,13 +150,9 @@
     }
   ],
   "branch_release": {
-    "branch": "main",
-    "base": "e777f67d5bd05379c98defd70bbbd54a68221e0d",
+    "branch": "feature/G14",
+    "base": "ef3eff8f15c55a1cf95593b3be106ff52c1c9f7d",
     "release": null,
-    "note": "Commit do checkpoint registra candidato, sem implantação."
-  },
-  "usage": {
-    "type": "unavailable",
-    "source": "Consumo de provedor não informado."
+    "note": "Commit que introduz este checkpoint. Escopo DEV isolado, principal e instância mantidos."
   }
 }

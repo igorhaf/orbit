@@ -152,3 +152,7 @@ O host autenticado de ensaio expõe o Monitor de execuções em /workspace/arqui
 ## G30 · WCX · Card canônico e perspectivas
 
 O host de ensaio usa os gatilhos de revisão Base e o store de facetas da projeção do Forge, conferido contra a fonte em packages/orbit-core. Para verificar o delta use os comandos e os hashes do G30. Em alterações das facetas, incluir a jornada e a preservação de Cards JSON. Roteiro em Data Doc/GOAL_003_CONSOLIDADO/G30_COMO_TESTAR.md.
+
+## G14 · Comparação de versões e evidências do Card
+
+O G14 usa a árvore de packages/orbit-ui no laboratório DEV e valida a montagem junto com as perspectivas e a composição da jornada. Ao mudar a correlação com Tags, conferir o vínculo do recibo e o alvo Git registrado. Ver os comandos e entradas em Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json.

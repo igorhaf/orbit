@@ -1,4 +1,5 @@
 import {fileURLToPath} from 'node:url';
+import {comparisonPanel} from './version-comparison.mjs';
 import {featurePreview} from './feature-workspace.mjs';
 import {installCardPerspectives,fields} from './card-perspectives.mjs';
 
@@ -51,6 +52,12 @@ export async function mountCardHost(lab){
     if(!Object.hasOwn(tabs,view))throw Error('invalid-view');
     let selected=id;
     if(post){
+      if(op==='compare'){
+        const {family,left,right,execution,action}=Object.fromEntries(form);
+        const data=await service.compare(id,{family,left,right,execution:action==='run'?execution:null});
+        return '<a href="'+cardPath+'">Cards</a><form method="post">'+hidden('token',token)+hidden('id',id)+
+          hidden('view','audit')+hidden('op','compare')+comparisonPanel(data,form,html,hidden)+'</form>';
+      }
       if(op==='create')selected=await service.create({title:form.get('title'),description:form.get('description')});
       else if(['base','management','development','review'].includes(op)){
         const patch=Object.fromEntries([...form].filter(([key])=>!['token','op','id','view','stamp'].includes(key)));
@@ -90,7 +97,13 @@ export async function mountCardHost(lab){
       if(refinement.stage==='acceptance')panel+=action('review','','Confirmar aceite');
       if(view==='development'&&data.diff)panel+=items(data.diff.map(change=>html(change.status)+' · '+html(change.path)));
     }else if(view==='execution')panel=evidence(execution.current)||'<p>Sem tentativa vigente. Consulte o histórico.</p>';
-    else panel=audit(card.audit);
+    else{
+      const choices=[['base','Demanda'],['management','Negócio'],['development','Desenvolvimento']]
+        .filter(([family])=>card.audit.history.some(row=>row.facet===family));
+      panel=wrap('<label>Comparar histórico<select name="family">'+choices.map(([key,label])=>
+        '<option value="'+key+'">'+label+'</option>').join('')+'</select></label>'+
+        '<button name="op" value="compare">Comparar versões</button>',selected)+audit(card.audit);
+    }
     return status+nav+panel;
   }
   return {path:cardPath,service,render};

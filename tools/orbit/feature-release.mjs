@@ -413,5 +413,18 @@ export function featureReleases({home,service,selection,inventory,authorize,obse
         published:false,rollback:record?.rollback??[],history:ctx.prior?.digest??null};
     });
   }
-  return Object.freeze({prepare,commit,seal,simulate,rollback,close,status});
+  // A tag is attributable only through the exact journey evidence used to seal the candidate.
+  function receiptForAttempt({card,executionId,receipt}){
+    return once('read',async ctx=>{
+      const candidate=ctx.current.find(row=>row.type==='candidate');
+      if(!candidate)return null;
+      const runs=await proofs(ctx);
+      if(!runs.some(row=>row.card===card&&row.execution===executionId&&row.evr===receipt))return null;
+      const parts=ctx.targets.map(target=>applied(ctx,target.id));
+      check(parts.length&&parts.every(item=>item?.evidence===fingerprint(runs)),'partial-composition');
+      checkTags(ctx,candidate,parts);
+      return {manifest:candidate.id,tag:candidate.tag,commits:candidate.commits,published:candidate.published};
+    });
+  }
+  return Object.freeze({prepare,commit,seal,simulate,rollback,close,status,receiptForAttempt});
 }

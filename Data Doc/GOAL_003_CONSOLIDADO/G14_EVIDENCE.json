@@ -1,78 +1,292 @@
 {
-  "goal": "G14",
-  "timestamp": "2026-12-26T00:22:05.011478+00:00",
-  "baseline": "e777f67d5bd05379c98defd70bbbd54a68221e0d",
-  "inputs": {
-    "packages/orbit-ui/src/components/card-revision-history.tsx": "32ef6d98b9912e9b3c2cea6e797c24c332a893287ffce6c568040c401958946f",
-    "packages/orbit-ui/src/components/json-tree-comparison.tsx": "a937fe20c5fe7fb6e460c8ff7104297c04345d25d2eee4c22a5ae987ddb0ab7a",
-    "packages/orbit-ui/src/lib/json-tree-diff.ts": "c4ecd4a76dab364a19d65653650ca3da7e75eb698d4a10b6a4fcdeb1d8de6623",
-    "packages/orbit-ui/src/lib/json-tree-diff.spec.ts": "edfe7e9656a2b9b251f1211cc2cfe46e1f1472ef4272d17e10b28bc2e15e1831",
-    "tools/orbit/json-tree-comparison.test.mjs": "4b2352ba446544ac3e04a46e418c2e11846d3167312f13ad0df7bd708a991145",
-    "orbit.workspace.json": "303b53b6366eb23896e883f2f9b3d094be7a7c5c16ea8f53fd564be0cd661083",
-    "packages/orbit-ui/package.json": "50c2b96f339997c8d5ac963239edc55442b6a6a3d453a03e253ed0ff372c3882",
-    "docs/acceleration/ucs.md": "043eda76c6fcde465c4584733662903e718c220305d677ac8994c119cb9b6edf",
-    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json": "6cf70f90f8d65250431d327c5e99c581e4ba16413a1c7d2552f325f9d3399ba0",
-    "goals/GOAL_003_14_comparador_de_json_em_arvore_e_historico_visual.md": "92a68498611a2d820e302de9fc059218770cd9bd9a3df9fbb8c39be011051912",
-    "GOAL_003_PRINCIPAL.md": "fd6ac19c676c4971bc57d3cc77be55bf7b2a3ffc705223934b48ee81725aa436",
-    "AGENTS.md": "535c2cfced3d87a42f6ad45cb932809de876f0f1befc01e1951a8392039f1bcd",
-    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7"
+  "impact": {
+    "command": "taskset -c 0 nice -n 15 node --max-old-space-size=480 tools/orbit/cli.mjs impact --files tools/orbit/card-perspectives.mjs,tools/orbit/card-workspace.mjs,tools/orbit/feature-release-laboratory.mjs,tools/orbit/feature-release.mjs,tools/orbit/version-comparison.mjs,tools/orbit/version-comparison.test.mjs --json",
+    "digest": "8f7b0634789b318766b7c6a15ff0a97a0f3809f586ec768f20308ade3a780144",
+    "count": 6,
+    "local": [
+      "tools/orbit/version-comparison.test.mjs"
+    ]
   },
-  "input_fingerprint": "acdd0132bdb2f9cd33dde1e12db7ff82783fad92f1e977e362384d81c3f31722",
-  "impact_digest": "f92eed6b27ff7953aa7486bb5756b003514a64ca90b4a5d80c738f05ef19020c",
-  "checks": [
-    {
-      "command": "node --import ./forge/app/node_modules/tsx/dist/loader.mjs --test packages/orbit-ui/src/lib/json-tree-diff.spec.ts",
-      "result": "pass",
-      "log_sha256": "dfc4ddeff331b4ac97d2f2aeb7c49f3b9daebe21e5b43cfdd3ffff45e9ea38c8"
+  "goal": "G14",
+  "baseline": "ef3eff8f15c55a1cf95593b3be106ff52c1c9f7d",
+  "branch": "feature/G14",
+  "inputs": {
+    "AGENTS.md": "3ee6ba1d4cd86035c81a71d5c71870461f49eefb372997e6736bab9cccc2afdb",
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json": "6cf70f90f8d65250431d327c5e99c581e4ba16413a1c7d2552f325f9d3399ba0",
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_EVIDENCE.json": "c6859e5b14e0bf004406123912cfd8a00dbff54da210bb8a3960101ad7a660a7",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json": "50250792e301f2de2c2466e31232bd4164850ab44f6d374024e4cfc39bc7a113",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_EVIDENCE.json": "4c3c1da4ab9ad0b8254a3dbb4c8523f1092494f2f2bfbea486a5ef2b6dc898a4",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json": "639d1fc34dd7b51cb27cd67f54381510d368d2268914dc3020c56520898f82bc",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_EVIDENCE.json": "ae13232ca274ad13e6b6037bedb005367d866018e4c8cc40b2fcee8dc4967843",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json": "21753bdabe0a9accb31aa281fad957555503cc5fc8f8c136ad1c6ed398e242bb",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_EVIDENCE.json": "e4552a737f4065fb217865c5787999147723ad176db1c3c51f6dbddc2d9b7c81",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json": "d4d2aa8d38f3c5124ce443a0aba6142fe64479c348cb3a0d295b29601197a8bd",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json": "8795042a671a6f700f69c50f69485468e41f2e7e9a6a3c3a7656fea027991b09",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_CHECKPOINT.json": "4467ec22b25463c790c1458c6bad6c067f2093cfb855c4b73d625931f36ceb95",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json": "327311a0c6625df848664e9c42ba63f4cf93a9e7991eb265f212e4d1a9086963",
+    "Data Doc/GOAL_003_CONSOLIDADO/G25_CHECKPOINT.json": "5a4705daa481f38707d2191f42fc0bf53e0080fcd47ec0932b8807889a5251a0",
+    "Data Doc/GOAL_003_CONSOLIDADO/G25_EVIDENCE.json": "3594f5082240b65ab3cb8b95baca3380d9b4a31fde5fa68f6f5cedd33c6a6c7f",
+    "Data Doc/GOAL_003_CONSOLIDADO/G30_CHECKPOINT.json": "62916a284aa10d849745adaddcdc540aa7d8146fd979ab4308fd584690244890",
+    "Data Doc/GOAL_003_CONSOLIDADO/G30_EVIDENCE.json": "846eefb334950b571bc8b0ed2d007e946450d81aa9553ee722323fc4f3fc9a07",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
+    "GOAL_003_PRINCIPAL.md": "78e9ea9d0acc232fff1a158b0a6550d9872bd50d2fc84572ceb49ab1cf1d7d89",
+    "REGRAS_DO_PACOTE.md": "289c5cb69d6ed6906c3c10dceebf95943f2f25540eb35deec1c8b05565b4ebba",
+    "agents/visual.md": "c5bff1ec571ed71a2ae8bd1225d0b611f105da55f454ef4ec2e9f6314b252dbc",
+    "goals/GOAL_003_14_comparador_de_json_em_arvore_e_historico_visual.md": "92a68498611a2d820e302de9fc059218770cd9bd9a3df9fbb8c39be011051912",
+    "packages/orbit-core/sql/migrations/157_card_revisions.sql": "9b27fe92e7678e1e40cc7b1a0244ef26dfa0bc4ec24fbe886fe73093401cf6f5",
+    "packages/orbit-core/sql/migrations/240_card_facets.sql": "e2adba2c3d48842e48c1b009d251e814d756ba966145558d90bba832b2f14031",
+    "packages/orbit-core/src/adapters/execution-secret-redaction.ts": "85df7abf55b3499cff35989e3c5ee370462ce133b5faccbd826d50fbbb141ded",
+    "packages/orbit-ui/src/components/json-tree-comparison.tsx": "a937fe20c5fe7fb6e460c8ff7104297c04345d25d2eee4c22a5ae987ddb0ab7a",
+    "packages/orbit-ui/src/lib/json-tree-diff.spec.ts": "edfe7e9656a2b9b251f1211cc2cfe46e1f1472ef4272d17e10b28bc2e15e1831",
+    "packages/orbit-ui/src/lib/json-tree-diff.ts": "c4ecd4a76dab364a19d65653650ca3da7e75eb698d4a10b6a4fcdeb1d8de6623",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "skills/orbita-context/SKILL.md": "3a0e5b1408145763c32429bd53ad2e77c8845a799dc9e5ff5e167379291348dc",
+    "skills/orbita-ux/SKILL.md": "f8931c09d1eea38a06ed53eb58dc9b54c3e401a37d3c3e193c722fc3a37ab021",
+    "tools/orbit/card-perspectives.mjs": "5a67e613a04b1a7348d32a99510bff62ea4bb7e9030ea66d1de861aad60bc00b",
+    "tools/orbit/card-perspectives.test.mjs": "ba2ac14275f337db935a931a1cb6df63c2a9e029844d26d2c2facf98218aace7",
+    "tools/orbit/card-workspace.mjs": "19fd55aadd0225cf1b3430b8ba51ac5be50866d5c037fd79abb790be9d2b28b1",
+    "tools/orbit/cards-json.mjs": "00a8edc58e1270d7de213225b5d25414031b0761dde34da9c4e63ff8e4d4d116",
+    "tools/orbit/execution-tree-diff.mjs": "fe44286bf16d84edc4f16999bf52ce164632c179c452c71836c00317df38b39e",
+    "tools/orbit/feature-laboratory.mjs": "69e7d8874520211f5429265b010932129249d5355873a069245a913d68b99c79",
+    "tools/orbit/feature-release-laboratory.mjs": "93c11c201ea480542bd407ddf6b52babfc837bb62fa0936a515b797a07729c97",
+    "tools/orbit/feature-release.mjs": "e3a3e55449ed86491b5e79ae15a594836f0a7b880cbf6b218f1e57d4e1132793",
+    "tools/orbit/feature-release.test.mjs": "9d8ba11c02c530eeb38ea0344f5a1bbbaca0bc0056f25bc2a38da27a467508ef",
+    "tools/orbit/feature-workspace.mjs": "423cc15bfbb651180d0b2f17df4c2798d5d5fad18c9652ea192297454066c2a1",
+    "tools/orbit/json-tree-comparison.test.mjs": "4b2352ba446544ac3e04a46e418c2e11846d3167312f13ad0df7bd708a991145",
+    "tools/orbit/version-comparison.mjs": "e5576f0c38b8668465df11dec5969b25df06b3ce21f1153d8dda0e53e3b2bb31",
+    "tools/orbit/version-comparison.test.mjs": "220923bbe6325d8c8fd15e1b086497b0d2a354335d64c13d953837c51b398e94",
+    "workspace/app/AGENTS.md": "01d74552510c0282d7f0f5eb7045fe0716deb8041a2bda9b76195205f2812f22",
+    "workspace/app/apps/web/components/card-revision-history.tsx": "32ef6d98b9912e9b3c2cea6e797c24c332a893287ffce6c568040c401958946f"
+  },
+  "dependencies": {
+    "G13": {
+      "tools/orbit/cards-json-fixture.mjs": "same",
+      "tools/orbit/cards-json.mjs": "updated",
+      "tools/orbit/cards-json.sql": "same",
+      "tools/orbit/cards-json.test.mjs": "same",
+      "tools/orbit/cli.mjs": "same",
+      "tools/orbit/diff-analysis.mjs": "updated",
+      "tools/orbit/ucs-context.mjs": "same",
+      "tools/orbit/ucs-contract.mjs": "same",
+      "tools/orbit/ucs.mjs": "same",
+      "tools/orbit/ucs.test.mjs": "same"
     },
-    {
-      "command": "node --test tools/orbit/json-tree-comparison.test.mjs",
-      "result": "pass",
-      "log_sha256": "ee1e53dae03db30d976ace82bccd8e3bb9c4cb136c5a8299df9d9dd62ae7937b"
+    "G15": {
+      "tools/orbit/historical-context.mjs": "updated",
+      "tools/orbit/historical-context.sql": "same",
+      "tools/orbit/historical-context.test.mjs": "updated",
+      "tools/orbit/ucs-ledger.mjs": "updated"
     },
-    {
-      "command": "eslint focalizado e tsc --noEmit --incremental false em workspace/app/apps/web",
-      "result": "pass",
-      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    "G16": {
+      "tools/orbit/execution-checkpoint.mjs": "same",
+      "tools/orbit/execution-checkpoint.sql": "same",
+      "tools/orbit/execution-checkpoint.test.mjs": "same",
+      "tools/orbit/evolution-laboratory.mjs": "updated",
+      "tools/orbit/evolution.test.mjs": "same",
+      "tools/orbit/execution-tree-diff.mjs": "same",
+      "tools/orbit/diff-analysis.mjs": "same",
+      "tools/orbit/cards-json.mjs": "same"
     },
-    {
-      "command": "node tools/orbit/cli.mjs shared check",
-      "result": "pass",
-      "log_sha256": "42441a771b0bc1e6a3f929c4b9b0bc810b0885dd92934647096275c472de80df"
+    "G17": {
+      "tools/orbit/agent-continuity.mjs": "same",
+      "tools/orbit/agent-continuity.sql": "same",
+      "tools/orbit/agent-continuity.test.mjs": "same",
+      "tools/orbit/operational-memory-postgres.mjs": "same"
     },
+    "G18": {
+      "tools/orbit/acm.mjs": "updated",
+      "tools/orbit/acm-adapters.mjs": "updated",
+      "tools/orbit/acm-credentials.mjs": "updated",
+      "tools/orbit/acm-store.mjs": "same",
+      "tools/orbit/acm.test.mjs": "updated",
+      "tools/orbit/control/candidate.json": "updated"
+    },
+    "G24": {
+      "tools/orbit/agent-continuity.mjs": "same",
+      "tools/orbit/cards-json.mjs": "same",
+      "tools/orbit/execution-checkpoint.mjs": "same",
+      "tools/orbit/feature-board.test.mjs": "same",
+      "tools/orbit/feature-goal.mjs": "updated",
+      "tools/orbit/feature-goal.sql": "same",
+      "tools/orbit/feature-goal.test.mjs": "same",
+      "tools/orbit/feature-laboratory.mjs": "updated",
+      "tools/orbit/feature-plan.mjs": "same",
+      "tools/orbit/feature-workspace.mjs": "updated",
+      "tools/orbit/historical-context.mjs": "same",
+      "tools/orbit/historical-context.sql": "same",
+      "tools/orbit/pg16-fixture.mjs": "same",
+      "tools/orbit/ucs-context.mjs": "same",
+      "tools/orbit/ucs-contract.mjs": "same",
+      "tools/orbit/ucs-ledger.sql": "same",
+      "tools/orbit/ucs-projections.mjs": "same"
+    },
+    "G25": {
+      "tools/orbit/control-integration.test.mjs": "same",
+      "tools/orbit/control-registry.mjs": "same",
+      "tools/orbit/evolution-laboratory.mjs": "updated",
+      "tools/orbit/feature-goal.mjs": "updated",
+      "tools/orbit/feature-goal.sql": "same",
+      "tools/orbit/feature-goal.test.mjs": "same",
+      "tools/orbit/feature-laboratory.mjs": "updated",
+      "tools/orbit/feature-plan.mjs": "same",
+      "tools/orbit/feature-release-laboratory.mjs": "updated",
+      "tools/orbit/feature-release.mjs": "updated",
+      "tools/orbit/feature-release.test.mjs": "same",
+      "tools/orbit/feature-workspace.mjs": "updated",
+      "tools/orbit/generation-baseline.mjs": "same",
+      "tools/orbit/generation-release.mjs": "same",
+      "tools/orbit/generation-store.mjs": "same",
+      "tools/orbit/global-reconciliation.mjs": "same",
+      "tools/orbit/global-reconciliation.test.mjs": "same",
+      "tools/orbit/integration-gate.mjs": "same",
+      "tools/orbit/integration-gate.test.mjs": "same",
+      "tools/orbit/ucs-contract.mjs": "same"
+    },
+    "G30": {
+      "tools/orbit/agent-continuity.mjs": "same",
+      "tools/orbit/card-perspectives.mjs": "updated",
+      "tools/orbit/card-perspectives.test.mjs": "same",
+      "tools/orbit/card-revision-ui.test.mjs": "same",
+      "tools/orbit/card-revisions.postgres.test.mjs": "same",
+      "tools/orbit/card-workspace.mjs": "updated",
+      "tools/orbit/cards-json.mjs": "same",
+      "tools/orbit/cards-json.test.mjs": "same",
+      "tools/orbit/execution-checkpoint.mjs": "same",
+      "tools/orbit/feature-goal.mjs": "same",
+      "tools/orbit/feature-goal.test.mjs": "same",
+      "tools/orbit/feature-laboratory.mjs": "same",
+      "tools/orbit/feature-plan.mjs": "same",
+      "tools/orbit/feature-workspace.mjs": "same"
+    }
+  },
+  "authorization": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "provider_access": {
+    "remote": "not_run",
+    "manual": "not_run",
+    "limited_to": "fixture",
+    "reason": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção."
+  },
+  "runs": [
     {
-      "command": "npm run build em cópia DEV isolada, um núcleo",
-      "result": "pass",
-      "log_sha256": "79e04469ec769fba1dd4f713b475c5c605dec55814a681d97c16d6fbec106671",
-      "measurement": "wall=177.46 rss_kb=1127432 exit=0"
+      "command": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/version-comparison.test.mjs tools/orbit/card-perspectives.test.mjs tools/orbit/feature-release.test.mjs tools/orbit/json-tree-comparison.test.mjs",
+      "pass": 21,
+      "durationMs": 33479.952055,
+      "summary": [
+        "  ✔ U01 · cadastro mínimo, sem duplicar o documento ou impor facetas (17.378896ms)",
+        "  ✔ U08 · complexidade, política, revisão humana e estados independentes (74.852449ms)",
+        "  ✔ U10 · preservar texto, metadados e revisões do Card legado (20.297448ms)",
+        "  ✔ U11 · histórico EVR e contexto vinculados à versão, invalidação da jornada (357.074362ms)",
+        "  ✔ U14 · autorização no acesso e escrita, limites de quadro e de projeto (22.471312ms)",
+        "✔ Workspace DEV · perspectivas do Card (1263.853367ms)",
+        "✔ WCX · HTTP local com sessão vinculada ao revisor (1119.665046ms)",
+        "  ✔ N15 · reuse by Goal and revision, ownership and busy worktree (169.978493ms)",
+        "  ✔ N16 · two worktrees, one reused component and unrelated changes (1467.570595ms)",
+        "  ✔ N18 · incomplete GRG and repeated signer cannot tag (395.089548ms)",
+        "  ✔ N17 · candidate, composition, local tags and replay (5065.335187ms)",
+        "  ✔ N15 · reopening requires approval of a new Goal revision and preserves prior refs (465.49848ms)",
+        "✔ N15–N18 · DEV feature candidate and exact evidence (8666.140779ms)",
+        "✔ N18 · diagnostic without a delta records versions only (1614.131436ms)",
+        "✔ N17 · branch and release projection in the authenticated Workspace DEV (4298.355748ms)",
+        "ℹ Workspace DEV HTTP · branch, duas bases, commits, versão candidata, hash e promoção simulada",
+        "✔ N15 N18 · concurrent writes and grant revocation, recovery without deleting other work (4142.212432ms)",
+        "✔ T14 renders expandable changed ancestors and comparison controls (1274.888227ms)",
+        "✔ T14 · sincronizar ancestral, reordenação, caminho e filtragem (4.456079ms)",
+        "✔ T14 · paginação sincronizada e filtro além do resumo (2.329674ms)",
+        "✔ T14 · Workspace DEV compara CVM, Cards JSON, EVR e recibos autorizados (1587.573168ms)",
+        "✔ T14 · candidato DEV confirmado por repositório e recibo exato (3825.078696ms)",
+        "ℹ tests 21",
+        "ℹ suites 0",
+        "ℹ pass 21",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 33479.952055"
+      ]
     }
   ],
+  "checks": {
+    "T14": "Comparação das revisões 1 e 3, tentativa da v2 com EVR, manifestação de conhecimento e contexto, Git, composição por candidato DEV, árvore sincronizada por linha, ponteiros, navegação, filtros, JSON e autorização HTTP. 21 testes passaram."
+  },
   "verification": [
     {
-      "mode": "cli",
-      "title": "T14 · Exercitar o algoritmo e a renderização do comparador",
-      "location": "node --import ./forge/app/node_modules/tsx/dist/loader.mjs --test packages/orbit-ui/src/lib/json-tree-diff.spec.ts",
+      "title": "T14 · seleção, filtro, acesso e tentativa",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/version-comparison.test.mjs tools/orbit/card-perspectives.test.mjs tools/orbit/feature-release.test.mjs tools/orbit/json-tree-comparison.test.mjs",
       "preconditions": [
-        "Na raiz do monorepo DEV, usar Node e dependências locais instaladas. Rodar os comandos em série."
+        "DEV local isolado com dependências do Workspace e Forge, Git temporário, PostgreSQL 16 privado e uma CPU."
       ],
       "steps": [
-        "Executar o comando para conferir inclusão, remoção, null, tipos, listas, reordenação, chaves distintas e texto.",
-        "Executar node --test tools/orbit/json-tree-comparison.test.mjs e conferir a renderização React dos controles e do ancestral recolhido.",
-        "Para inspeção visual futura em navegador autorizado, abrir um cartão em Workspace, expandir Histórico de alterações, escolher duas revisões e usar Comparar versões. Conferir expansão sincronizada, filtros, pesquisa, anterior/próxima e JSON bruto em larguras móvel e desktop."
+        "Conferir a linha T14 do componente React e os quatro casos do comparador no resumo da matriz. Ler o resultado dos testes de histórico e release.",
+        "Revisar criação, edição, seleção das versões 1 e 3 e a execução da versão 2. Conferir o filtro do texto longo, as colunas de arquivos e a revogação.",
+        "Observar o ensaio de composição do candidato. Localizar a conferência da tag, do commit e da rejeição de recibo modificado."
       ],
-      "expected": "Controles sincronizados e diferenças acessíveis, com ancestral alterado identificado mesmo recolhido.",
-      "observed": "Quatro casos do algoritmo e um teste de renderização passaram. Interação e contraste no navegador aguardam ambiente autorizado.",
-      "status": "blocked",
+      "expected": "Manter alinhamento das duas versões, vínculos exatos e contexto autorizado, com isolamento desde a consulta.",
+      "observed": "21 testes aprovados em série. A página v1 e v3 excluiu a evidência de v2. A execução da v2 apontou para os hashes e arquivos conferidos. Revogação e tentativa de outro Card foram recusadas. A comparação reconheceu um candidato DEV e o recibo adulterado perdeu o vínculo.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json",
+      "criteria": [
+        "T14"
+      ]
+    },
+    {
+      "title": "T14 · checagem visual facultativa",
+      "mode": "cli",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node tools/orbit/card-workspace.mjs",
+      "preconditions": [
+        "Somente em ambiente DEV com autorização para navegador, Git e PostgreSQL privados. O código temporário vale na sessão de ensaio."
+      ],
+      "steps": [
+        "Abrir /workspace no endereço informado, autenticar e escolher Cards. Selecionar uma demanda, salvar duas alterações e escolher Histórico e Comparar versões.",
+        "Selecionar 1 e 3. Usar Próxima e Anterior. Recolher um ramo e procurar um valor completo. Alternar entre árvore, diferenças e JSON bruto. Conferir rolagem comum, números e datas.",
+        "Conferir a tentativa da versão executada e relacionar os recibos com os hashes do histórico. Examinar as linhas de texto alteradas e os arquivos em colunas. Encerrar o ensaio com Ctrl+C."
+      ],
+      "expected": "Enxergar campos alinhados com os respectivos caminhos, versões e origem. Conferir contraste e leitura no celular e no desktop.",
+      "observed": "Inspeção visual dispensada. As operações de servidor e o HTML retornado foram verificados localmente.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json",
+      "criteria": [
+        "T14"
+      ]
+    },
+    {
+      "title": "Prova externa e escopo",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G14_RELATORIO.md",
+      "preconditions": [
+        "Dispensa explícita do operador."
+      ],
+      "steps": [
+        "Ler o limite do ensaio, a política de comparação e a referência ao registro parcial anterior."
+      ],
+      "expected": "Preservar a origem dos registros e a autorização remota.",
+      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json",
+      "criteria": [
+        "T14"
+      ]
+    },
+    {
+      "title": "Limites da validação remota",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G14_RELATORIO.md",
+      "preconditions": [
+        "Dispensa do operador ativa até segunda ordem."
+      ],
+      "steps": [
+        "Ler fontes e limitações do contrato DEV. Verificar a dispensa de acesso externo e checagem pessoal.",
+        "Preservar a exigência de autorização do host e gates de promoção antes de qualquer uso operacional."
+      ],
+      "expected": "Manter integrações reais e etapas manuais sujeitas à decisão do operador.",
+      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+      "status": "not_run",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G14_EVIDENCE.json",
       "criteria": [
         "T14"
       ]
     }
   ],
-  "limits": [
-    "Navegador interativo desautorizado neste host após travamento. A renderização SSR não prova interação, sincronização de rolagem, responsividade ou contraste. Executar T14 em ambiente autorizado.",
-    "A API de revisões consulta CVM com autorização do quadro e nega cartões do cofre. G13 fornece adaptador experimental fora do host, ainda sem integração operacional com Workspace. As ligações de EVR, commit, tag, repositório, HCE e PCE dependem da montagem e das integrações previstas em G16/G18. Não declarar integrações operacionais.",
-    "Pesquisa considera o resumo dos primeiros 500 caracteres de valores longos. O comparador limita a árvore a 20.000 nós e 100 níveis. O modo bruto e dados já retornados pelo host devem permanecer sujeitos à autorização do backend.",
-    "P06/R10 segue parcial. A matriz transversal indicada pelo impact aguarda validação do marco."
-  ]
+  "release": null
 }
