@@ -1,5 +1,14 @@
 # G34 · Revisão dos riscos de integração após G33
 
+## G34 · Revisão dos 30 critérios depois da conciliação de P14 a P16
+
+Os 30 critérios de G34 foram conciliados com a rodada G33 atual. Todas as 91 entradas estáveis do corte anterior tiveram hashes conferidos. Os seis insumos divergentes são recibos e relatórios posteriores. O aceite local de R20 elevou a matriz integrada para 108/111. Restam R10, R21 e R24 na dependência forte de fechamento. G34 conserva o estado parcial por revisão.
+
+O manifesto exige uma nova leitura dos responsáveis quando a regressão muda. Os três diagnósticos atuais são a lacuna de origem de P06, a revisão de KR e a janela OAM de P15 e a decisão conjunta de P16. Nenhum deles corresponde a uma das 30 provas locais reavaliadas pelo G34. A aprovação operacional segue fora desta etapa. O novo relatório do P15 comprova que os quatro catálogos e as projeções voltaram a conferir. A projeção tem 148 nós e 25 vistas, com as oito vistas de anexo preservadas. O foco de arquitetura verificou as 43 fontes, os dez ajustes de linha, 15 testes de projeção e 32 de topologia e catálogo. Os checks de Gate estão vinculados aos hashes de G34. Reuso da revisão de G34 após conferência de escopo. Decisões visuais e de provedores nas dispensas do operador foram mantidas.
+
+Base `fa8fe0d011abba1388e18d3de45c565b075d6969`, candidato feature/G34. Consultar reviewUpdate no novo recibo. Registros das rodadas anteriores abaixo.
+
+
 O manifesto conserva G34 parcial enquanto G33 aguarda R10, R20, R21 e R24. Os 30 critérios próprios têm prova no escopo declarado.
 
 **G34 parcial por dependência de G33.** Os 30 critérios de G34 foram aceitos no escopo registrado. A reavaliação local cobriu as seis pendências da primeira revisão. A decisão não promove produtos.

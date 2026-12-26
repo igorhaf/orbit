@@ -11,12 +11,13 @@ Não confundir instruções de teste com execução observada. Usar apenas ambie
   - Checkout local do candidato. Não acionar instância ou provedor.
 
 Passos:
-1. Conferir inputs, priorChanges, delta e os hashes de G33.
-2. Localizar o dono em checks e abrir o cenário do ID no recibo indicado. Em R05, conferir somente o resumo autorizado do run P03.
-3. Separar a retomada parcial de P06, P14, P15, P16 e G33 da propriedade dos 30 IDs.
+1. Recalcular scripts/regression_matrix.py pela raiz com python3 -B. Comparar com inventory de G33 e conferir 108 aceites e os três itens pendentes. Separar referências históricas de entradas do corte.
+2. Conferir inputs, priorChanges, delta e os hashes de G33.
+3. Localizar o dono em checks e abrir o cenário do ID no recibo indicado. Em R05, conferir somente o resumo autorizado do run P03.
+4. Conferir o status parcial de P06, P15, P16 e G33. P14 possui aceite local e saldo de sessão real desconhecido.
 
 **Esperado:** Cada item tem prova por dono, entrada e limite de uso.
-**Observado:** 30 IDs rastreados a 24 fontes. A decisão de G34 mantém G33 parcial.
+**Observado:** Os 30 critérios de G34 foram conciliados com a rodada G33 atual. Todas as 91 entradas estáveis do corte anterior tiveram hashes conferidos. Os seis insumos divergentes são recibos e relatórios posteriores. O aceite local de R20 elevou a matriz integrada para 108/111. Restam R10, R21 e R24 na dependência forte de fechamento. G34 conserva o estado parcial por revisão.
 **Estado:** pass
 **Evidência:** Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json
 
@@ -73,4 +74,4 @@ Passos:
 **Evidência:** Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json
 
 ## Bloqueios / como retomar
-- G33 está parcial em R10, R20, R21 e R24. A revisão exigida pelo manifesto ainda não foi validada em conjunto. — escopo Validação formal de G34 após as 30 verificações locais.; retomar quando Reavaliar o delta depois da aceitação de G33 e revisar o vínculo com P06, P14, P15 e P16.. Evidência: Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json
+- G33 parcial em R10, R21 e R24. A conclusão formal de G34 depende da validação integral de G33. — escopo Validação formal de G34 após as 30 verificações locais.; retomar quando Rever a nova prova de G33 após conciliar R10, R21 e R24 pelos critérios aplicáveis e conferir o contrato de G34 vigente.. Evidência: Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json

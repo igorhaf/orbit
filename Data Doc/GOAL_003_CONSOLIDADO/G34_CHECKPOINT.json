@@ -12,8 +12,8 @@
   "baseline": [
     {
       "repository": "orbit",
-      "commit": "8482d67b407b6f6171273eb63ec40e92c578b4c1",
-      "environment": "feature/G34, laboratório serial isolado"
+      "commit": "fa8fe0d011abba1388e18d3de45c565b075d6969",
+      "environment": "feature/G34, revalidação documental por hashes."
     }
   ],
   "report": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md",
@@ -65,9 +65,12 @@
     "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json"
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json"
   ],
   "tests": [
     {
@@ -387,15 +390,15 @@
   ],
   "blockers": [
     {
-      "cause": "G33 está parcial em R10, R20, R21 e R24. A revisão exigida pelo manifesto ainda não foi validada em conjunto.",
+      "cause": "G33 parcial em R10, R21 e R24. A conclusão formal de G34 depende da validação integral de G33.",
       "scope": "Validação formal de G34 após as 30 verificações locais.",
-      "resume_condition": "Reavaliar o delta depois da aceitação de G33 e revisar o vínculo com P06, P14, P15 e P16.",
+      "resume_condition": "Rever a nova prova de G33 após conciliar R10, R21 e R24 pelos critérios aplicáveis e conferir o contrato de G34 vigente.",
       "kind": "dependency",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json"
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json"
     }
   ],
   "next": "G35",
-  "input_fingerprint": "cd351610831ccc72cd598bad925436d0fb6a8ec030537ffd63d7b13797190d96",
+  "input_fingerprint": "a3947db9a275dcc633b9941ebb227811804107722591785648783dd9375fc3ae",
   "reused_from": [
     "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json",
     "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json",
@@ -443,9 +446,12 @@
     "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json"
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json"
   ],
   "verification": [
     {
@@ -456,12 +462,13 @@
         "Checkout local do candidato. Não acionar instância ou provedor."
       ],
       "steps": [
+        "Recalcular scripts/regression_matrix.py pela raiz com python3 -B. Comparar com inventory de G33 e conferir 108 aceites e os três itens pendentes. Separar referências históricas de entradas do corte.",
         "Conferir inputs, priorChanges, delta e os hashes de G33.",
         "Localizar o dono em checks e abrir o cenário do ID no recibo indicado. Em R05, conferir somente o resumo autorizado do run P03.",
-        "Separar a retomada parcial de P06, P14, P15, P16 e G33 da propriedade dos 30 IDs."
+        "Conferir o status parcial de P06, P15, P16 e G33. P14 possui aceite local e saldo de sessão real desconhecido."
       ],
       "expected": "Cada item tem prova por dono, entrada e limite de uso.",
-      "observed": "30 IDs rastreados a 24 fontes. A decisão de G34 mantém G33 parcial.",
+      "observed": "Os 30 critérios de G34 foram conciliados com a rodada G33 atual. Todas as 91 entradas estáveis do corte anterior tiveram hashes conferidos. Os seis insumos divergentes são recibos e relatórios posteriores. O aceite local de R20 elevou a matriz integrada para 108/111. Restam R10, R21 e R24 na dependência forte de fechamento. G34 conserva o estado parcial por revisão.",
       "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
       "criteria": [
@@ -623,8 +630,8 @@
   ],
   "branch_release": {
     "branch": "feature/G34",
-    "base": "8482d67b407b6f6171273eb63ec40e92c578b4c1",
+    "base": "fa8fe0d011abba1388e18d3de45c565b075d6969",
     "release": null,
-    "note": "Commit que introduz este checkpoint. Escopo DEV isolado, principal e instância mantidos."
+    "note": "Registro de revisão e confronto dos insumos em DEV. Sem promoção."
   }
 }

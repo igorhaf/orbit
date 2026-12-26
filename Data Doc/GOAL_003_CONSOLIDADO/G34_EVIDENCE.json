@@ -1,7 +1,7 @@
 {
   "goal": "G34",
   "result": "parcial",
-  "baseline": "8482d67b407b6f6171273eb63ec40e92c578b4c1",
+  "baseline": "fa8fe0d011abba1388e18d3de45c565b075d6969",
   "branch": "feature/G34",
   "candidate_fixture": "d7ada6fbfd9d7ff4404941af845195c9883da879",
   "policy": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
@@ -57,15 +57,18 @@
     "Data Doc/GOAL_003_CONSOLIDADO/G30_EVIDENCE.json": "846eefb334950b571bc8b0ed2d007e946450d81aa9553ee722323fc4f3fc9a07",
     "Data Doc/GOAL_003_CONSOLIDADO/G32_CHECKPOINT.json": "2b7986e70dc7a1ecffaa7b9982d210f4850407e0b723e4d81ac2b31e8a8fd0e5",
     "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json": "d5b570944a586980a9a10dd7279fb2215e013b499e87e29864a763ad0b986998",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": "d4b05d2ccdee39d7dc9f1ba313bbc61a40418a396861166402739ac2a80e9933",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json": "10447f3fd7f930a83849a237f23c2200f6b6fbdadce1b54b8bd090a1dfc50004",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md": "54047b84b63667d8e63370d8a1768e072ea36f8982170207c490599d198d6aa3",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": "cc1f7a009817bf6747305575132f5d1b9883568f8df02487283c8a69a72ee90c",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json": "914dbb6815e1210a62fb4048e90b0979da898f95c6cb00a1a9573e545c88bdfe",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md": "4be558ac7e5ccd1944efe4a837fb9734d47f2207d66f52acbe203ab9623c8bb1",
     "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json": "7383a69d0be808070cf9660c3c9e52bd6bd697d34a9f98ececda842d146ddf03",
-    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json": "3a207fc6497c04cddf47068dde4f1bd0137bfc56382c5bea933684a28d0a315d",
-    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json": "bdde1ed2035011bff1485dc2cf475b20b996e1c096aedfd88fcef80619aaf06d",
-    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json": "3755b3d8d9a9f639d56df6e0511d256023e53e01c9593281c6cc5ebdef3615fa",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json": "9b65164692663d284ff8acd996b4fedd740ccdf58cdd00566a656ccb31f4b6d2",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json": "31c24977c119eabde9d06a84ce52abd9b5867d163f604ddbe1d6fa8a5baaa4ad",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json": "0b67d466a3dd2e11c28cac6269d0f17362f0f709677e01545828cbac111ca328",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json": "603f29363da9935abd534fac179a77cbd416cef49da6c37c5616f73ed3a80ca6",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json": "abeb566549d03c85518f3ddac6291a938634429da20323d544e485fb07c3119b",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json": "ca983d3f0fdb13f840f981daf494996385562c02c3ebb935df922a8702d72256",
     "forge/app/apps/api/src/git/git.integration.spec.ts": "589ce847051796b26dccbf63b12a29bd48264b23218967dacc1e00dc7bf4fd66",
     "forge/app/apps/api/src/git/versioning.spec.ts": "b0a78b5b1dbf5464523c9757d5048ec8552acc08931b0193e2dee4888bb82af6",
     "forge/app/apps/api/src/git/versioning.ts": "ffc971e3ff56b72289467a442c5c826de28a375da7d7158f56ac876b2fd535be",
@@ -90,6 +93,7 @@
     "products/rumo/app/package-lock.json": "58a1c634d7499b7c70458a87c6deffc4c785561146a6f1ba3e3d18526c76fa10",
     "roadmap/MATRIZ_ACEITE.md": "49fb38c394e4521620681db814cb7224788446f8a316bf0e78466513b28899c1",
     "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "scripts/regression_matrix.py": "f52a3a5f744e7140a88e70a52d792e5dc6e6b1728dd793a66b26860aac72f769",
     "tools/orbit/architecture-value.test.mjs": "06b2c5024420f425f1f70e46b04f1aaa0b10ea0a91a28b2c8807105e06679739",
     "tools/orbit/catalog.mjs": "f719c1ba6b935d299c0497d68df35642d7cd058e51c223392778da85f550e88f",
     "tools/orbit/catalog.test.mjs": "073c3bed4df1ac5029bff7a90bfee58fdd95c15123777a987f31b588a48be575",
@@ -968,9 +972,12 @@
     "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json"
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json"
   ],
   "delta": {
     "G06": {
@@ -1564,12 +1571,13 @@
         "Checkout local do candidato. Não acionar instância ou provedor."
       ],
       "steps": [
+        "Recalcular scripts/regression_matrix.py pela raiz com python3 -B. Comparar com inventory de G33 e conferir 108 aceites e os três itens pendentes. Separar referências históricas de entradas do corte.",
         "Conferir inputs, priorChanges, delta e os hashes de G33.",
         "Localizar o dono em checks e abrir o cenário do ID no recibo indicado. Em R05, conferir somente o resumo autorizado do run P03.",
-        "Separar a retomada parcial de P06, P14, P15, P16 e G33 da propriedade dos 30 IDs."
+        "Conferir o status parcial de P06, P15, P16 e G33. P14 possui aceite local e saldo de sessão real desconhecido."
       ],
       "expected": "Cada item tem prova por dono, entrada e limite de uso.",
-      "observed": "30 IDs rastreados a 24 fontes. A decisão de G34 mantém G33 parcial.",
+      "observed": "Os 30 critérios de G34 foram conciliados com a rodada G33 atual. Todas as 91 entradas estáveis do corte anterior tiveram hashes conferidos. Os seis insumos divergentes são recibos e relatórios posteriores. O aceite local de R20 elevou a matriz integrada para 108/111. Restam R10, R21 e R24 na dependência forte de fechamento. G34 conserva o estado parcial por revisão.",
       "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
       "criteria": [
@@ -1732,11 +1740,46 @@
   "release": null,
   "blockers": [
     {
-      "cause": "G33 está parcial em R10, R20, R21 e R24. A revisão exigida pelo manifesto ainda não foi validada em conjunto.",
+      "cause": "G33 parcial em R10, R21 e R24. A conclusão formal de G34 depende da validação integral de G33.",
       "scope": "Validação formal de G34 após as 30 verificações locais.",
-      "resume_condition": "Reavaliar o delta depois da aceitação de G33 e revisar o vínculo com P06, P14, P15 e P16.",
+      "resume_condition": "Rever a nova prova de G33 após conciliar R10, R21 e R24 pelos critérios aplicáveis e conferir o contrato de G34 vigente.",
       "kind": "dependency",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json"
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json"
     }
-  ]
+  ],
+  "reviewUpdate": {
+    "command": "python3 -B scripts/regression_matrix.py",
+    "base": "fa8fe0d011abba1388e18d3de45c565b075d6969",
+    "changed": {
+      "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json": [
+        "d4b05d2ccdee39d7dc9f1ba313bbc61a40418a396861166402739ac2a80e9933",
+        "cc1f7a009817bf6747305575132f5d1b9883568f8df02487283c8a69a72ee90c"
+      ],
+      "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json": [
+        "10447f3fd7f930a83849a237f23c2200f6b6fbdadce1b54b8bd090a1dfc50004",
+        "914dbb6815e1210a62fb4048e90b0979da898f95c6cb00a1a9573e545c88bdfe"
+      ],
+      "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md": [
+        "54047b84b63667d8e63370d8a1768e072ea36f8982170207c490599d198d6aa3",
+        "4be558ac7e5ccd1944efe4a837fb9734d47f2207d66f52acbe203ab9623c8bb1"
+      ],
+      "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json": [
+        "3a207fc6497c04cddf47068dde4f1bd0137bfc56382c5bea933684a28d0a315d",
+        "0b67d466a3dd2e11c28cac6269d0f17362f0f709677e01545828cbac111ca328"
+      ],
+      "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json": [
+        "bdde1ed2035011bff1485dc2cf475b20b996e1c096aedfd88fcef80619aaf06d",
+        "603f29363da9935abd534fac179a77cbd416cef49da6c37c5616f73ed3a80ca6"
+      ],
+      "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json": [
+        "3755b3d8d9a9f639d56df6e0511d256023e53e01c9593281c6cc5ebdef3615fa",
+        "abeb566549d03c85518f3ddac6291a938634429da20323d544e485fb07c3119b"
+      ]
+    },
+    "matched": 91,
+    "observed": "Os 30 critérios de G34 foram conciliados com a rodada G33 atual. Todas as 91 entradas estáveis do corte anterior tiveram hashes conferidos. Os seis insumos divergentes são recibos e relatórios posteriores. O aceite local de R20 elevou a matriz integrada para 108/111. Restam R10, R21 e R24 na dependência forte de fechamento. G34 conserva o estado parcial por revisão.",
+    "review": "O manifesto exige uma nova leitura dos responsáveis quando a regressão muda. Os três diagnósticos atuais são a lacuna de origem de P06, a revisão de KR e a janela OAM de P15 e a decisão conjunta de P16. Nenhum deles corresponde a uma das 30 provas locais reavaliadas pelo G34. A aprovação operacional segue fora desta etapa. O novo relatório do P15 comprova que os quatro catálogos e as projeções voltaram a conferir. A projeção tem 148 nós e 25 vistas, com as oito vistas de anexo preservadas. O foco de arquitetura verificou as 43 fontes, os dez ajustes de linha, 15 testes de projeção e 32 de topologia e catálogo. Os checks de Gate estão vinculados aos hashes de G34. Reuso da revisão de G34 após conferência de escopo. Decisões visuais e de provedores nas dispensas do operador foram mantidas.",
+    "decision": "partial",
+    "waiver": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção."
+  }
 }

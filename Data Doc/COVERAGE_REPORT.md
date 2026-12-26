@@ -88398,3 +88398,8 @@ P16 em 62ccc871 · R23 passou na conciliação de 67 seções, 104 subrequisitos
 ## G33 · Conciliação dos recibos P14, P15 e P16
 
 P14/R20 agora tem leitura dos metadados locais, sete testes sem saltos e escopo DEV. A conta atual da OLX permanece desconhecida e a prova externa foi dispensada. P15 corrigiu os quatro catálogos e os 25 fluxos, com 15 casos da projeção e 32 casos de topologia e catálogo. R21 continua aberto pelos 27 registros de conhecimento e pela falta de telemetria correlacionada do Workspace. P16 preserva a decisão parcial após nova prova da execução determinística. R10 permanece pendente. A revisão integrada tem 108/111 aceites no escopo de cada prova. R10, R21 e R24 pendentes. O checkpoint de regressão continua parcial. Ver `Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json` e o roteiro complementar do G33.
+
+
+## G34 · Revisão dos 30 critérios depois da conciliação de P14 a P16
+
+Os 30 critérios de G34 foram conciliados com a rodada G33 atual. Todas as 91 entradas estáveis do corte anterior tiveram hashes conferidos. Os seis insumos divergentes são recibos e relatórios posteriores. O aceite local de R20 elevou a matriz integrada para 108/111. Restam R10, R21 e R24 na dependência forte de fechamento. G34 conserva o estado parcial por revisão. Ver `Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md` e `G34_COMO_TESTAR.md`.
