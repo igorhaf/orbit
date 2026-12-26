@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
+import {join} from 'node:path';
 import {executionFeed,deliveryState,replay,evaluationRows} from './architecture-console.mjs';
 import {traceMap,viewsOf,exportViews} from './console-diagrams.mjs';
 import {monitorPreview,monitorPanel,monitorPath,atlasSignals} from './monitor-workspace.mjs';
@@ -196,6 +197,8 @@ test('T31 T33 T34 T48 · ensaio em execução e console do Workspace DEV',{timeo
   await page.waitForLoadState('domcontentloaded');
   assert.equal(await page.locator('.grg').count(),2);
   assert.equal(await page.locator('.grg tr').count(),16);
+  const captures=process.env.ORBIT_TEST_CAPTURE_DIR;
+  if(captures)await page.locator('.grg').first().screenshot({path:join(captures,'G33_GRG.png')});
   await page.locator('select[name="area"]').selectOption('oam-13');
   await page.locator('button[name="map"]').click();
   assert.ok(await page.locator('svg .box').count()>3);
@@ -207,6 +210,7 @@ test('T31 T33 T34 T48 · ensaio em execução e console do Workspace DEV',{timeo
   assert.equal(await page.locator('[name="control"]').count(),0);
   await page.locator('a[href="'+atlasPath+'"]').first().click();
   assert.ok((await page.locator('main').innerText()).includes('Atlas do projeto'));
+  if(captures)await page.screenshot({path:join(captures,'G33_ATLAS.png')});
   assert.deepEqual(issues,[]);
   lab.state.allow=false;
   assert.deepEqual(feed.list(),[]);

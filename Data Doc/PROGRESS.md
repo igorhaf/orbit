@@ -1,5 +1,7 @@
 # Progresso — Goal 01
 
+> **G33 validado em 26/12/2026.** Os 49 responsáveis sustentam 110 critérios e G33 verificou T37. A matriz registra 111 de 111 aceites no escopo de desenvolvimento. G34 e G35 permanecem parciais. O encerramento do GOAL 003 e a promoção dependem de decisões próprias. [Relatório](<GOAL_003_CONSOLIDADO/G33_RELATORIO.md>) · [Evidências](<GOAL_003_CONSOLIDADO/G33_EVIDENCE.json>) · [Roteiro](<GOAL_003_CONSOLIDADO/G33_COMO_TESTAR.md>)
+
 > **P16 · 26/12/2026 · GOAL 001 concluído em DEV.** A matriz passou de 62 para 67 seções validadas. O verificador confirmou também os 104 subrequisitos e os 22 passos determinísticos. O ramo assistido permanece parcial. G33, G34 e G35 seguem abertos. Os registros de cortes anteriores permanecem como histórico. [Relatório](<GOAL_003_CONSOLIDADO/P16_RELATORIO.md>) · [Matriz](<GOAL_001_COVERAGE_MATRIX.json>) · [Recibo](<GOAL_003_CONSOLIDADO/P16_EVIDENCE.json>) · [Roteiro](<GOAL_003_CONSOLIDADO/P16_COMO_TESTAR.md>)
 
 > **GOAL 004 vigente: concluído quanto aos critérios obrigatórios.** As entradas GOAL 004 com status “parcial” abaixo são snapshots históricos supersedidos pela auditoria final de 2026-12-16; a autenticação OLX real/CAPTCHA/2FA é opcional e requer ação manual do titular.
@@ -2875,3 +2877,13 @@ P15 validou R21 e R22 no escopo local. Saúde do Workspace alinhada com 190/190 
 O ensaio isolado levou 18,73 s e usou até 316.284 KiB de RSS. A execução serial das sete suítes complementares levou 153,77 s e usou até 502.312 KiB de RSS. A revisão não reiniciou serviços nem alterou bancos dos produtos.
 
 Base main em `6bac3089c481823078d737760b3244bd246fdafb`. P06 em `c6a43b38`, P15 em `6bac3089` e P16 anterior em `1d9bf904`. Para localizar a revisão de fechamento, execute `git log -1 --oneline -- "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json"`.
+
+## G33 · Regressão integrada e evidências finais em DEV
+
+**G33 validado em 26/12/2026.** Os 49 responsáveis sustentam 110 critérios e G33 verificou T37. A matriz registra 111 de 111 aceites no escopo de desenvolvimento. G34 e G35 permanecem parciais. O encerramento do GOAL 003 e a promoção dependem de decisões próprias.
+
+Após G33, 50 das 52 etapas têm aceite registrado. O teste novo do WCX confrontou a decisão no Card, a recusa por revisão vencida, a execução isolada e os resultados exibidos no histórico. São sete capturas em Chromium, cinco testes Node e 37 testes Python aprovados nesta revisão. Sem alteração de produto ou migração de ambiente.
+
+As provas usam dados sintéticos e infraestrutura de laboratório. A dispensa do operador abrange provedores reais e intervenções pessoais, registradas como `not_run`. A variante assistida integral continua parcial. O inventário de P16 ainda recusa a promoção real por falta de observação do supervisor e da versão estável, transição de controle pendente, estabilidade do ACM e dependência da Alexa em IA sem registro na Gastro Oceânica. P15 registrou 14 divergências de responsabilidade no PSR.
+
+Base main em `6e91046f`. A revisão parcial de G33 em `b18e1ca5` preserva o inventário anterior, os comandos, as falhas iniciais e as respectivas correções. P06 em `c6a43b38`, P07 em `5ae4b6e1`, P15 em `6bac3089` e P16 em `6e91046f`. Localize o fechamento com `git log -1 --oneline -- "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json"`.

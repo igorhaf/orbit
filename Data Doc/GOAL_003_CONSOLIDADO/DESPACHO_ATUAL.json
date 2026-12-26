@@ -1,20 +1,20 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "G33",
-  "title": "Regressão integrada, automações e evidências finais",
-  "file": "goals/GOAL_003_33_regressao_integrada_automacoes_e_evidencias_finais.md",
+  "goal": "G34",
+  "title": "Astra: revisão transversal crítica e correção de lacunas",
+  "file": "goals/GOAL_003_34_astra_revisao_transversal_critica_e_correcao_de_lacunas.md",
   "model": "GPT-6.3 Astra",
   "model_id": "gpt-6.3-astra",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "089d7b8ea6116bb7c8e00cb1892b0f89d6a4b515ae398d9cdccfa0041654b62b",
+  "contract_sha256": "96a799ed668cd87d2d0e628a642108b3ffaed6059fc1d2ab7bb7e6f9c3cc66c2",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "065f4c784cc6acb3ba56a9a634fdc618e80af86faea4ac3fee3294b37d3c94ec",
-  "checkpoint_before": "19c73160f80fe637ac6f113239d08fa8da84bf77d1e3e78880e84bce345feea4",
-  "completed_goal": "P16",
+  "checkpoint_set_sha256": "811713fcd347f15e9c21f43c70e84927d80336853ab6656cd4700914fbdb78c2",
+  "checkpoint_before": "d97bd42bdef54213397c34b25d043741597d96aebd03d490519dfb2177ec68c5",
+  "completed_goal": "G33",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
   "astra_high": true,
-  "ticket": "a5d6bf0a764bed7866f5118ceeba95acb18e8e2119e4a30e5e38cafdd432e476"
+  "ticket": "9413253dbc00d0924bbf192408c46a5c252af6bc705553e2e13d9080344cf6e2"
 }

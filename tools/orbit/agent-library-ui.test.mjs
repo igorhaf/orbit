@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
+import {join} from 'node:path';
 import {test} from 'node:test';
 import {libraryPreview,libraryPath} from './agent-library-workspace.mjs';
 
@@ -16,6 +17,7 @@ test('N20 N22 · authenticated Workspace, role chips, focus, preview, acceptance
     '--disable-extensions','--renderer-process-limit=1','--disable-gpu']});
   t.after(()=>browser.close());
   const page=await browser.newPage({viewport:{width:1100,height:814}});
+  const captures=process.env.ORBIT_TEST_CAPTURE_DIR;
   page.setDefaultTimeout(3600);
   const errors=[],external=[];
   page.on('pageerror',err=>errors.push(err.name));
@@ -59,6 +61,7 @@ test('N20 N22 · authenticated Workspace, role chips, focus, preview, acceptance
   assert.match(await entries.first().innerText(),/Principal/);
   assert.ok(await page.locator('input[name="principal"]:checked').count()===1);
   assert.equal(await page.locator('input[name="collaborators"]:checked').count(),2);
+  if(captures)await page.screenshot({path:join(captures,'G33_BIBLIOTECA.png'),fullPage:true});
   await submit(button('manual'));
   assert.match(await html(),/Escolha manual/);
   assert.equal(await input('confirm').evaluate(element=>element.required&&!element.checked),true);
@@ -69,6 +72,7 @@ test('N20 N22 · authenticated Workspace, role chips, focus, preview, acceptance
   await submit(button('design'));
   assert.match(await html(),/primeira pendência/);
   assert.match(await html(),/teclado/);
+  if(captures)await page.screenshot({path:join(captures,'G33_DESIGNER.png'),fullPage:true});
   await input('confirm').check();
   await submit(button('accept-design'));
   assert.match(await html(),/Proposta aceita/);
@@ -81,6 +85,7 @@ test('N20 N22 · authenticated Workspace, role chips, focus, preview, acceptance
   await submit(button('preview'));
   assert.match(await html(),/Principal/);
   assert.match(await html(),/Colaborador 1/);
+  if(captures)await page.screenshot({path:join(captures,'G33_JORNADA.png'),fullPage:true});
   await page.locator('a[href="'+libraryPath+'"]').click();
   const serialized=await page.content();
   assert.ok(!/agent_key|operand|credential|chatgpt|password_hash|api_key|bearer /i.test(serialized));
