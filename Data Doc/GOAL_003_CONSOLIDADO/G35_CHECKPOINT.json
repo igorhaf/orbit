@@ -1,64 +1,134 @@
 {
   "goal": "G35",
-  "status": "parcial",
-  "model": "GPT-6 Luna",
-  "model_id": "gpt-6-luna",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
   "effort": "High",
   "speed": "Standard",
+  "contract_sha256": "9fa5b1b46e9349480ca7d99eb9b18b76b7a5c1a606ee99015c9147a2b3d90849",
+  "escalation_approved": true,
+  "escalation_reason": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "status": "parcial",
+  "revision": "goal003-consolidado-1",
   "baseline": [
     {
       "repository": "orbit",
-      "commit": "701dd67105162b36645f56182d6e04baae5150f3",
-      "environment": "main"
+      "commit": "d32d58677fd2e7e61ebd1a0ec7d0378a3132e997",
+      "environment": "feature/G35, laboratório serial isolado"
     }
   ],
   "report": "Data Doc/GOAL_003_CONSOLIDADO/G35_RELATORIO.md",
   "evidence": [
     "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G35_REQUIREMENTS_EVIDENCE.json"
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/B00_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G01_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P09_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P10_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P12_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G05_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G10_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G11_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G14_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G19_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G21_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G22_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G25_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G25_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G26_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G26_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G27_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G28_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G29_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G30_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G30_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G31_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G31_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G32_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json"
   ],
   "tests": [
     {
       "id": "T01",
-      "status": "blocked",
-      "type": "fixture",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
-      "reason": "Amostragem consolidada disponível, sem regressão completa."
+      "reason": "G01 mediu as APIs antes e depois, 171 casos web e oito verificações de tipos. G33 cobre os quatro produtos, contratos do Core e repetições das falhas de autorização e Git. P15 prova as mudanças de grafo por 15 testes de representação.",
+      "type": "real",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json"
     },
     {
       "id": "T36",
-      "status": "blocked",
-      "type": "not_run",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
-      "reason": "Fluxo único até baseline não comprovado."
+      "reason": "A sequência integrada de G16 passou no laboratório. A revisão complementar de G34 verificou a resolução das dependências e o mesmo artefato, a falha por autorização e a nova baseline. As reposições das provas integradas ocorreram em clone isolado.",
+      "type": "fixture",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json"
     },
     {
       "id": "T37",
-      "status": "blocked",
+      "reason": "Quatro builds com oito inicializações de schema passaram. As sete falhas do Forge e três de integração Git ficaram nos recibos iniciais. A prova por delta foi verificada pelos quatro ambientes e pelo Core. Browser dispensado no host.",
       "type": "fixture",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
-      "reason": "G34 focal passou; matriz completa G33 segue parcial."
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json"
     },
     {
       "id": "T38",
-      "status": "blocked",
-      "type": "static",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
-      "reason": "Validadores e agregação JSON determinísticos passaram; reprodução de todos artefatos e economia mensurada não comprovadas."
+      "reason": "Inventário, dois blocos Markdown e a matriz de arquitetura reproduzidos em série sobre a mesma entrada. Cada comando retorna o delta e preserva os hashes de origem.",
+      "type": "real",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json"
     },
     {
       "id": "R23",
-      "status": "blocked",
+      "reason": "O relatório traz as seções da matriz, entregas, Git, dependências e o roteiro de verificação para a entrega seguinte. Os pendentes de §§56 e 57 estão destacados.",
       "type": "static",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
-      "reason": "Inventário inclui checkpoints e critérios com referências, sem auditoria operacional global."
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json"
     },
     {
       "id": "R24",
-      "status": "blocked",
+      "reason": "P06 em R10, P15 em R21 e P16 em R24 permanecem parciais, com reflexo nos despachos G33, G34 e G35. A publicação em Git conserva o relatório intermediário.",
       "type": "static",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
-      "reason": "Handoff consolidado e relatórios anteriores preservados. O programa tem Goals não iniciados/parciais."
+      "status": "blocked",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json"
     }
   ],
   "files": [
@@ -71,37 +141,104 @@
     "Data Doc/GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md",
     "Data Doc/PROGRESS.md",
     "Data Doc/COVERAGE_REPORT.md",
-    "Data Doc/ORBITA_KNOWLEDGE_BASE.md"
+    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
+    "scripts/goal003_closure.py",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json"
   ],
   "blockers": [
     {
       "kind": "dependency",
-      "cause": "G35 agrega Goals que não estão validados e depende de provas ainda ausentes nos fluxos integrados e regressão completa.",
-      "scope": "Conclusão integral do GOAL 003 e confirmação de T01/T36/T37/T38/R23/R24 como validados.",
-      "resume_condition": "Executar os Goals pendentes conforme despacho, consolidar evidências atuais e repetir os gates aplicáveis.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_RELATORIO.md"
+      "cause": "P06 em R10, P15 em R21 e P16 em R24 permanecem parciais, com reflexo nos despachos G33, G34 e G35. A publicação em Git conserva o relatório intermediário.",
+      "scope": "Validação formal de G35 e saída integral de GOAL 001, R24.",
+      "resume_condition": "Revisar o delta indicado em P06, P15 e P16. Recalcular as dependências de G33, G34 e G35 a partir dos recibos de sua competência, com gates em DEV e histórico preservados.",
+      "evidence": "G35_EVIDENCE.json · gates e G33_EVIDENCE.json · criteriaIndex"
     }
   ],
   "next": null,
-  "revision": "goal003-consolidado-1",
-  "contract_sha256": "9fa5b1b46e9349480ca7d99eb9b18b76b7a5c1a606ee99015c9147a2b3d90849",
-  "input_fingerprint": "b94cbe69a0ed72810e043ea18eb484c3015d1f9ac7bd6eebc6e105bb21c303df",
+  "input_fingerprint": "f4004a76d7387586c86c8fc6071391c0d4bcddc3065014619d9bc542d9eb5bd5",
+  "reused_from": [
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/B00_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G01_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G02_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P09_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P10_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P12_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G03_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G04_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G05_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G10_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G11_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G14_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G19_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G21_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G22_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G25_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G25_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G26_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G26_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G27_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G28_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G29_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G30_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G30_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G31_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G31_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G32_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P14_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_EVIDENCE.json"
+  ],
   "verification": [
     {
-      "title": "T01 — Amostragem consolidada disponível, sem regressão completa.",
-      "mode": "cli",
-      "location": "Raiz do monorepo e Data Doc/GOAL_003_CONSOLIDADO",
+      "title": "Confrontar inventário e regressões",
+      "mode": "document",
+      "location": "python3 -B scripts/goal003_closure.py --check",
       "preconditions": [
-        "Checkout main no commit 701dd67105162b36645f56182d6e04baae5150f3",
-        "Não promover nem executar ação externa."
+        "Git local na raiz, Python 3 com dependências do pacote e acesso de leitura às evidências versionadas."
       ],
       "steps": [
-        "Executar python3 -B scripts/roadmap.py validate.",
-        "Executar python3 -B scripts/bootstrap.py check.",
-        "Consultar G35_REQUIREMENTS_EVIDENCE.json e a evidência indicada."
+        "Conferir T01 no aceite consolidado, a baseline de G01 e a origem arquivada. Identificar as falhas originais em G33, as repetições e seus deltas.",
+        "Conferir a fonte em G01 e G33 no inventário consolidado. Comparar os hashes e os limites e observar as dispensas externas."
       ],
-      "expected": "Matriz comparativa integral dos runtimes.",
-      "observed": "Amostragem consolidada disponível, sem regressão completa.",
+      "expected": "Cobertura comprovada no escopo aplicável com rastreabilidade de cada bloqueio e resultado.",
+      "observed": "G01 mediu as APIs antes e depois, 171 casos web e oito verificações de tipos. G33 cobre os quatro produtos, contratos do Core e repetições das falhas de autorização e Git. P15 prova as mudanças de grafo por 15 testes de representação.",
       "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
       "criteria": [
@@ -109,41 +246,37 @@
       ]
     },
     {
-      "title": "T36 — Fluxo único até baseline não comprovado.",
+      "title": "Rastrear o Card até a próxima baseline",
       "mode": "document",
-      "location": "Raiz do monorepo e Data Doc/GOAL_003_CONSOLIDADO",
+      "location": "python3 -B scripts/goal003_closure.py --check",
       "preconditions": [
-        "Checkout main no commit 701dd67105162b36645f56182d6e04baae5150f3",
-        "Não promover nem executar ação externa."
+        "Git local na raiz, Python 3 com dependências do pacote e acesso de leitura às evidências versionadas."
       ],
       "steps": [
-        "Executar python3 -B scripts/roadmap.py validate.",
-        "Executar python3 -B scripts/bootstrap.py check.",
-        "Consultar G35_REQUIREMENTS_EVIDENCE.json e a evidência indicada."
+        "Consultar Goal de feature, EVRs, aprovação, manifesto e refs em G25. Seguir rollout, conhecimento e reuso do baseline no ensaio de G16. Conferir a prova de recuperação de G09.",
+        "Conferir a fonte em G09, G12, G16, G24 e G25 no inventário consolidado. Comparar os hashes e os limites e observar as dispensas externas."
       ],
-      "expected": "Executar Goals proprietários e coletar evidência integrada.",
-      "observed": "Fluxo único até baseline não comprovado.",
-      "status": "blocked",
+      "expected": "Cobertura comprovada no escopo aplicável com rastreabilidade de cada bloqueio e resultado.",
+      "observed": "A sequência integrada de G16 passou no laboratório. A revisão complementar de G34 verificou a resolução das dependências e o mesmo artefato, a falha por autorização e a nova baseline. As reposições das provas integradas ocorreram em clone isolado.",
+      "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
       "criteria": [
         "T36"
       ]
     },
     {
-      "title": "T37 — G34 focal passou; matriz completa G33 segue parcial.",
-      "mode": "cli",
-      "location": "Raiz do monorepo e Data Doc/GOAL_003_CONSOLIDADO",
+      "title": "Conferir a matriz de migração e build por runtime",
+      "mode": "document",
+      "location": "python3 -B scripts/goal003_closure.py --check",
       "preconditions": [
-        "Checkout main no commit 701dd67105162b36645f56182d6e04baae5150f3",
-        "Não promover nem executar ação externa."
+        "Git local na raiz, Python 3 com dependências do pacote e acesso de leitura às evidências versionadas."
       ],
       "steps": [
-        "Executar python3 -B scripts/roadmap.py validate.",
-        "Executar python3 -B scripts/bootstrap.py check.",
-        "Consultar G35_REQUIREMENTS_EVIDENCE.json e a evidência indicada."
+        "Ler os quatro recibos em runtimes.receipts e os quatro builds em runtimes.records. Conferir os cinco casos Git por runtime, a suíte Bridge e coreRecheck em G33.",
+        "Conferir a fonte em G33 e G34 no inventário consolidado. Comparar os hashes e os limites e observar as dispensas externas."
       ],
-      "expected": "Completar regressão por runtime com ferramentas e ambientes válidos.",
-      "observed": "G34 focal passou; matriz completa G33 segue parcial.",
+      "expected": "Cobertura comprovada no escopo aplicável com rastreabilidade de cada bloqueio e resultado.",
+      "observed": "Quatro builds com oito inicializações de schema passaram. As sete falhas do Forge e três de integração Git ficaram nos recibos iniciais. A prova por delta foi verificada pelos quatro ambientes e pelo Core. Browser dispensado no host.",
       "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
       "criteria": [
@@ -151,20 +284,18 @@
       ]
     },
     {
-      "title": "T38 — Validadores e agregação JSON determinísticos passaram; reprodução de todos artefatos e economia mensurada não comprovadas.",
+      "title": "Reproduzir sem rede ou inferência",
       "mode": "cli",
-      "location": "Raiz do monorepo e Data Doc/GOAL_003_CONSOLIDADO",
+      "location": "python3 -B scripts/goal003_closure.py --check",
       "preconditions": [
-        "Checkout main no commit 701dd67105162b36645f56182d6e04baae5150f3",
-        "Não promover nem executar ação externa."
+        "Git local na raiz, Python 3 com dependências do pacote e acesso de leitura às evidências versionadas."
       ],
       "steps": [
-        "Executar python3 -B scripts/roadmap.py validate.",
-        "Executar python3 -B scripts/bootstrap.py check.",
-        "Consultar G35_REQUIREMENTS_EVIDENCE.json e a evidência indicada."
+        "Executar o verificador em modo de leitura. Comparar totais e os blocos demarcados dos dois relatórios. Repetir e comparar os bytes.",
+        "Conferir a fonte em G01 e G35 no inventário consolidado. Comparar os hashes e os limites e observar as dispensas externas."
       ],
-      "expected": "Verificar regeneração integral e medir retrabalho equivalente.",
-      "observed": "Validadores e agregação JSON determinísticos passaram; reprodução de todos artefatos e economia mensurada não comprovadas.",
+      "expected": "Cobertura comprovada no escopo aplicável com rastreabilidade de cada bloqueio e resultado.",
+      "observed": "Inventário, dois blocos Markdown e a matriz de arquitetura reproduzidos em série sobre a mesma entrada. Cada comando retorna o delta e preserva os hashes de origem.",
       "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
       "criteria": [
@@ -172,20 +303,18 @@
       ]
     },
     {
-      "title": "R23 — Inventário inclui checkpoints e critérios com referências, sem auditoria operacional global.",
+      "title": "Comparar §§53 a 57 e a retomada",
       "mode": "document",
-      "location": "Raiz do monorepo e Data Doc/GOAL_003_CONSOLIDADO",
+      "location": "python3 -B scripts/goal003_closure.py --check",
       "preconditions": [
-        "Checkout main no commit 701dd67105162b36645f56182d6e04baae5150f3",
-        "Não promover nem executar ação externa."
+        "Git local na raiz, Python 3 com dependências do pacote e acesso de leitura às evidências versionadas."
       ],
       "steps": [
-        "Executar python3 -B scripts/roadmap.py validate.",
-        "Executar python3 -B scripts/bootstrap.py check.",
-        "Consultar G35_REQUIREMENTS_EVIDENCE.json e a evidência indicada."
+        "Confrontar a matriz de GOAL 001 e os cinco critérios de retomada em P16. Distinguir §§53 a 55 de §§56 e 57. Conferir o histórico Git versionado, as origens e o roteiro.",
+        "Conferir a fonte em P16 e G33 no inventário consolidado. Comparar os hashes e os limites e observar as dispensas externas."
       ],
-      "expected": "Reconciliar 111 critérios com evidência vigente e escopo próprio.",
-      "observed": "Inventário inclui checkpoints e critérios com referências, sem auditoria operacional global.",
+      "expected": "Cobertura comprovada no escopo aplicável com rastreabilidade de cada bloqueio e resultado.",
+      "observed": "O relatório traz as seções da matriz, entregas, Git, dependências e o roteiro de verificação para a entrega seguinte. Os pendentes de §§56 e 57 estão destacados.",
       "status": "pass",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
       "criteria": [
@@ -193,30 +322,51 @@
       ]
     },
     {
-      "title": "R24 — Handoff consolidado e relatórios anteriores preservados. O programa tem Goals não iniciados/parciais.",
-      "mode": "document",
-      "location": "Raiz do monorepo e Data Doc/GOAL_003_CONSOLIDADO",
+      "title": "Verificar o critério de encerramento",
+      "mode": "cli",
+      "location": "python3 -B scripts/roadmap.py validate",
       "preconditions": [
-        "Checkout main no commit 701dd67105162b36645f56182d6e04baae5150f3",
-        "Não promover nem executar ação externa."
+        "Git local na raiz, Python 3 com dependências do pacote e acesso de leitura às evidências versionadas."
       ],
       "steps": [
-        "Executar python3 -B scripts/roadmap.py validate.",
-        "Executar python3 -B scripts/bootstrap.py check.",
-        "Consultar G35_REQUIREMENTS_EVIDENCE.json e a evidência indicada."
+        "Verificar P06, P15 e P16, os critérios parciais e o fechamento G33–G35. Conferir sintaxe do manifesto e a checagem de despacho. A contagem por si só não fecha o programa.",
+        "Conferir a fonte em P16 no inventário consolidado. Comparar os hashes e os limites e observar as dispensas externas."
       ],
-      "expected": "Completar dependências aplicáveis e revisar a cobertura final.",
-      "observed": "Handoff consolidado e relatórios anteriores preservados. O programa tem Goals não iniciados/parciais.",
-      "status": "pass",
+      "expected": "Cobertura comprovada no escopo aplicável com rastreabilidade de cada bloqueio e resultado.",
+      "observed": "P06 em R10, P15 em R21 e P16 em R24 permanecem parciais, com reflexo nos despachos G33, G34 e G35. A publicação em Git conserva o relatório intermediário.",
+      "status": "blocked",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
       "criteria": [
         "R24"
       ]
+    },
+    {
+      "title": "Limite das provas e ambientes",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G35_RELATORIO.md",
+      "preconditions": [
+        "Git local na raiz, Python 3 com dependências do pacote e acesso de leitura às evidências versionadas."
+      ],
+      "steps": [
+        "Ler o escopo e os roteiros por titular em DEV e os recibos de dispensa do fornecedor.",
+        "Confirmar que o roteiro visual ficou disponível sem abrir navegador neste host."
+      ],
+      "expected": "Separar o bloqueio de dependência dos limites de aceite externos.",
+      "observed": "Até segunda ordem, verificações com provedores reais, usuários, intervenção manual e prova externa foram dispensadas. Não houve execução de navegador, publicação em produção ou alteração operacional em produto. O resultado de ambiente efêmero permanece atribuído ao seu próprio corte.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G35_EVIDENCE.json",
+      "criteria": [
+        "T01",
+        "T36",
+        "T37",
+        "R24"
+      ]
     }
   ],
-  "branch_release": null,
-  "usage": {
-    "type": "unavailable",
-    "source": "Provider não disponibilizou medição de tokens/custo."
+  "branch_release": {
+    "branch": "feature/G35",
+    "base": "d32d58677fd2e7e61ebd1a0ec7d0378a3132e997",
+    "release": null,
+    "note": "Commit que introduz este checkpoint. Escopo DEV isolado, principal e instância mantidos."
   }
 }

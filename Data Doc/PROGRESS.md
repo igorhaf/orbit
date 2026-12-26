@@ -2829,3 +2829,8 @@ P14/R20 agora tem leitura dos metadados locais, sete testes sem saltos e escopo 
 ## G34 · Revisão dos 30 critérios depois da conciliação de P14 a P16
 
 Os 30 critérios de G34 foram conciliados com a rodada G33 atual. Todas as 91 entradas estáveis do corte anterior tiveram hashes conferidos. Os seis insumos divergentes são recibos e relatórios posteriores. O aceite local de R20 elevou a matriz integrada para 108/111. Restam R10, R21 e R24 na dependência forte de fechamento. G34 conserva o estado parcial por revisão. Ver `Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md` e `G34_COMO_TESTAR.md`.
+
+
+## G35 · Correção da consolidação modular
+
+**G35 · Consolidado parcial e despacho por delta.** 46/52 etapas validadas ou reaproveitadas (88,5%). Com os créditos de referência, 372,5 de 425,625 (87,5%). A revisão G33 traz 108/111 critérios aceitos nos limites documentados (97,3%). P06 em R10, P15 em R21 e P16 em R24 permanecem parciais, com reflexo nos despachos G33, G34 e G35. A publicação em Git conserva o relatório intermediário. O fechamento de revisão está em [GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md](GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md). A ação local de verificação é `python3 -B scripts/goal003_closure.py --check`.

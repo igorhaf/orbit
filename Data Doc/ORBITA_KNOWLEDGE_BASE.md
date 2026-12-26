@@ -2643,3 +2643,8 @@ O comando node tools/orbit/cli.mjs catalog --functional --verify confere os quat
 ## P16 · Recontagem após P14/R20 e conciliação de P15
 
 P16 em 62ccc871 · R23 passou na conciliação de 67 seções, 104 subrequisitos e 22 etapas determinísticas com vínculos atuais. O GOAL 001 tem 62 seções validadas e cinco parciais. R24 conserva §§1, 32, 42, 56 e 57 em aberto e goalComplete=false. Aceites locais de P14 passaram em sete ensaios. Catálogo e projeção corrigidos em P15. A conciliação do conhecimento e a janela operacional do Workspace seguem em aberto. O recibo anterior não sustenta uma aprovação integral. Consulte `Data Doc/GOAL_003_CONSOLIDADO/P16_RELATORIO.md` e `P16_COMO_TESTAR.md`.
+
+
+## G35 · Correção da consolidação modular
+
+**G35 · Consolidado parcial e despacho por delta.** 46/52 etapas validadas ou reaproveitadas (88,5%). Com os créditos de referência, 372,5 de 425,625 (87,5%). A revisão G33 traz 108/111 critérios aceitos nos limites documentados (97,3%). P06 em R10, P15 em R21 e P16 em R24 permanecem parciais, com reflexo nos despachos G33, G34 e G35. A publicação em Git conserva o relatório intermediário. O fechamento de revisão está em [GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md](GOAL_004_CONSOLIDADO_RESUMO_EXECUTIVO.md). A ação local de verificação é `python3 -B scripts/goal003_closure.py --check`.
