@@ -62,8 +62,8 @@ Os nomes de etapas apontam para os relatórios dos responsáveis. O hash é o co
 | P12 | [Verificar gateways e Cloudflared](Backup%20de%20Documentos/GOAL_003/V4/recibos/P12_RELATORIO.md) | validado | `9975e6c872` |
 | P13 | [Verificar o transporte de migração de credenciais](Backup%20de%20Documentos/GOAL_003/V4/recibos/P13_RELATORIO.md) | validado | `9975e6c872` |
 | P14 | [Verificar Rumo e OLX](GOAL_003_CONSOLIDADO/P14_RELATORIO.md) | validado | `ac80499f1f` |
-| P15 | [Revalidar arquitetura e produtos](GOAL_003_CONSOLIDADO/P15_RELATORIO.md) | parcial | `62ccc871b0` |
-| P16 | [Consolidar e decidir o encerramento](GOAL_003_CONSOLIDADO/P16_RELATORIO.md) | parcial | `172d1da1cb` |
+| P15 | [Revalidar arquitetura e produtos](GOAL_003_CONSOLIDADO/P15_RELATORIO.md) | parcial | `4f6748f1dc` |
+| P16 | [Consolidar e decidir o encerramento](GOAL_003_CONSOLIDADO/P16_RELATORIO.md) | parcial | `1d9bf90470` |
 | G01 | [Baseline, inventário e ferramentas de checkpoint](Backup%20de%20Documentos/GOAL_003/V4/recibos/G01_RELATORIO.md) | validado | `9975e6c872` |
 | G02 | [Topologia DEV/HOMOLOG/PROD e repositórios](Backup%20de%20Documentos/GOAL_003/V4/recibos/G02_RELATORIO.md) | validado | `9975e6c872` |
 | G03 | [Engenharia reversa determinística de todos os ambientes](GOAL_003_CONSOLIDADO/G03_RELATORIO.md) | validado | `55e89dc51e` |
@@ -96,8 +96,8 @@ Os nomes de etapas apontam para os relatórios dos responsáveis. O hash é o co
 | G30 | [WCX: Card canônico, auditoria de campos e perspectivas](GOAL_003_CONSOLIDADO/G30_RELATORIO.md) | validado | `ef3eff8f15` |
 | G31 | [WCX: redesign de thumbnails, Kanban, detalhe e acessibilidade](GOAL_003_CONSOLIDADO/G31_RELATORIO.md) | validado | `8d93ad35b6` |
 | G32 | [WCX: BAA, TSA, QAA e autoria assistida](GOAL_003_CONSOLIDADO/G32_RELATORIO.md) | validado | `69f8de9a72` |
-| G33 | [Regressão integrada, automações e evidências finais](GOAL_003_CONSOLIDADO/G33_RELATORIO.md) | parcial | `fa8fe0d011` |
-| G34 | [Astra: revisão transversal crítica e correção de lacunas](GOAL_003_CONSOLIDADO/G34_RELATORIO.md) | parcial | `d32d58677f` |
+| G33 | [Regressão integrada, automações e evidências finais](GOAL_003_CONSOLIDADO/G33_RELATORIO.md) | parcial | `b18e1ca572` |
+| G34 | [Astra: revisão transversal crítica e correção de lacunas](GOAL_003_CONSOLIDADO/G34_RELATORIO.md) | parcial | `7c2c421b5b` |
 | G35 | [Consolidação final, relatórios GOAL 004 e handoff](GOAL_003_CONSOLIDADO/G35_RELATORIO.md) | parcial | este corte |
 
 <!-- end:goal003:ledger -->

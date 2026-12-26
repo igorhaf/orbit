@@ -1,19 +1,19 @@
 {
   "goal": "G35",
-  "model": "GPT-6.2 Sol",
-  "model_id": "gpt-6.2-sol",
+  "model": "GPT-6 Luna",
+  "model_id": "gpt-6-luna",
   "effort": "High",
   "speed": "Standard",
   "contract_sha256": "9fa5b1b46e9349480ca7d99eb9b18b76b7a5c1a606ee99015c9147a2b3d90849",
   "escalation_approved": true,
-  "escalation_reason": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "escalation_reason": "Operador retomou o despacho G35 em GPT-6 Luna High Standard.",
   "status": "parcial",
   "revision": "goal003-consolidado-1",
   "baseline": [
     {
       "repository": "orbit",
-      "commit": "d32d58677fd2e7e61ebd1a0ec7d0378a3132e997",
-      "environment": "feature/G35, laboratório serial isolado"
+      "commit": "87eecc87f3564bd0958e9f2cb3705ecc6a3d9654d20da360dc92cf9b4729a225",
+      "environment": "main · fechamento determinístico G35"
     }
   ],
   "report": "Data Doc/GOAL_003_CONSOLIDADO/G35_RELATORIO.md",
@@ -155,7 +155,7 @@
     }
   ],
   "next": null,
-  "input_fingerprint": "f4004a76d7387586c86c8fc6071391c0d4bcddc3065014619d9bc542d9eb5bd5",
+  "input_fingerprint": "191647855e88be8e39beae6adfe0e31bf283544fee209d46767184ecaf1fa90e",
   "reused_from": [
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/B00_CHECKPOINT.json",
     "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G01_CHECKPOINT.json",
