@@ -1,0 +1,161 @@
+{
+  "goal": "G22",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "High",
+  "speed": "Standard",
+  "contract_sha256": "019deeccfb8a444a50450f434d65cf6c181311f05cc3cae90846e9a98ea5afb8",
+  "escalation_approved": true,
+  "escalation_reason": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "status": "validado",
+  "revision": "goal003-consolidado-1",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "4392a4601c524f58ae503ee3970c95a9eeef0561",
+      "environment": "feature/G22, DEV isolado com portas ACM sintéticas"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G22_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G22_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G21_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "T29",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Oito Cards distintos, verificação independente, confiança, ajuste com autorização, observação posterior e reversão por regressão.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G22_EVIDENCE.json"
+    },
+    {
+      "id": "T30",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Preço, acesso, modos exclusivos, benchmark local de versão fria, controles de política e orçamento ativos. Histórico preservado.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G22_EVIDENCE.json"
+    }
+  ],
+  "files": [
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G22_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G22_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G22_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G22_RELATORIO.md",
+    "Data Doc/PROGRESS.md",
+    "docs/acceleration/control.md",
+    "tools/orbit/epr-facts.mjs",
+    "tools/orbit/epr-summary.mjs",
+    "tools/orbit/epr.mjs",
+    "tools/orbit/mpr.mjs",
+    "tools/orbit/ocl-dev.mjs",
+    "tools/orbit/ocl-laboratory.mjs",
+    "tools/orbit/ocl-workspace.mjs",
+    "tools/orbit/ocl-workspace.test.mjs",
+    "tools/orbit/ocl.mjs",
+    "tools/orbit/ocl.test.mjs"
+  ],
+  "blockers": [],
+  "next": "G23",
+  "input_fingerprint": "6bfd993da5f5d9090a96e0e88c8931babca278e4a078a57e1a74fc9cbdf0d079",
+  "reused_from": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G21_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json"
+  ],
+  "verification": [
+    {
+      "title": "Workspace DEV, política e histórico da execução",
+      "mode": "ui",
+      "location": "node tools/orbit/ocl-dev.mjs",
+      "preconditions": [
+        "Node 22 com dependências do Forge e SQLite. Servidor descartável em loopback. O teste HTTP automatizado usa a mesma implementação."
+      ],
+      "steps": [
+        "Na raiz DEV, execute o comando e abra a URL de /workspace mostrada pelo terminal. Use o código efêmero local e entre em IA adaptativa.",
+        "Em Política efetiva, escolha somente Codex, seletor 1, teto de 600000 milionésimos, 12000 tokens e alternativa bloqueada. Salve e confira a rota.",
+        "Abra Comparar rotas. Confira perfil, versão, origem, janela, vigência de tarifa e IC de qualidade. Em Histórico, altere agente para Card e abra uma execução.",
+        "Em Aprendizado, confira o recibo, o parâmetro e a versão original. Restaure a configuração e verifique a nova versão. Encerre a sessão temporária com Ctrl+C."
+      ],
+      "expected": "Operações autenticadas refletem a decisão registrada e os custos medidos. Atualizações antigas ou sem papel autorizado são recusadas.",
+      "observed": "HTTP em loopback validou nove execuções, três versões, restauração, origem, autorização, seletor e teto. Observado 0,0300 USD e calculado 0,0220 USD em dados sintéticos. Sem envios para pontuar. Prova HTTP automatizada.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G22_EVIDENCE.json",
+      "criteria": [
+        "T29",
+        "T30"
+      ]
+    },
+    {
+      "title": "Falhas, aprovação, alteração de preço e regressão",
+      "mode": "fixture",
+      "location": "taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/epr.test.mjs tools/orbit/dmr.test.mjs tools/orbit/mpr.test.mjs tools/orbit/ocl.test.mjs tools/orbit/ocl-workspace.test.mjs",
+      "preconditions": [
+        "Ambiente DEV com Node 22, SQLite privado e conexões sintéticas."
+      ],
+      "steps": [
+        "Execute a suíte na raiz. Confira os grupos T29 e T30. Verifique que sete Cards deixam o prior intacto e que oito requerem autorização.",
+        "Confira a alteração de preço e a revogação. Compare Codex e Claude exclusivos e observe o bloqueio da nova versão até avaliação. Confira o caso de retorno após oito resultados posteriores."
+      ],
+      "expected": "O aprendizado altera apenas o parâmetro permitido e respeita gasto, amostra e origem. O histórico sobrevive à reversão.",
+      "observed": "40 testes aprovados. Verificada regressão de um para zero na proporção. A consulta manteve o contador de envios e a troca de versão perdeu elegibilidade.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G22_EVIDENCE.json",
+      "criteria": [
+        "T29",
+        "T30"
+      ]
+    },
+    {
+      "title": "Continuidade e vínculo independente",
+      "mode": "cli",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/epr-links.test.mjs tools/orbit/mpr-continuity.test.mjs",
+      "preconditions": [
+        "ORBIT_TEST_PG16_BIN aponta para o PostgreSQL 16 DEV isolado."
+      ],
+      "steps": [
+        "Executar com usuário comum. Conferir os dois casos de PostgreSQL descartável e o efeito confirmado antes de nova tentativa."
+      ],
+      "expected": "Preservar identidade e revisão na retomada.",
+      "observed": "Duas integrações passaram, incluindo leitura do comprovante do agente.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G22_EVIDENCE.json",
+      "criteria": [
+        "T29",
+        "T30"
+      ]
+    },
+    {
+      "title": "Limites da validação remota",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G22_RELATORIO.md",
+      "preconditions": [
+        "Dispensa do operador ativa até segunda ordem."
+      ],
+      "steps": [
+        "Ler fontes e limitações do contrato DEV. Verificar a dispensa de acesso externo e checagem pessoal.",
+        "Preservar a exigência de autorização do host e gates de promoção antes de qualquer uso operacional."
+      ],
+      "expected": "Manter integrações reais e etapas manuais sujeitas à decisão do operador.",
+      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G22_EVIDENCE.json",
+      "criteria": [
+        "T29",
+        "T30"
+      ]
+    }
+  ],
+  "branch_release": {
+    "branch": "feature/G22",
+    "base": "4392a4601c524f58ae503ee3970c95a9eeef0561",
+    "release": null,
+    "note": "Commit que introduz este checkpoint. Escopo DEV isolado, principal e instância mantidos."
+  }
+}

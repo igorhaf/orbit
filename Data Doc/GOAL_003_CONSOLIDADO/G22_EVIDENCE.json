@@ -1,0 +1,265 @@
+{
+  "goal": "G22",
+  "baseline": "4392a4601c524f58ae503ee3970c95a9eeef0561",
+  "branch": "feature/G22",
+  "inputs": {
+    "AGENTS.md": "3ee6ba1d4cd86035c81a71d5c71870461f49eefb372997e6736bab9cccc2afdb",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_CHECKPOINT.json": "84c55a4326861bfa5e25e36d8d1f83ed35a1f4d358e8c7734201fcf81f64b005",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_EVIDENCE.json": "2c3d06cac141360afc74b7dbb11a043677b93b88e34cd39f9d39e5bc7f589d94",
+    "Data Doc/GOAL_003_CONSOLIDADO/G21_CHECKPOINT.json": "e63ff3a23089c945d40061b4010efc33c6ab4f81af92df7e12b39a0ab62c432d",
+    "Data Doc/GOAL_003_CONSOLIDADO/G21_EVIDENCE.json": "5f2494be856daea00519771c4b0d3ba17fc4faabcfe92c6a9cf3531d99ee9e09",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
+    "GOAL_003_PRINCIPAL.md": "78e9ea9d0acc232fff1a158b0a6550d9872bd50d2fc84572ceb49ab1cf1d7d89",
+    "REGRAS_DO_PACOTE.md": "289c5cb69d6ed6906c3c10dceebf95943f2f25540eb35deec1c8b05565b4ebba",
+    "agents/engenharia.md": "c4875556189debfd101efd5ac2583b368d2b2787c96134d20e4c69ede0827b59",
+    "goals/GOAL_003_22_ocl_e_interface_de_ia_adaptativa.md": "019deeccfb8a444a50450f434d65cf6c181311f05cc3cae90846e9a98ea5afb8",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "skills/orbita-evidence/SKILL.md": "045a79fc5534f69c5128b487d4d4a6d87a6df5719a9497110e8db1b957dc9b85",
+    "skills/orbita-routing/SKILL.md": "3f58eee6fbbec95e19a88270e15df6df1b52af40dee73317af3472fef61496cd",
+    "tools/orbit/acm.mjs": "f0cb551ce01be6f64aedce85923cf57b452f8e556cea4d13c3ea4c126db0820e",
+    "tools/orbit/cli.mjs": "4680621de2a454f904d8d396f14919e449840c5c8e41af9bf8e6adec8644b62f",
+    "tools/orbit/dmr.mjs": "96ba18d855f4f51ac7fe921e057fb8b584f5d31501492613cc7043e5d64fe73d",
+    "tools/orbit/epr-facts.mjs": "d4d7845a96026bf7b23d342d5c54a8724c8f9098db7a668787dff7e556e0fdf1",
+    "tools/orbit/epr-laboratory.mjs": "689323b70db746d496ee54ec52a07256cd157ebfbfd072206e170dc2a3a09d34",
+    "tools/orbit/epr-summary.mjs": "cee6431b3494d2613bc8cda82c19633a6b286dae85d08ed6b04a739b24f46c2b",
+    "tools/orbit/epr.mjs": "5ede9470202a53a6e2bc0365d97d7187d4d91740d4bf7ece33f29250ba49de08",
+    "tools/orbit/mpr-laboratory.mjs": "69ea15615ee8205ecf0a16c55b15c964fb65acc29cf76fe2463dca99e2da60c3",
+    "tools/orbit/mpr-ledger.mjs": "7bc10b087d201d026f31085f50c7455f1aa0a431e17609622ef6dcbdf8ff1a48",
+    "tools/orbit/mpr-policy.mjs": "eb402392c96ee1b5ba45b7cc78b420816c9f203355d06dca5b0e374055f63076",
+    "tools/orbit/mpr.mjs": "44db71ed7da4115e41844660f91e46eca627a15a2b71e3c4317c92ccb3b1a59c",
+    "tools/orbit/ocl-dev.mjs": "d2dc9a828d8bcfdf0d226f6ac481a602c1bee86206a8796fe4ab8336f4058cfe",
+    "tools/orbit/ocl-laboratory.mjs": "fa2f0da5011683ea5eb3d7a2b1eb61123dc9a3cb2b244a23b1c859f2baceb1f4",
+    "tools/orbit/ocl-workspace.mjs": "10b186102aed2374aaf6e89ec0837000034fb8c4fa47ce50eef3b63a47300252",
+    "tools/orbit/ocl-workspace.test.mjs": "21dbf2a447da5c0605d28227504ca821a16186914c72e751020be17d846261b4",
+    "tools/orbit/ocl.mjs": "c7f1f9a0948d00b860707fd73b68201f4cb03d6ae55b3288774b5a8f0abd070c",
+    "tools/orbit/ocl.test.mjs": "eb221f1a137d2c987f5850aa0d9ffc464bb38127ce0b28b3655554bb2ea2db0b"
+  },
+  "dependencies": {
+    "G20": {
+      "tools/orbit/acm-adapters.mjs": "same",
+      "tools/orbit/acm.mjs": "same",
+      "tools/orbit/acm.test.mjs": "same",
+      "tools/orbit/agent-continuity.mjs": "same",
+      "tools/orbit/dmr-economics.mjs": "same",
+      "tools/orbit/dmr.mjs": "updated",
+      "tools/orbit/dmr.test.mjs": "same",
+      "tools/orbit/execution-checkpoint.mjs": "same",
+      "tools/orbit/mpr-checkpoint.mjs": "same",
+      "tools/orbit/mpr-console.mjs": "same",
+      "tools/orbit/mpr-continuity.test.mjs": "same",
+      "tools/orbit/mpr-laboratory.mjs": "same",
+      "tools/orbit/mpr-ledger.mjs": "same",
+      "tools/orbit/mpr-policy.mjs": "updated",
+      "tools/orbit/mpr.mjs": "updated",
+      "tools/orbit/mpr.test.mjs": "same",
+      "tools/orbit/ucs-contract.mjs": "same"
+    },
+    "G21": {
+      "tools/orbit/acm.mjs": "same",
+      "tools/orbit/agent-continuity.mjs": "same",
+      "tools/orbit/cards-json.mjs": "same",
+      "tools/orbit/cli.mjs": "same",
+      "tools/orbit/dmr.mjs": "same",
+      "tools/orbit/epr-console.mjs": "same",
+      "tools/orbit/epr-facts.mjs": "updated",
+      "tools/orbit/epr-laboratory.mjs": "same",
+      "tools/orbit/epr-links.mjs": "same",
+      "tools/orbit/epr-links.test.mjs": "same",
+      "tools/orbit/epr-summary.mjs": "updated",
+      "tools/orbit/epr.mjs": "updated",
+      "tools/orbit/epr.test.mjs": "same",
+      "tools/orbit/execution-checkpoint.mjs": "same",
+      "tools/orbit/mpr-checkpoint.mjs": "same",
+      "tools/orbit/mpr-ledger.mjs": "same",
+      "tools/orbit/mpr-policy.mjs": "same",
+      "tools/orbit/mpr.mjs": "updated",
+      "tools/orbit/ucs-contract.mjs": "same"
+    }
+  },
+  "authorization": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "provider_access": {
+    "remote": "not_run",
+    "manual": "not_run",
+    "limited_to": "fixture",
+    "reason": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção."
+  },
+  "impact": {
+    "command": "taskset -c 0 nice -n 15 node --max-old-space-size=480 tools/orbit/cli.mjs impact --files tools/orbit/ocl-dev.mjs,tools/orbit/ocl-laboratory.mjs,tools/orbit/ocl-workspace.mjs,tools/orbit/ocl-workspace.test.mjs,tools/orbit/ocl.mjs,tools/orbit/ocl.test.mjs,tools/orbit/epr.mjs,tools/orbit/epr-facts.mjs,tools/orbit/epr-summary.mjs,tools/orbit/mpr.mjs --json",
+    "digest": "d4354b17aeb57610258f702db4bba2facdc996be74430855987829aeb36b546d",
+    "count": 10,
+    "local": [
+      "tools/orbit/ocl-workspace.test.mjs",
+      "tools/orbit/ocl.test.mjs"
+    ]
+  },
+  "runs": [
+    {
+      "command": "taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/epr.test.mjs tools/orbit/dmr.test.mjs tools/orbit/mpr.test.mjs tools/orbit/ocl.test.mjs tools/orbit/ocl-workspace.test.mjs",
+      "pass": 40,
+      "durationMs": 7850.858981,
+      "summary": [
+        "✔ T24 - discovery, ACM access, effective tariffs, removal and immutable history (138.160447ms)",
+        "ℹ {\"prior\":{\"kind\":\"estimate\",\"amount\":1.1,\"currency\":\"USD\"},\"observed\":{\"kind\":\"observed\",\"amount\":1.2,\"currency\":\"USD\",\"receipt\":\"invoice\"},\"withdrawn\":\"retired\"}",
+        "✔ T25 - unsupported effort, capability, policy and unknown price (11.727187ms)",
+        "✔ T24 - failed or partial updates retain last good data and TTL fails closed (22.573681ms)",
+        "✔ T24 - Anthropic pagination, invalid fragments and lifecycle (8.806137ms)",
+        "✔ T24/T25 - client metadata, unknown subscription access and independent quota (11.320129ms)",
+        "✔ T24 - CONTROL signed operator view shows effective prices, access and removal (330.702433ms)",
+        "ℹ loopback operator: fixture-1 → synthetic-new → fixture-3, retired → revoked",
+        "✔ T24 - persistent ledger, manual audit, expiration and authorization before provider read (15.363563ms)",
+        "✔ T25 - cost of measured cache, tools and batch differs from an estimate or missing evidence (12.754748ms)",
+        "✔ T24/T25 - execution captures the authorized decision before a mid-stream price change (9.346739ms)",
+        "✔ T24 - reappearing mutable identifiers require new access, capability and tariff evidence (10.643711ms)",
+        "✔ T29 - journal, price snapshot, late settlement, repeat-safe reopening and dimensions (268.324203ms)",
+        "✔ T29 - subscription, failed handoff and absent counters stay separate from measured zero (73.193234ms)",
+        "✔ T29 - authorization, evidence, independent decisions, corrections and withdrawal (71.391824ms)",
+        "✔ T29 - one Card one trial, bounded update with no extra call, material changes and expiration (251.655772ms)",
+        "✔ T29 - deterministic check has no spend or sample, partial data and reviews retain their dates (28.236337ms)",
+        "✔ T23/T26 - two offers per provider, selector priorities, deterministic ties and comparable feedback (185.277722ms)",
+        "ℹ {\"selectors\":[\"basic\",\"strong\",\"expert\"],\"attempts\":1,\"learning\":1}",
+        "✔ T25/T26/T28 - effort, capability, manual, hierarchy and account gates precede ranking (37.84995ms)",
+        "✔ T23/T27 - temporary failure uses a verified intra-provider alternative first (36.740525ms)",
+        "ℹ codex first → second, one verified principal and two distinct attempts",
+        "✔ T23/T28 - no provider, disabled AI, deterministic verification and scoped cache (15.354384ms)",
+        "✔ T23/T25 - use native billing only with a measured host limit, valid effort and matching tariff (49.518469ms)",
+        "✔ T26 - attempt, token, time, validation and shared caps resist preference overrides (75.307451ms)",
+        "✔ T27 - reserve retries separately, reject invalid replies, correct locally and escalate only on evidence (111.211394ms)",
+        "✔ T27/T28 - unapproved account or provider transfer, quota and hard cooldown (46.069983ms)",
+        "✔ T27/T28 - provider fallback needs fresh evidence, G16 reconciliation and a renewed transfer grant (42.133941ms)",
+        "✔ T28 - denied purpose, ACL, stale project, unknown price and local-only trust fail before dispatch (10.700735ms)",
+        "✔ T23/T27 - metadata-only replay never sends twice on a torn write or two workers (19.523554ms)",
+        "✔ T26 - scoped verified replay, cached results are denied when revision, ACL or validation changes (10.316621ms)",
+        "✔ T23/T26/T28 - exact provider fences, manual overrides and disabled policy never widen permissions (12.35127ms)",
+        "✔ T25/T28 - price revision and live rights are rechecked after reservation before the vault (28.107972ms)",
+        "✔ T27 - a real transport deadline aborts the simulated port, with no late text or second dispatch (107.347668ms)",
+        "✔ T26/T28 - selector explanation, no access, unknown price and audited delivery in operator console (24.375769ms)",
+        "✔ T27 - host policy recheck prevents raw sessions, missing evidence and configuration swaps (18.87204ms)",
+        "✔ T29/T30 - authenticated Workspace, real signed changes and protected history in a loopback session (818.437398ms)",
+        "ℹ Workspace DEV · HTTP assinado · 9 observações · 3 versões · 0 chamadas durante inspeção e mudanças",
+        "✔ T29/T30 - failures change only released quality, reproducible review and independent monitoring (616.692371ms)",
+        "✔ T29 - detect a regression on fresh outcomes and compensate without deleting history (671.471948ms)",
+        "✔ T30 - new price, plausible quota, provider loss, version and exclusive preferences (111.959078ms)",
+        "✔ T30 - deterministic result before context or connection, current rights, budgets and cache revision (74.92449ms)",
+        "✔ T30 - interrupted review, validation failures and transfer retain receipt provenance (66.462047ms)",
+        "✔ T30 - learned route respects live catalog, outage, expiry and evidence-bound recommendations (372.747101ms)",
+        "✔ T30 - a stale release cannot authorize output after its policy has changed (27.026703ms)",
+        "ℹ tests 40",
+        "ℹ suites 0",
+        "ℹ pass 40",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 7753.33531"
+      ]
+    },
+    {
+      "command": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/epr-links.test.mjs tools/orbit/mpr-continuity.test.mjs",
+      "pass": 2,
+      "durationMs": 3281.556175,
+      "summary": [
+        "✔ T29 - link actual Card revision, EVR, confirmed checkpoint and pinned agent on private DEV PostgreSQL (904.262029ms)",
+        "✔ T27/T28 - durable G16 handoff G17 continuity, one confirmed effect and fresh authorized context (1000.867495ms)",
+        "ℹ Retomada · strong → expert · efeitos confirmados 1 / Contexto entregue (SHA-256) · 029a96eca2f931e0b2fb062682dea9d028384feacfd993dcdbd4030771e3aadf",
+        "ℹ {\"attempts\":2,\"handoff\":1,\"confirmedBeforeTransfer\":true,\"samePrincipal\":true,\"sameInstance\":true,\"authorizedBlocks\":1,\"replayed\":0,\"strict\":true}",
+        "ℹ tests 2",
+        "ℹ suites 0",
+        "ℹ pass 2",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 3303.700042"
+      ]
+    }
+  ],
+  "checks": {
+    "T29": "Oito Cards distintos, verificação independente, confiança, ajuste com autorização, observação posterior e reversão por regressão.",
+    "T30": "Preço, acesso, modos exclusivos, benchmark local de versão fria, controles de política e orçamento ativos. Histórico preservado."
+  },
+  "verification": [
+    {
+      "title": "Workspace DEV, política e histórico da execução",
+      "mode": "ui",
+      "location": "node tools/orbit/ocl-dev.mjs",
+      "preconditions": [
+        "Node 22 com dependências do Forge e SQLite. Servidor descartável em loopback. O teste HTTP automatizado usa a mesma implementação."
+      ],
+      "steps": [
+        "Na raiz DEV, execute o comando e abra a URL de /workspace mostrada pelo terminal. Use o código efêmero local e entre em IA adaptativa.",
+        "Em Política efetiva, escolha somente Codex, seletor 1, teto de 600000 milionésimos, 12000 tokens e alternativa bloqueada. Salve e confira a rota.",
+        "Abra Comparar rotas. Confira perfil, versão, origem, janela, vigência de tarifa e IC de qualidade. Em Histórico, altere agente para Card e abra uma execução.",
+        "Em Aprendizado, confira o recibo, o parâmetro e a versão original. Restaure a configuração e verifique a nova versão. Encerre a sessão temporária com Ctrl+C."
+      ],
+      "expected": "Operações autenticadas refletem a decisão registrada e os custos medidos. Atualizações antigas ou sem papel autorizado são recusadas.",
+      "observed": "HTTP em loopback validou nove execuções, três versões, restauração, origem, autorização, seletor e teto. Observado 0,0300 USD e calculado 0,0220 USD em dados sintéticos. Sem envios para pontuar. Prova HTTP automatizada.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G22_EVIDENCE.json",
+      "criteria": [
+        "T29",
+        "T30"
+      ]
+    },
+    {
+      "title": "Falhas, aprovação, alteração de preço e regressão",
+      "mode": "fixture",
+      "location": "taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/epr.test.mjs tools/orbit/dmr.test.mjs tools/orbit/mpr.test.mjs tools/orbit/ocl.test.mjs tools/orbit/ocl-workspace.test.mjs",
+      "preconditions": [
+        "Ambiente DEV com Node 22, SQLite privado e conexões sintéticas."
+      ],
+      "steps": [
+        "Execute a suíte na raiz. Confira os grupos T29 e T30. Verifique que sete Cards deixam o prior intacto e que oito requerem autorização.",
+        "Confira a alteração de preço e a revogação. Compare Codex e Claude exclusivos e observe o bloqueio da nova versão até avaliação. Confira o caso de retorno após oito resultados posteriores."
+      ],
+      "expected": "O aprendizado altera apenas o parâmetro permitido e respeita gasto, amostra e origem. O histórico sobrevive à reversão.",
+      "observed": "40 testes aprovados. Verificada regressão de um para zero na proporção. A consulta manteve o contador de envios e a troca de versão perdeu elegibilidade.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G22_EVIDENCE.json",
+      "criteria": [
+        "T29",
+        "T30"
+      ]
+    },
+    {
+      "title": "Continuidade e vínculo independente",
+      "mode": "cli",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/epr-links.test.mjs tools/orbit/mpr-continuity.test.mjs",
+      "preconditions": [
+        "ORBIT_TEST_PG16_BIN aponta para o PostgreSQL 16 DEV isolado."
+      ],
+      "steps": [
+        "Executar com usuário comum. Conferir os dois casos de PostgreSQL descartável e o efeito confirmado antes de nova tentativa."
+      ],
+      "expected": "Preservar identidade e revisão na retomada.",
+      "observed": "Duas integrações passaram, incluindo leitura do comprovante do agente.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G22_EVIDENCE.json",
+      "criteria": [
+        "T29",
+        "T30"
+      ]
+    },
+    {
+      "title": "Limites da validação remota",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G22_RELATORIO.md",
+      "preconditions": [
+        "Dispensa do operador ativa até segunda ordem."
+      ],
+      "steps": [
+        "Ler fontes e limitações do contrato DEV. Verificar a dispensa de acesso externo e checagem pessoal.",
+        "Preservar a exigência de autorização do host e gates de promoção antes de qualquer uso operacional."
+      ],
+      "expected": "Manter integrações reais e etapas manuais sujeitas à decisão do operador.",
+      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G22_EVIDENCE.json",
+      "criteria": [
+        "T29",
+        "T30"
+      ]
+    }
+  ],
+  "release": null
+}

@@ -255,20 +255,19 @@ export function performanceRegistry({db,scope,principal,registry,authorize,verif
     return {source,from,to,by,scope:digest(scope),registrations:items.length,
       rows:by?attribute(items,by):summarize(items),fingerprint:digest(items.map(i=>i.revision))};
   }
-  function cohortFor(job,policyHash,row){
+  function cohortFor(job,policyHash,row,release=null){
     allowed('compare',{job});
     const work=project(job,policyHash);
     const population=candidateProfile(work,row);
     const asOf=timestamp(clock());
     const items=window({from:Math.max(0,asOf-policy.windowMs),to:asOf},population);
     const historical=items.filter(item=>item.run.work.execution!==job.executionId);
-    const report=cohortReport(historical,{population,minimum:policy.minimum,windowMs:policy.windowMs,asOf});
+    const report=cohortReport(historical,{population,minimum:policy.minimum,windowMs:policy.windowMs,asOf,release});
     return {...report,source,material:population.material,binding:population.model};
   }
-  function statistics(job,policyHash,row){
+  function authorizedStats(job,study,row){
     const abstain=reason=>({attempts:0,successes:null,retries:null,elapsedMs:null,registry:'epr-v1',reason});
     if(!policy.enabled||policy.maxDelta===0||!permit('learn',{job,policy:policy.version}))return abstain('disabled');
-    const study=cohortFor(job,policyHash,row);
     if(!study.sufficient)return {...abstain('small-sample'),sample:study.quality.samples,receipt:study.fingerprint};
     const distribution=study.quality;
     const confidence=distribution.samples/(distribution.samples+8);
@@ -282,5 +281,14 @@ export function performanceRegistry({db,scope,principal,registry,authorize,verif
       cohort:study.cohort,receipt:study.fingerprint,validFrom:study.asOf-policy.windowMs,asOf:study.asOf,
       interval95:distribution.interval95,confidenceScale:weight};
   }
-  return Object.freeze({ingest,read,attest,reconcile,report,cohortFor,statistics});
+  function statistics(job,policyHash,row){
+    if(!policy.enabled||!policy.maxDelta)return {attempts:0,successes:null,retries:null,elapsedMs:null,registry:'epr-v1',reason:'disabled'};
+    return authorizedStats(job,cohortFor(job,policyHash,row),row);
+  }
+  function calibration(job,policyHash,row){
+    const study=cohortFor(job,policyHash,row);
+    return {study,stats:authorizedStats(job,study,row)};
+  }
+  return Object.freeze({ingest,read,attest,reconcile,report,cohortFor,statistics,calibration,
+    source,scopeHash:digest(scope),principalHash:digest(principal)});
 }

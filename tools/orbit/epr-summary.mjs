@@ -106,7 +106,7 @@ export function attribute(items,dimension){
 // A trial is one distinct Card with a single binding. Retries within that
 // binding are one observation. Mixed handoffs remain visible for attribution
 // but cannot lend a verified success to an earlier, unsuccessful provider.
-export function cohortReport(items,{population,asOf,minimum,windowMs}){
+export function cohortReport(items,{population,asOf,minimum,windowMs,release=null}){
   const issues={};
   const miss=name=>{issues[name]=(issues[name]??0)+1;};
   const trials=new Map();
@@ -115,6 +115,7 @@ export function cohortReport(items,{population,asOf,minimum,windowMs}){
     const {attempts}=run;
     if(!attempts.length){miss('local');continue;}
     const first=attempts[0];
+    if(release&&first.learningVersion!==release){miss("other-release");continue;}
     if(first.family!==population.family){miss('different-work');continue;}
     if(run.ended>asOf||run.ended<=asOf-windowMs){miss('outside-window');continue;}
     if(attempts.some(item=>item.cohort!==first.cohort)){miss('mixed-routes');continue;}

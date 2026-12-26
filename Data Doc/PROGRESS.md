@@ -2844,3 +2844,9 @@ O operador reativou o modo contínuo no checkout. Permanecem dispensados os test
 O EPR lê o diário MPR e o histórico de preço DMR. O host valida a revisão do Card, o EVR, o agente e as evidências independentes. O relatório por execução, Card, agente, camada ou projeto distingue estimativa, cálculo, valor observado e quota. A seleção adaptativa tem autorização própria e começa desativada.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G21_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G21_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G21_EVIDENCE.json)
+
+## G22 · OCL e painel de IA adaptativa do Workspace
+
+O ciclo local usa decisões do MPR e fatos do EPR para recomendar pesos de qualidade. O painel do Workspace em DEV exibe as rotas, as evidências e as versões e permite aplicar ou desfazer mudanças com autorização. O motor exige aprovação antes de usar a proposta e suspende o efeito quando detecta piora.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G22_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G22_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G22_EVIDENCE.json)

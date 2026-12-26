@@ -148,7 +148,7 @@ export function observations(work,events,readDecision){
         total:nonNegative(active.start,at),clock:'mpr-host-ms'};
       ensure(timing.total!==null&&at>=observed.at&&observed.at>=bound.at&&bound.at>=active.start&&
         (!request||request.at>=bound.at&&observed.at>=request.at),'invalid-timeline');
-      attempts.push({...candidate,attempt:data.attempt,stage:trigger,usage,economic,timing,
+      attempts.push({...candidate,learningVersion:row.stats?.release??null,attempt:data.attempt,stage:trigger,usage,economic,timing,
         requestedModel:row.model,actualEffort:null,adapter:decision?.snapshot.profile?.origin??null,
         decision:link,profile:pin(row.profileHash),agentReceipt:bound.data.proof.agent?pin(bound.data.proof.agent):null,
         context:pin(row.contextHash),rateDigest:decision?.snapshot.table?digest(decision.snapshot.table):null,

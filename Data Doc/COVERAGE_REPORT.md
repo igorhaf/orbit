@@ -88418,3 +88418,9 @@ O operador reativou o modo contínuo no checkout. Permanecem dispensados os test
 T29 coberto em DEV no escopo EPR. Passaram 32 testes em série e dois testes com PostgreSQL 16 temporário. O console reproduziu nove execuções com oito Cards comparáveis e seis verificações positivas. G22 recebe o ensaio integral do ciclo adaptativo e a interface.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G21_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G21_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G21_EVIDENCE.json)
+
+## G22 · OCL e painel de IA adaptativa do Workspace
+
+T29 e T30 passaram no candidato DEV. A suíte serial aprovou 40 casos e a integração em PostgreSQL descartável aprovou mais dois. O teste HTTP exerceu a tela de IA adaptativa com nove execuções simuladas e três versões. A inspeção e o controle acrescentaram zero envios. A integração da sessão nativa ao painel em operação continua pendente de promoção.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G22_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G22_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G22_EVIDENCE.json)

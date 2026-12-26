@@ -153,6 +153,16 @@ export function providerRouter({scope,principal,registry,db,authorize,settings,r
     const current=registry.list(principal,slot.connection,request);
     const entry=current.models[0];
     if(!entry)return reject('not-listed');
+    row.catalogEvidence={
+      syncedAt:entry.syncedAt??null,source:entry.source,status:entry.lifecycle,access:entry.reason,
+      model:entry.snapshot??null,efforts:entry.efforts??[],revision:entry.review?.revision??null,
+      rateVersion:entry.table?.revision??null,currency:entry.table?.currency??null,
+      units:(entry.table?.lines??[]).map(({type,per,unit,amount})=>({type,per,unit,amount})),
+      validUntil:entry.validUntil,profileExpires:entry.profile?.expiresAt??null,
+      capability:entry.capabilities?.effort??'unknown',window:entry.window,
+      reviewSource:entry.review?.source??null,rateSource:entry.table?.source??null,
+      rateFrom:entry.table?.effectiveAt??null,rateUntil:entry.table?.expires??null
+    };
     const reason=admission({scope,slot,job,policy,entry,request,now:clock()});
     if(reason)return reject(reason);
     if(entry.snapshot!=null&&slot.snapshot!=null&&slot.snapshot!==entry.snapshot)return reject('snapshot-changed');
@@ -174,6 +184,7 @@ export function providerRouter({scope,principal,registry,db,authorize,settings,r
     row.stats=performance?performance.statistics(job,policy.hash,row):ledger.stats(bindingHash);
     row.reason=hardLimits(row,spent,policy);
     if(row.reason)return {row};
+    if(row.stats.hold)return reject(row.stats.hold);
     if(row.expires<=clock()+row.timeoutMs)return reject('expiry-before-deadline');
     if(policy.validationTokens===0||policy.validationMs===0)return reject('validation-not-reserved');
     const check=ledger.check(row);
