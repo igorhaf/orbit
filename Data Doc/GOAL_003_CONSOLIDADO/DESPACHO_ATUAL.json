@@ -1,19 +1,19 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "G17",
-  "title": "Agentes, instâncias, memória e ARP",
-  "file": "goals/GOAL_003_17_agentes_instancias_memoria_e_arp.md",
+  "goal": "G18",
+  "title": "ACM, conectores Codex/Claude e PDP",
+  "file": "goals/GOAL_003_18_acm_conectores_codex_claude_e_pdp.md",
   "model": "GPT-6.2 Sol",
   "model_id": "gpt-6.2-sol",
-  "effort": "Medium",
+  "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "7303f94b24c1c4c2ce121ed42602ff319a628fbfc3aa1345b10cb473be37cc1b",
+  "contract_sha256": "59368d4829c414a06f0a1e895728f0561ffc6e21626926c4d43f6189fd159130",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "8cbd8240de847816e5c768d220781c9dbec55052b08bc475874c133328cecfa3",
+  "checkpoint_set_sha256": "32fd5709bf8495bde8c4fb2efae60ecf53a72c432562ee9946c24d05844000bc",
   "checkpoint_before": null,
-  "completed_goal": "G16",
+  "completed_goal": "G17",
   "resume_instruction": "Selecione o modelo/versão/esforço indicados e despause ou envie continuar. O operador atesta a seleção se não houver metadados confiáveis.",
   "escalated": false,
-  "ticket": "e18e7fd968bb50bb96579e827d6e761296d49ed4a1d98555310b973d4566c471"
+  "ticket": "76ce6c12f383f972c847bf7d5fdbadaee512633ec50c0ac323a24dd763007228"
 }

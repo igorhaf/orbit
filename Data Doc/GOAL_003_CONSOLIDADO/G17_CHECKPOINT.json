@@ -1,0 +1,115 @@
+{
+  "goal": "G17",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "Medium",
+  "speed": "Standard",
+  "revision": "goal003-consolidado-1",
+  "contract_sha256": "7303f94b24c1c4c2ce121ed42602ff319a628fbfc3aa1345b10cb473be37cc1b",
+  "status": "validado",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "4afe970890a53c08bc2651900741803a80079b05",
+      "environment": "DEV isolado"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G17_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "T20",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Instância única, dois modelos, duas tentativas e configuração anterior preservada. A desativação bloqueou o contexto e o recibo histórico continuou acessível. A revogação zerou a memória elegível.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G17_EVIDENCE.json"
+    },
+    {
+      "id": "T21",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "A resolução inicial foi determinística e a retomada conservou a atribuição. O colaborador elegível foi registrado na tentativa seguinte e o candidato restrito foi recusado.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G17_EVIDENCE.json"
+    }
+  ],
+  "files": [
+    "tools/orbit/agent-continuity.mjs",
+    "tools/orbit/agent-continuity.sql",
+    "tools/orbit/agent-continuity.test.mjs",
+    "tools/orbit/operational-memory-postgres.mjs",
+    "docs/acceleration/ucs.md",
+    "Data Doc/PROGRESS.md",
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_RELATORIO.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G17_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json"
+  ],
+  "blockers": [],
+  "next": "G18",
+  "input_fingerprint": "f606153c3c0725776abb698a2ac53be311a129df49f21d4dce68168cfe75dd5d",
+  "reused_from": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json"
+  ],
+  "verification": [
+    {
+      "mode": "cli",
+      "title": "T20 · Trocar modelo e retomar a instância",
+      "location": "node --test tools/orbit/agent-continuity.test.mjs",
+      "preconditions": [
+        "Na raiz de um checkout DEV com Git, Node 22 e dependências locais do Forge.",
+        "ORBIT_TEST_PG16_BIN aponta para o diretório com PostgreSQL 16 de ensaio. O comando usa banco e Git descartáveis."
+      ],
+      "steps": [
+        "Executar da raiz. Conferir instances=1, attempts=2, modelChanged e priorConfigurationIntact no diagnóstico.",
+        "Executar node --import ./forge/app/node_modules/tsx/dist/loader.mjs tools/orbit/operational-memory-postgres.mjs e conferir authorizedHistorySelected=2 e verifiedMembershipRevocation.",
+        "No Workspace, em DEV autorizado, abrir Plugins e Agentes operacionais para conferir a configuração existente. O recibo de retomada é verificado pela CLI desta etapa."
+      ],
+      "expected": "A identidade e a definição persistem. O recibo anterior conserva a configuração e a memória só é acessada dentro do escopo atual.",
+      "observed": "Instância única, dois modelos, duas tentativas e configuração anterior preservada. A desativação bloqueou o contexto e o recibo histórico continuou acessível. A revogação zerou a memória elegível.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G17_EVIDENCE.json",
+      "criteria": [
+        "T20"
+      ]
+    },
+    {
+      "mode": "cli",
+      "title": "T21 · Resolver agente e colaborador pela política do quadro",
+      "location": "node --test tools/orbit/agent-continuity.test.mjs",
+      "preconditions": [
+        "Na raiz de um checkout DEV com Git, Node 22 e dependências locais do Forge.",
+        "ORBIT_TEST_PG16_BIN aponta para o diretório com PostgreSQL 16 de ensaio. O comando usa banco e Git descartáveis."
+      ],
+      "steps": [
+        "Executar o mesmo ensaio e comparar initialStrategy e recoveryStrategy no diagnóstico.",
+        "Conferir o agente principal builder e o colaborador reviewer. As asserções recusam o agente restrito, a troca de configuração da tentativa e o acesso de outro ator."
+      ],
+      "expected": "A resolução segue a ordem configurada. O agente principal fica fixado à revisão e o colaborador passa pela autorização após o handoff.",
+      "observed": "A resolução inicial foi determinística e a retomada conservou a atribuição. O colaborador elegível foi registrado na tentativa seguinte e o candidato restrito foi recusado.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G17_EVIDENCE.json",
+      "criteria": [
+        "T21"
+      ]
+    }
+  ],
+  "branch_release": {
+    "branch": "feature/G17",
+    "base": "4afe970890a53c08bc2651900741803a80079b05",
+    "release": null,
+    "note": "Candidato DEV. O commit do checkpoint identifica a publicação."
+  }
+}

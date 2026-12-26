@@ -2795,3 +2795,8 @@ T02 passou com API Gastro e PostgreSQL 16 isolados. As provas de ativação, res
 ## G16 · Handoff e aceite por evidências
 
 T27 e T36 passaram em DEV. O handoff conservou um único efeito externo de ensaio. A conclusão vinculou as três classes de prova ao candidato e confirmou a baseline sucessora. A demanda seguinte reutilizou uma referência autorizada. [Relatório](GOAL_003_CONSOLIDADO/G16_RELATORIO.md) · [Checkpoint](GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json).
+
+
+## G17 · Continuidade de agentes e ARP
+
+T20 e T21 passaram em DEV. A mudança de modelo preservou uma única instância e os recibos anteriores. O ARP conservou a atribuição principal e aplicou a política ao colaborador. A prova de memória confirmou revogação em PostgreSQL descartável. [Relatório](GOAL_003_CONSOLIDADO/G17_RELATORIO.md) · [Checkpoint](GOAL_003_CONSOLIDADO/G17_CHECKPOINT.json).

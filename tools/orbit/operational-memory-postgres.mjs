@@ -1,8 +1,6 @@
-import {createRequire} from 'node:module';
-import {execFileSync} from 'node:child_process';
-import {mkdtemp,rm,readFile} from 'node:fs/promises';
+import {readFile} from 'node:fs/promises';
+import {isolatedPostgres} from './pg16-fixture.mjs';
 import {join} from 'node:path';
-import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {randomUUID} from 'node:crypto';
 import assert from 'node:assert/strict';
@@ -10,15 +8,9 @@ import {retrieveOperationalMemory,newOperationalMemorySelection} from '../../for
 import {createContextManifest,hashContextText} from '../../forge/app/apps/api/src/execution/context-manifest.ts';
 import {operationalMemoryEventsSql} from '../../forge/app/apps/api/src/product-observability-contract.ts';
 const root=fileURLToPath(new URL('../../',import.meta.url));
-const req=createRequire(join(root,'forge/app/package.json')),{Pool}=req('pg');
-const pgBin=execFileSync('pg_config',['--bindir'],{encoding:'utf8'}).trim();
-const path=await mkdtemp(join(tmpdir(),'orbit-memory-')),data=join(path,'db'),port=55449;
-const run=(name,args)=>execFileSync(join(pgBin,name),args,{stdio:'pipe',timeout:30000});
-let started=false,pool;
+const cleanup=[];
 try{
- run('initdb',['-D',data,'-A','trust','--no-locale','-E','UTF8']);
- run('pg_ctl',['-D',data,'-l',join(path,'log'),'-o',`-k ${path} -p ${port} -c listen_addresses='' -c unix_socket_permissions=0700`,'-w','start']);started=true;
- pool=new Pool({host:path,port,database:'postgres',max:1});
+ const pool=await isolatedPostgres({after:callback=>cleanup.unshift(callback)});
  const db={query:async(sql,params)=> (await pool.query(sql,params)).rows};
  await pool.query(`CREATE TABLE cards(id uuid PRIMARY KEY,list_id uuid,archived_at timestamptz); CREATE TABLE lists(id uuid PRIMARY KEY,board_id uuid,archived_at timestamptz); CREATE TABLE boards(id uuid PRIMARY KEY,workspace_id uuid,closed_at timestamptz); CREATE TABLE authorized_board_members(board_id uuid,user_id uuid); CREATE TABLE vault_items(card_id uuid); CREATE TABLE card_runs(id uuid,card_id uuid,user_id uuid,project_id uuid,status text,finished_at timestamptz,card_revision int,input jsonb,agent text); CREATE TABLE card_ai_runs(id uuid,card_id uuid,user_id uuid,project_id uuid,status text,finished_at timestamptz,card_revision int,model text);`);
  await pool.query(await readFile(join(root,'packages/orbit-core/sql/migrations/160_context_manifests.sql'),'utf8'));
@@ -41,4 +33,4 @@ try{
  assert.equal(events.length,1);assert.ok(Object.values(events[0]).includes('history_included'));
  await pool.query('DELETE FROM authorized_board_members');assert.equal((await retrieveOperationalMemory(db,scope,selection)).metadata.selectedCount,0);
  console.log(JSON.stringify({engine:(await db.query('SHOW server_version'))[0].server_version,isolated:true,fixtureRuns:10,authorizedHistorySelected:2,excludedForeignOrIneligible:7,verifiedMembershipRevocation:true,observedEvent:'history_included',noExternalCalls:true,ok:true}));
-}finally{if(pool)await pool.end();if(started)run('pg_ctl',['-D',data,'-w','stop','-m','fast']);await rm(path,{recursive:true,force:true});}
+}finally{for(const close of cleanup)await close();}

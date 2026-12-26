@@ -1,0 +1,111 @@
+{
+  "goal": "G17",
+  "baseline": "4afe970890a53c08bc2651900741803a80079b05",
+  "inputs": {
+    "tools/orbit/agent-continuity.mjs": "969490aa79c6ead4517979b95dc6fc385963958443c2c5a21e2d78b44d14753c",
+    "tools/orbit/agent-continuity.sql": "318f39ef0efdf44074795840776b11ff370704c72b7c7d3953635cf11536f365",
+    "tools/orbit/agent-continuity.test.mjs": "33d34923bb4867647028f98569f3bcc7538972ee52b357d92056bf8e1c992d71",
+    "tools/orbit/operational-memory-postgres.mjs": "7b441172bd83e7428a0bfee5f79d571062f85e9aa764570f591c5d7beb1eed99",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json": "c006a164b9f533e1573adaa798a2986043e38b01ad37a631c07c9368c6428921",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json": "50250792e301f2de2c2466e31232bd4164850ab44f6d374024e4cfc39bc7a113",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json": "639d1fc34dd7b51cb27cd67f54381510d368d2268914dc3020c56520898f82bc",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
+    "goals/GOAL_003_17_agentes_instancias_memoria_e_arp.md": "7303f94b24c1c4c2ce121ed42602ff319a628fbfc3aa1345b10cb473be37cc1b",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "GOAL_003_PRINCIPAL.md": "fd6ac19c676c4971bc57d3cc77be55bf7b2a3ffc705223934b48ee81725aa436",
+    "AGENTS.md": "535c2cfced3d87a42f6ad45cb932809de876f0f1befc01e1951a8392039f1bcd"
+  },
+  "input_fingerprint": "f606153c3c0725776abb698a2ac53be311a129df49f21d4dce68168cfe75dd5d",
+  "impact": "5b650896646d65f93effeee88c35626a676a2f5e8767aec8aee73619134bc730",
+  "checks": [
+    {
+      "command": "node --test tools/orbit/agent-continuity.test.mjs",
+      "result": {
+        "instances": 1,
+        "attempts": 2,
+        "principal": "builder",
+        "collaborator": "reviewer",
+        "initialStrategy": "deterministic",
+        "recoveryStrategy": "pinned",
+        "modelChanged": true,
+        "priorConfigurationIntact": true,
+        "knowledgePins": 1,
+        "foreignActorDenied": true
+      },
+      "measurement": "wall=1.77 rss_kb=113792",
+      "sha256": "1d9a02db00ccf53559ccb81df781c92848be56d5f67e416c39e1349a9e670eae"
+    },
+    {
+      "command": "node --import ./forge/app/node_modules/tsx/dist/loader.mjs tools/orbit/operational-memory-postgres.mjs",
+      "result": {
+        "engine": "16.2 (Ubuntu 16.2-1ubuntu4)",
+        "isolated": true,
+        "fixtureRuns": 10,
+        "authorizedHistorySelected": 2,
+        "excludedForeignOrIneligible": 7,
+        "verifiedMembershipRevocation": true,
+        "observedEvent": "history_included",
+        "noExternalCalls": true,
+        "ok": true
+      },
+      "measurement": "wall=1.51 rss_kb=139996",
+      "sha256": "a9b8f6348f03a053a3f00a68f96c172b3abf0f0179d94ebccacabbe89b577a6c"
+    },
+    {
+      "command": "TSX_TSCONFIG_PATH=forge/app/apps/api/tsconfig.json node --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 forge/app/apps/api/src/execution/{agent-resolution,operational-memory}.spec.ts forge/app/apps/api/src/plugins/{prompts/operational-agents,ai/agent-suggestion}.spec.ts",
+      "passed": 18,
+      "failed": 0,
+      "measurement": "wall=3.25 rss_kb=132936",
+      "sha256": "75fc022d8e75e7e49b30cf18d2c07f0e30831c6ca5c0895854073850400b7182"
+    }
+  ],
+  "verification": [
+    {
+      "mode": "cli",
+      "title": "T20 · Trocar modelo e retomar a instância",
+      "location": "node --test tools/orbit/agent-continuity.test.mjs",
+      "preconditions": [
+        "Na raiz de um checkout DEV com Git, Node 22 e dependências locais do Forge.",
+        "ORBIT_TEST_PG16_BIN aponta para o diretório com PostgreSQL 16 de ensaio. O comando usa banco e Git descartáveis."
+      ],
+      "steps": [
+        "Executar da raiz. Conferir instances=1, attempts=2, modelChanged e priorConfigurationIntact no diagnóstico.",
+        "Executar node --import ./forge/app/node_modules/tsx/dist/loader.mjs tools/orbit/operational-memory-postgres.mjs e conferir authorizedHistorySelected=2 e verifiedMembershipRevocation.",
+        "No Workspace, em DEV autorizado, abrir Plugins e Agentes operacionais para conferir a configuração existente. O recibo de retomada é verificado pela CLI desta etapa."
+      ],
+      "expected": "A identidade e a definição persistem. O recibo anterior conserva a configuração e a memória só é acessada dentro do escopo atual.",
+      "observed": "Instância única, dois modelos, duas tentativas e configuração anterior preservada. A desativação bloqueou o contexto e o recibo histórico continuou acessível. A revogação zerou a memória elegível.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G17_EVIDENCE.json",
+      "criteria": [
+        "T20"
+      ]
+    },
+    {
+      "mode": "cli",
+      "title": "T21 · Resolver agente e colaborador pela política do quadro",
+      "location": "node --test tools/orbit/agent-continuity.test.mjs",
+      "preconditions": [
+        "Na raiz de um checkout DEV com Git, Node 22 e dependências locais do Forge.",
+        "ORBIT_TEST_PG16_BIN aponta para o diretório com PostgreSQL 16 de ensaio. O comando usa banco e Git descartáveis."
+      ],
+      "steps": [
+        "Executar o mesmo ensaio e comparar initialStrategy e recoveryStrategy no diagnóstico.",
+        "Conferir o agente principal builder e o colaborador reviewer. As asserções recusam o agente restrito, a troca de configuração da tentativa e o acesso de outro ator."
+      ],
+      "expected": "A resolução segue a ordem configurada. O agente principal fica fixado à revisão e o colaborador passa pela autorização após o handoff.",
+      "observed": "A resolução inicial foi determinística e a retomada conservou a atribuição. O colaborador elegível foi registrado na tentativa seguinte e o candidato restrito foi recusado.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G17_EVIDENCE.json",
+      "criteria": [
+        "T21"
+      ]
+    }
+  ],
+  "limits": [
+    "A continuidade foi exercitada com ARP e armazenamento reais, provedores de fixture e handoff G16. A administração visual e a sequência operacional no console são cobertas por G26 e G29.",
+    "O adaptador liga os recibos ao host. A memória operacional usa a autorização atual e permanece no port existente. O port UCS recupera conhecimento aprovado. A publicação de propostas de conhecimento segue o fluxo G23.",
+    "P06/R10 permanece parcial. A configuração de modelo do executor do Goal continuou a seleção manual."
+  ]
+}
