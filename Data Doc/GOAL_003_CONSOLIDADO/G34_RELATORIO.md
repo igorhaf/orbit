@@ -1,3 +1,22 @@
+# G34 · Revisão transversal de b18e1ca5
+
+**Parcial.** 30 critérios conciliados com os responsáveis de G33. Dos 101 arquivos anteriores, 93 preservaram os hashes e oito mudaram. G33 segue parcial em R10, R21 e R24. A revisão comparou os hashes de d32d5867 e incorporou 13 referências adicionais, totalizando 114 entradas. A árvore dos produtos e pacotes coincide com a revisão anterior. As mudanças do verificador, da consolidação e da fixture de telemetria preservam os limites de execução local. A revisão encontrou informações vencidas no recibo de G34 sobre o catálogo e a projeção de G06. Atualizei ambas.
+
+## Evidências e limites
+
+- **Gate e fronteiras Forge/Core.** O Gate recusou a prova de outra base com a mesma árvore, a alteração do conteúdo preparado e a importação ambígua. As três dependências indiretas de conhecimento têm quatro fontes vigentes. Os hashes conferem com as revisões de P15 e com a árvore do candidato. O ensaio do Gate passou em cinco casos. O plano original de seis arquivos, recalculado em b18e1ca5, lista dez verificações e dez registros vigentes. Os alertas por dependência abrangem os catálogos dev e prod nas revisões 123 e 128 e a conciliação do motor de prompts dev na revisão 75. As fontes correspondem às entradas de entrega, Git e composição das APIs. A política mantém a exigência de conciliação global para promover.
+- **Identidade e sigilo.** A projeção pública coincide com a de G33 e a revisão de P15. O teste do console passou em um caso com isolamento de escopo, supressão de anotações, expiração e recusa de exportação. O recebimento de contexto em P03 conserva os limites de atribuição do recibo original. O ensaio PostgreSQL de G33 verificou a identidade anterior à migração e o filtro de Cards.
+- **Recuperação e entrega.** Permanecem as provas de falha parcial e repetição de P10, P11, P13 e G09, de seleção de agentes e restrições de fallback e da composição de dois repositórios alterados com um preservado. Conferir os limites por ID em checks e groups. Os quatro locks conferem. As versões locais verificadas foram Node 24.20.0, npm 11.19.0 e PostgreSQL 16.2.
+- **Pendências.** P06 exige origem verificável para a conciliação histórica. P15 resolveu as 27 revisões de conhecimento. A telemetria nativa do Workspace continua indisponível na janela de G33. P16 mantém cinco seções parciais. R22 cobre 22 passos determinísticos e a avaliação assistida segue parcial. Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.
+
+## Reprodução
+
+Rodar `python3 -B scripts/regression_matrix.py --check` e seguir o [roteiro](G34_COMO_TESTAR.md). Conferir no [recibo](G34_EVIDENCE.json) a seção reviewUpdate.impact para esta revisão. O campo impact da raiz documenta a rodada histórica. O digest depende da revisão Git. Para repetir o mesmo plano, usar a base b18e1ca5 indicada no [checkpoint](G34_CHECKPOINT.json) e o comando impact.command. Comparar os hashes de dependencySources e os cinco consumidores no teste de Gate. A publicação desta revisão pode ser localizada com `git log -1 -- "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json"`.
+
+## Histórico até d32d5867
+
+As referências ao vencimento de registros nas rodadas abaixo descrevem o estado anterior à conciliação de P15.
+
 # G34 · Revisão dos riscos de integração após G33
 
 ## G34 · Revisão dos 30 critérios depois da conciliação de P14 a P16

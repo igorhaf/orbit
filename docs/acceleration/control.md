@@ -189,3 +189,7 @@ Os 30 critérios de G34 foram conciliados com a rodada G33 atual. Todas as 91 en
 ## GOAL 003 · G33 após P15 e P16 · 1d9bf904
 
 Conferir no commit do checkpoint com `python3 -B scripts/regression_matrix.py --check`. Uma divergência exige revisão das entradas afetadas. G33 parcial com 108 de 111 critérios aceitos. R10 exige conciliação histórica, R21 depende de telemetria nativa do Workspace e R24 depende da cobertura global. Ver Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md e G33_EVIDENCE.json em deltaReview.
+
+## GOAL 003 · G34 sobre b18e1ca5
+
+Cinco testes do Gate passaram, incluindo a rejeição de uma prova de outra revisão com árvore idêntica. O plano de seis arquivos encontrou dez registros atuais e três alertas por dependência, com quatro fontes conferidas. Ver Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md e reviewUpdate em G34_EVIDENCE.json.
