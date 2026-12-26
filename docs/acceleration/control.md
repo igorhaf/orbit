@@ -128,3 +128,7 @@ Ligue o callback do OCL à operação `invalidate` com o resolvedor autorizado d
 ## G24 · Jornada de feature com vários Cards em um Goal
 
 Para rever uma jornada em DEV, defina ORBIT_TEST_PG16_BIN com os binários PostgreSQL 16 e rode `node tools/orbit/feature-workspace.mjs`. Acesse o endereço local /workspace e use o código da sessão. Em /workspace/quadros/jornadas selecione A como principal e A, B, C e D como membros. Confira o grafo e os critérios, aprove o escopo, execute C, A, B e D e consulte o histórico. Ctrl+C descarta a base e o Git do ensaio. G25 recebe o identificador e a versão do Goal, a árvore e as provas.
+
+## G25 · Branch e release rastreável por jornada
+
+Para abrir a entrega de quatro Cards no Workspace DEV, defina ORBIT_TEST_PG16_BIN e execute `node tools/orbit/feature-release-laboratory.mjs` na raiz. Acesse /workspace pelo endereço local fornecido e use o código do terminal. Solicite a prévia da seleção inicial. Em Entrega da jornada confira branch, dois pares de commits, versão e promoção simulada. Ctrl+C encerra o host e descarta os repositórios de ensaio. Para operação por API em DEV use o supervisor de `tools/orbit/feature-release.mjs` com fontes autorizadas e a jornada de G24.

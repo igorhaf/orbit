@@ -2862,3 +2862,9 @@ Até segunda ordem o operador dispensou a homologação em provedores reais e as
 Um Goal de feature reúne os Cards selecionados, preserva o principal e vincula as revisões dos critérios ao projeto. A prévia no quadro permite aprovar escopo e alterações antes da execução em série. Os recibos guardam as tentativas, inclusive a falha em B e a retomada até D.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G24_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G24_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G24_EVIDENCE.json)
+
+## G25 · Branch e release rastreável por jornada
+
+A jornada de G24 recebeu uma branch DEV compartilhada entre repositórios com alteração de código. O manifesto identifica o Goal, as revisões dos Cards, a baseline, os EVRs e cada commit candidato. Em DEV, a API e a web usaram a mesma branch e o catálogo reaproveitou a versão. A simulação de promoção ficou vinculada ao hash aprovado e o rollback referenciou a composição anterior.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G25_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G25_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G25_EVIDENCE.json)

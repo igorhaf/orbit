@@ -77,12 +77,13 @@ async function detail(service,view,token){
 }
 
 // The ephemeral host binds a single authenticated reviewer to its own DEV database.
-export async function featurePreview(){
+export async function featurePreview({mountRelease}={}){
   const cleanup=[];
   const close=async()=>{for(const fn of cleanup.splice(0).reverse())await fn();};
   try{
     const lab=await featureLaboratory({after:fn=>cleanup.push(fn)});
     const {selection,service}=lab;
+    const release=mountRelease?await mountRelease({after:fn=>cleanup.push(fn)},lab):null;
     const random=()=>randomBytes(32).toString('hex');
     const access=random(),token=random();
     let cookie;
@@ -136,6 +137,16 @@ export async function featurePreview(){
             plan=await service.preview(input);
           }
           details=await detail(service,plan,token);
+          if(release&&plan.goal&&plan.goal===release.goal&&plan.version===release.version){
+            const current=await release.status();
+            const parts=current.commits.map(item=>'<li>'+escape(item.repository)+'<code>'+escape(item.base)+
+              ' → '+escape(item.commit)+'</code></li>');
+            details+='<section><h2>Entrega da jornada</h2><small>Branch DEV</small><code>'+escape(current.branch)+
+              '</code><ol>'+parts.join('')+'</ol><small>Versão candidata</small><code>'+escape(current.tag)+
+              '</code><small>Manifesto integrado</small><code>'+escape(current.candidate)+'</code><p>Promoção · '+
+              escape(current.promotion==='simulated'?'Simulada em DEV':current.promotion==='blocked'?'Bloqueada':
+                'Aguardando homologação')+'</p></section>';
+          }
         }
         return reply(200,layout(selectionForm(cards,input,token)+details));
       }catch(error){

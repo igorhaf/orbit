@@ -88436,3 +88436,9 @@ Até segunda ordem o operador dispensou a homologação em provedores reais e as
 N10 a N14 passaram em DEV com PostgreSQL 16, Git temporário, HTTP autenticado e executor determinístico. Nove testes passaram. A alteração em A preservou a evidência de C e invalidou A, B e D. O quadro isolado reproduziu 42P01 com a projeção de identidade antecipada e recuperou o mesmo Card após 347. A correção do ambiente Workspace instalado permanece pendente.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G24_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G24_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G24_EVIDENCE.json)
+
+## G25 · Branch e release rastreável por jornada
+
+N15 a N18 passaram em Git temporário e PostgreSQL privado. Foram 9 testes da jornada de release e 22 de regressão de contexto, IG, GRG e CONTROL. A prévia HTTP autenticada exibiu branch, duas bases, commits, tag, manifesto e simulação. O diagnóstico só registrou as versões existentes. A homologação operacional e a promoção continuam pendentes.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G25_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G25_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G25_EVIDENCE.json)
