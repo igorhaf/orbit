@@ -88371,3 +88371,10 @@ Até segunda ordem o operador dispensou a homologação em provedores reais e as
 ## G33 · Regressão integrada por delta
 
 A matriz cobre 111 IDs, com 107 aceites no escopo registrado e quatro bloqueios de origem. R10, R20, R21 e R24 dependem de P06, P14, P15 e P16. As execuções de provedores e telas dispensadas ficam discriminadas no relatório. [Relatório](GOAL_003_CONSOLIDADO/G33_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G33_COMO_TESTAR.md) · [Matriz e recibos](GOAL_003_CONSOLIDADO/G33_EVIDENCE.json)
+
+
+## G34 · Revisão dos riscos de integração após G33
+
+O manifesto conserva G34 parcial enquanto G33 aguarda R10, R20, R21 e R24. Os 30 critérios próprios têm prova no escopo declarado.
+
+G34 rastreou as 30 decisões a 24 responsáveis e revisou as entradas alteradas, os quatro runtimes e as provas de recuperação. As dez verificações críticas adicionais passaram em série. R22 cobre o inventário, com a divergência de catálogo em R21 ainda aberta. [Revisão](GOAL_003_CONSOLIDADO/G34_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G34_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G34_EVIDENCE.json)

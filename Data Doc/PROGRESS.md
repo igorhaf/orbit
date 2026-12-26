@@ -2797,3 +2797,10 @@ Até segunda ordem o operador dispensou a homologação em provedores reais e as
 ## G33 · Regressão integrada por delta
 
 G33 parcial. Quatro ambientes DEV descartáveis passaram nas oito inicializações de banco, typecheck, lint e build. A regressão inicial encontrou falhas no Bridge e na numeração de Cards com prefixo. O delta também cobriu o comportamento dos produtos sem identidades do Workspace. [Relatório](GOAL_003_CONSOLIDADO/G33_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G33_COMO_TESTAR.md) · [Matriz e recibos](GOAL_003_CONSOLIDADO/G33_EVIDENCE.json)
+
+
+## G34 · Revisão dos riscos de integração após G33
+
+O manifesto conserva G34 parcial enquanto G33 aguarda R10, R20, R21 e R24. Os 30 critérios próprios têm prova no escopo declarado.
+
+Os 30 critérios de G34 foram aceitos no escopo registrado. A reavaliação local cobriu as seis pendências da primeira revisão. A decisão não promove produtos. [Revisão](GOAL_003_CONSOLIDADO/G34_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G34_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G34_EVIDENCE.json)

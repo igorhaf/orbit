@@ -168,3 +168,10 @@ Para reproduzir a autoria, use o roteiro de G32 em Data Doc/GOAL_003_CONSOLIDADO
 ## G33 · Regressão integrada por delta
 
 Para revalidar G33, reproduza a matriz com `python3 -B scripts/regression_matrix.py`. Use npm nativo, PostgreSQL 16 e checkouts DEV descartáveis com projeções versionadas, um runtime por vez. `node tools/orbit/cli.mjs regression --run --runtime dev` gera o recibo unitário e integrado do Forge. O gate de catálogo aceita somente as declarações de rotas e parâmetros de Next geradas em apps/web/next-env.d.ts. A suíte de API unitária remove os overrides de Card para respeitar o fallback do Bridge. A integração conserva os bloqueios de host. Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.
+
+
+## G34 · Revisão dos riscos de integração após G33
+
+O manifesto conserva G34 parcial enquanto G33 aguarda R10, R20, R21 e R24. Os 30 critérios próprios têm prova no escopo declarado.
+
+Na revisão de G34, confirmar o plano de impacto do candidato e os checks que o consomem antes de repetir suítes. Rever a distribuição e as negações com o comando focal do roteiro G34. Levar as fontes vencidas à reconciliação em P15. A elegibilidade depende dos critérios de cada etapa. Relatório de revisão em Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md.

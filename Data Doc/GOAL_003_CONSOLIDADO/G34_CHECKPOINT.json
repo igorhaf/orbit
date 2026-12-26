@@ -1,525 +1,630 @@
 {
   "goal": "G34",
-  "model": "GPT-6.3 Astra",
-  "model_id": "gpt-6.3-astra",
-  "effort": "Medium",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "High",
   "speed": "Standard",
-  "revision": "goal003-consolidado-1",
   "contract_sha256": "96a799ed668cd87d2d0e628a642108b3ffaed6059fc1d2ab7bb7e6f9c3cc66c2",
+  "escalation_approved": true,
+  "escalation_reason": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
   "status": "parcial",
+  "revision": "goal003-consolidado-1",
   "baseline": [
     {
       "repository": "orbit",
-      "commit": "518473bc11643a85a1e9bbf6e93067cfc0470c92",
-      "environment": "main"
+      "commit": "8482d67b407b6f6171273eb63ec40e92c578b4c1",
+      "environment": "feature/G34, laboratório serial isolado"
     }
   ],
   "report": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md",
   "evidence": [
     "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G34_CHECKPOINT.json"
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_CHECKPOINT.json",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_CHECKPOINT.json",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_CHECKPOINT.json",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P10_CHECKPOINT.json",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_CHECKPOINT.json",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G25_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G25_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G26_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G26_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G30_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G30_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G32_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json"
   ],
   "tests": [
+    {
+      "id": "T05",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Os recibos G12, G16 e G25 vinculam a composição aos consumidores, dois repositórios alterados, um preservado, tags e manifesto. A jornada DEV recuperada em versão limpa cobriu aprovação e revogação. O contador de inferência é da decisão síncrona do Gate (G12). A decisão rejeita versão ou aprovação divergentes e a simulação acompanhou o mesmo candidato até a próxima baseline.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "G12"
+      ]
+    },
+    {
+      "id": "T15",
+      "status": "pass",
+      "type": "real",
+      "reason": "G09 e tooling confirmaram replay do PostgreSQL, Git e OKE após rollback, tags divergentes, perda de confirmação e morte de processo após commit. Uma revisão e uma tag sobreviveram à repetição. R19 é uma recuperação independente, com journal de migração, bloqueio de concorrência e revalidação de hashes após 503.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "G09"
+      ]
+    },
+    {
+      "id": "T27",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "G16, G18, G20 e G26 contribuíram com retomada com efeito único, restrições de contexto e recusa anterior ao envio. O lote atual confirmou a recusa a outro fornecedor, a outra conta e ao agente inelegível. A escolha por regra e a revisão de acesso preservaram a versão e o limite.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "G16",
+        "G20"
+      ]
+    },
+    {
+      "id": "T28",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "G16, G18, G20 e G26 contribuíram com retomada com efeito único, restrições de contexto e recusa anterior ao envio. O lote atual confirmou a recusa a outro fornecedor, a outra conta e ao agente inelegível. A escolha por regra e a revisão de acesso preservaram a versão e o limite.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "G18",
+        "G20"
+      ]
+    },
+    {
+      "id": "T35",
+      "status": "pass",
+      "type": "real",
+      "reason": "G06 e G33 cobrem o isolamento SQL e a recusa de ferramentas fora da permissão. G30 e G32 revalidaram versão, histórico e autorização por Card. G24 e o delta de integração comprovaram recusa de ciclos, fronteiras e revisões vencidas. A falha em um requisito obrigatório preservou a execução incompleta e o progresso dos demais Cards.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "G06"
+      ]
+    },
+    {
+      "id": "T36",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Os recibos G12, G16 e G25 vinculam a composição aos consumidores, dois repositórios alterados, um preservado, tags e manifesto. A jornada DEV recuperada em versão limpa cobriu aprovação e revogação. O contador de inferência é da decisão síncrona do Gate (G12). A decisão rejeita versão ou aprovação divergentes e a simulação acompanhou o mesmo candidato até a próxima baseline.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "G16"
+      ]
+    },
+    {
+      "id": "T37",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "A regressão isolada registrou oito bancos migrados, API, integração, lint, tipagem, web e os quatro builds. A reversão do override do Bridge resolveu as sete negativas inesperadas. Asserções do prefixo de Card e dos produtos sem identidade passaram em quatro séries de 5/5. A nova passagem de Core aceita somente as declarações de rotas e parâmetros do Next geradas no arquivo de ambiente.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "G33"
+      ]
+    },
+    {
+      "id": "T40",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Os recibos G12, G16 e G25 vinculam a composição aos consumidores, dois repositórios alterados, um preservado, tags e manifesto. A jornada DEV recuperada em versão limpa cobriu aprovação e revogação. O contador de inferência é da decisão síncrona do Gate (G12). A decisão rejeita versão ou aprovação divergentes e a simulação acompanhou o mesmo candidato até a próxima baseline.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "G12"
+      ]
+    },
+    {
+      "id": "T44",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Os recibos G12, G16 e G25 vinculam a composição aos consumidores, dois repositórios alterados, um preservado, tags e manifesto. A jornada DEV recuperada em versão limpa cobriu aprovação e revogação. O contador de inferência é da decisão síncrona do Gate (G12). A decisão rejeita versão ou aprovação divergentes e a simulação acompanhou o mesmo candidato até a próxima baseline.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "G12"
+      ]
+    },
+    {
+      "id": "U11",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "G06 e G33 cobrem o isolamento SQL e a recusa de ferramentas fora da permissão. G30 e G32 revalidaram versão, histórico e autorização por Card. G24 e o delta de integração comprovaram recusa de ciclos, fronteiras e revisões vencidas. A falha em um requisito obrigatório preservou a execução incompleta e o progresso dos demais Cards.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "G30",
+        "G32"
+      ]
+    },
+    {
+      "id": "U14",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "G06 e G33 cobrem o isolamento SQL e a recusa de ferramentas fora da permissão. G30 e G32 revalidaram versão, histórico e autorização por Card. G24 e o delta de integração comprovaram recusa de ciclos, fronteiras e revisões vencidas. A falha em um requisito obrigatório preservou a execução incompleta e o progresso dos demais Cards.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "G30",
+        "G32"
+      ]
+    },
+    {
+      "id": "N04",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "A seleção do candidato avaliou quatro ambientes e dez comandos. A mesma revisão exige correção da fronteira nos consumidores. O lote crítico impediu ciclo, módulo indevido, alteração incompatível, recibo vencido e troca de conteúdo no índice. G08 e G07 sustentam a revalidação entre o planejamento e o Gate.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "G07"
+      ]
+    },
+    {
+      "id": "N06",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "A seleção do candidato avaliou quatro ambientes e dez comandos. A mesma revisão exige correção da fronteira nos consumidores. O lote crítico impediu ciclo, módulo indevido, alteração incompatível, recibo vencido e troca de conteúdo no índice. G08 e G07 sustentam a revalidação entre o planejamento e o Gate.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "G07"
+      ]
+    },
+    {
+      "id": "N09",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "A seleção do candidato avaliou quatro ambientes e dez comandos. A mesma revisão exige correção da fronteira nos consumidores. O lote crítico impediu ciclo, módulo indevido, alteração incompatível, recibo vencido e troca de conteúdo no índice. G08 e G07 sustentam a revalidação entre o planejamento e o Gate.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "G08"
+      ]
+    },
+    {
+      "id": "N12",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "G06 e G33 cobrem o isolamento SQL e a recusa de ferramentas fora da permissão. G30 e G32 revalidaram versão, histórico e autorização por Card. G24 e o delta de integração comprovaram recusa de ciclos, fronteiras e revisões vencidas. A falha em um requisito obrigatório preservou a execução incompleta e o progresso dos demais Cards.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "G24"
+      ]
+    },
+    {
+      "id": "N14",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "G06 e G33 cobrem o isolamento SQL e a recusa de ferramentas fora da permissão. G30 e G32 revalidaram versão, histórico e autorização por Card. G24 e o delta de integração comprovaram recusa de ciclos, fronteiras e revisões vencidas. A falha em um requisito obrigatório preservou a execução incompleta e o progresso dos demais Cards.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "G24"
+      ]
+    },
+    {
+      "id": "N16",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Os recibos G12, G16 e G25 vinculam a composição aos consumidores, dois repositórios alterados, um preservado, tags e manifesto. A jornada DEV recuperada em versão limpa cobriu aprovação e revogação. O contador de inferência é da decisão síncrona do Gate (G12). A decisão rejeita versão ou aprovação divergentes e a simulação acompanhou o mesmo candidato até a próxima baseline.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "G25"
+      ]
+    },
+    {
+      "id": "N17",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Os recibos G12, G16 e G25 vinculam a composição aos consumidores, dois repositórios alterados, um preservado, tags e manifesto. A jornada DEV recuperada em versão limpa cobriu aprovação e revogação. O contador de inferência é da decisão síncrona do Gate (G12). A decisão rejeita versão ou aprovação divergentes e a simulação acompanhou o mesmo candidato até a próxima baseline.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "G25"
+      ]
+    },
+    {
+      "id": "N19",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "G16, G18, G20 e G26 contribuíram com retomada com efeito único, restrições de contexto e recusa anterior ao envio. O lote atual confirmou a recusa a outro fornecedor, a outra conta e ao agente inelegível. A escolha por regra e a revisão de acesso preservaram a versão e o limite.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "G26"
+      ]
+    },
+    {
+      "id": "N21",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "G16, G18, G20 e G26 contribuíram com retomada com efeito único, restrições de contexto e recusa anterior ao envio. O lote atual confirmou a recusa a outro fornecedor, a outra conta e ao agente inelegível. A escolha por regra e a revisão de acesso preservaram a versão e o limite.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "G26"
+      ]
+    },
     {
       "id": "R04",
       "status": "pass",
       "type": "fixture",
-      "reason": "R04 com 33 fixtures e três hashes atuais. Causa histórica indeterminada. O Workspace autorizou e emitiu context.describe (1.381 bytes) e knowledge.search (3.685 bytes) no mesmo run. A busca levou 3.932 ms. Agente, modelo, orçamento, consumo agregado, escopo e cinco eventos OAM correlacionados. Entrega ao modelo sem confirmação e consumo por ferramenta desconhecido.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · MCP e emissão autorizada"
+      "reason": "33 fixtures passaram; contrato, escopo, rejeições e limites conferidos; causa histórica indeterminada.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "P02"
+      ]
     },
     {
       "id": "R05",
       "status": "pass",
       "type": "real",
-      "reason": "R04 com 33 fixtures e três hashes atuais. Causa histórica indeterminada. O Workspace autorizou e emitiu context.describe (1.381 bytes) e knowledge.search (3.685 bytes) no mesmo run. A busca levou 3.932 ms. Agente, modelo, orçamento, consumo agregado, escopo e cinco eventos OAM correlacionados. Entrega ao modelo sem confirmação e consumo por ferramenta desconhecido.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · MCP e emissão autorizada"
+      "reason": "O Workspace autorizou e emitiu context.describe (1.381 bytes) e knowledge.search (3.685 bytes) no mesmo run. A busca levou 3.932 ms. Agente, modelo, orçamento, consumo agregado, escopo e cinco eventos OAM correlacionados. Entrega ao modelo sem confirmação e consumo por ferramenta desconhecido.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "P03"
+      ]
     },
     {
       "id": "R07",
       "status": "pass",
       "type": "fixture",
       "reason": "87/87. P07 cobre PCE, DSR, Validation Engine, OKE e Integration Gate na mesma revisão. O teste atual rejeitou divergências e preservou revisão para ambiguidade, escapes e incerteza de namespace.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Impacto, revisão e proteção do executor"
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "P04"
+      ]
     },
     {
       "id": "R09",
       "status": "pass",
       "type": "fixture",
       "reason": "87/87. P07 cobre PCE, DSR, Validation Engine, OKE e Integration Gate na mesma revisão. O teste atual rejeitou divergências e preservou revisão para ambiguidade, escapes e incerteza de namespace.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Impacto, revisão e proteção do executor"
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "P05"
+      ]
     },
     {
       "id": "R11",
       "status": "pass",
       "type": "fixture",
       "reason": "87/87. P07 cobre PCE, DSR, Validation Engine, OKE e Integration Gate na mesma revisão. O teste atual rejeitou divergências e preservou revisão para ambiguidade, escapes e incerteza de namespace.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Impacto, revisão e proteção do executor"
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "P07"
+      ]
     },
     {
       "id": "R13",
       "status": "pass",
       "type": "fixture",
-      "reason": "17/17 na API e 3/3 em PostgreSQL. Sobreposição sem dupla contagem. Retenção em lotes. Cinco relatórios duráveis e 256 sem confirmação. Após 503, quatro cadernos e 20 pares OAM. Recusas 401/403.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Forge isolado"
+      "reason": "Fixtures de sobreposição, timeout, agregação e deduplicação aprovadas.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "P08"
+      ]
     },
     {
       "id": "R16",
       "status": "pass",
       "type": "fixture",
-      "reason": "17/17 na API e 3/3 em PostgreSQL. Sobreposição sem dupla contagem. Retenção em lotes. Cinco relatórios duráveis e 256 sem confirmação. Após 503, quatro cadernos e 20 pares OAM. Recusas 401/403.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Forge isolado"
+      "reason": "Expiração em sete tabelas e deduplicação do coletor real por fixtures separadas em PostgreSQL isolado.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "P10"
+      ]
     },
     {
       "id": "R17",
       "status": "pass",
       "type": "fixture",
-      "reason": "17/17 na API e 3/3 em PostgreSQL. Sobreposição sem dupla contagem. Retenção em lotes. Cinco relatórios duráveis e 256 sem confirmação. Após 503, quatro cadernos e 20 pares OAM. Recusas 401/403.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Forge isolado"
+      "reason": "1 PASS, 0 falhas. 2.048 entradas, fila de 1.024, 768 persistidas, 256 sem confirmação e 1.024 descartadas. Cinco relatórios únicos, três inválidos. Sem checkpoint durável, total desconhecido.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "P11"
+      ]
     },
     {
       "id": "R19",
       "status": "pass",
       "type": "fixture",
-      "reason": "17/17 na API e 3/3 em PostgreSQL. Sobreposição sem dupla contagem. Retenção em lotes. Cinco relatórios duráveis e 256 sem confirmação. Após 503, quatro cadernos e 20 pares OAM. Recusas 401/403.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Forge isolado"
+      "reason": "R19 passou com HTTP e PostgreSQL isolados. Interrupção entre COMMIT e primeiro rename e falha HTTP 503 recuperadas com quatro cadernos. OAM correlacionou 20 pares de recibos sanitizados.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "P13"
+      ]
     },
     {
       "id": "R22",
       "status": "pass",
       "type": "static",
-      "reason": "22/22 e 104 subrequisitos. 62/67 seções, §§1,32,42,56,57 parciais. R10 continua parcial. Sem prova assistida integral.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Cobertura integrada"
-    },
-    {
-      "id": "T37",
-      "status": "blocked",
-      "type": "not_run",
-      "reason": "Ambiente focal recuperado. Faltam API completa, lint, build e e2e por runtime.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Matriz G33"
-    },
-    {
-      "id": "T35",
-      "status": "blocked",
-      "type": "not_run",
-      "reason": "MCP e transporte têm negativas. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Cards e autoridade"
-    },
-    {
-      "id": "U11",
-      "status": "blocked",
-      "type": "not_run",
-      "reason": "MCP e transporte têm negativas. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Cards e autoridade"
-    },
-    {
-      "id": "U14",
-      "status": "blocked",
-      "type": "not_run",
-      "reason": "MCP e transporte têm negativas. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Cards e autoridade"
-    },
-    {
-      "id": "N12",
-      "status": "blocked",
-      "type": "not_run",
-      "reason": "MCP e transporte têm negativas. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Cards e autoridade"
-    },
-    {
-      "id": "N14",
-      "status": "blocked",
-      "type": "not_run",
-      "reason": "MCP e transporte têm negativas. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Cards e autoridade"
-    },
-    {
-      "id": "N04",
-      "status": "blocked",
-      "type": "not_run",
-      "reason": "Ciclo já recusado em Core 506 histórico. P07 cobre impacto, mas faltam decisão de destino e bloqueio contínuo.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Forge e Core"
-    },
-    {
-      "id": "N06",
-      "status": "blocked",
-      "type": "not_run",
-      "reason": "Ciclo já recusado em Core 506 histórico. P07 cobre impacto, mas faltam decisão de destino e bloqueio contínuo.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Forge e Core"
-    },
-    {
-      "id": "N09",
-      "status": "blocked",
-      "type": "not_run",
-      "reason": "Ciclo já recusado em Core 506 histórico. P07 cobre impacto, mas faltam decisão de destino e bloqueio contínuo.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Forge e Core"
-    },
-    {
-      "id": "T05",
-      "status": "blocked",
-      "type": "not_run",
-      "reason": "Gate local rejeita prova obsoleta. Faltam jornada completa, composição multi-repo e versão observada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Promoção"
-    },
-    {
-      "id": "T36",
-      "status": "blocked",
-      "type": "not_run",
-      "reason": "Gate local rejeita prova obsoleta. Faltam jornada completa, composição multi-repo e versão observada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Promoção"
-    },
-    {
-      "id": "T40",
-      "status": "blocked",
-      "type": "not_run",
-      "reason": "Gate local rejeita prova obsoleta. Faltam jornada completa, composição multi-repo e versão observada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Promoção"
-    },
-    {
-      "id": "T44",
-      "status": "blocked",
-      "type": "not_run",
-      "reason": "Gate local rejeita prova obsoleta. Faltam jornada completa, composição multi-repo e versão observada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Promoção"
-    },
-    {
-      "id": "N16",
-      "status": "blocked",
-      "type": "not_run",
-      "reason": "Gate local rejeita prova obsoleta. Faltam jornada completa, composição multi-repo e versão observada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Promoção"
-    },
-    {
-      "id": "N17",
-      "status": "blocked",
-      "type": "not_run",
-      "reason": "Gate local rejeita prova obsoleta. Faltam jornada completa, composição multi-repo e versão observada.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Promoção"
-    },
-    {
-      "id": "T15",
-      "status": "blocked",
-      "type": "not_run",
-      "reason": "Recuperação OAM e de cadernos não comprova outbox SQL, Git e índice.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Reconciliação"
-    },
-    {
-      "id": "T27",
-      "status": "blocked",
-      "type": "not_run",
-      "reason": "O run P03 não comprova seleção determinística, ACL da biblioteca ou limites de transferência.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Agentes e fallback"
-    },
-    {
-      "id": "T28",
-      "status": "blocked",
-      "type": "not_run",
-      "reason": "O run P03 não comprova seleção determinística, ACL da biblioteca ou limites de transferência.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Agentes e fallback"
-    },
-    {
-      "id": "N19",
-      "status": "blocked",
-      "type": "not_run",
-      "reason": "O run P03 não comprova seleção determinística, ACL da biblioteca ou limites de transferência.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Agentes e fallback"
-    },
-    {
-      "id": "N21",
-      "status": "blocked",
-      "type": "not_run",
-      "reason": "O run P03 não comprova seleção determinística, ACL da biblioteca ou limites de transferência.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json · Agentes e fallback"
+      "reason": "22 deterministic steps, 104 subrequirements, 62/67 sections; five partial, assisted status partial, goalComplete false.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "owners": [
+        "P15"
+      ]
     }
   ],
   "files": [
-    "Data Doc/PROGRESS.md",
     "Data Doc/COVERAGE_REPORT.md",
-    "Data Doc/ORBITA_KNOWLEDGE_BASE.md",
-    "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
     "Data Doc/GOAL_003_CONSOLIDADO/G34_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/G34_COMO_TESTAR.md",
     "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
-    "tools/orbit/regression.mjs",
-    "tools/orbit/regression.test.mjs"
+    "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md",
+    "Data Doc/PROGRESS.md",
+    "docs/acceleration/control.md"
   ],
   "blockers": [
     {
-      "scope": "T37",
+      "cause": "G33 está parcial em R10, R20, R21 e R24. A revisão exigida pelo manifesto ainda não foi validada em conjunto.",
+      "scope": "Validação formal de G34 após as 30 verificações locais.",
+      "resume_condition": "Reavaliar o delta depois da aceitação de G33 e revisar o vínculo com P06, P14, P15 e P16.",
       "kind": "dependency",
-      "cause": "Ambiente focal recuperado. Faltam API completa, lint, build e e2e por runtime.",
-      "resume_condition": "G33 deve usar npm nativo, PG16 e dependências limpas em DEV, um runtime por vez.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md"
-    },
-    {
-      "scope": "T35 U11 U14 N12 N14",
-      "kind": "dependency",
-      "cause": "MCP e transporte têm negativas. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial.",
-      "resume_condition": "G06/G24/G30/G32 devem exercitar dois atores e revisões concorrentes sem fechamento indevido.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md"
-    },
-    {
-      "scope": "N04 N06 N09",
-      "kind": "dependency",
-      "cause": "Ciclo já recusado em Core 506 histórico. P07 cobre impacto, mas faltam decisão de destino e bloqueio contínuo.",
-      "resume_condition": "G07/G08 devem rejeitar regra de produto no Core, ciclos e API incompatível no pipeline.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md"
-    },
-    {
-      "scope": "T05 T36 T40 T44 N16 N17",
-      "kind": "dependency",
-      "cause": "Gate local rejeita prova obsoleta. Faltam jornada completa, composição multi-repo e versão observada.",
-      "resume_condition": "G12/G16/G25 devem testar dois repositórios alterados e um intacto, promoção simulada com hash e contador zero, recusa sem prova.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md"
-    },
-    {
-      "scope": "T15",
-      "kind": "dependency",
-      "cause": "Recuperação OAM e de cadernos não comprova outbox SQL, Git e índice.",
-      "resume_condition": "G09 deve interromper entre destinos e comparar versões, tags e estado do painel após replay.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md"
-    },
-    {
-      "scope": "T27 T28 N19 N21",
-      "kind": "dependency",
-      "cause": "O run P03 não comprova seleção determinística, ACL da biblioteca ou limites de transferência.",
-      "resume_condition": "G16/G18/G20/G26 devem simular fornecedor proibido, erro transitório, limite de tentativas e retomada sem efeitos duplicados.",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md"
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json"
     }
   ],
   "next": "G35",
-  "branch_release": {
-    "branch": "feature/G34",
-    "candidate": "G34 local, sem release"
-  },
-  "usage": {
-    "type": "unavailable",
-    "source": "Sem medição do provedor."
-  },
-  "input_fingerprint": "c311f201a7cadb6e9119d52b543f525dc65922b230c86b05dbfaebc9518dedd7",
+  "input_fingerprint": "cd351610831ccc72cd598bad925436d0fb6a8ec030537ffd63d7b13797190d96",
   "reused_from": [
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G34_CHECKPOINT.json",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G34_EVIDENCE.json",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/G34_RELATORIO.md",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_ATUAL_EVIDENCE.json",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_MAINTENANCE_EVIDENCE.json",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json",
-    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_RELATORIO.md",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_CHECKPOINT.json",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_CHECKPOINT.json",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_CHECKPOINT.json",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P10_CHECKPOINT.json",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_CHECKPOINT.json",
+    "/home/meada/projetos/orbit/Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P04_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P05_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P08_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P11_EVIDENCE.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P13_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G06_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G07_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G08_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G09_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G12_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G20_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G24_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G25_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G25_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G26_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G26_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G30_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G30_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G32_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G32_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P07_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P15_CHECKPOINT.json",
     "Data Doc/GOAL_003_CONSOLIDADO/P15_EVIDENCE.json",
-    "Data Doc/GOAL_003_CONSOLIDADO/G33_RELATORIO.md"
+    "Data Doc/GOAL_003_CONSOLIDADO/P16_CHECKPOINT.json"
   ],
   "verification": [
     {
-      "criteria": [
-        "R04",
-        "R05"
-      ],
-      "title": "MCP e emissão autorizada",
+      "title": "Reconciliar os 30 itens com os responsáveis",
       "mode": "document",
-      "location": "Data Doc/Backup de Documentos/GOAL_003/V4/recibos",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
       "preconditions": [
-        "Somente leitura dos recibos arquivados."
+        "Checkout local do candidato. Não acionar instância ou provedor."
       ],
       "steps": [
-        "Comparar sourceHashes de P02_ATUAL_EVIDENCE.json com sha256sum das três fontes.",
-        "Localizar o run ac0adda9-065f-4410-8c78-6742d9b89e80 em P03_MAINTENANCE_EVIDENCE.json e conferir capacidades e eventos OAM."
+        "Conferir inputs, priorChanges, delta e os hashes de G33.",
+        "Localizar o dono em checks e abrir o cenário do ID no recibo indicado. Em R05, conferir somente o resumo autorizado do run P03.",
+        "Separar a retomada parcial de P06, P14, P15, P16 e G33 da propriedade dos 30 IDs."
       ],
-      "expected": "Escopo e limites preservados. Separar emissão, entrega e consumo.",
-      "observed": "R04 com 33 fixtures e três hashes atuais. Causa histórica indeterminada. O Workspace autorizou e emitiu context.describe (1.381 bytes) e knowledge.search (3.685 bytes) no mesmo run. A busca levou 3.932 ms. Agente, modelo, orçamento, consumo agregado, escopo e cinco eventos OAM correlacionados. Entrega ao modelo sem confirmação e consumo por ferramenta desconhecido.",
+      "expected": "Cada item tem prova por dono, entrada e limite de uso.",
+      "observed": "30 IDs rastreados a 24 fontes. A decisão de G34 mantém G33 parcial.",
       "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json"
-    },
-    {
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
       "criteria": [
+        "T05",
+        "T15",
+        "T27",
+        "T28",
+        "T35",
+        "T36",
+        "T37",
+        "T40",
+        "T44",
+        "U11",
+        "U14",
+        "N04",
+        "N06",
+        "N09",
+        "N12",
+        "N14",
+        "N16",
+        "N17",
+        "N19",
+        "N21",
+        "R04",
+        "R05",
         "R07",
         "R09",
-        "R11"
-      ],
-      "title": "Impacto, revisão e proteção do executor",
-      "mode": "cli",
-      "location": "Raiz do repositório",
-      "preconditions": [
-        "Node 22.22.1 e Git em DEV. Sem iniciar a matriz."
-      ],
-      "steps": [
-        "nice -n 15 timeout 90s node --max-old-space-size=420 --test --test-concurrency=1 tools/orbit/regression.test.mjs tools/orbit/integration-gate.test.mjs tools/orbit/diff-analysis.test.mjs tools/orbit/observability.test.mjs",
-        "Conferir os casos safe change, ambiguous import, stale review e os dois testes product regression."
-      ],
-      "expected": "Rejeitar revisão antiga, evidência divergente e npm sombreado antes do banco. Cada lock altera o hash.",
-      "observed": "87/87. P07 cobre PCE, DSR, Validation Engine, OKE e Integration Gate na mesma revisão. O teste atual rejeitou divergências e preservou revisão para ambiguidade, escapes e incerteza de namespace.",
-      "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json"
-    },
-    {
-      "criteria": [
+        "R11",
         "R13",
         "R16",
         "R17",
-        "R19"
-      ],
-      "title": "Forge isolado",
-      "mode": "fixture",
-      "location": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md",
-      "preconditions": [
-        "Seguir Preparação do relatório. Usar apenas a cópia DEV e os binários privados."
-      ],
-      "steps": [
-        "env -i PATH=$NODE_BIN:/usr/bin:/bin LANG=C.UTF-8 ORBIT_TEST_PG16_BIN=$DEV/bin ORBIT_TEST_RUNTIME=dev TSX_TSCONFIG_PATH=forge/app/apps/api/tsconfig.json nice -n 16 timeout 85s node --max-old-space-size=384 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 forge/app/apps/api/src/integration-observation-collector.spec.ts forge/app/apps/api/src/infrastructure/interactive-process-resources.spec.ts",
-        "env -i PATH=$NODE_BIN:/usr/bin:/bin LANG=C.UTF-8 ORBIT_TEST_PG16_BIN=$DEV/bin ORBIT_TEST_RUNTIME=dev TSX_TSCONFIG_PATH=forge/app/apps/api/tsconfig.json nice -n 16 timeout 85s node --max-old-space-size=384 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 tools/orbit/credential-migration.postgres.test.mjs tools/orbit/p10-retention.postgres.test.mjs",
-        "env -i PATH=$NODE_BIN:/usr/bin:/bin LANG=C.UTF-8 ORBIT_TEST_PG16_BIN=$DEV/bin ORBIT_TEST_RUNTIME=dev TSX_TSCONFIG_PATH=forge/app/apps/api/tsconfig.json nice -n 16 timeout 85s node --max-old-space-size=384 --import ./forge/app/node_modules/tsx/dist/loader.mjs --test --test-concurrency=1 tools/orbit/p11-loss-recovery.postgres.test.mjs"
-      ],
-      "expected": "Evitar dupla atribuição, limitar retenção e fila, reproduzir após falha sem duplicar, recusar acesso indevido.",
-      "observed": "17/17 na API e 3/3 em PostgreSQL. Sobreposição sem dupla contagem. Retenção em lotes. Cinco relatórios duráveis e 256 sem confirmação. Após 503, quatro cadernos e 20 pares OAM. Recusas 401/403.",
-      "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json"
-    },
-    {
-      "criteria": [
+        "R19",
         "R22"
-      ],
-      "title": "Cobertura integrada",
-      "mode": "cli",
-      "location": "Raiz do repositório",
+      ]
+    },
+    {
+      "title": "Validar o filtro dos arquivos gerados e a barreira entre produtos",
+      "mode": "fixture",
+      "location": "node --test --test-concurrency=1 --test-name-pattern='^N04 |^N06 |^N09 |^the actual staged blobs|^the integration decision|^a stale review|^clean checkout ignores only Next' tools/orbit/architecture-value.test.mjs tools/orbit/integration-gate.test.mjs tools/orbit/catalog.test.mjs",
       "preconditions": [
-        "Node disponível."
+        "Ambiente DEV com as dependências do Forge pelo lock de G33, uma CPU, clone descartável do delta e Git sem alterações não versionadas nas fontes de produto."
       ],
       "steps": [
-        "node tools/orbit/architecture/check-goal-coverage.mjs",
-        "Comparar integratedStatus e goalComplete com P15_EVIDENCE.json e separar o run assistido R05."
+        "Na raiz, executar o comando em série.",
+        "Confirmar que um import ausente no aplicativo continua bloqueando a validação mesmo quando aponta para a pasta .next.",
+        "Contrastar ciclo real, modificação de contrato, componente específico no Core, edição externa e revisão vencida.",
+        "Repetir o comando impact registrado em impact.command e reconciliar as fontes relacionadas ao Gate."
       ],
-      "expected": "Indicar lacunas mesmo com 22 passos determinísticos válidos.",
-      "observed": "22/22 e 104 subrequisitos. 62/67 seções, §§1,32,42,56,57 parciais. R10 continua parcial. Sem prova assistida integral.",
+      "expected": "O Gate recusa entradas sem autorização e exige uma nova revisão quando a decisão diverge.",
+      "observed": "10/10, incluindo ajuste da fronteira de projeção e controle negativo. Inventário do candidato incluiu dez checks. As dez referências vencidas seguem no P15.",
       "status": "pass",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json"
-    },
-    {
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
       "criteria": [
-        "T37"
-      ],
-      "title": "Matriz G33",
-      "mode": "document",
-      "location": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md",
-      "preconditions": [
-        "Consulta local sem promoção ou chamada externa."
-      ],
-      "steps": [
-        "Localizar T37 em Pendências.",
-        "Conferir o bloqueio em G34_CHECKPOINT.json e a condição de retomada."
-      ],
-      "expected": "G33 deve usar npm nativo, PG16 e dependências limpas em DEV, um runtime por vez.",
-      "observed": "Ambiente focal recuperado. Faltam API completa, lint, build e e2e por runtime.",
-      "status": "blocked",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json"
-    },
-    {
-      "criteria": [
-        "T35",
-        "U11",
-        "U14",
-        "N12",
-        "N14"
-      ],
-      "title": "Cards e autoridade",
-      "mode": "document",
-      "location": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md",
-      "preconditions": [
-        "Consulta local sem promoção ou chamada externa."
-      ],
-      "steps": [
-        "Localizar T35 U11 U14 N12 N14 em Pendências.",
-        "Conferir o bloqueio em G34_CHECKPOINT.json e a condição de retomada."
-      ],
-      "expected": "G06/G24/G30/G32 devem exercitar dois atores e revisões concorrentes sem fechamento indevido.",
-      "observed": "MCP e transporte têm negativas. Faltam injeção em Card, histórico WCX, ACL entre demandas, concorrência e falha parcial.",
-      "status": "blocked",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json"
-    },
-    {
-      "criteria": [
+        "R11",
         "N04",
         "N06",
-        "N09"
-      ],
-      "title": "Forge e Core",
-      "mode": "document",
-      "location": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md",
-      "preconditions": [
-        "Consulta local sem promoção ou chamada externa."
-      ],
-      "steps": [
-        "Localizar N04 N06 N09 em Pendências.",
-        "Conferir o bloqueio em G34_CHECKPOINT.json e a condição de retomada."
-      ],
-      "expected": "G07/G08 devem rejeitar regra de produto no Core, ciclos e API incompatível no pipeline.",
-      "observed": "Ciclo já recusado em Core 506 histórico. P07 cobre impacto, mas faltam decisão de destino e bloqueio contínuo.",
-      "status": "blocked",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json"
+        "N09",
+        "T44"
+      ]
     },
     {
+      "title": "Verificar ensaios de falha e entrega sem duplicar",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G33_EVIDENCE.json",
+      "preconditions": [
+        "Recibos locais da regressão e das repetições vinculadas a G33."
+      ],
+      "steps": [
+        "Para Gates, conferir history e os checkpoints G12, G16 e G25. Comparar os dois repos afetados, o terceiro preservado, a aprovação e o manifesto.",
+        "Conferir G09 para a interrupção no meio da gravação, o retorno e a revalidação de permissões.",
+        "Revisar no resultado G33 os oito passos de inicialização, os deltas do Bridge, da integração Git, de topologia e de Core e os quatro builds.",
+        "Em DEV isolado por runtime, a CLI de G33 permite repetir apenas as provas cujo hash mudou."
+      ],
+      "expected": "O histórico conserva falhas e permite revalidação do corte sem duplicar resultado.",
+      "observed": "As quatro repetições Git passaram em 20 casos. O teste de ambiente herdado passou em dez. Os contratos de API e Core passaram. As provas locais e as versões de origem estão separadas.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
       "criteria": [
         "T05",
-        "T36",
-        "T40",
-        "T44",
-        "N16",
-        "N17"
-      ],
-      "title": "Promoção",
-      "mode": "document",
-      "location": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md",
-      "preconditions": [
-        "Consulta local sem promoção ou chamada externa."
-      ],
-      "steps": [
-        "Localizar T05 T36 T40 T44 N16 N17 em Pendências.",
-        "Conferir o bloqueio em G34_CHECKPOINT.json e a condição de retomada."
-      ],
-      "expected": "G12/G16/G25 devem testar dois repositórios alterados e um intacto, promoção simulada com hash e contador zero, recusa sem prova.",
-      "observed": "Gate local rejeita prova obsoleta. Faltam jornada completa, composição multi-repo e versão observada.",
-      "status": "blocked",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json"
-    },
-    {
-      "criteria": [
-        "T15"
-      ],
-      "title": "Reconciliação",
-      "mode": "document",
-      "location": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md",
-      "preconditions": [
-        "Consulta local sem promoção ou chamada externa."
-      ],
-      "steps": [
-        "Localizar T15 em Pendências.",
-        "Conferir o bloqueio em G34_CHECKPOINT.json e a condição de retomada."
-      ],
-      "expected": "G09 deve interromper entre destinos e comparar versões, tags e estado do painel após replay.",
-      "observed": "Recuperação OAM e de cadernos não comprova outbox SQL, Git e índice.",
-      "status": "blocked",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json"
-    },
-    {
-      "criteria": [
+        "T15",
         "T27",
         "T28",
+        "T35",
+        "T36",
+        "T37",
+        "T40",
+        "T44",
+        "U11",
+        "U14",
+        "N04",
+        "N06",
+        "N09",
+        "N12",
+        "N14",
+        "N16",
+        "N17",
         "N19",
-        "N21"
-      ],
-      "title": "Agentes e fallback",
+        "N21",
+        "R04",
+        "R05",
+        "R07",
+        "R09",
+        "R11",
+        "R13",
+        "R16",
+        "R17",
+        "R19",
+        "R22"
+      ]
+    },
+    {
+      "title": "Limite do aceite",
       "mode": "document",
       "location": "Data Doc/GOAL_003_CONSOLIDADO/G34_RELATORIO.md",
       "preconditions": [
-        "Consulta local sem promoção ou chamada externa."
+        "Dispensas do operador ativas e navegador vedado no host."
       ],
       "steps": [
-        "Localizar T27 T28 N19 N21 em Pendências.",
-        "Conferir o bloqueio em G34_CHECKPOINT.json e a condição de retomada."
+        "Consultar dependências e limites e conferir os roteiros visuais dos respectivos proprietários em ambiente autorizado.",
+        "Correlacionar o hash de homologação antes de qualquer decisão operacional."
       ],
-      "expected": "G16/G18/G20/G26 devem simular fornecedor proibido, erro transitório, limite de tentativas e retomada sem efeitos duplicados.",
-      "observed": "O run P03 não comprova seleção determinística, ACL da biblioteca ou limites de transferência.",
-      "status": "blocked",
-      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json"
+      "expected": "Homologação de provedor, navegador e promoção formal exigem seus próprios controles.",
+      "observed": "O operador dispensou provas com provedor e intervenção pessoal até segunda ordem. O host local veda navegador. Cobertura focal em HTTP, API e fixtures, sem intervenção em instâncias.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G34_EVIDENCE.json",
+      "criteria": [
+        "T05",
+        "T15",
+        "T27",
+        "T28",
+        "T35",
+        "T36",
+        "T37",
+        "T40",
+        "T44",
+        "U11",
+        "U14",
+        "N04",
+        "N06",
+        "N09",
+        "N12",
+        "N14",
+        "N16",
+        "N17",
+        "N19",
+        "N21",
+        "R04",
+        "R05",
+        "R07",
+        "R09",
+        "R11",
+        "R13",
+        "R16",
+        "R17",
+        "R19",
+        "R22"
+      ]
     }
-  ]
+  ],
+  "branch_release": {
+    "branch": "feature/G34",
+    "base": "8482d67b407b6f6171273eb63ec40e92c578b4c1",
+    "release": null,
+    "note": "Commit que introduz este checkpoint. Escopo DEV isolado, principal e instância mantidos."
+  }
 }
