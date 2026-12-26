@@ -2850,3 +2850,9 @@ Até segunda ordem o operador dispensou a homologação em provedores reais e as
 O ciclo local usa decisões do MPR e fatos do EPR para recomendar pesos de qualidade. O painel do Workspace em DEV exibe as rotas, as evidências e as versões e permite aplicar ou desfazer mudanças com autorização. O motor exige aprovação antes de usar a proposta e suspende o efeito quando detecta piora.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G22_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G22_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G22_EVIDENCE.json)
+
+## G23 · OKE e KR, conhecimento vivo com histórico por execução
+
+O OKE usa revisão de conhecimento, evento UCS, referência Git e manifesto existentes. A nova projeção fixa a aprovação e a autoridade de cada fato. O ensaio de Card liga o EVR, o efeito confirmado, o EPR e uma árvore Git revisada antes de atualizar a regra e seus dependentes. As anotações humanas e os dados operacionais independentes preservaram suas revisões.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G23_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G23_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G23_EVIDENCE.json)

@@ -1,0 +1,305 @@
+{
+  "goal": "G23",
+  "baseline": "351045030e9f9d32ec8ec104a46fcabfcc51c038",
+  "branch": "feature/G23",
+  "inputs": {
+    "AGENTS.md": "3ee6ba1d4cd86035c81a71d5c71870461f49eefb372997e6736bab9cccc2afdb",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json": "c26544e502cd923a97fef83aff7f8dade5886d1139c7281bcff3eb6627cb4c80",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json": "a0dc3d577a561dc5ef4f10fc2ef2b549a52cd9045c7d0f4862b66f372f64c237",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json": "e72202be42bea069444af8f4894d494a506a7df2c1aa883fedefe2961eab2f55",
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json": "6cf70f90f8d65250431d327c5e99c581e4ba16413a1c7d2552f325f9d3399ba0",
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_EVIDENCE.json": "c6859e5b14e0bf004406123912cfd8a00dbff54da210bb8a3960101ad7a660a7",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json": "50250792e301f2de2c2466e31232bd4164850ab44f6d374024e4cfc39bc7a113",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_EVIDENCE.json": "4c3c1da4ab9ad0b8254a3dbb4c8523f1092494f2f2bfbea486a5ef2b6dc898a4",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json": "639d1fc34dd7b51cb27cd67f54381510d368d2268914dc3020c56520898f82bc",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_EVIDENCE.json": "ae13232ca274ad13e6b6037bedb005367d866018e4c8cc40b2fcee8dc4967843",
+    "Data Doc/GOAL_003_CONSOLIDADO/G21_CHECKPOINT.json": "e63ff3a23089c945d40061b4010efc33c6ab4f81af92df7e12b39a0ab62c432d",
+    "Data Doc/GOAL_003_CONSOLIDADO/G21_EVIDENCE.json": "5f2494be856daea00519771c4b0d3ba17fc4faabcfe92c6a9cf3531d99ee9e09",
+    "Data Doc/GOAL_003_CONSOLIDADO/G22_CHECKPOINT.json": "bb1e4091f6c890d90d18d8290b06a4a8ce525e35cda44bc2054ba1d45e267809",
+    "Data Doc/GOAL_003_CONSOLIDADO/G22_EVIDENCE.json": "547a77e537d3c816ad4ec313e980b5fad48372ba2ef1907044479a1bc2dce7d9",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json": "3683f51a82bd2310835e6af975d21a6e9747b19f2c4905a53126a49a99c25ad6",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json": "f2038c4893e66433e59b1bed26876dc9940455c9a729be82f3936bc1e8ef56c8",
+    "GOAL_003_PRINCIPAL.md": "78e9ea9d0acc232fff1a158b0a6550d9872bd50d2fc84572ceb49ab1cf1d7d89",
+    "REGRAS_DO_PACOTE.md": "289c5cb69d6ed6906c3c10dceebf95943f2f25540eb35deec1c8b05565b4ebba",
+    "agents/engenharia.md": "c4875556189debfd101efd5ac2583b368d2b2787c96134d20e4c69ede0827b59",
+    "goals/GOAL_003_23_oke_e_kr_conhecimento_vivo_e_versionado.md": "be573630fc4bfb807ea19315d7613e966a00f93020c854886df174261de0db50",
+    "packages/orbit-core/src/execution/knowledge-lexical.js": "37b74548b46bddbff95cf2ca4443cd2d7145bde32576dead20782ec8fbbd7eee",
+    "packages/orbit-core/src/execution/knowledge-record-contract.js": "4ee457cde4dda637fd176eb749289cb859d503d59e4b09e84cdd2f8e611114a5",
+    "roadmap/CONCILIACAO.json": "a0778b3fad491825ffc66a47294ec6ddae8e67dca24f99248c3d21e02cb44779",
+    "roadmap/manifest.json": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
+    "skills/orbita-context/SKILL.md": "3a0e5b1408145763c32429bd53ad2e77c8845a799dc9e5ff5e167379291348dc",
+    "skills/orbita-reverse-engineering/SKILL.md": "7cf6f261c3255c6a3f4a3bff5675e9d53ca4ed4f03a3f2c5fcc7012a5ed22ca4",
+    "tools/orbit/agent-continuity.mjs": "969490aa79c6ead4517979b95dc6fc385963958443c2c5a21e2d78b44d14753c",
+    "tools/orbit/cards-json.mjs": "00a8edc58e1270d7de213225b5d25414031b0761dde34da9c4e63ff8e4d4d116",
+    "tools/orbit/epr-links.test.mjs": "cba323a1006afacf4ed8f366669bbe6e153a3be25f38e2561b080bfbf0e4e195",
+    "tools/orbit/epr.mjs": "5ede9470202a53a6e2bc0365d97d7187d4d91740d4bf7ece33f29250ba49de08",
+    "tools/orbit/execution-checkpoint.mjs": "a336ebfad00ee4f8008ccf3c8facb2d8458f7b679ecc485ab85c2a556c53f055",
+    "tools/orbit/historical-context.mjs": "52f6ecffe717fcb89a9dcbab10a4ab95763c4172fdcf5914b5338eee3cce4b79",
+    "tools/orbit/historical-context.sql": "1610456c62a24a0942b3f195e639667f4df89ceb943e9b4fa40539049131f605",
+    "tools/orbit/impact-evidence.mjs": "30e93ff2cb012823ca3916762927ed33ad60128c344d72967e608d8d400393a4",
+    "tools/orbit/knowledge-reconciliation.mjs": "ba6bf02d89fb7d8b8871212e60d41c77b6a85038ff1122f19ad4b1112d05c2d6",
+    "tools/orbit/ocl.mjs": "c7f1f9a0948d00b860707fd73b68201f4cb03d6ae55b3288774b5a8f0abd070c",
+    "tools/orbit/oke-laboratory.mjs": "cb6b0324a4687d6fc58c61cb8d7584156411c0eeb0944d46d23ffa39f089502b",
+    "tools/orbit/oke-sources.mjs": "c5b86ac5ebc8ed15be675c2078e2957a6e5184bf3573556ace69c9dac7113364",
+    "tools/orbit/oke.mjs": "7e55d44c1acff8de452d39932066cfbab4a1dc6a5bd45f76ab60a2f6de581a3d",
+    "tools/orbit/oke.sql": "958ec377330a83d0494b9c105aab33c7e1c204151381b910d213aa2960723b9c",
+    "tools/orbit/oke.test.mjs": "52af744938e443241a92c0613ce9a7154f1429dcf007465dc6e781bded040047",
+    "tools/orbit/ucs-contract.mjs": "da4c1125a78235e349af09de9fbd77e0abd5fd420725e4287d380d6b0960fd94",
+    "tools/orbit/ucs-ledger.mjs": "6575315087f25c715a0b5ad787b677f4e5d99de6e5012e94a59c59078eaa3f1c",
+    "tools/orbit/ucs-ledger.sql": "0cdfbcc9972439a82f99aa14418302f6772876e6b82d1e411d98449039591a34",
+    "tools/orbit/ucs-projections.mjs": "32feed42aad53a27e8cbfeb5036a519d347a120802901b9c437fe4fa00fa3c0a"
+  },
+  "dependencies": {
+    "G13": {
+      "tools/orbit/cards-json-fixture.mjs": "same",
+      "tools/orbit/cards-json.mjs": "updated",
+      "tools/orbit/cards-json.sql": "same",
+      "tools/orbit/cards-json.test.mjs": "same",
+      "tools/orbit/cli.mjs": "same",
+      "tools/orbit/diff-analysis.mjs": "updated",
+      "tools/orbit/ucs-context.mjs": "same",
+      "tools/orbit/ucs-contract.mjs": "same",
+      "tools/orbit/ucs.mjs": "same",
+      "tools/orbit/ucs.test.mjs": "same"
+    },
+    "G15": {
+      "tools/orbit/historical-context.mjs": "updated",
+      "tools/orbit/historical-context.sql": "same",
+      "tools/orbit/historical-context.test.mjs": "updated",
+      "tools/orbit/ucs-ledger.mjs": "updated"
+    },
+    "G16": {
+      "tools/orbit/execution-checkpoint.mjs": "same",
+      "tools/orbit/execution-checkpoint.sql": "same",
+      "tools/orbit/execution-checkpoint.test.mjs": "same",
+      "tools/orbit/evolution-laboratory.mjs": "same",
+      "tools/orbit/evolution.test.mjs": "same",
+      "tools/orbit/execution-tree-diff.mjs": "same",
+      "tools/orbit/diff-analysis.mjs": "same",
+      "tools/orbit/cards-json.mjs": "same"
+    },
+    "G21": {
+      "tools/orbit/acm.mjs": "same",
+      "tools/orbit/agent-continuity.mjs": "same",
+      "tools/orbit/cards-json.mjs": "same",
+      "tools/orbit/cli.mjs": "same",
+      "tools/orbit/dmr.mjs": "same",
+      "tools/orbit/epr-console.mjs": "same",
+      "tools/orbit/epr-facts.mjs": "updated",
+      "tools/orbit/epr-laboratory.mjs": "same",
+      "tools/orbit/epr-links.mjs": "same",
+      "tools/orbit/epr-links.test.mjs": "updated",
+      "tools/orbit/epr-summary.mjs": "updated",
+      "tools/orbit/epr.mjs": "updated",
+      "tools/orbit/epr.test.mjs": "same",
+      "tools/orbit/execution-checkpoint.mjs": "same",
+      "tools/orbit/mpr-checkpoint.mjs": "same",
+      "tools/orbit/mpr-ledger.mjs": "same",
+      "tools/orbit/mpr-policy.mjs": "same",
+      "tools/orbit/mpr.mjs": "updated",
+      "tools/orbit/ucs-contract.mjs": "same"
+    },
+    "G22": {
+      "tools/orbit/acm.mjs": "same",
+      "tools/orbit/cli.mjs": "same",
+      "tools/orbit/dmr.mjs": "same",
+      "tools/orbit/epr-facts.mjs": "same",
+      "tools/orbit/epr-laboratory.mjs": "same",
+      "tools/orbit/epr-summary.mjs": "same",
+      "tools/orbit/epr.mjs": "same",
+      "tools/orbit/mpr-laboratory.mjs": "same",
+      "tools/orbit/mpr-ledger.mjs": "same",
+      "tools/orbit/mpr-policy.mjs": "same",
+      "tools/orbit/mpr.mjs": "same",
+      "tools/orbit/ocl-dev.mjs": "same",
+      "tools/orbit/ocl-laboratory.mjs": "same",
+      "tools/orbit/ocl-workspace.mjs": "same",
+      "tools/orbit/ocl-workspace.test.mjs": "same",
+      "tools/orbit/ocl.mjs": "same",
+      "tools/orbit/ocl.test.mjs": "same"
+    }
+  },
+  "authorization": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "provider_access": {
+    "remote": "not_run",
+    "manual": "not_run",
+    "limited_to": "fixture",
+    "reason": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção."
+  },
+  "impact": {
+    "command": "taskset -c 0 nice -n 15 node --max-old-space-size=480 tools/orbit/cli.mjs impact --files tools/orbit/epr-links.test.mjs,tools/orbit/oke-laboratory.mjs,tools/orbit/oke-sources.mjs,tools/orbit/oke.mjs,tools/orbit/oke.sql,tools/orbit/oke.test.mjs,tools/orbit/ucs-ledger.mjs --json",
+    "digest": "a2fcd7eaa33de5d1551c7bb76cfd940fc2b8432e7dc1df31465e6698428c8c9f",
+    "count": 7,
+    "local": [
+      "tools/orbit/epr-links.test.mjs",
+      "tools/orbit/oke.test.mjs"
+    ]
+  },
+  "metrics": {
+    "contract": [
+      "8bcaa112149cc7286c478ef29afff6fd0b3e787b",
+      "517babbe010371e128fa4aef6154023761697368"
+    ],
+    "nodes": 4,
+    "stale": 4,
+    "keptNotes": 1,
+    "independent": 1,
+    "original": "505314df19a023dea139055ad247454526142f3147dbafbe22782bb5b6203005",
+    "updated": "a0d00860ae367f8d573104d3eccfac88b97d2e958f1d1b57e52e0dbb19dc68b6",
+    "review": "0387c6700e30fd9c102c04e59b4f4a8a4373fa3c819324da8db50cd122246982"
+  },
+  "runs": [
+    {
+      "command": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/oke.test.mjs tools/orbit/epr-links.test.mjs tools/orbit/ucs.postgres.test.mjs tools/orbit/historical-context.test.mjs tools/orbit/knowledge.test.mjs tools/orbit/ucs.test.mjs",
+      "pass": 38,
+      "durationMs": 105385.845521,
+      "summary": [
+        "✔ T29/T32 - link actual Card revision, EVR, confirmed checkpoint and pinned agent on private DEV PostgreSQL (7661.109694ms)",
+        "ℹ Card v1 → EVR → checkpoint → EPR → OKE → portal, four authorized facts",
+        "✔ T02/T17/T19 opt in late, invalidate exact dependencies and replay pinned Git content (5121.994717ms)",
+        "ℹ {\"mode\":\"historical\",\"selectiveInvalidations\":2,\"independentPreserved\":true,\"dryRunWrites\":0,\"replayedBackfill\":true,\"current\":6,\"historical\":5,\"revocation\":true,\"sourcePreserved\":true,\"recoveredByExecution\":true,\"tags\":\"6\"}",
+        "✔ T13 restores old Card content as a new revision and keeps its impact preview (2377.220713ms)",
+        "ℹ {\"revision\":3,\"from\":1,\"retained\":3,\"cas\":true}",
+        "✔ review planning shares identical source changes while preserving distinct baselines (115.132985ms)",
+        "✔ index excludes secret paths and actual tokens, reuses unchanged chunks and isolates runtime queries (269.722673ms)",
+        "✔ query reports changed sources, bounds context and refuses overwrite or traversals (69.46228ms)",
+        "✔ knowledge audit and snapshot preserve scoped, current source evidence without source bodies (128.051842ms)",
+        "✔ knowledge reconciliation requires reviewed evidence, preserves history and retrieves only current scoped statements (1362.521168ms)",
+        "✔ record inventory observes shared source bytes once while authorizing every product reference (30.956952ms)",
+        "✔ query deduplicates exact chunks after scope filters and prefers canonical packages (44.24298ms)",
+        "✔ product-root docs and generated profiles remain scoped even with legacy cached classification (58.389327ms)",
+        "✔ explicit includes reject symbolic-link sources and permit safe untracked contracts (77.611153ms)",
+        "✔ efficiency comparison keeps deterministic counts and token scenarios separate (17.094788ms)",
+        "✔ metrics serializes competing writes, measures completed sessions and rejects duplicates (100.221034ms)",
+        "✔ delivery reports actual command evidence separately from functional acceptance (949.117003ms)",
+        "✔ delivery captures missing executables and enforces command timeout (236.590012ms)",
+        "✔ functional review requires explicit write, current evidence and actual passing checks (1511.569598ms)",
+        "✔ source fingerprints cover new allowlisted files and invalidate source mutation during execution (2027.653793ms)",
+        "✔ explicit source scopes isolate independent changes and refuse sensitive scope paths (693.787991ms)",
+        "✔ default delivery snapshots ignore tracked links without ever reading their external targets (1019.24381ms)",
+        "✔ verification import consumes real executed and cached evidence without rerunning commands (4257.071166ms)",
+        "✔ read-only delivery explicitly declares verification not applicable and blocks source mutations (636.94851ms)",
+        "✔ knowledge bank matches scoped JSON BM25, aliases, freshness and Unicode path filters (906.401013ms)",
+        "✔ functional catalogs require a current reviewed product record and do not cross scopes (352.427601ms)",
+        "✔ functional graph derives versioned plugin dependencies and reviewed rules in one authorized inventory (126.303984ms)",
+        "✔ token scenarios weight baseline shares and charge extra calls without treating estimates as usage (41.470577ms)",
+        "✔ T32 - registered authorities, immutable pins, localized update and exact historical replay (25565.534301ms)",
+        "ℹ {\"contract\":[\"8bcaa112149cc7286c478ef29afff6fd0b3e787b\",\"517babbe010371e128fa4aef6154023761697368\"],\"nodes\":4,\"stale\":4,\"keptNotes\":1,\"independent\":1,\"original\":\"505314df19a023dea139055ad247454526142f3147dbafbe22782bb5b6203005\",\"updated\":\"a0d00860ae367f8d573104d3eccfac88b97d2e958f1d1b57e52e0dbb19dc68b6\",\"review\":\"0387c6700e30fd9c102c04e59b4f4a8a4373fa3c819324da8db50cd122246982\"}",
+        "✔ T32 - domain ownership, human review, atomic graph, replay, access and invalidation from learning (17057.599467ms)",
+        "ℹ PostgreSQL · projection 8 → 11 · profile version 1 → 2 · concurrent replay 1 · pending review 1 · rollback 2 · stale map and guide",
+        "✔ T32 - typed rules reject cycles, path escape, private-to-platform links and structural drift (6.105562ms)",
+        "✔ T32 - impact only chooses root candidates under a trusted boundary (18.870676ms)",
+        "✔ T15 SQL, Git and OKE survive rollback, lost acknowledgements, contention and repair (6654.520262ms)",
+        "ℹ {\"status\":\"pending\",\"revision\":1,\"schema_version\":\"1\",\"attempts\":0,\"commit\":null,\"index\":null,\"desired\":\"DIVERGENT\",\"gaps\":[\"git\",\"oke\",\"atlas\",\"portal\"],\"unconfirmed\":[]}",
+        "ℹ {\"status\":\"failed\",\"revision\":1,\"schema_version\":\"1\",\"attempts\":1,\"commit\":null,\"index\":null,\"desired\":\"DIVERGENT\",\"gaps\":[\"git\",\"oke\",\"atlas\",\"portal\"],\"unconfirmed\":[]}",
+        "ℹ {\"status\":\"failed\",\"revision\":1,\"schema_version\":\"1\",\"attempts\":2,\"commit\":null,\"index\":null,\"desired\":\"DIVERGENT\",\"gaps\":[\"oke\",\"atlas\",\"portal\"],\"unconfirmed\":[\"git\"]}",
+        "ℹ {\"status\":\"written\",\"revision\":1,\"schema_version\":\"1\",\"attempts\":2,\"commit\":\"58dd5e1a821dc191c87069bb8b1a4c08e8b916d8\",\"index\":null,\"desired\":\"DIVERGENT\",\"gaps\":[\"oke\",\"atlas\",\"portal\"],\"unconfirmed\":[]}",
+        "ℹ {\"status\":\"failed\",\"revision\":1,\"schema_version\":\"1\",\"attempts\":3,\"commit\":\"58dd5e1a821dc191c87069bb8b1a4c08e8b916d8\",\"index\":null,\"desired\":\"DIVERGENT\",\"gaps\":[\"oke\",\"atlas\",\"portal\"],\"unconfirmed\":[]}",
+        "ℹ {\"status\":\"indexed\",\"revision\":1,\"schema_version\":\"1\",\"attempts\":3,\"commit\":\"58dd5e1a821dc191c87069bb8b1a4c08e8b916d8\",\"index\":\"e2daae6f2c495c076e5e1e9c6a124955a273f20ec79c363e725a8f1f04c59c0d\",\"desired\":\"DIVERGENT\",\"gaps\":[\"atlas\",\"portal\"],\"unconfirmed\":[]}",
+        "ℹ {\"status\":\"reconciled\",\"revision\":1,\"schema_version\":\"1\",\"attempts\":3,\"commit\":\"58dd5e1a821dc191c87069bb8b1a4c08e8b916d8\",\"index\":\"e2daae6f2c495c076e5e1e9c6a124955a273f20ec79c363e725a8f1f04c59c0d\",\"desired\":\"DESIRED_CHECKS_ALIGNED\",\"gaps\":[],\"unconfirmed\":[]}",
+        "ℹ {\"status\":\"reconciled\",\"revision\":1,\"schema_version\":\"1\",\"attempts\":0,\"commit\":\"58dd5e1a821dc191c87069bb8b1a4c08e8b916d8\",\"index\":\"e2daae6f2c495c076e5e1e9c6a124955a273f20ec79c363e725a8f1f04c59c0d\",\"desired\":\"DESIRED_CHECKS_ALIGNED\",\"gaps\":[],\"unconfirmed\":[]}",
+        "✔ T15 expired grants, conflicting tags and bounded failures stop at review (2275.285282ms)",
+        "✔ T15 abrupt process loss after Git commit releases the SQL lock and preserves one revision (4519.56926ms)",
+        "✔ T18 every registered schema round-trips through a versioned adapter and rejects unknown data (427.091724ms)",
+        "✔ T18 one canonical envelope reaches two real product compilers and ten scoped consumer profiles (2461.995058ms)",
+        "ℹ {\"product\":\"prod\",\"status\":\"ready\",\"cardHash\":\"d29ca78965816489e86aa1ad3753554267a9759a704e37397fc2f628b46dc6bf\",\"fingerprint\":\"2861df24bf4d9e531aa5db0c1786fc20d20a6efcd488e1889ff26e56e79627da\"}",
+        "ℹ {\"product\":\"rumo\",\"status\":\"ready\",\"cardHash\":\"d29ca78965816489e86aa1ad3753554267a9759a704e37397fc2f628b46dc6bf\",\"fingerprint\":\"7b958215ac7729596768d01929cc767114b63ea3d6e68ca20fd7b29dcbc05a19\"}",
+        "✔ T18 incremental receipts pin the policy, close dependencies and retain mandatory material (125.005301ms)",
+        "ℹ {\"accounting\":{\"maxBytes\":30000,\"deliveredBytes\":8695,\"fullBytes\":21584,\"tokens\":8695,\"method\":\"utf8-bytes-upper-bound/1\",\"estimated\":true},\"incremental\":2293,\"checkpoint\":2,\"compiler\":\"blocked\"}",
+        "✔ T18 scope, trust and exact authority are rechecked before reuse or hydration (65.106555ms)",
+        "✔ T18 pages reapply required items, deny stale cursors and adapt only independently reviewed OKE sources (73.342889ms)",
+        "ℹ tests 38",
+        "ℹ suites 0",
+        "ℹ pass 38",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 105385.845521"
+      ]
+    }
+  ],
+  "checks": {
+    "T32": "Atualização seletiva por Card e contrato, propagação a mapa e página derivada com referências, revisão histórica, anotação preservada e ACL por escopo. A UI integral continua em G28."
+  },
+  "verification": [
+    {
+      "title": "Revisão de contrato e atualização seletiva",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/oke.test.mjs tools/orbit/epr-links.test.mjs tools/orbit/ucs.postgres.test.mjs tools/orbit/historical-context.test.mjs tools/orbit/knowledge.test.mjs tools/orbit/ucs.test.mjs",
+      "preconditions": [
+        "Node 22, Git e PostgreSQL 16 isolado. Definir ORBIT_TEST_PG16_BIN com o diretório de binários DEV. Usuário comum com memória temporária gravável."
+      ],
+      "steps": [
+        "Na raiz do repositório executar a suíte. Conferir o diagnóstico T32 com as revisões Git e os manifestos original e atualizado.",
+        "No cenário registrado, confirmar quatro nós afetados pela alteração do mínimo de 2 para 5. O campo extra isolado não demanda nova projeção.",
+        "Conferir registro atual e histórico, permissão revogada, limite, consulta lexical por minimum e ausência de campos protegidos."
+      ],
+      "expected": "Invalidar só a regra, guarda, mapa e página compilada. Conservar a nota, o dado privado independente e o manifesto anterior.",
+      "observed": "38 testes aprovados em série. Quatro afetados, quatro invalidados, uma nota e um fato independente preservados. O histórico retornou 2 e o atual 5.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G23_EVIDENCE.json",
+      "criteria": [
+        "T32"
+      ]
+    },
+    {
+      "title": "Card que altera um contrato",
+      "mode": "cli",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/epr-links.test.mjs",
+      "preconditions": [
+        "O PostgreSQL descartável usa socket privado. A execução de agente e o catálogo operam com dados sintéticos, sem rede de fornecedor."
+      ],
+      "steps": [
+        "Desde a raiz executar o cenário. Conferir que a execução sem EVR, o julgamento incompleto e o escopo divergente foram rejeitados.",
+        "Conferir o diagnóstico do Card v1, a árvore do Git e as quatro projeções autorizadas. Verificar os hashes de origem e a referência causal do portal."
+      ],
+      "expected": "O Card muda o contrato após prova independente. A composição entrega a mudança autorizada e conserva o histórico.",
+      "observed": "Passou com revisão real de Card, EVR completo, checkpoint PG, prova EPR e alteração do mínimo de 2 para 4.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G23_EVIDENCE.json",
+      "criteria": [
+        "T32"
+      ]
+    },
+    {
+      "title": "Conciliação, isolamento e leitura offline",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/oke.test.mjs",
+      "preconditions": [
+        "Usar o mesmo laboratório e checkout isolado. A consulta de conhecimento ocorre pelo método slice em tools/orbit/oke.mjs."
+      ],
+      "steps": [
+        "Executar o arquivo de teste. Verificar a recusa de interpretação pendente, a leitura com contrato de dados desativado e o ensaio de rollback.",
+        "Observar o resultado após uma falha informada por contexto e conferir a página e o mapa obsoletos. A busca histórica usa o recibo entregue e a permissão atual."
+      ],
+      "expected": "Preservar domínio, autoridade, privacidade e fechamento transitivo. Mostrar referências para futura atualização pelo OKP.",
+      "observed": "A publicação concorrente produziu uma revisão. Uma falha no mapa reverteu também os dois nós anteriores. A invalidação retirou mapa e guia, conservou a guarda e permitiu a leitura histórica.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G23_EVIDENCE.json",
+      "criteria": [
+        "T32"
+      ]
+    },
+    {
+      "title": "Limites da validação remota",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G23_RELATORIO.md",
+      "preconditions": [
+        "Dispensa do operador ativa até segunda ordem."
+      ],
+      "steps": [
+        "Ler fontes e limitações do contrato DEV. Verificar a dispensa de acesso externo e checagem pessoal.",
+        "Preservar a exigência de autorização do host e gates de promoção antes de qualquer uso operacional."
+      ],
+      "expected": "Manter integrações reais e etapas manuais sujeitas à decisão do operador.",
+      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G23_EVIDENCE.json",
+      "criteria": [
+        "T32"
+      ]
+    }
+  ],
+  "release": null
+}

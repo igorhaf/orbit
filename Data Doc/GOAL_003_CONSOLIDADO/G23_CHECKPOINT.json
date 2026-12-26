@@ -1,0 +1,159 @@
+{
+  "goal": "G23",
+  "model": "GPT-6.2 Sol",
+  "model_id": "gpt-6.2-sol",
+  "effort": "High",
+  "speed": "Standard",
+  "contract_sha256": "be573630fc4bfb807ea19315d7613e966a00f93020c854886df174261de0db50",
+  "escalation_approved": true,
+  "escalation_reason": "Continuidade reversível em GPT-6.2 Sol High Standard, por escolha expressa do operador no checkout. Ticket validado com confirmação contínua.",
+  "status": "validado",
+  "revision": "goal003-consolidado-1",
+  "baseline": [
+    {
+      "repository": "orbit",
+      "commit": "351045030e9f9d32ec8ec104a46fcabfcc51c038",
+      "environment": "feature/G23, DEV isolado com portas ACM sintéticas"
+    }
+  ],
+  "report": "Data Doc/GOAL_003_CONSOLIDADO/G23_RELATORIO.md",
+  "evidence": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G21_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G22_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json"
+  ],
+  "tests": [
+    {
+      "id": "T32",
+      "status": "pass",
+      "type": "fixture",
+      "reason": "Atualização seletiva por Card e contrato, propagação a mapa e página derivada com referências, revisão histórica, anotação preservada e ACL por escopo. A UI integral continua em G28.",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G23_EVIDENCE.json"
+    }
+  ],
+  "files": [
+    "Data Doc/COVERAGE_REPORT.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/DESPACHO_ATUAL.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_COMO_TESTAR.md",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_EVIDENCE.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G23_RELATORIO.md",
+    "Data Doc/PROGRESS.md",
+    "docs/acceleration/control.md",
+    "tools/orbit/epr-links.test.mjs",
+    "tools/orbit/oke-laboratory.mjs",
+    "tools/orbit/oke-sources.mjs",
+    "tools/orbit/oke.mjs",
+    "tools/orbit/oke.sql",
+    "tools/orbit/oke.test.mjs",
+    "tools/orbit/ucs-ledger.mjs"
+  ],
+  "blockers": [],
+  "next": "G24",
+  "input_fingerprint": "3e606d4f66f38d62877ab2017c488ad53c0ec9732be314014cdfb08e197df235",
+  "reused_from": [
+    "Data Doc/GOAL_003_CONSOLIDADO/G13_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G15_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G16_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G21_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/G22_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P06_CHECKPOINT.json",
+    "Data Doc/GOAL_003_CONSOLIDADO/P07_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P01_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P02_CHECKPOINT.json",
+    "Data Doc/Backup de Documentos/GOAL_003/V4/recibos/P03_CHECKPOINT.json"
+  ],
+  "verification": [
+    {
+      "title": "Revisão de contrato e atualização seletiva",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/oke.test.mjs tools/orbit/epr-links.test.mjs tools/orbit/ucs.postgres.test.mjs tools/orbit/historical-context.test.mjs tools/orbit/knowledge.test.mjs tools/orbit/ucs.test.mjs",
+      "preconditions": [
+        "Node 22, Git e PostgreSQL 16 isolado. Definir ORBIT_TEST_PG16_BIN com o diretório de binários DEV. Usuário comum com memória temporária gravável."
+      ],
+      "steps": [
+        "Na raiz do repositório executar a suíte. Conferir o diagnóstico T32 com as revisões Git e os manifestos original e atualizado.",
+        "No cenário registrado, confirmar quatro nós afetados pela alteração do mínimo de 2 para 5. O campo extra isolado não demanda nova projeção.",
+        "Conferir registro atual e histórico, permissão revogada, limite, consulta lexical por minimum e ausência de campos protegidos."
+      ],
+      "expected": "Invalidar só a regra, guarda, mapa e página compilada. Conservar a nota, o dado privado independente e o manifesto anterior.",
+      "observed": "38 testes aprovados em série. Quatro afetados, quatro invalidados, uma nota e um fato independente preservados. O histórico retornou 2 e o atual 5.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G23_EVIDENCE.json",
+      "criteria": [
+        "T32"
+      ]
+    },
+    {
+      "title": "Card que altera um contrato",
+      "mode": "cli",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/epr-links.test.mjs",
+      "preconditions": [
+        "O PostgreSQL descartável usa socket privado. A execução de agente e o catálogo operam com dados sintéticos, sem rede de fornecedor."
+      ],
+      "steps": [
+        "Desde a raiz executar o cenário. Conferir que a execução sem EVR, o julgamento incompleto e o escopo divergente foram rejeitados.",
+        "Conferir o diagnóstico do Card v1, a árvore do Git e as quatro projeções autorizadas. Verificar os hashes de origem e a referência causal do portal."
+      ],
+      "expected": "O Card muda o contrato após prova independente. A composição entrega a mudança autorizada e conserva o histórico.",
+      "observed": "Passou com revisão real de Card, EVR completo, checkpoint PG, prova EPR e alteração do mínimo de 2 para 4.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G23_EVIDENCE.json",
+      "criteria": [
+        "T32"
+      ]
+    },
+    {
+      "title": "Conciliação, isolamento e leitura offline",
+      "mode": "fixture",
+      "location": "ORBIT_TEST_PG16_BIN=/var/tmp/orbit-g34-IbYUoWz5/bin taskset -c 0 nice -n 12 node --test --test-concurrency=1 --test-reporter=spec tools/orbit/oke.test.mjs",
+      "preconditions": [
+        "Usar o mesmo laboratório e checkout isolado. A consulta de conhecimento ocorre pelo método slice em tools/orbit/oke.mjs."
+      ],
+      "steps": [
+        "Executar o arquivo de teste. Verificar a recusa de interpretação pendente, a leitura com contrato de dados desativado e o ensaio de rollback.",
+        "Observar o resultado após uma falha informada por contexto e conferir a página e o mapa obsoletos. A busca histórica usa o recibo entregue e a permissão atual."
+      ],
+      "expected": "Preservar domínio, autoridade, privacidade e fechamento transitivo. Mostrar referências para futura atualização pelo OKP.",
+      "observed": "A publicação concorrente produziu uma revisão. Uma falha no mapa reverteu também os dois nós anteriores. A invalidação retirou mapa e guia, conservou a guarda e permitiu a leitura histórica.",
+      "status": "pass",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G23_EVIDENCE.json",
+      "criteria": [
+        "T32"
+      ]
+    },
+    {
+      "title": "Limites da validação remota",
+      "mode": "document",
+      "location": "Data Doc/GOAL_003_CONSOLIDADO/G23_RELATORIO.md",
+      "preconditions": [
+        "Dispensa do operador ativa até segunda ordem."
+      ],
+      "steps": [
+        "Ler fontes e limitações do contrato DEV. Verificar a dispensa de acesso externo e checagem pessoal.",
+        "Preservar a exigência de autorização do host e gates de promoção antes de qualquer uso operacional."
+      ],
+      "expected": "Manter integrações reais e etapas manuais sujeitas à decisão do operador.",
+      "observed": "Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção.",
+      "status": "not_run",
+      "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G23_EVIDENCE.json",
+      "criteria": [
+        "T32"
+      ]
+    }
+  ],
+  "branch_release": {
+    "branch": "feature/G23",
+    "base": "351045030e9f9d32ec8ec104a46fcabfcc51c038",
+    "release": null,
+    "note": "Commit que introduz este checkpoint. Escopo DEV isolado, principal e instância mantidos."
+  }
+}

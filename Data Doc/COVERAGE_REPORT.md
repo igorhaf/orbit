@@ -88424,3 +88424,9 @@ Até segunda ordem o operador dispensou a homologação em provedores reais e as
 T29 e T30 passaram no candidato DEV. A suíte serial aprovou 40 casos e a integração em PostgreSQL descartável aprovou mais dois. O teste HTTP exerceu a tela de IA adaptativa com nove execuções simuladas e três versões. A inspeção e o controle acrescentaram zero envios. A integração da sessão nativa ao painel em operação continua pendente de promoção.
 
 Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G22_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G22_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G22_EVIDENCE.json)
+
+## G23 · OKE e KR, conhecimento vivo com histórico por execução
+
+T32 no escopo de G23 passou em PostgreSQL privado e Git descartável. A regra, o validador, o mapa e a página derivada tiveram quatro revisões localizadas. O contrato anterior permaneceu disponível pelo manifesto autorizado. Houve 38 aprovações e zero falhas na suíte final. A apresentação completa do portal OKP cabe a G28.
+
+Até segunda ordem o operador dispensou a homologação em provedores reais e as provas com intervenção pessoal. Ensaios DEV locais, sem promoção. P06/R10 parcial e P07/R11 validado. [Relatório](GOAL_003_CONSOLIDADO/G23_RELATORIO.md) · [Roteiro](GOAL_003_CONSOLIDADO/G23_COMO_TESTAR.md) · [Evidências](GOAL_003_CONSOLIDADO/G23_EVIDENCE.json)

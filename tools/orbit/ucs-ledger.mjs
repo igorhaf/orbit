@@ -26,7 +26,17 @@ const streamOf = body => digest({scope:body.scope,type:body.type,id:body.id});
 
 // The transaction caller may update the local aggregate using the same client.
 // No dispatch (including Git or provider I/O) belongs in this callback.
-export async function recordChange(pool,{eventId,item,expectedVersion,authorize,mutate}) {
+export async function recordChange(pool,input) {
+  return transaction(pool,client=>appendChange(client,input));
+}
+
+// A trusted host can append related artifacts and update the corresponding
+// domain projection in a single SQL transaction. No Git I/O in the callback.
+export async function changeSet(pool,apply){
+  return transaction(pool,client=>apply(client,input=>appendChange(client,input)));
+}
+
+async function appendChange(client,{eventId,item,expectedVersion,authorize,mutate}){
   const body=validateEnvelope(JSON.parse(canonical(item)));
   if(!/^[a-z0-9][a-z0-9_-]{0,79}$/.test(body.scope.runtimeId) || body.scope.runtimeId==='shared')
     throw new Error('Operational scope requires a physical runtime');
@@ -34,29 +44,27 @@ export async function recordChange(pool,{eventId,item,expectedVersion,authorize,
       !Number.isInteger(expectedVersion)||expectedVersion!==body.version-1)
     throw new Error('UCS write precondition failed');
   const stream=streamOf(body),key=digest({scope:body.scope,eventId});
-  return transaction(pool,async client=>{
-    await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[stream]);
-    const replay=(await client.query('SELECT digest FROM orbit_ucs.artifacts WHERE event_key=$1',[key])).rows[0];
-    if(replay){
-      if(replay.digest!==body.hash)throw new Error('Conflicting idempotency key');
-      return {key,stream,replayed:true,version:body.version};
-    }
-    const previous=(await client.query('SELECT revision FROM orbit_ucs.artifacts WHERE stream=$1 ORDER BY revision DESC LIMIT 1',[stream])).rows[0];
-    if((previous?.revision??0)!==expectedVersion)throw new Error('Stale operational revision');
-    const raw=canonical(body);
-    await client.query('INSERT INTO orbit_ucs.artifacts(stream,revision,event_key,digest,body,size_bytes) VALUES($1,$2,$3,$4,$5,$6)',
-      [stream,body.version,key,body.hash,raw,Buffer.byteLength(raw)]);
-    if(mutate)await mutate(client,body);
-    if(body.type==='card' && body.origin.source==='cards'){
-      const stored=(await client.query(
-        "SELECT snapshot,content_hash,encode(sha256(convert_to(snapshot::text,'UTF8')),'hex') AS actual "+
-        'FROM card_revisions WHERE card_id=$1 AND revision=$2',[body.id,body.version])).rows[0];
-      if(!stored || stored.content_hash!==stored.actual || stored.snapshot.title!==body.payload.title ||
-          stored.snapshot.description!==body.payload.description) throw new Error('Card revision binding failed');
-    }
-    await client.query('INSERT INTO orbit_ucs.outbox(event_key) VALUES($1)',[key]);
-    return {key,stream,replayed:false,version:body.version};
-  });
+  await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[stream]);
+  const replay=(await client.query('SELECT digest FROM orbit_ucs.artifacts WHERE event_key=$1',[key])).rows[0];
+  if(replay){
+    if(replay.digest!==body.hash)throw new Error('Conflicting idempotency key');
+    return {key,stream,replayed:true,version:body.version};
+  }
+  const previous=(await client.query('SELECT revision FROM orbit_ucs.artifacts WHERE stream=$1 ORDER BY revision DESC LIMIT 1',[stream])).rows[0];
+  if((previous?.revision??0)!==expectedVersion)throw new Error('Stale operational revision');
+  const raw=canonical(body);
+  await client.query('INSERT INTO orbit_ucs.artifacts(stream,revision,event_key,digest,body,size_bytes) VALUES($1,$2,$3,$4,$5,$6)',
+    [stream,body.version,key,body.hash,raw,Buffer.byteLength(raw)]);
+  if(mutate)await mutate(client,body);
+  if(body.type==='card' && body.origin.source==='cards'){
+    const stored=(await client.query(
+      "SELECT snapshot,content_hash,encode(sha256(convert_to(snapshot::text,'UTF8')),'hex') AS actual "+
+      'FROM card_revisions WHERE card_id=$1 AND revision=$2',[body.id,body.version])).rows[0];
+    if(!stored || stored.content_hash!==stored.actual || stored.snapshot.title!==body.payload.title ||
+        stored.snapshot.description!==body.payload.description) throw new Error('Card revision binding failed');
+  }
+  await client.query('INSERT INTO orbit_ucs.outbox(event_key) VALUES($1)',[key]);
+  return {key,stream,replayed:false,version:body.version};
 }
 
 export async function persistManifest(pool,{projection,manifest,manifestHash}) {

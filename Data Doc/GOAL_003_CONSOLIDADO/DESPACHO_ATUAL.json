@@ -1,20 +1,20 @@
 {
   "revision": "goal003-consolidado-1",
   "status": "aguardando_autorizacao",
-  "goal": "G23",
-  "title": "OKE e KR: conhecimento vivo e versionado",
-  "file": "goals/GOAL_003_23_oke_e_kr_conhecimento_vivo_e_versionado.md",
+  "goal": "G24",
+  "title": "Jornada de feature: múltiplos Cards em um Goal contextualizado",
+  "file": "goals/GOAL_003_24_jornada_de_feature_multiplos_cards_em_um_goal_contextualizado.md",
   "model": "GPT-6.2 Sol",
   "model_id": "gpt-6.2-sol",
   "effort": "High",
   "speed": "Standard",
-  "contract_sha256": "be573630fc4bfb807ea19315d7613e966a00f93020c854886df174261de0db50",
+  "contract_sha256": "788b1082d7cc6fcabddf7d8cfbde7eee80fa7fa7194ea126ab1be9081f1f2cf0",
   "manifest_sha256": "046fdaf884825e410c05f8b0182a5ae99a911039402b0172f55cf17eed7a1fb7",
-  "checkpoint_set_sha256": "4f3473434b9468447aa3d8e7ac20630905c17266c593a0760f2f0eb4dbe742da",
+  "checkpoint_set_sha256": "8eb9ec91d80bef692163011f85f3ae260867f4ee0741e98dcf64a2b2817adf97",
   "checkpoint_before": null,
-  "completed_goal": "G22",
+  "completed_goal": "G23",
   "resume_instruction": "Operador autorizou continuidade em Sol High Standard. Validar o ticket e usar resume --confirmation continuo. Para desfazer, executar mode manual.",
   "escalated": false,
   "continuous": true,
-  "ticket": "3c3994627fc04061cfa80496eb39a95daf7f6a247bced2b9ed6cc32704f4b71e"
+  "ticket": "b7e392f61881f6b85964dd8718f3eb103fe6938179122f963baa53eab248e91f"
 }
