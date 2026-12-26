@@ -48,3 +48,9 @@ A implementação usa SSE no OpenAI Responses e Anthropic Messages e adapta os e
 Em uma conta de teste isolada e provisionada, use `node tools/orbit/acm-verify.mjs --grant /caminho/privado/t22-grant.json`. A aprovação deve identificar o provedor, a conta de teste, o modelo e o escopo. O grant é um arquivo privado do operador. Ele contém `provider` (`openai` ou `anthropic`), `model`, `reference` (nome do arquivo protegido da chave), `credentialDirectory` (caminho absoluto), `workspaceId`, `actorId`, `expiresAt` (UTC) e `releaseOfAuthorization` (SHA-256 do recibo de autorização). Proteja o grant e a chave com permissões `0600` ou `0400`. Use uma chave dedicada e guardada fora da árvore Git.
 
 O comando faz um GET de metadados no endpoint oficial e emite somente o resultado reduzido. A prova cobre autenticação e acesso ao modelo. Os cenários de resposta, cancelamento e revogação rodam no ensaio de laboratório até existir autorização operacional para verificá-los no provedor.
+
+### Conferir a sessão existente do Codex
+
+O operador que já fez login pode executar `node tools/orbit/acm-codex-status.mjs` na raiz. Esse caminho usa a sessão do CLI no próprio perfil, confirma a autenticação por `codex login status` e consulta `account/read` e `model/list` no App Server com renovação desativada no pedido de conta. A saída mostra somente versão, confirmação de autenticação, contagem do catálogo e hora da observação. O acesso de inferência por modelo continua desconhecido. Este comando dispensa o arquivo de autorização da trilha de API.
+
+Para a trilha de API de teste, `node tools/orbit/acm-provision.mjs DIRETORIO PROVEDOR MODELO REFERENCIA GRUPO ATOR ARQUIVO_DE_APROVACAO` prepara um grant privado com validade de 15 minutos no diretório controlado pelo operador. O arquivo de aprovação é o recibo privado da autorização e a referência identifica uma chave já provisionada separadamente. O comando recusa sobrescrever um grant existente.

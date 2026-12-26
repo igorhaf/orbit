@@ -237,3 +237,28 @@ test('T22 verification entry point uses only a scoped GET and emits sanitized ev
   await assert.rejects(verifyConnection(file,{transport}),/invalid-verification-grant/);
   assert.equal(calls,1);
 });
+
+test('T22 provision uses an existing private test key and preserves prior grant files',async t=>{
+  const {provisionVerification}=await import('./acm-provision.mjs');
+  const {verifyConnection}=await import('./acm-verify.mjs');
+  const directory=await mkdtemp(join(tmpdir(),'orbit-acm-provision-'));
+  t.after(()=>rm(directory,{recursive:true,force:true}));
+  const authorizationFile=join(directory,'receipt');
+  await writeFile(authorizationFile,'fixture approval for one read-only request',{mode:0o600});
+  const data={directory,provider:'openai',model:'synthetic-model',reference:'test-account',
+    workspaceId:'group',actorId:'actor',authorizationFile};
+  await assert.rejects(provisionVerification(data),{code:'ENOENT'});
+  await writeFile(join(directory,'test-account'),secret,{mode:0o400});
+  await assert.rejects(provisionVerification({...data,authorizationFile:join(directory,'test-account')}),
+    /private-authorization-receipt-required/);
+  const path=await provisionVerification(data);
+  assert.equal(path,join(directory,'t22-grant.json'));
+  await assert.rejects(provisionVerification(data),{code:'EEXIST'});
+  const result=await verifyConnection(path,{transport:async(url,request)=>{
+    assert.equal(request.method,'GET');
+    assert.equal(url,'https://api.openai.com/v1/models/synthetic-model');
+    return Response.json({id:'synthetic-model'});
+  }});
+  assert.equal(result.accountAccess,'observed');
+  assert.doesNotMatch(JSON.stringify(result),/fixture-only-marker|test-account/);
+});

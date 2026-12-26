@@ -17,3 +17,8 @@ O T28 passou em laboratório. O teste confirmou as recusas antes do cofre ou tra
 ## Preparação da prova autenticada
 
 O comando `node tools/orbit/acm-verify.mjs --grant /caminho/privado/t22-grant.json` consulta somente os metadados do modelo em uma conta de teste com autorização prévia. A checagem de escopo, a recusa de configuração vencida e a redação do recibo passaram com transporte simulado. T22 permanece bloqueado enquanto a conexão isolada e a autorização estiverem pendentes.
+
+
+## G18 · Sessão Codex verificada pelo cliente oficial
+
+O comando `node tools/orbit/acm-codex-status.mjs` confirmou o login do operador via ChatGPT com CLI 0.180.0 e consultou o catálogo pelo App Server. Foram observadas nove entradas. Seis casos de laboratório passaram. O acesso por modelo é desconhecido. Cancelamento em provedor e montagem do CONTROL continuam pendentes. A etapa permanece parcial.

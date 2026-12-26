@@ -72,18 +72,17 @@
     {
       "mode": "cli",
       "title": "T22 · Conferir conectores, saúde e apresentação do CONTROL",
-      "location": "node --test --test-concurrency=1 tools/orbit/acm.test.mjs",
+      "location": "node tools/orbit/acm-codex-status.mjs",
       "preconditions": [
-        "Checkout DEV com Node 22, Git e acesso a loopback. Executar em série. O ensaio usa processos, SQLite e credenciais sintéticas descartáveis."
+        "Na raiz do monorepo, Node 22 e Codex CLI oficial no PATH, com sessão autorizada do próprio operador."
       ],
       "steps": [
-        "Executar na raiz do monorepo. Conferir os cinco casos no TAP, as capacidades declaradas e a separação entre APIs e CLI.",
-        "Conferir biosRedacted e a autenticação filtrada da BIOS de laboratório exercitada no teste.",
-        "Em homologação autorizada, provisionar uma conexão de teste por método oficial. Usar o probe de metadados e verificar acesso, validade, cancelamento e classificação de falhas antes de registrar evidência real.",
-        "Com o grant privado provisionado conforme o manual e autorização do operador, executar node tools/orbit/acm-verify.mjs --grant /caminho/privado/t22-grant.json e conferir accountAccess. Esse comando mede autenticação e acesso ao modelo."
+        "Executar o comando na raiz e conferir authenticated, version e catalogEntries no recibo.",
+        "Executar node --test --test-concurrency=1 tools/orbit/acm.test.mjs para conferir os seis casos isolados.",
+        "Conferir a evidência de cancelamento do transporte em laboratório e registrar a prova operacional quando houver host autorizado."
       ],
       "expected": "Conexão real autorizada e adapters locais com saúde, cancelamento, autenticação e metadados comprovados.",
-      "observed": "Protocolos, saúde sintética, cancelamento, storage, cofre e saída da BIOS passaram. O Codex instalado reportou 0.180.0 em --version. A autenticação real e Claude Code instalado não foram verificados. O novo comando foi exercitado com transporte simulado e comprovou um único GET, recusa de grant vencido e recibo sem credencial.",
+      "observed": "Codex CLI 0.180.0 confirmou sessão ChatGPT e o App Server devolveu nove entradas de catálogo. Seis testes sintéticos passaram. Acesso de inferência e cancelamento remoto permanecem pendentes.",
       "status": "blocked",
       "evidence": "Data Doc/GOAL_003_CONSOLIDADO/G18_EVIDENCE.json",
       "criteria": [
@@ -134,5 +133,32 @@
         "stdout_sha256": "f8c974db330ddf481ce23ec9c79c5ac53f763ae67d35e5892b9d31931e5d61b8"
       }
     ]
+  },
+  "codex_status": {
+    "baseline": "0a4ed79c73d89bedd746c31725ca77502f32c984",
+    "inputs": {
+      "tools/orbit/acm-provision.mjs": "f76a8fd00164c7b88bf6f70806d6ce5d2b3f1e52629e120fa0cd2ee78f7c46f2",
+      "tools/orbit/acm-codex-status.mjs": "7ac0152a74fd0e19c7007fd0dbc92c82da4d80aaaa67cf3c32318c481bf7f29d",
+      "tools/orbit/acm.test.mjs": "d31264a90759b7084278031b2647b35588497a0eb472060e4e36ad1e96000bcd",
+      "tools/orbit/acm-adapters.mjs": "0868840adf87b61fef4c0cc9597256c9c427fde49a1401efeb44cd0e95670725"
+    },
+    "fingerprint": "99285b409f66271c4a32c01798b854faf33a4df528b1e09c778b2561c527504f",
+    "prior_evidence_sha256": "eeb28d18815920e1b86b1a990327432b6ac89e53e042a0eeb4d7f83f7afde92a",
+    "observed": {
+      "operation": "t22-codex-status",
+      "version": "0.180.0",
+      "authenticated": true,
+      "transport": "codex-cli",
+      "accountAccess": "unknown",
+      "catalogEntries": 9,
+      "observedAt": "2026-12-26T02:36:41.595Z"
+    },
+    "command": "node tools/orbit/acm-codex-status.mjs",
+    "lab": {
+      "passed": 6,
+      "failed": 0,
+      "log_hash": "da57d947b706171179b0bfb1c18d0f4fec5b9ba439b92601ea02eee8ce6b54f9",
+      "measurement": "wall=1.68 rss_kb=97416"
+    }
   }
 }

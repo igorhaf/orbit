@@ -2810,3 +2810,8 @@ T28 passou em laboratório e a BIOS exibiu metadados filtrados. T22 permanece bl
 ## G18 · Preparação da prova real
 
 O comando de verificação T22 limita o transporte à leitura de metadados e gera recibo sanitizado. Cinco testes passaram em laboratório. [Roteiro](GOAL_003_CONSOLIDADO/G18_COMO_TESTAR.md).
+
+
+## G18 · Sessão Codex verificada pelo cliente oficial
+
+O comando `node tools/orbit/acm-codex-status.mjs` confirmou o login do operador via ChatGPT com CLI 0.180.0 e consultou o catálogo pelo App Server. Foram observadas nove entradas. Seis casos de laboratório passaram. O acesso por modelo é desconhecido. Cancelamento em provedor e montagem do CONTROL continuam pendentes. A etapa permanece parcial.
